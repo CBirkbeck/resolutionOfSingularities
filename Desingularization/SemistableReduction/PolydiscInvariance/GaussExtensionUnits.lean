@@ -12,7 +12,7 @@ theorem sumFinOneEquiv_inl (s : ℕ) (a : Fin 1) : sumFinOneEquiv s (Sum.inl a) 
   rw [Fin.fin_one_eq_zero a]; ext; simp [sumFinOneEquiv]
 
 theorem sumFinOneEquiv_inr (s : ℕ) (a : Fin s) : sumFinOneEquiv s (Sum.inr a) = a.succ := by
-  ext; simp [sumFinOneEquiv, Nat.add_comm]
+  ext; simp [sumFinOneEquiv]
 
 theorem isGaussExtension_cons_of_ratFunc (hGE : GaussExtensionProperties k) {s : ℕ} {m₀ : ℝ} {c : Fin s → ℝ} (hm0 : 0 < m₀) (hc : ∀ b, 0 < c b)
     {i : K →ₐ[k] K'} {v : Fin (s + 1) → K'} {i₁ : RatFunc K →ₐ[k] K'}

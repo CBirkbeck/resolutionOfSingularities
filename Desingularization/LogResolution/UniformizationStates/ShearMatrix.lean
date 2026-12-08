@@ -55,7 +55,7 @@ lemma det_shearMatrix {n : ℕ} (a₀ : Fin n) (lam : Fin n → P) : (shearMatri
   simp only [dotProduct]
   rw [add_eq_left]
   refine Finset.sum_eq_zero (fun x _ => ?_)
-  split_ifs with h <;> simp [h]
+  split_ifs with h <;> simp
 
 lemma norm_det_eq_one_of_near_shearMatrix {n : ℕ} (M : Matrix (Fin n) (Fin n) P) (a₀ : Fin n) (lam : Fin n → P) {ε : ℝ}
     (hε0 : 0 ≤ ε) (hε : ε < 1) (hM : ∀ i k, ‖M i k‖ ≤ 1) (hlam : ∀ m, ‖lam m‖ ≤ 1)

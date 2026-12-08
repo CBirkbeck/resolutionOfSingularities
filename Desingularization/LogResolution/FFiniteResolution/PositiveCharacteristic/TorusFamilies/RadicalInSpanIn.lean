@@ -130,7 +130,7 @@ theorem isHomogeneous_apply_and_var_of_isCube {A B : LocalizedFrame k} {i : A.K 
     fun a => ⟨fun b => Sum.elim 0 (Pi.single a 1) (σ b), ?_⟩⟩
   have h := hσ 0 (Pi.single a 1) 1 A.F.G.one
   have hp : (∏ b, v b ^ (Pi.single a (1 : ℤ) : ι → ℤ) b) = v a := by
-    rw [Fintype.prod_eq_single a (fun b hb => by simp [Pi.single_apply, hb])]
+    rw [Fintype.prod_eq_single a (fun b hb => by simp [hb])]
     simp
   rwa [map_one, one_mul, hp] at h
 end

@@ -14,7 +14,7 @@ omit [IsUltrametricDist H] [CompleteSpace H] in
 lemma coeff_map_mul_prod_pow (ψ : A →+* H) (y : Fin j → A) (F : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j A) (I : Fin j →₀ ℕ) :
     coeff I (map ψ F) * I.prod (fun m e => ψ (y m) ^ e) =
       ψ (coeff I F * I.prod (fun m e => y m ^ e)) := by
-  simp [coeff_map, map_mul, map_finsuppProd, map_pow]
+  simp [coeff_map, map_mul, map_pow]
 
 omit [IsUltrametricDist H] [CompleteSpace H] in
 lemma finite_setOf_le_norm_of_tendsto {t : (Fin j →₀ ℕ) → H} (h : Tendsto t cofinite (𝓝 0)) (ε : ℝ) (hε : 0 < ε) :

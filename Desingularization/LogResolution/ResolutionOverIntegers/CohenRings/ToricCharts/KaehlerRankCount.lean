@@ -94,7 +94,7 @@ theorem finrank_residueField_kaehler_eq_rank_add (T : ToricFPair p Q c S) (E : T
   have hxa : ∀ q q', x (q + q') = x q * x q' := fun q q' => by simp [x, ofAdd_add]
   let dd : E → k ⊗[E] Ω[E⁄ℤ] := fun e => 1 ⊗ₜ D ℤ E e
   have hdm : ∀ e e', dd (e * e') = residue E e • dd e' + residue E e' • dd e := fun e e' => by
-    simp only [dd, Derivation.leibniz, tmul_add, tmul_smul, smul_tmul', Algebra.smul_def, smul_eq_mul]; rfl
+    simp only [dd, Derivation.leibniz, tmul_add, tmul_smul, smul_tmul', Algebra.smul_def]; rfl
   let W : Submodule k (Dual k (k ⊗[E] Ω[E⁄ℤ]) × ((Submodule.span ℤ F →ₗ[ℤ] k) × (Fin c → k))) :=
     { carrier := {w | (∀ (q : Q) (h : (q : Fin r → ℤ) ∈ F),
           w.1 (dd (ψ (T.χ (.ofAdd q)))) = w.2.1 ⟨q, Submodule.subset_span h⟩ * x q) ∧

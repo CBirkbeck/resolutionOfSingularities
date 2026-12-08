@@ -55,7 +55,7 @@ lemma coeff_sumElim_prod_X_add_X_pow (d I K : Fin j →₀ ℕ) :
       ext (x | x)
       · simp [Finsupp.finsetSum_apply, Finsupp.single_apply]
       · simp only [Finsupp.finsetSum_apply, Finsupp.coe_add, Pi.add_apply, Finsupp.single_apply,
-          Sum.inl.injEq, reduceCtorEq, ite_false, zero_add, Sum.inr.injEq, Finsupp.sumElim_inr,
+          reduceCtorEq, ite_false, zero_add, Sum.inr.injEq, Finsupp.sumElim_inr,
           Finsupp.coe_tsub, Pi.sub_apply, Finsupp.equivFunOnFinite_symm_apply_apply]
         rw [Finset.sum_eq_single x]
         · simp

@@ -143,8 +143,7 @@ theorem mem_span_of_completedRingToQuotient_eq_zero (t0 : Fin n → S0) (ht0 : �
   rw [← map_pMonomialIdeal_completedCoordRing]
   obtain ⟨l, hl⟩ := Ideal.Quotient.mk_surjective (AdicCompletion.evalOneₐ (pMonomialIdeal p t0 α) s)
   have hψ : localizationToQuotientMonomial p α tb e0 tR e l = 0 := by
-    simp only [completedRingToQuotient, RingHom.comp_apply, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom, ← hl,
-      Ideal.Quotient.lift_mk] at hs
+    simp only [completedRingToQuotient, RingHom.comp_apply, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom, ← hl] at hs
     exact hs
   have hl0 : l ∈ pMonomialIdeal p t0 α := by
     have h0 := mem_span_of_toQuotientMonomial_eq_zero p α tb e0 tR e t0 ht0 ((equivLocalizationAwayOne S0).symm l) hψ

@@ -15,7 +15,7 @@ lemma linearSubst_linearSubst {R : Type u} [CommRing R] {M : ℕ} (g g' : Matrix
       Finset.mul_sum, Finset.sum_mul]
     rw [Finset.sum_comm]
     refine Finset.sum_congr rfl fun b _ => Finset.sum_congr rfl fun l _ => ?_
-    simp only [algebraMap_eq, map_mul]; ring
+    simp only [algebraMap_eq]; ring
   exact congrArg (fun f => f G) this
 
 section

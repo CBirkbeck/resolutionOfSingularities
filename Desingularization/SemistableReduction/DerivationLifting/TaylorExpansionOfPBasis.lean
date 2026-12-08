@@ -180,7 +180,7 @@ lemma jacobianAtOrigin_eq_det_of_fixes_inr {α β : Type} [Fintype α] [Fintype 
     · simp [hF, coeff_X, Finsupp.single_left_inj (one_ne_zero (α := ℕ))]
     · by_cases h : a = b
       · subst h; simp [hF, coeff_X]
-      · simp [hF, coeff_X, Finsupp.single_left_inj (one_ne_zero (α := ℕ)), Matrix.one_apply, h, Ne.symm h]
+      · simp [hF, coeff_X, Finsupp.single_left_inj (one_ne_zero (α := ℕ)), h, Ne.symm h]
   rw [this, Matrix.det_fromBlocks_zero₂₁, Matrix.det_one, mul_one]
 
 lemma jacobianAtOrigin_X {α : Type} [Fintype α] [DecidableEq α] {P : Type u} [NormedField P] :
@@ -190,7 +190,7 @@ lemma jacobianAtOrigin_X {α : Type} [Fintype α] [DecidableEq α] {P : Type u} 
     ext a b
     by_cases h : a = b
     · subst h; simp [coeff_X]
-    · simp [coeff_X, Finsupp.single_left_inj (one_ne_zero (α := ℕ)), Matrix.one_apply, h, Ne.symm h]
+    · simp [coeff_X, Finsupp.single_left_inj (one_ne_zero (α := ℕ)), h, Ne.symm h]
   rw [this, Matrix.det_one]
 
 end

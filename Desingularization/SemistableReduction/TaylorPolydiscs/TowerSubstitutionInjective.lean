@@ -35,7 +35,7 @@ lemma exists_subst_artinSchreierSubst_eq_X {p : ℕ} (hp : 2 ≤ p) (a : Fin j) 
         rw [eq_iff_iff, iff_false, Finsupp.single_eq_single_iff]; omega
       by_cases hl : m = l
       · subst hl; simp [hd, h1]
-      · simp [hd, h1, hl, Ne.symm hl, Finsupp.single_left_inj]
+      · simp [h1, hl, Ne.symm hl, Finsupp.single_left_inj]
     · rw [artinSchreierSubst_of_ne p π hm, coeff_X]
       by_cases hl : m = l
       · subst hl; simp [hd, hm]

@@ -55,6 +55,6 @@ theorem existsWeightEchelonBasis : ExistsWeightEchelonBasis.{u} := by
     rw [aeval_bind₁]
     refine aeval_sub_aeval_mem_of_sub_mem I g _ (fun k => ?_) Q
     convert hc k using 2
-    simp [map_sum, aeval_X, aeval_C]
+    simp [map_sum]
 
 end Desingularization.LogResolution.AnalyticFrames

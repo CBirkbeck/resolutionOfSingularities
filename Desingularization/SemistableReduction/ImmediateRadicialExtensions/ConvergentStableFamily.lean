@@ -42,7 +42,7 @@ theorem existsConvergentStableFamily_of_pBasis_of_taylor {k : Type u} [Field k] 
     have hp : ∏ i, v (τ i) ^ (Finsupp.single j 1 : Fin n →₀ ℕ) i = v (τ j) := by
       rw [Finset.prod_eq_single j]
       · simp
-      · intro b _ hb; simp [Finsupp.single_apply, Ne.symm hb]
+      · intro b _ hb; simp [Ne.symm hb]
       · simp
     rw [hp] at this; exact this
   have hch : ∀ j g, coeffwiseDerivative T j (θ g) = ∑ i, θ (taylorPartialDeriv T i g) * coeffwiseDerivative T j (θ (τ i)) := fun j g =>

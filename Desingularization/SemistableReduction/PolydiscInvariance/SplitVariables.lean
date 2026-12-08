@@ -54,11 +54,11 @@ theorem leftExponent_single_inl (a : ι) (n : ℕ) : leftExponent e (Finsupp.sin
 
 theorem rightExponent_single_inl (a : ι) (n : ℕ) : rightExponent e (Finsupp.single (e (Sum.inl a)) n) = 0 := by
   classical
-  ext x; simp [rightExponent_apply, Finsupp.single_apply]
+  ext x; simp [rightExponent_apply]
 
 theorem leftExponent_single_inr (a : ι') (n : ℕ) : leftExponent e (Finsupp.single (e (Sum.inr a)) n) = 0 := by
   classical
-  ext x; simp [leftExponent_apply, Finsupp.single_apply]
+  ext x; simp [leftExponent_apply]
 
 theorem rightExponent_single_inr (a : ι') (n : ℕ) : rightExponent e (Finsupp.single (e (Sum.inr a)) n) = Finsupp.single a n := by
   classical

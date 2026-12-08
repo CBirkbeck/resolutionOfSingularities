@@ -23,7 +23,7 @@ private lemma map_sub_smul_single_eq_vecMul_map {E H : Type u} [NormedField E] [
   congr 2
   by_cases hi : l = i0
   · subst hi; simp
-  · simp [Pi.single_apply, hi]
+  · simp [hi]
 
 theorem anchorDist_le_of_rowIdentity (p : ℕ) : AnchorDistLEOfRowIdentity.{u} p := by
   intro E _ _ κ _ F H _ _ T₁ T₂ c ze hT₁ hT₂ ha hc hN hze hrow b
@@ -35,7 +35,7 @@ theorem anchorDist_le_of_rowIdentity (p : ℕ) : AnchorDistLEOfRowIdentity.{u} p
     · simp only [hv, hsb, Sum.elim_inl]
       by_cases h : l = l'
       · subst h; simp
-      · simp [Pi.single_apply, h]
+      · simp [h]
     · simp only [hv, hsb, Sum.elim_inr]; exact ha r l
   have h1 := map_sub_smul_single_eq_vecMul_map T₁ F.M v (ze b) (F.al (F.ss b)) i0 (hrow b)
   have h2 := map_sub_smul_single_eq_vecMul_map T₂ F.M v (ze b) (F.al (F.ss b)) i0 (hrow b)

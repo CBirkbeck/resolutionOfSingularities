@@ -107,7 +107,7 @@ theorem exists_isGaussPoint_of_mem_tensorSpectrum (hAmb : Desingularization.Nona
       simp only [MvPolynomial.eval₂_X]
     by_cases hI : I ∈ F.support
     · have hcoeff : F₀.coeff I = c I := by
-        simp [F₀, MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial, hI]
+        simp [F₀, MvPolynomial.coeff_monomial, hI]
       have h2 := gaussWeight_le_gaussNorm lN F₀ I
       rw [gaussWeight, hcoeff] at h2
       rw [← hev, hΨ1, ← hc I, hφ]

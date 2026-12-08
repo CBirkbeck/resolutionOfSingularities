@@ -331,7 +331,7 @@ theorem nonnegOrthant_eq_closure_single (r : ℕ) :
   · intro a ha
     have : a = ∑ i, (a i).toNat • Pi.single i (1 : ℤ) := by
       ext j
-      simp [Finset.sum_apply, Pi.single_apply, Int.toNat_of_nonneg (ha j)]
+      simp [Finset.sum_apply, Pi.single_apply]
       exact ha j
     rw [this]
     exact sum_mem fun i _ => nsmul_mem (AddSubmonoid.subset_closure (Set.mem_range_self i)) _
@@ -339,7 +339,7 @@ theorem nonnegOrthant_eq_closure_single (r : ℕ) :
     rintro _ ⟨i, rfl⟩ j
     by_cases h : j = i
     · subst h; simp
-    · simp [Pi.single_apply, h]
+    · simp [h]
 
 theorem nonnegOrthant_fg (r : ℕ) : (nonnegOrthant r).FG :=
   (AddSubmonoid.fg_iff _).2 ⟨_, (nonnegOrthant_eq_closure_single r).symm, Set.finite_range _⟩
@@ -390,10 +390,10 @@ theorem coe_prod_zpow_of_nonneg {r : ℕ} (e : Fin r → Kˣ) (b : Fin r → ℤ
 
 theorem coe_prod_zpow_single {r : ℕ} (e : Fin r → Kˣ) (i : Fin r) :
     ((∏ l, e l ^ (Pi.single i (1 : ℤ) : Fin r → ℤ) l : Kˣ) : K) = e i := by
-  rw [coe_prod_zpow_of_nonneg e _ (fun l => by by_cases h : l = i <;> simp [Pi.single_apply, h])]
+  rw [coe_prod_zpow_of_nonneg e _ (fun l => by by_cases h : l = i <;> simp [h])]
   rw [Finset.prod_eq_single i]
   · simp
-  · intro l _ hl; simp [Pi.single_apply, hl]
+  · intro l _ hl; simp [hl]
   · simp
 
 theorem isStrictNormalCrossingsFFinite_of_isRegularLocalRing (p : ℕ) [Fact p.Prime] [CharP k p] [Desingularization.LogResolution.FrobeniusFinite k] (hReg : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.PDegreeFractionRingRegularLocal.{u} p)
@@ -431,7 +431,7 @@ theorem isStrictNormalCrossingsFFinite_of_isRegularLocalRing (p : ℕ) [Fact p.P
       rintro _ ⟨_, ⟨j, rfl⟩, rfl⟩
       by_cases hj : j ∈ S
       · refine Submodule.subset_span (Or.inl ⟨Pi.single (S.equivFin ⟨j, hj⟩) 1, fun l => ?_, ?_, ?_⟩)
-        · by_cases h : l = S.equivFin ⟨j, hj⟩ <;> simp [Pi.single_apply, h]
+        · by_cases h : l = S.equivFin ⟨j, hj⟩ <;> simp [h]
         · intro h
           have := congrFun h (S.equivFin ⟨j, hj⟩)
           simp at this
@@ -450,7 +450,7 @@ theorem isStrictNormalCrossingsFFinite_of_isRegularLocalRing (p : ℕ) [Fact p.P
           intro l
           by_cases h : l = i
           · subst h; simp [hb]; omega
-          · simp [hb, Pi.single_apply, h]; exact ha l
+          · simp [hb, h]; exact ha l
         have hsplit : (∏ l, e l ^ a l : Kˣ) = (∏ l, e l ^ b l) * ∏ l, e l ^ (Pi.single i (1 : ℤ) : Fin S.card → ℤ) l := by
           rw [← Finset.prod_mul_distrib]
           refine Finset.prod_congr rfl fun l _ => ?_

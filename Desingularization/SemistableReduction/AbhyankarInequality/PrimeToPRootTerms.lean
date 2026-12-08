@@ -59,7 +59,7 @@ theorem monomialTerms_subset_primeToPRootTerms (hp : p ≠ 1) : monomialTerms κ
 
 theorem apply_mem_primeToPRootTerms (hp : p ≠ 1) (i : Fin r) : x i ∈ primeToPRootTerms κ₀ p x := by
   refine ⟨1, fun h => hp (Nat.dvd_one.1 h), 1, one_mem _, one_ne_zero, Pi.single i 1, ?_⟩
-  rw [pow_one, one_mul, Finset.prod_eq_single i (fun j _ hj => by simp [Pi.single_apply, hj])
+  rw [pow_one, one_mul, Finset.prod_eq_single i (fun j _ hj => by simp [hj])
     (fun h => absurd (Finset.mem_univ i) h)]
   simp
 

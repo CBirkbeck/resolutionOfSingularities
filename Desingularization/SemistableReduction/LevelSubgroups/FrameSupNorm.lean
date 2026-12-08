@@ -25,7 +25,7 @@ end
 lemma map_smul_eq {τ : Type} {P Q : Type u} [CommRing P] [CommRing Q] (φ : P →+* Q) (a : P)
     (f : MvPowerSeries τ P) : map φ (a • f) = φ a • map φ f := by
   ext I
-  simp [coeff_map, MvPowerSeries.coeff_smul]
+  simp [coeff_map]
 
 section
 variable {σ : Type} {P Q : Type u} [NormedField P] [IsUltrametricDist P] [NormedField Q]

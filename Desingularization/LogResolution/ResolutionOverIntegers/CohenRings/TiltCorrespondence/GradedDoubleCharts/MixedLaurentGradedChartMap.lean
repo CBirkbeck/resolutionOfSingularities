@@ -284,7 +284,7 @@ theorem isGradedChartMap_awayMixedLaurentExtension (G : TorusGrading Λ K j) (G'
         Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.mul_mem_right _ _ (Ideal.mem_span_singleton_self _))
       have e7 : s = Ψ y * V ^ k + (C'.definingEquation p * c1 + C'.monomial ^ M * d1) := by linear_combination -hcd
       rw [e7]
-      simp only [map_add, map_sub, map_mul, map_pow, e5, e6, ← h'x]
+      simp only [map_add, map_sub, map_mul, map_pow, e6, ← h'x]
       ring
 
 end

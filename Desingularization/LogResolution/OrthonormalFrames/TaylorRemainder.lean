@@ -45,7 +45,7 @@ lemma hasseDeriv_single_one (b : Fin j) (f : Desingularization.NonarchimedeanAna
   ext J
   rw [coeff_hasseDeriv, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_formalPartialDeriv, Finset.prod_eq_single b]
   · simp
-  · intro s _ hs; simp [Finsupp.single_apply, Ne.symm hs]
+  · intro s _ hs; simp [Ne.symm hs]
   · simp
 
 end

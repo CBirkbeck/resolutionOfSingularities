@@ -37,7 +37,7 @@ theorem deckTransformProperties_of_existsDeckOfSameBlockGeneric {k : Type u} [Fi
   let E0 : BigIsometricExtension k P := { Q := P, big := hPb, i := AlgHom.id k P, iso := fun _ => rfl }
   have hA : HasAnalyticFrames Y.S hj := hAF K P v G η n t s e' j hj hv hfr hsj Y hsF heF hkap E0 Y.S ⟨rfl, fun h h' hh => by
     have : h' = h := Subtype.ext hh
-    subst this; ext I; simp [coeff_map, E0]⟩
+    subst this; ext I; simp [E0]⟩
   have hsph := hPb.sph
   refine ⟨fun a a' hs => existsUnique_isDeckTransformation_of_sameBlock honto hHom hG hE hJ hs,
     fun δ hδ a ha => sameBlock_of_isDeckTransformation honto (hasPointwiseOrthonormalFrames_of_hasAnalyticFrames hA) hδ ha,

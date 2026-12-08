@@ -45,7 +45,7 @@ theorem existsExchangePoint_of_newtonHenselSquareSystem {k : Type u} [Field k] {
     intro y; funext j
     by_cases hj : j = i
     · subst hj; simp [φ, updateCoord]
-    · simp [φ, updateCoord, Function.update_apply, hj]
+    · simp [φ, updateCoord, hj]
   let b : Fin 2 → Ω := ![S.coordinates i, θ]
   have hb : updateCoord S i (b 0) = S.coordinates := by funext j; simp [b, updateCoord]
   have hV : ∀ H : (MvPolynomial S.CoordinateIndex k)[X], MvPolynomial.eval b (substRingHom φ H) = (specializeCoeffs H S.coordinates).eval θ := by
@@ -53,11 +53,11 @@ theorem existsExchangePoint_of_newtonHenselSquareSystem {k : Type u} [Field k] {
   have hφ1 : ∀ j, MvPolynomial.pderiv 1 (φ j) = 0 := by
     intro j; by_cases hj : j = i
     · subst hj; simp [φ, MvPolynomial.pderiv_X]
-    · simp [φ, Function.update_apply, hj]
+    · simp [φ, hj]
   have hφ0 : ∀ j, MvPolynomial.eval b (MvPolynomial.pderiv 0 (φ j)) = if j = i then 1 else 0 := by
     intro j; by_cases hj : j = i
     · subst hj; simp [φ, MvPolynomial.pderiv_X]
-    · simp [φ, Function.update_apply, hj]
+    · simp [φ, hj]
   have hH1 : ∀ H : (MvPolynomial S.CoordinateIndex k)[X], MvPolynomial.eval b (MvPolynomial.pderiv 1 (substRingHom φ H)) =
       (derivative (specializeCoeffs H S.coordinates)).eval θ := by
     intro H; rw [eval_pderiv_one_substRingHom hφ1, hφu, hb]; rfl
@@ -209,7 +209,7 @@ theorem existsExchangePoint_of_newtonHenselSquareSystem {k : Type u} [Field k] {
   have hQR : (specializeCoeffs Q S.coordinates).eval θ ∈ S.R := by rw [hR]; exact le_localizationAtCenterSubalgebra (w := w) _ hh
   refine ⟨u 0, u 1, q, Polynomial.C D * f, ?_, ?_, hDa1, ?_, ?_, ?_, ?_, isIsolatedSimpleRoot_C_mul hFar hD0, ?_, ?_⟩
   · have := hu0 0
-    simp only [U, Fin.zero_eta, Matrix.cons_val_zero] at this
+    simp only [U, Matrix.cons_val_zero] at this
     rw [hUu] at this; exact this
   · rw [Valuation.map_sub_swap w]; exact lt_of_lt_of_le hub1 hDa1
   · rw [Valuation.map_sub_swap w]; exact hub0
@@ -228,7 +228,7 @@ theorem existsExchangePoint_of_newtonHenselSquareSystem {k : Type u} [Field k] {
       exact left_ne_zero_of_mul_eq_one this
     have hPz : (specializeCoeffs P (updateCoord S i (u 0))).eval (u 1) = z * (specializeCoeffs Q (updateCoord S i (u 0))).eval (u 1) := by
       have := hu0 1
-      simp only [U, Fin.mk_one, Matrix.cons_val_one, Matrix.cons_val_zero, map_sub, map_mul,
+      simp only [U, Matrix.cons_val_one, Matrix.cons_val_zero, map_sub, map_mul,
         MvPolynomial.eval_C] at this
       rw [hUu, hUu] at this; exact sub_eq_zero.1 this
     have := congrArg σ hgq

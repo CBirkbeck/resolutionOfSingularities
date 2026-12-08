@@ -188,7 +188,7 @@ lemma one_sub_mul_geometricSeries (b : P) (l : Fin j) : (1 - C b * X l) * geomet
     · have hle : Finsupp.single l 1 ≤ I := by
         intro m; by_cases hm : m = l
         · subst hm; simp; omega
-        · simp [Finsupp.single_apply, Ne.symm hm]
+        · simp [Ne.symm hm]
       have hI : I ≠ 0 := fun h => hl (by rw [h]; rfl)
       rw [ite_eq_left hle, ite_eq_left hA', ite_eq_right hI]
       have : (I - Finsupp.single l 1 : Fin j →₀ ℕ) l = I l - 1 := by simp

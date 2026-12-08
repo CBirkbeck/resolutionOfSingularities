@@ -479,7 +479,7 @@ theorem coeff_sum_mul_X_pow_mul_add (A : ℕ → Polynomial Ω) (K q : ℕ) (_ :
     · rfl
   simp_rw [hterm]
   rw [Finset.sum_ite_eq']
-  simp [Finset.mem_range, Nat.lt_succ_iff]
+  simp [Finset.mem_range]
 
 end Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel.DominantIndex
 

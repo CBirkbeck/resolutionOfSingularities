@@ -75,8 +75,8 @@ theorem norm_coeff_le_norm_sum_of_one_le_norm_det {T : Type*} [Fintype T] [Decid
   let c' : T → P := fun τ => algebraMap E P (c τ)
   have hy : ∀ σ, e σ x = (M.mulVec c') σ := by
     intro σ
-    simp only [x, map_sum, map_smul, Matrix.mulVec, dotProduct, M, Matrix.of_apply, c',
-      Algebra.smul_def, mul_comm, AlgHom.commutes]
+    simp only [x, map_sum, Matrix.mulVec, dotProduct, M, Matrix.of_apply, c',
+      Algebra.smul_def, mul_comm]
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [map_mul, AlgHom.commutes]; exact mul_comm _ _
   have hadj : M.adjugate.mulVec (M.mulVec c') = M.det • c' := by

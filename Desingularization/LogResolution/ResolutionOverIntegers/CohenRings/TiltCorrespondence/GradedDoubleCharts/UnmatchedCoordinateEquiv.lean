@@ -65,7 +65,7 @@ omit [Fact (Nat.Prime p)] [Algebra K K₁] [Algebra K₁ K₂] [Algebra K₂ K�
 theorem coordEquiv_of_inl (hr : ∀ k, σ₁.symm (Sum.inr k) ∉ J₁) {l : Fin zh.n} {l₂ : Fin zc₂.n} (h3 : σ₃ l = Sum.inl l₂) :
     coordEquiv J₁ σ₁ σ₂ σ₃ hr l =
       sumReassocEquiv _ _ _ _ _ (Sum.inl (Sum.map id (Sum.map (unmatchedCoordEquiv J₁ σ₁ hr) id) (σ₂ l₂))) := by
-  simp only [coordEquiv, Equiv.trans_apply, h3, Equiv.sumCongr_apply, Sum.map_inl, Equiv.refl_apply]; rfl
+  simp only [coordEquiv, Equiv.trans_apply, h3, Equiv.sumCongr_apply, Sum.map_inl]; rfl
 
 omit [Fact (Nat.Prime p)] [Algebra K K₁] [Algebra K₁ K₂] [Algebra K₂ K₃] [IsScalarTower Λ K K₁] [IsScalarTower Λ K₁ K₂] [IsScalarTower Λ K₂ K₃] in
 theorem coordEquiv_of_inr (hr : ∀ k, σ₁.symm (Sum.inr k) ∉ J₁) {l : Fin zh.n} {k : Fin (e₃ + e₄)} (h3 : σ₃ l = Sum.inr k) :

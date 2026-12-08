@@ -37,8 +37,7 @@ theorem evalTensor_map (a : N) (P : C[X]) :
     rw [evalTensor, coe_eval₂RingHom, eval₂_map, aeval_def]
     congr 1
     ext c
-    simp [Algebra.TensorProduct.algebraMap_apply, Algebra.algebraMap_eq_smul_one,
-      TensorProduct.smul_tmul]
+    simp [Algebra.algebraMap_eq_smul_one]
   rw [h1]
   have := Polynomial.aeval_algHom_apply
     (Algebra.TensorProduct.includeLeft : N →ₐ[C] N ⊗[C] N') a P

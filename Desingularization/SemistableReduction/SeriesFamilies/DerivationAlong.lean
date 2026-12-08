@@ -40,7 +40,7 @@ theorem map_aeval (h : IsDerivationAlong φ D) {ι : Type} [Fintype ι] [Decidab
     simp only [Derivation.leibniz, smul_eq_mul, map_add, map_mul, aeval_X, pderiv_X, add_mul,
       Finset.sum_add_distrib]
     congr 1
-    · rw [Finset.sum_eq_single n (fun b _ hb => by simp [Pi.single_apply, Ne.symm hb]) (by simp)]
+    · rw [Finset.sum_eq_single n (fun b _ hb => by simp [Ne.symm hb]) (by simp)]
       simp
     · rw [Finset.mul_sum]
       exact Finset.sum_congr rfl fun i _ => by ring

@@ -110,7 +110,7 @@ theorem exists_eq_sum_subst_frobeniusSubst_mul_X_pow {σ : Type} [Finite σ] [De
       have := Nat.div_mul_cancel (Nat.dvd_sub_mod (n := p) (L t))
       rw [Nat.mul_comm] at this
       omega
-    · simp [ht, Finsupp.single_apply, Ne.symm ht]
+    · simp [ht]
   · intro a _ hne
     by_cases h1 : (a : ℕ) ≤ L m₀
     · rw [ite_eq_left h1]

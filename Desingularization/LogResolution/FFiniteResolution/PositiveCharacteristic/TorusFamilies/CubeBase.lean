@@ -42,11 +42,11 @@ theorem isLogChart_cubeBase [Desingularization.LogResolution.FFiniteCharPos k] (
       · simp only [Fin.append_right]
         by_cases hb : b' = b
         · subst hb; simp
-        · simp [Pi.single_apply, hb]
+        · simp [hb]
       · rw [laurentMonomial_appendUnits]
         simp only [Fin.append_left, Fin.append_right, Pi.zero_apply]
         rw [show laurentMonomial e (fun _ => (0 : ℤ)) = 1 by simp [laurentMonomial], map_one, one_mul,
-          Fintype.prod_eq_single b (fun b' hb' => by simp [Pi.single_apply, hb'])]
+          Fintype.prod_eq_single b (fun b' hb' => by simp [hb'])]
         simp
   have hdeg' : HasPDegree (ringExpChar K') K' (r + m + c + d) := by
     have : Algebra.EssFiniteType k K := essFiniteType_of_fg_of_isFractionSubalgebra hch.1 hch.2.1

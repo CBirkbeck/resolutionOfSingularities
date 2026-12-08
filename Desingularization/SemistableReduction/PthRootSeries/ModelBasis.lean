@@ -67,7 +67,7 @@ theorem constNorm_jacobian_baseMap (hVC : VirtualCoordinatesAreUniversalPolydisc
     congr 1
     ext a b
     simp only [Matrix.of_apply, AlgHom.mapMatrix_apply, Matrix.map_apply, Matrix.submatrix_apply,
-      Matrix.toSquareBlockProp_def, Matrix.toBlock_apply, A]
+      Matrix.toSquareBlockProp_def, A]
     rw [baseMap_eq S y hj, partialDeriv_restrictToRange]
     rfl
   rw [hjac]

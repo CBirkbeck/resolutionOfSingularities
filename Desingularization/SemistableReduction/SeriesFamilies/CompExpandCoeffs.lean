@@ -27,7 +27,7 @@ theorem snd_inrMultiIndex (d : β →₀ ℕ) : (Finsupp.sumFinsuppEquivProdFins
   simp [inrMultiIndex]
 
 theorem inrMultiIndex_inr (d : β →₀ ℕ) (b : β) : inrMultiIndex (σ := σ) d (Sum.inr b) = d b := by
-  simp [inrMultiIndex, Finsupp.sumFinsuppEquivProdFinsupp_symm_inr]
+  simp [inrMultiIndex]
 
 theorem coeff_inrMultiIndex_compExpand {τ₁ : K → MvPowerSeries σ K} (h₁ : IsDeformation τ₁) (τ₂ : K → MvPowerSeries β K) (f : K)
     (d : β →₀ ℕ) : coeff (inrMultiIndex d) (compExpand τ₁ τ₂ f) = coeff d (τ₂ f) := by

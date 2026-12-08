@@ -96,7 +96,7 @@ theorem v_le_v_mul_of_isIntegral {x E : K'} (hE : E ∈ R) (hEx : E * x ∈ R) (
       refine lt_of_lt_of_le key ?_
       rw [← WithTop.coe_nsmul, ← WithTop.coe_nsmul, add_assoc]
       have e1 : (((n - i : ℕ) : ℤ) * b + (i : ℤ) * a : ℤ) = (n - i) • b + i • a := by
-        simp [nsmul_eq_mul]
+        simp
       rw [e1, WithTop.coe_add]
       exact le_add_of_nonneg_left hcv
   have hfn : f ^ n = -(∑ i ∈ Finset.range n, ((P.coeff i : R) : K') * E ^ (n - i) * f ^ i) :=

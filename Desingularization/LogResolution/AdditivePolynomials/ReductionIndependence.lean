@@ -15,7 +15,7 @@ lemma single_apply_mem_baseField {d : ℕ} (i j : Fin d) : (Pi.single i (1 : P) 
   classical
   by_cases h : j = i
   · subst h; simp [S.K'.one_mem]
-  · simp [Pi.single_apply, h, S.K'.zero_mem]
+  · simp [h, S.K'.zero_mem]
 
 theorem linearIndependent_reduction_expansion {d : ℕ} (z : Fin d → S.BaseCombination) (hz1 : ∀ i, ‖(z i).value‖ ≤ 1)
     (hli : LinearIndependent (residueSubfield S.K') (fun i => residue (z i).value)) :

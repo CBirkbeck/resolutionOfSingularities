@@ -39,7 +39,7 @@ theorem exists_koszul_relation_of_regular {R : Type*} [CommRing R] : ∀ (n : �
     obtain ⟨a', ha'⟩ := ih (x ∘ Fin.castSucc)
       (fun k r hr => by rw [← himg] at hr ⊢; exact hreg (Fin.castSucc k) r hr)
       (fun i => q (Fin.castSucc i) + b i * x (Fin.last n)) (by
-        simp only [Function.comp_apply, smul_eq_mul] at hb ⊢
+        simp only [Function.comp_apply] at hb ⊢
         have : ∑ i : Fin n, (q (Fin.castSucc i) + b i * x (Fin.last n)) * x (Fin.castSucc i) =
             ∑ i : Fin n, q (Fin.castSucc i) * x (Fin.castSucc i) + x (Fin.last n) * ∑ i : Fin n, b i * x (Fin.castSucc i) := by
           rw [Finset.mul_sum, ← Finset.sum_add_distrib]; refine Finset.sum_congr rfl fun i _ => by ring
@@ -49,7 +49,7 @@ theorem exists_koszul_relation_of_regular {R : Type*} [CommRing R] : ∀ (n : �
     refine Fin.lastCases ?_ (fun i' => ?_) i
     · simp only [Fin.sum_univ_castSucc, Fin.lastCases_last, Fin.lastCases_castSucc, sub_zero, sub_self, zero_mul,
         add_zero]
-      simp only [smul_eq_mul, Function.comp_apply] at hb
+      simp only [Function.comp_apply] at hb
       exact hb.symm
     · simp only [Fin.sum_univ_castSucc, Fin.lastCases_last, Fin.lastCases_castSucc, zero_sub]
       have := ha' i'
@@ -942,7 +942,7 @@ lemma baseChangeLinearMapProd_inr_single (s1 : PolyVecProd F₁ e N →ₗ[F₁]
     baseChangeLinearMapProd F₁ s1 (0, Pi.single j 1) = mapSubfieldMatrix F₁ (s1 (0, Pi.single j 1)) := by
   rw [baseChangeLinearMapProd, LinearMap.coprod_apply, LinearMap.sum_apply]
   dsimp only
-  simp only [LinearMap.comp_apply, LinearMap.proj_apply, Pi.zero_apply, map_zero, Finset.sum_const_zero,
+  simp only [map_zero, Finset.sum_const_zero,
     zero_add]
   rw [← Pi.basisFun_apply Ω (Fin N) j, Module.Basis.constr_basis]
 
@@ -1238,7 +1238,7 @@ lemma exists_eq_sum_mul_add_sum_smul_of_coeffTendsToZero (Fo : Fin e → MvPolyn
     by_contra hmT
     apply hm
     simp only [Finset.coe_biUnion, Finset.coe_range, Set.mem_iUnion, Finset.mem_coe, mem_support_iff,
-      not_exists, not_and, Set.mem_Iio, ne_eq, not_not] at hmT
+      not_exists, Set.mem_Iio, ne_eq, not_not] at hmT
     rw [norm_norm, hq]
     have hb' : ε ^ n0 * b < δ := by rwa [lt_div_iff₀ hb0] at hn0
     refine lt_of_le_of_lt (norm_tsum_le_of_forall_le fun n => ?_) hb'
@@ -1335,14 +1335,14 @@ theorem exists_finite_complement_and_ne_top_of_reducesToPolynomial (F₁ : Subfi
         MvPolynomial.coeff_sub, MvPowerSeries.coeff_C, MvPolynomial.coeff_C, MvPolynomial.map_C,
         Subfield.coe_subtype]
       by_cases hm : m = 0
-      · subst hm; simp only [eq_self_iff_true, ite_true, ↓reduceIte]; ring
+      · subst hm; simp only [↓reduceIte]; ring
       · simp [hm, Ne.symm hm]
     rw [key]
     by_cases hm : m = 0
-    · simp only [hm, eq_self_iff_true, ite_true, ↓reduceIte]
+    · simp only [hm, ↓reduceIte]
       rw [sub_eq_add_neg]
       exact lt_of_le_of_lt (norm_add_le_max _ _) (max_lt (hred i 0) (by rw [norm_neg]; exact hy i))
-    · simp only [hm, ite_false, ↓reduceIte, sub_zero]
+    · simp only [hm, ↓reduceIte, sub_zero]
       exact hred i m
   have hRsG : ∀ i, CoeffTendsToZero (G i) := fun i => by
     have : MvPowerSeries.C (y i) = ((MvPolynomial.C (y i) : MvPolynomial (Fin e) Ω) : MvPowerSeries (Fin e) Ω) :=
@@ -1597,10 +1597,10 @@ theorem evalRestricted_X (b : Fin e) (Y : Fin e → Ω) : evalRestricted (MvPowe
   classical
   unfold evalRestricted
   rw [tsum_eq_single (Finsupp.single b 1)]
-  · simp only [MvPowerSeries.coeff_X, ite_eq_left rfl, one_mul]
+  · simp only [MvPowerSeries.coeff_X]
     rw [Finset.prod_eq_single b]
     · simp
-    · intro i _ hi; simp [Finsupp.single_apply, Ne.symm hi]
+    · intro i _ hi; simp [Ne.symm hi]
     · simp
   · intro m hm; simp [MvPowerSeries.coeff_X, hm]
 
@@ -1773,7 +1773,7 @@ theorem setOf_evalRestricted_eq_finite_and_nonempty {e : ℕ} (Φ : Fin e → Mv
       intro Y Y' hYY
       apply Subtype.ext; funext b
       have := congrArg (fun φ => φ (Ideal.Quotient.mk J (tateX b))) hYY
-      simp only [ψ, Ideal.Quotient.liftₐ_apply, Ideal.Quotient.lift_mk] at this
+      simp only [ψ, Ideal.Quotient.liftₐ_apply] at this
       have h1 := evalRestricted_X b Y.1
       have h2 := evalRestricted_X b Y'.1
       exact h1.symm.trans (this.trans h2)

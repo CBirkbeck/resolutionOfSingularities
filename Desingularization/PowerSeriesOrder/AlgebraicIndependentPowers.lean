@@ -75,7 +75,7 @@ theorem algebraicIndependent_pow {κ A : Type u} [Field κ] [CommRing A] [Algebr
   intro G hG
   have e : aeval y (expand q G) = aeval (fun l => y l ^ q) G := by
     have : (aeval (R := κ) y).comp (expand (R := κ) q) = aeval (fun l => y l ^ q) := by
-      apply MvPolynomial.algHom_ext; intro i; simp [expand_X]
+      apply MvPolynomial.algHom_ext; intro i; simp
     rw [← this]; rfl
   exact (expand_eq_zero hq).1 ((injective_iff_map_eq_zero _).1 hy _ (e.trans hG))
 

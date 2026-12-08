@@ -37,8 +37,8 @@ theorem gaussNorm_X_add_C (a : Ω) (c : ℝ≥0) (hc : 0 < c) :
     · apply Finset.sup'_le; intro i _
       rcases i with _ | _ | i
       · simp [absoluteValue_apply]
-      · simp [absoluteValue_apply]
-      · simp [absoluteValue_apply, coeff_X, coeff_C]
+      · simp
+      · simp [coeff_X]
     · positivity
   · rw [NNReal.coe_max]
     apply max_le
@@ -53,7 +53,7 @@ theorem gaussNorm_prod_X_add_C (c : ℝ≥0) (hc : 0 < c) (t : Ω) (s : Multiset
   induction s using Multiset.induction_on with
   | empty =>
     simp only [Multiset.map_zero, Multiset.prod_zero, NNReal.coe_one]
-    rw [← C_1, gaussNorm_C]; simp [absoluteValue_apply]
+    rw [← C_1, gaussNorm_C]; simp
   | cons a s ih =>
     rw [Multiset.map_cons, Multiset.prod_cons, gaussNorm_mul (isNonarchimedean_absoluteValue w) (by exact_mod_cast hc), ih, gaussNorm_X_add_C w _ c hc,
       Multiset.map_cons, Multiset.prod_cons, NNReal.coe_mul]

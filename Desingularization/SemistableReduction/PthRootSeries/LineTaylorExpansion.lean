@@ -85,8 +85,8 @@ lemma lineEvalAlgHom_apply_coord {T : Desingularization.NonarchimedeanAnalysis.P
     split_ifs <;> simp
   · by_cases hm : m = i
     · subst hm
-      rcases n with _ | n <;> simp [coeff_C, coeff_X, PowerSeries.coeff_C_mul, PowerSeries.coeff_X,
-        Finsupp.single_eq_single_iff, Finsupp.single_eq_zero]
+      rcases n with _ | n <;> simp [coeff_C, coeff_X, 
+        Finsupp.single_eq_zero]
     · rw [map_add, coeff_C, coeff_X, ite_eq_right (by simp [Finsupp.single_eq_zero]),
         ite_eq_right (fun h => hm (((Finsupp.single_eq_single_iff _ _ _ _).1 h).elim (fun h' => h'.1.symm)
           (fun h' => absurd h'.2 one_ne_zero))), ite_eq_right hm]
@@ -241,13 +241,13 @@ lemma lineTaylorExpansion_apply_coord_eq_nestedExpansionAlgHom {β : Fin j → D
   · by_cases hm : m = i
     · subst hm
       rcases k with _ | k
-      · simp [coeff_C, coeff_X, PowerSeries.coeff_C, PowerSeries.coeff_X, Finsupp.single_eq_zero]
-      · simp [coeff_C, coeff_X, PowerSeries.coeff_C, PowerSeries.coeff_X, Finsupp.single_eq_zero,
+      · simp [coeff_C, coeff_X, PowerSeries.coeff_C, Finsupp.single_eq_zero]
+      · simp [coeff_C, coeff_X, Finsupp.single_eq_zero,
           PowerSeries.coeff_one]
     · have h1 : ¬ (Finsupp.single i 1 = Finsupp.single m 1) := fun h =>
         hm (((Finsupp.single_eq_single_iff _ _ _ _).1 h).elim (fun h' => h'.1.symm)
           (fun h' => absurd h'.2 one_ne_zero))
-      simp [coeff_C, coeff_X, PowerSeries.coeff_C, Finsupp.single_eq_zero, hm, h1]
+      simp [coeff_C, coeff_X, Finsupp.single_eq_zero, hm, h1]
   · have h1 : ¬ (Finsupp.single i (n + 1 + 1) = Finsupp.single m 1) := fun h =>
       (((Finsupp.single_eq_single_iff _ _ _ _).1 h).elim (fun h' => absurd h'.2 (by omega))
           (fun h' => absurd h'.2 one_ne_zero))

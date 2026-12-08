@@ -28,7 +28,7 @@ theorem unitMonomial_single (i : Fin l) : unitMonomial t (Pi.single i 1) = (t i 
   rw [Finset.prod_eq_single i]
   · simp
   · intro j _ hj
-    simp [Pi.single_apply, hj]
+    simp [hj]
   · intro h
     exact absurd (Finset.mem_univ i) h
 

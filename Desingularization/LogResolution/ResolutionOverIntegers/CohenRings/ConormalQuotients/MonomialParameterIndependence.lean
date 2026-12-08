@@ -218,7 +218,7 @@ theorem independentInCotangentSpace_C_of_mem_prime {r N m : ℕ} [IsLocalRing Λ
   let φ : PresentationRing Λ r N ≃+* MvPolynomial (Fin (r + N)) Λ :=
     (MvPolynomial.renameEquiv Λ finSumFinEquiv).toRingEquiv
   have hφC : ∀ x : Λ, φ (MvPolynomial.C x) = MvPolynomial.C x := fun x => by
-    simp [φ, MvPolynomial.rename_C]
+    simp [φ]
   let Q'' : Ideal (MvPolynomial (Fin (r + N)) Λ) := Q.comap (φ.symm : MvPolynomial (Fin (r + N)) Λ →+* PresentationRing Λ r N)
   have hQ'' : Q''.comap MvPolynomial.C = maximalIdeal Λ := by
     rw [← hQComapMaximal]; ext x

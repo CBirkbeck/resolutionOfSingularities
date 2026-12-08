@@ -34,8 +34,8 @@ lemma coeff_one_add_X_add_X_add_X_mul_X (d : (Fin 1 ⊕ Fin 1) →₀ ℕ) :
       MvPowerSeries (Fin 1 ⊕ Fin 1) K) =
       (if d (Sum.inl 0) = 0 ∨ d (Sum.inl 0) = 1 then 1 else 0) * (if d (Sum.inr 0) = 0 ∨ d (Sum.inr 0) = 1 then 1 else 0) := by
   rw [map_one, one_mul, X_mul_X_eq_monomial, map_add, map_add, map_add, coeff_one, coeff_X, coeff_X, coeff_monomial]
-  simp only [finsupp_sum_fin_one_eq_iff, Finsupp.coe_zero, Pi.zero_apply, Finsupp.single_apply, Finsupp.add_apply, Finsupp.coe_add,
-    Pi.add_apply, reduceCtorEq, ite_true, ite_false, Sum.inl.injEq, Sum.inr.injEq]
+  simp only [finsupp_sum_fin_one_eq_iff, Finsupp.coe_zero, Pi.zero_apply, Finsupp.single_apply, Finsupp.add_apply, 
+    reduceCtorEq, ite_true, ite_false]
   generalize d (Sum.inl 0) = a
   generalize d (Sum.inr 0) = b
   by_cases ha0 : a = 0 <;> by_cases ha1 : a = 1 <;> by_cases hb0 : b = 0 <;> by_cases hb1 : b = 1 <;>

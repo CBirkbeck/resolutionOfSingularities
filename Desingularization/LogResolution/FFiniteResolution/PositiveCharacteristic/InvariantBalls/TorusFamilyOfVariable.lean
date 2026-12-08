@@ -48,7 +48,7 @@ theorem flat_C_X {A : Type*} [CommRing A] {σ σ' : Type} (j : σ) :
       apply (sumExponentEquiv σ σ').injective
       refine Prod.ext ?_ ?_
       · rw [h1]; ext x; simp [Finsupp.single_apply]
-      · rw [h2]; ext x; simp [Finsupp.single_apply]
+      · rw [h2]; ext x; simp
   by_cases h2 : (sumExponentEquiv σ σ' d).2 = 0
   · rw [ite_eq_left h2, coeff_X]
     by_cases h1 : (sumExponentEquiv σ σ' d).1 = Finsupp.single j 1

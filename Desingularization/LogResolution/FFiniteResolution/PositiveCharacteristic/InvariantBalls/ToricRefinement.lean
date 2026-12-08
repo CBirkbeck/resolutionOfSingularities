@@ -69,7 +69,7 @@ theorem laurentMonomial_mem {n : ℕ} {u : Fin n → K} {R : Subalgebra k K} (hu
   rw [← Int.toNat_of_nonneg (ha i), zpow_natCast]; exact R.pow_mem (hu i) _
 theorem laurentMonomial_single {n : ℕ} (u : Fin n → K) (i : Fin n) : laurentMonomial u (Pi.single i 1) = u i := by
   unfold laurentMonomial
-  rw [Finset.prod_eq_single i (fun j _ hj => by simp [Pi.single_apply, hj]) (by simp)]
+  rw [Finset.prod_eq_single i (fun j _ hj => by simp [hj]) (by simp)]
   simp
 theorem valuation_laurentMonomial (w : Valuation K ℝ≥0) {n : ℕ} (u : Fin n → K) (a : Fin n → ℤ) : w (laurentMonomial u a) = ∏ i, w (u i) ^ a i := by
   simp [laurentMonomial, map_prod, map_zpow₀]
@@ -83,7 +83,7 @@ theorem laurentMonomial_mem_spanIn {n : ℕ} {u : Fin n → K} {R : Subalgebra k
   refine mul_mem_spanIn (laurentMonomial_mem hu fun i => ?_) (mem_spanIn_of_mem ⟨j, rfl⟩)
   by_cases hi : i = j
   · subst hi; simp; omega
-  · simp [Pi.single_apply, hi]; exact ha i
+  · simp [hi]; exact ha i
 end
 
 section

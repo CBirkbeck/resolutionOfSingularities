@@ -49,7 +49,7 @@ theorem isPrime_span_image (hspan : Ideal.span (Set.range z) = maximalIdeal R) (
         rw [← Set.image_union, ← Set.image_univ]
         congr 1
         ext i
-        by_cases hi : i ∈ S <;> simp [T, hi]
+        by_cases hi : i ∈ S <;> simp [T]
       rw [hsplit, Ideal.span_union] at hx
       have := Ideal.mem_map_of_mem g hx
       rw [Ideal.map_sup, ← hI, Ideal.map_quotient_self, bot_sup_eq, Ideal.map_span] at this

@@ -36,7 +36,7 @@ theorem linearSubst_comp {R : Type u} [CommRing R] {m : ℕ} (g h : Matrix (Fin 
     Finset.mul_sum, Finset.sum_mul]
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun l _ => ?_
-  simp only [algebraMap_eq, map_mul]; ring
+  simp only [algebraMap_eq]; ring
 
 theorem linearSubst_one {R : Type u} [CommRing R] {m : ℕ} : linearSubst (1 : Matrix (Fin m) (Fin m) R) = AlgHom.id R _ := by
   apply MvPolynomial.algHom_ext

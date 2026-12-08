@@ -62,7 +62,7 @@ theorem hasIndependentSpanningFamily {r : ℕ} (y : Fin r → P) : HasIndependen
           simp only [snoc_castSucc, snoc_last] at h0
           refine h (fun i => -(γ i.castSucc / γ (Fin.last r'))) (fun i => A.neg_mem (A.div_mem (hγ _) (hγ _))) ?_
           field_simp
-          simp only [neg_mul, Finset.sum_neg_distrib, div_mul_eq_mul_div, ← Finset.sum_div]
+          simp only [Finset.sum_neg_distrib, ← Finset.sum_div]
           rw [neg_div', eq_div_iff hβ]
           linear_combination h0
         have h0' : ∑ i, γ i.castSucc * y' i = 0 := by

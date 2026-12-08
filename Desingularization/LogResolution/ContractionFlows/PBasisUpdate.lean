@@ -44,7 +44,7 @@ noncomputable def zmodDerivationOfIntDerivation (d : Derivation ℤ R R) : Deriv
         have hc : algebraMap (ZMod p) R c = ((c.val : ℕ) : R) := by
           rw [← map_natCast (algebraMap (ZMod p) R), ZMod.natCast_zmod_val]
         simp only [RingHom.id_apply, Algebra.smul_def, hc, Derivation.leibniz, Derivation.map_natCast,
-          smul_eq_mul, mul_zero, add_zero, Algebra.algebraMap_self, RingHom.id_apply] }
+          mul_zero, add_zero, Algebra.algebraMap_self, RingHom.id_apply] }
     (fun a b => by simp [Derivation.leibniz])
 
 theorem zmodDerivationOfIntDerivation_apply (d : Derivation ℤ R R) (x : R) : zmodDerivationOfIntDerivation (p := p) d x = d x := rfl

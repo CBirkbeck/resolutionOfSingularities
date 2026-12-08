@@ -29,7 +29,7 @@ lemma coeff_single_one_taylorRingHom (f : Desingularization.NonarchimedeanAnalys
   rw [Finset.prod_eq_single b]
   · simp
   · intro s _ hs
-    simp [Finsupp.single_apply, Ne.symm hs]
+    simp [Ne.symm hs]
   · simp
 
 lemma taylorRingHom_C (c : P) : taylorRingHom (C c : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = C (C c) := by

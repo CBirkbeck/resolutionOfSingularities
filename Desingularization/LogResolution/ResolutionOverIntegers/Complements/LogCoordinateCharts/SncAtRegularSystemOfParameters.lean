@@ -21,7 +21,7 @@ variable {k K : Type u} [CommRing k] [Field K] [Algebra k K]
 
 theorem prod_zpow_single {r : ℕ} (e : Fin r → Kˣ) (i : Fin r) :
     (∏ j, e j ^ (Pi.single i (1 : ℤ) : Fin r → ℤ) j : Kˣ) = e i := by
-  rw [Finset.prod_eq_single i (fun j _ hj => by simp [Pi.single_apply, hj]) (by simp)]
+  rw [Finset.prod_eq_single i (fun j _ hj => by simp [hj]) (by simp)]
   simp
 
 theorem prod_zpow_add {r : ℕ} (e : Fin r → Kˣ) (a b : Fin r → ℤ) :
@@ -34,7 +34,7 @@ theorem exists_regularSystemOfParameters_of_isSncAt {π : IdealSheaf k K} {R : S
       nonUnitsIn R = spanIn R (Set.range x ∪ Set.range y) ∧ ringKrullDim R = ((r + c : ℕ) : WithBot ℕ∞) := by
   obtain ⟨C, hC⟩ := h
   have hsQ : ∀ i, (Pi.single i (1 : ℤ) : Fin C.r → ℤ) ∈ C.Q := fun i =>
-    (hC _).2 fun j => by by_cases hj : j = i <;> simp [Pi.single_apply, hj]
+    (hC _).2 fun j => by by_cases hj : j = i <;> simp [hj]
   have hxR : ∀ i, ((C.e i : Kˣ) : K) ∈ R := fun i => by
     have := C.mem _ (hsQ i)
     rwa [prod_zpow_single] at this
@@ -57,7 +57,7 @@ theorem exists_regularSystemOfParameters_of_isSncAt {π : IdealSheaf k K} {R : S
       · subst hj
         simp [a']
         omega
-      · simp [a', Pi.single_apply, hj, hpos j]
+      · simp [a', hj, hpos j]
     have hsplit : a = Pi.single i 1 + a' := by simp [a']
     have hm' := C.mem _ ha'Q
     have e : ((∏ j, C.e j ^ a j : Kˣ) : K) = ((∏ j, C.e j ^ a' j : Kˣ) : K) * (C.e i : K) := by

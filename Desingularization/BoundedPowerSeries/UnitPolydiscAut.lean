@@ -79,7 +79,7 @@ lemma mapAutOfIsometry_symm_apply (g : P ≃+* P) (hg : ∀ x, ‖g x‖ = ‖x�
   funext m
   simp only [mapAutOfIsometry_val]
   ext J
-  simp [coeff_map]
+  simp
 
 lemma comp_unitPolydiscAut_mul (a b : UnitPolydiscAut j P) {f : PolydiscSeries j P} (hf : HasBoundedCoeffs f) :
     comp (a * b).1 f = comp b.1 (comp a.1 f) := (comp_comp b.2 a.2 hf).symm

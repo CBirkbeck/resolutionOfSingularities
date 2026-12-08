@@ -28,7 +28,7 @@ theorem coaction_coeff (a : D) (m : Fin n → ℤ) :
   | @homogeneous i x =>
     rw [coaction_of_mem 𝒜 x.2, AddMonoidAlgebra.coeff_single, Finsupp.single_apply]
     by_cases h : ofLex i = m
-    · subst h; simp [DirectSum.decompose_of_mem_same 𝒜 x.2]
+    · subst h; simp
     · rw [ite_eq_right h, DirectSum.decompose_of_mem_ne 𝒜 x.2 (fun h' => h (by rw [h']; rfl))]
   | add a b ha hb => simp [map_add, ha, hb]
 

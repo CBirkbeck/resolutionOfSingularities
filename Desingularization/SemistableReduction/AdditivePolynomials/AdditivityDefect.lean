@@ -21,7 +21,7 @@ lemma isHomogeneous_additivityDefectPow (n : ℕ) : (additivityDefectPow κ n).I
   have h2 := h1.pow n
   have h3 := (isHomogeneous_X κ (0 : Fin 2)).pow n
   have h4 := (isHomogeneous_X κ (1 : Fin 2)).pow n
-  simp only [one_mul, mul_one] at h2 h3 h4
+  simp only [one_mul] at h2 h3 h4
   exact (h2.sub h3).sub h4
 
 omit [CharP κ p] hp in
@@ -29,7 +29,7 @@ lemma constantCoeff_additivityDefectPow (n : ℕ) (hn : 1 ≤ n) : constantCoeff
   simp [additivityDefectPow, zero_pow (by omega : n ≠ 0)]
 
 lemma additivityDefectPow_pow_prime_pow (n k : ℕ) : additivityDefectPow κ n ^ p ^ k = additivityDefectPow κ (n * p ^ k) := by
-  simp only [additivityDefectPow, sub_pow_char_pow, add_pow_char_pow, pow_mul]
+  simp only [additivityDefectPow, sub_pow_char_pow, pow_mul]
 
 omit [CharP κ p] hp in
 lemma additivityDefectPow_eq_map_int (n : ℕ) : additivityDefectPow κ n = map (Int.castRingHom κ)

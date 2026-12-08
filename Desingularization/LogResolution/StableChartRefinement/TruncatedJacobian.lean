@@ -105,7 +105,7 @@ theorem det_jacobian_evalTruncatedGenericPoint_sub_one_mem (I : Ideal A) (N : Fi
     by_cases hil : i = l
     · subst hil
       by_cases hdd : d1 = d2
-      · subst hdd; simp [coeff_one]
+      · subst hdd; simp
       · have hne : ((d1 : Fin e →₀ ℕ) - d2) ≠ 0 := by
           intro h0
           exact hdd (Subtype.ext (le_antisymm (tsub_eq_zero_iff_le.1 h0) hd))

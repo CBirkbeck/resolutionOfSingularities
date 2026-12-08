@@ -85,12 +85,12 @@ theorem isWound_map_ringEquiv {κ₁ κ₂ : Type u} [Field κ₁] [Field κ₂]
     have := congrFun (congrFun h0 a) l
     simp only [Matrix.map_apply] at this ⊢
     simp only [γ₁, Matrix.map_apply, Φ, Polynomial.mapEquiv_symm_apply, Polynomial.coeff_map]
-    rw [this]; rcases eq_or_ne a l with rfl | hal <;> simp [Matrix.one_apply, *]
+    rw [this]; rcases eq_or_ne a l with rfl | hal <;> simp [*]
   have h1 := hJ γ₁ hst1 h01
   ext a l
   have h2 := congrFun (congrFun h1 a) l
   simp only [γ₁, Matrix.map_apply] at h2
   have : γ₂ a l = Φ (Φ.symm (γ₂ a l)) := (RingEquiv.apply_symm_apply _ _).symm
-  rw [this, h2]; rcases eq_or_ne a l with rfl | hal <;> simp [Matrix.one_apply, *]
+  rw [this, h2]; rcases eq_or_ne a l with rfl | hal <;> simp [*]
 
 end Desingularization.SemistableReduction.AdditivePolynomials.NearlyInvariantElements

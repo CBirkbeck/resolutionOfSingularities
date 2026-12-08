@@ -25,7 +25,7 @@ lemma prod_X_pow_eq_monomial (e : Fin j → ℕ) :
     ext i
     rw [Finsupp.finsetSum_apply, Finset.sum_eq_single i]
     · simp
-    · intro b _ hb; simp [Finsupp.single_apply, hb]
+    · intro b _ hb; simp [hb]
     · intro hi; exact absurd (Finset.mem_univ i) hi
   rw [h, hs]
 

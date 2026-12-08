@@ -31,7 +31,7 @@ theorem mulDefect_eq_coboundary {R : Type u} [CommRing R] [Algebra κ R] {g g' :
     (he l)
   rw [map_mulDefect, sectionMatrix_map, sectionMatrix_map, map_sub, map_sub, ← Polynomial.aeval_algHom_apply,
     ← Polynomial.aeval_algHom_apply, ← Polynomial.aeval_algHom_apply] at h
-  simp only [map_add, aeval_X, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons] at h
+  simp only [map_add, aeval_X, Matrix.cons_val_zero, Matrix.cons_val_one] at h
   exact h
 
 noncomputable def shiftedSubTowerCoord (l : Fin r) : MvPolynomial (Fin m × Fin m) κ :=

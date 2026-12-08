@@ -69,7 +69,7 @@ theorem exists_eq_prime_pow_of_coeff_ne_zero (hp : p.Prime) [CharP κ p] (γ : �
   rw [map_add, ← aeval_algHom_apply, ← aeval_algHom_apply, ← aeval_algHom_apply] at h2
   have e0 : φ (MvPolynomial.X 0 + MvPolynomial.X 1) = C (X + 1) * X := by
     simp only [φ, map_add, MvPolynomial.aeval_X]
-    simp [C_add, add_mul]
+    simp [add_mul]
   have e1 : φ (MvPolynomial.X 0) = C X * X := by simp [φ]
   have e2 : φ (MvPolynomial.X 1) = C 1 * X := by simp [φ]
   rw [e0, e1, e2] at h2

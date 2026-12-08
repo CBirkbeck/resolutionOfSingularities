@@ -106,7 +106,7 @@ theorem exists_isOrthoPBasis_isSeparatingBasis {p : ℕ} [Fact p.Prime] [CharP k
     obtain ⟨hfd, hfr⟩ := Desingularization.LogResolution.PBasisDegree.PDegree.finrank_frobeniusFieldRange_of_isPBasis p σ hσpb
     have hli : LinearIndependent (Desingularization.LogResolution.PBasisDegree.PDegree.frobeniusFieldRange p K) (Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.pMonomial p τ) :=
       linearIndependent_of_top_le_span_of_card_eq_finrank
-        ((Desingularization.LogResolution.PBasisDegree.PDegree.top_le_span_pMonomial_iff p τ).2 hspanτ) (by rw [hfr]; simp [Fintype.card_fun])
+        ((Desingularization.LogResolution.PBasisDegree.PDegree.top_le_span_pMonomial_iff p τ).2 hspanτ) (by rw [hfr]; simp)
     have hτpb : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.IsPBasis p τ :=
       (Desingularization.LogResolution.PBasisDegree.PDegree.isPBasis_iff p τ).2 ⟨hspanτ, (Desingularization.LogResolution.PBasisDegree.PDegree.linearIndependent_pMonomial_iff p τ).1 hli⟩
     subst hq

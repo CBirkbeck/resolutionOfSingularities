@@ -102,12 +102,12 @@ theorem flat_iff_flat_quotientNatCast (T : ToricFPair p Q c S) (N : ℕ) (φ : T
       (S ⧸ (Ideal.span {((N : ℕ) : ToricPolynomialRing ULiftInt.{w} Q c)}).map (algebraMap (ToricPolynomialRing ULiftInt.{w} Q c) S))) =
       φ.comp (quotientNatCastEquivZMod.{w} (Q := Q) (c := c) N).toRingHom := by
     refine Ideal.Quotient.ringHom_ext (toricPolynomialRing_ringHom_ext _ _ (fun q => ?_) (fun i => ?_))
-    · simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe, RingEquiv.coe_toRingHom, quotientNatCastEquivZMod_mk_toricMonomial, hc.1 q, e2, Ideal.quotEquivOfEq_mk,
-        Ideal.Quotient.algebraMap_quotient_map_quotient, RingHom.algebraMap_toAlgebra, toricPolynomialEval_toricMonomial]
+    · simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe, quotientNatCastEquivZMod_mk_toricMonomial, hc.1 q, e2, 
+        RingHom.algebraMap_toAlgebra]
       show Ideal.quotEquivOfEq hI (Ideal.Quotient.mk _ (toricPolynomialEval T (toricMonomial ULiftInt Q c q))) = _
       rw [Ideal.quotEquivOfEq_mk, toricPolynomialEval_toricMonomial]
-    · simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe, RingEquiv.coe_toRingHom, quotientNatCastEquivZMod_mk_X, hc.2 i, e2, Ideal.quotEquivOfEq_mk,
-        Ideal.Quotient.algebraMap_quotient_map_quotient, RingHom.algebraMap_toAlgebra, toricPolynomialEval_X]
+    · simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe, quotientNatCastEquivZMod_mk_X, hc.2 i, e2, 
+        RingHom.algebraMap_toAlgebra]
       show Ideal.quotEquivOfEq hI (Ideal.Quotient.mk _ (toricPolynomialEval T (MvPolynomial.X i))) = _
       rw [Ideal.quotEquivOfEq_mk, toricPolynomialEval_X]
   rw [← RingHom.flat_algebraMap_iff, ← RingHom.Flat.comp_iff_of_bijective_left (g := e2.toRingHom) e2.bijective, key]

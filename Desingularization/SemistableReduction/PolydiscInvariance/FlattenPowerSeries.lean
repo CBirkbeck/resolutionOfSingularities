@@ -131,7 +131,7 @@ theorem flattenMap_X (τ₁ : K →ₐ[k] MvPowerSeries σ K) (i : σ') :
     · rintro ⟨h1, h2⟩
       apply (sumExponentsAddEquiv σ σ').injective
       refine Prod.ext ?_ ?_
-      · rw [h1]; ext x; simp [Finsupp.single_apply]
+      · rw [h1]; ext x; simp
       · rw [h2]; ext x; simp [Finsupp.single_apply]
   by_cases h2 : (sumExponentsAddEquiv σ σ' d).2 = Finsupp.single i 1 <;> by_cases h1 : (sumExponentsAddEquiv σ σ' d).1 = 0 <;>
     simp_all [coeff_one]
@@ -176,7 +176,7 @@ theorem inlAlgHom_X (i : σ) : inlAlgHom k σ σ' (X i : MvPowerSeries σ K) = X
       apply (sumExponentsAddEquiv σ σ').injective
       refine Prod.ext ?_ ?_
       · rw [h1]; ext x; simp [Finsupp.single_apply]
-      · rw [h2]; ext x; simp [Finsupp.single_apply]
+      · rw [h2]; ext x; simp
   by_cases h2 : (sumExponentsAddEquiv σ σ' d).2 = 0 <;> by_cases h1 : (sumExponentsAddEquiv σ σ' d).1 = Finsupp.single i 1 <;>
     simp_all [coeff_X]
 

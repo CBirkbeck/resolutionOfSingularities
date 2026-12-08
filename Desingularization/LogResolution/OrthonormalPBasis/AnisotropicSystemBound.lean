@@ -62,7 +62,7 @@ theorem pow_pow_le_of_isAnisotropicSystem {p : ℕ} [Fact p.Prime] {κ E : Type 
               (pow_nonneg (hN.nonneg _) _) zero_le_one
         _ = M' ^ p := one_mul _
     · have h2 := ih' 0 (Sum.inr ⟨l₀, h0⟩)
-      simp only [descentUnknowns, descentDegrees, Sum.elim_inr, ite_eq_left rfl] at h2
+      simp only [descentUnknowns, descentDegrees, Sum.elim_inr] at h2
       have hd : p ^ (d l₀ - 1) * p = p ^ d l₀ := by
         rw [← pow_succ, Nat.sub_add_cancel (Nat.one_le_iff_ne_zero.mpr h0)]
       rw [← hd, pow_mul, ← hM'p]

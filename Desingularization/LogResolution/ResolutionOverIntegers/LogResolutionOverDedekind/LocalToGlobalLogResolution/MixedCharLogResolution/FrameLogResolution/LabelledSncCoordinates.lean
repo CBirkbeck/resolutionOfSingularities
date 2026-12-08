@@ -85,7 +85,7 @@ theorem exists_isBoundaryCoordinateDatum_of_isLabelledSncCoordinates {k KH : Typ
       · exact Or.inl ⟨eZ ⟨k, hk⟩, by simp [x]⟩
       · have hks : (τ k).isSome := by cases h : τ k <;> simp_all
         refine Or.inr ⟨eD ⟨k, hks⟩, ?_⟩
-        simp only [Function.comp, hσ, Equiv.symm_apply_apply]
+        simp only [hσ, Equiv.symm_apply_apply]
     · rintro (⟨l, rfl⟩ | ⟨j, rfl⟩)
       · exact ⟨_, rfl⟩
       · exact ⟨_, (hσ j).symm⟩

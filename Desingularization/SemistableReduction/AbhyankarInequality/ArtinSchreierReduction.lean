@@ -19,10 +19,10 @@ noncomputable def artinSchreierReduced (N : ℕ) (S : C[X]) : C[X] :=
   ∑ i ∈ Finset.range (N + 1), Polynomial.C (reducedCoeff p N i S) * X ^ i
 
 theorem rootSumCoeff_add (N i : ℕ) (S T : C[X]) : rootSumCoeff p N i (S + T) = rootSumCoeff p N i S + rootSumCoeff p N i T := by
-  simp [rootSumCoeff, coeff_add, pPowRoot_add, Finset.sum_add_distrib]
+  simp [rootSumCoeff, pPowRoot_add, Finset.sum_add_distrib]
 
 theorem rootSumCoeff_sub (N i : ℕ) (S T : C[X]) : rootSumCoeff p N i (S - T) = rootSumCoeff p N i S - rootSumCoeff p N i T := by
-  simp [rootSumCoeff, coeff_sub, pPowRoot_sub, Finset.sum_sub_distrib]
+  simp [rootSumCoeff, pPowRoot_sub, Finset.sum_sub_distrib]
 
 theorem reducedCoeff_add (N i : ℕ) (S T : C[X]) : reducedCoeff p N i (S + T) = reducedCoeff p N i S + reducedCoeff p N i T := by
   unfold reducedCoeff; split_ifs <;> simp [rootSumCoeff_add]

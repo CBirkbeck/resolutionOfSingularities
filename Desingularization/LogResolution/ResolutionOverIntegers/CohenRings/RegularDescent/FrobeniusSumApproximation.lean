@@ -94,7 +94,7 @@ theorem frobeniusSum_single [DecidableEq ι] (w : ι → A) (i0 : ι) (v : A) :
     frobeniusSum p w (Pi.single i0 v) = v ^ p * w i0 := by
   rw [frobeniusSum_apply, Finset.sum_eq_single i0]
   · simp
-  · intro b _ hb; simp [Pi.single_apply, hb, zero_pow (Fact.out : p.Prime).ne_zero]
+  · intro b _ hb; simp [hb, zero_pow (Fact.out : p.Prime).ne_zero]
   · simp
 
 theorem frobeniusSum_const_mul (w : ι → A) (u : A) (c : ι → A) :

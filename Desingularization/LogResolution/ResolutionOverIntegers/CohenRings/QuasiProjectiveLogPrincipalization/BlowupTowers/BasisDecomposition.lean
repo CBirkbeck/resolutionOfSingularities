@@ -50,7 +50,7 @@ theorem coeffs_eq_of_eq_sum {z : Fin r → ℤ} (u : Fin s' → ℤ) (v : Fin k 
 theorem coeffs_add (a b : Fin r → ℤ) : h.coordinates (a + b) = h.coordinates a + h.coordinates b := by
   refine h.coeffs_eq_of_eq_sum _ _ ?_
   conv_lhs => rw [h.eq_sum_coeffs a, h.eq_sum_coeffs b]
-  simp only [Prod.fst_add, Prod.snd_add, Pi.add_apply, add_smul, Finset.sum_add_distrib]
+  simp only [Pi.add_apply, add_smul, Finset.sum_add_distrib]
   abel
 
 theorem coeffs_fst_nonneg_of_mem {z : Fin r → ℤ} (hz : z ∈ Q) (l : Fin s') : 0 ≤ (h.coordinates z).1 l := by

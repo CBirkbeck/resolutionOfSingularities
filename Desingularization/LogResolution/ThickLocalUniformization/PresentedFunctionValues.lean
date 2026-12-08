@@ -65,13 +65,13 @@ theorem isPresentedFunctionValue_add_mul_of_solution (κ : Subfield Ω) (hsol : 
       have : (Ideal.Quotient.mk (normLtOneIdeal B)).mapMatrix (jacobian n arg φ G c') = 1 := by
         ext j a
         simp only [RingHom.mapMatrix_apply, Matrix.map_apply, jacobian, Matrix.of_apply, G, map_add, map_sub, map_sum, map_mul,
-          pderiv_C, map_zero, sub_zero]
+          pderiv_C, sub_zero]
         have z1 : ∀ x, Ideal.Quotient.mk (normLtOneIdeal B) (aeval (Sum.elim c' fun l => algebraMap κ B (φ l 0))
             (pderiv x (E' j))) = 0 := fun x => Ideal.Quotient.eq_zero_iff_mem.2 (aeval_mem_of_forall_coeff_mem _ _ _ (hdI j x))
         simp only [z1, pderiv_X, add_zero]
         by_cases hja : j = a
         · subst hja; simp
-        · simp [hja, Matrix.one_apply, Pi.single_apply]
+        · simp [hja]
       rw [this, Matrix.det_one]⟩
   let zp : MvPolynomial (Fin P.m ⊕ Fin P.r) B := C ⟨z₀, hz₀⟩ + C ⟨lam, hlam⟩ * X (Sum.inl (e j₀))
   let F : (B →+* Ω) → Ω := fun π =>

@@ -28,8 +28,7 @@ lemma sub_evalWithCoeffMap_mem_boxVanishingIdeal (x : Fin j → O) (Φ : O →+*
   obtain ⟨b, hb⟩ := hF.1 K
   have h := Ideal.mul_mem_right (∏ i, Φ (x i) ^ K i) _ (pow_char_pow_sub_C_mem_boxVanishingIdeal (σ := Fin j) N (Φ b))
   convert h using 1
-  simp only [RingHom.comp_apply, hb, map_pow, Algebra.algebraMap_self, RingHom.id_apply, ← hψ,
-    Function.comp_apply]
+  simp only [RingHom.comp_apply, hb, map_pow, Algebra.algebraMap_self, RingHom.id_apply, ← hψ]
   ring
 
 omit [Fact p.Prime] [CharP R p] in

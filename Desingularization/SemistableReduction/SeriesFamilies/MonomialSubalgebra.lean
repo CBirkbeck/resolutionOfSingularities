@@ -31,7 +31,7 @@ theorem symm_single_mem_augmentedMonoid (j : Fin f) : ((ψ.symm (0, Pi.single j 
   simp only [AddEquiv.apply_symm_apply]
   by_cases h : l = j
   · subst h; simp
-  · simp [Pi.single_apply, h]
+  · simp [h]
 
 theorem weightZeroCharacter_mem_comap (x : D.wt.ker) (hx : (x : ExponentLattice D.r D.c) ∈ augmentedMonoid D.Q D.c) : weightZeroCharacter D x ∈ R'.comap i := by
   rw [Subalgebra.mem_comap, apply_weightZeroCharacter]

@@ -41,7 +41,7 @@ theorem tensorToRightOfBijective_algebraMap_tmul (hb : Function.Bijective (algeb
     tensorToRightOfBijective hb (algebraMap C N c ⊗ₜ b) = c • b := by
   have : (AlgEquiv.ofBijective (Algebra.ofId C N) hb).symm (algebraMap C N c) = c := by
     rw [AlgEquiv.symm_apply_eq]; rfl
-  simp [tensorToRightOfBijective, this]
+  simp [tensorToRightOfBijective]
 
 theorem tensorSpectrum_nonempty_of_bijective (hb : Function.Bijective (algebraMap C N)) : (tensorSpectrum C N N').Nonempty := by
   refine ⟨fun z => ‖tensorToRightOfBijective hb z‖, fun a b => by simp, fun a b => by

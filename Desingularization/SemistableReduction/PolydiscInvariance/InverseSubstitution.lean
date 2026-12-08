@@ -75,7 +75,7 @@ theorem flatten_C_X {σ σ' : Type} (j : σ) : Desingularization.SemistableReduc
       apply (Desingularization.SemistableReduction.BallFamilies.FlattenSeries.sumExponentAddEquiv σ σ').injective
       refine Prod.ext ?_ ?_
       · rw [h1]; ext x; simp [Finsupp.single_apply]
-      · rw [h2]; ext x; simp [Finsupp.single_apply]
+      · rw [h2]; ext x; simp
   by_cases h2 : (Desingularization.SemistableReduction.BallFamilies.FlattenSeries.sumExponentAddEquiv σ σ' d).2 = 0 <;> by_cases h1 : (Desingularization.SemistableReduction.BallFamilies.FlattenSeries.sumExponentAddEquiv σ σ' d).1 = Finsupp.single j 1 <;>
     simp_all [coeff_X]
 

@@ -71,7 +71,7 @@ theorem exists_ker_eq_sup_span_prod_pow_isSMulRegular (x : Fin n → O) (α : Fi
     have h1 : (π.comp ev) = (monomialQuotientAlgHom κ x α).comp (Ideal.Quotient.mkₐ κ _) := by
       apply MvPolynomial.algHom_ext; intro i
       simp only [AlgHom.comp_apply, hev_def, MvPolynomial.aeval_X, hπX, monomialQuotientAlgHom, Ideal.Quotient.mkₐ_eq_mk,
-        Ideal.Quotient.liftₐ_apply, RingHom.coe_coe]
+        Ideal.Quotient.liftₐ_apply]
       erw [Ideal.Quotient.lift_mk]
       simp
     intro g; exact DFunLike.congr_fun h1 g

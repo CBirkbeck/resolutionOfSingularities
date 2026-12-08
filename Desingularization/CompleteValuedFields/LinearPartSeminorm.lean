@@ -22,7 +22,7 @@ lemma linearPartCosts_nonempty (y : Fin n → P) : (linearPartCosts v Θ p y).No
   classical
   refine ⟨_, truncCostBound_nonneg 1 (∑ l, y l • X l), ∑ l, y l • X l, hasBoxPresentationLE_truncCostBound hX 1 _, ?_, fun l => ?_⟩
   · simp [map_sum]
-  · simp only [map_sum, coeff_smul, coeff_X, smul_eq_mul]
+  · simp only [map_sum, coeff_smul, coeff_X]
     rw [Finset.sum_eq_single l]
     · simp
     · intro b _ hb

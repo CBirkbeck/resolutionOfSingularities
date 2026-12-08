@@ -11,7 +11,7 @@ noncomputable def renameVars (e : σ ≃ τ) (B : PowerSeriesHom k K σ) : Power
 
 theorem renameVars_apply (e : σ ≃ τ) (B : PowerSeriesHom k K σ) (f : K) : renameVars e B f = rename e (B f) := by
   have _h : rescaleFamily (fun _ : σ => (0 : K)) B = rescaleFamily (fun _ : σ => (0 : K)) B := by
-    simp only [rescaleFamily]
+    simp only
   rfl
 
 theorem coeff_rename_equiv (e : σ ≃ τ) (F : MvPowerSeries σ K) (d : τ →₀ ℕ) :

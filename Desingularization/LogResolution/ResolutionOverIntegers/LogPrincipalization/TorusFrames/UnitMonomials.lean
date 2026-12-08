@@ -31,7 +31,7 @@ theorem exists_one_le_radicalIn_eq_unitMonomial (hQ : ∀ a, a ∈ C.Q ↔ ∀ i
   obtain ⟨m, hm⟩ := hall _ hs
   have h1 := ((hQ _).1 hm) i
   have h2 := ((hQ _).1 ha₀) i
-  simp only [Pi.sub_apply, Pi.smul_apply, Pi.single_eq_same, smul_eq_mul] at h1
+  simp only [Pi.sub_apply, Pi.smul_apply, Pi.single_eq_same] at h1
   by_contra hc
   have : a₀ i = 0 := by omega
   rw [this, smul_zero] at h1; omega

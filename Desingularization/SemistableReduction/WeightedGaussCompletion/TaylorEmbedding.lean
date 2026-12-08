@@ -49,7 +49,7 @@ lemma renameSumEmpty_subst_X_inl (f : MvPowerSeries (Fin n) P) :
     funext m; rfl
   ext I
   rw [coeff_rename]
-  simp only [this, Finsupp.mapDomain_id]
+  simp only [this]
   rw [Finset.sum_eq_single I]
   · intro b hb hbI
     simp at hb

@@ -192,7 +192,7 @@ theorem memSpanOfNormLeAtPoints_of_completeSeminormIsUntiltNorm {p : ℕ} [Fact 
       have hu' : IsUnit (ψ b) := by
         obtain ⟨u, hu⟩ := hu
         refine ⟨⟨ψ b, ⟨algebraMap _ _ (u⁻¹ : (Localization.AtPrime z)ˣ).val, hRW _⟩, ?_, ?_⟩, rfl⟩ <;>
-          apply Subtype.ext <;> simp [hψ, ι, ← hu, ← map_mul]
+          apply Subtype.ext <;> simp [hψ, ι, ← hu]
       rw [ValuationSubring.valuation_eq_one_iff] at hu'
       exact absurd h (by rw [← hψ, hu']; exact lt_irrefl 1)
   obtain ⟨ξ, η, hdist, hnorm⟩ := hPT hB hAC hF1 B cc hpc hcomp w hsemi hle1 (fun x hx => (hiff x).mp (hcz hx))

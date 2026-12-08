@@ -83,7 +83,7 @@ theorem nonempty_polydiscData_of_mem_untiltTube {k : Type u} [CommRing k] [IsLoc
     (hB.spec_iff.1 hR₀A).2.1 (∏ i, c.xA i ^ c.C.α i : c.A).2
   have hpos := pos_of_boundaryIdeal_eq_span hI F₀ hw0 hR₀ hcw hmR (c.pi R₀ hR₀A)
   have hmeq : (((∏ i, c.xA i ^ c.C.α i : c.A) : c.A) : K) = ∏ i, ((c.xA i : c.A) : K) ^ c.C.α i := by
-    simp [map_prod, map_pow]
+    simp
   have hxw : ∀ i, ((c.xA i : c.A) : K) ∈ w.R := fun i => hwA (c.xA i).2
   have hprod := toFun_prod_of_mem w Finset.univ (fun i => ((c.xA i : c.A) : K) ^ c.C.α i)
     (fun i _ => pow_mem (hxw i) _)

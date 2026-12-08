@@ -104,7 +104,7 @@ theorem exists_coeffEqOnBox_X_sum_smul_prod_pow {p N : ℕ} (_ : 1 ≤ p) (Y : F
     simp only [e, coeff_X]; split_ifs <;> simp
   · set K' : ι := ⟨K, (Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm.mem_boxExponents K).2 hK⟩
     have h1 : coeff K (∑ J, σ J • ∏ i, Y i ^ J.1 i) = (Matrix.mulVec Ψ σ) K' := by
-      simp only [map_sum, coeff_smul, smul_eq_mul, Matrix.mulVec, dotProduct, Ψ]
+      simp only [map_sum, coeff_smul, Matrix.mulVec, dotProduct, Ψ]
       exact Finset.sum_congr rfl fun J _ => mul_comm _ _
     rw [h1]
     simp only [σ, Matrix.mulVec_mulVec, Matrix.mul_nonsing_inv Ψ hunit, Matrix.one_mulVec, e]

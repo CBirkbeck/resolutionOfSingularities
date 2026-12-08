@@ -120,8 +120,8 @@ theorem exists_isFiberPoints [CompleteSpace B] [FiniteDimensional B K] [Algebra.
   · intro j
     simp [φ, tensorProductLift_tmul, liftOfRoot_gen, ← Algebra.TensorProduct.one_def]
   · intro j a
-    simp only [φ, tensorProductLift_tmul, RingHom.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe,
-      Algebra.TensorProduct.includeRight_apply, map_one, mul_one]
+    simp only [φ, tensorProductLift_tmul, AlgHom.toRingHom_eq_coe, 
+      map_one, mul_one]
     exact norm_map_eq_of_norm_algebraMap_eq hB _ (fun b => by rw [liftOfRoot_algebraMap, hβ]) a
   · change (minpoly B pb.gen).map β = _
     rw [hspl.eq_prod_roots_of_monic ((minpoly.monic (Algebra.IsIntegral.isIntegral pb.gen)).map β)]

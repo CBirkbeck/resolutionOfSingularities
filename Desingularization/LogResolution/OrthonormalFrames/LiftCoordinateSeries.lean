@@ -90,7 +90,7 @@ theorem supNorm_hull_combination_le_restrictToFiber (Y : DescentLevel p η t j h
   have hiso : ∀ x, ‖(E.i : P →+* E.Q) x‖ = ‖x‖ := fun x => E.iso x
   set a : Desingularization.NonarchimedeanAnalysis.FrameIndex n j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries (n - j) E.Q := fun v => MvPowerSeries.map (E.i : P →+* E.Q) (liftCoordSeries Y v.1) with ha
   have ha0 : ∀ v, constantCoeff (a v) = 0 := fun v => by
-    simp [ha, ← coeff_zero_eq_constantCoeff_apply, coeff_map, coeff_zero_eq_constantCoeff_apply,
+    simp [ha, 
       constantCoeff_liftCoordSeries]
   have ha1 : ∀ v, CoeffNormLeOne (a v) := fun v I => by
     simp only [ha, coeff_map]; rw [hiso]; exact coeffNormLeOne_liftCoordSeries Y _ I

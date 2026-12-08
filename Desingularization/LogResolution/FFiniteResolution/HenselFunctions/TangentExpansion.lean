@@ -85,7 +85,7 @@ theorem expansionCoeffSeries_single (φ : MvPowerSeries (Fin n) κ) (d' : Fin e 
       · simp
       · intro h2
         have h3 := congrArg (fun x => x (i, t)) h2
-        simp [Finsupp.single_apply, this] at h3
+        simp [this] at h3
     · simp
 
 end

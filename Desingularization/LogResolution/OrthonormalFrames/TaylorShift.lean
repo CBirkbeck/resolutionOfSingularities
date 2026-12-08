@@ -84,7 +84,7 @@ lemma hasseDeriv_X_mul (K : Fin j →₀ ℕ) (b : Fin j) (f : Desingularization
         ((Finsupp.single b 1 + K' : Fin j →₀ ℕ) s) : ℕ) : P) ∧ ((((Finsupp.single b 1 + J' : Fin j →₀ ℕ) s + K' s).choose (K' s) : ℕ) : P) =
         ((((Finsupp.single b 1 + J' : Fin j →₀ ℕ) s + (Finsupp.single b 1 + K' : Fin j →₀ ℕ) s).choose
         ((Finsupp.single b 1 + K' : Fin j →₀ ℕ) s) : ℕ) : P)) := fun s hs =>
-      ⟨by simp [Finsupp.single_apply, Ne.symm hs], by simp [Finsupp.single_apply, Ne.symm hs]⟩
+      ⟨by simp [Ne.symm hs], by simp [Ne.symm hs]⟩
     rw [prod_eq_add_prod_of_eq_add _ _ _ b hs hb]
     ring
   · obtain ⟨K', rfl⟩ := le_iff_exists_add.1 hK
@@ -99,7 +99,7 @@ lemma hasseDeriv_X_mul (K : Fin j →₀ ℕ) (b : Fin j) (f : Desingularization
     refine Finset.prod_congr rfl fun s _ => ?_
     by_cases hs : s = b
     · subst hs; simp [hJb]
-    · simp [Finsupp.single_apply, Ne.symm hs]
+    · simp [Ne.symm hs]
   · have hKb : K b = 0 := by
       by_contra h; exact hK (Finsupp.single_le_iff.2 (by omega))
     obtain ⟨J', rfl⟩ := le_iff_exists_add.1 hJ
@@ -111,7 +111,7 @@ lemma hasseDeriv_X_mul (K : Fin j →₀ ℕ) (b : Fin j) (f : Desingularization
     refine Finset.prod_congr rfl fun s _ => ?_
     by_cases hs : s = b
     · subst hs; simp [hKb]
-    · simp [Finsupp.single_apply, Ne.symm hs]
+    · simp [Ne.symm hs]
   · have hKb : K b = 0 := by
       by_contra h; exact hK (Finsupp.single_le_iff.2 (by omega))
     have hJb : J b = 0 := by

@@ -28,12 +28,12 @@ theorem exists_linkedChartGeometry : Desingularization.LogResolution.ExistenceOf
       · rintro ⟨a1, c⟩ ⟨a2, k⟩ hi hj
         simp only at hi hj
         subst hi; subst hj
-        simp only [Mι, dite_eq_left rfl, hxr, Fin.cast_eq_self, Matrix.smul_apply, one_apply]
+        simp only [Mι, dite_eq_left rfl, hxr, Fin.cast_eq_self, Matrix.smul_apply]
         by_cases h : c = k
         · subst h; simp
         · have h' : ¬ (⟨a2, c⟩ : Σ a, Fin (n a)) = ⟨a2, k⟩ :=
             fun e => h (eq_of_heq (Sigma.mk.inj_iff.mp e).2)
-          simp only [h, h', ite_false, Matrix.one_apply_ne h, smul_zero]
+          simp only [h', ite_false, Matrix.one_apply_ne h, smul_zero]
     rcases Int.units_eq_one_or (Equiv.Perm.sign (swapBlocks n hn a0 a)) with h | h
     · rw [h]; simpa using hM
     · rw [h]; simpa using hM

@@ -69,7 +69,7 @@ theorem boundaryMonomial_eq_unitMonomial (T : K₂) (hT : T ≠ 0) :
       restrictExponent c.C.xs ((fun i => (c.C.α i : ℤ)), 0) := rfl
   rw [e1, unitMonomial_restrictExponent c T hT _ (fun i hi => by simp [c.C.α_zero i hi]), Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.LaurentMonomials.laurentMonomial, zpow_zero, mul_one,
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.LaurentMonomials.boundaryMonomial]
-  simp only [zpow_natCast, map_prod, map_pow]
+  simp only [zpow_natCast]
   push_cast
   rfl
 

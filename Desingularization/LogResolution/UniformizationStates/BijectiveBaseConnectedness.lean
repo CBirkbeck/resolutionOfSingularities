@@ -40,7 +40,7 @@ theorem tensorLidOfBijective_algebraMap_tmul (hb : Function.Bijective (algebraMa
     tensorLidOfBijective hb (algebraMap C N c ⊗ₜ b) = c • b := by
   have : (AlgEquiv.ofBijective (Algebra.ofId C N) hb).symm (algebraMap C N c) = c := by
     rw [AlgEquiv.symm_apply_eq]; rfl
-  simp [tensorLidOfBijective, this]
+  simp [tensorLidOfBijective]
 
 theorem tensorSpectrum_nonempty (hb : Function.Bijective (algebraMap C N)) : (tensorSpectrum C N N').Nonempty := by
   refine ⟨fun z => ‖tensorLidOfBijective hb z‖, fun a b => by simp, fun a b => by

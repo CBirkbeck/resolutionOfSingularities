@@ -82,7 +82,7 @@ theorem exists_subst_eq_smul_X_add_pow {k : Type u} [Field k] [Algebra k P] [Cha
     intro l; rw [hφc, hRc]
     by_cases hl : l = i
     · subst hl; rw [ite_eq_right (by simpa using hnot1), ite_eq_left rfl, ← hκdef, inv_mul_cancel₀ hκ0]
-    · rw [ite_eq_left (by simp [Finsupp.single_apply, hl]), ite_eq_right hl, mul_zero]
+    · rw [ite_eq_left (by simp [hl]), ite_eq_right hl, mul_zero]
   let χ0 : Fin n → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P := fun l => if l = i then φ else X l
   have hχ0 : ∀ l, CoeffsNormLeOne (χ0 l) ∧ constantCoeff (χ0 l) = 0 := by
     intro l; by_cases hl : l = i

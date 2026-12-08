@@ -35,7 +35,7 @@ theorem isNullSeriesValue_mul {y₁ y₂ c₁ c₂ : Ω} (h₁ : IsNullSeriesVal
   obtain ⟨b, hb, hbT, hb0, hbs⟩ := h₂
   refine ⟨fun n => ∑ kl ∈ antidiagonal n, a kl.1 * b kl.2, tendsto_sum_antidiagonal_mul_zero ha hb,
     fun n => T.sum_mem fun kl _ => T.mul_mem (haT _) (hbT _), ?_, ?_⟩
-  · simp [Finsupp.antidiagonal_zero, ha0, hb0]
+  · simp [ha0, hb0]
   · set f := fun d => a d * monomialValue σ d
     set g := fun d => b d * monomialValue σ d
     have hfg : Summable fun x : (Fin e →₀ ℕ) × (Fin e →₀ ℕ) => f x.1 * g x.2 :=

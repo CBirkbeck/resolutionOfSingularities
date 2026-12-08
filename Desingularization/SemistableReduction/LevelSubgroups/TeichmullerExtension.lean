@@ -51,7 +51,7 @@ theorem TeichmullerLiftHypotheses.extension_eq {y c : P} (hy : y ∈ A) (hc : c 
   unfold extension
   by_cases hy0 : y = 0
   · have : normRepresentative P₀ y = 0 := by rw [← norm_eq_zero, hdn, hy0, norm_zero]
-    simp [this, hy0, H.liftLimit_zero]
+    simp [hy0, H.liftLimit_zero]
   · have hd0 : normRepresentative P₀ y ≠ 0 := by rw [← norm_ne_zero_iff, hdn]; exact norm_ne_zero_iff.2 hy0
     have hdc : normRepresentative P₀ y / c ∈ P₀ := P₀.div_mem hd hc
     have hdc1 : ‖normRepresentative P₀ y / c‖ ≤ 1 := by rw [norm_div, hdn]; exact div_le_one_of_le₀ hyc (norm_nonneg _)

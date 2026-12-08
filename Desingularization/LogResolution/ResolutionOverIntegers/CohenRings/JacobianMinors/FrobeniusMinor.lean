@@ -73,7 +73,7 @@ theorem exists_frobenius_minor_det_ne_zero {K : Type u} [Field K] {p : ℕ} [hp 
       rw [← frobenius_def, RingHom.map_det, RingHom.map_det]
       congr 1
       ext a' k
-      simp only [RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.of_apply, RingHom.comp_apply, frobenius_def]
+      simp only [RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.of_apply, frobenius_def]
       refine Fin.cases ?_ (fun i => ?_) (s a')
       · simp only [D', Fin.cases_zero]; exact hr _
       · simp only [D', Fin.cases_succ, map_pow]

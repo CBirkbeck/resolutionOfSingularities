@@ -239,7 +239,7 @@ theorem taylor_first_order_mem_span_C_sup_sq (hF : IsPBasisPair p (Fin.append s 
   have hR : R0 ∈ Ideal.span (Set.range (X : Fin (e + m) → MvPowerSeries (Fin (e + m)) (WittVector p O))) ^ 2 := by
     refine mem_span_range_X_sq_of_coeff_eq_zero ?_ fun k => ?_
     · simp only [hR0, map_sub, map_sum, map_mul, hG.1, constantCoeff_C, constantCoeff_X, mul_zero,
-        Finset.sum_const_zero, sub_self, sub_zero]
+        Finset.sum_const_zero, sub_self]
     · have hne : Finsupp.single k 1 ≠ (0 : Fin (e + m) →₀ ℕ) := Finsupp.single_ne_zero.2 one_ne_zero
       rw [hR0, map_sub, map_sub, map_sum, coeff_single_one_eq_derivation_of_isPolydiscMap s t D hF hD jT G hG k a, coeff_C, ite_eq_right hne, sub_zero]
       simp only [coeff_C_mul, coeff_X]

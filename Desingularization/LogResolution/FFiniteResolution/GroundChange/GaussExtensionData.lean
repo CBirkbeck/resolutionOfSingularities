@@ -437,7 +437,7 @@ theorem flowMovingBasisUniformlyBounded_of_existsIsometricTaylorShift [CharP k p
       rw [hfix]
       rcases m with _ | m
       · simp
-      · simp [PowerSeries.coeff_C]
+      · simp
     rw [hf] at hh
     exact (hh.unique (hasSum_ite_eq 0 _)).trans rfl
   have hlam : ‖Z.E.i ((W.lam : Y.T.K') : P)‖ < 1 := by
@@ -457,10 +457,10 @@ theorem flowMovingBasisUniformlyBounded_of_existsIsometricTaylorShift [CharP k p
           simp only [hfs]
           rw [hmv]
           obtain ⟨m', rfl⟩ : ∃ m', m = m' + 2 := ⟨m - 2, by omega⟩
-          simp [PowerSeries.coeff_C, PowerSeries.coeff_X])
+          simp)
     show xd δ (embeddingHom Z g) = ((embeddingHom Z g : Z.Kb) : Z.E.Q) + _
     rw [hh.unique h2, Finset.sum_range_succ, Finset.sum_range_one, hfs, hmv]
-    simp [PowerSeries.coeff_C, PowerSeries.coeff_X]
+    simp [PowerSeries.coeff_C]
   let c : Fin V.e'' → ℕ → Z.E.Q := fun b m =>
     if m = 0 then 0 else Z.E.i ((PowerSeries.coeff m (W.ψ (Y.T.an.al (Y.T.an.ss b))) : Y.T.K') : P)
   have hc : ∀ b m, ‖c b m‖ < 1 := by

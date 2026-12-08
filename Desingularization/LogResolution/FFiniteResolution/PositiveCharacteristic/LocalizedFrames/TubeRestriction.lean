@@ -22,7 +22,7 @@ theorem hausdorffSpace_normalizedTube (L : CommutativeAlgebraHypotheses k) : T2S
   have e : ∀ J : ι, idealNorm A.space J.1 u.1 = idealNorm A.space J.1 u'.1 := fun J => congrFun h J
   have hi : Inseparable u.1 u'.1 := by
     unfold Inseparable
-    simp only [TorusVarietyWithBoundary.normTopology, nhds_iInf, nhds_induced, e]
+    simp only [nhds_iInf, nhds_induced, e]
   exact Subtype.ext ((L.tubeTopology.lcompact A.K A.j A.F).2.1 u.1 u.2 u'.1 u'.2 hi)
 
 omit [Desingularization.LogResolution.FFiniteCharPos k] in

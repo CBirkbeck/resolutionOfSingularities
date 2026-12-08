@@ -33,7 +33,7 @@ theorem pow_char_monoidAlgebra_trivialMonoid : ∀ x : AddMonoidAlgebra (ZMod p)
     · simp [frobenius_def, AddMonoidAlgebra.single_pow, ZMod.pow_card]
     · have hq : q = 0 := Subsingleton.elim _ _
       subst hq
-      simp [frobenius_def, AddMonoidAlgebra.of_apply, ← AddMonoidAlgebra.one_def]
+      simp [frobenius_def, ← AddMonoidAlgebra.one_def]
   intro x
   simpa [frobenius_def] using RingHom.congr_fun e x
 

@@ -52,7 +52,7 @@ theorem map_linearSubst {R S : Type u} [CommRing R] [CommRing S] (ψ : R →+* S
   have key : (map ψ).comp (linearSubst g).toRingHom = (linearSubst (g.map ψ)).toRingHom.comp (map ψ) := by
     apply MvPolynomial.ringHom_ext
     · intro r
-      simp [linearSubst_C]
+      simp
     · intro a
       simp [linearSubst_X, map_sum]
   exact RingHom.congr_fun key F

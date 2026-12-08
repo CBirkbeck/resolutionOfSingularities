@@ -17,8 +17,8 @@ lemma sum_antidiagonal_nested_reindex {R : Type*} [AddCommMonoid R] (n : ℕ) (X
     ⟨(x.2.1.1 + x.2.2.1, x.2.1.2 + x.2.2.2), ((x.2.1.1, x.2.2.1), (x.2.1.2, x.2.2.2))⟩
   apply Finset.sum_nbij' F F
   all_goals (try rintro ⟨⟨a, b⟩, ⟨⟨a1, a2⟩, ⟨b1, b2⟩⟩⟩ h)
-  all_goals (try simp only [Finset.mem_coe, Finset.mem_sigma, Finset.mem_product, mem_antidiagonal] at h)
-  all_goals (try simp only [F, Finset.mem_coe, Finset.mem_sigma, Finset.mem_product, mem_antidiagonal,
+  all_goals (try simp only [Finset.mem_sigma, Finset.mem_product, mem_antidiagonal] at h)
+  all_goals (try simp only [F, Finset.mem_sigma, Finset.mem_product, mem_antidiagonal,
     Sigma.mk.injEq, Prod.mk.injEq, heq_eq_eq])
   all_goals (try (obtain ⟨h1, h2, h3⟩ := h; simp only [and_true]; first | omega | (constructor <;> omega)))
 
@@ -82,7 +82,7 @@ lemma erase_add_single_apply (i : Fin j) (K : Fin j →₀ ℕ) : K.erase i + Fi
   ext m
   by_cases h : m = i
   · subst h; simp [Finsupp.erase_same]
-  · simp [Finsupp.erase_ne h, Finsupp.single_apply, Ne.symm h]
+  · simp [Finsupp.erase_ne h, Ne.symm h]
 
 lemma add_single_apply_self (i : Fin j) (z : Fin j →₀ ℕ) (a : ℕ) : (z + Finsupp.single i a) i = z i + a := by
   simp
@@ -91,8 +91,8 @@ lemma erase_add_single_of_apply_eq_zero (i : Fin j) (z : Fin j →₀ ℕ) (a : 
     (z + Finsupp.single i a).erase i = z := by
   ext m
   by_cases h : m = i
-  · subst h; simp [Finsupp.erase_same, hz]
-  · simp [Finsupp.erase_ne h, Finsupp.single_apply, Ne.symm h]
+  · subst h; simp [hz]
+  · simp [Finsupp.erase_ne h]
 
 variable (T) in
 noncomputable def directionalTaylorMap (i : Fin j) (s : P) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : MvPowerSeries (Fin j) (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :=
@@ -111,19 +111,19 @@ lemma directionalTaylorMap_mul (i : Fin j) (s : P) (f g : Desingularization.Nona
         (x.2.1 + Finsupp.single i x.1.1, x.2.2 + Finsupp.single i x.1.2))
       (fun w : (Fin j →₀ ℕ) × (Fin j →₀ ℕ) => ((w.1 i, w.2 i), (w.1.erase i, w.2.erase i)))
   · rintro ⟨⟨a, b⟩, ⟨z1, z2⟩⟩ h
-    simp only [Finset.mem_coe, Finset.mem_product, mem_antidiagonal] at h ⊢
+    simp only [Finset.mem_product, mem_antidiagonal] at h ⊢
     obtain ⟨h1, h2⟩ := h
     rw [show z1 + Finsupp.single i a + (z2 + Finsupp.single i b) = (z1 + z2) + Finsupp.single i (a + b) by
       rw [Finsupp.single_add]; abel, h2, h1, erase_add_single_apply]
   · rintro ⟨w1, w2⟩ h
-    simp only [Finset.mem_coe, Finset.mem_product, mem_antidiagonal] at h ⊢
+    simp only [Finset.mem_product, mem_antidiagonal] at h ⊢
     subst h
     refine ⟨by simp, ?_⟩
     ext m; by_cases hm : m = i
     · subst hm; simp [Finsupp.erase_same]
     · simp [Finsupp.erase_ne hm]
   · rintro ⟨⟨a, b⟩, ⟨z1, z2⟩⟩ h
-    simp only [Finset.mem_coe, Finset.mem_product, mem_antidiagonal] at h
+    simp only [Finset.mem_product, mem_antidiagonal] at h
     obtain ⟨h1, h2⟩ := h
     have hz : z1 i + z2 i = 0 := by
       have := congrArg (fun F : Fin j →₀ ℕ => F i) h2; simpa [Finsupp.erase_same] using this

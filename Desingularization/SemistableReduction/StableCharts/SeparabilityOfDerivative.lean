@@ -19,7 +19,7 @@ theorem isSeparable_of_derivative_ne_zero (tt : Fin D → Ω) (θ : Ω) (G : Pol
       (MvPolynomial.aeval (R := k) tt).toRingHom := by
     apply MvPolynomial.ringHom_ext
     · intro c
-      simp [MvPolynomial.aeval_C]
+      simp
     · intro i
       simp [ttF]
   have hmap : QF.map (algebraMap F Ω) = G.map (MvPolynomial.aeval tt).toRingHom := by

@@ -23,7 +23,7 @@ theorem generatorProduct_single (x : Gs) (m : ℕ) : generatorProduct e y ν Gs 
   unfold generatorProduct
   rw [Finset.prod_eq_single x]
   · simp
-  · intro b _ hb; simp [Pi.single_apply, hb]
+  · intro b _ hb; simp [hb]
   · simp
 
 theorem generatorProductWeight_add (wt : ExponentLattice r c →+ ℤ) (α β : Gs → ℕ) : generatorProductWeight Gs wt (α + β) = generatorProductWeight Gs wt α + generatorProductWeight Gs wt β := by
@@ -36,7 +36,7 @@ theorem generatorProductWeight_single (wt : ExponentLattice r c →+ ℤ) (x : G
   unfold generatorProductWeight
   rw [Finset.sum_eq_single x]
   · simp
-  · intro b _ hb; simp [Pi.single_apply, hb]
+  · intro b _ hb; simp [hb]
   · simp
 
 theorem generatorProduct_eq_logMonomial (hy0 : ∀ j, y j ≠ 0) (hν0 : ν ≠ 0) (α : Gs → ℕ) :

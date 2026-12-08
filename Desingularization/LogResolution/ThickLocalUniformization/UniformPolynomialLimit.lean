@@ -94,7 +94,7 @@ theorem isUniformPolynomialLimit_inv {b : K} (hb : IsUniformPolynomialLimit v ac
   set u := 1 - eval₂ P s q * (P b)⁻¹ with hu
   set S := ∑ i ∈ Finset.range n, u ^ i with hS
   have hev : eval₂ P s (C b⁻¹ * ∑ i ∈ Finset.range n, (1 - q * C b⁻¹) ^ i) = (P b)⁻¹ * S := by
-    rw [← coe_eval₂Hom]; simp [hS, hu, map_sum]
+    rw [← coe_eval₂Hom]; simp [hS, hu]
   have hdiv : ∀ {z : F} {r : ℝ}, ‖z‖ ≤ r * v b → ‖z / P b‖ ≤ r := fun {z r} hz => by
     rw [norm_div, g.1, div_le_iff₀ hv]; exact hz
   have a1 : ‖(1 - u) - x‖ ≤ δ := by

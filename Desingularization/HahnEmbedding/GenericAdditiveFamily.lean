@@ -97,13 +97,13 @@ lemma wordProduct_single {m : ℕ} {β : Fin m → Fin N → κ} (hA : ∀ j, Is
     cases j using Fin.cases with
     | zero =>
       have e1 : Fin.tail (Pi.single (0 : Fin (m + 1)) s : Fin (m + 1) → κ) = 0 := by
-        funext k; simp [Fin.tail, Pi.single_apply, Fin.succ_ne_zero]
+        funext k; simp [Fin.tail, Fin.succ_ne_zero]
       rw [e1, wordProduct_zero (β := Fin.tail β) (fun j => hA j.succ), mul_one, Pi.single_eq_same]
     | succ j =>
       have e1 : Fin.tail (Pi.single j.succ s : Fin (m + 1) → κ) = Pi.single j s := by
         funext k; simp [Fin.tail, Pi.single_apply]
       have e2 : (Pi.single j.succ s : Fin (m + 1) → κ) 0 = 0 := by
-        simp [Pi.single_apply, (Fin.succ_ne_zero j).symm]
+        simp [(Fin.succ_ne_zero j).symm]
       rw [e1, e2, (hA 0).map_zero, one_mul, ih (β := Fin.tail β) (fun j => hA j.succ)]
       rfl
 
@@ -155,7 +155,7 @@ lemma wordProduct_update {m : ℕ} {β : Fin m → Fin N → κ} (hA : ∀ j, Is
       rw [this, wordProduct_zero hA', wordProduct_zero hA]
     · have : Function.update (Pi.single j s : Fin m → κ) l 0 = Pi.single j s := by
         funext i; by_cases hi : i = l
-        · subst hi; simp [Pi.single_apply, Ne.symm hj]
+        · subst hi; simp [Ne.symm hj]
         · simp [hi]
       rw [this, wordProduct_single hA', wordProduct_single hA, Function.update_of_ne hj]
 

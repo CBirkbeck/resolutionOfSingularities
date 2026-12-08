@@ -141,8 +141,8 @@ theorem coeff_embedFirstVars_mul_X_last_pow {a : ℕ} (s : MvPowerSeries (Fin a)
     · rw [ite_eq_left h2, dite_eq_left]
       · refine congrArg (fun x => coeff x s) ?_
         ext i
-        simp [Finsupp.comapDomain_apply, castLE_le_succ_eq_castSucc, Finsupp.single_apply,
-          (Fin.castSucc_ne_last i), (Fin.castSucc_ne_last i).symm]
+        simp [Finsupp.comapDomain_apply, castLE_le_succ_eq_castSucc, 
+          (Fin.castSucc_ne_last i)]
       · intro t ht
         have : t = Fin.last a := by
           by_contra hne
@@ -185,7 +185,7 @@ theorem eq_sum_coeffLastVar_mul_X_pow {a : ℕ} (r : MvPowerSeries (Fin (a + 1))
       rw [Finsupp.add_apply]
       have : (Fin.castSucc i : Fin (a + 1)) = Fin.castSuccEmb i := rfl
       rw [this, Finsupp.embDomain_apply_self]
-      simp [Finsupp.single_apply, (Fin.castSucc_ne_last i).symm]
+      simp
   · rw [Finset.sum_eq_zero, hr m (by omega)]
     intro j hj
     rw [ite_eq_right]

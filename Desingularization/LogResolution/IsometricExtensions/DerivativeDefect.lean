@@ -47,7 +47,7 @@ theorem exists_eq_sum_X_pow_mul_pow_char (f : Desingularization.NonarchimedeanAn
     rw [← map_frobenius_expand (p := p) (hp := hp0), map_expand, map_map]
     congr 1
     ext K
-    simp [g, coeff_map]
+    simp
   refine ⟨g, fun I => ⟨max 1 C, fun K => norm_frobeniusEquiv_symm_le _ (hC _)⟩, ?_⟩
   ext M
   rw [map_sum]

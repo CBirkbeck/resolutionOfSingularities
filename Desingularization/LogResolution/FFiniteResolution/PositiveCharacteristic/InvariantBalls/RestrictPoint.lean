@@ -72,7 +72,7 @@ theorem gaussNorm_C_mul_one_add_X {σ : Type} [DecidableEq σ] (w : SeminormPoin
     · subst h0
       right; simp [hne]
     · by_cases h1 : d = Finsupp.single j 1
-      · right; simp [h0, h1]
+      · right; simp [h1]
       · left; simp [h0, h1]
   have hle : ∀ d, w.v (coeff d (C x * (1 + X j) : MvPowerSeries σ K)) ≤ w.v x := fun d => by
     rcases hc d with h | h

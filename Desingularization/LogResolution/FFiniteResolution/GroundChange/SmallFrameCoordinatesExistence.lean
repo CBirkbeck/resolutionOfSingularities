@@ -84,7 +84,7 @@ theorem exists_norm_le_groundRadius_vecMul_frameMatrix_eq (T : Desingularization
       · rw [hI] at hid
         simp only [Sum.map_inl, Sum.elim_inl] at hid
         simp only [hβd, hI, Sum.elim_inl]
-        rw [← hid, Finset.sum_eq_single l0 (fun l _ hl => by simp [Pi.single_apply, hl]) (by simp)]
+        rw [← hid, Finset.sum_eq_single l0 (fun l _ hl => by simp [hl]) (by simp)]
         simp [hy']
       · rw [hI] at hid
         simp only [Sum.map_inr, Sum.elim_inr] at hid

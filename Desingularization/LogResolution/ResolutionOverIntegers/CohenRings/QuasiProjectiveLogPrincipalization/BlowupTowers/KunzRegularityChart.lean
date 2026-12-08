@@ -120,7 +120,7 @@ theorem existsChartWithBallPoints_of_kunzRegularity (hFN : FiniteNormalization �
     have hl : (a₀ l).toNat ≠ 0 := by
       obtain ⟨n, hn⟩ := hint _ (h1 l)
       have := (hC _).1 hn l
-      simp only [Pi.sub_apply, Pi.smul_apply, Pi.single_eq_same, nsmul_eq_mul] at this
+      simp only [Pi.sub_apply, Pi.single_eq_same, nsmul_eq_mul] at this
       intro h0
       have : a₀ l = 0 := le_antisymm (Int.toNat_eq_zero.1 h0) ((hC _).1 ha₀ l)
       simp_all

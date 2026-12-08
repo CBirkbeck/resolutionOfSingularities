@@ -27,7 +27,7 @@ lemma norm_monomial_sub_le {a a' : Fin n → P} {r δ : ℝ} (hr0 : 0 ≤ r) (h�
     have hle : Finsupp.single m 1 ≤ I := by
       intro i; by_cases h : i = m
       · subst h; simp; omega
-      · simp [Finsupp.single_apply, Ne.symm h]
+      · simp [Ne.symm h]
     have hII : I = I' + Finsupp.single m 1 := (tsub_add_cancel_of_le hle).symm
     have hdeg : I'.degree = d + 1 := by
       have := congrArg Finsupp.degree hII; rw [map_add, Finsupp.degree_single] at this; omega

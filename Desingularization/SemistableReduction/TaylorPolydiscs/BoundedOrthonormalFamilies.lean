@@ -76,7 +76,7 @@ theorem exists_orthonormal_family_of_bounded (hsph : Desingularization.Absorbing
     exact this
   have hcoe : ∀ c : Fin b → P, ((∑ q, c q • z q : O) : MvPowerSeries (Fin m) P) =
       ∑ q, c q • ((z q : O) : MvPowerSeries (Fin m) P) := by
-    intro c; simp [Subalgebra.coe_smul]
+    intro c; simp
   have hD : ∀ s, ∃ Ds : Fin b → P, w s = ∑ q, Ds q • ((z q : O) : MvPowerSeries (Fin m) P) := by
     intro s
     obtain ⟨cc, hcc⟩ := (Submodule.mem_span_range_iff_exists_fun P).1 (hy s)

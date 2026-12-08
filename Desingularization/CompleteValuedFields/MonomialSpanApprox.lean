@@ -28,7 +28,7 @@ lemma mem_monomialSpan_of_coeff_eq_zero {S : Finset (Fin n →₀ ℕ)} {f : MvP
   classical
   have : f = ∑ I ∈ S, coeff I f • (monomial I 1 : MvPowerSeries (Fin n) P) := by
     ext J
-    simp only [map_sum, coeff_smul, coeff_monomial, smul_eq_mul, mul_ite, mul_one, mul_zero]
+    simp only [map_sum, coeff_smul, coeff_monomial, mul_ite, mul_one, mul_zero]
     rw [Finset.sum_ite_eq]
     split_ifs with h
     · rfl
@@ -60,7 +60,7 @@ lemma coeff_sum_smul_X (x : Fin n → P) (J : Fin n →₀ ℕ) :
     coeff J (∑ l, x l • X l : MvPowerSeries (Fin n) P) =
       ∑ l, if J = Finsupp.single l 1 then x l else 0 := by
   classical
-  simp only [map_sum, coeff_smul, coeff_X, smul_eq_mul, mul_ite, mul_one, mul_zero]
+  simp only [map_sum, coeff_smul, coeff_X, mul_ite, mul_one, mul_zero]
 
 omit hX hp hP [IsUltrametricDist P] in
 lemma coeff_single_sum_smul_X (x : Fin n → P) (l : Fin n) :

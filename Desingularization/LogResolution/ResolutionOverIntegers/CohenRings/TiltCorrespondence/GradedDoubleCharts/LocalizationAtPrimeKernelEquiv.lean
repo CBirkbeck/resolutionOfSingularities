@@ -77,7 +77,7 @@ theorem exists_localizationAtPrime_awayQuotient_equiv_quotient :
     apply Ideal.Quotient.ringHom_ext
     apply IsLocalization.ringHom_ext 𝔓.primeCompl
     refine RingHom.ext fun a => ?_
-    simp only [RingHom.comp_apply, RingHom.id_apply]
+    simp only [RingHom.comp_apply]
     rw [hh2, hh1, hh0, hg3, hg2, hg0]
     rfl
   have e2 : h2.comp g3 = RingHom.id (Localization.AtPrime Q) := by
@@ -144,7 +144,7 @@ theorem exists_localizationAtPrime_equiv_quotient_ker_map :
     apply Ideal.Quotient.ringHom_ext
     apply IsLocalization.ringHom_ext 𝔓.primeCompl
     refine RingHom.ext fun a => ?_
-    simp only [RingHom.comp_apply, RingHom.id_apply]
+    simp only [RingHom.comp_apply]
     rw [hh2, hh1]
     have : h0 a = algebraMap S _ (g a) := rfl
     rw [this, hg3, hg1, hg0]

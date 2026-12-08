@@ -61,7 +61,7 @@ theorem isGaussExtension_mapEquiv (κ : K ≃ₐ[k] K') {K₀ : Type u} [Field K
   refine ⟨⟨?_, fun f => ?_⟩, ?_, fun a => ?_, fun P hP d => ?_⟩
   · rw [h1.1]
     ext x
-    simp [mapEquiv, mem_map_equiv_iff]
+    simp [mapEquiv]
   · rw [h1.2]
     simp [mapEquiv]
   · have := isLocalizationOf_map κ h2

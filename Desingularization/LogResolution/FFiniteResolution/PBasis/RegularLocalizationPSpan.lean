@@ -134,7 +134,7 @@ theorem exists_le_isRegularLocalRing_localization_maximalIdeal_iff {p : ℕ} [hp
     have hx2 : x = ∑ A, g A := by
       rw [hx1, ← (Fin.appendEquiv d m).sum_comp, Fintype.sum_prod_type]
       refine Finset.sum_congr rfl fun A _ => Finset.sum_congr rfl fun B _ => ?_
-      simp [Fin.appendEquiv, pMonomial_append, g]
+      simp [Fin.appendEquiv, pMonomial_append]
     let zeroIndex : Fin d → Fin p := fun _ => ⟨0, hp.out.pos⟩
     have hrest : ∑ A ∈ Finset.univ.erase zeroIndex, g A ∈ Ideal.span (Set.range uR) := by
       refine Ideal.sum_mem _ fun A hA => Ideal.sum_mem _ fun B _ => ?_

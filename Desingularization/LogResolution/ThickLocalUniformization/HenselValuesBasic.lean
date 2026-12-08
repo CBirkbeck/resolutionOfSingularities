@@ -56,7 +56,7 @@ theorem isPresentedFunctionWithResidue_tsum {N : ℕ} (g : Fin N → (A →+* F)
         have : (Matrix.of fun (j b : Fin N) => aeval (R := B) (Sum.elim (fun j : Fin N => (X ⟨j⟩ : B))
             fun l : Fin 0 => algebraMap κ B ((l.elim0 : MvPowerSeries (Fin (l.elim0 : ℕ)) κ) 0))
             (pderiv (Sum.inl b) (X (Sum.inl j) - C (X ⟨j⟩) : MvPolynomial (Fin N ⊕ Fin 0) B))) = 1 := by
-          ext1 j b; simp [Pi.single_apply, Matrix.one_apply, pderiv_X, eq_comm]
+          ext1 j b; simp [Pi.single_apply, Matrix.one_apply, pderiv_X]
         simp only [Finset.univ_eq_empty, Finset.sum_empty, add_zero, one_mul]
         rw [this]; simp⟩ }
   have h1 := PolynomialPresentations.isPresentedFunctionWithResidue_of_tsum (F := F) P (fun i => i) (fun i => by

@@ -23,7 +23,7 @@ theorem exists_dual_family_of_coeff_mem_maximal {A : Type u} [CommRing A] (k : �
       have h1 := hv M hM (Pi.single 0 1) (by
         have : ∑ j, (Pi.single 0 1 : Fin (k + 1) → A) j • v j = v 0 := by
           rw [Fin.sum_univ_succ]
-          simp [Pi.single_apply, Fin.succ_ne_zero]
+          simp [Fin.succ_ne_zero]
         rw [this]; exact h) 0
       simp only [Pi.single_eq_same] at h1
       exact hM.ne_top ((Ideal.eq_top_iff_one _).2 h1)

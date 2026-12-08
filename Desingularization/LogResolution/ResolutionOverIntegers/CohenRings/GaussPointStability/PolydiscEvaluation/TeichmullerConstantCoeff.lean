@@ -13,8 +13,7 @@ theorem v_constantCoeff_lt_one_of_mem_span (hξ : IsDistinguished V ξ) {z : Wit
     V.v (WittVector.constantCoeff z) < 1 := by
   obtain ⟨a, w, ha, -, rfl⟩ := hξ
   obtain ⟨y, rfl⟩ := Ideal.mem_span_singleton'.mp hz
-  simp only [map_mul, map_add, map_natCast, CharP.cast_eq_zero, zero_mul, add_zero,
-    WittVector.teichmuller_coeff_zero]
+  simp only [map_mul, map_add, map_natCast, CharP.cast_eq_zero, zero_mul, add_zero]
   calc V.v (WittVector.constantCoeff y) * V.v a ≤ 1 * V.v a := by gcongr; exact V.le_one _
     _ < 1 := by rw [one_mul]; exact ha
 

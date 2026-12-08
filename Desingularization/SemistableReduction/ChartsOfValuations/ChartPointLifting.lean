@@ -92,7 +92,7 @@ theorem chartPointLifting_of_newtonHenselSquareSystem {k Ω : Type u} [Field k] 
   set LR : C.CoordinateIndex → C'.CoordinateIndex → C'.R := fun i j => NR i j * cinv i with hLRdef
   have hdm : ∀ i j, d j (mK i) = (aaN i j : Ω) * (mK i : Ω) := fun i j => by
     rw [hmKdef, derivation_prod_pow_eq (d j) _ (a i) (fun l => if j = Sum.inl l then 1 else 0) (fun l => by
-      rw [hd j (.inl l) _ rfl]; split_ifs <;> simp [MonomialChart.logNormalizer, MonomialChart.coordinates])]
+      rw [hd j (.inl l) _ rfl]; split_ifs <;> simp [MonomialChart.logNormalizer])]
     congr 1
     simp only [haaNdef, Nat.cast_sum, Nat.cast_ite, Nat.cast_zero, mul_ite, mul_one, mul_zero]
   have hτum : ∀ i, τ i = uK i * mK i := fun i => Subtype.ext (by

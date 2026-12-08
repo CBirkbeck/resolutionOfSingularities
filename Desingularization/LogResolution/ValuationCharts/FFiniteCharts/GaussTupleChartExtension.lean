@@ -74,7 +74,7 @@ theorem SpannedModMaximal.pMonomial_mul_pow {R : Subalgebra k Ω} {n : ℕ} {W :
   classical
   refine ⟨Pi.single I g, fun J => ?_, ?_⟩
   · rw [Pi.single_apply]; split_ifs; exacts [hg, zero_mem _]
-  · rw [Finset.sum_eq_single I (fun J _ hJ => by simp [Pi.single_apply, hJ, hq.out.ne_zero]) (by simp)]
+  · rw [Finset.sum_eq_single I (fun J _ hJ => by simp [hJ, hq.out.ne_zero]) (by simp)]
     simp
 
 omit hq [CharP Ω (ringExpChar Ω)] in

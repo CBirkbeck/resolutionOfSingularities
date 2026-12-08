@@ -75,7 +75,7 @@ lemma isInBox_one_single (hp : 2 ≤ p) (l : Fin n) : IsInBox p 1 (Finsupp.singl
   intro i
   by_cases h : i = l
   · subst h; simp; omega
-  · simp [Finsupp.single_apply, Ne.symm h]; omega
+  · simp [Ne.symm h]; omega
 
 omit hX in
 lemma isInBox_zero (hp : 1 ≤ p) (N : ℕ) : IsInBox p N (0 : Fin n →₀ ℕ) := fun i => by

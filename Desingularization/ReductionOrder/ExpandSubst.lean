@@ -108,7 +108,7 @@ lemma exists_eq_subst_expandSubst_of_pderiv_eq_zero (f : MvPowerSeries σ R) (hf
       ext k
       by_cases hk : k = i
       · subst hk; simp only [Finsupp.add_apply, Finsupp.single_eq_same]; exact h1
-      · simp [e', Finsupp.single_apply, Ne.symm hk]
+      · simp [e', Ne.symm hk]
     have := congrArg (coeff e') hf
     rw [coeff_pderiv, he', map_zero] at this
     have hu : IsUnit ((e' i : R) + 1) := by

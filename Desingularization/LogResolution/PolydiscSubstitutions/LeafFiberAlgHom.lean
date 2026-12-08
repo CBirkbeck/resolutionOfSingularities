@@ -107,7 +107,7 @@ lemma coeff_single_leafFiberAlgHom (Φ : M →ₐ[k] Desingularization.Nonarchim
       · rw [coeff_X, ite_eq_right]; intro e
         have e2 := Finsupp.single_left_injective one_ne_zero e
         apply hl; apply Fin.ext; have := congrArg Fin.val e2
-        simp only [Fin.val_mk] at this ⊢; omega
+        simp only at this ⊢; omega
     rw [this, mul_zero]
   · simp
 

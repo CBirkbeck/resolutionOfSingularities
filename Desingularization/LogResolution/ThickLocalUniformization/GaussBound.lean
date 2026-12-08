@@ -40,7 +40,7 @@ theorem exists_isPresentedFunctionWithResidue_eq_eval_at_zero {κ : Type u} [Fie
         simp only [z1, pderiv_X, add_zero]
         by_cases hja : j = a
         · subst hja; simp
-        · simp [hja, Matrix.one_apply, Pi.single_apply]
+        · simp [hja]
       rw [this, Matrix.det_one]⟩
   let zp : MvPolynomial (Fin P.m ⊕ Fin P.r) A := rename (Sum.map e f) z
   let g : (A →+* F) → F := fun π =>

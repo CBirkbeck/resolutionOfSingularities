@@ -107,7 +107,7 @@ theorem exists_isGaussPoint_realizing_tensorSpectrum (hAmb : Desingularization.N
       simp only [MvPolynomial.eval₂_X]
     by_cases hI : I ∈ F.support
     · have hcoeff : F₀.coeff I = c I := by
-        simp [F₀, MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial, hI]
+        simp [F₀, MvPolynomial.coeff_monomial, hI]
       have h2 := weightedCoeffNorm_le_gaussNorm lN F₀ I
       rw [weightedCoeffNorm, hcoeff] at h2
       rw [← hev, hΨ1, ← hc I, hφ]

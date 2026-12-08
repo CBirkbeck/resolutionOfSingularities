@@ -14,7 +14,7 @@ theorem unitMonomial_add {n : ℕ} (e : Fin n → Kˣ) (a b : Fin n → ℤ) :
   simp [zpow_add]
 
 theorem unitMonomial_zero {n : ℕ} (e : Fin n → Kˣ) : unitMonomial e 0 = 1 := by
-  simp [unitMonomial, Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.toricMonomial]
+  simp [unitMonomial]
 
 theorem unitMonomial_ne_zero {n : ℕ} (e : Fin n → Kˣ) (a : Fin n → ℤ) : unitMonomial e a ≠ 0 := Units.ne_zero _
 

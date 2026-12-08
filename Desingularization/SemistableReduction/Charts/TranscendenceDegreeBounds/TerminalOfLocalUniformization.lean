@@ -63,7 +63,7 @@ private lemma tol_laurent_single {Ω : Type u} [Field Ω] {ι : Type} [Fintype �
   rw [Finset.prod_eq_single i]
   · simp
   · intro j _ hj
-    simp [Pi.single_apply, hj]
+    simp [hj]
   · simp
 
 theorem terminalOfLocalUniformization {k Ω : Type u} [Field k] [Field Ω] [Algebra k Ω] {w : Valuation Ω ℝ≥0}

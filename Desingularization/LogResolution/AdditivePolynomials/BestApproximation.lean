@@ -34,8 +34,8 @@ lemma inSpan_self {t : ℕ} (b : Fin t → P) (l : Fin t) : InSpan K' b (b l) :=
   refine ⟨Pi.single l 1, fun m => ?_, ?_⟩
   · by_cases h : m = l
     · subst h; simp [K'.one_mem]
-    · simp [Pi.single_apply, h, K'.zero_mem]
-  · rw [Finset.sum_eq_single l (fun m _ hm => by simp [Pi.single_apply, hm]) (by simp)]
+    · simp [h, K'.zero_mem]
+  · rw [Finset.sum_eq_single l (fun m _ hm => by simp [hm]) (by simp)]
     simp
 
 omit [IsUltrametricDist P] in

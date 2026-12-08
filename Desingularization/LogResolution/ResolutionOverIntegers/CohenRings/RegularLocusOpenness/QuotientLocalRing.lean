@@ -63,7 +63,7 @@ theorem injective_lift_lsmul_of_isSMulRegular [IsNoetherianRing A] [Module.Flat 
       obtain ⟨c, rfl⟩ := Ideal.mem_span_singleton'.1 this
       exact ⟨c, by simp [μ, mul_comm]⟩
     · rintro ⟨c, rfl⟩
-      simp [π, μ, Ideal.Quotient.eq_zero_iff_mem, Ideal.mem_span_singleton]
+      simp [π, μ]
   have nat1 : ∀ s, uM (π.lTensor I s) = π (uB s) := by
     intro s
     induction s using TensorProduct.induction_on with
@@ -74,7 +74,7 @@ theorem injective_lift_lsmul_of_isSMulRegular [IsNoetherianRing A] [Module.Flat 
     intro s
     induction s using TensorProduct.induction_on with
     | zero => simp
-    | tmul a b => simp [uB, μ, mul_smul_comm]
+    | tmul a b => simp [uB, μ]
     | add x y hx hy => simp only [map_add, hx, hy]
   have hrange : ∀ s, uB s ∈ J := by
     intro s

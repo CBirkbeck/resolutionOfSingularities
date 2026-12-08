@@ -20,7 +20,7 @@ theorem logRegularOfDVR (k : Type u) [CommRing k] : LogRegularOfDVR k := by
   have := isDiscreteValuationRing hgξ hg0 hgu hall
   let e : Fin 1 → Kˣ := fun _ => Units.mk0 g hg0
   have hprod : ∀ a : Fin 1 → ℤ, ((∏ i, e i ^ a i : Kˣ) : K) = g ^ (a 0) := by
-    intro a; simp [e, Fin.prod_univ_one]
+    intro a; simp [e]
   have hone : (fun _ => (1 : ℤ)) ∈ nonnegMonoid := by rw [mem_nonnegMonoid_iff]; norm_num
   have hspan : spanIn ξ {g} ⊆ nonUnitsIn ξ := by
     intro x hx

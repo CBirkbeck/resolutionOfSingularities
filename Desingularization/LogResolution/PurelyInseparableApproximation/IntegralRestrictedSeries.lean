@@ -32,7 +32,7 @@ lemma residueOrZero_neg (x : E) : residueOrZero (-x) = - residueOrZero x := by
   · have := residueOrZero_coe (-⟨x, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.mem_ringOfIntegers.2 hx⟩ : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers E)
     rw [map_neg, ← residueOrZero_coe] at this; exact this
   · have hx' : ¬ ‖-x‖ ≤ 1 := by rwa [norm_neg]
-    simp [residueOrZero, hx, hx']
+    simp [residueOrZero, hx]
 
 lemma residueOrZero_sub {x y : E} (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1) : residueOrZero (x - y) = residueOrZero x - residueOrZero y := by
   rw [sub_eq_add_neg, residueOrZero_add hx (by rwa [norm_neg]), residueOrZero_neg, sub_eq_add_neg]

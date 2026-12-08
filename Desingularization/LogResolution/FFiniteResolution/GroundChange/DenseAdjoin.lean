@@ -1223,7 +1223,7 @@ theorem DenseGaussHypotheses.finrank_le_of_forall_mem_extension (H : DenseGaussH
   obtain ⟨c, hcC, ⟨i0, hi0⟩, hcs⟩ := H.exists_constants_norm_sum_lt_one_of_sum_eq_zero (fun i => ((b i : F) : N)) hb1 e heE ⟨_, he0.choose_spec⟩ hs
   set u : F := ∑ i, (⟨c i, hcC i⟩ : C) • b i with hu
   have huN : (u : N) = ∑ i, c i * ((b i : F) : N) := by
-    rw [hu]; simp only [IntermediateField.coe_sum, IntermediateField.coe_smul, Algebra.smul_def]
+    rw [hu]; simp only [IntermediateField.coe_sum, Algebra.smul_def]
     exact Finset.sum_congr rfl fun i _ => rfl
   have hu0 : u ≠ 0 := by
     intro h0

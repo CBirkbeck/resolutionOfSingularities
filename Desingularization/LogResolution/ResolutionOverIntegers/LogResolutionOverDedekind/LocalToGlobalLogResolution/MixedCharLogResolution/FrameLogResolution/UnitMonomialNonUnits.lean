@@ -14,7 +14,7 @@ theorem unitMonomial_single_one {r : ℕ} (e : Fin r → Kˣ) (j : Fin r) : unit
   unfold unitMonomial
   rw [Finset.prod_eq_single j]
   · simp
-  · intro i _ hij; simp [Pi.single_apply, hij]
+  · intro i _ hij; simp [hij]
   · simp
 
 theorem unitMonomial_eq_prod_pow_toNat {r : ℕ} (e : Fin r → Kˣ) {a : Fin r → ℤ} (ha : ∀ i, 0 ≤ a i) :
@@ -29,7 +29,7 @@ theorem unitMonomial_mem_nonUnitsIn {R₂ : Subalgebra k K} {r : ℕ} {e : Fin r
     intro i
     by_cases h : i = j
     · subst h; simp only [Pi.sub_apply, Pi.single_eq_same]; have := hq i; omega
-    · simp [Pi.single_apply, h, hq i]
+    · simp [h, hq i]
   rw [show q = (q - Pi.single j (1 : ℤ)) + Pi.single j 1 by abel, unitMonomial_add_eq_mul, unitMonomial_single_one]
   exact mul_mem_nonUnitsIn (unitMonomial_mem_of_nonneg he hd) hj
 
@@ -38,10 +38,10 @@ theorem exists_mem_spec_ge_of_mem_nonUnitsIn {R A : Subalgebra k K} {r : ℕ} {Q
     (hle : ∀ R₂ ∈ spec A, A ≤ R₂) {R₂ : Subalgebra k K} (hR₂ : R₂ ∈ spec A) {j : Fin r}
     (hj : (e j : K) ∈ nonUnitsIn R₂) : ∃ η ∈ spec A, R₂ ≤ η ∧ R ≤ η ∧ (e j : K) ∈ nonUnitsIn η := by
   obtain ⟨η, hη, h1, h2, h3⟩ := hcs.2.2 (Pi.evalAddMonoidHom (fun _ => ℤ) j) (fun q hq => (hQ q).1 hq j)
-    ⟨Pi.single j 1, (hQ _).2 (fun i => by by_cases h : i = j <;> simp [Pi.single_apply, h]), by simp⟩ R₂ hR₂ (fun q hq hqj =>
+    ⟨Pi.single j 1, (hQ _).2 (fun i => by by_cases h : i = j <;> simp [h]), by simp⟩ R₂ hR₂ (fun q hq hqj =>
     unitMonomial_mem_nonUnitsIn (fun i => hle R₂ hR₂ (heA i)) hj ((hQ q).1 hq) hqj)
   refine ⟨η, hη, h1, h2, ?_⟩
-  have := h3 (Pi.single j 1) ((hQ _).2 (fun i => by by_cases h : i = j <;> simp [Pi.single_apply, h]))
+  have := h3 (Pi.single j 1) ((hQ _).2 (fun i => by by_cases h : i = j <;> simp [h]))
     (by simp)
   rwa [unitMonomial_single_one] at this
 

@@ -150,7 +150,7 @@ theorem isGaussOfRadius_of_isGaussTuple {P : K →ₐ[k] Ω} {b : Ω} {r : ℝ�
     | add F G hF hG => rw [map_add, MvPolynomial.coeff_add_apply, hF, hG, coeff_add]
     | monomial n c =>
       rw [← C_mul_X_pow_eq_monomial]
-      simp [MvPolynomial.coeff_C_mul, MvPolynomial.coeff_X_pow, coeff_X_pow, Finsupp.single_left_inj, eq_comm]
+      simp [MvPolynomial.coeff_C_mul, MvPolynomial.coeff_X_pow, coeff_X_pow, eq_comm]
   have e2 : MvPolynomial.eval₂ (P : K →+* Ω) ![b] (F.toMvPolynomial 0) = F.eval₂ (P : K →+* Ω) b := by
     clear e1
     induction F using Polynomial.induction_on' with

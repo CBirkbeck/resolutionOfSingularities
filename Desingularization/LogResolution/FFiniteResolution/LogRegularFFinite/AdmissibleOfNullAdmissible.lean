@@ -67,7 +67,7 @@ theorem eq_zero_or_eq_single_of_degree_lt_two (d : σ →₀ ℕ) (hd : d.degree
   have hle : Finsupp.single j 1 ≤ d := by
     intro i; by_cases hij : i = j
     · subst hij; simp; omega
-    · simp [Finsupp.single_apply, Ne.symm hij]
+    · simp [Ne.symm hij]
   have e : d = Finsupp.single j 1 + (d - Finsupp.single j 1) := (add_tsub_cancel_of_le hle).symm
   have hdeg : (d - Finsupp.single j 1).degree = 0 := by
     have := congrArg Finsupp.degree e
@@ -456,7 +456,7 @@ theorem numMonomials_eq_zero_of_one_mem {S : Subalgebra k K} {πS : Set K} (Lc :
     have h2m := hgenmem (-a) hn (neg_ne_zero.2 ha0)
     have hprod : ((∏ i, Lc.e i ^ (-a) i : Kˣ) : K) * ((∏ i, Lc.e i ^ a i : Kˣ) : K) = 1 := by
       rw [← Units.val_mul, ← Finset.prod_mul_distrib]
-      simp [← zpow_add]
+      simp
     have h1n : (1 : K) ∈ nonUnitsIn S := by
       rw [Lc.maxl] at h1m ⊢
       have := Submodule.smul_mem _ (⟨_, h2m.1⟩ : S) h1m

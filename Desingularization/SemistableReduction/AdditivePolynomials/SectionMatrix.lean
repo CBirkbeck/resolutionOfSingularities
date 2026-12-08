@@ -37,7 +37,7 @@ theorem sectionMatrix_map {B R : Type u} [CommRing B] [Algebra κ B] [CommRing R
     funext i
     by_cases h : i = firstIndex n
     · subst h; simp
-    · simp [Pi.single_apply, h]
+    · simp [h]
   rw [hf]
 
 theorem sectionMatrix_mem_points {R : Type u} [CommRing R] [Algebra κ R] (t : R) : sectionMatrix T t ∈ T.points R := matrix_map_aeval_mem_points T _

@@ -41,7 +41,7 @@ theorem pderiv_systemRightSide [CharP E p] (n : ℕ) (j k : γ ⊕ β) : pderiv 
   have hp0 : (p : MvPolynomial (γ ⊕ β) K0) = 0 := by
     have h : (p : K0) = 0 := by
       apply Subtype.ext
-      simp [CharP.cast_eq_zero E p]
+      simp
     rw [← map_natCast (C : K0 →+* MvPolynomial (γ ⊕ β) K0), h, map_zero]
   simp only [systemRightSide, map_sum]
   refine Finset.sum_eq_zero fun I _ => ?_

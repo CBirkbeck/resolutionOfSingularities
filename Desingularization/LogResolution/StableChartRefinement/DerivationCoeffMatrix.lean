@@ -63,7 +63,7 @@ theorem derivationMatrix_eq_mul_derivationCoeffMatrix (hD : DualDerivationsExist
       (of fun i i' => Dr i ⟨P (coordInField C'' (chartIdxEquiv C₁ C'' i')), hPE _⟩ / P (nuInField C'' (chartIdxEquiv C₁ C'' i'))) *
       (of fun i' j => P (derivationCoeff hD C'' hd (chartIdxEquiv C₁ C'' i') (coordInField C₁ j) / nuInField C₁ j * nuInField C'' (chartIdxEquiv C₁ C'' i'))) := by
   ext i j
-  simp only [of_apply, mul_apply]
+  simp only [of_apply]
   rw [apply_algHom_eq_sum_mul_apply_coordInField hD C'' hd (derivationCoeff hD C'' hd) (fun l f => coe_derivationCoeff hD C'' hd l f) P hPE (Dr i) (coordInField C₁ j),
     Finset.sum_div]
   refine (Fintype.sum_equiv (chartIdxEquiv C₁ C'') _ _ fun i' => ?_).symm

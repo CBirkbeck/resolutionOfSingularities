@@ -35,7 +35,7 @@ lemma hasseDeriv_sum_smul {ι : Type*} (s : Finset ι) (I : σ →₀ ℕ) (c : 
   ext J
   rw [coeff_hasseDeriv, map_sum, map_sum, Finset.mul_sum]
   refine Finset.sum_congr rfl fun i _ => ?_
-  simp only [coeff_smul, coeff_hasseDeriv, smul_eq_mul]; ring
+  simp only [coeff_smul, coeff_hasseDeriv]; ring
 end
 
 section

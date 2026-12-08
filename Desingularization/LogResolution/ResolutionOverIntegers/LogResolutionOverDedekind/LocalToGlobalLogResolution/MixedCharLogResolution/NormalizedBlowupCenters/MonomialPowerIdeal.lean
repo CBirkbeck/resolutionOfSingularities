@@ -16,7 +16,7 @@ theorem monomial_single (t : ι) : monomial x (Pi.single t 1) = x t := by
   unfold monomial
   rw [Finset.prod_eq_single t]
   · simp
-  · intro b _ hb; simp [Pi.single_apply, hb]
+  · intro b _ hb; simp [hb]
   · simp
 
 omit [Fintype ι] in
@@ -26,7 +26,7 @@ theorem sub_single_add_single {a : ι → ℕ} {t : ι} (h : a t ≠ 0) : a - Pi
   · subst hi
     rw [Pi.add_apply, Pi.sub_apply, Pi.single_eq_same]
     omega
-  · simp [Pi.single_apply, hi]
+  · simp [hi]
 
 theorem monomial_eq_mul_monomial_sub_single {a : ι → ℕ} {t : ι} (h : a t ≠ 0) : monomial x a = x t * monomial x (a - Pi.single t 1) := by
   conv_lhs => rw [← sub_single_add_single h]

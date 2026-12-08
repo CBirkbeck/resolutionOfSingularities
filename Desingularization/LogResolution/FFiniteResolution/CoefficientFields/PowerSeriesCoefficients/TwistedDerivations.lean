@@ -408,7 +408,7 @@ theorem differentialDefectSubalgebra_eq_zero_of_generators (hTc : ∀ g, MvPower
   have hδ : ∀ c, δ c = differentialDefectSubalgebra T C hτC c (fun j => hdC c c.2 j) := fun c => rfl
   have hgenδ : ∀ s (hs : s ∈ G), δ ⟨s, hAC (hG ▸ Algebra.subset_adjoin hs)⟩ = 0 := fun s hs => by
     rw [hδ]; exact hgen s hs
-  have hpC : (p : C) = 0 := Subtype.ext (by simp [hpK])
+  have hpC : (p : C) = 0 := Subtype.ext (by simp)
   have hpow : ∀ y : C, δ (y ^ p) = 0 := by
     intro y
     rw [Derivation.leibniz_pow, ← Nat.cast_smul_eq_nsmul C, hpC, zero_smul]
@@ -620,7 +620,7 @@ theorem hasBoundedDualDerivations_strictDenominatorLocalizationOver (θ0 : K →
     have hp : ∏ i, v (τ i) ^ (Finsupp.single j 1 : Fin n →₀ ℕ) i = v (τ j) := by
       rw [Finset.prod_eq_single j]
       · simp
-      · intro b _ hb; simp [Finsupp.single_apply, Ne.symm hb]
+      · intro b _ hb; simp [Ne.symm hb]
       · simp
     rw [hp] at this; exact this
   have hch : ∀ j g, coeffwiseDerivative T j (θ g) = ∑ i, θ (taylorDerivative T i g) * coeffwiseDerivative T j (θ (τ i)) := fun j g =>

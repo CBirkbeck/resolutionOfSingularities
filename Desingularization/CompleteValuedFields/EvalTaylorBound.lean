@@ -32,7 +32,7 @@ theorem leibniz_monomialEval_add_single (x : Fin j → K) (J : Fin j →₀ ℕ)
       rw [← hJ] at this
       rw [this]; ring
   · have hc : (J + Finsupp.single n 1 : Fin j →₀ ℕ) m = J m := by
-      simp [Finsupp.single_apply, Ne.symm hmn]
+      simp [Ne.symm hmn]
     rw [hc, ite_eq_right hmn, add_zero]
     by_cases h0 : J m = 0
     · simp [h0]
@@ -83,7 +83,7 @@ theorem monomialEval_taylor_bound (a b : Fin j → K) (ha : ∀ m, ‖a m‖ ≤
     {δ : ℝ} (hδ0 : 0 ≤ δ) (hδ : ∀ m, ‖b m - a m‖ ≤ δ) (J : Fin j →₀ ℕ) :
     ‖monomialEval b J - monomialEval a J‖ ≤ δ ∧ ‖monomialEval b J - monomialEval a J - monomialLinearTerm a (b - a) J‖ ≤ δ ^ 2 := by
   induction J using Finsupp.induction with
-  | zero => simp [monomialEval, monomialLinearTerm, hδ0, sq_nonneg]
+  | zero => simp [monomialEval, monomialLinearTerm, hδ0]
   | single_add n k J _ _ ih =>
     clear * - ih ha hb hδ0 hδ
     induction k with

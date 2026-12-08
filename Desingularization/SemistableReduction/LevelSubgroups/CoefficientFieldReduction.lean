@@ -86,7 +86,7 @@ lemma eq_zero_of_sum_C_mul_X_mem_residueIdeal (c : Fin U.M → Desingularization
   let a : Fin U.M → U.K' := fun l => coeff (Finsupp.single l 1) G
   let L : MvPolynomial (Fin U.M) U.K' := ∑ l, C (a l) * X l
   have hLc : ∀ β, coeff β L = ∑ l, if Finsupp.single l 1 = β then a l else 0 := by
-    intro β; rw [coeff_sum]; simp [L, coeff_C_mul, coeff_X]
+    intro β; rw [coeff_sum]; simp [coeff_C_mul, coeff_X]
   have hR : ∀ β, ‖((coeff β (G - L) : U.K') : P)‖ < 1 := by
     intro β
     rw [AddMonoidAlgebra.coeff_sub_apply, hLc]
@@ -105,7 +105,7 @@ lemma eq_zero_of_sum_C_mul_X_mem_residueIdeal (c : Fin U.M → Desingularization
   have hev : evalCoeffField U.K' U.x G = ∑ l, (a l : P) * U.x l + evalCoeffField U.K' U.x (G - L) := by
     have e : G = L + (G - L) := by ring
     conv_lhs => rw [e]
-    simp [evalCoeffField, L, MvPolynomial.eval₂_add, MvPolynomial.eval₂_sum]
+    simp [evalCoeffField, L, MvPolynomial.eval₂_sum]
   have hsmall := norm_evalCoeffField_lt_one U.K' U.x (norm_frame_le_one U) (G - L) hR
   have ha₀' : ‖a l₀‖ = 1 := by
     refine norm_eq_one_of_residue_ne_zero (hG _).1 ?_

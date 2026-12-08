@@ -48,7 +48,7 @@ theorem exists_isFacetFunctional_dual_basis {r n : ℕ} (Q F : AddSubmonoid (Fin
   have hχ : ∀ m, χ m = π (∑ i, m i • t i) := fun _ => rfl
   have hπW : ∀ f ∈ F, π f = 0 := fun f hf => (QuotientAddGroup.eq_zero_iff _).2 (AddSubgroup.subset_closure hf)
   have hcast : ∀ d : Fin n → ℕ, ∑ i, d i • t i = ∑ i, ((d i : ℤ)) • t i := fun d => by
-    simp [natCast_zsmul]
+    simp
   have hdecπ : ∀ a ∈ Q, ∃ d : Fin n → ℕ, π a = χ (fun i => (d i : ℤ)) := by
     intro a ha
     obtain ⟨d, f₁, f₂, h₁, h₂, hs⟩ := hdec a ha

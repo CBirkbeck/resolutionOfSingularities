@@ -85,7 +85,7 @@ lemma norm_coeff_prod_pow_le {D : Fin n → MvPowerSeries (Fin n) P} (hD0 : ∀ 
   have hle : Finsupp.single a 1 ≤ J := by
     intro i; by_cases h : i = a
     · subst h; simp; omega
-    · simp [Finsupp.single_apply, Ne.symm h]
+    · simp [Ne.symm h]
   have hJJ : J = J' + Finsupp.single a 1 := (tsub_add_cancel_of_le hle).symm
   have hdeg : J.degree = J'.degree + 1 := by rw [hJJ, map_add, Finsupp.degree_single]
   have hprod : ∏ i, D i ^ J i = D a * ∏ i, D i ^ J' i := by
@@ -94,7 +94,7 @@ lemma norm_coeff_prod_pow_le {D : Fin n → MvPowerSeries (Fin n) P} (hD0 : ∀ 
     rw [mul_comm]; congr 1
     rw [Finset.prod_eq_single a]
     · simp
-    · intro b _ hb; simp [Finsupp.single_apply, Ne.symm hb]
+    · intro b _ hb; simp [Ne.symm hb]
     · simp
   obtain ⟨b, hb⟩ : ∃ b, J' b ≠ 0 := by
     by_contra h; push Not at h
@@ -135,7 +135,7 @@ lemma isInBox_single {N : ℕ} (hN : 1 ≤ N) (l : Fin n) : IsInBox p N (Finsupp
   have : (Finsupp.single l 1 : Fin n →₀ ℕ) i ≤ 1 := by
     by_cases h : i = l
     · subst h; simp
-    · simp [Finsupp.single_apply, Ne.symm h]
+    · simp [Ne.symm h]
   omega
 
 omit [IsUltrametricDist P] in
@@ -168,7 +168,7 @@ theorem norm_coeff_inverse_le_of_coeffEqOnBox_subst {N : ℕ} (hN : 1 ≤ N) (F 
     rw [hdec, map_add, map_sum, hnl2 m _ (by rw [Finsupp.degree_single]; norm_num), add_zero,
       coeff_X] at this
     rw [Matrix.mul_apply, Matrix.one_apply]
-    simp only [coeff_smul, smul_eq_mul] at this
+    simp only [coeff_smul] at this
     rw [← this]
     by_cases h : m = l
     · subst h; simp
@@ -183,7 +183,7 @@ theorem norm_coeff_inverse_le_of_coeffEqOnBox_subst {N : ℕ} (hN : 1 ≤ N) (F 
       · rw [coeff_nonlinearPart_of_degree_lt_two hF0 hE1 m J hJ0 hJ, norm_zero]
     · have hJ0 : J ≠ 0 := by rintro rfl; simp at hJ
       have : coeff J (nonlinearPart F M m) = coeff J (F m) := by
-        simp only [nonlinearPart, map_sub, map_sum, coeff_smul, coeff_X_of_two_le_degree (K := J) (by omega), smul_zero, mul_zero,
+        simp only [nonlinearPart, map_sub, map_sum, coeff_smul, coeff_X_of_two_le_degree (K := J) (by omega), mul_zero,
           Finset.sum_const_zero, sub_zero]
       rw [this]; exact hF m J hJ0
   have hβ0 : 0 < β := by linarith
@@ -232,7 +232,7 @@ theorem norm_coeff_inverse_le_of_coeffEqOnBox_subst {N : ℕ} (hN : 1 ≤ N) (F 
     intro m
     have := hX m K hK
     rw [coeff_X_of_two_le_degree (by omega), hdec, map_add, map_sum] at this
-    simp only [coeff_smul, smul_eq_mul] at this
+    simp only [coeff_smul] at this
     exact eq_neg_of_add_eq_zero_left this.symm
   have hDi : coeff K (D i) = -∑ m, L i m * coeff K (subst D (nonlinearPart F M m)) := by
     have : coeff K (D i) = ∑ m, L i m * ∑ j, M m j * coeff K (D j) := by

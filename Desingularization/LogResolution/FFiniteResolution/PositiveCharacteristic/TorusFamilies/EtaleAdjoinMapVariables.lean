@@ -47,7 +47,7 @@ theorem monomialAdjoin_appendUnits_eq_adjoinMapVars (i : K 鈫掆倫[k] K') {m : 鈩
           funext j; simp
         rw [h0, laurentMonomial_zero, map_one, one_mul, Finset.prod_eq_single b]
         路 simp
-        路 intro c _ hc; simp [Pi.single_apply, hc]
+        路 intro c _ hc; simp [hc]
         路 simp
 
 end

@@ -12,7 +12,7 @@ private lemma sum_C_diagonal_mul_X {R : Type u} [CommRing R] {m : ℕ} (w : Fin 
       MvPolynomial.C (w a) * MvPolynomial.X a := by
   rw [Finset.sum_eq_single a]
   · simp
-  · intro b _ hb; simp [Matrix.diagonal_apply, Ne.symm hb]
+  · intro b _ hb; simp [Ne.symm hb]
   · simp
 
 private lemma coeff_linearSubst_diagonal {R : Type u} [CommRing R] {m : ℕ} (w : Fin m → R) (G : MvPolynomial (Fin m) R)
@@ -44,7 +44,7 @@ private lemma linearSubst_mul {R : Type u} [CommRing R] {m : ℕ} (A B : Matrix 
     Matrix.mul_apply, Finset.mul_sum, Finset.sum_mul]
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun l _ => Finset.sum_congr rfl fun c _ => ?_
-  simp [map_mul, mul_assoc]
+  simp [mul_assoc]
 
 private lemma linearSubst_one {R : Type u} [CommRing R] {m : ℕ} (G : MvPolynomial (Fin m) R) : linearSubst 1 G = G := by
   show _ = AlgHom.id R _ G
@@ -433,7 +433,7 @@ lemma monomial_update (z : Fin n → F) (I : Fin n → Fin p) (i : Fin n) (v : F
       Function.update (fun j => z j ^ (I j : ℕ)) i (z i ^ (v : ℕ)) := by
     funext j; by_cases h : j = i
     · subst h; simp
-    · simp [Function.update_apply, h]
+    · simp [h]
   rw [this, Finset.prod_update_of_mem (Finset.mem_univ _)]
 
 omit [Fact (Nat.Prime p)] in
@@ -463,12 +463,12 @@ def updateAddOneEquiv (i : Fin n) : (Fin n → Fin p) ≃ (Fin n → Fin p) wher
     classical
     funext j; by_cases h : j = i
     · subst h; simp
-    · simp [Function.update_apply, h]
+    · simp [h]
   right_inv I := by
     classical
     funext j; by_cases h : j = i
     · subst h; simp
-    · simp [Function.update_apply, h]
+    · simp [h]
 
 end
 

@@ -23,7 +23,7 @@ theorem monomial_single {r : ℕ} (e : Fin r → Kˣ) (i : Fin r) : zpowMonomial
   simp only [zpowMonomial]
   rw [Finset.prod_eq_single i]
   · simp
-  · intro j _ hj; simp [Pi.single_apply, hj]
+  · intro j _ hj; simp [hj]
   · simp
 
 theorem monomial_const_one_eq_prod {r : ℕ} (e : Fin r → Kˣ) : zpowMonomial e (fun _ => 1) = ∏ i, (e i : K) := by

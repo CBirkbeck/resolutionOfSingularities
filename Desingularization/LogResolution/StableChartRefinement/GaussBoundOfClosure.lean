@@ -33,7 +33,7 @@ theorem isGaussTuple_of_gaussBound {L E : IntermediateField k Ω} (ρ : L →ₐ
     refine le_antisymm (hs i) ?_
     have h := hG (X i) (Finsupp.single i 1)
     have e1 : ∏ j, (R : ℝ) ^ (Finsupp.single i 1 : Fin e →₀ ℕ) j = R := by
-      rw [Finset.prod_eq_single i (fun j _ hj => by simp [Finsupp.single_apply, Ne.symm hj])
+      rw [Finset.prod_eq_single i (fun j _ hj => by simp [Ne.symm hj])
         (by simp)]
       simp
     rw [e1, coeff_X, ite_eq_left rfl, eval₂_X, map_one, norm_one, one_mul] at h

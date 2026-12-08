@@ -146,7 +146,7 @@ lemma coeff_single_one_aeval_translate (b : Fin m → P) (k : Fin m) (p : MvPoly
       ring
     · rw [ite_eq_right, Pi.single_eq_of_ne hl, map_zero]
       · ring
-      · intro h; have := h l; simp [Finsupp.single_apply, hl] at this
+      · intro h; have := h l; simp [hl] at this
 
 end
 

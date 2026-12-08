@@ -65,7 +65,7 @@ theorem OrthonormalSpanningBasis.fiberNorm_zero_eq (hT : TaylorProperties Y) {r 
   set H := ∑ l, y l • E l with hH
   have hE : ∀ l I, ‖coeff I (E l)‖ ≤ 1 := fun l I => (norm_coeff_fiberAtZero_le Y _ I).trans (O.orth.1 l)
   have hcoeffH : ∀ I, coeff I H = ∑ l, y l * coeff I (E l) := fun I => by
-    rw [hH, map_sum]; simp [MvPowerSeries.coeff_smul]
+    rw [hH, map_sum]; simp
   have hup : ∀ I, ‖coeff I H‖ ≤ ‖y‖ := fun I => by
     rw [hcoeffH]
     refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg (norm_nonneg _) fun l _ => ?_
@@ -90,7 +90,7 @@ theorem OrthonormalSpanningBasis.fiberNorm_zero_eq (hT : TaylorProperties Y) {r 
   have hco : ∀ I, coeff I (∑ b, y b • ∑ l, (O.A b l : P) • Ψ (h (O.ι l))) =
       coeff (Finsupp.mapDomain e I) H := fun I => by
     rw [hcoeffH]
-    simp only [map_sum, MvPowerSeries.coeff_smul, hΨ, hEdef, O.fiberAtZero_basisVec hT, smul_eq_mul, coeff_restrictFiber, coeff_fiberAt_zero]
+    simp only [map_sum, MvPowerSeries.coeff_smul, hΨ, hEdef, O.fiberAtZero_basisVec hT, coeff_restrictFiber, coeff_fiberAt_zero]
   have hGH : Desingularization.NonarchimedeanAnalysis.supNorm (subst c G) = Desingularization.NonarchimedeanAnalysis.supNorm H := by
     rw [hsub]
     unfold Desingularization.NonarchimedeanAnalysis.supNorm

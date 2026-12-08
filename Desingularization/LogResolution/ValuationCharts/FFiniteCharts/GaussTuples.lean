@@ -23,7 +23,7 @@ theorem isGaussTuple_fin_one_of_isGaussVariable {K : IntermediateField k Ω} {a 
   · rw [MvPolynomial.notMem_support_iff.1 hd]; simp
   set G : Polynomial Ω := ∑ e ∈ P.support, C ((P.coeff e : K) : Ω) * X ^ e 0 with hGd
   have hc : ∀ m, G.coeff m = ∑ e ∈ P.support, if m = e 0 then ((P.coeff e : K) : Ω) else 0 := fun m => by
-    simp [G, finsetSum_coeff, coeff_C_mul_X_pow]
+    simp [G]
   have hK : ∀ m, G.coeff m ∈ K := fun m => by
     rw [hc]; exact sum_mem fun e _ => by split_ifs; exacts [(P.coeff e).2, zero_mem _]
   have h1 : G.coeff (d 0) = (P.coeff d : K) := by

@@ -486,8 +486,7 @@ lemma coeff_substInl_normalizedSeries (hF : IsCoefficientField F₁) {ι J : Typ
     intro x
     have hmono : monomialValue (Sum.elim y w) (Finsupp.sumFinsuppEquivProdFinsupp.symm x) =
         monomialValue y x.1 * monomialValue w x.2 := by
-      simp [monomialValue, Fintype.prod_sum_type, Finsupp.sumFinsuppEquivProdFinsupp_symm_inl,
-        Finsupp.sumFinsuppEquivProdFinsupp_symm_inr]
+      simp [monomialValue, Fintype.prod_sum_type]
     unfold normalizedSeries
     rw [coeff_mk, Equiv.apply_symm_apply, Equiv.apply_symm_apply, hmono]
     push_cast
@@ -644,7 +643,7 @@ lemma coeff_aevalLastVar {K : Type*} [Field K] {a : ℕ} (p : MvPolynomial (Fin 
         ext k
         by_cases hk : k = Fin.last a
         · subst hk; simp
-        · rw [hu k hk]; simp [Finsupp.single_apply, Ne.symm hk]
+        · rw [hu k hk]; simp [Ne.symm hk]
       rw [Fintype.prod_eq_single (Fin.last a) (fun k hk => by rw [hu k hk, pow_zero])]
       simp only [↓reduceIte, Polynomial.algebraMap_eq, Polynomial.coeff_C_mul_X_pow]
       by_cases hj : j = u (Fin.last a)
@@ -663,8 +662,8 @@ lemma coeff_aevalLastVar {K : Type*} [Field K] {a : ℕ} (p : MvPolynomial (Fin 
       intro h
       apply huk
       rw [h]
-      simp [Finsupp.single_apply, Ne.symm hk]
-  | add p q hp hq => simp [map_add, Polynomial.coeff_add, hp, hq]
+      simp [Ne.symm hk]
+  | add p q hp hq => simp [map_add, hp, hq]
 
 lemma aevalLastVar_prodLinearFormsPow {K : Type*} [Field K] {a : ℕ} (A : Matrix (Fin (a + 1)) (Fin (a + 1)) K)
     (d : Fin (a + 1) →₀ ℕ) :

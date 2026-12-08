@@ -193,21 +193,21 @@ lemma substPoint_mul (hF : IsCoefficientField F₁) {k a : ℕ} (y : Fin k → �
     (fun x => (Finsupp.sumFinsuppEquivProdFinsupp.symm (x.2.1, x.1.1),
       Finsupp.sumFinsuppEquivProdFinsupp.symm (x.2.2, x.1.2))) ?_ ?_ ?_ ?_ ?_
   · intro q hq
-    simp only [Finset.mem_coe, Finset.HasAntidiagonal.mem_antidiagonal] at hq
+    simp only [Finset.HasAntidiagonal.mem_antidiagonal] at hq
     have h2 := congrArg Finsupp.sumFinsuppEquivProdFinsupp hq
     rw [sumFinsuppEquivProdFinsupp_add, Equiv.apply_symm_apply] at h2
-    simp only [Finset.mem_coe, Finset.mem_product, Finset.HasAntidiagonal.mem_antidiagonal]
+    simp only [Finset.mem_product, Finset.HasAntidiagonal.mem_antidiagonal]
     exact ⟨congrArg Prod.snd h2, congrArg Prod.fst h2⟩
   · intro x hx
-    simp only [Finset.mem_coe, Finset.mem_product, Finset.HasAntidiagonal.mem_antidiagonal] at hx
-    simp only [Finset.mem_coe, Finset.HasAntidiagonal.mem_antidiagonal]
+    simp only [Finset.mem_product, Finset.HasAntidiagonal.mem_antidiagonal] at hx
+    simp only [Finset.HasAntidiagonal.mem_antidiagonal]
     rw [← sumFinsuppEquivProdFinsupp_symm_add, Prod.mk_add_mk, hx.1, hx.2]
   · intro q _
     simp
   · intro x _
     simp
   · intro q hq
-    simp only [Finset.mem_coe, Finset.HasAntidiagonal.mem_antidiagonal] at hq
+    simp only [Finset.HasAntidiagonal.mem_antidiagonal] at hq
     have h2 := congrArg Finsupp.sumFinsuppEquivProdFinsupp hq
     rw [sumFinsuppEquivProdFinsupp_add, Equiv.apply_symm_apply] at h2
     have hn : (Finsupp.sumFinsuppEquivProdFinsupp q.1).1 + (Finsupp.sumFinsuppEquivProdFinsupp q.2).1 = n :=
@@ -326,7 +326,7 @@ lemma mem_span_X_of_constantCoeff_eq_zero {σ R : Type*} [CommRing R] [Fintype �
       · exact h
       · intro i _
         rw [ite_eq_right]
-        simp [Finsupp.single_le_iff]
+        simp
   rw [hx]
   exact Ideal.sum_mem _ (fun i _ => Ideal.mul_mem_right _ _ (Ideal.subset_span ⟨i, rfl⟩))
 
@@ -377,7 +377,7 @@ lemma equivMapDomain_optionElim_zero {K a : ℕ} (j : ℕ) :
   · simp [sumFinSuccEquivOption]
   · refine Fin.lastCases ?_ (fun t => ?_) t
     · simp [sumFinSuccEquivOption]
-    · simp [sumFinSuccEquivOption, Finsupp.single_apply, (Fin.castSucc_lt_last t).ne]
+    · simp [sumFinSuccEquivOption, (Fin.castSucc_lt_last t).ne]
 
 lemma coeff_eq_coeff_mvPowerSeriesEquivPowerSeriesLast {R : Type*} [CommRing R] {K a : ℕ} (G : MvPowerSeries (Fin K ⊕ Fin (a + 1)) R)
     (p : Fin K ⊕ Fin (a + 1) →₀ ℕ) :

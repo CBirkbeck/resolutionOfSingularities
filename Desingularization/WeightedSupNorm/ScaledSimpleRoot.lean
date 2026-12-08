@@ -61,7 +61,7 @@ theorem exists_mul_simpleRoot_monic_integral (Kc : Subfield Kb) (hsmall : ∀ r 
   · intro h0
     have e := congrArg (fun q => q.eval θ₀) (congrArg derivative (scaleRoots_comp_C_mul_X μ c))
     simp only [derivative_comp, derivative_C_mul, derivative_X, eval_mul, eval_C,
-      eval_comp, eval_X, eval_one, mul_one] at e
+      eval_comp, eval_X, mul_one] at e
     rw [h0, mul_zero] at e
     exact hμ' ((mul_eq_zero.1 e.symm).resolve_left (pow_ne_zero _ hc0))
 

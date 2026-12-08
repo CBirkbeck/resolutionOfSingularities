@@ -276,8 +276,8 @@ lemma totalDegreeLE_substFamily (s : Fin F.e0 ⊕ Fin F.e'') : TotalDegreeLE (su
   · exact h0
   · refine totalDegreeLE_add ?_ (totalDegreeLE_sum _ _ fun l _ => ?_)
     · rcases h : F.ssIdx b with l | r
-      · simp only [yPart, h, Sum.elim_inl]; exact h0
-      · simp only [yPart, h, Sum.elim_inr]; exact totalDegreeLE_X _
+      · simp only [yPart, Sum.elim_inl]; exact h0
+      · simp only [yPart, Sum.elim_inr]; exact totalDegreeLE_X _
     · split_ifs
       · exact h0
       · simpa using totalDegreeLE_mul (totalDegreeLE_C (ze' b l) 0) (totalDegreeLE_X (Sum.inl l))
@@ -289,8 +289,8 @@ lemma weightedCoeffBounded_substFamily {w : Fin F.m ⊕ Fin F.M1 → ℝ} (hw : 
   · exact weightedCoeffBounded_zero hθ
   · refine weightedCoeffBounded_add hw ?_ (weightedCoeffBounded_sum hw _ _ hθ fun l _ => ?_)
     · rcases h : F.ssIdx b with l | r
-      · simp only [yPart, h, Sum.elim_inl]; exact weightedCoeffBounded_zero hθ
-      · simp only [yPart, h, Sum.elim_inr]; exact weightedCoeffBounded_mono (weightedCoeffBounded_X hw _) (hY r)
+      · simp only [yPart, Sum.elim_inl]; exact weightedCoeffBounded_zero hθ
+      · simp only [yPart, Sum.elim_inr]; exact weightedCoeffBounded_mono (weightedCoeffBounded_X hw _) (hY r)
     · split_ifs
       · exact weightedCoeffBounded_zero hθ
       · exact weightedCoeffBounded_mono (weightedCoeffBounded_C_mul_X hw _ _) ((mul_le_mul_of_nonneg_right (hze b l) (hw _)).trans (hX l))
@@ -354,7 +354,7 @@ lemma frameLinearForms_coordPBasisIndex (Bm : Matrix (Fin F.m) (Fin F.m) M1) (hd
       subst hl
       simp [frameCoordInl, add_comm]
     · have hl : l' ≠ ⟨0, F.m_pos⟩ := fun h' => h (by rw [h'])
-      simp [frameCoordInl, h, hl, Pi.single_apply]
+      simp [frameCoordInl, h, hl]
   rw [Finset.sum_congr rfl fun l' _ => hterm l', Finset.sum_add_distrib, Finset.sum_ite_eq']
   simp
 

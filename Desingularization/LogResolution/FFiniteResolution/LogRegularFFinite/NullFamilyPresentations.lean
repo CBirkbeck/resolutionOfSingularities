@@ -1171,7 +1171,7 @@ theorem presentationsCommute_of_isTorusPresentation (p : ℕ) [Fact p.Prime] [Ch
     by_cases hle : Finsupp.single (Sum.inr a) 1 ≤ d
     · rw [ite_eq_left hle]
       have he1 : (Finsupp.sumFinsuppEquivProdFinsupp (d - Finsupp.single (Sum.inr a) 1)).1 = 0 := by
-        ext i; simp [Finsupp.fst_sumFinsuppEquivProdFinsupp, hinl]
+        ext i; simp [hinl]
       rw [he1, coeff_zero_eq_constantCoeff_apply, hW1]
       by_cases hd : d = Finsupp.single (Sum.inr a) 1
       · rw [ite_eq_left hd, ite_eq_left]
@@ -1270,7 +1270,7 @@ theorem firstOrderCoeff_mul {σ : Type} (φ : L →+* MvPowerSeries σ L) (h0 : 
   simp only [firstOrderCoeff_apply, map_mul, coeff_mul, Finsupp.antidiagonal_single, Finset.sum_map]
   have e : (Finset.HasAntidiagonal.antidiagonal (1 : ℕ)) = {(0, 1), (1, 0)} := by decide
   rw [e, Finset.sum_insert (by decide), Finset.sum_singleton]
-  simp [← coeff_zero_eq_constantCoeff_apply, h0]
+  simp [h0]
   ring
 
 theorem firstOrderCoeff_one {σ : Type} (φ : L →+* MvPowerSeries σ L) (s : σ) : firstOrderCoeff φ s 1 = 0 := by
@@ -1357,7 +1357,7 @@ theorem sumFinsuppEquivProdFinsupp_single_inr {α β : Type} (b : β) :
 
 theorem sumFinsuppEquivProdFinsupp_zero {α β : Type} :
     Finsupp.sumFinsuppEquivProdFinsupp (0 : α ⊕ β →₀ ℕ) = (0, 0) := by
-  refine Prod.ext ?_ ?_ <;> ext x <;> simp [Finsupp.fst_sumFinsuppEquivProdFinsupp, Finsupp.snd_sumFinsuppEquivProdFinsupp]
+  refine Prod.ext ?_ ?_ <;> ext x <;> simp
 
 theorem compExpansion_zero {σ₁ σ₂ : Type} (τ₁ : L → MvPowerSeries σ₁ L) (τ₂ : L → MvPowerSeries σ₂ L) (f : L) :
     compExpansion τ₁ τ₂ f 0 = coeff 0 (τ₁ (coeff 0 (τ₂ f))) := by
@@ -2497,7 +2497,7 @@ theorem spanIn_subset_integralClosureIdeal (R : Subalgebra k L) (I : Set L) : sp
   intro f hf
   refine ⟨1, fun n => if n = 1 then -f else 0, one_pos, fun n => ?_, ?_⟩
   · by_cases h : n = 1
-    · subst h; simp only [ite_eq_left rfl, pow_one]
+    · subst h; simp only [pow_one]
       exact Submodule.neg_mem _ (Submodule.subset_span hf)
     · simp only [ite_eq_right h]; exact Submodule.zero_mem _
   · simp

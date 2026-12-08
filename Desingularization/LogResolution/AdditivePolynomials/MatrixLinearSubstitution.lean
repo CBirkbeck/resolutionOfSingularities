@@ -31,7 +31,7 @@ lemma linearSubstOfMatrix_coeff_zero (h0 : γ.map (fun f => f.coeff 0) = 1) (Q :
   have key : ((Polynomial.constantCoeff).comp (linearSubstOfMatrix γ).toRingHom : MvPolynomial (Fin m) κ →+* _) =
       RingHom.id _ := by
     apply MvPolynomial.ringHom_ext
-    · intro c; simp [linearSubstOfMatrix_C]
+    · intro c; simp
     · intro a
       simp only [RingHom.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe, RingHom.id_apply,
         Polynomial.constantCoeff_apply]
@@ -158,7 +158,7 @@ theorem linearSubstOfMatrix_coeff_comp_coeff {γ : Matrix (Fin m) (Fin m) (Polyn
       taylorShift.comp (linearSubstOfMatrix γ).toRingHom := by
     apply MvPolynomial.ringHom_ext
     · intro c
-      simp [linearSubstOfMatrix_C, taylorShift]
+      simp [taylorShift]
     · intro a
       apply Polynomial.ext
       intro k

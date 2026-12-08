@@ -45,9 +45,9 @@ theorem chartUnits_mem {R : Subalgebra k K} {πR : Set K} (C : LogCoordinates R 
   have h := C.mem (Pi.single i 1) ((hC _).2 fun j => by
     by_cases hj : j = i
     · subst hj; simp
-    · simp [Pi.single_apply, hj])
-  rw [coe_prod_zpow_eq_prod_pow_toNat C.e _ (fun j => by by_cases hj : j = i <;> simp [Pi.single_apply, hj])] at h
-  rwa [Finset.prod_eq_single i (fun j _ hj => by simp [Pi.single_apply, hj]) (by simp), Pi.single_eq_same,
+    · simp [hj])
+  rw [coe_prod_zpow_eq_prod_pow_toNat C.e _ (fun j => by by_cases hj : j = i <;> simp [hj])] at h
+  rwa [Finset.prod_eq_single i (fun j _ hj => by simp [hj]) (by simp), Pi.single_eq_same,
     Int.toNat_one, pow_one] at h
 
 theorem toFun_prod_zpow_chartUnits {R : Subalgebra k K} {πR : Set K} (C : LogCoordinates R πR) (hC : ∀ a, a ∈ C.Q ↔ ∀ i, 0 ≤ a i)

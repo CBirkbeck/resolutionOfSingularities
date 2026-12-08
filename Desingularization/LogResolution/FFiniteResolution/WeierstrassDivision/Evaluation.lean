@@ -414,7 +414,7 @@ theorem nonzeroReductionSupNormOne (hF : IsCoefficientField F₁) : NonzeroReduc
     push_cast
     rw [Finset.mul_sum]
     refine Finset.sum_congr rfl fun m hm => ?_
-    simp only [main, ite_eq_left hm]
+    simp only [ite_eq_left hm]
     rw [hzm, (hS m).1 hm]; ring
   have hsf := summable_mul_prod_pow_of_bounded z hzl _ 1 hfc
   have hsmain : Summable main := summable_of_ne_finset_zero (s := S) (fun m hm => ite_eq_right hm)

@@ -27,7 +27,7 @@ theorem derivationMatrix_eq_mul (hD : DualDerivationsExistUnique k Ω (normValua
       (of fun i i' => Dr i ⟨P (coordInField C'' (indexEquiv C₁ C'' i')), hPE _⟩ / P (chartNu C'' (indexEquiv C₁ C'' i'))) *
       (of fun i' j => P (derivDivNu hD C'' hd (indexEquiv C₁ C'' i') (coordInField C₁ j) / chartNu C₁ j * chartNu C'' (indexEquiv C₁ C'' i'))) := by
   ext i j
-  simp only [of_apply, mul_apply]
+  simp only [of_apply]
   rw [derivation_map_eq_sum_coordInField hD C'' hd (derivDivNu hD C'' hd) (fun l f => coe_derivDivNu hD C'' hd l f) P hPE (Dr i) (coordInField C₁ j),
     Finset.sum_div]
   refine (Fintype.sum_equiv (indexEquiv C₁ C'') _ _ fun i' => ?_).symm

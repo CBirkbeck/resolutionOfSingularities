@@ -178,7 +178,7 @@ theorem chainRuleValue_X (v : ι → Ω) (ℓ : ι → Fin m → Ω) (j : ι) : 
   simp only [chainRuleValue, pderiv_X]
   rw [Finset.sum_eq_single j]
   · simp
-  · intro b _ hb; simp [Pi.single_apply, hb.symm]
+  · intro b _ hb; simp [hb.symm]
   · simp
 
 theorem exists_isFirstOrderExpansion_and_isCloseWithin_aeval (G : MvPolynomial ι Ω) (c₀ : ℝ) (hc₀ : 1 ≤ c₀) : ∃ c : ℝ, 1 ≤ c ∧

@@ -131,7 +131,7 @@ theorem mapCoeffsFlatten_X (τ₁ : K →ₐ[(⊥ : Subfield k)] MvPowerSeries �
     · rintro ⟨h1, h2⟩
       apply (sumExponentEquiv σ σ').injective
       refine Prod.ext ?_ ?_
-      · rw [h1]; ext x; simp [Finsupp.single_apply]
+      · rw [h1]; ext x; simp
       · rw [h2]; ext x; simp [Finsupp.single_apply]
   by_cases h2 : (sumExponentEquiv σ σ' d).2 = Finsupp.single i 1 <;> by_cases h1 : (sumExponentEquiv σ σ' d).1 = 0 <;>
     simp_all [coeff_one]

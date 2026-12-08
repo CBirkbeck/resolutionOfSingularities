@@ -145,7 +145,7 @@ theorem coeff_substFirstVariable_mul_X (f : PowerSeries K) (j : Fin n) (D : Opti
         by_cases hij : i = j
         · subst hij
           simp [ha]
-        · simp [Finsupp.single_apply, hij, Ne.symm hij, hb i hij]
+        · simp [hij, hb i hij]
     by_cases h2 : D (some j) = 1 ∧ ∀ i, i ≠ j → D (some i) = 0
     · rw [ite_eq_left (hs.2 h2), ite_eq_left ⟨h1, h2.2⟩, ite_eq_left h2.1]
       simp
@@ -194,7 +194,7 @@ theorem coeff_linearPart_of_degree_ne_one (θ : K →ₐ[k] PowerSeries K) (T : 
       by_cases hij : i' = j
       · subst hij
         simp [h2]
-      · simp [Finsupp.single_apply, hij, Ne.symm hij, h1.2 i' hij]
+      · simp [hij, h1.2 i' hij]
     rw [this]
     simp
   · rfl

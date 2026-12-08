@@ -57,7 +57,7 @@ theorem moveChain_mul_wordWeight_eq {OK : (K →ₐ[k] Desingularization.Absorbi
     rcases x with ⟨⟨i, b⟩, j⟩ | b
     · cases b
       · have e := hχ i Q₁ hQ₁ _ _ (isTransformedEmbedding_symm (T i) hs)
-        simp only [wordWeight, List.map_cons, List.prod_cons, letterWeight, ite_true, ite_false] at ih1 ih2 ⊢
+        simp only [wordWeight, List.map_cons, List.prod_cons, letterWeight, ite_true] at ih1 ih2 ⊢
         simp only [Bool.false_eq_true, ite_false, one_mul] at ih2 ⊢
         refine ⟨?_, ih2⟩
         rw [e, mul_left_comm, ih1]; ring

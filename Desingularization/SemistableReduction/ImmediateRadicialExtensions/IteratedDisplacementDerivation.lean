@@ -15,7 +15,7 @@ lemma coeff_single_X_mul (a b : Fin j) (y : Desingularization.NonarchimedeanAnal
   · rw [ite_eq_right h, ite_eq_right]
     intro hle
     have := hle a
-    simp [Finsupp.single_apply, Ne.symm h] at this
+    simp [Ne.symm h] at this
 
 lemma coeff_single_X_sq_mul (a b : Fin j) (y : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :
     coeff (Finsupp.single b 1) ((X a : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) ^ 2 * y) = 0 := by

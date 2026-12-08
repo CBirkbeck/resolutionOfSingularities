@@ -487,14 +487,14 @@ private def coprodSwapAssocIso (A F T : Scheme.{u}) : A ⨿ (T ⨿ F) ≅ (A ⨿
   inv := coprodSwapAssocInv A F T
   hom_inv_id := by
     refine coprod.hom_ext ?_ ?_
-    · simp [coprodSwapAssocHom, coprodSwapAssocInv, coprod.inl_desc, coprod.inr_desc]
+    · simp [coprodSwapAssocHom, coprodSwapAssocInv]
     · refine coprod.hom_ext ?_ ?_ <;>
-        simp [coprodSwapAssocHom, coprodSwapAssocInv, coprod.inl_desc, coprod.inr_desc]
+        simp [coprodSwapAssocHom, coprodSwapAssocInv]
   inv_hom_id := by
     refine coprod.hom_ext ?_ ?_
     · refine coprod.hom_ext ?_ ?_ <;>
-        simp [coprodSwapAssocHom, coprodSwapAssocInv, coprod.inl_desc, coprod.inr_desc]
-    · simp [coprodSwapAssocHom, coprodSwapAssocInv, coprod.inl_desc, coprod.inr_desc]
+        simp [coprodSwapAssocHom, coprodSwapAssocInv]
+    · simp [coprodSwapAssocHom, coprodSwapAssocInv]
 
 private theorem coprodSwapAssocIso_hom (A F T : Scheme.{u}) :
     (coprodSwapAssocIso A F T).hom = coprodSwapAssocHom A F T := rfl
@@ -526,11 +526,9 @@ theorem isBlowupAlongIdealSheaf_totalTransition_of_coprod_desc (i : ℕ)
           coprod.map (coprod.desc (S.strictTransformMap i) (S.detachedι i)) (𝟙 (S.detachedCoprod i)) =
         S.totalTransition i := by
     refine coprod.hom_ext ?_ ?_
-    · simp [coprodSwapAssocIso_hom, coprodSwapAssocHom, EmbeddedBlowupSequence.totalTransition,
-        coprod.inl_desc, coprod.inr_desc]
+    · simp [coprodSwapAssocIso_hom, coprodSwapAssocHom, EmbeddedBlowupSequence.totalTransition]
     · refine coprod.hom_ext ?_ ?_ <;>
-        simp [coprodSwapAssocIso_hom, coprodSwapAssocHom, EmbeddedBlowupSequence.totalTransition,
-          coprod.inl_desc, coprod.inr_desc]
+        simp [coprodSwapAssocIso_hom, coprodSwapAssocHom, EmbeddedBlowupSequence.totalTransition]
   have hfin := hmap.iso_hom_comp
     (coprodSwapAssocIso (S.strictTransform (i + 1)) (S.detachedScheme i) (S.detachedCoprod i))
   rw [hcomp] at hfin

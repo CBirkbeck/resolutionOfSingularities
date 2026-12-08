@@ -41,7 +41,7 @@ variable {E : Type u} [NormedField E] {m : ℕ}
 
 lemma monomial_nsmul (w : Fin m → E) (n : ℕ) (N : Fin m →₀ ℕ) : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval w (n • N) = Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval w N ^ n := by
   induction n with
-  | zero => simp [zero_nsmul, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval_zero]
+  | zero => simp [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval_zero]
   | succ n ih => rw [succ_nsmul, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval_add, ih, pow_succ]
 
 lemma monomial_multiIndexOfFin {p : ℕ} (w : Fin m → E) (J : Fin m → Fin p) : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval w (multiIndexOfFin J) = ∏ k, w k ^ (J k : ℕ) := by

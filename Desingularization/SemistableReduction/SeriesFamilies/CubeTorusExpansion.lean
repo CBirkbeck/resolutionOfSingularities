@@ -97,7 +97,7 @@ theorem exists_torus_expand_of_isCube (A B : LocalizedFrame k) (i : A.K →ₐ[k
     exact congrArg (fun φ : A.K →+* MvPowerSeries (Fin B.c.tor.N) B.K => φ f) hall
   · have hw : v a ∈ B.F.G.pc (fun b => Sum.elim (0 : Fin A.j → ℤ) (Pi.single a 1 : ι → ℤ) (σ b)) := by
       have := hwt 0 (Pi.single a 1) 1 A.F.G.one
-      rwa [map_one, one_mul, Fintype.prod_eq_single a (fun b hb => by simp [Pi.single_apply, hb]),
+      rwa [map_one, one_mul, Fintype.prod_eq_single a (fun b hb => by simp [hb]),
         Pi.single_eq_same, zpow_one] at this
     have h1 := hτB _ (v a) hw
     have hE : ∀ b, Sum.elim (0 : Fin A.j → ℤ) (Pi.single a 1 : ι → ℤ) (σ (Fin.cast hB b)) =
@@ -108,7 +108,7 @@ theorem exists_torus_expand_of_isCube (A B : LocalizedFrame k) (i : A.K →ₐ[k
       · rw [ha']
         by_cases haa : a' = a
         · subst haa; simp
-        · rw [ite_eq_right (fun h => haa (hs h))]; simp [Pi.single_apply, haa]
+        · rw [ite_eq_right (fun h => haa (hs h))]; simp [haa]
     simp only [hE] at h1
     have p0 : ∏ b : Fin B.c.tor.N, ((1 : MvPowerSeries (Fin B.c.tor.N) B.K) + X b) ^
         (-(if b = s a then (1 : ℤ) else 0)).toNat = 1 :=

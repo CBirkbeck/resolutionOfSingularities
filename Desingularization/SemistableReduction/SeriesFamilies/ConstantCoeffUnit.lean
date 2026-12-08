@@ -31,7 +31,7 @@ lemma laurentMonomial_add_single {r : ℕ} (e : Fin r → Kˣ) (b : Fin r → �
   congr 1
   rw [Finset.prod_eq_single i]
   · simp
-  · intro j _ hj; simp [Pi.single_apply, hj]
+  · intro j _ hj; simp [hj]
   · simp
 
 lemma one_mem_mono (π : Desingularization.LogRegularModels.IdealSheaf k K) (z : Subalgebra k K) (hπ : π z ⊆ z) : (1 : K) ∈ Desingularization.LogRegularModels.monomials π z := by

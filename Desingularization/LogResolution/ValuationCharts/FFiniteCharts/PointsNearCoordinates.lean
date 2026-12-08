@@ -122,7 +122,7 @@ theorem isDualDerivations_apply_eq_logNormalizer_mul [Fact (ringExpChar Ω).Prim
     simp only [map_add, hx, hy, Subalgebra.coe_add]; ring
   · intro x y hx hy
     rw [map_mul, Derivation.leibniz, Derivation.leibniz, hx, hy]
-    simp only [Algebra.smul_def, IntermediateField.algebraMap_apply, hι, smul_eq_mul, Subalgebra.coe_add,
+    simp only [Algebra.smul_def, IntermediateField.algebraMap_apply, hι, Subalgebra.coe_add,
       Subalgebra.coe_mul, Algebra.algebraMap_self, RingHom.id_apply]
     ring
   · intro i

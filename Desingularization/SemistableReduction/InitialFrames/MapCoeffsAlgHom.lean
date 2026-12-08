@@ -62,7 +62,7 @@ lemma supNorm_map_of_isometry (g : P ≃ₐ[k] P) (hg : ∀ x, ‖g x‖ = ‖x�
 
 omit [IsUltrametricDist P] in
 lemma map_algHomId (F : MvPowerSeries σ P) : MvPowerSeries.map ((AlgHom.id k P : P →ₐ[k] P) : P →+* P) F = F := by
-  ext I; simp [coeff_map]
+  ext I; simp
 
 end
 

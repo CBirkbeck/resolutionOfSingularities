@@ -58,7 +58,7 @@ lemma exists_approx_sum_comp_mul {θ : ℝ} (hθ : 0 < θ) (hmono : ∀ J, IsApp
   classical
   by_cases h0 : Desingularization.NonarchimedeanAnalysis.supNorm f = 0
   · refine ⟨0, fun u => ⟨Desingularization.SemistableReduction.UniversalPolydiscs.TateAlgebraEvaluation.isRestricted_zero, by simp [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_zero, h0]⟩, ?_⟩
-    rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.eq_zero_of_supNorm_eq_zero (isBounded_of_isRestricted hf) h0]; simp [comp_zero, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_zero, h0]
+    rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.eq_zero_of_supNorm_eq_zero (isBounded_of_isRestricted hf) h0]; simp [comp_zero, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_zero]
   have hpos : 0 < Desingularization.NonarchimedeanAnalysis.supNorm f := lt_of_le_of_ne (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg f) (Ne.symm h0)
   obtain ⟨p, hp1, hp2⟩ := exists_mvPolynomial_approx hf (mul_pos hθ hpos)
   choose d hd he using hmono

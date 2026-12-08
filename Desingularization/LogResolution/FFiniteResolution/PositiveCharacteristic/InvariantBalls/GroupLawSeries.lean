@@ -19,14 +19,14 @@ lemma sumFinsuppEquivProdFinsupp_symm_eq_single_inl_iff (a : σ →₀ ℕ) (b :
     Finsupp.sumFinsuppEquivProdFinsupp.symm (a, b) = Finsupp.single (Sum.inl i) 1 ↔ a = Finsupp.single i 1 ∧ b = 0 := by
   have h : (Finsupp.single (Sum.inl i) 1 : σ ⊕ σ' →₀ ℕ) =
       Finsupp.sumFinsuppEquivProdFinsupp.symm (Finsupp.single i 1, 0) := by
-    ext (j | j) <;> simp [Finsupp.single_apply]
+    ext (j | j) <;> simp
   rw [h, Equiv.apply_eq_iff_eq, Prod.mk.injEq]
 
 lemma sumFinsuppEquivProdFinsupp_symm_eq_single_inr_iff (a : σ →₀ ℕ) (b : σ' →₀ ℕ) (i : σ') :
     Finsupp.sumFinsuppEquivProdFinsupp.symm (a, b) = Finsupp.single (Sum.inr i) 1 ↔ a = 0 ∧ b = Finsupp.single i 1 := by
   have h : (Finsupp.single (Sum.inr i) 1 : σ ⊕ σ' →₀ ℕ) =
       Finsupp.sumFinsuppEquivProdFinsupp.symm (0, Finsupp.single i 1) := by
-    ext (j | j) <;> simp [Finsupp.single_apply]
+    ext (j | j) <;> simp
   rw [h, Equiv.apply_eq_iff_eq, Prod.mk.injEq]
 
 lemma constantCoeff_subst_of_constantCoeff_eq_zero {τ' : Type} {c : σ → MvPowerSeries τ' K} (ha : HasSubst c) (hc : ∀ i, constantCoeff (c i) = 0)

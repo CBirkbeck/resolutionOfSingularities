@@ -16,8 +16,8 @@ theorem derivation_aeval_eq_sum_pderiv {E K M : Type*} [CommRing E] [CommRing K]
       intro j
       rw [Derivation.leibniz, pderiv_X]
       by_cases h : k = j
-      · subst h; simp [mul_comm]
-      · simp [h, Pi.single_apply, Ne.symm h, mul_comm]
+      · subst h; simp
+      · simp [h]
     rw [map_mul, aeval_X, Derivation.leibniz, hp]
     simp only [e, add_smul, Finset.sum_add_distrib, ite_smul, zero_smul, Finset.sum_ite_eq, Finset.mem_univ,
       ite_true, Finset.smul_sum, smul_smul]

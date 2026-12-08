@@ -10,11 +10,11 @@ variable {Q : Type u} [NormedField Q] {j : ℕ}
 
 lemma map_symm_map (g : Q ≃+* Q) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q) :
     map (g.symm : Q →+* Q) (map (g : Q →+* Q) f) = f := by
-  ext I; simp [coeff_map]
+  ext I; simp
 
 lemma map_map_symm (g : Q ≃+* Q) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q) :
     map (g : Q →+* Q) (map (g.symm : Q →+* Q) f) = f := by
-  ext I; simp [coeff_map]
+  ext I; simp
 
 lemma constantCoeff_subst_of_constantCoeff_eq_zero [IsUltrametricDist Q] {w : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q}
     (hw : ∀ m, constantCoeff (w m) = 0) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q) :

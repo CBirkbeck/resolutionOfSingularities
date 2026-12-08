@@ -38,7 +38,7 @@ theorem map_frobeniusEval_eq_sum_pderiv {p : ℕ} [Fact p.Prime] {K : Type u} [F
       rw [Derivation.leibniz, smul_eq_mul, smul_eq_mul, map_add, map_mul, map_mul, e, MvPolynomial.pderiv_X]
       by_cases hl : l = i
       · subst hl; simp; ring
-      · simp [hl, Pi.single_apply, Ne.symm hl]; ring
+      · simp [hl, Ne.symm hl]; ring
     simp only [this, Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, ite_true, Finset.mul_sum]
 
 theorem isThickOfInvariantUnderEtaleBall (k : Type u) [Field k] : IsThickOfInvariantUnderEtaleBall k := by
@@ -74,8 +74,8 @@ theorem isThickOfInvariantUnderEtaleBall (k : Type u) [Field k] : IsThickOfInvar
         rw [Finsupp.single_left_inj one_ne_zero, E.injective.eq_iff]
       by_cases hji : j = i
       · subst hji
-        cases ε (E j) <;> simp [coeff_C_mul, coeff_one, coeff_C, h0, coeff_X, mul_add]
-      · cases ε (E i) <;> simp [coeff_C_mul, coeff_one, coeff_C, h0, coeff_X, h1, hji, mul_add]
+        cases ε (E j) <;> simp [coeff_C_mul, coeff_C, h0, coeff_X, mul_add]
+      · cases ε (E i) <;> simp [coeff_C_mul, coeff_C, h0, coeff_X, h1, hji, mul_add]
     intro h0
     have := congrArg Matrix.det hM
     rw [Matrix.det_mul, h0, zero_mul, Matrix.det_diagonal] at this

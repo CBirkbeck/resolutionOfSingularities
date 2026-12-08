@@ -20,7 +20,7 @@ theorem infinite_of_isSepClosed (p : ℕ) [Fact p.Prime] (κ : Type u) [Field κ
   have hsep : f.Separable := by
     refine ⟨0, -1, ?_⟩
     simp only [f, Polynomial.derivative_sub, Polynomial.derivative_X_pow, Polynomial.derivative_X,
-      Polynomial.derivative_one, hqC, hqP, map_zero, zero_mul, Polynomial.C_eq_natCast]
+      Polynomial.derivative_one, hqC, map_zero, zero_mul]
     ring
   have hdeg : f.degree ≠ 0 := by
     intro h

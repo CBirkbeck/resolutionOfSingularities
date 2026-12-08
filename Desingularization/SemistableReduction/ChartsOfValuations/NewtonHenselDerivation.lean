@@ -38,10 +38,10 @@ theorem pderiv_inl_toMvPolynomial (G : Polynomial (MvPolynomial ι k)) :
   | add p q hp hq => simp only [toMvPolynomial, Polynomial.eval₂_add, map_add] at hp hq ⊢; rw [hp, hq]
   | monomial n a h =>
     have hr : pderiv (Sum.inl () : Unit ⊕ ι) (rename Sum.inr a) = 0 := pderiv_inl_rename_inr a
-    simp only [hr, toMvPolynomial, Polynomial.eval₂_mul, Polynomial.eval₂_C, Polynomial.eval₂_X_pow,
+    simp only [toMvPolynomial, Polynomial.eval₂_mul, Polynomial.eval₂_C, Polynomial.eval₂_X_pow,
       Polynomial.derivative_mul, Polynomial.derivative_C, zero_mul, zero_add, Polynomial.derivative_X_pow,
-      Derivation.leibniz, Derivation.leibniz_pow, pderiv_inl_rename_inr, pderiv_X, smul_zero, add_zero,
-      Polynomial.eval₂_mul, Polynomial.eval₂_C, Polynomial.eval₂_natCast, Polynomial.eval₂_X_pow]
+      Derivation.leibniz, Derivation.leibniz_pow, pderiv_X, 
+      Polynomial.eval₂_mul, Polynomial.eval₂_C, Polynomial.eval₂_X_pow]
     simp [hr, smul_eq_mul, nsmul_eq_mul]
 
 end
@@ -61,7 +61,7 @@ theorem derivation_aeval_eq_of_aeval_eq_zero {K : IntermediateField k Ω} (D : D
         ((aeval τK (pderiv (.inr j) q) : K) : Ω) * ν := by
     intro q
     rw [derivation_aeval_eq_sum_pderiv D τK q, Fintype.sum_sum_type]
-    simp only [Finset.univ_unique, Finset.sum_singleton, hDt, smul_ite, smul_zero, Finset.sum_ite_eq,
+    simp only [Finset.univ_unique, Finset.sum_singleton, hDt, Finset.sum_ite_eq,
       Finset.mem_univ, ite_true, Algebra.smul_def, IntermediateField.algebraMap_apply, mul_ite, mul_zero]
   have h0 := key Γ
   rw [hΓ, map_zero, hγ] at h0
@@ -81,12 +81,12 @@ theorem derivation_prod_pow_eq {K : IntermediateField k Ω} (D : Derivation k K 
     | insert b s hb ih =>
       rw [Finset.prod_insert hb, Finset.sum_insert hb, Derivation.leibniz, ih, Derivation.leibniz_pow, hD]
       simp only [nsmul_eq_mul]
-      simp only [Algebra.smul_def, IntermediateField.algebraMap_apply, nsmul_eq_mul, IntermediateField.coe_mul,
-        IntermediateField.coe_pow, IntermediateField.coe_prod]
+      simp only [Algebra.smul_def, IntermediateField.algebraMap_apply, IntermediateField.coe_mul,
+        IntermediateField.coe_pow]
       rcases Nat.eq_zero_or_pos (a b) with h | h
       · simp [h]
       · obtain ⟨m, hm⟩ : ∃ m, a b = m + 1 := ⟨a b - 1, by omega⟩
-        rw [hm]; simp only [Nat.add_sub_cancel, Nat.cast_add, Nat.cast_one, pow_succ, map_natCast]; ring
+        rw [hm]; simp only [Nat.add_sub_cancel, Nat.cast_add, Nat.cast_one, pow_succ]; ring
   exact this Finset.univ
 
 end

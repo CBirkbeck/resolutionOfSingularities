@@ -128,7 +128,7 @@ theorem denseOrbitOrigin_map_of_isFiberSystem (hFV : UniversalPolydiscFiberBaseC
         rw [map_sum]
         refine Finset.sum_congr rfl fun s _ => ?_
         ext I
-        simp [coeff_map, hΨρ, hΨ', coeff_smul, i']
+        simp [coeff_map, hΨρ, hΨ', i']
       calc Desingularization.NonarchimedeanAnalysis.supNorm (∑ s, ρ (c₀ s) • Ψ' (h₀ s))
           = Desingularization.NonarchimedeanAnalysis.supNorm (∑ s, ρ (c₀ s) • map (i : P →+* Q) (Ψ (h₀ s))) := by simp only [hΨ']
         _ = Desingularization.NonarchimedeanAnalysis.supNorm (∑ s, ρ (c₀ s) • Ψ₁ (h₀ s)) := hMaxContactCover.symm

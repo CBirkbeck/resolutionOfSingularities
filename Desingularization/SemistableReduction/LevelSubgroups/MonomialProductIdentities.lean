@@ -99,7 +99,7 @@ lemma coeff_prod_C_add_X_pow (e : σ → R) (J L : σ →₀ ℕ) :
   congr 1
   apply propext
   rw [Fintype.mem_piFinset, Finsupp.le_def]
-  simp [Nat.lt_add_one_iff]
+  simp
 
 end
 end Desingularization.SemistableReduction.AnalyticFrames.AnalyticFrameExtension

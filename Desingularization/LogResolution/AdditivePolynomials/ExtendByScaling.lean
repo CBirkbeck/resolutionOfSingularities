@@ -51,7 +51,7 @@ theorem IsApproxLift.extendByScaling_eq {y c : P} (hy : y ∈ A) (hc : c ∈ P�
   unfold extendByScaling
   by_cases hy0 : y = 0
   · have : scalarOfNorm P₀ y = 0 := by rw [← norm_eq_zero, hdn, hy0, norm_zero]
-    simp [this, hy0, H.limitLift_zero]
+    simp [hy0, H.limitLift_zero]
   · have hd0 : scalarOfNorm P₀ y ≠ 0 := by rw [← norm_ne_zero_iff, hdn]; exact norm_ne_zero_iff.2 hy0
     have hdc : scalarOfNorm P₀ y / c ∈ P₀ := P₀.div_mem hd hc
     have hdc1 : ‖scalarOfNorm P₀ y / c‖ ≤ 1 := by rw [norm_div, hdn]; exact div_le_one_of_le₀ hyc (norm_nonneg _)

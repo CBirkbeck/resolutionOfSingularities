@@ -26,7 +26,7 @@ theorem taylorExpansion_mul (f g : R[X]) : taylorExpansion (f * g) = taylorExpan
 theorem taylorExpansion_add (f g : R[X]) : taylorExpansion (f + g) = taylorExpansion f + taylorExpansion g := by
   apply Polynomial.ext
   intro k
-  simp [coeff_taylorExpansion, coeff_add]
+  simp [coeff_taylorExpansion]
 
 end
 
@@ -62,7 +62,7 @@ theorem seminormOfRadius_zero (hv : IsMulUltrametricSeminorm v) (f : R[X]) : sem
   apply le_antisymm
   · refine seminormOfRadius_le f fun i => ?_
     rcases Nat.eq_zero_or_pos i with rfl | hi
-    · simp [hasseDeriv_zero']
+    · simp
     · rw [zero_pow (by omega), mul_zero]; exact hv.nonneg _
   · simpa [hasseDeriv_zero'] using hasseDeriv_mul_pow_le_seminormOfRadius (ι := ι) hv le_rfl f 0
 
@@ -70,7 +70,7 @@ theorem seminormOfRadius_C (hv : IsMulUltrametricSeminorm v) (hr : 0 ≤ r) (b :
   apply le_antisymm
   · refine seminormOfRadius_le _ fun i => ?_
     rcases Nat.eq_zero_or_pos i with rfl | hi
-    · simp [hasseDeriv_zero']
+    · simp
     · rw [hasseDeriv_C i b hi, map_zero, hv.zero, zero_mul]; exact hv.nonneg _
   · simpa [hasseDeriv_zero'] using hasseDeriv_mul_pow_le_seminormOfRadius (ι := ι) hv hr (C b) 0
 
@@ -81,7 +81,7 @@ theorem seminormOfRadius_X_sub_C (hv : IsMulUltrametricSeminorm v) (hv1 : v 1 = 
   apply le_antisymm
   · refine seminormOfRadius_le _ fun i => ?_
     rcases i with _ | _ | i
-    · simp [hasseDeriv_zero']
+    · simp
     · rw [h1, map_one, hv1]; simp
     · rw [map_sub, hasseDeriv_X _ (by omega), hasseDeriv_C _ c (by omega), sub_zero, map_zero,
         hv.zero, zero_mul]

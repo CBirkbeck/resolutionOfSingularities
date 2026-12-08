@@ -53,7 +53,7 @@ lemma enlargedMatrix_mul_enlargedMatrixInv {M N : Matrix (Fin m) (Fin m) E} (hM 
       ite_eq_right (Fin.castSucc_lt_last j0).ne']
     simp only [neg_mul, mul_assoc, Finset.sum_neg_distrib, ← Finset.mul_sum, hsum]
     ring
-  · simp [Matrix.mul_apply, Fin.sum_univ_castSucc, Matrix.one_apply]
+  · simp [Matrix.mul_apply, Fin.sum_univ_castSucc]
   · simp only [Matrix.mul_apply, Fin.sum_univ_castSucc, enlargedMatrix_castSucc_castSucc, enlargedMatrixInv_castSucc_castSucc, enlargedMatrix_castSucc_last, enlargedMatrixInv_last_castSucc, zero_mul, add_zero,
       Matrix.one_apply, Fin.castSucc_inj]
     rw [← Matrix.mul_apply, hM, Matrix.one_apply]

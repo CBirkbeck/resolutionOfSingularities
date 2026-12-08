@@ -29,7 +29,7 @@ theorem coeff_pivot_map_eq_ite (h : IsReducedEchelon mo G π) (s t : Fin r) :
 
 theorem coeff_pivot_echelonReduceMap (h : IsReducedEchelon mo G π) (x : MvPolynomial (Fin m) R) (t : Fin r) :
     (echelonReduceMap φ G π x).coeff (π t) = 0 := by
-  simp [echelonReduceMap_apply, coeff_sum, coeff_pivot_map_eq_ite h]
+  simp [echelonReduceMap_apply, coeff_pivot_map_eq_ite h]
 
 theorem echelonReduceMap_idem (h : IsReducedEchelon mo G π) (x : MvPolynomial (Fin m) R) :
     echelonReduceMap φ G π (echelonReduceMap φ G π x) = echelonReduceMap φ G π x := by

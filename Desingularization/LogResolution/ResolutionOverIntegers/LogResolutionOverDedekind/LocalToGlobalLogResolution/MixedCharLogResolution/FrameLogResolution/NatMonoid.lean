@@ -24,7 +24,7 @@ theorem dvrPointIsLogRegular (k : Type u) [CommRing k] : DVRPointIsLogRegular k 
   let e : Fin 1 → Kˣ := fun _ => Units.mk0 g hg0
   have hprod : ∀ a : Fin 1 → ℤ, ((∏ i, e i ^ a i : Kˣ) : K) = g ^ (a 0) := by
     intro a
-    simp [e, Fin.prod_univ_one]
+    simp [e]
   have hone : (fun _ => (1 : ℤ)) ∈ natMonoid := by
     rw [mem_natMonoid_iff]
     norm_num

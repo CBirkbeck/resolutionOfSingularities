@@ -44,8 +44,7 @@ lemma basisChangeMatrix_ne_one : Θ ≠ 1 := by
   have hagree : φ1.comp (aeval (R := Desingularization.NonarchimedeanAnalysis.NormResidueField U.K') F.y).toRingHom = φ2.comp (aeval (R := Desingularization.NonarchimedeanAnalysis.NormResidueField U.K') F.y).toRingHom := by
     refine MvPolynomial.ringHom_ext (fun r => ?_) (fun i => ?_)
     · simp [φ1, φ2, hsC, algebraMap_eq]
-    · simp only [φ1, φ2, RingHom.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe, aeval_X,
-        AlgHom.coe_toRingHom]
+    · simp only [φ1, φ2, RingHom.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe, aeval_X]
       exact Ideal.Quotient.eq.2 (hy i)
   have hI1 : ∀ g ∈ U.I, φ1 g = 0 := fun g hg =>
     Ideal.Quotient.eq_zero_iff_mem.2 (linearSubst_mem_map_residueIdeal B g hg)

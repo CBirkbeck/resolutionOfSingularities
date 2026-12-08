@@ -121,7 +121,7 @@ theorem flat_of_quotient_pow_equiv_of_isAdicComplete {A B : Type*} [CommRing A] 
         exact (LinearMap.congr_fun
           (AdicCompletion.transitionMap_comp_reduceModIdeal (I := Ideal.span {x}) f hmn) (xn n)).symm
       · ext n
-        simp only [Φ, AdicCompletion.map_val_apply]
+        simp only [Φ]
         exact hxn n
   let e : AdicCompletion (Ideal.span {x}) A ≃ₗ[A] B :=
     (LinearEquiv.ofBijective (Φ.restrictScalars A) hbij).trans

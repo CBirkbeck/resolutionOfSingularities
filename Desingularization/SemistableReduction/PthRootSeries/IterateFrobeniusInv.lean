@@ -174,7 +174,7 @@ theorem exists_linearPart_mul_eq_one_of_isTaylorExpansionInCoords {β : Fin m �
   have hd : ∀ l l', pointDeriv T l (β l') = if l = l' then 1 else 0 := by
     intro l l'
     have hs : Finsupp.single l 1 ≠ (0 : Fin m →₀ ℕ) := by simp
-    simp only [pointDeriv, hT.2, map_add, coeff_C, ite_eq_right hs, map_zero, zero_add, coeff_X]
+    simp only [pointDeriv, hT.2, map_add, coeff_C, ite_eq_right hs, zero_add, coeff_X]
     by_cases h : l = l'
     · subst h; simp
     · rw [ite_eq_right, ite_eq_right h, map_zero]

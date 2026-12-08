@@ -767,7 +767,7 @@ lemma taylorEval_movingBasis (b : Fin D.e'') : taylorEval D (D.ss b) = D.emb (D.
       intro h; have := congrArg (fun f => f b) h; simp at this
     by_cases h0 : I = 0
     · subst h0
-      simp [coeff_X, coeff_C, hne]
+      simp
     · by_cases h1 : I = Finsupp.single b 1
       · subst h1; simp [coeff_X, coeff_C, Finsupp.degree_single, hne.symm]
       · simp [coeff_X, coeff_C, h0, h1]

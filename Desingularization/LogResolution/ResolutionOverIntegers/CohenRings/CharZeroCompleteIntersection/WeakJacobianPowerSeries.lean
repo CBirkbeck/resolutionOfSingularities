@@ -87,9 +87,9 @@ theorem weakJacobianCondition_mvPowerSeriesPDeriv_succ (m : ℕ) (h : WeakJacobi
   let α : FormalPowerSeriesRing κ (m + 1) →+* FormalPowerSeriesRing κ (m + 1) := (MvPowerSeries.substAlgHom (hasSubst_shearSubst (R := κ) hw)).toRingHom
   let β : FormalPowerSeriesRing κ (m + 1) →+* FormalPowerSeriesRing κ (m + 1) := (MvPowerSeries.substAlgHom (hasSubst_shearSubstInv (R := κ) hw)).toRingHom
   have hα : ∀ x, α x = MvPowerSeries.subst (shearSubst (R := κ) w) x := fun x => by
-    simp [α, MvPowerSeries.coe_substAlgHom]
+    simp [α]
   have hβ : ∀ x, β x = MvPowerSeries.subst (shearSubstInv (R := κ) w) x := fun x => by
-    simp [β, MvPowerSeries.coe_substAlgHom]
+    simp [β]
   have hβα : ∀ x, β (α x) = x := fun x => by rw [hα, hβ]; exact subst_shearSubstInv_subst_shearSubst hw x
   refine weakJacobianConditionAt_of_leftInverse (fun i : Fin (m + 1) => mvPowerSeriesPDeriv κ i) (fun i : Fin (m + 1) => mvPowerSeriesPDeriv κ i) α β hβα
     (fun l => ?_) P ?_

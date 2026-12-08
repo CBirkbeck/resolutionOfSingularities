@@ -63,7 +63,7 @@ theorem derivation_prod_pow_eq_degree_mul {E : IntermediateField k Ω} (D : Deri
     | insert j t hj ih =>
       rw [Finset.prod_insert hj, D.leibniz, ih, hpow, Algebra.smul_def, Algebra.smul_def,
         Finset.sum_insert hj, Finset.prod_insert hj]
-      simp only [IntermediateField.algebraMap_apply, IntermediateField.coe_pow, IntermediateField.coe_prod]
+      simp only [IntermediateField.algebraMap_apply, IntermediateField.coe_pow]
       push_cast; ring
   rw [key, Finsupp.degree_eq_sum]
 

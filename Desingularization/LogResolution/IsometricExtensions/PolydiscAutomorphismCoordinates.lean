@@ -93,7 +93,7 @@ theorem supNorm_sum_map_smul_eq_of_isFiberSystem (B : IntermediateField k L) (y 
     simp only [hΨga]; rw [jacobianAtOrigin_map, hgR]
   have hFibg : Desingularization.LogResolution.FiberSystems.IsFiberSystem B y η Ψg := ((hFV3 Ψg hctr).2 hlin.ge)
   have hid : ∀ f : MvPowerSeries (Fin m) Q, map ((AlgHom.id k Q : Q →ₐ[k] Q) : Q →+* Q) f = f := fun f => by
-    ext I; simp [coeff_map]
+    ext I; simp
   have hidc : (AlgHom.id k Q).comp η = η := AlgHom.id_comp η
   obtain ⟨τ, hτ, hτeq⟩ := hFib.univ Q (AlgHom.id k Q) (fun x => rfl) (Fin m) Ψg (hidc ▸ hctr)
   obtain ⟨τ', hτ', hτ'eq⟩ := hFibg.univ Q (AlgHom.id k Q) (fun x => rfl) (Fin m) Ψ₂ (hidc ▸ hFib.ctr)

@@ -31,7 +31,7 @@ lemma supNorm_le_supNorm_sum_subst_toDisc_mul_taylor (T : TangentSetting p η n 
     hO r y hy hyo (refl hb) c hc s
   have e1 : ∀ F : MvPowerSeries (Fin n ⊕ Fin 0) P,
       MvPowerSeries.map ((AlgHom.id k P : P →ₐ[k] P) : P →+* P) F = F := fun F => by
-    ext I; simp [coeff_map]
+    ext I; simp
   have e3 : (fun i => MvPowerSeries.map ((AlgHom.id k P : P →ₐ[k] P) : P →+* P) (T.st i)) = T.st :=
     funext fun i => e1 _
   rw [e3] at h0
@@ -91,7 +91,7 @@ lemma supNorm_sum_smul_map_le_of_fixes_coeffField (hT : ExistsTaylorMap.{u} p) (
       (∑ s, c s • T.Φ (h s)) = ∑ b, subst T.st (Cf c b) * T.taylor (yK b) := by
     intro c
     rw [subst_sum_smul (hasSubst_of_constantCoeff_eq_zero hι)]
-    simp only [← T.taylor_map_eq_subst, hηy, Finset.smul_sum, smul_mul_assoc]
+    simp only [← T.taylor_map_eq_subst, hηy, Finset.smul_sum]
     rw [Finset.sum_comm]
     simp only [Cf, subst_sum_smul (hasSubst_of_constantCoeff_eq_zero (constantCoeff_toDisc T)), Finset.sum_mul]
     exact Finset.sum_congr rfl fun b _ => Finset.sum_congr rfl fun s _ => (smul_mul_assoc _ _ _).symm

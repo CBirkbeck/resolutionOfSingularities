@@ -84,21 +84,21 @@ theorem isUnitIn_det_restrictedRows_residueImage {ξ R : Subalgebra k K} (hRξ :
     rcases i with ⟨j, hj⟩ | j | j
     · have hx : restrictedCoords ρ C' (Sum.inl ⟨j, hj⟩) = ρ ⟨C'.e j, hRξ (hmem.1 j)⟩ := extendByZero_coe ρ ⟨_, _⟩
       have hε : restrictedIsBoundary ξ C' (Sum.inl ⟨j, hj⟩) = true := rfl
-      simp only [Matrix.of_apply, hε, ite_true, hx, RingHom.mapMatrix_apply, Matrix.map_apply, AlgHom.coe_toRingHom]
+      simp only [Matrix.of_apply, hε, ite_true, hx, RingHom.mapMatrix_apply, Matrix.map_apply]
       rw [coeff_inv_mul_induced_apply ρ τ τ' E H ⟨_, hRξ (hmem.1 j)⟩ hj _ (by rw [hd]; exact hUξ (Sum.inl ⟨j, hj⟩) l)]
       refine congrArg ρ (Subtype.ext ?_)
       simp only [Mξ, Matrix.of_apply, hd, U]
       rfl
     · have hx : restrictedCoords ρ C' (Sum.inr (Sum.inl j)) = ρ ⟨C'.y j, hRξ (hmem.2.1 j)⟩ := extendByZero_coe ρ ⟨_, _⟩
       have hε : restrictedIsBoundary ξ C' (Sum.inr (Sum.inl j)) = false := rfl
-      simp only [Matrix.of_apply, hε, Bool.false_eq_true, ite_false, hx, RingHom.mapMatrix_apply, Matrix.map_apply, AlgHom.coe_toRingHom]
+      simp only [Matrix.of_apply, hε, Bool.false_eq_true, ite_false, hx, RingHom.mapMatrix_apply, Matrix.map_apply]
       rw [coeff_induced_apply ρ τ τ' E H ⟨_, hRξ (hmem.2.1 j)⟩ _ (by rw [hd]; exact hUξ (Sum.inr (Sum.inl j)) l)]
       refine congrArg ρ (Subtype.ext ?_)
       simp only [Mξ, Matrix.of_apply, hd, U]
       rfl
     · have hx : restrictedCoords ρ C' (Sum.inr (Sum.inr j)) = ρ ⟨C'.W j, hRξ (hmem.2.2 j)⟩ := extendByZero_coe ρ ⟨_, _⟩
       have hε : restrictedIsBoundary ξ C' (Sum.inr (Sum.inr j)) = false := rfl
-      simp only [Matrix.of_apply, hε, Bool.false_eq_true, ite_false, hx, RingHom.mapMatrix_apply, Matrix.map_apply, AlgHom.coe_toRingHom]
+      simp only [Matrix.of_apply, hε, Bool.false_eq_true, ite_false, hx, RingHom.mapMatrix_apply, Matrix.map_apply]
       rw [coeff_induced_apply ρ τ τ' E H ⟨_, hRξ (hmem.2.2 j)⟩ _ (by rw [hd]; exact hUξ (Sum.inr (Sum.inr j)) l)]
       refine congrArg ρ (Subtype.ext ?_)
       simp only [Mξ, Matrix.of_apply, hd, U]

@@ -53,7 +53,7 @@ theorem derivation_apply_eq_sum_coordInField_mul_dual (d : C.CoordinateIndex →
   have : f ∈ S := ha ▸ sum_pMonomial_mul_pow_mem C S (fun j => by
     show D _ = _
     rw [Finset.sum_eq_single j (fun i _ hi => by rw [hd, ite_eq_right hi]; simp) (by simp), hd]; simp) a
-    (fun I => by show D _ = _; simp [derivation_pow_char_eq_zero])
+    (fun I => by show D _ = _; simp)
   exact this
 
 theorem dualDerivation_apply_mem_chartRing {p : ℕ} [Fact p.Prime] [CharP Ω p] (hk : ∀ c : k, algebraMap k Ω c ∈ (⊥ : Subfield Ω)) (d : C.CoordinateIndex → Derivation ℤ K K)

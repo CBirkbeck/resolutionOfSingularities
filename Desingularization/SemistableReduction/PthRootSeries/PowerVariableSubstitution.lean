@@ -31,7 +31,7 @@ lemma powVarExponent_injective (hp : 1 ≤ p) : Function.Injective (powVarExpone
   have := congrArg (fun K => K t) h
   simp only [powVarExponent_apply hp] at this
   by_cases ht : t = i
-  · subst ht; simp only [ite_eq_left rfl] at this
+  · subst ht; simp only at this
     exact Nat.eq_of_mul_eq_mul_left (by omega) this
   · simpa [ite_eq_right ht] using this
 

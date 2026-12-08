@@ -99,7 +99,7 @@ theorem exists_sub_sum_mem_of_weightLt (N : ℕ) (I : Ideal (MvPolynomial (Fin M
             rw [Finset.sum_eq_single i]
             · simp
             · intro b _ hb
-              simp [Pi.single_apply, hb]
+              simp [hb]
             · simp
           rw [hs]
           convert hc'I using 1

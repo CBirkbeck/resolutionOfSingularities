@@ -161,7 +161,7 @@ lemma monomialValue_add_single {k : ℕ} (x : Fin k → C) (d : Fin k →₀ ℕ
   congr 1
   rw [Finset.prod_eq_single i]
   · simp
-  · intro j _ hj; simp [Finsupp.single_apply, Ne.symm hj]
+  · intro j _ hj; simp [Ne.symm hj]
   · simp
 
 lemma monomialValue_zero {k : ℕ} (x : Fin k → C) : monomialValue x 0 = 1 := by simp [monomialValue]

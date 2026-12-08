@@ -386,8 +386,8 @@ private lemma totalDegreeLE_taylorSubstFamily (s : Fin e0 ⊕ Fin e'') : HasTota
   · exact h0
   · refine totalDegreeLE_add ?_ (isHomogeneous_sum _ _ fun l _ => ?_)
     · rcases h : ssIdx b with l | r
-      · simp only [dependentPart, h, Sum.elim_inl]; exact h0
-      · simp only [dependentPart, h, Sum.elim_inr]; exact totalDegreeLE_X _
+      · simp only [dependentPart, Sum.elim_inl]; exact h0
+      · simp only [dependentPart, Sum.elim_inr]; exact totalDegreeLE_X _
     · split_ifs
       · exact h0
       · simpa using totalDegreeLE_mul (totalDegreeLE_C (ze b l) 0) (totalDegreeLE_X (Sum.inl l))
@@ -399,8 +399,8 @@ private lemma weightedBound_taylorSubstFamily {w : Fin m ⊕ Fin M1 → ℝ} (hw
   · exact weightedBound_zero hθ
   · refine weightedBound_add hw ?_ (weightedBound_sum hw _ _ hθ fun l _ => ?_)
     · rcases h : ssIdx b with l | r
-      · simp only [dependentPart, h, Sum.elim_inl]; exact weightedBound_zero hθ
-      · simp only [dependentPart, h, Sum.elim_inr]; exact weightedBound_mono (weightedBound_X hw _) (hY r)
+      · simp only [dependentPart, Sum.elim_inl]; exact weightedBound_zero hθ
+      · simp only [dependentPart, Sum.elim_inr]; exact weightedBound_mono (weightedBound_X hw _) (hY r)
     · split_ifs
       · exact weightedBound_zero hθ
       · exact weightedBound_mono (weightedBound_C_mul_X hw _ _) ((mul_le_mul_of_nonneg_right (hze b l) (hw _)).trans (hX l))
@@ -464,7 +464,7 @@ theorem generatorSeries_eq_C_add_linearSubstForm {κ : Type u} [Field κ] (ss : 
       subst hl
       simp [frameCoordXY, add_comm]
     · have hl : l' ≠ ⟨0, m_pos⟩ := fun h' => h (by rw [h'])
-      simp [frameCoordXY, h, hl, Pi.single_apply]
+      simp [frameCoordXY, h, hl]
   rw [Finset.sum_congr rfl fun l' _ => hterm l', Finset.sum_add_distrib, Finset.sum_ite_eq']
   simp
 

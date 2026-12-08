@@ -301,7 +301,7 @@ theorem ne_zero_of_isPBasis {N : Type u} [Field N] {n : ℕ} (t : Fin n → N) (
   have h1 : (0 : N) = ∑ I : Fin n → Fin p, (∏ i, t i ^ (I i : ℕ)) * (0 : N) ^ p := by simp [(Fact.out : p.Prime).ne_zero]
   have h2 : (0 : N) = ∑ I : Fin n → Fin p, (∏ i, t i ^ (I i : ℕ)) * (if I = I0 then (1 : N) else 0) ^ p := by
     rw [Finset.sum_eq_single I0]
-    · simp only [ite_eq_left rfl, one_pow, mul_one]
+    · simp only
       have hI : (I0 a : ℕ) = 1 := by simp [I0]
       rw [Finset.prod_eq_zero (Finset.mem_univ a) (by rw [hI, pow_one, h0])]
       simp

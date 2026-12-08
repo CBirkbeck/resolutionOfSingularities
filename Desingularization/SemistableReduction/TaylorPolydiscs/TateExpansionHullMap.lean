@@ -101,7 +101,7 @@ lemma mapCoeffs_apply {Q : Type u} [NormedField Q] [Algebra k Q] (i : P →ₐ[k
 omit [IsUltrametricDist P] in
 lemma map_smul_eq {Q : Type u} [NormedField Q] (i : P →+* Q) {σ : Type} (a : P)
     (f : MvPowerSeries σ P) : map i (a • f) = i a • map i f := by
-  ext I; simp [coeff_smul]
+  ext I; simp
 
 omit [IsUltrametricDist P] in
 theorem exists_tateExpansionHull_map_of_isIsometric (H : TateExpansionHull η Ψ) (Q : Type u) [NormedField Q] [IsUltrametricDist Q] [Algebra k Q]

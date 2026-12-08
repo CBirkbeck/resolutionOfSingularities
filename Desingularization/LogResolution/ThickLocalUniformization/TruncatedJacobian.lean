@@ -128,14 +128,14 @@ theorem tendsto_truncatedJacobian (hc : ∀ c : κ, ‖(c : Ω)‖ ≤ 1) {θ : 
         eval (truncatedValues S M y) (map L.subtype (pderiv (Sum.inl a) (S.G k))) := fun M => by
       rw [Finset.sum_eq_single a]
       · simp [truncatedLinearTerms]
-      · intro b _ hb; simp [truncatedLinearTerms, Pi.single_apply, hb.symm]
+      · intro b _ hb; simp [truncatedLinearTerms, hb.symm]
       · simp
     simp only [this]
     exact he _
   · simp only [truncatedLinearTerms, Sum.elim_inr, chainRuleValue]
     refine tendsto_finsetSum _ fun i _ => ?_
     by_cases h : S.arg l i = a
-    · simp only [ite_eq_left h, h, Pi.single_eq_same, mul_one, eval_pderiv_truncatedSeries]
+    · simp only [h, Pi.single_eq_same, mul_one, eval_pderiv_truncatedSeries]
       exact (summable_coeff_mul_prod_pow_sub_single h0 h1 (fun d => (S.φ l d : Ω)) (fun d => hc _) (y ∘ S.arg l) (hy l) i).hasSum.comp (tendsto_box_atTop _)
     · simp only [ite_eq_right h, Pi.single_eq_of_ne' h, mul_zero]
       exact tendsto_const_nhds

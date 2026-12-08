@@ -15,7 +15,7 @@ def powerSeriesCoeffsIn (U : Subalgebra k Ω) : Subring (PowerSeries K) where
     rw [PowerSeries.coeff_mul, map_sum]
     exact sum_mem fun x _ => by rw [map_mul]; exact mul_mem (ha _) (hb _)
   one_mem' e := by
-    simp only [Set.mem_ofPred_eq, PowerSeries.coeff_one]
+    simp only [PowerSeries.coeff_one]
     split_ifs
     · simp [one_mem]
     · simp [zero_mem]

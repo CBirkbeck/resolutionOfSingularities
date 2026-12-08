@@ -94,7 +94,7 @@ theorem exists_hasseDeriv_eval_eq_mul_coeff_prod [IsAlgClosed Ω] (f : Polynomia
       rw [hsplit, Multiset.map_add, Multiset.prod_add, h0, h1, C_mul]; ring
     exact hg.symm.trans e2
   have hP0 : P.coeff 0 = 1 := by
-    rw [coeff_zero_eq_eval_zero, eval_multiset_prod]; simp [P, es, Multiset.map_map, Function.comp_def, Multiset.map_const', Multiset.prod_replicate]
+    rw [coeff_zero_eq_eval_zero, eval_multiset_prod]; simp [es, Multiset.map_map, Multiset.map_const', Multiset.prod_replicate]
   have hcoef : ∀ n, g.coeff n = g.leadingCoeff * M * (if m ≤ n then P.coeff (n - m) else 0) := by
     intro n; conv_lhs => rw [hgeq]
     rw [coeff_C_mul, coeff_X_pow_mul']

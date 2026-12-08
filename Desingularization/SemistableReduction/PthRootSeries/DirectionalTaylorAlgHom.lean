@@ -61,7 +61,7 @@ lemma lineTaylorCoeff_coord {β : Fin j → Desingularization.NonarchimedeanAnal
   · obtain ⟨rfl, rfl⟩ := h1
     rw [ite_eq_left ⟨rfl, rfl⟩]
     rw [Finset.Nat.antidiagonal_succ]
-    simp [hasseDerivAlong_coord hT, hasseDerivAlong_one, hasseDerivAlong_zero hc]
+    simp [hasseDerivAlong_coord hT, hasseDerivAlong_zero hc]
     rw [← add_smul, sub_add_cancel, one_smul]
   · rw [ite_eq_right h1]
     refine Finset.sum_eq_zero (fun x hx => ?_)
@@ -107,7 +107,7 @@ lemma directionalTaylorAlgHom_isTaylorExpansionInCoords {β : Fin j → Desingul
         apply h1
         by_cases hm : m = i
         · subst hm; simp at h0 ⊢
-        · simp [Finsupp.single_apply, Ne.symm hm] at h0
+        · simp [Ne.symm hm] at h0
 
 lemma lineTaylorCoeff_eq_hasseDerivAlong {β : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hT : IsTaylorExpansionInCoords β T) (huniq : ∀ T', IsTaylorExpansionInCoords β T' → T' = T)
     (i : Fin j) (s : P) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (n : ℕ) : lineTaylorCoeff T i s f n = hasseDerivAlong T i n f := by

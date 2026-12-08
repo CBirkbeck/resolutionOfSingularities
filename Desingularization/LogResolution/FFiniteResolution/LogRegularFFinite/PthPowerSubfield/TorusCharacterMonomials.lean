@@ -140,7 +140,7 @@ theorem symm_inr_single_mem_extendedMonoid (j : Fin f) : ((ψ.symm (0, Pi.single
   simp only [AddEquiv.apply_symm_apply]
   by_cases h : l = j
   · subst h; simp
-  · simp [Pi.single_apply, h]
+  · simp [h]
 
 theorem character_mem_comap (x : D.wt.ker) (hx : (x : ExponentLattice D.r D.c) ∈ extendedMonoid D.Q D.c) : character D x ∈ R'.comap i := by
   rw [Subalgebra.mem_comap, map_character]

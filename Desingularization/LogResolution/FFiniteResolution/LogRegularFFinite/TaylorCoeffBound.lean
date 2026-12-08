@@ -346,7 +346,7 @@ theorem aeval_pderiv_mul_X (h : MvPolynomial (Fin q) k) (i i' : Fin q) :
   rw [MvPolynomial.pderiv_mul, MvPolynomial.pderiv_X]
   by_cases hi : i' = i
   · subst hi; simp
-  · simp [Pi.single_apply, Ne.symm hi, hi]
+  · simp [Ne.symm hi, hi]
 
 theorem polynomialLinearTerm_C (c : k) : polynomialLinearTerm tay s δ θ (MvPolynomial.C c) = groundLinearTerm tay s δ c := by
   simp [polynomialLinearTerm, groundLinearTerm, coeffDeriv_C]
@@ -475,7 +475,7 @@ theorem coeffsBounded_succ_of_mem_adjoin (p : ℕ) [Fact p.Prime] [CharP L p] (h
     congr 1
     ext a c
     by_cases hc : c = i
-    · subst hc; simp [Matrix.updateCol_apply, col]
+    · subst hc; simp [col]
     · rw [Matrix.updateCol_ne hc]; simp [Function.update_of_ne hc, Mm]
   have key : ∀ β : Fin D →₀ ℕ, β ≠ 0 → β.degree = n + 1 → ∀ i,
       MemDegreeBound O lam r β.degree (MvPowerSeries.coeff β (W (σv (Sum.inl i)))) := by

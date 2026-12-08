@@ -42,7 +42,7 @@ theorem radicalIn_monomial_eq_spanIn_of_one_le (hm0 : MonomialIdealIntersectColo
         rw [← this]; exact monomial_mem_spanIn_monomial_of_le hx (fun j => by
           by_cases h : j = i
           · subst h; simpa using hb j
-          · simp [Pi.single_apply, h])
+          · simp [h])
       have hfn : f ^ n ∈ boundaryStratumIdeal R C.boundaryEquation {i} := by
         obtain ⟨c, hc⟩ := OrderLattice.mem_spanIn_singleton.1 hn
         rw [← hc]
@@ -86,7 +86,7 @@ theorem radicalIn_monomial_eq_spanIn_of_one_le (hm0 : MonomialIdealIntersectColo
     rintro _ rfl
     refine ⟨monomial_mem hx _, ∑ i, b i, ?_⟩
     have e : monomial C.boundaryEquation (fun _ => 1) ^ (∑ i, b i) = monomial C.boundaryEquation (fun _ => ∑ i, b i) := by
-      unfold monomial; rw [← Finset.prod_pow]; simp [← pow_mul]
+      unfold monomial; rw [← Finset.prod_pow]; simp
     rw [e]
     exact monomial_mem_spanIn_monomial_of_le hx (fun i => Finset.single_le_sum (fun j _ => Nat.zero_le (b j)) (Finset.mem_univ i))
 

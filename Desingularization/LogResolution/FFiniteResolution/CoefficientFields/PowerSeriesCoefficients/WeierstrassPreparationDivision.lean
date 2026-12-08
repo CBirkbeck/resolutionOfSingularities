@@ -879,7 +879,7 @@ theorem tate_weierstrass_preparation : TateWeierstrassPreparation.{u} := by
     (fun k hk => by rw [hwf]; exact hgδ k hk)
   have hu0 : w (u 0) = 1 := by
     have h := huδ 0
-    simp only [ite_eq_left rfl] at h
+    simp only at h
     have e : u 0 = 1 + (u 0 - 1) := by ring
     rw [e]; exact Valuation.map_one_add_of_lt w (h.trans_lt hδ)
   refine ⟨fun i => g D * u i, Pi, fun i => A.mul_mem (hgA D) (huA i), ?_, fun i hi => ?_, ?_, hPim, fun z hz => ?_⟩

@@ -179,7 +179,7 @@ theorem exists_separable_approximation_of_coeffs_mem_closure [hp : Fact p.Prime]
         rw [Matrix.of_apply, map_sub, pderiv_systemRightSide, sub_zero, pderiv_X, Matrix.one_apply]
         by_cases hij : i = j
         · subst hij; simp
-        · simp [Pi.single_apply, hij, Ne.symm hij]
+        · simp [hij]
       rw [hM, Matrix.det_one]; exact one_ne_zero
   have hsepz : ∀ k, IsIntegral K0 (z' k) ∧ IsSeparable K0 (z' k) := fun k => by
     have h2 : IsSeparable K0 (z' k) :=

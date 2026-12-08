@@ -165,7 +165,7 @@ theorem eq_zero_of_sum_mul_coeffVectors_eq_zero {ι : Type*} [Fintype ι] (P : L
           · rw [h0, map_zero, map_zero, sub_zero]
           · have : i = i0 := by by_contra h'; exact hi ⟨h0, h'⟩
             subst this; rw [hc2i0, map_one, map_one, sub_self]
-        · intro b _ hb; simp [Pi.single_apply, hb]
+        · intro b _ hb; simp [hb]
         · simp
     exact sub_eq_zero.1 (hT _ (hle (single_mem_span _ S hmin j)) j rfl)
   have hx : ∑ i, c2 i * x i = 0 := by

@@ -26,11 +26,11 @@ lemma sum_antidiagonal_sumExponentEquiv_symm [DecidableEq σ] [DecidableEq τ] {
   refine Finset.sum_nbij' (fun yz => (sumExponentEquiv.symm (yz.2.1, yz.1.1), sumExponentEquiv.symm (yz.2.2, yz.1.2)))
     (fun x => (((sumExponentEquiv x.1).2, (sumExponentEquiv x.2).2), ((sumExponentEquiv x.1).1, (sumExponentEquiv x.2).1))) ?_ ?_ ?_ ?_ ?_
   · rintro ⟨⟨y1, y2⟩, ⟨z1, z2⟩⟩ h
-    simp only [Finset.mem_product, Finset.mem_coe,
+    simp only [Finset.mem_product, 
       Finset.HasAntidiagonal.mem_antidiagonal] at h ⊢
     rw [← sumExponentEquiv_symm_add, Prod.mk_add_mk, h.1, h.2]
   · rintro ⟨x1, x2⟩ h
-    simp only [Finset.mem_product, Finset.mem_coe,
+    simp only [Finset.mem_product, 
       Finset.HasAntidiagonal.mem_antidiagonal] at h ⊢
     have h' := congrArg sumExponentEquiv h
     rw [sumExponentEquiv_add, Equiv.apply_symm_apply] at h'

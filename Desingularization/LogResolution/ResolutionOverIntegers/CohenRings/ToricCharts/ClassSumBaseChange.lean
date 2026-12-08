@@ -64,7 +64,7 @@ theorem classSumNotMemNonunitMonomialIdeal_of_baseChange {Λ : Type u} [CommRing
     ring
   have hrel : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.UnitFace.evalMonomials A Q' e (fd * fX - fR) = 0 := by
     rw [map_sub, map_mul, map_mul, hfd, hX, hfR0, evalMonomials_single]
-    simp only [Subtype.coe_mk]
+    simp only
     ring
   have := monomialMaxIdeal_localizationAt_isPrime hM hB hpu T (contractIdeal_isPrime (le_of_eq_adjoin_union_unitMonomial hA') hP')
   have hwd := monoidAlgebraLift_eq_zero_of_evalMonomials_eq_zero hBC hB hpu T T'.toric hQQ' T'.αint (constantRingHom (dd := dd) hA' (P' := P') (Q := Q) (e := e))

@@ -14,7 +14,7 @@ theorem addMonoidHom_eq_sum_smul_single {n : ℕ} {G : Type*} [AddCommGroup G] (
   ext l
   by_cases h : l = j
   · subst h; simp
-  · simp [Pi.single_apply, h]
+  · simp [h]
 
 theorem rank_add_eq_of_ker_equiv {r c r₀ f : ℕ} (wt : ExponentLattice r c →+ ℤ) (m₁ : ExponentLattice r c) (hm : wt m₁ = 1)
     (ψ : wt.ker ≃+ (Fin r₀ → ℤ) × (Fin f → ℤ)) : r₀ + f = r + c := by

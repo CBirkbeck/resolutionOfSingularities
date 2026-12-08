@@ -26,7 +26,7 @@ def seriesCoeffSubalgebra {σ : Type} (Z : Subalgebra k K) (τ : SeriesAlgHom k 
   mul_mem' := by
     intro a b ha hb; simp only [Set.mem_ofPred_eq, map_mul]; exact hasCoeffsIn_mul ha hb
   add_mem' := by
-    intro a b ha hb d; simp only [Set.mem_ofPred_eq, map_add]; exact Z.add_mem (ha d) (hb d)
+    intro a b ha hb d; simp only [map_add]; exact Z.add_mem (ha d) (hb d)
   algebraMap_mem' := by
     intro c; simp only [Set.mem_ofPred_eq, AlgHom.commutes, MvPowerSeries.algebraMap_apply]
     exact hasCoeffsIn_C (Z.algebraMap_mem c)

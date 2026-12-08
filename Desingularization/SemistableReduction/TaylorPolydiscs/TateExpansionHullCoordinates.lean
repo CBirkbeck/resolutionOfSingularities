@@ -59,7 +59,7 @@ theorem exists_tateExpansionHull_coords_eq {p : ℕ} [CharP k p] (hS : Algebraic
     have hid : IsContractivePolydiscMap B ((AlgHom.id k P).comp η) ex := by rw [AlgHom.id_comp]; exact hctr'
     obtain ⟨τ, hτ, hτe⟩ := hfib.univ P (AlgHom.id k P) (fun x => rfl) (Fin m) ex hid
     have hmap : ∀ f : MvPowerSeries (Fin m) P, map ((AlgHom.id k P : P →+* P)) f = f := fun f => by
-      ext I; simp [coeff_map]
+      ext I; simp
     have hτ0 : ∀ l, constantCoeff (τ l) = 0 := fun l => (hτ l).2
     have hσ0 : ∀ l, constantCoeff (subst hv (τ l)) = 0 := fun l => by
       rw [constantCoeff_subst_of_constantCoeff_eq_zero hs.zero, hτ0]

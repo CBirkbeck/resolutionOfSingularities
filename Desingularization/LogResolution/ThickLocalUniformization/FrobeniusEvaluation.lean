@@ -53,7 +53,7 @@ theorem frobeniusEval_surjective (ht : IsPBasis p t) (f : K) : ∃ g, frobeniusE
   obtain ⟨a, ha, -⟩ := ht f
   refine ⟨∑ I : Fin D → Fin p, (∏ l, X l ^ (I l : ℕ)) * C (a I), ?_⟩
   rw [ha]
-  simp [frobeniusEval, map_sum, map_prod, frobenius_def]
+  simp [frobeniusEval, map_sum, frobenius_def]
 
 theorem frobeniusEval_pderiv_eq_of_frobeniusEval_eq (ht : IsPBasis p t) (i : Fin D) {g g' : MvPolynomial (Fin D) K} (h : frobeniusEval p t g = frobeniusEval p t g') :
     frobeniusEval p t (pderiv i g) = frobeniusEval p t (pderiv i g') := by

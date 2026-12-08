@@ -126,12 +126,12 @@ theorem exists_subst_eq_of_isLogTaylorTranslation (hTP : TaylorMapExistsUniqueAt
   have hy : ∀ i, τ1 (c2.y i) = Φ (c2.y i) := by
     intro i
     rw [hΦ, ← coe_substAlgHom ha, hT2.2.1 i]
-    simp only [map_mul, map_add, map_one, hC, substAlgHom_X, one_mul, cc, Sum.elim_inl, Sum.elim_inr]
+    simp only [map_add, map_one, hC, substAlgHom_X, one_mul, cc, Sum.elim_inl, Sum.elim_inr]
     ring
   have hW : ∀ i, τ1 (c2.W i) = Φ (c2.W i) := by
     intro i
     rw [hΦ, ← coe_substAlgHom ha, hT2.2.2 i]
-    simp only [map_mul, map_add, map_one, hC, substAlgHom_X, one_mul, cc, Sum.elim_inr]
+    simp only [map_add, map_one, hC, substAlgHom_X, one_mul, cc, Sum.elim_inr]
     ring
   have huniq : τ1 = Φ := (hTP K π R hR c2).2 τ1 Φ h01 hΦ0 he hy hW
   exact ⟨cc, hcc, fun f => (AlgHom.congr_fun huniq f).trans (hΦ f)⟩

@@ -72,7 +72,7 @@ omit [IsUltrametricDist Ω] in
 theorem coeff_C_add_C_mul_X (f ν : K) (n : ℕ) :
     PowerSeries.coeff n (PowerSeries.C f + PowerSeries.C ν * PowerSeries.X) =
       if n = 0 then f else if n = 1 then ν else 0 := by
-  rcases n with _ | _ | n <;> simp [PowerSeries.coeff_C, PowerSeries.coeff_C_mul, PowerSeries.coeff_X]
+  rcases n with _ | _ | n <;> simp [PowerSeries.coeff_C]
 
 omit [IsUltrametricDist Ω] in
 theorem compositionLawAt_of_apply_eq_C_add_C_mul_X (τ : K →ₐ[k] PowerSeries K) (c f ν : K)

@@ -95,7 +95,7 @@ theorem norm_le_supNorm_sum_smul_map_of_isometry (ι : P →+* Q) (hι : ∀ x, 
   set T := ∑ b, c b • map ι (Z b) with hT
   have hcoef : ∀ I, coeff I T = ∑ i, (∑ b, lam b i * coeff I (Z b)) • f i := by
     intro I
-    simp only [hT, map_sum, MvPowerSeries.coeff_smul, coeff_map, smul_eq_mul]
+    simp only [hT, map_sum, MvPowerSeries.coeff_smul, coeff_map]
     simp_rw [← hlam, Algebra.smul_def, Finset.sum_mul, map_sum, Finset.sum_mul]
     rw [Finset.sum_comm]
     refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun b _ => ?_
@@ -104,7 +104,7 @@ theorem norm_le_supNorm_sum_smul_map_of_isometry (ι : P →+* Q) (hι : ∀ x, 
     ring
   have hTb : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs T := by
     refine ⟨∑ b, ‖c b‖, fun I => ?_⟩
-    simp only [hT, map_sum, MvPowerSeries.coeff_smul, coeff_map, smul_eq_mul]
+    simp only [hT, map_sum, MvPowerSeries.coeff_smul, coeff_map]
     refine (norm_sum_le _ _).trans (Finset.sum_le_sum fun b _ => ?_)
     rw [norm_mul, hι]
     exact mul_le_of_le_one_right (norm_nonneg _) (hZ b I)
@@ -118,7 +118,7 @@ theorem norm_le_supNorm_sum_smul_map_of_isometry (ι : P →+* Q) (hι : ∀ x, 
       have h1 := hforth (fun i => ∑ b, lam b i * coeff I (Z b)) i
       rw [← hcoef] at h1
       have h2 : coeff I (∑ b, lam b i • Z b) = ∑ b, lam b i * coeff I (Z b) := by
-        simp [map_sum, MvPowerSeries.coeff_smul]
+        simp [map_sum]
       rw [h2, mul_comm]
       exact h1.trans (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm hTb I)
     · rw [← hfi, zero_mul]; exact hT0

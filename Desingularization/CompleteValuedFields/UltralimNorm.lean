@@ -50,7 +50,7 @@ def nullIdeal : Ideal (boundedSequences w) where
   carrier := {f | Tendsto (fun k => (w ((f : ℕ → L) k) : ℝ)) hyperfilterNat (𝓝 0)}
   zero_mem' := by
     show Tendsto (fun k => (w ((0 : ℕ → L) k) : ℝ)) hyperfilterNat (𝓝 0)
-    simp [tendsto_const_nhds]
+    simp
   add_mem' := by
     intro f g hf hg
     refine squeeze_zero (fun k => NNReal.coe_nonneg _) (fun k => ?_) (by simpa using hf.add hg)
@@ -99,7 +99,7 @@ lemma ultralimNorm_add_le_max (f g : boundedSequences w) : ultralimNorm w (f + g
 lemma ultralimNorm_one : ultralimNorm w 1 = 1 := by
   apply ultralimNorm_eq_of_tendsto
   show Tendsto (fun k => (w (1 : L) : ℝ)) hyperfilterNat (𝓝 1)
-  simp [tendsto_const_nhds]
+  simp
 
 lemma mem_nullIdeal_iff_ultralimNorm_eq_zero (f : boundedSequences w) : f ∈ nullIdeal w ↔ ultralimNorm w f = 0 := by
   constructor

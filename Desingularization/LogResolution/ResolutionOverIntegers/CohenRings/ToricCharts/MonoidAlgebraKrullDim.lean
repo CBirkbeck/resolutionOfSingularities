@@ -55,12 +55,12 @@ noncomputable def monoidAlgebraQuotientToQuotient : AddMonoidAlgebra (R ⧸ p) M
 
 theorem monoidAlgebraQuotientToQuotient_comp_inverse : (monoidAlgebraQuotientToQuotient p).comp (quotientToMonoidAlgebraQuotient p (M := M)) = RingHom.id _ := by
   refine Ideal.Quotient.ringHom_ext (AddMonoidAlgebra.ringHom_ext (fun a => ?_) (fun m => ?_))
-  · simp [quotientToMonoidAlgebraQuotient, monoidAlgebraQuotientToQuotient, liftNCRingHom_single, ← one_def, Ideal.Quotient.algebraMap_eq]; rfl
+  · simp [quotientToMonoidAlgebraQuotient, monoidAlgebraQuotientToQuotient, liftNCRingHom_single, ← one_def]; rfl
   · simp [quotientToMonoidAlgebraQuotient, monoidAlgebraQuotientToQuotient, liftNCRingHom_single]
 
 theorem monoidAlgebraQuotientToQuotient_single_zero (a : R) : monoidAlgebraQuotientToQuotient p (single 0 (Ideal.Quotient.mk p a)) =
     Ideal.Quotient.mk _ (algebraMap R (AddMonoidAlgebra R M) a) := by
-  simp [monoidAlgebraQuotientToQuotient, liftNCRingHom_single, ← one_def, Ideal.Quotient.algebraMap_eq]; rfl
+  simp [monoidAlgebraQuotientToQuotient, liftNCRingHom_single, ← one_def]; rfl
 
 theorem quotientToMonoidAlgebraQuotient_mk (x : AddMonoidAlgebra R M) :
     quotientToMonoidAlgebraQuotient p (Ideal.Quotient.mk _ x) = mapRingHom M (Ideal.Quotient.mk p) x := Ideal.Quotient.lift_mk ..

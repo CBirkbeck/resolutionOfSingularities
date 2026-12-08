@@ -175,7 +175,7 @@ theorem isIntegralCoordinates_succ (H : TaylorMapHypotheses β T p) (i : Fin j) 
         have hKK : K = K' + Finsupp.single L.m₀ 1 := by
           ext m; by_cases hm : m = L.m₀
           · subst hm; simp [hK']; omega
-          · simp [hK', Finsupp.single_apply, Ne.symm hm]
+          · simp [hK', Ne.symm hm]
         have := congrArg (coeff K') hpd0
         rw [coeff_pderiv, map_zero, ← hKK] at this
         have hne : ((K' L.m₀ + 1 : ℕ) : P) ≠ 0 := by

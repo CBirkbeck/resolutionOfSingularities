@@ -125,7 +125,7 @@ theorem tsum_eq_sum_box_add_tailSeries {θ : ℝ} (h0 : 0 ≤ θ) (h1 : θ < 1) 
         have e2 : ∏ j, z j ^ (Finsupp.single i (M + 1) : Fin n →₀ ℕ) j = z i ^ (M + 1) := by
           rw [Finset.prod_eq_single i]
           · simp
-          · intro b _ hb; simp [Finsupp.single_apply, hb.symm]
+          · intro b _ hb; simp [hb.symm]
           · simp
         rw [← e2, mul_comm, ← Finset.prod_mul_distrib]
         exact Finset.prod_congr rfl fun j _ => by rw [Finsupp.add_apply, pow_add]

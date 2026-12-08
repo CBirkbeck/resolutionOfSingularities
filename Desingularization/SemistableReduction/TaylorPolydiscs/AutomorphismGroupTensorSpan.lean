@@ -21,7 +21,7 @@ variable {k L P Q : Type u} [Field k] [Field L] [Algebra k L] [NormedField P] [A
 lemma map_smul_mvPowerSeries (i : P →+* Q) (c : P) (f : MvPowerSeries (Fin m) P) :
     map i (c • f) = i c • map i f := by
   ext I
-  simp [coeff_map, coeff_smul]
+  simp [coeff_map]
 
 lemma map_mem_tensorSpan (i : P →ₐ[k] Q) (Ψ : L →ₐ[k] MvPowerSeries (Fin m) P)
     (Ψ' : L →ₐ[k] MvPowerSeries (Fin m) Q) (hΨ' : ∀ h, Ψ' h = map (i : P →+* Q) (Ψ h))
@@ -45,7 +45,7 @@ lemma C_mem_tensorSpan (Ψ : L →ₐ[k] MvPowerSeries (Fin m) P) (a : P) : (C a
   have : (C a : MvPowerSeries (Fin m) P) = a • Ψ 1 := by
     rw [map_one]
     ext I
-    simp [coeff_C, coeff_one, coeff_smul]
+    simp [coeff_C, coeff_one]
   rw [this]
   exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨1, rfl⟩)
 

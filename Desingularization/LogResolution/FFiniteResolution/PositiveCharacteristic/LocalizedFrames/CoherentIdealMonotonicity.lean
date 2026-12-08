@@ -36,7 +36,7 @@ theorem radicalIn_mono {R : Subalgebra k K} {I I' : Set K} (h : I ⊆ spanIn R I
   exact hle hn
 
 theorem spanIn_spanIn (R : Subalgebra k K) (I : Set K) : spanIn R (spanIn R I) = spanIn R I := by
-  simp [spanIn, Submodule.span_span]
+  simp [spanIn]
 end
 
 theorem forall₂_exists_of_mem_right {α β : Type*} {P : α → β → Prop} {l₁ : List α} {l₂ : List β} (h : List.Forall₂ P l₁ l₂)

@@ -18,7 +18,7 @@ theorem teichmullerCharacter_single {l : ℕ} (γ : Fin l → Oˣ) (i : Fin l) :
   rw [Finset.prod_eq_single i]
   · simp
   · intro b _ hb
-    simp [Pi.single_apply, hb]
+    simp [hb]
   · intro h
     exact absurd (Finset.mem_univ i) h
 

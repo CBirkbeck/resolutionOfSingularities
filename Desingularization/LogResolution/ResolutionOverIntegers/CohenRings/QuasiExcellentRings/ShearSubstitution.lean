@@ -101,7 +101,7 @@ theorem subst_specializeToFirstVariable_eq_zero {K : Type*} [CommRing K] (H : Mv
       ext i
       by_cases hi : i = 0
       · subst hi; simp
-      · simp [Finsupp.single_apply, hi, Ne.symm hi, hd i hi]
+      · simp [hi, hd i hi]
     rw [this, hH, zero_smul]
   · push Not at hd
     obtain ⟨i, hi, hdi⟩ := hd

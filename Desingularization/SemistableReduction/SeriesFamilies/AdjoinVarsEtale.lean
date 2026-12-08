@@ -68,7 +68,7 @@ theorem monomialSubalgebra_extendUnitsByVars_eq_adjoinVars (i : K →ₐ[k] K') 
           funext j; simp
         rw [h0, laurentMonomial_zero, map_one, one_mul, Finset.prod_eq_single b]
         · simp
-        · intro c _ hc; simp [Pi.single_apply, hc]
+        · intro c _ hc; simp [hc]
         · simp
 
 theorem exists_isEtaleInclusion_adjoinVars (i : K →ₐ[k] K') {m : ℕ} (v : Fin m → K') (hv : AlgebraicIndependent i.fieldRange v)

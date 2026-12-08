@@ -15,7 +15,7 @@ lemma embedding_mem_coeffSubfield (x : Y.T.K') : Z.E.i x ∈ Z.Kb := by
   have h2 := Z.Kb_mem ⟨PowerSeries.C ⟨Z.E.i x, embedding_mem_imageAmbientField Z (Y.T.le₂ x.2)⟩, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_C _⟩ (fun m => by
     rcases m with _ | m
     · exact ⟨x, by simp⟩
-    · exact ⟨0, by simp [PowerSeries.coeff_C]⟩)
+    · exact ⟨0, by simp⟩)
   rw [hc] at h2; exact h2
 
 noncomputable def embeddingHom : Y.T.K' →+* Z.Kb where

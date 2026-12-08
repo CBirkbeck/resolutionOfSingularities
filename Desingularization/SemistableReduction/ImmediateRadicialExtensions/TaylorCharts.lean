@@ -19,7 +19,7 @@ lemma coeff_single_subst_eq_sum {G : Fin n → MvPowerSeries (Fin n) P} (hG0 : �
   have hF : F = ∑ j, A l j • X j + Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm.nonlinearPart E A l := by simp [Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm.nonlinearPart, E]
   conv_lhs => rw [hF]
   rw [Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm.subst_sum_smul_X_add hG0, map_add, h2 _ (by rw [Finsupp.degree_single]; norm_num), add_zero, map_sum]
-  simp [A, coeff_smul]
+  simp [A]
 
 end
 

@@ -23,7 +23,7 @@ lemma extensionOfIsometricEquiv_embedding_apply (e : Q ≃ₐ[k] Q') (he : ∀ x
 omit [IsUltrametricDist Q] [IsUltrametricDist Q'] in
 lemma map_embedding_extensionOfIsometricEquiv {σ : Type} (e : Q ≃ₐ[k] Q') (he : ∀ x, ‖e x‖ = ‖x‖) (E : BigIsometricExtension k Q') (f : MvPowerSeries σ Q) :
     map ((extensionOfIsometricEquiv e he E).i : Q →+* E.Q) f = map (E.i : Q' →+* E.Q) (map (e : Q →+* Q') f) := by
-  ext I; simp [coeff_map, extensionOfIsometricEquiv_embedding_apply]
+  ext I; simp [coeff_map]
 
 omit [IsUltrametricDist Q] [IsUltrametricDist Q'] in
 lemma map_mem_span_range_map {σ : Type} (e : Q ≃ₐ[k] Q') {ι : Type*} (g : ι → MvPowerSeries σ Q) {x : MvPowerSeries σ Q}

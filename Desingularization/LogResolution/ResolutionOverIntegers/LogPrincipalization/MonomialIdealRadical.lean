@@ -105,9 +105,9 @@ theorem radicalIn_eq_spanIn_prod_boundaryEquation : radicalIn R πR = spanIn R {
     obtain ⟨n, hn⟩ := hcof (Pi.single i 1) ((hS _).mpr fun j => by
       by_cases h : j = i
       · subst h; simp
-      · simp [Pi.single_apply, h])
+      · simp [h])
     have := (hS _).mp hn i
-    simp only [Pi.sub_apply, Pi.smul_apply, Pi.single_eq_same, smul_eq_mul] at this
+    simp only [Pi.sub_apply, Pi.smul_apply, Pi.single_eq_same] at this
     by_contra h0
     have : a₀ i = 0 := by have := hnn i; omega
     simp_all
@@ -131,7 +131,7 @@ theorem radicalIn_eq_spanIn_prod_boundaryEquation : radicalIn R πR = spanIn R {
           ext j
           by_cases h : j = i
           · subst h; simp [hb]; have := hpos j; omega
-          · simp [Pi.single_apply, h]
+          · simp [h]
         conv_lhs => rw [e1]
         rw [monomial_add]
         congr 1

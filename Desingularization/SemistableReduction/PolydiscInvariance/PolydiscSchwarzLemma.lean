@@ -87,7 +87,7 @@ lemma compExpand_of_right_eq_add_X (τ₁ : SeriesAlgHom k K α) (τ₂ : K → 
   rw [coeff_compExpand, map_add, coeff_renameInl, h2, coeff_X]
   simp only [sumFinsuppEquivProdFinsupp_symm_eq_single_inr_iff]
   by_cases hb : b = 0
-  · subst hb; simp [coeff_C, coeff_X, Ne.symm hs]
+  · subst hb; simp [Ne.symm hs]
   · by_cases hb' : b = Finsupp.single i 1
     · subst hb'; simp [hs, coeff_C, coeff_X, coeff_one]
     · simp [hb, hb', coeff_C, coeff_X]

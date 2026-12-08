@@ -17,8 +17,7 @@ theorem exists_eq_add_mul_coord_of_mul_coord_eq {n : ℕ} {S : Type u} [CommRing
       (CharP.charP_iff_prime_eq_zero (Fact.out : p.Prime)).2 (by rw [← map_natCast mk]; exact hp)
     obtain ⟨D, hD⟩ := MixedTaylorPresentation.PBasisKaehler.exists_dual_derivations_of_isPBasisOfRing p (fun i => mk (C.coord i)) C.fpair.2.2
     have e := congrArg (fun x => D l (mk x)) h
-    simp only [map_add, map_mul, hp, mul_zero, add_zero, Derivation.leibniz, hD, ite_true, ite_eq_right hne, smul_eq_mul,
-      map_zero] at e
+    simp only [map_add, map_mul, hp, mul_zero, add_zero, Derivation.leibniz, hD, ite_true, ite_eq_right hne, smul_eq_mul] at e
     exact ⟨-D l (mk β), D l (mk γ), by linear_combination e⟩
   obtain ⟨b, c, e⟩ := key
   obtain ⟨b, rfl⟩ := Ideal.Quotient.mk_surjective b

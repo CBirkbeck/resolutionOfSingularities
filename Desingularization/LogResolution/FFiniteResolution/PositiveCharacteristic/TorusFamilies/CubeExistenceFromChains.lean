@@ -47,7 +47,7 @@ theorem existsCube_of_cubeChainLifts (hGE : CubeGradingExists k) (hF : CubeFrame
     rw [map_one, one_mul, Finset.prod_eq_single a]
     · simp
     · intro b _ hb
-      simp [Pi.single_apply, hb]
+      simp [hb]
     · simp
   obtain ⟨F', hX, hGG, hπ, hpp⟩ := hF i ι v N A.F hV A.pp G' htr hv
   have hpc' : ∀ l e, (F'.G.pc (fun b => Sum.elim l e (σ b)) : Set K') = cubeGradedPiece i A.F.G v l e := by

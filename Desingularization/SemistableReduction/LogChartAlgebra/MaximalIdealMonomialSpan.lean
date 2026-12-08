@@ -78,7 +78,7 @@ theorem maximalIdeal_eq_span_monomial : maximalIdeal Q.R = Ideal.span {x | ∃ p
         · have h1 := hp.2.1 j'
           by_cases hjj : j' = j
           · subst hjj; have := hp.2.1 j'; simp [hs]; omega
-          · simp [hs, Pi.single_apply, hjj, h1]
+          · simp [hs, hjj, h1]
         · simp [hs, hp.2.2 j']
       have he : p = s + (p - s) := by abel
       rw [he, Q.monomial_add (Q.isMonomialExponent_single _ rfl) hv]

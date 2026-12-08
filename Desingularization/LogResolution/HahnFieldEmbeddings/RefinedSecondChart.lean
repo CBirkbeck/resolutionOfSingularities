@@ -50,7 +50,7 @@ theorem existsRefinedSecondChart : ExistsRefinedSecondChart (X := X) (Y := Y) :=
   obtain ⟨e, he, he1, aν, haν⟩ := (X.h₂ true).mono
   have hp : ∏ l, allGaussVars Z l ^ ((-(Pi.single (0 : Fin (Z.m + 1)) (1 : ℤ)) : Fin (Z.m + 1) → ℤ) l : ℤ) = (Y.u)⁻¹ := by
     rw [Fin.prod_univ_succ]
-    simp [ChartDynamics.allGaussVars, Pi.single_apply, Fin.succ_ne_zero]
+    simp [ChartDynamics.allGaussVars, Fin.succ_ne_zero]
   have hν : ((X.ν₂ : K) : Ω) / Y.u =
       e * laurentMonomial (Sum.elim X.C₂.x (allGaussVars Z)) (Sum.elim aν (-(Pi.single (0 : Fin (Z.m + 1)) (1 : ℤ)))) := by
     rw [laurentMonomial_sumElim_eq_prod_mul_prod]

@@ -71,7 +71,7 @@ theorem map_colon_of_fg (M : Submonoid R) [IsLocalization M S] (I J : Ideal R) (
         IsLocalization.mk' S (u * r) (⟨u * m, M.mul_mem hu m.2⟩ : M) := by
       rw [IsLocalization.mk'_eq_iff_eq]
       congr 1
-      simp only [Submonoid.coe_mul]
+      simp only
       ring
     show IsLocalization.mk' S r m ∈ _
     rw [h5, IsLocalization.mk'_eq_mul_mk'_one]

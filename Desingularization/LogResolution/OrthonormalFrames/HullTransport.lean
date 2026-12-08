@@ -33,7 +33,7 @@ theorem isPBasis_ringEquiv_comp {p : ℕ} {R R' : Type u} [CommRing R] [CommRing
       apply φ.injective
       rw [RingEquiv.apply_symm_apply, key, ha']
       refine Fintype.sum_congr _ _ fun J => ?_
-      simp only [RingEquiv.apply_symm_apply, Equiv.apply_symm_apply, Equiv.symm_apply_apply]
+      simp only [RingEquiv.apply_symm_apply, Equiv.symm_apply_apply]
     have h2 := hu _ hb
     funext J
     have h3 := congrFun h2 (fun i => J (e.symm i))

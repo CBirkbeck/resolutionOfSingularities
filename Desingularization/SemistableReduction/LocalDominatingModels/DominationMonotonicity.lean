@@ -34,7 +34,7 @@ theorem radical_mono {R : Subalgebra k K} {I I' : Set K} (h : I ⊆ Desingulariz
   exact hle hn
 
 theorem spanIn_spanIn (R : Subalgebra k K) (I : Set K) : Desingularization.LogRegularModels.spanIn R (Desingularization.LogRegularModels.spanIn R I) = Desingularization.LogRegularModels.spanIn R I := by
-  simp [Desingularization.LogRegularModels.spanIn, Submodule.span_span]
+  simp [Desingularization.LogRegularModels.spanIn]
 end
 
 theorem exists_mem_left_of_forall₂ {α β : Type*} {P : α → β → Prop} {l₁ : List α} {l₂ : List β} (h : List.Forall₂ P l₁ l₂)

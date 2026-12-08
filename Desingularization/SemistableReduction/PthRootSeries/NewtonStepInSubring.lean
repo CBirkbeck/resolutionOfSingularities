@@ -101,7 +101,7 @@ lemma norm_evalAt_sub_constantCoeff_lt {g : MvPowerSeries (Fin j) Q} (hg : Desin
 omit [CompleteSpace Q] in
 lemma evalAt_smul (c : Q) (g : MvPowerSeries (Fin j) Q) (a : Fin j → Q) :
     Desingularization.NonarchimedeanAnalysis.evalTsum a (c • g) = c * Desingularization.NonarchimedeanAnalysis.evalTsum a g := by
-  simp only [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_eq, coeff_smul, smul_eq_mul, mul_assoc]
+  simp only [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_eq, coeff_smul, mul_assoc]
   exact tsum_mul_left
 
 omit [IsUltrametricDist Q] [CompleteSpace Q] in

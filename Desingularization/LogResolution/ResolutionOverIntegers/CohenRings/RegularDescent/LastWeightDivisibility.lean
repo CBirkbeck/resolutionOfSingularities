@@ -30,7 +30,7 @@ theorem dvd_last_weight_of_away {j : ℕ} {G : TorusGrading Λ K (j + 1)} {C x :
   have h1 := hdiv _ _ hk (G.mul _ _ _ _ (pow_mem_piece G hwh k) hal)
     (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.AwayLocalization.isUnitIn_mul (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.AwayLocalization.isUnitIn_pow hhx k) hax)
   have h2 := hdiv _ _ hhC hwh hhx
-  simp only [Pi.add_apply, Pi.smul_apply, nsmul_eq_mul] at h1
+  simp only [Pi.add_apply, nsmul_eq_mul] at h1
   have := dvd_sub h1 (dvd_mul_of_dvd_right h2 (k : ℤ))
   simpa using this
 

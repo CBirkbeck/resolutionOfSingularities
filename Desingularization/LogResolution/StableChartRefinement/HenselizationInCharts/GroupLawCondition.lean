@@ -69,7 +69,7 @@ def coeffSubring (U : Subalgebra k Ω) : Subring (PowerSeries K) where
     rw [PowerSeries.coeff_mul, map_sum]
     exact sum_mem fun x _ => by rw [map_mul]; exact mul_mem (ha _) (hb _)
   one_mem' e := by
-    simp only [Set.mem_ofPred_eq, PowerSeries.coeff_one]
+    simp only [PowerSeries.coeff_one]
     split_ifs
     · simp [one_mem]
     · simp [zero_mem]
@@ -222,7 +222,7 @@ omit [IsUltrametricDist Ω] in
 theorem coeff_C_add_C_mul_X (f ν : K) (n : ℕ) :
     PowerSeries.coeff n (PowerSeries.C f + PowerSeries.C ν * PowerSeries.X) =
       if n = 0 then f else if n = 1 then ν else 0 := by
-  rcases n with _ | _ | n <;> simp [PowerSeries.coeff_C, PowerSeries.coeff_C_mul, PowerSeries.coeff_X]
+  rcases n with _ | _ | n <;> simp [PowerSeries.coeff_C]
 
 omit [IsUltrametricDist Ω] in
 theorem satisfiesLawAt_of_eq_C_add_C_mul_X (τ : K →ₐ[k] PowerSeries K) (c f ν : K)

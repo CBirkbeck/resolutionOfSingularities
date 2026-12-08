@@ -33,7 +33,7 @@ theorem monomial_single (t : ι) : monomial x (Pi.single t 1) = x t := by
   unfold monomial
   rw [Finset.prod_eq_single t]
   · simp
-  · intro b _ hb; simp [Pi.single_apply, hb]
+  · intro b _ hb; simp [hb]
   · simp
 
 omit [DecidableEq ι] in
@@ -44,7 +44,7 @@ theorem totalDegree_single (t : ι) : totalDegree (Pi.single t 1 : ι → ℕ) =
   unfold totalDegree
   rw [Finset.sum_eq_single t]
   · simp
-  · intro b _ hb; simp [Pi.single_apply, hb]
+  · intro b _ hb; simp [hb]
   · simp
 
 omit [DecidableEq ι] in
@@ -58,7 +58,7 @@ theorem sub_single_add_single {a : ι → ℕ} {t : ι} (h : a t ≠ 0) : a - Pi
   funext i
   by_cases hi : i = t
   · subst hi; simp; omega
-  · simp [Pi.single_apply, hi]
+  · simp [hi]
 
 theorem monomial_eq_mul_monomial_sub_single {a : ι → ℕ} {t : ι} (h : a t ≠ 0) : monomial x a = x t * monomial x (a - Pi.single t 1) := by
   conv_lhs => rw [← sub_single_add_single h]
@@ -84,7 +84,7 @@ omit [Fintype ι] in
 theorem supportedIn_single {V : Finset ι} {t : ι} (ht : t ∈ V) : SupportedIn V (Pi.single t 1) := by
   intro i hi
   have : i ≠ t := fun h => hi (h ▸ ht)
-  simp [Pi.single_apply, this]
+  simp [this]
 
 omit [DecidableEq ι] in
 theorem monomial_mem_monomialDegreeIdeal {V : Finset ι} {n : ℕ} {a : ι → ℕ} (ha : SupportedIn V a) (hn : n ≤ totalDegree a) : monomial x a ∈ monomialDegreeIdeal x V n :=

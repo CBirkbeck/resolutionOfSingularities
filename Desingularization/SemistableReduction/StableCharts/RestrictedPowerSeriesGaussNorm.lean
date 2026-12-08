@@ -89,7 +89,7 @@ theorem restrictedPowerSeriesGaussNorm : RestrictedPowerSeriesGaussNorm.{u} := b
     let p : MvPolynomial (Fin e) F := ∑ d ∈ T, monomial d (s d)
     have hpc : ∀ d, p.coeff d = if d ∈ T then s d else 0 := by
       intro d
-      simp [p, coeff_sum, coeff_monomial]
+      simp [p, coeff_monomial]
     have hpS : ∀ d, p.coeff d ∈ (S : Set F) := by
       intro d
       rw [hpc]

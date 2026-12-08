@@ -112,7 +112,7 @@ theorem exists_extension_isGoodPoint {M D : ℕ} (x : Fin M → P) (hxA : ∀ a,
   have h1 : ‖(z : P) - ι gz‖ ≤ cι * ‖(z : P)‖ := by rw [norm_sub_rev]; exact hι gz
   have hsplit : g z - z = g (z - iA) + (xg iC - ι gz) + (ι gz - z) := by
     have : g iA = xg iC := hgC iC
-    rw [map_sub, this]; simp only [iA, iC]; ring
+    rw [map_sub, this]; simp only [iC]; ring
   rw [hsplit]
   have hm : 0 ≤ ‖(z : P)‖ := norm_nonneg _
   refine (Desingularization.LogResolution.AnalyticFrames.ResidueActionPolynomial.norm_add_le_max _ _).trans

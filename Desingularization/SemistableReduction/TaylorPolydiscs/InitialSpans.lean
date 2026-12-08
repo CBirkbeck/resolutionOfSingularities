@@ -183,7 +183,7 @@ lemma reducedAction_sub_mem_reductionOfSpanOfFirst (hb : ∀ h, Desingularizatio
 
 lemma Iio_succ_eq_insert (l : ℕ) : Set.Iio (l + 1) = insert l (Set.Iio l) := by
   ext i
-  simp [Nat.lt_succ_iff_lt_or_eq, or_comm]
+  simp
 
 lemma exists_flag_reductionOfSpanOfFirst (h : ℕ → L) :
     ∃ a : ℕ → MvPowerSeries (Fin m) (Desingularization.NonarchimedeanAnalysis.NormResidueField P), (∀ l, reductionOfSpanOfFirst Ψ h l = Submodule.span (Desingularization.NonarchimedeanAnalysis.NormResidueField P) (a '' Set.Iio l)) ∧

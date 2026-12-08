@@ -190,7 +190,7 @@ lemma hasTaylorEstimate_X (w : σ) : HasTaylorEstimate J f b (X w) := by
   have : ∑ v, eval₂ f b (pderiv v (X w : MvPolynomial σ R)) * (δ v - δ' v) = δ w - δ' w := by
     rw [Finset.sum_eq_single w]
     · simp [pderiv_X]
-    · intro j _ hj; simp [pderiv_X, Pi.single_apply, hj, Ne.symm hj]
+    · intro j _ hj; simp [pderiv_X, Ne.symm hj]
     · simp
   rw [this, eval₂_X, eval₂_X]
   convert (J ^ (n + 1)).zero_mem using 1
@@ -198,7 +198,7 @@ lemma hasTaylorEstimate_X (w : σ) : HasTaylorEstimate J f b (X w) := by
 
 lemma hasTaylorEstimate (P : MvPolynomial σ R) : HasTaylorEstimate J f b P := by
   induction P using MvPolynomial.induction_on with
-  | C a => intro n δ δ' _ _ _; simp [pderiv_C]
+  | C a => intro n δ δ' _ _ _; simp
   | add p q hp hq =>
     intro n δ δ' hδ hδ' hd
     have := add_mem (hp n δ δ' hδ hδ' hd) (hq n δ δ' hδ hδ' hd)

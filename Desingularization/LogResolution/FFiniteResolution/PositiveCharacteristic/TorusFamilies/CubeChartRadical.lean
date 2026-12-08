@@ -42,7 +42,7 @@ theorem laurentMonomial_appendUnits_appendZero_sub_zeroAppend (i : K →ₐ[k] K
   rw [h1, laurentMonomial_nsmul, map_pow]; congr 1
   rw [Finset.prod_eq_single b]
   · simp
-  · intro c _ hc; simp [Pi.single_apply, hc]
+  · intro c _ hc; simp [hc]
   · simp
 
 theorem laurentMonomial_appendUnits_append_one (i : K →ₐ[k] K') {r m : ℕ} (e : Fin r → Kˣ) (v : Fin m → K') (hv0 : ∀ b, v b ≠ 0)

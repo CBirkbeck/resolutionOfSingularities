@@ -101,7 +101,7 @@ theorem yExponent_yExponent_eq_ite {p : Q.TaylorVars → ℤ} (hp : Q.IsMonomial
   rcases i with a | j | j
   · simp [Desingularization.CommutativeAlgebraAndCones.CommutativeAlgebra.ProductsOfOneAddX.yExponent, isParameterVar]
   · simp only [Desingularization.CommutativeAlgebraAndCones.CommutativeAlgebra.ProductsOfOneAddX.yExponent, isParameterVar, yExponent, Sum.elim_inr, Sum.elim_inl, ite_true]
-    simp only [Finsupp.equivFunOnFinite_symm_apply_apply, ite_true]
+    simp only [Finsupp.equivFunOnFinite_symm_apply_apply]
     exact Int.toNat_of_nonneg (hp.2.1 j)
   · simp [Desingularization.CommutativeAlgebraAndCones.CommutativeAlgebra.ProductsOfOneAddX.yExponent, isParameterVar]
 

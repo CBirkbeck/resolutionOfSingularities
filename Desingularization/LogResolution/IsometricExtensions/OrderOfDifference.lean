@@ -89,7 +89,7 @@ lemma exists_eq_single_of_degree_eq_one {I : Fin j →₀ ℕ} (h : I.degree = 1
     by_cases hc : c = b
     · subst hc
       simp [hb']
-    · simp [Finsupp.single_apply, Ne.symm hc]
+    · simp [Ne.symm hc]
   obtain ⟨r, rfl⟩ := le_iff_exists_add.1 hle
   have : r.degree = 0 := by
     rw [map_add, Finsupp.degree_single] at h

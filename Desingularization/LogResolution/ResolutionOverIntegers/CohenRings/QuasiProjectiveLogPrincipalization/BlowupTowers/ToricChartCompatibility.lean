@@ -36,7 +36,7 @@ theorem map_ofAdd_sum_mul_map_ofAdd_neg_eq_one (h : IsBasisDecomposition Q q w) 
     ν (Multiplicative.ofAdd ⟨_, h.sum_smul_w_mem v⟩) * ν (Multiplicative.ofAdd ⟨_, h.sum_smul_w_mem (-v)⟩) = 1 := by
   rw [← map_mul, ← ofAdd_add, ← ν.map_one]
   congr 2
-  exact Subtype.ext (by simp [← Finset.sum_add_distrib])
+  exact Subtype.ext (by simp)
 
 noncomputable def unitMonomialHom {Λ K : Type u} [CommRing Λ] [Field K] [Algebra Λ K] (A : Subalgebra Λ K) (e : Fin r → Kˣ)
     (hm : ∀ z ∈ Q, unitMonomial e z ∈ A) : Multiplicative Q →* A where

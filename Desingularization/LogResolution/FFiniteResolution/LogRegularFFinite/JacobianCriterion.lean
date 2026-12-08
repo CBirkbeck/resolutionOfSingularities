@@ -333,7 +333,7 @@ theorem sum_jacobianRowInRing_X_smul {σ : Type} [Fintype σ] {M : Type u} [AddC
   have h2 : ∑ j : σ, jacobianRowInRing δ θ (X i) (Sum.inl j) • v (Sum.inl j) = v (Sum.inl i) := by
     rw [Finset.sum_eq_single i (fun j _ hj => by
       show aeval θ (pderiv j (X i)) • v (Sum.inl j) = 0
-      rw [pderiv_X]; simp [Pi.single_apply, Ne.symm hj]) (fun h => absurd (Finset.mem_univ i) h)]
+      rw [pderiv_X]; simp [Ne.symm hj]) (fun h => absurd (Finset.mem_univ i) h)]
     show aeval θ (pderiv i (X i)) • v (Sum.inl i) = v (Sum.inl i)
     rw [pderiv_X_self, map_one, one_smul]
   rw [Fintype.sum_sum_type, h1, h2, add_zero]

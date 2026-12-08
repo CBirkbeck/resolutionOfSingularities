@@ -140,7 +140,7 @@ lemma derivation_aeval_eq_sum_pderiv_add (δ : Derivation S O O) (x : σ → O) 
   induction G using MvPolynomial.induction_on with
   | C a =>
     rw [mapCoeffsAdd_C]
-    simp [MvPolynomial.aeval_C]
+    simp
   | add F G hF hG =>
     rw [map_add, map_add, hF, hG, mapCoeffsAdd_add, map_add]
     simp only [map_add, add_mul, Finset.sum_add_distrib]; ring

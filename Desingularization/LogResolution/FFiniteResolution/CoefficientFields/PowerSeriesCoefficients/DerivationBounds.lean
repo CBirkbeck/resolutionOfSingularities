@@ -245,7 +245,7 @@ theorem eval_derivative_prod_mul_le_eval_prod (z : Ω) (δ : ℝ≥0) (s : Multi
     have ht := ih (fun τ h => hs τ (Multiset.mem_cons_of_mem h))
     set T := (t.map (fun τ => X - C τ)).prod with hT
     rw [Multiset.map_cons, Multiset.prod_cons, derivative_mul]
-    simp only [derivative_sub, derivative_X, derivative_C, sub_zero, eval_add, eval_mul, eval_one,
+    simp only [derivative_sub, derivative_X, derivative_C, sub_zero, eval_add, eval_mul, 
       one_mul, eval_sub, eval_X, eval_C]
     refine (mul_le_mul_of_nonneg_right (w.map_add _ _) zero_le).trans ?_
     rw [max_mul_of_nonneg _ _ zero_le]

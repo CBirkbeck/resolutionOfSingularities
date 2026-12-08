@@ -129,9 +129,9 @@ theorem isGaussTuple_of_forall_norm_coeff_le {A : Type u} [CommRing A] (ev : A �
       intro d
       by_cases hd : d ∈ p.support
       · rw [hg d hd]
-        simp [hqd, coeff_sum, coeff_monomial, hd]
+        simp [hqd, coeff_monomial, hd]
       · have h0 : p.coeff d = 0 := notMem_support_iff.1 hd
-        simp [hqd, coeff_sum, coeff_monomial, hd, h0]
+        simp [hqd, coeff_monomial, hd, h0]
     have he : eval₂ ev x q = eval₂ (F.val : F →+* Ω) x p * ev h := by
       rw [eval₂_eq' (F.val : F →+* Ω) x p, Finset.sum_mul]
       simp only [hqd, eval₂_sum, eval₂_monomial, Finsupp.prod_pow]

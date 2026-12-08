@@ -16,7 +16,7 @@ theorem mem_henselization_top (x : Ω) : x ∈ Desingularization.henselization w
 theorem eval_aeval (g : Fin 2 → MvPolynomial (Fin 2) Ω) (y : Fin 2 → Ω) (F : MvPolynomial (Fin 2) Ω) :
     MvPolynomial.eval y (MvPolynomial.aeval g F) = MvPolynomial.eval (fun n => MvPolynomial.eval y (g n)) F := by
   induction F using MvPolynomial.induction_on with
-  | C a => simp [MvPolynomial.aeval_C]
+  | C a => simp
   | add p q hp hq => simp only [map_add, hp, hq]
   | mul_X p n hp => simp only [map_mul, hp, MvPolynomial.aeval_X, MvPolynomial.eval_X]
 

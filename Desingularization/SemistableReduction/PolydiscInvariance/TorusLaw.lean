@@ -20,7 +20,7 @@ theorem flatten_C_X {A : Type*} [CommRing A] {σ σ' : Type} (j : σ) :
       apply (sumExponentsAddEquiv σ σ').injective
       refine Prod.ext ?_ ?_
       · rw [h1]; ext x; simp [Finsupp.single_apply]
-      · rw [h2]; ext x; simp [Finsupp.single_apply]
+      · rw [h2]; ext x; simp
   by_cases h2 : (sumExponentsAddEquiv σ σ' d).2 = 0
   · rw [ite_eq_left h2, coeff_X]
     by_cases h1 : (sumExponentsAddEquiv σ σ' d).1 = Finsupp.single j 1
@@ -76,7 +76,7 @@ theorem mapsToUnitMultiple_bot_toFinOne (a : Fin s) : MapsToUnitMultiple (⊥ : 
       · exact Subalgebra.zero_mem _
   · refine ⟨1, fun d => ?_, by simp, by rw [ht, mul_one]⟩
     rw [coeff_one]
-    split_ifs <;> simp [Subalgebra.one_mem, Subalgebra.zero_mem]
+    split_ifs <;> simp
 
 theorem compExpand_toFinOne_eq_subst_torusLaw (hV : IsPureTranscendentalExtension i v) (f : K') : compExpand (toFinOne τ') (toFinOne τ') f = subst torusLaw (toFinOne τ' f) := by
   classical

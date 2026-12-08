@@ -62,7 +62,7 @@ theorem monomial_eq_monomial_erase_mul_X_pow (m : Fin j →₀ ℕ) (i₀ : Fin 
   have e : Finsupp.erase i₀ m + Finsupp.single i₀ (m i₀) = m := by
     ext a; by_cases ha : a = i₀
     · subst ha; simp
-    · simp [Finsupp.erase_ne ha, Finsupp.single_apply, Ne.symm ha]
+    · simp [Finsupp.erase_ne ha, Ne.symm ha]
   rw [e]
 
 theorem eq_sum_sliceOfDegree_mul_X_pow (F : MvPolynomial (Fin j) K₀) (i₀ : Fin j) :

@@ -61,7 +61,7 @@ theorem exists_inDisc_apply_eq_evalAt_of_near {P : Type u} [NormedField P] [IsUl
     intro i J
     by_cases hJ : J = 0
     · subst hJ; rw [coeff_zero_eq_constantCoeff_apply, hD0]; simp
-    · simp only [D, coeff_smul, map_sub, coeff_C, ite_eq_right hJ, sub_zero, smul_eq_mul, norm_mul, norm_inv]
+    · simp only [D, coeff_smul, map_sub, coeff_C, ite_eq_right hJ, sub_zero, norm_mul, norm_inv]
       rw [inv_mul_le_iff₀ (norm_pos_iff.2 (hne i)), mul_one]
       exact hΦ.contr _ J
   have hΦτ : ∀ i, Φ (τ i) = C (η (τ i)) + η (τ i) • D i := fun i => by
@@ -133,7 +133,7 @@ theorem exists_inDisc_apply_eq_evalAt_of_near {P : Type u} [NormedField P] [IsUl
     · rw [hH2 j J hJ, norm_zero]; exact zero_le_one
     · have : coeff J (H j) = coeff J (D j) := by
         simp only [H, Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm.nonlinearPart, map_sub, map_sum, coeff_smul, Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm.coeff_X_of_two_le_degree (K := J) (by omega),
-          smul_zero, mul_zero, Finset.sum_const_zero, sub_zero]
+          mul_zero, Finset.sum_const_zero, sub_zero]
       rw [this]; exact hD1 j J
   set β : ℝ := s ^ 3
   have hβ : 1 ≤ β := one_le_pow₀ hs1.le

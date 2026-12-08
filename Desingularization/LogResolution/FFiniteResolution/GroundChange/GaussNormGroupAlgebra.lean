@@ -654,7 +654,7 @@ lemma evalSection_eq_sum (f : AddMonoidAlgebra K ℝ) (s : Finset ℝ) (hs : f.c
     evalSection K π f = ∑ γ ∈ s, (f.coeff γ : NT) * ((π (Multiplicative.ofAdd γ) : NTˣ) : NT) := by
   conv_lhs => rw [← f.sum_coeff_single]
   rw [map_finsuppSum]
-  rw [Finsupp.sum_of_support_subset f.coeff hs _ (fun γ _ => by simp [evalSection_single])]
+  rw [Finsupp.sum_of_support_subset f.coeff hs _ (fun γ _ => by simp)]
   exact Finset.sum_congr rfl fun γ _ => evalSection_single K π γ (f.coeff γ)
 
 lemma exists_eq_evalSection_div_of_mem_sup (x : NT)
@@ -961,8 +961,8 @@ private lemma exists_lowerTriangular_approx_succ_row (hcp : ∀ a, 0 < c a) (K :
   · refine mul_apply_mem_of_forall_mem K (fun a l => ?_) hBK
     rw [Matrix.add_apply, Matrix.one_apply, Matrix.of_apply]
     refine Subfield.add_mem _ ?_ ?_
-    · split_ifs <;> simp [Subfield.one_mem, Subfield.zero_mem]
-    · simp only [hy']; split_ifs <;> simp [hyK, Subfield.zero_mem]
+    · split_ifs <;> simp
+    · simp only [hy']; split_ifs <;> simp [hyK]
   · intro a ha l
     have := hbd a ha l
     rwa [← pow_add, show k + 1 + k = 2 * k + 1 by ring] at this

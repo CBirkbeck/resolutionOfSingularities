@@ -27,7 +27,7 @@ theorem sumFinsuppEquivProdFinsupp_sumInrFinsupp_snd (d : β →₀ ℕ) : (Fins
   simp [sumInrFinsupp]
 
 theorem sumInrFinsupp_apply_inr (d : β →₀ ℕ) (b : β) : sumInrFinsupp (σ := σ) d (Sum.inr b) = d b := by
-  simp [sumInrFinsupp, Finsupp.sumFinsuppEquivProdFinsupp_symm_inr]
+  simp [sumInrFinsupp]
 
 theorem coeff_sumInrFinsupp_compExpansion {τ₁ : K → MvPowerSeries σ K} (h₁ : IsConstantCoeffSection τ₁) (τ₂ : K → MvPowerSeries β K) (f : K)
     (d : β →₀ ℕ) : coeff (sumInrFinsupp d) (compExpansion τ₁ τ₂ f) = coeff d (τ₂ f) := by

@@ -41,7 +41,7 @@ lemma rescaledTaylor_apply_coord (i : Fin n) : rescaledTaylor η T τ (τ i) = C
   classical
   ext I
   rw [coeff_rescaledTaylor, hT1]
-  simp only [map_add, coeff_C, coeff_X, coeff_smul, smul_eq_mul]
+  simp only [map_add, coeff_C, coeff_X, coeff_smul]
   by_cases h0 : I = 0
   · subst h0
     have : (0 : Fin n →₀ ℕ) ≠ Finsupp.single i 1 := fun h => by
@@ -52,7 +52,7 @@ lemma rescaledTaylor_apply_coord (i : Fin n) : rescaledTaylor η T τ (τ i) = C
       simp only [h0, ↓reduceIte, map_zero, map_one, zero_add, mul_one]
       rw [Finset.prod_eq_single i]
       · simp
-      · intro b _ hb; simp [Finsupp.single_apply, Ne.symm hb]
+      · intro b _ hb; simp [Ne.symm hb]
       · simp
     · simp [h0, h1]
 

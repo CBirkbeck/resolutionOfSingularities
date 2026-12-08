@@ -54,7 +54,7 @@ theorem isHomogeneous_variable (hc : IsCube A B i v N) (a : ι) : BirationalSuba
   have e : i 1 * ∏ t, v t ^ (Pi.single a (1 : ℤ) : ι → ℤ) t = v a := by
     rw [map_one, one_mul, Finset.prod_eq_single a]
     · simp
-    · intro b _ hb; simp [Pi.single_apply, hb]
+    · intro b _ hb; simp [hb]
     · intro h; exact absurd (Finset.mem_univ a) h
   rw [e] at this
   exact ⟨_, this⟩

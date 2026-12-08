@@ -31,7 +31,7 @@ noncomputable def supNormValuation : Valuation (boundedSeries Ω) ℝ≥0 where
     simp only [Subring.coe_mul]; exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_mul f.2 g.2)
   map_add_le_max' f g := by
     apply NNReal.coe_le_coe.mp
-    simp only [NNReal.coe_max, NNReal.coe_mk, Subring.coe_add]
+    simp only [Subring.coe_add]
     exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_add_le f.2 g.2
 
 lemma coe_supNormValuation_apply (f : boundedSeries Ω) : (supNormValuation Ω f : ℝ) = Desingularization.NonarchimedeanAnalysis.supNorm (f : PowerSeries Ω) := rfl

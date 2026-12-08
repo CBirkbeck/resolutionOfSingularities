@@ -119,7 +119,7 @@ theorem exists_act_act_eq_mul_isPresentedFunctionWithResidue {a b n : ℕ} (ℓA
     have e : rename σA (C cA : MvPolynomial (Fin a) v.integer) *
         aeval ai (X (Sum.inl cB) : MvPolynomial (v.integer ⊕ Fin b) ℓA.gr) =
         (C (cA * cB) : MvPolynomial (Fin n) v.integer) := by
-      simp [ai, rename_C]
+      simp [ai]
     rw [e] at this; exact this
   · intro P s hP hs
     have hsA : ∀ i, ‖s (σA i)‖ ≤ 1 := fun i => hs _

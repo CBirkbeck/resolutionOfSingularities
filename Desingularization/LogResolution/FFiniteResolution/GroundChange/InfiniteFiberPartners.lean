@@ -364,7 +364,7 @@ theorem exists_infinite_centers_near_of_finite_solutions (F₀ : Subfield Om) (h
   have hC : ∀ c : Om, MemSubstSeries F₁ (C c : MvPowerSeries (Fin n) Om) := fun c =>
     ⟨c, 1, hSS.1.1, by
       ext μ
-      simp only [coeff_C, MvPowerSeries.coeff_smul, coeff_one, smul_eq_mul]
+      simp only [coeff_C, MvPowerSeries.coeff_smul, coeff_one]
       split_ifs <;> simp⟩
   let H : Fin L → MvPowerSeries (Fin n) F₁ := fun l μ => ⟨coeff μ (Fs l), hF01 (hFs l μ)⟩
   have hH : ∀ l, mapCoeffField F₁ (H l) = Fs l := fun l => by

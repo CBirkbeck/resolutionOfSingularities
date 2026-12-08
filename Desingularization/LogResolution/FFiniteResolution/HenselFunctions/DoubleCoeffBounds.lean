@@ -604,14 +604,14 @@ theorem hasCaptureDecomposition : HasCaptureDecomposition.{u} := by
         PV (μ ^ 2) * y'' (finSumFinEquiv (Sum.inl (P.arg (eσ.symm k).1 (eσ.symm k).2))) := fun k => by
     have h := hK1 (finSumFinEquiv (Sum.inr k))
     simp only [GV, Equiv.symm_apply_apply, Sum.elim_inr, Equiv.symm_apply_apply, eval₂_mul, eval₂_sub, eval₂_C,
-      eval₂_X, Uv, wv, hx, Sum.elim_inl] at h
+      eval₂_X, Uv, wv, hx] at h
     have h2 : π₀ (y₁ (P.arg (eσ.symm k).1 (eσ.symm k).2)) = evalPoint PV (fun i => PV ν * s i) (yt (eσ.symm k)) := by
       rw [hyt2 (eσ.symm k), map_one, one_mul, hπ₀, ← evalPoint_scaleVariables]
     rw [h2]
     have h3 := (mul_eq_zero.1 h).resolve_left (by simpa [evalPoint] using hPc)
     have : evalPoint PV (fun i => PV ν * s i) (C (μ ^ 2)) = PV (μ ^ 2) := by simp [evalPoint]
     rw [this] at h3
-    simp only [evalPoint, coe_eval₂Hom, eval₂_C] at h3 ⊢
+    simp only [evalPoint, coe_eval₂Hom] at h3 ⊢
     have h3' : y'' (finSumFinEquiv (Sum.inr k)) - eval₂ PV (fun i => PV ν * s i) (yt (eσ.symm k)) -
         PV (μ ^ 2) * y'' (finSumFinEquiv (Sum.inl (P.arg (eσ.symm k).1 (eσ.symm k).2))) = 0 := h3
     linear_combination h3'

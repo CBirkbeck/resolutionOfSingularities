@@ -96,12 +96,12 @@ theorem eq_of_mem_degreePiece_of_mem_degreePiece {T : K'} (hT : Transcendental K
   have := eq_zero_of_sum_mem_degreePiece_eq_zero hT {a, b} (fun n => if n = a then x else -x) (by
     intro n hn
     rcases Finset.mem_insert.1 hn with rfl | hn
-    · simp only [ite_eq_left rfl]; exact ha
+    · simp only; exact ha
     · rw [Finset.mem_singleton.1 hn, ite_eq_right (Ne.symm hab)]
       obtain ⟨c, hc⟩ := hb
       exact ⟨-c, by rw [hc, map_neg, neg_mul]⟩) (by
     rw [Finset.sum_pair hab, ite_eq_left rfl, ite_eq_right (Ne.symm hab), add_neg_cancel]) a (by simp)
-  simp only [ite_eq_left rfl] at this
+  simp only at this
   exact hx0 this
 
 end

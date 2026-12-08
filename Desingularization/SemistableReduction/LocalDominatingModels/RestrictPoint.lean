@@ -21,7 +21,7 @@ theorem hausdorffSpace_locusPoint (L : LocalAlgebraInputs k) : T2Space (LocusPoi
   have e : ∀ J : ι, Desingularization.LogRegularModels.idealNorm A.space J.1 u.1 = Desingularization.LogRegularModels.idealNorm A.space J.1 u'.1 := fun J => congrFun h J
   have hi : Inseparable u.1 u'.1 := by
     unfold Inseparable
-    simp only [Desingularization.LogRegularModels.TorusInvariantPair.normTopology, nhds_iInf, nhds_induced, e]
+    simp only [nhds_iInf, nhds_induced, e]
   exact Subtype.ext ((L.tubeTopology.lcompact A.K A.j A.F).2.1 u.1 u.2 u'.1 u'.2 hi)
 
 omit [Desingularization.PerfectBaseField k] in

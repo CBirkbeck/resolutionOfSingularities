@@ -244,7 +244,7 @@ theorem yExponent_eq_ite_isYVar {p : Q.TaylorVar → ℤ} (hp : Q.IsValidExponen
   rcases i with a | j | j
   · simp [Desingularization.CommutativeAlgebraAndCones.CommutativeAlgebra.ProductsOfOneAddX.yExponent, isYVar]
   · simp only [Desingularization.CommutativeAlgebraAndCones.CommutativeAlgebra.ProductsOfOneAddX.yExponent, isYVar, yExponent, Sum.elim_inr, Sum.elim_inl, ite_true]
-    simp only [Finsupp.equivFunOnFinite_symm_apply_apply, ite_true]
+    simp only [Finsupp.equivFunOnFinite_symm_apply_apply]
     exact Int.toNat_of_nonneg (hp.2.1 j)
   · simp [Desingularization.CommutativeAlgebraAndCones.CommutativeAlgebra.ProductsOfOneAddX.yExponent, isYVar]
 

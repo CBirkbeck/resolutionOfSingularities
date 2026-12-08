@@ -61,7 +61,7 @@ lemma exists_integral_of_reduction {G : MvPolynomial (Fin M) K'} {Gb : MvPolynom
   refine ⟨∑ d ∈ G.support, monomial d (a d), ?_, ?_⟩
   · ext d
     rw [coeff_map, coeff_sum]
-    simp only [coeff_monomial, Finset.sum_ite_eq', map_sum]
+    simp only [coeff_monomial, Finset.sum_ite_eq']
     split_ifs with hd
     · simpa [MvPolynomial.coeff_coe] using ha d
     · rw [notMem_support_iff.1 hd]; simp

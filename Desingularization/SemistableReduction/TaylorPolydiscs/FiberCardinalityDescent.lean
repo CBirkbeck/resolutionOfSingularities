@@ -51,7 +51,7 @@ lemma exists_tower_ncard_fib_lt [CharP k p] [Fact p.Prime] (G : Desingularizatio
     · rw [himg]; exact hinv
   refine ⟨r, w, β₁, hwT, hgβ, hH1, ?_⟩
   set S := Desingularization.NonarchimedeanAnalysis.Polydisc.fiberThroughOrigin fun m => (β m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) with hS
-  have hmapid : ∀ f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P, map (RingHom.id P) f = f := fun f => by ext I; simp [MvPowerSeries.coeff_map]
+  have hmapid : ∀ f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P, map (RingHom.id P) f = f := fun f => by ext I; simp
   have hsub : (Desingularization.NonarchimedeanAnalysis.Polydisc.fiberThroughOrigin fun m => (β₁ m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) ⊆ mapPoint w '' S := by
     intro b hb
     have hcnt := (hwpts P (RingHom.id P) (fun x => rfl)).2.2 hP.ac b hb.1

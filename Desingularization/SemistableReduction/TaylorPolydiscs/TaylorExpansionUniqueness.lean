@@ -75,8 +75,7 @@ lemma coeff_sumElim_mul (a b : MvPowerSeries (Fin j ⊕ Fin j) P) (I K : Fin j �
   rw [coeff_mul, ← Finset.sum_product']
   let e := Finsupp.sumFinsuppAddEquivProdFinsupp (α := Fin j) (β := Fin j) (M := ℕ)
   have hl : ∀ M, Finsupp.sumElim (e M).1 (e M).2 = M := fun M => by
-    ext (x | x) <;> simp [e, Finsupp.fst_sumFinsuppAddEquivProdFinsupp,
-      Finsupp.snd_sumFinsuppAddEquivProdFinsupp]
+    ext (x | x) <;> simp [e]
   refine Finset.sum_nbij' (fun M => (((e M.1).2, (e M.2).2), ((e M.1).1, (e M.2).1)))
     (fun z => (Finsupp.sumElim z.2.1 z.1.1, Finsupp.sumElim z.2.2 z.1.2)) ?_ ?_ ?_ ?_ ?_
   · intro M hM
@@ -97,8 +96,7 @@ lemma coeff_sumElim_mul (a b : MvPowerSeries (Fin j ⊕ Fin j) P) (I K : Fin j �
   · intro M _
     simp only [hl]
   · intro z _
-    ext x <;> simp [e, Finsupp.fst_sumFinsuppAddEquivProdFinsupp,
-      Finsupp.snd_sumFinsuppAddEquivProdFinsupp]
+    ext x <;> simp [e]
   · intro M _
     simp only [hl]
 

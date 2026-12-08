@@ -62,7 +62,7 @@ lemma pderiv_X (l c : Fin j) : Desingularization.NonarchimedeanAnalysis.formalPa
   · rw [ite_eq_right hlc, map_zero, ite_eq_right, mul_zero]
     intro h
     have := congrArg (fun F => F l) h
-    simp [Finsupp.single_apply, Ne.symm hlc] at this
+    simp [Ne.symm hlc] at this
 
 omit [CompleteSpace P] in
 lemma isAutomorphism_recenter {a : Fin j → P} (ha : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a) : Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydiscAutomorphism (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst a) := by

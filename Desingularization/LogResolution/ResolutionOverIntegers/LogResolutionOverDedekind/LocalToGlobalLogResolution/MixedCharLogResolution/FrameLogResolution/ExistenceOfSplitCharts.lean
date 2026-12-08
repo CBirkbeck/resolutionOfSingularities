@@ -54,14 +54,14 @@ theorem existsSplitChartAt (p : Desingularization.LogResolution.ExistenceOfResol
   have hle : ∀ R₂ ∈ spec A, A ≤ R₂ := fun R₂ h => Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.BoundedMonomialCoordinates.SncCoordinateDrop.le_of_mem_spec h
   have heA : ∀ i, (C'.e i : K) ∈ A := fun i => by
     have h := Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.BoundedMonomialCoordinates.MonoidAdjoinDifferences.unitMonomial_mem_of_toricAdicChart T ((hS' (Pi.single i 1)).2 (fun l => by
-      by_cases h : l = i <;> simp [Pi.single_apply, h]))
+      by_cases h : l = i <;> simp [h]))
     rwa [unitMonomial_single_one] at h
   have hα : ∀ i, 0 ≤ α i := (hS' α).1 T.αmem
   have hβ : ∀ i, 0 ≤ β i := (hS' β).1 T.βint.1
   have hβ1 : ∀ i, 1 ≤ β i := by
     intro i
     obtain ⟨n, hn⟩ := T.βint.2 (Pi.single i 1) ((hS' _).2 (fun l => by
-      by_cases h : l = i <;> simp [Pi.single_apply, h]))
+      by_cases h : l = i <;> simp [h]))
     have h1 := (hS' _).1 hn i
     rw [Pi.sub_apply, Pi.smul_apply, Pi.single_eq_same, nsmul_eq_mul] at h1
     by_contra hc

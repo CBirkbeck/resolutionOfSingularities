@@ -183,7 +183,7 @@ theorem evalSeriesHom_X (χ : κ →+* F) (hχ) {N : ℕ} (z : Fin N → F) (hz)
   have hX : ∀ n, (MvPowerSeries.X i : MvPowerSeries (Fin N) κ) n = if n = Finsupp.single i 1 then 1 else 0 :=
     fun n => MvPowerSeries.coeff_X n i
   rw [evalSeriesHom_apply, tsum_eq_single (Finsupp.single i 1)]
-  · rw [hX, ite_eq_left rfl, map_one, one_mul, Finset.prod_eq_single i] <;> simp +contextual [Finsupp.single_apply, eq_comm]
+  · rw [hX, ite_eq_left rfl, map_one, one_mul, Finset.prod_eq_single i] <;> simp +contextual [eq_comm]
   · intro n hn; simp [hX, hn]
 
 theorem apply_eq_tsum_taylorMap_of_isTwist {p e : ℕ} [Fact p.Prime] [CharP κ p] (t : TaylorDatum κ p e) (π : κ →+* F) (hπ : ∀ c, ‖π c‖ ≤ 1)

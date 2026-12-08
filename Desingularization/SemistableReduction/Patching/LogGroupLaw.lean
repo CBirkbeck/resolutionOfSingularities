@@ -71,7 +71,7 @@ theorem compExpand_eq_subst_logGroupLaw_of_translatesCoords (hA : CoeffSpanPrope
           · subst hbs; rw [ite_eq_right hb0, ite_eq_left rfl, map_mul, hT, coeff_mul_C, hx, coeff_monomial_zero_add_monomial a _ hs]
             by_cases ha0 : a = 0
             · subst ha0; simp [hb0, Ne.symm hs]
-            · by_cases has : a = s <;> simp [ha0, has, hb0, hs, Ne.symm hs]
+            · by_cases has : a = s <;> simp [ha0, has, hb0]
           · rw [ite_eq_right hb0, ite_eq_right hbs, map_zero, map_zero]; simp [hb0, hbs]
     · simp only [Sum.elim_inr, hv b, subst_C]
       refine ext_of_coeff_sumExponentEquiv_symm fun a b' => ?_

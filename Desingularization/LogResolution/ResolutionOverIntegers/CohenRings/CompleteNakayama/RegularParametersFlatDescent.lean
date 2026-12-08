@@ -55,7 +55,7 @@ theorem prime_of_isPartOfRegularSystemOfParameters {A : Type u} [CommRing A] [Is
   have hm := hx.1 l
   have hsq : x l ∉ maximalIdeal A ^ 2 := fun h => by
     have e : ∑ i, (Pi.single l (1 : A) : Fin s → A) i * x i = x l := by
-      rw [Finset.sum_eq_single l (fun b _ hb => by simp [Pi.single_apply, hb]) (by simp)]
+      rw [Finset.sum_eq_single l (fun b _ hb => by simp [hb]) (by simp)]
       simp
     have := hx.2 (Pi.single l 1) (by rw [e]; exact h) l
     simp only [Pi.single_eq_same] at this

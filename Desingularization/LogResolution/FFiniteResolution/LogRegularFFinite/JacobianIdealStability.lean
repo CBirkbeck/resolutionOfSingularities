@@ -658,7 +658,7 @@ theorem jacobianRow_X (i : Fin q) : jacobianRow δ θ (X i : MvPolynomial (Fin q
     rw [pderiv_X]
     by_cases h : i = j
     · subst h; simp
-    · simp [Pi.single_apply, h, Ne.symm h]
+    · simp [h, Ne.symm h]
   | inr m =>
     show aeval θ (coeffDeriv (δ m) (X i)) = _
     rw [coeffDeriv_X, map_zero]; simp
@@ -677,7 +677,7 @@ theorem jacobianRow_C_pBasis (s : Fin e → k) (hδ : ∀ m m', δ m (s m') = if
     rw [coeffDeriv_C, aeval_C, hδ]
     by_cases h : m' = m
     · subst h; simp
-    · simp [h, Pi.single_apply]
+    · simp [h]
 
 variable {δ}
 
@@ -785,13 +785,13 @@ theorem coeff_mem_span_minors_of_mem_minors [DecidableEq σ] (hk : ∀ f ∈ B, 
     split_ifs
     · by_cases h : c' = c
       · subst h; simp [B.one_mem]
-      · simp [Pi.single_apply, h, B.zero_mem]
+      · simp [h, B.zero_mem]
     · exact quotientRuleRow_mem δ hθ (hk _ (variablesWithPBasis hθ s c).2 β) c'
   have hM0 : ∀ c c', MvPowerSeries.constantCoeff (differentialMatrix δ τ hθ s c c') = if c = c' then 1 else 0 := by
     intro c c'
     rw [← MvPowerSeries.coeff_zero_eq_constantCoeff_apply]
     show differentialCoeffLift (δ := δ) τ hθ s c 0 c' = _
-    simp only [differentialCoeffLift, ite_eq_left rfl, Pi.single_apply]
+    simp only [differentialCoeffLift]
     by_cases h : c = c'
     · subst h; simp
     · simp [h, Ne.symm h]

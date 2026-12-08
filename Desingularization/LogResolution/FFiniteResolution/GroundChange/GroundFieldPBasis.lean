@@ -519,7 +519,7 @@ theorem exists_isSmallMonicAt (B : Subfield E) (hB : (B : Set E) = closure (D.ge
   set G : E[X] := ∑ i : Fin (n + 1), C (f i) * X ^ (i : ℕ) with hG
   have hGeval : G.eval u = ∑ i, f i * u ^ (i : ℕ) := by simp [hG, eval_finsetSum]
   have hGcoeff : ∀ k, G.coeff k = ∑ i : Fin (n + 1), if k = (i : ℕ) then f i else 0 := fun k => by
-    simp [hG, finsetSum_coeff, coeff_C_mul_X_pow]
+    simp [hG]
   have hsmall : ‖G.eval u‖ < 1 := by
     have he : Xm * G.eval u = ∑ i, (f i * Xm - c i) * u ^ (i : ℕ) := by
       rw [hGeval, Finset.mul_sum]
@@ -791,7 +791,7 @@ omit [IsUltrametricDist E] in
 theorem norm_monomial_pBasis (J : Fin D.es ⊕ Fin D.d ⊕ Fin D.r → Fin p) :
     ‖monomial p D.pBasis J‖ = ‖intMonomial D.x (fun l => ((J (Sum.inr (Sum.inr l)) : ℕ) : ℤ))‖ := by
   simp only [monomial, pBasis, Fintype.prod_sum_type, Sum.elim_inl, Sum.elim_inr, norm_mul, norm_prod, norm_pow, intMonomial,
-    norm_zpow, zpow_natCast]
+    zpow_natCast]
   have h1 : ∀ i, ‖(D.s i : E)‖ = 1 := fun i => D.hκ _ (D.s i).2 (D.residuePBasis_ne_zero i)
   simp [h1, D.norm_unitGenerators]
 
@@ -972,7 +972,7 @@ theorem intMonomial_nsmul_single {m : ℕ} (z : Fin m → E) (a : Fin m) (N : �
     intMonomial z ((N : ℤ) • Pi.single a 1) = z a ^ N := by
   classical
   simp only [intMonomial]
-  rw [Finset.prod_eq_single a (fun j _ hj => by simp [Pi.single_apply, hj]) (by simp)]
+  rw [Finset.prod_eq_single a (fun j _ hj => by simp [hj]) (by simp)]
   simp
 
 omit [IsUltrametricDist E] in

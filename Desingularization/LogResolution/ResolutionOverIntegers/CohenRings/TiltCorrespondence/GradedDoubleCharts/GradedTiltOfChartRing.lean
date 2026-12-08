@@ -138,7 +138,7 @@ theorem existsGradedTiltOfChart_of_existsGradedTiltOfChartRing (Λ : Type u) [Co
       congr 1
       rw [← hjg]; rfl)
   have heJ : ∀ y : D, eJ (Ideal.Quotient.mk _ y) = Ideal.Quotient.mk _ (j y) := fun y => by
-    simp [eJ, Ideal.quotientEquiv_mk]
+    simp [eJ]
   refine ⟨Kb, inferInstance, inferInstance, inferInstance, Fb, AAb, Xb, eD.trans eJ, hchb, hXb, hpb,
     isHomogeneous_of_gradedAlgebra 𝒟 Fb.G AAb j hwb, hsncb, ?_, ?_, hneb hgu, ?_, ?_, ?_, ?_⟩
   · intro R hR

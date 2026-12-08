@@ -133,7 +133,7 @@ lemma coeff_subst_of_degree_eq_one (A : ι → MvPowerSeries σ R) (hA : ∀ i, 
     coeff J (subst A f) = ∑ b, coeff (Finsupp.single b 1) f * coeff J (A b) := by
   rw [coeff_subst (hasSubst_of_constantCoeff_zero hA), finsum_eq_sum_single_of_degree_ne_one]
   · refine Finset.sum_congr rfl fun b _ => ?_
-    simp only [smul_eq_mul, Finsupp.prod_single_index, pow_zero, pow_one, implies_true]
+    simp only [smul_eq_mul, Finsupp.prod_single_index, pow_zero, pow_one]
   · intro I hI
     rcases Nat.lt_or_gt_of_ne hI with h | h
     · have : I = 0 := (Finsupp.degree_eq_zero_iff I).1 (by omega)

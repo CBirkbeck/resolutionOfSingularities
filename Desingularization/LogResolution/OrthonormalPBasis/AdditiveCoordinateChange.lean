@@ -34,8 +34,8 @@ lemma aeval_coordinateChange_coordinateChangeInv (d : Fin s → ℕ) (x : Fin s 
   · subst hi
     simp only [map_mul, aeval_C, aeval_X, algebraMap_eq, hl₀]
     rw [← mul_assoc, ← C_mul, inv_mul_cancel₀ h0, C_1, one_mul]
-  · simp only [map_sub, map_mul, map_pow, aeval_C, aeval_X, algebraMap_eq, hl₀, C_mul, C_pow]
-    simp only [coordinateChange, ite_eq_right hi, zero_add]
+  · simp only [map_sub, map_mul, map_pow, aeval_C, aeval_X, algebraMap_eq, hl₀]
+    simp only [coordinateChange, ite_eq_right hi]
     linear_combination (-(C (x i) * X l₀ ^ p ^ (d l₀ - d i))) * hinv (p ^ (d l₀ - d i))
 
 omit [CharP κ p] in
@@ -45,7 +45,7 @@ lemma aeval_coordinateChangeInv_coordinateChange (d : Fin s → ℕ) (x : Fin s 
   unfold coordinateChange
   split_ifs with hi
   · subst hi
-    simp only [map_add, map_zero, map_mul, map_pow, aeval_C, aeval_X, algebraMap_eq, hc,
+    simp only [map_mul, aeval_C, aeval_X, algebraMap_eq, hc,
       Nat.sub_self, pow_zero, pow_one, zero_add]
     rw [← mul_assoc, ← C_mul, mul_inv_cancel₀ h0, C_1, one_mul]
   · simp only [map_add, map_mul, map_pow, aeval_C, aeval_X, algebraMap_eq, hc]

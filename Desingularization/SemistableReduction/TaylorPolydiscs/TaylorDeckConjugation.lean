@@ -49,9 +49,9 @@ theorem exists_mem_cmp_map_taylorDeck_eq_conj [CompleteSpace P] [CharP P p] [Per
   have hgs : ∀ y, ‖gs y‖ = ‖y‖ := fun y => by
     rw [← hg (gs y)]; simp [gs]
   have hgg : ∀ F : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q, map gs (map (g : Q →+* Q) F) = F := fun F => by
-    ext I; simp [gs, coeff_map]
+    ext I; simp [gs]
   have hgg' : ∀ F : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q, map (g : Q →+* Q) (map gs F) = F := fun F => by
-    ext I; simp [gs, coeff_map]
+    ext I; simp [gs]
   set γ := conjTuple τ σ fun m => map ξ (taylorDeck G δ0 m) with hγdef
   set D1 : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q := fun m => map gs (γ m) with hD1def
   have hD1d : ∀ m, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (D1 m - X m) ∧ Desingularization.NonarchimedeanAnalysis.supNorm (D1 m - X m) ≤ ρ := fun m => by

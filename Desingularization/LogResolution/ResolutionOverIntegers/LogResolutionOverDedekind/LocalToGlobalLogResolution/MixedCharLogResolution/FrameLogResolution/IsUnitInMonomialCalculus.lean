@@ -77,7 +77,7 @@ theorem unitMonomial_single (e : Fin r → Kˣ) (j : Fin r) (n : ℤ) :
   rw [unitMonomial_eq_prod, Finset.prod_eq_single j]
   · simp
   · intro i _ hij
-    simp [Pi.single_apply, hij]
+    simp [hij]
   · intro h
     exact absurd (Finset.mem_univ j) h
 

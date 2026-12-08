@@ -27,7 +27,7 @@ theorem exists_clear_denominators {B₀ R : Subalgebra k Ω} (a : Fin N → Ω) 
     have hp : ev (∏ d ∈ s, hd d) = ev (hd d) * ∏ d' ∈ s.erase d, ev (hd d') := by
       rw [map_prod, Finset.mul_prod_erase s (fun d' => ev (hd d')) hds]
     rw [hp]
-    simp only [AlgHom.coe_toRingHom, RingHom.coe_coe, map_mul, map_prod, e1]
+    simp only [RingHom.coe_coe, map_mul, map_prod, e1]
     ring
 
 theorem norm_pow_sub_pow_lt_one {x y : Ω} (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1) (h : ‖x - y‖ < 1) (n : ℕ) :

@@ -30,7 +30,7 @@ noncomputable def supNormValuation : Valuation (boundedSeriesSubring n Ω) ℝ�
     simp only [Subring.coe_mul]; exact supNorm_mul f.2 g.2)
   map_add_le_max' f g := by
     apply NNReal.coe_le_coe.mp
-    simp only [NNReal.coe_max, NNReal.coe_mk, Subring.coe_add]
+    simp only [Subring.coe_add]
     exact supNorm_add_le f.2 g.2
 
 lemma coe_supNormValuation (f : boundedSeriesSubring n Ω) : (supNormValuation n Ω f : ℝ) = supNorm (f : MvPowerSeries (Fin n) Ω) := rfl

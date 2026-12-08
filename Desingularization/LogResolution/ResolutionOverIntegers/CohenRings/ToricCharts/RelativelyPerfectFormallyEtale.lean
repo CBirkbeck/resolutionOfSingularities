@@ -79,7 +79,7 @@ theorem isRelativelyPerfect_of_formallyEtale (hER : EtaleRadicialAlgebraMapBijec
       rw [← RingHom.comp_apply, h1, frobenius_def]⟩)
   refine ⟨ρ.comp (Algebra.TensorProduct.comm A B (FrobeniusTwist p A)).toRingEquiv.toRingHom, fun b a => ?_, ?_⟩
   · simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe,
-      AlgEquiv.coe_toRingEquiv, Algebra.TensorProduct.comm_tmul, hρ]
+      AlgEquiv.coe_toRingEquiv]
     exact mul_comm _ _
   · exact hbij.comp (Algebra.TensorProduct.comm A B (FrobeniusTwist p A)).bijective
 

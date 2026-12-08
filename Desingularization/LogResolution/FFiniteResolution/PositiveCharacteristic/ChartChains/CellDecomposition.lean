@@ -67,7 +67,7 @@ theorem ExistsCellDecomposition.existsCellDecomposition_of_existsHomogeneousSncC
       fun l => ?_⟩
     by_cases h : C.isLogCoord l = true
     · simp only [h, ↓reduceIte]
-    · simp only [h, ↓reduceIte]; exact ⟨g l, hgn l⟩
+    · simp only [h]; exact ⟨g l, hgn l⟩
   choose rep hrep C0 e0 hspec using htm
   let E : Subalgebra k Ac.K → Finset (ι → ℤ) := fun x =>
     if hx : x ∈ cen '' Q then Finset.univ.image (e0 x hx) else ∅

@@ -84,7 +84,7 @@ lemma taylorSubst_coeffField (x : Y.T.K') : taylorSubst Y ⟨x, Y.T.le₂ x.2⟩
   have : (fun i => subst Y.T.lift (Y.T.st i)) = (0 : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries (n - j) P) := by
     funext i; exact Y.T.lift_st i
   rw [this, subst_zero_eq_C_constantCoeff, Y.tay'_c]
-  ext I; simp [coeff_map]
+  ext I; simp
 
 lemma taylorSubst_of_mem_coeffField {x : Y.T.KK} (hx : (x : P) ∈ Y.T.K') : taylorSubst Y x = (C (x : P) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries (n - j) P) :=
   taylorSubst_coeffField Y ⟨x, hx⟩

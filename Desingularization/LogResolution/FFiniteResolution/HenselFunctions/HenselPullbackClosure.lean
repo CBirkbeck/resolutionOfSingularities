@@ -320,7 +320,7 @@ theorem pderiv_bind₁ {σ τ R : Type*} [CommRing R] [Fintype σ] [DecidableEq 
       rw [Derivation.leibniz, smul_eq_mul, smul_eq_mul, map_add, map_mul, map_mul, bind₁_X_right]
       by_cases h : v = w
       · subst h; rw [pderiv_X_self, map_one, ite_eq_left rfl]; ring
-      · have : pderiv v (X w : MvPolynomial σ R) = 0 := by simp [pderiv_X, Pi.single_apply, Ne.symm h]
+      · have : pderiv v (X w : MvPolynomial σ R) = 0 := by simp [pderiv_X, Ne.symm h]
         rw [this, map_zero, ite_eq_right h]; ring
     rw [Finset.sum_congr rfl fun v _ => e1 v, Finset.sum_add_distrib, ← Finset.mul_sum, ← hp,
       Finset.sum_ite_eq' Finset.univ w, ite_eq_left (Finset.mem_univ w), map_mul, bind₁_X_right, Derivation.leibniz,
@@ -511,7 +511,7 @@ theorem henselPullbackClosed_of_existsUniqueSolution [CompleteSpace F] {p e : �
             algebraMap κ A (ImplicitFunctions.extendSeries q n' φ' l (Finsupp.single i 1)) else 0) = 0 := by
         rintro (l | l)
         · simp [ImplicitFunctions.extendArg]
-        · simp [H, hqv', pderiv_X, Pi.single_apply]
+        · simp [H, hqv', pderiv_X]
       rw [hx, Finset.sum_eq_zero (fun l _ => hl l), add_zero]
       split_ifs <;> simp
     · intro j a
@@ -547,7 +547,7 @@ theorem henselPullbackClosed_of_existsUniqueSolution [CompleteSpace F] {p e : �
         simp only [h1, h2, zero_add, mul_zero, add_zero]
         refine Finset.sum_congr rfl fun i _ => ?_
         simp [yv, pderiv_X, Pi.single_apply, eq_comm]
-      simp only [hq0, hy, hφ, mul_zero, Finset.sum_const_zero, zero_add, map_mul, map_sum]
+      simp only [hq0, mul_zero, map_mul]
       simp only [hDer _ _ (fun d hd => hcG j d hd)]
       simp only [map_zero, Finset.sum_const_zero, zero_add]
       rw [Fintype.sum_sum_type, map_add, map_sum]

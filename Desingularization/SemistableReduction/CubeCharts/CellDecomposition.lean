@@ -67,7 +67,7 @@ theorem CellDecompositionExists.cellDecompositionExists_of_homogeneousChart_fini
       fun l => ?_⟩
     by_cases h : C.isMonomialIndex l = true
     · simp only [h, ↓reduceIte]
-    · simp only [h, ↓reduceIte]
+    · simp only [h]
       exact ⟨g l, hgn l⟩
   choose rep hrep C0 e0 hspec using htm
   let E : Subalgebra k Ac.K → Finset (ι → ℤ) := fun x =>

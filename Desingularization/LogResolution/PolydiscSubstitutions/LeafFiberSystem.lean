@@ -122,7 +122,7 @@ theorem isFiberSystem_leafFiberAlgHom {p : ℕ} (η : K →ₐ[k] P) (Φ : M →
             (map (i : P →+* Q) (β' m) - C (i (constantCoeff (β' m))))) =
             (i : P →+* Q).mapMatrix (Matrix.of fun m l => coeff (Finsupp.single l 1) (β' m)) := by
           ext m l
-          simp [coeff_map, coeff_C, Finsupp.single_ne_zero]
+          simp [coeff_map, coeff_C]
         rw [e, ← RingHom.map_det, ← norm_ne_zero_iff]
         show ‖i _‖ ≠ 0
         rw [hi, norm_ne_zero_iff]; exact hjac

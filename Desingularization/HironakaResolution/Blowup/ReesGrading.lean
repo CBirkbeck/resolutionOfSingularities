@@ -42,7 +42,7 @@ theorem mem_reesGrading_iff_coeff (I : Ideal R) (n : ℕ) (p : ↥(reesAlgebra I
     ext i
     rcases eq_or_ne i n with rfl | hi
     · simp
-    · simp [Polynomial.coeff_monomial_apply, Ne.symm hi, h i hi]
+    · simp [Ne.symm hi, h i hi]
 
 theorem reesGrading_one_mem (I : Ideal R) : (1 : ↥(reesAlgebra I)) ∈ reesGrading I 0 := by
   show ((1 : ↥(reesAlgebra I)) : R[X]) ∈ LinearMap.range (Polynomial.monomial (R := R) 0)

@@ -78,7 +78,7 @@ theorem smallFiberBallsInvariant_of_weightedBoundProperties (hWeightedBoundPrope
   have hs : HasSubst sQ := hasSubst_of_constantCoeff_zero hsQ0
   let ψ₁ := ((substAlgHom hs).restrictScalars k).comp (mapA.comp B)
   have hψ₁ : ∀ f, ψ₁ f = subst sQ (MvPowerSeries.map (contractionEmbedding hWeightedBoundProperties η hR A ω hfix) (B f)) := by
-    intro f; simp [ψ₁, substAlgHom_apply]; rfl
+    intro f; simp [ψ₁]; rfl
   have hB := hball.2.2.2.1
   have hBq : ∀ a, B (q a) = C (q a) + X (Sum.inl a) := fun a => by
     have := hB (Sum.inl a); simpa using this

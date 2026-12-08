@@ -141,10 +141,10 @@ theorem mem_of_forall_prod_zpow_mem {r : ℕ} (e : Fin r → Kˣ) (Q : AddSubmon
   have h1 : (∏ j, e j ^ (Pi.single i (1 : ℤ) : Fin r → ℤ) j) = e i := by
     rw [Finset.prod_eq_single i]
     · simp
-    · intro j _ hj; simp [Pi.single_apply, hj]
+    · intro j _ hj; simp [hj]
     · simp
   have h2 : (∏ j, e j ^ (a - b) j) = (∏ j, e j ^ a j) * (∏ j, e j ^ b j)⁻¹ := by
-    simp [Pi.sub_apply, zpow_sub, Finset.prod_mul_distrib, Finset.prod_inv_distrib, div_eq_mul_inv]
+    simp [Pi.sub_apply, zpow_sub, Finset.prod_mul_distrib, Finset.prod_inv_distrib]
   rw [← h1, hab, h2]
   exact H.mul_mem (h a ha) (H.inv_mem (h b hb))
 

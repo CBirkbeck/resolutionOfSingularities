@@ -122,8 +122,8 @@ theorem constantCoeffStrictlyDominates_det_normalizedJacobian (θ : K →ₐ[k] 
     simp only [h1, ← Finset.mul_sum]
     rw [← hX]
     by_cases hij : i = j
-    · subst hij; simp [Matrix.one_apply, div_self (hτ0 i)]
-    · simp [Matrix.one_apply, hij]
+    · subst hij; simp [div_self (hτ0 i)]
+    · simp [hij]
   have hE : ∀ i j, SmallZeroConstantCoeff v Λ (c ^ 2 * c0) (E i j) := by
     intro i j
     have hx := smallZeroConstantCoeff_alternatingSubstSeries_sub_C θ hconst Λ c0 hgrp (τ i)

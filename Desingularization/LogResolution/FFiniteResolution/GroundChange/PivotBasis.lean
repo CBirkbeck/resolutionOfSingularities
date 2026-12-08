@@ -48,7 +48,7 @@ theorem hasPivotBasis_of_finrank_le {σ : Type*} : ∀ (n : ℕ) (V : Submodule 
     let v₀ := c⁻¹ • v
     have hv₀V : v₀ ∈ V := V.smul_mem _ hvV
     have hv₀β : MvPolynomial.coeff β v₀ = 1 := by
-      simp [v₀, MvPolynomial.coeff_smul, ← hc, inv_mul_cancel₀ hc0]
+      simp [v₀, ← hc, inv_mul_cancel₀ hc0]
     let V' : Submodule k (MvPolynomial σ k) := V ⊓ LinearMap.ker (MvPolynomial.lcoeff k β)
     have hlt : V' < V := by
       refine lt_of_le_of_ne inf_le_left fun h => ?_
@@ -67,7 +67,7 @@ theorem hasPivotBasis_of_finrank_le {σ : Type*} : ∀ (n : ℕ) (V : Submodule 
       V.smul_mem _ (Submodule.mem_inf.1 (hGV s)).1)
     have hcoef : ∀ α, MvPolynomial.coeff α v₁ =
         MvPolynomial.coeff α v₀ - ∑ s, MvPolynomial.coeff (β' s) v₀ * MvPolynomial.coeff α (G s) := by
-      intro α; simp [v₁, MvPolynomial.coeff_sum, MvPolynomial.coeff_smul]
+      intro α; simp [v₁]
     have hv₁β : MvPolynomial.coeff β v₁ = 1 := by rw [hcoef]; simp [hGβ, hv₀β]
     have hv₁β' : ∀ t, MvPolynomial.coeff (β' t) v₁ = 0 := by
       intro t; rw [hcoef]; simp [hGp]
@@ -92,7 +92,7 @@ theorem hasPivotBasis_of_finrank_le {σ : Type*} : ∀ (n : ℕ) (V : Submodule 
         simp [q]
       have := hGsp _ hQ'
       have e2 : ∀ s, MvPolynomial.coeff (β' s) (Q - q • v₁) = MvPolynomial.coeff (β' s) Q := fun s => by
-        simp [MvPolynomial.coeff_sub, MvPolynomial.coeff_smul, hv₁β']
+        simp [hv₁β']
       simp only [e2] at this
       rw [← this]; abel
 

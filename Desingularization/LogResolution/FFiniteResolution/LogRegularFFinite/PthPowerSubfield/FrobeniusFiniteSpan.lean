@@ -9,7 +9,7 @@ theorem iterateFrobenius_finite (k : Type u) [Field k] [Desingularization.LogRes
     (iterateFrobenius k (ringExpChar k) n).Finite := by
   induction n with
   | zero =>
-    have : iterateFrobenius k (ringExpChar k) 0 = RingHom.id k := by ext x; simp [iterateFrobenius_def]
+    have : iterateFrobenius k (ringExpChar k) 0 = RingHom.id k := by ext x; simp
     rw [this]; exact RingHom.Finite.id k
   | succ n ih =>
     have : iterateFrobenius k (ringExpChar k) (n + 1) =

@@ -14,12 +14,12 @@ universe u
 theorem laurentMonomial_single {K' : Type u} [Field K'] {l : ℕ} (v : Fin l → K') (i : Fin l) :
     laurentMonomial v (Finsupp.single i 1) = v i := by
   unfold laurentMonomial
-  rw [Finset.prod_eq_single i (fun j _ hj => by simp [Finsupp.single_apply, Ne.symm hj]) (by simp)]
+  rw [Finset.prod_eq_single i (fun j _ hj => by simp [Ne.symm hj]) (by simp)]
   simp
 
 theorem prod_zpow_single {F : Type u} [CommRing F] {l : ℕ} (γ : Fin l → Fˣ) (i : Fin l) :
     ((∏ j, γ j ^ (Finsupp.single i (1 : ℤ)) j : Fˣ) : F) = γ i := by
-  rw [Finset.prod_eq_single i (fun j _ hj => by simp [Finsupp.single_apply, Ne.symm hj]) (by simp)]
+  rw [Finset.prod_eq_single i (fun j _ hj => by simp [Ne.symm hj]) (by simp)]
   simp
 
 section

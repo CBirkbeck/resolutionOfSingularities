@@ -86,7 +86,7 @@ lemma coeffFieldEmbedding_eq_sub_slope_mul_of_eq_lastCoord (x : Y.T.K') (hx : (x
     refine Z.κ_eq x f fun m => ?_
     rw [hmv]
     rcases m with _ | _ | m <;>
-      simp [f, a, c, PowerSeries.coeff_C, PowerSeries.coeff_X, PowerSeries.coeff_C_mul]
+      simp [f, a, c, PowerSeries.coeff_C]
   rw [e1, Z.Z.add fa fcX f rfl, Z.Z.mul fc fX fcX rfl, Z.Z.cst a fa rfl, Z.Z.cst c fc rfl,
     Z.b₀_eq fX rfl]
   simp only [a, c]; ring

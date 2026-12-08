@@ -68,7 +68,7 @@ theorem exists_cokernelBoundOnChart [IsLocalRing Λ] {κ : Type u} [Field κ] [C
   have hΛ : ∀ l : Λ, PowSmulDerivMem (D := ch.C.logDerivation Fact.out) N w 0 (ψP (MvPolynomial.C l)) := by
     intro l
     have e1 : ψP (MvPolynomial.C l) = (ι.comp (algebraMap Λ ch.A)) l := by
-      simp [ψP, φY, coordinateEvalHom, MvPolynomial.aeval_C]
+      simp [ψP, φY, coordinateEvalHom]
     rw [e1]
     refine powSmulDerivMem_zero_of_isPAdicPBasisPair hFF p (Fact.out : p.Prime).pos (Fin.append s t) (isPBasisPair_append_of_frobeniusLiftBase hB) _ w (fun i => ?_) hsep l
     have := hct (Fin.castAdd _ i)
@@ -96,7 +96,7 @@ theorem exists_cokernelBoundOnChart [IsLocalRing Λ] {κ : Type u} [Field κ] [C
     rw [← Subalgebra.mem_toSubring, Algebra.adjoin_eq_ring_closure] at ha
     refine Subring.closure_mono (Set.union_subset_union ?_ le_rfl) ha
     rintro _ ⟨l, rfl⟩
-    exact ⟨MvPolynomial.C l, by simp [φY, coordinateEvalHom, MvPolynomial.aeval_C]⟩
+    exact ⟨MvPolynomial.C l, by simp [φY, coordinateEvalHom]⟩
   obtain ⟨a', ha'⟩ := exists_pow_monomial_smul_mem_of_subring ch.C ch.fch N hFF φY.range.toSubring
     (by rintro z ⟨P, rfl⟩; exact powSmulDerivMem_zero_of_mvPolynomial hFF ψP w hΛ hX P)
     (∏ i, ch.xA i ^ ch.C.α i) (toQuotient_prod_coordinate_pow ch) gs hgen

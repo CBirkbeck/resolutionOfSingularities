@@ -598,7 +598,7 @@ lemma finsuppSnoc_restrictCastSucc {a : ℕ} (m : Fin (a + 1) →₀ ℕ) : fins
 lemma restrictCastSucc_sub_single_last {a : ℕ} (m : Fin (a + 1) →₀ ℕ) (j : ℕ) :
     restrictCastSucc (m - Finsupp.single (Fin.last a) j) = restrictCastSucc m := by
   ext i
-  simp [Finsupp.single_apply, (Fin.castSucc_lt_last i).ne]
+  simp [(Fin.castSucc_lt_last i).ne]
 
 noncomputable abbrev castSuccRename (a : ℕ) : MvPowerSeries (Fin a) Ω →ₐ[Ω] MvPowerSeries (Fin (a + 1)) Ω :=
   rename (Fin.castSuccEmb : Fin a ↪ Fin (a + 1))
@@ -801,7 +801,7 @@ lemma finsuppSnoc_zero {a : ℕ} (j : ℕ) : finsuppSnoc (0 : Fin a →₀ ℕ) 
   ext i
   refine Fin.lastCases ?_ (fun i => ?_) i
   · simp
-  · simp [Finsupp.single_apply, (Fin.castSucc_lt_last i).ne']
+  · simp
 
 omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 lemma IsDistinguished.norm_constantCoeffRingHom_coeff_lt_one {a D : ℕ} {Pt : Polynomial (substSeries F₁ hS a)} (hd : IsDistinguished hS hC a D Pt) (j : ℕ) (hj : j < D) :
@@ -820,7 +820,7 @@ lemma exists_eq_mul_add_of_isDistinguished (hDiv : WeierstrassDivisionExists F�
   obtain ⟨q, r, hq, hr, hdeg, heq⟩ := hDiv a _ u0 H D hd.inSSo hu0 hred hreg
   let rr : MvPowerSeries (Fin (a + 1)) Ω := c • r
   have hrr : MemSubstSeries F₁ rr := ⟨c, r, hr, rfl⟩
-  have hrrdeg : DegreeLtInLastVar rr D := fun m hm => by simp [rr, coeff_smul, hdeg m hm]
+  have hrrdeg : DegreeLtInLastVar rr D := fun m hm => by simp [rr, hdeg m hm]
   let Rt : Polynomial (substSeries F₁ hS a) := ∑ j : Fin D, Polynomial.C (⟨coeffLastPow j rr, memSubstSeries_coeffLastPow j hrr⟩ : substSeries F₁ hS a) *
       Polynomial.X ^ (j : ℕ)
   have hι : ((polynomialEvalXLast hS hC a Rt : substSeries F₁ hS (a + 1)) : MvPowerSeries (Fin (a + 1)) Ω) = rr := by
@@ -901,7 +901,7 @@ lemma eq_single_last_of_le_single_last {a : ℕ} {m : Fin (a + 1) →₀ ℕ} {j
   refine Fin.lastCases ?_ (fun i => ?_) i
   · simp
   · have := h i.castSucc
-    simp [Finsupp.single_apply, (Fin.castSucc_lt_last i).ne'] at this ⊢
+    simp at this ⊢
     omega
 
 omit [CompleteSpace Ω] in

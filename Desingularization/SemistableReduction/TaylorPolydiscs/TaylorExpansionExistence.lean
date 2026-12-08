@@ -71,7 +71,7 @@ theorem exists_isTaylorExpansionInCoords (β : Fin j → Desingularization.Nonar
     rw [substRingHom_apply]
     rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.algebraMap_mvPowerSeries_eq_C, taylorRingHom_C, subst_C_eq_C hs]
     ext K I
-    simp [MvPowerSeries.algebraMap_apply, coeff_C, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.algebraMap_mvPowerSeries_eq_C]
+    simp [MvPowerSeries.algebraMap_apply, coeff_C]
   · intro f
     show constantCoeff ((substRingHom hs) (taylorRingHom f)) = f
     rw [substRingHom_apply, constantCoeff_subst_of_constantCoeff_eq_zero hs hε0, constantCoeff_taylorRingHom]

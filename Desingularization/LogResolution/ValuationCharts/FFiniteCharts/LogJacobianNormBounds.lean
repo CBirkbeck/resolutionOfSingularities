@@ -25,7 +25,7 @@ theorem exists_valuation_derivation_le_mul_of_isThick [Fact (ringExpChar Ω).Pri
       simp only [map_add, hx, hy, IntermediateField.coe_add, mul_add, Finset.sum_add_distrib]
     · intro x y hx hy
       rw [Derivation.leibniz, hx, hy]
-      simp only [Derivation.leibniz, Algebra.smul_def, IntermediateField.algebraMap_apply, smul_eq_mul,
+      simp only [Derivation.leibniz, Algebra.smul_def, IntermediateField.algebraMap_apply, 
         IntermediateField.coe_add, IntermediateField.coe_mul, Finset.mul_sum, ← Finset.sum_add_distrib,
         Algebra.algebraMap_self, RingHom.id_apply]
       exact Finset.sum_congr rfl fun j _ => by ring

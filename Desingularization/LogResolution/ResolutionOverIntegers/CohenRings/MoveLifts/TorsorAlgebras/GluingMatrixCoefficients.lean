@@ -60,7 +60,7 @@ theorem coe_gluingMatrix (L₁ L₂ : Desingularization.LogResolution.ExistenceO
     (s : Finset (TransitionWitness L₁ L₂ wa)) (c : TransitionWitness L₁ L₂ wa → TD.AAb) (T : ℕ) (i : Fin L₂.tauData.cB.n) (k : Fin L₁.tauData.cB.n) :
     ((gluingMatrix L₁ L₂ K s c T i k : L₂.doubleChart.D.Rb) : TD.Kb) = (L₂.doubleChart.hb : TD.Kb)⁻¹ ^ K * ∑ W ∈ s, (c W : TD.Kb) *
       (W.B : TD.Kb) ^ (∑ a, TD.α a) * (W.matrixLift i k : TD.Kb) * (L₁.doubleChart.hb : TD.Kb) ^ (W.n * W.m + T - W.n') := by
-  simp only [gluingMatrix, Subalgebra.coe_mul, Subalgebra.coe_pow, coe_tiltChartAlgebraInclusion, denominatorInv]
+  simp only [gluingMatrix, Subalgebra.coe_mul, Subalgebra.coe_pow, denominatorInv]
   push_cast
   rfl
 
@@ -85,15 +85,15 @@ theorem coe_gluingMatrix_mem_piece (L₁ L₂ : Desingularization.LogResolution.
     rw [extendWeight_nsmul]
     unfold TransitionWitness.denominatorLiftWeight
     funext t
-    simp only [Pi.add_apply, Pi.sub_apply, Pi.smul_apply, Pi.neg_apply]
-    simp only [smul_eq_mul, nsmul_eq_mul]
+    simp only [Pi.add_apply, Pi.sub_apply, Pi.smul_apply]
+    simp only [nsmul_eq_mul]
     push_cast
     linear_combination (-(wa t)) * he
   have h2 := TD.T.Fb.G.mul _ _ _ _ hinvw hsum
   convert h2 using 2
   funext t
   simp only [Pi.add_apply, Pi.smul_apply, Pi.neg_apply]
-  simp only [smul_eq_mul, nsmul_eq_mul]
+  simp only [nsmul_eq_mul]
   push_cast; ring
 
 end

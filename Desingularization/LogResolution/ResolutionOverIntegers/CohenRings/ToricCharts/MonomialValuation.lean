@@ -153,7 +153,7 @@ theorem mul_sum_not_mem_monomialSpanOfSet {R : Subalgebra Λ K} (hR : R ∈ spec
     have := l0n qt (hEt.1 hqt); have := l0n qZ (hE.1 hqZ); omega
   let lam : (Fin r → ℤ) →+ ℤ := N • l1 + l0
   have hlam : ∀ q, lam q = N * l1 q + l0 q := fun q => by
-    simp [lam, AddMonoidHom.add_apply, smul_eq_mul]
+    simp [lam, AddMonoidHom.add_apply]
   obtain ⟨v, hv⟩ := exists_isMonomialValuationOn hM hB hpu T hR lam
     (fun q hq => by rw [hlam]; have := l1n q hq; have := l0n q hq; nlinarith)
     (fun q hq hu => by rw [hlam, l1z q (hFR q hq hu), l0z q ⟨hq, hu⟩]; simp)

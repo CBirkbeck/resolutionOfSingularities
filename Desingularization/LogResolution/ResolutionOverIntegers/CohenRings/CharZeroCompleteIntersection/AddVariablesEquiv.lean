@@ -102,7 +102,7 @@ theorem pderivOverPowerSeries_natAdd_mvPolynomialEquivAddVars (κ : Type u) [Fie
       rw [der_mapRingEquiv_apply]
       rcases j with i | j
       · simp [pderivOverPowerSeries, extendDerMvPolynomial_X]
-      · simp [pderivOverPowerSeries, extendDerMvPolynomial_X, Pi.single_apply, castAdd_ne_natAdd]
+      · simp [pderivOverPowerSeries, extendDerMvPolynomial_X, castAdd_ne_natAdd]
     · conv_rhs => rw [← mvPolynomialEquivAddVars_C_X κ m N r k]
       rw [der_mapRingEquiv_apply]
       rcases j with i | j
@@ -110,7 +110,7 @@ theorem pderivOverPowerSeries_natAdd_mvPolynomialEquivAddVars (κ : Type u) [Fie
       · by_cases h : k = j
         · subst h; simp [pderivOverPowerSeries, extendDerMvPolynomial_C, extendDerMvPolynomial_X]
         · have h' : Fin.natAdd r k ≠ Fin.natAdd r j := fun h2 => h ((Fin.natAdd_inj r).1 h2)
-          simp [pderivOverPowerSeries, extendDerMvPolynomial_C, extendDerMvPolynomial_X, Pi.single_apply, h, h']
+          simp [pderivOverPowerSeries, extendDerMvPolynomial_C, extendDerMvPolynomial_X, h, h']
 
 theorem pderivOverPowerSeries_castAdd_mvPolynomialEquivAddVars (κ : Type u) [Field κ] (m N r : ℕ) (k : Fin r) (G : MvPolynomial (Fin r) (MvPolynomialOverPowerSeries κ m N)) :
     (pderivOverPowerSeries κ m (r + N) (Sum.inr (Fin.castAdd N k))).1 (mvPolynomialEquivAddVars κ m N r G) =
@@ -126,10 +126,10 @@ theorem pderivOverPowerSeries_castAdd_mvPolynomialEquivAddVars (κ : Type u) [Fi
       by_cases h : k' = k
       · subst h; simp [pderivOverPowerSeries, extendDerMvPolynomial_X]
       · have h' : Fin.castAdd N k' ≠ Fin.castAdd N k := fun h2 => h (Fin.ext (by simpa using congrArg Fin.val h2))
-        simp [pderivOverPowerSeries, extendDerMvPolynomial_X, Pi.single_apply, h, h']
+        simp [pderivOverPowerSeries, extendDerMvPolynomial_X, h, h']
     · conv_rhs => rw [← mvPolynomialEquivAddVars_C_X κ m N r k']
       rw [der_mapRingEquiv_apply]
-      simp [pderivOverPowerSeries, extendDerMvPolynomial_C, extendDerMvPolynomial_X, zeroDer_apply, Pi.single_apply, castAdd_ne_natAdd]
+      simp [pderivOverPowerSeries, extendDerMvPolynomial_C, extendDerMvPolynomial_X, zeroDer_apply, castAdd_ne_natAdd]
 
 theorem resolvesBlowupsCenteredOnZeroLocus_quotient_of_ringEquiv (hCompleteIntersectionResolves : CompleteIntersectionResolvesCharZero.{u}) (hI : CenteredResolutionOfRingEquivAssociated.{u}) (κ : Type u) [Field κ] [CharZero κ]
     (m N : ℕ) {S : Type u} [CommRing S] (e : S ≃+* MvPolynomialOverPowerSeries κ m N) (t : Fin m → S)

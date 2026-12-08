@@ -120,7 +120,7 @@ theorem isRegularLocalRing_of_isStrictNormalCrossingsFFinite (p : ℕ) [Fact p.P
     have : f ∈ Desingularization.LogRegularModels.nonUnits R := by rw [C.maxl]; exact Submodule.subset_span hf
     exact this.1
   have hsQ : ∀ i : Fin C.r, (Pi.single i (1 : ℤ) : Fin C.r → ℤ) ∈ C.Q := fun i => (hQ _).2 fun l => by
-    by_cases hl : l = i <;> simp [Pi.single_apply, hl]
+    by_cases hl : l = i <;> simp [hl]
   have hs0 : ∀ i : Fin C.r, (Pi.single i (1 : ℤ) : Fin C.r → ℤ) ≠ 0 := by
     intro i h0; have := congrFun h0 i; simp at this
   have he : ∀ i, (C.e i : K) ∈ R := fun i =>
@@ -154,7 +154,7 @@ theorem isRegularLocalRing_of_isStrictNormalCrossingsFFinite (p : ℕ) [Fact p.P
           intro l
           by_cases hl : l = i
           · subst hl; simp [hb]; have := ha' l; omega
-          · simp [hb, Pi.single_apply, hl]; exact ha' l
+          · simp [hb, hl]; exact ha' l
         have hsplit : a = b + Pi.single i 1 := by rw [hb]; abel
         rw [hsplit, coe_prod_zpow_add, coe_prod_zpow_single]
         have hmem := coe_prod_zpow_mem_of_nonneg R C.e he _ hb0
@@ -184,7 +184,7 @@ theorem isRegularLocalRing_of_isStrictNormalCrossingsFFinite (p : ℕ) [Fact p.P
     intro i
     obtain ⟨N, hN⟩ := hdom _ (hsQ i)
     have := (hQ _).1 hN i
-    simp only [Pi.sub_apply, Pi.smul_apply, Pi.single_eq_same, nsmul_eq_mul] at this
+    simp only [Pi.sub_apply, Pi.single_eq_same, nsmul_eq_mul] at this
     have h0 := ha₀' i
     by_contra hlt
     push Not at hlt

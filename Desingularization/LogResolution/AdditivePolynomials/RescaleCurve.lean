@@ -100,7 +100,7 @@ theorem map_coeff_one_inv_eq_neg {F : Type u} [CommRing F] {g : Matrix (Fin m) (
   have := map_coeff_one_mul_of_coeff_zero_eq_one h0 hi0
   rw [mul_inv_eq_one_of_isLowerUnitriangular hg] at this
   have h1 : (1 : Matrix (Fin m) (Fin m) (Polynomial F)).map (fun f => f.coeff 1) = 0 := by
-    ext a l; by_cases h : a = l <;> simp [Matrix.one_apply, h, Polynomial.coeff_one]
+    ext a l; by_cases h : a = l <;> simp [h, Polynomial.coeff_one]
   rw [h1] at this
   exact eq_neg_of_add_eq_zero_right this.symm
 
@@ -109,7 +109,7 @@ theorem map_coeff_map_C_mul_mul_map_C {F : Type u} [CommRing F] (P Q : Matrix (F
     ((P.map Polynomial.C) * c * (Q.map Polynomial.C)).map (fun f => f.coeff k) =
       P * c.map (fun f => f.coeff k) * Q := by
   ext a l
-  simp [Matrix.mul_apply, Polynomial.finsetSum_coeff, Polynomial.coeff_C_mul, Polynomial.coeff_mul_C,
+  simp [Matrix.mul_apply, Polynomial.coeff_C_mul, Polynomial.coeff_mul_C,
     Finset.sum_mul]
 
 end Desingularization.LogResolution.AnalyticFrames.LevelDegreeCurves

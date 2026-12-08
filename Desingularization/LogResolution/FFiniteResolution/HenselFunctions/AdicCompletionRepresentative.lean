@@ -161,7 +161,7 @@ lemma monomialEval_add_single {k : ℕ} (x : Fin k → C) (d : Fin k →₀ ℕ)
   congr 1
   rw [Finset.prod_eq_single i]
   · simp
-  · intro j _ hj; simp [Finsupp.single_apply, Ne.symm hj]
+  · intro j _ hj; simp [Ne.symm hj]
   · simp
 
 lemma monomialEval_zero {k : ℕ} (x : Fin k → C) : monomialEval x 0 = 1 := by simp [monomialEval]
@@ -409,7 +409,7 @@ lemma hasLinearTaylorEstimate_X (w : σ) : HasLinearTaylorEstimate J f b (X w) :
   have : ∑ v, eval₂ f b (pderiv v (X w : MvPolynomial σ R)) * (δ v - δ' v) = δ w - δ' w := by
     rw [Finset.sum_eq_single w]
     · simp [pderiv_X]
-    · intro j _ hj; simp [pderiv_X, Pi.single_apply, hj, Ne.symm hj]
+    · intro j _ hj; simp [pderiv_X, Ne.symm hj]
     · simp
   rw [this, eval₂_X, eval₂_X]
   convert (J ^ (n + 1)).zero_mem using 1
@@ -417,7 +417,7 @@ lemma hasLinearTaylorEstimate_X (w : σ) : HasLinearTaylorEstimate J f b (X w) :
 
 lemma hasLinearTaylorEstimate (P : MvPolynomial σ R) : HasLinearTaylorEstimate J f b P := by
   induction P using MvPolynomial.induction_on with
-  | C a => intro n δ δ' _ _ _; simp [pderiv_C]
+  | C a => intro n δ δ' _ _ _; simp
   | add p q hp hq =>
     intro n δ δ' hδ hδ' hd
     have := add_mem (hp n δ δ' hδ hδ' hd) (hq n δ δ' hδ hδ' hd)
@@ -520,7 +520,7 @@ theorem exists_solution_equations_of_isAdicComplete [IsAdicComplete J C] (hι : 
         intro a
         have hev' : ∀ p, ι (eval bA p) = eval₂ ι b p := fun p => by
           rw [← coe_aeval_eq_eval]; exact hev p
-        simp [hM0, map_add, map_sum, map_mul, hev, apply_ite, seriesCoeff]
+        simp [hM0, map_add, map_sum, map_mul, apply_ite, seriesCoeff]
         simp only [hev']
       have key2 : (ι.mapMatrix M0 *ᵥ w) j - (ι.mapMatrix M0 *ᵥ w') j =
           ∑ a, eval₂ ι b (pderiv (Sum.inl a) (P.G j)) * (w a - w' a) +

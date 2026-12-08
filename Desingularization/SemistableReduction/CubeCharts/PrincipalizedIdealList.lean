@@ -52,7 +52,7 @@ theorem isStable_of_mem_principalizedIdealList (ht : A.IsStable t) (hW₁ : A.Is
   simp only [principalizedIdealList, List.mem_cons, List.mem_append, List.mem_flatMap, List.mem_map] at hI
   rcases hI with rfl | ⟨n, -, hn⟩ | ⟨n, -, m, -, rfl⟩
   · exact hJ
-  · simp only [List.mem_cons, List.not_mem_nil, or_false] at hn
+  · simp only [List.not_mem_nil, or_false] at hn
     rcases hn with rfl | rfl
     · exact isStable_powMulIdeal hC A d ht hW₁ _ _
     · exact isStable_powDivIdeal hC A hD _ _

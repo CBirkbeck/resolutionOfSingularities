@@ -17,7 +17,7 @@ theorem det_submatrix_eq_mul_of_entrywise_mul {ι κ μ : Type*} [Fintype ι] [D
   rw [← det_mul]
   congr 1
   ext i l
-  simp only [submatrix_apply, id, mul_apply, h]
+  simp only [submatrix_apply, id, h]
   exact (Fintype.sum_equiv e₁ _ _ (fun _ => rfl)).symm
 
 theorem det_submatrix_eq_or_eq_neg {ι ι' κ κ' : Type*} [Fintype ι] [DecidableEq ι] [Fintype ι'] [DecidableEq ι']

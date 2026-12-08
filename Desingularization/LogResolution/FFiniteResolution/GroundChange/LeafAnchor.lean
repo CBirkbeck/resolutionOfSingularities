@@ -106,7 +106,7 @@ theorem startEmbedding_eq_of_flow_eq_C (Z : Desingularization.LogResolution.Arti
     rw [hx]
     rcases m with _ | m
     · simp [f, c]
-    · simp [f, c, PowerSeries.coeff_C])
+    · simp [f, c])
   rw [h1]; exact Z.Z.cst c f rfl
 
 open Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition in

@@ -168,7 +168,7 @@ theorem flatten_X (i : σ') : flatten (X i : MvPowerSeries σ' (MvPowerSeries σ
     · rintro ⟨h1, h2⟩
       apply (sumFinsuppEquiv σ σ').injective
       refine Prod.ext ?_ ?_
-      · rw [h1]; ext x; simp [Finsupp.single_apply]
+      · rw [h1]; ext x; simp
       · rw [h2]; ext x; simp [Finsupp.single_apply]
   by_cases h2 : (sumFinsuppEquiv σ σ' d).2 = Finsupp.single i 1
   · by_cases h1 : (sumFinsuppEquiv σ σ' d).1 = 0

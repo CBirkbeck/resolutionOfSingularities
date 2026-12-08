@@ -60,7 +60,7 @@ lemma eval₂_linearSubstOfMatrix (γ : Matrix (Fin m) (Fin m) (Polynomial κ)) 
   have key : ((Polynomial.eval₂RingHom (eval₂Hom ε v) s).comp (linearSubstOfMatrix γ).toRingHom :
       MvPolynomial (Fin m) κ →+* S) = eval₂Hom ε (fun i => ∑ l, (γ i l).eval₂ ε s * v l) := by
     apply MvPolynomial.ringHom_ext
-    · intro c; simp [linearSubstOfMatrix_C]
+    · intro c; simp
     · intro a
       simp only [RingHom.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe, linearSubstOfMatrix_X,
         Polynomial.coe_eval₂RingHom, coe_eval₂Hom, eval₂_X]

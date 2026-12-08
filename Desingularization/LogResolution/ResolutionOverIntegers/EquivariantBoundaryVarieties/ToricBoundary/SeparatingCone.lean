@@ -74,7 +74,7 @@ theorem isSeparatingCone_extendCone {C : Set (Fin r → ℤ)} (hC : IsSeparating
     rintro y ⟨n, hn, a, ha⟩ ⟨m, hm, b, hb⟩
     have hsum := hC.add _ (hC.nsmul_mem ha m) _ (hC.nsmul_mem hb n)
     have he : m • (n • y - a • x) + n • (m • -y - b • x) = (m * a + n * b) • (-x) := by
-      simp only [smul_sub, smul_add, add_smul, mul_smul, smul_neg]
+      simp only [smul_sub, add_smul, mul_smul, smul_neg]
       rw [← mul_smul m n y, ← mul_smul n m y, mul_comm m n]; abel
     rw [he] at hsum
     by_cases hk : 0 < m * a + n * b

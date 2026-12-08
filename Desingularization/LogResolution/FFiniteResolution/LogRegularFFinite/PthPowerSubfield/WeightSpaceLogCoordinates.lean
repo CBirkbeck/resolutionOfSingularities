@@ -127,7 +127,7 @@ theorem characterMonomial_mem_nonUnits (hy0 : ∀ j, C.y j ≠ 0) {x : ExponentL
     refine ⟨by simpa using hx.1, fun j' => ?_⟩
     by_cases hjj : j' = j
     · subst hjj; simp; omega
-    · simp [Pi.single_apply, hjj]; exact hx.2 j'
+    · simp [hjj]; exact hx.2 j'
 
 end
 

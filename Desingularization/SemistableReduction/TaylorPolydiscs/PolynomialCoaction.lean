@@ -114,7 +114,7 @@ theorem coeff_coaction_comm_of_commute [Infinite κ] (hb : LinearIndependent κ 
     intro m
     rw [AlgHom.comp_apply, AlgHom.comp_apply, Polynomial.coe_mapAlgHom, coeff_map]
     have hgx : ∀ x, (g : A →ₐ[κ] A) x = g x := fun _ => rfl
-    simp only [AlgEquiv.coe_toAlgHom, AlgHom.coe_toRingHom, RingHom.coe_coe, hgx]
+    simp only [RingHom.coe_coe, hgx]
     rw [coeff_coaction_apply_basis hgb, apply_eq_sum_matrixOnSpan_smul hb g hg i, map_sum, finsetSum_coeff, map_sum]
     simp only [map_smul, Polynomial.coeff_smul, coeff_coaction_apply_basis hgb, apply_eq_sum_matrixOnSpan_smul hb g hg, Finset.smul_sum, smul_smul]
     rw [Finset.sum_comm]

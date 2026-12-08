@@ -31,7 +31,7 @@ theorem multiplicativityDefect_subTowerCoordinates_of_mem_points {R : Type u} [C
     (he l)
   rw [map_multiplicativityDefect, sectionMatrix_map, sectionMatrix_map, map_sub, map_sub, ← Polynomial.aeval_algHom_apply,
     ← Polynomial.aeval_algHom_apply, ← Polynomial.aeval_algHom_apply] at h
-  simp only [map_add, aeval_X, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons] at h
+  simp only [map_add, aeval_X, Matrix.cons_val_zero, Matrix.cons_val_one] at h
   exact h
 
 noncomputable def shiftedSubTowerCoordinates (l : Fin r) : MvPolynomial (Fin m × Fin m) κ :=

@@ -37,7 +37,7 @@ lemma powVarExponent_single_self (p : ℕ) (hp : 1 ≤ p) (i : Fin n) : powVarEx
   by_cases ht : t = i
   · subst ht
     simp
-  · simp [ht, Finsupp.single_apply, Ne.symm ht]
+  · simp [ht]
 
 variable {p : ℕ} [Fact p.Prime] [CharP P p] {F : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P} {i : Fin n}
   {c0 : Fin n → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P} {g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P}
@@ -74,7 +74,7 @@ lemma norm_coeff_subst_le_of_not_dvd {k : Type u} [Field k] [Algebra k P] [CharP
     by_cases ht : t = i
     · subst ht
       simpa using hJi
-    · simp [Finsupp.single_apply, Ne.symm ht]
+    · simp [Ne.symm ht]
   have hKi : K i + 1 = J i := by
     have := congrArg (fun L => L i) hKJ
     simpa using this
