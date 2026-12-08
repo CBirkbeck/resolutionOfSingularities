@@ -17,6 +17,7 @@ theorem exists_dominates_map_of_isCube {A B : LocalizedFrame k} {i : A.K →ₐ[
   obtain ⟨R, hR, hd, -⟩ := h
   exact ⟨R, hR, hd⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem dominates_map_of_isCube (Fm : CubeTorusBallProperties k) {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {ι : Type} [Fintype ι] {v : ι → B.K} {N : ι → ℕ}
     (hc : IsCube A B i v N) {u : B.Point} (hu : u ∈ B.F.tube B.space) {z : A.Point} (hz : IsRestriction i u z) {s : Desingularization.LogRegularModels.IdealSheaf k A.K}
     (hs : A.F.IsAdmissibleIdeal A.space s) {y : Subalgebra k A.K} {y' : Subalgebra k B.K} (hy : IsCenterOnNormalizedBlowup A.F s z y)
@@ -25,6 +26,7 @@ theorem dominates_map_of_isCube (Fm : CubeTorusBallProperties k) {A B : Localize
   rw [isRestriction_unique hz hr] at hy
   exact h s hs y y' hy hy'
 
+omit [Desingularization.PerfectBaseField k] in
 theorem idealNorm_eq_of_isCube (Fm : CubeTorusBallProperties k) {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {ι : Type} [Fintype ι] {v : ι → B.K} {N : ι → ℕ}
     (hc : IsCube A B i v N) {u : B.Point} (hu : u ∈ B.F.tube B.space) {z : A.Point} (hz : IsRestriction i u z) :
     B.idealNorm B.F.π u = A.idealNorm A.F.π z ∧ ∀ J, Desingularization.LogRegularModels.IsCoherentIdeal A.space J → B.idealNorm (pullAlong i A.space J) u = A.idealNorm J z := by
@@ -32,6 +34,7 @@ theorem idealNorm_eq_of_isCube (Fm : CubeTorusBallProperties k) {A B : Localized
   rw [isRestriction_unique hz hr]
   exact ⟨h1, h2⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem ne_zero_of_eq_spanIn_singleton (L : LocalAlgebraInputs k) {K : Type u} [Field K] [Algebra k K] {X : Desingularization.LogRegularModels.Model k K} (hX : Desingularization.LogRegularModels.IsNormalVariety X)
     {J : Desingularization.LogRegularModels.IdealSheaf k K} (hJ : Desingularization.LogRegularModels.IsCoherentIdeal X J) {R : Subalgebra k K} (hR : R ∈ X) {p : K} (hp : J R = Desingularization.LogRegularModels.spanIn R {p}) : p ≠ 0 := by
   obtain ⟨-, -, T, -, ⟨f, hfT, hf0⟩, hT⟩ := L.idls.at_pt (isOpenSubspace_self L hX) hJ hR
@@ -85,7 +88,9 @@ theorem isStable_pullbackOfT (Fm : CubeTorusBallProperties k) (ht : A.IsStable t
 omit [Desingularization.PerfectBaseField k] in
 theorem isStable_pullbackOfW (Fm : CubeTorusBallProperties k) (hW : A.IsStable W) : D.B.IsStable D.pullbackOfW := by
   exact (Fm.cubeProperties A D.B D.i D.ι D.v _ D.cube).2.2.2.1 W hW
+omit [Desingularization.PerfectBaseField k] in
 theorem isStable_levelIdeal (C : NormCalculus k) : D.B.IsStable D.uniformizerPowAddCommonValue := isStable_addIdeal C _ (isStable_powIdeal C _ (isStable_boundaryIdeal C _) _) D.lam_st
+omit [Desingularization.PerfectBaseField k] in
 theorem isStable_commonValueAddUniformizer (C : NormCalculus k) : D.B.IsStable D.commonValueAddUniformizer := isStable_addIdeal C _ D.lam_st (isStable_boundaryIdeal C _)
 theorem isStable_wallLevelIdeal (Fm : CubeTorusBallProperties k) (C : NormCalculus k) (hW : A.IsStable W) : D.B.IsStable D.wallLevelIdeal := isStable_mulIdeal C _ (D.isStable_pullbackOfW Fm hW) (D.isStable_levelIdeal C)
 theorem isStable_wallLevelCenterIdeal (Fm : CubeTorusBallProperties k) (C : NormCalculus k) (hW : A.IsStable W) : D.B.IsStable D.wallLevelCenterIdeal := isStable_mulIdeal C _ (D.isStable_wallLevelIdeal Fm C hW) D.st_s'

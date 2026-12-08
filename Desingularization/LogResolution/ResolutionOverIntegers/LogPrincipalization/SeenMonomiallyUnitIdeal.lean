@@ -17,6 +17,7 @@ omit [FaithfulSMul k K] in
 theorem subset_of_isCoherentIdeal {j : ℕ} (F : EquivariantBoundaryVariety k K j) {J : IdealSheaf k K} (hJ : IsCoherentIdeal F.X J) : ∀ R0 ∈ F.X, J R0 ⊆ R0 :=
   fun _ h => Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.EmptyNormSphere.subset_of_isCoherentIdeal F.var hJ h
 
+omit [FaithfulSMul k K] in
 theorem isSeenMonomiallyAt_unitIdeal_iff {j : ℕ} (F : EquivariantBoundaryVariety k K j) (s : IdealSheaf k K) {w : LocalSeminorm k K} (hw : w ∈ F.normSphere) :
     IsSeenMonomiallyAt F s unitIdeal w ↔ ∃ R ∈ blowupLogRegularLocus F s, w.IsCentredAt R := by
   constructor

@@ -31,6 +31,7 @@ omit [FaithfulSMul k K] in
 theorem spanIn_subset_of_subset {R : Subalgebra k K} {X Y : Set K} (h : X ⊆ spanIn R Y) : spanIn R X ⊆ spanIn R Y :=
   Submodule.span_le.2 h
 
+omit [FaithfulSMul k K] in
 theorem spanIn_mono_subalgebra {B R : Subalgebra k K} {X : Set K} (h : B ≤ R) : spanIn B X ⊆ spanIn R X := by
   intro z hz
   induction hz using Submodule.span_induction with
@@ -78,6 +79,7 @@ theorem ideal_ne_bot_of_genericPoint_mem (I : S.IdealSheafData) (hI : I ≠ ⊥)
       exact absurd (genericPoint_mem_of_mem (U := (U : S.Opens)) hz) hU
     rw [← I.map_ideal hUV, h0, Ideal.map_bot]
 
+omit [FaithfulSMul k K] in
 theorem stalkToField_germ_mem_spanIn (I : S.IdealSheafData) (U V : S.affineOpens) (y : S) (hyU : y ∈ (U : S.Opens))
     (hyV : y ∈ (V : S.Opens)) (a : Γ(S, U)) (ha : a ∈ I.ideal U) :
     stalkToField M y ((S.presheaf.germ (U : S.Opens) y hyU).hom a) ∈

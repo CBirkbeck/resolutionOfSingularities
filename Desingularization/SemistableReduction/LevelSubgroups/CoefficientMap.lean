@@ -63,7 +63,7 @@ lemma pderiv_map (m : Fin j) (f : Desingularization.NonarchimedeanAnalysis.Polyd
   ext K
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_formalPartialDeriv, coeff_map, coeff_map, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_formalPartialDeriv, map_mul, map_natCast]
 
-omit hi [CompleteSpace P] in
+omit hi [CompleteSpace P] [IsUltrametricDist P] [IsUltrametricDist Q] in
 lemma jacobian_map (τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian (fun a => map i (τ a)) = map i (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian τ) := by
   unfold Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian
   rw [RingHom.map_det]

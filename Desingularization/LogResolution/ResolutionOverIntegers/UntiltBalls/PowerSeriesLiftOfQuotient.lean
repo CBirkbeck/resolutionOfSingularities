@@ -19,6 +19,7 @@ theorem rescaleTeichmuller_algebraMap {n : ℕ} (ρ : Fin n → O) (x : WittVect
   · subst hd; simp
   · rw [mul_zero]
 
+omit [CharP O p] [PerfectRing O p] in
 theorem rescaleTeichmuller_distinguishedPowerSeries {n : ℕ} (ρ : Fin n → O) (π₀ : O) (h : MvPowerSeries (Fin n) (WittVector p O)) :
     rescaleTeichmuller ρ (distinguishedPowerSeries π₀ h) = distinguishedPowerSeries π₀ (rescaleTeichmuller ρ h) := by
   rw [distinguishedPowerSeries, distinguishedPowerSeries, map_sub, map_mul, rescaleTeichmuller_algebraMap, rescaleTeichmuller_algebraMap]

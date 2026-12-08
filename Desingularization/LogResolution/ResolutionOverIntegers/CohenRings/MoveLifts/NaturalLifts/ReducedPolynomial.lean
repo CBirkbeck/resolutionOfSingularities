@@ -25,12 +25,14 @@ omit [Fact (Nat.Prime p)] in
 theorem mk_p : (Ideal.Quotient.mk (Ideal.span {(p : S), ∏ k, C.coord k ^ C.α k}) (p : S)) = 0 :=
   Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.subset_span (by simp))
 
+omit [Fact (Nat.Prime p)] in
 theorem mk_definingEquation : (Ideal.Quotient.mk (Ideal.span {(p : S), ∏ k, C.coord k ^ C.α k}) (C.definingEquation p)) = 0 := by
   rw [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart.definingEquation, map_sub, map_mul, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart.monomial, mk_monomial, mk_p, zero_mul, sub_zero]
 
 noncomputable abbrev reducePoly : MvPolynomial (Fin nB) S →+* MvPolynomial (Fin nB) (QuotientPMonomial p C) :=
   MvPolynomial.map (Ideal.Quotient.mk _)
 
+omit [Fact (Nat.Prime p)] in
 theorem reduction_eq_of_eval₂Hom_sub_mem (G : NaturalPolydiscAlgebra p B N S₁) (y y' : MvPolynomial (Fin nB) S)
     (h : MvPolynomial.eval₂Hom G.ι₁ G.bv y - MvPolynomial.eval₂Hom G.ι₁ G.bv y' ∈ Ideal.span {(p : S₁), G.ι₁ C.monomial} ^ 1) :
     reducePoly (C := C) y = reducePoly (C := C) y' := by

@@ -66,6 +66,7 @@ theorem isBihomogeneous_inv (hT0 : T ≠ 0) {x : K'} (hx : IsBihomogeneous (K :=
   rw [← neg_snoc]
   exact G'.inv _ _ hd
 
+omit [IsScalarTower k K K'] in
 theorem mem_boundaryMonoid_and_isBihomogeneous_of_mem_closure (hT0 : T ≠ 0) (hup : ∀ d f, f ∈ G.pc d → algebraMap K K' f ∈ G'.pc (Fin.snoc d 0))
     (hTd : T ∈ G'.pc (Fin.snoc 0 1)) (hGh : ∀ h ∈ Gh, (∃ d, h ∈ G.pc d) ∧ algebraMap K K' h ∈ boundaryMonoid π' R')
     (hTm : T ∈ boundaryMonoid π' R') {x : K'} (hx : x ∈ Submonoid.closure ((algebraMap K K') '' Gh ∪ {T})) :

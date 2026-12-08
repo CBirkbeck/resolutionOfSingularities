@@ -35,6 +35,7 @@ lemma supNorm_subst_le {σ τ : Type} [Finite σ] {a : σ → MvPowerSeries τ P
     Desingularization.NonarchimedeanAnalysis.supNorm (subst a f) ≤ Desingularization.NonarchimedeanAnalysis.supNorm f :=
   Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg f) (norm_coeff_subst_le ha0 ha (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg f) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm hf))
 
+omit [IsUltrametricDist P] in
 lemma constantCoeff_subst_of_constantCoeff_eq_zero {σ τ : Type} [Finite σ] {a : σ → MvPowerSeries τ P}
     (ha0 : ∀ s, constantCoeff (a s) = 0) (f : MvPowerSeries σ P) :
     constantCoeff (subst a f) = constantCoeff f := by
@@ -123,6 +124,7 @@ lemma mem_addSubgroupClosure_pBasis_mul_pow (hu : (∀ x : K, ∃ a : (Fin j →
     · intro x y _ _ hx hy; exact add_mem hx hy
     · intro x _ hx; exact neg_mem hx
 
+omit [IsUltrametricDist P] in
 lemma ringHom_ext_of_pBasis (hu : (∀ x : K, ∃ a : (Fin j → Fin p) → K, x = ∑ I, (∏ m, u m ^ (I m : ℕ)) * a I ^ p))
     (A B : K →+* MvPowerSeries ρ P) (hAB : ∀ m, A (u m) = B (u m))
     (hc : ∀ c, constantCoeff (A c) = constantCoeff (B c)) : A = B := by

@@ -100,6 +100,7 @@ theorem mem_localHenselization_of_mem_sup_adjoin_snoc (hP : PrimitiveHenselRootE
     (le_sup_right : Algebra.adjoin k (Set.range v) ≤ _) (Algebra.subset_adjoin hωv)
   exact mem_localHenselization_of_isApproximable_of_gauss_mem hω hP hωB hBL hGl hl1 D hD' hL' hz' hza
 
+omit [Desingularization.PerfectBaseField k] in
 theorem mem_localHenselization_of_mem_sup_adjoin_append (hP : PrimitiveHenselRootExists k Ω w)
     (hProd : ExistsGaussProductChart k Ω w) (C : MonomialChart w K) {ω : Ω} (hω : ∀ g : Polynomial k, g ≠ 0 → w (aeval ω g) = 1) :
     ∀ (M N : ℕ) (a : Fin N → Ω) (c : Fin M → Ω), ω ∈ Set.range a → IsGaussTuple w K.val (Fin.append a c) 1 → ∀ z,

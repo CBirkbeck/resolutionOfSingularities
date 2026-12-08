@@ -24,6 +24,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem homogeneousMonotone_of_orderCalculus (hL : CommutativeAlgebraHypotheses k) (hFL : FamilyProperties k) (hC : OrderCalculus k) (hMC : MonomialsMapToCube k) (hPC : PrincipalPullbackToCube k) :
     IntegralClosureMonomialOnSquare k := by
   intro A₀ Ac AU B ι υ _ _ ic μ iU u N jc jU Ξ₁ S J n z hcube hsq hΞ hJ hhom hz hzR hprin

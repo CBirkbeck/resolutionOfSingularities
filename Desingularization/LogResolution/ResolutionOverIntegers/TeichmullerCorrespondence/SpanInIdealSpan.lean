@@ -43,6 +43,7 @@ theorem mem_ideal_span_iff_mem_spanIn {R : Subalgebra k K} (s : Set R) (t : R) :
 
 variable [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem spanIn_singleton_unit_mul {R : Subalgebra k K} {u g : K} (hu : IsUnitIn R u) : spanIn R {u * g} = spanIn R {g} := by
   let uR : R := ⟨u, hu.1⟩
   have hU : IsUnit uR := (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.isUnitIn_iff_isUnit uR).1 hu
@@ -50,6 +51,7 @@ theorem spanIn_singleton_unit_mul {R : Subalgebra k K} {u g : K} (hu : IsUnitIn 
   unfold spanIn
   rw [e, Submodule.span_singleton_smul_eq hU]
 
+omit [FaithfulSMul k K] in
 theorem mem_maximalIdeal_iff_mem_nonUnitsIn {R : Subalgebra k K} [IsLocalRing R] (t : R) : t ∈ maximalIdeal R ↔ (t : K) ∈ nonUnitsIn R := by
   rw [mem_maximalIdeal, mem_nonunits_iff, ← Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.isUnitIn_iff_isUnit]
   exact ⟨fun h => ⟨t.2, h⟩, fun h => h.2⟩

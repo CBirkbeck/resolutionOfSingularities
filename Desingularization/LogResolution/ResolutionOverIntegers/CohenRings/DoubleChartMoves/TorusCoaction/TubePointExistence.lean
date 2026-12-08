@@ -41,6 +41,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   push_cast
   simp only [map_pow, Y.hXA]
 
+omit [CharP kb p] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.PointsOverCharts.TubePointExistence.exists_tubePoint_of_integral_of_uniformizer_lt_one (Y : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltChartAtlas.ChartGluingConditions.LinkedChartProductData TD ek F₀ N X' V r₀ KY) (a : Fin Y.m) (ζ : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltPoint Vp kb KY)
     (hs : ζ.R ∈ Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.spec (Y.A a)) (hval : ∀ x : Y.A a, ∃ c : O, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.MoveBallCorrespondence.HasValue Vp ζ x c) (c : O)
     (hc : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.MoveBallCorrespondence.HasValue Vp ζ (Y.πA a : KY) c) (hc0 : c ≠ 0) (hc1 : Vp.v c < 1) : ∃ ζ' : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltChartAtlas.TubePoint Y, ζ'.1 = ζ := by

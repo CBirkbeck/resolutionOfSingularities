@@ -24,6 +24,7 @@ lemma eq_zero_of_eval_eq_zero_of_not_mem_closure {D : Set κ} {F : κ[X]}
   have q0 : q ≠ 0 := by rintro rfl; exact hF0 (by rw [← hq, Polynomial.map_zero])
   exact transcendental_closureField_of_notMem_closure ht ⟨q, q0, by rw [aeval_def, eval₂_eq_eval_map, hq, h0]⟩
 
+omit [IsAlgClosed κ] in
 lemma eq_zero_of_additivePolyEval_mem_closure (p : ℕ) [hp : Fact p.Prime] {D : Set κ} {a : κ[X]}
     (ha : CoeffsMem ((AlgebraicIndependent.matroid L κ).closure D) a) {t : κ}
     (ht : t ∉ (AlgebraicIndependent.matroid L κ).closure D)

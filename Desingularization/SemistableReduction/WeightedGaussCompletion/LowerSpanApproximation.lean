@@ -28,11 +28,13 @@ theorem mul_mem_lowerSpan (P : Subfield M) {N : ℕ} (h : Fin N → M) (i : Fin 
   refine ⟨fun l => ⟨a, ha⟩ * d l, fun l hl => by simp [hd l hl], ?_⟩
   simp only [Subfield.coe_mul, Finset.mul_sum, mul_assoc]
 
+omit [IsUltrametricDist M] in
 theorem sub_mem_lowerSpan (P : Subfield M) {N : ℕ} (h : Fin N → M) (i : Fin N) {x y : M}
     (hx : x ∈ lowerSpan P h i) (hy : y ∈ lowerSpan P h i) : x - y ∈ lowerSpan P h i := by
   rw [sub_eq_add_neg, neg_eq_neg_one_mul]
   exact add_mem_lowerSpan P h i hx (mul_mem_lowerSpan P h i (P.neg_mem P.one_mem) hy)
 
+omit [IsUltrametricDist M] in
 theorem sum_mem_lowerSpan (P : Subfield M) {N : ℕ} (h : Fin N → M) (i : Fin N) {ι : Type*} (s : Finset ι)
     (f : ι → M) (hf : ∀ j ∈ s, f j ∈ lowerSpan P h i) : ∑ j ∈ s, f j ∈ lowerSpan P h i :=
   Finset.sum_induction f (· ∈ lowerSpan P h i) (fun _ _ => add_mem_lowerSpan P h i) (zero_mem_lowerSpan P h i) hf

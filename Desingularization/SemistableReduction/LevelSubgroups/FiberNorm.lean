@@ -12,6 +12,7 @@ variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k] {p : ℕ}
   {K P : Type u} [Field K] [Algebra k K] [NormedField P] [IsUltrametricDist P] [Algebra k P]
   [CompleteSpace P] {η : K →ₐ[k] P} {n j : ℕ} {t : Fin n → K}
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_pointMap_of_isometric_algEquiv (hTC : StatesDifferByTriangularAut k p) {v : Valuation K ℝ≥0} (hV : Desingularization.IsRankOneFunctionFieldValuation k v) (hT : HasBoundedDerivations k v)
     (hiso : ∀ g, ‖η g‖ = v g) (hP : Desingularization.NonarchimedeanAnalysis.IsLargeValuedField k P) (hj : j ≤ n) (ht : IsSeparatingTranscendenceBasis k t) (S : PowerSeriesModel p η t j)
     (D : ModelPointsCorrespondence S) (g : P ≃ₐ[k] P) (hg : ∀ x, ‖g x‖ = ‖x‖) (a : Fin n → P) (ha : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a)

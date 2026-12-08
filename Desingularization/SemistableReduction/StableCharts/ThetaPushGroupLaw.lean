@@ -21,6 +21,7 @@ theorem parameter_mem_fieldRange_embedding (Y : PushedEmbedding X) : Y.u ∈ Y.Q
 noncomputable def pullbackToBase (Y : PushedEmbedding X) (χ : Y.Q.fieldRange →ₐ[k] Ω) : K →ₐ[k] Ω :=
   χ.comp ((IntermediateField.inclusion (imageOfBase_le_fieldRange Y)).comp (toFieldRange (baseEmbedding Y)))
 
+omit [CompleteSpace Ω] in
 theorem pullbackToBase_apply (Y : PushedEmbedding X) (χ : Y.Q.fieldRange →ₐ[k] Ω) (f : K) : pullbackToBase Y χ f = χ ⟨baseEmbedding Y f, baseEmbedding_mem_fieldRange Y f⟩ := rfl
 
 omit [CompleteSpace Ω] in

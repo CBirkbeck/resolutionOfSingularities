@@ -81,6 +81,7 @@ omit [CompleteSpace E.Q] in
 lemma norm_levelCoordDisplacement_le_uniformConstant (m : Fin j) : ‖levelCoordDisplacement (Y := Y) E σ m‖ ≤ uniformConstant D :=
   (norm_sub_le_uniformConstant_mul_of_mem_levelField D E σ hσ (Y.uj m).2).trans (mul_le_of_le_one_right (uniformConstant_nonneg D) (norm_levelCoord_le_one m))
 
+omit [CompleteSpace E.Q] in
 lemma norm_levelCoordDisplacement_lt_one (m : Fin j) : ‖levelCoordDisplacement (Y := Y) E σ m‖ < 1 := (norm_levelCoordDisplacement_le_uniformConstant D E σ hσ m).trans_lt (uniformConstant_lt_one D)
 
 lemma taylorEvalHom_eq_of_mem_levelField (hUU : UniversalPolydiscs.TaylorMapUniquenessDisplacement.{u} p) {x : P} (hx : x ∈ Y.Kj) :

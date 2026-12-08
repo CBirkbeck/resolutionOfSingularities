@@ -18,6 +18,7 @@ omit [IsUltrametricDist K] in
 theorem coeff_conjPoly (P : S.compositumClosure[X]) (i : ℕ) : (hγ.conjPoly P).coeff i = (hγ.extension (P.coeff i) : K) := by
   simp [conjPoly, coeff_map]
 
+omit [IsUltrametricDist K] in
 theorem coeffNormLe_conjPoly {P : S.compositumClosure[X]} (hP : CoeffNormLe (P.map S.compositumClosure.subtype) 1) : CoeffNormLe (hγ.conjPoly P) 1 := fun i => by
   rw [coeff_conjPoly, hγ.norm_extension]
   have h := hP i
@@ -51,6 +52,7 @@ theorem coeffsMem_baseClosure_conjPoly {P : S.compositumClosure[X]} (hc : ∀ i,
   rw [coeff_conjPoly]
   exact hγ.extension_mem_baseClosure _ (hc i)
 
+omit [IsUltrametricDist K] in
 theorem eval_conjPoly (P : S.compositumClosure[X]) (t : K) : (hγ.conjPoly P).eval t = aeval t (P.map hγ.extension.toRingHom) := by
   rw [conjPoly, eval_map_subtype_eq_aeval]
 

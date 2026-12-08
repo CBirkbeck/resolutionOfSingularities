@@ -28,6 +28,7 @@ lemma mono_mapDomain_castLE (hj : j ≤ n) (A : Fin n → P) (d : Fin j →₀ �
   unfold Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval
   rw [Finsupp.prod_mapDomain_index (fun _ => pow_zero _) (fun _ _ _ => pow_add _ _ _)]
 
+omit [IsUltrametricDist P] in
 lemma evalAt_extendVars (hj : j ≤ n) (A : Fin n → P) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :
     Desingularization.NonarchimedeanAnalysis.evalTsum A (extendVars hj f) = Desingularization.NonarchimedeanAnalysis.evalTsum (fun m => A (Fin.castLE hj m)) f := by
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_eq, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_eq, ← (Finsupp.mapDomain_injective (castLE_injective hj)).tsum_eq]

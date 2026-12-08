@@ -11,6 +11,7 @@ variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 section
 variable {K K' : Type u} [Field K] [Algebra k K] [Field K'] [Algebra k K']
 
+omit [Desingularization.PerfectBaseField k] in
 theorem spanIn_image_spanIn (i : K →ₐ[k] K') {R : Subalgebra k K} {S : Subalgebra k K'} (hRS : ∀ r ∈ R, i r ∈ S)
     (P : Set K) : Desingularization.LogRegularModels.spanIn S (i '' Desingularization.LogRegularModels.spanIn R P) = Desingularization.LogRegularModels.spanIn S (i '' P) := by
   unfold Desingularization.LogRegularModels.spanIn
@@ -44,6 +45,7 @@ omit [Desingularization.PerfectBaseField k] in
 theorem isOpenSubspace_self (L : LocalAlgebraInputs k) {X : Desingularization.LogRegularModels.Model k K} (hX : Desingularization.LogRegularModels.IsNormalVariety X) : Desingularization.LogRegularModels.IsOpenSubspace X X :=
   ⟨subset_rfl, fun _ hR => L.var.pt hX hR⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem subset_of_isCoherentIdeal (L : LocalAlgebraInputs k) {X : Desingularization.LogRegularModels.Model k K} (hX : Desingularization.LogRegularModels.IsNormalVariety X) {J : Desingularization.LogRegularModels.IdealSheaf k K} (hJ : Desingularization.LogRegularModels.IsCoherentIdeal X J) :
     ∀ R ∈ X, J R ⊆ R := fun R hR => (L.idls.at_pt (isOpenSubspace_self L hX) hJ hR).1
 

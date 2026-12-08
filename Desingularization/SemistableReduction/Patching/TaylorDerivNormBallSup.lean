@@ -24,6 +24,7 @@ theorem coeff_mem_spanIn_of_isTaylor (L : LocalAlgebraInputs k) (FC : FamilyResu
   rintro x ⟨e, he, rfl⟩
   exact ⟨f, hf, e, he, rfl⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem taylorMapComputesDerivNormAndBallSup_of_familyResults (L : LocalAlgebraInputs k) (FC : FamilyResults k) : TaylorMapComputesDerivNormAndBallSup k := by
   intro K _ _ j F s J hs hJ w hw R hR c τ h0 hT
   obtain ⟨huniq, hpt, hπ, hJR⟩ := isModelCenter_unique_isPoint_pullback_subset L F hs hJ hw hR

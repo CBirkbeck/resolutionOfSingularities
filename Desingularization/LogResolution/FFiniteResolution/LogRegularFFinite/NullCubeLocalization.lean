@@ -57,6 +57,7 @@ theorem map_div_mem_of_mem_spanIn (i : K →ₐ[k] L) {R : Subalgebra k K} {P : 
   | smul r x _ hx =>
     rw [Subalgebra.smul_def, smul_eq_mul, map_mul, mul_div_assoc]; exact P.mul_mem (hRP r r.2) hx
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem map_div_mul_mem_of_mem_mulIdeal (i : K →ₐ[k] L) {R : Subalgebra k K} {P : Subalgebra k L} (hRP : ∀ r ∈ R, i r ∈ P)
     {I J : IdealSheaf k K} {d₁ d₂ : L} (hI : ∀ x ∈ I R, i x / d₁ ∈ P) (hJ : ∀ z ∈ J R, i z / d₂ ∈ P) :
     ∀ y ∈ mulIdeal I J R, i y / (d₁ * d₂) ∈ P := by
@@ -64,6 +65,7 @@ theorem map_div_mul_mem_of_mem_mulIdeal (i : K →ₐ[k] L) {R : Subalgebra k K}
   rintro _ ⟨a, ha, b, hb, rfl⟩
   rw [map_mul, ← div_mul_div_comm]; exact P.mul_mem (hI a ha) (hJ b hb)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem map_div_pow_mem_of_mem_powIdeal (i : K →ₐ[k] L) {R : Subalgebra k K} {P : Subalgebra k L} (hRP : ∀ r ∈ R, i r ∈ P)
     {I : IdealSheaf k K} {d : L} (hI : ∀ x ∈ I R, i x / d ∈ P) : ∀ n, ∀ y ∈ powIdeal I n R, i y / d ^ n ∈ P := by
   intro n
@@ -154,6 +156,7 @@ theorem isUnitIn_of_isUnitIn_prod {R : Subalgebra k K} {ι : Type*} [DecidableEq
     rw [e]; field_simp
   rw [this]; exact R.mul_mem hrest hu.2.2
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_isAffineChart_mem_spec (L : CommutativeAlgebraHypotheses k) (B : LocalizedFrame k) (D : ℕ) {R₀ : Subalgebra k B.K} (hR₀ : R₀ ∈ B.space) :
     ∃ (q : ℕ) (θ : Fin q → B.K) (ϖ : B.K), D ≤ q ∧ Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.IsAffineChart (Algebra.adjoin k (Set.range θ)) ∧
       spec (Algebra.adjoin k (Set.range θ)) ⊆ B.space ∧ (∀ a, ∃ w, θ a ∈ B.F.G.pc w) ∧ (∃ w, ϖ ∈ B.F.G.pc w) ∧
@@ -391,6 +394,7 @@ theorem det_mem {K : Type u} [Field K] [Algebra k K] {n : Type} [Fintype n] [Dec
   rw [Units.smul_def]
   exact zsmul_mem (S.prod_mem fun a _ => h _ _) _
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem jacobianMinors_subset_adjoin {K : Type u} [Field K] [Algebra k K] {e q : ℕ} (δ : Fin e → Derivation ℤ k k) (θ : Fin q → K)
     (D : ℕ) : jacobianMinors δ θ D ⊆ Algebra.adjoin k (Set.range θ) := by
   rintro x ⟨g, C', -, -, rfl⟩
@@ -539,6 +543,7 @@ theorem exists_chart_nullChartSubalgebra_le (L : CommutativeAlgebraHypotheses k)
       rw [map_pow] at h3
       rw [Set.mem_singleton_iff.1 hy]; exact hqcR (CubeCancellation.adjoin_chartGenerators_le_cubeChart h3)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem mem_tube_of_lt_idealNorm (L : CommutativeAlgebraHypotheses k) (Fm : FamilyProperties k) (Cc : OrderCalculus k) {e : ℕ} {δ : Fin e → Derivation ℤ k k}
     {B C : LocalizedFrame k} {D M M₀ N₁ : ℕ} {i : B.K →ₐ[k] C.K} {lam : C.K} (hcube : IsCubeOneVariable B C i lam N₁)
     (hpow : ∀ R ∈ B.space, powIdeal B.boundaryIdeal M₀ R ⊆ jacobianIdeal (K := B.K) δ D R)
@@ -632,6 +637,7 @@ theorem mul_mem_spanIn_of_forall_mul_mem {R : Subalgebra k L} {X Y Z : Set L} {a
   rw [Submodule.span_mul_span] at h1
   exact (Submodule.span_le.2 (by rintro _ ⟨x, hx, y, hy, rfl⟩; exact h x hx y hy)) h1
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem mul_mem_monomials {π : IdealSheaf k L} {R : Subalgebra k L} {m m' : L} (hm : m ∈ monomials π R) (hm' : m' ∈ monomials π R) :
     m * m' ∈ monomials π R := by
   refine ⟨R.mul_mem hm.1 hm'.1, mul_ne_zero hm.2.1 hm'.2.1, fun f hf => ?_⟩
@@ -644,6 +650,7 @@ theorem mul_mem_monomials {π : IdealSheaf k L} {R : Subalgebra k L} {m m' : L} 
   have : r * m * (r' * m') = (r * r') * (m * m') := by ring
   rw [this]; exact mul_mem_spanIn (R.mul_mem hr hr') rfl
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem one_mem_monomials {π : IdealSheaf k L} {R : Subalgebra k L} (hπ : π R ⊆ R) : (1 : L) ∈ monomials π R := by
   refine ⟨one_mem R, one_ne_zero, fun f hf => ⟨hπ hf, 1, ?_⟩⟩
   rw [pow_one, ← mul_one f]; exact mul_mem_spanIn (hπ hf) rfl

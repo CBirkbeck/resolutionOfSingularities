@@ -48,6 +48,7 @@ variable {Λ : Type u} [CommRing Λ] {p e m : ℕ} {t : Fin m → Λ}
 
 variable [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ] [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum Λ]
 
+omit [CharZero Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.DivisorTorusCoordinates.torusCoordinates_mem_and_torsorFrame_boundaryIdeal_eq {D : DivisorConstructionData Λ p e t} (R1 : Subalgebra Λ D.Hp.K) (hR1 : R1 ∈ D.Hp.F.X) (i : Fin (D.j + 1)) :
     D.torusCoordinates i ∈ R1 ∧ D.Hp.F.π R1 = spanIn R1 {D.torusCoordinates i ^ D.S.radiusExponent} := by
   have hM := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.modelProperties Λ

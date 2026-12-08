@@ -139,6 +139,7 @@ lemma hasCoeffNormLeOne_C_add_X (c : Q) (hc : ‖c‖ ≤ 1) (i : Fin j) : HasCo
   · split_ifs <;> simp [hc]
   · split_ifs <;> simp
 
+omit [IsUltrametricDist Q] in
 lemma coeff_exponentFinsupp_add_smul_shiftedMonomial_mul (u : Fin j → Q) (I K : Fin j → Fin p) (g : MvPowerSeries (Fin j) Q)
     (hg : ∀ N i, ¬ p ∣ N i → coeff N g = 0) (M : Fin j →₀ ℕ) :
     coeff (exponentFinsupp K + p • M) (shiftedMonomial u I * g) = coeff (exponentFinsupp K) (shiftedMonomial u I) * coeff (p • M) g := by

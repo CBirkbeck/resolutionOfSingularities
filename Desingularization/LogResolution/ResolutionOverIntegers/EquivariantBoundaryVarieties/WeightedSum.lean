@@ -80,6 +80,7 @@ theorem sum_ite_mem_eq_finsum_of_subset {α : Type*} {S T : Set α} [Fintype T] 
 universe u
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem isChartPoint_of_mem {W : PointSpace k K} (hW : IsNormalVariety W) {R : Subalgebra k K} (hR : R ∈ W) : IsChartPoint R := by
   obtain ⟨A, hA, hRA, -⟩ := VarietyProperties.exists_chart_mem_spec_subset hW hR
   exact ⟨A, hA, hRA⟩

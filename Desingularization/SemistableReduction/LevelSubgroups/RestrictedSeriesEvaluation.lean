@@ -19,6 +19,7 @@ lemma isRestricted_add {f g : MvPowerSeries (Fin m) P} (hf : Desingularization.N
   simp only [Set.mem_union, Set.mem_ofPred_eq, not_or, not_le] at h
   exact absurd hI (not_le.2 ((IsUltrametricDist.norm_add_le_max _ _).trans_lt (max_lt h.1 h.2)))
 
+omit [IsUltrametricDist P] in
 lemma isRestricted_smul (c : P) {f : MvPowerSeries (Fin m) P} (hf : Desingularization.NonarchimedeanAnalysis.IsRestricted f) : Desingularization.NonarchimedeanAnalysis.IsRestricted (c • f) := by
   by_cases hc : c = 0
   · rw [hc, zero_smul]; exact isRestricted_zero
@@ -61,6 +62,7 @@ lemma isBounded_of_isRestricted {f : MvPowerSeries (Fin m) P} (hf : Desingulariz
   · exact (hC I (by simpa using hI)).trans (le_max_left _ _)
   · exact (le_of_lt (not_le.1 hI)).trans (le_max_right _ _)
 
+omit [IsUltrametricDist P] in
 lemma exists_norm_coeff_eq_supNorm {f : MvPowerSeries (Fin m) P} (hf : Desingularization.NonarchimedeanAnalysis.IsRestricted f) (hne : f ≠ 0) :
     ∃ I, ‖coeff I f‖ = Desingularization.NonarchimedeanAnalysis.supNorm f := by
   classical

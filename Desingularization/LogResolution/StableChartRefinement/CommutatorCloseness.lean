@@ -19,6 +19,7 @@ theorem ringHomOfAlgHom_mem_extendablePoints_of_mem_level {Q : centerSubalgebraS
     ringHomOfAlgHom D.hasSameElements_base Q ∈ S.𝒜.extendablePoints Ω (D.j 0) (D.j (L + 1)) := by
   have := hQ; simp only [level, Set.mem_ofPred_eq] at this; rw [hL]; exact this
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem zero_pow_add_eval₂_lowerTermsPoly_eq_zero (hq : 0 < p ^ TH.D) {r : Fin (1 + n + n + nA)} (h : nearLowerTerms TH r = fun _ => 0) (π : S.𝒜.R (D.j 5) →+* Ω)
     (z : Fin (e + e) → Ω) : ∀ l, (0 : Fin e → Ω) l ^ (p ^ TH.D) + eval₂ (Desingularization.HenselianFunctions.evalPoint π z) 0 (D.Lo' r l) = 0 := by
   intro l
@@ -45,6 +46,7 @@ theorem close_shiftAction_add (hq : 0 < p ^ TH.D) : ∀ Q ∈ D.level 3, ∀ s c
     rw [((D.letterMaps_apply_tuple_eq_of_mem_level_one Q hQ1 i f hf).1 true (s + c) (D.nnnorm_add_le_radius hs hc)),
       ((D.letterMaps_apply_tuple_eq_of_mem_level_one _ hsQ i f hf).1 true c hc), ((D.letterMaps_apply_tuple_eq_of_mem_level_one Q hQ1 i f hf).1 true s hs)]
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem isClose_thetaAction_familyAction_comm : ∀ Q ∈ D.level 3, ∀ t s s', (∀ i, ‖s i‖₊ ≤ D.ρ) → (∀ i, ‖s' i‖₊ ≤ D.ρ) → D.ExtendsSatisfyingConstraint t Q s s' →
     D.IsClose (D.thetaAction true s (D.familyAction true t Q)) (D.familyAction true t (D.thetaAction true s' Q)) := by
   intro Q hQ t s s' hs hs' hP
@@ -67,6 +69,7 @@ theorem isClose_thetaAction_familyAction_comm : ∀ Q ∈ D.level 3, ∀ t s s',
     rw [((D.letterMaps_apply_tuple_eq_of_mem_level_one _ hΘQ i f hf).2.1 true t), ((D.letterMaps_apply_tuple_eq_of_mem_level_one Q hQ1 i f hf).1 true s' hs'),
       ((D.letterMaps_apply_tuple_eq_of_mem_level_one _ hφQ i f hf).1 true s hs), ((D.letterMaps_apply_tuple_eq_of_mem_level_one Q hQ1 i f hf).2.1 true t)]
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem isClose_familyAction_thetaAction_commutator : ∀ Q ∈ D.level 5, ∀ t s s', (∀ i, ‖s i‖₊ ≤ D.ρ) → (∀ i, ‖s' i‖₊ ≤ D.ρ) → D.ExtendsSatisfyingConstraint t Q s s' →
     D.IsClose Q (D.thetaAction false s' (D.familyAction false t (D.thetaAction true s (D.familyAction true t Q)))) := by
   intro Q hQ t s s' hs hs' hP

@@ -124,6 +124,7 @@ theorem exists_isUnitIn_mul_mem_normalization_residueSubalgebra {A : Subalgebra 
     rw [e]
     exact mul_mem h1 h2
 
+omit [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) K] [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem localizationAt_normalization_mem_spec {A : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K} {S : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) h.KH}
     (hS : S ∈ spec (residueSubalgebra h.O h.ρ A)) (P : Ideal (normalization S)) (hP : P.IsPrime) :
     localizationAt (normalization S) P ∈ spec (normalization (residueSubalgebra h.O h.ρ A)) := by

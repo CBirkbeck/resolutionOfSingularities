@@ -39,6 +39,7 @@ omit [IsAlgClosed C] in
 theorem mem_artinSchreierImage_iff {Q : C[X]} : Q ∈ artinSchreierImage p C ↔ ∃ R : C[X], R ^ p - R = Q := by
   simp [artinSchreierImage, frobenius_def]
 
+omit [IsAlgClosed C] in
 theorem pow_sub_self_mem_artinSchreierImage (R : C[X]) : R ^ p - R ∈ artinSchreierImage p C := mem_artinSchreierImage_iff.mpr ⟨R, rfl⟩
 
 theorem C_mem_artinSchreierImage (a : C) : Polynomial.C a ∈ artinSchreierImage p C := by

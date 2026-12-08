@@ -34,6 +34,7 @@ theorem isOpenSubspace_self {V : PointSpace k K} (hV : IsNormalVariety V) : IsOp
   rw [hVeq]
   exact Set.subset_biUnion_of_mem (u := fun A => spec A) hA
 
+omit [FaithfulSMul k K] in
 theorem subset_of_isCoherentIdeal {X : PointSpace k K} {π₀ : IdealSheaf k K} (hX : IsNormalVariety X) (hπ : IsCoherentIdeal X π₀) {R : Subalgebra k K}
     (hR : R ∈ X) : π₀ R ⊆ R := by
   obtain ⟨-, hop⟩ := isOpenSubspace_self hX
@@ -48,6 +49,7 @@ theorem pullback_subset {X : PointSpace k K} {π₀ : IdealSheaf k K} (hX : IsNo
   rintro f ⟨R₀, hR₀, hdom, hf⟩
   exact hdom.1 (subset_of_isCoherentIdeal hX hπ hR₀ hf)
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_div {R : Subalgebra k K} {x y : K} (hx : IsUnitIn R x) (hy : IsUnitIn R y) : IsUnitIn R (x / y) := by
   rw [div_eq_mul_inv]; exact NormalAffineChart.IsUnitIn.mul hx (NormalAffineChart.IsUnitIn.inv hy)
 

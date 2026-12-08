@@ -6,6 +6,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k] {K : Type u} [Field K] [Algebra k K]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_isLocalizationOf_adjoin_laurentMonomials (L : LocalAlgebraInputs k) {π : Desingularization.LogRegularModels.IdealSheaf k K} {A3 y' R' : Subalgebra k K} {r c d : ℕ} {e : Fin r → Kˣ}
     {Q : AddSubmonoid (Fin r → ℤ)} {yy : Fin c → K} {W : Fin d → K} {a₀ : Fin r → ℤ}
     (hLC : IsEtaleLogChart π A3 e Q yy W a₀) (hy' : y' ∈ Desingularization.LogRegularModels.spec A3) (hπy' : π y' ⊆ y') (hLogBlowupPoint : IsLogBlowupPoint π y' R') :

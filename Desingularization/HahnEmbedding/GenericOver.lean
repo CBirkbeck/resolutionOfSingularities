@@ -78,6 +78,7 @@ omit [Field κ] in
 theorem isRkFinite_range [Finite J] (M : Matroid κ) (a : J → κ) : M.IsRkFinite (range a) :=
   Matroid.isRkFinite_of_finite _ (finite_range a)
 
+omit [Field κ] in
 theorem rkNat_range_le_card [Fintype J] (M : Matroid κ) (a : J → κ) :
     rkNat M (range a) ≤ Fintype.card J := by
   have h1 := M.eRk_le_encard (range a)

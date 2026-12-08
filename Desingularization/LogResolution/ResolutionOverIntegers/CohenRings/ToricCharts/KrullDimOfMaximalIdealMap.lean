@@ -28,6 +28,7 @@ theorem maximalIdeal_le_of_le_sup_sq [IsNoetherianRing O] (I : Ideal O) (h : max
   refine Submodule.le_of_le_smul_of_le_jacobson_bot hfg hjac ?_
   rwa [Ideal.smul_eq_mul, ← pow_two]
 
+omit [IsLocalHom φ] in
 theorem mem_maximalIdeal_of_sub_mem_sq {x : R} {o : O} (ho : o ∈ maximalIdeal O) (hx : φ x - o ∈ maximalIdeal O ^ 2) :
     x ∈ maximalIdeal R := by
   apply mem_maximalIdeal_of_map_mem φ

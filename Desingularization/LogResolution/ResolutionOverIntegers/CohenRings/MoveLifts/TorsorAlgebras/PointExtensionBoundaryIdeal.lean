@@ -66,6 +66,7 @@ def embeddingToChart (a : Fin Y.m) : (Y.L a).doubleChart.D.Rb →+* Y.A a where
 omit [IsLocalRing Λ] [CharP kb p] [Desingularization.LogResolution.FFiniteCharPos kb] in
 theorem coe_restrictedEmbedding_apply (a : Fin Y.m) (x : (Y.L a).doubleChart.D.Rb) : ((embeddingToChart Y a x : Y.A a) : KY) = Y.ib (x : TD.Kb) := rfl
 
+omit [IsLocalRing Λ] [CharP kb p] [Desingularization.LogResolution.FFiniteCharPos kb] in
 theorem exists_dominated_point_of_isPrime (a : Fin Y.m) (P : Ideal (Y.A a)) (hP : P.IsPrime) :
     ∃ R₁ ∈ TD.T.Fb.X, Dominates ((Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.localizationAt (Y.A a) P).comap Y.ib) R₁ := by
   set Q := P.comap (embeddingToChart Y a)
@@ -146,6 +147,7 @@ theorem not_isUnit_uniformizer (CD : TiltChart TD ek) : ¬ IsUnit CD.D.πRb := b
   exact add_mem (Ideal.mul_mem_right _ _ (Ideal.subset_span (by simp)))
     (Ideal.mul_mem_right _ _ (Ideal.subset_span (by simp)))
 
+omit [IsLocalRing Λ] [CharP kb p] [Desingularization.LogResolution.FFiniteCharPos kb] in
 theorem denominator_ne_zero (a : Fin Y.m) : chartPolynomial Y a ≠ 0 := by
   intro h0
   let ψ : (Y.L a).doubleChart.D.Rb →+* Y.ib.fieldRange :=

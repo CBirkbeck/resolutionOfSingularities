@@ -48,6 +48,7 @@ lemma isIntegralOpenDiscTuple_map_of_norm_eq {i : P →+* P} (hi : ∀ x, ‖i x
     SubstitutionGroup.IsIntegralOpenDiscTuple fun m => map i (τ m) := fun m =>
   ⟨AdmissibleSubstitutions.isIntegral_map i hi (hτ m).1, by rw [constantCoeff_map, hi]; exact (hτ m).2⟩
 
+omit [CompleteSpace P] in
 lemma isBdd_pullbackSeries {g : P ≃+* P} (hg : ∀ x, ‖g x‖ = ‖x‖) {τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hτ : SubstitutionGroup.IsIntegralOpenDiscTuple τ)
     {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (pullbackSeries g τ f) :=
   AdmissibleSubstitutions.isBounded_map _ (norm_symm_apply_of_norm_apply hg) (SubstitutionGroup.isBounded_comp hτ hf)

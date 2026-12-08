@@ -8,6 +8,7 @@ variable {k K : Type u} [CommRing k] [IsNoetherianRing k] [Field K] [Algebra k K
 omit [IsNoetherianRing k] [FaithfulSMul k K] in
 theorem isUnitIn_one (R : Subalgebra k K) : IsUnitIn R 1 := ⟨R.one_mem, one_ne_zero, by rw [inv_one]; exact R.one_mem⟩
 
+omit [IsNoetherianRing k] [FaithfulSMul k K] in
 theorem exists_isUnitIn_away_and {A R : Subalgebra k K} {P Q : Subalgebra k K → Prop}
     (hP : ∀ B B' : Subalgebra k K, B ≤ B' → P B → P B') (hQ : ∀ B B' : Subalgebra k K, B ≤ B' → Q B → Q B')
     (h1 : ∃ b ∈ A, IsUnitIn R b ∧ P (away A b)) (h2 : ∃ b ∈ A, IsUnitIn R b ∧ Q (away A b)) :
@@ -19,6 +20,7 @@ theorem exists_isUnitIn_away_and {A R : Subalgebra k K} {P Q : Subalgebra k K �
   rw [mul_comm] at h0 ⊢
   exact away_le_away_mul hb h0
 
+omit [IsNoetherianRing k] [FaithfulSMul k K] in
 theorem exists_isUnitIn_away_imp {A R : Subalgebra k K} {c : Prop} {P : Subalgebra k K → Prop}
     (h : c → ∃ b ∈ A, IsUnitIn R b ∧ P (away A b)) : ∃ b ∈ A, IsUnitIn R b ∧ (c → P (away A b)) := by
   by_cases hc : c
@@ -32,10 +34,12 @@ theorem exists_isUnitIn_pow_mem_spanIn_away {A R : Subalgebra k K} (hR : R ∈ s
   obtain ⟨b, hb, hbR, h'⟩ := exists_isUnitIn_mem_spanIn_away hR hn
   exact ⟨b, hb, hbR, n, h'⟩
 
+omit [IsNoetherianRing k] [FaithfulSMul k K] in
 theorem exists_pow_mem_spanIn_mono {T : Set K} {x : K} : ∀ B B' : Subalgebra k K, B ≤ B' →
     (∃ n : ℕ, x ^ n ∈ spanIn B T) → ∃ n : ℕ, x ^ n ∈ spanIn B' T :=
   fun _ _ h ⟨n, hn⟩ => ⟨n, spanIn_mono_subalgebra h hn⟩
 
+omit [IsNoetherianRing k] [FaithfulSMul k K] in
 theorem imp_mem_spanIn_mono {c : Prop} {T : Set K} {x : K} : ∀ B B' : Subalgebra k K, B ≤ B' →
     (c → x ∈ spanIn B T) → c → x ∈ spanIn B' T :=
   fun _ _ h h1 h2 => spanIn_mono_subalgebra h (h1 h2)

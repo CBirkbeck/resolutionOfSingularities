@@ -39,6 +39,7 @@ omit [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ] [Desingu
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.StrictTransform.residueMap_ne_zero (e : Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.ClosedEmbedding F FY) {x : e.η} (hu : IsUnitIn e.η (x : KY)) : e.ρ x ≠ 0 :=
   fun h => (e.ker x).1 h hu
 
+omit [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ] [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum Λ] [FaithfulSMul Λ K] [FaithfulSMul Λ KY] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.StrictTransform.residueMap_div (e : Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.ClosedEmbedding F FY) (x j : e.η) (hj : IsUnitIn e.η (j : KY)) (h : (x : KY) / j ∈ e.η) :
     e.ρ ⟨(x : KY) / j, h⟩ = e.ρ x / e.ρ j := by
   have h1 : (⟨(x : KY) / j, h⟩ : e.η) * j = x := Subtype.ext (by simp [div_mul_cancel₀ _ hj.2.1])
@@ -46,6 +47,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   rw [map_mul] at h2
   exact eq_div_of_mul_eq (residueMap_ne_zero e hj) h2
 
+omit [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ] [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.StrictTransform.isUnitIn_residueMap_of_liftSubalgebra (e : Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.ClosedEmbedding F FY) {S : Subalgebra Λ K} {x : e.η} (h : IsUnitIn (liftSubalgebra e S) (x : KY)) :
     IsUnitIn S (e.ρ x) := by
   have hi : (x : KY)⁻¹ ∈ e.η := liftSubalgebra_le_genericLocalRing e S h.2.2

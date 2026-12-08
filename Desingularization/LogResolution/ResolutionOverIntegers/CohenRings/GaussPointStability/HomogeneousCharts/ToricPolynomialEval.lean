@@ -76,8 +76,10 @@ theorem exists_mem_comapBase_algebraMap_eq_residueGenerators (j : Fin H.ny2) : �
 
 noncomputable def residueGenerator (j : Fin H.ny2) : K' := Classical.choose (exists_mem_comapBase_algebraMap_eq_residueGenerators H j)
 
+omit [FaithfulSMul k K''] in
 theorem residueGenerator_mem_comapBase (j : Fin H.ny2) : residueGenerator H j ∈ comapBase (K := K') E := (Classical.choose_spec (exists_mem_comapBase_algebraMap_eq_residueGenerators H j)).1
 
+omit [FaithfulSMul k K''] in
 theorem algebraMap_residueGenerator (j : Fin H.ny2) : algebraMap K' K'' (residueGenerator H j) = H.y'' j := (Classical.choose_spec (exists_mem_comapBase_algebraMap_eq_residueGenerators H j)).2
 
 theorem kaehlerDifferential_quotient_mem_span_chart (hT : Transcendental K' T) (hinv : IsWeightInvariant (K' := K') T E) (hmem : KernelChartMonoidSplits H g ψ Q₀) (x : K')

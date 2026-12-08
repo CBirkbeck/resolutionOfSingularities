@@ -33,6 +33,7 @@ omit [IsUltrametricDist Ω] in
 theorem compFieldRangeSymm_mem_fieldRange (Qb ϑ : L →ₐ[k] Ω) (x : Qb.fieldRange) : compFieldRangeSymm Qb ϑ x ∈ ϑ.fieldRange :=
   AlgHom.mem_fieldRange.2 ⟨_, rfl⟩
 
+omit [IsUltrametricDist Ω] in
 theorem exists_compFieldRangeSymm_eq (Qb ϑ : L →ₐ[k] Ω) (y : Ω) (hy : y ∈ ϑ.fieldRange) : ∃ x, compFieldRangeSymm Qb ϑ x = y := by
   obtain ⟨f, rfl⟩ := AlgHom.mem_fieldRange.1 hy
   exact ⟨⟨Qb f, AlgHom.mem_fieldRange.2 ⟨f, rfl⟩⟩, compFieldRangeSymm_apply Qb ϑ _ f rfl⟩
@@ -45,6 +46,7 @@ variable (hk : ∀ c : k, ‖algebraMap k Ω c‖ ≤ 1) (Qb ϑ : L →ₐ[k] Ω
   (hC' : (C'.R : Set Ω) = localizationSetAtCenter (normValuation Ω) (Algebra.adjoin k ((fun f => ϑ f) '' (H₀ : Set L))))
 
 include hB₀ in
+omit [IsUltrametricDist Ω] in
 theorem mem_fieldRange_of_mem_subalgebra (x : Ω) (hx : x ∈ B₀) : x ∈ Qb.fieldRange := by
   rw [hB₀, mem_adjoin_image_iff] at hx
   obtain ⟨y, -, rfl⟩ := hx

@@ -63,6 +63,7 @@ omit [CompleteSpace F] [IsUltrametricDist F] [CharP A p] [Fact (Nat.Prime p)] [C
 theorem TeichmullerLimitData.mul_mul_pow_pred_lt_one (J : TeichmullerLimitData ℓ p u e π ν Nn vH ϑ c σ) : c * (ϑ * c) ^ (p - 1) < 1 :=
   lt_of_le_of_lt (mul_le_mul' (by nlinarith [J.T.hc] : c ≤ c ^ 2) le_rfl) J.hr2
 
+omit [CompleteSpace F] [IsUltrametricDist F] [CharP H p] in
 theorem TeichmullerLimitData.cauchySeq_teichmullerApprox (J : TeichmullerLimitData ℓ p u e π ν Nn vH ϑ c σ) (y : H) :
     CauchySeq (fun N => σ (teichmullerApprox ℓ p u e N y)) := by
   refine cauchySeq_of_le_geometric ((c * (ϑ * c) ^ (p - 1) : ℝ≥0) : ℝ) ((ϑ * c * vH y : ℝ≥0) : ℝ)

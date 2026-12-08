@@ -74,6 +74,7 @@ theorem prod_zpow_single_one {K' : Type u} [Field K'] {s : ℕ} (v : Fin s → K
   · intro a _ hab; rw [Pi.single_eq_of_ne hab, zpow_zero]
   · intro h; exact absurd (Finset.mem_univ b) h
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem preserves_torusExpansion_spanIn (hT : TorusPreservesSpanOfWeightBasis k) (hVA : IndependentVarsAppend k) (hG : GaussExtensionProperties k) (hS : PowerSeriesHomExtensionLaws k)
     {A₁ AU : LocalizedFrame k} {i : A₁.K →ₐ[k] AU.K} {s : ℕ} {v' : Fin s → AU.K} {N' : Fin s → ℕ}
     (hc : IsCube A₁ AU i v' N') {j : ℕ} (K₀ : IntermediateField k A₁.K) (χ : Fin j → A₁.K)

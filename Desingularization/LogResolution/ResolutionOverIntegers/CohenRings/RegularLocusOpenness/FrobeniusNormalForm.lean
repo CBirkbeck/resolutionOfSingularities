@@ -10,6 +10,7 @@ variable {e : ℕ} (s : Fin e → R)
 variable (p) in
 noncomputable def teichmullerMonomial (a : Fin e → Fin p) : WittVector p R := ∏ i, teichmuller p (s i) ^ (a i : ℕ)
 
+omit [CharP R p] in
 theorem teichmullerMonomial_mem_frobeniusTeichmullerSubring (n : ℕ) (a : Fin e → Fin p) : teichmullerMonomial p s a ∈ frobeniusTeichmullerSubring p s n :=
   Subring.prod_mem _ (fun i _ => Subring.pow_mem _ (teichmuller_mem_frobeniusTeichmullerSubring s n i) _)
 

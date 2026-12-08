@@ -62,6 +62,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   · rintro ⟨R, hR, hc, f, hf, rfl⟩
     exact ⟨R, hR, hc, f, by rw [h R hR]; exact hf, rfl⟩
 
+omit [FaithfulSMul k K₂] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.PullToExtensionStability.untiltIdealNorm_pullToExtension_eq_restrict (hCy : UntiltFieldIsValued V) (hRadiusTorsor : IsRadiusTorsorVariable F F₂ T r₀) (hr : 0 < r₀) (hPr : ∀ R ∈ F.X, IsPrincipalAt F.π R)
     {J : IdealSheaf k K} (hJ : IsCoherentIdeal F.X J) (P : UntiltPoint V k K₂ tb) (hc : ∃ R' ∈ F₂.X, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsCenter P R') :
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.untiltIdealNorm F₂.X (pullToExtension F.X J) P = Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.untiltIdealNorm F.X J (MonomialNormOnUnitBall.restrict (K := K) P) := by

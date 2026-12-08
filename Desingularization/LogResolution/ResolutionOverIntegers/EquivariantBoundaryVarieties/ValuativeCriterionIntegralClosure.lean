@@ -17,6 +17,7 @@ theorem mem_nonUnitsIn_localizationAt {A : Subalgebra k K} {p : Ideal A} (hp : p
     rw [← e, mul_comm, ← mul_assoc, mul_inv_cancel₀ y0, one_mul])
   exact hb (hba ▸ p.mul_mem_left a hy)
 
+omit [FaithfulSMul k K] in
 theorem valuation_lt_one_of_mem_nonUnitsIn {O : Subalgebra k K} (h : IsValuationSubalgebra O) {x : K} (hx : x ∈ nonUnitsIn O) :
     (toValuationSubring O h).valuation x < 1 := by
   rcases lt_or_eq_of_le ((valuation_le_one_iff_mem h).2 hx.1) with h1 | h1

@@ -51,6 +51,7 @@ theorem eval_pderiv_scalingSubst (pt pν : ι → F) (y : Unit ⊕ ι → F) (o 
   rcases o with u | j <;> rcases o' with u' | j' <;> simp [scalingSubst, columnScale, pderiv_X, Pi.single_apply]
   split_ifs with h <;> simp [h]
 
+omit [Fintype ι] [DecidableEq ι] in
 theorem eval_unknownsBasePoint_aeval_scalingSubst (pθ : F) (pt pν : ι → F) (p : MvPolynomial (Unit ⊕ ι) k) :
     eval (unknownsBasePoint pθ) (aeval (scalingSubst pt pν) p) = aeval (coordinateBasePoint pθ pt) p := by
   rw [eval_aeval_scalingSubst]; congr 1; ext o; rcases o with u | j <;> simp [scaledPoint, coordinateBasePoint, unknownsBasePoint]

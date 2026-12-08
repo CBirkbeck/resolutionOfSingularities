@@ -28,6 +28,7 @@ include p
 theorem henselizationHasIsometricConjugates (hw : IsTrivialOn k Ω w) : HenselizationHasIsometricConjugates k Ω w := henselizationHasIsometricConjugates_of_isTrivialOn (p := p) hw (henselizationBasicProperties hw)
 theorem henselNewtonOneVariable (hw : IsTrivialOn k Ω w) : HenselNewtonOneVariable k Ω w :=
   Desingularization.LogResolution.Henselization.henselNewtonOneVariable hw (henselizationBasicProperties hw) (newtonPolygonRootCount hw) (henselizationHasIsometricConjugates p hw)
+omit [Desingularization.PerfectBaseField k] in
 theorem powerApproximationOfStableDiscs (hw : IsTrivialOn k Ω w) : LocalMonomialization.PowerApproximationOfStableDiscs k Ω w p := powerApproximationOfStableDiscs_of_isTrivialOn hw
 
 end Desingularization.LogResolution.Henselization.HenselizationAndApproximation

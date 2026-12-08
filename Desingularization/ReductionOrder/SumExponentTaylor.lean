@@ -140,6 +140,7 @@ lemma prodTaylorVarPow_add_single (d : σ →₀ ℕ) (s : σ) : prodTaylorVarPo
     rw [ite_eq_right (Ne.symm ht), pow_zero]
   · simp
 
+omit [Fintype σ] in
 lemma coeff_mul_X_inl (Q : MvPowerSeries (σ ⊕ σ) R) (J I : σ →₀ ℕ) (s : σ) :
     coeff (sumExponentEquiv.symm (J, I)) (Q * X (Sum.inl s)) =
       if 1 ≤ J s then coeff (sumExponentEquiv.symm (J - Finsupp.single s 1, I)) Q else 0 := by
@@ -151,6 +152,7 @@ lemma coeff_mul_X_inl (Q : MvPowerSeries (σ ⊕ σ) R) (J I : σ →₀ ℕ) (s
       have := ((sumExponentEquiv_symm_le_iff J I (Finsupp.single s 1) 0).1 h').1
       simpa [Finsupp.single_le_iff] using this)), ite_eq_right h]
 
+omit [Fintype σ] in
 lemma coeff_mul_X_inr (Q : MvPowerSeries (σ ⊕ σ) R) (J I : σ →₀ ℕ) (s : σ) :
     coeff (sumExponentEquiv.symm (J, I)) (Q * X (Sum.inr s)) =
       if 1 ≤ I s then coeff (sumExponentEquiv.symm (J, I - Finsupp.single s 1)) Q else 0 := by

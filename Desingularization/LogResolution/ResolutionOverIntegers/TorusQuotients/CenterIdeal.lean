@@ -22,6 +22,7 @@ def centerIdeal (w : LocalSeminorm k L) (B : Subalgebra k L) (hB : ∀ b ∈ B, 
     rw [w.mul _ (hB _ c.2).1 _ (hB _ b.2).1]
     exact (mul_le_of_le_one_left (w.nonneg _) (hB _ c.2).2).trans_lt hb
 
+omit [FaithfulSMul k L] in
 theorem mem_centerIdeal {w : LocalSeminorm k L} {B : Subalgebra k L} {hB : ∀ b ∈ B, b ∈ w.R ∧ w.v b ≤ 1} {b : B} :
     b ∈ centerIdeal w B hB ↔ w.v (b : L) < 1 := Iff.rfl
 

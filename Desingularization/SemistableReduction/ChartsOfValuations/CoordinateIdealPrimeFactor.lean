@@ -13,6 +13,7 @@ omit [Finite σ] in
 theorem evalCenter_eq_zero_of_evalCoords_eq_zero {G : (MvPolynomial σ k)[X]} (hG0 : evalCoords k t θ G = 0) : evalCenter k w t θ G = 0 :=
   Subtype.ext hG0
 
+omit [Finite σ] in
 theorem exists_prime_factor_evalCenter_mem_maximalIdeal (hR1 : ∀ f ∈ centerLocalization k w t θ, w f ≤ 1) (he : ∀ i, w (t (e i)) < 1)
     {G : (MvPolynomial σ k)[X]} (hGm : G.Monic) (hG0 : evalCoords k t θ G = 0)
     (hG1 : w (evalCoords k t θ (derivative G)) = 1) :

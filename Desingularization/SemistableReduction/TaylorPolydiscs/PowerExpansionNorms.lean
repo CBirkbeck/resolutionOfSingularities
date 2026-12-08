@@ -19,6 +19,7 @@ omit [Fact (Nat.Prime p)] in
 lemma degree_expVectorOfFin (I : Fin j → Fin p) : (expVectorOfFin I).degree = ∑ m, (I m : ℕ) := by
   rw [Finsupp.degree_eq_sum]; rfl
 
+omit [IsUltrametricDist H] [CharP H p] in
 theorem exists_sum_monomial_div_mul_pow_of_mem_sup (hperf : ∀ c : Om, ∃ d : Om, d ^ p = c) (hlamO : lam ∈ Om) (hlam : lam ≠ 0) {y : H}
     (hy : y ∈ Om ⊔ Subfield.closure (Set.range x)) :
     ∃ a : (Fin j → Fin p) → H, (∀ I, a I ∈ Om ⊔ Subfield.closure (Set.range x)) ∧
@@ -45,6 +46,7 @@ theorem exists_sum_monomial_div_mul_pow_of_mem_sup (hperf : ∀ c : Om, ∃ d : 
       hμ']
     field_simp
 
+omit [CharP H p] in
 theorem norm_pow_le_norm_sum_of_mem_sup (hg : IsGaussPoint Om l x) (hl : 0 < l) (hlamO : lam ∈ Om) (hlaml : ‖lam‖ = l)
     (a : (Fin j → Fin p) → H) (ha : ∀ I, a I ∈ Om ⊔ Subfield.closure (Set.range x))
     (J : Fin j → Fin p) : ‖a J‖ ^ p ≤ ‖∑ I, (∏ m, (x m / lam) ^ (I m : ℕ)) * a I ^ p‖ := by

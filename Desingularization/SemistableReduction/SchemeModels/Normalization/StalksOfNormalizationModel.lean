@@ -57,6 +57,7 @@ private theorem sectionsToField_mem {x : S} {U : S.Opens} (hx : x ∈ U) (m : Γ
   rw [← stalkToField_germ M hx m]
   exact stalkToField_mem M x _
 
+omit [QuasiSeparatedSpace ↥S] in
 theorem integral_mem_stalkSubalgebra_normalization {x : S} {U : S.Opens} (hx : x ∈ U) (w : K)
     (hw : letI := (Desingularization.SemistableReduction.SchemeModels.Normalization.sectionsToField M (Desingularization.SemistableReduction.SchemeModels.Normalization.genericPoint_mem_of_mem hx)).toAlgebra; IsIntegral Γ(S, U) w) : IsIntegral (M.stalkSubalgebra x) w := by
   letI := (Desingularization.SemistableReduction.SchemeModels.Normalization.sectionsToField M (Desingularization.SemistableReduction.SchemeModels.Normalization.genericPoint_mem_of_mem hx)).toAlgebra

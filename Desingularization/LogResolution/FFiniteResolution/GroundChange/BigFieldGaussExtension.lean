@@ -298,6 +298,7 @@ lemma nnnorm_eval₂_le_supSupportMonomialNorm (f : κ →+* P) (x : Fin j → P
   rw [nnNorm_mul]
   exact (mul_le_of_le_one_left zero_le (h _)).trans (Finset.le_sup (f := fun I => ‖monomialEval x I‖₊) hI)
 
+omit [IsUltrametricDist P] in
 lemma eval₂_mem (K' : Subfield P) (f : κ →+* P) (x : Fin j → P) (hf : ∀ c, f c ∈ K') (hx : ∀ a, x a ∈ K')
     (Q : MvPolynomial (Fin j) κ) : MvPolynomial.eval₂ f x Q ∈ K' := by
   rw [eval₂_eq_sum_monomialEval]

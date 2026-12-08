@@ -26,6 +26,7 @@ variable {κ : Subfield Ω} {N : ℕ} {τ : Fin N → Ω}
 omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem isMonomial_one (d : RegularLocalChartData p w κ τ) : IsMonomial d 1 := isMonomialInCompletion_one w d.R.toSubring _
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem isMonomial_mul (d : RegularLocalChartData p w κ τ) {a b : Ω} (ha : IsMonomial d a) (hb : IsMonomial d b) : IsMonomial d (a * b) :=
   AdicCompletionMembership.isMonomialInCompletion_mul w _ (regularLocalChartData_valuation_le_one d) _ (regularLocalChartData_boundaryCoord_ne_zero d) ha hb
 
@@ -33,6 +34,7 @@ theorem isMonomial_pow (d : RegularLocalChartData p w κ τ) {a : Ω} (ha : IsMo
   | 0 => by simpa using isMonomial_one d
   | k + 1 => by rw [pow_succ]; exact isMonomial_mul d (isMonomial_pow d ha k) ha
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem isMonomial_unit_mul_of_mem_adicCompletion (d : RegularLocalChartData p w κ τ) {m u : Ω} (hm : IsMonomial d m) (hu : u ∈ adicCompletion w d.R.toSubring) (hu0 : u ≠ 0)
     (hui : u⁻¹ ∈ adicCompletion w d.R.toSubring) : IsMonomial d (u * m) :=
   AdicCompletionMembership.isMonomialInCompletion_unit_mul w _ (regularLocalChartData_valuation_le_one d) _ hm hu hu0 hui
@@ -135,6 +137,7 @@ theorem valuation_residueCoord_eq_one {κ : Subfield Ω} {l : IntermediateField 
   rw [hsum] at h
   exact h
 
+omit [CharP Ω p] in
 theorem boundary_ne_residueCoord {κ : Subfield Ω} {l : IntermediateField κ Ω} (C : CoordinateChart p w κ l) (i) (k : Fin C.s)
     (h : C.boundary p w i = ((C.W k : C.S) : Ω)) : False := by
   have h1 := valuation_boundary_lt_one C i
@@ -482,6 +485,7 @@ variable {κ : Subfield Ω} {N : ℕ} {τ : Fin N → Ω}
 
 theorem U_ne_zero (σ : ThickUniformizationState p w κ₀ K₀ n₀ r₀ d₀ ψ) : σ.U ≠ 0 := fun h0 => σ.Utr (h0 ▸ isAlgebraic_zero)
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem div_boundaryProd_mem_adicCompletion_of_eq_add (d : RegularLocalChartData p w κ τ) {t s U' β' : Ω} (ht : t = s + U') (hβ0 : β' ≠ 0)
     (hs : s / 1 / d.boundaryProd ∈ adicCompletion w d.R.toSubring) (hU : U' / β' ∈ adicCompletion w d.R.toSubring)
     (hβ : β' / 1 / d.boundaryProd ∈ adicCompletion w d.R.toSubring) : t / 1 / d.boundaryProd ∈ adicCompletion w d.R.toSubring := by

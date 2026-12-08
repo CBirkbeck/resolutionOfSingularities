@@ -21,6 +21,7 @@ theorem isOpenIn_self {K : Type u} [Field K] [Algebra k K] {X : BirationalSpace 
   rw [hX]
   exact Set.subset_biUnion_of_mem hB
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStable_integralClosureIdeal (L : CommutativeAlgebraHypotheses k) (FC : FamilyHypotheses k) (A : LocalizedFrame k) {I : IdealSheaf k A.K} (hI : A.IsStable I) :
     A.IsStable (BirationalSubalgebras.integralClosureIdeal I) ∧ BallFamilies.IsStrictlyStable A.c A.space (BirationalSubalgebras.integralClosureIdeal I) := by
   have hInv : BallFamilies.IsStable A.c A.space I := ⟨hI.1.1, hI.1.2.1, hI.2⟩
@@ -49,6 +50,7 @@ theorem maxDerivNorm_pos (n : ℕ) : 0 < maxDerivNorm A.F s J n w := by
   rw [hD0] at this
   linarith
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem maxDerivNorm_div_ballSup_mem_Icc : ∀ n, 0 ≤ maxDerivNorm A.F s J n w / ballSup A.F s J 1 w ∧ maxDerivNorm A.F s J n w / ballSup A.F s J 1 w ≤ 1 := by
   intro n
   have hB := ballSup_one_pos C A hs hJ hw hg
@@ -56,6 +58,7 @@ theorem maxDerivNorm_div_ballSup_mem_Icc : ∀ n, 0 ≤ maxDerivNorm A.F s J n w
   obtain ⟨-, -, -, hDle, -⟩ := (C.num _ _ _ _ _ hs hJ w hw).2 hg
   exact ⟨div_nonneg hD.le hB.le, (div_le_one hB).2 (hDle n)⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem maxDerivNorm_eq_ballSup_one_iff (ν : ℕ) : maxDerivNorm A.F s J ν w = ballSup A.F s J 1 w ↔
     ∀ r : ℝ, 0 ≤ r → r ≤ 1 → ballSup A.F s J 1 w * r ^ ν ≤ ballSup A.F s J r w := by
   have hB := ballSup_one_pos C A hs hJ hw hg

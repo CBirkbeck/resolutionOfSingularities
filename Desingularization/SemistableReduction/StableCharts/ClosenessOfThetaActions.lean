@@ -22,6 +22,7 @@ theorem pointRingHom_mem_extendablePoints {Q : productChartRing D.baseChart a �
   rw [hL]
   exact hQ'
 
+omit [Desingularization.PerfectBaseField k] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem zero_pow_add_eval₂_lowerTerms_eq_zero (hq : 0 < p ^ TH.D) {r : Fin (1 + n + n + nA)} (h : nearLowerTerms TH r = fun _ => 0) (π : S.𝒜.R (D.j 5) →+* Ω)
     (z : Fin (e + e) → Ω) : ∀ l, (0 : Fin e → Ω) l ^ (p ^ TH.D) + eval₂ (Desingularization.HenselianFunctions.evalPoint π z) 0 (D.Lo' r l) = 0 := by
   intro l
@@ -49,6 +50,7 @@ theorem isClose_thetaAction_add (hq : 0 < p ^ TH.D) : ∀ Q ∈ D.extendablePoin
     rw [((D.letterMaps_apply_tuple_eq_of_mem_level_one Q hQ1 i f hf).1 true (s + c) (D.norm_add_le_radius hs hc)),
       ((D.letterMaps_apply_tuple_eq_of_mem_level_one _ hsQ i f hf).1 true c hc), ((D.letterMaps_apply_tuple_eq_of_mem_level_one Q hQ1 i f hf).1 true s hs)]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isClose_thetaAction_familyAction_swap : ∀ Q ∈ D.extendablePoints 3, ∀ t s s', (∀ i, ‖s i‖₊ ≤ D.ρ) → (∀ i, ‖s' i‖₊ ≤ D.ρ) → D.SatisfiesFamilyConstraint t Q s s' →
     D.IsClose (D.thetaAction true s (D.familyAction true t Q)) (D.familyAction true t (D.thetaAction true s' Q)) := by
   intro Q hQ t s s' hs hs' hP
@@ -72,6 +74,7 @@ theorem isClose_thetaAction_familyAction_swap : ∀ Q ∈ D.extendablePoints 3, 
     rw [((D.letterMaps_apply_tuple_eq_of_mem_level_one _ hΘQ i f hf).2.1 true t), ((D.letterMaps_apply_tuple_eq_of_mem_level_one Q hQ1 i f hf).1 true s' hs'),
       ((D.letterMaps_apply_tuple_eq_of_mem_level_one _ hφQ i f hf).1 true s hs), ((D.letterMaps_apply_tuple_eq_of_mem_level_one Q hQ1 i f hf).2.1 true t)]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isClose_thetaAction_familyAction_commutator : ∀ Q ∈ D.extendablePoints 5, ∀ t s s', (∀ i, ‖s i‖₊ ≤ D.ρ) → (∀ i, ‖s' i‖₊ ≤ D.ρ) → D.SatisfiesFamilyConstraint t Q s s' →
     D.IsClose Q (D.thetaAction false s' (D.familyAction false t (D.thetaAction true s (D.familyAction true t Q)))) := by
   intro Q hQ t s s' hs hs' hP

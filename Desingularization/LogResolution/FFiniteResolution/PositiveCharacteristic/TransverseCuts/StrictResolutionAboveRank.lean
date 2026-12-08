@@ -12,6 +12,7 @@ omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isOpenIn_self (hV : BirationalSubalgebras.VarietyProperties k) {K : Type u} [Field K] [Algebra k K] {W : BirationalSpace k K} (hW : IsNormalSeparatedVariety W) :
     IsOpenIn W W := ⟨subset_rfl, fun _ hR => hV.pt hW hR⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_frame_space_eq_normalizedBlowup (hE : ExistsLocalization k) (hN : BirationalSubalgebras.NormalizedBlowupProperties k) (hV : BirationalSubalgebras.VarietyProperties k) (A : LocalizedFrame k) (J : IdealSheaf k A.K) (hJ : A.IsStable J) :
     ∃ (F' : TorusVarietyWithBoundary k A.K A.j) (c' : PresentationChain F' F'.X) (pp : BoundaryIdealPrincipal F'), F'.X = normalizedBlowup A.space J ∧
       BallAppending.IsLocalization A.F F' A.c c' J := by

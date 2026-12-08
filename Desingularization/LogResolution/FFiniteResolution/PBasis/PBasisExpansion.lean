@@ -73,6 +73,7 @@ theorem components_mul (ht : IsPBasis p t) (f g : R) (K : ι → Fin p) :
   refine sum_congr rfl fun IJ _ => ?_
   simp only [mul_pow]
 
+omit [CharP R p] in
 theorem components_one (ht : IsPBasis p t) : components ht (1 : R) = fun I => if I = 0 then 1 else 0 := by
   apply components_eq_of_eq_sum
   rw [Finset.sum_eq_single (0 : ι → Fin p)]
@@ -89,6 +90,7 @@ theorem pMonomial_singleExponent {S : Type*} [CommRing S] (u : ι → S) (i : ι
   · intro j _ hj; simp [hj]
   · simp
 
+omit [CharP R p] in
 theorem components_self (ht : IsPBasis p t) (i : ι) : components ht (t i) = fun I => if I = singleExponent p i then 1 else 0 := by
   apply components_eq_of_eq_sum
   rw [Finset.sum_eq_single (singleExponent p i)]

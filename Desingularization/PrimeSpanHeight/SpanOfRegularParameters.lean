@@ -6,6 +6,7 @@ universe u
 section
 variable {R : Type u} [CommRing R] [IsLocalRing R] [IsNoetherianRing R] {n : ℕ} {z : Fin n → R}
 
+omit [IsNoetherianRing R] in
 theorem span_image_le_maximalIdeal (hspan : Ideal.span (Set.range z) = maximalIdeal R) (S : Finset (Fin n)) :
     Ideal.span (z '' (S : Set (Fin n))) ≤ maximalIdeal R := by
   rw [Ideal.span_le]

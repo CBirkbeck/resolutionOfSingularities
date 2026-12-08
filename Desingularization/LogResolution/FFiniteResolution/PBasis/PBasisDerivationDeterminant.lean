@@ -68,6 +68,7 @@ variable (L : Module.End (ZMod p) R) (hL : ∀ x y, L (x * y) = x * L y + y * L 
 include hL
 
 include hLτ in
+omit [CharP R p] in
 lemma iterate_pow_self_eq_factorial : ∀ k : ℕ, (L ^ k) (τ ^ k) = (k.factorial : R)
   | 0 => by simp
   | k + 1 => by
@@ -102,6 +103,7 @@ def kerSubring (A : Subring R) (L : Module.End (ZMod p) R)
   zero_mem' := ⟨A.zero_mem, map_zero L⟩
   neg_mem' := fun ⟨ha, ha'⟩ => ⟨A.neg_mem ha, by rw [map_neg, ha', neg_zero]⟩
 
+omit [CharP R p] in
 lemma mem_kerSubring {A : Subring R} {L : Module.End (ZMod p) R}
     {hL : ∀ x y, L (x * y) = x * L y + y * L x} {f : R} :
     f ∈ kerSubring A L hL ↔ f ∈ A ∧ L f = 0 := Iff.rfl
@@ -369,6 +371,7 @@ lemma mul_derivation_pow {t : Fin D → R} (d : Fin D → Derivation (ZMod p) R 
       ring
   · simp [h, Ne.symm h]
 
+omit [CharP R p] in
 lemma mul_derivation_finset_prod_pow {t : Fin D → R} (d : Fin D → Derivation (ZMod p) R R)
     (hdt : ∀ i j, d j (t i) = if i = j then 1 else 0) (j : Fin D) (n : Fin D → ℕ)
     (s : Finset (Fin D)) :

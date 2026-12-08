@@ -20,6 +20,7 @@ theorem exists_stableIdeal_eq_coeffSpan (hStab : StableIdealSheafProperties k) (
   have hn' : f ^ n ∈ Submodule.span R (J R) := hn
   exact Submodule.span_mono (hsub R hR).1 hn'
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_nhds_idealNorm_lt_ballSup (hC : NormCalculus k) (hV : BirationalAlgebra.NormalVarietyProperties k) (hN : BirationalAlgebra.NormalizedBlowupChartDescription k) (hTP : LogCharts.ExistsUniqueTaylorMapAtPoint k) (hPt : SeminormPointProperties k)
     (hB : BirationalAlgebra.SubalgebraSpectrumProperties k) (hWeightedBoundProperties : WeightedBoundProperties k) (hCh : PresentationChainWordProperties k) (hSA : CoeffSpanProperties k) (hStab : StableIdealSheafProperties k) (hDE : BallFamilies.ExistsStableIdealNormEq k)
     {ι : Type} {A : LocalizedFrame k} {Ξ : Desingularization.LogRegularModels.IdealSheaf k A.K} (hΞ : A.IsStable Ξ) {S Q : Set (ι → ℝ)} (hQS : Q ⊆ S)

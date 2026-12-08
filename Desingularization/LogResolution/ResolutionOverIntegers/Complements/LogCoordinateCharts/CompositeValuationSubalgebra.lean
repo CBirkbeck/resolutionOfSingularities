@@ -17,6 +17,7 @@ omit [FaithfulSMul Λ L] [FaithfulSMul Λ L'] in
 theorem mem_composite {O : Subalgebra Λ L'} {z : L} : z ∈ composite η ρ O ↔ ∃ x : η, ρ x ∈ O ∧ (x : L) = z := by
   simp [composite, Subalgebra.mem_map, Subalgebra.mem_comap]
 
+omit [FaithfulSMul Λ L] [FaithfulSMul Λ L'] in
 theorem isUnitIn_composite (hker : ∀ x : η, ρ x = 0 ↔ ¬ IsUnitIn η (x : L)) {O : Subalgebra Λ L'} {x : η}
     (h : IsUnitIn O (ρ x)) : IsUnitIn (composite η ρ O) (x : L) := by
   have hxu : IsUnitIn η (x : L) := by

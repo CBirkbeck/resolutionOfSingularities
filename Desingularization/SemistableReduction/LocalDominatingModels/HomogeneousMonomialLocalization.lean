@@ -34,6 +34,7 @@ theorem pullback_boundaryIdeal_subset (L : LocalAlgebraInputs k) {K : Type u} [F
   | add x y _ _ hx hy => exact R'.add_mem hx hy
   | smul a x _ hx => rw [Subalgebra.smul_def]; exact R'.mul_mem a.2 hx
 
+omit [Desingularization.PerfectBaseField k] in
 theorem torusWeightIsMonomial_of_isLocalizationOfHomogeneousMonomials (L : LocalAlgebraInputs k) (hL : IsLocalizationOfHomogeneousMonomials k) : TorusWeightIsMonomial k := by
   intro A B i μ N hc s hs u hu w hw hg y' R' hy' hLogBlowupPoint l
   obtain ⟨M, hM, hD, hloc⟩ := hL A B i μ N hc s hs u hu w hw hg y' R' hy' hLogBlowupPoint

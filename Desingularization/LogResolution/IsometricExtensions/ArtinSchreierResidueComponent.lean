@@ -102,6 +102,7 @@ lemma norm_sum_le_of_forall_norm_le {ι : Type*} (s : Finset ι) (f : ι → P) 
     exact (IsUltrametricDist.norm_add_le_max _ _).trans
       (max_le (h b (Finset.mem_insert_self _ _)) (ih fun i hi => h i (Finset.mem_insert_of_mem hi)))
 
+omit [IsUltrametricDist P] in
 lemma artinSchreierSubst_zero_self : artinSchreierSubst p a (0 : P) a = X a ^ p := by
   rw [artinSchreierSubst_self, zero_pow (by have := hp.out.two_le; omega), map_zero, zero_mul, sub_zero]
 
@@ -199,9 +200,11 @@ lemma sumCompMulXPow_artinSchreierSubst_zero_residueComponent (f : Desingulariza
   rw [e] at this
   rw [this, coeff_residueComponent, e]
 
+omit [IsUltrametricDist P] in
 lemma hasBoundedCoeffs_residueComponent {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (m : Fin p) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (residueComponent p a f m) :=
   ⟨Desingularization.NonarchimedeanAnalysis.supNorm f, fun J => by rw [coeff_residueComponent]; exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm hf _⟩
 
+omit [IsUltrametricDist P] in
 lemma supNorm_residueComponent_le {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (m : Fin p) : Desingularization.NonarchimedeanAnalysis.supNorm (residueComponent p a f m) ≤ Desingularization.NonarchimedeanAnalysis.supNorm f :=
   Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg f) fun J => by rw [coeff_residueComponent]; exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm hf _
 

@@ -22,6 +22,7 @@ theorem evalPoint_mem_adjoinTuple (b : Desingularization.AbsorbingWords.RealHahn
   | mul_X p i hp =>
     rw [map_mul, Subsingleton.elim i 0, evalPoint_restrictPoint_X]; exact mul_mem hp hb
 
+omit [IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ)] in
 theorem shiftAction_theta_mem_henselization (hHenselizationIsImmediateIdempotent : ImmediateExtensions.HenselizationIsImmediateIdempotent k (Desingularization.AbsorbingWords.RealHahnSeries κ) (normValuation (Desingularization.AbsorbingWords.RealHahnSeries κ)))
     (hHF : LocalMonomialization.HenselizationProperties k (Desingularization.AbsorbingWords.RealHahnSeries κ) (normValuation (Desingularization.AbsorbingWords.RealHahnSeries κ))) (H : ShiftHypotheses Ch j r u) (he : e = 1 ∨ e = -1)
     (htriv : ∀ c : k, ‖algebraMap k (Desingularization.AbsorbingWords.RealHahnSeries κ) c‖ ≤ 1) (hstd : Ch.IsStandardEtale θ G)

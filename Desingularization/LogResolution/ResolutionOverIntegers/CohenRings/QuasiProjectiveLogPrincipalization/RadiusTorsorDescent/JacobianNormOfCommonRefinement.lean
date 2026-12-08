@@ -109,6 +109,7 @@ variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [Perfect
 variable (Vp : PerfectCompleteValuation p O) {m : ℕ} (t : Fin m → Λ) {j : ℕ} (F : EquivariantBoundaryVariety Λ K j)
 
 set_option maxHeartbeats 800000 in
+omit [FaithfulSMul Λ K] in
 theorem untiltNorm_jacobian_eq_of_common_refinement (hAC : MonicPolynomialsHaveRoots Vp) (hI : JacobianNormEqOneAtPoints (Vp := Vp) (t := t) F) {V W : PointSpace Λ K} (hV : IsSncInvariantOpen F V)
     (hW : IsSncInvariantOpen F W) {P : UntiltPoint Vp Λ K t} (hPW : P ∈ boundaryPoints (Vp := Vp) (t := t) F W)
     (hPV : P ∈ boundaryPoints (Vp := Vp) (t := t) F V)

@@ -21,6 +21,7 @@ theorem map_comp_le_maximalIdeal (Q' : Ideal B) [Q'.IsPrime] (hQ' : Q'.comap (al
   rw [← hQ'] at hp
   exact hp
 
+omit [P.IsPrime] in
 theorem quotient_mk_mem_maximalIdeal_iff (Q' : Ideal B) [Q'.IsPrime] (hQ' : Q'.comap (algebraMap A B) = P)
     [IsLocalRing (Localization.AtPrime Q' ⧸
       P.map ((algebraMap B (Localization.AtPrime Q')).comp (algebraMap A B)))]

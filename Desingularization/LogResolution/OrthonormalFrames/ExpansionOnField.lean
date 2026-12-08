@@ -23,6 +23,7 @@ lemma expansionOnField_apply {m : ℕ} {B₀ : IntermediateField k K} (H : Polyd
   show H.ex ((IntermediateField.topEquiv (F := k) (E := K)).symm h) = _
   rw [topEquiv_symm_apply]
 
+omit [IsUltrametricDist P] in
 lemma isContractingPolydisc_expansionOnField {m : ℕ} {B₀ : IntermediateField k K} (H : PolydiscHull L.η ⊤ B₀ m) :
     FiberSystems.IsContractingPolydisc ⊥ ((AlgHom.id k E.Q).comp L.η) (expansionOnField H) := by
   refine ⟨fun h => ?_, fun h I => ?_, fun b hb => ?_⟩

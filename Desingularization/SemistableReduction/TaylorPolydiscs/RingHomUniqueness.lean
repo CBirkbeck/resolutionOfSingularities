@@ -56,6 +56,7 @@ lemma norm_prod_le_prod_of_norm_le (h1 : ‖(1 : R)‖ ≤ 1) {ι : Type*} (s : 
     exact (norm_mul_le _ _).trans (mul_le_mul (h a (Finset.mem_insert_self _ _))
       (ih fun i hi => h i (Finset.mem_insert_of_mem hi)) (norm_nonneg _) (hr a))
 
+omit [IsUltrametricDist R] in
 lemma norm_finsupp_prod_pow_le {σ : Type} (h1 : ‖(1 : R)‖ ≤ 1) {z : σ → R} {c : ℝ} (hc : 0 ≤ c)
     (hz : ∀ m, ‖z m‖ ≤ c) (I : σ →₀ ℕ) : ‖I.prod fun m e => z m ^ e‖ ≤ c ^ I.degree := by
   rw [Finsupp.degree_apply, ← Finset.prod_pow_eq_pow_sum, Finsupp.prod]

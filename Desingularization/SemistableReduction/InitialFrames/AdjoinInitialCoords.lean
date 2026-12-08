@@ -22,6 +22,7 @@ lemma adjoinInitial_le_model (Y : TaylorData L) : adjoinInitial k t j ≤ Y.S.M 
   rintro _ ⟨m, hm, rfl⟩
   exact Y.S.base_mem ⟨m, hm⟩
 
+omit [IsUltrametricDist P] in
 lemma apply_eq_C_of_mem_adjoinInitial {Q : Type u} [Field Q] [Algebra k Q] {m' : ℕ} (Y : TaylorData L)
     (F : Y.S.M →ₐ[k] MvPowerSeries (Fin m') Q) (Q' : K →ₐ[k] Q)
     (hgen : ∀ a : Fin j, F (baseElement Y a) = C (Q' (t (Fin.castLE hj a)))) :

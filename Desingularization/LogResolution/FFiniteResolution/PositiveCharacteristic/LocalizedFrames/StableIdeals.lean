@@ -18,6 +18,7 @@ theorem exists_dominates_map_of_isCube {A B : LocalizedFrame k} {i : A.K →ₐ[
   obtain ⟨R, hR, hd, -⟩ := h
   exact ⟨R, hR, hd⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem dominates_map_of_isCube (Fm : FamilyProperties k) {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {ι : Type} [Fintype ι] {v : ι → B.K} {N : ι → ℕ}
     (hc : IsCube A B i v N) {u : B.Point} (hu : u ∈ B.F.tube B.space) {z : A.Point} (hz : IsRestriction i u z) {s : IdealSheaf k A.K}
     (hs : A.F.IsAdmissibleIdeal A.space s) {y : Subalgebra k A.K} {y' : Subalgebra k B.K} (hy : IsCenterOnBlowup A.F s z y)
@@ -26,6 +27,7 @@ theorem dominates_map_of_isCube (Fm : FamilyProperties k) {A B : LocalizedFrame 
   rw [eq_of_isRestriction hz hr] at hy
   exact h s hs y y' hy hy'
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem idealNorm_eq_of_isCube (Fm : FamilyProperties k) {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {ι : Type} [Fintype ι] {v : ι → B.K} {N : ι → ℕ}
     (hc : IsCube A B i v N) {u : B.Point} (hu : u ∈ B.F.tube B.space) {z : A.Point} (hz : IsRestriction i u z) :
     B.idealNorm B.F.π u = A.idealNorm A.F.π z ∧ ∀ J, IsCoherentIdeal A.space J → B.idealNorm (pullbackIdeal i A.space J) u = A.idealNorm J z := by
@@ -33,6 +35,7 @@ theorem idealNorm_eq_of_isCube (Fm : FamilyProperties k) {A B : LocalizedFrame k
   rw [eq_of_isRestriction hz hr]
   exact ⟨h1, h2⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem ne_zero_of_eq_spanIn_singleton (L : CommutativeAlgebraHypotheses k) {K : Type u} [Field K] [Algebra k K] {X : BirationalSpace k K} (hX : IsNormalSeparatedVariety X)
     {J : IdealSheaf k K} (hJ : IsCoherentIdeal X J) {R : Subalgebra k K} (hR : R ∈ X) {p : K} (hp : J R = spanIn R {p}) : p ≠ 0 := by
   obtain ⟨-, -, T, -, ⟨f, hfT, hf0⟩, hT⟩ := L.idls.at_pt (isOpenIn_self L hX) hJ hR
@@ -86,7 +89,9 @@ theorem isStable_pullbackOfT (Fm : FamilyProperties k) (ht : A.IsStable t) : D.B
 omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStable_pullbackOfW (Fm : FamilyProperties k) (hW : A.IsStable W) : D.B.IsStable D.pullbackWeightIdeal := by
   exact (Fm.cubeProperties A D.B D.i D.ι D.v _ D.cube).2.2.2.1 W hW
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStable_levelIdeal (C : OrderCalculus k) : D.B.IsStable D.levelIdeal := isStable_addIdeal C _ (isStable_powIdeal C _ (isStable_boundaryIdeal C _) _) D.lam_st
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStable_commonValueAddUniformizer (C : OrderCalculus k) : D.B.IsStable D.coordinateAddBoundaryIdeal := isStable_addIdeal C _ D.lam_st (isStable_boundaryIdeal C _)
 theorem isStable_wallLevelIdeal (Fm : FamilyProperties k) (C : OrderCalculus k) (hW : A.IsStable W) : D.B.IsStable D.weightedLevelIdeal := isStable_mulIdeal C _ (D.isStable_pullbackOfW Fm hW) (D.isStable_levelIdeal C)
 theorem isStable_wallLevelCenterIdeal (Fm : FamilyProperties k) (C : OrderCalculus k) (hW : A.IsStable W) : D.B.IsStable D.weightedLevelRefinedIdeal := isStable_mulIdeal C _ (D.isStable_wallLevelIdeal Fm C hW) D.st_s'

@@ -27,6 +27,7 @@ lemma isNearSpan_add {k v : ℕ} {x x' : M} (hx : IsNearSpan K' s β h δ k v x)
   rw [this]
   exact lt_of_le_of_lt (IsUltrametricDist.norm_add_le_max _ _) (max_lt hn hn')
 
+omit [IsUltrametricDist M] in
 lemma isNearSpan_neg {k v : ℕ} {x : M} (hx : IsNearSpan K' s β h δ k v x) : IsNearSpan K' s β h δ k v (-x) := by
   obtain ⟨Y, hY, hn⟩ := hx
   refine ⟨-Y, fun j => isBoundedDegreeQuotient_neg (hY j), ?_⟩
@@ -40,6 +41,7 @@ lemma isNearSpan_sub {k v : ℕ} {x x' : M} (hx : IsNearSpan K' s β h δ k v x)
   rw [sub_eq_add_neg]
   exact isNearSpan_add hx (isNearSpan_neg hx')
 
+omit [IsUltrametricDist M] in
 lemma isNearSpan_zero (k v : ℕ) : IsNearSpan K' s β h δ k v 0 :=
   ⟨0, fun _ => isBoundedDegreeQuotient_zero k v, by simp⟩
 
@@ -53,6 +55,7 @@ lemma isNearSpan_sum {k v : ℕ} {ι : Type*} (S : Finset ι) (f : ι → M)
     exact isNearSpan_add (hf i (Finset.mem_insert_self i S))
       (ih fun j hj => hf j (Finset.mem_insert_of_mem hj))
 
+omit [IsUltrametricDist M] in
 lemma isNearSpan_of_le (hh : aeval s h ≠ 0) (hδ : h.totalDegree ≤ δ) {k v k' v' : ℕ} {x : M}
     (hx : IsNearSpan K' s β h δ k v x) (hk : k ≤ k') (hv : v ≤ v') : IsNearSpan K' s β h δ k' v' x := by
   obtain ⟨Y, hY, hn⟩ := hx

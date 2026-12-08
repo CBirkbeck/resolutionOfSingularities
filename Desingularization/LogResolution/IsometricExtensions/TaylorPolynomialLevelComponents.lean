@@ -24,6 +24,7 @@ lemma coeff_eq_zero_of_mem_powIdeal {q : ℕ} {f : MvPowerSeries σ E} (hf : f �
   rw [X_pow_eq, coeff_mul_monomial, ite_eq_right]
   rw [Finsupp.single_le_iff]; exact not_le.2 (hJ m)
 
+omit [IsUltrametricDist E] [DecidableEq σ] in
 lemma coeff_eq_of_mk_eq {q : ℕ} {f g : MvPowerSeries σ E}
     (h : Ideal.Quotient.mk (powIdeal σ E q) f = Ideal.Quotient.mk (powIdeal σ E q) g) (J : σ →₀ ℕ)
     (hJ : ∀ m, J m < q) : coeff J f = coeff J g := by
@@ -37,6 +38,7 @@ lemma charP_mvPowerSeries : CharP (MvPowerSeries σ E) p :=
   charP_of_injective_ringHom (f := (C : E →+* MvPowerSeries σ E))
     (fun a b h => by simpa using congrArg constantCoeff h) p
 
+omit [IsUltrametricDist E] [Fintype σ] [DecidableEq σ] in
 lemma mk_C_add_X_pow (N : ℕ) (c : E) (m : σ) :
     Ideal.Quotient.mk (powIdeal σ E (p ^ N)) ((C c + X m) ^ p ^ N) =
       Ideal.Quotient.mk (powIdeal σ E (p ^ N)) (C (c ^ p ^ N)) := by

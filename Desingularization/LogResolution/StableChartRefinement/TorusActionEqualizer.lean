@@ -71,6 +71,7 @@ omit [IsUltrametricDist Ω] in
 theorem centerLocalization_mono {B B' : Subalgebra k Ω} (h : B ≤ B') : centerLocalization w B ⊆ centerLocalization w B' := by
   rintro f ⟨g, hg, h', hh, h1, rfl⟩; exact ⟨g, h hg, h', h hh, h1, rfl⟩
 
+omit [IsUltrametricDist Ω] in
 theorem centerLocalization_centerSubalgebra (B : Subalgebra k Ω) : centerLocalization w (centerSubalgebra w B) = centerLocalization w B := by
   refine Set.Subset.antisymm ?_ (centerLocalization_mono w (le_centerSubalgebra w B))
   rintro f ⟨g, ⟨g1, hg1, h1, hh1, w1, rfl⟩, h, ⟨g2, hg2, h2, hh2, w2, rfl⟩, wh, rfl⟩
@@ -93,6 +94,7 @@ namespace StableToricRefinement
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 variable {κg : Subfield Ω}
 
+omit [IsUltrametricDist Ω] in
 theorem algEquiv_eq_on_adjoinTuple (g g' : Ω ≃ₐ[k] Ω) (K : IntermediateField k Ω) (u : Ω) {m : ℕ} (b : Fin m → Ω)
     (hK : ∀ f ∈ K, g f = g' f) (hu : g u = g' u) (hb : ∀ i, g (b i) = g' (b i)) :
     ∀ f ∈ adjoinTuple (adjoinTuple K ![u]) b, g f = g' f :=

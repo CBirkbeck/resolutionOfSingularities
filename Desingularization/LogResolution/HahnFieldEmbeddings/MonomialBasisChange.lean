@@ -22,6 +22,7 @@ theorem laurentMonomial_sum {ι κ : Type} [Fintype ι] {u : ι → Ω} (hu : �
   | empty => simp [laurentMonomial]
   | insert a s ha ih => rw [Finset.sum_insert ha, Finset.prod_insert ha, laurentMonomial_add hu, ih]
 
+omit [IsUltrametricDist Ω] in
 theorem prod_shifted_zpow_mul_prod_zpow {r c : ℕ} (x'' : Fin r → Ω) (ζ : Fin c → Ω) (hζ : ∀ l, ζ l ≠ 0)
     (N : ℤ) (A : Fin r → ℤ) (B : Fin c → ℤ) :
     (∏ j, (x'' j * (∏ l, ζ l) ^ N) ^ A j) * ∏ l, ζ l ^ B l =

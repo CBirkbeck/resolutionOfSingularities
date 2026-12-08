@@ -24,6 +24,7 @@ variable (Λ : Type u) [CommRing Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [IsD
 omit [IsLocalRing Λ] [IsDomain Λ] in
 theorem specAxioms : SpecAxioms Λ := specAxioms_of_isNoetherianRing Λ
 
+omit [IsLocalRing Λ] [IsDomain Λ] in
 theorem torusGradingAxioms : TorusGradingAxioms Λ := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.torusGradingAxioms Λ (specAxioms Λ)
 
 theorem normalVarietyAxioms : NormalVarietyAxioms Λ := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.normalVarietyAxioms Λ (specAxioms Λ) (torusGradingAxioms Λ)
@@ -32,11 +33,13 @@ omit [IsLocalRing Λ] [IsNoetherianRing Λ] [IsDomain Λ] in
 theorem normalizationIsFiniteChart (hFN : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FiniteNormalization Λ) : NormalizationIsFiniteChart Λ :=
   fun hA hF => Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FiniteNormalization.normalization_isNormalAffineChart_and_finite_of_finiteNormalization Λ hFN hA hF
 
+omit [IsLocalRing Λ] in
 theorem normalizationIsHomogeneous (hFN : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FiniteNormalization Λ) : NormalizationIsHomogeneous Λ :=
   normalizationIsHomogeneous_of_isNoetherianRing Λ (normalizationIsFiniteChart Λ hFN)
 
 theorem idealSheafAxioms : IdealSheafAxioms Λ := idealSheafAxioms_of_axioms (specAxioms Λ) (torusGradingAxioms Λ) (normalVarietyAxioms Λ)
 
+omit [IsLocalRing Λ] [IsDomain Λ] in
 theorem integralClosureAxioms : IntegralClosureAxioms Λ := integralClosureAxioms_of_specAxioms Λ (specAxioms Λ)
 
 theorem normalizedBlowupProperties (hFN : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FiniteNormalization Λ) : NormalizedBlowupProperties Λ :=
@@ -47,6 +50,7 @@ theorem integralClosureIdealIsHomogeneous (hFN : Desingularization.LogResolution
 
 theorem valuativeCriterion : ValuativeCriterion Λ := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.valuativeCriterion Λ (specAxioms Λ) (integralClosureAxioms Λ)
 
+omit [IsLocalRing Λ] [IsDomain Λ] in
 theorem krullDomainProperties : KrullDomainProperties Λ := krullDomainProperties_of_specAxioms Λ (specAxioms Λ)
 
 theorem localSeminormProperties : LocalSeminormProperties Λ := localSeminormProperties_of_integralClosureAxioms Λ (integralClosureAxioms Λ)

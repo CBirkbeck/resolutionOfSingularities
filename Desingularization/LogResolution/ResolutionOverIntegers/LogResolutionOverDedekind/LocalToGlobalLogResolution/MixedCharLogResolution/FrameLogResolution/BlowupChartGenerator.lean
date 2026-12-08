@@ -28,6 +28,7 @@ theorem span_powAddDivisorIdeal_eq {R R' : Subalgebra (Desingularization.LogReso
   unfold spanIn
   rw [span_eq, span_pow, span_span_of_le hRR', ← span_pow]
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] in
 theorem span_idealMul_powAddDivisorIdeal_eq {R R' : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K} (hRR' : R ≤ R') {JJ : IdealSheaf (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K}
     {Ds : Set (Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K)} {e : ℕ} {S : Set K} {f : K}
     (hJ : JJ R = spanIn R S) (hD : Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.divisorIdeal Ds R = spanIn R {f}) :

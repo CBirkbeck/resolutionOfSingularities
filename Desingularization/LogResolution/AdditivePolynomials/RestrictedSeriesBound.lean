@@ -63,6 +63,7 @@ lemma isRestrictedSeriesLE_C {a : ℝ} {c : P} (hc : c ∈ N) (h : ‖c‖ ≤ a
     simp only [PowerSeries.coeff_succ_C, norm_zero]
     exact tendsto_const_nhds
 
+omit [IsUltrametricDist P] in
 lemma isRestrictedSeriesLE_one : IsRestrictedSeriesLE N 1 (1 : PowerSeries P) := by
   simpa using isRestrictedSeriesLE_C (N := N) N.one_mem (by simp) zero_le_one
 

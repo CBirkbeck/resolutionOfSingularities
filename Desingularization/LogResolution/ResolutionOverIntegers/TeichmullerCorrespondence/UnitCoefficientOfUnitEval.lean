@@ -35,6 +35,7 @@ end
 variable {Λ K Kh : Type u} [CommRing Λ] [Field K] [Field Kh] [Algebra Λ K] [Algebra Λ Kh] [Algebra K Kh]
   [IsScalarTower Λ K Kh] [FaithfulSMul Λ K] [FaithfulSMul Λ Kh]
 
+omit [FaithfulSMul Λ K] in
 theorem exists_isUnitIn_coeff_of_isUnitIn_mvPolynomialEvalCoords (hB : ChartAxioms Λ) (A : Subalgebra Λ K) {n : ℕ} (z : Fin n → Kh) (m : MvPolynomial (Fin n) A)
     {R' : Subalgebra Λ Kh} (hloc : IsLocalSubalgebra R') (hLR : adjoinCoords A z ≤ R') (hu : IsUnitIn R' (mvPolynomialEvalCoords A z m))
     {R : Subalgebra Λ K} (hAR : A ≤ R) (hd : Dominates (comapBase R') R) : ∃ β, IsUnitIn R ((m.coeff β : A) : K) := by

@@ -26,6 +26,7 @@ theorem norm_sub_le_max {P : Type u} [NormedField P] [IsUltrametricDist P] (a b 
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] (p : ℕ) [hp : Fact p.Prime] [CharP P p]
 
+omit [CharP P p] in
 theorem norm_artinSchreierSolutionCoeff_mul_pow_le_max (K : ℕ → P) (z0 : P) {r : ℝ} (hr : 0 ≤ r) {n : ℕ} (hn : 0 < n) :
     ‖artinSchreierSolutionCoeff p K z0 n‖ * r ^ n ≤
       max (if p ∣ n then (‖artinSchreierSolutionCoeff p K z0 (n / p)‖ * r ^ (n / p)) ^ p else 0) (‖K n‖ * r ^ n) := by

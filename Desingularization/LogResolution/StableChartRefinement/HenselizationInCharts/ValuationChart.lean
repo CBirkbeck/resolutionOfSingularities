@@ -42,6 +42,7 @@ theorem image_groundAdjoin (hk : ∀ c : k, algebraMap k Ω c ∈ (⊥ : Subfiel
   ext z
   exact ⟨fun ⟨f, hf, e⟩ => ⟨f, (mem_groundAdjoin_iff hk H₀ f).1 hf, e⟩, fun ⟨f, hf, e⟩ => ⟨f, (mem_groundAdjoin_iff hk H₀ f).2 hf, e⟩⟩
 
+omit [IsUltrametricDist Ω] in
 theorem isFFiniteSubfield_map_comap (hκ : IsFFiniteSubfield κ) (h : ∀ c ∈ κ, c ∈ L) (φ : L →+* Ω) : IsFFiniteSubfield ((κ.comap (L.val : L →+* Ω)).map φ) :=
   IsPresentedFunction.RingEquivTransfer.of_ringEquiv ((κ.comap (L.val : L →+* Ω)).toSubring.equivMapOfInjective φ φ.injective) (RelativeHenselization.isFFiniteSubfield_comap hκ h)
 

@@ -14,6 +14,7 @@ lemma norm_prod_pow_le_one {u : Fin j → F} (hu : ∀ m, ‖u m‖ ≤ 1) (I : 
     ‖∏ m, u m ^ (I m : ℕ)‖ ≤ 1 :=
   norm_prod_le_one _ _ fun m _ => by rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hu m)
 
+omit [CharP F p] in
 lemma residue_sum_monomial_mul_pow {u : Fin j → F} (hu : ∀ m, ‖u m‖ ≤ 1) (a : (Fin j → Fin p) → F) (ha : ∀ I, ‖a I‖ ≤ 1) :
     residue (∑ I, (∏ m, u m ^ (I m : ℕ)) * a I ^ p) = ∑ I, (∏ m, residue (u m) ^ (I m : ℕ)) * residue (a I) ^ p := by
   have hap : ∀ I, ‖a I ^ p‖ ≤ 1 := fun I => by

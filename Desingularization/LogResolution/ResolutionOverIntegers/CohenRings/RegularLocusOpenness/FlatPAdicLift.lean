@@ -26,6 +26,7 @@ theorem eq_zero_of_pow_eq_zero_of_isPBasis (hs : Desingularization.LogResolution
   have := congrFun (h1.trans h2.symm) 0
   simpa using this
 
+omit [CharP R p] in
 theorem isReduced_of_isPBasis (hs : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.NilpotentLifting.IsPBasis p s) : IsReduced R := by
   refine ⟨fun x ⟨n, hn⟩ => ?_⟩
   have key : ∀ k, x ^ p ^ k = 0 → x = 0 := by

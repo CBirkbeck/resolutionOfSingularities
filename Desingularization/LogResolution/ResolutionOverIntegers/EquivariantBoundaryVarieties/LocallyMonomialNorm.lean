@@ -13,6 +13,7 @@ omit [FaithfulSMul k K] in
 lemma isUnitIn_of_le {R R' : Subalgebra k K} (h : R ≤ R') {f : K} (hf : IsUnitIn R f) : IsUnitIn R' f :=
   ⟨h hf.1, hf.2.1, h hf.2.2⟩
 
+omit [FaithfulSMul k K] in
 lemma isCenteredAt_of_dominates {w : LocalSeminorm k K} {R R' : Subalgebra k K} (hc : w.IsCentredAt R') (hd : Dominates R' R) :
     w.IsCentredAt R := by
   refine ⟨hd.1.trans hc.1, fun f hf => ⟨(hc.2 f (hd.1 hf)).1, ?_⟩⟩

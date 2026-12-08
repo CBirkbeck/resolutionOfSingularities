@@ -10,6 +10,7 @@ section
 variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [Field K'] [Algebra k K'] [FaithfulSMul k K']
   [Algebra K K'] [IsScalarTower k K K']
 
+omit [IsScalarTower k K K'] in
 theorem weightZeroInBase_of_adjoin_transcendental {j : ℕ} (G : TorusGrading k K j) (G' : TorusGrading k K' (j + 1)) {T : K'} (hTr : Transcendental K T)
     (hadj : IntermediateField.adjoin K {T} = ⊤)
     (hK : ∀ l f, f ∈ G.pc l → algebraMap K K' f ∈ G'.pc (Fin.snoc l 0))

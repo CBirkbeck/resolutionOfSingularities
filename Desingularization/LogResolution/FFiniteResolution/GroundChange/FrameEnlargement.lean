@@ -29,12 +29,15 @@ lemma isRestricted_restrictYZero_frameLinearForms (F : FrobeniusFiniteFrame p E 
     exact isRestricted_sum _ _ fun l _ => isRestricted_mul (Desingularization.LogResolution.AnalyticFrames.CoefficientLiftOfAction.isRestricted_C _)
       (isRestricted_sum _ _ fun l' _ => isRestricted_mul (Desingularization.LogResolution.AnalyticFrames.CoefficientLiftOfAction.isRestricted_C _) (isRestricted_frameCoord l'))
 
+omit [IsUltrametricDist E] in
 lemma restrictYZero_add {m M1 : ℕ} (a b : MvPowerSeries (Fin m ⊕ Fin M1) E) : restrictYZero (a + b) = restrictYZero a + restrictYZero b := by
   simp only [restrictYZero_eq_setYZeroRingHom, map_add]
 
+omit [IsUltrametricDist E] in
 lemma restrictYZero_mul {m M1 : ℕ} (a b : MvPowerSeries (Fin m ⊕ Fin M1) E) : restrictYZero (a * b) = restrictYZero a * restrictYZero b := by
   simp only [restrictYZero_eq_setYZeroRingHom, map_mul]
 
+omit [IsUltrametricDist E] in
 lemma restrictYZero_sub {m M1 : ℕ} (a b : MvPowerSeries (Fin m ⊕ Fin M1) E) : restrictYZero (a - b) = restrictYZero a - restrictYZero b := by
   simp only [restrictYZero_eq_setYZeroRingHom, map_sub]
 

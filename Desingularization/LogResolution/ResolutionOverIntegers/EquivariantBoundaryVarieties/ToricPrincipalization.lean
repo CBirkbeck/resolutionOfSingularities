@@ -41,6 +41,7 @@ theorem isPrincipalAt_pullback_of_listProdIdeal (hI : IdealSheafProperties k) (h
     · exact ⟨a, ha⟩
     · exact isPrincipalAt_pullback_of_listProdIdeal hI hB hV hS hdom Js b hb hbe J' hmem
 
+omit [FaithfulSMul k K] in
 theorem ne_zero_of_pullback_eq_spanIn {V : PointSpace k K} {J : IdealSheaf k K} (hV : IsNormalVariety V) (hJ : IsCoherentIdeal V J) {S R : Subalgebra k K}
     (hR : R ∈ V) (hdom : Dominates S R) {g : K} (h : pullback V J S = spanIn S {g}) : g ≠ 0 := by
   rintro rfl

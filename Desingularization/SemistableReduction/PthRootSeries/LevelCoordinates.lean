@@ -71,6 +71,7 @@ def IsIntegralCoordinateSystem (T : Desingularization.NonarchimedeanAnalysis.Pol
 
 variable (T : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P →ₐ[P] MvPowerSeries (Fin j) (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) (i : Fin j) (p : ℕ)
 
+omit [IsUltrametricDist P] in
 lemma isIntegralCoordinateSystem_zero_X : IsIntegralCoordinateSystem T i p 0 (fun m => (X m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) := by
   refine ⟨isCoeffwiseInjectiveSubst_X, fun g hg => ?_, fun f hf => ⟨f, hf.1, ?_⟩⟩
   · rw [show (fun m => (X m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) = X from rfl, subst_self]

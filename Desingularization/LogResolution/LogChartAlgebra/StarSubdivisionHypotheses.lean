@@ -36,6 +36,7 @@ lemma StarSubdivisionHypotheses.nsmul_sub_weight_smul_mem_closureUnionTranslate 
       rw [map_add, add_smul, smul_add]; abel
     rw [this]; exact add_mem h1 h2
 
+omit [Fintype ι] in
 lemma StarSubdivisionHypotheses.weight_eq_of_isFace (h : StarSubdivisionHypotheses Q G φ W N Γ j) {F : Set (Fin r → ℤ)} (hF : IsFace (saturationClosure Q Γ j) F)
     (hFQ : ∀ a ∈ Q, a ∈ F → a = 0) : W j = N := by
   have hjQ := h.hΓQ h.hj

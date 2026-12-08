@@ -43,6 +43,7 @@ theorem embedding_union_subset_generators (P : ProductDoubleChartOverData F FGh 
   · exact Or.inr ⟨Sum.inr (Sum.inl ⟨i, hi⟩), Or.inr ⟨_, rfl⟩, rfl⟩
   · exact Or.inl (Or.inr ⟨Sum.inr (Sum.inr k), rfl⟩)
 
+omit [Fact (Nat.Prime p)] in
 theorem baseSubalgebra_le_adjoin_generators (P : ProductDoubleChartOverData F FGh ι X D zc) : P.B₀ ≤ Algebra.adjoin Λ (localizationGenerators P) := by
   rw [P.hB₀]
   exact Algebra.adjoin_mono (embedding_union_subset_generators P)
@@ -52,6 +53,7 @@ theorem baseSubalgebra_le_affineRing (P : ProductDoubleChartOverData F FGh ι X 
   rw [P.hR]
   exact fun x hx => Algebra.subset_adjoin (Or.inl hx)
 
+omit [Fact (Nat.Prime p)] in
 theorem embedding_subalgebra_mem_affineRing (P : ProductDoubleChartOverData F FGh ι X D zc) (a : zc.A) : ι (a : K) ∈ D.R :=
   baseSubalgebra_le_affineRing P (by rw [P.hB₀]; exact Algebra.subset_adjoin (Or.inl (Or.inl (Or.inl ⟨a, trivial, rfl⟩))))
 
@@ -152,6 +154,7 @@ theorem componentEquation_of_not_mem_matchedSet (P : ProductDoubleChartOverData 
   rw [Equiv.trans_apply, Equiv.sumCompl_symm_apply_of_neg hk]
   rfl
 
+omit [Fact (Nat.Prime p)] in
 theorem exists_isUnit_componentEquation_mul_eq_coord (P : ProductDoubleChartOverData F FGh ι X D zc) (k : Fin r) :
     ∃ L : D.R, IsUnit L ∧ ι (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltChartAtlas.ChartGluingConditions.componentEquation zc P.J P.componentLabel k) * (L : Kh) = X k := by
   by_cases hk : k ∈ P.I

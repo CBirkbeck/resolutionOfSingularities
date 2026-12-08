@@ -51,6 +51,7 @@ universe u v' w
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
   (V : PerfectCompleteValuation p O) (n : ℕ)
 
+omit [CharP O p] [PerfectRing O p] in
 theorem jacDetSubstEqMul : JacDetSubstEqMul (p := p) (O := O) n := Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.jacDetSubstEqMul n
 
 theorem integralClosureLiftsToQuotient : IntegralClosureLiftsToQuotient V n := Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.integralClosureLiftsToQuotient V n

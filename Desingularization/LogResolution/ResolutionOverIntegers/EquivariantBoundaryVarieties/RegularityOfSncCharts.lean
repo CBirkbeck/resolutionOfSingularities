@@ -61,6 +61,7 @@ end
 section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem span_maximalIdealGenerators {R : Subalgebra k K} [IsLocalRing R] {πR : Set K} (C : LogCoordinates R πR) (hS : IsPositiveOrthant C) :
     Ideal.span (Set.range (maximalIdealGenerators C (boundaryEquation_mem C hS))) = maximalIdeal R := by
   set G : Set K := {f | ∃ a ∈ C.Q, a ≠ 0 ∧ f = ((∏ i, C.e i ^ a i : Kˣ) : K)} ∪ Set.range C.y with hGdef

@@ -35,6 +35,7 @@ noncomputable def toIntegralHom : R →+* O :=
     obtain ⟨c, hc'⟩ := ExistsChartFormOfTiltPoint.exists_algebraMap_eq_of_norm_le_one Vp _ (fractionNorm_apply_le_one Vp hzζ hc ψ hψ f)
     exact ⟨c, hc'.symm⟩
 
+omit [IsDomain O] in
 theorem algebraMap_toIntegralHom (f : R) : algebraMap O (FractionRing O) (toIntegralHom Vp hzζ hc ψ hψ f) = ψ f :=
   Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GaussNormEqSupOpenMoves.apply_ringHomOfInjective _ _ _ _ f
 

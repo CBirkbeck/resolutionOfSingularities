@@ -39,6 +39,7 @@ theorem residueBoundaryIdeal_isPrime (l : Fin d.C.r) : (d.residueEquationIdeal l
   rw [e]
   exact Ideal.map_isPrime_of_surjective d.residueHom_surjective (by rw [RingHom.ker_eq_comap_bot]; exact Ideal.comap_mono bot_le)
 
+omit [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) K] [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem tracePrime_eq_residueBoundaryIdeal {O' : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K} {l : Fin d.C.r}
     (hiffl : ∀ z ∈ d.R, z ∈ nonUnitsIn O' ↔ z ∈ spanIn d.R {d.C.boundaryEquation l}) : d.tracePrime O' = d.residueEquationIdeal l := by
   apply le_antisymm

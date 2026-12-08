@@ -30,6 +30,7 @@ omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem toFun_mul (w : GlobalPresentations.SeminormPoint k K) {x y : K} (hx : x ∈ w.R) (hy : y ∈ w.R) : w.v (x * y) = w.v x * w.v y :=
   w.mul x hx y hy
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem toFun_le_mul_of_mem_mulIdeal_principalIdeal {ζ : GlobalPresentations.SeminormPoint k K} {Rc y : Subalgebra k K} {Ξ₁ : IdealSheaf k K} {j m : K} (hcRc : ζ.HasCenterOn Rc)
     (hcy : ζ.HasCenterOn y) (hj : j ∈ Rc) (hj0 : j ≠ 0) (hm : m ∈ Rc) (hΞ : Ξ₁ Rc ⊆ Rc)
     (hyj : ∀ a ∈ Ξ₁ Rc, a / j ∈ y) :

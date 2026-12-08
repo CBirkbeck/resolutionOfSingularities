@@ -45,10 +45,12 @@ section
 variable (L : CommutativeAlgebraHypotheses k) (C : OrderCalculus k)
 include L C
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem logNorm_nonpos (J : StableRationalIdeal A) (w : NormalizedTube A) : logNorm J w ≤ 0 :=
   div_nonpos_iff.2 (Or.inr ⟨Real.log_nonpos (idealNorm_pos L (isAdmissibleIdeal_stableRationalIdeal J) w.2.1).le (idealNorm_le_one L (isAdmissibleIdeal_stableRationalIdeal J).1 w.2.1),
     Nat.cast_nonneg _⟩)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem logNorm_rationalIdealOne (w : NormalizedTube A) : logNorm (rationalIdealOne C) w = 0 := by
   show Real.log (A.idealNorm A.oneIdeal w.1) / ((1 : ℕ) : ℝ) = 0
   rw [idealNorm_oneIdeal L w.2.1 (isAdmissibleIdeal_stableRationalIdeal (rationalIdealOne C)).1]; simp
@@ -58,6 +60,7 @@ theorem logNorm_rationalIdealBoundary (w : NormalizedTube A) : logNorm (rational
   show Real.log (A.idealNorm A.F.π w.1) / ((1 : ℕ) : ℝ) = -1
   rw [show A.idealNorm A.F.π w.1 = Real.exp (-1) from w.2.2, Real.log_exp]; simp
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem logNorm_rationalIdealMul (a b : StableRationalIdeal A) (w : NormalizedTube A) : logNorm (rationalIdealMul C a b) w = logNorm a w + logNorm b w := by
   have ha := isAdmissibleIdeal_stableRationalIdeal a; have hb := isAdmissibleIdeal_stableRationalIdeal b
   have pa := idealNorm_pos L ha w.2.1; have pb := idealNorm_pos L hb w.2.1
@@ -69,6 +72,7 @@ theorem logNorm_rationalIdealMul (a b : StableRationalIdeal A) (w : NormalizedTu
   push_cast
   field_simp
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem logNorm_rationalIdealSup (a b : StableRationalIdeal A) (w : NormalizedTube A) : logNorm (rationalIdealSup C a b) w = max (logNorm a w) (logNorm b w) := by
   have ha := isAdmissibleIdeal_stableRationalIdeal a; have hb := isAdmissibleIdeal_stableRationalIdeal b
   have pa := idealNorm_pos L ha w.2.1; have pb := idealNorm_pos L hb w.2.1
@@ -88,6 +92,7 @@ theorem logNorm_rationalIdealSup (a b : StableRationalIdeal A) (w : NormalizedTu
   · rw [max_eq_right h, max_eq_right (Real.log_le_log (pow_pos pa _) h)]
   · rw [max_eq_left h, max_eq_left (Real.log_le_log (pow_pos pb _) h)]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem logNorm_rationalIdealPow (a : StableRationalIdeal A) (q : {q : ℚ // 0 < q}) (w : NormalizedTube A) : logNorm (rationalIdealPow C a q) w = (q.1 : ℝ) * logNorm a w := by
   have ha := isAdmissibleIdeal_stableRationalIdeal a
   have na := stableRationalIdeal_exponent_pos a
@@ -102,9 +107,11 @@ theorem logNorm_rationalIdealPow (a : StableRationalIdeal A) (q : {q : ℚ // 0 
   push_cast
   field_simp
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isLogRegularAtCenter_of_mem_dominatedLocus {s : StableIdeal A} {a : StableRationalIdeal A} {w : NormalizedTube A} (h : w ∈ dominatedLocus s a) : IsLogRegularAtCenter A.F s.1 w.1 :=
   (C.see.ops A s.1 a.1.1 a.1.1 (isAdmissibleIdeal_stableIdeal s) (isAdmissibleIdeal_stableRationalIdeal a) (isAdmissibleIdeal_stableRationalIdeal a) w.1 w.2.1).2.2.2.2.1 h
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isDominatedAt_powIdeal_iff {s : StableIdeal A} {a : IdealSheaf k A.K} (ha : A.IsStable a) {n : ℕ} (hn : 0 < n) {w : NormalizedTube A} :
     A.IsDominatedAt s.1 (powIdeal a n) w.1 ↔ A.IsDominatedAt s.1 a w.1 :=
   (C.see.ops A s.1 a a (isAdmissibleIdeal_stableIdeal s) ha.1 ha.1 w.1 w.2.1).2.2.1 n hn

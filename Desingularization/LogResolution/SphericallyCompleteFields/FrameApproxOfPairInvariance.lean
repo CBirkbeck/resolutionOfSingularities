@@ -11,6 +11,7 @@ omit [IsUltrametricDist N] in
 lemma isLowerTriangular_map {Ω : Type u} [Field Ω] (ι : N →+* Ω) {X : Matrix (Fin m) (Fin m) N} (h : IsLowerTriangular X) :
     IsLowerTriangular (X.map ι) := fun a l hal => by rw [Matrix.map_apply, h a l hal, map_zero]
 
+omit [IsUltrametricDist N] in
 lemma forallIsometricEmbeddingPairs_norm_sub_row_coord_le (K : Subfield N) (M B : Matrix (Fin m) (Fin m) N) (hMl : IsLowerTriangular M)
     (hMd : ∀ a, M a a ∈ K ∧ M a a ≠ 0) (hBl : IsLowerTriangular B) (hBK : ∀ a l, B a l ∈ K)
     (hdB : ∀ a, B a a = M a a)

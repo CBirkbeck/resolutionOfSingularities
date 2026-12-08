@@ -63,6 +63,7 @@ lemma coeffEqZeroBelowTotalDegree_substInverseLimit_sub (n : ℕ) : CoeffEqZeroB
     rw [h1, h2]
   · rw [show I.degree = n by omega]
 
+omit [Fintype σ] in
 lemma constantCoeff_substInverseLimit : constantCoeff (substInverseLimit i u) = 0 := by
   rw [← coeff_zero_eq_constantCoeff_apply, coeff_substInverseLimit]
   simp [substInverseIterate]
@@ -73,6 +74,7 @@ lemma coeff_single_one_eq_zero : coeff (Finsupp.single i 1) u = 0 := by
   have h2 := hu _ h (by simp)
   simp [Finsupp.degree_single] at h2
 
+omit [Fintype σ] in
 lemma coeff_single_one_substInverseLimit : coeff (Finsupp.single i 1) (substInverseLimit i u) = 1 := by
   rw [coeff_substInverseLimit, Finsupp.degree_single]
   simp only [substInverseIterate]

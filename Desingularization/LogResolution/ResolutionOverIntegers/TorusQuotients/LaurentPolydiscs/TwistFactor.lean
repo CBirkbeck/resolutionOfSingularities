@@ -89,6 +89,7 @@ section
 variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [Field K'] [Algebra k K'] [Algebra K K']
   [IsScalarTower k K K']
 
+omit [Algebra k K'] [IsScalarTower k K K'] in
 theorem evalToField_monomial (A : Subalgebra k K) {l : ℕ} (v : Fin l → K') (d : Fin l →₀ ℕ) (c : A) :
     LaurentSubalgebraEvaluation.evalToField A v (MvPolynomial.monomial d c) = algebraMap K K' (c : K) * ∏ i, v i ^ d i := by
   rw [MvPolynomial.monomial_eq, map_mul, LaurentSubalgebraEvaluation.evalToField_C, Finsupp.prod_fintype _ _ (fun i => pow_zero _), map_prod]

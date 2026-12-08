@@ -8,6 +8,7 @@ namespace Desingularization.SemistableReduction.AffinoidFrames.ApproximateRepres
 section
 variable {F : Type u} [NormedField F] [IsUltrametricDist F] {m : ℕ}
 
+omit [IsUltrametricDist F] in
 lemma isBounded_of_isRestricted {f : MvPowerSeries (Fin m) F} (hf : Desingularization.NonarchimedeanAnalysis.IsRestricted f) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f := IsRestricted.isBounded hf
 
 lemma supNorm_sum_le {ι : Type*} (s : Finset ι) (f : ι → MvPowerSeries (Fin m) F) {θ : ℝ} (hθ : 0 ≤ θ)
@@ -43,6 +44,7 @@ lemma isRestricted_X_pow_mul (l : Fin m) {g : MvPowerSeries (Fin m) F} (hg : Des
   | zero => simpa using hg
   | succ n ih => rw [pow_succ', mul_assoc]; exact isRestricted_mul (isRestricted_X l) ih
 
+omit [IsUltrametricDist F] in
 lemma isRestricted_monomial (J : Fin m →₀ ℕ) (a : F) : Desingularization.NonarchimedeanAnalysis.IsRestricted (monomial J a : MvPowerSeries (Fin m) F) := by
   rw [← MvPolynomial.coe_monomial]; exact isRestricted_coe _
 

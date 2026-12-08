@@ -88,6 +88,7 @@ theorem exists_finite_unitMonomial_spanIn_eq (hB : ChartAxioms k) (hM : ChartMon
   obtain ⟨q₁, hq₁, hd⟩ := hbE
   exact ⟨q₁, hq₁, N, hd⟩
 
+omit [FaithfulSMul k K] in
 theorem spanIn_subset_spanIn_of_mul_mem {A₁ R' : Subalgebra k K} (hle : A₁ ≤ R') {X Y : Set K} (d : K → K)
     (hd : ∀ x ∈ X, d x ≠ 0 ∧ d x * x ∈ spanIn A₁ Y) (hinv : ∀ x ∈ X, (d x)⁻¹ ∈ R') :
     spanIn R' X ⊆ spanIn R' Y := by

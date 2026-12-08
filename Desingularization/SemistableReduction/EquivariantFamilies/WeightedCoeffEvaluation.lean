@@ -20,10 +20,12 @@ theorem norm_aeval_le_one (htriv : ∀ c : k, ‖algebraMap k Ω c‖ ≤ 1) {σ
     rw [map_mul, MvPolynomial.aeval_X, norm_mul]
     exact mul_le_one₀ hp (norm_nonneg _) (hW n)
 
+omit [IsUltrametricDist Ω] in
 theorem coeffsMem_sum {R : Subalgebra k Ω} {ι : Type*} (s : Finset ι) {F : ι → Polynomial Ω}
     (h : ∀ i ∈ s, CoeffsMem R (F i)) : CoeffsMem R (∑ i ∈ s, F i) :=
   coeffsMem_iff_mem_lifts.2 (Subsemiring.sum_mem _ fun i hi => coeffsMem_iff_mem_lifts.1 (h i hi))
 
+omit [IsUltrametricDist Ω] in
 theorem coeffsMem_pow {R : Subalgebra k Ω} {p : Polynomial Ω} (hp : CoeffsMem R p) (n : ℕ) :
     CoeffsMem R (p ^ n) :=
   coeffsMem_iff_mem_lifts.2 (pow_mem (coeffsMem_iff_mem_lifts.1 hp) n)
@@ -74,6 +76,7 @@ theorem coe_aeval {σ : Type*} (W : σ → K) (g : MvPolynomial σ k) :
     ((MvPolynomial.aeval W g : K) : Ω) = MvPolynomial.aeval (fun l => (W l : Ω)) g :=
   congrArg (fun φ : MvPolynomial σ k →ₐ[k] Ω => φ g) (MvPolynomial.comp_aeval (R := k) (f := W) K.val)
 
+omit [IsUltrametricDist Ω] [IsAlgClosed Ω] in
 theorem algHom_eval₂_aeval_eq_eval_map {σ : Type*} (Q' : K →ₐ[k] Ω) (W : σ → K) (hW : ∀ l, Q' (W l) = W l)
     (H : Polynomial (MvPolynomial σ k)) (e : K) :
     Q' (H.eval₂ (MvPolynomial.aeval W).toRingHom e) =

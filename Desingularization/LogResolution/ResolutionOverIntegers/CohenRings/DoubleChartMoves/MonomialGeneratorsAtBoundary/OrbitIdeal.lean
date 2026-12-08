@@ -51,6 +51,7 @@ theorem prod_pow_exponent_mem_span_image {B : Type*} [CommRing B] (hxs : c.C.xs 
   rw [hw]
   exact Ideal.mul_mem_right _ _ (Ideal.subset_span ⟨i, hxs hi, rfl⟩)
 
+omit [Fact (Nat.Prime p)] in
 theorem mk_monomial_mul_mem_orbitIdealQuotient (hxs : c.C.xs ⊆ Io) (z : c.S) : Ideal.Quotient.mk _ (c.C.monomial * z) ∈ orbitIdealQuotient c Io :=
   Ideal.mem_map_of_mem _ (Ideal.mul_mem_right _ _ (prod_pow_exponent_mem_span_image c hxs c.C.coord))
 
@@ -65,6 +66,7 @@ theorem toQuotient_mem_orbitIdealQuotient {r : c.A} (hr : r ∈ orbitIdeal c Io)
     exact Ideal.mem_map_of_mem _ (Ideal.subset_span ⟨i, hi, rfl⟩)
   exact this hr
 
+omit [Fact (Nat.Prime p)] in
 theorem mem_of_toQuotient_mem_orbitIdealQuotient (hxs : c.C.xs ⊆ Io) {r : c.A} (hr : c.fch.ι r ∈ orbitIdealQuotient c Io) : r ∈ orbitIdeal c Io := by
   have key : ∀ s ∈ orbitIdealAmbient c Io, ∃ r' ∈ orbitIdeal c Io, ∃ z : c.S,
       Ideal.Quotient.mk (Ideal.span {c.C.definingEquation p}) s - c.fch.ι r' = Ideal.Quotient.mk _ (c.C.monomial * z) := by

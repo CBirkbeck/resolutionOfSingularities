@@ -26,6 +26,7 @@ theorem eq_comp_inclusion_comp_inclusion {A B : Subalgebra k Ω} {L : Intermedia
     W = (P.comp (Subalgebra.inclusion hBL)).comp (Subalgebra.inclusion hAB) :=
   AlgHom.ext fun f => (h f).symm
 
+omit [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem val_mem_pointLevel_six (hB : LargeField k Ω) (ha : ∀ i, ‖a i‖ ≤ 1) (X : ChartTowerData p K a FF ℓA) {S : Subalgebra k Ω}
     (hS : (S : Set Ω) = localHenselization (normValuation Ω) (productChartRing X.C₂ a)) :
     S.val.comp (Subalgebra.inclusion (productChartRing_firstChart_le_localHenselization X hS)) ∈ X.Lev 6 := by

@@ -11,6 +11,7 @@ open Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegular
 
 variable (p : ℕ) [Fact p.Prime] (Ω : Type u) [Field Ω] [CharP Ω p] (w : Valuation Ω ℝ≥0)
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem mem_maximalIdeal_completionSubring_iff {κ : Subfield Ω} {n : ℕ} {τ : Fin n → Ω} (d : RegularLocalChartData p w κ τ)
     [IsLocalRing (completionSubring w d.R.toSubring (regularLocalChartData_valuation_le_one d))] (f : completionSubring w d.R.toSubring (regularLocalChartData_valuation_le_one d)) :
     f ∈ maximalIdeal _ ↔ w (f : Ω) < 1 := by

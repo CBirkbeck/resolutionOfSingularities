@@ -4,6 +4,7 @@ universe u
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization
 
+omit [FaithfulSMul k K] in
 theorem mem_normalization_of_isIntegral (A : Subalgebra k K) (x : K) (hx : IsIntegral (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.normalization A) x) :
     x ∈ Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.normalization A := by
   refine Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.mem_normalization.2 ?_
@@ -27,6 +28,7 @@ theorem eq_of_mem_spec_of_dominates {R R' : Subalgebra k K} (hR : Desingularizat
   rw [div_eq_mul_inv]
   exact mul_mem ha hbR.2.2
 
+omit [FaithfulSMul k K] in
 theorem mem_of_isIntegral_of_isIntegrallyClosed {R : Subalgebra k K} (hF : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsFractionField R) (h : IsIntegrallyClosed R)
     (x : K) (hx : IsIntegral R x) : x ∈ R := by
   haveI := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.isFractionRing_of_isFractionField hF

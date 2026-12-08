@@ -15,6 +15,7 @@ omit [IsUltrametricDist E₁] [IsUltrametricDist E₂] in
 lemma norm_graphFst_eq {A : Subfield E₁} {G : Subring (E₁ × E₂)} (hG : IsIsometricGraph A G) (c : G) :
     ‖graphFst G c‖ = ‖graphSnd G c‖ := (hG _ c.2).1
 
+omit [IsUltrametricDist E₁] [IsUltrametricDist E₂] in
 lemma isComplete_range_graphFst_of_maximal [CompleteSpace E₁] [CompleteSpace E₂] {A : Subfield E₁}
     (hA : IsClosed (A : Set E₁)) {G : Subring (E₁ × E₂)} (hG : Maximal (IsIsometricGraph A) G) :
     IsComplete (Set.range (graphFst G)) := by

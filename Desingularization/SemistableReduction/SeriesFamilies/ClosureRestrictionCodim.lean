@@ -12,6 +12,7 @@ theorem C_inv_mul_map_mul_eq {k : Type u} [Field k] {K : Type u} [Field K] [Alge
 
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem codimLEAt_of_isRestrictionToClosure (hB : SubalgebraSpectrumProperties k) (hV : NormalVarietyProperties k) (hM : NormalizedBlowupModelProperties k) (hC : PresentationChainWordProperties k) (hSA : CoeffSpanProperties k) (hSnc : SncLogCoordProperties k)
     (hRB : NormalizedClosureProperties k) (hCB : ConsequencesOfCut k) (hCA : CodIffCodAtEveryPoint k) (hWR : RestrictionWordsReduce k)
     (A : Cubes.LocalizedFrame k) (K' : Type u) [Field K'] [Algebra k K'] (F' : Desingularization.LogRegularModels.TorusInvariantPair k K' A.j) (c' : PresentationChain F' F'.X)

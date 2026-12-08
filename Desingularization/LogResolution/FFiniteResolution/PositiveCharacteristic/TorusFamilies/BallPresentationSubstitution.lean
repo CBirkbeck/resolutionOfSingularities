@@ -35,6 +35,7 @@ variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos 
 variable {A B : BallAppending.LocalizedFrame k} {i : A.K →ₐ[k] B.K} {T : B.K} {N : ℕ} {s : IdealSheaf k A.K} {V : BirationalSpace k A.K}
   {C : TorusVarietyWithBoundary k B.K B.j} {c : PresentationChain C C.X} {J' : IdealSheaf k B.K}
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_subst_expansion_eq_of_isBallPresentation (hb : BirationalSubalgebras.SubalgebraSpecProperties k) (hV : BirationalSubalgebras.VarietyProperties k) (hI : BirationalSubalgebras.IdealSheafProperties k) (hNormalizedBlowupProperties : BirationalSubalgebras.NormalizedBlowupProperties k) (hPowerSeriesHomExtensionLaws : PowerSeriesHomExtensionLaws k)
     (hBallTranslationProperties : BallTranslationProperties k) (hset : BallAppending.IsBallLocalization A B i T N s V C c J') {z : Subalgebra k B.K} (hz : z ∈ C.X)
     {p : LocalPresentation k B.K} (hp : IsBallPresentationAt i A.boundaryIdeal V ![T] T z p) {y : Subalgebra k A.K} (hy : y ∈ V)

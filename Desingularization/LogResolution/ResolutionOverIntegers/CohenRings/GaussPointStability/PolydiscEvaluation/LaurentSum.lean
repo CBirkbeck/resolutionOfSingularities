@@ -192,6 +192,7 @@ theorem exists_laurentSubalgebra_le_support_isEvalAt (S : PolydiscData V F₀ N 
     · exact (isUnitIn_of_eval_ne_zero Z _ (hvη i (hZ.2.2 i).1)).2.2
   exact ⟨hle, fun a s hs _ => (hZ.2.1 a s hs).2, fun i _ => (hZ.2.2 i).2⟩
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem exists_eval_chartRing_eq_laurentEval (S : PolydiscData V F₀ N X' P) {E : K' → LaurentPowerSeries p O S.c.n l} (hE : IsLaurentRepresentation S E)
     (hRL : S.chartRing ≤ laurentSubalgebra (k := k) S.c X'.v) {Z : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltPoint V k K' t} {q : PolydiscPoint p O S.c.n l} (hq : IsOpenUnitBallPoint V q.1 q.2.1)
     (hZ : IsPolydiscPointOf S.c S.J S.tiltUniformizer S.h S.vb X'.v Z q) {b : K'} (hb : b ∈ S.chartRing) :

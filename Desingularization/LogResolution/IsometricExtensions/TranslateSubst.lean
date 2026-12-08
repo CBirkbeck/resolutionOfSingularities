@@ -19,6 +19,7 @@ lemma formalPartialDeriv_add_C (c : Fin j) (f : Desingularization.Nonarchimedean
   have := congrArg (fun I : Fin j →₀ ℕ => I c) h
   simp at this
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma formalPartialDeriv_translateSubst (b : Fin j → P) (c n : Fin j) : Desingularization.NonarchimedeanAnalysis.formalPartialDeriv c (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst b n) = Desingularization.NonarchimedeanAnalysis.formalPartialDeriv c (X n : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := by
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst, add_comm, formalPartialDeriv_add_C]
 
@@ -26,6 +27,7 @@ lemma jacobian_translateSubst (b : Fin j → P) : Desingularization.Nonarchimede
   rw [← Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.jacobian_X (j := j) (P := P)]
   unfold Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian; congr 1; exact Matrix.ext fun a c => formalPartialDeriv_translateSubst b c a
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma jacobian_add_C (f : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (x : Fin j → P) : Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian (fun m => f m + C (x m)) = Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian f := by
   unfold Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian; congr 1; exact Matrix.ext fun a c => formalPartialDeriv_add_C c (f a) (x a)
 

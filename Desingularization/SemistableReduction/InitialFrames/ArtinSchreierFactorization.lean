@@ -80,6 +80,7 @@ theorem prod_polynomial_X_sub_C_eq_artinSchreier (p : ℕ) [hp : Fact p.Prime] [
   rw [Finset.prod_eq_multiset_prod]
   exact this
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 theorem prod_X_sub_C_eq_artinSchreier (p : ℕ) [Fact p.Prime] [CharP P p] (a : Fin j) (π : P) (hπ : π ≠ 0) :
     (∏ c : ZMod p, ((X a : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) - C (ZMod.castHom (dvd_refl p) P c * π))) =
       (X a : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) ^ p - C (π ^ (p - 1)) * X a := by

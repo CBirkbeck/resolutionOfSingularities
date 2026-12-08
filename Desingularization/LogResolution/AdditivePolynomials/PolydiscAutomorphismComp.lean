@@ -12,6 +12,7 @@ lemma norm_sub_le_max (x y : P) : ‖x - y‖ ≤ max ‖x‖ ‖y‖ := by
   rw [sub_eq_add_neg]
   exact (IsUltrametricDist.norm_add_le_max _ _).trans (by rw [norm_neg])
 
+omit [CompleteSpace P] in
 lemma inOpenUnitPolydisc_sub {y z : Fin j → P} (hy : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc y) (hz : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc z) : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc fun m => y m - z m := fun m =>
   lt_of_le_of_lt (norm_sub_le_max _ _) (max_lt (hy m) (hz m))
 

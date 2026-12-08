@@ -16,6 +16,7 @@ theorem isUnitIn_mul_of_chartAxioms (_hB : ChartAxioms k) {R : Subalgebra k K} {
   refine ⟨R.mul_mem hx.1 hy.1, mul_ne_zero hx.2.1 hy.2.1, ?_⟩
   rw [mul_inv]; exact R.mul_mem hx.2.2 hy.2.2
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_pow (hB : ChartAxioms k) {R : Subalgebra k K} {x : K} (hx : IsUnitIn R x) (n : ℕ) : IsUnitIn R (x ^ n) := by
   induction n with
   | zero => simpa using (⟨R.one_mem, one_ne_zero, by simp⟩ : _root_.Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsUnitIn R 1)
@@ -25,6 +26,7 @@ omit [FaithfulSMul k K] in
 theorem div_mem_projectiveChart {N : ℕ} (s : Fin (N + 1) → K) (a i : Fin (N + 1)) : s i / s a ∈ projectiveChart (k := k) s a :=
   Algebra.subset_adjoin ⟨i, rfl⟩
 
+omit [FaithfulSMul k K] in
 theorem exists_pow_mul_mem_projectiveChart {N : ℕ} (s : Fin (N + 1) → K) (hs : ∀ a, s a ≠ 0) (a c : Fin (N + 1)) {x : K}
     (hx : x ∈ projectiveChart (k := k) s a) : ∃ n : ℕ, (s a / s c) ^ n * x ∈ projectiveChart (k := k) s c := by
   have ht : s a / s c ∈ projectiveChart (k := k) s c := div_mem_projectiveChart s c a

@@ -28,6 +28,7 @@ theorem exists_fraction_repr_of_subset_productChartRing {B₀ : Subalgebra k Ω}
   choose! pU qU hpq using hrep
   exact ⟨pU, qU, hpq⟩
 
+omit [IsUltrametricDist Ω] in
 theorem exists_preimage_of_mem_adjoin_image {L : IntermediateField k Ω} (Qb : L →ₐ[k] Ω) (s : Set L)
     (x : Algebra.adjoin k ((fun f => Qb f) '' s)) : ∃ y : L, Qb y = x := by
   obtain ⟨y, -, hy⟩ := (mem_adjoin_image_iff Qb _).1 x.2

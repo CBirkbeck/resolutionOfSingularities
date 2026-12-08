@@ -24,6 +24,7 @@ theorem spanIn_mono_subalgebra {R ξ : Subalgebra k K} (h : R ≤ ξ) {S : Set K
     have : (r • a : K) = ((⟨r, h r.2⟩ : ξ) • a) := rfl
     rw [this]; exact Submodule.smul_mem _ _ ha
 
+omit [IsNoetherianRing k] [FaithfulSMul k K] in
 theorem add_mem_radicalIn {R : Subalgebra k K} {m x y : K} (hm : m ∈ R) (hx : x ∈ radicalIn R {m}) (hy : y ∈ radicalIn R {m}) :
     x + y ∈ radicalIn R {m} := by
   obtain ⟨hxR, a, ha⟩ := hx
@@ -42,6 +43,7 @@ theorem add_mem_radicalIn {R : Subalgebra k K} {m x y : K} (hm : m ∈ R) (hx : 
   have := congrArg Subtype.val hr
   simpa using this
 
+omit [IsNoetherianRing k] [FaithfulSMul k K] in
 theorem mul_mem_radicalIn {R : Subalgebra k K} {m x : K} (r : R) (hx : x ∈ radicalIn R {m}) : (r : K) * x ∈ radicalIn R {m} := by
   obtain ⟨hxR, a, ha⟩ := hx
   refine ⟨R.mul_mem r.2 hxR, a, ?_⟩

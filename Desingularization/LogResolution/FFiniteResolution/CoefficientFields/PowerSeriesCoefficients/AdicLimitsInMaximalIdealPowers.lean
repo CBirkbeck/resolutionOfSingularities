@@ -839,6 +839,7 @@ namespace Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRe
 variable (p : ℕ) [Fact p.Prime]
 
 open Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel.MaxIdealPowLimits Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel.AdicCompletionMembership in
+omit [Fact (Nat.Prime p)] in
 theorem adicCompletionIsComplete : AdicCompletionIsComplete.{u} p := by
   intro Ω _ _ _ w hc κ N τ d
   have hw := regularLocalChartData_valuation_le_one d

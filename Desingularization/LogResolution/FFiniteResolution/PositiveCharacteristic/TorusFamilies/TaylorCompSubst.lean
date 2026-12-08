@@ -21,6 +21,7 @@ theorem isLogCoordinateSystem_of_isLogTaylorTranslation (hBallTranslationPropert
   have hex : ∃ f ∈ π R, f ≠ 0 := ⟨g, by rw [hπ]; exact self_mem_spanIn g, hg0⟩
   exact ((hBallTranslationProperties.pt π R C₀ hR hsub hex).2 τ hτ0).mp hτT
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_taylor_comp_eq_subst_mapCoeffs (hSA : PowerSeriesMapProperties k) (hPowerSeriesHomExt : PowerSeriesHomExtensionLaws k) (hBallTranslationProperties : BallTranslationProperties k) (i : K →ₐ[k] K') (R : Subalgebra k K)
     (π : IdealSheaf k K) (g : K) (R' : Subalgebra k K') (π' : IdealSheaf k K') (hR : IsPoint R) (hg : g ∈ R) (hg0 : g ≠ 0)
     (hπ : π R = spanIn R {g}) (hR' : IsPoint R') (hd : Dominates R' (R.map i)) (hπ' : π' R' = spanIn R' {i g})

@@ -58,6 +58,7 @@ theorem exists_finite_lift_residueImageSet {A : Subalgebra (Desingularization.Lo
     · intro hz
       exact ⟨f ⟨z, hz⟩, ⟨⟨z, hz⟩, rfl⟩, (hf ⟨z, hz⟩).symm⟩
 
+omit [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) K] [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem exists_ne_zero_mem_residueKernel {A : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K} (hA : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsNormalAffineChart A) (hAO : A ≤ h.O) :
     ∃ a ∈ residueKernel h A, a ≠ 0 := by
   obtain ⟨z, hz⟩ := ((h.dd.1 0).2 h.O h.hO).2.1.2.2

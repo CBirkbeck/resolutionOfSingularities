@@ -68,11 +68,13 @@ omit [IsUltrametricDist Ω] [CharP Ω p] in
 lemma coeff_pthRootPart (rt : Ω → Ω) (f : MvPowerSeries (Fin n) Ω) (K : Fin n → Fin p) (L : Fin n →₀ ℕ) :
     coeff L (pthRootPart rt f K) = rt (coeff (reducedExponent K + p • L) f) := rfl
 
+omit [IsUltrametricDist Ω] in
 theorem eq_sum_monomial_mul_pthRootPart_pow (rt : Ω → Ω) (hrt : ∀ c, rt c ^ p = c) (f : MvPowerSeries (Fin n) Ω) :
     f = ∑ J : Fin n → Fin p, monomial (reducedExponent J) (1 : Ω) * pthRootPart rt f J ^ p := by
   ext M
   rw [← reducedExponent_exponentMod_add_smul_exponentDiv (p := p) M, coeff_sum_monomial_mul_pow, coeff_pthRootPart, hrt]
 
+omit [IsUltrametricDist Ω] [CharP Ω p] in
 lemma hasBoundedCoeffs_pthRootPart (rt : Ω → Ω) (hrt : ∀ c, rt c ^ p = c) {f : MvPowerSeries (Fin n) Ω} (hf : HasBoundedCoeffs f)
     (K : Fin n → Fin p) : HasBoundedCoeffs (pthRootPart rt f K) := by
   obtain ⟨C, hC⟩ := hf

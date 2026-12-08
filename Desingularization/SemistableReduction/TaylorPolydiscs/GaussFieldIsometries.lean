@@ -19,6 +19,7 @@ lemma isBdd_coe (f : G.O) : Desingularization.NonarchimedeanAnalysis.HasBoundedC
 
 instance instIsDomainO : IsDomain G.O := Function.Injective.isDomain G.ψ (psi_injective G)
 
+omit [IsUltrametricDist P] in
 theorem exists_isometry_extending_ringHom (s : G.O →+* G.O) (hs : ∀ f, Desingularization.NonarchimedeanAnalysis.supNorm (s f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = Desingularization.NonarchimedeanAnalysis.supNorm (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) :
     ∃ σ : G.E →+* G.E, (∀ x, ‖σ x‖ = ‖x‖) ∧ ∀ f, σ (G.ψ f) = G.ψ (s f) := by
   have hinj := psi_injective G
@@ -90,6 +91,7 @@ lemma norm_psi_pBasis_le_one (m : Fin j) : ‖G.ψ (G.u m)‖ ≤ 1 :=
 omit [IsUltrametricDist P] [CharP P p] in
 lemma constantCoeff_taylor (x : G.E) : constantCoeff (G.taylor x) = x := G.constantCoeff_taylor x
 
+omit [IsUltrametricDist P] in
 lemma taylor_gaussFieldConst [PerfectRing P p] (c : P) : G.taylor (gaussFieldConst G c) = C (gaussFieldConst G c) := by
   have := charP_gaussField G
   have := charP_mvPowerSeries (j := j) (E := G.E) (p := p)
@@ -140,6 +142,7 @@ theorem exists_isometric_ringHom_of_subst {W : Fin j → Desingularization.Nonar
   refine ⟨σ, hσ, fun f f' hf => ?_⟩
   rw [h1]; congr 1; exact Subtype.ext hf.symm
 
+omit [IsUltrametricDist P] in
 theorem taylor_map_eq_subst (σ : G.E →+* G.E) (x : G.E) :
     G.taylor (σ x) = subst (fun m => G.taylor (σ (G.ψ (G.u m))) - C (σ (G.ψ (G.u m))))
       (map σ (G.taylor x)) := by

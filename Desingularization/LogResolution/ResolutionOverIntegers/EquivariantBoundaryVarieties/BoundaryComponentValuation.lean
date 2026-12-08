@@ -13,12 +13,14 @@ omit [FaithfulSMul k K] in
 theorem isUnitIn_inv {R : Subalgebra k K} {a : K} (ha : IsUnitIn R a) : IsUnitIn R a⁻¹ :=
   ⟨ha.2.2, inv_ne_zero ha.2.1, by rw [inv_inv]; exact ha.1⟩
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_div {R : Subalgebra k K} {a b : K} (ha : IsUnitIn R a) (hb : IsUnitIn R b) : IsUnitIn R (a / b) := by
   rw [div_eq_mul_inv]; exact isUnitIn_mul ha (isUnitIn_inv hb)
 
 omit [FaithfulSMul k K] in
 theorem isUnitIn_one (R : Subalgebra k K) : IsUnitIn R 1 := ⟨one_mem _, one_ne_zero, by rw [inv_one]; exact one_mem _⟩
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_pow {R : Subalgebra k K} {a : K} (ha : IsUnitIn R a) (n : ℕ) : IsUnitIn R (a ^ n) := by
   induction n with
   | zero => rw [pow_zero]; exact isUnitIn_one R
@@ -38,9 +40,11 @@ theorem isUnitIn_left_of_isUnitIn_mul {R : Subalgebra k K} {a b : K} (ha : a ∈
     field_simp
   rw [this]; exact mul_mem hb h.2.2
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_right_of_isUnitIn_mul {R : Subalgebra k K} {a b : K} (ha : a ∈ R) (hb : b ∈ R) (h : IsUnitIn R (a * b)) : IsUnitIn R b :=
   isUnitIn_left_of_isUnitIn_mul hb ha (by rw [mul_comm]; exact h)
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_of_isUnitIn_mul_of_isUnitIn {R : Subalgebra k K} {u x : K} (hu : IsUnitIn R u) (h : IsUnitIn R (u * x)) : IsUnitIn R x := by
   have hu0 := hu.2.1
   have : x = u⁻¹ * (u * x) := by field_simp
@@ -50,6 +54,7 @@ omit [FaithfulSMul k K] in
 theorem isUnitIn_mono {R S : Subalgebra k K} (h : R ≤ S) {x : K} (hx : IsUnitIn R x) : IsUnitIn S x :=
   ⟨h hx.1, hx.2.1, h hx.2.2⟩
 
+omit [FaithfulSMul k K] in
 theorem eq_zero_of_isUnitIn_zpow {R : Subalgebra k K} {g : K} (hg : g ∈ R) (hgu : ¬ IsUnitIn R g) {n : ℤ} (h : IsUnitIn R (g ^ n)) :
     n = 0 := by
   by_contra hn
@@ -160,6 +165,7 @@ theorem ord_mul_div_on_boundaryMonoid (K : Type u) [Field K] [Algebra k K] [Fait
 omit [FaithfulSMul k K] in
 theorem mem_spanIn_iff_mem_span {R : Subalgebra k K} {T : Set K} {x : K} : x ∈ spanIn R T ↔ x ∈ Submodule.span R T := Iff.rfl
 
+omit [FaithfulSMul k K] in
 theorem spanIn_subset_of_le {R S : Subalgebra k K} (h : R ≤ S) (T : Set K) : spanIn R T ⊆ spanIn S T := by
   intro x hx
   rw [mem_spanIn_iff_mem_span] at hx ⊢
@@ -174,6 +180,7 @@ theorem spanIn_subset_of_le {R S : Subalgebra k K} (h : R ≤ S) (T : Set K) : s
 omit [FaithfulSMul k K] in
 theorem subset_spanIn (R : Subalgebra k K) (T : Set K) : T ⊆ spanIn R T := fun _ h => Submodule.subset_span h
 
+omit [FaithfulSMul k K] in
 theorem mem_spanIn_singleton {R : Subalgebra k K} {m x : K} : x ∈ spanIn R {m} ↔ ∃ r ∈ R, x = r * m := by
   rw [mem_spanIn_iff_mem_span, Submodule.mem_span_singleton]
   constructor
@@ -183,6 +190,7 @@ theorem mem_spanIn_singleton {R : Subalgebra k K} {m x : K} : x ∈ spanIn R {m}
 noncomputable def radicalSpanComap (R : Subalgebra k K) (T : Set K) : Ideal R :=
   Ideal.radical (Submodule.comap (Algebra.linearMap R K) (Submodule.span R T))
 
+omit [FaithfulSMul k K] in
 theorem mem_radicalIn_iff {R : Subalgebra k K} {T : Set K} {f : K} :
     f ∈ radicalIn R T ↔ ∃ x : R, x ∈ radicalSpanComap R T ∧ (x : K) = f := by
   constructor
@@ -208,6 +216,7 @@ omit [FaithfulSMul k K] in
 theorem radicalIn_mono {R : Subalgebra k K} {T T' : Set K} (h : T ⊆ T') : radicalIn R T ⊆ radicalIn R T' := by
   rintro f ⟨hf, n, hn⟩; exact ⟨hf, n, Submodule.span_mono h hn⟩
 
+omit [FaithfulSMul k K] in
 theorem subset_radicalIn {R : Subalgebra k K} {T : Set K} (hT : T ⊆ R) : T ⊆ radicalIn R T :=
   fun f hf => ⟨hT hf, 1, by rw [pow_one]; exact subset_spanIn R T hf⟩
 
@@ -219,6 +228,7 @@ theorem isUnitIn_of_mem_radicalIn {R : Subalgebra k K} {m f : K} (hm : m ∈ R) 
 theorem radicalIn_singleton_subset_nonUnitsIn {R : Subalgebra k K} {m : K} (hm : m ∈ nonUnitsIn R) : radicalIn R {m} ⊆ nonUnitsIn R :=
   fun f hf => ⟨hf.1, fun hu => hm.2 (isUnitIn_of_mem_radicalIn hm.1 hf hu)⟩
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_of_isUnitIn_pow {R : Subalgebra k K} {x : K} (hx : x ∈ R) {n : ℕ} (hn : 0 < n) (h : IsUnitIn R (x ^ n)) : IsUnitIn R x := by
   obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
   exact isUnitIn_left_of_isUnitIn_mul hx (pow_mem hx m) (by rw [← pow_succ']; exact h)
@@ -279,6 +289,7 @@ theorem isDiscreteValuationRing_of_isBoundaryComponent (hB : ChartAxioms k) (hK 
   exact (hK.minimal hp hg.1.1 (ne_zero_of_isMonomialGenerator hg) (hB.self hloc) hg.2.1).2
     (fun ξ' h1 h2 => eq_of_mem_spec_of_not_isUnitIn hB hloc hc hg h1 h2)
 
+omit [FaithfulSMul k K] in
 theorem exists_uniformizer {ξ : Subalgebra k K} [IsDiscreteValuationRing ξ] :
     ∃ w : K, w ∈ ξ ∧ w ≠ 0 ∧ ¬ IsUnitIn ξ w ∧ ∀ x ∈ ξ, x ≠ 0 → ∃ n : ℕ, IsUnitIn ξ (x / w ^ n) := by
   obtain ⟨w, hw⟩ := IsDiscreteValuationRing.exists_irreducible ξ

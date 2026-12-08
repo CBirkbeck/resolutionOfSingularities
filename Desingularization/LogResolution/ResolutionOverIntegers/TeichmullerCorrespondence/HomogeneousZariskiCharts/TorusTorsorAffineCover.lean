@@ -34,6 +34,7 @@ omit [Algebra Λ K₂] [IsScalarTower Λ K₁ K₂] [FaithfulSMul Λ K₁] [Fait
 theorem AffineCoverData.isLocalEquationChart (h : AffineCoverData G A₁ π E α B x lam f c) (a : Fin N) : IsLocalEquationChart G (spec A₁) π E α (B a) (x a) :=
   h.dd.2.2.2.1 a
 
+omit [Algebra Λ K₂] [IsScalarTower Λ K₁ K₂] [FaithfulSMul Λ K₁] [FaithfulSMul Λ K₂] in
 theorem AffineCoverData.coord_ne_zero (h : AffineCoverData G A₁ π E α B x lam f c) (a : Fin N) (i : Fin r) : x a i ≠ 0 :=
   ((h.isLocalEquationChart a).2.2.2.1 i).2.1
 
@@ -45,6 +46,7 @@ theorem isNormalAffineChart_away_and_spec_eq (hb : ChartAxioms Λ) (h : AffineCo
     IsNormalAffineChart (away A₁ (f j)) ∧ spec (away A₁ (f j)) = {R ∈ spec A₁ | IsUnitIn R (f j)} :=
   hb.away_chart h.chart (h.fmem j) (h.fne j)
 
+omit [Algebra Λ K₂] [IsScalarTower Λ K₁ K₂] [FaithfulSMul Λ K₂] in
 theorem mem_spec_away_iff (hb : ChartAxioms Λ) (h : AffineCoverData G A₁ π E α B x lam f c) (j : Fin m) {R : Subalgebra Λ K₁} :
     R ∈ spec (away A₁ (f j)) ↔ R ∈ spec A₁ ∧ IsUnitIn R (f j) := by
   rw [(isNormalAffineChart_away_and_spec_eq hb h j).2]; rfl
@@ -84,6 +86,7 @@ theorem algebraMap_cover_ne_zero (h : AffineCoverData G A₁ π E α B x lam f c
 omit [FaithfulSMul Λ K₁] [FaithfulSMul Λ K₂] in
 theorem mem_intersectionChart_iff {y : K₂} : y ∈ intersectionChart A₁ x lam f c ↔ ∀ j, y ∈ laurentChartAway A₁ x lam f c j := Algebra.mem_iInf
 
+omit [FaithfulSMul Λ K₁] [FaithfulSMul Λ K₂] in
 theorem algebraMap_mem_intersectionChart_of_mem {b : K₁} (hb : b ∈ A₁) : algebraMap K₁ K₂ b ∈ intersectionChart A₁ x lam f c :=
   mem_intersectionChart_iff.2 fun _ => algebraMap_mem_laurentChart _ (le_away _ _ hb)
 

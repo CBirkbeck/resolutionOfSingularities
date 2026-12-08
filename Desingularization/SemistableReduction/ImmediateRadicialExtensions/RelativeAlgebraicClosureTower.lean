@@ -9,14 +9,14 @@ section
 attribute [local instance] normedAlgebraIntermediateField
 variable {M : Type u} [NormedField M] [IsUltrametricDist M] [CompleteSpace M] [IsAlgClosed M]
 
-omit [CompleteSpace M] [IsAlgClosed M] in
+omit [CompleteSpace M] [IsAlgClosed M] [IsUltrametricDist M] in
 theorem mem_relativeAlgebraicClosure_singleton_self {C : Type u} [NormedField C] [NormedAlgebra C M] (a : M) : a ∈ relativeAlgebraicClosure C M {a} := by
   rw [mem_relativeAlgebraicClosure_iff]
   have h := isAlgebraic_algebraMap (R := IntermediateField.adjoin C {a}) (A := M)
     ⟨a, IntermediateField.mem_adjoin_simple_self C a⟩
   exact h
 
-omit [CompleteSpace M] [IsAlgClosed M] in
+omit [CompleteSpace M] [IsAlgClosed M] [IsUltrametricDist M] in
 theorem relativeAlgebraicClosure_mono {C : Type u} [NormedField C] [NormedAlgebra C M] {S T : Set M}
     (h : IntermediateField.adjoin C S ≤ IntermediateField.adjoin C T) : relativeAlgebraicClosure C M S ≤ relativeAlgebraicClosure C M T := by
   intro x hx
@@ -29,7 +29,7 @@ theorem mem_adjoin_of_mem_base {C : Type u} [NormedField C] [NormedAlgebra C M] 
     y ∈ IntermediateField.adjoin C₁ T :=
   (IntermediateField.adjoin C₁ T).algebraMap_mem ⟨y, hy⟩
 
-omit [CompleteSpace M] [IsAlgClosed M] in
+omit [CompleteSpace M] [IsAlgClosed M] [IsUltrametricDist M] in
 theorem mem_relativeAlgebraicClosure_of_adjoin_le {C : Type u} [NormedField C] [NormedAlgebra C M] (C₁ : IntermediateField C M)
     (S T : Set M) (hST : IntermediateField.adjoin C S ≤
       (IntermediateField.adjoin C₁ T).restrictScalars C) {x : M} (hx : x ∈ relativeAlgebraicClosure C M S) :
@@ -37,7 +37,7 @@ theorem mem_relativeAlgebraicClosure_of_adjoin_le {C : Type u} [NormedField C] [
   rw [mem_relativeAlgebraicClosure_iff, isAlgebraic_intermediateField_iff_toSubfield] at hx ⊢
   exact isAlgebraic_of_subfield_le (fun y hy => hST hy) hx
 
-omit [CompleteSpace M] [IsAlgClosed M] in
+omit [CompleteSpace M] [IsAlgClosed M] [IsUltrametricDist M] in
 theorem adjoin_range_le_adjoin_tail_restrictScalars {C : Type u} [NormedField C] [NormedAlgebra C M] (C₁ : IntermediateField C M)
     {m : ℕ} (a : Fin (m + 1) → M) (h0 : a 0 ∈ C₁) :
     IntermediateField.adjoin C (Set.range a) ≤

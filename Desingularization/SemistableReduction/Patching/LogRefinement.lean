@@ -81,6 +81,7 @@ theorem isStable_mulListProd (H : Hypotheses k) (c : PresentationChain F F.X) {s
   | b :: l, h => ((H.so _ _ F c).2 _ _ (isStable_mulListProd H c h₀ l fun b' hb' => h b' (by simp [hb']))
       (h b (by simp))).2.1
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isPrincipalAt_of_isPrincipalAt_mulListProd (H : Hypotheses k) (Cf : CenterPrincipalityOpennessProperties k) (c : PresentationChain F F.X) {s₀ m T} (hm : F.IsAdmissibleIdeal F.X m)
     (hT : T ∈ Desingularization.LogRegularModels.normalizedBlowup F.X m) (h₀ : c.IsStable F.X s₀) :
     ∀ l : List (Desingularization.LogRegularModels.IdealSheaf k K), (∀ b ∈ l, c.IsStable F.X b) → IsPrincipalAt (Desingularization.LogRegularModels.pullback F.X (mulListProd s₀ l)) T →
@@ -109,6 +110,7 @@ end
 end MonomialPrincipalization
 open Desingularization.SemistableReduction.Cubes.MonomialPrincipalization
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_isLogRefinement_isPrincipalAtCenter (L : LocalAlgebraInputs k) (_D : TaylorNormNumericalProperties k) (Cf : CenterPrincipalityOpennessProperties k) (Lb : LocalLogBlowupProperties k) :
     ∀ (A : LocalizedFrame k) s J, A.IsStable s → A.IsStable J → ∃ s', A.IsStable s' ∧ IsLogRefinement A.F s s' ∧
       ∀ w ∈ A.F.tube A.space, A.ModelBoundsTaylorNorm s J w → IsPrincipalAtCenterOnBlowup A.F s' J w := by
@@ -149,6 +151,7 @@ theorem modelBoundsTaylorNorm_trans (L : LocalAlgebraInputs k) (_D : TaylorNormN
   exact Desingularization.SemistableReduction.GermFamilies.ResolutionHypotheses.modelBoundsTaylorNorm_trans H A.pp u₂ C ht.1 hs₁.1 ht₂.1 hJ.1 e1 c₁
     (C.isMonomialSubmodule_of_isPrincipalSubmodule A.pp hJ.1 c₁.2 (C.le_of_isCenterInBlowup c₁) (st₁.isPrincipalSubmodule_of_modelBoundsTaylorNorm H C hs.1 hJ.1 r c₁ h2))
 
+omit [Desingularization.PerfectBaseField k] in
 theorem maxDerivNorm_ballSup_eq_of_boundsMutually (L : LocalAlgebraInputs k) (_D : TaylorNormNumericalProperties k) (Cf : CenterPrincipalityOpennessProperties k) (Lb : LocalLogBlowupProperties k) :
     ∀ (A : LocalizedFrame k) s s' J, A.IsStable s → A.IsStable s' → A.F.IsAdmissibleIdeal A.space J → ∀ w ∈ A.F.tube A.space, A.BoundsMutually s s' w →
       (∀ n, maxDerivNorm A.F s' J n w = maxDerivNorm A.F s J n w) ∧ ∀ r, 0 ≤ r → r ≤ 1 → ballSup A.F s' J r w = ballSup A.F s J r w := by

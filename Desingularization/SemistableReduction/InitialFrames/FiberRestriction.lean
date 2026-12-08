@@ -84,6 +84,7 @@ lemma restrictFiber_eq_killOutsideRange (f : Desingularization.NonarchimedeanAna
   rw [coeff_killCompl, Finsupp.embDomain_eq_mapDomain]
   rfl
 
+omit [IsUltrametricDist Q] in
 lemma restrictFiber_extendVars (hj : j ≤ n) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q) : restrictToFrameVariables (j := j) (AffinoidFrames.extendVars hj f) = C (constantCoeff f) := by
   ext I
   rw [restrictFiber_eq_killOutsideRange, coeff_killCompl, coeff_C]

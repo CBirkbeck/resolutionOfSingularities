@@ -69,6 +69,7 @@ lemma map_comp_mul_inv_map_comp_apply {m₀ : ℕ} (M : Matrix (Fin m₀) (Fin m
     rw [Matrix.map_map]; rfl
   rw [hm, hm, matrix_map_inv, ← Matrix.map_mul, Matrix.map_apply]
 
+omit [CompleteSpace H] [CompleteSpace A] in
 lemma distLe_comp_iff_of_isIsometric {m₀ : ℕ} (M : Matrix (Fin m₀) (Fin m₀) G.E) (φ : H →+* A) (hφ : IsIsometric φ)
     (T₁ T₂ : G.E →+* H) (c : ℝ) : Desingularization.NonarchimedeanAnalysis.Polydisc.MatrixDistanceLE G M (φ.comp T₁) (φ.comp T₂) c ↔ Desingularization.NonarchimedeanAnalysis.Polydisc.MatrixDistanceLE G M T₁ T₂ c := by
   have hφ' : ∀ x, ‖φ x‖ = ‖x‖ := hφ

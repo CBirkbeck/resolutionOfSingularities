@@ -21,6 +21,7 @@ theorem evalAt_mem_sup_adjoin_range {B : Subalgebra k Ω} {N : ℕ} (a : Fin N �
   exact Subalgebra.prod_mem _ fun i _ => Subalgebra.pow_mem _
     (Algebra.mem_sup_right (Algebra.subset_adjoin (Set.mem_range_self i))) _
 
+omit [IsUltrametricDist Ω] in
 theorem evalMapped_mem_sup_adjoin_range {B S : Subalgebra k Ω} {N : ℕ} (a : Fin N → Ω) (φ : B →ₐ[k] Ω) (hφ : ∀ b, φ b ∈ S)
     (p : MvPolynomial (Fin N) B) : evalMapped φ a p ∈ S ⊔ Algebra.adjoin k (Set.range a) := by
   rw [evalMapped_eq_sum]

@@ -27,6 +27,7 @@ lemma coeffsMem_substMonomial {N : Subfield P} {q : σ → Polynomial P} (hq : �
   unfold substMonomial Finsupp.prod
   exact Finset.prod_induction _ (CoeffsMem N) hmul h1 fun ν _ => hpow _ (hq ν) _
 
+omit [IsUltrametricDist P] in
 lemma substPolynomialsCoeff_mem {N : Subfield P} (hN : IsClosed (N : Set P)) {q : σ → Polynomial P}
     (hq : ∀ ν, CoeffsMem N (q ν)) {G : MvPowerSeries σ P} (hG : ∀ I, coeff I G ∈ N) (m : ℕ) :
     substPolynomialsCoeff q G m ∈ N :=
@@ -92,6 +93,7 @@ variable {σ : Type} {P : Type u} [NormedField P] [IsUltrametricDist P] [Complet
 variable {a : σ → P} (ha : ∀ ν, ‖a ν‖ ≤ 1)
 include ha
 
+omit [CompleteSpace P] in
 lemma evalTsum_eq_substPolynomialsCoeff (G : MvPowerSeries σ P) :
     Desingularization.NonarchimedeanAnalysis.evalTsum a G = substPolynomialsCoeff (fun ν => Polynomial.C (a ν)) G 0 := by
   rw [substPolynomialsCoeff_zero_eq_evalTsum (fun ν => coeffsNormLeOne_C (ha ν))]; simp

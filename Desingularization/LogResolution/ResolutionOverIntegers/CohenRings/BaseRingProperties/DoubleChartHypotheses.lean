@@ -131,6 +131,7 @@ theorem apply_uniformizer_ne_zero_of_hasValuesOf (sd : DoubleChartSide p C κ k 
   rw [hw.2 sd.π C.monomial sd.hπ.symm]
   exact_mod_cast hj.elim fun _ h => untiltNorm_monomial_ne_zero_of_isLift V h (isDistinguished_definingEquation hj)
 
+omit [CharP κ p] in
 theorem isCenter_of_isCenter_of_valuation_lt_iff (sd : DoubleChartSide p C κ k L) (hG : GradingProperties k) (po : sd.HasCenters V) {j j' : S →+* WittVector p O} {w w' : LocalSeminorm k L}
     {R' : Subalgebra k L}
     (hj : LiesOnChart V C j) (hj' : LiesOnChart V C j') (hw : sd.HasValuesOf V w j) (hw' : sd.HasValuesOf V w' j')
@@ -198,6 +199,7 @@ theorem mk_eq_inclusion_iff {s : D.S} {a : D.Rb} : Ideal.Quotient.mk _ s = D.toT
   ⟨fun e => (Ideal.quotEquivOfEq (by rw [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.JacobianPolydiscComparison.tiltChart_definingEquation])).injective e,
     fun e => congrArg (Ideal.quotEquivOfEq (by rw [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.JacobianPolydiscComparison.tiltChart_definingEquation])) e⟩
 
+omit [FaithfulSMul Λ K] in
 theorem tiltSide_hasValuesOf_of_liesOver {τP : TiltPoint V κ Kb} {j : D.S →+* WittVector p O} {w : LocalSeminorm κ Kb}
     (hP : D.IsChartForm V τP ((WittVector.constantCoeff).comp j)) (hw : τP.LiesOver w) :
     (tiltSide hB bx h).HasValuesOf V w j :=
@@ -240,6 +242,7 @@ theorem iSup_eq_untiltMaxNorm_of_untiltSide_hasValuesOf {P : UntiltPoint V Λ K 
     obtain ⟨s, hs⟩ := Ideal.Quotient.mk_surjective (D.ι ⟨f, h.mp.1 f hf⟩)
     exact (hw.2 ⟨f, h.mp.1 f hf⟩ s hs).trans (NormFunctionTransfer.seminorm_affineRing_eq_untiltNorm_of_isChartLift V D P j hP ⟨f, h.mp.1 f hf⟩ s hs).symm
 
+omit [FaithfulSMul Λ K] in
 theorem iSup_eq_tiltMaxNorm_of_tiltSide_hasValuesOf {τP : TiltPoint V κ Kb} {j : D.S →+* WittVector p O} {w : LocalSeminorm κ Kb}
     (hP : D.IsChartForm V τP ((WittVector.constantCoeff).comp j))
     (hw : (tiltSide hB bx h).HasValuesOf V w j) : ⨆ f ∈ Tb, w.v f = tiltMaxNorm τP Tb :=

@@ -112,6 +112,7 @@ lemma eval_reduction_applyExtendByZero_eq_of_fixes {δ : S.AA ≃+* S.AA} (u : F
     Finset.sum_congr rfl fun l' _ => by rw [S.applyExtendByZero_one _ (S.K'_AA _ (F.hA t l'))]
   rw [e1, e2]; exact h1
 
+omit [CompleteSpace P] in
 lemma eval_frameActionPolynomial_eq_of_fixes (C : S.CoordinateFrame) {δ : S.AA ≃+* S.AA} (u : Fin m → Desingularization.NonarchimedeanAnalysis.NormResidueField P)
     (hfix : ∀ (r : ℕ) (c : Fin r → S.AA) (h : Fin r → M), (∀ s, (c s : P) ∈ S.K') →
       ‖∑ s, (c s : P) * η (h s)‖ ≤ 1 →

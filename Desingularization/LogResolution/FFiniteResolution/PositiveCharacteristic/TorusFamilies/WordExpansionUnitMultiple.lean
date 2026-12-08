@@ -19,6 +19,7 @@ theorem preserves_and_isUnitMultiple_wordExpansion (hM : BirationalSubalgebras.M
   refine ⟨hA.word_keeps l z.zero_mem hk, fun m hm => hA.word_scales l hk fun p hp => ?_⟩
   exact ((hch.pi c (hM.self C).1 (isOpenIn_self C.var) C.inv).2 z hz p (hmem p hp)).2 m hm
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem inv_mul_coeff_wordExpansion_mem_nonUnitsIn (hb : BirationalSubalgebras.SubalgebraSpecProperties k) (hM : BirationalSubalgebras.ModelProperties k) (hch : ChainProperties k) (hA : PowerSeriesMapProperties k) (hBS : BallRankConditions.BallPresentationCoeffSmall k)
     {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {T : B.K} {N : ℕ} {s : IdealSheaf k A.K} {V : BirationalSpace k A.K}
     {C : TorusVarietyWithBoundary k B.K B.j} {c : PresentationChain C C.X} {J' : IdealSheaf k B.K} (hset : IsBallLocalization A B i T N s V C c J')

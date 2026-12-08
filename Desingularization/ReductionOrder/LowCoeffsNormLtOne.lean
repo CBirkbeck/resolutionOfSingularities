@@ -48,6 +48,7 @@ lemma lowCoeffsNormLtOne_mul {M : ℕ} {u s : PowerSeries P} (hu : HasIntegralCo
           mul_le_mul_of_nonneg_right (hu _) (norm_nonneg _)
       _ < 1 := by rw [one_mul]; exact hsM _ (by omega)
 
+omit [IsUltrametricDist P] in
 lemma reductionOrder_eq_top_of_forall_lowCoeffsNormLtOne {x : PowerSeries P} (h : ∀ M, LowCoeffsNormLtOne M x) : reductionOrder x = ⊤ :=
   reductionOrder_eq_top_iff.2 fun n => h (n + 1) n (by omega)
 

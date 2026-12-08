@@ -21,6 +21,7 @@ lemma isBdd_artinSchreierSubst (m : Fin j) : Desingularization.NonarchimedeanAna
   · exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sub (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_pow (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X _) _) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_mul (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_C _) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X _))
   · exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X _
 
+omit [CharP P p] in
 lemma apply_psi_pBasis_of_artinSchreierSubst (hσ : IsIsometricSubstitution G (artinSchreierSubst p a π) σ) (b : Fin j) :
     σ (G.ψ (G.u b)) = if b = a then G.ψ (G.u a) ^ p - gaussFieldConst G π ^ (p - 1) * G.ψ (G.u a)
       else G.ψ (G.u b) := by

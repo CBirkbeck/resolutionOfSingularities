@@ -58,6 +58,7 @@ variable (Θ : ParametrizedPointMap k (Desingularization.restrict (normValuation
     Θ.act P s = (List.finRange e).foldr (fun i Q => (ℓ i).act Q ![s i]) P)
 include hfold
 
+omit [IsScalarTower k g ↥K] [CompleteSpace (Desingularization.AbsorbingWords.RealHahnSeries κ)] [IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ)] in
 theorem pointClass_act_eq {P : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ} (hP : P ∈ Desingularization.AbsorbingWords.pointsOver k κ (normAbsoluteValue K)) (gP : HasResidueMap ι₀ P) (s : Fin e → Desingularization.AbsorbingWords.RealHahnSeries κ)
     (hs : ∀ i, ‖s i‖ ≤ 1) : ∃ hQ gQ,
     pointClass (normAbsoluteValue K) (Θ.act P s) hQ gQ = Θb (fun i => (s i).coeff 0) (pointClass (normAbsoluteValue K) P hP gP) := by

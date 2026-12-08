@@ -508,6 +508,7 @@ lemma coeff_evalSubst {σ τ : Type} (G : MvPowerSeries σ H) (z : σ → MvPowe
     MvPowerSeries.coeff J (evalSubst G z) =
       ∑' I : σ →₀ ℕ, MvPowerSeries.coeff I G * MvPowerSeries.coeff J (I.prod fun i k => z i ^ k) := rfl
 
+omit [IsUltrametricDist H] in
 lemma evalSubst_restrictYZero {m M1 : ℕ} (G : MvPowerSeries (Fin m ⊕ Fin M1) H) (zX : Fin m → MvPowerSeries (Fin m) H) :
     evalSubst G (Sum.elim zX fun _ => 0) = evalSubst (restrictYZero G) zX := by
   classical
@@ -537,6 +538,7 @@ lemma evalSubst_restrictYZero {m M1 : ℕ} (G : MvPowerSeries (Fin m ⊕ Fin M1)
   rw [Finsupp.prod_mapDomain_index (fun _ => pow_zero _) (fun _ _ _ => pow_add _ _ _)]
   rfl
 
+omit [IsUltrametricDist H] in
 lemma evalSubst_coe_eq_aeval {σ τ : Type} (P : MvPolynomial σ H) (z : σ → MvPolynomial τ H) :
     evalSubst (P : MvPowerSeries σ H) (fun i => (z i : MvPowerSeries τ H)) =
       ((MvPolynomial.aeval z P : MvPolynomial τ H) : MvPowerSeries τ H) := by
@@ -783,6 +785,7 @@ omit [IsUltrametricDist H] in
 lemma supNorm_le {g : MvPowerSeries (Fin F.m) H} {s : ℝ} (h : ∀ J, ‖MvPowerSeries.coeff J g‖ ≤ s) :
     Desingularization.NonarchimedeanAnalysis.supNorm g ≤ s := ciSup_le h
 
+omit [IsUltrametricDist H] in
 lemma residueNormModXZeroSubOne_le (T : E →+* H) (g : MvPowerSeries (Fin F.m) H) (q : Fin F.nf → MvPowerSeries (Fin F.m) H)
     (q0 : MvPowerSeries (Fin F.m) H) (hq : ∀ i, Desingularization.NonarchimedeanAnalysis.IsRestricted (q i)) (hq0 : Desingularization.NonarchimedeanAnalysis.IsRestricted q0) {s : ℝ} (hs : 0 ≤ s)
     (h : ∀ J, ‖MvPowerSeries.coeff J (g + ∑ i, q i * MvPowerSeries.map T (F.relationsAtZero i) +

@@ -81,6 +81,7 @@ theorem quotientMk_X_pow (t : Fin n → R) (i : Fin n) : quotientMk q t (X i ^ q
   rw [← (quotientMk q t).commutes, Ideal.Quotient.mkₐ_eq_mk, Ideal.Quotient.eq]
   exact Ideal.subset_span ⟨i, rfl⟩
 
+omit [NeZero q] in
 theorem quotientMk_prodXPow (t : Fin n → R) (e : Fin n → ℕ) :
     quotientMk q t (prodXPow e) = prodPow t (fun i => e i / q) • quotientMk q t (prodXPow (fun i => e i % q)) := by
   have h : (prodXPow e : MvPolynomial (Fin n) R) = ∏ i, (X i ^ (e i % q) * (X i ^ q) ^ (e i / q)) := by
@@ -209,6 +210,7 @@ theorem liftEvalOfPowEq_quotientMk (t θ : Fin n → R) (hθ : ∀ i, θ i ^ q =
   rw [liftEvalOfPowEq, Ideal.Quotient.liftₐ_apply, Ideal.Quotient.mkₐ_eq_mk]
   exact Ideal.Quotient.lift_mk _ _ _
 
+omit [NeZero q] in
 theorem pow_apply_quotientMk_X_and_apply_eq_aeval (t : Fin n → R) (ψ : (MvPolynomial (Fin n) R ⧸ idealXPowSub q t) →ₐ[R] R) :
     (∀ i, ψ (quotientMk q t (X i)) ^ q = t i) ∧ ∀ g, ψ (quotientMk q t g) = aeval (fun i => ψ (quotientMk q t (X i))) g := by
   refine ⟨fun i => ?_, fun g => ?_⟩

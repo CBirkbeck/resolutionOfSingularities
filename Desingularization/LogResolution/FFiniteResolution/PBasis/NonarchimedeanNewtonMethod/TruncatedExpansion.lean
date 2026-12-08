@@ -52,6 +52,7 @@ theorem valuation_prod_taylorPoint_pow_le_one {U : β → E} (h0 : ∀ i, w (c0 
   rw [map_prod]
   exact Finset.prod_le_one fun i _ => by rw [map_pow]; exact pow_le_one' (valuation_taylorPoint_le_one w h0 hU i) _
 
+omit [Field kst] in
 theorem valuation_aeval_truncatedExpansion_le_one (h1 : ∀ c, w (alK c : E) ≤ 1) (h0 : ∀ i, w (c0 i : E) ≤ 1) {U : β → E} (hU : ∀ k, w (U k) ≤ 1)
     (n : ℕ) (c : kst) : w (aeval U (truncatedExpansion p K0 eI ex c0 alK n c)) ≤ 1 := by
   induction n generalizing c with
@@ -101,6 +102,7 @@ theorem valuation_aeval_truncatedExpansion_sub_le (h1 : ∀ c, w (alK c : E) ≤
       calc w a' * w (b ^ p - b' ^ p) ≤ 1 * d := mul_le_mul' (valuation_prod_taylorPoint_pow_le_one w h0 hU' I) (by simpa using h2)
         _ = d := one_mul d
 
+omit [Field kst] [DecidableEq α] [DecidableEq β] in
 theorem aeval_truncatedExpansion_mem (S : Subring E) (h1 : ∀ c, (alK c : E) ∈ S) (h0 : ∀ i, (c0 i : E) ∈ S) {U : β → E}
     (hU : ∀ k, U k ∈ S) (n : ℕ) (c : kst) : aeval U (truncatedExpansion p K0 eI ex c0 alK n c) ∈ S := by
   induction n generalizing c with

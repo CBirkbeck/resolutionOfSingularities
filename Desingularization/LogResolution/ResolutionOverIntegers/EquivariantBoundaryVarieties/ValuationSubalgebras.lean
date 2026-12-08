@@ -87,6 +87,7 @@ theorem exists_isValuationSubalgebra_dominates {R : Subalgebra k K} (hR : IsLoca
     IsUnit.of_mul_eq_one (⟨x⁻¹, hu.2.2⟩ : B.toSubring) (Subtype.ext (mul_inv_cancel₀ hu.2.1))
   exact ⟨hxR, hu.2.1, inv_mem_of_isUnit (hloc.map_nonunit _ hunit)⟩
 
+omit [FaithfulSMul k K] in
 theorem isIntegral_iff_forall_isValuationSubalgebra {A : Subalgebra k K} {x : K} :
     IsIntegral A x ↔ ∀ O, IsValuationSubalgebra O → A ≤ O → x ∈ O := by
   constructor

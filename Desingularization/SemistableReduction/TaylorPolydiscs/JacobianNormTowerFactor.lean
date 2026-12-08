@@ -14,6 +14,7 @@ lemma isInt_X (m : Fin j) : Desingularization.NonarchimedeanAnalysis.Polydisc.Ha
   rw [coeff_X]
   split_ifs <;> simp
 
+omit [IsUltrametricDist P] in
 lemma isAut_X : Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydiscAutomorphism (fun m => (X m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) :=
   ⟨fun m => ⟨isInt_X m, by simp⟩, by rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.jacobian_X]; simp⟩
 

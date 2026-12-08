@@ -17,6 +17,7 @@ namespace TraceLocalData
 variable {p : Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.CohenPowerSeriesBase.{u}} [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] {K : Type u} [Field K] [Algebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K] [FaithfulSMul (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K]
   {h : ComponentSetting p K} [TrivialAlgebraCondition (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) h.KH] (d : TraceLocalData h)
 
+omit [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) K] [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem isChartPoint_point : IsChartPoint d.R := by
   obtain ⟨chart, hA0, hRA0, -⟩ := exists_isNormalAffineChart_of_mem (isNormalVariety_modelSpace h) d.hRW
   exact ⟨chart, hA0, hRA0⟩
@@ -35,12 +36,16 @@ def residueRingHom : d.R →+* d.residuePoint := restrictResidueMap h.ρ d.hRO
 omit [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) K] [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem residueHom_surjective : Function.Surjective d.residueRingHom := restrictResidueMap_surjective h.ρ d.hRO
 
+omit [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) K] [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem ker_residueHom_eq_span : RingHom.ker d.residueRingHom = Ideal.span {d.regularParameters (Sum.inl d.i)} := ker_restrictResidueMap_eq_span h d.hRO d.C d.hS d.i d.hiff
 
+omit [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) K] [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem residueHom_boundaryEquation (l : Fin d.C.r) : ((d.residueRingHom (d.regularParameters (Sum.inl l)) : d.residuePoint) : h.KH) = d.residueBoundaryEquation l := rfl
 
+omit [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) K] [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem residueHom_parameter (j : Fin d.C.c) : ((d.residueRingHom (d.regularParameters (Sum.inr j)) : d.residuePoint) : h.KH) = d.residueParameter j := rfl
 
+omit [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem isLocalRing_residuePoint : IsLocalSubalgebra d.residuePoint := ResidueMapLift.isLocalSubalgebra_residueSubalgebra h.res d.hRO (Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.BoundedMonomialCoordinates.RestrictResidueMap.isLocalSubalgebra_of_mem (isNormalVariety_modelSpace h) d.hRW)
 
 instance instIsLocalRingResiduePoint : IsLocalRing d.residuePoint := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.ChartLocalizationAway.isLocalRing_of_isLocalSubalgebra d.isLocalRing_residuePoint
@@ -81,6 +86,7 @@ theorem span_generators_eq_maximalIdeal : Ideal.span d.maximalIdealGenerators = 
         simp
     · exact Ideal.subset_span (Or.inr ⟨j, rfl⟩)
 
+omit [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) K] [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem val_image_generators : Subtype.val '' d.maximalIdealGenerators = Set.range d.residueOtherBoundaryEquation ∪ Set.range d.residueParameter := by
   rw [maximalIdealGenerators, Set.image_union, ← Set.range_comp, ← Set.range_comp]
   rfl

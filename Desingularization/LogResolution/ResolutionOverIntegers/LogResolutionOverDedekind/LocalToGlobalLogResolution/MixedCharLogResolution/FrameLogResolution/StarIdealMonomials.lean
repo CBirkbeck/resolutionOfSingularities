@@ -16,6 +16,7 @@ omit [FaithfulSMul k K] in
 theorem laurentMonomial_mem_of_isToricLogChart (h : IsToricLogChart T π A e Q y W a₀) {a : Fin r → ℤ} (ha : a ∈ Q) : laurentMonomial e a ∈ A :=
   h.2.2.2.2.2.1 a ha
 
+omit [FaithfulSMul k K] in
 theorem laurentMonomial_mem_boundaryMonoid_of_isToricLogChart (h : IsToricLogChart T π A e Q y W a₀) {R : Subalgebra k K} (hR : R ∈ spec A) (hπ : π R ⊆ R)
     {a : Fin r → ℤ} (ha : a ∈ Q) : laurentMonomial e a ∈ boundaryMonoid π R := by
   have hAR := le_of_mem_spec hR

@@ -33,6 +33,7 @@ omit [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ] in
 theorem mem_supportImageRing (zz : ym.η) (hy : ym.ρ zz ∈ xm.η) (hb : xm.ρ ⟨_, hy⟩ ∈ w'.R) : (zz : S.KY) ∈ ambientLocalRingOverSupport ym xm w' :=
   mem_preimage_of_mem (x := zz) (mem_preimage_of_mem (x := ⟨_, hy⟩) hb)
 
+omit [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ] in
 theorem not_isUnitIn_supportImageRing (zz : ym.η) (hy : ym.ρ zz ∈ xm.η) (hb : xm.ρ ⟨_, hy⟩ ∈ w'.R) (h0 : w'.v (xm.ρ ⟨_, hy⟩) = 0) :
     ¬ IsUnitIn (ambientLocalRingOverSupport ym xm w') (zz : S.KY) :=
   not_isUnitIn_preimage (x := zz) (mem_supportImageRing zz hy hb) (not_isUnitIn_preimage (x := ⟨_, hy⟩) (mem_preimage_of_mem (x := ⟨_, hy⟩) hb) ((w'.supp _ hb).1 h0))

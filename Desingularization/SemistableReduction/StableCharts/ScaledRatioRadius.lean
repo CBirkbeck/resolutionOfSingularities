@@ -30,6 +30,7 @@ theorem isGaussTuple_parameter_pushVariables (Y : PushedEmbedding X) : IsGaussTu
     convert this using 1 <;> funext i <;> simp [Fin.append_left]
   exact MonomialElements.isGaussTuple_of_le le_sup_left h5
 
+omit [CompleteSpace Ω] in
 theorem nnnorm_parameter (Y : PushedEmbedding X) : ‖Y.u‖₊ = Y.ru := (ProductChartPushforward.nnnorm_pushedEmbedding_variables Y).1
 
 omit [CompleteSpace Ω] in
@@ -42,6 +43,7 @@ theorem nnnorm_fourthNormalizer_lt_parameterNorm (Y : PushedEmbedding X) : ‖((
 omit [CompleteSpace Ω] in
 theorem radius_pos (Y : PushedEmbedding X) : 0 < radius Y := mul_pos (inv_pos.2 Y.ru_pos) (nnNorm_pos.2 (PushedEmbedding.fourthNormalizer_ne_zero X))
 
+omit [CompleteSpace Ω] in
 theorem radius_le_one (Y : PushedEmbedding X) : radius Y ≤ 1 := by
   unfold radius
   rw [inv_mul_le_iff₀ Y.ru_pos, mul_one]

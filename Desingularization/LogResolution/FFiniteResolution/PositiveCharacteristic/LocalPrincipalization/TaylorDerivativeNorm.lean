@@ -25,6 +25,7 @@ theorem coeff_mem_spanIn_of_isLogTaylorTranslation (L : CommutativeAlgebraHypoth
   rintro x ⟨e, he, rfl⟩
   exact ⟨f, hf, e, he, rfl⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem derivNormAndBallSupViaTaylor_of_familyHypotheses (L : CommutativeAlgebraHypotheses k) (FC : FamilyHypotheses k) : DerivNormAndBallSupViaTaylor k := by
   intro K _ _ j F s J hs hJ w hw R hR c τ h0 hT
   obtain ⟨huniq, hpt, hπ, hJR⟩ := isCenterOnModel_unique_isPoint_pullback_subset L F hs hJ hw hR

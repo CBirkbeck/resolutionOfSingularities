@@ -47,6 +47,7 @@ theorem isIntegral_of_mem_normalization (A : Subalgebra k K'') {x : K''} (hx : x
   have h : normalization A ≤ (integralClosure A K'').restrictScalars k := Algebra.adjoin_le fun y hy => hy
   exact h hx
 
+omit [FaithfulSMul k K'] [FaithfulSMul k K''] in
 theorem comapBase_normalization_le {T : K''} (hT : Transcendental K' T) {A : Subalgebra k K''}
     (hA : IsWeightInvariant (K' := K') T A)
     {X : Subalgebra k K'} (hAX : comapBase (K := K') A ≤ X) (hX : IsNormal X) :

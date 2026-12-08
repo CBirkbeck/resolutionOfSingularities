@@ -107,6 +107,7 @@ noncomputable def reindexInl {ι κ : Type*} {a : ℕ} (e : ι ≃ κ) (G : MvPo
     MvPowerSeries (κ ⊕ Fin a) F₁ :=
   fun p => coeff (Finsupp.equivMapDomain (Equiv.sumCongr e.symm (Equiv.refl _)) p) G
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 lemma memIntegralSubstSeries_substInl {ι : Type*} [Fintype ι] {a : ℕ} (y : ι → Ω) (hy : ∀ i, ‖y i‖ < 1)
     (G : MvPowerSeries (ι ⊕ Fin a) F₁) : MemIntegralSubstSeries F₁ (substInl F₁ y G) := by
   classical
@@ -193,6 +194,7 @@ lemma prodLinearFormsPow_map_subtype {a : ℕ} (A : Matrix (Fin a) (Fin a) F₁)
     prodLinearFormsPow (A.map (↑) : Matrix (Fin a) (Fin a) Ω) d = MvPolynomial.map F₁.subtype (prodLinearFormsPow A d) := by
   rw [← prodLinearFormsPow_map]; rfl
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 lemma norm_coeff_prodLinearFormsPow_le_one (hF : IsCoefficientField F₁) {a : ℕ} (A : Matrix (Fin a) (Fin a) F₁)
     (d n : Fin a →₀ ℕ) :
     ‖MvPolynomial.coeff n (prodLinearFormsPow (A.map (↑) : Matrix (Fin a) (Fin a) Ω) d)‖ ≤ 1 := by
@@ -299,6 +301,7 @@ lemma memIntegralSubstSeries_linearSubst (hF : IsCoefficientField F₁) {a : ℕ
   rw [substPoint_eq_substInl, linearSubst_substInl hF y hy]
   exact memIntegralSubstSeries_substInl y hy _
 
+omit [CompleteSpace Ω] in
 lemma norm_coeff_substInl_le_one (hF : IsCoefficientField F₁) {ι : Type*} [Fintype ι] {a : ℕ} (y : ι → Ω)
     (hy : ∀ i, ‖y i‖ < 1) (G : MvPowerSeries (ι ⊕ Fin a) F₁) (m : Fin a →₀ ℕ) :
     ‖coeff m (substInl F₁ y G)‖ ≤ 1 := by
@@ -771,6 +774,7 @@ section
 variable {Ω : Type u} [NontriviallyNormedField Ω] [IsUltrametricDist Ω] [CompleteSpace Ω]
   {F₁ : Subfield Ω}
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 lemma evalInlZero_linearChangeInr {ι : Type*} {a : ℕ} (A : Matrix (Fin a) (Fin a) F₁) (G : MvPowerSeries (ι ⊕ Fin a) F₁) :
     evalInlZero (linearChangeInr A G) = linearChangeSeries A (evalInlZero G) := by
   refine MvPowerSeries.ext (fun n => ?_)

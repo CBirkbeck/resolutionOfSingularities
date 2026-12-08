@@ -17,6 +17,7 @@ variable {p : ℕ} [hp : Fact p.Prime] {n : ℕ} {S : Type u} [CommRing S] {C : 
 variable (C) in
 def quotientPowMap {M M' : ℕ} (h : M ≤ M') : QuotientPow C M' →+* QuotientPow C M := Ideal.Quotient.factor (Ideal.pow_le_pow_right h)
 
+omit [DecidableEq G] in
 theorem mapRingHom_quotientPowMap_mem_definingIdealGroupAlgebra {M M' : ℕ} (h : M ≤ M') {x : QuotientPowGroupAlgebra C G M'} (hx : x ∈ definingIdealGroupAlgebra C G M') : mapRingHom G (quotientPowMap C h) x ∈ definingIdealGroupAlgebra C G M := by
   have hJ : Ideal.Quotient.mk (C.completionIdeal ^ M) (C.definingEquation p) ∈ definingIdeal C M := by simpa using mk_definingEquation_mul_mem_definingIdeal C M 1
   have h1 : definingIdealGroupAlgebra C G M' ≤ (definingIdealGroupAlgebra C G M).comap (mapRingHom G (quotientPowMap C h)) := by

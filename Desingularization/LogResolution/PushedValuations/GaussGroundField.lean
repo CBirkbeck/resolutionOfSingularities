@@ -51,6 +51,7 @@ theorem algHom_apply_eq_embedding_of_coe_eq (Y : PushedValuationWithFamilies X) 
     Subtype.ext (by rw [IntermediateField.coe_inclusion]; exact e.symm)
   rw [h, h1]
 
+omit [IsUltrametricDist Ω] in
 theorem algHom_apply_eq_tuple_of_coe_eq {m : ℕ} {L : IntermediateField k Ω} {b : Fin m → Ω} (ψ : adjoinTuple L b →ₐ[k] Ω)
     (h2 : ∀ i, ψ ⟨b i, mem_adjoinTuple _ b i⟩ = b i) :
     ∀ i (f' : adjoinTuple L b), (f' : Ω) = b i → ψ f' = b i := by

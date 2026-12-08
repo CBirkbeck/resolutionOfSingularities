@@ -8,6 +8,7 @@ variable {Λ : Type u} [CommRing Λ] {K K' L L₁ : Type u} [Field K] [Field K']
   [Algebra K K'] [IsScalarTower Λ K K'] [Field L] [Field L₁] [Algebra Λ L] [Algebra Λ L₁] [Algebra L L₁]
   [IsScalarTower Λ L L₁] (η : Subalgebra Λ K) (T : K') (ρ : η →ₐ[Λ] L) (T₁ : L₁) (hT : Transcendental K T)
 
+omit [Algebra Λ L₁] [IsScalarTower Λ L L₁] in
 theorem evalAtT_mem_spanIn_nonUnitsIn (a : η[X]) (ha : ∀ i, ρ (a.coeff i) = 0) (hρ : ∀ x, ρ x = 0 ↔ ¬ IsUnitIn η (x : K)) :
     evalAtT η T a ∈ spanIn (localizationAtResidueKernel η T ρ T₁ hT) ((algebraMap K K') '' nonUnitsIn η) := by
   rw [evalAtT, coe_eval₂RingHom, eval₂_eq_sum, Polynomial.sum_def]

@@ -74,6 +74,7 @@ theorem incl_comp_incl (Y : CubeSystem k) {R S T : Finset Desingularization.Patc
     (Y.i h').comp (Y.i h) = Y.i h'' :=
   AlgHom.ext fun f => Y.i_i h h' f
 
+omit [Desingularization.PerfectBaseField k] in
 theorem cubeSquare_cubeVariables_adjoinedVarSet (Y : CubeSystem k) (i : ℕ) {υ : Type} [Fintype υ] (N : υ → ℕ) (hN : ∀ a, 0 < N a) :
     CubeSquare (Y.A ∅) (Y.A (Desingularization.Patching.cubeVariables i)) (Y.A (adjoinedVarSet N)) (Y.A (Desingularization.Patching.cubeVariables i ∪ adjoinedVarSet N)) (Y.i (Finset.empty_subset _))
       (fun b : ↥(Desingularization.Patching.cubeVariables i) => Y.μ b.1 b.2) (Y.i (Finset.empty_subset _)) (fun a => Y.μ (adjoinedVar N a) (adjoinedVar_mem_adjoinedVarSet N a)) N

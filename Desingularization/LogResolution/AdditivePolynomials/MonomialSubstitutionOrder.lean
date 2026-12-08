@@ -19,6 +19,7 @@ lemma hasOrderAtLeast_pow_sub {D : ℕ} {a b : Desingularization.NonarchimedeanA
     have h2 := (hb.pow k).mul hab
     refine Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast.add (fun J hJ => h1 J (by omega)) (fun J hJ => h2 J (by simp at hJ ⊢; omega))
 
+omit [IsUltrametricDist P] in
 lemma hasOrderAtLeast_prod_sub {D : ℕ} {ρ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (h0 : ∀ m, constantCoeff (ρ m) = 0)
     (he : ∀ m, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast (D + 1) (ρ m - X m)) (I : Fin j → ℕ) (s : Finset (Fin j)) :
     Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast (D + ∑ m ∈ s, I m) (∏ m ∈ s, ρ m ^ I m - ∏ m ∈ s, (X m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) ^ I m) := by
@@ -71,6 +72,7 @@ end
 section
 variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P]
 
+omit [IsUltrametricDist P] in
 lemma coeff_comp_eq_sum {ρ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (h0 : ∀ m, constantCoeff (ρ m) = 0) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)
     (J : Fin j →₀ ℕ) :
     coeff J (Desingularization.NonarchimedeanAnalysis.Polydisc.comp ρ f) = ∑ I ∈ (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.finite_setOf_degree_le (σ := Fin j) J.degree).toFinset,

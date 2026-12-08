@@ -112,6 +112,7 @@ theorem pow_mem_piece_snoc {j : ℕ} (G : TorusGrading k K'' (j + 1)) {T : K''} 
     rw [pow_succ, ← snoc_natCast_add_single_last]
     exact G.mul _ _ _ _ ih hT
 
+omit [FaithfulSMul k K''] in
 theorem exists_pow_mem_weightIdealProduct {j : ℕ} (G : TorusGrading k K'' (j + 1)) (r : ℕ) {T : K''}
     (hT : T ∈ G.pc (Pi.single (Fin.last j) 1)) {R : Subalgebra k K''} (hTR : T ∈ R) : ∃ n : ℕ, T ^ n ∈ weightIdealProduct G r R := by
   refine MonomialIdealLocalization.weightIdealProduct_induction G r (fun J => ∃ n : ℕ, T ^ n ∈ J R) ⟨0, ?_⟩ (fun l J ⟨n, hn⟩ => ⟨l + n, ?_⟩)
@@ -120,6 +121,7 @@ theorem exists_pow_mem_weightIdealProduct {j : ℕ} (G : TorusGrading k K'' (j +
   · rw [pow_add]
     exact Submodule.subset_span ⟨T ^ l, Submodule.subset_span ⟨pow_mem hTR l, 0, pow_mem_piece_snoc G hT l⟩, T ^ n, hn, rfl⟩
 
+omit [FaithfulSMul k K''] in
 theorem var_last_mem_of_isOpenSubspace {F₀ : EquivariantBoundaryVariety k K 0} {l : ℕ} (X'' : FrameOverBase F₀ (l + 1) K'') {T : K''} (hT : X''.v (Fin.last l) = T)
     {Wp Vp : PointSpace k K''} (hWp : X''.F.IsBlowupModel Wp) (hVp : IsOpenSubspace Vp Wp) {R : Subalgebra k K''} (hR : R ∈ Vp) :
     T ∈ R := by

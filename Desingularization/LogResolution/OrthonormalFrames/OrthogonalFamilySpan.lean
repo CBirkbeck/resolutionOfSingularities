@@ -26,6 +26,7 @@ private theorem mem_span_of_mem_adjoin (Kc : Subfield E) (A : Subring E) {s : E}
   have h : Submonoid.closure (A : Set E) ≤ A.toSubmonoid := Submonoid.closure_le.2 (fun y hy => hy)
   exact h ha
 
+omit [IsUltrametricDist E] in
 private theorem inv_mem_adjoin_of_forall_mem_span (Kc : Subfield E) (A : Subring E) {d : ℕ} (b : Fin d → E)
     (hA : ∀ a ∈ A, a ∈ Submodule.span Kc (Set.range b)) {z : E} (hz : z ∈ A) :
     z⁻¹ ∈ Algebra.adjoin Kc (A : Set E) := by

@@ -34,6 +34,7 @@ lemma apply_mul_inv_eq_one (h : IsApproxTaylorHom N K' C φ₁ ε) {f : P} (hfC 
   rw [← PowerSeries.coeff_zero_eq_constantCoeff_apply, (h.one f hfC hf1.le).2]
   intro h0; rw [h0, norm_zero] at hf1; exact zero_ne_one hf1
 
+omit [IsUltrametricDist P] in
 lemma apply_pow_mul_inv_pow_eq_one (h : IsApproxTaylorHom N K' C φ₁ ε) {f : P} (hfC : f ∈ C) (hf1 : ‖f‖ = 1) (n : ℕ) :
     φ₁ f ^ n * (φ₁ f)⁻¹ ^ n = 1 := by
   rw [← mul_pow, apply_mul_inv_eq_one h hfC hf1, one_pow]

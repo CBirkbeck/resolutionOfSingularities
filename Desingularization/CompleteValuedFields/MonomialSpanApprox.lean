@@ -62,7 +62,7 @@ lemma coeff_sum_smul_X (x : Fin n → P) (J : Fin n →₀ ℕ) :
   classical
   simp only [map_sum, coeff_smul, coeff_X, smul_eq_mul, mul_ite, mul_one, mul_zero]
 
-omit hX hp hP in
+omit hX hp hP [IsUltrametricDist P] in
 lemma coeff_single_sum_smul_X (x : Fin n → P) (l : Fin n) :
     coeff (Finsupp.single l 1) (∑ l, x l • X l : MvPowerSeries (Fin n) P) = x l := by
   classical
@@ -72,7 +72,7 @@ lemma coeff_single_sum_smul_X (x : Fin n → P) (l : Fin n) :
     intro h; exact hb (Finsupp.single_left_injective one_ne_zero h).symm
   · simp
 
-omit hX hp hP in
+omit hX hp hP [IsUltrametricDist P] in
 lemma coeff_sum_smul_X_of_ne_single (x : Fin n → P) (J : Fin n →₀ ℕ) (hJ : ∀ l, J ≠ Finsupp.single l 1) :
     coeff J (∑ l, x l • X l : MvPowerSeries (Fin n) P) = 0 := by
   rw [coeff_sum_smul_X]; exact Finset.sum_eq_zero fun l _ => ite_eq_right (hJ l)

@@ -59,6 +59,7 @@ lemma exists_point_idealNorm_eq_ballSup (C : OrderCalculus k) {A : LocalizedFram
   obtain ⟨η, hη, R', hR', -, hg', -, -, hJ⟩ := C.ballPt A.K A.j A.F s A.pp hs.1 w hw R hR hgood r h0 h1
   exact ⟨η, hη, ⟨R', hR', hg'⟩, hJ⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 lemma isStable_integralClosureIdeal (L : CommutativeAlgebraHypotheses k) (FC : FamilyHypotheses k) {A : LocalizedFrame k} {W : IdealSheaf k A.K} (hW : A.IsStable W) : A.IsStable (Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.integralClosureIdeal W) ∧ BallFamilies.IsStrictlyStable A.c A.space (Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.integralClosureIdeal W) := by
   have hInv : BallFamilies.IsStable A.c A.space W := ⟨hW.1.1, hW.1.2.1, hW.2⟩
   have hE : BallFamilies.IsEquivariant A.c A.space := (FC.chainProperties.isEquivariant_and_blowup_of_isStable A.c A.F.var A.F.inv hInv).1

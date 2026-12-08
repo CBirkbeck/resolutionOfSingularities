@@ -38,6 +38,7 @@ theorem isLocalization_fractionField :
   · simpa using (IsFractionRing.injective A' L' h)
 
 include A in
+omit [FaithfulSMul A A'] in
 theorem finite_fractionField [Module.Finite A A'] : Module.Finite K' L' := by
   haveI := isLocalization_fractionField (A := A) (A' := A') (K' := K') (L' := L')
   exact Module.Finite.of_isLocalization A A' (nonZeroDivisors A)

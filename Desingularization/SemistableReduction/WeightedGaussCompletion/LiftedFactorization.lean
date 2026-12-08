@@ -7,6 +7,7 @@ namespace Desingularization.SemistableReduction.AdditivePolynomials.NearlyInvari
 
 variable {K : Type u} [NormedField K] [IsUltrametricDist K]
 
+omit [IsUltrametricDist K] in
 theorem exists_map_subtype_eq_of_coeffsMem (H : Subfield K) {F : K[X]} (hF : CoeffsMem H F) : ∃ FH : H[X], FH.map H.subtype = F := by
   obtain ⟨FH, h⟩ := mem_lifts_of_coeffsMem hF
   rw [coe_mapRingHom] at h

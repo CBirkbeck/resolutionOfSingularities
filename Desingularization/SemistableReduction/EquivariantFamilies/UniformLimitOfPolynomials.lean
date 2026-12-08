@@ -22,9 +22,11 @@ theorem coeffsMem_iff_mem_lifts {p : Polynomial Ω} : CoeffsMem R p ↔ p ∈ Po
   rw [Polynomial.lifts_iff_coeff_lifts]
   exact ⟨fun h n => ⟨⟨_, h n⟩, rfl⟩, fun h n => by obtain ⟨c, hc⟩ := h n; rw [← hc]; exact c.2⟩
 
+omit [IsUltrametricDist Ω] in
 theorem CoeffsMem.add {p q : Polynomial Ω} (hp : CoeffsMem R p) (hq : CoeffsMem R q) : CoeffsMem R (p + q) :=
   coeffsMem_iff_mem_lifts.2 (add_mem (coeffsMem_iff_mem_lifts.1 hp) (coeffsMem_iff_mem_lifts.1 hq))
 
+omit [IsUltrametricDist Ω] in
 theorem CoeffsMem.mul {p q : Polynomial Ω} (hp : CoeffsMem R p) (hq : CoeffsMem R q) : CoeffsMem R (p * q) :=
   coeffsMem_iff_mem_lifts.2 (mul_mem (coeffsMem_iff_mem_lifts.1 hp) (coeffsMem_iff_mem_lifts.1 hq))
 
@@ -54,9 +56,11 @@ theorem norm_eval_sub_eval_le_of_coeffsMem {p : Polynomial Ω} (hR : ∀ f ∈ R
   normValuation_le_iff.1 (Desingularization.SemistableReduction.LocalMonomialization.valuation_eval_sub_le (w := FormalFlows.normValuation Ω) (fun i => normValuation_le_one_iff.2 (hR _ (hp i)))
     (normValuation_le_one_iff.2 ha) (normValuation_le_one_iff.2 hb))
 
+omit [IsUltrametricDist Ω] in
 theorem isUniformLimitOfPolynomials_const {c : Ω} (hc : c ∈ R) : IsUniformLimitOfPolynomials R s₀ fun _ => c :=
   fun ε hε => ⟨C c, coeffsMem_C hc, fun b _ => by simpa using hε.le⟩
 
+omit [IsUltrametricDist Ω] in
 theorem isUniformLimitOfPolynomials_id : IsUniformLimitOfPolynomials R s₀ fun b => b :=
   fun ε hε => ⟨X, coeffsMem_X, fun b _ => by simpa using hε.le⟩
 
@@ -68,6 +72,7 @@ theorem isUniformLimitOfPolynomials_add {F G : Ω → Ω} (hF : IsUniformLimitOf
   rw [eval_add, add_sub_add_comm]
   exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le (hp' b hb) (hq' b hb))
 
+omit [IsUltrametricDist Ω] in
 theorem isUniformLimitOfPolynomials_neg {F : Ω → Ω} (hF : IsUniformLimitOfPolynomials R s₀ F) : IsUniformLimitOfPolynomials R s₀ fun b => -F b := fun ε hε => by
   obtain ⟨p, hp, hp'⟩ := hF ε hε
   refine ⟨-p, hp.neg, fun b hb => ?_⟩

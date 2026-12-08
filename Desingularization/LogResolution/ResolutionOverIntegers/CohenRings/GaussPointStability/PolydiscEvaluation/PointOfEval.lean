@@ -75,6 +75,7 @@ theorem one_mem_boundaryIdeal_pointOfEval_support (hfU : IsUnitIn (pointOfEval S
   rw [inv_mul_cancel₀ hne] at h'
   exact h'
 
+omit [FaithfulSMul k K] in
 theorem pointOfEval_eval_toExtensionField {q : PolydiscPoint p O S.c.n l} (he : IsEvalAt V S.c S.J S.vb X'.v q ξ e) (a : S.c.A) (s : S.c.S)
     (hs : Ideal.Quotient.mk _ s = S.c.fch.ι a) (h : toExtensionField (K' := K') S.c a ∈ (pointOfEval S hRL ξ hξ e hadm hbdd).R) :
     (pointOfEval S hRL ξ hξ e hadm hbdd).η ⟨toExtensionField S.c a, h⟩ =

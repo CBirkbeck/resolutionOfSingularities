@@ -38,6 +38,7 @@ theorem algebraMap_mem_range_stalkToField (x : S) (c : k) : algebraMap k K c ∈
   simp only [stalkToField, RingHom.comp_apply]
   exact congrArg M.φ (stalkToFunctionField_germ (show x ∈ (⊤ : S.Opens) from trivial) _)
 
+omit [FaithfulSMul k K] in
 theorem mem_point_iff {x : S} {y : K} : y ∈ M.point x ↔ ∃ a, stalkToField M x a = y := by
   constructor
   · intro hy

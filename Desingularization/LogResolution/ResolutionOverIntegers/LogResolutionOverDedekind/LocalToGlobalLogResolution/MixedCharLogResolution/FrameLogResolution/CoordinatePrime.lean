@@ -17,6 +17,7 @@ section
 variable {p : Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.CohenPowerSeriesBase.{u}} [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] {K : Type u} [Field K] [Algebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K] [FaithfulSMul (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K]
   {h : ComponentSetting p K} [TrivialAlgebraCondition (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) h.KH] (d : TraceLocalData h)
 
+omit [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) K] [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem boundaryGenerator_notMem_of_isPrime {bn : Fin d.C.r → ℕ} {uB : d.R} (hu : IsUnit uB) (hg : (⟨d.g, d.boundaryGenerator_mem_point⟩ : d.R) = uB * ∏ l, boundaryCoord d l ^ bn l)
     {P : Ideal d.R} (hP : P.IsPrime) (hx : ∀ m, bn m ≠ 0 → boundaryCoord d m ∉ P) : (⟨d.g, d.boundaryGenerator_mem_point⟩ : d.R) ∉ P := by
   rw [hg]

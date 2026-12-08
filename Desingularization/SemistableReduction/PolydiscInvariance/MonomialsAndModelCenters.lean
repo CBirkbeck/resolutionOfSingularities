@@ -20,6 +20,7 @@ omit [Desingularization.PerfectBaseField k] in
 theorem isMonomial_mul {R : Subalgebra k K} {p m m' : K} (h : IsMonomialFor R p m) (h' : IsMonomialFor R p m') : IsMonomialFor R p (m * m') :=
   ⟨mul_mem h.1 h'.1, mul_ne_zero h.2.1 h'.2.1, mem_radical_singleton_mul h.2.2 h'.2.2⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isMonomial_prod {R : Subalgebra k K} {p : K} (hp : p ∈ R) (s : Finset K) (f : K → K) (h : ∀ e ∈ s, IsMonomialFor R p (f e)) :
     IsMonomialFor R p (∏ e ∈ s, f e) :=
   Finset.prod_induction _ (IsMonomialFor R p) (fun _ _ h h' => isMonomial_mul h h') (isMonomial_one hp) h

@@ -22,6 +22,7 @@ omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isUnitMultiple_one {S : Subalgebra k K} (τ : PowerSeriesHom k K σ) : IsUnitMultiple (S : Set K) τ 1 :=
   ⟨1, fun d => by classical rw [coeff_one]; split_ifs <;> simp [one_mem S, zero_mem S], by simp, by simp⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isUnitMultiple_mul {S : Subalgebra k K} {τ : PowerSeriesHom k K σ} {m m' : K} (h : IsUnitMultiple (S : Set K) τ m)
     (h' : IsUnitMultiple (S : Set K) τ m') : IsUnitMultiple (S : Set K) τ (m * m') := by
   obtain ⟨u, hu, hu1, hτ⟩ := h

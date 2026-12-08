@@ -58,6 +58,7 @@ lemma not_dvd_sub_of_ne_mod {q a i : ℕ} (hi : i < q) (hle : i ≤ a) (hne : i 
   rw [Nat.ModEq, Nat.mod_eq_of_lt hi] at this
   exact this
 
+omit [DecidableEq σ] in
 lemma coeff_powerDecompComponent_pow (rt : P → P) (N : ℕ) (hrt : ∀ x, rt x ^ p ^ N = x) (f : MvPowerSeries σ P)
     (I : σ → Fin (p ^ N)) (J : σ →₀ ℕ) :
     coeff (p ^ N • J) (powerDecompComponent rt (p ^ N) f I ^ p ^ N) = coeff (exponentOfFin I + p ^ N • J) f := by

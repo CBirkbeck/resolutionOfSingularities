@@ -19,6 +19,7 @@ theorem isTrivialOnBase_normValuation (hP : IsIsometricEmbedding η P) : Immedia
   rw [e]
   exact_mod_cast this
 
+omit [IsUltrametricDist Ω] in
 theorem comap_fg_of_isImageField (hL : IsImageField P L) {B : Subalgebra k Ω} (hBL : ∀ z ∈ B, z ∈ L) (hB : B.FG) :
     (B.comap P).FG := by
   classical

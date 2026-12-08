@@ -36,8 +36,10 @@ noncomputable def evalTaylorAtRingHom : L.KKj →+* E'.Q where
   map_add' x y := by
     simp only [map_add]; exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_add (norm_extendByZero_lt_one ha) (isBdd_map_coordTaylor Y E' x) (isBdd_map_coordTaylor Y E' y)
 
+omit [IsUltrametricDist P] in
 lemma taylorPoint_eq_evalTaylorAtRingHom (f : L.O) : Y.taylorPoint E' a f = evalTaylorAtRingHom Y E' ha ⟨L.ξ f, L.O_le f⟩ := rfl
 
+omit [IsUltrametricDist P] in
 lemma norm_evalTaylorAtRingHom (x : L.KKj) : ‖evalTaylorAtRingHom Y E' ha x‖ = ‖(x : E.Q)‖ := by
   by_cases hx : x = 0
   · subst hx; simp

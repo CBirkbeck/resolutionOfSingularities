@@ -9,6 +9,7 @@ variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 omit [FaithfulSMul k K] in
 theorem mem_point_of_eq_top {w : LocalSeminorm k K} (hw : w.R = ⊤) (x : K) : x ∈ w.R := by rw [hw]; exact Algebra.mem_top
 
+omit [FaithfulSMul k K] in
 theorem apply_zero {w : LocalSeminorm k K} (hw : w.R = ⊤) : w.v 0 = 0 :=
   (w.supp 0 (mem_point_of_eq_top hw 0)).2 (fun h => h.2.1 rfl)
 
@@ -25,6 +26,7 @@ def valuationSubalgebra (w : LocalSeminorm k K) (hw : w.R = ⊤) : Subalgebra k 
 
 theorem mem_valuationSubalgebra {w : LocalSeminorm k K} (hw : w.R = ⊤) {x : K} : x ∈ valuationSubalgebra w hw ↔ w.v x ≤ 1 := Iff.rfl
 
+omit [FaithfulSMul k K] in
 theorem apply_mul_apply_inv {w : LocalSeminorm k K} (hw : w.R = ⊤) {x : K} (hx : x ≠ 0) : w.v x * w.v x⁻¹ = 1 := by
   rw [← w.mul x (mem_point_of_eq_top hw x) x⁻¹ (mem_point_of_eq_top hw _), mul_inv_cancel₀ hx, w.one]
 

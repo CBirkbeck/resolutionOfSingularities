@@ -34,10 +34,12 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
       (Ideal.Quotient.mk (Ideal.span {G.FFn}) (G.ι₁ (∏ k, C.coord k ^ C.α k))))})
       (algebraMap _ (AwayQuotient G g) (Ideal.Quotient.mk (Ideal.span {G.FFn}) z)) := rfl
 
+omit [Fact (Nat.Prime p)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses.ZeroSection.toModMonomial_chartMap_monomial (G : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.NaturalPolydiscAlgebra p B N S₁) (g : S₁) : toModMonomial G g (G.ι₁ (∏ k, C.coord k ^ C.α k)) = 0 := by
   rw [toModMonomial_apply]
   exact Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.mem_span_singleton_self _)
 
+omit [Fact (Nat.Prime p)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses.ZeroSection.toModMonomial_naturalEquation (G : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.NaturalPolydiscAlgebra p B N S₁) (g : S₁) : toModMonomial G g G.FFn = 0 := by
   have h : Ideal.Quotient.mk (Ideal.span {G.FFn}) G.FFn = 0 :=
     Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.mem_span_singleton_self _)

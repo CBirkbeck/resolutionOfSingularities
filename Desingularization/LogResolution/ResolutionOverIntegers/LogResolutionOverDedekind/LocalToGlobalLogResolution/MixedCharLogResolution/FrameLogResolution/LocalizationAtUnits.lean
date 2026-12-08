@@ -46,6 +46,7 @@ theorem exists_mul_mem_of_mem_localizationAt {S : Subalgebra k K} (P : Ideal S) 
     rw [e]
     exact S.mul_mem hcx hdy
 
+omit [IsNoetherianRing k] [FaithfulSMul k K] in
 theorem isUnitIn_localizationAt_iff_notMem {S : Subalgebra k K} (P : Ideal S) (hP : P.IsPrime) (s : S) :
     IsUnitIn (localizationAt S P) s ↔ s ∉ P := by
   constructor

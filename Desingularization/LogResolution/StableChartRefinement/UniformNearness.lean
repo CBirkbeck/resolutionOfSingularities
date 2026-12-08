@@ -17,6 +17,7 @@ variable {j0 jt : 𝒜.ι} {m : ℕ} {μ : K} {hμ : μ ∈ 𝒜.R jt} {rm : ℝ
     {U₁ U₂ : K → (MvPolynomial (Fin m) (𝒜.R jt) →+* F) → F}
     {Mk₁ Mk₂ : (Fin m → F) → (𝒜.R j0 →+* F) → (𝒜.R j0 →+* F)}
 
+omit [IsAlgClosed F] in
 theorem norm_sub_lt_one_of_isIsometricPoint (hS₁ : ChainState (F := F) 𝒜 j0 jt m μ hμ rm Y₁ jc₁ Pt₁ Pk₁ U₁ Mk₁)
     (hS₂ : ChainState (F := F) 𝒜 j0 jt m μ hμ rm Y₂ jc₂ Pt₂ Pk₂ U₂ Mk₂)
     (hμn : ∀ π ∈ 𝒜.centredPoints F jt, ‖π ⟨μ, hμ⟩‖₊ = v μ) (hμρ : v μ ≤ rm)
@@ -59,6 +60,7 @@ theorem norm_sub_lt_one_of_isIsometricPoint (hS₁ : ChainState (F := F) 𝒜 j0
   rw [sub_add_cancel] at this
   exact lt_of_le_of_lt this (max_lt h4 h5)
 
+omit [CompleteSpace F] [IsAlgClosed F] in
 theorem exists_uniform_norm_sub_le_lt_one (hS₁ : ChainState (F := F) 𝒜 j0 jt m μ hμ rm Y₁ jc₁ Pt₁ Pk₁ U₁ Mk₁)
     (hS₂ : ChainState (F := F) 𝒜 j0 jt m μ hμ rm Y₂ jc₂ Pt₂ Pk₂ U₂ Mk₂)
     (hμn : ∀ π ∈ 𝒜.centredPoints F jt, ‖π ⟨μ, hμ⟩‖₊ = v μ) (hμρ : v μ ≤ rm)

@@ -13,6 +13,7 @@ lemma pd_sub {R : Type u} [NormedField R] {j : ℕ} (m : Fin j) (F G : MvPowerSe
 section
 variable {Q : Type u} [NormedField Q] [IsUltrametricDist Q] [CompleteSpace Q] {j : ℕ}
 
+omit [CompleteSpace Q] in
 lemma jacM_rescale (f : Fin j → MvPowerSeries (Fin j) Q) (y : Fin j → Q) (π : Q) (a : Fin j → Q) :
     Desingularization.NonarchimedeanAnalysis.SmoothCommonZeros.jacobianMatrixAt (fun i => rescale π (f i - C (y i))) a =
       π • Matrix.of fun i m => Desingularization.NonarchimedeanAnalysis.evalTsum (fun l => π * a l) (Desingularization.NonarchimedeanAnalysis.formalPartialDeriv m (f i)) := by

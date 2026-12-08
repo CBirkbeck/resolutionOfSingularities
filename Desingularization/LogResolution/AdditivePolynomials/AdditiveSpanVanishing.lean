@@ -97,6 +97,7 @@ theorem exists_range_coord_infinite (hG : (G : Set (Fin N → E)).Infinite) :
   intro x hx i _
   exact ⟨⟨x, hx⟩, rfl⟩
 
+omit [CharP E p] in
 theorem exists_ne_zero_mem_additiveSpan_vanishingOn (hG : (G : Set (Fin N → E)).Infinite) (G₁ : AddSubgroup (Fin N → E))
     (h1G : G₁ ≤ G) (h1 : (G₁ : Set (Fin N → E)).Finite) :
     ∃ y ∈ additiveSpan (E := E) p (coordFun G), y ∈ vanishingOn G G₁ ∧ y ≠ 0 := by

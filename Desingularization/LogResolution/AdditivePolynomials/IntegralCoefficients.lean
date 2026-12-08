@@ -33,6 +33,7 @@ lemma hasIntegralCoeffs_mul_of_hasIntegralCoeffs {f g : Desingularization.Nonarc
     ((Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_mul_le (hasBoundedCoeffs_of_hasIntegralCoeffs hf) (hasBoundedCoeffs_of_hasIntegralCoeffs hg)).trans
       (mul_le_one₀ (supNorm_le_one_of_hasIntegralCoeffs hf) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg _) (supNorm_le_one_of_hasIntegralCoeffs hg)))
 
+omit [IsUltrametricDist P] in
 lemma hasIntegralCoeffs_C {c : P} (hc : ‖c‖ ≤ 1) : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (C c : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :=
   hasIntegralCoeffs_of_supNorm_le_one (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_C c) (by rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_C]; exact hc)
 

@@ -25,6 +25,7 @@ lemma monic_of_mem_normalizedFactors {f q : Pc[X]} (h : q ∈ normalizedFactors 
   exact (normalize_eq_self_iff_monic (ne_zero_of_mem_normalizedFactors h)).1
     (normalize_normalized_factor q h)
 
+omit [IsUltrametricDist H] [CompleteSpace H] in
 lemma mem_normalizedFactors_of_dvd {f q : Pc[X]} (hf : f ≠ 0) (hq : q.Monic) (hirr : Irreducible q)
     (hdvd : q ∣ f) : q ∈ normalizedFactors f := by
   obtain ⟨q', hq', hassoc⟩ := exists_mem_normalizedFactors_of_dvd hf hirr hdvd
@@ -89,8 +90,10 @@ lemma aeval_minpolyMap_eq_zero : aeval y (minpolyMap hle y) = 0 := by
   rw [this, ← aeval_def, minpoly.aeval]
 
 include hle hy in
+omit [IsUltrametricDist H] [CompleteSpace H] in
 lemma isIntegral_over_closure : IsIntegral Pc y := ⟨minpolyMap hle y, minpolyMap_monic hle y hy, aeval_minpolyMap_eq_zero hle y⟩
 
+omit [IsUltrametricDist H] [CompleteSpace H] in
 lemma minpoly_dvd_minpolyMap : minpoly Pc y ∣ minpolyMap hle y := minpoly.dvd Pc y (aeval_minpolyMap_eq_zero hle y)
 
 include hK'P hKc in

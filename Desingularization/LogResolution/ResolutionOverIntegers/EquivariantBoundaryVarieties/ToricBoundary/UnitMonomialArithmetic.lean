@@ -54,9 +54,11 @@ omit [FaithfulSMul k K] in
 theorem isUnitIn_inv {R : Subalgebra k K} {x : K} (h : IsUnitIn R x) : IsUnitIn R x⁻¹ :=
   ⟨h.2.2, inv_ne_zero h.2.1, by rw [inv_inv]; exact h.1⟩
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_div {R : Subalgebra k K} {x y : K} (hx : IsUnitIn R x) (hy : IsUnitIn R y) : IsUnitIn R (x / y) := by
   rw [div_eq_mul_inv]; exact isUnitIn_mul hx (isUnitIn_inv hy)
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_pow {R : Subalgebra k K} {x : K} (h : IsUnitIn R x) (n : ℕ) : IsUnitIn R (x ^ n) := by
   induction n with
   | zero => rw [pow_zero]; exact isUnitIn_one R
@@ -67,6 +69,7 @@ theorem isUnitIn_zpow {R : Subalgebra k K} {x : K} (h : IsUnitIn R x) (n : ℤ) 
   · rw [zpow_natCast]; exact isUnitIn_pow h m
   · rw [zpow_neg, zpow_natCast]; exact isUnitIn_inv (isUnitIn_pow h m)
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_prod {R : Subalgebra k K} {ι : Type*} (s : Finset ι) (f : ι → K) (h : ∀ i ∈ s, IsUnitIn R (f i)) :
     IsUnitIn R (∏ i ∈ s, f i) := by
   classical

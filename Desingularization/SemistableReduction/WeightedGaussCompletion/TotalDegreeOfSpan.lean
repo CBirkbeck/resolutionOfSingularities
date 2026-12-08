@@ -53,6 +53,7 @@ lemma mem_ambientField_of_mem_adjoinImageSubring {x : P} (hx : x ∈ adjoinImage
     (by rintro _ ⟨h, rfl⟩; exact T.L_le h))
   exact this hx
 
+omit [CharP P p] in
 lemma coe_eval₂_genAmbient (Q : MvPolynomial (Fin Δ.Fr.m) T.K') :
     ((MvPolynomial.eval₂ (coeffFieldInclusion T) (genAmbient T F Δ) Q : T.KK) : P) =
       MvPolynomial.eval₂ T.K'.subtype (fun l => η (F.h (Fin.cast Δ.em l))) Q :=

@@ -27,6 +27,7 @@ noncomputable def normalizationModel (M : FunctionFieldModel S k K) (hNF : Desin
 
 variable (M : FunctionFieldModel S k K) (hNF : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.NormalizationIsFiniteChart k)
 
+omit [QuasiSeparatedSpace ↥S] in
 theorem fromNormalization_genericPoint : fromNormalization S (genericPoint (normalization S)) = genericPoint S := by
   rw [← closedPointImage_eq_genericPoint, fromNormalization_closedPointImage]
 
@@ -45,6 +46,7 @@ theorem genericPoint_normalization_mem_preimage (hne : genericPoint S ∈ U) : g
   show fromNormalization S (genericPoint (normalization S)) ∈ U
   rw [fromNormalization_genericPoint]; exact hne
 
+omit [QuasiSeparatedSpace ↥S] in
 theorem closedPointImage_mem_preimage (hne : genericPoint S ∈ U) : closedPointImage S ∈ fromNormalization S ⁻¹ᵁ U := by
   show fromNormalization S (closedPointImage S) ∈ U
   rw [fromNormalization_closedPointImage]; exact hne

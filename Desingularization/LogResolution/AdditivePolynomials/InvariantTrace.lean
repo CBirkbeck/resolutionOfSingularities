@@ -21,6 +21,7 @@ lemma isFiniteSumMulSmul_mul {F F' : G → B} (h : IsFiniteSumMulSmul F) (h' : I
   refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun i' _ => ?_
   rw [smul_mul']; ring
 
+omit [Fintype G] in
 lemma isFiniteSumMulSmul_prod (s : Finset G) (F : G → G → B) (h : ∀ d ∈ s, IsFiniteSumMulSmul (F d)) :
     IsFiniteSumMulSmul (fun g => ∏ d ∈ s, F d g) := by
   classical

@@ -31,6 +31,7 @@ theorem mem_imageLocalRing (ym : EquivariantMapToProductAffineSpace S H) (xm : T
     (hb : xm.ρ ⟨_, hy⟩ ∈ w'.R) (hv : w'.v (xm.ρ ⟨_, hy⟩) ≤ 1) : (zz : S.KY) ∈ ambientLocalRingOverBall ym xm w' :=
   mem_preimage_of_mem (x := zz) (mem_preimage_of_mem (x := ⟨_, hy⟩) (show xm.ρ ⟨_, hy⟩ ∈ Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.LiftedSeminorms.unitBall w' from ⟨hb, hv⟩))
 
+omit [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ] in
 theorem not_isUnitIn_imageLocalRing (ym : EquivariantMapToProductAffineSpace S H) (xm : TowerGenericPoint XT H) (w' : LocalSeminorm Λ (XT.KT j)) (zz : ym.η) (hy : ym.ρ zz ∈ xm.η)
     (hb : xm.ρ ⟨_, hy⟩ ∈ w'.R) (hlt : w'.v (xm.ρ ⟨_, hy⟩) < 1) : ¬ IsUnitIn (ambientLocalRingOverBall ym xm w') (zz : S.KY) :=
   not_isUnitIn_preimage (x := zz) (mem_imageLocalRing ym xm w' zz hy hb hlt.le)
@@ -66,6 +67,7 @@ theorem imageLocalRing_dominates_of_mem_lifts (hag : AgreeOnGenericPoint ym xm) 
   · rw [he, lv.2]; exact c₀.1 hR
   · rw [he, lv.1]; exact (c₀.2 _ hR).2.2 hn'
 
+omit [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ] in
 theorem le_imageLocalRing_of_center (hov : Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.PointOverResidue xm.η xm.ρ wH w') {x : Subalgebra Λ H.K} (cx : wH.IsCentredAt x) {RY : Subalgebra Λ S.KY}
     (hle : RY ≤ ym.η) (hm : ∀ z : ym.η, (z : S.KY) ∈ RY → ym.ρ z ∈ x) : RY ≤ ambientLocalRingOverBall ym xm w' := by
   intro z hz

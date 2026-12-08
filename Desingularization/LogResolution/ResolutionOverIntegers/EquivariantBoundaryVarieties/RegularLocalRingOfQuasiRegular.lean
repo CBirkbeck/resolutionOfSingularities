@@ -15,6 +15,7 @@ theorem prod_pow_mem_pow_sum {ι : Type*} {I : Ideal B} {x : ι → B} (hx : ∀
     rw [Finset.prod_insert ht, Finset.sum_insert ht, pow_add]
     exact Ideal.mul_mem_mul (Ideal.pow_mem_pow (hx t) _) ih
 
+omit [IsNoetherianRing B] in
 theorem monomialDegreeIdeal_le_maximalIdeal_pow {ι : Type*} [Fintype ι] [DecidableEq ι] {x : ι → B} (hx : ∀ i, x i ∈ maximalIdeal B) (n : ℕ) :
     monomialDegreeIdeal x Finset.univ n ≤ maximalIdeal B ^ n := by
   unfold monomialDegreeIdeal; rw [Ideal.span_le]

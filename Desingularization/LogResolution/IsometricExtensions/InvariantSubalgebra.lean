@@ -22,6 +22,7 @@ theorem natDegree_lt_of_coeff_eq_zero {P : A[X]} {d : ℕ} (hd : 0 < d) (hle : P
   rw [hlead, natDegree_zero] at h
   omega
 
+omit [IsDomain A] in
 theorem mem_of_invariants_subset_of_mem (h0 : ∀ f, (γ f).coeff 0 = f)
     (hH : ∀ f l n, (γ ((γ f).coeff n)).coeff l = ((l + n).choose l : A) * (γ f).coeff (l + n))
     {S : A} {q : ℕ} (hq : 0 < q) (hS : (γ S).Monic) (hSd : (γ S).natDegree = q)
@@ -54,6 +55,7 @@ theorem mem_of_invariants_subset_of_mem (h0 : ∀ f, (γ f).coeff 0 = f)
     rw [e]
     exact add_mem hmem (mul_mem (hT hc) (pow_mem hST k))
 
+omit [IsDomain A] in
 theorem apply_aeval_eq_comp {S : A} (P : (invariants γ)[X]) :
     γ (aeval S P) = (P.map (invariants γ).val.toRingHom).comp (γ S) := by
   rw [aeval_def, show γ (eval₂ (algebraMap (invariants γ) A) S P) = (γ : A →+* A[X]) (eval₂ (algebraMap (invariants γ) A) S P) from rfl,

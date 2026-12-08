@@ -43,6 +43,7 @@ theorem preimageResidueSubalgebra_mono {S V : Subalgebra k KH} (h : S ≤ V) : p
   obtain ⟨x, hx, rfl⟩ := mem_preimageResidueSubalgebra.1 hz
   exact mem_preimageResidueSubalgebra_of_apply_mem (h hx)
 
+omit [FaithfulSMul k K] in
 theorem dominates_preimageResidueSubalgebra (hρ : IsResidueMap O ρ) {S V : Subalgebra k KH} (h : Dominates V S) :
     Dominates (preimageResidueSubalgebra O ρ V) (preimageResidueSubalgebra O ρ S) := by
   refine ⟨preimageResidueSubalgebra_mono h.1, ?_⟩
@@ -152,6 +153,7 @@ theorem isUnitIn_mul {L : Type u} [Field L] [Algebra k L] {R : Subalgebra k L} {
     IsUnitIn R (a * b) :=
   ⟨mul_mem ha.1 hb.1, mul_ne_zero ha.2.1 hb.2.1, by rw [mul_inv]; exact mul_mem ha.2.2 hb.2.2⟩
 
+omit [FaithfulSMul k K] in
 theorem exists_isPrime_dominates_residueSubalgebra_localizationAt (hρ : IsResidueMap O ρ) {A : Subalgebra k K} (hAO : A ≤ O) {S : Subalgebra k KH} (hS : IsLocalSubalgebra S)
     (hAS : residueSubalgebra O ρ A ≤ S) :
     ∃ P : Ideal A, P.IsPrime ∧ localizationAt A P ≤ O ∧ residueSubalgebra O ρ (localizationAt A P) ≤ S ∧

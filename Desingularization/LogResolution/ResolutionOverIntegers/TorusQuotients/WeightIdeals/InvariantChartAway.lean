@@ -61,6 +61,7 @@ theorem isWeightInvariant_away [FaithfulSMul k K''] (hB : Desingularization.LogR
   · simp only [LinearMap.mulLeft_apply, u, map_div₀, map_pow]
     ring
 
+omit [Algebra k K'] [IsScalarTower k K' K''] in
 theorem invariantChartSetting_away [FaithfulSMul k K''] (hB : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ChartAxioms k) {p : ℕ} {T : K''} {E : Subalgebra k K''} {r : ℕ} {c f : K'}
     (hT : InvariantChartSetting p T E r c f) {s : K'} (hs : algebraMap K' K'' s ∈ E) (hs0 : algebraMap K' K'' s ≠ 0) :
     InvariantChartSetting p T (away E (algebraMap K' K'' s)) r c f := by

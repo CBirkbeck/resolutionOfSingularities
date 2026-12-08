@@ -66,6 +66,7 @@ theorem monomial_mem_span_p_coord (c : Desingularization.LogResolution.Existence
   rw [hw]
   exact Ideal.mul_mem_right _ _ (Ideal.subset_span (by simp))
 
+omit [Fact (Nat.Prime p)] in
 theorem exists_eq_coordinate_mul_iff (c : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ZariskiChart p π U) {i : Fin c.n} (hα : c.C.α i ≠ 0) (a : c.A) :
     (∃ b : c.A, a = c.xA i * b) ↔ quotientLift c a ∈ Ideal.span {(p : c.S), c.C.coord i} := by
   have hFI := span_definingEquation_le_span_p_coord c hα
@@ -96,6 +97,7 @@ theorem exists_eq_coordinate_mul_iff (c : Desingularization.LogResolution.Existe
     have : a = (a - c.xA i * b0) + c.xA i * b0 := by ring
     rw [this, ← hz, hw'']; ring
 
+omit [Fact (Nat.Prime p)] in
 theorem exists_prime_over_of_coordinate_mem (c : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ZariskiChart p π U) {i : Fin c.n} (hα : c.C.α i ≠ 0) (q : Ideal c.A) [q.IsPrime]
     (hxq : c.xA i ∈ q) :
     ∃ Q : Ideal c.S, Q.IsPrime ∧ (∀ a : c.A, quotientLift c a ∈ Q ↔ a ∈ q) ∧ c.C.definingEquation p ∈ Q ∧ c.C.coord i ∈ Q ∧

@@ -27,6 +27,7 @@ theorem exists_inv_mem_and_apply_inv (hker : ∀ x : E, σ x = 0 ↔ ¬ IsUnitIn
     rw [this, map_one]
   exact eq_inv_of_mul_eq_one_left h1
 
+omit [FaithfulSMul k L] in
 theorem isUnitIn_preimage_iff (hker : ∀ x : E, σ x = 0 ↔ ¬ IsUnitIn E (x : L)) {R : Subalgebra k M} (x : E) (hx : σ x ∈ R) :
     IsUnitIn (preimage E σ R) (x : L) ↔ IsUnitIn R (σ x) := by
   constructor

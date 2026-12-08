@@ -71,6 +71,7 @@ lemma evalAt_zero (f : Desingularization.NonarchimedeanAnalysis.Polydisc.Polydis
     simp only [Pi.zero_apply]
     exact zero_pow (Finsupp.mem_support_iff.1 hm)
 
+omit [IsUltrametricDist P] in
 lemma pointMap_zero (τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : pointMap τ 0 = fun m => constantCoeff (τ m) := by
   funext m; exact evalAt_zero _
 
@@ -95,6 +96,7 @@ lemma supNorm_comp_le {τ : Fin j → Desingularization.NonarchimedeanAnalysis.P
   obtain ⟨ρ, h0, h1, hτ', -, -⟩ := exists_admissible_radius_lt_one hτ hτ (inDisc_zero (P := P))
   exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_comp_le hτ' h0 h1.le hf
 
+omit [CompleteSpace P] in
 lemma isIntegral_comp {τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hτ : IsIntegralOpenDiscTuple τ) {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs f) : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (Desingularization.NonarchimedeanAnalysis.Polydisc.comp τ f) :=
   isIntegral_of_supNorm_le_one (isBounded_comp hτ (isBounded_of_isIntegral hf))
     ((supNorm_comp_le hτ (isBounded_of_isIntegral hf)).trans (supNorm_le_one_of_isIntegral hf))

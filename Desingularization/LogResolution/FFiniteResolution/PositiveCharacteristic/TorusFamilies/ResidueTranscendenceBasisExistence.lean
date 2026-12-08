@@ -26,6 +26,7 @@ theorem essFiniteType_residueField_of_isPoint (hB : BirationalSubalgebras.Subalg
     Algebra.EssFiniteType.of_finiteType _ _
   exact Algebra.EssFiniteType.comp k z _
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_liftsResidueTranscendenceBasis (hB : BirationalSubalgebras.SubalgebraSpecProperties k) (z : Subalgebra k K) (hz : IsPoint z) [IsLocalRing z] :
     ∃ (d' : ℕ) (W' : Fin d' → K), LiftsResidueTranscendenceBasis z W' ∧ Algebra.trdeg k (IsLocalRing.ResidueField z) = d' := by
   classical

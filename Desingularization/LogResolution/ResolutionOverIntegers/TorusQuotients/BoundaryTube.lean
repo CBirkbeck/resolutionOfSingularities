@@ -31,6 +31,7 @@ theorem apply_subset_of_isCoherentIdeal {W : PointSpace k K} (hW : IsNormalVarie
   | add a b _ _ ha hb => exact add_mem ha hb
   | smul r a _ ha => rw [Subalgebra.smul_def, smul_eq_mul]; exact mul_mem r.2 ha
 
+omit [FaithfulSMul k K] in
 theorem isOpenSubspace_self_of_isNormalVariety {W : PointSpace k K} (hW : IsNormalVariety W) : IsOpenSubspace W W :=
   ⟨subset_rfl, fun _ hR => exists_isNormalAffineChart_mem_spec_subset hW hR⟩
 
@@ -38,6 +39,7 @@ omit [FaithfulSMul k K] in
 theorem toFun_zero (w : LocalSeminorm k K) : w.v 0 = 0 :=
   (w.supp 0 (zero_mem _)).2 (fun h => h.2.1 rfl)
 
+omit [FaithfulSMul k K] in
 theorem mem_and_toFun_le_of_mem_spanIn (w : LocalSeminorm k K) {R : Subalgebra k K} (hR : R ≤ w.R) (hR1 : ∀ r ∈ R, w.v r ≤ 1) {S : Set K}
     (hS : S ⊆ R) {c : ℝ} (hc : 0 ≤ c) (hb : ∀ s ∈ S, w.v s ≤ c) : ∀ g ∈ spanIn R S, g ∈ R ∧ w.v g ≤ c := by
   intro g hg

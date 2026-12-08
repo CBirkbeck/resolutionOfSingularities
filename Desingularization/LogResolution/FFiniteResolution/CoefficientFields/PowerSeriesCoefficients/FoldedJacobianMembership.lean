@@ -39,6 +39,7 @@ theorem exists_pow_prod_mul_inv_mem_adicCompletion {R : Subring Ω} (hw : ∀ y 
   rw [e1]
   exact H.mul_mem hei (H.prod_mem fun i _ => H.pow_mem (mem_adicCompletion_of_mem w R (hx i)) _)
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem adicCompletion_subset_pPowerSpanLocalized {R' Rp : Subring Ω} (hw' : ∀ y : R', w (y : Ω) ≤ 1) {μ' : Ω} {N : ℕ} (τ : Fin N → Ω)
     {r : ℕ} (xp : Fin r → Ω) (hxp0 : ∀ i, xp i ≠ 0)
     (hden : ∀ i, ∃ m : ℕ, μ' ^ m * (xp i)⁻¹ ∈ adicCompletion w R')

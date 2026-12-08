@@ -165,6 +165,7 @@ lemma norm_coeff_one_le_one : ∀ I, ‖coeff I (1 : MvPowerSeries σ P)‖ ≤ 
   classical
   intro I; rw [coeff_one]; split_ifs <;> simp
 
+omit [Fintype σ] in
 lemma norm_coeff_pow_le_one {f : MvPowerSeries σ P} (hf : ∀ I, ‖coeff I f‖ ≤ 1) (k : ℕ) :
     ∀ I, ‖coeff I (f ^ k)‖ ≤ 1 := by
   induction k with

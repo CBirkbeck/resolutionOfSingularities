@@ -24,6 +24,7 @@ lemma summable_coeff_mul_monomialEval {σ : Type} [CompleteSpace P] {a : σ → 
     {f : MvPowerSeries σ P} (hf : Desingularization.NonarchimedeanAnalysis.IsRestricted f) : Summable fun I => coeff I f * Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval a I :=
   summable_of_tendsToZeroCofinite (tendsToZeroCofinite_mul_of_norm_le hf (norm_monomialEval_le_one a ha))
 
+omit [IsUltrametricDist P] in
 lemma evalTsum_mem {σ : Type} (S : Subring P) (hS : IsClosed (S : Set P)) (a : σ → P)
     (ha : ∀ ν, a ν ∈ S) (f : MvPowerSeries σ P) (hf : ∀ I, coeff I f ∈ S) : Desingularization.NonarchimedeanAnalysis.evalTsum a f ∈ S := by
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_eq]

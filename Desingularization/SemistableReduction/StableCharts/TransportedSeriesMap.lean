@@ -27,10 +27,12 @@ theorem transportedSeriesMap_equivFieldRange (τ : L →ₐ[k] PowerSeries L) (f
     transportedSeriesMap Q τ (equivFieldRange Q f) = PowerSeries.map (equivFieldRange Q).toRingHom (τ f) := by
   simp [transportedSeriesMap]
 
+omit [IsUltrametricDist Ω] in
 theorem powerSeriesCoeff_transportedSeriesMap (τ : L →ₐ[k] PowerSeries L) (e : ℕ) (f : L) :
     powerSeriesCoeff (transportedSeriesMap Q τ) e (equivFieldRange Q f) = Q (PowerSeries.coeff e (τ f)) := by
   simp [powerSeriesCoeff, transportedSeriesMap_equivFieldRange, PowerSeries.coeff_map]
 
+omit [IsUltrametricDist Ω] in
 theorem constantCoeff_transportedSeriesMap (τ : L →ₐ[k] PowerSeries L) (hτ0 : ∀ f, PowerSeries.constantCoeff (τ f) = f) (f' : Q.fieldRange) :
     PowerSeries.constantCoeff (transportedSeriesMap Q τ f') = f' := by
   obtain ⟨f, rfl⟩ : ∃ f, equivFieldRange Q f = f' := ⟨(equivFieldRange Q).symm f', by simp⟩

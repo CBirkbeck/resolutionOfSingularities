@@ -21,6 +21,7 @@ theorem gaussNormPoly_mul {r : ℝ} (hr : 0 < r) (p q : (Polynomial Ω)) : gauss
 omit [IsUltrametricDist Ω] in
 theorem gaussNormPoly_nonneg {r : ℝ} (hr : 0 < r) (p : (Polynomial Ω)) : 0 ≤ gaussNormPoly r p := p.gaussNorm_nonneg _ hr.le
 
+omit [IsUltrametricDist Ω] in
 theorem gaussNormPoly_pos {r : ℝ} (hr : 0 < r) {p : (Polynomial Ω)} (hp : p ≠ 0) : 0 < gaussNormPoly r p := by
   refine lt_of_le_of_ne (gaussNormPoly_nonneg hr p) (Ne.symm fun h => hp ?_)
   exact (Polynomial.gaussNorm_eq_zero_iff (NormedField.toAbsoluteValue Ω) p
@@ -32,6 +33,7 @@ theorem gaussNormPoly_one {r : ℝ} : gaussNormPoly r (1 : (Polynomial Ω)) = 1 
   rw [← Polynomial.C_1, Polynomial.gaussNorm_C]
   exact norm_one
 
+omit [IsUltrametricDist Ω] in
 theorem gaussNormPoly_eq_iSup_coeff {r : ℝ} (hr : 0 < r) (p : (Polynomial Ω)) (m : ℕ) (hm : ∀ j, m ≤ j → p.coeff j = 0) :
     gaussNormPoly r p = ⨆ i : Fin m, ‖p.coeff i‖ * r ^ (i : ℕ) := by
   apply le_antisymm
@@ -86,6 +88,7 @@ theorem gaussNormRatFunc_algebraMap {r : ℝ} (hr : 0 < r) (p : (Polynomial Ω))
     rw [map_one, div_one]
   rw [e, gaussNormRatFunc_div hr _ _ one_ne_zero, gaussNormPoly_one, div_one]
 
+omit [IsUltrametricDist Ω] in
 theorem gaussNormRatFunc_nonneg {r : ℝ} (hr : 0 < r) (f : RatFunc Ω) : 0 ≤ gaussNormRatFunc r f :=
   div_nonneg (gaussNormPoly_nonneg hr _) (gaussNormPoly_nonneg hr _)
 

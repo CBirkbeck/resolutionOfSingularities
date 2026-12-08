@@ -48,10 +48,12 @@ lemma card_fin_succ_prod (m : ℕ) : Fintype.card (Fin (m + 1) × Fin N) =
     Fintype.card (Fin N) + Fintype.card (Fin m × Fin N) := by
   simp [Fintype.card_prod]; ring
 
+omit [IsAlgClosed κ] in
 lemma isJointlyGeneric_cons {m : ℕ} {a : Fin N → κ} {b : Fin m → Fin N → κ} (ha : IsGenericTuple L S a)
     (hb : IsJointlyGeneric L (S ∪ range a) b) : IsJointlyGeneric L S (Fin.cons a b : Fin (m + 1) → Fin N → κ) :=
   isGenericTuple_of_union_range (range_cons_uncurry a b) (card_fin_succ_prod m) ha hb
 
+omit [IsAlgClosed κ] in
 lemma isGenericTuple_and_isJointlyGeneric_of_cons (fS : (AlgebraicIndependent.matroid L κ).IsRkFinite S) {m : ℕ}
     {a : Fin N → κ} {b : Fin m → Fin N → κ}
     (h : IsJointlyGeneric L S (Fin.cons a b : Fin (m + 1) → Fin N → κ)) : IsGenericTuple L S a ∧ IsJointlyGeneric L (S ∪ range a) b :=
@@ -79,7 +81,7 @@ noncomputable def wordProductHom {m : ℕ} (β : Fin m → Fin N → κ) (hadd :
     Multiplicative (Fin m → κ) →* G :=
   MonoidHom.mk' (fun z => wordProduct h β z.toAdd) fun a b => hadd a.toAdd b.toAdd
 
-omit hinf in
+omit hinf [IsAlgClosed κ] in
 lemma wordProduct_smul_of_mem_fixingSubgroup {m : ℕ} {β : Fin m → Fin N → κ} (hU : ∀ j, MvPolynomial.aeval (β j) u ≠ 0)
     {σ : κ ≃ₐ[L] κ}
     (hσ : σ ∈ fixingSubgroup (κ ≃ₐ[L] κ) (range fun x : Fin m × Fin N => β x.1 x.2))

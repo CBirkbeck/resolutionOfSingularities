@@ -19,6 +19,7 @@ theorem weightIdealProduct_cons (T : K'') (l : ℕ) (L : List ℕ) (R : Subalgeb
     weightIdealProduct (K' := K') T (l :: L) R =
       spanIn R {f | ∃ a ∈ weightIdeal (K' := K') T l R, ∃ b ∈ weightIdealProduct (K' := K') T L R, f = a * b} := rfl
 
+omit [Algebra k K'] [IsScalarTower k K' K''] [FaithfulSMul k K''] in
 theorem div_prod_mem_of_mem_weightIdealProduct {T : K''} {R R₃ : Subalgebra k K''} (h : R ≤ R₃) (c : ℕ → K'') : ∀ L : List ℕ,
     (∀ l ∈ L, ∀ a ∈ weightIdeal (K' := K') T l R, a / c l ∈ R₃) → ∀ x ∈ weightIdealProduct (K' := K') T L R, x / (L.map c).prod ∈ R₃
   | [], _ => by
@@ -34,6 +35,7 @@ theorem div_prod_mem_of_mem_weightIdealProduct {T : K''} {R R₃ : Subalgebra k 
       rw [← div_mul_div_comm]
       exact R₃.mul_mem (hc l (by simp) a ha) (div_prod_mem_of_mem_weightIdealProduct h c L (fun l' hl' => hc l' (by simp [hl'])) b hb)
 
+omit [Algebra k K'] [IsScalarTower k K' K''] [FaithfulSMul k K''] in
 theorem prod_mem_weightIdealProduct {T : K''} {R : Subalgebra k K''} (c : ℕ → K'') : ∀ L : List ℕ,
     (∀ l ∈ L, c l ∈ weightIdeal (K' := K') T l R) → (L.map c).prod ∈ weightIdealProduct (K' := K') T L R
   | [], _ => by
@@ -43,6 +45,7 @@ theorem prod_mem_weightIdealProduct {T : K''} {R : Subalgebra k K''} (c : ℕ �
       rw [weightIdealProduct_cons, List.map_cons, List.prod_cons]
       exact Submodule.subset_span ⟨c l, hc l (by simp), _, prod_mem_weightIdealProduct c L (fun l' hl' => hc l' (by simp [hl'])), rfl⟩
 
+omit [Algebra k K'] [IsScalarTower k K' K''] [FaithfulSMul k K''] in
 theorem span_weightIdealProduct_cons {T : K''} {R R'' : Subalgebra k K''} (h : R ≤ R'') (l : ℕ) (L : List ℕ) :
     Submodule.span R'' (weightIdealProduct (K' := K') T (l :: L) R) =
       Submodule.span R'' (weightIdeal (K' := K') T l R) * Submodule.span R'' (weightIdealProduct (K' := K') T L R) := by

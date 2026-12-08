@@ -173,6 +173,7 @@ theorem apply_evalTupleInto {L M : IntermediateField k F} (hM1 : L ≤ M) {b : F
     · simp [evalTupleInto]
   exact congrArg (fun f : MvPolynomial (Fin N) L →+* F => f p) this
 
+omit [IsUltrametricDist F] in
 theorem coe_evalTupleInto {L M : IntermediateField k F} (hM1 : L ≤ M) {b : Fin N → F}
     (hM2 : ∀ i, b i ∈ M) (p : MvPolynomial (Fin N) L) :
     ((evalTupleInto hM1 hM2 p : M) : F) = eval₂ (L.val : L →+* F) b p := by

@@ -29,6 +29,7 @@ omit [IsUltrametricDist P] [CompleteSpace P] [CompleteSpace Q] in
 lemma isRestricted_basisSeries (l : Fin m) : Desingularization.NonarchimedeanAnalysis.IsRestricted (basisSeries ψ hwA l) := (ψ ⟨w l, hwA l⟩).2
 
 include hψ in
+omit [IsUltrametricDist P] [CompleteSpace P] [CompleteSpace Q] in
 lemma coeffNormLeOne_basisSeries (hw : ∀ l, ‖w l‖ ≤ 1) (l : Fin m) : CoeffNormLeOne (basisSeries ψ hwA l) := fun I =>
   (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm (FiberSystems.TranslationComposition.IsRestricted.hasBoundedCoeffs (isRestricted_basisSeries ψ hwA l)) I).trans ((hψ _).trans_le (hw l))
 
@@ -59,6 +60,7 @@ lemma evalMapRestrictTaylorHom_evalTsum (hAc : IsClosed (A : Set P)) (hw : ∀ l
 noncomputable def coeffFieldAdjoinClosure : Subfield H := (adjoinVariables (coeffFieldImage i hO ζ (K' := K')) (basisSeriesImage hO ζ (isRestricted_basisSeries ψ hwA))).topologicalClosure
 
 include hζ hi in
+omit [IsUltrametricDist P] [CompleteSpace P] [CompleteSpace Q] [IsUltrametricDist H] [CompleteSpace H] in
 lemma memTateAlgebra_coeffFieldImage_evalTsum {c : MvPowerSeries (Fin m) P} (hc : Desingularization.NonarchimedeanAnalysis.IsRestricted c)
     (hcK : ∀ I, coeff I c ∈ K') {ρ : ℝ} (hρ : ∀ I, ‖coeff I c‖ ≤ ρ) :
     MemTateAlgebra (coeffFieldImage i hO ζ (K' := K')) (basisSeriesImage hO ζ (isRestricted_basisSeries ψ hwA)) ρ

@@ -8,6 +8,7 @@ section
 variable {k K' K'' : Type u} [CommRing k] [Field K'] [Algebra k K'] [Field K''] [Algebra k K''] [FaithfulSMul k K'']
   [Algebra K' K''] [IsScalarTower k K' K'']
 
+omit [Algebra k K'] [IsScalarTower k K' K''] in
 theorem mem_span_piece_of_hasWeight (hB : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ChartAxioms k) (hG : GradingProperties k) {l : ℕ} {G : TorusGrading k K'' (l + 1)} {T : K''}
     (hpc : ∀ d w x, x ∈ G.pc (Fin.snoc d w) → HasWeight (K' := K') T w x)
     (hT : Transcendental K' T) {A R₁ : Subalgebra k K''} (hA : G.IsHomogeneous A) (hR : R₁ ∈ spec A) (w : ℤ)

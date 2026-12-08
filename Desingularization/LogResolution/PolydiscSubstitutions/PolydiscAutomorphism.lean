@@ -22,6 +22,7 @@ omit [IsUltrametricDist P] in
 lemma subst_X (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P) : subst (fun l => (X l : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P)) f = f := by
   rw [show (fun l => (X l : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P)) = X from rfl, subst_self]; rfl
 
+omit [IsUltrametricDist P] in
 lemma subst_subst_of_subst_eq_X {c d : Fin m → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P} (hc : ∀ l, constantCoeff (c l) = 0)
     (hd : ∀ l, constantCoeff (d l) = 0) (h : ∀ l, subst d (c l) = X l) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P) :
     subst d (subst c f) = f := by

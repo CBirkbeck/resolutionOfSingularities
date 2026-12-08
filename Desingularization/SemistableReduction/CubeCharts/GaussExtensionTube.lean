@@ -19,6 +19,7 @@ theorem T_eq_apply_T_of_ind {K K' : Type u} [Field K] [Algebra k K] [Field K'] [
   obtain ⟨-, -, ⟨_, hTe⟩, -⟩ := h.1
   exact hTe
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isGaussExtension_mem_tube_and_isGaussPoint (hGC : CubeGaussPoints k) (hin : CubeHypotheses A₀ Ac ic μ η Ξ J₀ Q) {r : ι → ℝ} (hr : r ∈ Q) {ζ : Ac.Point}
     (hζ : IsGaussExtension ic μ r η ζ) : ζ ∈ Ac.F.tube Ac.space ∧ IsGaussPoint Ac ζ := by
   have hbounds : ∀ b : ι, A₀.idealNorm A₀.F.π η ^ (fun _ => 1) b ≤ r b ∧ r b ≤ 1 := by

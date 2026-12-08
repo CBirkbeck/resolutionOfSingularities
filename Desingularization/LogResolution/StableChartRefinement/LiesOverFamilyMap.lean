@@ -25,6 +25,7 @@ theorem centerSubalgebraAdjoin_le_append_familyParams (Z : GaussExtension Y) : c
       rintro _ ⟨i, rfl⟩; exact ⟨Fin.castAdd X.e i, Fin.append_left _ _ _⟩)) _
   exact ⟨p, hsub hp, q, hsub hq, h1, e⟩
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem liesOver_compAutomorphism_mapByFamily (Z : GaussExtension Y) (t : Fin n) (bb : Bool) {g : Ω ≃ₐ[k] Ω} (E : ChartDynamics.CompatibleAutomorphisms.InvariantHenselization Z g)
     (h₁ : Ω ≃ₐ[k] Ω) (hh : ∀ f ∈ E.S, h₁ f ∈ E.S)
     (hQh : ∀ f' : adjoinTuple K ![Y.u], h₁ (Y.Q f') = (if bb then (Y.FF₁ t).g else (Y.FF₁ t).g.symm) (Y.Q f'))

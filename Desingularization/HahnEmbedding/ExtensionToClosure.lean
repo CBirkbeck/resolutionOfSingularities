@@ -37,9 +37,11 @@ noncomputable instance instPseudoMetricSpacePulledBackSource (j₀ : R →+* F) 
 def toRangeClosure (j₀ : R →+* F) : PulledBackSource j₀ →+* rangeClosure j₀ :=
   (j₀ : R →+* F).codRestrict (rangeClosure j₀) (mem_rangeClosure j₀)
 
+omit [CompleteSpace F] in
 theorem isUniformInducing_toRangeClosure (j₀ : R →+* F) : IsUniformInducing (toRangeClosure j₀) :=
   (Isometry.of_dist_eq (f := toRangeClosure j₀) fun _ _ => rfl).isUniformInducing
 
+omit [CompleteSpace F] in
 theorem denseRange_toRangeClosure (j₀ : R →+* F) : DenseRange (toRangeClosure j₀) := by
   rw [DenseRange, dense_iff_closure_eq,
     Topology.IsInducing.subtypeVal.closure_eq_preimage_closure_image, eq_univ_iff_forall]

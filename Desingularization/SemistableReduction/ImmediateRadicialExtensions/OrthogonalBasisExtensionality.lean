@@ -17,6 +17,7 @@ lemma supp_one_of_constantCoeff_eq_zero {D : Desingularization.NonarchimedeanAna
   subst this
   rw [coeff_zero_eq_constantCoeff_apply, hD]
 
+omit [IsUltrametricDist Q] in
 lemma coeff_mul_pow_pow_eq_of_degree_lt {A B₁ B₂ : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q} (hB : constantCoeff B₁ = constantCoeff B₂) (N : ℕ)
     {J : Fin j →₀ ℕ} (hJ : J.degree < p ^ N) :
     coeff J (A * B₁ ^ p ^ N) = coeff J (A * B₂ ^ p ^ N) := by

@@ -15,6 +15,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModificatio
 
 variable (p : Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.CohenPowerSeriesBase.{u}) [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))]
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] in
 theorem sncOfLogBlowupNearComponents : ExistsPointCentredOnComponent.{u} p → SncOfSncForSubdivisorLogBlowup.{u} p → SncOfLogBlowupNearComponents.{u} p := by
   intro hC hK3 K _ _ _ F hF m D hDD _hDS W V₀ V₁ V₂ C hW hWsnc hV₂snc hV₂pr hW₂ hLog hV₀W hV₀V₁ hNear hCD
     R hR h1

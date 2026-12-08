@@ -285,6 +285,7 @@ theorem mem_ambientSubring_iff (S : CoordinateChart p w κ l) (x : Ω) : x ∈ S
   · rintro ⟨y, hy, rfl⟩; exact ⟨⟨y, hy⟩, rfl⟩
   · rintro ⟨a, rfl⟩; exact ⟨a, a.2, rfl⟩
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem chartRingInclusion_mem (S : CoordinateChart p w κ l) (a : S.S) : chartRingInclusion S a ∈ S.ambientSubring p w := (mem_ambientSubring_iff S _).2 ⟨a, rfl⟩
 
 omit [Fact (Nat.Prime p)] [CharP Ω p] in
@@ -296,6 +297,7 @@ theorem absoluteCoords_eq_chartRingInclusion (S : CoordinateChart p w κ l) (k :
     · simp [CoordinateChart.absoluteCoords, coordinates, chartRingInclusion_apply]
   · simp [CoordinateChart.absoluteCoords, coordinates, chartRingInclusion_apply]
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem chartRingInclusion_pMonomial (S : CoordinateChart p w κ l) (I : Fin (Desingularization.rationalRank (Desingularization.restrict w l) + S.c + S.s) → Fin p) :
     chartRingInclusion S (PBasisAndFrobeniusFiniteness.pMonomial p (coordinates S) I) = PBasisAndFrobeniusFiniteness.pMonomial p (S.absoluteCoords p w) I := by
   simp only [PBasisAndFrobeniusFiniteness.pMonomial, map_prod, map_pow, absoluteCoords_eq_chartRingInclusion]
@@ -550,6 +552,7 @@ theorem absoluteCoords_natAdd (i : Fin S.s) :
     S.absoluteCoords p w (Fin.natAdd _ i) = ((S.W i : S.S) : Ω) := by
   simp [CoordinateChart.absoluteCoords]
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem exists_eq_chartRingInclusion_coordinates {t : Ω}
     (ht : (∃ i, t = S.boundary p w i) ∨ (∃ i, t = ((S.y i : S.S) : Ω)) ∨ ∃ i, t = ((S.W i : S.S) : Ω)) :
     ∃ k, t = chartRingInclusion S (coordinates S k) := by

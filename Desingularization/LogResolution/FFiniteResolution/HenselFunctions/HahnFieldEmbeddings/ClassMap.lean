@@ -251,6 +251,7 @@ omit [IsScalarTower k g K] in
 theorem pointMove_eq_pointOf {Q : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ} {c : Fin (M * N + 1) → Desingularization.AbsorbingWords.RealHahnSeries κ} (h : LetterSetup.IsAdmissible v St.denominator Q c) :
     St.pointMove Q c = St.B.pointOf h := dite_eq_left h
 
+omit [IsScalarTower k g K] in
 theorem sameGraded_pointMove (Q : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ) (c : Fin (M * N + 1) → Desingularization.AbsorbingWords.RealHahnSeries κ) : Desingularization.AbsorbingWords.SameGraded Q (St.pointMove Q c) := by
   by_cases h : LetterSetup.IsAdmissible v St.denominator Q c
   · rw [St.pointMove_eq_pointOf h]; exact St.B.sameGraded_pointOf h

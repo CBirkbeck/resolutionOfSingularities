@@ -32,6 +32,7 @@ theorem isStable_principalIdeal_var_and_mem_monomials {S : Finset Desingularizat
 def muQIdeal (L : LocalAlgebraInputs k) (Fm : CubeTorusBallProperties k) (C : NormCalculus k) (Y : CubeSystem k) {S : Finset Desingularization.Patching.Variable} (v : Desingularization.Patching.Variable) (hv : v ∈ S) : StableQIdeal (Y.A S) :=
   ⟨(principalIdeal (Y.μ v hv), 1), (isStable_principalIdeal_var_and_mem_monomials L Fm C Y v hv).1, one_pos⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem logNorm_muQIdeal {S : Finset Desingularization.Patching.Variable} (v : Desingularization.Patching.Variable) (hv : v ∈ S) (w : LocusPoint (Y.A S)) :
     logNorm (muQIdeal L Fm C Y v hv) w = Real.log (w.1.v (Y.μ v hv)) := by
   show Real.log ((Y.A S).idealNorm (principalIdeal (Y.μ v hv)) w.1) / ((1 : ℕ) : ℝ) = _
@@ -63,6 +64,7 @@ theorem preimage_restrictPoint_dominatedLocus_subset {S T : Finset Desingulariza
   (C.see.up _ _ _ _ _ _ (Y.cube h) s.1 J.1.1 (isAdmissibleIdeal_stableModel s) (isAdmissibleIdeal_stableQIdeal J) u.1 u.2.1 (restrictPoint Fm Y h u).1
     (isRestriction_restrictPoint Fm Y h u) (isGoodAtCenter_of_mem_dominatedLocus L C hu)).2 hu
 
+omit [Desingularization.PerfectBaseField k] in
 theorem continuous_logNorm {S : Finset Desingularization.Patching.Variable} (J : StableQIdeal (Y.A S)) : Continuous (logNorm J) :=
   ((continuous_idealNorm J.1.1 (isCoherentIdeal_and_isCosupportedIn (isAdmissibleIdeal_stableQIdeal J))).log fun u => (idealNorm_pos L (isAdmissibleIdeal_stableQIdeal J) u.2.1).ne').div_const _
 

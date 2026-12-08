@@ -22,6 +22,7 @@ noncomputable def quotientPMonomialEquiv (C₁ : Desingularization.LogResolution
     (ht : ∀ i, eS (C₁.coord i) = C₂.coord i) (hα : ∀ i, C₂.α i = C₁.α i) : QuotientPMonomial p C₁ ≃+* QuotientPMonomial p C₂ :=
   Ideal.quotientEquiv _ _ eS (span_natCast_prod_pow_eq_map p C₁ C₂ eS ht hα)
 
+omit [Fact (Nat.Prime p)] in
 theorem quotientPMonomialEquiv_mk (C₁ : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S₁) (C₂ : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S₂) (eS : S₁ ≃+* S₂)
     (ht : ∀ i, eS (C₁.coord i) = C₂.coord i) (hα : ∀ i, C₂.α i = C₁.α i) (s : S₁) :
     quotientPMonomialEquiv p C₁ C₂ eS ht hα (Ideal.Quotient.mk _ s) = Ideal.Quotient.mk _ (eS s) := rfl
@@ -31,11 +32,13 @@ noncomputable def mvPolynomialQuotientEquiv (C₁ : Desingularization.LogResolut
     MvPolynomial σ (QuotientPMonomial p C₁) ≃+* MvPolynomial σ (QuotientPMonomial p C₂) :=
   MvPolynomial.mapEquiv σ (quotientPMonomialEquiv p C₁ C₂ eS ht hα)
 
+omit [Fact (Nat.Prime p)] in
 theorem mvPolynomialQuotientEquiv_C (C₁ : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S₁) (C₂ : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S₂) (eS : S₁ ≃+* S₂)
     (ht : ∀ i, eS (C₁.coord i) = C₂.coord i) (hα : ∀ i, C₂.α i = C₁.α i) (σ : Type*) (a : QuotientPMonomial p C₁) :
     mvPolynomialQuotientEquiv p C₁ C₂ eS ht hα σ (MvPolynomial.C a) = MvPolynomial.C (quotientPMonomialEquiv p C₁ C₂ eS ht hα a) := by
   simp [mvPolynomialQuotientEquiv]
 
+omit [Fact (Nat.Prime p)] in
 theorem mvPolynomialQuotientEquiv_X (C₁ : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S₁) (C₂ : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S₂) (eS : S₁ ≃+* S₂)
     (ht : ∀ i, eS (C₁.coord i) = C₂.coord i) (hα : ∀ i, C₂.α i = C₁.α i) (σ : Type*) (v : σ) :
     mvPolynomialQuotientEquiv p C₁ C₂ eS ht hα σ (MvPolynomial.X v) = MvPolynomial.X v := by

@@ -64,10 +64,12 @@ theorem apply_mem_sharpClosure_of_isTwist (hκ : κ ≤ L) (htr : ∀ c : κ, c 
   rw [apply_eq_evalSeries_taylorMap_of_isTwist htr t σ (fun b => (hσ b).2) χ hχ]
   exact evalSeries_mem_sharpClosure hκ _ σ (fun b => (hσ b).1) fun b => (hσ b).2
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 theorem tendsto_monomialValue_cofinite_zero {n : ℕ} (z : Fin n → Ω) (hz : ∀ i, ‖z i‖ < 1) : Tendsto (monomialValue z) cofinite (𝓝 0) := by
   obtain ⟨r, hr0, hr1, hr⟩ := exists_norm_le_lt_one z hz
   exact squeeze_zero_norm (norm_monomialValue_le z r hr) ((tendsto_pow_atTop_nhds_zero_of_lt_one hr0 hr1).comp (tendsto_sum_degree_cofinite_atTop n))
 
+omit [CompleteSpace Ω] in
 theorem tendsto_natCast_mul_monomialValue_sub_single {n : ℕ} (z : Fin n → Ω) (hz : ∀ i, ‖z i‖ < 1) (i : Fin n) :
     Tendsto (fun d : Fin n →₀ ℕ => (d i : Ω) * monomialValue z (d - Finsupp.single i 1)) cofinite (𝓝 0) := by
   obtain ⟨r, hr0, hr1, hr⟩ := exists_norm_le_lt_one z hz

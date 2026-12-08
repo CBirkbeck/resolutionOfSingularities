@@ -15,6 +15,7 @@ variable {k : Type u} [Field k] {K P : Type u} [Field K] [Algebra k K] [NormedFi
 omit [Fact (Nat.Prime p)] [CharP P p] in
 lemma constantCoeff_coordChange (m : Fin j) : constantCoeff (Y.w m) = 0 := (Y.st.quot.1 m).2
 
+omit [Fact (Nat.Prime p)] [CharP P p] in
 lemma hasSubst_coordChange : HasSubst Y.w := hasSubst_of_constantCoeff_zero (constantCoeff_coordChange Y)
 
 omit [IsUltrametricDist P] in
@@ -24,6 +25,7 @@ lemma constantCoeff_baseToAll (f : Desingularization.NonarchimedeanAnalysis.Poly
     ← coeff_zero_eq_constantCoeff_apply]
   congr 1; ext m; simp [restrictBase]
 
+omit [Fact (Nat.Prime p)] [CharP P p] in
 lemma hasSubst_baseToAll_coordChange : HasSubst (fun i => baseToAll hj (Y.w i)) :=
   hasSubst_of_constantCoeff_zero fun i => by rw [constantCoeff_baseToAll, constantCoeff_coordChange]
 
@@ -41,6 +43,7 @@ lemma subst_baseSeries (G : Desingularization.NonarchimedeanAnalysis.Polydisc.Po
 variable (hw : Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydiscAutomorphism Y.w)
 include hw
 
+omit [Fact (Nat.Prime p)] [CharP P p] in
 lemma comp_coordChange_eq_subst (G : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : Desingularization.NonarchimedeanAnalysis.Polydisc.comp Y.w G = subst Y.w G := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_eq_subst (constantCoeff_coordChange Y) G
 
 include Fr in

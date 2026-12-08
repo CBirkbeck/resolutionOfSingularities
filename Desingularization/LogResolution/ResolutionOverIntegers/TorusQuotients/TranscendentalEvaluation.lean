@@ -22,6 +22,7 @@ theorem evalAtTranscendental_eq_aeval (P : UntiltPoint V k K') [IsDomain (Untilt
     evalAtTranscendental P T g = aeval T (g.map (P.R.val : P.R →+* K')) := by
   simp [evalAtTranscendental, aeval_def, eval₂_map]
 
+omit [Algebra k K''] [IsScalarTower k K' K''] in
 theorem evalAtTranscendental_injective (P : UntiltPoint V k K') [IsDomain (UntiltRing V P.ξ)] (T : K'') (hT : Transcendental K' T) :
     Function.Injective (evalAtTranscendental P T) := by
   intro a b h

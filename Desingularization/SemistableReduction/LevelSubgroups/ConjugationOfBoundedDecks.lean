@@ -8,6 +8,7 @@ open Desingularization.SemistableReduction.AlgClosedValuedFields Desingularizati
 section
 variable {P Q : Type u} [NormedField P] [IsUltrametricDist P] [NormedField Q] [IsUltrametricDist Q] {j : ℕ}
 
+omit [IsUltrametricDist P] [IsUltrametricDist Q] in
 lemma displacementNorm_map {i : P →+* Q} (hi : ∀ x, ‖i x‖ = ‖x‖) (δ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :
     displacementNorm (fun m => map i (δ m)) = displacementNorm δ := by
   unfold displacementNorm
@@ -15,6 +16,7 @@ lemma displacementNorm_map {i : P →+* Q} (hi : ∀ x, ‖i x‖ = ‖x‖) (δ
   funext m
   rw [← map_X i m, ← map_sub, supNorm_map i hi]
 
+omit [IsUltrametricDist P] [IsUltrametricDist Q] in
 lemma norm_map_sub_map_eq {i : P →+* Q} (hi : ∀ x, ‖i x‖ = ‖x‖) (u v : Fin j → P) :
     ‖(fun m => i (u m)) - fun m => i (v m)‖ = ‖u - v‖ := by
   have h : ((fun m => i (u m)) - fun m => i (v m)) = fun m => i ((u - v) m) :=

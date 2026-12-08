@@ -187,6 +187,7 @@ lemma pthPowerExpansion_eq_of_eq_sum (hu : IsOrthonormalPBasis p z) {x : E} (a :
       sub_self])
   exact sub_eq_zero.mp this
 
+omit [CharP E p] in
 lemma norm_pthPowerExpansion_pow_le (hu : IsOrthonormalPBasis p z) (x : E) (I : Fin n → Fin p) : ‖pthPowerExpansion hu x I‖ ^ p ≤ ‖x‖ := by
   have := (hu.2 (pthPowerExpansion hu x) I).1
   have h := eq_sum_pthPowerExpansion hu x
@@ -245,6 +246,7 @@ lemma truncatedTaylorMap_succ_basisMonomial_mul_pow (hu : IsOrthonormalPBasis p 
   · intro I _ hI; simp [hI, truncatedTaylorMap_apply_zero, zero_pow hp.out.ne_zero]
   · intro h; exact absurd (Finset.mem_univ K) h
 
+omit [CharP E p] in
 lemma constantCoeff_truncatedTaylorMap (hu : IsOrthonormalPBasis p z) (N : ℕ) (x : E) : constantCoeff (truncatedTaylorMap hu N x) = x := by
   induction N generalizing x with
   | zero => simp [truncatedTaylorMap_zero_eq_C]

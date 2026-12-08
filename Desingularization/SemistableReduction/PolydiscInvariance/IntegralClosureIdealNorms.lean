@@ -16,6 +16,7 @@ theorem idealNorm_eq_of_integralClosureIdeal_eq (hL : Cubes.LocalAlgebraInputs k
     ← (hL.valuation_point.norm_ops (I := J) (J := J) hW hJ hJ hw).2.2.2.1]
   exact idealNorm_congr (fun R hR => h R hR) w
 
+omit [Desingularization.PerfectBaseField k] in
 theorem modelBoundsTaylorNorm_iff_of_integralClosureIdeal_eq (hL : Cubes.LocalAlgebraInputs k) (hC : Cubes.NormCalculus k) (A : LocalizedFrame k) {s I J : Desingularization.LogRegularModels.IdealSheaf k A.K} (hs : A.F.IsAdmissibleIdeal A.space s)
     (hI : A.F.IsAdmissibleIdeal A.space I) (hJ : A.F.IsAdmissibleIdeal A.space J) (h : ∀ R ∈ A.space, Desingularization.LogRegularModels.integralClosureIdeal R (I R) = Desingularization.LogRegularModels.integralClosureIdeal R (J R)) {w : A.Point}
     (hw : w ∈ A.F.tube A.space) (hGd : IsLogRegularAtCenterOnBlowup A.F s w) : A.ModelBoundsTaylorNorm s I w ↔ A.ModelBoundsTaylorNorm s J w := by

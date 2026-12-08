@@ -61,6 +61,7 @@ theorem eq_of_comp_tensorMapLeft_eq_of_denseRange (f : L →ₐ[C] M) (hd : Dens
   funext t
   exact le_antisymm (key h₁ h₂ h t) (key h₂ h₁ h.symm t)
 
+omit [IsUltrametricDist L] in
 theorem isConnectedTensorSpectrum_of_denseRange (hAm : Desingularization.NonarchimedeanAnalysis.AmalgamationProperty.{u}) (f : L →ₐ[C] M) (hf : ∀ a, ‖f a‖ = ‖a‖) (hd : DenseRange f)
     (h : IsConnectedTensorSpectrum C L) : IsConnectedTensorSpectrum C M := by
   intro N' _ _ _

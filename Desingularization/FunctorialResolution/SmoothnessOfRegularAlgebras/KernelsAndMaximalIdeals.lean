@@ -17,6 +17,7 @@ theorem comap_maximalIdeal_eq : (maximalIdeal S).comap φ = maximalIdeal P := by
   have hmax : ((maximalIdeal S).comap φ).IsMaximal := Ideal.comap_isMaximal_of_surjective φ hφ
   exact IsLocalRing.eq_maximalIdeal hmax
 
+omit [IsNoetherianRing P] in
 theorem ker_le_maximalIdeal : RingHom.ker φ ≤ maximalIdeal P := by
   intro x hx
   rw [← comap_maximalIdeal_eq φ hφ, Ideal.mem_comap, (RingHom.mem_ker).1 hx]

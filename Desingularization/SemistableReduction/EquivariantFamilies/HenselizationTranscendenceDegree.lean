@@ -72,6 +72,7 @@ theorem trdeg_sup_adjoin_finset_finite (l : IntermediateField k F) (hl : Algebra
     rw [e]
     exact (Desingularization.SemistableReduction.Charts.TranscendenceDegreeBounds.trdeg_sup_adjoin_le_add_one _ a).trans_lt (add_lt_aleph0 ih one_lt_aleph0)
 
+omit [IsUltrametricDist F] in
 theorem trdeg_sup_adjoin_range_finite (l : IntermediateField k F) (hl : Algebra.trdeg k l < ℵ₀) {n : ℕ}
     (x : Fin n → F) : Algebra.trdeg k (l ⊔ adjoin k (range x) : IntermediateField k F) < ℵ₀ := by
   classical

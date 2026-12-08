@@ -40,10 +40,12 @@ omit [Fact (Nat.Prime p)] in
 lemma reductionModPMonomial_coordinate (c : ZariskiChart p π U) (i : Fin c.n) : reductionModPMonomial c (c.xA i) = Ideal.Quotient.mk _ (c.C.coord i) := by
   rw [reductionModPMonomial, RingHom.comp_apply, c.hx i]; rfl
 
+omit [Fact (Nat.Prime p)] in
 lemma ofChartRing_coord (c : ZariskiChart p π U) (J : Finset (Fin c.n)) (r' : ℕ) (i : Fin c.n) :
     ofChartRing p c.C J r' (c.C.coord i) = ofChartAlgebra p c J r' (c.xA i) := by
   simp only [ofChartAlgebra, ofChartRing, reductionModPMonomial_coordinate]
 
+omit [Fact (Nat.Prime p)] in
 lemma ofChartAlgebra_monomial_mul_eq_zero (c : ZariskiChart p π U) (J : Finset (Fin c.n)) (r' : ℕ) (s : c.A) :
     ofChartAlgebra p c J r' ((∏ i, c.xA i ^ c.C.α i) * s) = 0 := by
   have : reductionModPMonomial c (∏ i, c.xA i ^ c.C.α i) = 0 := by
@@ -101,6 +103,7 @@ noncomputable def reprDenominatorMem (s₂ : c₂.A) : unitImageSubmonoid u₁ :
 
 noncomputable def chartElementFraction (s₂ : c₂.A) : LocalizationAtUnitImage u₁ := IsLocalization.mk' _ (ofChartAlgebra p c₁ J₁ r₁ (reprNumerator hC s₂)) (reprDenominatorMem hC s₂)
 
+omit [Fact (Nat.Prime p)] in
 lemma chartElementFraction_eq_localizationMk (s₂ : c₂.A) (s d : c₁.A) (y : unitImageSubmonoid u₁) (hy : (y : TorsorAlgebra p c₁.C J₁ r₁) = ofChartAlgebra p c₁ J₁ r₁ d)
     (h : chartElement c₂ s₂ * chartElement c₁ d = chartElement c₁ s) : chartElementFraction hC s₂ = IsLocalization.mk' _ (ofChartAlgebra p c₁ J₁ r₁ s) y := by
   unfold chartElementFraction
@@ -112,6 +115,7 @@ lemma chartElementFraction_eq_localizationMk (s₂ : c₂.A) (s d : c₁.A) (y :
   rw [chartElement_mul, chartElement_mul, ← chartElement_mul_reprDenominator hC s₂, ← h]
   ring
 
+omit [Fact (Nat.Prime p)] in
 lemma localizationMk_ofChartAlgebra_eq_algebraMap (s d c : c₁.A) (y : unitImageSubmonoid u₁) (hy : (y : TorsorAlgebra p c₁.C J₁ r₁) = ofChartAlgebra p c₁ J₁ r₁ d)
     (h : chartElement c₁ s = chartElement c₁ c * chartElement c₁ d) :
     IsLocalization.mk' (LocalizationAtUnitImage u₁) (ofChartAlgebra p c₁ J₁ r₁ s) y = algebraMap _ _ (ofChartAlgebra p c₁ J₁ r₁ c) := by

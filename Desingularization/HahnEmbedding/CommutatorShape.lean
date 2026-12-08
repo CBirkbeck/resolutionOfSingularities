@@ -61,6 +61,7 @@ lemma instantiate_conjugateShape (α : Fin r ⊕ J → Fin N → κ) (s : κ) (s
       (sh.map (instantiate (fun j => α (.inr j)) s) ++ wordInv (conjugatingWord ℓ fun j => α (.inl j))) := by
   simp only [conjugateShape, List.map_append, instantiate_shapeInv, instantiate_reindex, instantiate_blockWord]
 
+omit [Field κ] in
 lemma blockCoordinateRange_sum (α : J ⊕ J' → Fin N → κ) :
     blockCoordinateRange α = blockCoordinateRange (fun j => α (.inl j)) ∪ blockCoordinateRange fun j => α (.inr j) := by
   apply subset_antisymm

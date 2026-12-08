@@ -9,6 +9,7 @@ omit [FaithfulSMul k K] in
 theorem toFun_zero_of_isCentredAt {w : LocalSeminorm k K} {S} (h : w.IsCentredAt S) : w.v 0 = 0 :=
   (w.supp 0 (zero_mem _)).2 fun hu => hu.2.1 rfl
 
+omit [FaithfulSMul k K] in
 theorem toFun_le_of_mem_span {w : LocalSeminorm k K} {S} (h : w.IsCentredAt S) {A : Set K} (hA : A ⊆ S) {t : ℝ} (ht : 0 ≤ t)
     (hv : ∀ f ∈ A, w.v f ≤ t) : ∀ f ∈ span S A, f ∈ S ∧ w.v f ≤ t := by
   intro f hf
@@ -54,6 +55,7 @@ theorem span_span_of_le {R S : Subalgebra k K} (h : R ≤ S) (A : Set K) :
   | add x y _ _ a b => exact add_mem a b
   | smul r x _ a => exact smul_mem (span S A) ⟨r, h r.2⟩ a
 
+omit [FaithfulSMul k K] in
 theorem span_idealMul {R S : Subalgebra k K} (h : R ≤ S) (I J : IdealSheaf k K) :
     span S (idealMul I J R) = span S (I R) * span S (J R) := by
   rw [span_mul_span]
@@ -63,10 +65,12 @@ theorem span_idealMul {R S : Subalgebra k K} (h : R ≤ S) (I J : IdealSheaf k K
   · rintro ⟨a, ha, b, hb, rfl⟩; exact ⟨a, ha, b, hb, rfl⟩
   · rintro ⟨a, ha, b, hb, rfl⟩; exact ⟨a, ha, b, hb, rfl⟩
 
+omit [FaithfulSMul k K] in
 theorem span_idealAdd {R S : Subalgebra k K} (h : R ≤ S) (I J : IdealSheaf k K) :
     span S (idealAdd I J R) = span S (I R) ⊔ span S (J R) := by
   rw [← span_union]; exact span_span_of_le h _
 
+omit [FaithfulSMul k K] in
 theorem span_idealPow {R S : Subalgebra k K} (h : R ≤ S) (I : IdealSheaf k K) (n : ℕ) :
     span S (idealPow I n R) = span S (I R) ^ n := by
   unfold idealPow

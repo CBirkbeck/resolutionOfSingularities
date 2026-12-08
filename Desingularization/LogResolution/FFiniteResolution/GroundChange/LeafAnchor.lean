@@ -40,6 +40,7 @@ theorem exists_pow_pow_mem_subground {K P : Type u} [Field K] [Algebra k K] [Nor
 
 variable (k p)
 
+omit [Fact (Nat.Prime p)] in
 theorem fiberSystemCloseToConstantAtFlowStartOfWound_of_flowMovesApproxHomBounded (hH : FiberSystemCloseToConstantAtFlowStart k p) (hA : FlowMovesApproxHomBounded k p) (hL : NormSlopeLtOneOfRemovedCoord k p) : FiberSystemCloseToConstantAtFlowStartOfWound k p := by
   intro K P _ _ _ _ _ v G η n t s e' j hj hη hFr hsj Y hs he hkap F Δ hO hW W Z y Ψ l hGroundFieldMem hIL
   obtain ⟨ρ₃, hρ₃, hbd⟩ := hA K P v G η n t s e' j hj hη hFr hsj Y hs he hkap F Δ hO hW W
@@ -157,6 +158,7 @@ theorem norm_startEmbedding_sub_le (Z : Desingularization.LogResolution.ArtinSch
 
 end
 
+omit [Fact (Nat.Prime p)] in
 theorem leafAnchor_of_anchorStart_of_orthonormalFlat (hA : FlowMovesApproxHomBounded k p) (hO : FlatLevelOrthonormalOverUnitBall k p) : ExistsLeafAnchor k p := by
   classical
   intro K P _ _ _ _ _ v G η n t s e' j hj hη hFr hsj Y hs he hkap F Δ hW W Z

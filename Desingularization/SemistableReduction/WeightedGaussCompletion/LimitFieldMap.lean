@@ -48,6 +48,7 @@ noncomputable def limitFieldMap (hc : IsGrowthUltralimit H t U K Rg π) (hc' : I
     rw [RingHom.mem_ker] at hx ⊢
     rw [RingHom.comp_apply, ← norm_eq_zero, norm_componentwiseMap, hx, norm_zero]⟩
 
+omit [∀ n, IsUltrametricDist (H n)] [∀ n, IsUltrametricDist (H' n)] [IsUltrametricDist K] [IsUltrametricDist K'] in
 lemma limitFieldMap_map_eq_componentwiseMap (hc : IsGrowthUltralimit H t U K Rg π) (hc' : IsGrowthUltralimit H' t U K' Rg' π')
     (ι : ∀ n, H n →+* H' n) (hι : ∀ n x, ‖ι n x‖ = ‖x‖) (x : Rg) :
     limitFieldMap hc hc' ι hι (π x) = π' (componentwiseMap hc hc' ι hι x) :=

@@ -188,6 +188,7 @@ theorem boundaryIdeal_eq_and_center_mem_spec_cubeChart (hF : BallAppending.Famil
       unfold cubeChartOfGenerator; rw [e2]
     exact this ▸ hspec
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem centersOnCubesAndBlowups_of_familyProperties (hL : BallAppending.CommutativeAlgebraHypotheses k) (hF : BallAppending.FamilyProperties k) (hC : BallAppending.OrderCalculus k) (hQ : BallFamilies.CubeBlowupLiesOver k) : CentersOnCubesAndBlowups k :=
   ⟨fun A B i ι _ v N hc s hs z hz w y y' p hzw hy hy' hp => boundaryIdeal_eq_and_center_mem_spec_cubeChart hF hQ A B i ι v N hc s hs z hz w y y' p hzw hy hy' hp,
    fun A s a b w y y' f g hs ha hb hw hy hy' hfa hgb hfg => center_mem_spec_adjoin_div_of_le hL hC A s a b w y y' f g hs ha hb hw hy hy' hfa hgb hfg⟩

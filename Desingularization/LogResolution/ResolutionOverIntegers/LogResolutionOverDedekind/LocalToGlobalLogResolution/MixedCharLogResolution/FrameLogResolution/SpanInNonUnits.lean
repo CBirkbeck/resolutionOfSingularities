@@ -42,6 +42,7 @@ theorem spanIn_subset_spanIn_of_le {R R' : Subalgebra k K} (h : R ≤ R') {T : S
     rw [e]
     exact Submodule.smul_mem _ _ hy
 
+omit [IsNoetherianRing k] [FaithfulSMul k K] in
 theorem spanIn_spanIn_of_le {R R' : Subalgebra k K} (h : R ≤ R') (T : Set K) :
     spanIn R' (spanIn R T) = spanIn R' T := by
   unfold spanIn

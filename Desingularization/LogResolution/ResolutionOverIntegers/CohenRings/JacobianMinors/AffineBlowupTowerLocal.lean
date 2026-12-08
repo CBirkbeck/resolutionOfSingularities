@@ -72,6 +72,7 @@ theorem affineBlowupTower_le_away [IsNoetherianRing Λ] (A : Subalgebra Λ KY) {
       rw [hz, div_eq_mul_inv]
       exact Subalgebra.mul_mem _ (Algebra.subset_adjoin (Or.inl (hg n))) (Algebra.subset_adjoin (Or.inr rfl))
 
+omit [IsDomain Λ] in
 theorem mem_spec_of_isUnitIn [IsNoetherianRing Λ] (A C : Subalgebra Λ KY) {x : KY} (hxA : x ∈ A) (hx0 : x ≠ 0)
     (hAC : A ≤ C) (hCa : C ≤ away A x) {R : Subalgebra Λ KY} (hR : R ∈ spec C) (hu : IsUnitIn R x) : R ∈ spec A := by
   have hB := chartAxioms_of_isNoetherianRing Λ

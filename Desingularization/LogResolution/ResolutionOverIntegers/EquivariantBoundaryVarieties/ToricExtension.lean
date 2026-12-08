@@ -56,6 +56,7 @@ variable (k : Type u) [CommRing k] [IsDomain k] [IsDiscreteValuationRing k] [Cha
 omit [CharZero k] in
 theorem chartAxioms : ChartAxioms k := chartAxioms_of_isNoetherianRing (k := k)
 
+omit [CharZero k] in
 theorem gradingProperties : GradingProperties k := gradingProperties_of_chartAxioms (k := k) (chartAxioms k)
 
 theorem varietyProperties : VarietyProperties k := varietyProperties_of_gradingProperties (k := k) (chartAxioms k) (gradingProperties k)

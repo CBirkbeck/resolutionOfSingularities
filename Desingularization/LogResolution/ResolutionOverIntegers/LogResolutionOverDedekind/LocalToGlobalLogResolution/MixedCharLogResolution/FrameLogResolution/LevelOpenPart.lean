@@ -110,6 +110,7 @@ theorem mem_and_one_mem_boundaryIdeal_of_mem_normalizedBlowup {F : EquivariantBo
 
 end
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] in
 theorem unionOffBoundaryIsOpen : UnionOffBoundaryIsOpen.{u} p := by
   intro K _ _ F _ m D _ j0 hj0 V V₁ V₀ hVX hlog hV01 hV0n
   obtain ⟨J, hJi, -, hJc, rfl⟩ := hlog

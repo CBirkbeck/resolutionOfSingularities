@@ -119,6 +119,7 @@ theorem exists_isUnitIn_div_of_isGoodChartSpace (h : IsGoodChartSpace p F D V) {
   exists_isUnitIn_div_of_hasDualMonomialsAt (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.ToricExtensionProperties.idealSheafProperties.{u} p) (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.ToricExtensionProperties.varietyProperties.{u} p) h.2.2.1 (BoundaryIdealCoherence.isCoherentIdeal_boundaryIdealWithDivisors h)
     hR hR' hle (components_finite_of_isGoodChartSpace p K F D V h R' hR') (div_mem_iff_forall_ord_le p K F D V h R' hR') hδ hm'
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] in
 theorem one_mem_pullback_of_le (h : IsGoodChartSpace p F D V) {R R' : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K} (hR : R ∈ V) (hR' : R' ∈ V)
     (hle : R ≤ R') (h1 : (1 : K) ∈ pullback F.X F.π R) : (1 : K) ∈ pullback F.X F.π R' := by
   rw [(Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.ToricExtensionProperties.idealSheafProperties.{u} p).gen h.2.2.1 (BoundaryIdealCoherence.isCoherentIdeal_pullback_boundaryIdeal h) hR hR' hle]

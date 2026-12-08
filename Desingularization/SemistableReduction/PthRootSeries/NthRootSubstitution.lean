@@ -14,6 +14,7 @@ omit [IsUltrametricDist P] in
 lemma nthRoot_pow {p : ℕ} (hp : 0 < p) [IsAlgClosed P] (x : P) : nthRoot p hp x ^ p = x :=
   Classical.choose_spec (IsAlgClosed.exists_pow_nat_eq x hp)
 
+omit [IsUltrametricDist P] in
 lemma norm_nthRoot_le_max {p : ℕ} (hp : 0 < p) [IsAlgClosed P] (x : P) {S : ℝ} (hS : ‖x‖ ≤ S) :
     ‖nthRoot p hp x‖ ≤ max 1 S := by
   by_cases h : ‖nthRoot p hp x‖ ≤ 1

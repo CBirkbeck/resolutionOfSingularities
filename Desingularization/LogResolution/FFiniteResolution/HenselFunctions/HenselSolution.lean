@@ -42,6 +42,7 @@ lemma isGoodOnBall_const (hR0 : 0 ≤ R) (x : F) (hx : ‖x‖ ≤ 1) : IsGoodOn
   simp only [sub_self, Pi.zero_apply, zero_mul, Finset.sum_const_zero, norm_zero]
   exact mul_nonneg hR0 (norm_nonneg _)
 
+omit [IsUltrametricDist F] in
 lemma isGoodOnBall_coord (hR0 : 0 ≤ R) (a : Fin m) (hc : ‖c a‖ ≤ 1) :
     IsGoodOnBall c R (fun w => w a) (c a) (fun b => if a = b then 1 else 0) := by
   refine ⟨hc, fun b => by dsimp only; split_ifs <;> simp, fun w hw => ?_, fun w w' _ _ => ?_⟩

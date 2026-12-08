@@ -9,6 +9,7 @@ universe u
 namespace TaylorCoeffSpan
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k] {K : Type u} [Field K] [Algebra k K]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_isUnitIn_taylorCoeffSpanStabilizesFrom_on_away (L : LocalAlgebraInputs k) (FC : FamilyResults k) {j : ℕ} (F : Desingularization.LogRegularModels.TorusInvariantPair k K j) {s J : Desingularization.LogRegularModels.IdealSheaf k K} (hs : F.IsAdmissibleIdeal F.X s)
     (hJ : F.IsAdmissibleIdeal F.X J) {A R : Subalgebra k K} (hAc : Desingularization.LogRegularModels.IsAffineChart A) (hAW : Desingularization.LogRegularModels.spec A ⊆ Desingularization.LogRegularModels.normalizedBlowup F.X s) (hRA : R ∈ Desingularization.LogRegularModels.spec A)
     (hg : Desingularization.LogRegularModels.IsLogRegular (Desingularization.LogRegularModels.pullback F.X F.π) R) : ∃ t ∈ A, Desingularization.LogRegularModels.IsUnitIn R t ∧ ∃ n, ∀ R' ∈ Desingularization.LogRegularModels.spec (away A t), TaylorCoeffSpanStabilizesFrom F J R' n := by

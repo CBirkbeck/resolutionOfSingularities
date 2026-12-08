@@ -22,6 +22,7 @@ omit [Desingularization.PerfectBaseField k] in
 theorem isOpenSubspace_self (L : LocalAlgebraInputs k) {K : Type u} [Field K] [Algebra k K] {W : Desingularization.LogRegularModels.Model k K} (hW : Desingularization.LogRegularModels.IsNormalVariety W) :
     Desingularization.LogRegularModels.IsOpenSubspace W W := ⟨subset_rfl, fun _ hR => L.var.pt hW hR⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem apply_subset_of_isCoherentIdeal (L : LocalAlgebraInputs k) {K : Type u} [Field K] [Algebra k K] {W : Desingularization.LogRegularModels.Model k K} (hW : Desingularization.LogRegularModels.IsNormalVariety W) {J}
     (hJ : Desingularization.LogRegularModels.IsCoherentIdeal W J) {R} (h : R ∈ W) : J R ⊆ R :=
   (L.idls.at_pt (isOpenSubspace_self L hW) hJ h).1
@@ -34,6 +35,7 @@ theorem exists_dominates_map_of_isCube (hc : IsCube A B i v N) {R₁} (h₁ : R�
   obtain ⟨R, hR, hd, -⟩ := h
   exact ⟨R, hR, hd⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem pullback_pullAlong_apply_eq_spanIn_image (L : LocalAlgebraInputs k) (hc : IsCube A B i v N) {z : Subalgebra k B.K} (hz : BirationalAlgebra.IsLocalSubalgebra z) {R₁}
     (h₁ : R₁ ∈ B.space) (hd : Desingularization.LogRegularModels.Dominates z R₁) {R₀} (h₀ : R₀ ∈ A.space) (hd0 : Desingularization.LogRegularModels.Dominates z (R₀.map i)) (J : Desingularization.LogRegularModels.IdealSheaf k A.K) :
     Desingularization.LogRegularModels.pullback B.space (pullAlong i A.space J) z = Desingularization.LogRegularModels.spanIn z (i '' J R₀) := by
@@ -99,6 +101,7 @@ omit [Desingularization.PerfectBaseField k] in
 theorem isStable_principalIdeal_one (C : NormCalculus k) : B.IsStable (principalIdeal (1 : B.K)) := by
   rw [principalIdeal_one]; exact (C.see.st B).1
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isStable_principalIdeal_pow (C : NormCalculus k) {a : B.K} (ha : B.IsStable (principalIdeal a)) (n : ℕ) : B.IsStable (principalIdeal (a ^ n)) := by
   induction n with
   | zero => rw [pow_zero]; exact isStable_principalIdeal_one C

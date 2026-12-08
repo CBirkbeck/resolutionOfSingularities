@@ -47,6 +47,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   obtain ⟨R₀, hR₀, -, -, -, -, -, -, hd⟩ := hR'
   exact ⟨R₀, hR₀, hd⟩
 
+omit [FaithfulSMul Λ K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.LogBlowupTower.exists_dominated_of_mem_succ {V V' : ℕ → PointSpace Λ K} {I J mm : ℕ → IdealSheaf Λ K} {D : ℕ → ℕ} {T I₀ : IdealSheaf Λ K} {L : ℕ}
     (hT : IsTowerOfLogBlowupSteps F (om := om) V V' I J mm D T I₀ L) : ∀ i < L, ∀ R ∈ V (i + 1), ∃ R₀ ∈ V i, Dominates R R₀ := by
   intro i hi R hR

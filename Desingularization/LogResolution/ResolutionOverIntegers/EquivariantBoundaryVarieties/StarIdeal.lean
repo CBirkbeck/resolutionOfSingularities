@@ -11,6 +11,7 @@ def idealOfSpanSingleton (R : Subalgebra k K) (m : K) : Ideal R := (Submodule.sp
 omit [FaithfulSMul k K] in
 theorem mem_idealOfSpanSingleton_iff {R : Subalgebra k K} {m : K} (x : R) : x ∈ idealOfSpanSingleton R m ↔ (x : K) ∈ spanIn R {m} := Iff.rfl
 
+omit [FaithfulSMul k K] in
 theorem mem_radicalIn_singleton_iff {R : Subalgebra k K} {m f : K} : f ∈ radicalIn R {m} ↔ ∃ h : f ∈ R, (⟨f, h⟩ : R) ∈ (idealOfSpanSingleton R m).radical := by
   constructor
   · rintro ⟨hf, n, hn⟩; exact ⟨hf, n, by rw [mem_idealOfSpanSingleton_iff]; simpa using hn⟩
@@ -55,6 +56,7 @@ theorem boundaryMonoid_subset_of_eq_spanIn {π : IdealSheaf k K} {R R' : Subalge
   apply spanIn_radicalIn_subset R' m
   exact Submodule.span_mono (fun y hy => mem_radicalIn_of_le h (hrad hy)) hx
 
+omit [FaithfulSMul k K] in
 theorem isOpenSubspace_self {W : PointSpace k K} (hW : IsNormalVariety W) : IsOpenSubspace W W :=
   ⟨subset_rfl, fun _ hR => VarietyProperties.exists_chart_mem_spec_subset hW hR⟩
 
@@ -92,6 +94,7 @@ theorem spanIn_eq_spanIn_one_of_one_mem {R : Subalgebra k K} {S : Set K} (h1 : (
     exact Submodule.mem_span_singleton.2 ⟨⟨s, hS hs⟩, by rw [Subalgebra.smul_def]; simp⟩
   · exact Submodule.span_mono (Set.singleton_subset_iff.2 h1)
 
+omit [FaithfulSMul k K] in
 theorem starIdeal_eq_spanIn_one_of_not_le {V : PointSpace k K} {π : IdealSheaf k K} {η R : Subalgebra k K} {w : components V π η → ℚ} {N : ℕ}
     (hR : ¬ R ≤ η) (h : π R ⊆ R) : starIdeal V π η w N R = spanIn R {1} := by
   unfold starIdeal

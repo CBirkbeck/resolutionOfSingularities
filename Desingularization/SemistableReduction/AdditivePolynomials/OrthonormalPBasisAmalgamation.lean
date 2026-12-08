@@ -37,6 +37,7 @@ lemma taylorToBounded_basis_eq_C_add_X {z : Fin n → M} (hz : Desingularization
   simp [Desingularization.PowerSeriesHomomorphisms.BoundedSeriesTaylorMap.boundedSeriesC, Desingularization.PowerSeriesHomomorphisms.BoundedSeriesTaylorMap.boundedSeriesX]
   rfl
 
+omit [IsUltrametricDist Ω] in
 lemma norm_pthRoot_le_one [IsAlgClosed Ω] [CharP Ω p] {w : Ω} (hw : ‖w‖ ≤ 1) :
     ‖Desingularization.PowerSeriesHomomorphisms.BoundedSeriesTaylorMap.pthRoot (p := p) w‖ ≤ 1 := by
   have h : ‖Desingularization.PowerSeriesHomomorphisms.BoundedSeriesTaylorMap.pthRoot (p := p) w‖ ^ p ≤ 1 := by rw [← norm_pow, Desingularization.PowerSeriesHomomorphisms.BoundedSeriesTaylorMap.pthRoot_pow]; exact hw

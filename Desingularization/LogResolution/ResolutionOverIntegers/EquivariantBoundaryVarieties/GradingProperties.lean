@@ -22,6 +22,7 @@ theorem isHomogeneous_inv {G : TorusGrading k K j} {a : K} (ha : IsHomogeneous G
   obtain ⟨l, hl⟩ := ha
   exact ⟨-l, G.inv l a hl⟩
 
+omit [FaithfulSMul k K] in
 theorem isHomogeneous_pow {G : TorusGrading k K j} {a : K} (ha : IsHomogeneous G a) (n : ℕ) : IsHomogeneous G (a ^ n) := by
   induction n with
   | zero => simpa using isHomogeneous_one G
@@ -29,6 +30,7 @@ theorem isHomogeneous_pow {G : TorusGrading k K j} {a : K} (ha : IsHomogeneous G
     rw [pow_succ]
     exact isHomogeneous_mul ih ha
 
+omit [FaithfulSMul k K] in
 theorem isHomogeneous_prod {G : TorusGrading k K j} {ι : Type*} (s : Finset ι) (f : ι → K) (h : ∀ i ∈ s, IsHomogeneous G (f i)) :
     IsHomogeneous G (∏ i ∈ s, f i) := by
   classical
@@ -46,6 +48,7 @@ omit [FaithfulSMul k K] in
 theorem isUnitIn_pow {R : Subalgebra k K} {a : K} (ha : IsUnitIn R a) (n : ℕ) : IsUnitIn R (a ^ n) :=
   ⟨R.pow_mem ha.1 n, pow_ne_zero n ha.2.1, by rw [← inv_pow]; exact R.pow_mem ha.2.2 n⟩
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_prod {R : Subalgebra k K} {ι : Type*} (s : Finset ι) (f : ι → K) (h : ∀ i ∈ s, IsUnitIn R (f i)) :
     IsUnitIn R (∏ i ∈ s, f i) := by
   classical

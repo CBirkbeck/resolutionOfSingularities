@@ -69,6 +69,7 @@ lemma coe_constMap (c : P) : ((constMap T G G' c : extensionHomRange T G G') : G
   unfold renameSumEmpty
   exact rename_C _ c
 
+omit [CharP P p] in
 lemma norm_constMap (c : P) : ‖constMap T G G' c‖ = ‖c‖ := by
   change ‖((constMap T G G' c : extensionHomRange T G G') : G.E)‖ = _
   rw [coe_constMap, norm_psi_algebraMap]
@@ -93,6 +94,7 @@ noncomputable def constField : Subfield (extensionHomRange T G G') := (constMap 
 omit [CharP P p] in
 lemma constMap_mem_constField (c : P) : constMap T G G' c ∈ constField T G G' := ⟨c, rfl⟩
 
+omit [CharP P p] in
 lemma exists_pow_eq_of_mem_constField (hroot : ∀ x : P, ∃ y, y ^ p = x) :
     ∀ x ∈ constField T G G', ∃ y ∈ constField T G G', y ^ p = x := by
   rintro _ ⟨c, rfl⟩

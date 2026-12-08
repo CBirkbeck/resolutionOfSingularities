@@ -266,6 +266,7 @@ theorem localization_coe_mem_ambientSubring {κ : Subfield Ω} {l : Intermediate
     (((z : C.S) : l) : Ω) ∈ C.ambientSubring :=
   Subalgebra.mem_map.mpr ⟨(z : l), z.2, rfl⟩
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem isMonomialInCompletion_of_isMonomialInChart {κ : Subfield Ω} {l : IntermediateField κ Ω} (C : CoordinateChart p w κ l) (R : Subring Ω)
     (hw : ∀ y : R, w (y : Ω) ≤ 1) {r : ℕ} (x : Fin r → Ω) (hx0 : ∀ i, x i ≠ 0)
     (hCR : ∀ f ∈ C.ambientSubring, f ∈ adicCompletion w R) (hbd : ∀ i, IsMonomialInCompletion w R x (C.boundary p w i)) {g : Ω} (hg : IsMonomialInChart p w C g) :
@@ -415,6 +416,7 @@ open Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegular
 
 variable {p : ℕ} [Fact p.Prime] {Ω : Type u} [Field Ω] [CharP Ω p] {w : Valuation Ω ℝ≥0}
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem mem_adicCompletion_of_tendsto_boundaryProd_series {κ' : Subfield Ω} {N : ℕ} {τ : Fin N → Ω} (d : RegularLocalChartData p w κ' τ) (e : ℕ → Ω)
     (he : ∀ k, e k ∈ adicCompletion w d.R.toSubring) (F : Ω)
     (hF : ∀ ε : ℝ≥0, 0 < ε → ∃ N₀, ∀ M, N₀ ≤ M → w (F - ∑ k ∈ Finset.range M, d.boundaryProd ^ k * e k) < ε) :
@@ -699,6 +701,7 @@ theorem isMonomialInCompletion_of_isMonomialInChart_of_hasseDeriv {κ' : Subfiel
         rw [Finset.sum_range_succ, ih, hH.2.2.2.2.1 M hM _ ht (Or.inl ⟨i, rfl⟩), zero_mul, add_zero]
     rw [← hsig]; exact hsM
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem coord_div_boundaryProd_mem_adicCompletion {κ' : Subfield Ω} {N : ℕ} {τ : Fin N → Ω} (d : RegularLocalChartData p w κ' τ)
     {κ : Subfield Ω} {l : IntermediateField κ Ω} (C : CoordinateChart p w κ l)
     {wc : Ω} {wlog : Bool} {DD : ℕ → Ω → Ω} (hH : IsHasseDerivationAlong p w C wc wlog DD) {δ U' : Ω} {sig : Ω → Ω}

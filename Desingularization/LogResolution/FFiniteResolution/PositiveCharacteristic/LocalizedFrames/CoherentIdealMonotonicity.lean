@@ -67,6 +67,7 @@ theorem isLocalSubalgebra_of_mem_variety (L : CommutativeAlgebraHypotheses k) {K
   obtain ⟨A, -, hRA, -⟩ := L.var.pt hW hR
   exact (L.base.spec_iff.1 hRA).1
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem pullback_self_eq_spanIn (L : CommutativeAlgebraHypotheses k) {K : Type u} [Field K] [Algebra k K] {W : BirationalSpace k K} (hW : IsNormalSeparatedVariety W)
     {R : Subalgebra k K} (hR : R ∈ W) (J : IdealSheaf k K) : pullback W J R = spanIn R (J R) := by
   have hloc := isLocalSubalgebra_of_mem_variety L hW hR
@@ -81,6 +82,7 @@ theorem pullback_self_eq_spanIn (L : CommutativeAlgebraHypotheses k) {K : Type u
   unfold pullback
   rw [hs]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isOpenIn_setOf_dominates_map (L : CommutativeAlgebraHypotheses k) {K K' : Type u} [Field K] [Algebra k K] [Field K'] [Algebra k K'] (i : K →ₐ[k] K')
     {X X' W' : BirationalSpace k K'} (hX : IsNormalSeparatedVariety X) (hX' : IsOpenIn X' W') {V W : BirationalSpace k K} (hV : IsOpenIn V W) :
     IsOpenIn {z | z ∈ X ∧ z ∈ X' ∧ ∃ y ∈ V, Dominates z (y.map i)} X := by

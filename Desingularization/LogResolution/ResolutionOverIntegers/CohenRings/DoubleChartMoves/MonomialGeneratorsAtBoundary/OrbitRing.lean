@@ -42,6 +42,7 @@ omit [Fact (Nat.Prime p)] in
 theorem mkQuotientAdicPow_mem {l : Fin (j + 1) → ℤ} {z : D.S₁} (hz : z ∈ D.𝒢₁.𝒜 l) : mkQuotientAdicPow D M₀ z ∈ quotientLastWeightGrading D M₀ (l (Fin.last j)) :=
   mem_coarseGrading_of_mem (f := lastWeight) (AddSubgroup.mem_map_of_mem _ hz)
 
+omit [Fact (Nat.Prime p)] in
 theorem mkQuotientAdicPow_inverted_mem_zero : mkQuotientAdicPow D M₀ D.G.g ∈ quotientLastWeightGrading D M₀ 0 := by simpa using mkQuotientAdicPow_mem D M₀ D.hg0
 
 abbrev QuotientAway := Localization.Away (mkQuotientAdicPow D M₀ D.G.g)
@@ -166,6 +167,7 @@ theorem toOrbitRing_mem_of_pow_mul_sub_mem_truncationIdeal {l : Fin (j + 1) → 
     (SetLike.pow_mem_graded m' hv)
   simpa using h1
 
+omit [Fact (Nat.Prime p)] in
 theorem isUnit_toOrbitRing_of_mul_sub_pow_mem {ν ν' : D.S₁} {k : ℕ} (h : ν * ν' - D.G.g ^ k ∈ truncationIdeal p D M₀) : IsUnit (toOrbitRing D M₀ ν) := by
   have e := toOrbitRing_eq_zero_of_mem_truncationIdeal D M₀ h
   rw [map_sub, sub_eq_zero, map_mul] at e

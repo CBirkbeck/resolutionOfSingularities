@@ -21,6 +21,7 @@ theorem mem_centerRing_firstChart_of_mem_affineModel (Z : GaussExtension Y) {f :
   rw [← Z.hA₁.2] at h
   exact h
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem map_eq_on_centerRing_of_eq_on_affineModel (Z : GaussExtension Y) (ϑ : adjoinTuple (adjoinTuple K ![Y.u]) Z.b →ₐ[k] Ω) (S : Subalgebra k Ω) (π : S →ₐ[k] Ω)
     (P1 : centerSubalgebraSupAdjoin X.C₁ a →ₐ[k] Ω) (hϑS : ∀ f : adjoinTuple (adjoinTuple K ![Y.u]) Z.b, (f : Ω) ∈ X.C₁.R → ϑ f ∈ S)
     (hA : ∀ (f : adjoinTuple (adjoinTuple K ![Y.u]) Z.b) (f₀ : centerSubalgebraSupAdjoin X.C₁ a) (z : S), (f : Ω) ∈ Z.A₁ → (f : Ω) = f₀ →

@@ -49,28 +49,34 @@ omit [IsUltrametricDist P] in
 lemma norm_mul_le_one {x y : P} (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1) : ‖x * y‖ ≤ 1 := by
   rw [norm_mul]; exact mul_le_one₀ hx (norm_nonneg _) hy
 
+omit [LinearOrder (Fin n ⊕ Fin n')] in
 lemma residue_add {x y : T.KK} (hx : ‖(x : P)‖ ≤ 1) (hy : ‖(y : P)‖ ≤ 1) :
     residue T E (x + y) = residue T E x + residue T E y := by
   rw [residue_eq_reduction_taylorMap T E hx, residue_eq_reduction_taylorMap T E hy, residue_eq_reduction_taylorMap T E (norm_add_le_one hx hy), ← map_add]
   congr 1; exact Subtype.ext (map_add _ _ _)
 
+omit [LinearOrder (Fin n ⊕ Fin n')] in
 lemma residue_mul {x y : T.KK} (hx : ‖(x : P)‖ ≤ 1) (hy : ‖(y : P)‖ ≤ 1) :
     residue T E (x * y) = residue T E x * residue T E y := by
   rw [residue_eq_reduction_taylorMap T E hx, residue_eq_reduction_taylorMap T E hy, residue_eq_reduction_taylorMap T E (norm_mul_le_one hx hy), ← map_mul]
   congr 1; exact Subtype.ext (map_mul _ _ _)
 
+omit [LinearOrder (Fin n ⊕ Fin n')] in
 lemma residue_neg {x : T.KK} (hx : ‖(x : P)‖ ≤ 1) : residue T E (-x) = -residue T E x := by
   rw [residue_eq_reduction_taylorMap T E hx, residue_eq_reduction_taylorMap T E (by rw [Subfield.coe_neg, norm_neg]; exact hx), ← map_neg]
   congr 1; exact Subtype.ext (map_neg _ _)
 
+omit [LinearOrder (Fin n ⊕ Fin n')] in
 lemma residue_one : residue T E 1 = 1 := by
   rw [residue_eq_reduction_taylorMap T E (by simp), ← map_one (reduction _ _)]
   congr 1; exact Subtype.ext (map_one _)
 
+omit [LinearOrder (Fin n ⊕ Fin n')] in
 lemma residue_zero : residue T E 0 = 0 := by
   rw [residue_eq_reduction_taylorMap T E (by simp), ← map_zero (reduction _ _)]
   congr 1; exact Subtype.ext (map_zero _)
 
+omit [LinearOrder (Fin n ⊕ Fin n')] in
 lemma residue_eq_zero_iff {x : T.KK} (hx : ‖(x : P)‖ ≤ 1) : residue T E x = 0 ↔ ‖(x : P)‖ < 1 := by
   rw [residue_eq_reduction_taylorMap T E hx, reduction_eq_zero_iff]; show Desingularization.NonarchimedeanAnalysis.supNorm (taylorMap T E x) < 1 ↔ _; rw [supN_taylorMap]
 

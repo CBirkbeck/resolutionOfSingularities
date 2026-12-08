@@ -372,6 +372,7 @@ lemma HasLinearTaylorEstimate.eval₂_add_sub_eval₂_add_mem_pow {P : MvPolynom
         ∑ v, eval₂ f b (pderiv v P) * (δ v - δ' v) := by ring
   rw [e]; exact add_mem (Ideal.pow_le_pow_right (Nat.le_succ n) h1) h2
 
+omit [DecidableEq σ] in
 lemma HasLinearTaylorEstimate.eval₂_add_sub_eval₂_mem {P : MvPolynomial σ R} (h : HasLinearTaylorEstimate J f b P) (δ : σ → C) (hδ : ∀ v, δ v ∈ J) :
     eval₂ f (b + δ) P - eval₂ f b P ∈ J := by
   have := h.eval₂_add_sub_eval₂_add_mem_pow 1 δ 0 hδ (fun _ => J.zero_mem) (fun v => by simpa using hδ v)

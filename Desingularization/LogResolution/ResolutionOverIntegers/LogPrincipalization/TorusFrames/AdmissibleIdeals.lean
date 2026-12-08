@@ -42,6 +42,7 @@ theorem isAdmissibleIdeal_congr {j : ℕ} {F : EquivariantBoundaryVariety Λ K j
     exact ⟨S, h1, h2, fun R hR => (he R (hAV hR)).symm.trans (h4 R hR)⟩
   · rw [← he R hR]; exact h.2.2 R hR
 
+omit [FaithfulSMul Λ K] in
 theorem stableOfEqOn_isHomogeneousCosupported {j : ℕ} (F : EquivariantBoundaryVariety Λ K j) : StableOfEqOn (IsHomogeneousCosupported F) := fun _ _ _ he h => isAdmissibleIdeal_congr h he
 
 theorem isAdmissibleIdeal_of_isMonomialIdealAt (hV : VarietyProperties Λ) (hI : IdealSheafProperties Λ) {j : ℕ} {F : EquivariantBoundaryVariety Λ K j} {V : PointSpace Λ K} {m : IdealSheaf Λ K}

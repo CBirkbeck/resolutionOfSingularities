@@ -33,6 +33,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   exact Ideal.add_mem _ (Ideal.mul_mem_left _ _ (Ideal.subset_span (by simp)))
     (Ideal.mul_mem_left _ _ (Ideal.subset_span (by simp)))
 
+omit [PerfectRing O p] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.EveryPointCorrespondsToTilt.constantCoeff_mem_span_of_mem_span_teichmuller_natCast (ϖ : O) (x : WittVector p O)
     (hx : x ∈ Ideal.span ({WittVector.teichmuller p ϖ, (p : WittVector p O)} :
       Set (WittVector p O))) :

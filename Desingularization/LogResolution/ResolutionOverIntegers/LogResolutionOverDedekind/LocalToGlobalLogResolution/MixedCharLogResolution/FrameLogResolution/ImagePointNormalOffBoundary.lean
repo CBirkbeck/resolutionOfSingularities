@@ -18,6 +18,7 @@ def ImagePointNormalOffBoundary : Prop :=
   ∀ (KH : Type u) [Field KH] [Algebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) KH] (ρ : O →ₐ[Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p] KH), IsResidueMap O ρ →
   ∀ R ∈ F.X, (1 : K) ∈ F.π R → R ≤ O → IsNormal (imagePoint O ρ R)
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] in
 theorem imagePointNormalOffBoundary : ImagePointNormalOffBoundary.{u} p := by
   intro K _ _ _ F hF m D hDD O hO KH _ _ ρ hρ R hRX hR1 hRO
   obtain ⟨hOX, hOdvr, -⟩ := (hDD.1 0).2 O hO

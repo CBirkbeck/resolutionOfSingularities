@@ -17,6 +17,7 @@ omit [Desingularization.PerfectBaseField k] in
 theorem isStable_principalIdeal (Fm : CubeTorusBallProperties k) (hc : IsOneVariableCube A B i T N) : B.IsStable (principalIdeal T) :=
   ((Fm.cubeProperties A B i Unit (fun _ => T) (fun _ => N) hc).2.2.2.2.2.1 ()).1
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isStable_wallIdeal (Fm : CubeTorusBallProperties k) (Cc : NormCalculus k) (hc : IsOneVariableCube A B i T N) (ha : A.IsStable a) (hb : A.IsStable b) :
     B.IsStable (wallIdeal i A.space T M a b) := by
   unfold wallIdeal; rw [principalIdeal_pow]
@@ -62,6 +63,7 @@ theorem exists_hasCenter_isPrincipalAt_pullback (L : LocalAlgebraInputs k) (Fm :
   · unfold IsPrincipalAt; rw [pullback_pullAlong_eq_of_isOneVariableCube L hR.set.cube hl hd]; exact ⟨f, hf⟩
   · unfold IsPrincipalAt; rw [pullback_pullAlong_eq_of_isOneVariableCube L hR.set.cube hl hd]; exact ⟨g, hg⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem dominates_of_isModelCenter_of_hasCenter (L : LocalAlgebraInputs k) {σ : Desingularization.LogRegularModels.IdealSheaf k B.K} {u : B.Point} {S z : Subalgebra k B.K} (h : IsCenterOnNormalizedBlowup C σ u S) (hz : z ∈ C.X)
     (hcz : u.HasCenter z) : Desingularization.LogRegularModels.Dominates S z := by
   obtain ⟨z', hz', d⟩ := exists_dominates_of_mem_normalizedBlowup h.1

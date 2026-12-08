@@ -9,6 +9,7 @@ open MvPowerSeries
 section
 variable {E P : Type*} [Field E] [NormedField P] [IsUltrametricDist P] [Algebra E P] {j : ℕ}
 
+omit [IsUltrametricDist P] in
 theorem evalTsum_map_coe_eq_aeval (g : MvPolynomial (Fin j) E) (a : Fin j → P) :
     evalTsum a (MvPowerSeries.map (algebraMap E P) (g : MvPowerSeries (Fin j) E)) =
       MvPolynomial.aeval a g := by

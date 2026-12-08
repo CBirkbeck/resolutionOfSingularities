@@ -58,6 +58,7 @@ theorem isHomogeneous_variable (hc : IsCube A B i v N) (a : ι) : BirationalSuba
   rw [e] at this
   exact ⟨_, this⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isAffineChart_cubeChartOfGenerator (L : CommutativeAlgebraHypotheses k) (hCubeChartsOverChart : BallFamilies.CubeChartsOverChart k) (hc : IsCube A B i v N) {affineChart : Subalgebra k A.K} {g : A.K}
     (hA : HomogeneousPrincipalChart A affineChart g) :
     GlobalPresentations.IsAffineChart (BallFamilies.cubeChartOfGenerator i affineChart g v N) ∧ spec (BallFamilies.cubeChartOfGenerator i affineChart g v N) ⊆ B.space ∧ B.F.G.IsGradedSubalgebra (BallFamilies.cubeChartOfGenerator i affineChart g v N) ∧

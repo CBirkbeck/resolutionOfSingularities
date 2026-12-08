@@ -7,6 +7,7 @@ universe u
 section
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 lemma le_of_dominates_of_isNormal (hB : SubalgebraSpectrumProperties k) (hI : CoherentIdealProperties k) (hV : NormalVarietyProperties k) (hN : NormalizedBlowupChartDescription k) {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {μ : B.K}
     {N M : ℕ} {a b : Desingularization.LogRegularModels.IdealSheaf k A.K} {Ξ : Desingularization.LogRegularModels.IdealSheaf k B.K} (hc : IsOneVariableCube A B i μ N) (hM : 0 < M) (hΞ : Desingularization.LogRegularModels.IsCoherentIdeal B.space Ξ)
     {R₀ : Subalgebra k A.K} (hR₀U : R₀ ∈ wallQuotientOpen A N M a b) {f₀ g₀ : A.K} (hf0 : f₀ ≠ 0) (hg0 : g₀ ≠ 0)

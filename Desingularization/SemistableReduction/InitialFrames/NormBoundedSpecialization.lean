@@ -33,6 +33,7 @@ lemma specialization_evalAt_eq_evalAt_map {i : P →+* Q} {K' : Subfield P} {A :
     rw [coeff_mapCoeffs, coeff_map]
     exact hχ.2.1 _ (hcK I)
 
+omit [IsUltrametricDist Q] [CompleteSpace Q] in
 lemma specialization_eq_evalAt_of_memTateAlgebra {i : P →+* Q} {K' : Subfield P} {A : Subring P} (hAc : IsClosed (A : Set P))
     {hKA : ∀ x ∈ K', x ∈ A} {w : Fin m → P} {hwA : ∀ l, w l ∈ A} (hw : ∀ l, ‖w l‖ ≤ 1)
     {ω : Fin m → Q} {χ : A →+* Q} (hχ : IsNormBoundedSpecialization i K' A hKA w hwA ω χ) {ρ : ℝ} {y : P}
@@ -81,6 +82,7 @@ lemma evalCoeffPolynomial_ne_zero (i : P →+* Q) (ω : Fin m → Q) {d : ℕ} {
   have hc := congrArg (fun p => Polynomial.coeff p d) h0
   simp [evalCoeffPolynomial, h, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_one] at hc
 
+omit [IsUltrametricDist Q] [CompleteSpace Q] in
 lemma isRoot_evalCoeffPolynomial_specialization {i : P →+* Q} {K' : Subfield P} {A : Subring P} (hAc : IsClosed (A : Set P))
     {hKA : ∀ x ∈ K', x ∈ A} {w : Fin m → P} {hwA : ∀ l, w l ∈ A} (hw : ∀ l, ‖w l‖ ≤ 1)
     {ω : Fin m → Q} {χ : A →+* Q} (hχ : IsNormBoundedSpecialization i K' A hKA w hwA ω χ) {y : P} (hyA : y ∈ A)

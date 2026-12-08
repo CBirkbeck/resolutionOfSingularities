@@ -48,6 +48,7 @@ theorem isPolynomialWithCoeffsIn_one (A : Subalgebra Λ K) (z : Fin r → K') : 
   have := isPolynomialWithCoeffsIn_algebraMap (I := (A : Set K)) z A.zero_mem A.one_mem
   rwa [map_one] at this
 
+omit [Algebra Λ K'] [IsScalarTower Λ K K'] in
 theorem isPolynomialWithCoeffsIn_prod_coord (A : Subalgebra Λ K) (z : Fin r → K') (s : Finset (Fin r)) :
     IsPolynomialWithCoeffsIn (A : Set K) z (∏ j ∈ s, z j) :=
   Finset.prod_induction _ (IsPolynomialWithCoeffsIn (A : Set K) z) (fun _ _ ha hb => isPolynomialWithCoeffsIn_mul (isSubmoduleCarrier_self A) ha hb)

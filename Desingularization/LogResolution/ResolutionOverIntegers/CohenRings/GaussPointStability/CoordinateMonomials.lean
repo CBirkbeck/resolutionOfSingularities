@@ -56,6 +56,7 @@ theorem coordinateMonomial_mul {p : ℕ} {π : IdealSheaf k K} {U : PointSpace k
   · rw [Pi.add_apply, zpow_add₀ (hx i hi)]
   · rw [Pi.add_apply, he i hi, hb i hi, add_zero, zpow_zero, one_mul]
 
+omit [Algebra k K'] [IsScalarTower k K K'] in
 theorem coordinateMonomial_natCast_eq_chartElement_prod {p : ℕ} {π : IdealSheaf k K} {U : PointSpace k K} (c : ZariskiChart p π U) (a : Fin c.n → ℕ) :
     coordinateMonomial (K' := K') c (fun i => (a i : ℤ)) = chartElement (K' := K') c (∏ i, c.xA i ^ a i) := by
   rw [chartElement_eq_ringHom_apply, map_prod]

@@ -184,6 +184,7 @@ omit [Fact (Nat.Prime p)] in
 theorem baseChangeIncludeRight_apply (T : ToricFPair p Q c S) (f : Q →+ Q') (s : S) :
     letI := algebraMonoidAlgebra T; letI := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{w} f; baseChangeIncludeRight T f s = (1 : AddMonoidAlgebra ULiftInt.{w} Q') ⊗ₜ s := rfl
 
+omit [Fact (Nat.Prime p)] in
 theorem includeLeft_single_map_eq_includeRight_character (T : ToricFPair p Q c S) (f : Q →+ Q') (q : Q) :
     letI := algebraMonoidAlgebra T; letI := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{w} f
     (AddMonoidAlgebra.single (f q) (1 : ULiftInt.{w}) ⊗ₜ[AddMonoidAlgebra ULiftInt.{w} Q] (1 : S) : ToricCompletedBaseChange.BaseChange Q Q' S) =

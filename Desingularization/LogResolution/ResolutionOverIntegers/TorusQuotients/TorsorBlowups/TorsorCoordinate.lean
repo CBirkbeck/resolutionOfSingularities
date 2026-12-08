@@ -50,6 +50,7 @@ theorem isUnitIn_torsorCoordinate_of_one_mem_pullback [IsNoetherianRing k] (hVar
   refine ⟨hint T hTrU, hT0, hint T⁻¹ ?_⟩
   rw [inv_pow]; exact NormalAffineChart.IsUnitIn.inv hTrU
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem isLocalToricForm_of_eq_unit_mul {π' : IdealSheaf k K'} {R₀ : Subalgebra k K} {R' : Subalgebra k K'} (hle : mapToExtensionField (K' := K') R₀ ≤ R')
     {M Gh : Set K} (hM : ∀ m ∈ M, ∃ w h, IsUnitIn R₀ w ∧ h ∈ Gh ∧ m = w * h)
     (hML : IsLocalToricForm (mapToExtensionField (K' := K') R₀) ((algebraMap K K') '' M ∪ {T}) π' R') :

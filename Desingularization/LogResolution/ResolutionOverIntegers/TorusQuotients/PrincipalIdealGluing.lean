@@ -15,6 +15,7 @@ omit [FaithfulSMul k K] in
 theorem spanIn_idem (R : Subalgebra k K) (T : Set K) : spanIn R (spanIn R T) = spanIn R T := by
   unfold spanIn; rw [Submodule.span_eq]
 
+omit [FaithfulSMul k K] in
 theorem isMonomialIdealAt_self_of_isPrincipalAt {J : IdealSheaf k K} {R : Subalgebra k K} (hsub : J R ⊆ R) (hJ : IsPrincipalAt J R) :
     IsMonomialIdealAt J J R := by
   obtain ⟨g, hg⟩ := hJ

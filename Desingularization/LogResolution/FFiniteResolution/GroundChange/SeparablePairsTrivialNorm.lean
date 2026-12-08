@@ -521,6 +521,7 @@ def ExistsSeparablePairsOfTrivialNorm : Prop := ForallDescentLevel k p .top fun 
       ForallIsometricEmbeddingPairs (B ⊔ Subfield.closure {θ₁}) fun _ _ i₁ i₂ => PairAgreesWithRelationCoeffs tK aK (fun a => ‖F.A a a‖⁻¹) mmK i₁ i₂
 
 open Desingularization.LogResolution.FFiniteRings.GroundFieldChange.AnchorMovingBasis.RelationCoeffsAgreement in
+omit [Fact (Nat.Prime p)] in
 theorem existsClosedSeparableSimpleExtensionPairs_of_pairAgreement (hCh : CharPBigField k p) (hOrthoScaling : ExistsScaledOrthonormalPBasis k p) (hFrameValsKernelEq : FrameValsAndKernelEqIdeal k p) (hKap : KappaImageSubsetCoeffField k p)
     (hTr : ExistsSeparablePairsOfTrivialNorm k p) (hEP : SeparablePairAgreementDiagonalNormalized.{u} p) (hRG : AnchorsEqOfClosePIndepValues.{u} p) (hOS : OrthonormalXZeroEqOneOfIsometry.{u} p)
     (hGaloisExtendsIsometric : GaloisAutomorphismExtendsIsometrically.{u}) : ExistsClosedSeparableSimpleExtensionPairs k p := by

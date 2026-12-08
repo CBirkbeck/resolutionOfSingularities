@@ -59,6 +59,7 @@ lemma pd_C (b : Fin j) (c : P) : Desingularization.NonarchimedeanAnalysis.formal
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_formalPartialDeriv, coeff_C, ite_eq_right, mul_zero, map_zero]
   intro h; have := congrArg (fun F => F b) h; simp at this
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma jacobian_translate (a : Fin j → P) : Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst a) = 1 := by
   unfold Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian
   have : (Matrix.of fun x y => Desingularization.NonarchimedeanAnalysis.formalPartialDeriv y (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst a x)) = Matrix.of fun x y => Desingularization.NonarchimedeanAnalysis.formalPartialDeriv y (X x : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := by

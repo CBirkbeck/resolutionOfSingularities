@@ -112,6 +112,7 @@ theorem nonempty_levelCoordinates_of_isIntegralCoordinateSystem (H : TaylorMapHy
     rw [hwm']
     exact isKilledByHasseDerivs_succ_of_hasseDerivAlong_eq_zero H.isTaylor H.uniq i N _ (hΦOI _).2 (by rw [hDΦ, hdw, map_zero, smul_zero])
 
+omit [Infinite P] in
 theorem isIntegralCoordinateSystem_succ_frobeniusSubst (H : TaylorMapHypotheses β T p) (i : Fin j) (N : ℕ) (L : LevelCoordinates T i p N) :
     IsIntegralCoordinateSystem T i p (N + 1) (fun m => subst L.e (frobeniusSubst (R := P) p L.m₀ m)) := by
   classical

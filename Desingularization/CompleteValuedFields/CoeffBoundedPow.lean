@@ -66,6 +66,7 @@ lemma IsCoeffBoundedPow.pow [DecidableEq σ] (hg : IsCoeffBoundedPow ρ C n g) (
 omit [IsUltrametricDist P] in
 lemma isCoeffBoundedPow_exponent_zero_iff : IsCoeffBoundedPow ρ C 0 g ↔ ∀ J, ‖coeff J g‖ ≤ C := by simp [IsCoeffBoundedPow]
 
+omit [IsUltrametricDist P] in
 lemma isCoeffBoundedPow_exponent_zero_of_norm_coeff_le {A : ℝ} (hb : ∀ J, ‖coeff J g‖ ≤ A) : IsCoeffBoundedPow ρ A 0 g := isCoeffBoundedPow_exponent_zero_iff.2 hb
 
 omit [IsUltrametricDist P] in

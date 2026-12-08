@@ -95,6 +95,7 @@ omit [IsUltrametricDist Q] [CompleteSpace Q] in
 lemma hasBoundedCoeffs_fiberCoeff (hj : j ≤ n) {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n Q} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (I : Desingularization.NonarchimedeanAnalysis.FrameIndex n j →₀ ℕ) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (AffinoidFrames.frameCoeff hj f I) := by
   obtain ⟨C, hC⟩ := hf; exact ⟨C, fun J => hC _⟩
 
+omit [CompleteSpace Q] in
 lemma hasBoundedCoeffs_fiberAt (hj : j ≤ n) {a : Fin j → Q} (ha : ∀ m, ‖a m‖ < 1) {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n Q} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) :
     Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (AffinoidFrames.restrictFiberAt hj a f) := by
   refine ⟨Desingularization.NonarchimedeanAnalysis.supNorm f, fun I => ?_⟩

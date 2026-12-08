@@ -27,6 +27,7 @@ theorem exists_pos_le_of_forall_pos (T : Finset Ω) (g : Ω → ℝ≥0) (h : �
 omit [IsAlgClosed Ω] in
 theorem valuation_pos_of_ne_zero {x : Ω} (hx : x ≠ 0) : 0 < w x := pos_iff_ne_zero.2 ((Valuation.ne_zero_iff _).2 hx)
 
+omit [IsAlgClosed Ω] in
 theorem exists_generator_valuation_eq_one_mem_sup_adjoin (hB : HenselizationIsImmediateIdempotent k Ω w) (F : IntermediateField k Ω) (c : Ω) (hc : c ∈ Desingularization.henselization w F)
     (hcF : c ∉ F) : ∃ Z ∈ Desingularization.henselization w F, w Z = 1 ∧
       (∀ r ∈ ((minpoly F Z).map (algebraMap F Ω)).roots, r ≠ Z → w r < 1) ∧ c ∈ F ⊔ k⟮Z⟯ := by

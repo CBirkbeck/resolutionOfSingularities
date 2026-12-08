@@ -124,6 +124,7 @@ end Desingularization.LogResolution.Henselization
 namespace Desingularization.LogResolution.AlgClosedValuedFields.AlgClosedValuedFields
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k] (p : ℕ) [Fact p.Prime] [CharP k p]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isTrueOverAlgClosedValuedFields_purelyInsepDistBound : IsTrueOverAlgClosedValuedFields k fun Ω _ _ w => LocalMonomialization.PurelyInsepDistBound k Ω w p := fun Ω _ _ _ w =>
   Henselization.purelyInsepDistBound_of_henselization (Henselization.HenselizationField.henselizationBasicProperties w) fun F E hE =>
     Henselization.IsometricConjugates.hasIsometricConjugates_of_henselization_eq w E p (((Henselization.HenselizationField.henselizationBasicProperties w) F).2.2.2 E hE).2.1

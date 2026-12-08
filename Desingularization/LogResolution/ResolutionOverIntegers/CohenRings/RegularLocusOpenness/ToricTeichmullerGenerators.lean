@@ -11,6 +11,7 @@ variable {B : Type u} [CommRing B] [CharP B p] [Algebra (ToricPolynomialRing (ZM
 noncomputable def toricGenerators {k : ℕ} (g : Fin k → Q) : Fin (k + c) → ToricPolynomialRing (ZMod p) Q c :=
   Fin.append (fun j => toricMonomial (ZMod p) Q c (g j)) (fun i => MvPolynomial.X i)
 
+omit [CharP B p] in
 theorem teichmuller_algebraMap_toricMonomial_mem_frobeniusTeichmullerSubring {k : ℕ} (g : Fin k → Q) (hg : AddSubmonoid.closure (Set.range g) = ⊤) (n : ℕ) (q : Q) :
     teichmuller p (algebraMap (ToricPolynomialRing (ZMod p) Q c) B (toricMonomial (ZMod p) Q c q)) ∈
       frobeniusTeichmullerSubring p (algebraMapGenerators B (toricGenerators (p := p) (c := c) g)) n := by
@@ -23,6 +24,7 @@ theorem teichmuller_algebraMap_toricMonomial_mem_frobeniusTeichmullerSubring {k 
   | zero => rw [toricMonomial_zero, map_one, map_one]; exact Subring.one_mem _
   | add x y _ _ hx hy => rw [toricMonomial_add, map_mul, map_mul]; exact Subring.mul_mem _ hx hy
 
+omit [CharP B p] in
 theorem teichmuller_algebraMap_X_mem_frobeniusTeichmullerSubring {k : ℕ} (g : Fin k → Q) (n : ℕ) (i : Fin c) :
     teichmuller p (algebraMap (ToricPolynomialRing (ZMod p) Q c) B (MvPolynomial.X i)) ∈
       frobeniusTeichmullerSubring p (algebraMapGenerators B (toricGenerators (p := p) (c := c) g)) n := by

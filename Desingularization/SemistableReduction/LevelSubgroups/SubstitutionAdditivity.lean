@@ -30,6 +30,7 @@ lemma exists_bound_lt_one_of_forall_lt_one_fin {t : ℕ} (f : Fin t → ℝ) (h 
 section
 variable {σ : Type} {E : Type u} [NormedField E] [IsUltrametricDist E]
 
+omit [IsUltrametricDist E] in
 lemma isBdd_of_isRestr {f : MvPowerSeries σ E} (hf : Desingularization.NonarchimedeanAnalysis.IsRestricted f) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f := by
   obtain ⟨A, -, hA⟩ := exists_norm_le_of_tendsToZeroCofinite (t := fun I => coeff I f) hf
   exact ⟨A, hA⟩

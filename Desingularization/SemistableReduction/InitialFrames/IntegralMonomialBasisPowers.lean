@@ -30,6 +30,7 @@ lemma norm_frobeniusRootRingHom_boundedX (hξ : ∀ f : O, ‖ξ f‖ = Desingul
   exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_X m
 
 include hc e hroot in
+omit [IsAlgClosed P] [IsUltrametricDist Q] in
 lemma supN_monomialMulPow_le_one (hξ : ∀ f : O, ‖ξ f‖ = Desingularization.NonarchimedeanAnalysis.supNorm (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P)) {d : ℕ} (bas : Fin d → O)
     (hint : ∀ i, Desingularization.NonarchimedeanAnalysis.supNorm (bas i : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P) ≤ 1) (J : Fin n → Fin p) (i : Fin d) :
     Desingularization.NonarchimedeanAnalysis.supNorm (monomialMulPow hO bas J i : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P) ≤ 1 := by

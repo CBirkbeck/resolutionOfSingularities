@@ -53,6 +53,7 @@ noncomputable def baseMulPthPowers : IntermediateField k N :=
 omit [CharP N p] in
 lemma mem_baseMulPthPowers_iff {x : N} : x ∈ baseMulPthPowers p B ↔ x ∈ Submodule.span B (pthPowers (N := N) p) := Iff.rfl
 
+omit [CharP N p] in
 lemma le_baseMulPthPowers : B ≤ baseMulPthPowers p B := fun b hb => by
   rw [mem_baseMulPthPowers_iff]
   have : (⟨b, hb⟩ : B) • (1 : N) ∈ Submodule.span B (pthPowers (N := N) p) :=
@@ -62,6 +63,7 @@ lemma le_baseMulPthPowers : B ≤ baseMulPthPowers p B := fun b hb => by
 omit [CharP N p] in
 lemma pow_mem_baseMulPthPowers (x : N) : x ^ p ∈ baseMulPthPowers p B := Submodule.subset_span ⟨x, rfl⟩
 
+omit [CharP N p] in
 lemma exists_sum_of_mem_baseMulPthPowers {f : N} (hf : f ∈ baseMulPthPowers p B) :
     ∃ (r : ℕ) (b : Fin r → B) (x : Fin r → N), f = ∑ i, (b i : N) * x i ^ p := by
   rw [mem_baseMulPthPowers_iff, Submodule.mem_span_set'] at hf

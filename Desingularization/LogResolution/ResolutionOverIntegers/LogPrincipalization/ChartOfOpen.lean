@@ -35,6 +35,7 @@ theorem algebraMap_mem_range_sectionsToField (U : S.Opens) (h : genericPoint S �
 noncomputable def chartOfOpen (U : S.Opens) (h : genericPoint S ∈ U) : Subalgebra k K :=
   { (sectionsToField M U h).range with algebraMap_mem' := algebraMap_mem_range_sectionsToField M U h }
 
+omit [FaithfulSMul k K] in
 theorem mem_chartOfOpen_iff {U : S.Opens} {h : genericPoint S ∈ U} {z : K} : z ∈ chartOfOpen M U h ↔ ∃ a, sectionsToField M U h a = z := Iff.rfl
 
 omit [FaithfulSMul k K] in

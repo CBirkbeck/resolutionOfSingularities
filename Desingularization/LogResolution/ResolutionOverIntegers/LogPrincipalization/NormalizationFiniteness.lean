@@ -16,6 +16,7 @@ omit [FaithfulSMul k K] in
 theorem sectionsToField_injective : Function.Injective (sectionsToField M hne) :=
   M.bij.1.comp (germ_injective_of_isIntegral S _ hne)
 
+omit [FaithfulSMul k K] in
 theorem exists_eq_div_sectionsToField (hU : IsAffineOpen U) (z : K) :
     ∃ a b : Γ(S, U), sectionsToField M hne b ≠ 0 ∧ z = sectionsToField M hne a / sectionsToField M hne b := by
   have : Nonempty U := ⟨⟨_, hne⟩⟩
@@ -93,6 +94,7 @@ omit [QuasiSeparatedSpace ↥S] in
 theorem fromSpecFunctionField_closedPoint : fromSpecFunctionField S (IsLocalRing.closedPoint S.functionField) = genericPoint S :=
   Scheme.fromSpecStalk_closedPoint
 
+omit [QuasiSeparatedSpace ↥S] in
 theorem fromSpecFunctionField_closedPoint_mem (hne : genericPoint S ∈ U) : fromSpecFunctionField S (IsLocalRing.closedPoint S.functionField) ∈ U := by
   rw [fromSpecFunctionField_closedPoint]
   exact hne
@@ -117,6 +119,7 @@ noncomputable def sectionsPreimageEquivField : Γ(Spec S.functionField, fromSpec
 omit [FaithfulSMul k K] in
 theorem sectionsPreimageEquivField_apply (w : Γ(Spec S.functionField, fromSpecFunctionField S ⁻¹ᵁ U)) : sectionsPreimageEquivField M hne w = M.φ ((sectionsPreimageIso hne).hom.hom w) := rfl
 
+omit [FaithfulSMul k K] in
 theorem sectionsPreimageEquivField_app_eq_sectionsToField (a : Γ(S, U)) : sectionsPreimageEquivField M hne (((fromSpecFunctionField S).app U).hom a) = sectionsToField M hne a := by
   rw [sectionsPreimageEquivField_apply]
   exact congrArg M.φ (sectionsPreimageIso_app_eq_germ hne a)

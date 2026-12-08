@@ -19,6 +19,7 @@ variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
       exact hpR.2 (by simpa using this)
     rw [this, mul_zero])).toAlgebra
 
+omit [FaithfulSMul k K] in
 theorem residueFieldAlgebra_algebraMap_mk (R : Subalgebra k K) [IsLocalRing R] (p : ℕ) (hpR : (p : K) ∈ nonUnitsIn R) (a : k) :
     @algebraMap _ _ _ _ (residueFieldAlgebra R p hpR) (Ideal.Quotient.mk _ a) = IsLocalRing.residue R (algebraMap k R a) := rfl
 

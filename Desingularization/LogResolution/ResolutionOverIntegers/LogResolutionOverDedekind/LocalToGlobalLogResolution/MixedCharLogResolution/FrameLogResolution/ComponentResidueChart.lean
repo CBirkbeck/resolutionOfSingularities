@@ -27,6 +27,7 @@ theorem component_mem_modelSpace : h.O ∈ h.Wa := by
 
 variable {h}
 
+omit [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) K] [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem isLocalizationOf_component {A : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K} (hA : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsNormalAffineChart A) (hAW : spec A ⊆ h.Wa) (hAO : A ≤ h.O) :
     IsLocalizationOf A h.O :=
   ((Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.NormalizedBlowupProperties.specAxioms p).spec_iff.1 ((Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.NormalizedBlowupProperties.varietyProperties p).chart_mem (isNormalVariety_modelSpace h) hAW (component_mem_modelSpace h) hAO)).2
@@ -40,6 +41,7 @@ theorem isNormalAffineChart_normalization_residueSubalgebra {A : Subalgebra (Des
       (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.normalization (residueSubalgebra h.O h.ρ A) : Set h.KH) = spanIn (residueSubalgebra h.O h.ρ A) T :=
   Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.NormalizedBlowupProperties.normalizationIsFiniteChart p (fg_map_comap h.ρ hA.1 hAO) (isFractionField_residueSubalgebra hA hAW hAO)
 
+omit [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) K] [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem exists_mem_spec_of_mem_spec_residueSubalgebra {A : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K} (hAO : A ≤ h.O) {S : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) h.KH}
     (hS : S ∈ spec (residueSubalgebra h.O h.ρ A)) : ∃ R ∈ spec A, R ≤ h.O ∧ S = residueSubalgebra h.O h.ρ R := by
   have hB := Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.NormalizedBlowupProperties.specAxioms p
@@ -71,6 +73,7 @@ theorem exists_mem_spec_of_mem_spec_residueSubalgebra {A : Subalgebra (Desingula
     obtain ⟨y', hy'S, e⟩ := mem_compositeSubalgebra.1 (hdom.1 hy)
     rw [show y = y' from Subtype.ext e.symm]; exact hy'S
 
+omit [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) K] [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem eq_of_dominates_residueSubalgebra {R1 R0 : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K} (h1 : R1 ∈ h.Wa) (h0 : R0 ∈ h.Wa) (h1O : R1 ≤ h.O)
     (h0O : R0 ≤ h.O) {Q : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) h.KH} (hQ : IsLocalSubalgebra Q) (d1 : Dominates Q (residueSubalgebra h.O h.ρ R1))
     (d0 : Dominates Q (residueSubalgebra h.O h.ρ R0)) : R1 = R0 :=

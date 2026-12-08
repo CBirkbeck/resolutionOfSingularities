@@ -35,10 +35,12 @@ theorem henselizationAdjoinCoveredByToricRefinements_normValuation (hw : ∀ c :
   henselizationAdjoinCoveredByToricRefinements_of_existsToricRefinement (Charts.TrivialOnBase.existsToricRefinement_of_isTrivialOnBase hw) (Charts.TrivialOnBase.chartExtendsSameResidueField_of_isTrivialOnBase hw) (Charts.TrivialOnBase.coordinateIdealsPrime_of_isTrivialOnBase hw) (Charts.TrivialOnBase.chartExtendsTranscendentalResidue_of_isTrivialOnBase hw)
     (Charts.TrivialOnBase.gaussExtensionRatRankResTrdeg_of_isTrivialOnBase hw) (Charts.TrivialOnBase.residueTranscendentalOrHasMinpoly_of_isTrivialOnBase hw) (Charts.TrivialOnBase.existsChartOfAdjoinHenselRoot_of_isTrivialOnBase hw) (ImmediateExtensions.HenselizationPropositions.existsHenselianRootGenerator hw)
 
+omit [CompleteSpace Ω] in
 theorem existsStableToricRefinement_normValuation (hw : ∀ c : k, c ≠ 0 → normValuation Ω (algebraMap k Ω c) = 1) : ExistsStableToricRefinement k Ω (normValuation Ω) :=
   existsStableToricRefinement_of_henselizationIsImmediateIdempotent (Charts.TrivialOnBase.existsToricRefinement_of_isTrivialOnBase hw) (chartHenselizationClosed_normValuation hw) (ImmediateExtensions.HenselizationPropositions.henselizationIsImmediateIdempotent hw) (Charts.TrivialOnBase.chartExtendsTranscendentalResidue_of_isTrivialOnBase hw)
     (Charts.TrivialOnBase.gaussExtensionRatRankResTrdeg_of_isTrivialOnBase hw) (Charts.TrivialOnBase.residueTranscendentalOrHasMinpoly_of_isTrivialOnBase hw) (henselizationAdjoinCoveredByToricRefinements_normValuation hw)
 
+omit [CompleteSpace Ω] in
 theorem pointExtendsToHenselization_normValuation (hw : ∀ c : k, c ≠ 0 → normValuation Ω (algebraMap k Ω c) = 1) (hPointsExtend : PointsExtendToHenselization k Ω) :
     PointExtendsToHenselization k Ω (normValuation Ω) :=
   pointExtendsToHenselization_of_pointsExtendToHenselization (chartHenselizationClosed_normValuation hw) hPointsExtend

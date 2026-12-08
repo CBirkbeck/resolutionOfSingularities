@@ -79,6 +79,7 @@ lemma eval₂_bind₁_of_eval₂_eq (ℓ : Fin M → MvPolynomial (Fin M') F) (h
   simp only [MvPolynomial.coe_eval₂Hom, hℓ]
 
 set_option maxHeartbeats 1600000 in
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma apply_eval_subst_eq_zero_of_restrictedRelationsTransfer (π : TateAlgebra (Fin M') F →+* R) (hπn : ∀ r, ‖π r‖ ≤ ‖r‖) (hπc : Continuous π)
     (hπJ : ∀ A, MvPolynomial.eval₂ ι x' A = 0 → π (ofPolynomial A) = 0)
     (G : Fin s → MvPolynomial (Fin M) F) (ε : ℝ) (hRestrictedRelationsTransfer : RestrictedRelationsTransfer ι x G ε)

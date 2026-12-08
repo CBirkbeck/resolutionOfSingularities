@@ -25,6 +25,7 @@ lemma extendBaseByZero_of_not_mem_range (hj : j ≤ n) (a : Fin j → P) (i : Fi
   · exact absurd ⟨⟨i, h⟩, by ext; simp [Fin.castLE]⟩ hi
   · rfl
 
+omit [IsUltrametricDist P] in
 lemma extendBaseByZero_comp_castLE (hj : j ≤ n) (a : Fin j → P) : extendBaseByZero hj a ∘ Fin.castLE hj = a :=
   funext fun m => extendBaseByZero_castLE hj a m
 
@@ -49,6 +50,7 @@ lemma hasBoundedCoeffs_fiberCoeff_seriesMap (h : S.M) (I : Desingularization.Non
 
 variable [CompleteSpace P]
 
+omit [CompleteSpace P] in
 lemma hasBoundedCoeffs_fiberAt {a : Fin j → P} (ha : ∀ m, ‖a m‖ ≤ 1) (h : S.M) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (restrictToFiberAt hj a (S.Φ h)) :=
   ⟨‖ι h‖, fun I => (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_evalTsum_le_supNorm ha _ (hasBoundedCoeffs_fiberCoeff_seriesMap S hj h I)).trans
     (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le (norm_nonneg _) fun _ => S.vc.contr h _)⟩
@@ -97,6 +99,7 @@ lemma supNorm_eq_of_coeff_eq_mapDomain {σ τ : Type} (e : σ ≃ τ) (F : MvPow
   simp only [this]
   exact (Finsupp.domCongr e).toEquiv.iSup_comp (g := fun J => ‖coeff J F‖)
 
+omit [CompleteSpace P] in
 lemma supNorm_sum_smul_restrictToFiber_eq_expansion (S : TangentModelData p η t j) (H : PolydiscHull η S.M B₀ (n - j)) (e : Fin (n - j) ≃ Desingularization.NonarchimedeanAnalysis.FrameIndex n j)
     (Ψ : S.M →ₐ[k] Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries (n - j) P) (hO : IsHullOver H Ψ)
     (hΨ : ∀ h I, coeff I (Ψ h) = coeff (Finsupp.mapDomain e I) (restrictToFiber (j := j) (S.Φ h)))

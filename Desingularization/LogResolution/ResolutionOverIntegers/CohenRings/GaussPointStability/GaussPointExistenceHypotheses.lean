@@ -93,6 +93,7 @@ variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [Perfect
 variable {V : PerfectCompleteValuation p O} {m : ℕ} {t : Fin m → k}
 variable {F₀ : EquivariantBoundaryVariety k K 0} {N : ℕ} {l : ℕ} {X' : FrameOverBase F₀ l K'}
 
+omit [FaithfulSMul k K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.GaussPointExistence.supOpenMoves_eq_of_mul_isUnitIn [IsLocalRing k] (hT : ∀ (mt : ℕ) (t : Fin mt → k), Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltPointHasSeminorm k t) (hF : ValuativePointProperties k) (hCy : UntiltFieldIsValued V) (hE : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsEquivariant V t (some N) X' X'.F.X)
     {Q : UntiltPoint V k K' t} (hQ : Q ∈ Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.untiltTube (V := V) (t := t) X'.F X'.F.X) {R : Subalgebra k K'} (hR : R ∈ X'.F.X)
     (hc : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsCenter Q R) {f s a : K'} (hf : f ∈ R) (hs : IsUnitIn R s) (hfs : f * s = a) :
@@ -105,6 +106,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   have hc' := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.GaussPointExistence.isCenter_of_openMove hT hF hCy hE hQ hR hc hQ'
   rw [← hfs, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.GaussPointExistence.seminorm_mul hT hCy Q' (hc'.1 hf) (hc'.1 hs.1), Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.GaussPointExistence.seminorm_eq_one_of_isUnitIn hc' hs, mul_one]
 
+omit [FaithfulSMul k K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.GaussPointExistence.supOpenMoves_eq_one_of_isUnitIn [IsLocalRing k] (hT : ∀ (mt : ℕ) (t : Fin mt → k), Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltPointHasSeminorm k t) (hF : ValuativePointProperties k) (hCy : UntiltFieldIsValued V) (hE : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsEquivariant V t (some N) X' X'.F.X)
     {Q : UntiltPoint V k K' t} (hQ : Q ∈ Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.untiltTube (V := V) (t := t) X'.F X'.F.X) (hQQ : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsMove (some N) X' Q Q true)
     {R : Subalgebra k K'} (hR : R ∈ X'.F.X) (hc : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsCenter Q R) {s : K'} (hs : IsUnitIn R s) :
@@ -134,6 +136,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   obtain ⟨R, hR, hc⟩ := hQ.2.1.2.2.1
   exact (hc.2 f (hf Q hQ R hR hc)).1
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.GaussPointExistence.seminorm_le_supClosedMoves {P : UntiltPoint V k K' t} {f : K'} (hf : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.GaussPointExistence.IsRegularOnClosedMoves V N X' P f) {Q : UntiltPoint V k K' t}
     (hQ : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsMove (some N) X' P Q false) : Q.seminorm f ≤ Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.GaussPointExistence.supClosedMoves V N X' P f :=
   le_csSup ⟨1, by rintro r' ⟨Q', hQ', rfl⟩; exact Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.GaussPointExistence.valuation_le_one_of_closedMove hf hQ'⟩ ⟨Q, hQ, rfl⟩

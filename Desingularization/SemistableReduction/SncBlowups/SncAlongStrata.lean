@@ -22,6 +22,7 @@ def IsSncAlongStrataSet (A : LocalizedFrame k) (φ : Desingularization.LogRegula
 def strataAboveRankNotIn (A : LocalizedFrame k) (φ : Desingularization.LogRegularModels.IdealSheaf k A.K) (s : ℕ) (D : Set (Subalgebra k A.K)) : Set (Subalgebra k A.K) :=
   {ξ | (∃ r, s < r ∧ IsGenericPointOfStratum A φ ξ r) ∧ ξ ∉ D}
 
+omit [Desingularization.PerfectBaseField k] in
 theorem finite_strataAboveRankNotIn (hF : BoundaryStrataProperties k) (A : LocalizedFrame k) (φ : Desingularization.LogRegularModels.IdealSheaf k A.K) {N : ℕ} (E : Fin N → Desingularization.LogRegularModels.IdealSheaf k A.K) (s : ℕ)
     (D : Set (Subalgebra k A.K)) (hP : IsSncOffLocus A φ E) : (strataAboveRankNotIn A φ s D).Finite :=
   (hF A φ hP.phi (isRegularWithNormalCrossings_of_isSncOffLocus A hP)).2.1.subset (fun _ ⟨⟨r, _, h⟩, _⟩ => ⟨r, h⟩)

@@ -16,6 +16,7 @@ lemma embedding_baseCoord_eq_extendVars_baseMap (hj : j ≤ n) (S : PowerSeriesM
     S.Φ ⟨t (Fin.castLE hj m), S.base_mem ⟨Fin.castLE hj m, m.2⟩⟩ = extendVars hj (baseMap S hj m) := by
   rw [Desingularization.SemistableReduction.ArtinSchreierDiscs.BaseChangeJacobian.extendVars_eq_rename, baseMap, fiberCoeff_zero_eq_killCompl_baseEmbedding, rename_restrictToRange_of_vars_lt hj (S.base ⟨Fin.castLE hj m, m.2⟩)]
 
+omit [IsUltrametricDist P] in
 theorem exists_isBdd_baseMap_eq_subst (L : FieldTower S₀ hj w₀ E) {β : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P}
     (hfac₀ : ∀ m, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (β m) ∧ baseMap S₀ hj m = subst w₀ (β m))
     (S : PowerSeriesModel p L.η t j) (hModelEq : S.M = S₀.M)

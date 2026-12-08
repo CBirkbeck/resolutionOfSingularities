@@ -64,6 +64,7 @@ lemma constantCoeff_artinSchreierComp {w : Fin j → Desingularization.Nonarchim
 noncomputable def taylorRemainderAt {B : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hB0 : ∀ a, constantCoeff (B a) = 0) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : IteratedSeries j P :=
   map (substHom hB0) (taylor f) - C (subst B f)
 
+omit [IsUltrametricDist P] in
 lemma coeff_taylorRemainderAt {B : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hB0 : ∀ a, constantCoeff (B a) = 0) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (I : Fin j →₀ ℕ) :
     coeff I (taylorRemainderAt hB0 f) = subst B (hasseDeriv I f) - if I = 0 then subst B f else 0 := by
   rw [taylorRemainderAt, map_sub, coeff_map, coeff_taylor, substHom_apply, coeff_C]
@@ -112,14 +113,17 @@ omit [CharP P p] in
 lemma map_inclusionHom_artinSchreierOverSubring (a : Fin j) (π : P) (b : Fin j) : map (inclusionHom O) (artinSchreierOverSubring O p a π b) = artinSchreierIterated p a π b := by
   unfold artinSchreierOverSubring artinSchreierIterated; split_ifs <;> simp [map_sub, map_pow, map_mul, map_X, map_C, inclusionHom_apply, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.algebraMap_mvPowerSeries_eq_C]
 
+omit [CharP P p] in
 lemma coeffsMem_artinSchreierIterated (a : Fin j) (π : P) (b : Fin j) : CoeffsMem O (artinSchreierIterated p a π b) := fun I => by
   rw [← map_inclusionHom_artinSchreierOverSubring O, coeff_map, inclusionHom_apply]; exact (coeff I (artinSchreierOverSubring O p a π b)).2
 
+omit [CharP P p] in
 lemma pushCoeffs_artinSchreierIterated {Q : Type u} [NormedField Q] (ξ : O →+* Q) (a : Fin j) (π : P) (b : Fin j) :
     pushCoeffs O ξ (artinSchreierIterated p a π b) = FiberSystems.artinSchreierSubst p a (ξ (algebraMap P O π)) b := by
   rw [← map_inclusionHom_artinSchreierOverSubring O, pushCoeffs, liftCoeffs_map_inclusionHom]
   unfold artinSchreierOverSubring FiberSystems.artinSchreierSubst; split_ifs <;> simp [map_sub, map_pow, map_mul, map_X, map_C]
 
+omit [IsUltrametricDist P] in
 lemma coeffsMem_of_hasIntegralCoeffs (hO : ∀ f, f ∈ O ↔ Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) {F : IteratedSeries j P} (h : ∀ I, Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (coeff I F)) : CoeffsMem O F :=
   fun I => (hO _).2 (hasBoundedCoeffs_of_hasIntegralCoeffs (h I))
 

@@ -108,6 +108,7 @@ theorem maximalIdeal_pow_le_span_monomial (i : ℕ) :
           rw [S.mon_add _ _ hp hq]
           exact Ideal.mul_mem_mul hpm (S.monomial_mem_maximalIdeal hq hq0)
 
+omit [IsNoetherianRing A] in
 theorem hasApproxMonomialExpansion_succ_of_mem_pow (hA : S.ExistsApproxConstantLift) (n0 i : ℕ) {z : A} (hz : z ∈ maximalIdeal A ^ i) : S.HasApproxMonomialExpansion n0 (i + 1) i z := by
   classical
   have hz' := S.maximalIdeal_pow_le_span_monomial i hz

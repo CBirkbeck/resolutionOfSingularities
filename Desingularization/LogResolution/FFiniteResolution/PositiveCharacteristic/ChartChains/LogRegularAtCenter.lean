@@ -54,6 +54,7 @@ theorem eq_of_isCenterOnModel (hC : OrderCalculus k) {j : ℕ} {F : TorusVariety
     (hw : w ∈ F.tube F.X) {R R' : Subalgebra k K} (h : IsCenterOnBlowup F s w R) (h' : IsCenterOnBlowup F s w R') : R = R' :=
   (hC.cn.ex hs hw).unique h h'
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isLogRegular_of_isLogRegularAtCenter (hC : OrderCalculus k) {j : ℕ} {F : TorusVarietyWithBoundary k K j} {s : IdealSheaf k K} {w : SeminormPoint k K} (hs : F.IsAdmissibleIdeal F.X s)
     (hw : w ∈ F.tube F.X) (hg : IsLogRegularAtCenter F s w) {R : Subalgebra k K} (h : IsCenterOnBlowup F s w R) : IsLogRegular (pullback F.X F.π) R := by
   obtain ⟨R', h', hg'⟩ := hg

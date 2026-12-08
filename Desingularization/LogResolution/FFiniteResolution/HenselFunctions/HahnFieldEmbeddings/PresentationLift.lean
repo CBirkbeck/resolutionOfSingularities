@@ -89,6 +89,7 @@ theorem evalPointInvDenominator_rename_some (Q : MvPolynomial (Fin N) v'.integer
 omit [IsUltrametricDist F] in
 theorem evalPointInvDenominator_X_none : evalPointInvDenominator v' Q₀ c U (X none) = (eval₂ Q₀ c U)⁻¹ := by simp [evalPointInvDenominator]
 
+omit [IsUltrametricDist F] in
 theorem evalPointInvDenominator_X_none_mul_sub_one (hu : eval₂ Q₀ c U ≠ 0) : evalPointInvDenominator v' Q₀ c U (X none * rename some U - 1) = 0 := by
   rw [map_sub, map_mul, evalPointInvDenominator_X_none, evalPointInvDenominator_rename_some, inv_mul_cancel₀ hu, map_one, sub_self]
 
@@ -175,6 +176,7 @@ theorem eval₂_eq_eval₂_subtype_of_map_eq {σ : Type*} {G' : MvPolynomial σ 
   have h2 : eval₂ B.subtype v G = eval₂ (RingHom.id Ω) v (map B.subtype G) := by rw [eval₂_map]; rfl
   rw [h1, h2, hG]
 
+omit [IsUltrametricDist Ω] in
 theorem apply_aeval_eq_aeval_of_map_eq {σ : Type*} {G' : MvPolynomial σ A} {G : MvPolynomial σ B} (hG : map ψ G' = map B.subtype G)
     (x' : σ → A) (x : σ → B) (hx : ∀ s, ψ (x' s) = x s) : ψ (aeval x' G') = (aeval x G : Ω) := by
   have h1 : ψ (aeval x' G') = eval₂ ψ (ψ ∘ x') G' := by
@@ -234,16 +236,19 @@ theorem apply_lift_initialValue (a : Fin P.m) : ψ (lift ((P.y₀ a : B) : Ω)) 
   h.hl _ (Finset.mem_insert_of_mem (Finset.mem_union_left _ (Finset.mem_union_left _
     (Finset.mem_image_of_mem _ (Finset.mem_univ a)))))
 
+omit [IsUltrametricDist Ω] in
 theorem map_liftCoeffs_equations (j : Fin P.m) : map ψ (liftCoeffs lift (P.G j)) = map B.subtype (P.G j) := by
   classical
   exact map_liftCoeffs_of_apply_lift_coeff _ fun d hd => h.hl _ (Finset.mem_insert_of_mem (Finset.mem_union_left _
     (Finset.mem_union_right _ (Finset.mem_biUnion.2 ⟨j, Finset.mem_univ _, Finset.mem_image_of_mem _ hd⟩))))
 
+omit [IsUltrametricDist Ω] in
 theorem map_liftCoeffs_polynomial : map ψ (liftCoeffs lift w) = map B.subtype w := by
   classical
   exact map_liftCoeffs_of_apply_lift_coeff _ fun d hd => h.hl _ (Finset.mem_insert_of_mem (Finset.mem_union_right _
     (Finset.mem_image_of_mem _ hd)))
 
+omit [IsUltrametricDist Ω] in
 theorem apply_lift_sumElim_initialValue_series (s : Fin P.m ⊕ Fin P.r) :
     ψ (Sum.elim (fun a => lift ((P.y₀ a : B) : Ω)) (fun l => algebraMap κ' A (θ (P.φ l 0))) s) =
       ((Sum.elim P.y₀ (fun l => algebraMap κ₀ B (P.φ l 0)) s : B) : Ω) := by
@@ -352,6 +357,7 @@ theorem apply_eval₂_eq_eval₂_subtype_of_map_eq {σ : Type*} {G' : MvPolynomi
   · ext p; exact hψ p
   · funext s; exact hv s
 
+omit [CompleteSpace F'] in
 theorem sumElim_liftPresentation_seriesValue_eq_comp : (Sum.elim (fun a => j (yE a)) ((liftPresentation h).seriesValue (j.comp ψE) fun a => j (yE a))) =
     j ∘ Sum.elim yE ΦE := by
   funext s
@@ -416,6 +422,7 @@ theorem exists_eval₂_eq_of_mem_closure (t : Ω) (ht : t ∈ Subring.closure ((
   obtain ⟨G, hG⟩ := this ht
   exact ⟨G, hG⟩
 
+omit [IsUltrametricDist Ω] in
 theorem exists_common_denominator (Ts : Finset Ω) (hTs : ∀ b ∈ Ts, b ∈ Desingularization.LogResolution.ThickLocalUniformization.localizationAtNormOne (restrictToInteger v' ι).range a) :
     ∃ U : MvPolynomial (Fin N) v'.integer, ‖eval₂ (restrictToInteger v' ι) a U‖ = 1 ∧
       ∀ b ∈ Ts, ∃ p, evalPointInvDenominator v' (restrictToInteger v' ι) a U p = b := by

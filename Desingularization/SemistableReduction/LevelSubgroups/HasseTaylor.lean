@@ -89,6 +89,7 @@ variable (w : Fin j → PowerSeries (Desingularization.NonarchimedeanAnalysis.Po
   (hw0 : ∀ i, PowerSeries.coeff 0 (w i) = MvPowerSeries.C (c i) + MvPowerSeries.X i)
 
 include hw0 in
+omit [IsUltrametricDist P] in
 lemma constantCoeff_shiftedVariable (i : Fin j) : MvPowerSeries.constantCoeff (shiftedVariable w c i) = 0 := by
   rw [← MvPowerSeries.coeff_zero_eq_constantCoeff_apply, shiftedVariable, coeff_optionEquiv_symm]
   simp
@@ -135,6 +136,7 @@ variable {P : Type u} [NormedField P] [IsUltrametricDist P] {j : ℕ}
 variable (w : Fin j → PowerSeries (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) (c : Fin j → P)
   (hw0 : ∀ i, PowerSeries.coeff 0 (w i) = MvPowerSeries.C (c i) + MvPowerSeries.X i)
 
+omit [IsUltrametricDist P] in
 lemma coeff_shiftedVariable (i : Fin j) (e : Option (Fin j) →₀ ℕ) :
     MvPowerSeries.coeff e (shiftedVariable w c i) = if e none = 0 then
       MvPowerSeries.coeff e.some (PowerSeries.coeff 0 (w i)) - MvPowerSeries.coeff e.some

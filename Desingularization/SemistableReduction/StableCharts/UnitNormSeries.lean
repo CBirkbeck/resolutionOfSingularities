@@ -9,6 +9,7 @@ namespace ScaledCoeffsInChartIffBall
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
   [CompleteSpace Ω]
 
+omit [CompleteSpace Ω] in
 theorem exists_norm_eq_one_norm_tsum_eq_one [Desingularization.PerfectBaseField k] [IsAlgClosed Ω] (hB : LargeField k Ω) (β : ℕ → Ω) (N : ℕ) (θ : ℝ)
     (hθ : θ < 1) (hβ1 : ∀ e, ‖β e‖ ≤ 1) (hβN : ∀ e, N < e → ‖β e‖ ≤ θ) (e₀ : ℕ) (he₀ : e₀ ≤ N)
     (hβe : ‖β e₀‖ = 1) (hs : ∀ γ : Ω, ‖γ‖ = 1 → Summable (fun e => β e * γ ^ e)) :

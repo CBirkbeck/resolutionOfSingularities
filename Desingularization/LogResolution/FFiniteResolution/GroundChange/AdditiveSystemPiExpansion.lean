@@ -146,11 +146,14 @@ lemma piValue_ne_zero (γ : ℝ) : S.piValue γ ≠ 0 := by simp [piValue]
 
 noncomputable def monomial (s : Exponent ι) : M' := zpowMonomial S.x s.1 * S.piValue s.2
 
+omit [IsUltrametricDist M'] in
 lemma monomial_add (s t : Exponent ι) : S.monomial (s + t) = S.monomial s * S.monomial t := by
   simp only [monomial, Prod.fst_add, Prod.snd_add, zpowMonomial_add S.x S.hx0, S.piValue_add]; ring
 
+omit [IsUltrametricDist M'] in
 lemma monomial_zero : S.monomial 0 = 1 := by simp [monomial, zpowMonomial_zero, S.piValue_zero]
 
+omit [IsUltrametricDist M'] in
 lemma monomial_ne_zero (s : Exponent ι) : S.monomial s ≠ 0 := mul_ne_zero (zpowMonomial_ne_zero _ S.hx0 _) (S.piValue_ne_zero _)
 
 noncomputable def monomialHom : Multiplicative (Exponent ι) →* M' where
@@ -172,6 +175,7 @@ lemma eval_single (s : Exponent ι) (f : S.F) : S.eval (single s f) = (f : M') *
 
 noncomputable def weight (s : Exponent ι) : ℝ := ‖S.monomial s‖
 
+omit [IsUltrametricDist M'] in
 lemma weight_eq (s : Exponent ι) : S.weight s = ‖zpowMonomial S.x s.1‖ * Real.exp s.2 := by simp [weight, monomial, norm_mul, S.norm_piValue]
 
 lemma weight_pos (s : Exponent ι) : 0 < S.weight s := norm_pos_iff.mpr (S.monomial_ne_zero s)
@@ -231,6 +235,7 @@ lemma piCoeff_single (s : Exponent ι) (f : S.F) (γ : ℝ) :
 omit [IsUltrametricDist M'] in
 lemma piCoeff_zero (γ : ℝ) : S.piCoeff 0 γ = 0 := by simp [piCoeff]
 
+omit [IsUltrametricDist M'] in
 lemma piCoeff_sum {κ : Type*} (T : Finset κ) (a : κ → S.MonomialAlgebra) (γ : ℝ) :
     S.piCoeff (∑ k ∈ T, a k) γ = ∑ k ∈ T, S.piCoeff (a k) γ := by
   classical
@@ -460,6 +465,7 @@ lemma norm_piSum_sub_eval_pow_le_approxDistance (y : Fin N → S.MonomialAlgebra
     ‖S.piSum (GG l) (m l) - S.eval (y l)‖ ^ p ^ d l ≤ S.approxDistance p d GG m y :=
   le_ciSup (f := fun l => ‖S.piSum (GG l) (m l) - S.eval (y l)‖ ^ p ^ d l) (Set.finite_range _).bddAbove l
 
+omit [CharP M' p] in
 lemma exists_approxDistance_add_lt (hlead : S.HasLeadingMonomial) (hm : ∀ l γ, m l γ ∈ S.M) (y : Fin N → S.MonomialAlgebra) (hy : ∀ l, S.PiExponentsMem (GG l) (y l))
     [Nonempty (Fin N)] (hpos : 0 < S.approxDistance p d GG m y) :
     ∃ Δ : Fin N → S.MonomialAlgebra, (∀ l, S.PiExponentsMem (GG l) (Δ l)) ∧
@@ -502,6 +508,7 @@ lemma additiveSystem_zero (α : Fin N → ℕ → Fin c → S.MonomialAlgebra) (
   have hp : p.Prime := Fact.out
   simp [additiveSystem, zero_pow (pow_ne_zero _ hp.ne_zero)]
 
+omit [IsUltrametricDist M'] in
 lemma additiveSystem_sum (α : Fin N → ℕ → Fin c → S.MonomialAlgebra) (T : Finset ℕ) (Y : ℕ → Fin N → S.MonomialAlgebra) (b : Fin c) :
     S.additiveSystem p d α (∑ k ∈ T, Y k) b = ∑ k ∈ T, S.additiveSystem p d α (Y k) b := by
   classical
@@ -514,6 +521,7 @@ lemma eval_additiveSystem (α : Fin N → ℕ → Fin c → S.MonomialAlgebra) (
     S.eval (S.additiveSystem p d α y b) = ∑ l, ∑ i ∈ Finset.range (d l + 1), S.eval (α l i b) * S.eval (y l) ^ p ^ i := by
   simp [additiveSystem, map_sum, map_mul, map_pow]
 
+omit [IsUltrametricDist M'] in
 lemma exists_eq_add_nsmul_of_mem_support_additiveSystem (α : Fin N → ℕ → Fin c → S.MonomialAlgebra) (y : Fin N → S.MonomialAlgebra) (b : Fin c) (s : Exponent ι)
     (hs : s ∈ (S.additiveSystem p d α y b).coeff.support) :
     ∃ l, ∃ i ≤ d l, ∃ u ∈ (α l i b).coeff.support, ∃ t ∈ (y l).coeff.support, s = u + (p ^ i) • t := by
@@ -769,6 +777,7 @@ def zeroDegreeSubring : Subring S.MonomialAlgebra where
     rw [AddMonoidAlgebra.coeff_neg, Finsupp.support_neg] at hs
     exact ha s hs
 
+omit [IsUltrametricDist M'] in
 lemma monomial_mk_zero (β : ι → ℤ) : S.monomial ((β, 0) : Exponent ι) = zpowMonomial S.x β := by simp [monomial, S.piValue_zero]
 
 lemma exists_leadingTerm_of_mem_zeroDegreeSubring (a : S.MonomialAlgebra) (ha0 : a ∈ S.zeroDegreeSubring) (ha : a ≠ 0) : ∃ s ∈ a.coeff.support,
@@ -903,8 +912,10 @@ lemma evalPiPolynomial_single (γ : ℝ) (m : S.M) : S.evalPiPolynomial (single 
 
 noncomputable def subringAdjoinPi : Subring M' := S.evalPiPolynomial.range
 
+omit [IsUltrametricDist M'] in
 lemma piValue_mem_subringAdjoinPi (γ : ℝ) : S.piValue γ ∈ S.subringAdjoinPi := ⟨single γ 1, by rw [S.evalPiPolynomial_single]; simp⟩
 
+omit [IsUltrametricDist M'] in
 lemma mem_subringAdjoinPi_of_mem_valueField (m : M') (hm : m ∈ S.M) : m ∈ S.subringAdjoinPi := ⟨single 0 ⟨m, hm⟩, by rw [S.evalPiPolynomial_single, S.piValue_zero, mul_one]⟩
 
 lemma eval_mem_subringAdjoinPi (a : S.MonomialAlgebra) : S.eval a ∈ S.subringAdjoinPi := by
@@ -924,6 +935,7 @@ lemma closure_le_subringAdjoinPi :
   · exact S.mem_subringAdjoinPi_of_mem_valueField z hz
   · have h := S.piValue_mem_subringAdjoinPi (Multiplicative.toAdd a); rw [← S.coe_piUnits_eq_piValue] at h; exact h
 
+omit [IsUltrametricDist M'] in
 lemma exists_sum_piValue_of_mem_subringAdjoinPi (z : M') (hz : z ∈ S.subringAdjoinPi) :
     ∃ (T : Finset ℝ) (c : ℝ → M'), (∀ γ, c γ ∈ S.M) ∧ z = ∑ γ ∈ T, c γ * S.piValue γ := by
   obtain ⟨a, rfl⟩ := hz

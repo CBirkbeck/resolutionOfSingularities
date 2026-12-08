@@ -27,6 +27,7 @@ theorem tiltBoundaryIdeal_eq_span_tiltUniformizer (hIk : IdealSheafProperties kb
   rw [← hIk.pull_self T.Fb.var T.Fb.idl (hAX hR₀)]
   exact hg R₀ hR₀
 
+omit [IsLocalRing Λ] [CharP kb p] [FaithfulSMul kb Kb] in
 theorem idealNorm_boundaryIdeal_eq_uniformizer (hIΛ : IdealSheafProperties Λ) (hPΛ : ValuativePointProperties Λ) {D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.DoubleChart p Λ K kb Kb} (hD : D ∈ T.ch) {w : LocalSeminorm Λ K}
     {R₀ : Subalgebra Λ K} (hR₀ : R₀ ∈ spec D.R) (c : w.IsCentredAt R₀) :
     idealNorm T.F.X T.F.π w = w.v ((D.πR : D.R) : K) := by
@@ -36,6 +37,7 @@ theorem idealNorm_boundaryIdeal_eq_uniformizer (hIΛ : IdealSheafProperties Λ) 
   rw [Set.mem_singleton_iff.1 hg'] at he
   exact he
 
+omit [IsLocalRing Λ] [CharP kb p] [FaithfulSMul Λ K] in
 theorem idealNorm_tiltBoundaryIdeal_eq_tiltUniformizer (hIk : IdealSheafProperties kb) (hPk : ValuativePointProperties kb) {D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.DoubleChart p Λ K kb Kb} (hD : D ∈ T.ch) {w : LocalSeminorm kb Kb}
     {R₀ : Subalgebra kb Kb} (hR₀ : R₀ ∈ spec D.Rb) (c : w.IsCentredAt R₀) :
     idealNorm T.Fb.X T.Fb.π w = w.v ((D.πRb : D.Rb) : Kb) := by
@@ -45,6 +47,7 @@ theorem idealNorm_tiltBoundaryIdeal_eq_tiltUniformizer (hIk : IdealSheafProperti
   rw [Set.mem_singleton_iff.1 hg'] at he
   exact he
 
+omit [IsLocalRing Λ] [CharP kb p] [FaithfulSMul kb Kb] in
 theorem one_notMem_pullback_of_uniformizer_lt_one (hIΛ : IdealSheafProperties Λ) (hPΛ : ValuativePointProperties Λ) {D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.DoubleChart p Λ K kb Kb} (hD : D ∈ T.ch) {w : LocalSeminorm Λ K}
     {R R₀ : Subalgebra Λ K} (hc : w.IsCentredAt R) (hR₀ : R₀ ∈ spec D.R) (c₀ : w.IsCentredAt R₀) (hle : R₀ ≤ R)
     (hlt : w.v ((D.πR : D.R) : K) < 1) : (1 : K) ∉ pullback T.F.X T.F.π R := by
@@ -55,6 +58,7 @@ theorem one_notMem_pullback_of_uniformizer_lt_one (hIΛ : IdealSheafProperties �
     (w.nonneg ((D.πR : D.R) : K)) (fun f hf => (Set.mem_singleton_iff.1 hf) ▸ le_rfl) f hf
   exact ⟨hle this.1, this.2⟩
 
+omit [IsLocalRing Λ] [CharP kb p] [FaithfulSMul Λ K] in
 theorem one_notMem_pullback_of_tiltUniformizer_lt_one (hIk : IdealSheafProperties kb) (hPk : ValuativePointProperties kb) {D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.DoubleChart p Λ K kb Kb} (hD : D ∈ T.ch) {w : LocalSeminorm kb Kb}
     {R R₀ : Subalgebra kb Kb} (hc : w.IsCentredAt R) (hR₀ : R₀ ∈ spec D.Rb) (c₀ : w.IsCentredAt R₀) (hle : R₀ ≤ R)
     (hlt : w.v ((D.πRb : D.Rb) : Kb) < 1) : (1 : Kb) ∉ pullback T.Fb.X T.Fb.π R := by

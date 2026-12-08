@@ -20,9 +20,11 @@ noncomputable def equivImage : K ≃+* L :=
 omit [IsUltrametricDist Ω] in
 theorem coe_equivImage_apply (f : K) : ((equivImage P L hL f : L) : Ω) = P f := rfl
 
+omit [IsUltrametricDist Ω] in
 theorem equivImage_symm_apply_of_eq {f : K} {z : L} (hz : (z : Ω) = P f) : (equivImage P L hL).symm z = f := by
   rw [RingEquiv.symm_apply_eq]; exact Subtype.ext (by rw [coe_equivImage_apply, hz])
 
+omit [IsUltrametricDist Ω] in
 theorem apply_equivImage_symm (z : L) : P ((equivImage P L hL).symm z) = z := by
   rw [← coe_equivImage_apply P L hL, RingEquiv.apply_symm_apply]
 
@@ -83,6 +85,7 @@ variable {k K : Type u} [Field k] [Field K] [Algebra k K] {Ω : Type u} [NormedF
 omit [IsUltrametricDist Ω] in
 theorem mem_imageSubalgebra {A : Subalgebra k K} {z : Ω} : z ∈ imageSubalgebra P A ↔ ∃ f ∈ A, P f = z := Subalgebra.mem_map
 
+omit [IsUltrametricDist Ω] in
 theorem apply_mem_imageSubalgebra {A : Subalgebra k K} {f : K} (hf : f ∈ A) : P f ∈ imageSubalgebra P A := mem_imageSubalgebra.2 ⟨f, hf, rfl⟩
 
 theorem normValuation_lt_one_iff (z : Ω) : normValuation Ω z < 1 ↔ ‖z‖ < 1 := by
@@ -205,6 +208,7 @@ theorem exists_norm_sub_residue_pBasis_sum_lt_one (hP : IsIsometricEmbedding η 
     simp [map_sub, map_sum, map_mul, map_prod, map_pow]
   rw [e, hP.2]; exact ((mem_nonUnit_iff_toFun_lt_one C).1 hn).2
 
+omit [IsUltrametricDist Ω] in
 theorem norm_coeff_lt_one_of_norm_residue_pBasis_sum_lt_one (hP : IsIsometricEmbedding η P) (C : LogRegularLocalRing η) (hq : ringExpChar K = ringExpChar Ω) :
     ∀ g : (Fin C.d → Fin (ringExpChar Ω)) → Ω, (∀ I, g I ∈ imageSubalgebra P C.R) →
       ‖∑ I, (∏ l, P (C.W l) ^ (I l : ℕ)) * g I ^ ringExpChar Ω‖ < 1 → ∀ I, ‖g I‖ < 1 := by

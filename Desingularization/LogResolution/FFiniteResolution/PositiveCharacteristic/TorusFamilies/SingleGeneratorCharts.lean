@@ -36,6 +36,7 @@ end
 section
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 lemma exists_affineChart_isGeneratedOn_pullback (hB : SubalgebraSpecProperties k) (hI : IdealSheafProperties k) (hV : VarietyProperties k) (hN : NormalizedBlowupProperties k) {A : LocalizedFrame k} {N M : ℕ} {a b : IdealSheaf k A.K}
     (ha : IsCoherentIdeal A.space a) (hb : IsCoherentIdeal A.space b) (hs : IsCoherentIdeal A.space (quotientCenterIdeal A N M a b))
     (hU : IsOpenIn (quotientOpen A N M a b) (normalizedBlowup A.space (quotientCenterIdeal A N M a b))) {R₀ : Subalgebra k A.K} (hR₀ : R₀ ∈ quotientOpen A N M a b) :

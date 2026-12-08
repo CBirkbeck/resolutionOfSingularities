@@ -26,6 +26,7 @@ theorem isUnitIn_unitMonomial_contractIdeal_iff {q : Fin r → ℤ} (hq : q ∈ 
   exact ⟨fun h => ⟨hQQ' hq, h⟩, fun h => h.2⟩
 
 include hA' hP' hAQ hQQ' in
+omit [FaithfulSMul k K] in
 theorem isUnitIn_unitMonomial_of_mem_span_unitFace {w : Fin r → ℤ} (hw : w ∈ Submodule.span ℤ {q | q ∈ Q ∧ q ∈ unitFaceOfLocalization A' P' e Q'}) :
     IsUnitIn (localizationAt A (contractIdeal (le_of_eq_adjoin_union_unitMonomial hA') P')) (unitMonomial e w) := by
   obtain ⟨a, ha, b, hb, rfl⟩ := exists_eq_sub_of_mem_span ((faceOf_unitExponents hA').inter_of_le hQQ') hw
@@ -37,6 +38,7 @@ theorem isUnitIn_unitMonomial_of_mem_span_unitFace {w : Fin r → ℤ} (hw : w �
   exact (isUnitIn_mul_iff hua.1 hub'.1).2 ⟨hua, hub'⟩
 
 include hA' hP' hAQ hQQ' in
+omit [FaithfulSMul k K] in
 theorem nonunitMonomialIdeal_contractIdeal_subset : nonunitMonomialIdeal (localizationAt A (contractIdeal (le_of_eq_adjoin_union_unitMonomial hA') P')) e Q ⊆ nonunitMonomialIdeal (localizationAt A' P') e Q' := by
   intro x hx
   apply spanIn_mono _ (spanIn_subset_of_le (localizationAt_contractIdeal_le_localizationAt hA' hP') hx)

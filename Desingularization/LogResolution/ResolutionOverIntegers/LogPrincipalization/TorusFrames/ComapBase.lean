@@ -118,6 +118,7 @@ theorem pullToExtension_eq_spanIn_of_dominates (hV : VarietyProperties Λ) {X : 
     pullToExtension X J S = spanIn S (pullToExtension X J S') := by
   rw [pullToExtension_eq_spanIn_image hV hX hS hR₁ (dominates_trans (dominates_comapBase hSS) hd), pullToExtension_eq_spanIn_image hV hX hS' hR₁ hd, spanIn_spanIn_of_le hSS.1]
 
+omit [FaithfulSMul Λ K₂] in
 theorem isPrincipalAt_pullToExtension_of_dominates (hV : VarietyProperties Λ) {X : PointSpace Λ K} (hX : IsNormalVariety X) {J : IdealSheaf Λ K} {S S' : Subalgebra Λ K₂}
     (hSS : Dominates S S') (hS : IsLocalSubalgebra (comapBase (K := K) S)) (hS' : IsLocalSubalgebra (comapBase (K := K) S'))
     {R₁ : Subalgebra Λ K} (hR₁ : R₁ ∈ X) (hd : Dominates (comapBase (K := K) S') R₁)

@@ -9,6 +9,7 @@ section
 variable {k : Type u} [CommRing k] {K : Type u} [Field K] [Algebra k K] [FaithfulSMul k K] {X : PointSpace k K} {π₀ : IdealSheaf k K} {T : EtaleChartStructure k}
   {V : PointSpace k K}
 
+omit [FaithfulSMul k K] in
 theorem spanIn_one (R : Subalgebra k K) : spanIn R {1} = R :=
   Set.Subset.antisymm (spanIn_subset_self (Set.singleton_subset_iff.mpr R.one_mem))
     (subset_spanIn_of_isUnitIn_mem (Submodule.subset_span rfl) (NormalAffineChart.isUnitIn_one R))
@@ -56,6 +57,7 @@ theorem exists_prime_mem_pullback (hGS : IsGoodLogSetting X π₀ V) :
   obtain ⟨R₀, hR₀, hdom⟩ := hGS.2.2.2.1 R' hR'
   exact Submodule.subset_span ⟨R₀, hR₀, hdom, hpX R₀ hR₀⟩
 
+omit [FaithfulSMul k K] in
 theorem exists_prime_mem_pullback_of_spec_subset (hGS : IsGoodLogSetting X π₀ V) {A : Subalgebra k K} (hAV : spec A ⊆ V) :
     ∃ p : ℕ, p.Prime ∧ ¬ IsUnit (p : k) ∧ ∀ R' ∈ spec A, (p : K) ∈ pullback X π₀ R' := by
   obtain ⟨p, hp, hpu, h⟩ := exists_prime_mem_pullback hGS

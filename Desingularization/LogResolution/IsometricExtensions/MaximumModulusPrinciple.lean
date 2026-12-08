@@ -24,6 +24,7 @@ lemma monomialEval_const_mul (π : P) (x : Fin j → P) (I : Fin j →₀ ℕ) :
   simp only [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval, Finsupp.prod, mul_pow, Finset.prod_mul_distrib, Finsupp.degree_apply,
     Finset.prod_pow_eq_pow_sum]
 
+omit [IsUltrametricDist P] in
 lemma evalTsum_rescale (π : P) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (x : Fin j → P) :
     Desingularization.NonarchimedeanAnalysis.evalTsum x (rescale π f) = Desingularization.NonarchimedeanAnalysis.evalTsum (fun l => π * x l) f := by
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_eq, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_eq]
@@ -32,6 +33,7 @@ lemma evalTsum_rescale (π : P) (f : Desingularization.NonarchimedeanAnalysis.Po
   rw [coeff_rescale, monomialEval_const_mul]
   ring
 
+omit [IsUltrametricDist P] in
 lemma hasBoundedCoeffs_rescale {π : P} (hπ : ‖π‖ ≤ 1) {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (rescale π f) := by
   obtain ⟨C, hC⟩ := hf
   refine ⟨C, fun I => ?_⟩
@@ -130,6 +132,7 @@ lemma exists_gt_weightedCoeffNormLe (hMM : MaximumModulusPrinciple k) (hP : Desi
   have hm := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_monomialEval_le_pow_degree (a := z) hr'0 (fun l => (hz l).le.trans hπ.le) I'
   exact (mul_le_mul_of_nonneg_left hm (norm_nonneg _)).trans (hall m' I')
 
+omit [CompleteSpace P] in
 theorem norm_coeff_le_of_norm_constantCoeff_le (hMM : MaximumModulusPrinciple k) (hP : Desingularization.NonarchimedeanAnalysis.IsLargeValuedField k P) {h : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hh : ∀ m, Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (h m))
     {δ0 s1 : ℝ} (hδ0 : ∀ m, ‖constantCoeff (h m)‖ ≤ δ0) (hnn : 0 ≤ δ0) (hs1 : δ0 < s1)
     (hgap : ∀ z, Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc z → ∀ t, t < s1 → (∀ m, ‖Desingularization.NonarchimedeanAnalysis.evalTsum z (h m)‖ ≤ t) → ∀ m, ‖Desingularization.NonarchimedeanAnalysis.evalTsum z (h m)‖ ≤ δ0) :

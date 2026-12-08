@@ -29,6 +29,7 @@ def TraceBoundaryRadicalEqProdEquations : Prop :=
     radicalIn (residueSubalgebra O ρ R) (Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors FH.π (traceDivisors F D O ρ) (residueSubalgebra O ρ R)) =
       radicalIn (residueSubalgebra O ρ R) {∏ l, ρ ⟨C.boundaryEquation (e l), hRO (boundaryEquation_mem C hC (e l))⟩}
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] in
 theorem traceBoundaryIsSncOffBoundary_of_radicalEqProdEquations (hRad : TraceBoundaryRadicalEqProdEquations.{u} p) : TraceBoundaryIsSncOffBoundary.{u} p := by
   intro K _ _ _ F hF m D hD hS W hW O hO KH _ _ _ ρ hρ FH hH R hRX hR1 hRO
   have hb : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.SpecAxioms (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) := Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.NormalizedBlowupProperties.specAxioms p

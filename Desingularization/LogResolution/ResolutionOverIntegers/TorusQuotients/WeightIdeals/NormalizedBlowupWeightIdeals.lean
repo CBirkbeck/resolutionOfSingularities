@@ -12,6 +12,7 @@ omit [Algebra k K'] [IsScalarTower k K' K''] in
 theorem weightIdeal_subset {T : K''} {R : Subalgebra k K''} (l : ℤ) : weightIdeal (K' := K') T l R ⊆ R :=
   WeightIdealProduct.spanIn_subset_of_le le_rfl (fun _ hf => hf.1)
 
+omit [Algebra k K'] [IsScalarTower k K' K''] in
 theorem weightIdealProduct_subset {T : K''} {R : Subalgebra k K''} : ∀ L : List ℕ, WeightIdealProduct.weightIdealProduct (K' := K') T L R ⊆ R
   | [] => WeightIdealProduct.spanIn_subset_of_le le_rfl (Set.singleton_subset_iff.2 R.one_mem)
   | l :: L => by
@@ -26,6 +27,7 @@ theorem pow_mem_weightIdeal {T : K''} {R : Subalgebra k K''} (hT : T ∈ R) (l :
     T ^ l ∈ weightIdeal (K' := K') T (l : ℤ) R :=
   Submodule.subset_span ⟨pow_mem hT l, 1, by rw [map_one, one_mul, zpow_natCast]⟩
 
+omit [FaithfulSMul k K''] in
 theorem isUnitIn_prod_pow {R : Subalgebra k K''} {T : K''} (hT : IsUnitIn R T) :
     ∀ L : List ℕ, IsUnitIn R ((L.map (fun l => T ^ l)).prod)
   | [] => by simp only [List.map_nil, List.prod_nil]; exact Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.isUnitIn_one R

@@ -22,6 +22,7 @@ lemma isPthPowerCombination_neg {u : Fin n → E} {x : E} (hx : IsPthPowerCombin
     rw [show -c = 0 - c by ring, sub_pow_char, zero_pow hp.out.ne_zero]; ring
   simp only [Pi.neg_apply, this, mul_neg, Finset.sum_neg_distrib]
 
+omit [CharP E p] in
 lemma isPthPowerCombination_basisMonomial_mul_pow (u : Fin n → E) (K : Fin n → Fin p) (c : E) : IsPthPowerCombination (p := p) u (basisMonomial u K * c ^ p) :=
   ⟨Pi.single K c, (sum_single_basisMonomial K c).symm⟩
 
@@ -76,6 +77,7 @@ lemma norm_add_pow_le {r : ℝ} {w w' : E} (h : ‖w‖ ^ p ≤ r) (h' : ‖w'�
   · rw [max_eq_right h1]; exact h'
   · rw [max_eq_left h1]; exact h
 
+omit [CharP E p] in
 lemma norm_sum_pow_le {r : ℝ} (hr : 0 ≤ r) {ι : Type*} (s : Finset ι) (w : ι → E)
     (h : ∀ i ∈ s, ‖w i‖ ^ p ≤ r) : ‖∑ i ∈ s, w i‖ ^ p ≤ r := by
   classical
@@ -98,6 +100,7 @@ lemma natCast_pow_char_eq_self (k : ℕ) : (k : E) ^ p = k := by
 noncomputable def binomialChangeOfBasisCoeff (y : Fin n → E) (I T : Fin n → Fin p) : E :=
   ∏ m, ((Nat.choose (I m) (T m) : E) * y m ^ ((I m : ℕ) - T m))
 
+omit [IsUltrametricDist E] in
 lemma add_pow_char_pow_eq_sum (a b : E) (k : ℕ) (hk : k < p) :
     (a + b ^ p) ^ k = ∑ t : Fin p, a ^ (t : ℕ) * ((Nat.choose k t : E) * b ^ (k - t)) ^ p := by
   rw [add_pow, Fin.sum_univ_eq_sum_range (fun t => a ^ t * ((Nat.choose k t : E) * b ^ (k - t)) ^ p) p]

@@ -32,6 +32,7 @@ theorem coeffsMem_mul_left {n : ℕ} {K : Ideal (WittVector p O)}
   rw [MvPowerSeries.coeff_mul]
   exact K.sum_mem fun q _ => K.mul_mem_left _ (hG q.2)
 
+omit [CharP O p] [PerfectRing O p] in
 theorem coeffsMem_mul_right {n : ℕ} {K : Ideal (WittVector p O)}
     (H : MvPowerSeries (Fin n) (WittVector p O)) {G : MvPowerSeries (Fin n) (WittVector p O)}
     (hG : CoeffsMem K G) : CoeffsMem K (G * H) := by
@@ -47,6 +48,7 @@ theorem coeff_sub_trunc {n : ℕ} (D : ℕ) (G : MvPowerSeries (Fin n) (WittVect
   rw [map_sub, MvPolynomial.coeff_coe, MvPowerSeries.coeff_trunc']
   split_ifs <;> simp
 
+omit [CharP O p] [PerfectRing O p] in
 theorem coeffsMem_sub_trunc {n : ℕ} {K : Ideal (WittVector p O)} (D : ℕ)
     (G : MvPowerSeries (Fin n) (WittVector p O))
     (h : ∀ I, ¬ I ≤ boxIndex n D → MvPowerSeries.coeff I G ∈ K) :
@@ -76,6 +78,7 @@ theorem eval_mem_of_coeff_mem {n : ℕ} {K : Ideal (WittVector p O)} (x : Fin n 
   rw [MvPolynomial.eval_eq']
   exact K.sum_mem fun d _ => K.mul_mem_right _ (hP d)
 
+omit [CharP O p] [PerfectRing O p] in
 theorem eval_trunc_rescaleByTeichmuller {n : ℕ} (N : ℕ) (ρ : O) (β : Fin n → O)
     (G : MvPowerSeries (Fin n) (WittVector p O)) :
     MvPolynomial.eval (fun i => WittVector.teichmuller p (β i))

@@ -45,6 +45,7 @@ omit [CompleteSpace Ω] in
 theorem movedGround_pushedPoint (Y : PushedValuation X) : movedGround κg (pushedPoint Y) = Y.pushedGround :=
   (PushedHenselization.MovedGround.movedGround_comp_inclusion le_sup_left X.mem_of_mem_ground Y.Q).symm
 
+omit [CompleteSpace Ω] in
 theorem exists_norm_sub_le_on_pushedGround_of_thetaPush (Y : PushedValuation X) (hF : PushedHasSmallerCorank Y) (ϑ : K →ₐ[k] Ω)
     (hϑR : ∀ b : centerSubring X.C₁, ϑ b = thetaPush X true (pushedPoint Y) Y.u Y.c b) (g : Ω ≃ₐ[k] Ω) (hgq : ∀ f : K, g (pushedPoint Y f) = ϑ f)
     (hcn : ∀ i, ‖Y.c i‖ ≤ 1) : ∃ ρ : ℝ, ρ < 1 ∧ ∀ c ∈ Y.pushedGround, ‖g c - c‖ ≤ ρ := by

@@ -68,6 +68,7 @@ theorem normalizedBlowup_isNormalSeparatedVariety_isModification (hL : BallAppen
   obtain ⟨hVs, hIs, hMod, hQπ, htube, hone⟩ := hL.model.var hMs
   exact ⟨hX, hMX, isOpenIn_self hL.var hX, hMs, hVs, hIs, hMod, hQπ, htube, isOpenIn_self hL.var hVs, hone⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_presentationChain_normalizedBlowup (hL : BallAppending.CommutativeAlgebraHypotheses k) (hF : BallAppending.FamilyHypotheses k) (A : LocalizedFrame k) {s : IdealSheaf k A.K} (hs : A.IsStable s) :
     ∃ c' : PresentationChain A.F (normalizedBlowup A.space s), c'.tor = A.c.tor ∧ SameFamiliesAt A.c c' ∧ IsEquivariant A.c (normalizedBlowup A.space s) ∧
       IsEquivariant c' (normalizedBlowup A.space s) := by

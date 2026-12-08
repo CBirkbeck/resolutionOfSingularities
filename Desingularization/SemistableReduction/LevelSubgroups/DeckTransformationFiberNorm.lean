@@ -9,6 +9,7 @@ variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [Alg
   [IsUltrametricDist P] [CompleteSpace P] {p n j : ℕ} {ι : K →ₐ[k] P} {t : Fin n → K}
   {S : PowerSeriesModel p ι t j} {hj : j ≤ n}
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma isBounded_baseMap (m : Fin j) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (baseMap S hj m) := hasBoundedCoeffs_fiberCoeff_of_hasBoundedCoeffs hj (isBounded_embedding S _) 0
 
 lemma exists_inverse_of_isDeckTransformation {δ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hδ : IsDeckTransformation S hj δ) :

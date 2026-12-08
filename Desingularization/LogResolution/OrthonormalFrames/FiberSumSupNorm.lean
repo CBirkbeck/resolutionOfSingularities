@@ -76,6 +76,7 @@ variable {k K Q : Type u} [Field k] [Field K] [Algebra k K] [NormedField Q] [IsU
 omit [IsUltrametricDist Q] in
 lemma hasBoundedCoeffs_seriesMap (S : TangentModelData p η t j) (h : S.M) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (S.Φ h) := ⟨_, S.vc.contr h⟩
 
+omit [IsUltrametricDist Q] in
 lemma hasBoundedCoeffs_baseMap (S : TangentModelData p η t j) (hj : j ≤ n) (m : Fin j) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (DeckTransformations.baseMap S hj m) := by
   obtain ⟨C, hC⟩ := hasBoundedCoeffs_seriesMap S ⟨t (Fin.castLE hj m), S.base_mem ⟨Fin.castLE hj m, m.2⟩⟩
   exact ⟨C, fun J => hC _⟩

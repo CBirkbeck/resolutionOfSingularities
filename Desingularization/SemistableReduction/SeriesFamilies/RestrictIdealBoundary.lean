@@ -51,6 +51,7 @@ theorem one_mem_of_one_mem_restrictIdeal (hB : SubalgebraSpectrumProperties k) (
     rw [← hB.nonU_add hloc]; exact Submodule.span_mono himg h1'
   exact this.2 (isUnitIn_one R')
 
+omit [Desingularization.PerfectBaseField k] in
 theorem good_restrictIdeal_of_isCutOutByBoundary (hB : SubalgebraSpectrumProperties k) (hI : CoherentIdealProperties k) (hV : NormalVarietyProperties k) (hRB : NormalizedClosureProperties k) (hCB : ConsequencesOfCut k)
     (A : LocalizedFrame k) {ξ : Subalgebra k A.K} {ρ : ξ →ₐ[k] K'} {φ : Desingularization.LogRegularModels.IdealSheaf k A.K} {r c : ℕ} (hξX : ξ ∈ A.space)
     (hρ : IsResidueMap ξ ρ) (hφ : A.IsStable φ)

@@ -34,6 +34,7 @@ section
 variable {η : Subalgebra k L} {ρ : η →ₐ[k] M} (hker : ∀ x : η, ρ x = 0 ↔ ¬ IsUnitIn η (x : L))
 include hker
 
+omit [FaithfulSMul k L] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.ResidueToTorsorField.isUnitIn_imageInResidueField_of_isUnitIn {R₀ : Subalgebra k L} (hle : R₀ ≤ η) {r : L} (hr : IsUnitIn R₀ r) :
     IsUnitIn (imageInResidueField η ρ R₀) (ρ ⟨r, hle hr.1⟩) := by
   have hne : ρ ⟨r, hle hr.1⟩ ≠ 0 := fun h => ((hker _).1 h) (isUnitIn_of_le hle hr)
@@ -55,6 +56,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
       rfl
     rwa [e] at this
 
+omit [FaithfulSMul k L] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.ResidueToTorsorField.not_isUnitIn_imageInResidueField {R₀ : Subalgebra k L} (hR₀ : IsLocalSubalgebra R₀) (hle : R₀ ≤ η) {r : L} (hr : r ∈ R₀)
     (hn : ¬ IsUnitIn R₀ r) : ¬ IsUnitIn (imageInResidueField η ρ R₀) (ρ ⟨r, hle hr⟩) := by
   rintro ⟨_, hne, hinv⟩

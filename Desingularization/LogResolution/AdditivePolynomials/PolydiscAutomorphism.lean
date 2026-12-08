@@ -17,6 +17,7 @@ lemma constantCoeff_formalPartialDeriv (b : Fin m) (f : Desingularization.Nonarc
   show ((((0 : Fin m →₀ ℕ) b + 1 : ℕ) : P) * coeff (0 + Finsupp.single b 1) f) = _
   simp
 
+omit [IsUltrametricDist P] in
 lemma norm_det_linearPartMatrix_of_isPolydiscAutomorphism {cc : Fin m → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P} (h : Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydiscAutomorphism cc) :
     ‖(Desingularization.PolydiscAutomorphisms.SubstitutionInverse.linearPartMatrix cc).det‖ = 1 := by
   have h2 := h.2

@@ -14,6 +14,7 @@ theorem nnnorm_lawConst_le_one (A : FormalFlow L) : ‖(A.lawc : Ω)‖₊ ≤ 1
   rw [← NNReal.coe_le_coe]
   simpa using h
 
+omit [CompleteSpace Ω] in
 theorem summable_norm_lawTripleFamily (A : FormalFlow L) {f : L} (hf : (f : Ω) ∈ A.Sg) {X Y : Ω} {ρ : ℝ≥0} (hρ : ρ < 1)
     (hX : ‖X‖₊ ≤ ρ) (hY : ‖Y‖₊ ≤ ρ) : Summable (fun x => ‖lawTripleFamily A f (A.lawc : Ω) X Y x‖) := by
   have hμ1 : NNReal.sqrt ρ < 1 := by

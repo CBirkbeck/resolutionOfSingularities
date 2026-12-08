@@ -84,6 +84,7 @@ theorem coeff_derivative_mem_subfield (S : Subfield K) (f : K[X]) (hfS : ∀ i, 
   rw [Polynomial.coeff_derivative]
   exact S.mul_mem (hfS _) (S.add_mem (natCast_mem S _) S.one_mem)
 
+omit [IsUltrametricDist K] in
 theorem newtonSeq_mem (S : Subfield K) (f : K[X]) (hfS : ∀ i, f.coeff i ∈ S) {a : K} (ha : a ∈ S)
     (n : ℕ) : newtonSeq f a n ∈ S := by
   induction n with

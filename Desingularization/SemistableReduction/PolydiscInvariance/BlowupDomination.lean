@@ -67,6 +67,7 @@ theorem space_and_blowup_properties (hL : Cubes.LocalAlgebraInputs k) (A : Local
   obtain ⟨hVs, hIs, hMod, hQπ, htube, hone⟩ := hL.model.var hMs
   exact ⟨hX, hMX, isOpenSubspace_self hL.var hX, hMs, hVs, hIs, hMod, hQπ, htube, isOpenSubspace_self hL.var hVs, hone⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_chain_on_blowup_sameAt (hL : Cubes.LocalAlgebraInputs k) (hF : Cubes.FamilyResults k) (A : LocalizedFrame k) {s : Desingularization.LogRegularModels.IdealSheaf k A.K} (hs : A.IsStable s) :
     ∃ c' : PresentationChain A.F (Desingularization.LogRegularModels.normalizedBlowup A.space s), c'.tor = A.c.tor ∧ SamePresentations A.c c' ∧ IsEquivariant A.c (Desingularization.LogRegularModels.normalizedBlowup A.space s) ∧
       IsEquivariant c' (Desingularization.LogRegularModels.normalizedBlowup A.space s) := by

@@ -28,6 +28,7 @@ variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k 
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 variable {V : PerfectCompleteValuation p O} {m : ℕ} {t : Fin m → k}
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.StableNormOnToricChart.untiltIdealNorm_pow_eq_untiltNorm_monomialPow (hCy : UntiltFieldIsValued V) {F₀ : EquivariantBoundaryVariety k K 0} {l : ℕ} {X' : FrameOverBase F₀ l K'} {N : ℕ}
     {c : ZariskiChart p F₀.π F₀.X} {E : Finset K'} {f : K'}
     (hpi : ∀ w ∈ X'.F.tube (spec (away (toricChart c.A (E : Set K')) f)), idealNorm X'.F.X X'.F.π w = w.v (chartBoundaryGenerator (K' := K') c))

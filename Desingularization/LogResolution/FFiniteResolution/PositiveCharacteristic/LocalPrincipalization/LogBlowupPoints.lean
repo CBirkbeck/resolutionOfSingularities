@@ -25,6 +25,7 @@ theorem monomials_subset_of_dominates {π : IdealSheaf k K} {x y : Subalgebra k 
 variable (L : CommutativeAlgebraHypotheses k)
 include L
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem eq_of_mem_spec_of_dominates {R S : Subalgebra k K} (hs : S ∈ spec R) (hd : Dominates S R) : S = R := by
   have h := (L.base.spec_iff.1 hs).2
   refine le_antisymm (fun z hz => ?_) hd.1

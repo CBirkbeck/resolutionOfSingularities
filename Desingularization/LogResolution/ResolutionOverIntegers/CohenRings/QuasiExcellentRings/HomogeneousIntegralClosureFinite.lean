@@ -22,6 +22,7 @@ theorem range_le_homogeneousIntegralClosure : (toUnivariatePolynomial i ρ).rang
   rintro _ ⟨x, rfl⟩
   exact map_mem_homogeneousIntegralClosure (toUnivariatePolynomial i ρ) (toUnivariatePolynomial_mem i ρ) x
 
+omit [IsLocalRing A] [IsNoetherianRing A] in
 theorem exists_decompose_zero_inclusion_eq_algebraMap (s : (toUnivariatePolynomial i ρ).range) : ∃ r : A,
     (decompose (homogeneousIntegralClosureGrading (univariateGrading A K) (toUnivariatePolynomial i ρ).range) (Subalgebra.inclusion range_le_homogeneousIntegralClosure s) 0 :
       homogeneousIntegralClosure (univariateGrading A K) (toUnivariatePolynomial i ρ).range) = algebraMap A _ r := by

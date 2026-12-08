@@ -44,18 +44,21 @@ omit [Desingularization.LogResolution.FFiniteCharPos k] [Finite σ] in
 theorem gaussNorm_le_one_of_hasCoeffsIn (FC : FamilyHypotheses k) (hu : u.HasCenterOn z) {F : MvPowerSeries σ K} (hF : HasCoeffsIn (z : Set K) F) : Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.gaussNorm u F ≤ 1 :=
   (FC.gauss.le_gaussNorm (FC.gauss.isNonarchimedeanMulSeminorm_of_hasCenter hu) hF).2.1
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] [Finite σ] in
 theorem isBoundedMove_one_of_hasCoeffsIn (FC : FamilyHypotheses k) (hu : u.HasCenterOn z) {x : K} (hx : HasCoeffsIn (z : Set K) (τ x)) : IsBoundedMove z u τ 1 x :=
   ⟨hx, gaussNorm_le_one_of_hasCoeffsIn FC hu hx⟩
 
 omit [Desingularization.LogResolution.FFiniteCharPos k] [Finite σ] in
 theorem isBoundedMove_mono {t t' : ℝ} (h : t ≤ t') {x : K} (hx : IsBoundedMove z u τ t x) : IsBoundedMove z u τ t' x := ⟨hx.1, hx.2.trans h⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isBoundedMove_mul (FC : FamilyHypotheses k) (hN : IsNoetherianRing z) (hu : u.HasCenterOn z) {t t' : ℝ} {x y : K} (hx : IsBoundedMove z u τ t x)
     (hy : IsBoundedMove z u τ t' y) : IsBoundedMove z u τ (t * t') (x * y) := by
   refine ⟨by rw [map_mul]; exact hasCoeffsIn_mul hx.1 hy.1, ?_⟩
   rw [map_mul, gaussNorm_eq_fam_gaussNorm, (FC.gauss.gs_mul hN (FC.gauss.isNonarchimedeanMulSeminorm_of_hasCenter hu) hx.1 hy.1).1, ← gaussNorm_eq_fam_gaussNorm, ← gaussNorm_eq_fam_gaussNorm]
   exact mul_le_mul hx.2 hy.2 (gaussNorm_nonneg_of_hasCoeffsIn FC hu hy.1) ((gaussNorm_nonneg_of_hasCoeffsIn FC hu hx.1).trans hx.2)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isBoundedMove_add (FC : FamilyHypotheses k) (hN : IsNoetherianRing z) (hu : u.HasCenterOn z) {t : ℝ} {x y : K} (hx : IsBoundedMove z u τ t x)
     (hy : IsBoundedMove z u τ t y) : IsBoundedMove z u τ t (x + y) := by
   refine ⟨by rw [map_add]; exact hasCoeffsIn_add hx.1 hy.1, ?_⟩

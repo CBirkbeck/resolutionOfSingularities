@@ -14,6 +14,7 @@ lemma subst_X (f : PowerSeries P) : PowerSeries.subst (PowerSeries.X : PowerSeri
     funext fun _ => rfl, MvPowerSeries.subst_self]
   rfl
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma isUniversalLeafDisc_X {U : Fin j → PowerSeries P} (hU : ∀ m, CoeffNormLeOne (U m) ∧ PowerSeries.constantCoeff (U m) = 0) :
     IsUniversalLeafDisc (fun m => (X m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) U U PowerSeries.X := by
   refine ⟨hU, coeffNormLeOne_X (), PowerSeries.constantCoeff_X, ⟨1, by simp⟩, by simp, fun m => ?_, ?_⟩
@@ -81,6 +82,7 @@ theorem isUniversalLeafDisc_subst {F v d : Fin j → Desingularization.Nonarchim
     rfl
   rw [← K, K']
 
+omit [CompleteSpace P] in
 lemma taylorShift_zero (g : PowerSeries P) : taylorShift 0 g = g := by
   have h1 : taylorShift 0 g = taylorShiftSubConst 0 g + PowerSeries.C (evalViaTaylorShift 0 g) := by unfold taylorShiftSubConst; ring
   rw [h1, (taylorShiftSubConst_zero g).1, (taylorShiftSubConst_zero g).2, sub_add_cancel]

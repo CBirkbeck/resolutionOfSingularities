@@ -326,6 +326,7 @@ theorem monomial_mem_span_coord (C : StrictLogChart p n S) (I : Finset (Fin n)) 
   rw [StrictLogChart.monomial, hk]
   exact Ideal.mul_mem_right _ _ (Ideal.subset_span ⟨i, hi, rfl⟩)
 
+omit [Fact (Nat.Prime p)] in
 theorem span_definingEquation_sup_span_coord_eq (C : StrictLogChart p n S) (I : Finset (Fin n)) (hI : ∃ i ∈ I, 1 ≤ C.α i) :
     Ideal.span {C.definingEquation p} ⊔ Ideal.span (C.coord '' (I : Set (Fin n))) = primeCoordinateIdeal C I := by
   have hx := monomial_mem_span_coord C I hI

@@ -17,6 +17,7 @@ omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem pullback_self (hI : IdealSheafProperties k) (A : LocalizedFrame k) {J : IdealSheaf k A.K} (hJ : IsCoherentIdeal A.space J) {R} (hR : R ∈ A.space) :
     pullback A.space J R = J R := hI.pull_self A.F.var hJ hR
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isCosupportedIn_boundaryIdeal_of_isAdmissibleIdeal (hI : IdealSheafProperties k) (A : LocalizedFrame k) {J : IdealSheaf k A.K} (hJ : A.F.IsAdmissibleIdeal A.space J) : IsCosupportedIn A.space J A.F.π := by
   intro R hR
   rw [← pullback_self hI A A.F.idl hR]
@@ -30,6 +31,7 @@ theorem exp_neg_one_pos_and_lt_half : 0 < Real.exp (-1) ∧ Real.exp (-1) < 1 / 
   rw [Real.exp_neg, one_div]
   exact inv_strictAnti₀ (by norm_num) (by linarith [Real.add_one_lt_exp (one_ne_zero (α := ℝ))])
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem idealNorm_oneIdeal_le_one (hPt : ValuativePointProperties k) (A : LocalizedFrame k) {w : A.Point} (hw : ∃ R ∈ A.space, w.HasCenterOn R) : idealNorm A.space A.oneIdeal w ≤ 1 :=
   (hPt.norm_ops A.F.var (isCoherentIdeal_oneIdeal A) (isCoherentIdeal_oneIdeal A) hw).2.2.2.2.2.1
 

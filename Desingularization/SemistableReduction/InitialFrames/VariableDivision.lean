@@ -41,6 +41,7 @@ lemma norm_tsum_coeff_mul_pow_le_supNorm {f : Desingularization.NonarchimedeanAn
         mul_le_mul (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm hf _) (pow_le_one₀ (norm_nonneg _) hb) (by positivity) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg f)
     _ = Desingularization.NonarchimedeanAnalysis.supNorm f := mul_one _
 
+omit [CompleteSpace P] in
 lemma norm_coeff_restrictVarAt_le_supN {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (a : Fin j) {b : P} (hb : ‖b‖ ≤ 1) (I : Fin j →₀ ℕ) :
     ‖coeff I (restrictVarAt a b f)‖ ≤ Desingularization.NonarchimedeanAnalysis.supNorm f := by
   rw [coeff_restrictVarAt]
@@ -55,14 +56,17 @@ lemma isBounded_restrictVarAt {f : Desingularization.NonarchimedeanAnalysis.Poly
 lemma supNorm_restrictVarAt_le {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (a : Fin j) {b : P} (hb : ‖b‖ ≤ 1) :
     Desingularization.NonarchimedeanAnalysis.supNorm (restrictVarAt a b f) ≤ Desingularization.NonarchimedeanAnalysis.supNorm f := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg f) (norm_coeff_restrictVarAt_le_supN hf a hb)
 
+omit [CompleteSpace P] in
 lemma isBounded_divXSubC {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (a : Fin j) {b : P} (hb : ‖b‖ ≤ 1) :
     Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (divXSubC a b f) :=
   ⟨_, fun I => by rw [coeff_divXSubC]; exact norm_tsum_coeff_mul_pow_le_supNorm hf hb _⟩
 
+omit [CompleteSpace P] in
 lemma supNorm_divXSubC_le {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (a : Fin j) {b : P} (hb : ‖b‖ ≤ 1) :
     Desingularization.NonarchimedeanAnalysis.supNorm (divXSubC a b f) ≤ Desingularization.NonarchimedeanAnalysis.supNorm f :=
   Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg f) (fun I => by rw [coeff_divXSubC]; exact norm_tsum_coeff_mul_pow_le_supNorm hf hb _)
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma independentOfVar_restrictVarAt (a : Fin j) (b : P) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : IndependentOfVar a (restrictVarAt a b f) := by
   intro I hI
   rw [coeff_restrictVarAt, ite_eq_right hI]

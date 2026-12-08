@@ -17,8 +17,10 @@ variable {η : Desingularization.LogRegularModels.SeminormPoint k K} {P : K →�
 omit [IsUltrametricDist Ω] in
 theorem toFun_eq_norm (hP : IsIsometricEmbedding η P) (f : K) : η.v f = ‖P f‖ := (hP.2 f).symm
 
+omit [IsUltrametricDist Ω] in
 theorem toFun_zero_of_isIsometricEmbedding (hP : IsIsometricEmbedding η P) : η.v 0 = 0 := by rw [toFun_eq_norm hP]; simp
 
+omit [IsUltrametricDist Ω] in
 theorem toFun_eq_zero_iff (hP : IsIsometricEmbedding η P) {f : K} : η.v f = 0 ↔ f = 0 := by
   rw [toFun_eq_norm hP, norm_eq_zero, _root_.map_eq_zero]
 

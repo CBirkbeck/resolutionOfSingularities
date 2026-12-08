@@ -20,6 +20,7 @@ omit [IsUltrametricDist M] in
 lemma sum_pow_char_pow {T : Type} [Fintype T] (f : T → M) (n : ℕ) :
     (∑ t, f t) ^ p ^ n = ∑ t, f t ^ p ^ n := by rw [_root_.sum_pow_char_pow]
 
+omit [IsUltrametricDist M] in
 lemma IsOrthonormalPowBasis.mul_pow_pow {n m : ℕ} {T T' : Type} [Fintype T] [Fintype T'] {β : T → M} {γ : T' → M}
     {F : Subfield M} (hβ : IsOrthonormalPowBasis (p ^ n) β F) (hγ : IsOrthonormalPowBasis (p ^ m) γ F) :
     IsOrthonormalPowBasis (p ^ (m + n)) (fun tt : T × T' => β tt.1 * γ tt.2 ^ p ^ n) F := by

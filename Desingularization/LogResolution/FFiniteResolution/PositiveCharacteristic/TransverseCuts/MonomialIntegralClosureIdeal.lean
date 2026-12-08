@@ -7,6 +7,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem idealNorm_eq_of_sSup_image_le_on_tube (H : LocalResolutionHypotheses k) (hPt : ValuativePointProperties k) (hI : IdealSheafProperties k) (A : LocalizedFrame k) (a MI : IdealSheaf k A.K) (V₀ : BirationalSpace k A.K)
     (hsub : V₀ ⊆ A.space) (hvar : IsNormalSeparatedVariety V₀) (hqa : IsCoherentIdeal V₀ a) (hqMI : IsCoherentIdeal V₀ MI) (ha : A.IsStable a)
     (hs : ∀ R ∈ V₀, a R ⊆ MI R ∧ MI R ⊆ R)

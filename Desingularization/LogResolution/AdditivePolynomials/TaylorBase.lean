@@ -17,10 +17,12 @@ lemma coeff_taylorBase (x : Y.KKj) (J : Fin j →₀ ℕ) :
     coeff J (taylorBase Y x) = coeff (Finsupp.mapDomain (Fin.castLE hj) J) (Y.tayj x) := by
   rw [taylorBase, coeff_eq_coeff_mapDomain_add_mapDomain, Finsupp.mapDomain_zero, add_zero]
 
+omit [Fact (Nat.Prime p)] [CharP P p] in
 lemma constantCoeff_taylorBase (x : Y.KKj) : constantCoeff (taylorBase Y x) = x := by
   rw [← coeff_zero_eq_constantCoeff_apply, coeff_taylorBase, Finsupp.mapDomain_zero,
     coeff_zero_eq_constantCoeff_apply, Y.tayj_c]
 
+omit [Fact (Nat.Prime p)] [CharP P p] in
 lemma norm_coeff_taylorBase_le (x : Y.KKj) (J : Fin j →₀ ℕ) : ‖coeff J (taylorBase Y x)‖ ≤ ‖(x : P)‖ := by
   rw [coeff_taylorBase]
   exact Y.tayj_le x _
@@ -48,6 +50,7 @@ omit [Fact (Nat.Prime p)] [CharP P p] in
 lemma baseToAll_taylorBase (x : Y.KKj) (hx : (x : P) ∈ Y.Kj) : baseToAll hj (taylorBase Y x) = Y.tayj x :=
   baseToAll_fiberCoeff_zero_of_varsSubset hj (hSt x hx)
 
+omit [Fact (Nat.Prime p)] [CharP P p] in
 lemma taylorBase_mul (x y : Y.KKj) (hx : (x : P) ∈ Y.Kj) (hy : (y : P) ∈ Y.Kj) :
     taylorBase Y (x * y) = taylorBase Y x * taylorBase Y y := by
   apply eq_of_baseToAll_eq hj
@@ -74,6 +77,7 @@ lemma taylorSubfieldHom_apply (hK : Y.Kj = U.K') (x : U.K') (x' : Y.KKj) (hx : (
   rw [h]
   rfl
 
+omit [Fact (Nat.Prime p)] [CharP P p] in
 lemma taylorBase_coeffCoords (i : Fin j) : taylorBase Y ⟨Y.uj i, Y.Kj_le (Y.uj i).2⟩ = C (Y.uj i : P) + X i := by
   have h1 : (⟨Y.uj i, Y.Kj_le (Y.uj i).2⟩ : Y.KKj) = Y.εj (Fin.castLE hj i) := by
     apply Subtype.ext

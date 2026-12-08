@@ -7,6 +7,7 @@ universe u
 namespace PullbackUnderDomination
 variable {Λ K : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [FaithfulSMul Λ K]
 
+omit [FaithfulSMul Λ K] in
 theorem subset_radicalIn_of_mem_boundaryMonoid {π J : IdealSheaf Λ K} {R : Subalgebra Λ K} {g : K} (hg : g ∈ J R) (hm : g ∈ boundaryMonoid π R) :
     π R ⊆ radicalIn R (J R) := by
   intro f hf

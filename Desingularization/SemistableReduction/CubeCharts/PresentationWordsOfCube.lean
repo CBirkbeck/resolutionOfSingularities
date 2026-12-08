@@ -73,6 +73,7 @@ theorem prod_zpow_pi_single_one {K' : Type u} [Field K'] {s : ℕ} (v : Fin s �
   · intro a _ hab; rw [Pi.single_eq_of_ne hab, zpow_zero]
   · intro h; exact absurd (Finset.mem_univ b) h
 
+omit [Desingularization.PerfectBaseField k] in
 theorem preservesCoeffs_torus_of_isCube (hT : PreservedByTorusOfBasisTori k) (hVA : VarsMapAppend k) (hG : GaussExtensionProperties k) (hS : DeformationExtensionProperties k)
     {A₁ AU : LocalizedFrame k} {i : A₁.K →ₐ[k] AU.K} {s : ℕ} {v' : Fin s → AU.K} {N' : Fin s → ℕ}
     (hc : IsCube A₁ AU i v' N') {j : ℕ} (K₀ : IntermediateField k A₁.K) (χ : Fin j → A₁.K)

@@ -50,6 +50,7 @@ omit [FaithfulSMul k K] in
 theorem dominates_trans {R R' R'' : Subalgebra k K} (h1 : Dominates R'' R') (h2 : Dominates R' R) :
     Dominates R'' R := ⟨h2.1.trans h1.1, h2.2.trans h1.2⟩
 
+omit [FaithfulSMul k K] in
 theorem isLocalSubalgebra_iff {R : Subalgebra k K} : IsLocalSubalgebra R ↔ IsLocalRing R := by
   constructor
   · intro h
@@ -62,6 +63,7 @@ theorem isLocalSubalgebra_iff {R : Subalgebra k K} : IsLocalSubalgebra R ↔ IsL
     · exact Or.inl ((isUnitIn_iff_isUnit _).2 h)
     · exact Or.inr (by simpa using (isUnitIn_iff_isUnit _).2 h)
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_coe_iff {R : Subalgebra k K} (x : R) : IsUnitIn R (x : K) ↔ IsUnit x := isUnitIn_iff_isUnit x
 
 theorem spanIn_nonUnitsIn_eq {R : Subalgebra k K} (hR : IsLocalSubalgebra R) : spanIn R (nonUnitsIn R) = nonUnitsIn R := by
@@ -234,6 +236,7 @@ omit [FaithfulSMul k K] in
 theorem mul_mem_span {A : Subalgebra k K} {S : Set K} {a y : K} (ha : a ∈ A) (hy : y ∈ span A S) :
     a * y ∈ span A S := Submodule.smul_mem _ (⟨a, ha⟩ : A) hy
 
+omit [FaithfulSMul k K] in
 theorem mem_span_of_le {A R : Subalgebra k K} (h : A ≤ R) {S : Set K} {y : K} (hy : y ∈ span A S) :
     y ∈ span R S := by
   induction hy using span_induction with
@@ -306,6 +309,7 @@ omit [FaithfulSMul k K] in
 theorem isIntegrallyClosed_of_isNormal {A : Subalgebra k K} (hF : IsFractionRing A K) (hN : IsNormal A) : IsIntegrallyClosed A :=
   (isIntegrallyClosed_iff K).2 fun {x} hx => ⟨⟨x, hN x hx⟩, rfl⟩
 
+omit [FaithfulSMul k K] in
 theorem isNoetherianRing_and_isIntegrallyClosed_of_isNormalAffineChart [IsNoetherianRing k] {A : Subalgebra k K} (h : IsNormalAffineChart A) :
     IsNoetherianRing A ∧ IsFractionRing A K ∧ IsIntegrallyClosed A ∧ Algebra.FiniteType k A := by
   obtain ⟨hfg, hfr, hn⟩ := h

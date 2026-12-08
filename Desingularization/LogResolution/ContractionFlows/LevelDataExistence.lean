@@ -112,6 +112,7 @@ theorem nonempty_levelData_of_isIntegralCoordinates (H : TaylorMapHypotheses β 
     rw [hwm']
     exact isKilledByHasseDerivatives_succ_of_hasseDeriv_eq_zero H.isTaylorMap H.uniq i N _ (hΦOI _).2 (by rw [hDΦ, hdw, map_zero, smul_zero])
 
+omit [Infinite P] in
 theorem isIntegralCoordinates_succ (H : TaylorMapHypotheses β T p) (i : Fin j) (N : ℕ) (L : LevelData T i p N) :
     IsIntegralCoordinates T i p (N + 1) (fun m => subst L.e (powVarSubst (R := P) p L.m₀ m)) := by
   classical

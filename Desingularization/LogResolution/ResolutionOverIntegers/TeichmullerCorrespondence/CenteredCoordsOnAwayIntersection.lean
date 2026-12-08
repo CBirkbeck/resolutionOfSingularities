@@ -7,6 +7,7 @@ variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [Perfect
 variable {Λ K Kh : Type u} [CommRing Λ] [Field K] [Field Kh] [Algebra Λ K] [Algebra Λ Kh] [Algebra K Kh]
   [IsScalarTower Λ K Kh] [FaithfulSMul Λ K] [FaithfulSMul Λ Kh] [Algebra Λ (WittVector p O)]
 
+omit [FaithfulSMul Λ Kh] in
 theorem away_eq_self_of_inv_mem {B : Subalgebra Λ Kh} {x : Kh} (hx : x⁻¹ ∈ B) : away B x = B :=
   le_antisymm (Algebra.adjoin_le (by rintro y (hy | rfl); exacts [hy, hx])) (le_away B x)
 

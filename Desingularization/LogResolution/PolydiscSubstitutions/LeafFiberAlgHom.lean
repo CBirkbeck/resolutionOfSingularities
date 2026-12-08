@@ -47,6 +47,7 @@ noncomputable def leafFiberAlgHom (Φ : M →ₐ[k] Desingularization.Nonarchime
     (hu : ∀ m, PowerSeries.constantCoeff (u m) = 0) : M →ₐ[k] Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries (n - j) P :=
   ((substAlgHom (hasSubst_of_constantCoeff_eq_zero (constantCoeff_leafSubst hj hu))).restrictScalars k).comp Φ
 
+omit [IsUltrametricDist P] in
 lemma leafFiberAlgHom_apply (Φ : M →ₐ[k] Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P) (hj : j + 1 ≤ n) (u : Fin (j + 1) → PowerSeries P)
     (hu : ∀ m, PowerSeries.constantCoeff (u m) = 0) (h : M) :
     leafFiberAlgHom Φ hj u hu h = subst (leafSubst hj u) (Φ h) := by

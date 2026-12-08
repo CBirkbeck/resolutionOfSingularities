@@ -26,6 +26,7 @@ lemma norm_compTaylorHom (x : Y.T.K') : ‖compTaylorHom Y G x‖ = ‖(x : P)�
   rw [compTaylorHom_apply, G.iso]
   exact supNorm_taylorImmediate Y x
 
+omit [IsUltrametricDist P] in
 lemma coe_algebraMap_boundedSubalgebra (c : P) : ((algebraMap P G.O c : G.O) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = C c := by
   rw [Subalgebra.coe_algebraMap]
   exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.algebraMap_mvPowerSeries_eq_C (Fin j) P c

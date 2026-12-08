@@ -103,6 +103,7 @@ theorem exists_comp_tensorMapLeft_eq (hAm : Desingularization.NonarchimedeanAnal
     simp only [RingHom.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe] at this
     simp only [this, h₂, norm_toFractionRingQuotient]
 
+omit [IsUltrametricDist N] in
 theorem isConnected_tensorSpectrum_of_isometry (hAm : Desingularization.NonarchimedeanAnalysis.AmalgamationProperty.{u}) (f : N →ₐ[C] N₂) (hf : ∀ a, ‖f a‖ = ‖a‖)
     (h : ∀ (N' : Type u) [NormedField N'] [IsUltrametricDist N'] [NormedAlgebra C N'],
       IsConnected (tensorSpectrum C N₂ N')) :

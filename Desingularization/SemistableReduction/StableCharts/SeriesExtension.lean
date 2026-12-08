@@ -20,11 +20,14 @@ def adjoinedElement (i : Fin m) : adjoinTuple L b := ⟨b i, mem_adjoinTuple b i
 
 noncomputable def baseInclusion : L →+* adjoinTuple L b := (IntermediateField.inclusion (le_adjoinTuple (L := L) b)).toRingHom
 
+omit [IsUltrametricDist Ω] in
 @[simp] theorem coe_baseInclusion (f : L) : ((baseInclusion b f : adjoinTuple L b) : Ω) = f := rfl
+omit [IsUltrametricDist Ω] in
 @[simp] theorem coe_adjoinedElement (i : Fin m) : ((adjoinedElement (L := L) b i : adjoinTuple L b) : Ω) = b i := rfl
 
 noncomputable def evalAdjoined : MvPolynomial (Fin m) L →+* adjoinTuple L b := MvPolynomial.eval₂Hom (baseInclusion b) (adjoinedElement b)
 
+omit [IsUltrametricDist Ω] in
 theorem coe_evalAdjoined (p : MvPolynomial (Fin m) L) :
     ((evalAdjoined b p : adjoinTuple L b) : Ω) = MvPolynomial.eval₂ (L.val : L →+* Ω) b p := by
   change (adjoinTuple L b).val.toRingHom (MvPolynomial.eval₂ (baseInclusion b) (adjoinedElement b) p) = _
@@ -46,6 +49,7 @@ theorem evalAdjoined_injective (hr : ∀ i, 0 < r i) (hG : IsGaussTuple (normVal
     exact absurd h (not_le.2 (mul_pos (pos_iff_ne_zero.2 hne) hpos))
   simpa using this
 
+omit [IsUltrametricDist Ω] in
 theorem exists_eq_evalAdjoined_div (x : adjoinTuple L b) : ∃ p q : MvPolynomial (Fin m) L, evalAdjoined b q ≠ 0 ∧ x = evalAdjoined b p / evalAdjoined b q := by
   let F : IntermediateField k Ω :=
     { carrier := {x | ∃ p q : MvPolynomial (Fin m) L, (evalAdjoined b q : Ω) ≠ 0 ∧ x = (evalAdjoined b p : Ω) / evalAdjoined b q}
@@ -79,9 +83,11 @@ variable (b) (τ : L →ₐ[k] PowerSeries L)
 noncomputable def mvPolynomialToPowerSeries : MvPolynomial (Fin m) L →+* PowerSeries (adjoinTuple L b) :=
   MvPolynomial.eval₂Hom ((PowerSeries.map (baseInclusion b)).comp τ.toRingHom) (fun i => PowerSeries.C (adjoinedElement b i))
 
+omit [IsUltrametricDist Ω] in
 theorem mvPolynomialToPowerSeries_C (f : L) : mvPolynomialToPowerSeries b τ (MvPolynomial.C f) = PowerSeries.map (baseInclusion b) (τ f) := by
   simp [mvPolynomialToPowerSeries]
 
+omit [IsUltrametricDist Ω] in
 theorem mvPolynomialToPowerSeries_X (i : Fin m) : mvPolynomialToPowerSeries b τ (MvPolynomial.X i) = PowerSeries.C (adjoinedElement b i) := by
   simp [mvPolynomialToPowerSeries]
 

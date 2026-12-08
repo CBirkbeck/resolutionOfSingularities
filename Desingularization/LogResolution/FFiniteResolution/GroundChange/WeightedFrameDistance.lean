@@ -345,6 +345,7 @@ theorem map_intMonomial {R S : Type u} [Field R] [Field S] (f : R →+* S) {r : 
     f (intMonomial x b) = intMonomial (fun l => f (x l)) b := by
   simp [intMonomial, map_prod, map_zpow₀]
 
+omit [Fact (Nat.Prime p)] in
 theorem norm_monomial_mul_le_norm_sum_map_of_isometry {R S : Type u} [NormedField R] [NormedField S] (f : R →+* S) (hf : ∀ x, ‖f x‖ = ‖x‖) {n : ℕ}
     (t : Fin n → R)
     (horth : ∀ (c : (Fin n → Fin p) → R) J, ‖monomial p t J‖ * ‖c J‖ ^ p ≤ ‖∑ I, monomial p t I * c I ^ p‖)

@@ -323,6 +323,7 @@ private lemma exists_aeval_eq_of_mem_adjoin (w' : Fin m → E) {a : E} (ha : a �
   rw [Algebra.adjoin_range_eq_range_aeval] at ha
   exact (AlgHom.mem_range _).mp ha
 
+omit [IsUltrametricDist E] in
 private lemma length_le_finrank_of_independent (w' : Fin m → E)
     (B : IntermediateField (IntermediateField.adjoin K' (Set.range w')) E)
     [FiniteDimensional (IntermediateField.adjoin K' (Set.range w')) B] {n : ℕ} (b : Fin n → E)

@@ -103,6 +103,7 @@ lemma map_smul {Q : Type u} [NormedField Q] (i : P →+* Q) {σ : Type} (a : P)
     (f : MvPowerSeries σ P) : map i (a • f) = i a • map i f := by
   ext I; simp [coeff_smul]
 
+omit [IsUltrametricDist P] in
 theorem exists_hull_map_of_isIsometric (H : Hull η Ψ) (Q : Type u) [NormedField Q] [IsUltrametricDist Q] [Algebra k Q]
     (i : P →ₐ[k] Q) (hi : IsIsometric i) (Ψ' : L →ₐ[k] MvPowerSeries (Fin m) Q)
     (hΨ' : ∀ h, Ψ' h = map (i : P →+* Q) (Ψ h)) :

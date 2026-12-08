@@ -81,6 +81,7 @@ theorem existsUnique_isModelCenter (L : LocalAlgebraInputs k) : ∀ {K : Type u}
   intro K _ _ j F s w hs hw
   exact existsUnique_isCenterInBlowup L.resolutionHypotheses_of_logRegularChartProperties hw hs
 
+omit [Desingularization.PerfectBaseField k] in
 theorem dominates_iff_isPrincipalAt_of_isModelCenter (L : LocalAlgebraInputs k) : ∀ {K : Type u} [Field K] [Algebra k K] {j} {F : Desingularization.LogRegularModels.TorusInvariantPair k K j} {s s' w R S}, F.IsAdmissibleIdeal F.X s → F.IsAdmissibleIdeal F.X s' →
     w ∈ F.tube F.X → IsCenterOnNormalizedBlowup F s w R → IsCenterOnNormalizedBlowup F s' w S → (Desingularization.LogRegularModels.Dominates S R ↔ IsPrincipalAt (Desingularization.LogRegularModels.pullback F.X s) S) := by
   intro K _ _ j F s s' w R S hs hs' hw hR hS
@@ -91,6 +92,7 @@ theorem dominates_iff_isPrincipalAt_of_isModelCenter (L : LocalAlgebraInputs k) 
   · intro d; exact IsPrincipalSubmodule.span_of_le d.1 (C.isPrincipalSubmodule_of_isCenterInBlowup L.resolutionHypotheses_of_logRegularChartProperties hs hR)
   · intro p; exact dominates_of_hasCenter_of_le hR.2 hS.2 (C.le_of_isPrincipalSubmodule L.resolutionHypotheses_of_logRegularChartProperties hs hR hS p)
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isPrincipalAt_mulIdeal_iff (L : LocalAlgebraInputs k) : ∀ {K : Type u} [Field K] [Algebra k K] {j} {F : Desingularization.LogRegularModels.TorusInvariantPair k K j} {s a b R}, F.IsAdmissibleIdeal F.X s → F.IsAdmissibleIdeal F.X a →
     F.IsAdmissibleIdeal F.X b → R ∈ Desingularization.LogRegularModels.normalizedBlowup F.X s → (IsPrincipalAt (Desingularization.LogRegularModels.pullback F.X (mulIdeal a b)) R ↔ IsPrincipalAt (Desingularization.LogRegularModels.pullback F.X a) R ∧ IsPrincipalAt (Desingularization.LogRegularModels.pullback F.X b) R) := by
   intro K _ _ j F s a b R hs ha hb hR
@@ -113,6 +115,7 @@ theorem isPrincipalAt_mulIdeal_iff (L : LocalAlgebraInputs k) : ∀ {K : Type u}
     exact ⟨⟨x, hx⟩, ⟨y, hy⟩⟩
   · rintro ⟨p, q⟩; exact p.mul q
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isPrincipalAt_of_dominates (L : LocalAlgebraInputs k) : ∀ {K : Type u} [Field K] [Algebra k K] {j} {F : Desingularization.LogRegularModels.TorusInvariantPair k K j} {s s' a R S}, F.IsAdmissibleIdeal F.X s → F.IsAdmissibleIdeal F.X s' →
     R ∈ Desingularization.LogRegularModels.normalizedBlowup F.X s → S ∈ Desingularization.LogRegularModels.normalizedBlowup F.X s' → Desingularization.LogRegularModels.Dominates S R → IsPrincipalAt (Desingularization.LogRegularModels.pullback F.X a) R → IsPrincipalAt (Desingularization.LogRegularModels.pullback F.X a) S := by
   intro K _ _ j F s s' a R S hs hs' hR hS d hp
@@ -124,6 +127,7 @@ theorem isPrincipalAt_of_dominates (L : LocalAlgebraInputs k) : ∀ {K : Type u}
   rw [isPrincipalAt_iff_isPrincipalSubmodule eS]
   exact IsPrincipalSubmodule.span_of_le d.1 hp
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_monomial_generator_of_isPrincipalAt (L : LocalAlgebraInputs k) : ∀ {K : Type u} [Field K] [Algebra k K] {j} {F : Desingularization.LogRegularModels.TorusInvariantPair k K j} {s a R}, F.IsAdmissibleIdeal F.X s → F.IsAdmissibleIdeal F.X a →
     R ∈ Desingularization.LogRegularModels.normalizedBlowup F.X s → IsPrincipalAt (Desingularization.LogRegularModels.pullback F.X a) R → ∃ m ∈ Desingularization.LogRegularModels.monomials (Desingularization.LogRegularModels.pullback F.X F.π) R, Desingularization.LogRegularModels.pullback F.X a R = Desingularization.LogRegularModels.spanIn R {m} ∧
       ∀ w ∈ F.tube {R}, Desingularization.LogRegularModels.idealNorm F.X a w = w.v m := by
@@ -162,6 +166,7 @@ theorem exists_monomial_generator_of_isPrincipalAt (L : LocalAlgebraInputs k) : 
       nlinarith [w.nonneg r, w.nonneg g]
     · exact (toFun_le_of_mem_span c sub pos.le hle g gN).2
 
+omit [Desingularization.PerfectBaseField k] in
 theorem modelBoundsTaylorNorm_of_isPrincipalAtCenter (L : LocalAlgebraInputs k) : ∀ {K : Type u} [Field K] [Algebra k K] {j} {F : Desingularization.LogRegularModels.TorusInvariantPair k K j} {s a w}, IsPrincipalUniformizer F → F.IsAdmissibleIdeal F.X s →
     F.IsAdmissibleIdeal F.X a → w ∈ F.tube F.X → IsLogRegularAtCenterOnBlowup F s w → IsPrincipalAtCenterOnBlowup F s a w → ModelBoundsTaylorNorm F s a w := by
   intro K _ _ j F s a w hπ hs ha hw hg hpa
@@ -173,6 +178,7 @@ theorem modelBoundsTaylorNorm_of_isPrincipalAtCenter (L : LocalAlgebraInputs k) 
   rw [isPrincipalAt_iff_isPrincipalSubmodule (C.pullback_eq_span hR'.2 le a)] at pR'
   exact C.modelBoundsTaylorNorm_of_isMonomialSubmodule L.resolutionHypotheses_of_logRegularChartProperties hs ha hR' gR (C.isMonomialSubmodule_of_isPrincipalSubmodule hπ ha hR'.2 le pR')
 
+omit [Desingularization.PerfectBaseField k] in
 theorem pullback_subset_iff_idealNorm_le (L : LocalAlgebraInputs k) : ∀ {K : Type u} [Field K] [Algebra k K] {j} {F : Desingularization.LogRegularModels.TorusInvariantPair k K j} {s a b R w}, F.IsAdmissibleIdeal F.X s →
     F.IsAdmissibleIdeal F.X a → F.IsAdmissibleIdeal F.X b → R ∈ Desingularization.LogRegularModels.normalizedBlowup F.X s → IsPrincipalAt (Desingularization.LogRegularModels.pullback F.X (addIdeal a b)) R → w ∈ F.tube {R} →
     (Desingularization.LogRegularModels.pullback F.X b R ⊆ Desingularization.LogRegularModels.pullback F.X a R ↔ Desingularization.LogRegularModels.idealNorm F.X b w ≤ Desingularization.LogRegularModels.idealNorm F.X a w) := by

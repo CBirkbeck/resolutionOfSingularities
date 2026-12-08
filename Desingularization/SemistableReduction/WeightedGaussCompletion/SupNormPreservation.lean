@@ -42,6 +42,7 @@ omit [CharP P p] in
 lemma norm_baseCoords_le_one (T : TangentSetting p η n 0 j) (i : Fin j) : ‖T.u i‖ ≤ 1 :=
   (T.opb.2 (fun _ => 0) (fun _ => ⟨0, (Fact.out : p.Prime).pos⟩)).2 i
 
+omit [CharP P p] in
 lemma coeffsNormLeOne_toDisc (T : TangentSetting p η n 0 j) (i : Fin j) : CoeffsNormLeOne (T.st i) := by
   classical
   intro I

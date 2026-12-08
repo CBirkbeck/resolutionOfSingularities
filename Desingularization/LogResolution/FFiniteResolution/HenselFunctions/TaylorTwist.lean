@@ -62,6 +62,7 @@ variable {k : Type u} [Field k] {p e : ℕ}
 noncomputable def taylorTerm (t : TaylorDatum k p e) (π : k →+* F) (σ : Fin e → F) (c : k) (n : Fin e →₀ ℕ) : F :=
   π (t.T c n) * monomialValue σ n
 
+omit [IsUltrametricDist F] in
 lemma norm_taylorTerm_le (t : TaylorDatum k p e) (π : k →+* F) (σ : Fin e → F) (hπ : ∀ c, ‖π c‖ ≤ 1)
     (r : ℝ) (hr : ∀ b, ‖σ b‖ ≤ r) (c : k) (n : Fin e →₀ ℕ) :
     ‖taylorTerm t π σ c n‖ ≤ r ^ (∑ b, n b) := by

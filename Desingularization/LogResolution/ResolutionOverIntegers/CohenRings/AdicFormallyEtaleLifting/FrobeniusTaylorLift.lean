@@ -79,6 +79,7 @@ omit [CharP R p] in
 theorem eq_sum_coeff_pow_mul_monomial (ht : IsPBasis R p t) (r : R) : r = ∑ α, coeff ht r α ^ p * monomial t (toExponents α) :=
   (ht r).exists.choose_spec
 
+omit [CharP R p] in
 theorem eq_coeff_of_eq_sum_pow_mul_monomial (ht : IsPBasis R p t) (r : R) (c : (Fin d → Fin p) → R)
     (h : r = ∑ α, c α ^ p * monomial t (toExponents α)) : c = coeff ht r :=
   (ht r).unique h (eq_sum_coeff_pow_mul_monomial ht r)

@@ -126,6 +126,7 @@ theorem exists_gaussLayout_of_gaussAndValueIndependence {K P : Type u} [Field K]
     rw [hη] at this
     exact_mod_cast this
 
+omit [Fact (Nat.Prime p)] in
 theorem existsGaussLayoutIndependentValues_of_groundFrame (hFrame6 : ∀ (K : Type u) [Field K] (v : Valuation K ℝ≥0) (G : Ground p K v) (n : ℕ) (t : Fin n → K)
     (s e' : ℕ), GroundFrame p G t s e' → GaussAndValueIndependence p G t s e') : ExistsGaussLayoutIndependentValues k p := by
   intro K P _ _ _ _ _ v G η n t s e' j hj hη hF hsj Y he _ _

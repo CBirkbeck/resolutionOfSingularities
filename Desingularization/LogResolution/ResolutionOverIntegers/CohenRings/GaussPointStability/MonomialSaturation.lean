@@ -21,12 +21,14 @@ variable {p : ℕ} {π : IdealSheaf k K} {U : PointSpace k K} (c : ZariskiChart 
 
 def SupportedOnLogCoordinates (q : (Fin c.n → ℤ) × (Fin l → ℤ)) : Prop := ∀ i, i ∉ c.C.xs → q.1 i = 0
 
+omit [Algebra k K'] [IsScalarTower k K K'] in
 theorem laurentMonomial_zero : laurentMonomial c v 0 = 1 := by
   unfold laurentMonomial
   rw [Prod.fst_zero, Prod.snd_zero, coordinateMonomial_zero, Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.SaturatedMonomialChart.laurentMonomial_zero, one_mul]
 
 variable {c v}
 
+omit [Algebra k K'] [IsScalarTower k K K'] in
 theorem laurentMonomial_add (hx0 : ∀ i ∈ c.C.xs, algebraMap K K' ((c.xA i : c.A) : K) ≠ 0) (hv0 : ∀ j, v j ≠ 0)
     {q q' : (Fin c.n → ℤ) × (Fin l → ℤ)} (hq : SupportedOnLogCoordinates c q) (hq' : SupportedOnLogCoordinates c q') :
     laurentMonomial c v (q + q') = laurentMonomial c v q * laurentMonomial c v q' := by

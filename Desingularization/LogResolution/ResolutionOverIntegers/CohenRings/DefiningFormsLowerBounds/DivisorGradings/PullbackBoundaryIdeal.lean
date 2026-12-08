@@ -28,6 +28,7 @@ variable {Λ : Type u} [CommRing Λ] {p e m : ℕ} {t : Fin m → Λ} [IsDomain 
 
 def _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.DivisorVarietyLocalization.pullbackBoundaryIdeal (D : DivisorConstructionData.{u} Λ p e t) : IdealSheaf Λ D.Hp.K := pullback D.Hp.F.X D.Hp.F.π
 
+omit [IsDomain Λ] [IsNoetherianRing Λ] [CharZero Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.DivisorVarietyLocalization.isOpenSubspace_blowupSpace_self (hFrobeniusLiftBase : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase Λ p κ red s t φ) (hFN : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FiniteNormalization Λ) (D : DivisorConstructionData.{u} Λ p e t) : IsOpenSubspace D.blowupSpace D.blowupSpace :=
   ⟨subset_rfl, fun _ hR => Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.VarietyProperties.exists_chart_mem_spec_subset (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.DivisorVariety.isNormalVariety_blowupSpace hFrobeniusLiftBase hFN D) hR⟩
 
@@ -78,6 +79,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     have hr : ρ ⟨(r : L), hR r.2⟩ ∈ imageInResidueField η ρ R := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.DivisorVariety.residue_mem_imageInResidueField η ρ r.2
     exact Submodule.smul_mem _ (⟨_, hr⟩ : imageInResidueField η ρ R) (iha.2 _)
 
+omit [IsDomain Λ] [IsNoetherianRing Λ] [CharZero Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.DivisorVarietyLocalization.le_of_residue_mem_imageInResidueField (hFrobeniusLiftBase : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase Λ p κ red s t φ) (hFN : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FiniteNormalization Λ) {D : DivisorConstructionData.{u} Λ p e t} (P : DivisorPointData D) {RY R₂ : Subalgebra Λ D.Hp.K} (hRY : RY ∈ D.blowupSpace)
     (hR₂ : R₂ ∈ D.blowupSpace) (hRYη : RY ≤ P.η) (hR₂η : R₂ ≤ P.η)
     (hρ : ∀ y : P.η, (y : D.Hp.K) ∈ RY → P.ρ y ∈ imageInResidueField P.η P.ρ R₂) : RY ≤ R₂ := by

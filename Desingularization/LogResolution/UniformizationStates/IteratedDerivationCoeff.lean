@@ -42,6 +42,7 @@ lemma constantCoeff_derivCoeff_eq_one (hπ0 : constantCoeff (τ a₀) ≠ 0) :
     constantCoeff (derivCoeff τ (constantCoeff (τ a₀)) a₀) = 1 := by
   unfold derivCoeff; simp [inv_mul_cancel₀ hπ0]
 
+omit [CompleteSpace P] in
 lemma constantCoeff_derivation_iterate_pred_X_pow_pred (hπ0 : constantCoeff (τ a₀) ≠ 0) :
     constantCoeff ((⇑(derivation τ (constantCoeff (τ a₀))))^[p - 1] ((X a₀ : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) ^ (p - 1))) =
       ((p - 1).factorial : P) := by
@@ -50,6 +51,7 @@ lemma constantCoeff_derivation_iterate_pred_X_pow_pred (hπ0 : constantCoeff (τ
     constantCoeff_derivCoeff_eq_one τ a₀ hπ0, one_pow, mul_one, map_natCast, zero_add, map_mul, map_pow, constantCoeff_X,
     zero_pow (by omega), zero_mul, add_zero]
 
+omit [CompleteSpace P] in
 lemma coeff_derivation_iterate_sub_two_X_pow_pred (hπ0 : constantCoeff (τ a₀) ≠ 0) (hp2 : 2 ≤ p) :
     constantCoeff ((⇑(derivation τ (constantCoeff (τ a₀))))^[p - 2] ((X a₀ : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) ^ (p - 1))) = 0 ∧
     ∀ b, coeff (Finsupp.single b 1)

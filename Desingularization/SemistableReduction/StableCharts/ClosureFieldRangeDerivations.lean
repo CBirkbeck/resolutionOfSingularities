@@ -31,6 +31,7 @@ omit [CompleteSpace Ω] in
 theorem parameter_mem_fieldRange_embedding (Y : PushedEmbedding X) : Y.u ∈ Y.Q.fieldRange :=
   ⟨⟨Y.u, (le_sup_right : adjoin k _ ≤ adjoinTuple K ![Y.u]) (subset_adjoin k _ ⟨0, rfl⟩)⟩, Y.Q_u _ rfl⟩
 
+omit [CompleteSpace Ω] in
 theorem parameter_ne_zero (Y : PushedEmbedding X) : Y.u ≠ 0 := fun h => by
   have := (ProductChartPushforward.nnnorm_pushedEmbedding_variables Y).1
   rw [h, nnNorm_zero] at this

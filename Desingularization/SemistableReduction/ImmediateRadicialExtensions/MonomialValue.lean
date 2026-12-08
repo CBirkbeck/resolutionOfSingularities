@@ -21,6 +21,7 @@ variable {x : Fin a → K}
 lemma basisMonomial_ne_zero (hx : ∀ i, x i ≠ 0) {N : ℕ} (I : Fin a → Fin N) : basisMonomial x I ≠ 0 :=
   Finset.prod_ne_zero_iff.2 fun i _ => pow_ne_zero _ (hx i)
 
+omit [CharP K p] in
 lemma isMonomialValue_valuation_pow {e : K} (he : e ≠ 0) : IsMonomialValue p v x (v e ^ p) :=
   ⟨0, e, he, by rw [basisMonomial_zero, map_one, one_mul]⟩
 
@@ -30,6 +31,7 @@ lemma ne_zero_of_isMonomialValue (hx : ∀ i, x i ≠ 0) {γ : ℝ≥0} (h : IsM
   exact mul_ne_zero ((Valuation.ne_zero_iff v).2 (basisMonomial_ne_zero hx I))
     (pow_ne_zero _ ((Valuation.ne_zero_iff v).2 hc))
 
+omit [CharP K p] in
 lemma isMonomialValue_mul (hx : ∀ i, x i ≠ 0) {γ δ : ℝ≥0} (h1 : IsMonomialValue p v x γ) (h2 : IsMonomialValue p v x δ) :
     IsMonomialValue p v x (γ * δ) := by
   obtain ⟨I, c, hc, rfl⟩ := h1
@@ -147,6 +149,7 @@ lemma prod_zpow_valuation_eq_mul_pow (hx : ∀ i, x i ≠ 0) (n : Fin a → ℤ)
   rw [Int.toNat_of_nonneg h1]
   linarith
 
+omit [CharP K p] in
 theorem valIndep_of_isValueIndependent (h : IsValueIndependent p v x) : Desingularization.MultiplicativelyIndependentValues v x := by
   refine ⟨h.1, ?_⟩
   have hx := h.1

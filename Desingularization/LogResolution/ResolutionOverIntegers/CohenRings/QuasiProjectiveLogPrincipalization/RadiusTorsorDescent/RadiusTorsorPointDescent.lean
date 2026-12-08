@@ -140,6 +140,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     show algebraMap (T.Kf (i+2)) D.K₂ c * algebraMap (T.Kf (i+2)) D.K₂ m₁ = algebraMap (T.Kf (i+2)) D.K₂ (c * m₁)
     rw [map_mul]
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.BoundaryContainsParameters B.F tt)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.CubeTorsorLogResolution.RadiusTorsorPointDescent.radiusTorsorPointDescends [FaithfulSMul k K] : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.CubeTorsorLogResolution.LocallyToricLogBlowups.LogBlowupOfTorsorLiesOverTorsor V tt T i :=
   Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.CubeTorsorLogResolution.RadiusTorsorPointDescent.radiusTorsorPointDescends_of_laurentTorsorTraceMemSpec Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.CubeTorsorLogResolution.RadiusTorsorPointDescent.radiusTorsorPointDominatesTorsorPoint (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.LaurentTorsorIntegrality.laurentTorsorTraceMemSpec k)
 

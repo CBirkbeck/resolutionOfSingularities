@@ -73,6 +73,7 @@ theorem residueAlgEquiv_apply_residue (σ : S.compositumClosureAdjoinRoot ≃+* 
     (S.residueAlgEquiv σ hσ ⟨residue (z : K), residue_mem_residueSubfield z.2 hz⟩ : Desingularization.NonarchimedeanAnalysis.NormResidueField K) = residue (σ z : K) :=
   residueEquiv_residue σ hσ.iso _ z hz rfl
 
+omit [CompleteSpace K] in
 theorem isImageFixingIsometry_coe (σ : imageFixingIsometrySubgroup S) : IsImageFixingIsometry S σ.1 := σ.2
 
 noncomputable def residueAlgEquivHom : imageFixingIsometrySubgroup S →* (S.residueIntermediateField ≃ₐ[S.perfectResidueField] S.residueIntermediateField) where

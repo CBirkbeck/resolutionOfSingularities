@@ -46,6 +46,7 @@ theorem coeff_evalCoeffsHom [DecidableEq σ] (τ : K →+* MvPowerSeries σ K) (
       rw [hpq] at this; exact add_right_cancel this
     · exact hpq
 
+omit [Finite σ] in
 theorem evalCoeffsHom_eq_coeffLinearExtension (τ : K →+* MvPowerSeries σ K) (F : MvPowerSeries σ K) : evalCoeffsHom τ F = coeffLinearExtension (⇑τ) F := by
   classical
   ext d

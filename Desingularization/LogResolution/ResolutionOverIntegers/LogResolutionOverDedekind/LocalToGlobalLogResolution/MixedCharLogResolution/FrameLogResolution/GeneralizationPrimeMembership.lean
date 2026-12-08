@@ -13,6 +13,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModificatio
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] {S S' : Scheme.{u}}
   [IsIntegral S] [IsIntegral S']
 
+omit [FaithfulSMul k K] in
 theorem stalkToField_mem_point (M : FunctionFieldModel S k K) (x : S) (a : S.presheaf.stalk x) : stalkToField M x a ∈ M.point x :=
   (mem_point M).mpr ⟨a, rfl⟩
 
@@ -116,6 +117,7 @@ theorem eq_base_of_point_eq (w : S') (y : S) (hy : M.point y = M'.point w) : y =
 
 include hoff
 
+omit [FaithfulSMul k K] in
 theorem point_eq_of_base_not_mem (w : S') (h : ν.base w ∉ Z) : M'.point w = M.point (ν.base w) := by
   obtain ⟨y, hy⟩ := hoff w (one_mem_pullback_of_base_not_mem M M' ν Z hdom w h)
   rw [← eq_base_of_point_eq M M' ν hdom w y hy, hy]

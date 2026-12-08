@@ -6,6 +6,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem deformationExtensionProperties_of_coeffSpanProperties (hA : CoeffSpanProperties k) : DeformationExtensionProperties k :=
   ⟨DeformationExtension.forall_algHom_ext_of_isSeparablyGenerated k, DeformationExtension.forall_exists_isDeformation_extending k, DeformationExtension.forall_algHom_ext_of_adjoin_eq_top k, SubstitutionInverse.exists_subst_inverse_of_isUnit_det k, SubstitutionInverse.algebraicIndependent_of_det_coeff_single_ne_zero, SubstitutionInverse.forall_exists_linearExtension_algEquiv k, DeformationExtension.forall_eq_subst_of_translatesCoords k,
     DeformationExtension.forall_isGroupLaw_of_translatesCoords k hA⟩

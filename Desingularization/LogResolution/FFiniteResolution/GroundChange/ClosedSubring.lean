@@ -23,6 +23,7 @@ lemma norm_sum_map_mul_le {m : ℕ} (ι : E →+* Pf) (hι : ∀ y, ‖ι y‖ =
     calc ‖b l‖ * ‖x l‖ ≤ r * 1 := mul_le_mul (hb l) (hx1 l) (norm_nonneg _) hr
       _ = r := mul_one r
 
+omit [IsUltrametricDist E] in
 theorem exists_best_approximation {m : ℕ} (ι : E →+* Pf) (hι : ∀ y, ‖ι y‖ = ‖y‖) (x : Fin m → Pf) (hx1 : ∀ l, ‖x l‖ ≤ 1)
     (hon : ∀ b : Fin m → E, ∀ l, ‖b l‖ ≤ ‖∑ l', ι (b l') * x l'‖)
     (hsc : Desingularization.AbsorbingWords.SphericallyComplete (⊤ : Subfield E)) (y : Pf) :
@@ -115,6 +116,7 @@ lemma evalPolynomialAtGenerators_X (F : FrobeniusFiniteFrame p E κ) (ι : E →
   rw [MvPolynomial.support_X, Finset.sum_singleton, MvPolynomial.coeff_X, ite_eq_left rfl, map_one, restrictYZero_eq_setYZeroRingHom,
     map_one, evalFrame_one, one_mul, Finsupp.prod_single_index (by simp), pow_one]
 
+omit [IsUltrametricDist Pf] in
 lemma generatorValue_sumMap {F F' : FrobeniusFiniteFrame p E κ} {ι : E →+* Pf} {x : Fin F.m → Pf} {x' : Fin F'.m → Pf}
     {e : Fin F.m ↪ Fin F'.m} {e1 : Fin F.M1 ↪ Fin F'.M1}
     (hh : ∀ i, frameLinearForms F'.M F'.a (Sum.map e e1 i) = rename (e.sumMap e1) (frameLinearForms F.M F.a i))

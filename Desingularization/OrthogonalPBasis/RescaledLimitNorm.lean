@@ -28,6 +28,7 @@ lemma rescaledNorm_le_exp (ht : ∀ n, 0 < t n) {x : ∀ n, H n} {C : ℝ} {n : 
   have h2 : C * t n * (1 / t n) = C := by field_simp [(ht n).ne']
   rwa [h2] at h1
 
+omit [∀ n, IsUltrametricDist (H n)] in
 lemma tendsto_rescaledNorm_limitNorm (ht : ∀ n, 0 < t n) {x : ∀ n, H n} (hx : IsExponentiallyBounded t x) :
     Tendsto (rescaledNorm t x) U (𝓝 (limitNorm t U x)) := by
   apply tendsto_nhds_limUnder

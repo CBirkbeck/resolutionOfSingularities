@@ -20,6 +20,7 @@ theorem isRestriction_unique {K K' : Type u} [Field K] [Algebra k K] [Field K'] 
   have e2 : _ = _ := funext fun f => (h2 f).trans (h2' f).symm
   subst e1; subst e2; rfl
 
+omit [Desingularization.PerfectBaseField k] in
 theorem idealNorm_pullAlong (Fm : CubeTorusBallProperties k) (hc : IsOneVariableCube A B i T N) {u : B.Point} (hu : u ∈ B.F.tube B.space) {w : A.Point}
     (hw : IsRestriction i u w) {J : Desingularization.LogRegularModels.IdealSheaf k A.K} (hJ : Desingularization.LogRegularModels.IsCoherentIdeal A.space J) : B.idealNorm (pullAlong i A.space J) u = A.idealNorm J w := by
   obtain ⟨w₀, -, h0, -, hn, -⟩ := (Fm.cubeProperties A B i Unit (fun _ => T) (fun _ => N) hc).2.2.2.2.2.2.1 u hu
@@ -33,6 +34,7 @@ theorem monomials_subset_of_dominates (L : LocalAlgebraInputs k) {z S R'' : Suba
   rw [L.idls.pull_at B.F.var h'' hlS (dominates_trans dS dz), L.idls.pull_at B.F.var h'' hlz dz]
   unfold Desingularization.LogRegularModels.spanIn; rw [span_coe_span_of_le dS.1]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem mem_monomials_of_mem_space (L : LocalAlgebraInputs k) (Fm : CubeTorusBallProperties k) (hc : IsOneVariableCube A B i T N) {R'' : Subalgebra k B.K} (h'' : R'' ∈ B.space) :
     T ∈ Desingularization.LogRegularModels.monomials B.uniformizerIdeal R'' := by
   have h := ((Fm.cubeProperties A B i Unit (fun _ => T) (fun _ => N) hc).2.2.2.2.2.1 ()).2 R'' h''

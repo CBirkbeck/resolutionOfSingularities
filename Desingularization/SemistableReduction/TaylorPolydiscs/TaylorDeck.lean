@@ -25,6 +25,7 @@ lemma norm_psi_sub_eq_supN_sub_X (G : Desingularization.NonarchimedeanAnalysis.P
   congr 1
   rw [Subalgebra.coe_sub, G.u_eq]
 
+omit [Fact (Nat.Prime p)] [IsUltrametricDist P] in
 lemma isBdd_and_supN_taylorDeck_sub_X_le (G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p j P) (δ : Fin j → G.O) {ρ : ℝ}
     (hdisp : ∀ m, Desingularization.NonarchimedeanAnalysis.supNorm ((δ m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) - X m) ≤ ρ) (m : Fin j) :
     Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (taylorDeck G δ m - X m) ∧ Desingularization.NonarchimedeanAnalysis.supNorm (taylorDeck G δ m - X m) ≤ ρ := by
@@ -47,6 +48,7 @@ lemma map_taylorDeck (G : Desingularization.NonarchimedeanAnalysis.Polydisc.Gaus
     map ξ (taylorDeck G δ m) = map ξ (G.taylor (G.ψ (δ m))) - C (ξ (G.ψ (G.u m))) := by
   rw [taylorDeck, map_sub, map_C]
 
+omit [IsUltrametricDist Q] in
 lemma isBdd_and_supN_map_taylorDeck_sub_X_le (G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p j P) (δ : Fin j → G.O) (ξ : G.E →+* Q) (hξ : ∀ x, ‖ξ x‖ = ‖x‖)
     {ρ : ℝ} (hdisp : ∀ m, Desingularization.NonarchimedeanAnalysis.supNorm ((δ m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) - X m) ≤ ρ) (m : Fin j) :
     Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (map ξ (taylorDeck G δ m) - X m) ∧ Desingularization.NonarchimedeanAnalysis.supNorm (map ξ (taylorDeck G δ m) - X m) ≤ ρ := by

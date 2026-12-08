@@ -15,6 +15,7 @@ lemma norm_coeff_mul_pow_le_supNorm {f : MvPowerSeries (Fin n) E} (hf : HasBound
     (I : Fin n →₀ ℕ) : ‖coeff I f‖ * r ^ I.degree ≤ supNorm f :=
   (mul_le_of_le_one_right (norm_nonneg _) (pow_le_one₀ hr0 hr1)).trans (norm_coeff_le_supNorm hf I)
 
+omit [IsUltrametricDist E] in
 lemma bddAbove_range_norm_coeff_mul_pow {f : MvPowerSeries (Fin n) E} (hf : HasBoundedCoeffs f) (hr0 : 0 ≤ r) (hr1 : r ≤ 1) :
     BddAbove (Set.range fun I : Fin n →₀ ℕ => ‖coeff I f‖ * r ^ I.degree) :=
   ⟨supNorm f, by rintro _ ⟨I, rfl⟩; exact norm_coeff_mul_pow_le_supNorm hf hr0 hr1 I⟩

@@ -14,6 +14,7 @@ theorem ker_isPrime : (RingHom.ker ev).IsPrime := by
   have : IsDomain (UntiltRing V ξ) := (Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartDistanceProperties.untiltFieldIsValued V ξ hξ).2.1
   exact RingHom.ker_isPrime ev
 
+omit [FaithfulSMul k K] in
 theorem exists_mul_eq_of_mem_localizationAt {x : K} (hx : x ∈ localizationAt R (RingHom.ker ev)) : ∃ a b : R, ev b ≠ 0 ∧ x * b = a := by
   obtain ⟨a, b, hb, rfl⟩ := (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.ChartQuotientLift.mem_localizationAt (ker_isPrime V hξ ev)).1 hx
   exact ⟨a, b, hb, div_mul_cancel₀ _ (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.ChartQuotientLift.coe_ne_zero_of_not_mem hb)⟩
@@ -69,6 +70,7 @@ omit [FaithfulSMul k K] in
 theorem toFun_ne_zero_of_eval_ne_zero {b : R} (hb : ev b ≠ 0) : w.v b ≠ 0 := by
   rw [hw]; exact_mod_cast fun h => hb ((untiltRingNorm_eq_zero_iff V hξ _).1 h)
 
+omit [FaithfulSMul k K] in
 theorem localizationAt_le_point : localizationAt R (RingHom.ker ev) ≤ w.R := fun x hx => by
   obtain ⟨a, b, hb, rfl⟩ := (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.ChartQuotientLift.mem_localizationAt (ker_isPrime V hξ ev)).1 hx
   have hu : IsUnitIn w.R b := by

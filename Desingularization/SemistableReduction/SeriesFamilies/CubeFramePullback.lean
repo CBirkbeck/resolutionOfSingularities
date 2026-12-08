@@ -33,6 +33,7 @@ theorem cubePullbackIdeals_of_cubeChartsOverPrincipalChart (hCen : CubePointLies
     exact ⟨_, i '' S, (cubeChartOfGenerator_isChart_spec_eq hCh hQ (hgp p hp)).1, (cubeChartOfGenerator_isChart_spec_eq hCh hQ (hgp p hp)).2.2 G' hi hv, hRp,
       isGeneratedOn_cubeChartOfGenerator_pullAlong hCen hCh hQ hP (hgp p hp) ⟨hSA, hS⟩, by rintro _ ⟨f, hf, rfl⟩; exact hi f (hSh f hf)⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem cubeIsFrame_of_cubeChartsOverPrincipalChart (hCen : CubePointLiesOverUniquePoint k) (hCh : CubeChartsOverPrincipalChart k) (hGood : CubeGoodOfGood k) (hB : SubalgebraSpectrumProperties k) (hV : NormalVarietyProperties k)
     (hI : CoherentIdealProperties k) (hG : GradingProperties k) : CubeIsFrame k := by
   intro K K' _ _ _ _ i ι _ v N j F hQ hP j' G' hi hv

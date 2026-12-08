@@ -48,6 +48,7 @@ theorem translateFun_eq_div {f n d : L} (hn : (n : Ω) ∈ A.Sg) (hd : (d : Ω) 
 omit [CompleteSpace Ω] in
 theorem one_mem_localSubalgebra : ((1 : L) : Ω) ∈ A.Sg := by simp
 
+omit [CompleteSpace Ω] in
 theorem axisSeries_mul_algebraMap (c : k) : axisSeries A ((z' : Ω) * a j) (algebraMap k L c) = algebraMap k Ω c := axisSeries_algebraMap A _ c
 
 noncomputable def translateAlgHom : L →ₐ[k] Ω where

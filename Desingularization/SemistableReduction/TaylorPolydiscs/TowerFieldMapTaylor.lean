@@ -14,6 +14,7 @@ lemma subst_algebraMap {w : Fin j → Desingularization.NonarchimedeanAnalysis.P
     subst w (algebraMap P (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) c) = algebraMap P (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) c := by
   rw [← coe_substAlgHom (hasSubst_of_constantCoeff_eq_zero hw0)]; exact AlgHom.commutes _ c
 
+omit [IsUltrametricDist P] in
 lemma isTowerFieldMap_apply_psi_algebraMap {w : Fin j → G.O} (hw0 : ∀ m, constantCoeff (w m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = 0) {σ : G.E →+* G.E}
     (hσ : IsTowerFieldMap G w σ) (c : P) : σ (G.ψ (algebraMap P G.O c)) = G.ψ (algebraMap P G.O c) :=
   hσ.2.1 _ _ (by rw [Subalgebra.coe_algebraMap]; exact (subst_algebraMap hw0 c).symm)
@@ -93,6 +94,7 @@ lemma subst_injective_of_jacobianAtOrigin_ne_zero (hN : IntegralInverseFunction.
       show (fun a => subst sV (V a)) = fun a => X a from funext fun a => (hsV a).2.1, subst_X]
   rw [← key t, h, key]
 
+omit [IsUltrametricDist P] in
 lemma taylor_eq_subst_map_subst_of_isTowerFieldMap {w : Fin j → G.O} {σ : G.E →+* G.E} (hσ : IsTowerFieldMap G w σ) (U : Fin j → G.O)
     (s : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j G.E) (hsc : ∀ a, constantCoeff (s a) = 0)
     (hsF : ∀ a, subst (fun c => G.taylor (G.ψ (U c)) - C (G.ψ (U c))) (s a) = X a)

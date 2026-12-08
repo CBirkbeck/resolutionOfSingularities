@@ -71,6 +71,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     exact TorusFrameDescent.pullback_pullToExtension hV hI hXv hX2v hR₀ hS hSR₀ (TorusFrameDescent.isLocalSubalgebra_comapBase hS)
       (TorusFrameDescent.isLocalSubalgebra_comapBase (TowerBlowupStep.isLocalSubalgebra_of_isOpenSubspace hX2o hR₀)) hR₁ hd
 
+omit [CharZero Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.existsBoundaryPowLeOnRadiusTorsor {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
     (Vp : PerfectCompleteValuation p O) {mt : ℕ} (tb : Fin mt → Λ) : TorusFrameHypotheses.ExistsBoundaryPowLeOnRadiusTorsor Λ Vp tb := by
   intro K K₂ _ _ _ _ _ _ _ _ j F F₂ T r₀ J hRadiusTorsor _ _ hJ

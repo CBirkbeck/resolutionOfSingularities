@@ -76,6 +76,7 @@ def idealProd : (l : ℕ) → (Fin l → IdealSheaf Λ K) → IdealSheaf Λ K
   | 0, _ => unitIdeal
   | l+1, I => idealMul (I 0) (idealProd l (Fin.tail I))
 
+omit [FaithfulSMul Λ K] in
 theorem exists_ne_zero_mem_of_isCoherentIdeal {F : EquivariantBoundaryVariety Λ K 0} {J : IdealSheaf Λ K} (hJ : IsCoherentIdeal F.X J) {R : Subalgebra Λ K} (hR : R ∈ F.X) :
     ∃ f ∈ J R, f ≠ 0 := by
   obtain ⟨A, hA, hRA, hAX⟩ := LiftedSeminorms.exists_isNormalAffineChart_of_mem F.var hR

@@ -52,6 +52,7 @@ omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogRe
 theorem isCoherentIdeal_pullback_boundaryIdeal {V : PointSpace (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K} (h : IsGoodChartSpace p F D V) : IsCoherentIdeal V (pullback F.X F.π) :=
   ((Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.ToricExtensionProperties.idealSheafProperties.{u} p).pull_idl F.var (ModelProperties.isOpenSubspace_self h.2.2.1) h.2.2.2.1 F.idl).1
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] in
 theorem isCoherentIdeal_boundaryIdealWithDivisors {V : PointSpace (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K} (h : IsGoodChartSpace p F D V) : IsCoherentIdeal V (Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors (pullback F.X F.π) D) :=
   ((Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.ToricExtensionProperties.idealSheafProperties.{u} p).ops (isCoherentIdeal_pullback_boundaryIdeal h) (isCoherentIdeal_allDivisorsIdeal h)).1
 
@@ -92,6 +93,7 @@ omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogRe
 theorem ord_one (h1 : (1 : K) ∈ boundaryMonoid π ξ) : ord π ξ 1 = 0 :=
   ((hL.ordF K π ξ hP hC).1 1 h1 1 h1).2.2.2.2 ⟨ξ.one_mem, one_ne_zero, by simp⟩
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] in
 theorem ord_eq_of_isUnitIn_div {a b : K} (hb : b ≠ 0) (h : IsUnitIn ξ (a / b)) : ord π ξ a = ord π ξ b := by
   have := ord_isUnitIn_mul hL hP hC h b
   rwa [div_mul_cancel₀ a hb] at this
@@ -125,10 +127,12 @@ omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogRe
 theorem strata_finite (hL : ChartToricBoundaryLocalProperties.{u} p) {V : PointSpace (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K} (hG : IsGoodChartSpace p F D V) : (strata V (Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors (pullback F.X F.π) D)).Finite :=
   hL.strata K F D V hG
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] in
 theorem index_monomialLattice_le_maxMultiplicity (hL : ChartToricBoundaryLocalProperties.{u} p) {V : PointSpace (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K} (hG : IsGoodChartSpace p F D V) {R : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K}
     (hR : R ∈ strata V (Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors (pullback F.X F.π) D)) : (monomialLattice V (Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors (pullback F.X F.π) D) R).index ≤ maxMultiplicity V (Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors (pullback F.X F.π) D) :=
   le_csSup ((strata_finite hL hG).image _).bddAbove ⟨R, hR, rfl⟩
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] in
 theorem exists_mem_strata_index_eq_maxMultiplicity (hL : ChartToricBoundaryLocalProperties.{u} p) {V : PointSpace (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K} (hG : IsGoodChartSpace p F D V) (hne : (strata V (Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors (pullback F.X F.π) D)).Nonempty) :
     ∃ R ∈ strata V (Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors (pullback F.X F.π) D), (monomialLattice V (Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors (pullback F.X F.π) D) R).index = maxMultiplicity V (Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors (pullback F.X F.π) D) := by
   have := Nat.sSup_mem (hne.image (fun R => (monomialLattice V (Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors (pullback F.X F.π) D) R).index)) ((strata_finite hL hG).image _).bddAbove

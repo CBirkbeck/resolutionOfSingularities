@@ -43,6 +43,7 @@ theorem exists_unit_mul_prod_pow_of_isMonomialInCompletion {R : Subring Ω} {r :
 end
 
 open Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel.AdicCompletionMembership in
+omit [Fact (Nat.Prime p)] in
 theorem div_mem_monomialFractionClosure {Ω : Type u} [Field Ω] [CharP Ω p] {w : Valuation Ω ℝ≥0} {κ : Subfield Ω} {N : ℕ}
     {τ : Fin N → Ω} (d : RegularLocalChartData p w κ τ) (A : Subring Ω) {a m : Ω}
     (ha : a ∈ monomialFractionClosure w (A : Set Ω) d.R.toSubring (fun i => ((d.x i : d.R) : Ω)))

@@ -111,6 +111,7 @@ lemma constantCoeff_lineThroughOrigin {σ : Type} (o : Option σ) : constantCoef
   · exact PowerSeries.constantCoeff_X
   · simp [lineThroughOrigin]
 
+omit [IsUltrametricDist P] in
 lemma coeffsNormLeOne_lineThroughOrigin {σ : Type} (o : Option σ) : CoeffsNormLeOne (lineThroughOrigin (P := P) o) := by
   cases o
   · exact coeffsNormLeOne_X ()

@@ -12,6 +12,7 @@ variable [Desingularization.LogResolution.IsPerfectPrimeField k]
 omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem identityPoint_snd_zero (Z : GaussExtension Y) : (ChartDynamics.identityPoint Z).2 0 = Y.u := by simp [ChartDynamics.identityPoint, ChartDynamics.allGaussVars]
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem isGaussPointRadiusOne_of_isGenericParam (Z : GaussExtension Y) (x : Fin X.e → Ω) (hx : ChartDynamics.IsGenericParam Z (ChartDynamics.identityPoint Z) x) :
     IsGaussPointRadiusOne (FamilyEquivariance.adjoinedField Z : Set Ω) (fun i => x i * Y.u) ∧ ∀ i, ‖x i * Y.u‖ ≤ 1 := by
   have e := identityPoint_snd_zero Z
@@ -22,6 +23,7 @@ theorem isGaussPointRadiusOne_of_isGenericParam (Z : GaussExtension Y) (x : Fin 
   rw [e] at h
   exact h
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem isGenericParam_of_isGaussPointRadiusOne (Z : GaussExtension Y) (x : Fin X.e → Ω) (hG : IsGaussPointRadiusOne (FamilyEquivariance.adjoinedField Z : Set Ω) (fun i => x i * Y.u))
     (hb : ∀ i, ‖x i * Y.u‖ ≤ 1) : ChartDynamics.IsGenericParam Z (ChartDynamics.identityPoint Z) x := by
   have e := identityPoint_snd_zero Z

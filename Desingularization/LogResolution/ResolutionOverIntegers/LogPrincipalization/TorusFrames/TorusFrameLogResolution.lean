@@ -25,6 +25,7 @@ theorem isCentredAt_of_dominates {w : LocalSeminorm Λ K} {R R' : Subalgebra Λ 
     have hn : f ∈ nonUnitsIn R' := ⟨hf, h⟩
     exact (hd.2 hn).2 hu
 
+omit [FaithfulSMul Λ K] in
 theorem spanIn_pow_subset_of_mem {R : Subalgebra Λ K} {x y : K} (h : x ∈ spanIn R {y}) (n : ℕ) :
     spanIn R {x ^ n} ⊆ spanIn R {y ^ n} := by
   obtain ⟨a, ha⟩ := Submodule.mem_span_singleton.1 h

@@ -50,6 +50,7 @@ lemma overlapMap_torsorCoord (k : Fin r) : overlapMap hC (torsorCoord p c₂.C J
   · rw [hq _ rfl, hzq (c₁.xA j) (by rw [← he, mul_one]), map_mul, mul_comm]
   · rw [hq _ rfl, hzq 1 (by rw [chartElement_one, ← he, mul_one]), ofChartAlgebra_one, map_one, mul_one]
 
+omit [Fact (Nat.Prime p)] in
 lemma isUnit_of_isUnit_localizationLift (x : LocalizationAtUnitImage u₁) (h : IsUnit (localizationLift u₁ x)) : IsUnit x := by
   obtain ⟨⟨a, y⟩, rfl⟩ := IsLocalization.mk'_surjective (unitImageSubmonoid u₁) x
   have h1 := localizationLift_localizationMk_mul (u₁ := u₁) a y

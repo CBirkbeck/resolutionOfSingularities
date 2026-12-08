@@ -17,6 +17,7 @@ theorem mem_radicalIn_of_pow_mem {R : Subalgebra k K} {g f : K} {n : ℕ} (hf : 
   obtain ⟨-, m, hm⟩ := h
   exact ⟨hf, n * m, by rw [pow_mul]; exact hm⟩
 
+omit [IsNoetherianRing k] [FaithfulSMul k K] in
 theorem radicalIn_spanIn_eq_of_pow_mem {R : Subalgebra k K} {S : Set K} {g : K} (hg : g ∈ R) (h1 : S ⊆ radicalIn R {g})
     (h2 : ∃ n : ℕ, g ^ n ∈ spanIn R S) : radicalIn R (spanIn R S) = radicalIn R {g} := by
   ext f

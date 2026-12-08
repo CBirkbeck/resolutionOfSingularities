@@ -59,6 +59,7 @@ theorem valuation_lt_one_of_mem_nonUnitsIn {O : Subalgebra k K} (hO : IsValuatio
     exact zero_lt_one
   · exact valuation_lt_one_of_inv_not_mem h.1 fun hi => h.2 ⟨h.1, hx, hi⟩
 
+omit [FaithfulSMul k K] in
 theorem toFun_pos_of_ne_zero {w : LocalSeminorm k K} (hw : w.R = ⊤) {x : K} (hx : x ≠ 0) : 0 < w.v x := by
   refine lt_of_le_of_ne (w.nonneg x) fun e => ?_
   have := (w.supp x (mem_point_of_eq_top hw x)).1 e.symm

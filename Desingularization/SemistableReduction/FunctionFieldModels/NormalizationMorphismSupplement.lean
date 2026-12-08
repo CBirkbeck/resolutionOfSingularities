@@ -41,6 +41,7 @@ theorem imageOfClosedPoint_eq_genericPoint : _root_.Desingularization.Semistable
     rw [← hr]; exact (_root_.Desingularization.SemistableReduction.SchemeModels.Normalization.toNormalization S).denseRange.closure_range
   exact IsGenericPoint.eq (S := Set.univ) hd (genericPoint_spec (_root_.Desingularization.SemistableReduction.SchemeModels.Normalization.normalization S))
 
+omit [QuasiSeparatedSpace ↥S] in
 theorem imageOfClosedPoint_specializes_genericPoint : _root_.Desingularization.SemistableReduction.SchemeModels.Normalization.imageOfClosedPoint S ⤳ genericPoint (_root_.Desingularization.SemistableReduction.SchemeModels.Normalization.normalization S) := by rw [imageOfClosedPoint_eq_genericPoint]
 
 theorem stalkClosedPointTo_eq_of_eq {R : CommRingCat.{u}} [IsLocalRing R] {Y : Scheme.{u}} (g1 g2 : Spec R ⟶ Y)
@@ -62,6 +63,7 @@ theorem stalkMap_imageOfClosedPoint_comp (h0 : genericPoint S ⤳ _root_.Desingu
   erw [TopCat.Presheaf.stalkSpecializes_comp]
   rfl
 
+omit [QuasiSeparatedSpace ↥S] in
 theorem stalkMap_comp_stalkSpecializes_comp_eq (x' : _root_.Desingularization.SemistableReduction.SchemeModels.Normalization.normalization S) (h : _root_.Desingularization.SemistableReduction.SchemeModels.Normalization.imageOfClosedPoint S ⤳ x') :
     (_root_.Desingularization.SemistableReduction.SchemeModels.Normalization.fromNormalization S).stalkMap x' ≫ (_root_.Desingularization.SemistableReduction.SchemeModels.Normalization.normalization S).presheaf.stalkSpecializes h ≫ _root_.Desingularization.SemistableReduction.SchemeModels.Normalization.stalkNormalizationToFunctionField S = stalkToFunctionField (_root_.Desingularization.SemistableReduction.SchemeModels.Normalization.fromNormalization S x') := by
   rw [← Category.assoc, ← Scheme.Hom.stalkSpecializes_stalkMap, Category.assoc,

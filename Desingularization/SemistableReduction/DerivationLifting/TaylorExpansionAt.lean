@@ -53,6 +53,7 @@ theorem taylorExpansionAt_C_mul {c : P} (hc : ‖c‖ < 1) (a : P) {f : PowerSer
     taylorExpansionAt c (PowerSeries.C a * f) = PowerSeries.C a * taylorExpansionAt c f := by
   rw [taylorExpansionAt_mul hc (f := PowerSeries.C a) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_C a) hf, taylorExpansionAt_C]
 
+omit [CompleteSpace P] in
 theorem norm_coeff_taylorExpansionAt_le {c : P} (hc : ‖c‖ < 1) {f : PowerSeries P} {B : ℝ} (hB : 0 ≤ B)
     (hf : ∀ n, ‖PowerSeries.coeff n f‖ ≤ B) : ∀ n, ‖PowerSeries.coeff n (taylorExpansionAt c f)‖ ≤ B := by
   intro n

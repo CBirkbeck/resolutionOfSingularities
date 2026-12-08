@@ -15,6 +15,7 @@ theorem monomial_image_eq {R : Subalgebra k K} {πR : Set K} (C : LogCoordinates
   · rintro ⟨q, hq, rfl⟩
     exact ⟨q, hq, rfl⟩
 
+omit [FaithfulSMul k K] in
 theorem monomialSpan_eq_monomialSpanOfSet {R : Subalgebra k K} {πR : Set K} (C : LogCoordinates R πR) (E : Set (Fin C.r → ℤ)) :
     C.monomialSpan E = monomialSpanOfSet R C.e E := by
   unfold LogCoordinates.monomialSpan monomialSpanOfSet

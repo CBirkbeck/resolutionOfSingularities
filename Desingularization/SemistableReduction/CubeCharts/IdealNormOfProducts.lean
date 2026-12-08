@@ -11,10 +11,12 @@ omit [Desingularization.PerfectBaseField k] in
 theorem exists_hasCenter_of_mem_tube {K : Type u} [Field K] [Algebra k K] {j : ℕ} {F : Desingularization.LogRegularModels.TorusInvariantPair k K j} {w : Desingularization.LogRegularModels.SeminormPoint k K}
     (hw : w ∈ F.tube F.X) : ∃ R ∈ F.X, w.HasCenter R := hw.2.2
 
+omit [Desingularization.PerfectBaseField k] in
 theorem idealNorm_mulIdeal (hL : Cubes.LocalAlgebraInputs k) (A : LocalizedFrame k) {I J : Desingularization.LogRegularModels.IdealSheaf k A.K} (hI : A.F.IsAdmissibleIdeal A.space I) (hJ : A.F.IsAdmissibleIdeal A.space J)
     {w : A.Point} (hw : w ∈ A.F.tube A.space) : A.idealNorm (mulIdeal I J) w = A.idealNorm I w * A.idealNorm J w :=
   (hL.valuation_point.norm_ops A.F.var hI.1 hJ.1 (exists_hasCenter_of_mem_tube hw)).1
 
+omit [Desingularization.PerfectBaseField k] in
 theorem idealNorm_powIdeal (hL : Cubes.LocalAlgebraInputs k) (A : LocalizedFrame k) {I : Desingularization.LogRegularModels.IdealSheaf k A.K} (hI : A.F.IsAdmissibleIdeal A.space I) (n : ℕ)
     {w : A.Point} (hw : w ∈ A.F.tube A.space) : A.idealNorm (powIdeal I n) w = A.idealNorm I w ^ n :=
   (hL.valuation_point.norm_ops A.F.var hI.1 hI.1 (exists_hasCenter_of_mem_tube hw)).2.2.1 n
@@ -31,6 +33,7 @@ theorem isStable_listProdIdeal (hC : Cubes.NormCalculus k) (A : LocalizedFrame k
   | cons I l ih =>
     exact (((hC.see.st A).2.2 I (listProdIdeal l) (h I (by simp)) (ih fun J hJ => h J (by simp [hJ])))).1
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isPrincipalAt_of_listProdIdeal (hC : Cubes.NormCalculus k) (A : LocalizedFrame k) {s : Desingularization.LogRegularModels.IdealSheaf k A.K} (hs : A.F.IsAdmissibleIdeal A.space s) {R : Subalgebra k A.K}
     (hR : R ∈ Desingularization.LogRegularModels.normalizedBlowup A.space s) (l : List (Desingularization.LogRegularModels.IdealSheaf k A.K)) (h : ∀ I ∈ l, A.IsStable I)
     (hp : IsPrincipalAt (Desingularization.LogRegularModels.pullback A.space (listProdIdeal l)) R) : ∀ I ∈ l, IsPrincipalAt (Desingularization.LogRegularModels.pullback A.space I) R := by

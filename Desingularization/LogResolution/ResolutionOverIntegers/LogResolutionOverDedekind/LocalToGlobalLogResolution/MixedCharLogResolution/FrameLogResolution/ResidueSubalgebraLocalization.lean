@@ -27,6 +27,7 @@ theorem residueSubalgebra_fg {A : Subalgebra k K} (hA : A.FG) (hAO : A ≤ O) : 
   · intro hz
     exact ⟨⟨z, hAO hz⟩, hz, rfl⟩
 
+omit [FaithfulSMul k K] in
 theorem exists_eq_div_of_mem_residueSubalgebra_localizationAt {A : Subalgebra k K} (hAO : A ≤ O) {P : Ideal A} (hP : P.IsPrime) (hRO : localizationAt A P ≤ O)
     {z : KH} (hz : z ∈ residueSubalgebra O ρ (localizationAt A P)) :
     ∃ a s : A, s ∉ P ∧ IsUnitIn (localizationAt A P) (s : K) ∧ IsUnitIn O (s : K) ∧ z = ρ ⟨a, hAO a.2⟩ * (ρ ⟨s, hAO s.2⟩)⁻¹ := by

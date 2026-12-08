@@ -68,6 +68,7 @@ theorem apply_eq_self_of_mem_adjoinTuple (g : Ω ≃ₐ[k] Ω) {K₀ : Intermedi
     (IntermediateField.adjoin_le_iff.2 (by rintro _ ⟨i, rfl⟩; exact hT i))
   exact hle hf
 
+omit [IsUltrametricDist Ω] in
 theorem adjoinTuple_adjoinTuple_append_single (K₀ : IntermediateField k Ω) {j s : ℕ} (T : Fin j → Ω) (u₀ : Ω)
     (u : Fin s → Ω) :
     adjoinTuple (adjoinTuple K₀ (Fin.append T ![u₀])) u = adjoinTuple (adjoinTuple K₀ T) (Fin.append ![u₀] u) := by

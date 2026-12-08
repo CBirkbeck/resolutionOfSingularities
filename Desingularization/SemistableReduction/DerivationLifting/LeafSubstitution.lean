@@ -47,6 +47,7 @@ noncomputable def compLeafSubstitution (Φ : M →ₐ[k] Desingularization.Nonar
     (hu : ∀ m, PowerSeries.constantCoeff (u m) = 0) : M →ₐ[k] Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries (n - j) P :=
   ((substAlgHom (hasSubst_of_constantCoeff_eq_zero (constantCoeff_leafSubstitution hj hu))).restrictScalars k).comp Φ
 
+omit [IsUltrametricDist P] in
 lemma compLeafSubstitution_apply (Φ : M →ₐ[k] Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P) (hj : j + 1 ≤ n) (u : Fin (j + 1) → PowerSeries P)
     (hu : ∀ m, PowerSeries.constantCoeff (u m) = 0) (h : M) :
     compLeafSubstitution Φ hj u hu h = subst (leafSubstitution hj u) (Φ h) := by

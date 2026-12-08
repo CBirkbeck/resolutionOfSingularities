@@ -143,6 +143,7 @@ noncomputable def taylorCoeff (N : ℕ) (f : O) (J : Fin m →₀ ℕ) : O :=
 
 variable {hO u}
 
+omit [IsUltrametricDist P] in
 lemma eq_sum_prod_pow_mul_iterFrobeniusRootComponentBounded (hu : ∀ l, (u l : MvPowerSeries (Fin m) P) = X l) (N : ℕ) (f : O) :
     f = ∑ K : Fin m → Fin (p ^ N), (∏ l, u l ^ (K l : ℕ)) * iterFrobeniusRootComponentBounded hO N f K ^ p ^ N := by
   apply Subtype.ext
@@ -197,6 +198,7 @@ theorem coeff_taylor_apply_eq_taylorCoeff (ψ : O →+* E) (tay : E →+* MvPowe
     rw [coeff_pow_char_pow_eq_zero _ N J2 hJ2 hle, mul_zero]
   · intro h; exact absurd (Finset.HasAntidiagonal.mem_antidiagonal.2 (add_zero J)) h
 
+omit [IsUltrametricDist P] in
 theorem constantCoeff_taylorCoeff (N : ℕ) (f : O) (J : Fin m →₀ ℕ) (hJ : ∀ l, J l < p ^ N) :
     constantCoeff (taylorCoeff hO u N f J : MvPowerSeries (Fin m) P) =
       coeff J (f : MvPowerSeries (Fin m) P) := by
@@ -240,7 +242,7 @@ lemma coeffsIntegral_mul {A B : MvPowerSeries (Fin m) O} (hA : CoeffsIntegral A)
   rw [MulMemClass.coe_mul]
   simpa using (hA q.1).mul zero_le_one zero_le_one (hB q.2)
 
-omit hu in
+omit hu [IsUltrametricDist P] in
 lemma coeffsIntegral_one : CoeffsIntegral (1 : MvPowerSeries (Fin m) O) := by
   classical
   intro J

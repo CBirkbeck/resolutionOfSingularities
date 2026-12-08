@@ -60,6 +60,7 @@ lemma isBoundedDegreeQuotient_mul {k v k' v' : ℕ} {x x' : M} (hx : IsBoundedDe
       _ = (k + k') * δ + (v + v') := by ring
   · rw [map_mul, pow_add, div_mul_div_comm]
 
+omit [IsUltrametricDist M] in
 lemma isBoundedDegreeQuotient_pow {k v : ℕ} {x : M} (hx : IsBoundedDegreeQuotient K' s h δ k v x) (n : ℕ) :
     IsBoundedDegreeQuotient K' s h δ (n * k) (n * v) (x ^ n) := by
   induction n with
@@ -75,6 +76,7 @@ lemma isBoundedDegreeQuotient_const_mul (t : K') {k v : ℕ} {x : M} (hx : IsBou
   refine ⟨C t * Y, (totalDegree_mul _ _).trans (by rw [totalDegree_C]; simpa using hY), ?_⟩
   rw [map_mul, aeval_C, mul_div_assoc]; rfl
 
+omit [IsUltrametricDist M] in
 lemma isBoundedDegreeQuotient_sum {k v : ℕ} {ι : Type*} (S : Finset ι)
     (f : ι → M) (hf : ∀ i ∈ S, IsBoundedDegreeQuotient K' s h δ k v (f i)) : IsBoundedDegreeQuotient K' s h δ k v (∑ i ∈ S, f i) := by
   classical

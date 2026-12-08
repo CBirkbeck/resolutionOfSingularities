@@ -21,6 +21,7 @@ theorem idealPow_eq_spanIn_pow {I : IdealSheaf k K} {R : Subalgebra k K} {g : K}
   show ((Submodule.span R (I R) ^ n : Submodule R K) : Set K) = (Submodule.span R {g ^ n} : Set K)
   rw [h]; unfold spanIn; rw [Submodule.span_eq, Submodule.span_pow, Set.singleton_pow]
 
+omit [FaithfulSMul k K] in
 theorem idealMul_eq_spanIn_mul {I J : IdealSheaf k K} {R : Subalgebra k K} {a b : K} (hI : I R = spanIn R {a})
     (hJ : J R = spanIn R {b}) : idealMul I J R = spanIn R {a * b} := by
   show spanIn R {f | ∃ x ∈ I R, ∃ y ∈ J R, f = x * y} = _

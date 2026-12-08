@@ -6,6 +6,7 @@ universe u
 
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] {j : ℕ}
 
+omit [FaithfulSMul k K] in
 theorem exists_eq_C_mul_reduction_ne_zero_of_mul_eq_C_mul (R : Subalgebra k K) [IsLocalRing R] [IsIntegrallyClosed R] [IsFractionRing R K]
     (a c D : MvPolynomial (Fin j) R) (f : R) (hf : f ≠ 0) (h : a * c = MvPolynomial.C f * D)
     (hD : reduction R D ≠ 0) :

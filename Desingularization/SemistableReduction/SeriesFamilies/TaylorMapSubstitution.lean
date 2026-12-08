@@ -20,6 +20,7 @@ theorem isLogCoordSystem_of_isLogTranslation (hLogChartBallPresentation : LogCha
   have hex : ∃ f ∈ π R, f ≠ 0 := ⟨g, by rw [hπ]; exact self_mem_spanIn_singleton g, hg0⟩
   exact ((hLogChartBallPresentation.pt π R C₀ hR hsub hex).2 τ hτ0).mp hτT
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_taylor_apply_map_eq_subst_mapCoeffs (hSA : CoeffSpanProperties k) (hDeformationExtension : DeformationExtensionProperties k) (hLogChartBallPresentation : LogChartBallPresentationProperties k) (i : K →ₐ[k] K') (R : Subalgebra k K)
     (π : Desingularization.LogRegularModels.IdealSheaf k K) (g : K) (R' : Subalgebra k K') (π' : Desingularization.LogRegularModels.IdealSheaf k K') (hR : IsPoint R) (hg : g ∈ R) (hg0 : g ≠ 0)
     (hπ : π R = Desingularization.LogRegularModels.spanIn R {g}) (hR' : IsPoint R') (hd : Desingularization.LogRegularModels.Dominates R' (R.map i)) (hπ' : π' R' = Desingularization.LogRegularModels.spanIn R' {i g})

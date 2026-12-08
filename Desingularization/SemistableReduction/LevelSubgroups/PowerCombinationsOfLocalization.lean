@@ -7,6 +7,7 @@ section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P] {p : ℕ}
   [Fact p.Prime] [CharP P p]
 
+omit [CompleteSpace P] in
 lemma isPowerCombinationApprox_mul_monomial (K' : Subfield P) (C : Subring P) {r : ℕ} (a : Fin r → P) (haff : IsAffinoidPresentation K' C a)
     {j : ℕ} (u : Fin j → K') (hopb : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p u) (A : Subring P) (hCA : ∀ x ∈ C, x ∈ A)
     {s : ℕ} (z : Fin s → P) {ε : ℝ} (hε : 0 ≤ ε)

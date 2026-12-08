@@ -132,6 +132,7 @@ private lemma norm_coeff_mul_exp_le_norm_sum_monomial (π : Multiplicative ℝ �
   rw [IsUltrametricDist.norm_add_eq_max_of_norm_ne_norm (by rw [hnt]; exact hnr.ne'), hnt]
   exact max_eq_left hnr.le
 
+omit [IsUltrametricDist N] in
 private lemma prod_pow_eq_mul_section_sum (π : Multiplicative ℝ →* Nˣ) {r : ℕ} (z x'' : Fin r → N) (w : Fin r → ℝ)
     (hx : ∀ l, x'' l = z l * ((π (Multiplicative.ofAdd (w l)) : Nˣ) : N)) (d : Fin r → ℕ) :
     ∏ l, x'' l ^ d l =

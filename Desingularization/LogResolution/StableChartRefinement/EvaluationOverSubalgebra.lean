@@ -119,6 +119,7 @@ variable {B : Subalgebra k Ω}
 omit [IsUltrametricDist Ω] in
 theorem aevalOverSubalgebra_apply (p : MvPolynomial (Fin N) B) : aevalOverSubalgebra B a p = eval₂ (B.val : B →+* Ω) a p := rfl
 
+omit [IsUltrametricDist Ω] in
 theorem aevalOverSubalgebra_eq_sum (p : MvPolynomial (Fin N) B) :
     aevalOverSubalgebra B a p = ∑ d ∈ p.support, ((p.coeff d : B) : Ω) * ∏ i ∈ d.support, a i ^ d i := by
   rw [aevalOverSubalgebra_apply, eval₂_eq]; rfl
@@ -128,8 +129,10 @@ theorem evalAlongAlgHom_eq_sum (φ : B →ₐ[k] Ω) (p : MvPolynomial (Fin N) B
     evalAlongAlgHom φ a p = ∑ d ∈ p.support, φ (p.coeff d) * ∏ i ∈ d.support, a i ^ d i := by
   rw [evalAlongAlgHom, coe_eval₂Hom, eval₂_eq]; rfl
 
+omit [IsUltrametricDist Ω] in
 theorem aevalOverSubalgebra_C (b : B) : aevalOverSubalgebra B a (C b) = b := by rw [aevalOverSubalgebra_apply, eval₂_C]; rfl
 
+omit [IsUltrametricDist Ω] in
 theorem aevalOverSubalgebra_X (i : Fin N) : aevalOverSubalgebra B a (X i : MvPolynomial (Fin N) B) = a i := by rw [aevalOverSubalgebra_apply, eval₂_X]
 
 omit [IsUltrametricDist Ω] in

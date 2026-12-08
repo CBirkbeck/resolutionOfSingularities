@@ -84,6 +84,7 @@ theorem exists_minpoly_coeff_eq_evalAt {p : ℕ} [CharP Q p] (hMT : MinpolyMemTa
     rw [this, hce j]
 
 include hζ hψ in
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma eq_of_pointEval_eq {x y : A} (h : pointEval hO ζ ψ x = pointEval hO ζ ψ y) : x = y := by
   have h0 : pointEval hO ζ ψ (x - y) = 0 := by rw [map_sub, h, sub_self]
   have := norm_pointEval hO ζ hζ ψ hψ (x - y)
@@ -115,6 +116,7 @@ lemma sum_evalAt_mul_pow_eq_zero (hAc : IsClosed (A : Set P)) (hw : ∀ l, ‖w 
   simpa using this
 
 include hζ in
+omit [IsUltrametricDist P] [CompleteSpace P] [CompleteSpace Q] in
 lemma eq_one_of_evalAt_map_eq_one {E : Type u} [NormedField E] (j : E →+* H) (hG : IsGaussVariables (baseFieldImage hO ζ) (substSeriesImage hO ζ (isRestricted_substSeries ψ hwA)))
     (hj : ∀ x, j x ∈ baseFieldImage hO ζ) (hjn : ∀ x, ‖j x‖ = ‖x‖)
     {c : MvPowerSeries (Fin m) E} (hc : Desingularization.NonarchimedeanAnalysis.IsRestricted c) (h1 : Desingularization.NonarchimedeanAnalysis.evalTsum (substSeriesImage hO ζ (isRestricted_substSeries ψ hwA)) (map j c) = 1) :

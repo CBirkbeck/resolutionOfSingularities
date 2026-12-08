@@ -36,6 +36,7 @@ theorem exists_pow_spanIn_subset_of_subset_radicalIn (hB : ChartAxioms k) {A : S
 theorem radicalIn_mono {R : Subalgebra k K} {X Y : Set K} (h : X ⊆ spanIn R Y) : radicalIn R X ⊆ radicalIn R Y :=
   fun _ ⟨hf, n, hn⟩ => ⟨hf, n, spanIn_subset_spanIn_of_le le_rfl h hn⟩
 
+omit [FaithfulSMul k K] in
 theorem subset_radicalIn {R : Subalgebra k K} {X : Set K} (h : X ⊆ R) : X ⊆ radicalIn R X :=
   fun f hf => ⟨h hf, 1, by simpa using subset_spanIn R X hf⟩
 

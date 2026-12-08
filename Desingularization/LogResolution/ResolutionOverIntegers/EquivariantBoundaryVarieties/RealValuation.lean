@@ -78,6 +78,7 @@ end
 omit [FaithfulSMul k K] in
 theorem mem_point_of_eq_top {w : LocalSeminorm k K} (hw : w.R = ⊤) (x : K) : x ∈ w.R := by rw [hw]; exact Algebra.mem_top
 
+omit [FaithfulSMul k K] in
 theorem isCentredAt_of_subset {w : LocalSeminorm k K} (hw : w.R = ⊤) {O : Set K} (hO : ∀ x, w.v x ≤ 1 ↔ x ∈ O)
     {R : Subalgebra k K} (hRO : (R : Set K) ⊆ O) (hnon : ∀ f ∈ R, ¬ IsUnitIn R f → f ≠ 0 → f⁻¹ ∉ O) :
     w.IsCentredAt R := by
@@ -112,6 +113,7 @@ theorem isFractionField_of_isValuationSubalgebra {O : Subalgebra k K} (hO : IsVa
     · exact ⟨0, O.zero_mem, 1, O.one_mem, one_ne_zero, by simp [hx]⟩
     · exact ⟨1, O.one_mem, x⁻¹, h, inv_ne_zero hx, by rw [one_div, inv_inv]⟩
 
+omit [FaithfulSMul k K] in
 theorem exists_localSeminorm_of_isValuationSubalgebra (O : Subalgebra k K) (hO : IsValuationSubalgebra O) [IsDiscreteValuationRing O] :
     ∃ w : LocalSeminorm k K, w.R = ⊤ ∧ ∀ x, w.v x ≤ 1 ↔ x ∈ O := by
   have := NormalAffineChart.isFractionRing_of_isFractionField (isFractionField_of_isValuationSubalgebra hO)

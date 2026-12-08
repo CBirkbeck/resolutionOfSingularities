@@ -12,6 +12,7 @@ noncomputable def rescale (lam : P) (g : Desingularization.NonarchimedeanAnalysi
 omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma coeff_rescale (lam : P) (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (I : Fin j →₀ ℕ) : coeff I (rescale lam g) = coeff I g * lam ^ I.degree := rfl
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma evalAt_rescale (lam : P) (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (a : Fin j → P) :
     Desingularization.NonarchimedeanAnalysis.evalTsum a (rescale lam g) = Desingularization.NonarchimedeanAnalysis.evalTsum (fun m => lam * a m) g := by
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_eq, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_eq]
@@ -20,6 +21,7 @@ lemma evalAt_rescale (lam : P) (g : Desingularization.NonarchimedeanAnalysis.Pol
   rw [coeff_rescale, evalMonomial_const_mul]
   ring
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma pderiv_rescale (lam : P) (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (m : Fin j) : Desingularization.NonarchimedeanAnalysis.formalPartialDeriv m (rescale lam g) = C lam * rescale lam (Desingularization.NonarchimedeanAnalysis.formalPartialDeriv m g) := by
   ext K
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_formalPartialDeriv, coeff_rescale, coeff_C_mul, coeff_rescale, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_formalPartialDeriv, map_add,

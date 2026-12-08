@@ -53,6 +53,7 @@ lemma coeff_sumSkewComp {e : ℕ} (χ Q : Fin e → κ[X]) {d : ℕ} (hQ : ∀ l
   exact Finset.sum_congr rfl fun l _ => by
     rw [coeff_additiveComp p _ _ (natDegree_le_characterDegree χ l) (hQ l), mul_comm]
 
+omit [IsAlgClosed κ] in
 lemma exists_coeff_characterDegree_ne_zero {e : ℕ} {χ : Fin e → κ[X]} (hχ : χ ≠ 0) :
     ∃ l, (χ l).coeff (characterDegree χ) ≠ 0 := by
   obtain ⟨l', hl'⟩ := Function.ne_iff.1 hχ

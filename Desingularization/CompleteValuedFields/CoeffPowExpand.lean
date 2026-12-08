@@ -26,12 +26,14 @@ lemma mvPolynomial_coeff_pow_smul (t : MvPolynomial (Fin j) P) (L : Fin j →₀
   rw [← MvPolynomial.map_frobenius_expand p, MvPolynomial.coeff_map,
     MvPolynomial.coeff_expand_smul p (Fact.out : p.Prime).ne_zero, frobenius_def]
 
+omit [IsUltrametricDist P] in
 lemma mvPolynomial_coeff_pow_of_not_dvd (t : MvPolynomial (Fin j) P) (K : Fin j →₀ ℕ)
     (hK : ∀ L : Fin j →₀ ℕ, K ≠ p • L) : (t ^ p).coeff K = 0 := by
   have : ExpChar P p := ExpChar.prime (Fact.out)
   rw [← MvPolynomial.map_frobenius_expand p, MvPolynomial.coeff_map,
     mvPolynomial_coeff_expand_of_not_dvd t K hK, map_zero]
 
+omit [IsUltrametricDist P] in
 lemma coeff_pow_truncBox (g : Polydisc.PolydiscSeries j P) (K : Fin j →₀ ℕ) (N : ℕ) (hN : K.degree ≤ N) :
     coeff K (g ^ p) = coeff K (((truncBox N g : MvPolynomial (Fin j) P) : Polydisc.PolydiscSeries j P) ^ p) := by
   have hp := (Fact.out : p.Prime)

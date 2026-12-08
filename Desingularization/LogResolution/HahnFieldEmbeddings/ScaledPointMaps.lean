@@ -48,6 +48,7 @@ theorem gaussVariable_ne_zero (Y : PushedValuationWithFamilies X) : Y.u ≠ 0 :=
   rw [h0, map_zero] at this
   exact (ne_of_lt Y.ru_pos) this
 
+omit [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem secondPointMapAtScaled_evalPoint_gaussVariable_mul (Z : GaussExtension Y) (b : centerSubring X.C₁) :
     secondPointMapAtScaled Z b (Desingularization.HenselianFunctions.evalPoint (integerInclusion Z) fun i => Y.u * Y.s' i) = X.Θ.act K.val Y.s' (b : K) := by
   have hs : ∀ i, ‖Y.s' i‖ ≤ 1 := (isGaussPoint_integerInclusion_scaledParams Z).1
@@ -62,6 +63,7 @@ theorem secondPointMapAtScaled_evalPoint_gaussVariable_mul (Z : GaussExtension Y
   rw [secondPointMapAtScaled, e1, h]
   rfl
 
+omit [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem fourthPointMapAtScaled_evalPoint_gaussVariable_mul (Z : GaussExtension Y) (b : centerSubring X.C₃) :
     fourthPointMapAtScaled Z b (Desingularization.HenselianFunctions.evalPoint (integerInclusion Z) fun i => Y.u * Y.s' i) = X.Θ.act K.val Y.s' (b : K) := by
   have hs : ∀ i, ‖Y.s' i‖ ≤ 1 := (isGaussPoint_integerInclusion_scaledParams Z).1

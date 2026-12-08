@@ -9,6 +9,7 @@ universe u
 namespace SliceConditionOfLowerCodim
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem one_mem_monomials {K : Type u} [Field K] [Algebra k K] {π' : IdealSheaf k K} {S : Subalgebra k K} (h : π' S ⊆ S) :
     (1 : K) ∈ monomials π' S :=
   ⟨one_mem _, one_ne_zero, fun f hf => ⟨h hf, 1, mem_spanIn_singleton_iff.2 ⟨f, h hf, by ring⟩⟩⟩

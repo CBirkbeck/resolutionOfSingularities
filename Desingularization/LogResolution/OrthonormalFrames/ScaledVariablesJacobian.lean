@@ -15,6 +15,7 @@ noncomputable def scaleVars (π : Q) (g : Desingularization.NonarchimedeanAnalys
 omit [IsUltrametricDist Q] in
 lemma coeff_scaleVars (π : Q) (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q) (I : Fin j →₀ ℕ) : coeff I (scaleVars π g) = π ^ I.degree * coeff I g := rfl
 
+omit [IsUltrametricDist Q] in
 lemma evalTsum_scaleVars (π : Q) (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q) (b : Fin j → Q) :
     Desingularization.NonarchimedeanAnalysis.evalTsum b (scaleVars π g) = Desingularization.NonarchimedeanAnalysis.evalTsum (fun m => π * b m) g := by
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_eq, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_eq]
@@ -41,6 +42,7 @@ lemma isRestricted_scaleVars {π : Q} (hπ : ‖π‖ < 1) {g : Desingularizatio
     rw [mul_comm]; exact mul_le_mul (hC I) h1 (by positivity) hC0
   linarith
 
+omit [IsUltrametricDist Q] in
 lemma formalPartialDeriv_scaleVars (π : Q) (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q) (m : Fin j) : Desingularization.NonarchimedeanAnalysis.formalPartialDeriv m (scaleVars π g) = C π * scaleVars π (Desingularization.NonarchimedeanAnalysis.formalPartialDeriv m g) := by
   ext I
   rw [coeff_C_mul, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_formalPartialDeriv, coeff_scaleVars, coeff_scaleVars, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_formalPartialDeriv]

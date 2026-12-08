@@ -32,6 +32,7 @@ lemma isRestricted_add {f g : MvPowerSeries σ P} (hf : Desingularization.Nonarc
     simp only [Set.mem_union, Set.mem_ofPred_eq, not_or, not_le] at h
     exact absurd ((IsUltrametricDist.norm_add_le_max _ _).trans_lt (max_lt h.1 h.2)) (not_lt.2 hI)
 
+omit [IsUltrametricDist P] in
 lemma isRestricted_smul (c : P) {f : MvPowerSeries σ P} (hf : Desingularization.NonarchimedeanAnalysis.IsRestricted f) : Desingularization.NonarchimedeanAnalysis.IsRestricted (c • f) := by
   intro ε hε
   by_cases hc : c = 0

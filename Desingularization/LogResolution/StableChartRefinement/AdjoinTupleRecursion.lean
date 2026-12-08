@@ -19,6 +19,7 @@ theorem range_eq_singleton_union_range_tail {N : ℕ} (a : Fin (N + 1) → Ω) :
     · exact ⟨0, (Set.mem_singleton_iff.1 h).symm⟩
     · exact ⟨i.succ, rfl⟩
 
+omit [IsUltrametricDist Ω] in
 theorem adjoinTuple_succ (K : IntermediateField k Ω) {N : ℕ} (a : Fin (N + 1) → Ω) :
     adjoinTuple K a = adjoinTuple K (Fin.tail a) ⊔ k⟮a 0⟯ := by
   simp only [adjoinTuple]

@@ -10,6 +10,7 @@ universe u
 namespace TaylorCoeffSpans
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k] {K : Type u} [Field K] [Algebra k K]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_isUnitIn_coeffSpansStabilizeFrom_localizationAway (L : CommutativeAlgebraHypotheses k) (FC : FamilyHypotheses k) {j : ℕ} (F : TorusVarietyWithBoundary k K j) {s J : IdealSheaf k K} (hs : F.IsAdmissibleIdeal F.X s)
     (hJ : F.IsAdmissibleIdeal F.X J) {A R : Subalgebra k K} (hAc : GlobalPresentations.IsAffineChart A) (hAW : spec A ⊆ normalizedBlowup F.X s) (hRA : R ∈ spec A)
     (hg : IsLogRegular (pullback F.X F.π) R) : ∃ t ∈ A, IsUnitIn R t ∧ ∃ n, ∀ R' ∈ spec (localizationAway A t), CoeffSpansStabilizeFrom F J R' n := by

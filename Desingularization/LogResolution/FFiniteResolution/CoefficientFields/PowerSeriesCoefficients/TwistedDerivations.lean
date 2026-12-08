@@ -272,6 +272,7 @@ noncomputable def differentialDefect (T : K →ₐ[k] MvPowerSeries (Fin n) K) (
   map_zero' := by simp
   map_add' x y := by simp only [map_add, add_smul, Finset.sum_add_distrib]; abel
 
+omit [Fact (Nat.Prime p)] in
 theorem kaehlerD_eq_sum_taylorDerivative_smul (hTc : ∀ g, MvPowerSeries.constantCoeff (T g) = g) {τ : Fin n → K}
     (hτ : ∀ i, T (τ i) = MvPowerSeries.C (τ i) + MvPowerSeries.X i)
     (hdec : ∀ g, ∃ a : (Fin n → Fin p) → K, g = ∑ I, evalMonomial τ I * a I ^ p) (g : K) :

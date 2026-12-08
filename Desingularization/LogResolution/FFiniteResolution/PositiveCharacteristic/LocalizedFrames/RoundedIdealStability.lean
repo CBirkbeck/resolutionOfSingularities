@@ -37,6 +37,7 @@ omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStable_pullbackIdeal (Fm : FamilyProperties k) {J : IdealSheaf k D.B.K} (h : D.B.IsStable J) : D.B'.IsStable (pullbackIdeal D.i' D.B.space J) :=
   (Fm.cubeProperties D.B D.B' D.i' Unit (fun _ => D.T) (fun _ => D.N') D.cube').2.2.2.1 J h
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStable_roundedIdeal (Fm : FamilyProperties k) (C : OrderCalculus k) : D.B'.IsStable D.roundedIdeal := by
   have hT : D.B'.IsStable (principalIdeal (D.T ^ D.M)) := by
     rw [principalIdeal_pow]

@@ -19,6 +19,7 @@ theorem pointLevel_subset_of_le (X : ChartTowerData p K a FF ℓA) {m l : ℕ} (
     · exact (X.lev_anti m).trans (ih (Nat.lt_succ_iff.1 hl))
     · rw [le_antisymm h hl]
 
+omit [CompleteSpace Ω] in
 theorem nnnorm_normalizedParameter_eq_inv_parameterNorm (Y : PushedEmbedding X) (i : Fin X.e) : ‖normalizedParameter Y i‖₊ = Y.ru⁻¹ := by
   obtain ⟨hu, hs, -⟩ := nnnorm_pushedEmbedding_variables Y
   simp [normalizedParameter, nnNorm_div, hu, hs i]
@@ -41,6 +42,7 @@ theorem norm_secondNormalizer_mul_normalizedParameter_le_one (Y : PushedEmbeddin
       _ ≤ 1 := h1
   exact_mod_cast h2
 
+omit [CompleteSpace Ω] in
 theorem isAdmissible_maximalIdealMvPolynomial_evalPoint (X : ChartTowerData p K a FF ℓA) (σ : Fin X.e → Ω) (hσ : ∀ i, ‖σ i‖ ≤ 1) :
     Desingularization.HenselianFunctions.IsAdmissible (Desingularization.HenselianFunctions.maximalIdealMvPolynomial (Desingularization.restrict (normValuation Ω) K) (chartSubring X.C₂) X.e) (Desingularization.HenselianFunctions.evalPoint (restrictPoint K.val (chartSubring X.C₂)) σ) := by
   refine HenselianExtensionMap.isAdmissible_evalPoint_of_norm_le_one (v := Desingularization.restrict (normValuation Ω) K) (chartSubring X.C₂) (restrictPoint K.val (chartSubring X.C₂))

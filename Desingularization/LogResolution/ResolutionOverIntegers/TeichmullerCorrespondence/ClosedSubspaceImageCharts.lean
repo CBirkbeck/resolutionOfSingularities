@@ -18,6 +18,7 @@ theorem isUnitIn_sections_div (a b : ChartIndex η' Q) : IsUnitIn η' (Q.s a.1 /
 variable (hker : ∀ x : η', ρ' x = 0 ↔ ¬ IsUnitIn η' (x : K))
 include hker
 
+omit [FaithfulSMul k K] in
 theorem sectionRatio_ne_zero (i0 i : ChartIndex η' Q) : sectionRatio ρ' Q i0 i ≠ 0 := apply_ne_zero_of_isUnitIn ρ' hker (isUnitIn_sections_div Q i i0)
 
 theorem sectionRatio_div_sectionRatio (i0 a b : ChartIndex η' Q) :

@@ -22,6 +22,7 @@ theorem isGaussTuple_of_isGaussTuple_append {K : IntermediateField k Ω} (Q : K 
     MvPolynomial.eval₂_rename] at hp
   simpa [Function.comp_def] using hp
 
+omit [IsUltrametricDist Ω] in
 theorem adjoinTuple_le_adjoinTuple_adjoinTuple (L : IntermediateField k Ω) {m N : ℕ} (bv : Fin m → Ω) (a : Fin N → Ω) :
     adjoinTuple L a ≤ adjoinTuple (adjoinTuple L bv) a :=
   ChartCast.adjoinTuple_mono (le_sup_left : L ≤ adjoinTuple L bv) a

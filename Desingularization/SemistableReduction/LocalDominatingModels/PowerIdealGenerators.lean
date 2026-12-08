@@ -8,6 +8,7 @@ universe u
 namespace ExistsModelOnAnnulusOfLowerCodim
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem one_mem_monomials_of_subset {K : Type u} [Field K] [Algebra k K] {π' : Desingularization.LogRegularModels.IdealSheaf k K} {S : Subalgebra k K} (h : π' S ⊆ S) :
     (1 : K) ∈ Desingularization.LogRegularModels.monomials π' S :=
   ⟨one_mem _, one_ne_zero, fun f hf => ⟨h hf, 1, mem_spanIn_singleton_iff.2 ⟨f, h hf, by ring⟩⟩⟩

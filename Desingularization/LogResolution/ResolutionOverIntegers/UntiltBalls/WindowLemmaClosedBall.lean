@@ -19,6 +19,7 @@ theorem scaleAlgHom_apply {n : ℕ} (ρ : O) (f : MvPowerSeries (Fin n) (WittVec
     scaleAlgHom ρ f = rescaleByTeichmuller ρ f := by
   simp [scaleAlgHom, rescaleByTeichmuller, MvPowerSeries.rescaleAlgHom_apply]
 
+omit [CharP O p] [PerfectRing O p] in
 theorem rescaleByTeichmuller_distinguishedPowerSeries {n : ℕ} (ρ π₀ : O) (h : MvPowerSeries (Fin n) (WittVector p O)) :
     rescaleByTeichmuller ρ (distinguishedPowerSeries π₀ h) = distinguishedPowerSeries π₀ (rescaleByTeichmuller ρ h) := by
   rw [← scaleAlgHom_apply, ← scaleAlgHom_apply, distinguishedPowerSeries, distinguishedPowerSeries, map_sub, map_mul, AlgHom.commutes,

@@ -46,10 +46,12 @@ theorem relativeFrobenius_frobeniusTwistIncludeRight (a : A) : relativeFrobenius
   rw [frobeniusTwistIncludeRight_apply, relativeFrobenius_tmul, one_pow, one_mul]
   rfl
 
+omit [CharP C p] in
 theorem frobeniusTwistIncludeLeft_algebraMap (a : A) : frobeniusTwistIncludeLeft (p := p) A C (algebraMap A C a) = frobeniusTwistIncludeRight (p := p) A C (a ^ p) := by
   rw [frobeniusTwistIncludeLeft_apply, frobeniusTwistIncludeRight_apply, Algebra.algebraMap_eq_smul_one, TensorProduct.smul_tmul, Algebra.smul_def, mul_one]
   rfl
 
+omit [CharP C p] in
 theorem frobeniusTwistIncludeLeft_mul_frobeniusTwistIncludeRight (c : C) (a : A) : frobeniusTwistIncludeLeft (p := p) A C c * frobeniusTwistIncludeRight (p := p) A C a = c ⊗ₜ[A] toFrobeniusTwist p a := by
   rw [frobeniusTwistIncludeLeft_apply, frobeniusTwistIncludeRight_apply, Algebra.TensorProduct.tmul_mul_tmul, mul_one, one_mul]
 

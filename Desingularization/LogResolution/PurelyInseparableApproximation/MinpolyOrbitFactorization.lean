@@ -112,7 +112,7 @@ lemma mem_minpolyOrbit_of_mem_normalizedFactors (q : Pc[X]) (hq : q ∈ normaliz
   rw [eq_of_monic_of_associated (monic_of_mem_normalizedFactors hq) (monic_of_mem_normalizedFactors ho') hassoc]
   exact ho
 
-omit hU hmaxi hK'P hsph hcard1 hcard2 hKc hfc hpf hch hPc in
+omit hU hmaxi hK'P hsph hcard1 hcard2 hKc hfc hpf hch hPc [IsUltrametricDist H] [CompleteSpace H] in
 lemma minpolyMap_eq_prod_normalizedFactors : minpolyMap hle y = (normalizedFactors (minpolyMap hle y)).prod := by
   have hm : ((normalizedFactors (minpolyMap hle y)).prod).Monic := by
     have := monic_multiset_prod_of_monic (normalizedFactors (minpolyMap hle y)) (fun q => q)

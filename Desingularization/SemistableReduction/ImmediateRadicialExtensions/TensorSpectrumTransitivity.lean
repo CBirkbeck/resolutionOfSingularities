@@ -14,7 +14,7 @@ variable {C C₁ E N' : Type u} [NormedField C] [NormedField C₁] [NormedField 
 
 variable {x : C₁ ⊗[C] N' → ℝ} (hx : x ∈ tensorSpectrum C C₁ N')
 
-omit [IsUltrametricDist C₁] [IsUltrametricDist N'] in
+omit [IsUltrametricDist C₁] [IsUltrametricDist N'] [IsUltrametricDist E] in
 theorem exists_mem_tensorSpectrum_comp_eq {y : E ⊗[C] N' → ℝ} (hy : y ∈ tensorSpectrum C E N')
     (hyx : (fun t => y (tensorMapLeft (IsScalarTower.toAlgHom C C₁ E) t)) = x) :
     ∃ z ∈ tensorSpectrum C₁ E (FractionRing ((C₁ ⊗[C] N') ⧸ kerIdeal x (isMultiplicativeSeminorm_of_mem_tensorSpectrum hx))),

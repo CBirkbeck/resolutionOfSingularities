@@ -20,6 +20,7 @@ omit [Desingularization.PerfectBaseField k] in
 theorem isUnitIn_one (R : Subalgebra k K) : Desingularization.LogRegularModels.IsUnitIn R 1 :=
   ⟨R.one_mem, one_ne_zero, by rw [inv_one]; exact R.one_mem⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isUnitIn_zpow {R : Subalgebra k K} {f : K} (hf : Desingularization.LogRegularModels.IsUnitIn R f) (n : ℤ) : Desingularization.LogRegularModels.IsUnitIn R (f ^ n) := by
   have hnat : ∀ m : ℕ, Desingularization.LogRegularModels.IsUnitIn R (f ^ m) := by
     intro m
@@ -30,11 +31,13 @@ theorem isUnitIn_zpow {R : Subalgebra k K} {f : K} (hf : Desingularization.LogRe
   | ofNat m => rw [Int.ofNat_eq_natCast, zpow_natCast]; exact hnat m
   | negSucc m => rw [zpow_negSucc]; exact isUnitIn_inv (hnat _)
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isUnitIn_prod {R : Subalgebra k K} {β : Type} (s : Finset β) (f : β → K)
     (hf : ∀ b ∈ s, Desingularization.LogRegularModels.IsUnitIn R (f b)) :
     Desingularization.LogRegularModels.IsUnitIn R (∏ b ∈ s, f b) :=
   Finset.prod_induction _ (fun x => Desingularization.LogRegularModels.IsUnitIn R x) (fun _ _ h h' => isUnitIn_mul h h') (isUnitIn_one R) hf
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isUnitIn_div {R : Subalgebra k K} {f g : K} (hf : Desingularization.LogRegularModels.IsUnitIn R f) (hg : Desingularization.LogRegularModels.IsUnitIn R g) : Desingularization.LogRegularModels.IsUnitIn R (f / g) := by
   rw [div_eq_mul_inv]
   exact isUnitIn_mul hf (isUnitIn_inv hg)
@@ -50,6 +53,7 @@ theorem toFun_pos (w : Desingularization.LogRegularModels.SeminormPoint k K) {f 
   · exact h
   · exact absurd ((w.supp f hf.1).1 h.symm) (not_not.2 hf)
 
+omit [Desingularization.PerfectBaseField k] in
 theorem toFun_inv (w : Desingularization.LogRegularModels.SeminormPoint k K) {f : K} (hf : Desingularization.LogRegularModels.IsUnitIn w.R f) : w.v f⁻¹ = (w.v f)⁻¹ := by
   have h1 : w.v f * w.v f⁻¹ = 1 := by
     rw [← toFun_mul w hf (isUnitIn_inv hf), mul_inv_cancel₀ hf.2.1, w.one]

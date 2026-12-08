@@ -44,6 +44,7 @@ theorem norm_expansionCoeff_inv_mul_pow_lt {E : IntermediateField k Ω} (τ : E 
 section
 variable {L : IntermediateField k Ω} {m : ℕ} {b : Fin m → Ω} {r : Fin m → ℝ≥0}
 
+omit [IsUltrametricDist Ω] in
 theorem evalFamily_eq_sum (p : MvPolynomial (Fin m) L) :
     evalFamily b p = ∑ d ∈ p.support, inclusion b (p.coeff d) * ∏ i, familyElem b i ^ d i := by
   simp [evalFamily, MvPolynomial.eval₂_eq']

@@ -294,6 +294,7 @@ end
 
 variable (p : ℕ) [Fact p.Prime]
 
+omit [Fact (Nat.Prime p)] in
 theorem chartRingSubsetCompletionOfCoefficientField : ChartRingsInCompletion.ChartRingSubsetCompletionOfCoefficientField.{u} p := by
   intro Ω _ _ w κ l S κS hc hκ hres
   obtain ⟨hw, hJ⟩ := valuation_le_one_and_mem_span_coords_iff_lt_one S

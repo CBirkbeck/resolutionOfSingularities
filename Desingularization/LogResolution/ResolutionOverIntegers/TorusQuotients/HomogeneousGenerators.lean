@@ -8,6 +8,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Desing
 universe u
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem isHomogeneous_of_mem_pow {j : ℕ} (G : TorusGrading k K j) (T : Set K) (hT : ∀ f ∈ T, IsHomogeneous G f) :
     ∀ e : ℕ, ∀ g ∈ T ^ e, IsHomogeneous G g := by
   intro e

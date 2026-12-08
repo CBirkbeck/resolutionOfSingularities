@@ -35,6 +35,7 @@ theorem isUnitIn_comap_iff (i : K →ₐ[k] K') (R : Subalgebra k K') {f : K} (h
   unfold Desingularization.LogRegularModels.IsUnitIn
   simp only [Subalgebra.mem_comap, map_inv₀, ne_eq, map_eq_zero_iff i inj]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem dominates_map (i : K →ₐ[k] K') {R S : Subalgebra k K} (h : Desingularization.LogRegularModels.Dominates R S) :
     Desingularization.LogRegularModels.Dominates (R.map i) (S.map i) := by
   refine ⟨Subalgebra.map_mono h.1, ?_⟩
@@ -44,6 +45,7 @@ theorem dominates_map (i : K →ₐ[k] K') {R S : Subalgebra k K} (h : Desingula
   obtain ⟨h1, h2⟩ := h.2 this
   exact ⟨Subalgebra.mem_map.2 ⟨s, h1, rfl⟩, fun h' => h2 ((isUnitIn_map_iff i R s).1 h')⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem dominates_comap_of_dominates_map (i : K →ₐ[k] K') {R' : Subalgebra k K'} {R : Subalgebra k K} (h : Desingularization.LogRegularModels.Dominates R' (R.map i)) :
     Desingularization.LogRegularModels.Dominates (R'.comap i) R := by
   refine ⟨fun f hf => h.1 (Subalgebra.mem_map.2 ⟨f, hf, rfl⟩), ?_⟩
@@ -52,6 +54,7 @@ theorem dominates_comap_of_dominates_map (i : K →ₐ[k] K') {R' : Subalgebra k
   obtain ⟨h1, h2⟩ := h.2 hm
   exact ⟨h1, fun h' => h2 ((isUnitIn_comap_iff i R' h1).1 h')⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isLocalSubalgebra_comap (i : K →ₐ[k] K') {R' : Subalgebra k K'} (h : BirationalAlgebra.IsLocalSubalgebra R') : BirationalAlgebra.IsLocalSubalgebra (R'.comap i) := by
   intro x hx
   have hx1 : (1 : K) - x ∈ R'.comap i := sub_mem (one_mem _) hx
@@ -60,6 +63,7 @@ theorem isLocalSubalgebra_comap (i : K →ₐ[k] K') {R' : Subalgebra k K'} (h :
   · refine Or.inr ((isUnitIn_comap_iff i R' hx1).2 ?_)
     simpa using a
 
+omit [Desingularization.PerfectBaseField k] in
 theorem hasCenter_of_comap_of_dominates {i : K →ₐ[k] K'} {w' : Desingularization.LogRegularModels.SeminormPoint k K'} {w : Desingularization.LogRegularModels.SeminormPoint k K} (hr : w.R = w'.R.comap i ∧ ∀ f, w.v f = w'.v (i f))
     {z' : Subalgebra k K'} {y : Subalgebra k K} (hc : w'.HasCenter z') (hd : Desingularization.LogRegularModels.Dominates z' (y.map i)) : w.HasCenter y := by
   have hmap : ∀ f ∈ y, i f ∈ z' := fun f hf => hd.1 (Subalgebra.mem_map.2 ⟨f, hf, rfl⟩)

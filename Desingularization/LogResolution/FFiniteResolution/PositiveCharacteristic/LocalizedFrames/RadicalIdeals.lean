@@ -45,6 +45,7 @@ lemma isStable_rangeSum (C : OrderCalculus k) {A : LocalizedFrame k} {t : ℕ �
   | 0 => ht 0
   | N + 1 => ((C.see.st A).2.2 _ _ (isStable_rangeSum C ht N) (ht (N + 1))).2.1
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 lemma isMaxOfRange_idealNorm_rangeSum (L : CommutativeAlgebraHypotheses k) (C : OrderCalculus k) {A : LocalizedFrame k} {t : ℕ → IdealSheaf k A.K} (ht : ∀ n, A.IsStable (t n)) {x : A.Point}
     (hx : x ∈ A.F.tube A.space) : ∀ N, IsMaxOfRange (A.idealNorm (rangeSum t N) x) (fun n => A.idealNorm (t n) x) N
   | 0 => IsMaxOfRange.zero _
@@ -63,6 +64,7 @@ omit [Desingularization.LogResolution.FFiniteCharPos k] in
 lemma isStable_powIdeal (C : OrderCalculus k) {A : LocalizedFrame k} {a : IdealSheaf k A.K} (ha : A.IsStable a) (n : ℕ) : A.IsStable (powIdeal a n) :=
   ((C.see.st A).2.2 _ _ ha ha).2.2 n
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 lemma isStable_mulIdeal_powIdeal (C : OrderCalculus k) (S : RadicalHypotheses A s W' g₁ g₂ ν D d) (n : ℕ) : A.IsStable (mulIdeal (D n) (powIdeal s (partialDegreeSum d ν - d n))) :=
   isStable_mulIdeal C (S.hD n) (isStable_powIdeal C S.hs _)
 lemma isStable_sumTerm (C : OrderCalculus k) (S : RadicalHypotheses A s W' g₁ g₂ ν D d) (n : ℕ) : A.IsStable (sumTerm D (fun n => partialDegreeSum d ν - d n) s g₁ g₂ ν n) :=
@@ -74,6 +76,7 @@ lemma isStable_denomTerm (C : OrderCalculus k) (S : RadicalHypotheses A s W' g�
   isStable_mulIdeal C (isStable_powIdeal C (isStable_mulIdeal C (isStable_mulIdeal_powIdeal C S n) (isStable_powIdeal C S.h2 _)) _) (isStable_powIdeal C (isStable_radicalSumIdeal C S) _)
 lemma isStable_radicalDenomIdeal (C : OrderCalculus k) (S : RadicalHypotheses A s W' g₁ g₂ ν D d) : A.IsStable (radicalDenomIdeal s g₁ g₂ ν D d) := isStable_rangeSum C (isStable_denomTerm C S) ν
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 lemma idealNorm_mulIdeal_powIdeal_eq_maxDerivNorm (L : CommutativeAlgebraHypotheses k) (C : OrderCalculus k) (S : RadicalHypotheses A s W' g₁ g₂ ν D d) {x : A.Point} (hx : x ∈ A.F.tube A.space) (hG : IsLogRegularAtCenter A.F s x) {n : ℕ}
     (hn : n ≤ ν) : A.idealNorm (mulIdeal (D n) (powIdeal s (partialDegreeSum d ν - d n))) x = A.idealNorm s x ^ partialDegreeSum d ν * maxDerivNorm A.F s W' n x := by
   have h := idealNorm_mulIdeal_addIdeal_powIdeal_integralClosureIdeal L (S.hD n) (isStable_powIdeal C S.hs (partialDegreeSum d ν - d n)) hx

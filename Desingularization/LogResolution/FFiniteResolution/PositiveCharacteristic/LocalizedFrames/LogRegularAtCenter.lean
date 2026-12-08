@@ -23,6 +23,7 @@ theorem eq_of_isRestriction {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {u 
   subst this
   rfl
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem mem_tube_of_isRestriction (Fm : FamilyProperties k) {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {ι : Type} [Fintype ι] {v : ι → B.K}
     {N : ι → ℕ} (hc : IsCube A B i v N) {u : B.Point} (hu : u ∈ B.F.tube B.space) {z : A.Point} (hz : IsRestriction i u z) :
     z ∈ A.F.tube A.space := by

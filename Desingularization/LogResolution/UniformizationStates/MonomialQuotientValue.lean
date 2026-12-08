@@ -23,6 +23,7 @@ noncomputable def monomialQuotientValue {N r t m' : ℕ} (lt : Fin t → Fin (N 
     aeval s (monomial (exponentVector k.2) 1 * lt k.1 (finProdFinEquiv (l, i'))) / aeval s (Δt * h ^ m)
   else 0
 
+omit [IsUltrametricDist M] in
 lemma isBoundedDegreeQuotient_monomialQuotientValue {N r t m₀ C m' δ : ℕ} (lt : Fin t → Fin (N * r) → MvPolynomial (Fin e) K')
     (lev : Fin t → ℕ) (hdeg : ∀ i a, (lt i a).totalDegree ≤ lev i + C)
     (hn h0 Δt : MvPolynomial (Fin e) K') (hδ : hn.totalDegree + h0.totalDegree ≤ δ)
@@ -113,6 +114,7 @@ lemma IsGaussGenerators.norm_sum_pow_monomialQuotientValue_sub_le (H : IsGaussGe
   · simp only [hok, ↓reduceIte, mul_zero, Finset.sum_const_zero, zero_pow hD, sub_zero, norm_zero]
     exact le_trans (norm_nonneg _) hθ
 
+omit [IsUltrametricDist M] in
 lemma isBoundedDegreeQuotient_ite_monomial_pow_mul {t m' m m₀ δ : ℕ} (lev : Fin t → ℕ) (h : MvPolynomial (Fin e) K') (D : ℕ)
     (hm' : m' = m * δ + m₀) (k : Fin t × (Fin e → Fin (m' + 1))) (πt : MvPolynomial (Fin e) K')
     (hπ : πt.totalDegree ≤ D * lev k.1) :

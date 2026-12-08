@@ -73,6 +73,7 @@ omit [IsAlgClosed κ] in
 lemma natDegree_le_of_degreeLT_succ {ι : Type*} {d : ℕ} {χ : ι → κ[X]} (h : DegreeLT (d + 1) χ) (i : ι) :
     (χ i).natDegree ≤ d := natDegree_le_iff_coeff_eq_zero.2 fun k hk => h i k hk
 
+omit [CharP κ p] in
 lemma exists_coeff_eq_pow_sum_of_degreeLT {P : (σ ⊕ σ → κ[X]) → Prop} {ψ : σ → σ ⊕ σ → κ[X]} {D : σ → ℕ} {a : Matrix σ σ κ}
     (h : HasInvertibleLeadingMatrix p P ψ D a) (hm : ∀ ψ' D' a', HasInvertibleLeadingMatrix p P ψ' D' a' → ∑ l, D l ≤ ∑ l, D' l)
     {χ : σ ⊕ σ → κ[X]} (hχ : P χ) {d : ℕ} (hd : DegreeLT (d + 1) χ) :

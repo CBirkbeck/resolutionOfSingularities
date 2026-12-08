@@ -57,6 +57,7 @@ omit [Fact (Nat.Prime p)] in
 theorem reductionToAway_apply (G : NaturalPolydiscChart p B N S₁) (r' : ℕ) (x : localizedQuotient G) :
     reductionToAway G r' x = awayMapBaseChange G r' (G.modπ (Ideal.Quotient.mk _ x)) := rfl
 
+omit [Fact (Nat.Prime p)] in
 theorem reductionToAway_chartMap_monomial_eq_zero (G : NaturalPolydiscChart p B N S₁) (r' : ℕ) : reductionToAway G r' (structureMap G (G.ι₁ (∏ k, C.coord k ^ C.α k))) = 0 := by
   rw [reductionToAway_apply]
   exact (congrArg (awayMapBaseChange G r') ((congrArg G.modπ (Ideal.Quotient.eq_zero_iff_mem.mpr
@@ -72,6 +73,7 @@ theorem algebraMap_quotientPMonomial_eq_C (r' : ℕ) (x : QuotientPMonomial p C)
     algebraMap (QuotientPMonomial p C) (TorsorCoordRing p C r') x = algebraMap _ _ (MvPolynomial.C x : MvPolynomial (Fin n ⊕ Fin r') (QuotientPMonomial p C)) :=
   rfl
 
+omit [Fact (Nat.Prime p)] in
 theorem reductionToAway_chartMap (G : NaturalPolydiscChart p B N S₁) (r' : ℕ) (s : S) :
     reductionToAway G r' (structureMap G (G.ι₁ s)) = torsorCoordRingToAway G r' (ofChartRing (p := p) (r' := r') C s) := by
   have h : G.modπ (Ideal.Quotient.mk _ (structureMap G (G.ι₁ s))) =
@@ -79,6 +81,7 @@ theorem reductionToAway_chartMap (G : NaturalPolydiscChart p B N S₁) (r' : ℕ
   rw [reductionToAway_apply, h, awayMapBaseChange_algebraMap, MvPolynomial.map_C]
   rfl
 
+omit [Fact (Nat.Prime p)] in
 theorem reductionToAway_polydiscVar (G : NaturalPolydiscChart p B N S₁) (r' : ℕ) (i : Fin nB) :
     reductionToAway G r' (structureMap G (G.bv i)) = algebraMap _ _ (MvPolynomial.X i : MvPolynomial (Fin nB) (TorsorCoordRing p C r')) := by
   have h : G.modπ (Ideal.Quotient.mk _ (structureMap G (G.bv i))) =
@@ -204,6 +207,7 @@ noncomputable def quotientToExpansionRing (C : Desingularization.LogResolution.E
         RingHom.comp_apply, Ideal.Quotient.eq_zero_iff_mem.mpr definingEquation_mem_span_p_monomial, map_zero, map_zero]
     exact fun a ha => hle ha)
 
+omit [Fact (Nat.Prime p)] in
 theorem quotientToExpansionRing_mk (r' : ℕ) (s : S) : quotientToExpansionRing (p := p) C r' (Ideal.Quotient.mk _ s) = ofChartRing (p := p) (r' := r') C s :=
   Ideal.Quotient.lift_mk _ _ _
 

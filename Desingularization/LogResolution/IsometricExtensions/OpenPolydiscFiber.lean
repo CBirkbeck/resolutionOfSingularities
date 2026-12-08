@@ -104,6 +104,7 @@ lemma evalMapped_evalMapped_of_subst_eq_X (hι : IsIsometric ι) {W V : Fin j �
   show Desingularization.NonarchimedeanAnalysis.evalTsum (fun m => Desingularization.NonarchimedeanAnalysis.evalTsum e (map ι (W m))) (map ι (V m)) = e m
   rw [← evalTsum_map_subst ι hι hW (hV m).1.hasBoundedCoeffs he, h m, map_X, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_X]
 
+omit [IsUltrametricDist E] [CompleteSpace E] in
 lemma eq_of_evalMapped_eq (hι : IsIsometric ι) {W V : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j E} (hW : IsIntegralNoConstant W) (hV : IsIntegralNoConstant V)
     (h : ∀ m, subst W (V m) = X m) {e e' : Fin j → H} (he : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc e) (he' : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc e')
     (hee : evalMapped ι W e = evalMapped ι W e') : e = e' := by
@@ -121,6 +122,7 @@ lemma evalMapped_artinSchreierSubst (_hι : IsIsometric ι) (p : ℕ) (a : Fin j
       map_pow ι]
   · rw [ite_eq_right hm, artinSchreierSubst_apply_of_ne p π hm, map_X, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_X]
 
+omit [CompleteSpace E] in
 lemma evalMapped_subst_artinSchreierSubst_subst (hι : IsIsometric ι) {p : ℕ} (hp : 1 ≤ p) {w : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j E} (hw : IsIntegralNoConstant w) (a : Fin j)
     {π : E} (hπ : ‖π‖ ≤ 1) {v : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j E} (hv : IsIntegralNoConstant v) {e : Fin j → H} (he : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc e) :
     evalMapped ι (fun m => subst w (subst (artinSchreierSubst p a π) (v m))) e = evalMapped ι v (artinSchreierMap p a (ι π) (evalMapped ι w e)) := by

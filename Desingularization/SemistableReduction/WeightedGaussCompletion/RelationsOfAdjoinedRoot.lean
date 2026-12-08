@@ -29,6 +29,7 @@ theorem isSeparable_of_mem_sup_closure (Z : ReductionSetup p KK) (θ : Z.K') (hs
       exact IntermediateField.mem_adjoin_simple_self Z.Kc θ
   exact IntermediateField.isSeparable_of_mem_isSeparable Z.Kc Z.K' (hle hx)
 
+omit [Fact (Nat.Prime p)] [CompleteSpace KK] in
 theorem isOrthonormalPBasis_extensionBasis_adjoin (hPB : OrthonormalPBasisTransfer.{u} p) (Z : ReductionSetup p KK) (θ : Z.K') (K1 : Subfield Z.K')
     (hK1 : K1 = Z.Kc ⊔ Subfield.closure {θ}) (hle : Z.Kc ≤ K1) (hsep : IsSeparable Z.Kc θ) :
     Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p (fun i => (⟨Z.s i, hle (extensionBasis_mem_closedSubfield Z i)⟩ : K1)) := by

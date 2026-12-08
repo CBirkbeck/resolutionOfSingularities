@@ -150,6 +150,7 @@ theorem birationalModel_structureMorphism : (birationalModel M f U hU).s = f ≫
 omit [FaithfulSMul k K] in
 theorem birationalModel_functionFieldHom (a : S'.functionField) : (birationalModel M f U hU).φ a = M.φ ((functionFieldEquiv f U hU).symm a) := rfl
 
+omit [FaithfulSMul k K] in
 theorem isFunctionFieldCompatible_birationalModel : IsFunctionFieldCompatible M (birationalModel M f U hU) f := by
   intro x' a
   rw [birationalModel_functionFieldHom]

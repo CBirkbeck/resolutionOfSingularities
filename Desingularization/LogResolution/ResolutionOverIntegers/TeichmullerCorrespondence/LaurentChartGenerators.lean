@@ -10,6 +10,7 @@ variable {Λ K Kh : Type u} [CommRing Λ] [Field K] [Field Kh] [Algebra Λ K] [A
 omit [FaithfulSMul Λ K] [FaithfulSMul Λ Kh] in
 theorem mem_comapBase {R' : Subalgebra Λ Kh} {x : K} : x ∈ comapBase (K := K) R' ↔ algebraMap K Kh x ∈ R' := Iff.rfl
 
+omit [FaithfulSMul Λ K] [FaithfulSMul Λ Kh] in
 theorem isLocalSubalgebra_comapBase {R' : Subalgebra Λ Kh} (hR' : IsLocalSubalgebra R') : IsLocalSubalgebra (comapBase (K := K) R') := by
   intro x hx
   have toU : ∀ y : K, IsUnitIn R' (algebraMap K Kh y) → IsUnitIn (comapBase (K := K) R') y := by
@@ -42,6 +43,7 @@ theorem unitCoordsProd_mul_inv_mem_adjoinCoords (A : Subalgebra Λ K) {e₁ e₂
   rw [← Finset.mul_prod_erase _ _ (Finset.mem_univ i), mul_comm, ← mul_assoc, inv_mul_cancel₀ (hz0 _), one_mul]
   exact Subalgebra.prod_mem _ fun j _ => coord_mem_adjoinCoords A z _
 
+omit [FaithfulSMul Λ K] [FaithfulSMul Λ Kh] in
 theorem exists_unitCoordsProd_pow_mul_mem_adjoinCoords (A : Subalgebra Λ K) {e₁ e₂ : ℕ} (z : Fin (e₁ + e₂) → Kh) (hz0 : ∀ i, z i ≠ 0) {x : Kh}
     (hx : x ∈ Algebra.adjoin Λ (laurentChartGenerators A z)) : ∃ N : ℕ, unitCoordsProd z ^ N * x ∈ adjoinCoords A z := by
   induction hx using Algebra.adjoin_induction with
@@ -68,6 +70,7 @@ theorem exists_unitCoordsProd_pow_mul_mem_adjoinCoords (A : Subalgebra Λ K) {e�
     rw [e]
     exact Subalgebra.mul_mem _ h1 h2
 
+omit [FaithfulSMul Λ K] [FaithfulSMul Λ Kh] in
 theorem adjoin_laurentChartGenerators_inv_eq_away (A : Subalgebra Λ K) {e₁ e₂ : ℕ} (z : Fin (e₁ + e₂) → Kh) (hz0 : ∀ i, z i ≠ 0) {h : Kh}
     (h0 : h ≠ 0) (N : ℕ) (hN : unitCoordsProd z ^ N * h ∈ adjoinCoords A z) :
     Algebra.adjoin Λ (laurentChartGenerators A z ∪ {h⁻¹}) = away (adjoinCoords A z) (unitCoordsProd z ^ N * h * unitCoordsProd z) := by

@@ -23,6 +23,7 @@ theorem isGaussTuple_append_single {K₀ : IntermediateField k Ω} {j : ℕ} {T 
   rw [range_single]
   exact le_sup_right.trans le_sup_left
 
+omit [IsUltrametricDist Ω] in
 theorem sup_adjoin_append_single (A : Subalgebra k Ω) (u₀ : Ω) {s : ℕ} (u : Fin s → Ω) :
     (A ⊔ Algebra.adjoin k {u₀}) ⊔ Algebra.adjoin k (Set.range u) =
       A ⊔ Algebra.adjoin k (Set.range (Fin.append ![u₀] u)) := by

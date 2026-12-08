@@ -31,6 +31,7 @@ theorem isStable_pullbackCommonValueIdeal (L : LocalAlgebraInputs k) (Fm : CubeT
   (h4 D.B D.B' D.i' D.T D.N' D.s' D.centerSpace D.weightedIdeal D.a D.b D.c D.M 0 D.Cf D.c₀ D.c₁ D.round).2.2.2.1 _
     (D.isStable_pullAlong Fm D.lam_st) (D.isPrincipalAt_pullAlong_commonValue_of_mem_resultFrame L h4)
 
+omit [Desingularization.PerfectBaseField k] in
 theorem resultFrame_dominates_roundFrame : ∀ R' ∈ D.Cf.X, ∃ R ∈ D.B'.space, Desingularization.LogRegularModels.Dominates R' R := by
   intro R' hR'
   have h := hR'

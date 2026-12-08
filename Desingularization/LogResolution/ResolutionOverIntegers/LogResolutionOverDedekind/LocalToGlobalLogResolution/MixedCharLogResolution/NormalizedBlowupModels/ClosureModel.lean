@@ -13,6 +13,7 @@ variable {k K KH : Type u} [CommRing k] [Field K] [Algebra k K] [Field KH] [Alge
 variable {S Y : Scheme.{u}} [IsIntegral S] [IsIntegral Y] (M : FunctionFieldModel S k K) (ι : Y ⟶ S) [IsClosedImmersion ι]
 variable {ρ : M.point (ι.base (genericPoint Y)) →ₐ[k] KH} (hρ : IsResidueMap _ ρ)
 
+omit [IsClosedImmersion ι] in
 theorem point_le_point_genericPoint (y : Y) : M.point (ι.base y) ≤ M.point (ι.base (genericPoint Y)) :=
   point_le_of_specializes M (genericPoint_specializes ι y)
 

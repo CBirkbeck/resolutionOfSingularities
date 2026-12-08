@@ -27,6 +27,7 @@ lemma fiberAt_sum_baseToAll_mul (hj : j ≤ n) {x : Fin j → P} (hx : Desingula
   intro s _
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_mul hx (hc s) (hasBoundedCoeffs_fiberCoeff hj (hG s) I)]
 
+omit [CompleteSpace P] in
 lemma norm_coeff_fiberAt_le_supNorm (hj : j ≤ n) {x : Fin j → P} (hx : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc x) {F : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P} (hF : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs F)
     (I : Desingularization.NonarchimedeanAnalysis.FrameIndex n j →₀ ℕ) : ‖coeff I (restrictToFiberAt hj x F)‖ ≤ Desingularization.NonarchimedeanAnalysis.supNorm F := by
   rw [coeff_fiberAt]

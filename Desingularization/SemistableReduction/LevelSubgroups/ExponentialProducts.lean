@@ -27,6 +27,7 @@ variable {p L K}
 
 lemma levelBasisVector_mem (i : BasisIndex L K) : levelBasisVector L K i ∈ L (i.1 + 1) := (levelPieceBasis L i.1 i.2).2.1
 
+omit [FiniteDimensional κ A] in
 lemma eq_zero_of_mem_gradedPiece_of_mem (k : ℕ) (w : A) (hw : w ∈ gradedPiece L k) (h2 : w ∈ L (k + 2)) : w = 0 := by
   have := (isCompl_complement L k).disjoint
   rw [Submodule.disjoint_def] at this
@@ -39,6 +40,7 @@ lemma expProduct_add (hL : IsNilpotentFiltration p L K) (t t' : BasisIndex L K �
   rw [truncatedExp_smul_add p _ (hL.pz _ (hL.antitone (by omega) (levelBasisVector_mem i)))]
   rfl
 
+omit [CharP κ p] in
 lemma expProduct_zero : expProduct p L K (0 : BasisIndex L K → κ) = 1 := by
   unfold expProduct; simp [truncatedExp_zero]
 

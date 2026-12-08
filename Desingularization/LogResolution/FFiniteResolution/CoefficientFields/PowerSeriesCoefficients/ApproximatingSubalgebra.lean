@@ -436,6 +436,7 @@ def ApproxOutOfMonomialApproximants : Prop :=
 
 variable {p Ω w}
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem exists_boundary_eq_mul_unit_of_approx {κ : Subfield Ω} {n : ℕ} {τ : Fin n → Ω} (d : RegularLocalChartData p w κ τ) (t0 : Fin (d.r + d.c + d.s) → Ω)
     (ht : ∀ i, (t0 i - ((Fin.append (Fin.append d.x d.y) d.W i : d.R) : Ω)) / (∏ i, ((d.x i : d.R) : Ω)) ^ 2 ∈
       adicCompletion w d.R.toSubring) (i : Fin d.r) :
@@ -451,6 +452,7 @@ theorem exists_boundary_eq_mul_unit_of_approx {κ : Subfield Ω} {n : ℕ} {τ :
   simp only [Fin.append_left] at h
   exact exists_eq_mul_unit_of_sub_div_prod_sq_mem w d.R.toSubring (regularLocalChartData_valuation_le_one d) (regularLocalChartData_inv_mem_of_valuation_eq_one d) _ (regularLocalChartData_boundaryCoord_mem d) (regularLocalChartData_boundaryCoord_ne_zero d) i hxi _ h
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem lt_one_iff_mem_span_approximants {κ : Subfield Ω} {n : ℕ} {τ : Fin n → Ω} {κ' : Subfield Ω} (K : IntermediateField κ' Ω)
     (d : RegularLocalChartData p w κ τ) (hF : CompletionIsRegularInClosure p w K d) (t0 : Fin (d.r + d.c + d.s) → Ω)
     (ht0 : ∀ i, t0 i ∈ adicCompletion w d.R.toSubring)
@@ -494,6 +496,7 @@ theorem lt_one_iff_mem_span_approximants {κ : Subfield Ω} {n : ℕ} {τ : Fin 
     push_cast
     exact hfe.symm
 
+omit [CharP Ω p] in
 theorem pIndependent_residues_of_near_residueCoord {κ : Subfield Ω} {n : ℕ} {τ : Fin n → Ω} {κ' : Subfield Ω} (K : IntermediateField κ' Ω)
     (d : RegularLocalChartData p w κ τ) (hF : CompletionIsRegularInClosure p w K d) (W0 : Fin d.s → Ω) (hW0 : ∀ i, W0 i ∈ adicCompletion w d.R.toSubring)
     (hclose : ∀ i, w (W0 i - ((d.W i : d.R) : Ω)) < 1) :

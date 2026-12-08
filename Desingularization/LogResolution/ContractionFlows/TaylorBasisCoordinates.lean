@@ -94,6 +94,7 @@ lemma coeffIsBounded_sum {ι : Type*} (s : Finset ι) (f : ι → PowerSeries (D
     CoeffIsBounded (∑ i ∈ s, f i) := fun n => by
   rw [map_sum]; exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sum _ _ fun i hi => h i hi n
 
+omit [IsUltrametricDist P] in
 lemma quotient_mk_eq_zero_of_sum_map_mul_eq_zero (hQ : Desingularization.NilpotentDerivations.OrderIdeals.IsQuotientBasis w bas) (q : ℕ) (z : Fin d → PowerSeries (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) (hz : ∀ r, CoeffIsBounded (z r))
     (h : ∑ r, Ideal.Quotient.mk (idealSpanXPow q) (PowerSeries.map (substRingHom w fun m => (hQ.hw m).2) (z r)) *
       Ideal.Quotient.mk (idealSpanXPow q) (PowerSeries.C (bas r)) = 0) :
@@ -130,11 +131,13 @@ noncomputable def taylorBasisCoordMatrix (w : Fin j → Desingularization.Nonarc
 
 variable {T : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P →ₐ[P] MvPowerSeries (Fin j) (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)} {i : Fin j}
 
+omit [IsUltrametricDist P] in
 lemma coeffIsBounded_taylorBasisCoordMatrix (hQ : Desingularization.NilpotentDerivations.OrderIdeals.IsQuotientBasis w bas) (hTb : ∀ f, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f → ∀ K, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (coeff K (T f))) (s t : Fin d) :
     CoeffIsBounded (taylorBasisCoordMatrix w bas T i s t) := fun n => by
   simp only [taylorBasisCoordMatrix, Matrix.of_apply, PowerSeries.coeff_mk]
   exact (Desingularization.NilpotentDerivations.OrderIdeals.isCoordinates_coordinates hQ (hTb _ (Desingularization.NilpotentDerivations.OrderIdeals.hasBoundedCoeffs_of_hasIntegralCoeffs (hQ.hbas t)) _)).1 s
 
+omit [IsUltrametricDist P] in
 lemma axisRestrictionRingHom_apply_basis (hQ : Desingularization.NilpotentDerivations.OrderIdeals.IsQuotientBasis w bas) (hTb : ∀ f, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f → ∀ K, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (coeff K (T f))) (t : Fin d) :
     axisRestrictionRingHom i (T (bas t)) = ∑ s, PowerSeries.map (substRingHom w fun m => (hQ.hw m).2) (taylorBasisCoordMatrix w bas T i s t) *
       PowerSeries.C (bas s) := by

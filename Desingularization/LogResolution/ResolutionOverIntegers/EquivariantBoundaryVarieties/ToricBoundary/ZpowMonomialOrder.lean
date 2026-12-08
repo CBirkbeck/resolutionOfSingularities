@@ -60,6 +60,7 @@ lemma monomial_neg {r : ℕ} (e : Fin r → Kˣ) (a : Fin r → ℤ) : Desingula
 lemma monomial_sub {r : ℕ} (e : Fin r → Kˣ) (a b : Fin r → ℤ) : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.LocalToricChart.monomial e (a - b) = Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.LocalToricChart.monomial e a / Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.LocalToricChart.monomial e b := by
   rw [sub_eq_add_neg, monomial_add, monomial_neg, div_eq_mul_inv]
 
+omit [FaithfulSMul k K] in
 lemma exists_isUnitIn_monomial_div_zpow {π : IdealSheaf k K} {ξ : Subalgebra k K} {g : K} (hg0 : g ≠ 0)
     (hall : ∀ m ∈ boundaryMonoid π ξ, ∃ n : ℕ, IsUnitIn ξ (m / g ^ n)) {r : ℕ} {e : Fin r → Kˣ}
     {Q : AddSubmonoid (Fin r → ℤ)} (hQ : AddSubgroup.closure (Q : Set (Fin r → ℤ)) = ⊤)
@@ -84,6 +85,7 @@ lemma exists_isUnitIn_monomial_div_zpow {π : IdealSheaf k K} {ξ : Subalgebra k
       rw [monomial_neg, zpow_neg, inv_div, div_inv_eq_mul, inv_mul_eq_div]
     rw [e1]; exact isUnitIn_inv hn
 
+omit [FaithfulSMul k K] in
 lemma mem_iff_nonneg_of_isUnitIn_div_zpow {ξ : Subalgebra k K} {g : K} (hg : g ∈ ξ) (hg0 : g ≠ 0) (hgU : ¬ IsUnitIn ξ g) {x : K}
     {n : ℤ} (hx : IsUnitIn ξ (x / g ^ n)) : x ∈ ξ ↔ 0 ≤ n := by
   constructor

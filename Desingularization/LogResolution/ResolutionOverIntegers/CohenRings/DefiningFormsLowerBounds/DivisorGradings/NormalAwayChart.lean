@@ -38,6 +38,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   | add a b _ _ ha hb => exact add_mem ha hb
   | smul r a _ ha => exact mul_mem (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.AwayLocalization.le_away B h r.2) ha
 
+omit [IsDomain Λ] [IsNoetherianRing Λ] [CharZero Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.DivisorVarietyLocalization.exists_isUnitIn_isNormalAffineChart_away (hFrobeniusLiftBase : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase Λ p κ red s t φ) (hFN : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FiniteNormalization Λ) {B : Subalgebra Λ K} (hfg : B.FG) (hfr : IsFractionField B) {R : Subalgebra Λ K} (hR : R ∈ spec B)
     (hN : IsNormal R) : ∃ h ∈ B, IsUnitIn R h ∧ Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsNormalAffineChart (away B h) := by
   classical

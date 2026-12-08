@@ -16,6 +16,7 @@ omit [FaithfulSMul k K] in
 theorem isUnitIn_mono {R R' : Subalgebra k K} (h : R ≤ R') {x : K} (hx : IsUnitIn R x) : IsUnitIn R' x :=
   ⟨h hx.1, hx.2.1, h hx.2.2⟩
 
+omit [FaithfulSMul k K] in
 theorem exists_isUnitIn_mul_mem_normalization (hB : ChartAxioms k) {C A' R' : Subalgebra k K}
     (hA' : ∀ c ∈ A', ∃ e ∈ unitsAtSubmonoid hB C R', e * c ∈ C) {y : K} (hy : y ∈ Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.normalization A') :
     ∃ e, e ∈ C ∧ IsUnitIn R' e ∧ e * y ∈ Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.normalization C := by

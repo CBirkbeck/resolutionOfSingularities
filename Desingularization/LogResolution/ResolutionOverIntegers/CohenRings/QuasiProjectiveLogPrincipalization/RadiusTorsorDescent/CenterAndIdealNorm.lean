@@ -47,6 +47,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   rw [h.1]
   simp only [h.2]
 
+omit [IsLocalRing k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.UntiltCenterComparison.untiltIdealNorm_eq_idealNorm {P : UntiltPoint Vp k K tt} {w : LocalSeminorm k K} (h : P.LiesOver w) (W : PointSpace k K) (J : IdealSheaf k K) :
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.untiltIdealNorm W J P = idealNorm W J w := by
   unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.untiltIdealNorm idealNorm

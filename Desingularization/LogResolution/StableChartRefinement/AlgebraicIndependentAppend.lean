@@ -33,6 +33,7 @@ theorem mem_adjoinTuple_of_mem_algebraAdjoin (K₀ : IntermediateField k Ω) {j 
   | add y z _ _ hy hz => exact add_mem hy hz
   | mul y z _ _ hy hz => exact mul_mem hy hz
 
+omit [IsUltrametricDist Ω] in
 theorem algebraicIndependent_append_single (K₀ : IntermediateField k Ω) {j : ℕ} {T : Fin j → Ω} (hT : AlgebraicIndependent K₀ T)
     {u₀ : Ω} (hu : Transcendental (adjoinTuple K₀ T) u₀) : AlgebraicIndependent K₀ (Fin.append T ![u₀]) := by
   have htr : Transcendental (Algebra.adjoin K₀ (Set.range T)) u₀ := by

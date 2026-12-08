@@ -53,6 +53,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
 omit [FaithfulSMul k K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.SeparatedNormalizedBlowup.isOpenIn_of_subset {A B C : PointSpace k K} (hAC : IsOpenSubspace A C) (hAB : A ⊆ B) : IsOpenSubspace A B := ⟨hAB, hAC.2⟩
 
+omit [FaithfulSMul k K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.SeparatedNormalizedBlowup.mem_normalize_of_mem {C : Subalgebra k K} {x : K} (hx : x ∈ C) : x ∈ Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.normalization C :=
   Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupLocalization.mem_normalization_iff.2 (by
     have : IsIntegral C (algebraMap C K ⟨x, hx⟩) := isIntegral_algebraMap

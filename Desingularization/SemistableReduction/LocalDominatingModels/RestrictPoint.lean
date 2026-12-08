@@ -11,6 +11,7 @@ theorem compactSpace_locusPoint (L : LocalAlgebraInputs k) : CompactSpace (Locus
   letI : TopologicalSpace A.Point := A.F.normTopology
   exact isCompact_iff_compactSpace.mp (L.tubeTopology.lcompact A.K A.j A.F).1
 
+omit [Desingularization.PerfectBaseField k] in
 theorem hausdorffSpace_locusPoint (L : LocalAlgebraInputs k) : T2Space (LocusPoint A) := by
   letI : TopologicalSpace A.Point := A.F.normTopology
   let ι := {J : Desingularization.LogRegularModels.IdealSheaf k A.K // Desingularization.LogRegularModels.IsCoherentIdeal A.F.X J ∧ Desingularization.LogRegularModels.IsCosupportedIn A.F.X J A.F.π}
@@ -32,6 +33,7 @@ theorem seminormPoint_ext {K : Type u} [Field K] [Algebra k K] {w w' : Desingula
   subst this
   rfl
 
+omit [Desingularization.PerfectBaseField k] in
 theorem eq_of_isRestriction {K K' : Type u} [Field K] [Algebra k K] [Field K'] [Algebra k K'] {i : K →ₐ[k] K'}
     {u : Desingularization.LogRegularModels.SeminormPoint k K'} {w w' : Desingularization.LogRegularModels.SeminormPoint k K} (h : IsRestriction i u w) (h' : IsRestriction i u w') : w = w' :=
   seminormPoint_ext (h.1.trans h'.1.symm) fun f => (h.2 f).trans (h'.2 f).symm
@@ -49,6 +51,7 @@ theorem exists_isRestriction {S T : Finset Desingularization.Patching.Variable} 
 noncomputable def restrictPoint {S T : Finset Desingularization.Patching.Variable} (h : S ⊆ T) (u : LocusPoint (Y.A T)) : LocusPoint (Y.A S) :=
   (exists_isRestriction Fm Y h u).choose
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isRestriction_restrictPoint {S T : Finset Desingularization.Patching.Variable} (h : S ⊆ T) (u : LocusPoint (Y.A T)) : IsRestriction (Y.i h) u.1 (restrictPoint Fm Y h u).1 :=
   (exists_isRestriction Fm Y h u).choose_spec
 

@@ -13,6 +13,7 @@ omit [Fact (Nat.Prime p)] [IsUltrametricDist P] in
 lemma charP_E (G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p j P) : CharP G.E p :=
   charP_of_injective_ringHom (f := G.ψ.comp (algebraMap P G.O)) (RingHom.injective _) p
 
+omit [IsUltrametricDist P] in
 theorem taylorMap_algebraMap_eq_C (hac : IsAlgClosed P) (G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p j P) (x : P) :
     G.taylor (G.ψ (algebraMap P G.O x)) = C (G.ψ (algebraMap P G.O x)) := by
   have hp := (Fact.out : p.Prime)

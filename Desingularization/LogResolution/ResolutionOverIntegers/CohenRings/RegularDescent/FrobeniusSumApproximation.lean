@@ -123,6 +123,7 @@ theorem approxSeq_succ_sub_mem_pow (F : (ι → A) →+ A) (J : ℕ → Ideal A)
   simp only [approxSeq, Pi.add_apply, add_sub_cancel_left]
   exact (Classical.choose_spec (hstep k _ (approxSeq F J n hJ0 hstep y k).2)).1 i
 
+omit [Fintype ι] in
 theorem surjective_of_approx_step (F : (ι → A) →+ A) (n : Ideal A) (J : ℕ → Ideal A)
     (hJ0 : J 0 = ⊤) (hJn : ∀ k, J k ≤ n ^ k)
     (hF : ∀ k (c : ι → A), (∀ i, c i ∈ n ^ k) → F c ∈ n ^ k)

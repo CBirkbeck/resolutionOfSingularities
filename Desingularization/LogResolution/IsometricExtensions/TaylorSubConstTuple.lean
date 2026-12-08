@@ -25,6 +25,7 @@ lemma norm_embedding_sub_coordinate (G : Desingularization.NonarchimedeanAnalysi
   congr 1
   rw [Subalgebra.coe_sub, G.u_eq]
 
+omit [Fact (Nat.Prime p)] [IsUltrametricDist P] in
 lemma taylorSubConstTuple_sub_X_supNorm_le (G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p j P) (δ : Fin j → G.O) {ρ : ℝ}
     (hdisp : ∀ m, Desingularization.NonarchimedeanAnalysis.supNorm ((δ m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) - X m) ≤ ρ) (m : Fin j) :
     Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (taylorSubConstTuple G δ m - X m) ∧ Desingularization.NonarchimedeanAnalysis.supNorm (taylorSubConstTuple G δ m - X m) ≤ ρ := by
@@ -47,6 +48,7 @@ lemma map_taylorSubConstTuple (G : Desingularization.NonarchimedeanAnalysis.Poly
     map ξ (taylorSubConstTuple G δ m) = map ξ (G.taylor (G.ψ (δ m))) - C (ξ (G.ψ (G.u m))) := by
   rw [taylorSubConstTuple, map_sub, map_C]
 
+omit [IsUltrametricDist Q] in
 lemma map_taylorSubConstTuple_sub_X_supNorm_le (G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p j P) (δ : Fin j → G.O) (ξ : G.E →+* Q) (hξ : ∀ x, ‖ξ x‖ = ‖x‖)
     {ρ : ℝ} (hdisp : ∀ m, Desingularization.NonarchimedeanAnalysis.supNorm ((δ m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) - X m) ≤ ρ) (m : Fin j) :
     Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (map ξ (taylorSubConstTuple G δ m) - X m) ∧ Desingularization.NonarchimedeanAnalysis.supNorm (map ξ (taylorSubConstTuple G δ m) - X m) ≤ ρ := by

@@ -98,6 +98,7 @@ theorem hasDifferentialExpansion_differentialCoordinates (hD : IsDualToCoordinat
     one_smul]
   rfl
 
+omit [IsScalarTower k (PolynomialModP Λ p N) M] in
 theorem hasDifferentialExpansion_prod {ι : Type*} (S : Finset ι) (f : ι → MvPolynomial (Fin N) Λ) (hf : ∀ i ∈ S, HasDifferentialExpansion p s t D δ (f i)) :
     HasDifferentialExpansion p s t D δ (∏ i ∈ S, f i) := by
   classical
@@ -107,6 +108,7 @@ theorem hasDifferentialExpansion_prod {ι : Type*} (S : Finset ι) (f : ι → M
     rw [Finset.prod_insert ha]
     exact hasDifferentialExpansion_mul (hf a (Finset.mem_insert_self a S)) (ih fun i hi => hf i (Finset.mem_insert_of_mem hi))
 
+omit [IsScalarTower k (PolynomialModP Λ p N) M] in
 theorem hasDifferentialExpansion_sum {ι : Type*} (S : Finset ι) (f : ι → MvPolynomial (Fin N) Λ) (hf : ∀ i ∈ S, HasDifferentialExpansion p s t D δ (f i)) :
     HasDifferentialExpansion p s t D δ (∑ i ∈ S, f i) := by
   classical
@@ -116,6 +118,7 @@ theorem hasDifferentialExpansion_sum {ι : Type*} (S : Finset ι) (f : ι → Mv
     rw [Finset.sum_insert ha]
     exact hasDifferentialExpansion_add (hf a (Finset.mem_insert_self a S)) (ih fun i hi => hf i (Finset.mem_insert_of_mem hi))
 
+omit [IsScalarTower k (PolynomialModP Λ p N) M] in
 theorem hasDifferentialExpansion_pow {g : MvPolynomial (Fin N) Λ} {n : ℕ} (hg : HasDifferentialExpansion p s t D δ g) : HasDifferentialExpansion p s t D δ (g ^ n) := by
   induction n with
   | zero => simpa using hasDifferentialExpansion_one

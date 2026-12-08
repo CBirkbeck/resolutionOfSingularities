@@ -7,6 +7,7 @@ namespace Desingularization.LogResolution.FiberSystems.GaussNorm
 section
 variable {j : ℕ} {S : Type u} [NormedField S] [IsUltrametricDist S] (l : ℝ≥0)
 
+omit [IsUltrametricDist S] in
 lemma gaussNorm_C (s : S) : gaussNorm l (MvPolynomial.C s : MvPolynomial (Fin j) S) = ‖s‖₊ := by
   apply le_antisymm
   · apply gaussNorm_le_of_forall_weightedCoeffNorm_le
@@ -18,6 +19,7 @@ lemma gaussNorm_C (s : S) : gaussNorm l (MvPolynomial.C s : MvPolynomial (Fin j)
   · have := weightedCoeffNorm_le_gaussNorm l (MvPolynomial.C s : MvPolynomial (Fin j) S) 0
     simpa [weightedCoeffNorm] using this
 
+omit [IsUltrametricDist S] in
 lemma gaussNorm_X (m : Fin j) : gaussNorm l (MvPolynomial.X m : MvPolynomial (Fin j) S) = l := by
   apply le_antisymm
   · apply gaussNorm_le_of_forall_weightedCoeffNorm_le

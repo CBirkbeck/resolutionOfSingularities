@@ -99,6 +99,7 @@ theorem isDerivationAlong_transportedDerivation (hk : PreservesCoeffs τ z) {D :
     · exact hD.const c
     · exact hD.map_zero
 
+omit [DecidableEq σ] in
 theorem coeff_zero_transportedDerivation_of_isDeformation (hm : IsDeformation τ) (hk : PreservesCoeffs τ z) (D : z → ResidueField z) (f : z) :
     coeff 0 (transportedDerivation hk D f) = D f := by
   rw [coeff_transportedDerivation, coeffInSubalgebra_apply_zero_of_isDeformation hm]

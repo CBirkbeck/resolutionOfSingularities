@@ -72,6 +72,7 @@ theorem coordinateChart_valuation_le_one [CharP Ω p] {κ : Subfield Ω} {l : In
   obtain ⟨_, _, _, h1, _⟩ := C.regm
   exact h1 ⟨s, hs⟩
 
+omit [Fact (Nat.Prime p)] in
 theorem valuation_le_one_of_mem_adicCompletion [CharP Ω p] {κ : Subfield Ω} {l : IntermediateField κ Ω} (C : CoordinateChart p w κ l) {f : Ω}
     (hf : f ∈ adicCompletion w C.ambientSubring) : w f ≤ 1 :=
   Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel.AdicCompletionMembership.valuation_le_one_of_mem_adicCompletion w C.ambientSubring (coordinateChart_valuation_le_one C) hf

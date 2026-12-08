@@ -19,6 +19,7 @@ omit [IsUltrametricDist E] [CompleteSpace E] [CharP E p] in
 lemma norm_le_one_of_isOrthonormalPBasis (u : Fin j → K') (hO : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p u) (i : Fin j) : ‖((u i : K') : E)‖ ≤ 1 :=
   (hO.2 (fun _ => 0) (fun _ => ⟨0, hp.out.pos⟩)).2 i
 
+omit [IsUltrametricDist E] [CompleteSpace E] [CharP E p] in
 lemma norm_basisMonomial_le_one (u : Fin j → K') (hO : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p u) (I : Fin j → Fin p) : ‖(basisMonomial u I : E)‖ ≤ 1 := by
   unfold basisMonomial
   rw [norm_prod]

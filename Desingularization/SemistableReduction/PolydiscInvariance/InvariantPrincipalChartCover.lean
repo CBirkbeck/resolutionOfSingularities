@@ -57,6 +57,7 @@ theorem isHomogeneous_cubeCoordinate (hc : IsCube A B i v N) (a : ι) : Biration
   rw [e] at this
   exact ⟨_, this⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isAffineChart_cubeChartOfGenerator (L : LocalAlgebraInputs k) (hCubeChartsOverPrincipalChart : BallFamilies.CubeChartsOverPrincipalChart k) (hc : IsCube A B i v N) {chart : Subalgebra k A.K} {g : A.K}
     (hA : IsInvariantPrincipalChart A chart g) :
     Desingularization.LogRegularModels.IsAffineChart (BallFamilies.cubeChartOfGenerator i chart g v N) ∧ Desingularization.LogRegularModels.spec (BallFamilies.cubeChartOfGenerator i chart g v N) ⊆ B.space ∧ B.F.G.IsInvariant (BallFamilies.cubeChartOfGenerator i chart g v N) ∧

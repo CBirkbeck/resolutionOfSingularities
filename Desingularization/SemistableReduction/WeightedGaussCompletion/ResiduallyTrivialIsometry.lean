@@ -30,6 +30,7 @@ omit [IsUltrametricDist K] in
 theorem extension_inclusion : ∀ a : S.compositum, (hγ.extension (Subfield.inclusion (le_topologicalClosure S.compositum) a) : K) = γ a :=
   (Classical.choose_spec (exists_ringEquiv_topologicalClosure_extend S.compositum γ hγ.iso)).2.2
 
+omit [IsUltrametricDist K] in
 theorem extension_symm_inclusion_compositum : ∀ a : S.compositum,
     (hγ.extension.symm (Subfield.inclusion (le_topologicalClosure S.compositum) a) : K) = γ.symm a := by
   intro a
@@ -40,6 +41,7 @@ theorem extension_symm_inclusion_compositum : ∀ a : S.compositum,
     Subtype.ext h
   rw [← this, RingEquiv.symm_apply_apply]; rfl
 
+omit [IsUltrametricDist K] in
 theorem norm_extension_symm : ∀ x, ‖(hγ.extension.symm x : K)‖ = ‖(x : K)‖ := fun x => by
   rw [← hγ.norm_extension (hγ.extension.symm x), RingEquiv.apply_symm_apply]
 
@@ -50,6 +52,7 @@ theorem continuous_extension_symm : Continuous hγ.extension.symm := by
     rw [← Subfield.coe_sub, ← map_sub, hγ.norm_extension_symm, Subfield.coe_sub]
   exact this.continuous
 
+omit [IsUltrametricDist K] in
 theorem extension_mem_baseClosure : ∀ z : S.compositumClosure, (z : K) ∈ S.baseClosure → (hγ.extension z : K) ∈ S.baseClosure :=
   extension_mapsTo_closure S.compositum S.Kc0 S.le0 hγ.extension hγ.continuous_extension γ hγ.extension_inclusion fun a ha => hγ.kc a ha
 

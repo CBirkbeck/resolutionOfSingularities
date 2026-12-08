@@ -194,6 +194,7 @@ theorem div_mem_of_mem_spanIn {g : K} (hg : g ∈ spanIn R1 (Set.range fun i => 
 variable {I1 : Set K} (hI1 : I1 ⊆ spanIn R1 (Set.range fun i => (f i : K)))
 include hI1
 
+omit [IsFractionRing (↥R1) K] in
 theorem adjoin_div_le_restrictScalars : Algebra.adjoin Λ ((R1 : Set K) ∪ (fun g => g / (f 0 : K)) '' I1) ≤ (adjoinQuotientsInField R1 f).restrictScalars Λ := by
   apply Algebra.adjoin_le
   rintro x (hx | ⟨g, hg, rfl⟩)

@@ -26,6 +26,7 @@ lemma hasBoundedCoeffs_fiberCoeff_zero_map_taylor (x : H) : Desingularization.No
     show ‖coeff (Finsupp.mapDomain (Fin.castLE hj) J + Finsupp.mapDomain Subtype.val 0) (map ι (T x))‖ ≤ _
     rw [coeff_map, hι]; exact hle x _⟩
 
+omit [IsUltrametricDist H] [CompleteSpace H] in
 lemma evalAt_deck {a₀ : Fin j → P} (ha : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a₀) (m : Fin j) :
     Desingularization.NonarchimedeanAnalysis.evalTsum a₀ (deck hj ι T a'H m) = a₀ m + Desingularization.NonarchimedeanAnalysis.evalTsum (extendBasePoint hj a₀) (map ι (T (a'H m))) := by
   rw [deck, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_add ha (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X m) (hasBoundedCoeffs_fiberCoeff_zero_map_taylor hj ι hι T hle (a'H m)), Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_X, evalAt_extendBasePoint]
@@ -46,6 +47,7 @@ lemma supN_deck_sub_X_le (m : Fin j) : Desingularization.NonarchimedeanAnalysis.
   rw [coeff_map, hι]; exact hle _ _
 
 include hc in
+omit [CompleteSpace P] [IsUltrametricDist H] [CompleteSpace H] in
 lemma isAut_deck (ha : ∀ m, ‖a'H m‖ < 1) : Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydiscAutomorphism (deck hj ι T a'H) := by
   classical
   have hco : ∀ m J, ‖coeff J (frameCoeff hj (map ι (T (a'H m))) 0)‖ ≤ ‖a'H m‖ := fun m J => by

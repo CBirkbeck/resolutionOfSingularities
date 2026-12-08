@@ -87,6 +87,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   rw [IsScalarTower.algebraMap_eq k K₀ K₁]
   exact (algebraMap K₀ K₁).injective.comp (FaithfulSMul.algebraMap_injective k K₀)
 
+omit [IsLocalRing k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.CubeTowerMonomiality.UntiltTubeRestriction.restrict_radiusTorsor_mem_untiltTube [FaithfulSMul k K] (hRadiusTorsorFrame : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogRegularToricCharts.ExistsRadiusTorsorFrame k tt) (hNV : NormalizedBlowupIsVariety k) {r₀ : ℕ} (D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.CubeTorsorLogResolution.RadiusTorsorFrame T i r₀)
     (P : UntiltPoint V k D.K₂ tt) (hP : P ∈ Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.untiltTube D.X2.F D.X2.F.X) :
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.MonomialNormOnUnitBall.restrict (K := T.Kf (i+2)) P ∈ Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.untiltTube (T.X' (i+2)).F (T.X' (i+2)).F.X ∧

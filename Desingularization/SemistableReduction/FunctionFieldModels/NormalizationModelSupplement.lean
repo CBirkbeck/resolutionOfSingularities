@@ -31,6 +31,7 @@ noncomputable def normalizationModel (M : FunctionFieldModel S k K) (hNF : Desin
 
 variable (M : FunctionFieldModel S k K) (hNF : Desingularization.SemistableReduction.BirationalAlgebra.NormalizationFinite k)
 
+omit [QuasiSeparatedSpace ↥S] in
 theorem fromNormalization_genericPoint : fromNormalization S (genericPoint (normalization S)) = genericPoint S := by
   rw [← imageOfClosedPoint_eq_genericPoint, fromNormalization_imageOfClosedPoint]
 

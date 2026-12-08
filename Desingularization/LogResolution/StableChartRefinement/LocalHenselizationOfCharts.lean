@@ -17,6 +17,7 @@ theorem centerSubalgebraAdjoin_secondChart_le_localHenselization (X : ChartTower
   rw [← SetLike.mem_coe, hS]
   exact LocalHenselization.mem_localHenselization (fun c hc => centerSubalgebraAdjoin_firstChart_le_secondChart (centerRing_firstChart_le_centerSubalgebraAdjoin X (mem_centerRing_of_isCenterOfFiniteType X.G₁ c hc))) hz
 
+omit [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem centerSubalgebraAdjoin_firstChart_le_localHenselization (X : ChartTower p K a FF ℓA) {S : Subalgebra k Ω} (hS : (S : Set Ω) = localHenselization κg (normValuation Ω) (centerSubalgebraSupAdjoin X.C₂ a)) :
     centerSubalgebraSupAdjoin X.C₁ a ≤ S := centerSubalgebraAdjoin_firstChart_le_secondChart.trans (centerSubalgebraAdjoin_secondChart_le_localHenselization X hS)
 

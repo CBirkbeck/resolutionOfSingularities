@@ -45,6 +45,7 @@ lemma inv_div_mem_of_isGeneratedOn (hB : SubalgebraSpecProperties k) {A : Locali
   rw [hGb.2 R hR] at h2
   exact div_mem_of_mem_spanIn_singleton hg0 h2
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 lemma exists_dominates_of_mem_spec_normalizedAdjoinUnit (hB : SubalgebraSpecProperties k) (hNF : NormalizationFinite k) (hNI : NormalizationInvariant k) (hGrad : GradedSubalgebraProperties k) (hGL : InvariantChartDescends k)
     (hI : IdealSheafProperties k) {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {μ : B.K} {N M : ℕ} {a b : IdealSheaf k A.K}
     (hc : IsCubeOneVariable A B i μ N) (hM : 0 < M) (G : TorusGrading k B.K 1)

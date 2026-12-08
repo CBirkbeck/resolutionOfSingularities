@@ -53,6 +53,7 @@ def ApproximatesLiftCoeffs (D : ℕ → C → C) (x : C) (p : Polynomial P) : Pr
 variable (hD : IsLiftOfGaAction K' C D)
 include hD
 
+omit [IsUltrametricDist P] in
 lemma approximatesLiftCoeffs_one : ApproximatesLiftCoeffs D 1 1 := by
   refine ⟨by simp, coeffNormLeOne_one, fun m => ?_⟩
   rcases Nat.eq_zero_or_pos m with rfl | hm

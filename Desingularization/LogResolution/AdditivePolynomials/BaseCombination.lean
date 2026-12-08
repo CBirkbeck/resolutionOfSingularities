@@ -120,6 +120,7 @@ lemma norm_applyOrZero {δ : S.AA ≃+* S.AA} (hδ : δ ∈ S.Γ) {x : P} (hx : 
 
 variable [CompleteSpace P]
 
+omit [CompleteSpace P] in
 lemma BaseCombination.map_value {δ : S.AA ≃+* S.AA} (hδ : δ ∈ S.Γ) (ρ : S.BaseCombination) : (ρ.map hδ).value = applyOrZero δ ρ.value := by
   have hy : (∑ s : Fin ρ.r, ρ.c s * η (ρ.h s)) ∈ S.AA := ρ.value_mem_ambientRing
   show ∑ s : Fin ρ.r, applyOrZero δ (ρ.c s) * η (ρ.h s) = applyOrZero δ (∑ s : Fin ρ.r, ρ.c s * η (ρ.h s))

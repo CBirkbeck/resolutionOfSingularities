@@ -7,6 +7,7 @@ variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
 namespace AbhyankarInequalityForAllFrames
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_mem_ring_idealNorm_eq_of_isStable (L : LocalAlgebraInputs k) (A : LocalizedFrame k) {J : Desingularization.LogRegularModels.IdealSheaf k A.K} (hJ : A.IsStable J) {w : A.Point} (hw : w ∈ A.F.tube A.space) :
     ∃ f ∈ w.R, A.idealNorm J w = w.v f ∧ 0 < w.v f := by
   obtain ⟨hwX, h1, R, hR, c⟩ := hw

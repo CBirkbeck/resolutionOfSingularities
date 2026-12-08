@@ -35,6 +35,7 @@ theorem isDominatedBy_of_monomial_denominators {K : IntermediateField k Ω} (C�
 end ChartEnlargement
 open Desingularization.SemistableReduction.Charts.ChartEnlargement
 
+omit [Desingularization.PerfectBaseField k] [IsAlgClosed Ω] in
 theorem localMonomializationSingleModelAndDirected_of_existsToricRefinement (hw : ∀ c : k, c ≠ 0 → w (algebraMap k Ω c) = 1) (hT : ExistsToricRefinement k Ω w) :
     Desingularization.SemistableReduction.LocalMonomialization.LocalMonomializationSingleModelAndDirected k Ω w := by
   classical

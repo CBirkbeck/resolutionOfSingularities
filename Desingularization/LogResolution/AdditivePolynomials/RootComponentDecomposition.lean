@@ -103,12 +103,14 @@ omit [DecidableEq σ] in
 lemma coeff_hasseDeriv (I M : σ →₀ ℕ) (f : MvPowerSeries σ R) :
     coeff M (Desingularization.LogResolution.DeckTransformations.hasseDeriv I f) = (∏ s, (((M s + I s).choose (I s) : ℕ) : R)) * coeff (M + I) f := rfl
 
+omit [DecidableEq σ] in
 lemma hasseDeriv_sum {ι : Type*} (s : Finset ι) (I : σ →₀ ℕ) (f : ι → MvPowerSeries σ R) :
     Desingularization.LogResolution.DeckTransformations.hasseDeriv I (∑ i ∈ s, f i) = ∑ i ∈ s, Desingularization.LogResolution.DeckTransformations.hasseDeriv I (f i) := by
   ext M
   rw [coeff_hasseDeriv, map_sum, map_sum, Finset.mul_sum]
   rfl
 
+omit [DecidableEq σ] in
 lemma hasseDeriv_monomial_mul_pow_char_pow (N : ℕ) (J L : σ →₀ ℕ) (hL : ∀ s, L s < p ^ N) (g : MvPowerSeries σ R) :
     Desingularization.LogResolution.DeckTransformations.hasseDeriv L (monomial J 1 * g ^ p ^ N) = if L ≤ J then
       C (∏ s, (((J s).choose (L s) : ℕ) : R)) * (monomial (J - L) 1 * g ^ p ^ N) else 0 := by

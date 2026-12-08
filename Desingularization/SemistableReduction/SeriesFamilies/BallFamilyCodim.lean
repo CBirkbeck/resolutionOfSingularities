@@ -42,6 +42,7 @@ theorem mem_of_isBallLocalization (hb : BirationalAlgebra.SubalgebraSpectrumProp
     simpa using this
   exact Algebra.subset_adjoin hint
 
+omit [Desingularization.PerfectBaseField k] in
 theorem ballFamilyCodimLE_of_codimLEAtNonunitCenter (hb : BirationalAlgebra.SubalgebraSpectrumProperties k) (hM : BirationalAlgebra.NormalizedBlowupModelProperties k) (hlf : LocalizationProperties k) (hCodimZeroOfUnitRadius : CodimZeroOfUnitRadius k) (hrtc : CodimLEOfCodAt k)
     (hstep : CodimLEAtNonunitCenter k) : BallFamilyCodimLE k := by
   intro A B i T N s V C c J' c' E m hset happ hcod hE hEpr hyp u hu

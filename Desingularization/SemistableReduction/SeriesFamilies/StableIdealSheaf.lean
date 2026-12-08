@@ -6,6 +6,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem stableIdealSheafProperties_of_closureExtension (hB : SubalgebraSpectrumProperties k) (hV : NormalVarietyProperties k) (hI : CoherentIdealProperties k) (hIc : IntegralClosureProperties k) (hT : HasTorusPresentations k) (hK : CoeffPreservationProperties k)
     (hA : CoeffSpanProperties k) (hC : PresentationChainWordProperties k) (hM : NormalizedBlowupModelProperties k) (hCG : ClosureExtensionProperties k) : StableIdealSheafProperties k :=
   ⟨StrictStability.isStrictlyStable_iff k hT hIc,

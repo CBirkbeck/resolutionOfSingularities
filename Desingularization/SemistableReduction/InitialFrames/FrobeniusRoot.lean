@@ -42,6 +42,7 @@ lemma eq_of_pow_prime_pow_eq {x y : Q} (h : x ^ p ^ e = y ^ p ^ e) : x = y := by
   exact (iterateFrobeniusEquiv Q p e).injective h
 
 include hc in
+omit [CharP P p] in
 lemma frobeniusRootFun_pow_prime_pow_of_eq_subst (f g : O) (h : (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P) ^ p ^ e = subst c (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P)) :
     frobeniusRootFun hO e hroot ξ f ^ p ^ e = ξ g := by
   rw [frobeniusRootFun_pow_prime_pow, frobeniusSubstPreimage_eq hO hc e hroot f g h]

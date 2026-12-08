@@ -84,6 +84,7 @@ noncomputable def mapSubstAlgHom {w : Fin j → Desingularization.Nonarchimedean
       show MvPowerSeries.substAlgHom hs (C a) = C a
       rw [MvPowerSeries.substAlgHom_apply, MvPowerSeries.subst_C] }
 
+omit [IsUltrametricDist P] in
 lemma mapSubstAlgHom_apply {w : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hs : HasSubst w)
     (T' : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P →ₐ[P] MvPowerSeries (Fin j) (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :
     mapSubstAlgHom hs T' g = MvPowerSeries.map (MvPowerSeries.substAlgHom hs).toRingHom (T' g) := rfl

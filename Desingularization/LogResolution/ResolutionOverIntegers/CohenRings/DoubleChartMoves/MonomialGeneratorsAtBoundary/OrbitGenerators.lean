@@ -50,6 +50,7 @@ omit [Fact (Nat.Prime p)] in
 theorem span_orbitGenerators_eq_map : Ideal.span (↑(orbitGenerators D M₀ O) : Set (OrbitRing D M₀)) = (Ideal.span (O.Xs : Set D.S₁)).map (toOrbitRing D M₀) := by
   rw [Ideal.map_span, Finset.coe_image]
 
+omit [Fact (Nat.Prime p)] in
 theorem map_sup_truncationIdeal_le_span_orbitGenerators : (Ideal.span (O.Xs : Set D.S₁) ⊔ truncationIdeal p D M₀).map (toOrbitRing D M₀) ≤
     Ideal.span (↑(orbitGenerators D M₀ O) : Set (OrbitRing D M₀)) := by
   rw [Ideal.map_sup, span_orbitGenerators_eq_map]

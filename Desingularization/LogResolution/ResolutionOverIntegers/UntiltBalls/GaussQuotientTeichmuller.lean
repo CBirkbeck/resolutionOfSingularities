@@ -43,6 +43,7 @@ theorem p_ne_zero (V : PerfectCompleteValuation p O) : (p : WittVector p O) ≠ 
   rw [h, zero_coeff] at h1
   exact zero_ne_one h1
 
+omit [CharP O p] [PerfectRing O p] in
 theorem teichmuller_ne_zero {a : O} (ha : a ≠ 0) : (WittVector.teichmuller p a) ≠ 0 := by
   intro h
   apply ha

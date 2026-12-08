@@ -37,6 +37,7 @@ theorem pMonomial_mul_mem_span (K : Subfield Ω) {j : ℕ} (s : Fin j → Ω) (h
   rw [this]
   exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨L, rfl⟩)
 
+omit [CharP Ω p] in
 theorem mul_mem_span_pMonomial (K : Subfield Ω) {j : ℕ} (s : Fin j → Ω) (hs : ∀ i, s i ^ p ∈ K) {x y : Ω}
     (hx : x ∈ Submodule.span K (Set.range (pMonomial (p := p) s)))
     (hy : y ∈ Submodule.span K (Set.range (pMonomial (p := p) s))) :
@@ -128,6 +129,7 @@ theorem linearIndependent_pMonomial_cons (K : Subfield Ω) {j : ℕ} (s : Fin j 
   rw [← Fin.cons_self_tail I]
   exact hJ _ _
 
+omit [CharP Ω p] in
 theorem span_pMonomial_le_span_pMonomial_cons (K : Subfield Ω) (x : Ω) {j : ℕ} (s : Fin j → Ω) :
     Submodule.span K (Set.range (pMonomial (p := p) s)) ≤
       Submodule.span K (Set.range (pMonomial (p := p) (Fin.cons x s : Fin (j + 1) → Ω))) := by
@@ -136,6 +138,7 @@ theorem span_pMonomial_le_span_pMonomial_cons (K : Subfield Ω) (x : Ω) {j : �
   refine ⟨Fin.cons ⟨0, hp.out.pos⟩ J, ?_⟩
   rw [pMonomial_cons]; simp
 
+omit [CharP Ω p] in
 theorem head_mem_span_pMonomial_cons (K : Subfield Ω) (x : Ω) {j : ℕ} (s : Fin j → Ω) :
     x ∈ Submodule.span K (Set.range (pMonomial (p := p) (Fin.cons x s : Fin (j + 1) → Ω))) := by
   refine Submodule.subset_span ⟨Fin.cons ⟨1, hp.out.one_lt⟩ (fun _ => ⟨0, hp.out.pos⟩), ?_⟩

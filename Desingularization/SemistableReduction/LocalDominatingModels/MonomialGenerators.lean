@@ -34,6 +34,7 @@ theorem spanIn_union_spanIn {S : Subalgebra k K} (T₁ T₂ : Set K) :
   unfold Desingularization.LogRegularModels.spanIn
   rw [Submodule.span_union, Submodule.span_union, Submodule.span_eq, Submodule.span_eq]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isGeneratedBy_mulIdeal (L : LocalAlgebraInputs k) {X : Desingularization.LogRegularModels.Model k K} (hX : Desingularization.LogRegularModels.IsNormalVariety X) {S : Subalgebra k K} (hS : BirationalAlgebra.IsLocalSubalgebra S)
     (hb : ∃ R ∈ X, Desingularization.LogRegularModels.Dominates S R) {I J : Desingularization.LogRegularModels.IdealSheaf k K} {T₁ T₂ : Set K} (h₁ : IsGeneratedBy X I S T₁) (h₂ : IsGeneratedBy X J S T₂) :
     IsGeneratedBy X (mulIdeal I J) S (T₁ * T₂) := by
@@ -42,6 +43,7 @@ theorem isGeneratedBy_mulIdeal (L : LocalAlgebraInputs k) {X : Desingularization
   unfold mulIdeal
   rw [h₁, h₂, spanIn_mul_spanIn]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isGeneratedBy_addIdeal (L : LocalAlgebraInputs k) {X : Desingularization.LogRegularModels.Model k K} (hX : Desingularization.LogRegularModels.IsNormalVariety X) {S : Subalgebra k K} (hS : BirationalAlgebra.IsLocalSubalgebra S)
     (hb : ∃ R ∈ X, Desingularization.LogRegularModels.Dominates S R) {I J : Desingularization.LogRegularModels.IdealSheaf k K} {T₁ T₂ : Set K} (h₁ : IsGeneratedBy X I S T₁) (h₂ : IsGeneratedBy X J S T₂) :
     IsGeneratedBy X (addIdeal I J) S (T₁ ∪ T₂) := by
@@ -90,6 +92,7 @@ theorem integralClosureIdeal_spanIn (R : Subalgebra k K) (T : Set K) : Desingula
   unfold Desingularization.LogRegularModels.integralClosureIdeal Desingularization.LogRegularModels.spanIn
   simp only [Submodule.span_eq]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isLogBlowupPoint_of_isMonomialGenerators (C : NormCalculus k) {j : ℕ} {F : Desingularization.LogRegularModels.TorusInvariantPair k K j} {s s' : Desingularization.LogRegularModels.IdealSheaf k K} (hs : F.IsAdmissibleIdeal F.X s) (hs' : F.IsAdmissibleIdeal F.X s')
     {w : Desingularization.LogRegularModels.SeminormPoint k K} (hw : w ∈ F.tube F.X) {R S : Subalgebra k K} (hR : IsCenterOnNormalizedBlowup F s w R) (hS : IsCenterOnNormalizedBlowup F s' w S)
     (hd : Desingularization.LogRegularModels.Dominates S R) {T : Set K} (hT : IsMonomialGenerators F.X F.π s' R T) : IsLogBlowupPoint (Desingularization.LogRegularModels.pullback F.X F.π) R S :=

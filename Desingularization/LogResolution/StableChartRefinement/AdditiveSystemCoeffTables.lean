@@ -46,9 +46,11 @@ theorem extendByZero_coe {S : Subalgebra k Ω} (π : S →ₐ[k] Ω) (f : S) : e
   classical
   unfold extendByZero; rw [dite_eq_left f.2]
 
+omit [IsUltrametricDist Ω] [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem extendByZero_zero {S : Subalgebra k Ω} (π : S →ₐ[k] Ω) : extendByZero π 0 = 0 := by
   have := extendByZero_coe π 0; rw [map_zero] at this; exact this
 
+omit [IsUltrametricDist Ω] [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem extendByZero_one {S : Subalgebra k Ω} (π : S →ₐ[k] Ω) : extendByZero π 1 = 1 := by
   have := extendByZero_coe π 1; rw [map_one] at this; exact this
 
@@ -65,6 +67,7 @@ omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem one_lt_inv_gaussRadius : (1 : ℝ) < (Y.ru : ℝ)⁻¹ :=
   one_lt_inv₀ (by exact_mod_cast Y.ru_pos) |>.mpr (by exact_mod_cast Y.ru_lt)
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem norm_le_inv_gaussRadius_of_isGenericParam (Z : GaussExtension Y) (P : ChartDynamics.Point Z) (s : Fin X.e → Ω) (hg : ChartDynamics.IsGenericParam Z P s) (i : Fin X.e) :
     ‖s i‖ ≤ (Y.ru : ℝ)⁻¹ := by
   obtain ⟨h1, h2, -⟩ := hg

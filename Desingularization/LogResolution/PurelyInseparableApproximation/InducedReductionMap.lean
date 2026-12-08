@@ -13,10 +13,12 @@ variable {m : ℕ} {L Q : Type u} [CommRing L] [NormedField Q] [IsUltrametricDis
 abbrev ResidueMvPolynomial (m : ℕ) (Q : Type u) [NormedField Q] [IsUltrametricDist Q] := MvPolynomial (Fin m) (Desingularization.NonarchimedeanAnalysis.NormResidueField Q)
 
 include hr in
+omit [IsUltrametricDist Q] in
 lemma IsFiniteCombination.sub {f f' : MvPowerSeries (Fin m) Q} (hf : IsFiniteCombination ex f) (hf' : IsFiniteCombination ex f') : IsFiniteCombination ex (f - f') := by
   have := hf.add hr (hf'.smul hr (-1)); simpa [sub_eq_add_neg] using this
 
 include hr in
+omit [IsUltrametricDist Q] in
 lemma isFiniteCombination_one : IsFiniteCombination ex (1 : MvPowerSeries (Fin m) Q) := by
   have := isFiniteCombination_generator hr 1; rwa [map_one] at this
 

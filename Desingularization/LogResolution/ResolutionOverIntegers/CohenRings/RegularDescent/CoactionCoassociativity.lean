@@ -46,6 +46,7 @@ theorem algebraMap_iteratedGroupAlgebra_comp (M : ℕ) : (algebraMap (QuotientPo
     algebraMap (QuotientPow C M) (IteratedGroupAlgebra C G M) := by
   ext b; simp [AddMonoidAlgebra.coe_algebraMap]
 
+omit [DecidableEq G] in
 theorem map_definingIdealGroupAlgebra_eq_definingIdealIterated (M : ℕ) : (definingIdealGroupAlgebra C G M).map (algebraMap (QuotientPowGroupAlgebra C G M) (IteratedGroupAlgebra C G M)) = definingIdealIterated C G M := by
   rw [definingIdealGroupAlgebra, Ideal.map_map, algebraMap_iteratedGroupAlgebra_comp]; rfl
 

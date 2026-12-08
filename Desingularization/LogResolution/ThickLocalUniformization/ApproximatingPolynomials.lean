@@ -83,6 +83,7 @@ theorem norm_eval_approxPoly_le_one (hQ : ∀ c, ‖Q c‖ ≤ 1) (y : ι → Ω
     rw [map_mul, map_pow, MvPolynomial.eval_X, norm_mul, norm_pow]
     exact mul_le_one₀ (pow_le_one₀ (norm_nonneg _) (ih _)) (norm_nonneg _) (hy u hu)
 
+omit [Fintype ι] [CommRing κ] in
 theorem norm_eval_approxPoly_sub_eval_le (hQ : ∀ c, ‖Q c‖ ≤ 1) (y y' : ι → Ω) (hy : ∀ u ∈ s, ‖y (σ u)‖ ≤ 1) (hy' : ∀ u ∈ s, ‖y' (σ u)‖ ≤ 1)
     {θ : ℝ} (hθ : 0 ≤ θ) (h : ∀ i, ‖y i - y' i‖ ≤ θ) (n : ℕ) (c : κ) :
     ‖MvPolynomial.eval y (approxPoly p s σ f Q n c) - MvPolynomial.eval y' (approxPoly p s σ f Q n c)‖ ≤ θ := by

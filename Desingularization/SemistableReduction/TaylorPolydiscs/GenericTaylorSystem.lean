@@ -142,7 +142,7 @@ lemma jacobianAtOrigin_genericTaylorSystem (hac : IsAlgClosed P) (t' : Fin n →
   simp only [Matrix.of_apply, RingHom.mapMatrix_apply, Matrix.map_apply, linearTermMatrix]
   exact coeff_single_genericTaylorSystem hj G η Φ hctr ξ hξk hac (t' a) c
 
-omit hξ in
+omit hξ [Fact (Nat.Prime p)] [CharP P p] in
 lemma coe_det_linearTermMatrix (t' : Fin n → L) :
     ((linearTermMatrix hj G η Φ hctr t').det : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = killCompl (baseEmbedding hj) (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian fun a => Φ (t' a)) := by
   have h1 : ((linearTermMatrix hj G η Φ hctr t').det : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = G.O.val (linearTermMatrix hj G η Φ hctr t').det := rfl

@@ -23,6 +23,7 @@ def SncAlongStrata (A : LocalizedFrame k) (φ : IdealSheaf k A.K) {N : ℕ} (E :
 def strataOutside (A : LocalizedFrame k) (φ : IdealSheaf k A.K) (s : ℕ) (D : Set (Subalgebra k A.K)) : Set (Subalgebra k A.K) :=
   {ξ | (∃ r, s + 1 < r ∧ IsStratumGenericPoint A φ ξ r) ∧ ξ ∉ D}
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem strataOutside_finite (hF : StrataFiniteness k) (A : LocalizedFrame k) (φ : IdealSheaf k A.K) {N : ℕ} (E : Fin N → IdealSheaf k A.K) (s : ℕ)
     (D : Set (Subalgebra k A.K)) (hP : IsBoundaryComponentIdeals A φ E) : (strataOutside A φ s D).Finite :=
   (hF A φ hP.phi (isSimpleNormalCrossingsAt_of_isBoundaryComponentIdeals A hP)).2.1.subset (fun _ ⟨⟨r, _, h⟩, _⟩ => ⟨r, h⟩)

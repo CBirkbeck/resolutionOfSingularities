@@ -21,6 +21,7 @@ theorem isPoint_of_mem (hL : CommutativeAlgebraHypotheses k) {W : BirationalSpac
   obtain ⟨A, hA, hRA, -⟩ := hL.var.pt h hR
   exact ⟨A, hA, hRA⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isPoint_of_mem_normalizedBlowup (hL : CommutativeAlgebraHypotheses k) {W : BirationalSpace k K} (h : IsNormalSeparatedVariety W) {J : IdealSheaf k K} (hJ : IsCoherentIdeal W J)
     {R : Subalgebra k K} (hR : R ∈ normalizedBlowup W J) : IsPoint R :=
   isPoint_of_mem hL (hL.normalizedBlowup.var h hJ).1 hR
@@ -30,6 +31,7 @@ theorem isIntegral_mono (hL : CommutativeAlgebraHypotheses k) {A B : Subalgebra 
   rw [hL.base.normal_val] at hz ⊢
   exact fun O hO hBO => hz O hO (h.trans hBO)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem normalization_le_of_le (hL : CommutativeAlgebraHypotheses k) {A R : Subalgebra k K} (hR : IsNormal R) (h : A ≤ R) : GlobalPresentations.normalization A ≤ R := by
   unfold GlobalPresentations.normalization
   rw [Algebra.adjoin_le_iff]
@@ -44,6 +46,7 @@ theorem le_normalization (A : Subalgebra k K) : A ≤ GlobalPresentations.normal
   show IsIntegral A z
   exact isIntegral_algebraMap (R := A) (x := (⟨z, hz⟩ : A))
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem normalization_mono (hL : CommutativeAlgebraHypotheses k) {A B : Subalgebra k K} (h : A ≤ B) : GlobalPresentations.normalization A ≤ GlobalPresentations.normalization B := by
   unfold GlobalPresentations.normalization
   exact Algebra.adjoin_mono fun z hz => isIntegral_mono hL h hz
@@ -60,6 +63,7 @@ theorem apply_le_one_of_hasCenter {w : SeminormPoint k K} {R : Subalgebra k K} (
 
 variable {j : ℕ}
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem idealNorm_pos_exists_generator_eq (hL : CommutativeAlgebraHypotheses k) {F : TorusVarietyWithBoundary k K j} {J : IdealSheaf k K} (hJ : F.IsAdmissibleIdeal F.X J) {w : SeminormPoint k K}
     (hw : w ∈ F.tube F.X) {R : Subalgebra k K} (hR : R ∈ F.X) (hc : w.HasCenterOn R) {T : Set K} (hT : T.Finite)
     (hTne : T.Nonempty) (hTR : T ⊆ R) (hJT : J R = spanIn R T) :
@@ -74,6 +78,7 @@ theorem pullback_boundaryIdeal_eq_span_of_dominates (hL : CommutativeAlgebraHypo
   refine Set.Subset.antisymm (spanIn_mono le_rfl (spanIn_mono hd.1 (subset_spanIn _ _))) ?_
   exact spanIn_mono le_rfl (fun z hz => subset_spanIn S _ (subset_spanIn R₁ {p} hz))
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem mem_monomials_pullback_iff (hL : CommutativeAlgebraHypotheses k) {F : TorusVarietyWithBoundary k K j} {R₁ : Subalgebra k K} (hR₁ : R₁ ∈ F.X) {p : K}
     (hp : F.π R₁ = spanIn R₁ {p}) {S : Subalgebra k K} (hS : IsLocalSubalgebra S) (hd : Dominates S R₁) {m : K} :
     m ∈ monomials (pullback F.X F.π) S ↔ m ∈ S ∧ m ≠ 0 ∧ p ∈ radicalIn S {m} := by

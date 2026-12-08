@@ -40,6 +40,7 @@ theorem mul_pow_mem_pMonomialSumSet {x : A} (hx : x ∈ pMonomialSumSet p t) (c 
 omit [CharP A p] in
 theorem pMonomial_zero : pMonomial p t 0 = 1 := by simp [pMonomial]
 
+omit [CharP A p] in
 theorem pow_char_mem_pMonomialSumSet (c : A) : c ^ p ∈ pMonomialSumSet p t := by
   refine ⟨fun I => if I = 0 then c else 0, ?_⟩
   rw [Finset.sum_eq_single (0 : ι → Fin p)]
@@ -85,6 +86,7 @@ theorem family_mul_mem_pMonomialSumSet (i : ι) {x : A} (hx : x ∈ pMonomialSum
   simp only [Equiv.symm_apply_apply]
   rw [← mul_assoc, key, mul_pow]; ring
 
+omit [CharP A p] in
 theorem family_pow_mul_mem_pMonomialSumSet (i : ι) (n : ℕ) {x : A} (hx : x ∈ pMonomialSumSet p t) : t i ^ n * x ∈ pMonomialSumSet p t := by
   induction n with
   | zero => simpa using hx
@@ -132,6 +134,7 @@ omit [CharP A p] in
 theorem pMonomial_mem_subring (S : Subring A) (ht : ∀ i, t i ∈ S) (I : ι → Fin p) : pMonomial p t I ∈ S :=
   Subring.prod_mem _ fun i _ => Subring.pow_mem _ (ht i) _
 
+omit [CharP A p] in
 theorem mem_subring_of_mem_pMonomialSumSet (S : Subring A) (ht : ∀ i, t i ∈ S) (hS : ∀ c : A, c ^ p ∈ S) {x : A}
     (hx : x ∈ pMonomialSumSet p t) : x ∈ S := by
   obtain ⟨a, rfl⟩ := hx

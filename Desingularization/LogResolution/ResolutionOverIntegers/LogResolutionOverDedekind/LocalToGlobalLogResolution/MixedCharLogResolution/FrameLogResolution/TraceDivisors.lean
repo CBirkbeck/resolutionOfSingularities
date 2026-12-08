@@ -17,6 +17,7 @@ omit [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRi
 theorem mem_modelSpace_of_one_mem_boundaryIdeal {R0 : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K} (hX : R0 ∈ h.F.X) (h1 : (1 : K) ∈ h.F.π R0) : R0 ∈ h.Wa :=
   ((((Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.NormalizedBlowupProperties.blowupModelProperties p).var h.model).2.2.2.2.2 R0).2 ⟨hX, h1⟩).1
 
+omit [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) K] [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem mem_modelSpace_of_mem_divisors {j : Fin (h.m + 1)} {O' : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K} (hO' : O' ∈ h.D j) :
     O' ∈ h.Wa ∧ IsValuationSubalgebra O' ∧ IsNoetherianRing O' := by
   have hd := (h.dd.1 j).2 O' hO'

@@ -78,6 +78,7 @@ end
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] {j : ℕ}
 
+omit [IsUltrametricDist P] in
 lemma constantCoeff_jac (F : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :
     constantCoeff (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian F) = (Matrix.of fun a b => coeff (Finsupp.single b 1) (F a)).det := by
   unfold Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian

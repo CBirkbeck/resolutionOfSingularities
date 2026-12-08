@@ -57,6 +57,7 @@ omit [CharP k p] in
 lemma norm_coeff_map_taylorCompleted_le (x : Y.KKj) (I : Fin n →₀ ℕ) : ‖coeff I (map (E.i : P →+* E.Q) (Y.tayj x))‖ ≤ ‖x‖ := by
   rw [coeff_map]; exact (E.iso _).trans_le (Y.tayj_le x I)
 
+omit [CharP k p] in
 lemma hasBoundedCoeffs_map_taylorCompleted (x : Y.KKj) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (map (E.i : P →+* E.Q) (Y.tayj x)) := ⟨_, norm_coeff_map_taylorCompleted_le Y E x⟩
 
 omit [CharP k p] in

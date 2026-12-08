@@ -40,6 +40,7 @@ noncomputable def compScale {n : ℕ} (ρ : O)
       show ψ (rescaleByTeichmuller ρ (algebraMap (WittVector p O) _ c)) = algebraMap (WittVector p O) (WittVector p O) c
       rw [← MvPowerSeries.c_eq_algebraMap, rescaleByTeichmuller_C, apply_C]; rfl }
 
+omit [CharP O p] [PerfectRing O p] in
 theorem compScale_apply {n : ℕ} (ρ : O)
     (ψ : MvPowerSeries (Fin n) (WittVector p O) →ₐ[WittVector p O] WittVector p O) (f) :
     compScale ρ ψ f = ψ (rescaleByTeichmuller ρ f) := rfl
@@ -61,6 +62,7 @@ theorem coeff_divTeichmullerScale {n : ℕ} (t : O) (G : MvPowerSeries (Fin n) (
       if m = 0 then 0 else (WittVector.teichmuller p t) ^ ((m.sum fun _ k => k) - 1) * coeff m G :=
   rfl
 
+omit [CharP O p] [PerfectRing O p] in
 theorem exists_rescaleByTeichmuller_eq_C_mul {n : ℕ} (t : O) (G : MvPowerSeries (Fin n) (WittVector p O))
     (hG : constantCoeff G = 0) :
     ∃ G' : MvPowerSeries (Fin n) (WittVector p O), rescaleByTeichmuller t G = C (WittVector.teichmuller p t) * G' := by

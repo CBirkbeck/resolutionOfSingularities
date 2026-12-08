@@ -13,6 +13,7 @@ section
 variable (L : CommutativeAlgebraHypotheses k)
 include L
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem pullback_subset_spanIn_of_dominates {j} {F : TorusVarietyWithBoundary k K j} {s : IdealSheaf k K} (hs : F.IsAdmissibleIdeal F.X s) {J : IdealSheaf k K} (hJ : IsCoherentIdeal F.X J)
     {R S : Subalgebra k K} (hR : R ∈ normalizedBlowup F.X s) (lS : BirationalSubalgebras.IsLocalSubalgebra S) (hSR : Dominates S R) :
     pullback F.X J R ⊆ R ∧ (∀ f ∈ pullback F.X J R, f ∈ pullback F.X J S) ∧ pullback F.X J S ⊆ spanIn S (pullback F.X J R) := by

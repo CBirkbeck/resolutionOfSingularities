@@ -26,6 +26,7 @@ lemma coeffNormLeOne_X {σ : Type} (s : σ) : CoeffNormLeOne (X s : MvPowerSerie
   rw [coeff_X]
   split_ifs <;> simp
 
+omit [IsUltrametricDist Q] in
 lemma coeffNormLeOne_liftSubst {S : α → MvPowerSeries β Q} (hS : ∀ l, CoeffNormLeOne (S l)) (o : Option α) : CoeffNormLeOne (liftSubst S o) := by
   cases o with
   | none => exact coeffNormLeOne_X _
@@ -71,6 +72,7 @@ lemma negNoneSubst_eq_smul_X : (negNoneSubst : Option α → MvPowerSeries (Opti
   funext o
   cases o <;> simp [negNoneSubst]
 
+omit [IsUltrametricDist Q] in
 lemma norm_coeff_subst_negNoneSubst (H : MvPowerSeries (Option α) Q) (d : Option α →₀ ℕ) :
     ‖coeff d (subst (negNoneSubst (Q := Q)) H)‖ = ‖coeff d H‖ := by
   rw [negNoneSubst_eq_smul_X, ← rescale_eq_subst, coeff_rescale, norm_mul, Finsupp.prod, norm_prod]

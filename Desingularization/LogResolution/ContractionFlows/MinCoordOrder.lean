@@ -26,6 +26,7 @@ lemma coeffNormLeOne_neg {f : Desingularization.NonarchimedeanAnalysis.Polydisc.
 omit [IsUltrametricDist P] in
 lemma coeffNormLeOne_zero : CoeffNormLeOne (0 : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := fun I => by simp
 
+omit [IsUltrametricDist P] in
 lemma coeffNormLeOne_one : CoeffNormLeOne (1 : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := by simpa using coeffNormLeOne_C (j := j) (a := (1 : P)) (by simp)
 
 lemma coeffNormLeOne_pow {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : CoeffNormLeOne f) (n : ℕ) : CoeffNormLeOne (f ^ n) := by
@@ -76,8 +77,10 @@ lemma order_pow {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscS
   | zero => simp [order_one hord]
   | succ n ih => rw [pow_succ, order_mul hord (coeffNormLeOne_pow hf n) hf, ih]; push_cast; ring
 
+omit [IsUltrametricDist P] in
 lemma order_zero : ord 0 = ⊤ := hord.2.2.1 0 coeffNormLeOne_zero (fun I => by simp)
 
+omit [IsUltrametricDist P] in
 lemma order_C_of_norm_lt_one {a : P} (ha : ‖a‖ < 1) : ord (C a) = ⊤ :=
   hord.2.2.1 _ (coeffNormLeOne_C ha.le) (fun I => by rw [coeff_C]; split_ifs <;> simp [ha])
 

@@ -20,10 +20,12 @@ lemma derivation_apply (f : Desingularization.NonarchimedeanAnalysis.Polydisc.Po
     smul_eq_mul] at h
   exact h
 
+omit [IsUltrametricDist P] in
 lemma derivation_X (m : Fin j) : derivation τ π (X m) = derivCoeff τ π m := by
   rw [derivation_apply]
   simp [MvPowerSeries.pderiv_X, Pi.single_apply]
 
+omit [IsUltrametricDist P] in
 lemma derivation_C (a : P) : derivation τ π (C a) = 0 := by
   rw [derivation_apply]
   simp

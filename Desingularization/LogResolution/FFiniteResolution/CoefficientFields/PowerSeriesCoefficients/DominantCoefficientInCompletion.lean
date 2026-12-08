@@ -51,6 +51,7 @@ private theorem ambientSubring_isRegularLocalRing_and_dominated {κ : Subfield �
     exact map_ringEquiv_maximalIdeal e
   · rw [← ringKrullDim_eq_of_ringEquiv e, hdim]
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem isNoetherianRing_completionSubring (hc : ThickLocalUniformization.IsCompleteValuation w) {κ : Subfield Ω} {l : IntermediateField κ Ω} (S : CoordinateChart p w κ l) :
     ∃ hw : ∀ f : S.ambientSubring, w (f : Ω) ≤ 1, IsNoetherianRing (AdicCompletionMembership.completionSubring w S.ambientSubring hw) := by
   obtain ⟨hreg, hw, hdom, n, v, hsp, hdim⟩ := ambientSubring_isRegularLocalRing_and_dominated S

@@ -106,12 +106,14 @@ lemma optionIndex_none (e : ℕ) (I : α →₀ ℕ) : optionIndex e I none = e 
   rw [Finsupp.embDomain_of_notMem_range]; · simp
   simp
 
+omit [Fintype α] in
 lemma optionIndex_injective (e : ℕ) : Function.Injective (optionIndex (α := α) e) := by
   intro I I' h
   ext l
   have := congrArg (fun d => d (some l)) h
   simpa [optionIndex_some] using this
 
+omit [Fintype α] in
 lemma eq_optionIndex_none_comapDomain (d : Option α →₀ ℕ) :
     d = optionIndex (d none) (Finsupp.comapDomain some d (Option.some_injective α).injOn) := by
   ext o

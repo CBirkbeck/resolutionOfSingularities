@@ -48,7 +48,9 @@ theorem exists_isAffineOpen_mem (x : S) : ∃ U : S.Opens, IsAffineOpen U ∧ x 
   exact ⟨U, hU, hxU⟩
 
 noncomputable def affineOpenNbhd (x : S) : S.Opens := (exists_isAffineOpen_mem x).choose
+omit [IsIntegral S] in
 theorem isAffineOpen_affineOpenNbhd (x : S) : IsAffineOpen (affineOpenNbhd x) := (exists_isAffineOpen_mem x).choose_spec.1
+omit [IsIntegral S] in
 theorem mem_affineOpenNbhd (x : S) : x ∈ affineOpenNbhd x := (exists_isAffineOpen_mem x).choose_spec.2
 end VarietyCharts
 end Desingularization.LogResolution.SchemeModels

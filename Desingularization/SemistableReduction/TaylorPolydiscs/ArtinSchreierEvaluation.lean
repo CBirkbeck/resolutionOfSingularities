@@ -13,6 +13,7 @@ section
 variable {E H : Type u} [NormedField E] [IsUltrametricDist E]
   [NormedField H] [IsUltrametricDist H] [CompleteSpace H] {ι : E →+* H}
 
+omit [IsUltrametricDist E] in
 lemma evalAt_map_artinSchreierSubst (p : ℕ) (a : Fin j) (π : E) {y : Fin j → H} (hy : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc y) (m : Fin j) :
     Desingularization.NonarchimedeanAnalysis.evalTsum y (map ι (artinSchreierSubst p a π m)) = artinSchreierMap p a (ι π) y m := by
   simp only [artinSchreierMap]
@@ -41,6 +42,7 @@ section
 variable {E H : Type u} [NormedField E] [IsUltrametricDist E]
   [NormedField H] [IsUltrametricDist H] [CompleteSpace H]
 
+omit [IsUltrametricDist E] in
 theorem mem_of_evalAt_autFixingOrigin_mem (ι : E →+* H) (hι : IsIsometric ι) (L : Subfield H) (hL : IsClosed (L : Set H))
     (hιL : ∀ a, ι a ∈ L) {v : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j E} (hv : IsAutFixingOrigin v) {e : Fin j → H} (he : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc e)
     (hz : ∀ m, Desingularization.NonarchimedeanAnalysis.evalTsum e (map ι (v m)) ∈ L) : ∀ m, e m ∈ L := by

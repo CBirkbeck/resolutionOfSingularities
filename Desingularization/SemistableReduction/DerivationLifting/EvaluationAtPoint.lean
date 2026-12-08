@@ -29,6 +29,7 @@ lemma evalAt_rename_equiv {ι κ : Type} (e : ι ≃ κ) (c : κ → Q) (f : MvP
   rw [Finsupp.prod_equivMapDomain]
   rfl
 
+omit [IsUltrametricDist Q] [CompleteSpace Q] in
 lemma evalAt_X {σ : Type} [Finite σ] (a : σ → Q) (m : σ) : Desingularization.NonarchimedeanAnalysis.evalTsum a (X m : MvPowerSeries σ Q) = a m := by
   haveI := Fintype.ofFinite σ
   letI : LinearOrder σ := LinearOrder.lift' (Fintype.equivFin σ) (Fintype.equivFin σ).injective

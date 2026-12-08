@@ -28,6 +28,7 @@ theorem one_le_of_mem_support_lawPolynomial (c : Ω) {d : Fin 2 →₀ ℕ} (hd 
   rw [← MvPolynomial.constantCoeff_eq]
   simp [lawPolynomial]
 
+omit [IsUltrametricDist Ω] in
 theorem le_of_mem_support_lawPolynomial_pow (c : Ω) (n : ℕ) {d : Fin 2 →₀ ℕ} (hd : d ∈ (lawPolynomial c ^ n).support) : n ≤ d 0 + d 1 := by
   classical
   induction n generalizing d with

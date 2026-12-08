@@ -53,6 +53,7 @@ theorem mul_mem_idealIntegralClosure_mul (hB : ChartAxioms k) {R : Subalgebra k 
   rintro x ⟨a, ha, b, hb, rfl⟩
   exact Submodule.mul_mem_mul (Submodule.subset_span ha) (Submodule.subset_span hb)
 
+omit [FaithfulSMul k K] in
 theorem span_span_pow_eq_span_pow {R O : Subalgebra k K} (hRO : R ≤ O) (I : Set K) (n : ℕ) :
     Submodule.span O ((Submodule.span R I ^ n : Submodule R K) : Set K) = Submodule.span O I ^ n := by
   rw [Submodule.span_pow, span_span_of_le hRO, Submodule.span_pow]

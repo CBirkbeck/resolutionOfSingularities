@@ -20,6 +20,7 @@ theorem rescaleByPolyradius_algebraMap {n : ℕ} (ρ : Fin n → O) (x : WittVec
   · subst hd; simp
   · rw [mul_zero]
 
+omit [CharP O p] [PerfectRing O p] in
 theorem rescaleByPolyradius_distinguishedPowerSeries {n : ℕ} (ρ : Fin n → O) (π₀ : O) (h : MvPowerSeries (Fin n) (WittVector p O)) :
     rescaleByPolyradius ρ (distinguishedPowerSeries π₀ h) = distinguishedPowerSeries π₀ (rescaleByPolyradius ρ h) := by
   rw [distinguishedPowerSeries, distinguishedPowerSeries, map_sub, map_mul, rescaleByPolyradius_algebraMap, rescaleByPolyradius_algebraMap]
@@ -36,6 +37,7 @@ theorem constantCoeff_algebraMap {n : ℕ} (x : WittVector p O) :
     constantCoeff (algebraMap (WittVector p O) (MvPowerSeries (Fin n) (WittVector p O)) x) = x := by
   rw [← MvPowerSeries.c_eq_algebraMap, constantCoeff_C]
 
+omit [CharP O p] [PerfectRing O p] in
 theorem constantCoeff_distinguishedPowerSeries {n : ℕ} (π₀ : O) (h : MvPowerSeries (Fin n) (WittVector p O)) :
     constantCoeff (distinguishedPowerSeries π₀ h) = (p : WittVector p O) - WittVector.teichmuller p π₀ * constantCoeff h := by
   rw [distinguishedPowerSeries, map_sub, map_mul, constantCoeff_algebraMap, constantCoeff_algebraMap]

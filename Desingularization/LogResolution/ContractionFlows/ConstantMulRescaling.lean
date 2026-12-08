@@ -54,6 +54,7 @@ omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma formalPartialDeriv_C_mul (b : Fin j) (κ : P) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b (C κ * f) = C κ * Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b f := by
   ext K; simp only [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_formalPartialDeriv, coeff_C_mul]; ring
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma jacobian_C_mul (κ : P) (β' : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian (fun m => C κ * β' m) = C (κ ^ j) * Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian β' := by
   unfold Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian
   have : (Matrix.of fun a b => Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b (C κ * β' a)) = (C κ : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) • Matrix.of fun a b => Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b (β' a) := by

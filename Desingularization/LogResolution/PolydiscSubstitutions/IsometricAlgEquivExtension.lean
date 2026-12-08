@@ -72,6 +72,7 @@ noncomputable def hullOfIsometricAlgEquiv {η : K →ₐ[k] Q} {η' : K →ₐ[k
       exact hg.2 _ ⟨h, by simp [hη]⟩
     exact H.inv (extensionOfIsometricAlgEquiv e he E) g hg' r c h
 
+omit [IsUltrametricDist Q] [IsUltrametricDist Q'] in
 lemma hullOfIsometricAlgEquiv_expansion {η : K →ₐ[k] Q} {η' : K →ₐ[k] Q'} {M B₀ B₀' : IntermediateField k K} {m : ℕ}
     (H : PolydiscHull η M B₀ m) (e : Q ≃ₐ[k] Q') (he : ∀ x, ‖e x‖ = ‖x‖) (hη : ∀ h, e (η h) = η' h)
     (hB : B₀' = B₀) (h : M) : (hullOfIsometricAlgEquiv H e he hη hB).ex h = map (e : Q →+* Q') (H.ex h) := rfl

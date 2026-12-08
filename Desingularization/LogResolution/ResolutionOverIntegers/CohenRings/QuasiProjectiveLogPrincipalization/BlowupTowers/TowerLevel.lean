@@ -40,6 +40,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   rw [faithfulSMul_iff_algebraMap_injective, IsScalarTower.algebraMap_eq k K (T.Kf i)]
   exact (algebraMap K (T.Kf i)).injective.comp (FaithfulSMul.algebraMap_injective k K)
 
+omit [IsLocalRing k] [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.RadiusTorsorAtLevel.TorsorPullbackAxioms k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.RadiusTorsorAtLevel.RegularLogResolutionOfTorsor.over_space_of_isOpenSubspace {W Wm : PointSpace k D.K₂} (hWm : D.X2.F.IsBlowupModel Wm) (hWo : IsOpenSubspace W Wm) : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.LiesOver W D.X2.F.X := by
   have := faithfulSMul_extensionField D
   exact Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.TorsorLogResolution.TorusFrameDescent.liesOver_trans (Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.TorsorLogResolution.TorusFrameDescent.liesOver_of_subset hWo.1) ((ModelAxioms.modelProperties k).var hWm).2.2.1.1
@@ -76,6 +77,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     (over_space_of_isOpenSubspace D hWm hWo R hR)
   exact ⟨_, h2.trans e⟩
 
+omit [IsLocalRing k] [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.RadiusTorsorAtLevel.TorsorPullbackAxioms k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.RadiusTorsorAtLevel.RegularLogResolutionOfTorsor.towerLevel_empty {I : IdealSheaf k (T.Kf i)}
     (hStableOnEquivariant : ∀ W : PointSpace k D.K₂, (∃ Wm, D.X2.F.IsBlowupModel Wm ∧ IsOpenSubspace W Wm) → D.X2.F.G.IsCoveredByHomogeneousCharts W → RadiusTorsorTower.IsTorsorEquivariant D V tb W →
       RadiusTorsorTower.IsTorsorStableOn D V tb W (pullback W (RadiusTorsorTower.pullToTorsor D I)))

@@ -17,6 +17,7 @@ omit [IsUltrametricDist K] in
 theorem evalTsum_eq_tsum (a : Fin j → K) (F : MvPowerSeries (Fin j) K) :
     evalTsum a F = ∑' I, coeff I F * monomialEval a I := rfl
 
+omit [IsUltrametricDist K] in
 theorem norm_monomialEval_le_one (a : Fin j → K) (ha : ∀ m, ‖a m‖ ≤ 1) (I : Fin j →₀ ℕ) :
     ‖monomialEval a I‖ ≤ 1 := by
   unfold monomialEval Finsupp.prod

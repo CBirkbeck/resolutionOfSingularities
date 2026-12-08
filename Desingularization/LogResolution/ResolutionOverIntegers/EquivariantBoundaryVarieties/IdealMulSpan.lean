@@ -15,6 +15,7 @@ theorem mul_mem_spanIn_singleton_mul {R : Subalgebra k K} {m m' f g : K} (hf : f
   simp only [Subalgebra.smul_def, smul_eq_mul, Subalgebra.coe_mul]
   ring
 
+omit [FaithfulSMul k K] in
 theorem mul_mem_boundaryMonoid {π : IdealSheaf k K} {R : Subalgebra k K} {m m' : K} (hm : m ∈ boundaryMonoid π R) (hm' : m' ∈ boundaryMonoid π R) :
     m * m' ∈ boundaryMonoid π R := by
   refine ⟨R.mul_mem hm.1 hm'.1, mul_ne_zero hm.2.1 hm'.2.1, fun f hf => ⟨(hm.2.2 hf).1, ?_⟩⟩
@@ -71,6 +72,7 @@ theorem isMonomialIdealAt_idealMul {π I J : IdealSheaf k K} {R : Subalgebra k K
       Submodule.span_le.mpr (fun x hx => hx.1)
     exact this hf
 
+omit [FaithfulSMul k K] in
 theorem idealMul_eq_spanIn_mul_of_eq_spanIn {I J : IdealSheaf k K} {R : Subalgebra k K} {a b : K} (hI : I R = spanIn R {a}) (hJ : J R = spanIn R {b}) :
     idealMul I J R = spanIn R {a * b} := by
   rw [idealMul_eq_span_mul, hI, hJ]

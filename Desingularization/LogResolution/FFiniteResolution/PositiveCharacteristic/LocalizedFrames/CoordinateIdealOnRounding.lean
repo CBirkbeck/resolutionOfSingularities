@@ -32,6 +32,7 @@ theorem isStable_coordinateIdealOnRounding (L : CommutativeAlgebraHypotheses k) 
   (h4 D.B D.B' D.i' D.T D.N' D.s' D.dominatingSpace D.twistedPullbackWeightIdeal D.a D.b D.c D.M 0 D.Cf D.c₀ D.c₁ D.round).2.2.2.1 _
     (D.isStable_pullbackIdeal Fm D.lam_st) (D.isPrincipalAt_pullbackIdeal_coordinate L h4)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_dominates_of_mem_roundingTorusVariety : ∀ R' ∈ D.Cf.X, ∃ R ∈ D.B'.space, Dominates R' R := by
   intro R' hR'
   have h := hR'

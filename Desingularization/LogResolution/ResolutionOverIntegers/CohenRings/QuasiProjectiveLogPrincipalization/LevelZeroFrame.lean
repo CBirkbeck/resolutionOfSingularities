@@ -24,7 +24,7 @@ variable {k : Type u} [CommRing k] [IsDomain k] [IsLocalRing k] [IsNoetherianRin
 omit [CharZero k] [IsLocalRing k] [IsDomain k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.CubeTowerFrames.chartAxioms : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ChartAxioms k := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.chartAxioms_of_isNoetherianRing (k := k)
 
-omit [CharZero k] [IsLocalRing k] in
+omit [CharZero k] [IsLocalRing k] [IsDomain k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.CubeTowerFrames.idealSheafProperties : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IdealSheafProperties k :=
   Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.idealSheafProperties_of_varietyProperties (k := k) chartAxioms (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.gradingProperties_of_chartAxioms (k := k) chartAxioms)
     (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.varietyProperties_of_gradingProperties (k := k) chartAxioms (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.gradingProperties_of_chartAxioms (k := k) chartAxioms))

@@ -65,6 +65,7 @@ omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isOpenIn_space {j} (F : TorusVarietyWithBoundary k K j) : IsOpenIn F.X F.X :=
   ⟨subset_rfl, fun _ hR => L.var.pt F.var hR⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem pullback_boundaryIdeal_subset_spanIn_of_dominates {j} {F : TorusVarietyWithBoundary k K j} {s : IdealSheaf k K} (hs : F.IsAdmissibleIdeal F.X s) {R S : Subalgebra k K}
     (hR : R ∈ normalizedBlowup F.X s) (lS : BirationalSubalgebras.IsLocalSubalgebra S) (hSR : Dominates S R) :
     pullback F.X F.π R ⊆ R ∧ (∀ f ∈ pullback F.X F.π R, f ∈ pullback F.X F.π S) ∧

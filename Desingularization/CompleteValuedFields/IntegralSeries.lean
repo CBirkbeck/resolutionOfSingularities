@@ -38,6 +38,7 @@ lemma jacobian_X : Polydisc.jacobian (fun m => (X m : Polydisc.PolydiscSeries j 
     rw [Matrix.of_apply, formalPartialDeriv_eq_pderiv, MvPowerSeries.pderiv_X, Pi.single_apply, Matrix.one_apply]
   rw [this, Matrix.det_one]
 
+omit [IsUltrametricDist P] in
 lemma hasIntegralCoeffs_iff_isCoeffBoundedPow {f : Polydisc.PolydiscSeries j P} : Polydisc.HasIntegralCoeffs f ↔ IsCoeffBoundedPow 0 1 0 f := isCoeffBoundedPow_exponent_zero_iff.symm
 
 omit [IsUltrametricDist P] in

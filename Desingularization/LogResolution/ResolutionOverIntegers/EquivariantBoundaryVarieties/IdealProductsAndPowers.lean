@@ -39,6 +39,7 @@ theorem idealMul_idealMul_idealPow (I J : IdealSheaf k K) (n : ℕ) (R : Subalge
     idealMul I (idealMul (idealPow I n) J) R = idealMul (idealPow I (n + 1)) J R := by
   rw [idealMul_apply_eq_span_mul, idealMul_apply_eq_span_mul, idealMul_apply_eq_span_mul, idealPow_apply_eq_span_pow, idealPow_apply_eq_span_pow, span_coe_eq, span_coe_eq, span_coe_eq, pow_succ', mul_assoc]
 
+omit [FaithfulSMul k K] in
 theorem le_normalization (A : Subalgebra k K) : A ≤ Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.normalization A := fun x hx =>
   mem_normalization.2 (isIntegral_algebraMap (R := A) (x := ⟨x, hx⟩))
 
@@ -59,6 +60,7 @@ theorem isOpenSubspace_self (hV : VarietyProperties k) {W : PointSpace k K} (hW 
 omit [FaithfulSMul k K] in
 theorem dominates_refl (R : Subalgebra k K) : Dominates R R := ⟨le_rfl, subset_rfl⟩
 
+omit [FaithfulSMul k K] in
 theorem mem_spanIn_of_le {R S : Subalgebra k K} (h : R ≤ S) {A : Set K} {x : K} (hx : x ∈ spanIn R A) :
     x ∈ spanIn S A := by
   unfold spanIn at *

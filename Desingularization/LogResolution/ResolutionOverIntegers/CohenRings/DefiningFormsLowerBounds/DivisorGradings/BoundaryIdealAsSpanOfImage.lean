@@ -105,6 +105,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   refine ⟨R₀, hR₀X, hdom.1, ?_⟩
   rw [hπR1, he, TranscendenceDegree.pullback_eq_of_eq_spanIn hHv hR₀X ⟨{m₁}, (hD.2.2.2.2.2.2.2 R₀ hR₀).1⟩]
 
+omit [IsDomain Λ] [IsNoetherianRing Λ] [CharZero Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.DivisorTorusCoordinates.exists_common_generization_le_ambientPoint {D : DivisorConstructionData Λ p e t} (P : DivisorPointData D) {R : Subalgebra Λ P.K'} (hR : IsLocalSubalgebra R) {Ra Rb : Subalgebra Λ D.S.KY}
     (ha : Ra ∈ D.S.FY.X) (hb : Rb ∈ D.S.FY.X) (haY : Ra ≤ P.ηY) (hbY : Rb ≤ P.ηY)
     (hma : ∀ y : P.ηY, (y : D.S.KY) ∈ Ra → P.ρY y ∈ R) (hmb : ∀ y : P.ηY, (y : D.S.KY) ∈ Rb → P.ρY y ∈ R) :

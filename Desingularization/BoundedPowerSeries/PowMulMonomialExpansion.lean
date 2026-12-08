@@ -24,6 +24,7 @@ section
 variable {κ R : Type u} [Field κ] [CommRing R] [IsDomain R] [Algebra κ R] {p : ℕ} [hp : Fact p.Prime]
   [CharP R p]
 
+omit [IsDomain R] in
 lemma isPowCombination_pow_mul_mul_pow_cons {s : ℕ} (A : Subring R) (w : Fin s → R) (S d : R)
     (hsp : ∀ y ∈ A, IsPowCombination p w A (d ^ p * y)) (e : ℕ) {c : R} (hc : c ∈ A) (k : ℕ) :
     IsPowCombination p (Fin.cons S w : Fin (s + 1) → R) (⊤ : Subring R) (d ^ (p * (e + 1)) * c * S ^ k) := by

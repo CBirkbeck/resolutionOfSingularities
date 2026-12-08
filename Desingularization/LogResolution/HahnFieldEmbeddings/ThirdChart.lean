@@ -24,6 +24,7 @@ omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem variables_mem_centerRing (Z : GaussExtension Y) (hIF : ∀ i, Z.R₁.IsMultipleOfFullMonomial (allGaussVars Z i)) (i : Fin (Z.m + 1)) : allGaussVars Z i ∈ Z.R₁.R :=
   PushedChart.PushedChartHenselizationContains.isMultipleOfFullMonomial_mem_centerRing Z.R₁ (hIF i)
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem extendedPoint_mem_of_mem_adjoin (Z : GaussExtension Y) (G : Set Ω) (hG : G ⊆ adjoinTuple (adjoinTuple K ![Y.u]) Z.b) (f : adjoinTuple (adjoinTuple K ![Y.u]) Z.b)
     (hf : (f : Ω) ∈ Algebra.adjoin k G) (T : Subalgebra k Ω) (hT : ∀ γ ∈ G, extendedPointFun Z γ ∈ T) : Z.Qb f ∈ T := by
   have hle : Algebra.adjoin k G ≤ (T.comap Z.Qb).map (adjoinTuple (adjoinTuple K ![Y.u]) Z.b).val := by

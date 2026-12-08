@@ -139,6 +139,7 @@ lemma isIntegralSeries_C_add_X (c : Q) (hc : ‖c‖ ≤ 1) (i : Fin j) : IsInte
   · split_ifs <;> simp [hc]
   · split_ifs <;> simp
 
+omit [IsUltrametricDist Q] in
 lemma coeff_shiftedMonomial_mul_of_coeff_eq_zero_of_not_dvd (u : Fin j → Q) (I K : Fin j → Fin p) (g : MvPowerSeries (Fin j) Q)
     (hg : ∀ N i, ¬ p ∣ N i → coeff N g = 0) (M : Fin j →₀ ℕ) :
     coeff (finExponentToFinsupp K + p • M) (shiftedMonomial u I * g) = coeff (finExponentToFinsupp K) (shiftedMonomial u I) * coeff (p • M) g := by

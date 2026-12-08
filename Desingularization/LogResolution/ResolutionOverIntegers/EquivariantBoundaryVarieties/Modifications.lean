@@ -9,6 +9,7 @@ omit [FaithfulSMul k K] in
 theorem dominates_trans {R R' R'' : Subalgebra k K} (h1 : Dominates R'' R') (h2 : Dominates R' R) : Dominates R'' R :=
   ⟨h2.1.trans h1.1, h2.2.trans h1.2⟩
 
+omit [FaithfulSMul k K] in
 theorem liesOver_trans {W W' W'' : PointSpace k K} (h1 : LiesOver W'' W') (h2 : LiesOver W' W) : LiesOver W'' W := by
   intro R hR
   obtain ⟨R', hR', d1⟩ := h1 R hR
@@ -36,6 +37,7 @@ theorem isOpenSubspace_self (hV : VarietyProperties k) {W : PointSpace k K} (hW 
 theorem le_of_mem_spec (hB : ChartAxioms k) {A R : Subalgebra k K} (h : R ∈ spec A) : A ≤ R :=
   (hB.spec_iff.1 h).2.1
 
+omit [FaithfulSMul k K] in
 theorem dominates_of_isModification_of_dominates {W W' : PointSpace k K} (hW : IsNormalVariety W) (hM : IsModification W' W) {R R' O : Subalgebra k K}
     (hR : R ∈ W) (hR' : R' ∈ W') (hO : IsValuationSubalgebra O) (dR : Dominates O R) (dR' : Dominates O R') :
     Dominates R' R := by

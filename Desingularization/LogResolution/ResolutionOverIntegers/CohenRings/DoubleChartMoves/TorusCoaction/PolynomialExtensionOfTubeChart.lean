@@ -94,6 +94,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   rw [inv_eq_of_mul_eq_one_right hone]
   exact R.mul_mem c.2 (hDR w.inv.2)
 
+omit [CharP kb p] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.PointsOverCharts.UniformizerNonUnit.not_isUnit_tiltUniformizer (CD : TiltChart TD ek) : ¬ IsUnit CD.D.πRb := fun h => not_isUnit_uniformizer CD (isUnit_uniformizer_of_isUnit_tiltUniformizer CD.D h)
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.PointsOverCharts.UniformizerNonUnit.eq_zero_of_aeval_map_eq_zero {Kb K : Type u} [Field Kb] [Algebra kb Kb] [Field K] [Algebra kb K] (ib : Kb →ₐ[kb] K) {N : ℕ}

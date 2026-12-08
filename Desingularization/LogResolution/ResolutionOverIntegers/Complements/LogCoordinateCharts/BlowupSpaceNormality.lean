@@ -24,6 +24,7 @@ theorem one_mem_spanIn_top_of_ne_zero {S : Set K} {z : K} (hz : z ∈ S) (h0 : z
     show z⁻¹ * z = 1; exact inv_mul_cancel₀ h0
   rw [e] at this; exact this
 
+omit [FaithfulSMul Λ K] in
 theorem nonUnitsIn_top : nonUnitsIn (⊤ : Subalgebra Λ K) = spanIn (⊤ : Subalgebra Λ K) (Set.range (Fin.elim0 : Fin 0 → K)) := by
   ext f
   unfold spanIn; rw [Set.range_eq_empty, Submodule.span_empty]

@@ -23,6 +23,7 @@ lemma isUnitIn_of_mul_left {R : Subalgebra k K} {x y : K} (hx : x ∈ R) (hy : y
   have e : x⁻¹ = y * (x * y)⁻¹ := by rw [mul_inv, mul_left_comm, mul_inv_cancel₀ hy0, mul_one]
   rw [e]; exact R.mul_mem hy h.2.2
 
+omit [FaithfulSMul k K] in
 lemma spanIn_subset_of_le {R S : Subalgebra k K} (h : R ≤ S) (T : Set K) : spanIn R T ⊆ spanIn S T := by
   suffices H : ∀ x, x ∈ Submodule.span R T → x ∈ spanIn S T from fun x hx => H x hx
   intro x hx
@@ -53,10 +54,12 @@ lemma radicalIn_subset_of_le {R S : Subalgebra k K} (h : R ≤ S) (T : Set K) : 
   rintro f ⟨hf, n, hn⟩
   exact ⟨h hf, n, spanIn_subset_of_le h T hn⟩
 
+omit [FaithfulSMul k K] in
 lemma radicalIn_subset_of_subset {R : Subalgebra k K} {T T' : Set K} (h : T ⊆ T') : radicalIn R T ⊆ radicalIn R T' := by
   rintro f ⟨hf, n, hn⟩
   exact ⟨hf, n, spanIn_mono h hn⟩
 
+omit [FaithfulSMul k K] in
 lemma mem_radicalIn_iff_mem_radical_span {R : Subalgebra k K} {T : Set K} (hT : T ⊆ R) (z : R) :
     (z : K) ∈ radicalIn R T ↔ z ∈ (Ideal.span {x : R | (x : K) ∈ T}).radical := by
   have hTi : T = (↑) '' {x : R | (x : K) ∈ T} := by
@@ -87,6 +90,7 @@ lemma spanIn_radicalIn_subset {R : Subalgebra k K} {T : Set K} (hT : T ⊆ R) : 
     rw [Subalgebra.smul_def]
     exact (mem_radicalIn_iff_mem_radical_span hT (r * ⟨x, hx.1⟩)).mpr (Ideal.mul_mem_left _ r h1)
 
+omit [FaithfulSMul k K] in
 lemma eq_zero_of_isUnitIn_zpow {R : Subalgebra k K} {g : K} (hg : g ∈ R) (hg0 : g ≠ 0) (hgU : ¬ IsUnitIn R g)
     {n : ℤ} (h : IsUnitIn R (g ^ n)) : n = 0 := by
   rcases n with n | n
@@ -109,6 +113,7 @@ end
 section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 lemma isUnitIn_pow {R : Subalgebra k K} {x : K} (hx : IsUnitIn R x) (n : ℕ) : IsUnitIn R (x ^ n) := by
   induction n with
   | zero => rw [pow_zero]; exact isUnitIn_one R
@@ -125,6 +130,7 @@ lemma isUnitIn_div_of_isUnitIn_div_common {R : Subalgebra k K} {y c e : K} (hc :
   have e3 : y / c / (e / c) = y / e := by field_simp
   rwa [e3] at h3
 
+omit [FaithfulSMul k K] in
 lemma isUnitIn_of_isUnitIn_div {R : Subalgebra k K} {y e : K} (he : e ≠ 0) (h1 : IsUnitIn R (y / e)) (h2 : IsUnitIn R e) :
     IsUnitIn R y := by
   have h3 := isUnitIn_mul h1 h2

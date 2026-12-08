@@ -19,6 +19,7 @@ theorem inv_mem_of_isUnit {S : Subring K} {a : S} (h : IsUnit a) : (a : K)⁻¹ 
   have e : ((u : S) : K) * ((u⁻¹ : Sˣ) : S) = 1 := by exact_mod_cast congrArg Subtype.val u.mul_inv
   rw [inv_eq_of_mul_eq_one_right e]; exact ((u⁻¹ : Sˣ) : S).2
 
+omit [FaithfulSMul k K] in
 theorem isLocalRing_of_isLocalSubalgebra {R : Subalgebra k K} (h : IsLocalSubalgebra R) : IsLocalRing R :=
   IsLocalRing.of_isUnit_or_isUnit_one_sub_self fun a => by
     rcases h a a.2 with h | h

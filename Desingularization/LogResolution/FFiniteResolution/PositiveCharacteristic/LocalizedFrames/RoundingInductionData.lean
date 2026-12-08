@@ -20,6 +20,7 @@ omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isCenterOnModel_unique (C : OrderCalculus k) {s : IdealSheaf k K} (hs : F.IsAdmissibleIdeal F.X s) {w : SeminormPoint k K} (hw : w ∈ F.tube F.X) {R R' : Subalgebra k K}
     (h : IsCenterOnBlowup F s w R) (h' : IsCenterOnBlowup F s w R') : R = R' := (C.cn.ex hs hw).unique h h'
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isLogRegular_of_isCenterOnModel (C : OrderCalculus k) {s : IdealSheaf k K} (hs : F.IsAdmissibleIdeal F.X s) {w : SeminormPoint k K} (hw : w ∈ F.tube F.X)
     (hg : IsLogRegularAtCenter F s w) {R : Subalgebra k K} (h : IsCenterOnBlowup F s w R) : IsLogRegular (pullback F.X F.π) R := by
   obtain ⟨R', h', g⟩ := hg

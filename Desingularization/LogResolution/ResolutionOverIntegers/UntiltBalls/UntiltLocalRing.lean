@@ -61,6 +61,7 @@ theorem map_residue_teichmuller_add_p_mul (V : PerfectCompleteValuation p O) (b 
       (p : WittVector p (ResidueField O)) * WittVector.map (residue O) z := by
   rw [map_add, map_mul, map_natCast, map_teichmuller, residue_eq_zero_of_v_lt_one V b hb, teichmuller_zero, zero_add]
 
+omit [PerfectRing O p] in
 theorem isUnit_of_isUnit_map_residue (w : WittVector p O) (h : IsUnit (WittVector.map (residue O) w)) :
     IsUnit w := by
   have := charP_residueField (p := p) (O := O)

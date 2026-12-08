@@ -139,6 +139,7 @@ theorem hasPDegree_of_ringEquiv {R S : Type*} [CommRing R] [CommRing S] (e : R �
   have := hu (fun I => e.symm (b I)) (e.injective (by rw [key]; simpa using hb))
   funext I; rw [← this]; simp
 
+omit [CharP Ω p] in
 theorem absoluteCoords_mem_ambientSubring {κ : Subfield Ω} {l : IntermediateField κ Ω} (S : CoordinateChart p w κ l)
     (i : Fin (Desingularization.rationalRank (Desingularization.restrict w l) + S.c + S.s)) : S.absoluteCoords p w i ∈ S.ambientSubring := by
   refine Fin.addCases (fun i => ?_) (fun k => ?_) i

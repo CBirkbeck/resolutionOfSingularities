@@ -31,6 +31,7 @@ def ker (hv : IsBoundedNonarchAbsValue v) : Ideal A where
 omit [FaithfulSMul k K] in
 theorem mem_ker (hv : IsBoundedNonarchAbsValue v) {a : A} : a ∈ ker hv ↔ v a = 0 := Iff.rfl
 
+omit [FaithfulSMul k K] in
 theorem ker_isPrime (hv : IsBoundedNonarchAbsValue v) : (ker hv).IsPrime := by
   refine ⟨?_, fun {a b} h => ?_⟩
   · rw [Ne, Ideal.eq_top_iff_one, mem_ker, hv.one]; exact one_ne_zero
@@ -44,6 +45,7 @@ noncomputable def extendDiv (v : A → ℝ) (x : K) : ℝ := by
   classical
   exact if h : ∃ a b : A, v b ≠ 0 ∧ x = a / b then v h.choose / v h.choose_spec.choose else 0
 
+omit [FaithfulSMul k K] in
 theorem extendDiv_div (hv : IsBoundedNonarchAbsValue v) (a b : A) (hb : v b ≠ 0) : extendDiv v ((a : K) / b) = v a / v b := by
   have h : ∃ a' b' : A, v b' ≠ 0 ∧ (a : K) / b = a' / b' := ⟨a, b, hb, rfl⟩
   unfold extendDiv

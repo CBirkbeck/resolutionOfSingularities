@@ -66,6 +66,7 @@ theorem exists_sub_mem_completionIdeal (sc : LogLiftChart ss Rs) (s : sc.S') :
   rw [show s - sa = u * sc.C'.definingEquation p + sc.C'.monomial ^ 1 * y by rw [hu]; ring, pow_one]
   exact add_mem (Ideal.mul_mem_left _ _ (definingEquation_mem_of_mem _ _ (natCast_mem_completionIdeal _) (monomial_mem_completionIdeal _))) (Ideal.mul_mem_right _ _ (monomial_mem_completionIdeal _))
 
+omit [CharP κ p] [FaithfulSMul ks Ks] in
 theorem le_of_forall_chartOfAffine_mem (sc : LogLiftChart ss Rs) {z z' : Ideal sc.S'} (hz : sc.C'.completionIdeal ≤ z) (hz' : sc.C'.completionIdeal ≤ z')
     (h : ∀ (a : sc.A') s, Ideal.Quotient.mk _ s = sc.familyProperties.ι a → s ∈ z → s ∈ z') : z ≤ z' := fun s hs => by
   obtain ⟨a, sa, h1, h2⟩ := exists_sub_mem_completionIdeal sc s
@@ -93,6 +94,7 @@ theorem span_toRingHom_uniformizer_eq_span_monomial {sc : LogLiftChart ss Rs} (j
   rw [rd.compat _ _ so.hπ.symm, ← jd.sameΦ, show jd.Lo.Φ Co.monomial = (sc.twistedChart Co).monomial * jd.Lo.wπ from jd.Lo.hπ, map_mul,
     Ideal.span_singleton_mul_right_unit (jd.Lo.wπ_unit.map _)]
 
+omit [CharP κ p] [FaithfulSMul ko Ko] [FaithfulSMul ks Ks] in
 theorem finiteType_comp_quotient_uniformizer {sc : LogLiftChart ss Rs} (jd : JacobianData V b sc Co) (rd : ChartMapData so Ro sc) :
     ((Ideal.Quotient.mk (Ideal.span {rd.ρ (Subalgebra.inclusion rd.le so.π)})).comp rd.ρ).FiniteType := by
   classical

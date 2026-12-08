@@ -32,6 +32,7 @@ lemma exists_map_eq_of_coeff_mem_range {R : Type*} [CommRing R] (ψ : R →+* κ
     exact ⟨r, hr⟩
   exact (mem_lifts F).1 hl
 
+omit [IsAlgClosed κ] in
 lemma eval₂RingHom_injective_of_not_mem_closure {R : Type*} [CommRing R] {ψ : R →+* κ} (hψ : Function.Injective ψ)
     {T : Set κ} (hT : ∀ r, ψ r ∈ (AlgebraicIndependent.matroid L κ).closure T) {t : κ}
     (ht : t ∉ (AlgebraicIndependent.matroid L κ).closure T) :
@@ -65,6 +66,7 @@ lemma det_mem_autClosure {e : ℕ} {T : Set κ} (A : Matrix (Fin e) (Fin e) κ)
   ext i l
   exact mem_autClosure.1 (hA i l) σ hσ
 
+omit [IsAlgClosed κ] in
 lemma mem_closure_of_mem_adjoin_closureField {S T : Set κ} (hST : S ⊆ T) {ι : Type*} {y : ι → κ} (hy : range y ⊆ T)
     {z : κ} (hz : z ∈ IntermediateField.adjoin (closureField L S) (range y)) :
     z ∈ (AlgebraicIndependent.matroid L κ).closure T := by

@@ -99,6 +99,7 @@ section
 variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] [Field K'] [Algebra k K']
   [Algebra K K'] [IsScalarTower k K K'] {p : ℕ} [Fact p.Prime] {π : IdealSheaf k K} {U : PointSpace k K}
 
+omit [FaithfulSMul k K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses.NonunitsIdeal.exists_unit_mul_monomial_of_mul_eq_pow (hPF : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.LogCoordIsUnitOrPrime k) (c : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ZariskiChart p π U) {l : ℕ} (v : Fin l → K') (hv : AlgebraicIndependent K v)
     (Q : Ideal (adjoinVars c.A v)) (hQ : Q.IsPrime) (m : K') (hmR : m ∈ localizationAt (adjoinVars c.A v) Q) (hm0 : m ≠ 0) (N : ℕ)
     (r : K') (hr : r ∈ localizationAt (adjoinVars c.A v) Q)

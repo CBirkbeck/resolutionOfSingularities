@@ -15,6 +15,7 @@ omit [IsUltrametricDist Q] [CompleteSpace Q] in
 lemma admissible_of_admissible_zero {ρ : ℝ} (hρ0 : 0 ≤ ρ) {V : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q} (h : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst 0 V) : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst ρ V :=
   fun m => ⟨(h m).1, (h m).2.trans hρ0⟩
 
+omit [CompleteSpace Q] in
 lemma comp_eq_subst_of_admissible_zero {V : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q} (h : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst 0 V) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q) : Desingularization.NonarchimedeanAnalysis.Polydisc.comp V f = subst V f :=
   Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_eq_subst (constantCoeff_eq_zero_of_admissible_zero h) f
 
@@ -24,6 +25,7 @@ lemma constantCoeff_comp_of_admissible_zero {V : Fin j → Desingularization.Non
   have hz : (fun m => constantCoeff (V m)) = fun _ => (0 : Q) := funext (constantCoeff_eq_zero_of_admissible_zero h)
   rw [hz, evalAt_zero]
 
+omit [CompleteSpace Q] in
 lemma eq_of_subst_eq_subst {W : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q} (hW : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst 0 W)
     (hsup : ∀ g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g → Desingularization.NonarchimedeanAnalysis.supNorm (subst W g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q) = Desingularization.NonarchimedeanAnalysis.supNorm g) {x y : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q} (hx : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs x)
     (hy : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs y) (h : (subst W x : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q) = subst W y) : x = y := by

@@ -90,6 +90,7 @@ omit [IsUltrametricDist F] in
 theorem evalPoint_C {e : ℕ} (Q : v.integer →+* F) (s : Fin e → F) (r : v.integer) : Desingularization.HenselianFunctions.evalPoint Q s (C r) = Q r := by
   simp [Desingularization.HenselianFunctions.evalPoint]
 
+omit [IsUltrametricDist F] in
 theorem evalPoint_comp_C {e : ℕ} (Q : v.integer →+* F) (s : Fin e → F) :
     (Desingularization.HenselianFunctions.evalPoint Q s).comp (C : v.integer →+* MvPolynomial (Fin e) v.integer) = Q := by
   ext r; exact evalPoint_C Q s r

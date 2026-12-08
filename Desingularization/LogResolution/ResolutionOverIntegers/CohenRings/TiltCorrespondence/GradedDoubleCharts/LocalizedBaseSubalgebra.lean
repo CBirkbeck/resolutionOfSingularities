@@ -47,12 +47,14 @@ omit [Fact (Nat.Prime p)] [Algebra Λ K₁] [Algebra Λ K₂] [Algebra K K₁] [
 theorem fiberCoords_mem_localizedBaseSubalgebra (k) : fiberCoords K₂ f z k ∈ localizedBaseSubalgebra X ι zc f z I lam :=
   Algebra.subset_adjoin (Or.inr ⟨k, rfl⟩)
 
+omit [Fact (Nat.Prime p)] [Algebra Λ K₁] [Algebra Λ K₂] [Algebra K K₁] [IsScalarTower Λ K K₁] [IsScalarTower Λ K₁ K₂] [IsScalarTower Λ K₂ K₃] in
 theorem algebraMap_f_mem_localizedBaseSubalgebra (k : Fin (e₁ + e₂)) :
     algebraMap K₂ K₃ (algebraMap K₁ K₂ (f k)) ∈ localizedBaseSubalgebra X ι zc f z I lam := by
   have := fiberCoords_mem_localizedBaseSubalgebra (ι := ι) (zc := zc) (I := I) (lam := lam) (X := X) (f := f) (z := z)
     (finSumFinEquiv (Sum.inl k))
   simpa [fiberCoords] using this
 
+omit [Fact (Nat.Prime p)] [Algebra Λ K₁] [Algebra Λ K₂] [Algebra K K₁] [IsScalarTower Λ K K₁] [IsScalarTower Λ K₁ K₂] [IsScalarTower Λ K₂ K₃] in
 theorem z_mem_localizedBaseSubalgebra (k : Fin (e₃ + e₄)) : z k ∈ localizedBaseSubalgebra X ι zc f z I lam := by
   have := fiberCoords_mem_localizedBaseSubalgebra (ι := ι) (zc := zc) (I := I) (lam := lam) (X := X) (f := f) (z := z)
     (finSumFinEquiv (Sum.inr k))
@@ -79,6 +81,7 @@ omit [Fact (Nat.Prime p)] in
 theorem algebraMap_mem_of_mem (hA₃ : zh.A = awayMixedLaurentExtension zc₂.A h₂ z) {x : K₂} (hx : x ∈ zc₂.A) : algebraMap K₂ K₃ x ∈ zh.A := by
   rw [hA₃]; exact algebraMap_mem_awayMixedLaurentExtension z (HomogeneousOutside.le_adjoinInverse _ _ hx)
 
+omit [Fact (Nat.Prime p)] in
 theorem algebraMap_algebraMap_mem_of_mem_adjoinInverse (hA₂ : zc₂.A = Algebra.adjoin Λ (((mapToExtensionField (K' := K₂) (Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.adjoinInverse A₁ a) : Subalgebra Λ K₂) : Set K₂) ∪
       {x | ∃ i ∈ I, x = lam i ∨ x = (lam i)⁻¹} ∪ {x | ∃ i ∉ I, x = X i ∨ x = (X i)⁻¹}))
     (hA₃ : zh.A = awayMixedLaurentExtension zc₂.A h₂ z) {x : K₁} (hx : x ∈ Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.adjoinInverse A₁ a) :

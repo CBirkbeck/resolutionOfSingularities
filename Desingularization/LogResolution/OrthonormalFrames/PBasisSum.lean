@@ -42,6 +42,7 @@ omit [DecidableEq σ] in
 lemma norm_toCompletion_constBounded (a : N) : ‖toCompletion σ N (constBounded σ N a)‖ = ‖a‖ := by
   rw [norm_toCompletion]; exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_C a
 
+omit [DecidableEq σ] in
 lemma charP_completion : CharP (completion σ N) p := by
   have hinj : Function.Injective ((toCompletion σ N).comp (constBounded σ N)) := by
     rw [injective_iff_map_eq_zero]

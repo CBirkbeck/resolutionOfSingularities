@@ -123,6 +123,7 @@ lemma pderivBounded_coordinate (m m' : Fin j) : pderivBounded G m (G.u m') = if 
   · subst h; simp
   · simp [pderiv_X_of_ne h, h]
 
+omit [IsUltrametricDist P] in
 lemma eq_sum_prod_coordinate_pow_mul_pow (f : G.O) : f = ∑ K : Fin j → Fin p, (∏ m, G.u m ^ (K m : ℕ)) *
     (⟨frobeniusRootComponent (f : MvPowerSeries (Fin j) P) K,
       (G.O_eq _).mpr (hasBoundedCoeffs_frobeniusRootComponent ((G.O_eq _).mp f.2) K)⟩ : G.O) ^ p := by

@@ -17,6 +17,7 @@ theorem secondChartRingHom_mem_chart (Z : GaussExtension Y) (r : centerSubring X
   rw [secondChartRingHom_eq_extendedPoint Z r]
   exact extendedPoint_mem_centerRing_chart Z (centerRing_secondChart_le_thirdChart X r.2)
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem secondChartRingHom_mem_centerSubalgebraAdjoin (Z : GaussExtension Y) (r : centerSubring X.C₂) : secondChartRingHom Y r ∈ centerSubalgebraSupAdjoin Z.R₁ a := centerRing_chart_le_centerSubalgebraAdjoin Z (secondChartRingHom_mem_chart Z r)
 
 omit [Desingularization.LogResolution.IsPerfectPrimeField k] in

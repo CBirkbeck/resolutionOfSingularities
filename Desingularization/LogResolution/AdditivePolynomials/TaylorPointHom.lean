@@ -16,6 +16,7 @@ omit [IsUltrametricDist H] [IsUltrametricDist P] [CompleteSpace P] in
 lemma hasBoundedCoeffs_map_apply (x : H) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (map ι (T x)) :=
   ⟨‖x‖, fun I => by rw [coeff_map, hι]; exact hle x I⟩
 
+omit [IsUltrametricDist H] in
 lemma norm_evalTsum_map_sub_le (hc : ∀ x, constantCoeff (T x) = x) {a : Fin n → P} {ρ : ℝ} (hρ0 : 0 ≤ ρ)
     (hρ1 : ρ < 1) (ha : ∀ i, ‖a i‖ ≤ ρ) (x : H) :
     ‖Desingularization.NonarchimedeanAnalysis.evalTsum a (map ι (T x)) - ι x‖ ≤ ρ * ‖x‖ := by
@@ -48,6 +49,7 @@ noncomputable def taylorPointHom {a : Fin n → P} (ha : ∀ i, ‖a i‖ < 1) :
   map_add' x y := by
     rw [map_add, map_add, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_add ha (hasBoundedCoeffs_map_apply ι hι T hle x) (hasBoundedCoeffs_map_apply ι hι T hle y)]
 
+omit [IsUltrametricDist H] in
 lemma taylorPointHom_apply {a : Fin n → P} (ha : ∀ i, ‖a i‖ < 1) (x : H) :
     taylorPointHom ι hι T hle ha x = Desingularization.NonarchimedeanAnalysis.evalTsum a (map ι (T x)) := rfl
 

@@ -89,6 +89,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   have hLb : localizationAt Rb (I.comap (Subalgebra.inclusion hbQ)) ∈ W := ((hV.gen hW hb).1 ⟨_, inferInstance, rfl⟩).1
   exact hV.dom_eq hW hLa hLb (NormalAffineChart.isLocalSubalgebra_localizationAt inferInstance) (dominates_localizationAt_comap I haQ) (dominates_localizationAt_comap I hbQ)
 
+omit [IsDomain Λ] [IsNoetherianRing Λ] [CharZero Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.DivisorTorusCoordinates.le_ambientPoint_of_map_mem_divisorPoint {D : DivisorConstructionData Λ p e t} (P : DivisorPointData D) {RY : Subalgebra Λ D.S.KY} (hRY : RY ∈ D.S.FY.X) (hle : RY ≤ D.ym.η)
     (hmap : ∀ y : D.ym.η, (y : D.S.KY) ∈ RY → algebraMap D.H.K D.Hp.K (D.ym.ρ y) ∈ P.η) : RY ≤ P.ηY := by
   let φ : D.ym.η →ₐ[Λ] D.Hp.K := (IsScalarTower.toAlgHom Λ D.H.K D.Hp.K).comp D.ym.ρ

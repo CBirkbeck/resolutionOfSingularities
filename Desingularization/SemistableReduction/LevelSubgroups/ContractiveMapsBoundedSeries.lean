@@ -29,6 +29,7 @@ lemma coeff_shiftedPart (f : Desingularization.NonarchimedeanAnalysis.Polydisc.P
     coeff J (shiftedPart f l) = if supportVariable (J + Finsupp.single l 1) (add_single_one_ne_zero l J) = l then
       coeff (J + Finsupp.single l 1) f else 0 := rfl
 
+omit [IsUltrametricDist P] in
 lemma norm_coeff_shiftedPart_le (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (l : Fin j) (J : Fin j →₀ ℕ) :
     ‖coeff J (shiftedPart f l)‖ ≤ ‖coeff (J + Finsupp.single l 1) f‖ := by
   rw [coeff_shiftedPart]; split_ifs <;> simp
@@ -46,6 +47,7 @@ lemma supportVariable_single (l : Fin j) (h : Finsupp.single l 1 ≠ 0) : suppor
   by_contra h'
   exact this (ite_eq_right (Ne.symm h'))
 
+omit [IsUltrametricDist P] in
 lemma constantCoeff_shiftedPart (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (l : Fin j) :
     constantCoeff (shiftedPart f l) = coeff (Finsupp.single l 1) f := by
   rw [← coeff_zero_eq_constantCoeff_apply, coeff_shiftedPart]
@@ -57,6 +59,7 @@ lemma coeff_X_mul_eq_ite (l : Fin j) (g : Desingularization.NonarchimedeanAnalys
     coeff I (X l * g) = if Finsupp.single l 1 ≤ I then coeff (I - Finsupp.single l 1) g else 0 := by
   rw [X_def, coeff_monomial_mul, one_mul]
 
+omit [IsUltrametricDist P] in
 theorem eq_C_add_sum_X_mul_shiftedPart (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :
     f = C (constantCoeff f) + ∑ l, X l * shiftedPart f l := by
   classical
@@ -159,6 +162,7 @@ omit [IsUltrametricDist P] in
 lemma coeff_geometricSeries (b : P) (l : Fin j) (I : Fin j →₀ ℕ) :
     coeff I (geometricSeries b l) = if ∀ m, m ≠ l → I m = 0 then b ^ I l else 0 := rfl
 
+omit [IsUltrametricDist P] in
 lemma one_sub_C_mul_X_mul_geometricSeries (b : P) (l : Fin j) : (1 - C b * X l) * geometricSeries b l = 1 := by
   ext I
   rw [sub_mul, one_mul, mul_assoc, map_sub, coeff_C_mul, coeff_X_mul_eq_ite, coeff_one, coeff_geometricSeries,
@@ -192,6 +196,7 @@ lemma one_sub_C_mul_X_mul_geometricSeries (b : P) (l : Fin j) : (1 - C b * X l) 
     rw [ite_eq_right hA, ite_eq_right hI, ite_eq_right hA']
     split_ifs <;> simp
 
+omit [IsUltrametricDist P] in
 lemma isBdd_geometricSeries {b : P} (hb : ‖b‖ ≤ 1) (l : Fin j) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (geometricSeries b l) :=
   Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_of_norm_coeff_le (C := 1) fun I => by
     rw [coeff_geometricSeries]

@@ -25,6 +25,7 @@ omit [IsUltrametricDist Ω] in
 theorem evalThroughPoint_apply {R : Subalgebra k Ω} {N : ℕ} (P : R →ₐ[k] Ω) (v : Fin N → Ω) (Q : MvPolynomial (Fin N) R) :
     evalThroughPoint P v Q = eval₂ (P : R →+* Ω) v Q := rfl
 
+omit [IsUltrametricDist Ω] in
 theorem evalAt_mem_sup_adjoin (R : Subalgebra k Ω) {N : ℕ} (a : Fin N → Ω) (Q : MvPolynomial (Fin N) R) :
     evalAt R a Q ∈ R ⊔ Algebra.adjoin k (Set.range a) := by
   rw [evalAt_apply, MvPolynomial.eval₂_eq']
@@ -44,6 +45,7 @@ theorem evalAt_injective (R : Subalgebra k Ω) (hRL : ∀ f ∈ R, f ∈ L) {N :
   rw [← evalAt_apply, hQ, nnNorm_zero, nonpos_iff_eq_zero, nnNorm_eq_zero] at h
   rw [MvPolynomial.coeff_zero_apply]; exact_mod_cast h
 
+omit [IsUltrametricDist Ω] in
 theorem sup_adjoin_le_range_evalAt (R : Subalgebra k Ω) {N : ℕ} (a : Fin N → Ω) :
     R ⊔ Algebra.adjoin k (Set.range a) ≤ (evalAt R a).range := by
   intro g hg

@@ -27,6 +27,7 @@ lemma prod_X_comp_pow_eq_monomial (d : σ →₀ ℕ) :
 variable {e}
 
 open Classical in
+omit [Finite σ] in
 lemma coeff_smul_coeff_prod_X_pow_eq_ite (f : MvPowerSeries σ P) (J : τ →₀ ℕ) (d : σ →₀ ℕ) :
     coeff d f • coeff J (d.prod fun s k => (X (e s) : MvPowerSeries τ P) ^ k) =
       if Finsupp.mapDomain e d = J then coeff d f else 0 := by

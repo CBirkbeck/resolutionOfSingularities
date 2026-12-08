@@ -20,8 +20,10 @@ omit [FaithfulSMul k L] [FaithfulSMul k L'] in
 theorem mem_preimage_iff {S : Subalgebra k L'} {z : L} : z ∈ preimage η ρ S ↔ ∃ x : η, ρ x ∈ S ∧ (x : L) = z := by
   simp only [preimage, Subalgebra.mem_map, Subalgebra.mem_comap]; rfl
 
+omit [FaithfulSMul k L] [FaithfulSMul k L'] in
 theorem mem_preimage_of_mem {S : Subalgebra k L'} {x : η} (h : ρ x ∈ S) : (x : L) ∈ preimage η ρ S := mem_preimage_iff.2 ⟨x, h, rfl⟩
 
+omit [FaithfulSMul k L] [FaithfulSMul k L'] in
 theorem mem_of_mem_preimage {S : Subalgebra k L'} {x : η} (h : (x : L) ∈ preimage η ρ S) : ρ x ∈ S := by
   obtain ⟨x', hx', e'⟩ := mem_preimage_iff.1 h
   rwa [show x = x' from Subtype.ext e'.symm]

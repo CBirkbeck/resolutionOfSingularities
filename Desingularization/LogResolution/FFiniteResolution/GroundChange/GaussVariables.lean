@@ -339,6 +339,7 @@ omit [IsUltrametricDist P] in
 theorem coe_algebraMap (a : P) : ((algebraMap P G.O a : G.O) : MvPowerSeries (Fin m) P) = C a := by
   rw [Subalgebra.coe_algebraMap, MvPowerSeries.algebraMap_apply]; rfl
 
+omit [IsUltrametricDist P] in
 theorem norm_hullBaseEmbedding (a : P) : ‖hullBaseEmbedding G a‖ = ‖a‖ := by
   show ‖G.ψ (algebraMap P G.O a)‖ = ‖a‖
   rw [G.iso, coe_algebraMap, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_C]
@@ -361,6 +362,7 @@ theorem hullSeriesHom_apply (Ψ : L →ₐ[k] MvPowerSeries (Fin m) P) (hO : ∀
 noncomputable def hullApproxHom (η : L →ₐ[k] P) (κM : Subfield L) : κM →+* G.E :=
   (hullBaseEmbedding G).comp ((η : L →+* P).comp κM.subtype)
 
+omit [IsUltrametricDist P] in
 theorem hullSeriesHom_apply_of_mem {B : IntermediateField k L} {η : L →ₐ[k] P} {Ψ : L →ₐ[k] MvPowerSeries (Fin m) P}
     (hctr : Desingularization.LogResolution.FiberSystems.IsContractingPolydisc B η Ψ) (hO : ∀ h, Ψ h ∈ G.O) (b : L) (hb : b ∈ B) :
     hullSeriesHom G Ψ hO b = hullBaseEmbedding G (η b) := by

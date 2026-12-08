@@ -16,6 +16,7 @@ variable {Λ K Kh : Type u} [CommRing Λ] [Field K] [Field Kh] [Algebra Λ K] [A
   [IsScalarTower Λ K Kh] [FaithfulSMul Λ K] [FaithfulSMul Λ Kh]
 
 open Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.IdealNormDescentAlongLocalProduct in
+omit [FaithfulSMul Λ Kh] in
 theorem comapBase_localizationAt_mem_spec (A : Subalgebra Λ K) {n : ℕ} (z : Fin n → Kh) (hz : AlgebraicIndependent K z)
     {B : Subalgebra Λ Kh} {Q : Ideal B} (hQ : Q.IsPrime) (hAdjoinLe : adjoinCoords A z ≤ B)
     (hrep : ∀ f ∈ localizationAt B Q, ∃ mb mc : MvPolynomial (Fin n) A, mvPolynomialEvalCoords A z mb = f * mvPolynomialEvalCoords A z mc ∧

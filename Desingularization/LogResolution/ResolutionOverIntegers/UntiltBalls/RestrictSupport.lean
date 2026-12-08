@@ -84,6 +84,7 @@ theorem coeff_restrictSupport {n : ℕ} (S : Set (Fin n →₀ ℕ)) (g : MvPowe
     (I : Fin n →₀ ℕ) :
     coeff I (restrictSupport S g) = open Classical in if I ∈ S then coeff I g else 0 := rfl
 
+omit [CharP O p] [PerfectRing O p] in
 theorem hasFiniteSupport_restrictSupport {n : ℕ} {S : Set (Fin n →₀ ℕ)} (hS : S.Finite)
     (g : MvPowerSeries (Fin n) (WittVector p O)) :
     HasFiniteSupport (restrictSupport S g) := by

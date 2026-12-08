@@ -21,6 +21,7 @@ lemma norm_paddedPoint_lt_one (i : Fin n) : ‖paddedPoint (n := n) a'H i‖ < 1
   · exact ha _
   · simp
 
+omit [CompleteSpace P] in
 lemma map_evalTsum_paddedPoint (y : H) : ι (Desingularization.NonarchimedeanAnalysis.evalTsum (paddedPoint (n := n) a'H) (T y)) =
     Desingularization.NonarchimedeanAnalysis.evalTsum (extendBaseByZero hj fun m => ι (a'H m)) (map ι (T y)) := by
   have key := PointwiseOrthonormalFrame.evalTsum_map ι hι (x := paddedPoint (n := n) a'H)

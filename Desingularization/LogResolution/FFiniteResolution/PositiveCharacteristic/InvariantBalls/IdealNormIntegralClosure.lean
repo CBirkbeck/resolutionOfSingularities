@@ -17,6 +17,7 @@ theorem idealNorm_eq_of_integralClosure_eq (hL : BallAppending.CommutativeAlgebr
     ← (hL.valuation_point.norm_ops (I := J) (J := J) hW hJ hJ hw).2.2.2.1]
   exact idealNorm_congr (fun R hR => h R hR) w
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem controlsIdeal_iff_of_integralClosure_eq (hL : BallAppending.CommutativeAlgebraHypotheses k) (hC : BallAppending.OrderCalculus k) (A : LocalizedFrame k) {s I J : IdealSheaf k A.K} (hs : A.F.IsAdmissibleIdeal A.space s)
     (hI : A.F.IsAdmissibleIdeal A.space I) (hJ : A.F.IsAdmissibleIdeal A.space J) (h : ∀ R ∈ A.space, Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.integralClosureIdeal R (I R) = Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.integralClosureIdeal R (J R)) {w : A.Point}
     (hw : w ∈ A.F.tube A.space) (hGd : IsLogRegularAtCenter A.F s w) : A.IsDominatedAt s I w ↔ A.IsDominatedAt s J w := by

@@ -41,6 +41,7 @@ def zeroExponent : Fin l → Fin p := fun _ => ⟨0, hp.out.pos⟩
 omit [CharP L p] in
 theorem basisMonomial_zeroExponent : basisMonomial (p := p) tb zeroExponent = 1 := by simp [basisMonomial, zeroExponent]
 
+omit [CharP L p] in
 theorem hasPBasisExpansion_one : HasPBasisExpansion (p := p) tb B 1 := by
   refine ⟨fun I => if I = zeroExponent then 1 else 0, fun I => by dsimp only; split_ifs <;> simp, ?_⟩
   have : ∀ I : Fin l → Fin p, basisMonomial tb I * (if I = zeroExponent then (1 : L) else 0) ^ p =
@@ -57,6 +58,7 @@ theorem basisMonomial_unitExponent (i : Fin l) : basisMonomial (p := p) tb (unit
   · intro j _ hj; simp [unitExponent, hj]
   · simp
 
+omit [CharP L p] in
 theorem hasPBasisExpansion_generator (htb : ∀ i, tb i ∈ B) (i : Fin l) : HasPBasisExpansion (p := p) tb B (tb i) := by
   refine ⟨fun I => if I = unitExponent i then 1 else 0, fun I => by dsimp only; split_ifs <;> simp, ?_⟩
   have : ∀ I : Fin l → Fin p, basisMonomial tb I * (if I = unitExponent i then (1 : L) else 0) ^ p =

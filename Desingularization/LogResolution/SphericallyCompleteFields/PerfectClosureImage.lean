@@ -65,9 +65,11 @@ def perfectClosureImage (f : N →+* Ω) (K : Subfield N) : Subfield Ω where
     rintro x ⟨e, he⟩
     exact ⟨e, by rw [inv_pow]; exact Subfield.inv_mem _ he⟩
 
+omit [IsUltrametricDist Ω] in
 lemma map_le_perfectClosureImage (f : N →+* Ω) (K : Subfield N) : K.map f ≤ perfectClosureImage p f K :=
   fun x hx => ⟨0, by simpa using hx⟩
 
+omit [IsUltrametricDist Ω] in
 lemma exists_pow_char_pow_eq_of_mem_perfectClosureImage [IsAlgClosed Ω] (f : N →+* Ω) (K : Subfield N) {c : Ω} (hc : c ∈ perfectClosureImage p f K)
     (j : ℕ) : ∃ d ∈ perfectClosureImage p f K, d ^ (p ^ j) = c := by
   obtain ⟨e, he⟩ := hc

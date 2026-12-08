@@ -17,6 +17,7 @@ theorem evalAt_subst {j : ℕ} {w : Fin j → MvPowerSeries σ Q} (h0 : ∀ i, c
   letI : LinearOrder σ := IsWellOrder.linearOrder WellOrderingRel
   exact Desingularization.SemistableReduction.AffinoidFrames.ShiftedMonomials.evalAt_subst h0 h1 hb hf
 
+omit [CompleteSpace Q] in
 theorem norm_evalAt_lt_one {w : MvPowerSeries σ Q} (h0 : constantCoeff w = 0) (h1 : CoeffsNormLeOne w) {b : σ → Q}
     (hb : ∀ m, ‖b m‖ < 1) : ‖Desingularization.NonarchimedeanAnalysis.evalTsum b w‖ < 1 := by
   letI : LinearOrder σ := IsWellOrder.linearOrder WellOrderingRel

@@ -28,6 +28,7 @@ theorem constantCoeff_mk_eq_of_eval₂Hom_sub_mem_pow (G : NaturalPolydiscAlgebr
 noncomputable def zeroSectionModFun (G : NaturalPolydiscAlgebra p B N S₁) (M : ℕ) (z : S₁) : S ⧸ Ideal.span {(p : S), C.monomial} ^ M :=
   Ideal.Quotient.mk _ (MvPolynomial.constantCoeff (Classical.choose (G.c3 M z)))
 
+omit [Fact (Nat.Prime p)] in
 theorem zeroSectionModFun_eq_of_sub_mem_pow (G : NaturalPolydiscAlgebra p B N S₁) (M : ℕ) (z : S₁) (y : MvPolynomial (Fin nB) S)
     (hy : z - MvPolynomial.eval₂Hom G.ι₁ G.bv y ∈ Ideal.span {(p : S₁), G.ι₁ C.monomial} ^ M) :
     zeroSectionModFun G M z = Ideal.Quotient.mk _ (MvPolynomial.constantCoeff y) := by

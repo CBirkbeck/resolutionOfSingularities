@@ -30,6 +30,7 @@ theorem exists_eq_of_mem_adjoinSubfield {y : Ω} (hy : y ∈ adjoinSubfield (K'.
     exact Subfield.mem_map.2 ⟨s i, le_sup_right (a := K') (Subfield.subset_closure ⟨i, rfl⟩), rfl⟩
   exact Subfield.mem_map.1 (h hy)
 
+omit [IsUltrametricDist M] [IsUltrametricDist Ω] in
 theorem isSeparable_map {θ : M} (hsep : IsSeparable (K' ⊔ Subfield.closure (Set.range s) : Subfield M) θ) :
     IsSeparable (adjoinClosure (K'.map ι) (fun i => ι (s i))) (ι θ) := by
   set E := (K' ⊔ Subfield.closure (Set.range s) : Subfield M)
@@ -75,6 +76,7 @@ theorem map_mem_adjoin_of_mem {θ : M} {F : Subfield M} (hF : F = K' ⊔ Subfiel
       · exact IntermediateField.algebraMap_mem (Kc⟮ι θ⟯) (⟨ι (s i), apply_mem_adjoinClosure i⟩ : Kc)
   exact h hx
 
+omit [IsUltrametricDist M] in
 theorem exists_mem_norm_sub_lt_of_mem_adjoin (hι : ∀ x, ‖ι x‖ = ‖x‖) {θ : M} {F : Subfield M}
     (hF : F = K' ⊔ Subfield.closure (insert θ (Set.range s)))
     (hint : IsIntegral (adjoinClosure (K'.map ι) (fun i => ι (s i))) (ι θ)) {z : Ω}

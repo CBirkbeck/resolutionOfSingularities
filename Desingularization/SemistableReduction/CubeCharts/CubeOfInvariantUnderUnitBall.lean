@@ -21,6 +21,7 @@ theorem isOpenSubspace_self {K : Type u} [Field K] [Algebra k K] {W : Desingular
   rw [hWs]
   exact Set.mem_biUnion hA hR'
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isStable_integralClosureIdeal_and_normalizedBlowup_eq (hL : Cubes.LocalAlgebraInputs k) (hFC : Cubes.FamilyResults k) (A : LocalizedFrame k) {I : Desingularization.LogRegularModels.IdealSheaf k A.K} (hI : A.IsStable I) :
     A.IsStable (Desingularization.SemistableReduction.BirationalAlgebra.integralClosureIdeal I) ∧ IsStrictlyStable A.c A.space (Desingularization.SemistableReduction.BirationalAlgebra.integralClosureIdeal I) ∧ Desingularization.LogRegularModels.normalizedBlowup A.space (Desingularization.SemistableReduction.BirationalAlgebra.integralClosureIdeal I) = Desingularization.LogRegularModels.normalizedBlowup A.space I := by
   have hInv : IsStable A.c A.space I := ⟨hI.1.1, hI.1.2.1, hI.2⟩

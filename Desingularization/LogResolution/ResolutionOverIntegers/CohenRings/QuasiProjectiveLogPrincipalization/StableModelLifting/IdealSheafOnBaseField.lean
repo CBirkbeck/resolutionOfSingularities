@@ -71,11 +71,13 @@ omit [IsLocalRing k] [FaithfulSMul k K] in
 theorem mapIdealSheaf_idealSheafOnBaseField (b : BaseGermData k p κ t K) (rB : IdealSheaf k (b.T.Kf 0)) : Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.ReductionToBase.ExtensionFieldEquivalence.mapIdealSheaf (idealSheafOnBaseField b rB) = rB :=
   ExtensionFieldTransport.mapIdealSheaf_comapIdealSheaf b.T.base_bij rB
 
+omit [IsLocalRing k] [FaithfulSMul k K] in
 theorem image_algebraMap_idealSheafOnBaseField (b : BaseGermData k p κ t K) (rB : IdealSheaf k (b.T.Kf 0)) (R : Subalgebra k K) :
     algebraMap K (b.T.Kf 0) '' idealSheafOnBaseField b rB R = rB (mapToExtensionField R) := by
   conv_rhs => rw [← mapIdealSheaf_idealSheafOnBaseField b rB]
   rw [Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.ReductionToBase.ExtensionFieldEquivalence.mapIdealSheaf_apply_mapToExtensionField]
 
+omit [IsLocalRing k] [FaithfulSMul k K] in
 theorem isCoherentIdeal_idealSheafOnBaseField (b : BaseGermData k p κ t K) (rB : CubeStableModel b.V t b.B b.T 0) : IsCoherentIdeal b.B.F.X (idealSheafOnBaseField b rB.1) := by
   have h : IsCoherentIdeal (b.T.X' 0).F.X rB.1 := rB.2.1
   rw [b.T.base_X, ← mapIdealSheaf_idealSheafOnBaseField b rB.1] at h

@@ -45,6 +45,7 @@ lemma reducedMonomial_mul_pow_mem_monomialPowSpan (I : σ → Fin p) {c : M} (hc
     · intro J _ hJ; simp [hJ, zero_pow hp.out.ne_zero]
     · simp
 
+omit [CharP M p] in
 lemma prod_pow_mem_monomialPowSpan (hw : ∀ m, w m ∈ F0) (n : σ → ℕ) : ∏ m, w m ^ n m ∈ monomialPowSpan (p := p) F0 w := by
   have hp0 : 0 < p := hp.out.pos
   have : ∏ m, w m ^ n m = reducedMonomial w (fun m => ⟨n m % p, Nat.mod_lt _ hp0⟩) * (∏ m, w m ^ (n m / p)) ^ p := by

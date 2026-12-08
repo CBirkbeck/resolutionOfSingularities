@@ -32,6 +32,7 @@ theorem exists_tensorMapLeft_approx (f : N →ₐ[C] N₂) (hd : ∀ l : N₂, �
     rw [map_add, add_sub_add_comm]
     exact (map_add_le_of_mem_tensorSpectrum hy _ _).trans (max_le (hz' y hy) (hw' y hy))
 
+omit [IsUltrametricDist N] [IsUltrametricDist N₂] [IsUltrametricDist N'] in
 theorem eq_of_comp_tensorMapLeft_eq (f : N →ₐ[C] N₂) (hd : ∀ l : N₂, ∀ ε : ℝ, 0 < ε → ∃ k : N, ‖l - f k‖ < ε)
     {y₁ y₂ : N₂ ⊗[C] N' → ℝ} (h₁ : y₁ ∈ tensorSpectrum C N₂ N') (h₂ : y₂ ∈ tensorSpectrum C N₂ N')
     (h : (fun t => y₁ (tensorMapLeft f t)) = (fun t => y₂ (tensorMapLeft f t))) : y₁ = y₂ := by

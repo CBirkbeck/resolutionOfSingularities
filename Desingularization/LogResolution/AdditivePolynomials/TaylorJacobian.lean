@@ -12,6 +12,7 @@ omit [IsUltrametricDist P] in
 lemma formalPartialDeriv_C_add (k : Fin j) (c : P) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : Desingularization.NonarchimedeanAnalysis.formalPartialDeriv k (C c + f) = Desingularization.NonarchimedeanAnalysis.formalPartialDeriv k f := by
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.formalPartialDeriv_add, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.formalPartialDeriv_eq_pderiv, pderiv_C, zero_add]
 
+omit [IsUltrametricDist P] in
 lemma jacobian_C_add (c : Fin j → P) (σ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :
     jacobian (fun l => C (c l) + σ l) = Matrix.of fun l k => Desingularization.NonarchimedeanAnalysis.formalPartialDeriv k (σ l) := by
   ext l k

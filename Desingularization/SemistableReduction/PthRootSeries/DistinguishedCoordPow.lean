@@ -49,6 +49,7 @@ lemma norm_coeff_hasseDerivAlong_le_normalizingConstant_pow (l : ℕ) (f : Desin
     ‖coeff I (hasseDerivAlong T i (p ^ (N₀ + l)) f)‖ ≤ ‖L.κ ^ p ^ l‖ := by
   rw [norm_pow]; exact hst l f hf I
 
+omit [IsUltrametricDist P] [Infinite P] in
 lemma normalizedIterDeriv_distinguished_coord_pow (l : ℕ) : normalizedIterDeriv T i p (N₀ + l) (L.κ ^ p ^ l) (L.e L.m₀ ^ p ^ l) = 1 := by
   rw [normalizedIterDeriv_apply, hasseDerivAlong_distinguished_coord_pow H i N₀ L hst, smul_eq_C_mul, ← map_mul, inv_mul_cancel₀ (normalizingConstant_pow_ne_zero H i N₀ L hst l),
     map_one]
@@ -61,6 +62,7 @@ lemma mem_integralLevelSubring_succ_of_normalizedIterDeriv_eq_zero (l : ℕ) (x 
   rw [normalizedIterDeriv_apply] at hd
   exact (smul_eq_zero.1 hd).resolve_left (inv_ne_zero (normalizingConstant_pow_ne_zero H i N₀ L hst l))
 
+omit [CharP P p] [Infinite P] in
 lemma normalizedIterDeriv_eq_zero_of_mem_succ (l : ℕ) (x : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (hx : x ∈ integralLevelSubring T i p (N₀ + (l + 1))) :
     normalizedIterDeriv T i p (N₀ + l) (L.κ ^ p ^ l) x = 0 := by
   rw [normalizedIterDeriv_apply, ← add_assoc] at *

@@ -116,6 +116,7 @@ theorem toGradedCompletion_apply (q : MvPolynomial (Fin N) A) :
   rw [e]
   exact Ideal.Quotient.lift_mk _ _ _
 
+omit [IsNoetherianRing A] [IsDomain S] in
 theorem toGradedCompletion_injective (hhom : (RingHom.ker φ.toRingHom).IsHomogeneous
     (MvPolynomial.homogeneousSubmodule (Fin N) A)) : Function.Injective (toGradedCompletion φ hφ) := by
   rw [injective_iff_map_eq_zero]

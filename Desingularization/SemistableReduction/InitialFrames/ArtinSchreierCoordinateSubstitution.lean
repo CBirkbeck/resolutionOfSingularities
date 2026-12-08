@@ -17,6 +17,7 @@ lemma hasSubst_artinSchreierSubst (p : ℕ) [hp : Fact p.Prime] (a : Fin j) (π 
   · simp [hp.out.ne_zero]
   · simp
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma subst_artinSchreierSubst_of_independentOfVar (p : ℕ) [Fact p.Prime] {a : Fin j} (π : P) {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hF : IndependentOfVar a f) :
     subst (UniversalPolydiscs.artinSchreierSubst p a π) f = f := by
   have e0 : subst (fun m => (X m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) f = f := by
@@ -42,6 +43,7 @@ lemma subst_artinSchreierSubst_of_independentOfVar (p : ℕ) [Fact p.Prime] {a :
       exact (Finsupp.mem_support_iff.1 hm) hda
     simp [UniversalPolydiscs.artinSchreierSubst, hma]
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma subst_artinSchreierSubst_X (p : ℕ) [Fact p.Prime] (a : Fin j) (π : P) :
     subst (UniversalPolydiscs.artinSchreierSubst p a π) (X a : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = artinSchreierCoord p a π := by
   rw [subst_X (hasSubst_artinSchreierSubst p a π)]

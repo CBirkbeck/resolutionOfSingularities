@@ -24,6 +24,7 @@ theorem coeffsNormLeOne_mul {p q : L[X]} (hp : CoeffsNormLeOne p) (hq : CoeffsNo
   rw [norm_mul]
   exact mul_le_one₀ (hp _) (norm_nonneg _) (hq _)
 
+omit [IsUltrametricDist L] in
 theorem coeffsNormLeOne_one : CoeffsNormLeOne (1 : L[X]) := by simpa using coeffsNormLeOne_C (L := L) (c := 1) (by simp)
 
 theorem coeffsNormLeOne_pow {p : L[X]} (hp : CoeffsNormLeOne p) (n : ℕ) : CoeffsNormLeOne (p ^ n) := by

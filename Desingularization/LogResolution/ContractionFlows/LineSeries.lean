@@ -21,6 +21,7 @@ omit [Fintype σ] [DecidableEq σ] [IsUltrametricDist P] in
 lemma coeff_lineSeries (φ : σ → MvPowerSeries (Option σ) P) (m : σ) (e : ℕ) :
     PowerSeries.coeff e (lineSeries φ m) = coeff (Finsupp.single none e) (φ m) := PowerSeries.coeff_mk _ _
 
+omit [IsUltrametricDist P] in
 lemma coeff_subst_lineSubst (G : MvPowerSeries (Option σ) P) (e : ℕ) :
     PowerSeries.coeff e (subst (lineSubst (σ := σ)) G) = coeff (Finsupp.single none e) G := by
   classical

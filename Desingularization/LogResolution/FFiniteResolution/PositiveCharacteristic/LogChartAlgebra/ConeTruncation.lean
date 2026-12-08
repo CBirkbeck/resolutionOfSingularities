@@ -37,6 +37,7 @@ lemma ConeTruncationData.smul_sub_weight_smul_mem_closureAddTranslates (h : Cone
       rw [map_add, add_smul, smul_add]; abel
     rw [this]; exact add_mem h1 h2
 
+omit [Fintype ι] in
 lemma ConeTruncationData.weight_eq_of_isFace (h : ConeTruncationData Q G φ W N Γ j) {F : Set (Fin r → ℤ)} (hF : IsFace (saturationAdjoin Q Γ j) F)
     (hFQ : ∀ a ∈ Q, a ∈ F → a = 0) : W j = N := by
   have hjQ := h.hΓQ h.hj

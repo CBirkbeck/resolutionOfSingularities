@@ -38,6 +38,7 @@ theorem evalAt_eq_aeval (w : LocalSeminorm k K) (T : K') (P : (w.R)[X]) :
   rw [aeval_def, eval₂_map]
   rfl
 
+omit [Algebra k K'] [IsScalarTower k K K'] in
 theorem eq_zero_of_evalAt_eq_zero (w : LocalSeminorm k K) {T : K'} (hT : Transcendental K T) {P : (w.R)[X]} (h : evalAt w T P = 0) :
     P = 0 := by
   by_contra hP

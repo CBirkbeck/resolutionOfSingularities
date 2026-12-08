@@ -31,6 +31,7 @@ lemma minpoly_eq_X_pow_sub_C_of_pow_eq {ι : M →ₐ[k] M'} {z : M'} {f : M} (h
     ?_ (monic_X_pow_sub_C _ hp.pos.ne')).symm
   rw [aeval_def, eval₂_sub, eval₂_X_pow, eval₂_C, hz]; simp
 
+omit [CharP M' p] in
 lemma exists_aeval_eq_of_pow_eq {ι : M →ₐ[k] M'} {z : M'} {f : M} (hz : z ^ p = ι f)
     (htop : ι.fieldRange ⊔ IntermediateField.adjoin k {z} = ⊤) (x : M') :
     ∃ q : (ι.fieldRange)[X], aeval z q = x := by

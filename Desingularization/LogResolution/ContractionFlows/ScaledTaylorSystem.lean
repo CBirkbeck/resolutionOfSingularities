@@ -27,6 +27,7 @@ lemma coeff_scaledSystem (κ : E) (m : Fin n) (K : Fin n →₀ ℕ) (hK : K ≠
     coeff K (scaledSystem T bv κ m) = κ⁻¹ * coeff K (T (bv m)) := by
   rw [scaledSystem, coeff_C_mul, taylorSystem, map_sub, coeff_C, ite_eq_right hK, sub_zero]
 
+omit [IsUltrametricDist E] in
 lemma coeff_single_one_scaledSystem (κ : E) (m l : Fin n) :
     coeff (Finsupp.single l 1) (scaledSystem T bv κ m) = (κ⁻¹ • linearPartMatrix T bv) m l := by
   rw [coeff_scaledSystem κ m _ (by simp), Matrix.smul_apply, linearPartMatrix, Matrix.of_apply, smul_eq_mul]

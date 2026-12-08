@@ -100,6 +100,7 @@ include hP in
 theorem logIdealNorm_pow : ∀ {i} (a : LevelIdeal F i) q w, levelLogNorm (levelIdealPow hM a q) w = (q.1 : ℝ) * levelLogNorm a w
   | 0, a, q, w => logNorm_rationalIdealPow hP hM a q w
   | _+1, _, _, w => (w : PEmpty).elim
+omit [FaithfulSMul Λ K] in
 theorem isOpen_levelSeenSet : ∀ {i} (s : LevelModel F i) J, @IsOpen _ (levelTopology F i) (levelSeenSet s J)
   | 0, s, J => isOpen_seenLocus s J
   | _+1, _, _ => @isOpen_empty _ ⊥
@@ -119,6 +120,7 @@ theorem seenLocus_unit_subset_coordIdeal : ∀ {i} (s : LevelModel F i) l, level
   | 0, _, l => l.elim0
   | _+1, _, _ => empty_subset _
 include h in
+omit [FaithfulSMul Λ K] in
 theorem levelSeenSet_trans : ∀ {i} (t s : LevelModel F i) J, levelSeenSet t (levelModelIdeal s) ∩ levelSeenSet s J ⊆ levelSeenSet t J
   | 0, t, s, J => seenLocus_trans h t s J
   | _+1, _, _, _ => inter_subset_left

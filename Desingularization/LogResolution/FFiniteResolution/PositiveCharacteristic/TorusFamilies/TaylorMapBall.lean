@@ -9,6 +9,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem ballProperties_of_taylorMap_logChart (hTP : LogCharts.TaylorMapExistsUniqueAtPoint k) (hLogCoordIsPBasis : LogCharts.LogCoordIsPBasis k) (hMonomialDivUnitMulMonomial : LogCharts.MonomialDivisorEqUnitMulMonomial k) (hLogChartTaylorMapExistsUnique : LogCharts.LogChartTaylorMapExistsUnique k)
     (hCG : LogCharts.LogChartPointHasLogCoord k) (hB : SubalgebraSpecProperties k) (hK : PreservationProperties k) (hSerB : PowerSeriesHomExtensionLaws k) : BallTranslationProperties k where
   pt := LogCoordinateSystems.forall_exists_isLogCoordinateSystem_and_isLogTaylorTranslation_iff k hTP hLogCoordIsPBasis hMonomialDivUnitMulMonomial

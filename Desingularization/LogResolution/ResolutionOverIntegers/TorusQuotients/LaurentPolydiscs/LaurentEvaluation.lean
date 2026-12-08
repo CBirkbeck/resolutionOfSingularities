@@ -17,6 +17,7 @@ theorem laurentEval_single (B : Subalgebra k K) {v : Fin l → K'} (hv : ∀ i, 
   rw [laurentEval, laurentLift_single]
   simp [laurentMonomial]
 
+omit [IsScalarTower k K K'] in
 theorem mul_laurentEval_single_mem_piece (G : TorusGrading k K' l) (B : Subalgebra k K) {v : Fin l → K'} (hv : ∀ i, v i ≠ 0)
     (hdeg : ∀ i, v i ∈ G.pc (Pi.single i 1)) (hK : ∀ f : K, algebraMap K K' f ∈ G.pc 0) (F : K)
     (d : Fin l →₀ ℤ) (β : B) : algebraMap K K' F * laurentEval B v hv (AddMonoidAlgebra.single d β) ∈ G.pc (⇑d) := by

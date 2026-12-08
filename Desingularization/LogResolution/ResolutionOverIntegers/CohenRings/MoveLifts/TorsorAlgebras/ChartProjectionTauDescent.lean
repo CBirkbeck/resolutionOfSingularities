@@ -32,6 +32,7 @@ theorem chartProjectionPoly_denominator (C : Desingularization.LogResolution.Exi
   refine Finset.prod_congr rfl fun i _ => ?_
   simp [varImage, i.2]
 
+omit [Fact (Nat.Prime p)] in
 theorem isUnit_chartProjectionPoly_denominator (C : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S) (r' : ℕ) : IsUnit (projectionPolyHom p C r' (torsorDenominator p C r')) := by
   rw [chartProjectionPoly_denominator]
   exact IsLocalization.Away.algebraMap_isUnit _
@@ -54,6 +55,7 @@ theorem chartSectionPoly_denominator (C : Desingularization.LogResolution.Existe
   congr 1
   exact Finset.prod_coe_sort C.xs (fun x => algebraMap _ (TorsorCoordRing p C r') (X (Sum.inl x) : MvPolynomial (Fin n ⊕ Fin r') (QuotientPMonomial p C)))
 
+omit [Fact (Nat.Prime p)] in
 theorem isUnit_chartSectionPoly_denominator (C : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S) (r' : ℕ) : IsUnit (sectionPolyHom p C r' (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltChartAtlas.torsorDenominator p C C.xs r')) := by
   rw [chartSectionPoly_denominator]
   exact IsLocalization.Away.algebraMap_isUnit _

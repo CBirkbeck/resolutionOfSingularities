@@ -41,6 +41,7 @@ lemma pBasisDist_lt [Nonempty (Fin j)] {H : Type u} [NormedField H] {A B : G.E �
     (h : ∀ m, ‖B (G.ψ (G.u m)) - A (G.ψ (G.u m))‖ < c) : pBasisDist A B < c :=
   (Finset.sup'_lt_iff _).mpr fun m _ => h m
 
+omit [IsUltrametricDist P] [PerfectRing P p] in
 lemma eq_of_pBasisDist_nonpos [Nonempty (Fin j)] {H : Type u} [NormedField H] [IsUltrametricDist H]
     {A B : G.E →+* H} (hB : ∀ x, ‖B x‖ = ‖x‖) (hr : IsAdmissiblePair G β M b s A B) (h0 : pBasisDist A B ≤ 0) : A = B := by
   have := charP_field G
@@ -60,6 +61,7 @@ lemma exists_norm_eq_embedding_algebraMap (hon : ∀ r : ℝ, 0 ≤ r → ∃ c 
     simp [MvPowerSeries.algebraMap_apply]
   rw [this, PolydiscSeriesComposition.supNorm_C, hc]
 
+omit [Fact (Nat.Prime p)] [IsUltrametricDist P] [CharP P p] [PerfectRing P p] in
 lemma eq_apply_coordinate_of_pBasisDist_minimal [Nonempty (Fin j)] {Q : Type u} [NormedField Q] [IsUltrametricDist Q]
     [CompleteSpace Q] [IsAlgClosed Q]
     (hM : M.det ≠ 0) (hs : 0 < s) {T₁ : G.E →+* Q} {ρ₀ : ℝ} {Cr : Set (G.E →+* Q)}
@@ -119,6 +121,7 @@ lemma isAdmissiblePair_of_comp_isometry_eq {H H' : Type u} [NormedField H] [Norm
     (h : IsAdmissiblePair G β M b s S' T') (e1 : σ.comp S = S') (e2 : σ.comp T = T') : IsAdmissiblePair G β M b s S T := by
   subst e1 e2; exact isAdmissiblePair_of_comp_isometry σ hσ hM h
 
+omit [Fact (Nat.Prime p)] [IsUltrametricDist P] [CharP P p] [PerfectRing P p] in
 lemma eq_of_isAdmissiblePair_of_isOrthonormalPBasis {Q : Type u} [NormedField Q] [IsUltrametricDist Q] [CompleteSpace Q] [IsAlgClosed Q]
     (hM : M.det ≠ 0)
     (hAdmissiblePairBound : ∀ L : Subfield Q, IsClosed (L : Set Q) → ∀ A B : G.E →+* L, IsAdmissiblePair G β M b s A B →

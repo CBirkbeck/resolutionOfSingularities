@@ -60,6 +60,7 @@ theorem imageClosedPoint_eq_genericPoint : imageClosedPoint S = genericPoint (no
     exact (toNormalization S).denseRange.closure_range
   exact IsGenericPoint.eq (S := Set.univ) hd (genericPoint_spec (normalization S))
 
+omit [QuasiSeparatedSpace ↥S] in
 theorem imageClosedPoint_specializes_genericPoint : imageClosedPoint S ⤳ genericPoint (normalization S) := by
   rw [imageClosedPoint_eq_genericPoint]
 
@@ -84,6 +85,7 @@ theorem stalkMap_comp_stalkClosedPointToFunctionField_eq_stalkSpecializes (h0 : 
   erw [TopCat.Presheaf.stalkSpecializes_comp]
   rfl
 
+omit [QuasiSeparatedSpace ↥S] in
 theorem stalkMap_stalkSpecializes_comp_eq_stalkToFunctionField (x' : normalization S) (h : imageClosedPoint S ⤳ x') :
     (normalizationMap S).stalkMap x' ≫ (normalization S).presheaf.stalkSpecializes h ≫ stalkClosedPointToFunctionField S = stalkToFunctionField (normalizationMap S x') := by
   rw [← Category.assoc, ← Scheme.Hom.stalkSpecializes_stalkMap, Category.assoc,

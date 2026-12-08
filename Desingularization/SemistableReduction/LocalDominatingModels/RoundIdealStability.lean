@@ -19,6 +19,7 @@ theorem exists_dominates_map_of_isOneVariableCube (hcube : IsOneVariableCube A B
   obtain ⟨R, hR, hd, -⟩ := hR'
   exact ⟨R, hR, hd⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isDeterminedBelow_pullAlong_of_isOneVariableCube (L : LocalAlgebraInputs k) (hcube : IsOneVariableCube A B i T N) {z : Subalgebra k B.K} (hz : BirationalAlgebra.IsLocalSubalgebra z)
     (g : Desingularization.LogRegularModels.IdealSheaf k A.K) : IsDeterminedBelow B.space (pullAlong i A.space g) z :=
   isDeterminedBelow_pullAlong L.var A.F.var (exists_dominates_map_of_isOneVariableCube hcube) (fun _ hR' => isLocalSubalgebra_of_mem_of_isNormalVariety L.base L.var B.F.var hR') hz g
@@ -36,6 +37,7 @@ theorem isStable_pullAlong_of_isOneVariableCube (Fm : CubeTorusBallProperties k)
     B.IsStable (pullAlong i A.space g) :=
   (Fm.cubeProperties _ _ _ _ _ _ hcube).2.2.2.1 g hg
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isStable_principalIdeal_pow (Fm : CubeTorusBallProperties k) (C : NormCalculus k) (hcube : IsOneVariableCube A B i T N) (M : ℕ) : B.IsStable (principalIdeal (T ^ M)) := by
   rw [principalIdeal_pow]; exact ((C.see.st B).2.2 _ _ (isStable_principalIdeal_of_isOneVariableCube Fm hcube) (isStable_principalIdeal_of_isOneVariableCube Fm hcube)).2.2 M
 
@@ -110,6 +112,7 @@ theorem mulIdeal_principalIdeal_pow_pullAlong_eq {z : Subalgebra k B.K} {b : Des
     mulIdeal (principalIdeal (T ^ M)) (pullAlong i A.space b) z = Desingularization.LogRegularModels.spanIn z {T ^ M * g} := by
   unfold mulIdeal principalIdeal; rw [hg, spanIn_mul_spanIn, Set.singleton_mul_singleton]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem wallIdeal_apply_eq_spanIn {z : Subalgebra k B.K} {a b : Desingularization.LogRegularModels.IdealSheaf k A.K} {f g : B.K} (M : ℕ) (hf : pullAlong i A.space a z = Desingularization.LogRegularModels.spanIn z {f})
     (hg : pullAlong i A.space b z = Desingularization.LogRegularModels.spanIn z {g}) : wallIdeal i A.space T M a b z = Desingularization.LogRegularModels.spanIn z ({T ^ M * g} ∪ {f}) := by
   unfold wallIdeal addIdeal; rw [mulIdeal_principalIdeal_pow_pullAlong_eq M hg, hf, spanIn_union_spanIn]

@@ -14,6 +14,7 @@ variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : 
   {ℓA : Fin nA → ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTower p K a FF ℓA} {Y : PushedValuationWithFamilies X}
 variable [Desingularization.LogResolution.IsPerfectPrimeField k]
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem pointsNearExtend : PointsNearExtend (X := X) (Y := Y) := by
   intro Z g E hB hCo hAΩ hAk σ₀ h₀ h₀' π hs t ht
   haveI := hCo

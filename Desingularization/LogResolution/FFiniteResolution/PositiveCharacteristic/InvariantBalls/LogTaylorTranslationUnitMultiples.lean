@@ -22,6 +22,7 @@ omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isUnitMultiple_one {S : Subalgebra k K} (τ : PowerSeriesHom k K σ) : IsUnitMultiple (S : Set K) τ 1 :=
   ⟨1, fun d => by classical rw [coeff_one]; split_ifs <;> simp [one_mem S, zero_mem S], by simp, by simp⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isUnitMultiple_mul {S : Subalgebra k K} {τ : PowerSeriesHom k K σ} {m m' : K} (h : IsUnitMultiple (S : Set K) τ m)
     (h' : IsUnitMultiple (S : Set K) τ m') : IsUnitMultiple (S : Set K) τ (m * m') := by
   obtain ⟨u, hu, hu1, hτ⟩ := h
@@ -84,6 +85,7 @@ theorem hasCoeffsIn_span_of_isUnitMultiple {S : Subalgebra k K} {τ : K → MvPo
   rw [hτ, coeff_C_mul, mem_spanIn_singleton]
   exact ⟨coeff d u, hu d, by ring⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isBoundedOnPolydisc_of_hasCoeffsIn_span (hGaussBoundRules : GaussBoundRules k) {w : SeminormPoint k K} {R : Subalgebra k K} (hc : w.HasCenterOn R) {F : MvPowerSeries σ K}
     {p : K} (hF : HasCoeffsIn (spanIn R {p}) F) (hpR : p ∈ R) {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r ≤ 1) :
     IsBoundedOnPolydisc w (fun _ => r) F (w.v p) := by

@@ -53,6 +53,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   have h2 : e.ρ.toRingHom (p.eval₂ ψ x) = 0 := by rw [h0, map_zero]
   exact this.symm.trans h2
 
+omit [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ] [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.StrictTransform.imageSubalgebra_normalization_le (e : Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.ClosedEmbedding F FY) {B : Subalgebra Λ KY} (hB : B ≤ e.η) :
     imageSubalgebra e (normalization B) ≤ normalization (imageSubalgebra e B) := by
   intro y hy
@@ -64,6 +65,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   rw [← map_natCast (algebraMap Λ L)]
   exact (map_ne_zero_iff _ (FaithfulSMul.algebraMap_injective Λ L)).2 (Nat.cast_ne_zero.2 hp.ne_zero)
 
+omit [IsDomain Λ] [IsNoetherianRing Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.StrictTransform.one_mem_genericLocalRing_of_isAdmissibleIdeal (e : Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.ClosedEmbedding F FY) {J : IdealSheaf Λ KY} (hJ : FY.IsAdmissibleIdeal FY.X J) : (1 : KY) ∈ J e.η := by
   have hpπ : (FY.p : KY) ∈ pullback FY.X FY.π e.η := by
     rw [(Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.idealSheafProperties Λ).pull_self FY.var FY.idl e.mem]; exact FY.pπ _ e.mem

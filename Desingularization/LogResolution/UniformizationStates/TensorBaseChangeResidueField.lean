@@ -42,7 +42,7 @@ theorem tensorBaseChangeResidueField_tmul (e : E) (n : N') :
     tensorBaseChangeResidueField (E := E) hx (e ⊗ₜ n) = e ⊗ₜ toResidueField (isMultiplicativeUltrametricSeminorm_of_mem_tensorSpectrum hx) ((1 : C₁) ⊗ₜ n) := by
   simp [tensorBaseChangeResidueField, tensorProductLift_tmul]
 
-omit [IsUltrametricDist C₁] [IsUltrametricDist N'] in
+omit [IsUltrametricDist C₁] [IsUltrametricDist N'] [IsUltrametricDist E] in
 theorem tensorBaseChangeResidueField_tensorMapLeft (t : C₁ ⊗[C] N') :
     tensorBaseChangeResidueField (E := E) hx (tensorMapLeft (IsScalarTower.toAlgHom C C₁ E) t) =
       (1 : E) ⊗ₜ toResidueField (isMultiplicativeUltrametricSeminorm_of_mem_tensorSpectrum hx) t := by

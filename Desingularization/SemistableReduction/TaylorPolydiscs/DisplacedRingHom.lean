@@ -37,10 +37,12 @@ lemma norm_displacementTerm_le (x : E) (I : σ →₀ ℕ) : ‖displacementTerm
 variable [CompleteSpace R]
 
 include hφ hT hc0 hc hz in
+omit [DecidableEq σ] in
 lemma summable_displacementTerm (x : E) : Summable (displacementTerm φ T z x) :=
   summable_of_norm_le_geometric Finsupp.degree (Finsupp.finite_of_degree_le) hc0 hc (norm_displacementTerm_le φ hφ u T hT z c hc0 hz x)
 
 include hφ hT hc0 hc hz in
+omit [DecidableEq σ] in
 lemma summable_displacementTerm_mul (x y : E) :
     Summable fun kl : (σ →₀ ℕ) × (σ →₀ ℕ) => displacementTerm φ T z x kl.1 * displacementTerm φ T z y kl.2 := by
   refine summable_of_norm_le_geometric (fun kl : (σ →₀ ℕ) × (σ →₀ ℕ) => kl.1.degree + kl.2.degree)

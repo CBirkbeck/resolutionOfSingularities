@@ -6,6 +6,7 @@ universe u
 
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_chart_principal_of_mem_wallQuotientOpen (hB : SubalgebraSpectrumProperties k) (hV : NormalVarietyProperties k) (hI : CoherentIdealProperties k) (hN : NormalizedBlowupChartDescription k) {A : LocalizedFrame k} {N M : ℕ}
     {a b : Desingularization.LogRegularModels.IdealSheaf k A.K} (hsI : Desingularization.LogRegularModels.IsCoherentIdeal A.space (wallQuotientIdeal A N M a b)) (hUo : Desingularization.LogRegularModels.IsOpenSubspace (wallQuotientOpen A N M a b) (Desingularization.LogRegularModels.normalizedBlowup A.space (wallQuotientIdeal A N M a b)))
     (ha : Desingularization.LogRegularModels.IsCoherentIdeal A.space a) (hb : Desingularization.LogRegularModels.IsCoherentIdeal A.space b) {R : Subalgebra k A.K} (hR : R ∈ wallQuotientOpen A N M a b) :

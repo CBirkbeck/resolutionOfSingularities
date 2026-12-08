@@ -12,9 +12,11 @@ omit [FaithfulSMul k K] in
 theorem isUnitIn_inv {R : Subalgebra k K} {a : K} (ha : IsUnitIn R a) : IsUnitIn R a⁻¹ :=
   ⟨ha.2.2, inv_ne_zero ha.2.1, by rw [inv_inv]; exact ha.1⟩
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_div {R : Subalgebra k K} {a b : K} (ha : IsUnitIn R a) (hb : IsUnitIn R b) : IsUnitIn R (a / b) := by
   rw [div_eq_mul_inv]; exact InvariantChartLocalization.isUnitIn_mul ha (isUnitIn_inv hb)
 
+omit [FaithfulSMul k K] in
 theorem inv_mem_of_dominates {R S : Subalgebra k K} (hd : Dominates S R) {x : K} (hx : x ∈ R) (hxS : x⁻¹ ∈ S) : x⁻¹ ∈ R := by
   by_cases h0 : x = 0
   · rw [h0, inv_zero]; exact R.zero_mem

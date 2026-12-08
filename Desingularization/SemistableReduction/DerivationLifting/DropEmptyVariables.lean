@@ -25,6 +25,7 @@ lemma sumElim_id_finZeroElim_injective : Function.Injective (Sum.elim id Fin.eli
   · exact a.elim0
   · exact a.elim0
 
+omit [IsUltrametricDist Q] in
 lemma coeff_embDomain_dropEmptyVars (F : MvPowerSeries (Fin n ⊕ Fin 0) Q) (K : Fin n ⊕ Fin 0 →₀ ℕ) :
     coeff (Finsupp.embDomain ⟨_, sumElim_id_finZeroElim_injective⟩ K) (dropEmptyVars F) = coeff K F := by
   haveI : Filter.TendstoCofinite (Sum.elim id Fin.elim0 : Fin n ⊕ Fin 0 → Fin n) :=

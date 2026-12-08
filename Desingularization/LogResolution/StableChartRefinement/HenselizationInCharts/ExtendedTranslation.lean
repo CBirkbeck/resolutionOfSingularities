@@ -23,6 +23,7 @@ theorem isTightAt_iff {K : IntermediateField k Ω} (A : PowerSeriesFlow K) (t : 
 section
 variable (A : PowerSeriesFlow L) (hr : ∀ i, 0 < r i) (hG : IsGaussPoint (normValuation Ω) L.val b r)
 
+omit [Fact (Nat.Prime (ringExpChar Ω))] in
 theorem norm_expansionCoeff_evalFamily_mul_pow_le {t : ℝ≥0} (hfix : A.IsNormNonincreasingOnDisc t) (p : MvPolynomial (Fin m) L) (e : ℕ) :
     ‖expansionCoeff (extendedTaylorAlgHom A.τ hr hG A.τ0) e (evalFamily b p)‖ * (t : ℝ) ^ e ≤ ‖((evalFamily b p : adjoinFamily L b) : Ω)‖ := by
   rw [expansionCoeff_extendedTaylorAlgHom_evalFamily]
@@ -34,6 +35,7 @@ theorem norm_expansionCoeff_evalFamily_mul_pow_le {t : ℝ≥0} (hfix : A.IsNorm
         mul_le_mul_of_nonneg_right ((isNormNonincreasingOnDisc_iff A t).1 hfix _ _) (by positivity)
     _ ≤ _ := norm_coeff_mul_le_norm_evalFamily hG p d
 
+omit [Fact (Nat.Prime (ringExpChar Ω))] in
 theorem norm_expansionCoeff_evalFamily_mul_pow_lt {t : ℝ≥0} (hfix : A.IsNormNonincreasingOnDisc t) (hnt : ¬ A.IsTightAt t) (p : MvPolynomial (Fin m) L) (hp : evalFamily b p ≠ 0)
     (e : ℕ) (he : 0 < e) :
     ‖expansionCoeff (extendedTaylorAlgHom A.τ hr hG A.τ0) e (evalFamily b p)‖ * (t : ℝ) ^ e < ‖((evalFamily b p : adjoinFamily L b) : Ω)‖ := by

@@ -81,6 +81,7 @@ theorem idealNorm_unitIdeal (L : LocalAlgebraInputs k) {w : A.Point} (hw : w ∈
   obtain ⟨R, hR, c⟩ := hw.2.2
   exact ((L.valuation_point.norm_ops A.F.var h1 h1 hw.2.2).2.2.2.2.2.2 R hR c).2 (one_mem R)
 
+omit [Desingularization.PerfectBaseField k] in
 theorem idealNorm_eq_of_log_eq (L : LocalAlgebraInputs k) {I J : Desingularization.LogRegularModels.IdealSheaf k A.K} (hI : A.F.IsAdmissibleIdeal A.space I) (hJ : A.F.IsAdmissibleIdeal A.space J)
     {w w' : A.Point} (hw : w ∈ A.F.tube A.space) (hw' : w' ∈ A.F.tube A.space)
     (h : Real.log (A.idealNorm I w) = Real.log (A.idealNorm J w')) :

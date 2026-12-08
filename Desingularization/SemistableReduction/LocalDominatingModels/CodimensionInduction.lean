@@ -15,6 +15,7 @@ theorem isGoodAtCenter_of_modelBoundsTaylorNorm (C : NormCalculus k) {A : Locali
     (hw : w ∈ A.F.tube A.space) (h : A.ModelBoundsTaylorNorm s a w) : IsLogRegularAtCenterOnBlowup A.F s w :=
   ((C.see.ops A s a a hs.1 ha.1 ha.1 w hw).2.2.2.2.1) h
 
+omit [Desingularization.PerfectBaseField k] in
 theorem modelBoundsTaylorNorm_self (C : NormCalculus k) {A : LocalizedFrame k} {s a : Desingularization.LogRegularModels.IdealSheaf k A.K} (hs : A.IsStable s) (ha : A.IsStable a) {w : A.Point}
     (hw : w ∈ A.F.tube A.space) (h : A.ModelBoundsTaylorNorm s a w) : A.ModelBoundsTaylorNorm s s w :=
   ((C.see.ops A s a a hs.1 ha.1 ha.1 w hw).2.2.2.2.2 (isGoodAtCenter_of_modelBoundsTaylorNorm C hs ha hw h)).1
@@ -53,6 +54,7 @@ theorem of_codim_of_lower (C : NormCalculus k) (Fm : CubeTorusBallProperties k) 
     | succ m =>
       exact h A m ν hc hL fun B hB hcB => ih B (m + 1) hcB (lower_of_n_eq hB hL)
 
+omit [Desingularization.PerfectBaseField k] in
 theorem eventually_log_sub_mem (L : LocalAlgebraInputs k) {A : LocalizedFrame k} {a b : Desingularization.LogRegularModels.IdealSheaf k A.K} (ha : A.IsStable a) (hb : A.IsStable b) {w : A.Point}
     (hw : w ∈ A.F.tube A.space) {U : Set ℝ} (hU : IsOpen U) (hwU : A.logNorm a w - A.logNorm b w ∈ U) :
     ∃ N, @IsOpen _ A.F.normTopology N ∧ w ∈ N ∧ ∀ w' ∈ N, A.logNorm a w' - A.logNorm b w' ∈ U := by

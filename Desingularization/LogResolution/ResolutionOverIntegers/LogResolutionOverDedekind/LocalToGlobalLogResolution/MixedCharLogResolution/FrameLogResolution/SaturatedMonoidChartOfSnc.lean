@@ -25,6 +25,7 @@ theorem existsDvrLocalizationWithNonUnit : ExistsDvrLocalizationWithNonUnit.{u} 
   obtain ⟨a, b, hb, rfl⟩ := (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.mem_localizationAt hP).1 hy
   exact ⟨a, a.2, b, b.2, (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.AwayLocalization.isUnitIn_localizationAt_iff hP b).2 hb, rfl⟩
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] in
 theorem unitPointsOfLargerMonoidChartMemSpec_of_snc (hS : SncComponentOtherMonomialsUnits.{u} p) : UnitPointsOfLargerMonoidChartMemSpec.{u} p :=
   unitPointsOfLargerMonoidChartMemSpec_of_dvr_of_snc p (existsDvrLocalizationWithNonUnit p) hS
 

@@ -81,6 +81,7 @@ theorem range_single_eq_ker_restrictAway (i : C) :
       simp only [restrictAway, AddMonoidHom.coe_mk, ZeroHom.coe_mk, Pi.zero_apply] at this
       simp [hj, this]
 
+omit [Fintype C] in
 theorem index_eq_index_map_restrictAway_mul_index_comap (i : C) (L : AddSubgroup (C → ℤ)) :
     L.index = (L.map (restrictAway i)).index * (L.comap (AddMonoidHom.single (fun _ : C => ℤ) i)).index := by
   have h1 := AddSubgroup.relIndex_mul_index (le_sup_left : L ≤ L ⊔ (restrictAway i).ker)

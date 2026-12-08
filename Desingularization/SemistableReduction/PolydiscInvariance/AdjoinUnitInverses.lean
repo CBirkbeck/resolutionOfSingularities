@@ -14,6 +14,7 @@ def adjoinUnitInverses : Subalgebra k K' :=
 
 variable {i C chart R1}
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_eq_div_of_mem_adjoinUnitInverses (hAC : chart.map i ≤ C) {y : K'} (hy : y ∈ adjoinUnitInverses i C chart R1) :
     ∃ c ∈ C, ∃ s ∈ chart, Desingularization.LogRegularModels.IsUnitIn R1 s ∧ y = c / i s := by
   unfold adjoinUnitInverses at hy

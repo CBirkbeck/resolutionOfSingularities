@@ -16,6 +16,7 @@ theorem mem_piece_zero_of_zero (G : TorusGrading k K 0) (x : K) : x ∈ G.pc 0 :
   have := G.mul _ _ _ _ ha (G.inv _ _ hb)
   simpa [div_eq_mul_inv] using this
 
+omit [FaithfulSMul k K] in
 theorem isHomogeneousIdeal_of_zero (F : EquivariantBoundaryVariety k K 0) {V : PointSpace k K} {J : IdealSheaf k K} (h : IsCoherentIdeal V J) : F.G.IsHomogeneousIdeal V J := by
   intro A hA _ hAV
   obtain ⟨S, -, hSA, -, hS⟩ := h A hA hAV

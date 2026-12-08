@@ -69,6 +69,7 @@ lemma norm_sum_substHom_mul_taylorEmbedding_eq {r : ℕ} (f : Fin r → G'.O) (y
   rw [e, G.iso]
   exact supNorm_renameSumEmpty hS
 
+omit [CharP P p] in
 lemma norm_substHom_le_norm_sum_mul_taylorEmbedding (hO : T.OrthonormalPreserved) (hbig : Desingularization.NonarchimedeanAnalysis.IsLargeValuedField k P) {r : ℕ} (y : Fin r → T.KK)
     (hy : ∀ s, (y s : P) ∈ T.adjoinClosure ∧ ‖y s‖ ≤ 1)
     (hyo : ∀ c : Fin r → P, (∀ s, c s ∈ T.K') → ∀ s, ‖c s‖ ≤ ‖∑ b, c b * y b‖)

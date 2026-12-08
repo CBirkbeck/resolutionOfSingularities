@@ -77,6 +77,7 @@ theorem eval_ne_zero_iff_isUnitIn (Q : UntiltPoint Vp Λ K) (x : Q.R) : Q.η x �
 noncomputable def evalKernel (Q : UntiltPoint Vp Λ K) {R : Subalgebra Λ K} (h : R ≤ Q.R) : Ideal R :=
   RingHom.ker (Q.η.comp (Subalgebra.inclusion h))
 
+omit [FaithfulSMul Λ K] in
 theorem notMem_evalKernel_iff (Q : UntiltPoint Vp Λ K) {R : Subalgebra Λ K} (h : R ≤ Q.R) (x : R) :
     x ∉ evalKernel Q h ↔ IsUnitIn Q.R (x : K) := by
   rw [evalKernel, RingHom.mem_ker]

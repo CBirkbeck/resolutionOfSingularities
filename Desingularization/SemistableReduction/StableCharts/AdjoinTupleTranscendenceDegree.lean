@@ -40,6 +40,7 @@ theorem coe_image_univ_eq_range {n : ℕ} (f : Fin n → Ω) : ((Finset.univ.ima
   simp
 
 open Classical in
+omit [IsUltrametricDist Ω] in
 theorem trdeg_adjoinTuple_le (L : IntermediateField k Ω) {n : ℕ} (f : Fin n → Ω) :
     Algebra.trdeg k (adjoinTuple L f) ≤ Algebra.trdeg k L + n := by
   have h := Desingularization.SemistableReduction.EquivariantActions.TranslatedPoint.trdeg_sup_adjoin_finset_le L (Finset.univ.image f)

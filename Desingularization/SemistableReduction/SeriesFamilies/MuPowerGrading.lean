@@ -8,6 +8,7 @@ universe u
 
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem existsMuPowerGrading : ExistsMuPowerGrading k := by
   intro A B i μ N hc
   have hμ : Transcendental i.fieldRange μ := hc.indep.transcendental ()

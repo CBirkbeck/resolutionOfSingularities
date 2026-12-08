@@ -13,6 +13,7 @@ noncomputable def coordDeviation (C : StrictLogChart p n S) (C' : StrictLogChart
   if i ∈ C.xs then logCoordFactor C C' L j' J' i - 1
   else J' (L.Φ (C.coord i)) - algebraMap (WittVector p O) _ (j' (L.Φ (C.coord i)))
 
+omit [CharP O p] [PerfectRing O p] in
 theorem constantCoeff_coordDeviation (C : StrictLogChart p n S) (C' : StrictLogChart p n' S') (L : LogLift p C C')
     (j' : S' →+* WittVector p O) (J' : S' →+* MvPowerSeries (Fin n') (WittVector p O))
     (hJ' : IsFormalExpansionMap C' j' J') (i : Fin n) : constantCoeff (coordDeviation C C' L j' J' i) = 0 := by

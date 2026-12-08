@@ -84,6 +84,7 @@ theorem movesBoundaryByUnits_of_isStableIsometricExtension {g : Ω ≃ₐ[k] Ω}
   · rw [norm_div, hg.1, div_self (norm_ne_zero_iff.2 hx)]
   · rw [mul_div_cancel₀ _ hx]
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem movesBoundaryByUnits_symm_of_isStableIsometricExtension {g : Ω ≃ₐ[k] Ω} (hg : IsStableIsometricExtension Z t g₁) (E : ChartDynamics.CompatibleAutomorphisms.InvariantHenselization Z g) (hS' : ∀ f ∈ E.S, g₁.symm f ∈ E.S) :
     E.MovesBoundaryByUnits g₁.symm := by
   intro i

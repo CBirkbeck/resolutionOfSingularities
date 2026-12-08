@@ -29,6 +29,7 @@ theorem span_image_span (i : K →ₐ[k] K') {R : Subalgebra k K} {R0 : Subalgeb
       simpa [Subalgebra.smul_def, map_mul] using this
   · exact Submodule.span_mono (Set.image_mono Submodule.subset_span)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem pullbackIdeal_mulIdeal (L : CommutativeAlgebraHypotheses k) (i : K →ₐ[k] K') {X : BirationalSpace k K} (hX : IsNormalSeparatedVariety X) {R0 : Subalgebra k K'}
     (hl : BirationalSubalgebras.IsLocalSubalgebra R0) (I g : IdealSheaf k K) : pullbackIdeal i X (mulIdeal I g) R0 = mulIdeal (pullbackIdeal i X I) (pullbackIdeal i X g) R0 := by
   by_cases h : ∃ R ∈ X, Dominates R0 (R.map i)
@@ -118,6 +119,7 @@ theorem isPrincipalAt_pullback_powIdeal_zero {K : Type u} [Field K] [Algebra k K
     simp only [powIdeal, pow_zero]
     exact Submodule.mem_one.2 ⟨1, map_one _⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isPrincipalAt_pullback_powIdeal (Cc : OrderCalculus k) (A : LocalizedFrame k) {s s₂ : IdealSheaf k A.K} (hs : A.IsStable s) (hs₂ : A.IsStable s₂) {y : Subalgebra k A.K}
     (hy : y ∈ normalizedBlowup A.space s₂) (h : IsPrincipalAt (pullback A.space s) y) : ∀ d, IsPrincipalAt (pullback A.space (powIdeal s d)) y
   | 0 => isPrincipalAt_pullback_powIdeal_zero s s₂ hy
@@ -134,6 +136,7 @@ theorem exists_finite_span_eq (L : CommutativeAlgebraHypotheses k) {K : Type u} 
   have hAR : Ac ≤ R := ((L.base.spec_iff).1 hRA).2.1
   exact ⟨S, hS, ⟨f, hf⟩, fun x hx => hAR (hSA hx), hJS R hRA⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem idealNorm_mono (L : CommutativeAlgebraHypotheses k) {K : Type u} [Field K] [Algebra k K] {W : BirationalSpace k K} {J J' : IdealSheaf k K}
     (hW : IsNormalSeparatedVariety W) (hJ : IsCoherentIdeal W J) (hJ' : IsCoherentIdeal W J') (hsub : ∀ R ∈ W, J R ⊆ J' R) {w : GlobalPresentations.SeminormPoint k K}
     {R : Subalgebra k K} (hR : R ∈ W) (hc : w.HasCenterOn R) : idealNorm W J w ≤ idealNorm W J' w := by

@@ -9,6 +9,7 @@ namespace Desingularization.SemistableReduction.AlgClosedValuedFields.AlmostOrth
 variable {k : Type u} [Field k] {K : Type u} [Field K] [Algebra k K] (v : Valuation K ℝ≥0)
   {p : ℕ} [Fact p.Prime] [CharP K p]
 
+omit [CharP K p] in
 lemma hasTowerDecomposition_of_le (E : ℕ → IntermediateField k K) (τ : ℕ → K) (c' : ℝ≥0) (N : ℕ)
     (hτp : ∀ i < N, τ i ^ p ∈ E i)
     (hstep : ∀ i < N, ∀ G : Polynomial (E i), G.natDegree < p → ∀ j,

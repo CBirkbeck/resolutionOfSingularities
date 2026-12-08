@@ -41,6 +41,7 @@ end BallCoefficients
 
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem ballPresentationCoeffSmall_of_taylorBall (hLogChartBallPresProps : LogChartBallPresentationProperties k) (hB : BirationalAlgebra.SubalgebraSpectrumProperties k) (hVar : BirationalAlgebra.NormalVarietyProperties k) (hNormBlowupChartDescription : BirationalAlgebra.NormalizedBlowupChartDescription k)
     (hCoherentIdealProperties : BirationalAlgebra.CoherentIdealProperties k) : Desingularization.SemistableReduction.BallFamilies.BallRankConditions.BallPresentationCoeffSmall k := by
   intro A B i T N s V C c J' hset z hz y hy hdom p hp n₁ hn u₁ hu d hd

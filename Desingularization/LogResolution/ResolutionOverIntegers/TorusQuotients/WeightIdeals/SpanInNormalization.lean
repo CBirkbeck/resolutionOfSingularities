@@ -26,6 +26,7 @@ theorem span_spanIn {R₁ R₂ : Subalgebra k K} (h : R₁ ≤ R₂) (S : Set K)
       exact Submodule.smul_mem _ _ ha
   · exact Submodule.span_mono (fun x hx => Submodule.subset_span hx)
 
+omit [FaithfulSMul k K] in
 theorem spanIn_subset_spanIn_of_le {R₁ R₂ : Subalgebra k K} (h : R₁ ≤ R₂) {S : Set K} :
     spanIn R₁ S ⊆ spanIn R₂ S := by
   intro x hx
@@ -74,6 +75,7 @@ theorem mem_of_pow_mem_of_integrallyClosed {R : Subalgebra k K} (hR : ∀ x, IsI
     (hn : 0 < n) (hy : y ^ n ∈ R) : y ∈ R :=
   hR y (IsIntegral.of_pow hn (isIntegral_algebraMap (R := R) (x := (⟨y ^ n, hy⟩ : R))))
 
+omit [FaithfulSMul k K] in
 theorem normalization_le {X R : Subalgebra k K} (h : X ≤ R) (hR : ∀ x, IsIntegral R x → x ∈ R) :
     normalization X ≤ R :=
   Algebra.adjoin_le fun x hx => hR x (Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.NormalizedBlowupModels.NormalizedBlowupEqNormalizationBlowup.isIntegral_of_le h hx)

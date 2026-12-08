@@ -84,6 +84,7 @@ theorem exists_minpoly_coeff_eq_evalTsum_restricted {p : ℕ} [CharP Q p] (hMT :
     rw [this, hce j]
 
 include hζ hψ in
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma eq_of_evalMapRestrictTaylorHom_eq {x y : A} (h : evalMapRestrictTaylorHom hO ζ ψ x = evalMapRestrictTaylorHom hO ζ ψ y) : x = y := by
   have h0 : evalMapRestrictTaylorHom hO ζ ψ (x - y) = 0 := by rw [map_sub, h, sub_self]
   have := norm_evalMapRestrictTaylorHom hO ζ hζ ψ hψ (x - y)
@@ -115,6 +116,7 @@ lemma sum_evalTsum_mul_pow_eq_zero (hAc : IsClosed (A : Set P)) (hw : ∀ l, ‖
   simpa using this
 
 include hζ in
+omit [IsUltrametricDist P] [CompleteSpace P] [CompleteSpace Q] in
 lemma eq_one_of_evalTsum_map_eq_one {E : Type u} [NormedField E] (j : E →+* H) (hG : IsGaussVariables (carrierImage hO ζ) (basisSeriesImage hO ζ (isRestricted_basisSeries ψ hwA)))
     (hj : ∀ x, j x ∈ carrierImage hO ζ) (hjn : ∀ x, ‖j x‖ = ‖x‖)
     {c : MvPowerSeries (Fin m) E} (hc : Desingularization.NonarchimedeanAnalysis.IsRestricted c) (h1 : Desingularization.NonarchimedeanAnalysis.evalTsum (basisSeriesImage hO ζ (isRestricted_basisSeries ψ hwA)) (map j c) = 1) :

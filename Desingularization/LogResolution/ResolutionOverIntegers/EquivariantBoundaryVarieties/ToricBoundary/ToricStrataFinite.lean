@@ -28,6 +28,7 @@ omit [FaithfulSMul k K] in
 lemma isUnitIn_inv {R : Subalgebra k K} {x : K} (hx : IsUnitIn R x) : IsUnitIn R x⁻¹ :=
   ⟨hx.2.2, inv_ne_zero hx.2.1, by rw [inv_inv]; exact hx.1⟩
 
+omit [FaithfulSMul k K] in
 lemma isUnitIn_div {R : Subalgebra k K} {x y : K} (hx : IsUnitIn R x) (hy : IsUnitIn R y) : IsUnitIn R (x / y) := by
   rw [div_eq_mul_inv]; exact isUnitIn_mul hx (isUnitIn_inv hy)
 
@@ -57,6 +58,7 @@ lemma monomial_mem {π : IdealSheaf k K} {A : Subalgebra k K} {r : ℕ} {e : Fin
     (ha : a ∈ Q) : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.LocalToricChart.monomial e a ∈ A := by
   exact hL.2.2.1 a ha
 
+omit [FaithfulSMul k K] in
 lemma isUnitIn_or_mem_spanIn_of_mem_closure {R : Subalgebra k K} {r : ℕ} {e : Fin r → Kˣ} {Gs : Finset (Fin r → ℤ)}
     (hR : ∀ a ∈ AddSubmonoid.closure (Gs : Set (Fin r → ℤ)), Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.LocalToricChart.monomial e a ∈ R) {a : Fin r → ℤ}
     (ha : a ∈ AddSubmonoid.closure (Gs : Set (Fin r → ℤ))) :

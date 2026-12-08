@@ -38,6 +38,7 @@ theorem span_pow_le_one {R : Subalgebra k K} {S : Set K} (hS : S ⊆ R) (n : ℕ
   | zero => simp
   | succ n ih => rw [pow_succ]; exact (mul_le_mul' ih h1).trans (by rw [one_mul])
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem mem_of_mem_powIdeal {R : Subalgebra k K} {I : IdealSheaf k K} (hI : I R ⊆ R) {n : ℕ} {f : K} (hf : f ∈ powIdeal I n R) :
     f ∈ R := by
   have := span_pow_le_one hI n hf

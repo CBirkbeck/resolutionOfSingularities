@@ -21,6 +21,7 @@ omit [Desingularization.PerfectBaseField k] in
 theorem mapsToUnitMultiple_one {S : Subalgebra k K} (τ : SeriesAlgHom k K σ) : MapsToUnitMultiple (S : Set K) τ 1 :=
   ⟨1, fun d => by classical rw [coeff_one]; split_ifs <;> simp [one_mem S, zero_mem S], by simp, by simp⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem mapsToUnitMultiple_mul {S : Subalgebra k K} {τ : SeriesAlgHom k K σ} {m m' : K} (h : MapsToUnitMultiple (S : Set K) τ m)
     (h' : MapsToUnitMultiple (S : Set K) τ m') : MapsToUnitMultiple (S : Set K) τ (m * m') := by
   obtain ⟨u, hu, hu1, hτ⟩ := h
@@ -83,6 +84,7 @@ theorem hasCoeffsIn_spanIn_of_mapsToUnitMultiple {S : Subalgebra k K} {τ : K �
   rw [hτ, coeff_C_mul, mem_spanIn_singleton]
   exact ⟨coeff d u, hu d, by ring⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isBoundedOnPolydisc_of_hasCoeffsIn_spanIn (hWeightedBoundProperties : WeightedBoundProperties k) {w : Desingularization.LogRegularModels.SeminormPoint k K} {R : Subalgebra k K} (hc : w.HasCenter R) {F : MvPowerSeries σ K}
     {p : K} (hF : HasCoeffsIn (Desingularization.LogRegularModels.spanIn R {p}) F) (hpR : p ∈ R) {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r ≤ 1) :
     IsBoundedOnPolydisc w (fun _ => r) F (w.v p) := by

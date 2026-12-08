@@ -25,6 +25,7 @@ def HasHenselRepresentation (B : LetterSetup.GaussBase k κ v (rename Fin.castSu
 theorem evalPoint_C (P : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ) (s : Fin 1 → Desingularization.AbsorbingWords.RealHahnSeries κ) (r : v'.integer) :
     Desingularization.HenselianFunctions.evalPoint (restrictPoint P v'.integer) s (C r) = P r := by simp [Desingularization.HenselianFunctions.evalPoint, restrictPoint]
 
+omit [Algebra k g] in
 theorem valuation_le_one_and_mem_preimageClosure_of_mem_adjoin [IsAlgClosed κ] (hv : ∀ f, v f = v' f)
     (B : LetterSetup.GaussBase k κ v (rename Fin.castSucc (map v'.integer.subtype U₀))) {A : Finset K}
     {p e : ℕ} [Fact p.Prime] [CharP g p] (t : Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.TaylorDatum g p e) (hsA : ∀ b, algebraMap g K (t.s b) ∈ A)

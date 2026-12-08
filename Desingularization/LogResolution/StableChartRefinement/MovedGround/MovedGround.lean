@@ -31,6 +31,7 @@ theorem movedGround_embedding_eq_comp_inclusion (Y : PushedValuation X) (hKess :
     movedGround κg Y.Q = movedGround κg (Y.Q.comp (IntermediateField.inclusion (le_sup_left : adjoinTuple K₀ T ≤ adjoinTuple (adjoinTuple K₀ T) ![Y.u]))) :=
   movedGround_comp_inclusion _ hKess.mem_of_mem_ground Y.Q
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] [IsAlgClosed κ] [Fact (Nat.Prime p)] [CharP k p] in
 theorem isSmallFiniteTypeOverGround_baseFieldImage (hw : ∀ c : k, c ≠ 0 → ‖algebraMap k (Desingularization.AbsorbingWords.RealHahnSeries κ) c‖ = 1) (Y : PushedValuation X) (hKess : IsSmallFiniteTypeOverGround κg (adjoinTuple K₀ T))
     (hV : IsValuedFunctionFieldOverGround Y.pushedGround Y.Q.fieldRange) : IsSmallFiniteTypeOverGround Y.pushedGround (ThetaPush.baseFieldImage Y) := by
   have hgm := movedGround_embedding_eq_comp_inclusion Y hKess

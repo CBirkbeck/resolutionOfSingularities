@@ -35,6 +35,7 @@ theorem pullback_boundaryIdeal_subset (L : CommutativeAlgebraHypotheses k) {K : 
   | add x y _ _ hx hy => exact R'.add_mem hx hy
   | smul a x _ hx => rw [Subalgebra.smul_def]; exact R'.mul_mem a.2 hx
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem cubeWeightIdealMonomial_of_torusLocalization (L : CommutativeAlgebraHypotheses k) (hL : TorusLocalization k) : CubeWeightIdealMonomial k := by
   intro A B i μ N hc s hs u hu w hw hg y' R' hy' hLogBlowupPoint l
   obtain ⟨M, hM, hD, hloc⟩ := hL A B i μ N hc s hs u hu w hw hg y' R' hy' hLogBlowupPoint

@@ -9,6 +9,7 @@ variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] 
 omit [FaithfulSMul k K] in
 theorem negDegreeBound_zero : negDegreeBound G (0 : HomogeneousDirectSum G) = 0 := by classical simp [negDegreeBound]
 
+omit [FaithfulSMul k K] in
 theorem negDegreeBound_coeff_le_sum (q0 : MvPolynomial (Fin j) (HomogeneousDirectSum G)) (m : Fin j →₀ ℕ) :
     negDegreeBound G (q0.coeff m) ≤ ∑ m' ∈ q0.support, negDegreeBound G (q0.coeff m') := by
   by_cases hm : m ∈ q0.support

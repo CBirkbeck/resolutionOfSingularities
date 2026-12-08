@@ -57,6 +57,7 @@ lemma exists_point_idealNorm_eq_ballSup (C : NormCalculus k) {A : LocalizedFrame
   obtain ⟨η, hη, R', hR', -, hg', -, -, hJ⟩ := C.ballPt A.K A.j A.F s A.pp hs.1 w hw R hR hgood r h0 h1
   exact ⟨η, hη, ⟨R', hR', hg'⟩, hJ⟩
 
+omit [Desingularization.PerfectBaseField k] in
 lemma isStable_and_isStrictlyStable_integralClosureIdeal (L : LocalAlgebraInputs k) (FC : FamilyResults k) {A : LocalizedFrame k} {W : Desingularization.LogRegularModels.IdealSheaf k A.K} (hW : A.IsStable W) : A.IsStable (Desingularization.SemistableReduction.BirationalAlgebra.integralClosureIdeal W) ∧ BallFamilies.IsStrictlyStable A.c A.space (Desingularization.SemistableReduction.BirationalAlgebra.integralClosureIdeal W) := by
   have hInv : BallFamilies.IsStable A.c A.space W := ⟨hW.1.1, hW.1.2.1, hW.2⟩
   have hE : BallFamilies.IsEquivariant A.c A.space := (FC.chainProperties.eqv_of_inv_blowup A.c A.F.var A.F.inv hInv).1

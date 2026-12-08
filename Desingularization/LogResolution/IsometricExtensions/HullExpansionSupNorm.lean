@@ -10,6 +10,7 @@ variable {k : Type u} [Field k] {L P : Type u} [Field L] [Algebra k L] [NormedFi
   [IsUltrametricDist P] [Algebra k P] {m : ℕ} {B : IntermediateField k L} {y : Fin m → L}
   {η : L →ₐ[k] P} {Ψ : L →ₐ[k] MvPowerSeries (Fin m) P}
 
+omit [IsUltrametricDist P] in
 lemma supNorm_map_of_isIsometric {Q : Type u} [NormedField Q] {i : P →+* Q} (hi : IsIsometric i) {σ : Type}
     (f : MvPowerSeries σ P) : Desingularization.NonarchimedeanAnalysis.supNorm (map i f) = Desingularization.NonarchimedeanAnalysis.supNorm f := by
   unfold Desingularization.NonarchimedeanAnalysis.supNorm

@@ -58,6 +58,7 @@ def centerPrime (w : LocalSeminorm k K) (A : Subalgebra k K) (hA : A ≤ w.R) (h
     have ha' : w.v (a : K) < 1 := ha
     nlinarith [w.nonneg (c : K), w.nonneg (a : K)]
 
+omit [FaithfulSMul k K] in
 theorem centerPrime_isPrime (w : LocalSeminorm k K) (A : Subalgebra k K) (hA : A ≤ w.R) (h1 : ∀ f ∈ A, w.v f ≤ 1) :
     (centerPrime w A hA h1).IsPrime := by
   refine Ideal.isPrime_iff.2 ⟨?_, ?_⟩
@@ -130,6 +131,7 @@ theorem toFun_eq_one_of_isUnit {w : LocalSeminorm k K} {f : K} (hf : f ∈ integ
   rw [e, w.one] at this
   nlinarith [hf.2, g.2.2, w.nonneg f, w.nonneg (g : K)]
 
+omit [FaithfulSMul k K] in
 theorem isUnit_of_toFun_eq_one {w : LocalSeminorm k K} {f : K} (hf : f ∈ integers w) (h1 : w.v f = 1) :
     IsUnit (⟨f, hf⟩ : (integers w).toSubring) := by
   have hu : IsUnitIn w.R f := isUnitIn_of_toFun_ne_zero hf.1 (by rw [h1]; norm_num)

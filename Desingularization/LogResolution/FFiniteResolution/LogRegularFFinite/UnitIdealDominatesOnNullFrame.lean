@@ -21,6 +21,7 @@ private theorem seminormPoint_ext {K : Type u} [Field K] [Algebra k K] {w w' : S
   subst this
   rfl
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 private theorem eq_of_isRestriction {K K' : Type u} [Field K] [Algebra k K] [Field K'] [Algebra k K'] {i : K →ₐ[k] K'}
     {u : SeminormPoint k K'} {w w' : SeminormPoint k K} (h : IsRestriction i u w) (h' : IsRestriction i u w') : w = w' :=
   seminormPoint_ext (h.1.trans h'.1.symm) fun f => (h.2 f).trans (h'.2 f).symm
@@ -32,6 +33,7 @@ private theorem normalizedBlowup_subset {K : Type u} [Field K] [Algebra k K] {W 
   rw [h R hR] at hj hA
   exact ⟨R, hR, j, hj, hj0, A, hA, h1, h2⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 private theorem normalizedBlowup_congr {K : Type u} [Field K] [Algebra k K] {W : BirationalSpace k K} {J J' : IdealSheaf k K}
     (h : ∀ R ∈ W, J R = J' R) : normalizedBlowup W J = normalizedBlowup W J' :=
   Set.Subset.antisymm (normalizedBlowup_subset h) (normalizedBlowup_subset fun R hR => (h R hR).symm)
@@ -48,6 +50,7 @@ private theorem spanIn_singleton_one {K : Type u} [Field K] [Algebra k K] (R : S
   · intro hx
     exact ⟨⟨x, hx⟩, by rw [Algebra.smul_def, mul_one]; rfl⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 private theorem pullbackIdeal_oneIdeal_of_isCubeOneVariable {A C : LocalizedFrame k} {i : A.K →ₐ[k] C.K} {lam : C.K} {N₁ : ℕ} (hcube : IsCubeOneVariable A C i lam N₁) :
     ∀ R' ∈ C.F.X, pullbackIdeal i A.space A.oneIdeal R' = LocalizedFrame.oneIdeal C R' := by
   intro R' hR'

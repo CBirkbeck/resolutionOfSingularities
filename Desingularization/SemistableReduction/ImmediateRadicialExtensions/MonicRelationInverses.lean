@@ -25,6 +25,7 @@ theorem eval_X_pow_add_sum (m : ℕ) (d : Fin m → M) (y : M) :
     (X ^ m + ∑ j, C (d j) * X ^ (j : ℕ) : M[X]).eval y = y ^ m + ∑ j, d j * y ^ (j : ℕ) := by
   simp [eval_finsetSum]
 
+omit [IsUltrametricDist M] in
 theorem exists_monic_relation_eval (A : Subring M) {θ : M} {g : M[X]} (hg : g.Monic) (hgA : ∀ i, g.coeff i ∈ A)
     (hgθ : g.eval θ = 0) {f : M[X]} (hf : ∀ i, f.coeff i ∈ A) :
     ∃ n, ∃ c : Fin n → M, (∀ i, c i ∈ A) ∧
@@ -49,6 +50,7 @@ theorem exists_monic_relation_eval (A : Subring M) {θ : M} {g : M[X]} (hg : g.M
   congr 1
   · simp
 
+omit [IsUltrametricDist M] in
 theorem exists_inv_eq_eval_of_monic_relation (A : Subfield M) {y : M} (hy : y ≠ 0)
     (h : ∃ n, ∃ c : Fin n → M, (∀ i, c i ∈ A) ∧ y ^ n + ∑ i, c i * y ^ (i : ℕ) = 0) :
     ∃ U : M[X], (∀ i, U.coeff i ∈ A) ∧ y⁻¹ = U.eval y := by

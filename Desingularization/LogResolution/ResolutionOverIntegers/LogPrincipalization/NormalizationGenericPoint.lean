@@ -60,6 +60,7 @@ theorem genericImage_eq_genericPoint : genericImage S = genericPoint (normalizat
     exact (toNormalization S).denseRange.closure_range
   exact IsGenericPoint.eq (S := Set.univ) hd (genericPoint_spec (normalization S))
 
+omit [QuasiSeparatedSpace ↥S] in
 theorem genericImage_specializes_genericPoint : genericImage S ⤳ genericPoint (normalization S) := by rw [genericImage_eq_genericPoint]
 
 noncomputable def normalizationStalkToFunctionField : (normalization S).presheaf.stalk (genericImage S) ⟶ S.functionField := Scheme.stalkClosedPointTo (toNormalization S)
@@ -83,6 +84,7 @@ theorem stalkMap_genericImage_comp_eq_stalkSpecializes (h0 : genericPoint S ⤳ 
   erw [TopCat.Presheaf.stalkSpecializes_comp]
   rfl
 
+omit [QuasiSeparatedSpace ↥S] in
 theorem stalkMap_comp_stalkSpecializes_comp_eq_stalkToFunctionField (x' : normalization S) (h : genericImage S ⤳ x') :
     (fromNormalization S).stalkMap x' ≫ (normalization S).presheaf.stalkSpecializes h ≫ normalizationStalkToFunctionField S = stalkToFunctionField (fromNormalization S x') := by
   rw [← Category.assoc, ← Scheme.Hom.stalkSpecializes_stalkMap, Category.assoc,
@@ -127,6 +129,7 @@ theorem normalizationFunctionFieldHom_bijective : Function.Bijective (normalizat
   simp only [normalizationFunctionFieldHom, RingHom.comp_apply]
   rw [hc, this]
 
+omit [FaithfulSMul k K] in
 theorem normalizationFunctionFieldHom_germ_eq_algebraMap (c : k) : normalizationFunctionFieldHom M (((normalization S).presheaf.germ ⊤ (genericPoint (normalization S)) trivial).hom
     ((fromNormalization S ≫ M.s).appTop.hom ((Scheme.ΓSpecIso (CommRingCat.of k)).inv.hom c))) = algebraMap k K c := by
   rw [← M.kcomp c]

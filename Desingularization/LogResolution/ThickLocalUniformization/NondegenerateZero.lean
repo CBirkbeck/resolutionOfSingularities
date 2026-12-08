@@ -43,6 +43,7 @@ omit [DecidableEq σ] in
 omit [DecidableEq σ] in
 @[simp] theorem directionalDeriv_one : directionalDeriv θ val w (1 : MvPolynomial σ A) = 0 := by simp [directionalDeriv]
 
+omit [DecidableEq σ] in
 theorem directionalDeriv_sum {J : Type*} (s : Finset J) (P : J → MvPolynomial σ A) :
     directionalDeriv θ val w (∑ j ∈ s, P j) = ∑ j ∈ s, directionalDeriv θ val w (P j) := by
   classical

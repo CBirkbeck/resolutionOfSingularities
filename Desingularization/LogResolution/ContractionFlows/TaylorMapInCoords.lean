@@ -33,6 +33,7 @@ lemma coeff_single_taylorDifference (m l : Fin j) : coeff (Finsupp.single l 1) (
 noncomputable def jacobianRightInverse : Matrix (Fin j) (Fin j) (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian β)⁻¹ • (jacobianMatrix β).adjugate
 
 variable {β} in
+omit [IsUltrametricDist P] in
 lemma jacobianMatrix_mul_jacobianRightInverse (hJ : Desingularization.NonarchimedeanAnalysis.Polydisc.HasConstantNorm (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian β)) : jacobianMatrix β * jacobianRightInverse β = 1 := by
   rw [jacobianRightInverse, Matrix.mul_smul, Matrix.mul_adjugate, det_jacobianMatrix, smul_smul,
     MvPowerSeries.inv_mul_cancel _ hJ.1, one_smul]

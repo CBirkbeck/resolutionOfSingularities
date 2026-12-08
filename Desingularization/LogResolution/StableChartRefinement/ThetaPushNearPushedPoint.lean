@@ -58,6 +58,7 @@ theorem isGaussTuple_pushedPoint (Y : PushedValuation X) (hga : IsGaussTuple (no
   exact isGaussTuple_of_forall_mem (M := Y.Q.fieldRange)
     (fun x => AlgHom.mem_fieldRange.2 ⟨IntermediateField.inclusion le_sup_left x, rfl⟩) h'
 
+omit [CompleteSpace Ω] in
 theorem norm_familyParams (Y : PushedValuation X) (i : Fin X.e) : ‖Y.c i‖ = 1 := by
   have := (nnnorm_gaussVariable_scaledParams_familyParams Y).2.2 i
   rw [← coe_nnNorm, this]; rfl
@@ -114,6 +115,7 @@ theorem apply_fieldRangeInverse (P : K →ₐ[k] Ω) (x : P.fieldRange) : P (fie
   have := (AlgEquiv.ofInjectiveField P).apply_symm_apply
     (Subalgebra.inclusion (le_of_eq (AlgHom.fieldRange_toSubalgebra P)) x)
   exact congrArg Subtype.val this
+omit [IsUltrametricDist Ω] in
 theorem fieldRangeInverse_apply (P : K →ₐ[k] Ω) (f : K) (h : P f ∈ P.fieldRange) : fieldRangeInverse P ⟨P f, h⟩ = f := by
   apply (P : K →+* Ω).injective
   exact apply_fieldRangeInverse P ⟨P f, h⟩

@@ -14,6 +14,7 @@ theorem mem_imageSubalgebra (e : ClosedEmbedding F FY) {T : Subalgebra k KY} {y 
     y ∈ imageSubalgebra e T ↔ ∃ x : e.η, (x : KY) ∈ T ∧ e.ρ x = y := by
   simp only [imageSubalgebra, Subalgebra.mem_map, Subalgebra.mem_comap]; rfl
 
+omit [FaithfulSMul k K] [FaithfulSMul k KY] in
 theorem residueMap_mem_imageSubalgebra (e : ClosedEmbedding F FY) {T : Subalgebra k KY} (x : e.η) (hx : (x : KY) ∈ T) :
     e.ρ x ∈ imageSubalgebra e T :=
   (mem_imageSubalgebra e).2 ⟨x, hx, rfl⟩
@@ -67,16 +68,19 @@ theorem mem_liftSubalgebra (e : ClosedEmbedding F FY) {S : Subalgebra k K} {z : 
     z ∈ liftSubalgebra e S ↔ ∃ x : e.η, e.ρ x ∈ S ∧ (x : KY) = z := by
   simp only [liftSubalgebra, Subalgebra.mem_map, Subalgebra.mem_comap]; rfl
 
+omit [FaithfulSMul k K] [FaithfulSMul k KY] in
 theorem liftSubalgebra_le_genericLocalRing (e : ClosedEmbedding F FY) (S : Subalgebra k K) : liftSubalgebra e S ≤ e.η := by
   intro z hz
   obtain ⟨x, -, rfl⟩ := (mem_liftSubalgebra e).1 hz
   exact x.2
 
+omit [FaithfulSMul k K] [FaithfulSMul k KY] in
 theorem residueMap_mem_of_mem_liftSubalgebra (e : ClosedEmbedding F FY) {S : Subalgebra k K} {x : e.η} (h : (x : KY) ∈ liftSubalgebra e S) :
     e.ρ x ∈ S := by
   obtain ⟨x', hx', e'⟩ := (mem_liftSubalgebra e).1 h
   rwa [show x = x' from Subtype.ext e'.symm]
 
+omit [FaithfulSMul k K] [FaithfulSMul k KY] in
 theorem isUnitIn_liftSubalgebra (e : ClosedEmbedding F FY) {S : Subalgebra k K} {x : e.η} (h : IsUnitIn S (e.ρ x)) :
     IsUnitIn (liftSubalgebra e S) (x : KY) := by
   have hu := isUnitIn_genericLocalRing_of_residueMap_ne_zero e h.2.1

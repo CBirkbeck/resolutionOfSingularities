@@ -24,6 +24,7 @@ theorem sum_pMonomial_mul_pow_mem (S : Subring K) (ht : ∀ i, coordInField C i 
     ∑ I, pMonomial p (coordInField C) I * a I ^ p ∈ S :=
   sum_mem fun I _ => mul_mem (prod_mem fun i _ => pow_mem (ht i) _) (ha I)
 
+omit [Fact (Nat.Prime p)] in
 theorem derivation_apply_eq_sum_coordInField_mul_dual (d : C.CoordinateIndex → Derivation ℤ K K) (hd : DualDerivations.IsDualDerivations (coordInField C) d) (hp : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.IsPBasis p (coordInField C))
     (D : Derivation k K Ω) (f : K) : D f = ∑ i, D (coordInField C i) * (d i f : Ω) := by
   classical

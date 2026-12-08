@@ -88,6 +88,7 @@ theorem supOpenMoves_le_one [IsLocalRing k] (H : GaussPointAssumptions k) (C : S
     rintro r ⟨Q, hQ, rfl⟩
     exact ((isCenter_and_seminorm_monomial_eq_of_isMove H C.cy hW hUW hE hP hR hc hQ).1.2 f hf).1)
 
+omit [FaithfulSMul k K] in
 theorem bddAbove_seminorm_openMoves [IsLocalRing k] (H : GaussPointAssumptions k) (C : StandingHypotheses red s φ V N X') {W U : PointSpace k K'} (hW : IsNormalVariety W) (hUW : U ⊆ W)
     (hE : IsEquivariant V t (some N) X' U) {P : UntiltPoint V k K' t} (hP : P ∈ untiltTube (V := V) (t := t) X'.F U)
     {R : Subalgebra k K'} (hR : R ∈ U) (hc : IsCenter P R) {f : K'} (hf : f ∈ R) :

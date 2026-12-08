@@ -42,6 +42,7 @@ variable {p : ℕ} (Ψ : L →ₐ[k] MvPowerSeries (Fin m) P) (G : Desingulariza
 
 noncomputable def spanToGaussField : tensorSpectrumSubalgebra Ψ →+* G.E := G.ψ.comp (Subalgebra.inclusion hle).toRingHom
 
+omit [IsUltrametricDist P] in
 lemma norm_spanToGaussField (t : tensorSpectrumSubalgebra Ψ) : ‖spanToGaussField Ψ G hle t‖ = Desingularization.NonarchimedeanAnalysis.supNorm (t : MvPowerSeries (Fin m) P) := G.iso _
 
 noncomputable def imageSubfield : Subfield G.E := Subfield.closure ((spanToGaussField Ψ G hle).range : Set G.E)
@@ -49,6 +50,7 @@ noncomputable def imageSubfield : Subfield G.E := Subfield.closure ((spanToGauss
 noncomputable def spanToGeneratedSubfield : tensorSpectrumSubalgebra Ψ →+* imageSubfield Ψ G hle :=
   (spanToGaussField Ψ G hle).codRestrict (imageSubfield Ψ G hle) fun t => Subfield.subset_closure ⟨t, rfl⟩
 
+omit [IsUltrametricDist P] in
 lemma coe_spanToGeneratedSubfield (t : tensorSpectrumSubalgebra Ψ) : (spanToGeneratedSubfield Ψ G hle t : G.E) = spanToGaussField Ψ G hle t := rfl
 
 lemma norm_spanToGeneratedSubfield (t : tensorSpectrumSubalgebra Ψ) : ‖spanToGeneratedSubfield Ψ G hle t‖ = Desingularization.NonarchimedeanAnalysis.supNorm (t : MvPowerSeries (Fin m) P) := norm_spanToGaussField Ψ G hle t
@@ -56,6 +58,7 @@ lemma norm_spanToGeneratedSubfield (t : tensorSpectrumSubalgebra Ψ) : ‖spanTo
 noncomputable instance instAlgebraImageSubfield : Algebra P (imageSubfield Ψ G hle) :=
   ((spanToGeneratedSubfield Ψ G hle).comp (algebraMap P (tensorSpectrumSubalgebra Ψ))).toAlgebra
 
+omit [IsUltrametricDist P] in
 lemma algebraMap_imageSubfield (c : P) : algebraMap P (imageSubfield Ψ G hle) c = spanToGeneratedSubfield Ψ G hle (algebraMap P (tensorSpectrumSubalgebra Ψ) c) := rfl
 
 lemma norm_algebraMap_imageSubfield (c : P) : ‖algebraMap P (imageSubfield Ψ G hle) c‖ = ‖c‖ := by
@@ -71,8 +74,10 @@ noncomputable instance instNormedAlgebraImageSubfield : NormedAlgebra P (imageSu
 noncomputable def toImageSubfieldAlgHom : tensorSpectrumSubalgebra Ψ →ₐ[P] imageSubfield Ψ G hle :=
   { spanToGeneratedSubfield Ψ G hle with commutes' := fun c => rfl }
 
+omit [IsUltrametricDist P] in
 lemma toImageSubfieldAlgHom_apply (t : tensorSpectrumSubalgebra Ψ) : toImageSubfieldAlgHom Ψ G hle t = spanToGeneratedSubfield Ψ G hle t := rfl
 
+omit [IsUltrametricDist P] in
 lemma exists_mem_range_eq_div (x : imageSubfield Ψ G hle) : ∃ a ∈ (toImageSubfieldAlgHom Ψ G hle).range, ∃ b ∈ (toImageSubfieldAlgHom Ψ G hle).range, x = a / b := by
   obtain ⟨y, hy, w, hw, e⟩ := Subfield.mem_closure_iff.1 x.2
   rw [Subring.closure_eq] at hy hw

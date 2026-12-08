@@ -7,6 +7,7 @@ omit [IsDomain k] in
 theorem chartAxioms : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ChartAxioms k :=
   Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.chartAxioms_of_isNoetherianRing (k := k)
 
+omit [IsDomain k] in
 theorem gradingProperties : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.GradingProperties k :=
   Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.gradingProperties_of_chartAxioms (k := k) (chartAxioms k)
 
@@ -23,6 +24,7 @@ theorem normalizationInvariant [Fact (Desingularization.LogResolution.ExistenceO
 theorem idealSheafProperties : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IdealSheafProperties k :=
   Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.idealSheafProperties_of_varietyProperties (k := k) (chartAxioms k) (gradingProperties k) (varietyProperties k)
 
+omit [IsDomain k] in
 theorem integralClosureProperties : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IntegralClosureProperties k :=
   Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.integralClosureProperties_of_chartAxioms (k := k) (chartAxioms k)
 
@@ -35,6 +37,7 @@ theorem integralClosureInvariant [Fact (Desingularization.LogResolution.Existenc
 theorem valuativeCriterion : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ValuativeCriterion k :=
   Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.valuativeCriterion_of_integralClosureProperties (k := k) (chartAxioms k) (integralClosureProperties k)
 
+omit [IsDomain k] in
 theorem krullDomainProperty : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.KrullDomainProperty k :=
   Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.krullDomainProperty_of_chartAxioms (k := k) (chartAxioms k)
 

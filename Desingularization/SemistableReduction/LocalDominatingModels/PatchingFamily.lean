@@ -8,10 +8,12 @@ variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
 section
 variable {A : LocalizedFrame k}
+omit [Desingularization.PerfectBaseField k] in
 theorem mem_interior_of_hasNeighborhoodOnLink (P : A.Point → Prop) (S : Set (LocusPoint A)) (hPS : ∀ u : LocusPoint A, P u.1 → u ∈ S) (u : LocusPoint A)
     (h : HasNeighborhoodOnLink A.F P u.1) : u ∈ interior S :=
   interior_mono (fun z hz => hPS z hz) ((hasNeighborhoodOnLink_iff_mem_interior P u).1 h)
 
+omit [Desingularization.PerfectBaseField k] in
 theorem hasNeighborhoodOnLink_of_mem_interior (P : A.Point → Prop) (S : Set (LocusPoint A)) (hSP : ∀ u ∈ S, P u.1) (u : LocusPoint A)
     (h : u ∈ interior S) : HasNeighborhoodOnLink A.F P u.1 :=
   (hasNeighborhoodOnLink_iff_mem_interior P u).2 (interior_mono (by intro u hu; exact hSP u hu) h)
@@ -22,6 +24,7 @@ theorem logNorm_powIdeal_sub_le_iff (L : LocalAlgebraInputs k) (a b : StableQIde
   rw [logNorm_sub_le_iff L]
   exact log_sub_log_le_iff (idealNorm_powIdeal_pos L a _ w) (idealNorm_powIdeal_pos L b _ w)
 
+omit [Desingularization.PerfectBaseField k] in
 theorem linearIndependent_log_of_logNorm {r : ℕ} (a : Fin r → StableQIdeal A) (w : LocusPoint A) (h : LinearIndependent ℚ fun l => logNorm (a l) w) :
     LinearIndependent ℚ fun l => A.logNorm (a l).1.1 w.1 := by
   have := linearIndependent_natCast_mul (fun l => (a l).1.2) (fun l => (a l).2.2) h

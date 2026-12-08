@@ -27,6 +27,7 @@ noncomputable def normalizationModel (M : FunctionFieldModel S k K) (hNF : Desin
 
 variable (M : FunctionFieldModel S k K) (hNF : Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.NormalizationFinite k)
 
+omit [QuasiSeparatedSpace ↥S] in
 theorem normalizationMap_genericPoint : normalizationMap S (genericPoint (normalization S)) = genericPoint S := by
   rw [← imageClosedPoint_eq_genericPoint, normalizationMap_imageClosedPoint]
 
@@ -45,6 +46,7 @@ theorem genericPoint_normalization_mem_preimage (hne : genericPoint S ∈ U) : g
   show normalizationMap S (genericPoint (normalization S)) ∈ U
   rw [normalizationMap_genericPoint]; exact hne
 
+omit [QuasiSeparatedSpace ↥S] in
 theorem imageClosedPoint_mem_preimage (hne : genericPoint S ∈ U) : imageClosedPoint S ∈ normalizationMap S ⁻¹ᵁ U := by
   show normalizationMap S (imageClosedPoint S) ∈ U
   rw [normalizationMap_imageClosedPoint]; exact hne

@@ -25,6 +25,7 @@ def IsNullSeriesValue (T : Subring Ω) (σ : Fin e → Ω) (y c₀ : Ω) : Prop 
 
 variable {T : Subring Ω} {σ : Fin e → Ω}
 
+omit [IsUltrametricDist Ω] in
 theorem isNullSeriesValue_const {c : Ω} (hc : c ∈ T) : IsNullSeriesValue T σ c c := by
   classical
   refine ⟨fun d => if d = 0 then c else 0, ?_, fun d => ?_, by simp, ?_⟩

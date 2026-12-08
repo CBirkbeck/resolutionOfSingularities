@@ -44,6 +44,7 @@ lemma norm_prod_le_one (h1 : ‖(1 : R)‖ ≤ 1) {ι : Type*} (s : Finset ι) (
           (ih fun i hi => hf i (Finset.mem_insert_of_mem hi)) (norm_nonneg _) zero_le_one
       _ = 1 := one_mul 1
 
+omit [IsUltrametricDist R] in
 lemma norm_monomialValue_le_one (h1 : ‖(1 : R)‖ ≤ 1) {w : σ → R} (hw : ∀ a, ‖w a‖ ≤ 1) (I : σ →₀ ℕ) :
     ‖monomialValue w I‖ ≤ 1 :=
   norm_prod_le_one h1 _ _ fun a _ => norm_pow_le_one_of_norm_le_one h1 (hw a) _
@@ -98,6 +99,7 @@ lemma norm_mul_monomialValue_le (c : F) (I : σ →₀ ℕ) : ‖φ c * monomial
     _ ≤ ‖c‖ * 1 := mul_le_mul (hφ c) (norm_monomialValue_le_one h1 hw I) (norm_nonneg _) (norm_nonneg _)
     _ = ‖c‖ := mul_one _
 
+omit [IsUltrametricDist F] in
 lemma hasSum_evalSeriesVia [CompleteSpace R] {c : MvPowerSeries σ F} (hc : Desingularization.NonarchimedeanAnalysis.IsRestricted c) :
     HasSum (fun I => φ (coeff I c) * monomialValue w I) (evalSeriesVia φ w c) := by
   apply Summable.hasSum
@@ -107,10 +109,12 @@ lemma hasSum_evalSeriesVia [CompleteSpace R] {c : MvPowerSeries σ F} (hc : Desi
   intro I hI
   exact le_trans hI (norm_mul_monomialValue_le hφ h1 hw _ _)
 
+omit [IsUltrametricDist F] in
 lemma norm_evalSeriesVia_le {c : MvPowerSeries σ F} {C : ℝ} (hC : 0 ≤ C) (h : ∀ I, ‖coeff I c‖ ≤ C) :
     ‖evalSeriesVia φ w c‖ ≤ C :=
   norm_tsum_le_of_norm_le hC fun I => (norm_mul_monomialValue_le hφ h1 hw _ _).trans (h I)
 
+omit [IsUltrametricDist F] in
 lemma norm_eval₂_le_sum_norm_coeff (Q : MvPolynomial σ F) :
     ‖MvPolynomial.eval₂ φ w Q‖ ≤ ∑ d ∈ Q.support, ‖Q.coeff d‖ := by
   rw [MvPolynomial.eval₂_eq]

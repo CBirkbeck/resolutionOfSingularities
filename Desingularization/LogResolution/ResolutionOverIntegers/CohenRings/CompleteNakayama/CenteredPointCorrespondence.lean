@@ -51,6 +51,7 @@ theorem toFun_tiltUniformizer_eq_of_isCentredAt {D D' : Desingularization.LogRes
   exact Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.BoundaryHomeomorphOfCoherentCharts.toFun_eq_of_spanIn_eq hc (Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.FractionFieldNormTransfer.le_of_mem_spec hR (D.πRb).2)
     (Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.FractionFieldNormTransfer.le_of_mem_spec hR' (D'.πRb).2) ((hg R₀ hR).symm.trans (hg' R₀ hR'))
 
+omit [FaithfulSMul kb Kb] in
 theorem exists_isChartLift_of_isCentredAt {red₀ : Λ →+* kb} {e : ℕ} {s₀ : Fin e → Λ} {φ : Λ →+* Λ} (hB : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase Λ p kb red₀ s₀ t φ)
     (hAC : MonicPolynomialsHaveRoots V) (hP : ValuativePointProperties Λ) {D D' : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.DoubleChart p Λ K kb Kb}
     (hD : D ∈ T.ch) (hD' : D' ∈ T.ch) {P : UntiltPoint V Λ K t} {j' : D'.S →+* WittVector p O} (h' : D'.IsChartLift V P j')
@@ -70,6 +71,7 @@ theorem exists_isChartLift_of_isCentredAt {red₀ : Λ →+* kb} {e : ℕ} {s₀
   · rw [← hw.2, heq, hw.2, hpi.1]; exact hpi.2.1
   · rw [← hw.2, heq, hw.2, hpi.1]; exact hpi.2.2
 
+omit [IsLocalRing Λ] [CharP kb p] [FaithfulSMul Λ K] in
 theorem exists_isChartForm_of_isChartForm_of_isCentredAt (hP : ValuativePointProperties kb) {D D' : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.DoubleChart p Λ K kb Kb} (hD : D ∈ T.ch) (hD' : D' ∈ T.ch)
     {τP : TiltPoint V kb Kb} {τ' : D'.S →+* O} (h' : D'.IsChartForm V τP τ') {w : LocalSeminorm kb Kb} (hw : τP.LiesOver w)
     {R₀ : Subalgebra kb Kb} (hR₀ : R₀ ∈ spec D.Rb) (hc : w.IsCentredAt R₀) : ∃ τ, D.IsChartForm V τP τ := by

@@ -160,6 +160,7 @@ lemma coeff_eq_apply (f : MvPowerSeries σ R) (K : σ →₀ ℕ) : coeff K f = 
 omit [DecidableEq σ] in
 lemma formalInverse_apply (m : σ) (K : σ →₀ ℕ) : formalInverse E A B m K = newtonIterate E A B (K.degree + 1) m K := rfl
 
+omit [DecidableEq σ] in
 lemma coeff_formalInverse_eq_coeff_newtonIterate (m : σ) (K : σ →₀ ℕ) :
     coeff K (formalInverse E A B m) = coeff K (newtonIterate E A B (K.degree + 1) m) := by
   rw [coeff_eq_apply, coeff_eq_apply, formalInverse_apply]
@@ -204,6 +205,7 @@ lemma vanishesBelowDegree_two_subst_nonlinearPart (m : σ) (G : σ → MvPowerSe
   have := this K (by omega)
   rwa [map_sub, h0, sub_zero] at this
 
+omit [DecidableEq σ] in
 lemma vanishesBelowDegree_one_newtonStep (G : σ → MvPowerSeries σ R) (hG : ∀ i, VanishesBelowDegree 1 (G i)) (m : σ) :
     VanishesBelowDegree 1 (newtonStep E A B G m) := by
   refine vanishesBelowDegree_sum _ _ fun l _ => VanishesBelowDegree.smul _ ((vanishesBelowDegree_one_X l).sub ?_)

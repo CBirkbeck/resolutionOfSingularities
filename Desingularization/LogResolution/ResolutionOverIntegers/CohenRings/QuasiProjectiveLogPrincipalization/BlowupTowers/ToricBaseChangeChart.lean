@@ -62,6 +62,7 @@ theorem unitMonomial_restrictExponent (T : K₂) (hT : T ≠ 0) (z : (Fin c.n �
   simp only [unitMonomial, logCoordinateUnit, Units.coe_prod, Units.val_zpow_eq_zpow_val, Units.val_mk0, map_prod, map_zpow₀]
   rfl
 
+omit [Algebra Λ K₂] [IsScalarTower Λ K K₂] in
 theorem boundaryMonomial_eq_unitMonomial (T : K₂) (hT : T ≠ 0) :
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.LaurentMonomials.boundaryMonomial c = unitMonomial (appendUnits (logCoordinateUnit c) (unitOfNeZero T hT)) (Fin.append (fun j => (c.C.α (logCoord c.C.xs j) : ℤ)) 0) := by
   have e1 : (Fin.append (fun j => (c.C.α (logCoord c.C.xs j) : ℤ)) 0 : Fin (c.C.xs.card + 1) → ℤ) =

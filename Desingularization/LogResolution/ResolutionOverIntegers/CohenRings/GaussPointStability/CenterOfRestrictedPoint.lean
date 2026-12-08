@@ -39,6 +39,7 @@ variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k 
   [FaithfulSMul k K'] [Algebra K K'] [IsScalarTower k K K']
 variable {p : ℕ} [Fact p.Prime] {F₀ : EquivariantBoundaryVariety k K 0} {l : ℕ} {X' : FrameOverBase F₀ l K'}
 
+omit [Fact (Nat.Prime p)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.StableNormOnToricChart.exists_isCentredAt_spec_of_restrictsTo (hB : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ChartAxioms k) (hPt : ValuativePointProperties k) {c : ZariskiChart p F₀.π F₀.X} {E : Finset K'} {φ : K'}
     {w : LocalSeminorm k K'} {R' : Subalgebra k K'} (hR'A : R' ∈ spec (away (toricChart c.A (E : Set K')) φ)) (hcw : w.IsCentredAt R')
     {w0 : LocalSeminorm k K} (hres : w.RestrictsTo w0) :

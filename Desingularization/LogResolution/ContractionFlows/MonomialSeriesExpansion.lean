@@ -14,14 +14,17 @@ omit [IsUltrametricDist A] in
 lemma mvPowerSeries_coeff_eq_coeff (f : PowerSeries A) (I : Unit →₀ ℕ) : MvPowerSeries.coeff I f = coeff (I ()) f := by
   rw [coeff_def rfl]
 
+omit [IsUltrametricDist A] in
 lemma norm_coeff_le_supNorm {f : PowerSeries A} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (n : ℕ) : ‖coeff n f‖ ≤ Desingularization.NonarchimedeanAnalysis.supNorm f := by
   have h := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm hf (Finsupp.single () n)
   rw [mvPowerSeries_coeff_eq_coeff] at h
   simpa using h
 
+omit [IsUltrametricDist A] in
 lemma supNorm_le_of_norm_coeff_le {f : PowerSeries A} {C : ℝ} (hC : 0 ≤ C) (h : ∀ n, ‖coeff n f‖ ≤ C) : Desingularization.NonarchimedeanAnalysis.supNorm f ≤ C :=
   Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le hC fun I => by rw [mvPowerSeries_coeff_eq_coeff]; exact h _
 
+omit [IsUltrametricDist A] in
 lemma hasBoundedCoeffs_of_norm_coeff_le {f : PowerSeries A} {C : ℝ} (h : ∀ n, ‖coeff n f‖ ≤ C) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f :=
   ⟨C, fun I => by rw [mvPowerSeries_coeff_eq_coeff]; exact h _⟩
 
@@ -68,6 +71,7 @@ lemma not_dvd_sub_of_ne_mod {n e : ℕ} (he : e < p) (hen : e ≤ n) (hne : e �
   have h : n = e + p * k := by omega
   rw [h, Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt he]
 
+omit [IsUltrametricDist A] in
 lemma coeff_sum_monomialSeries_mul_pow (z : σ → A) (c : (σ ⊕ Fin 1 → Fin p) → PowerSeries A) (n : ℕ) :
     coeff n (∑ I, monomialSeries z I * c I ^ p) = ∑ I₁ : σ → Fin p,
       evalMonomial z I₁ * coeff (n / p) (c (extendIndex I₁ ⟨n % p, Nat.mod_lt _ hp.out.pos⟩)) ^ p := by
@@ -97,6 +101,7 @@ omit [CharP A p] [DecidableEq σ] in
 lemma hasBoundedCoeffs_monomialSeries (z : σ → A) (I : σ ⊕ Fin 1 → Fin p) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (monomialSeries z I) :=
   Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_mul (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_C _) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_pow (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X _) _)
 
+omit [CharP A p] in
 lemma hasBoundedCoeffs_sum_monomialSeries_mul_pow (z : σ → A) (c : (σ ⊕ Fin 1 → Fin p) → PowerSeries A) (hc : ∀ I, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (c I)) :
     Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (∑ I, monomialSeries z I * c I ^ p) :=
   Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sum _ _ fun I _ => Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_mul (hasBoundedCoeffs_monomialSeries z I) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_pow (hc I) p)

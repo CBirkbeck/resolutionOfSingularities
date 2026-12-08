@@ -25,6 +25,7 @@ theorem mem_compositeValuationRing {z : KY} : z ∈ compositeValuationRing ρ (x
 variable (hρ : ∀ x : yη, ρ x = 0 ↔ ¬ IsUnitIn yη (x : KY)) (hxρ : ∀ x : xη, xρ x = 0 ↔ ¬ IsUnitIn xη (x : HK))
 include hρ hxρ
 
+omit [FaithfulSMul Λ KY] in
 theorem isUnitIn_compositeValuationRing_of_ne_zero {z : KY} (hz : z ∈ yη) (hzx : ρ ⟨z, hz⟩ ∈ xη) (hne : xρ ⟨_, hzx⟩ ≠ 0) :
     IsUnitIn (compositeValuationRing ρ (xη := xη)) z := by
   have hu : IsUnitIn xη (ρ ⟨z, hz⟩) := by
@@ -43,7 +44,7 @@ theorem isUnitIn_compositeValuationRing_of_ne_zero {z : KY} (hz : z ∈ yη) (hz
   rw [hinv]
   exact hu.2.2
 
-omit hρ in
+omit hρ [FaithfulSMul Λ KY] in
 theorem not_isUnitIn_compositeValuationRing_of_eq_zero {z : KY} (hz : z ∈ yη) (hzx : ρ ⟨z, hz⟩ ∈ xη) (h0 : xρ ⟨_, hzx⟩ = 0) :
     ¬ IsUnitIn (compositeValuationRing ρ (xη := xη)) z := by
   rintro ⟨-, hne, hinv⟩

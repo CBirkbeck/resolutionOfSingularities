@@ -111,6 +111,7 @@ lemma monomialPow_sumElim_zero_of_inr_ne_zero (z : Fin m → MvPowerSeries (Fin 
 
 variable [CompleteSpace H]
 
+omit [IsUltrametricDist H] [CompleteSpace H] in
 lemma evalSubst_sumElim_zero (A : MvPowerSeries (Fin m ⊕ Fin M1) H) (z : Fin m → MvPowerSeries (Fin m') H) :
     evalSubst A (Sum.elim z (0 : Fin M1 → MvPowerSeries (Fin m') H)) = evalSubst (setYZeroHom A) z := by
   ext J
@@ -166,6 +167,7 @@ lemma det_ne_zero_of_lowerTriangular (hBt : ∀ a l, a < l → B a l = 0) (hBd :
   refine Finset.prod_ne_zero_iff.mpr fun i _ => ?_
   rw [hBd]; exact (map_ne_zero τ).2 (F.diag i).2
 
+omit [IsUltrametricDist H] in
 lemma inv_zeroIndex_row (hBt : ∀ a l, a < l → B a l = 0) (hBd : ∀ a, B a a = τ (F.M a a)) (l : Fin F.m) :
     B⁻¹ (zeroIndex F) l = if l = zeroIndex F then 1 else 0 := by
   have hu : IsUnit B.det := isUnit_iff_ne_zero.mpr (det_ne_zero_of_lowerTriangular hBt hBd)
@@ -232,6 +234,7 @@ lemma weightedCoeffTendstoZero_xWeight_frameCoordInl (l : Fin F.m) : WeightedCoe
   · rw [h, frameCoordInl_zeroIndex]; simpa using weightedCoeffTendstoZero_C (w := xWeight F) (1 : H)
   · rw [frameCoordInl_of_ne F h]; exact weightedCoeffTendstoZero_X _
 
+omit [CompleteSpace H] in
 lemma weightedCoeffTendstoZero_xWeight_map_frameLinearForms (j : Fin F.m ⊕ Fin F.M1) : WeightedCoeffTendstoZero (xWeight F) (MvPowerSeries.map τ (frameLinearForms F.M F.a j)) := by
   have hw := xWeight_nonneg F
   have hlin : ∀ l, WeightedCoeffTendstoZero (xWeight F) (MvPowerSeries.map τ (frameLinearForms F.M F.a (Sum.inl l))) := fun l => by

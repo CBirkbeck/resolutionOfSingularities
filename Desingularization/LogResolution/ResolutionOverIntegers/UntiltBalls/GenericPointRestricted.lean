@@ -67,6 +67,7 @@ theorem isDistinguished_and_untiltNorm_p_le (V : PerfectCompleteValuation p O) (
   rw [e, hM, hT]
   exact mul_le_of_le_one_right zero_le (hL _)
 
+omit [CharP O p] [PerfectRing O p] in
 theorem restrictSupport_rescaleByTeichmuller {n : ℕ} (S : Set (Fin n →₀ ℕ)) (ρ : O)
     (F : MvPowerSeries (Fin n) (WittVector p O)) :
     restrictSupport S (rescaleByTeichmuller ρ F) = rescaleByTeichmuller ρ (restrictSupport S F) := by

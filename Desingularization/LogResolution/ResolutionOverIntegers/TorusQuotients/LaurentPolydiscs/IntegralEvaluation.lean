@@ -9,6 +9,7 @@ variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [Field K'] [Alge
   [IsScalarTower k K K']
 
 attribute [local instance] MvPolynomial.algebraMvPolynomial in
+omit [Algebra k K'] [IsScalarTower k K K'] in
 theorem exists_evalToField_eq_of_isIntegral (A : Subalgebra k K) {l : ℕ} (v : Fin l → K') (hv : AlgebraicIndependent K v)
     (hgen : IntermediateField.adjoin K (Set.range v) = ⊤) (hA : ∀ x : K, IsIntegral A x → x ∈ A) (y : K') :
     (letI := (evalToField A v).toAlgebra; IsIntegral (MvPolynomial (Fin l) A) y) →

@@ -333,6 +333,7 @@ omit [IsUltrametricDist E] [CompleteSpace E] in
 lemma pthPowers_le : pthPowers p Fs ≤ Fs := fun x hx => by
   obtain ⟨l, hl, rfl⟩ := (mem_pthPowers (p := p)).1 hx; exact Fs.pow_mem hl p
 
+omit [IsUltrametricDist E] [CompleteSpace E] in
 lemma mem_of_mem_monomialSpan (hu : ∀ i, u i ∈ Fs) (hy : ∀ k, y k ∈ Fs) : ∀ a ∈ monomialSpan (p := p) Fs u y, a ∈ Fs := by
   intro a ha
   induction ha using Submodule.span_induction with
@@ -348,6 +349,7 @@ omit [IsUltrametricDist E] [CompleteSpace E] [CharP E p] in
 lemma pow_eq_pow_mod_mul_pow_div_pow (a : E) (n : ℕ) : a ^ n = a ^ (n % p) * (a ^ (n / p)) ^ p := by
   rw [← pow_mul, ← pow_add, mul_comm (n / p) p, Nat.mod_add_div]
 
+omit [IsUltrametricDist E] [CompleteSpace E] in
 lemma prod_pow_mul_prod_pow_mem_monomialSpan (hu : ∀ i, u i ∈ Fs) (hy : ∀ k, y k ∈ Fs) (n : Fin j → ℕ) (n' : Fin m → ℕ) :
     (∏ i, u i ^ n i) * (∏ k, y k ^ n' k) ∈ monomialSpan (p := p) Fs u y := by
   have hp0 : 0 < p := hp.out.pos

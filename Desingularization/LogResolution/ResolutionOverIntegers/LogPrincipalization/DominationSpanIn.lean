@@ -26,6 +26,7 @@ theorem spanIn_subset_spanIn_of_le {R₁ R₂ : Subalgebra k K} (h : R₁ ≤ R�
     have e : r • x = (⟨(r : K), h r.2⟩ : R₂) • x := by simp [Subalgebra.smul_def]
     rw [e]; exact Submodule.smul_mem _ _ hx
 
+omit [FaithfulSMul k K] in
 theorem spanIn_spanIn {R₁ R₂ : Subalgebra k K} (h : R₁ ≤ R₂) (S : Set K) :
     spanIn R₂ (spanIn R₁ S) = spanIn R₂ S := by
   have h1 : Submodule.span R₂ (spanIn R₁ S) = Submodule.span R₂ S := by

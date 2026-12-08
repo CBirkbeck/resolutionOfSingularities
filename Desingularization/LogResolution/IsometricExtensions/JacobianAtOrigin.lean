@@ -38,6 +38,7 @@ lemma hasIntegralCoeffs_C {c : P} (hc : ‖c‖ ≤ 1) : Desingularization.Nonar
   · exact hc
   · simp
 
+omit [IsUltrametricDist P] in
 lemma isPolydiscAutomorphism_idTuple : Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydiscAutomorphism (idTuple : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := by
   have e : (idTuple : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = fun m => X m := rfl
   refine ⟨fun m => ⟨hasIntegralCoeffs_X m, by simp [idTuple]⟩, ?_⟩
@@ -77,6 +78,7 @@ lemma formalPartialDeriv_X (b m : Fin j) : Desingularization.NonarchimedeanAnaly
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.formalPartialDeriv_eq_pderiv, pderiv_X]
   split_ifs <;> simp_all
 
+omit [IsUltrametricDist P] in
 lemma formalPartialDeriv_artinSchreierSubst [Fact p.Prime] [CharP P p] (a b m : Fin j) (π : P) :
     Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b (artinSchreierSubst p a π m) = if b = m then (if m = a then -C (π ^ (p - 1)) else 1) else 0 := by
   classical

@@ -19,6 +19,7 @@ lemma partialDeriv_map {j : ℕ} (g : MvPowerSeries (Fin j) P) (m : Fin j) : Des
   ext I
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_formalPartialDeriv, coeff_map, coeff_map, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_formalPartialDeriv, map_mul, map_natCast]
 
+omit [IsUltrametricDist P] [IsUltrametricDist Q] in
 lemma jacobian_map {j : ℕ} (β : Fin j → MvPowerSeries (Fin j) P) :
     Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian (fun m => map ι (β m)) = map ι (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian β) := by
   unfold Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian

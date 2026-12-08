@@ -17,6 +17,7 @@ theorem isIntegrallyClosed_of_isRegularLocalRing (hreg : ∀ (Q : Ideal D) [Q.Is
     have := hreg p
     exact Desingularization.LogResolution.SchemeModels.IsIntegrallyClosedOfIsRegular.isIntegrallyClosed_of_isRegularLocalRing _
 
+omit [IsDomain D] in
 theorem algebraMap_equivChartRing_symm (y : chartRing kb D) :
     algebraMap D (FractionRing D) ((equivChartRing kb D).symm y) = (y : FractionRing D) := by
   rw [← equivChartRing_apply (kb := kb), AlgEquiv.apply_symm_apply]

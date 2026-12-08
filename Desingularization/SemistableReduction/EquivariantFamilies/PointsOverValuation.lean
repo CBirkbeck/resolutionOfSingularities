@@ -49,6 +49,7 @@ variable (hC : IsAttachedSystem T S) (t : I) (j₀ : Fin N) (ℓ ℓi : Henselia
     Q' = (if b then ℓ else ℓi).act Q ![a' j₀])
 include hC hact
 
+omit [∀ i, IsUltrametricDist (E i)] in
 theorem movePreservesIndex_of_preservesGradedFibers [CompleteSpace (Desingularization.AbsorbingWords.RealHahnSeries κ)] [IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ)] (hgr : PreservesSameGraded ℓ) : S.MovePreservesIndex t := by
   intro y b hb
   obtain ⟨Q, hQ, rfl⟩ := exists_eq_mkPointClassOver y
@@ -62,6 +63,7 @@ theorem movePreservesIndex_of_preservesGradedFibers [CompleteSpace (Desingulariz
   exact (index_eq_of_sameGraded hC hQ hQ' (hgr Q _ (isPointOverValuation_of_mem_pointsOver hQ) fun i => by
     fin_cases i; exact Desingularization.AbsorbingWords.RealHahnSeries.norm_C_le_one _)).symm
 
+omit [∀ i, IsUltrametricDist (E i)] in
 theorem move_move_eq_move_of_add (hadd : ∀ P s t, IsOverValuation (normValuation (Desingularization.AbsorbingWords.RealHahnSeries κ)) P → ‖s‖ ≤ 1 → ‖t‖ ≤ 1 →
       IsNear (ℓ.act (ℓ.act P ![t]) ![s]) (ℓ.act P ![s + t]))
     (y : Desingularization.AbsorbingWords.PointClassOver k κ (normAbsoluteValue K)) (a a' a'' : Fin N → κ)
@@ -89,6 +91,7 @@ theorem move_move_eq_move_of_add (hadd : ∀ P s t, IsOverValuation (normValuati
   rw [e2, e1, e3, h0, map_add, add_comm (Desingularization.AbsorbingWords.RealHahnSeries.C (a j₀))]
   exact hadd Q _ _ (isOverValuation_of_mem_pointsOver hQ) (Desingularization.AbsorbingWords.RealHahnSeries.norm_C_le_one _) (Desingularization.AbsorbingWords.RealHahnSeries.norm_C_le_one _)
 
+omit [∀ i, IsUltrametricDist (E i)] in
 theorem exists_move_ne_of_not_isNear {a : Fin N → Desingularization.AbsorbingWords.RealHahnSeries κ} (hG : IsGaussTuple (normValuation (Desingularization.AbsorbingWords.RealHahnSeries κ)) K.val a 1)
     (hne : ¬ IsNear K.val (ℓ.act K.val ![a j₀])) :
     ∃ y a', S.IsLegal y a' ∧ S.mv (t, true) a' y ≠ y := by

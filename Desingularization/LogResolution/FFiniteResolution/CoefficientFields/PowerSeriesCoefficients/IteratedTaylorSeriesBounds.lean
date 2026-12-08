@@ -269,12 +269,14 @@ theorem hasPBasisComponentsIn_one {N : ℕ} (τ : Fin N → F) (A : Subalgebra k
   have := hasPBasisComponentsIn_prod_pow (p := p) τ A hτA (fun _ => 0)
   simpa using this
 
+omit [CharP k p] in
 theorem hasPBasisComponentsIn_pow {N : ℕ} (τ : Fin N → F) (A : Subalgebra k F) (hτA : ∀ i, τ i ∈ A) {x : F}
     (hx : HasPBasisComponentsIn p τ A x) (n : ℕ) : HasPBasisComponentsIn p τ A (x ^ n) := by
   induction n with
   | zero => rw [pow_zero]; exact hasPBasisComponentsIn_one τ A hτA
   | succ n ih => rw [pow_succ]; exact hasPBasisComponentsIn_mul τ A hτA ih hx
 
+omit [CharP k p] in
 theorem hasPBasisComponentsIn_prod {N : ℕ} (τ : Fin N → F) (A : Subalgebra k F) (hτA : ∀ i, τ i ∈ A) {ι : Type*} (s : Finset ι)
     (f : ι → F) (h : ∀ i ∈ s, HasPBasisComponentsIn p τ A (f i)) : HasPBasisComponentsIn p τ A (∏ i ∈ s, f i) := by
   classical

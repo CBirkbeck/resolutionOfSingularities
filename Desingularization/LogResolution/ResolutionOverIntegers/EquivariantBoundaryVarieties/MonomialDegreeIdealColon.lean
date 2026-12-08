@@ -54,6 +54,7 @@ theorem sum_monomial_mul_mem_sup_monomialDegreeIdeal_succ {J : Ideal A} {V : Fin
   have := monomial_mul_mem_sup_monomialDegreeIdeal x (hT a ha).1 (hc a ha)
   rwa [(hT a ha).2, add_comm] at this
 
+omit [DecidableEq ι] in
 theorem sum_monomial_mul_mem_monomialDegreeIdeal {V : Finset ι} {n : ℕ} (T : Finset (ι → ℕ)) (c : (ι → ℕ) → A)
     (hT : ∀ a ∈ T, SupportedIn V a ∧ totalDegree a = n) : ∑ a ∈ T, monomial x a * c a ∈ monomialDegreeIdeal x V n :=
   Submodule.sum_mem _ fun a ha => Ideal.mul_mem_right _ _ (monomial_mem_monomialDegreeIdeal x (hT a ha).1 (hT a ha).2.ge)

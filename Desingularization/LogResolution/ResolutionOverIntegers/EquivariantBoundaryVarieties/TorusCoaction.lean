@@ -77,6 +77,7 @@ theorem neg_negDegreeBound_le (r : HomogeneousDirectSum G) {l : Fin j → ℤ} (
   have h2 : -(l i) ≤ ((-(l i)).toNat : ℤ) := Int.self_le_toNat _
   omega
 
+omit [FaithfulSMul k K] in
 theorem exists_polynomial_coaction_sum_eq (M : ℕ) (s : Finset (Fin j → ℤ)) (c : (l : Fin j → ℤ) → G.pc l)
     (hM : ∀ l ∈ s, ∀ i, -(M : ℤ) ≤ l i) :
     ∃ p : MvPolynomial (Fin j) K, algebraMap _ (RationalFunctionField K j) p = laurentMonomial (constDegree M) * coaction G (∑ l ∈ s, of _ l (c l)) ∧

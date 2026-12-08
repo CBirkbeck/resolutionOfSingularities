@@ -25,6 +25,7 @@ lemma hasSubst_C_inv_mul (hΞ : ∀ m, constantCoeff (Ξ m) = 0) : HasSubst (fun
 noncomputable def substInvScaledComp (hΞ : ∀ m, constantCoeff (Ξ m) = 0) : H₀ →+* Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j H :=
   ((MvPowerSeries.substAlgHom (hasSubst_C_inv_mul lam Ξ hΞ)).toRingHom).comp ((MvPowerSeries.map H₀.subtype).comp T₀)
 
+omit [IsUltrametricDist H] in
 lemma substInvScaledComp_apply (hΞ : ∀ m, constantCoeff (Ξ m) = 0) (y : H₀) :
     substInvScaledComp H₀ T₀ lam Ξ hΞ y = subst (fun m => C lam⁻¹ * Ξ m) (MvPowerSeries.map H₀.subtype (T₀ y)) := by
   rw [substInvScaledComp, RingHom.comp_apply, RingHom.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe,

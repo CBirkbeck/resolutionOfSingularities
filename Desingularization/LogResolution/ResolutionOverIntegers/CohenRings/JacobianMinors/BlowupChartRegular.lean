@@ -8,11 +8,13 @@ section
 variable {Λ : Type u} [CommRing Λ] [IsLocalRing Λ] {p : ℕ} [Fact p.Prime] {κ : Type u} [Field κ] [CharP κ p]
   {red : Λ →+* κ} {e m : ℕ} {s : Fin e → Λ} {t : Fin m → Λ} {φ : Λ →+* Λ} {N : ℕ}
 
+omit [IsLocalRing Λ] [Fact (Nat.Prime p)] in
 theorem insert_X_variableChartGenerators_eq (j : Fin N) :
     insert (X j) (ChartRegularity.variableChartGenerators p t N '' Set.Iio (m + 1)) =
       insert (X j) (C '' (ChartRegularity.primeAndParameters p t '' ((Finset.univ : Finset (Fin (m + 1))) : Set (Fin (m + 1))))) := by
   rw [ChartRegularity.variableChartGenerators_image_Iio le_rfl, ChartRegularity.indicesBelow_eq_univ]
 
+omit [IsLocalRing Λ] [Fact (Nat.Prime p)] in
 theorem insert_parameterChartGenerators_eq (j : Fin N) (i : Fin (m + 1)) :
     insert (C (ChartRegularity.primeAndParameters p t i)) (ChartRegularity.parameterChartGenerators p t j i '' Set.Iio (m + 1)) =
       insert (X j) (C '' (ChartRegularity.primeAndParameters p t '' ((Finset.univ : Finset (Fin (m + 1))) : Set (Fin (m + 1))))) := by

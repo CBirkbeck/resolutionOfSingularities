@@ -37,6 +37,7 @@ theorem range_append {j m : ℕ} (T : Fin j → Ω) (u : Fin m → Ω) :
     · exact ⟨Fin.castAdd m i, by simp⟩
     · exact ⟨Fin.natAdd j i, by simp⟩
 
+omit [IsUltrametricDist Ω] in
 theorem adjoinTuple_adjoinTuple (K₀ : IntermediateField k Ω) {j m : ℕ} (T : Fin j → Ω) (u : Fin m → Ω) :
     adjoinTuple (adjoinTuple K₀ T) u = adjoinTuple K₀ (Fin.append T u) := by
   simp only [adjoinTuple]

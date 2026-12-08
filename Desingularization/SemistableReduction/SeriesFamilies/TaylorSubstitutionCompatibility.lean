@@ -8,6 +8,7 @@ universe u
 
 variable {k K K' : Type u} [Field k] [Desingularization.PerfectBaseField k] [Field K] [Algebra k K] [Field K'] [Algebra k K']
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_mapCoeffs_taylor_eq_subst_taylor_apply_map (hB : SubalgebraSpectrumProperties k) (hNF : NormalizationFinite k) (hDeformationExtension : DeformationExtensionProperties k) (hK : CoeffPreservationProperties k) (hLogChartBallPresentation : LogChartBallPresentationProperties k)
     (hST : LogSubmersiveTaylorSubstitution k) (i : K →ₐ[k] K') {ι : Type} [Fintype ι] (v : ι → K') (N : ι → ℕ) (R : Subalgebra k K)
     (π : Desingularization.LogRegularModels.IdealSheaf k K) (g : K) (π' : Desingularization.LogRegularModels.IdealSheaf k K') (hQ : IsCubeVariables i v N) (hR : IsPoint R) (hg : g ∈ R) (hg0 : g ≠ 0)

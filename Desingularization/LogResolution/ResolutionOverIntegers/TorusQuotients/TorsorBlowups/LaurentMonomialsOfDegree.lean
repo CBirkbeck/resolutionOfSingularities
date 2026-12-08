@@ -20,6 +20,7 @@ theorem mul_mem_laurentMonomialsOfDegree_add (hT0 : T ≠ 0) {n m : ℤ} {x y : 
     x * y ∈ laurentMonomialsOfDegree K T S R' (n + m) :=
   ⟨mul_mem_laurentMonomials hx.1 hy.1, mul_mem hx.2.1 hy.2.1, mul_mem_degreePiece_add hT0 hx.2.2 hy.2.2⟩
 
+omit [Algebra k K] [IsScalarTower k K K'] in
 theorem mul_mem_spanLaurentMonomialsOfDegree_add (hT0 : T ≠ 0) {n m : ℤ} {x y : K'} (hx : x ∈ spanLaurentMonomialsOfDegree K T S R' B₀ n) (hy : y ∈ spanLaurentMonomialsOfDegree K T S R' B₀ m) :
     x * y ∈ spanLaurentMonomialsOfDegree K T S R' B₀ (n + m) := by
   induction hx using Submodule.span_induction with

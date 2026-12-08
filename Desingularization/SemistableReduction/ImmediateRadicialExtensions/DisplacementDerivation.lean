@@ -20,10 +20,12 @@ lemma displacementDerivation_apply (f : Desingularization.NonarchimedeanAnalysis
     smul_eq_mul] at h
   exact h
 
+omit [IsUltrametricDist P] in
 lemma displacementDerivation_X (m : Fin j) : displacementDerivation τ π (X m) = displacementCoeff τ π m := by
   rw [displacementDerivation_apply]
   simp [MvPowerSeries.pderiv_X, Pi.single_apply]
 
+omit [IsUltrametricDist P] in
 lemma displacementDerivation_C (a : P) : displacementDerivation τ π (C a) = 0 := by
   rw [displacementDerivation_apply]
   simp

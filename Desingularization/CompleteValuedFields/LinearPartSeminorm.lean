@@ -35,7 +35,7 @@ lemma linearPartCosts_nonempty (y : Fin n → P) : (linearPartCosts v Θ p y).No
 omit hX hp [IsUltrametricDist P] in
 lemma bddBelow_linearPartCosts (y : Fin n → P) : BddBelow (linearPartCosts v Θ p y) := ⟨0, fun _ hc => hc.1⟩
 
-omit hX hp in
+omit hX hp [IsUltrametricDist P] in
 lemma linearPartSeminorm_le {y : Fin n → P} {c : ℝ} (h : c ∈ linearPartCosts v Θ p y) : linearPartSeminorm v Θ p y ≤ c :=
   csInf_le (bddBelow_linearPartCosts y) h
 

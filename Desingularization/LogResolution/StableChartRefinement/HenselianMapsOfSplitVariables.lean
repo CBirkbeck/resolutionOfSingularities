@@ -9,6 +9,7 @@ section
 variable {K : Type u} [Field K] {γg : Subfield K} {v : Valuation K ℝ≥0}
 variable {F : Type u} [NormedField F] [IsUltrametricDist F] [CompleteSpace F] [IsAlgClosed F]
 
+omit [IsUltrametricDist F] [CompleteSpace F] [IsAlgClosed F] in
 theorem isHenselianMap_splitVariables (R : Subring K) {M M' : ℕ} (μ : R) (q : ℕ)
     (Lo : Fin M' → MvPolynomial (Fin M') (MvPolynomial (Fin M) R)) :
     IsHenselianMap (F := F) ((groundPolynomial γg R M).map (algebraMap (MvPolynomial (Fin M) R) (MvPolynomial (Fin M') (MvPolynomial (Fin M) R) ⧸ relationIdeal μ q Lo)))
@@ -37,6 +38,7 @@ theorem isHenselianMap_splitVariables (R : Subring K) {M M' : ℕ} (μ : R) (q :
     exact Ideal.mem_map_of_mem _ (Ideal.subset_span ⟨r, hr, rfl⟩))
   exact hle hp
 
+omit [IsUltrametricDist F] [CompleteSpace F] [IsAlgClosed F] in
 theorem isHenselianMap_algebraMap (R : Subring K) {M M' : ℕ} (μ : R) (q : ℕ)
     (Lo : Fin M' → MvPolynomial (Fin M') (MvPolynomial (Fin M) R)) :
     IsHenselianMap (F := F) ((groundPolynomial γg R M).map (algebraMap (MvPolynomial (Fin M) R) (MvPolynomial (Fin M') (MvPolynomial (Fin M) R) ⧸ relationIdeal μ q Lo)))

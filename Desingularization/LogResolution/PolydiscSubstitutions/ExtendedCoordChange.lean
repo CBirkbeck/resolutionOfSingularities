@@ -16,6 +16,7 @@ noncomputable def baseSeriesOfFlow (Sy : Fin J → MvPowerSeries (Fin n ⊕ Fin 
 omit [IsUltrametricDist Q] in
 lemma baseSeriesNegVarSubst_some (Sy : Fin J → MvPowerSeries (Fin n ⊕ Fin 0) Q) (l : Fin J) : baseSeriesNegVarSubst Sy (some l) = renameSumFinZeroFinOne (Sy l) := rfl
 
+omit [IsUltrametricDist Q] [IsUltrametricDist Q'] in
 lemma map_baseSeriesNegVarSubst (h : Q →+* Q') (Sy : Fin J → MvPowerSeries (Fin n ⊕ Fin 0) Q) (o : Option (Fin J)) :
     map h (baseSeriesNegVarSubst Sy o) = baseSeriesNegVarSubst (fun l => map h (Sy l)) o := by
   cases o with
@@ -40,6 +41,7 @@ end
 section
 variable {Q : Type u} [NormedField Q] [IsUltrametricDist Q] {n J : ℕ}
 
+omit [IsUltrametricDist Q] in
 theorem subst_baseSeriesOfFlow (τ : Fin n ⊕ Fin 1 → MvPowerSeries (Fin n ⊕ Fin 1) Q)
     (τ₀ : Fin n ⊕ Fin 0 → MvPowerSeries (Fin n ⊕ Fin 0) Q) (c : Q)
     (hτ₀0 : ∀ m, constantCoeff (τ₀ m) = 0) (hτc : ∀ v, constantCoeff (τ v) = 0)

@@ -32,6 +32,7 @@ theorem pow_le_of_exp_neg_lt (x : ℝ) (n : ℕ) (hx : x = Real.exp (-1)) (c : �
 
 end TubePoints
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem GoodIdealOnSquareExists.gaussPointsOfSquare_of_gaussPointsOfCubes (hG : GaussExtensionProperties k) (hGC : GaussPointsOfCubes k) : GoodIdealOnSquareExists.GaussPointsOfSquare k := by
   intro A₀ Ac AU B ι υ _ _ ic μ iU u N jc jU c r η η' ζ hc hsq hη hcb hrb hη' hζ
   have hπ : A₀.idealNorm A₀.F.π η = Real.exp (-1) := hη.2
@@ -65,6 +66,7 @@ theorem GoodIdealOnSquareExists.gaussPointsOfSquare_of_gaussPointsOfCubes (hG : 
       (η := η) (η' := ζ') (η'' := ζ) hVc hVBc (fun _ => rfl) (fun _ => rfl) hpos
     exact (t2.2 hζ').2 hζ
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem GoodIdealOnSquareExists.complementVarsIndependent : GoodIdealOnSquareExists.ComplementVarsIndependent k := Desingularization.LogResolution.FFiniteRings.PDegree.LocalCubeCharts.TubePoints.complementVarsIndependent k
 
 end Desingularization.LogResolution.FFiniteRings.PDegree.LocalCubeCharts

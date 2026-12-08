@@ -38,6 +38,7 @@ theorem coe_pMonomial {ι : Type} [Fintype ι] [DecidableEq ι] (t : ι → L) (
     ((pMonomial p t I : L) : Ω) = pMonomial p (fun i => (t i : Ω)) I := by
   simp [pMonomial]
 
+omit [CharP Ω p] in
 theorem exists_pos_mul_valuation_pow_le_of_isThick (ht : IsThick p (Desingularization.restrict w L)) {ι : Type} [Fintype ι] [DecidableEq ι] (t : ι → L)
     (hb : IsPBasis p t) : ∃ c : ℝ≥0, 0 < c ∧ ∀ (a : (ι → Fin p) → L) (I : ι → Fin p),
       c * w (a I : Ω) ^ p ≤ w (∑ J, pMonomial p (fun i => (t i : Ω)) J * (a J : Ω) ^ p) := by

@@ -78,6 +78,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   unfold spanIn
   rw [Submodule.span_eq]
 
+omit [FaithfulSMul k K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses.BaseChart.isOpenSubspace_self {X : PointSpace k K} (hX : IsNormalVariety X) : IsOpenSubspace X X :=
   ⟨subset_rfl, fun _ hR => VarietyProperties.exists_chart_mem_spec_subset hX hR⟩
 

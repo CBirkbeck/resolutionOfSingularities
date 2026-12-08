@@ -8,6 +8,7 @@ open MvPowerSeries
 variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsUltrametricDist P]
   [Algebra k P] {v : Valuation K ℝ≥0} {n : ℕ} {Θ : K →ₐ[k] MvPowerSeries (Fin n) P} {p : ℕ}
 
+omit [IsUltrametricDist P] in
 lemma HasBoxPresentationLE.sum {N : ℕ} {c : ℝ} {ι : Type*} (s : Finset ι) {f : ι → MvPowerSeries (Fin n) P}
     (h : ∀ i ∈ s, HasBoxPresentationLE v Θ p N c (f i)) : HasBoxPresentationLE v Θ p N c (∑ i ∈ s, f i) := by
   classical
@@ -23,6 +24,7 @@ def HasUnitCostCoordinatePresentation (v : Valuation K ℝ≥0) (Θ : K →ₐ[k
 variable (hX : HasUnitCostCoordinatePresentation v Θ)
 include hX
 
+omit [IsUltrametricDist P] in
 lemma hasBoxPresentationLE_X (N : ℕ) (i : Fin n) : HasBoxPresentationLE v Θ p N 1 (X i) := by
   obtain ⟨g, a, b, he, ha, hb⟩ := hX i
   rw [he]
@@ -87,7 +89,7 @@ omit hX [IsUltrametricDist P] in
 lemma bddBelow_presentationCosts (N : ℕ) (f : MvPowerSeries (Fin n) P) : BddBelow {c | 0 ≤ c ∧ HasBoxPresentationLE v Θ p N c f} :=
   ⟨0, fun _ hc => hc.1⟩
 
-omit hX in
+omit hX [IsUltrametricDist P] in
 lemma truncTensorSeminorm_le {N : ℕ} {c : ℝ} {f : MvPowerSeries (Fin n) P} (hc : 0 ≤ c) (h : HasBoxPresentationLE v Θ p N c f) :
     truncTensorSeminorm v Θ p N f ≤ c := csInf_le (bddBelow_presentationCosts N f) ⟨hc, h⟩
 
@@ -103,6 +105,7 @@ lemma truncTensorSeminorm_le_of_forall_lt {N : ℕ} {a : ℝ} {f : MvPowerSeries
     (h : ∀ c, a < c → HasBoxPresentationLE v Θ p N c f) : truncTensorSeminorm v Θ p N f ≤ a :=
   le_of_forall_gt_imp_ge_of_dense fun c hc => truncTensorSeminorm_le (ha.trans hc.le) (h c hc)
 
+omit [IsUltrametricDist P] in
 lemma truncTensorSeminorm_congr {N : ℕ} {f g : MvPowerSeries (Fin n) P} (h : CoeffEqOnBox p N f g) :
     truncTensorSeminorm v Θ p N f = truncTensorSeminorm v Θ p N g := by
   unfold truncTensorSeminorm; congr 1; ext c

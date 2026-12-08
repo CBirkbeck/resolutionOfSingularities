@@ -7,6 +7,7 @@ variable {k : Type u} [Field k] {A B C : LocalizedFrame k} {i : A.K →ₐ[k] B.
   {ι κ ι' : Type} [Fintype ι] [Fintype κ] [Fintype ι'] {e : ι ⊕ κ ≃ ι'} {v : ι → B.K} {v' : ι' → C.K}
   {N' : ι' → ℕ}
 
+omit [Fintype κ] in
 theorem exists_dominates_mem_spec_cubeChart (L : LocalAlgebraInputs k) (hb : IsCube A B i v (fun a => N' (e (Sum.inl a))))
     (hc : IsCube A C (h.comp i) v' N') (hv : ∀ a, h (v a) = v' (e (Sum.inl a)))
     {R'' : Subalgebra k C.K} (hR'' : R'' ∈ C.F.X) :
@@ -39,6 +40,7 @@ theorem exists_dominates_mem_spec_cubeChart (L : LocalAlgebraInputs k) (hb : IsC
   refine ⟨R, hR, R', hR'B, hd', hd'', ?_⟩
   exact hB.mid hs (NormalizedBlowupChartDescription.normalize_mono hB (adjoin_cubeChartGenerators_comp_le hv hg hd' hDB' hπ)) (cubeChart_le_of_comp_le L hg hπ hN hDC (apply_mem_of_dominates_map hd''))
 
+omit [Fintype κ] in
 theorem mem_variety_of_mem_cubeExtensionSpace (L : LocalAlgebraInputs k) (hb : IsCube A B i v (fun a => N' (e (Sum.inl a))))
     (hc : IsCube A C (h.comp i) v' N') (hv : ∀ a, h (v a) = v' (e (Sum.inl a)))
     {R'' : Subalgebra k C.K}

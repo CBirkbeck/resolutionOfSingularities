@@ -48,6 +48,7 @@ theorem specializationFun_eq_div {f n d : L} (hn : (n : Ω) ∈ A.Sg) (hd : (d :
 omit [CompleteSpace Ω] in
 theorem one_mem_axisRing : ((1 : L) : Ω) ∈ A.Sg := by simp
 
+omit [CompleteSpace Ω] in
 theorem evalSeries_mul_algebraMap (c : k) : evalSeries A ((z' : Ω) * a j) (algebraMap k L c) = algebraMap k Ω c := evalSeries_algebraMap A _ c
 
 noncomputable def specializationAlgHom : L →ₐ[k] Ω where

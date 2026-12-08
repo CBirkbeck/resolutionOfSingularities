@@ -42,6 +42,7 @@ omit [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem parameter_ne_zero (Y : PushedValuation X) : Y.u ≠ 0 := by
   intro h0; have := normValuation_parameter Y; rw [h0, map_zero] at this; exact (ne_of_lt Y.ru_pos) this
 
+omit [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem secondExtensionFunction_apply_evalPoint (Z : LaterGaussExtension Y) (b : chartSubring X.C₁) :
     secondExtensionFunction Z b (Desingularization.HenselianFunctions.evalPoint (identityPoint Z) fun i => Y.u * Y.s' i) = X.Θ.act K.val Y.s' (b : K) := by
   have hs : ∀ i, ‖Y.s' i‖ ≤ 1 := (isGaussPoint_identityPoint Z).1
@@ -56,6 +57,7 @@ theorem secondExtensionFunction_apply_evalPoint (Z : LaterGaussExtension Y) (b :
   rw [secondExtensionFunction, e1, h]
   rfl
 
+omit [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem fourthExtensionFunction_apply_evalPoint (Z : LaterGaussExtension Y) (b : chartSubring X.C₃) :
     fourthExtensionFunction Z b (Desingularization.HenselianFunctions.evalPoint (identityPoint Z) fun i => Y.u * Y.s' i) = X.Θ.act K.val Y.s' (b : K) := by
   have hs : ∀ i, ‖Y.s' i‖ ≤ 1 := (isGaussPoint_identityPoint Z).1

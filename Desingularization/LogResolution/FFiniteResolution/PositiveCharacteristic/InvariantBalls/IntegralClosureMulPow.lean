@@ -9,6 +9,7 @@ universe u
 section
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem le_of_dominates (L : CommutativeAlgebraHypotheses k) {K : Type u} [Field K] [Algebra k K] {X : BirationalSpace k K} (hX : IsNormalSeparatedVariety X)
     {R R1 S : Subalgebra k K} (hR : R ∈ X) (hR1 : R1 ∈ X) (hS : BirationalSubalgebras.IsLocalSubalgebra S) (hRS : R ≤ S) (hd : Dominates S R1) :
     R ≤ R1 := by

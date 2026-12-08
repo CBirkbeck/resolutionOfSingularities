@@ -19,6 +19,7 @@ omit [IsUltrametricDist Q] [CompleteSpace Q] [Fintype σ] [LinearOrder σ] in
 lemma coeff_liftToSubfieldCoeffs (B : Subfield Q) (S : MvPowerSeries σ Q) (h : ∀ I, coeff I S ∈ B) (I : σ →₀ ℕ) :
     coeff I (liftToSubfieldCoeffs B S h) = ⟨coeff I S, h I⟩ := rfl
 
+omit [IsUltrametricDist Q] [CompleteSpace Q] [Fintype σ] [LinearOrder σ] in
 lemma liftToSubfieldCoeffs_eq_of_map_eq (B : Subfield Q) {S : MvPowerSeries σ Q} (h : ∀ I, coeff I S ∈ B)
     {f : MvPowerSeries σ B} (hf : map B.subtype f = S) : liftToSubfieldCoeffs B S h = f := by
   subst hf
@@ -26,6 +27,7 @@ lemma liftToSubfieldCoeffs_eq_of_map_eq (B : Subfield Q) {S : MvPowerSeries σ Q
   rw [coeff_liftToSubfieldCoeffs]
   exact MvPowerSeries.coeff_map _ _ _
 
+omit [IsUltrametricDist Q] [CompleteSpace Q] [Fintype σ] [LinearOrder σ] in
 lemma hasBoundedCoeffs_liftToSubfieldCoeffs (B : Subfield Q) {S : MvPowerSeries σ Q} (h : ∀ I, coeff I S ∈ B) (hS : HasBoundedCoeffs S) :
     HasBoundedCoeffs (liftToSubfieldCoeffs B S h) := by
   obtain ⟨C, hC⟩ := hS

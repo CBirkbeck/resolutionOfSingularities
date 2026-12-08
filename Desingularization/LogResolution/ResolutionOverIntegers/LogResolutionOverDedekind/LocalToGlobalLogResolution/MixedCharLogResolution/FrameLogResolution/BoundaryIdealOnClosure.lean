@@ -38,6 +38,7 @@ theorem boundaryIdeal_subset {R : Subalgebra (Desingularization.LogResolution.Ex
   obtain ⟨Sg, -, hSgC, -, hSg⟩ := h.F.idl C hC hCX
   rw [hSg R hRC]; exact spanIn_subset_of_subset (hSgC.trans (NormalizedBlowupHypotheses.NormalizedBlowupProperties.le_of_mem_spec hRC))
 
+omit [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) K] [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem pullbackBoundaryGenerators_subset (S : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) h.KH) : pullbackBoundaryGenerators h S ⊆ S := by
   rintro z ⟨x, RY, -, -, hx, hρ, rfl⟩
   have hxRY : (x : K) ∈ RY := spanIn_subset_of_subset (by

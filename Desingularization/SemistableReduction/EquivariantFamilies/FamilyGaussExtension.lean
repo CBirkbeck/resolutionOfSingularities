@@ -21,6 +21,7 @@ theorem range_fin_append {M : ℕ} (c : Fin M → Ω) : range (Fin.append a c) =
     · exact ⟨Fin.castAdd M i, by simp⟩
     · exact ⟨Fin.natAdd N j, by simp⟩
 
+omit [IsUltrametricDist Ω] in
 theorem adjoinTuple_append {M : ℕ} (c : Fin M → Ω) : adjoinTuple K (Fin.append a c) = adjoinTuple (adjoinTuple K c) a := by
   show K ⊔ adjoin k (range (Fin.append a c)) = (K ⊔ adjoin k (range c)) ⊔ adjoin k (range a)
   rw [range_fin_append, adjoin_union, ← sup_assoc, sup_right_comm]

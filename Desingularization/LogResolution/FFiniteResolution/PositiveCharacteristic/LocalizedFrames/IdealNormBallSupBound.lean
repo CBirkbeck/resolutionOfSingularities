@@ -12,6 +12,7 @@ variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos 
 section
 variable {K K' : Type u} [Field K] [Algebra k K] [Field K'] [Algebra k K']
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem spanIn_image_spanIn (i : K →ₐ[k] K') {R : Subalgebra k K} {S : Subalgebra k K'} (hRS : ∀ r ∈ R, i r ∈ S)
     (P : Set K) : spanIn S (i '' spanIn R P) = spanIn S (i '' P) := by
   unfold spanIn
@@ -45,6 +46,7 @@ omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isOpenIn_self (L : CommutativeAlgebraHypotheses k) {X : BirationalSpace k K} (hX : IsNormalSeparatedVariety X) : IsOpenIn X X :=
   ⟨subset_rfl, fun _ hR => L.var.pt hX hR⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem subset_of_isCoherentIdeal (L : CommutativeAlgebraHypotheses k) {X : BirationalSpace k K} (hX : IsNormalSeparatedVariety X) {J : IdealSheaf k K} (hJ : IsCoherentIdeal X J) :
     ∀ R ∈ X, J R ⊆ R := fun R hR => (L.idls.at_pt (isOpenIn_self L hX) hJ hR).1
 

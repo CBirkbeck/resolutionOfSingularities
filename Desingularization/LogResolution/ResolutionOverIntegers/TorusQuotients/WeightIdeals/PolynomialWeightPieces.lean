@@ -25,6 +25,7 @@ theorem exists_eq_mul_pow_of_mem_piece_snoc {F₀ : EquivariantBoundaryVariety k
   simp only [map_zpow₀]
   ring
 
+omit [IsScalarTower k K' K''] in
 theorem hasWeight_of_mem_piece {F₀ : EquivariantBoundaryVariety k K 0} {l : ℕ} {X' : FrameOverBase F₀ l K'} (X'' : FrameOverBase F₀ (l + 1) K'') {T : K''}
     (hv : X''.v = Fin.snoc (fun i => algebraMap K' K'' (X'.v i)) T) {a : Fin (l + 1) → ℤ} {x : K''}
     (hx : x ∈ X''.F.G.pc a) : HasWeight (K' := K') T (a (Fin.last l)) x := by

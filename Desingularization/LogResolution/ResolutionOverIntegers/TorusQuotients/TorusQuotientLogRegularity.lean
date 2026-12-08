@@ -17,6 +17,7 @@ theorem spanIn_empty (S : Subalgebra k K) : spanIn S (∅ : Set K) = spanIn S {0
   unfold spanIn
   rw [Submodule.span_empty, Submodule.span_zero_singleton]
 
+omit [FaithfulSMul k K'] in
 theorem exists_pullToExtension_eq_spanIn_singleton (hV : VarietyProperties k) {X : PointSpace k K} (hX : IsNormalVariety X) {J : IdealSheaf k K}
     (hJ : ∀ R ∈ X, ∃ g, J R = spanIn R {g}) {R₀ : Subalgebra k K'} (hl : IsLocalSubalgebra (comapBase (K := K) R₀)) :
     ∃ g, pullToExtension X J R₀ = spanIn R₀ {g} := by

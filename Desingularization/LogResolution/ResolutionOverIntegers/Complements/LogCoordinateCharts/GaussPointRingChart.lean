@@ -26,6 +26,7 @@ theorem radiusTorsorChart_le_gaussPointRing [IsIntegrallyClosed w.R] [IsFraction
     · rw [Set.mem_singleton_iff.1 hx, mul_inv, ← map_inv₀, inv_div, ← inv_pow]
       exact mul_mem ((algebraMap_mem_gaussPointRing_iff _).2 h12) (pow_mem T_inv_mem_gaussPointRing r)
 
+omit [IsScalarTower k K K'] [IsLocalRing ↥w.R] in
 theorem exists_isUnitIn_mul_evalAtT_mem {A : Subalgebra k K} {A' : Subalgebra k K'} (hAO : ∀ x ∈ w.R, ∃ a ∈ A, ∃ b ∈ A, IsUnitIn w.R b ∧ x = a / b)
     (hAA' : ∀ a ∈ A, algebraMap K K' a ∈ A') (hTA' : T ∈ A') (P : (w.R)[X]) :
     ∃ s ∈ A, IsUnitIn w.R s ∧ algebraMap K K' s * evalAtT w T P ∈ A' := by

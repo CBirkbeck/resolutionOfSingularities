@@ -66,6 +66,7 @@ lemma monomialEval_eq_one_of_pow_zero (u : Fin j → E) (K : Fin j → Fin (p ^ 
   have : (K m : ℕ) = 0 := by have := (K m).2; simp at this; omega
   rw [this, pow_zero]
 
+omit [Fact (Nat.Prime p)] [CharP E p] in
 lemma sum_monomialEval_mul_pow_zero_eq (u : Fin j → E) (c : (Fin j → Fin (p ^ 0)) → E) (K0 : Fin j → Fin (p ^ 0)) :
     ∑ K, monomialEval u K * c K ^ p ^ 0 = c K0 := by
   have hall : ∀ K K' : Fin j → Fin (p ^ 0), K = K' := by

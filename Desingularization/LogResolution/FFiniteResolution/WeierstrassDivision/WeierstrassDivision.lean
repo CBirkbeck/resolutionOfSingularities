@@ -84,6 +84,7 @@ lemma summable_coeff_mul_evalMonomial (hF : IsCoefficientField F₁) {k : ℕ} (
   rw [norm_mul, one_mul]
   exact (mul_le_of_le_one_left (norm_nonneg _) (norm_le_one_of_isCoefficientField hF _)).trans (norm_evalMonomial_le_pow_degree y h0 hle n)
 
+omit [CompleteSpace Ω] in
 lemma norm_coeff_substPoint_le_one (hF : IsCoefficientField F₁) {k a : ℕ} (y : Fin k → Ω) (hy : ∀ i, ‖y i‖ < 1)
     (G : MvPowerSeries (Fin k ⊕ Fin a) F₁) (m : Fin a →₀ ℕ) : ‖coeff m (substPoint F₁ y G)‖ ≤ 1 := by
   obtain ⟨ρ, h0, h1, hle⟩ := exists_norm_le_lt_one y hy
@@ -251,6 +252,7 @@ lemma sumFinsuppEquivProdFinsupp_symm_embDomain {k K a : ℕ} (ι : Fin k ↪ Fi
     rw [e2]
     simp
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 lemma substPoint_rename (hF : IsCoefficientField F₁) {k K a : ℕ} (ι : Fin k ↪ Fin K) (Y : Fin K → Ω)
     (hY : ∀ i, ‖Y i‖ < 1) (G : MvPowerSeries (Fin k ⊕ Fin a) F₁) :
     substPoint F₁ Y (rename (Function.Embedding.sumMap ι (Function.Embedding.refl _)) G) =
@@ -508,6 +510,7 @@ lemma eq_single_last_of_totalDegreeExceptLast_eq_zero {a : ℕ} (v : Fin (a + 1)
   · rw [Finsupp.single_apply, ite_eq_right (Fin.castSucc_lt_last i).ne']
     exact Finset.sum_eq_zero_iff.mp h i (Finset.mem_univ _)
 
+omit [CompleteSpace Ω] in
 lemma norm_coeff_le_of_norm_coeff_mul_add_le (hF : IsCoefficientField F₁) {a D : ℕ} (Q r : MvPowerSeries (Fin (a + 1)) Ω)
     (H : MvPowerSeries (Fin (a + 1)) F₁) (hreg : IsRegularInLastVar H D) (hr : DegreeLtInLastVar r D) {s : ℝ} (hs : 0 ≤ s)
     (h : ∀ m, ‖coeff m (Q * mapCoeffField F₁ H + r)‖ ≤ s) : ∀ m, ‖coeff m Q‖ ≤ s := by

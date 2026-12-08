@@ -36,6 +36,7 @@ theorem algebraMap_mem_adjoinCoords (R : Subalgebra Λ K) (w : Fin M → K₁) {
     algebraMap K K₁ a ∈ JouanolouTrick.adjoinCoords R w :=
   Algebra.subset_adjoin (Or.inl (JouanolouTrick.mem_mapToExtensionField.2 ⟨a, ha, rfl⟩))
 
+omit [FaithfulSMul Λ K₁] in
 theorem algebraMap_mem_localizationAt_adjoinCoords (R : Subalgebra Λ K) (w : Fin M → K₁) (P : Ideal (JouanolouTrick.adjoinCoords R w)) {a : K} (ha : a ∈ R) :
     algebraMap K K₁ a ∈ localizationAt (JouanolouTrick.adjoinCoords R w) P :=
   Algebra.subset_adjoin (Or.inl (algebraMap_mem_adjoinCoords R w ha))

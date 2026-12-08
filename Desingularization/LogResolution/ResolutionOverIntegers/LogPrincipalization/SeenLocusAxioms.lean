@@ -55,6 +55,7 @@ theorem mem_of_mem_span_pow_succ (a : IdealSheaf Λ K) {R0 : Subalgebra Λ K} (h
     exact Submodule.mul_induction_on hx (fun y hy z hz => R0.mul_mem (mem_of_mem_span_pow_succ a ha m y hy)
       (EmptyNormSphere.mem_of_mem_spanIn ha hz)) (fun y z hy hz => R0.add_mem hy hz)
 
+omit [FaithfulSMul Λ K] in
 theorem idealPow_subset_self (a : IdealSheaf Λ K) {X : PointSpace Λ K} (ha : ∀ R0 ∈ X, a R0 ⊆ R0) (n : ℕ) (hn : 0 < n) :
     ∀ R0 ∈ X, idealPow a n R0 ⊆ R0 := by
   intro R0 hR0 x hx

@@ -89,6 +89,7 @@ theorem valuation_boundary_lt_one {κ : Subfield Ω} {l : IntermediateField κ �
   rw [Fin.append_left] at this
   exact (hmax _).1 this
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem exists_valuation_eq_boundary_monomial_of_isMonomialInChart {κ : Subfield Ω} {l : IntermediateField κ Ω} (S : CoordinateChart p w κ l) (g : Ω)
     (hg : IsMonomialInChart p w S g) : ∃ m : Fin (Desingularization.rationalRank (Desingularization.restrict w l)) → ℤ, w g = w (∏ i, S.boundary p w i ^ m i) := by
   obtain ⟨gl, rfl, e, m, hm⟩ := hg

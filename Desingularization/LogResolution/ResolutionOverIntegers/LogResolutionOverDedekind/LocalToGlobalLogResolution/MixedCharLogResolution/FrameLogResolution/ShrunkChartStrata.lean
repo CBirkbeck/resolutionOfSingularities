@@ -52,6 +52,7 @@ theorem isSncWithDivisors_of_isUnitIn_unitMonomial (hGS : IsGoodChartSpace p F D
     rw [(hb₂ R' hRA₂).1] at h1
     exact hnu.2 (isUnitIn_of_one_mem_spanIn hnu.1 h1)
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] in
 theorem one_not_mem_pullback_of_le (hGS : IsGoodChartSpace p F D V) {η R : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K} (hηV : η ∈ V)
     (h1 : (1 : K) ∉ pullback F.X F.π η) (hR : R ∈ V) (hRη : R ≤ η) : (1 : K) ∉ pullback F.X F.π R := by
   intro h

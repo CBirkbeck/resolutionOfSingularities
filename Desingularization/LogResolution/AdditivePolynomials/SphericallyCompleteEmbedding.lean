@@ -73,6 +73,7 @@ include hc hι
 
 lemma norm_embedding_apply (g : K') : ‖ι g‖ = ‖(g : P)‖ := norm_eq_of_norm_sub_le_mul hc (hι g)
 
+omit [IsUltrametricDist P] in
 lemma embedding_apply_eq_of_mem {p : ℕ} [Fact p.Prime] [CharP P p] {P₀ : Subfield P} (hS : ∀ x ∈ P₀, ∃ y ∈ P₀, y ^ p = x)
     (hle : P₀ ≤ K') (g : K') (hg : (g : P) ∈ P₀) : ι g = g := by
   refine eq_of_forall_exists_roots_norm_sub_le (p := p) hc fun n => ?_

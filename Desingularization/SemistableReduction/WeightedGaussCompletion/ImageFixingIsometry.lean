@@ -83,6 +83,7 @@ omit [IsUltrametricDist K] [CompleteSpace K] in
 theorem SimpleRootSetup.perfectSubfield_le_compositum (S : SimpleRootSetup K) : S.P ≤ S.compositum := le_sup_left
 omit [IsUltrametricDist K] [CompleteSpace K] in
 theorem SimpleRootSetup.imageSubfield_le_compositum (S : SimpleRootSetup K) : S.L ≤ S.compositum := le_sup_right
+omit [IsUltrametricDist K] [CompleteSpace K] in
 theorem SimpleRootSetup.compositum_le_compositumClosureAdjoinRoot (S : SimpleRootSetup K) : S.compositum ≤ S.compositumClosureAdjoinRoot := fun _ hy => S.compositumClosure_le_compositumClosureAdjoinRoot (S.compositum_le_compositumClosure hy)
 
 theorem IsResiduallyTrivialIsometry.exists_mem_imageFixingIsometrySubgroup_extending {S : SimpleRootSetup K} {γ : S.compositum ≃+* S.compositum} (hγ : IsResiduallyTrivialIsometry S γ)

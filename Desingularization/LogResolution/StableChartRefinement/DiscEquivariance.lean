@@ -65,6 +65,7 @@ theorem extendsToLargerChartRing_identityPoint (Z : GaussExtension Y) (hGK : IsG
     show (centerSubalgebraSupAdjoin X.C₁ a).val x = _
     rw [AlgHom.comp_apply, Subalgebra.val_apply, Subalgebra.val_apply, Subalgebra.coe_inclusion]
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem disc_equivariant (_hP1 : ExistsProductChart k Ω) (hLF : ChartHenselizationClosed k Ω (normValuation Ω)) (hGI : IsGenericAtIdentity (X := X) (Y := Y)) :
     DomainEquivariant (X := X) (Y := Y) := by
   intro Z D J R₀ A₀ hH h hi ha s hs P' hP'

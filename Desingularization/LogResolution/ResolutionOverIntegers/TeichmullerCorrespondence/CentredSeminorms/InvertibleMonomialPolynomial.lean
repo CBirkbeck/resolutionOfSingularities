@@ -27,6 +27,7 @@ omit [DecidableEq σ] in
 theorem isLaurentPolynomial_eval (f : MvPolynomial σ BaseRing) : IsLaurentPolynomial ιA v inv (eval₂ ιA v f) :=
   ⟨0, f, by rw [pow_zero, one_mul]⟩
 
+omit [DecidableEq σ] in
 theorem isLaurentPolynomial_add {b₁ b₂ : Kh} (h₁ : IsLaurentPolynomial ιA v inv b₁) (h₂ : IsLaurentPolynomial ιA v inv b₂) :
     IsLaurentPolynomial ιA v inv (b₁ + b₂) := by
   obtain ⟨N₁, f₁, e₁⟩ := h₁

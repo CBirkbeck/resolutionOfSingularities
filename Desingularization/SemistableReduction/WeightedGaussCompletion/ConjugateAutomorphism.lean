@@ -8,6 +8,7 @@ namespace Desingularization.SemistableReduction.AdditivePolynomials.NearlyInvari
 variable {K : Type u} [NormedField K] [IsUltrametricDist K]
 variable {HH : Subfield K} {θ θ' : K} {μH : HH[X]} {E : HH ≃+* HH}
 
+omit [IsUltrametricDist K] in
 theorem aeval_mem_sup_closure_singleton (HH : Subfield K) (t : K) (P : HH[X]) : aeval t P ∈ HH ⊔ Subfield.closure {t} := by
   rw [← eval_map_subtype_eq_aeval, eval_eq_sum_range]
   refine Subfield.sum_mem _ fun i _ => Subfield.mul_mem _ ?_ (Subfield.pow_mem _ ?_ _)

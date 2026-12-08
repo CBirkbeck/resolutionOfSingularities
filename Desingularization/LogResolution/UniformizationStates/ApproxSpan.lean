@@ -54,6 +54,7 @@ theorem add_mem_approxSpanSet {x y : M} (hx : x ∈ approxSpanSet E θ r) (hy : 
     simp only [Pi.add_apply, add_mul, Finset.sum_add_distrib]; ring
   rw [e]; exact (norm_add_le_max _ _).trans_lt (max_lt h1 h2)
 
+omit [IsUltrametricDist M] in
 theorem mul_mem_approxSpanSet_of_mem_subfield {a x : M} (ha : a ∈ E) (hx : x ∈ approxSpanSet E θ r) : a * x ∈ approxSpanSet E θ r := by
   intro ε hε
   by_cases ha0 : a = 0
@@ -96,6 +97,7 @@ variable (hθ : ‖θ‖ ≤ 1) (hr : 0 < r)
   (happ : ∀ ε : ℝ, 0 < ε → ∃ b : Fin r → M, (∀ i, b i ∈ E) ∧ ‖θ ^ r - ∑ j, b j * θ ^ (j : ℕ)‖ < ε)
 
 include happ in
+omit [IsUltrametricDist M] in
 theorem pow_mem_approxSpanSet_of_le {i : ℕ} (hi : i ≤ r) : θ ^ i ∈ approxSpanSet E θ r := by
   rcases hi.lt_or_eq with h | rfl
   · exact pow_mem_approxSpanSet_of_lt h

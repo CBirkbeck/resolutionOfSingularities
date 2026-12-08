@@ -22,6 +22,7 @@ theorem mem_spanIn_separatingIdeal {R O O' : Subalgebra k K} {b : K} (hbR : b �
     subst h2
     exact hb hle
 
+omit [IsNoetherianRing k] in
 theorem isCosupportedIn_separatingIdeal (hV : VarietyProperties k) (hI : IdealSheafProperties k) {W : PointSpace k K} (hW : IsNormalVariety W) {π : IdealSheaf k K} (hπ : IsCoherentIdeal W π)
     {O O' : Subalgebra k K} (hO : IsValuationSubalgebra O) (hO' : IsValuationSubalgebra O')
     (hoff : ∀ S ∈ W, S ≤ O → S ≤ O' → (1 : K) ∉ π S) : IsCosupportedIn W (separatingIdeal O O') π := by

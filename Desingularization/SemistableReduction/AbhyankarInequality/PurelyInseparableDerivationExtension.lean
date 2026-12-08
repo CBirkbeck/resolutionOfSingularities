@@ -105,6 +105,7 @@ lemma extendOnPoly_eq_zero_of_aeval_eq_zero (hz : z ∉ K) (hzp : z ^ p ∈ K) (
     simp [hD]
   rw [h0, h1]; ring
 
+omit [CharP k p] in
 lemma mem_adjoin_simple_iff_exists_aeval (hz : z ∉ K) (hzp : z ^ p ∈ K) (x : Ω) :
     x ∈ K⟮z⟯ ↔ ∃ P : K[X], aeval z P = x := by
   rw [← IntermediateField.mem_toSubalgebra,

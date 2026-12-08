@@ -220,6 +220,7 @@ theorem exists_finset_mem_localHenselization_adjoin (hk : ∀ c : k, algebraMap 
   obtain ⟨F, z₀, hF, hz', -⟩ := h R.toSubring hSR hR (fun _ => rfl)
   exact ⟨hκ', F, z₀, hF, hz'.symm⟩
 
+omit [IsAlgClosed Ω] in
 theorem henselizationEventuallyInChart (p : ℕ) [Fact p.Prime] [CharP Ω p] (hk : ∀ c : k, algebraMap k Ω c ∈ (⊥ : Subfield Ω))
     (hO : Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.LocalUniformizationIffMonomialCharts k Ω (normValuation Ω)) : HenselizationEventuallyInChart k Ω := by
   classical

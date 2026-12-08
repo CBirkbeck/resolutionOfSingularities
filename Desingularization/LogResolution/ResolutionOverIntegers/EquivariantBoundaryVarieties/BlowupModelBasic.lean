@@ -14,6 +14,7 @@ theorem isOpenSubspace_self {W : PointSpace k K} (hW : IsNormalVariety W) : IsOp
   obtain ⟨A, hA, hRA⟩ := Set.mem_iUnion₂.1 hR'
   exact ⟨A, hc A hA, hRA, fun x hx => by rw [e]; exact Set.mem_iUnion₂.2 ⟨A, hA, hx⟩⟩
 
+omit [FaithfulSMul k K] in
 theorem exists_finite_generators {W : PointSpace k K} (hW : IsOpenSubspace W W) {J : IdealSheaf k K} (hJ : IsCoherentIdeal W J) {R} (hR : R ∈ W) :
     ∃ T : Set K, T.Finite ∧ T ⊆ R ∧ (∃ f ∈ T, f ≠ 0) ∧ J R = spanIn R T := by
   obtain ⟨A, a, b, c⟩ := hW.2 R hR
@@ -53,6 +54,7 @@ theorem isLocalSubalgebra_of_isNormalVariety (hB : ChartAxioms k) {W : PointSpac
   obtain ⟨A, -, b, -⟩ := (isOpenSubspace_self hW).2 R hR
   exact (hB.spec_iff.1 b).1
 
+omit [FaithfulSMul k K] in
 theorem isChartPoint_of_isNormalVariety {W : PointSpace k K} (hW : IsNormalVariety W) {R} (hR : R ∈ W) : IsChartPoint R := by
   obtain ⟨A, a, b, -⟩ := (isOpenSubspace_self hW).2 R hR
   exact ⟨A, a, b⟩
@@ -74,6 +76,7 @@ theorem isCosupportedIn_self {W : PointSpace k K} (hW : IsOpenSubspace W W) {J :
 
 variable {j : ℕ} {F : EquivariantBoundaryVariety k K j}
 
+omit [FaithfulSMul k K] in
 theorem one_mem_pullback_of_one_mem_boundaryIdeal {R : Subalgebra k K} (hR : R ∈ F.X) (h : (1 : K) ∈ F.π R) : (1 : K) ∈ pullback F.X F.π R :=
   subset_span ⟨R, hR, dominates_refl R, h⟩
 

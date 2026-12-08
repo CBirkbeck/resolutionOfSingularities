@@ -92,6 +92,7 @@ theorem unitMonomial_mem_adjoin_of_mem_monoidAdjoinDifferences {A : Subalgebra k
   | zero => rw [unitMonomial_zero]; exact Subalgebra.one_mem _
   | add x y _ _ hx hy => rw [unitMonomial_add]; exact Subalgebra.mul_mem _ hx hy
 
+omit [FaithfulSMul k K] in
 theorem normalizedBlowupChart_unitMonomial_eq_adjoin {A : Subalgebra k K} {r : ℕ} {Q : AddSubmonoid (Fin r → ℤ)} {e : Fin r → Kˣ}
     (hQA : ∀ q ∈ Q, unitMonomial e q ∈ A) {Γ : Set (Fin r → ℤ)} (hΓ : Γ ⊆ Q) (q₀ : Fin r → ℤ)
     (hnorm : normalization (Algebra.adjoin k ((A : Set K) ∪ {f | ∃ q ∈ Desingularization.CommutativeAlgebraAndCones.CommutativeAlgebra.MonoidSaturation.saturation (monoidAdjoinDifferences Q Γ q₀), f = unitMonomial e q})) =

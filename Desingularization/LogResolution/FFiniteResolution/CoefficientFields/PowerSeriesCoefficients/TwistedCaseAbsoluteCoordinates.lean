@@ -129,7 +129,7 @@ theorem coe_localization_mem_ambientSubring {κ : Subfield Ω} {l : Intermediate
     ((x : l) : Ω) ∈ S.ambientSubring :=
   Subalgebra.mem_map.mpr ⟨_, x.2, rfl⟩
 
-omit [Fact p.Prime] in
+omit [Fact p.Prime] [CharP Ω p] in
 theorem absoluteCoords_mem_ambientSubring {κ : Subfield Ω} {l : IntermediateField κ Ω} (S : CoordinateChart p w κ l)
     (i : Fin (Desingularization.rationalRank (Desingularization.restrict w l) + S.c + S.s)) : S.absoluteCoords p w i ∈ S.ambientSubring := by
   refine Fin.addCases (fun i => ?_) (fun k => ?_) i
@@ -151,7 +151,7 @@ theorem isAbsoluteCoordinate_absoluteCoords {κ : Subfield Ω} {l : Intermediate
     · simp only [CoordinateChart.absoluteCoords, logFlags, Fin.append_left, Fin.append_right]; exact Or.inr ⟨rfl, Or.inl ⟨k, rfl⟩⟩
   · simp only [CoordinateChart.absoluteCoords, logFlags, Fin.append_right]; exact Or.inr ⟨rfl, Or.inr ⟨k, rfl⟩⟩
 
-omit [Fact p.Prime] in
+omit [Fact p.Prime] [CharP Ω p] in
 theorem absoluteCoords_eq_boundary_or_param_or_residueCoord {κ : Subfield Ω} {l : IntermediateField κ Ω} (S : CoordinateChart p w κ l)
     (i : Fin (Desingularization.rationalRank (Desingularization.restrict w l) + S.c + S.s)) :
     (∃ k, S.absoluteCoords p w i = S.boundary p w k) ∨ (∃ k, S.absoluteCoords p w i = ((S.y k : S.S) : Ω)) ∨
@@ -161,7 +161,7 @@ theorem absoluteCoords_eq_boundary_or_param_or_residueCoord {κ : Subfield Ω} {
   · exact Or.inr (Or.inl h)
   · exact Or.inr (Or.inr h)
 
-omit [Fact p.Prime] in
+omit [Fact p.Prime] [CharP Ω p] in
 theorem valuation_absoluteCoords_lt_one_and_ne_zero_of_logFlags {κ : Subfield Ω} {l : IntermediateField κ Ω} (S : CoordinateChart p w κ l)
     (i : Fin (Desingularization.rationalRank (Desingularization.restrict w l) + S.c + S.s)) (h : logFlags (Desingularization.rationalRank (Desingularization.restrict w l)) S.c S.s i = true) :
     w (S.absoluteCoords p w i) < 1 ∧ S.absoluteCoords p w i ≠ 0 := by

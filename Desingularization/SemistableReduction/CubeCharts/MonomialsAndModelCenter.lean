@@ -20,6 +20,7 @@ theorem seminormPoint_ext {K : Type u} [Field K] [Algebra k K] {w w' : Desingula
   subst this
   rfl
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isRestriction_unique {K K' : Type u} [Field K] [Algebra k K] [Field K'] [Algebra k K'] {i : K →ₐ[k] K'}
     {u : Desingularization.LogRegularModels.SeminormPoint k K'} {w w' : Desingularization.LogRegularModels.SeminormPoint k K} (h : IsRestriction i u w) (h' : IsRestriction i u w') : w = w' :=
   seminormPoint_ext (h.1.trans h'.1.symm) (fun f => (h.2 f).trans (h'.2 f).symm)
@@ -35,12 +36,14 @@ omit [Desingularization.PerfectBaseField k] in
 theorem one_mem_monomials {π : Desingularization.LogRegularModels.IdealSheaf k K} {R : Subalgebra k K} (hπ : π R ⊆ R) : (1 : K) ∈ Desingularization.LogRegularModels.monomials π R :=
   ⟨R.one_mem, one_ne_zero, fun f hf => ⟨hπ hf, 1, by rw [pow_one, mem_spanIn_singleton_iff]; exact ⟨f, hπ hf, by ring⟩⟩⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem pow_mem_monomials {π : Desingularization.LogRegularModels.IdealSheaf k K} {R : Subalgebra k K} (hπ : π R ⊆ R) {m : K} (hm : m ∈ Desingularization.LogRegularModels.monomials π R) (n : ℕ) :
     m ^ n ∈ Desingularization.LogRegularModels.monomials π R := by
   induction n with
   | zero => rw [pow_zero]; exact one_mem_monomials hπ
   | succ n ih => rw [pow_succ]; exact mul_mem_monomials ih hm
 
+omit [Desingularization.PerfectBaseField k] in
 theorem prod_mem_monomials {π : Desingularization.LogRegularModels.IdealSheaf k K} {R : Subalgebra k K} (hπ : π R ⊆ R) {α : Type} (s : Finset α) (m : α → K)
     (hm : ∀ a ∈ s, m a ∈ Desingularization.LogRegularModels.monomials π R) : (∏ a ∈ s, m a) ∈ Desingularization.LogRegularModels.monomials π R :=
   Finset.prod_induction _ (fun x => x ∈ Desingularization.LogRegularModels.monomials π R) (fun _ _ h h' => mul_mem_monomials h h') (one_mem_monomials hπ) hm
@@ -55,6 +58,7 @@ theorem div_mem_monomials {π : Desingularization.LogRegularModels.IdealSheaf k 
   rw [mem_spanIn_singleton_iff]
   exact ⟨a * m', R.mul_mem ha hm'.1, by rw [hfa]; field_simp [hm'.2.1]⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem pullback_boundaryIdeal_subset (hL : LocalAlgebraInputs k) {j : ℕ} (F : Desingularization.LogRegularModels.TorusInvariantPair k K j) (z : Subalgebra k K) : Desingularization.LogRegularModels.pullback F.X F.π z ⊆ z := by
   apply spanIn_subset
   rintro f ⟨R, hR, hd, hf⟩
@@ -65,6 +69,7 @@ theorem isModelCenter_unique (hC : NormCalculus k) {j : ℕ} {F : Desingularizat
     (hw : w ∈ F.tube F.X) {R R' : Subalgebra k K} (h : IsCenterOnNormalizedBlowup F s w R) (h' : IsCenterOnNormalizedBlowup F s w R') : R = R' :=
   (hC.cn.ex hs hw).unique h h'
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isLogRegular_pullback_of_isGoodAtCenter (hC : NormCalculus k) {j : ℕ} {F : Desingularization.LogRegularModels.TorusInvariantPair k K j} {s : Desingularization.LogRegularModels.IdealSheaf k K} {w : Desingularization.LogRegularModels.SeminormPoint k K} (hs : F.IsAdmissibleIdeal F.X s)
     (hw : w ∈ F.tube F.X) (hg : IsLogRegularAtCenterOnBlowup F s w) {R : Subalgebra k K} (h : IsCenterOnNormalizedBlowup F s w R) : Desingularization.LogRegularModels.IsLogRegular (Desingularization.LogRegularModels.pullback F.X F.π) R := by
   obtain ⟨R', h', hg'⟩ := hg

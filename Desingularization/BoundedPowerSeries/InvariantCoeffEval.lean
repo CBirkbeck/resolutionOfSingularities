@@ -8,6 +8,7 @@ open Polynomial
 section
 variable {κ R : Type u} [Field κ] [CommRing R] [IsDomain R] [Algebra κ R]
 
+omit [IsDomain R] in
 lemma apply_eval_eq_comp (γ : R →ₐ[κ] R[X]) (S : R) (P : R[X]) (hP : ∀ k, P.coeff k ∈ invariants γ) :
     γ (P.eval S) = P.comp (γ S) := by
   rw [eval_eq_sum_range, comp, eval₂_eq_sum_range, map_sum]

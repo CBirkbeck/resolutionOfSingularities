@@ -40,6 +40,7 @@ theorem algebraicIndependent_contractionEmbedding {e : ℕ} (ω : SeriesAlgHom k
     AlgebraicIndependent (baseFieldImage hWeightedBoundProperties η hR A) (fun j => contractionEmbedding hWeightedBoundProperties η hR A ω hfix (v j)) :=
   algebraicIndependent_boundedToExtension hWeightedBoundProperties η hR A (fun j => contractionBounded hWeightedBoundProperties η hR ω hfix (v j)) hind
 
+omit [Finite σ] in
 theorem polynomialSubalgebra_top_le_boundedSeries : polynomialSubalgebra (⊤ : Subalgebra k K) σ ≤ boundedSeries hWeightedBoundProperties η hR σ := by
   refine Algebra.adjoin_le ?_
   rintro F (⟨f, _, rfl⟩ | ⟨i, rfl⟩)

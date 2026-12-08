@@ -46,6 +46,7 @@ theorem weightZeroPart_le (A : Subalgebra k K'') : weightZeroPart (K' := K') A �
   rintro _ ⟨y, hy, rfl⟩
   exact hy
 
+omit [FaithfulSMul k K''] in
 theorem le_monomialChart (hinv : IsWeightInvariant (K' := K') T E) (g : Fin r → ExponentLattice H.s H.cc) : E ≤ monomialChart H g := by
   intro x hx
   have hsub : {g' | g' ∈ E ∧ ∃ l, HasWeight (K' := K') T l g'} ⊆

@@ -27,6 +27,7 @@ theorem powIdeal_zero {K : Type u} [Field K] [Algebra k K] (I : IdealSheaf k K) 
   · intro hx
     exact ⟨⟨x, hx⟩, rfl⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem modelControlsIdealAt_iff_isDominatedAt_of_isLocalization (L : CommutativeAlgebraHypotheses k) (LF : LocalizationProperties k) {A : LocalizedFrame k} {s : IdealSheaf k A.K} {F' : TorusVarietyWithBoundary k A.K A.j} {c' : PresentationChain F' F'.X}
     (hl : IsLocalization A.F F' A.c c' s) {w : A.Point} (hw : w ∈ F'.tube F'.X) {I I' : IdealSheaf k A.K}
     (hc : ∀ R, IsCenterOnBlowup F' I' w R ↔ IsCenterOnBlowup A.F I w R) {J : IdealSheaf k A.K} (hJ : A.F.IsAdmissibleIdeal A.space J) :
@@ -59,6 +60,7 @@ theorem isPrincipalAt_pullback_of_mem_normalizedBlowup (L : CommutativeAlgebraHy
     IsPrincipalAt (pullback A.space s) R :=
   (L.normalizedBlowup.var A.F.var hs.1).2.2.1 R hR
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_isLogRegular_isPrincipalAt_of_isDominatedAt (L : CommutativeAlgebraHypotheses k) (C : OrderCalculus k) {A : LocalizedFrame k} {I₀ E e s₁ : IdealSheaf k A.K} (h₀ : A.IsStable I₀) (hE : A.IsStable E)
     (he : A.IsStable e) (h₁ : A.IsStable s₁) (hr : IsLogRefinement A.F I₀ s₁)
     (hst : ∀ w ∈ A.F.tube A.space, A.IsDominatedAt I₀ (mulIdeal E e) w → IsPrincipalAtCenter A.F s₁ (mulIdeal E e) w) {w : A.Point}

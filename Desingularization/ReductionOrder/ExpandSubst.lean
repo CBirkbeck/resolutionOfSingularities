@@ -38,6 +38,7 @@ lemma prod_monomial_one (t : Finset σ) (m : σ → σ →₀ ℕ) :
   | insert a t ha ih => rw [Finset.prod_insert ha, Finset.sum_insert ha, ih, monomial_mul_monomial,
       mul_one]
 
+omit [Fintype σ] in
 lemma hasOrderGE_one_expandSubst (s : σ) : HasOrderGE 1 (expandSubst (R := R) p i s) :=
   hasOrderGE_mono (expandWeight_pos p i s) (hasOrderGE_pow (hasOrderGE_X s) _)
 

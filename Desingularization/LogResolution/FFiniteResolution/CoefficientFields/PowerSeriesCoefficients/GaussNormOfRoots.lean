@@ -281,6 +281,7 @@ theorem minpoly_map_ne_zero_coeff_mem_eval_eq_zero : ((minpoly E τ).map E.subty
     rwa [aeval_def, eval₂_eq_eval_map] at this
 
 include hUtr in
+omit [IsAlgClosed Ω] in
 theorem sub_root_ne_zero : U - τ ≠ 0 := by
   intro h
   obtain ⟨h1, h2, h3⟩ := minpoly_map_ne_zero_coeff_mem_eval_eq_zero (E := E) hτ
@@ -452,6 +453,7 @@ namespace Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRe
 
 variable {Ω : Type u} [Field Ω] [IsAlgClosed Ω] {w : Valuation Ω ℝ≥0} {L : Subfield Ω}
 
+omit [IsAlgClosed Ω] in
 theorem isDivisibleValue_zpow {a : ℝ≥0} (ha : IsDivisibleValue w L a) (m : ℤ) : IsDivisibleValue w L (a ^ m) := by
   rcases Int.natAbs_eq m with h | h
   · rw [h, zpow_natCast]; exact isDivisibleValue_pow w L ha _

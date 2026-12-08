@@ -19,6 +19,7 @@ theorem spanIn_mono_subalgebra {R ξ : Subalgebra k K} (h : R ≤ ξ) {S : Set K
     have : (r • a : K) = ((⟨r, h r.2⟩ : ξ) • a) := rfl
     rw [this]; exact Submodule.smul_mem _ _ ha
 
+omit [FaithfulSMul k K] in
 theorem radicalIn_mono_subalgebra {R ξ : Subalgebra k K} (h : R ≤ ξ) {S : Set K} : radicalIn R S ⊆ radicalIn ξ S := by
   rintro f ⟨hf, n, hn⟩
   exact ⟨h hf, n, spanIn_mono_subalgebra h hn⟩
@@ -29,6 +30,7 @@ theorem mem_spanIn_singleton {R : Subalgebra k K} {m z : K} : z ∈ spanIn R {m}
   simp only [SetLike.mem_coe, Submodule.mem_span_singleton]
   rfl
 
+omit [FaithfulSMul k K] in
 theorem add_mem_radicalIn {R : Subalgebra k K} {m x y : K} (hm : m ∈ R) (hx : x ∈ radicalIn R {m}) (hy : y ∈ radicalIn R {m}) :
     x + y ∈ radicalIn R {m} := by
   obtain ⟨hxR, a, ha⟩ := hx
@@ -47,6 +49,7 @@ theorem add_mem_radicalIn {R : Subalgebra k K} {m x y : K} (hm : m ∈ R) (hx : 
   have := congrArg Subtype.val hr
   simpa using this
 
+omit [FaithfulSMul k K] in
 theorem mul_mem_radicalIn {R : Subalgebra k K} {m x : K} (r : R) (hx : x ∈ radicalIn R {m}) : (r : K) * x ∈ radicalIn R {m} := by
   obtain ⟨hxR, a, ha⟩ := hx
   refine ⟨R.mul_mem r.2 hxR, a, ?_⟩
@@ -64,6 +67,7 @@ theorem spanIn_subset_radicalIn {R : Subalgebra k K} {m : K} (hm : m ∈ R) {S :
   | add a b _ _ ha hb => exact add_mem_radicalIn hm ha hb
   | smul r a _ ha => exact mul_mem_radicalIn r ha
 
+omit [FaithfulSMul k K] in
 theorem mem_radicalIn_of_mem_radicalIn_mul {R : Subalgebra k K} {m f : K} (r : K) (hr : r ∈ R) (h : f ∈ radicalIn R {r * m}) : f ∈ radicalIn R {m} := by
   obtain ⟨hf, n, hn⟩ := h
   obtain ⟨s, hs⟩ := mem_spanIn_singleton.1 hn
@@ -73,6 +77,7 @@ omit [FaithfulSMul k K] in
 theorem isUnitIn_mono {R ξ : Subalgebra k K} (h : R ≤ ξ) {f : K} (hf : IsUnitIn R f) : IsUnitIn ξ f :=
   ⟨h hf.1, hf.2.1, h hf.2.2⟩
 
+omit [FaithfulSMul k K] in
 theorem isChartPoint_of_mem {W : PointSpace k K} (hW : IsNormalVariety W) {R : Subalgebra k K} (hR : R ∈ W) : IsChartPoint R := by
   obtain ⟨A, hA, hRA, -⟩ := VarietyProperties.exists_chart_mem_spec_subset hW hR
   exact ⟨A, hA, hRA⟩
@@ -110,6 +115,7 @@ theorem mem_boundaryMonoid_of_dominates (hB : ChartAxioms k) (hI : IdealSheafPro
   rw [e1]; exact Submodule.subset_span hf
 end
 
+omit [FaithfulSMul k K] in
 theorem mul_mem_boundaryMonoid {π : IdealSheaf k K} {R : Subalgebra k K} {m m' : K} (hm : m ∈ boundaryMonoid π R) (hm' : m' ∈ boundaryMonoid π R) :
     m * m' ∈ boundaryMonoid π R := by
   refine ⟨R.mul_mem hm.1 hm'.1, mul_ne_zero hm.2.1 hm'.2.1, fun f hf => ?_⟩

@@ -14,6 +14,7 @@ omit [QuasiSeparatedSpace ↥S] in
 theorem fromSpecFunctionField_closedPoint : fromSpecFunctionField S (IsLocalRing.closedPoint S.functionField) = genericPoint S :=
   Scheme.fromSpecStalk_closedPoint
 
+omit [QuasiSeparatedSpace ↥S] in
 theorem fromSpecFunctionField_closedPoint_mem (hne : genericPoint S ∈ U) : fromSpecFunctionField S (IsLocalRing.closedPoint S.functionField) ∈ U := by
   rw [fromSpecFunctionField_closedPoint]
   exact hne

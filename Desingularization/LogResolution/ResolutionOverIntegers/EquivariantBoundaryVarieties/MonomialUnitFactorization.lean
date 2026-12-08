@@ -71,6 +71,7 @@ theorem eq_of_monomial_eq_unit_mul {t : ℕ} (x : Fin t → B) (hxp : ∀ i, Pri
     · exact h1
   rw [ha, hb, hA, hB]
 
+omit [IsDomain B] in
 theorem monomial_add_single {t : ℕ} (x : Fin t → B) (b : Fin t → ℕ) (i : Fin t) :
     monomial x (b + Pi.single i 1) = x i * monomial x b := by
   rw [monomial_add, monomial_single, mul_comm]

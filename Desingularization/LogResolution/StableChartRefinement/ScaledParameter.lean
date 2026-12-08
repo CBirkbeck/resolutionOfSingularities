@@ -31,6 +31,7 @@ theorem isGaussTuple_gaussVariable_append_scaledParams (Y : PushedValuation X) :
     convert this using 1 <;> funext i <;> simp [Fin.append_left]
   exact LogNormalizer.isGaussTuple_mono le_sup_left h5
 
+omit [CompleteSpace Ω] in
 theorem nnnorm_gaussVariable (Y : PushedValuation X) : ‖Y.u‖₊ = Y.ru := (PushedFamilies.nnnorm_gaussVariable_scaledParams_familyParams Y).1
 
 omit [CompleteSpace Ω] in
@@ -43,6 +44,7 @@ theorem nnnorm_fourthScale_lt_gaussRadius (Y : PushedValuation X) : ‖((X.ν₄
 omit [CompleteSpace Ω] in
 theorem radius_pos (Y : PushedValuation X) : 0 < radius Y := mul_pos (inv_pos.2 Y.ru_pos) (nnNorm_pos.2 (PushedPoint.fourthScale_ne_zero X))
 
+omit [CompleteSpace Ω] in
 theorem radius_le_one (Y : PushedValuation X) : radius Y ≤ 1 := by
   unfold radius
   rw [inv_mul_le_iff₀ Y.ru_pos, mul_one]

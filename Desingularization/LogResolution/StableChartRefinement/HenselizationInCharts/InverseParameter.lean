@@ -44,6 +44,7 @@ variable (A : PowerSeriesFlow L) {N : ℕ} {a : Fin N → Ω} (hG : IsGaussPoint
 noncomputable def inverseParameter : Ω := -((z' : Ω) * a j) / (1 + (A.lawc : Ω) * ((z' : Ω) * a j))
 
 include hG hz in
+omit [CompleteSpace Ω] in
 theorem nnnorm_one_add_lawConst_mul_eq_one : ‖1 + (A.lawc : Ω) * ((z' : Ω) * a j)‖₊ = 1 := by
   have h : ‖(A.lawc : Ω) * ((z' : Ω) * a j)‖₊ < 1 := by
     rw [nnNorm_mul, nnnorm_mul_coord_eq hG]

@@ -155,6 +155,7 @@ theorem apply_eq_letterMove_of_isPresentedValueAt [CompleteSpace Ω] [IsAlgClose
   congr 1
   exact Subtype.ext (hbv.trans hyy₀)
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem shiftedParameter_mul_gaussVariable (Z : GaussExtension Y) (j : Fin Z.m) (c : Fin X.e → Polynomial k) (i : Fin X.e) :
     shiftedParameter Z j c i * Y.u = Y.s' i - constantsAtRatio Z j c i := by
   have hu : Y.u ≠ 0 := LocalHenselizationCharts.gaussVariable_ne_zero Y

@@ -315,6 +315,7 @@ theorem pMonomial_mul_pow {K : Type u} [CommRing K] {ι : Type} [Fintype ι] [De
   refine Finset.prod_congr rfl (fun i _ => ?_)
   rw [mul_pow, ← pow_mul, ← pow_mul, mul_comm p]
 
+omit [Fact (Nat.Prime p)] in
 theorem isPBasis_mul_pow {K : Type u} [Field K] {ι : Type} [Fintype ι] [DecidableEq ι] (t c : ι → K)
     (hc : ∀ i, c i ≠ 0) (ht : Desingularization.LogResolution.ThickLocalUniformization.IsPBasis p t) : Desingularization.LogResolution.ThickLocalUniformization.IsPBasis p (fun i => t i * c i ^ p) := by
   intro f
@@ -425,6 +426,7 @@ theorem linearIndependent_pMonomial_frobeniusImage (t : ι → K) (ht : Desingul
   rw [← hap I, congrFun hz I]
   simp [zero_pow (NeZero.ne p)]
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem mem_span_pMonomial (t : ι → K) (ht : Desingularization.LogResolution.ThickLocalUniformization.IsPBasis p t) (E : Subfield Ω) (hE : ∀ a ∈ K, a ^ p ∈ E) (f : Ω)
     (hf : f ∈ K) : f ∈ Submodule.span E (Set.range (fun I => pMonomial p (fun i => (t i : Ω)) I)) := by
   obtain ⟨a, ha, rfl⟩ := exists_sum_pMonomial_mul_pow_of_isPBasis p K t ht f hf

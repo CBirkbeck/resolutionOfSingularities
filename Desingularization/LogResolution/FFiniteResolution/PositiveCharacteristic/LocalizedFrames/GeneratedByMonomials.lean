@@ -37,6 +37,7 @@ theorem spanIn_union_spanIn {S : Subalgebra k K} (T₁ T₂ : Set K) :
   unfold spanIn
   rw [Submodule.span_union, Submodule.span_union, Submodule.span_eq, Submodule.span_eq]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isGeneratedBy_mulIdeal (L : CommutativeAlgebraHypotheses k) {X : BirationalSpace k K} (hX : IsNormalSeparatedVariety X) {S : Subalgebra k K} (hS : BirationalSubalgebras.IsLocalSubalgebra S)
     (hb : ∃ R ∈ X, Dominates S R) {I J : IdealSheaf k K} {T₁ T₂ : Set K} (h₁ : IsGeneratedBy X I S T₁) (h₂ : IsGeneratedBy X J S T₂) :
     IsGeneratedBy X (mulIdeal I J) S (T₁ * T₂) := by
@@ -45,6 +46,7 @@ theorem isGeneratedBy_mulIdeal (L : CommutativeAlgebraHypotheses k) {X : Biratio
   unfold mulIdeal
   rw [h₁, h₂, spanIn_mul_spanIn]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isGeneratedBy_addIdeal (L : CommutativeAlgebraHypotheses k) {X : BirationalSpace k K} (hX : IsNormalSeparatedVariety X) {S : Subalgebra k K} (hS : BirationalSubalgebras.IsLocalSubalgebra S)
     (hb : ∃ R ∈ X, Dominates S R) {I J : IdealSheaf k K} {T₁ T₂ : Set K} (h₁ : IsGeneratedBy X I S T₁) (h₂ : IsGeneratedBy X J S T₂) :
     IsGeneratedBy X (addIdeal I J) S (T₁ ∪ T₂) := by
@@ -93,6 +95,7 @@ theorem integralClosureIdeal_spanIn (R : Subalgebra k K) (T : Set K) : integralC
   unfold integralClosureIdeal spanIn
   simp only [Submodule.span_eq]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isLogBlowupPoint_of_isGeneratedByMonomials (C : OrderCalculus k) {j : ℕ} {F : TorusVarietyWithBoundary k K j} {s s' : IdealSheaf k K} (hs : F.IsAdmissibleIdeal F.X s) (hs' : F.IsAdmissibleIdeal F.X s')
     {w : SeminormPoint k K} (hw : w ∈ F.tube F.X) {R S : Subalgebra k K} (hR : IsCenterOnBlowup F s w R) (hS : IsCenterOnBlowup F s' w S)
     (hd : Dominates S R) {T : Set K} (hT : IsGeneratedByMonomials F.X F.π s' R T) : IsLogBlowupPoint (pullback F.X F.π) R S :=

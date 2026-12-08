@@ -48,6 +48,7 @@ lemma fiberAt_map {x : Fin j → P} (hx : Desingularization.NonarchimedeanAnalys
   rw [coeff_fiberAt, coeff_map, coeff_fiberAt, fiberCoeff_map, evalTsum_map i hi hx (hasBoundedCoeffs_fiberCoeff hj hF I)]
 
 include hi hΦ in
+omit [CompleteSpace Q] in
 lemma blockNorm_map {x : Fin j → P} (hx : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc x) {r : ℕ} (c : Fin r → P) (h : Fin r → S.M) :
     blockNorm S' hj (fun m => i (x m)) (fun s => i (c s)) (fun s => castModel hM (h s)) = blockNorm S hj x c h := by
   unfold blockNorm

@@ -83,6 +83,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   · rw [mul_inv]; exact mul_mem h1.1.2.2 h2.1.2.2
   · rw [w.mul _ h1.1.1 _ h2.1.1, h1.2, h2.2]
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ToricChartLocalization.toFun_eq_of_isMove_of_dist_lt_one (hCy : UntiltFieldIsValued V) {N : ℕ} {c : ZariskiChart p F₀.π F₀.X} {P Q : UntiltPoint V k K' t} {wP wQ : LocalSeminorm k K'}
     (hwP : P.LiesOver wP) (hwQ : Q.LiesOver wQ) {j j' : c.S →+* WittVector p O} {τ τ' : Fin c.n → O}
     (hlP : IsChartLift c (IsScalarTower.toAlgHom k K K') P j τ) (hlQ : IsChartLift c (IsScalarTower.toAlgHom k K K') Q j' τ')

@@ -95,6 +95,7 @@ theorem exists_liesOver [FaithfulSMul Λ KV] (hExO : ExistsPointOverOnChart Vp �
   exact ⟨⟨ζ, w, hw, hTO⟩, hlies⟩
 
 set_option maxHeartbeats 1600000 in
+omit [IsLocalRing Λ] [CharP kb p] in
 theorem exists_chart_lift_of_move (hp : FV.p = p) (hOm : OpenMoveCharacterization Y hp At.tor) :
     ∀ P P' : SpacePoint Vp Λ t X'.F V, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsMove (some N) X' P.1 P'.1 true →
       ∃ (i : At.ι) (j' : (Y.L (lk.e i)).doubleChart.zc.S →+* WittVector p O) (τ₀ ξ : Fin (Y.L (lk.e i)).doubleChart.zc.n → O)

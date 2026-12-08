@@ -9,6 +9,7 @@ open Desingularization.SemistableReduction.LocalMonomialization
 variable {k : Type u} [Field k] {Ω : Type u} [Field Ω] [Algebra k Ω] {w : Valuation Ω ℝ≥0}
 variable {κ₀ : IntermediateField k Ω} {p : ℕ} [hpf : Fact p.Prime] [CharP k p] {r : ℕ} {x : Fin r → Ω}
 
+omit [CharP k p] in
 theorem pow_mem_primeToPRootTerms (hx : Desingularization.MultiplicativelyIndependentValues w x) {t : Ω} (ht : t ∈ primeToPRootTerms κ₀ p x) (n : ℕ) : t ^ n ∈ primeToPRootTerms κ₀ p x := by
   induction n with
   | zero => rw [pow_zero]; exact one_mem_primeToPRootTerms

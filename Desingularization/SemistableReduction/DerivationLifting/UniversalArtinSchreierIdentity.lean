@@ -8,6 +8,7 @@ open Desingularization.SemistableReduction.AlgClosedValuedFields Desingularizati
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] (p : ℕ) [hp : Fact p.Prime] [CharP P p]
 
+omit [IsUltrametricDist P] in
 theorem isUniversalArtinSchreierSolution_X_of_eq {π : P} {H y : PowerSeries P} (hπ : π ≠ 0) (hy : CoeffsNormLeOne y)
     (hyEq : y ^ p - PowerSeries.C (π ^ (p - 1)) * y = H) : Desingularization.SemistableReduction.ArtinSchreierDiscs.IsUniversalArtinSchreierSolution p π H PowerSeries.X y := by
   refine ⟨PowerSeries.constantCoeff_X, ?_, ⟨1, by simp⟩, by simp, hy, by rw [PowerSeries.X_subst, hyEq], ?_⟩

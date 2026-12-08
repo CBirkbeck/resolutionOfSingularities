@@ -13,10 +13,12 @@ variable {m : ℕ} {L Q : Type u} [CommRing L] [NormedField Q] [IsUltrametricDis
 abbrev ResiduePolynomialRing (m : ℕ) (Q : Type u) [NormedField Q] [IsUltrametricDist Q] := MvPolynomial (Fin m) (Desingularization.NonarchimedeanAnalysis.NormResidueField Q)
 
 include hr in
+omit [IsUltrametricDist Q] in
 lemma IsCombinationOfImages.sub {f f' : MvPowerSeries (Fin m) Q} (hf : IsCombinationOfImages ex f) (hf' : IsCombinationOfImages ex f') : IsCombinationOfImages ex (f - f') := by
   have := hf.add hr (hf'.smul hr (-1)); simpa [sub_eq_add_neg] using this
 
 include hr in
+omit [IsUltrametricDist Q] in
 lemma isCombinationOfImages_one : IsCombinationOfImages ex (1 : MvPowerSeries (Fin m) Q) := by
   have := isCombinationOfImages_image hr 1; rwa [map_one] at this
 

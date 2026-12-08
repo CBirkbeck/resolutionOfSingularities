@@ -21,6 +21,7 @@ lemma constantCoeff_subst {σ τ : Type} [Finite σ] {a : σ → MvPowerSeries �
   rw [subst_add ha, subst_C, map_add, constantCoeff_C,
     constantCoeff_subst_eq_zero ha ha0 (by rw [map_sub, constantCoeff_C, sub_self]), add_zero]
 
+omit [IsUltrametricDist Q] in
 theorem eq_C_of_eq_C_on_pBasis {p : ℕ} [Fact p.Prime] [CharP Q p] {F : Type u} [Field F] {τ : Type}
     (φ : F →+* MvPowerSeries τ Q) (ι : F →+* Q) (hc : ∀ x, constantCoeff (φ x) = ι x)
     {σ : Type} [Fintype σ] [DecidableEq σ] (u : σ → F)
@@ -85,6 +86,7 @@ lemma norm_coeff_compSubst_le {R : Type*} [CommRing R] {σ τ : Type} [Finite σ
     ‖coeff I (compSubst ha0 φ x)‖ ≤ c := by
   rw [compSubst_apply]; exact Desingularization.SemistableReduction.UniversalPolydiscs.TateAlgebraEvaluation.norm_coeff_subst_le ha0 ha hc hx I
 
+omit [IsUltrametricDist Q] in
 lemma constantCoeff_compSubst {R : Type*} [CommRing R] {σ τ : Type} [Finite σ] {a : σ → MvPowerSeries τ Q}
     (ha0 : ∀ s, constantCoeff (a s) = 0) (φ : R →+* MvPowerSeries σ Q) (x : R) :
     constantCoeff (compSubst ha0 φ x) = constantCoeff (φ x) := by

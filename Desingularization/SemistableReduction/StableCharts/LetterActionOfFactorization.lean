@@ -17,6 +17,7 @@ variable {S : ProductChartAtlas K a} {TH : ThetaPushAxioms k Ω p K a FF Θ Θi}
 omit [Desingularization.PerfectBaseField k] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem isPointOverValuation_val : IsPointOverValuation (Desingularization.restrict (normValuation Ω) K) K.val := fun _ => rfl
 
+omit [Desingularization.PerfectBaseField k] in
 theorem letterAction_eq_extension_of_factorization (D : ChartTowerData S TH Lt) (c : Fin (numLetters n nA)) {e' : ℕ} (idx : Fin e' → Fin e)
     (ℓ : HenselianPointAction k (Desingularization.restrict (normValuation Ω) K) Ω e')
     (hag : ∀ s₀ : Fin e → Ω, (∀ l, ‖s₀ l‖ ≤ 1) → ∀ f : K,

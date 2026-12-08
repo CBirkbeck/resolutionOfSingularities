@@ -30,6 +30,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     compositeResidueMap h ρ ρX x = ρX ⟨ρ ⟨(x : L), h x.2⟩, mem_imageInResidueField.2 ⟨⟨x, h x.2⟩, x.2, rfl⟩⟩ := rfl
 
 include h in
+omit [FaithfulSMul Λ M] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.NormalizedClosure.imageInResidueField_mem_spec_of_le (hB : ChartAxioms Λ) (hV : VarietyProperties Λ) (hVv : IsNormalVariety V) (hξ : ξ ∈ V)
     (hρk : ∀ x : η, ρ x = 0 ↔ ¬ IsUnitIn η (x : L))
     (hXk : ∀ x : imageInResidueField η ρ ξ, ρX x = 0 ↔ ¬ IsUnitIn (imageInResidueField η ρ ξ) (x : K'))

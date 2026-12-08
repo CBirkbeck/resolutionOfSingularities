@@ -40,6 +40,7 @@ theorem monomial_mul_pow_mem_pBasisPowSpan (I0 : Fin N → Fin p) {x : L} (hx : 
       (fun h => absurd (Finset.mem_univ _) h)]
     simp
 
+omit [CharP L p] in
 theorem prod_pow_mem_pBasisPowSpan (hτ : ∀ i, τ i ∈ R) (K : Fin N → ℕ) : (∏ i, τ i ^ K i) ∈ pBasisPowSpan p τ R := by
   have hp0 := hp.out.pos
   have key : ∏ i, τ i ^ K i =

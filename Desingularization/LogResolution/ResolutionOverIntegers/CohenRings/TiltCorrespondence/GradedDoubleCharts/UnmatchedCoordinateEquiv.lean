@@ -72,15 +72,18 @@ theorem coordEquiv_of_inr (hr : ∀ k, σ₁.symm (Sum.inr k) ∉ J₁) {l : Fin
     coordEquiv J₁ σ₁ σ₂ σ₃ hr l = Sum.inr (Sum.inr (Sum.inr (finSumFinEquiv (Sum.inr k)))) := by
   simp only [coordEquiv, Equiv.trans_apply, h3, Equiv.sumCongr_apply, Sum.map_inr, Equiv.refl_apply]; rfl
 
+omit [Fact (Nat.Prime p)] [Algebra K K₁] [Algebra K₁ K₂] [Algebra K₂ K₃] [IsScalarTower Λ K K₁] [IsScalarTower Λ K₁ K₂] [IsScalarTower Λ K₂ K₃] in
 theorem coordEquiv_of_inl_of_inl (hr : ∀ k, σ₁.symm (Sum.inr k) ∉ J₁) {l : Fin zh.n} {l₂ : Fin zc₂.n} {i : Fin r}
     (h3 : σ₃ l = Sum.inl l₂) (h2 : σ₂ l₂ = Sum.inl i) : coordEquiv J₁ σ₁ σ₂ σ₃ hr l = Sum.inl i := by
   rw [coordEquiv_of_inl hr h3, h2]; rfl
 
+omit [Fact (Nat.Prime p)] [Algebra K K₁] [Algebra K₁ K₂] [Algebra K₂ K₃] [IsScalarTower Λ K K₁] [IsScalarTower Λ K₁ K₂] [IsScalarTower Λ K₂ K₃] in
 theorem coordEquiv_of_inl_of_inr_inr (hr : ∀ k, σ₁.symm (Sum.inr k) ∉ J₁) {l : Fin zh.n} {l₂ : Fin zc₂.n} {i : {i // i ∈ I}}
     (h3 : σ₃ l = Sum.inl l₂) (h2 : σ₂ l₂ = Sum.inr (Sum.inr i)) :
     coordEquiv J₁ σ₁ σ₂ σ₃ hr l = Sum.inr (Sum.inr (Sum.inl i)) := by
   rw [coordEquiv_of_inl hr h3, h2]; rfl
 
+omit [Fact (Nat.Prime p)] [Algebra K K₁] [Algebra K₁ K₂] [Algebra K₂ K₃] [IsScalarTower Λ K K₁] [IsScalarTower Λ K₁ K₂] [IsScalarTower Λ K₂ K₃] in
 theorem exists_coordEquiv_of_inl_of_inr_inl_of_inl (hr : ∀ k, σ₁.symm (Sum.inr k) ∉ J₁) {l : Fin zh.n} {l₂ : Fin zc₂.n} {n : {l₁ // l₁ ∉ J₁}}
     {l' : Fin zc.n} (h3 : σ₃ l = Sum.inl l₂) (h2 : σ₂ l₂ = Sum.inr (Sum.inl n)) (h1 : σ₁ n.1 = Sum.inl l') :
     ∃ hl, coordEquiv J₁ σ₁ σ₂ σ₃ hr l = Sum.inr (Sum.inl ⟨l', hl⟩) := by
@@ -88,6 +91,7 @@ theorem exists_coordEquiv_of_inl_of_inr_inl_of_inl (hr : ∀ k, σ₁.symm (Sum.
   refine ⟨hl, ?_⟩
   rw [coordEquiv_of_inl hr h3, h2]; simp only [Sum.map_inr, Sum.map_inl, ht]; rfl
 
+omit [Fact (Nat.Prime p)] [Algebra K K₁] [Algebra K₁ K₂] [Algebra K₂ K₃] [IsScalarTower Λ K K₁] [IsScalarTower Λ K₁ K₂] [IsScalarTower Λ K₂ K₃] in
 theorem coordEquiv_of_inl_of_inr_inl_of_inr (hr : ∀ k, σ₁.symm (Sum.inr k) ∉ J₁) {l : Fin zh.n} {l₂ : Fin zc₂.n} {n : {l₁ // l₁ ∉ J₁}}
     {k : Fin (e₁ + e₂)} (h3 : σ₃ l = Sum.inl l₂) (h2 : σ₂ l₂ = Sum.inr (Sum.inl n)) (h1 : σ₁ n.1 = Sum.inr k) :
     coordEquiv J₁ σ₁ σ₂ σ₃ hr l = Sum.inr (Sum.inr (Sum.inr (finSumFinEquiv (Sum.inl k)))) := by

@@ -63,6 +63,7 @@ theorem isLegal_move_of_algebraicIndependent (i : I) (y : Desingularization.Abso
     Desingularization.AbsorbingWords.sup_adjoin_subset_closure_union _ _ (S.L_mv (i, true) a' y (hind.comp Sum.inl Sum.inl_injective) hx)
   exact (Desingularization.AbsorbingWords.isGenericOver_intermediateField_iff_algebraicIndependent _).1 (h2.of_subset_closure (hfin.union (Desingularization.AbsorbingWords.isRkFinite_range _ a')) hA)
 
+omit [∀ i, IsUltrametricDist (E i)] in
 theorem movesCompose_of_isGroupLaw (hC : IsAttachedSystem T S) (t : I) {a : Fin N → Desingularization.AbsorbingWords.RealHahnSeries κ} (Φ : IsometricFamily K a) (hΦ : Φ.IsGroupLaw)
     (hT : ∀ {b a' Q Q'}, (T t).IsTransformedEmbedding b a' Q Q' → Φ.Moves b a' Q Q')
     (htr : ∀ Q ∈ Desingularization.AbsorbingWords.pointsOver k κ (normAbsoluteValue K), ∃ g : Desingularization.AbsorbingWords.isometricAut k (Desingularization.AbsorbingWords.RealHahnSeries κ), ∀ f : K, (g : Desingularization.AbsorbingWords.RealHahnSeries κ ≃ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ) f = Q f) :

@@ -40,6 +40,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     D.H.F.inv hr D.thyp.1 D.thyp.2.1 D.thyp.2.2.1 D.thyp.2.2.2.1 D.isRadiusTorsorFrame.1 D.isRadiusTorsorFrame.2.1 D.isRadiusTorsorFrame.2.2.1
     D.isRadiusTorsorFrame.2.2.2.2.2.1 D.isRadiusTorsorFrame.2.2.2.2.2.2.1
 
+omit [IsDomain Λ] [IsNoetherianRing Λ] [CharZero Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.TorsorFrameQuasiProjectivity.exists_frame_blowupSpace_quasiProjectiveSections (D : DivisorConstructionData.{u} Λ p e t) (hne : D.blowupSpace.Nonempty) :
     ∃ F1 : EquivariantBoundaryVariety Λ D.Hp.K (D.j + 1), F1.X = D.blowupSpace ∧ F1.G = D.Hp.F.G ∧ Nonempty (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.QuasiProjectiveSections F1) := by
   have hmod : D.Hp.F.IsBlowupModel D.blowupSpace := ⟨D.JJ, D.q, rfl⟩

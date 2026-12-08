@@ -11,6 +11,7 @@ section
 variable {k : Type u} [CommRing k] {K : Type u} [Field K] [Algebra k K] [FaithfulSMul k K] {πb : IdealSheaf k K} {T : EtaleChartStructure k}
   {V : PointSpace k K}
 
+omit [FaithfulSMul k K] in
 theorem spanIn_singleton_one (R : Subalgebra k K) : spanIn R {1} = R :=
   Set.Subset.antisymm (spanIn_subset_self (Set.singleton_subset_iff.mpr R.one_mem))
     (subset_spanIn_of_isUnitIn_mem (Submodule.subset_span rfl) (NormalAffineChart.isUnitIn_one R))
@@ -52,6 +53,7 @@ theorem isUnitIn_of_one_mem {π : IdealSheaf k K} {R : Subalgebra k K} {m : K} (
   have : m⁻¹ = (g : K) := by rw [eq_comm, ← mul_eq_one_iff_eq_inv₀ hm.2.1]; exact hg'
   rw [this]; exact g.2
 
+omit [FaithfulSMul k K] in
 theorem one_notMem_boundaryIdeal_of_le (hL : OrdIsMonoidValuation k) (hGS : StarSubdivisionSetting T πb V η) {R : Subalgebra k K} (hR : R ∈ V) (hRη : R ≤ η)
     (hne : (components V (πb) η).Nonempty) : (1 : K) ∉ πb R := by
   obtain ⟨ξ, hξV, hηξ, hc⟩ := hne

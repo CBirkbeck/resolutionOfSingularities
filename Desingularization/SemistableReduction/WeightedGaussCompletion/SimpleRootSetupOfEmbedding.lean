@@ -18,6 +18,7 @@ abbrev extensionBasisAmbient (i : Fin Z.e) : KK := (Z.s i : KK)
 omit [Fact (Nat.Prime p)] [CompleteSpace KK] [CharP KK p] in
 theorem isClosed_baseField : IsClosed (Z.K' : Set KK) := Z.cpl.isClosed
 
+omit [Fact (Nat.Prime p)] [CompleteSpace KK] [CharP KK p] in
 theorem isClosedEmbedding_baseFieldEmbedding : Topology.IsClosedEmbedding (baseFieldEmbedding Z) :=
   (isClosed_baseField Z).isClosedEmbedding_subtypeVal
 
@@ -30,6 +31,7 @@ theorem perfectAdjoinExtensionBasis_eq_closure : perfectAdjoinExtensionBasis Z =
   congr 2
   rw [← Set.range_comp]; rfl
 
+omit [Fact (Nat.Prime p)] [CompleteSpace KK] [CharP KK p] in
 theorem perfectAdjoinExtensionBasis_le_compositum : perfectAdjoinExtensionBasis Z ≤ Z.compositum := by
   rw [perfectAdjoinExtensionBasis_eq_closure]
   refine Subfield.closure_le.2 fun x hx => ?_

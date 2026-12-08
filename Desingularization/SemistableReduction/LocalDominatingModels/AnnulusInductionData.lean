@@ -19,6 +19,7 @@ omit [Desingularization.PerfectBaseField k] in
 theorem isModelCenter_unique (C : NormCalculus k) {s : Desingularization.LogRegularModels.IdealSheaf k K} (hs : F.IsAdmissibleIdeal F.X s) {w : Desingularization.LogRegularModels.SeminormPoint k K} (hw : w ∈ F.tube F.X) {R R' : Subalgebra k K}
     (h : IsCenterOnNormalizedBlowup F s w R) (h' : IsCenterOnNormalizedBlowup F s w R') : R = R' := (C.cn.ex hs hw).unique h h'
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isLogRegular_of_isGoodAtCenter (C : NormCalculus k) {s : Desingularization.LogRegularModels.IdealSheaf k K} (hs : F.IsAdmissibleIdeal F.X s) {w : Desingularization.LogRegularModels.SeminormPoint k K} (hw : w ∈ F.tube F.X)
     (hg : IsLogRegularAtCenterOnBlowup F s w) {R : Subalgebra k K} (h : IsCenterOnNormalizedBlowup F s w R) : Desingularization.LogRegularModels.IsLogRegular (Desingularization.LogRegularModels.pullback F.X F.π) R := by
   obtain ⟨R', h', g⟩ := hg

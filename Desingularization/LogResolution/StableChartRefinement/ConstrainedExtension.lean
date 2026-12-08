@@ -30,6 +30,7 @@ theorem ringHomOfAlgHom_eq_comp_inclusion {C : ValuationChart (normValuation Ω)
   rw [algHom_comp_inclusion_eq_comp_comp π (D.mem_centerSubalgebraAdjoin_of_isDominatedBy hC) hCS h,
     ringHomOfAlgHom_comp_inclusion D.hasSameElements_base (S.chartRing_index_eq_centerSubalgebraAdjoin C) (D.mem_centerSubalgebraAdjoin_of_isDominatedBy hC) (S.𝒜.le_R _ _ (D.chartIndex_le_index_of_isDominatedBy hC (Nat.zero_le 31))), ringHom_comp_inclusion_comp_inclusion]
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem ringHomOfAlgHom_comp_inclusion_apply {C : ValuationChart (normValuation Ω) K} [Fact (C.IsCenterOfFiniteType κg)] (hC : D.Ctop.IsDominatedBy C) (S' : Subalgebra k Ω) (hCS : centerSubalgebraSupAdjoin C a ≤ S')
     (π : S' →ₐ[k] Ω) {l : ℕ} (hl : l ≤ 31) (f : S.𝒜.R (D.j l)) (hf : ((f : adjoinTuple K a) : Ω) ∈ S') :
     ((ringHomOfAlgHom (S.chartRing_index_eq_centerSubalgebraAdjoin C) (π.comp (Subalgebra.inclusion hCS))).comp

@@ -36,6 +36,7 @@ omit [IsUltrametricDist H] [CompleteSpace H] in
 lemma evalAt_eq_tsum (w : Fin m → H) (c : MvPowerSeries (Fin m) H) :
     Desingularization.NonarchimedeanAnalysis.evalTsum w c = ∑' I, coeff I c * monomialValue w I := rfl
 
+omit [IsUltrametricDist H] [CompleteSpace H] in
 lemma tendsToZeroCofinite_coeff_mul_monomialValue {w : Fin m → H} (hw : ∀ j, ‖w j‖ ≤ 1) {c : MvPowerSeries (Fin m) H}
     (hc : Desingularization.NonarchimedeanAnalysis.IsRestricted c) : TendsToZeroCofinite fun I => coeff I c * monomialValue w I :=
   tendsToZeroCofinite_mul_of_bounded hc (B := 1) (norm_monomialValue_le_one hw)

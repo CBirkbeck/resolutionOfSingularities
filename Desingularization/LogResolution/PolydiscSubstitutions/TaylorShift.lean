@@ -53,6 +53,7 @@ theorem taylorShift_C_mul {c : P} (hc : ‖c‖ < 1) (a : P) {f : PowerSeries P}
     taylorShift c (PowerSeries.C a * f) = PowerSeries.C a * taylorShift c f := by
   rw [taylorShift_mul hc (f := PowerSeries.C a) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_C a) hf, taylorShift_C]
 
+omit [CompleteSpace P] in
 theorem norm_coeff_taylorShift_le {c : P} (hc : ‖c‖ < 1) {f : PowerSeries P} {B : ℝ} (hB : 0 ≤ B)
     (hf : ∀ n, ‖PowerSeries.coeff n f‖ ≤ B) : ∀ n, ‖PowerSeries.coeff n (taylorShift c f)‖ ≤ B := by
   intro n

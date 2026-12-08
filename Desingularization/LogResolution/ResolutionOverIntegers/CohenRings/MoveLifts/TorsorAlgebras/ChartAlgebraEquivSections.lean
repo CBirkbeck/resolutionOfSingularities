@@ -30,6 +30,7 @@ noncomputable def chartAlgebraEquiv (i : At.ι) : Y.A (lk.e i) ≃ₐ[kb] (atlas
 omit [IsLocalRing Λ] [CharP kb p] in
 theorem coe_chartAlgebraEquiv_apply (i : At.ι) (x : Y.A (lk.e i)) : ((chartAlgebraEquiv Y At lk i x : (atlasChartPairData At).A i) : KY) = x := rfl
 
+omit [IsLocalRing Λ] [CharP kb p] in
 theorem coe_chartUniformizer (i : At.ι) : ((uniformizerOnChart (atlasChartPairData At) i : (atlasChartPairData At).A i) : KY) = (Y.πA (lk.e i) : KY) := by
   rw [(Y.hπA _).1, coe_uniformizer_eq_prod_pow, map_prod]
   show At.T ^ At.r₀ = _
@@ -163,6 +164,7 @@ noncomputable def baseCoordIndexEmbedding (i : At.ι) : Fin (Y.L (lk.e i)).tauDa
   ⟨fun c => Fin.cast lk.hE.symm (Y.bix (Fin.cast (Y.hnB _) c)), fun _ _ h =>
     Fin.cast_injective _ (Y.bix_inj (Fin.cast_injective _ h))⟩
 
+omit [IsLocalRing Λ] [CharP kb p] in
 theorem coe_secondaryCoord_eq_omega (i : At.ι) (c : Fin (Y.L (lk.e i)).tauData.cB.n) :
     ((baseCoordOnChart Y At lk i c : (atlasChartPairData At).A i) : KY) = ((atlasChartPairData At).CA i).ω (baseCoordIndexEmbedding Y At lk i c) := by
   rw [baseCoordOnChart, coe_chartAlgebraEquiv_apply]

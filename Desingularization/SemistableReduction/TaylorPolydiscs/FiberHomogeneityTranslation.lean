@@ -31,6 +31,7 @@ lemma isIntegral_X (l : Fin j) : Desingularization.NonarchimedeanAnalysis.Polydi
   rw [coeff_X]
   split_ifs <;> simp
 
+omit [IsUltrametricDist P] in
 lemma adm_translate {a : Fin j → P} {ρ : ℝ} (ha : ∀ m, ‖a m‖ ≤ ρ) (hρ1 : ρ ≤ 1) : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst ρ (translate a) := fun m =>
   ⟨isIntegral_C_add ((ha m).trans hρ1) (isIntegral_X m) (constantCoeff_X m), by simp [translate, ha m]⟩
 
@@ -44,6 +45,7 @@ lemma constantCoeff_cmp (τ : Fin j → Desingularization.NonarchimedeanAnalysis
   rw [coeff_zero_eq_constantCoeff_apply]
   simp [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval, Finsupp.prod, map_prod, map_pow]
 
+omit [IsUltrametricDist P] in
 lemma constantCoeff_cmp_translate (a : Fin j → P) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :
     constantCoeff (Desingularization.NonarchimedeanAnalysis.Polydisc.comp (translate a) f) = Desingularization.NonarchimedeanAnalysis.evalTsum a f := by
   rw [constantCoeff_cmp]

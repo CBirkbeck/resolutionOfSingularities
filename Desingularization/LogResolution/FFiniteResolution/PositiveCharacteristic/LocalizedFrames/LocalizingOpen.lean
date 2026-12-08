@@ -17,6 +17,7 @@ theorem idealNorm_pos (L : CommutativeAlgebraHypotheses k) {A : LocalizedFrame k
   obtain ⟨R₀, C⟩ := exists_hasUniqueCenter L.localResolutionHypotheses hw
   exact (C.exists_eq_idealNorm_and_pos_and_le L.localResolutionHypotheses hJ).2.1
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isDominatedAt_powIdeal (C : OrderCalculus k) {A : LocalizedFrame k} {s a : IdealSheaf k A.K} (hs : A.F.IsAdmissibleIdeal A.space s) (ha : A.F.IsAdmissibleIdeal A.space a) {w : A.Point}
     (hw : w ∈ A.F.tube A.space) (h : A.IsDominatedAt s a w) (n : ℕ) : A.IsDominatedAt s (powIdeal a n) w := by
   have o := C.see.ops A s a a hs ha ha w hw

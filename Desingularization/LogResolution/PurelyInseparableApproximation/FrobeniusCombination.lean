@@ -22,6 +22,7 @@ lemma coeff_frobeniusCombination (mu : (Fin j → Fin p) → E) (d : (Fin j → 
   unfold frobeniusCombination
   rw [Equiv.symm_apply_apply]
 
+omit [CompleteSpace E] [CharP E p] in
 lemma isRestricted_frobeniusCombination (mu : (Fin j → Fin p) → E) (hmu : ∀ I, ‖mu I‖ ≤ 1)
     (d : (Fin j → Fin p) × (Fin m → Fin p) → MvPowerSeries (Fin m) E) (hd : ∀ α, Desingularization.NonarchimedeanAnalysis.IsRestricted (d α)) :
     Desingularization.NonarchimedeanAnalysis.IsRestricted (frobeniusCombination mu d) := by

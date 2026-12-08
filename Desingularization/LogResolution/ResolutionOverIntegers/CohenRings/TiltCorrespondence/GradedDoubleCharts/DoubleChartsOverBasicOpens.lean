@@ -47,6 +47,7 @@ theorem adjoinInverse_le_mul_right {A : Subalgebra k K} {h g : K} (hg : g ∈ A)
     rw [hx, e]
     exact mul_mem (Algebra.subset_adjoin (Or.inl hg)) (Algebra.subset_adjoin (Or.inr rfl))
 
+omit [FaithfulSMul k K] in
 theorem adjoinInverse_le_mul_left {A : Subalgebra k K} {h g : K} (hg : g ∈ A) (h0 : g * h ≠ 0) :
     adjoinInverse A h ≤ adjoinInverse A (g * h) := by
   rw [mul_comm] at h0 ⊢

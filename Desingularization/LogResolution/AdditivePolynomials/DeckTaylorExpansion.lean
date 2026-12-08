@@ -39,6 +39,7 @@ variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsU
   [Algebra k P] {p : ℕ} [Fact p.Prime] [CharP P p] {η : K →ₐ[k] P} {n j : ℕ} {t : Fin n → K}
   {hj : j ≤ n} {Y : DescentLevel p η t j hj .top} {U : FramedSeriesSetting k p η j}
 
+omit [Fact (Nat.Prime p)] [CharP P p] in
 lemma map_castLE_mem_coeffField (m : Fin j) : η (t (Fin.castLE hj m)) ∈ Y.Kj := by
   set h₀ : Y.S₀.M := ⟨t (Fin.castLE hj m), Y.S₀.base_mem ⟨Fin.castLE hj m, m.2⟩⟩
   have honly : Desingularization.NonarchimedeanAnalysis.VarsSubset {m' : Fin n | (m' : ℕ) < j} (Y.S₀.Φ h₀) := Y.S₀.base ⟨Fin.castLE hj m, m.2⟩

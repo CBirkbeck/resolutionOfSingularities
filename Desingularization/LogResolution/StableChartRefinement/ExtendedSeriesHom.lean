@@ -20,11 +20,14 @@ def adjoinedGenerator (i : Fin m) : adjoinTuple L b := ⟨b i, mem_adjoinTuple b
 
 noncomputable def inclusionAdjoin : L →+* adjoinTuple L b := (IntermediateField.inclusion (le_adjoinTuple (L := L) b)).toRingHom
 
+omit [IsUltrametricDist Ω] in
 @[simp] theorem coe_inclusionAdjoin (f : L) : ((inclusionAdjoin b f : adjoinTuple L b) : Ω) = f := rfl
+omit [IsUltrametricDist Ω] in
 @[simp] theorem coe_adjoinedGenerator (i : Fin m) : ((adjoinedGenerator (L := L) b i : adjoinTuple L b) : Ω) = b i := rfl
 
 noncomputable def evalAtGenerators : MvPolynomial (Fin m) L →+* adjoinTuple L b := MvPolynomial.eval₂Hom (inclusionAdjoin b) (adjoinedGenerator b)
 
+omit [IsUltrametricDist Ω] in
 theorem coe_evalAtGenerators (p : MvPolynomial (Fin m) L) :
     ((evalAtGenerators b p : adjoinTuple L b) : Ω) = MvPolynomial.eval₂ (L.val : L →+* Ω) b p := by
   change (adjoinTuple L b).val.toRingHom (MvPolynomial.eval₂ (inclusionAdjoin b) (adjoinedGenerator b) p) = _
@@ -46,6 +49,7 @@ theorem evalAtGenerators_injective (hr : ∀ i, 0 < r i) (hG : IsGaussTuple (nor
     exact absurd h (not_le.2 (mul_pos (pos_iff_ne_zero.2 hne) hpos))
   simpa using this
 
+omit [IsUltrametricDist Ω] in
 theorem exists_eq_evalAtGenerators_div (x : adjoinTuple L b) : ∃ p q : MvPolynomial (Fin m) L, evalAtGenerators b q ≠ 0 ∧ x = evalAtGenerators b p / evalAtGenerators b q := by
   let F : IntermediateField k Ω :=
     { carrier := {x | ∃ p q : MvPolynomial (Fin m) L, (evalAtGenerators b q : Ω) ≠ 0 ∧ x = (evalAtGenerators b p : Ω) / evalAtGenerators b q}
@@ -79,9 +83,11 @@ variable (b) (τ : L →ₐ[k] PowerSeries L)
 noncomputable def seriesMapMvPolynomial : MvPolynomial (Fin m) L →+* PowerSeries (adjoinTuple L b) :=
   MvPolynomial.eval₂Hom ((PowerSeries.map (inclusionAdjoin b)).comp τ.toRingHom) (fun i => PowerSeries.C (adjoinedGenerator b i))
 
+omit [IsUltrametricDist Ω] in
 theorem seriesMapMvPolynomial_C (f : L) : seriesMapMvPolynomial b τ (MvPolynomial.C f) = PowerSeries.map (inclusionAdjoin b) (τ f) := by
   simp [seriesMapMvPolynomial]
 
+omit [IsUltrametricDist Ω] in
 theorem seriesMapMvPolynomial_X (i : Fin m) : seriesMapMvPolynomial b τ (MvPolynomial.X i) = PowerSeries.C (adjoinedGenerator b i) := by
   simp [seriesMapMvPolynomial]
 

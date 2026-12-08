@@ -60,6 +60,7 @@ theorem evalAt_mem_component (GY : Desingularization.LogResolution.FFiniteRings.
 
 variable {G : Matrix (Fin N1) (Fin N1) L.doubleChart.D.Rb} {bx : Fin L.tauData.cB.n → Fin N1} {τ : ZeroSectionNbhdMap L.CoordAlgebra L.tauData.cB.n}
 
+omit [IsLocalRing Λ] [CharP kb p] [Desingularization.LogResolution.FFiniteCharPos kb] in
 theorem exists_baseCoord_mem_component (pk : ProductChartData L ib β wβ G bx τ) (GY : Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.TorusGrading kb KY (l + TD.r))
     (hFG : ∀ w (f : TD.Kb), f ∈ TD.T.Fb.G.pc w → ib f ∈ GY.pc w) (hFβ : ∀ b, β b ∈ GY.pc (wβ b))
     (hind : AlgebraicIndependent ib.fieldRange β) (i : Fin L.doubleChart.zc.n) : ∃ w, (pk.θB i : KY) ∈ GY.pc w := by
@@ -100,6 +101,7 @@ variable {Vp : PerfectCompleteValuation p O} {Λ kb : Type u} [CommRing Λ] [IsL
   {wβ : Fin N1 → Fin (l + TD.r) → ℤ} {G : Matrix (Fin N1) (Fin N1) L.doubleChart.D.Rb} {bx : Fin L.tauData.cB.n → Fin N1}
   {τ : ZeroSectionNbhdMap L.CoordAlgebra L.tauData.cB.n} (pk : ProductChartData L ib β wβ G bx τ)
 
+omit [IsLocalRing Λ] [CharP kb p] [Desingularization.LogResolution.FFiniteCharPos kb] in
 theorem map_tiltCoord_mem (hX : ∀ a, L.doubleChart.tiltCoord a = TD.tiltCoord a) (k : Fin TD.r) : ib (TD.tiltCoord k) ∈ pk.A := pk.hRb ⟨_, coord_mem_tiltAffineRing L.doubleChart hX k⟩
 
 theorem chartUniformizer_eq_prod_pow (hX : ∀ a, L.doubleChart.tiltCoord a = TD.tiltCoord a) : pk.πA = ∏ k, (⟨ib (TD.tiltCoord k), map_tiltCoord_mem pk hX k⟩ : pk.A) ^ TD.α k := by

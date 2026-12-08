@@ -94,11 +94,13 @@ omit [∀ n, IsUltrametricDist (H n)] [IsUltrametricDist K] in
 lemma evalRingHom_valuationRingToSubring (hc : IsGrowthUltralimit H t U K Rg π) (T : ∀ n, E →+* H n) (hT : ∀ n x, ‖T n x‖ = ‖x‖)
     (n : ℕ) (a : normValuationSubring E) : evalRingHom Rg n (valuationRingToSubring hc T hT a) = T n a := rfl
 
+omit [∀ n, IsUltrametricDist (H n)] [IsUltrametricDist K] in
 lemma map_valuationRingToSubring_eq_zero_of_norm_lt_one (hc : IsGrowthUltralimit H t U K Rg π) (T : ∀ n, E →+* H n) (hT : ∀ n x, ‖T n x‖ = ‖x‖)
     (a : normValuationSubring E) (ha : ‖(a : E)‖ < 1) : π (valuationRingToSubring hc T hT a) = 0 :=
   map_eq_zero_of_forall_norm_le_of_lt_one hc.lim hc.tpos hc.t0 _ ‖(a : E)‖ (norm_nonneg _) ha fun n => by
     rw [← evalRingHom_apply, evalRingHom_valuationRingToSubring, hT]
 
+omit [∀ n, IsUltrametricDist (H n)] [IsUltrametricDist K] in
 lemma norm_map_valuationRingToSubring_of_norm_eq_one (hc : IsGrowthUltralimit H t U K Rg π) (T : ∀ n, E →+* H n) (hT : ∀ n x, ‖T n x‖ = ‖x‖)
     (a : normValuationSubring E) (ha : ‖(a : E)‖ = 1) : ‖π (valuationRingToSubring hc T hT a)‖ = 1 :=
   norm_map_eq_of_eventually_rpow_eq hc.lim _ 1 (Eventually.of_forall fun n => by

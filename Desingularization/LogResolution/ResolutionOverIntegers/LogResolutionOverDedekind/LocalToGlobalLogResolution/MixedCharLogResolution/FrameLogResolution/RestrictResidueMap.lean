@@ -73,6 +73,7 @@ theorem ker_restrictResidueMap_eq_span {R : Subalgebra (Desingularization.LogRes
     apply Subtype.ext
     exact (h.res.2 ⟨b, hRO b.2⟩).2 hb.2
 
+omit [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) K] [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem residueSubalgebra_mem_componentFrame_space {R : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K} (hRW : R ∈ h.Wa) (hRO : R ≤ h.O)
     (hcen : ∀ t ∈ h.O, ∃ s ∈ R, IsUnitIn h.O s ∧ s * t ∈ R) (hreg : IsRegularLocalRing (residueSubalgebra h.O h.ρ R)) :
     residueSubalgebra h.O h.ρ R ∈ h.FH.X := by

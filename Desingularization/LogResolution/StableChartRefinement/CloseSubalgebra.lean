@@ -21,6 +21,7 @@ theorem mul_prod_pow_negPart_eq_prod_pow_posPart {S : Subalgebra k Ω} {r : ℕ}
   rw [Finset.prod_congr rfl fun j _ => hc j, Finset.prod_div_distrib, div_mul_cancel₀]
   exact Finset.prod_ne_zero_iff.2 fun j _ => pow_ne_zero _ (hx0 j)
 
+omit [IsUltrametricDist Ω] in
 theorem norm_apply_eq_of_eq_prod_zpow {S : Subalgebra k Ω} {r : ℕ} (x : Fin r → Ω) (hxS : ∀ j, x j ∈ S) (hx0 : ∀ j, x j ≠ 0)
     (π : S →ₐ[k] Ω) (hxn : ∀ j, ‖π ⟨x j, hxS j⟩‖ = ‖x j‖) (c : Fin r → ℤ) (f : S)
     (hf : (f : Ω) = ∏ j, x j ^ c j) : ‖π f‖ = ‖(f : Ω)‖ := by

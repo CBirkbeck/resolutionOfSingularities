@@ -12,6 +12,7 @@ variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k] {p : ℕ}
   {K P : Type u} [Field K] [Algebra k K] [NormedField P] [IsUltrametricDist P] [Algebra k P]
   [CompleteSpace P] {η : K →ₐ[k] P} {n j : ℕ} {t : Fin n → K}
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_polydisc_map_evalTsum_seriesMap (hTC : TangentModelsDifferByTriangularAut k p) {v : Valuation K ℝ≥0} (G : GroundField p K v) (hV : ∃ x : K, v x ≠ 0 ∧ v x ≠ 1)
     (hT : Desingularization.LogResolution.ThickLocalUniformization.IsThick p v) (hiso : ∀ g, ‖η g‖ = v g) (hsm : Desingularization.LogResolution.DeckTransformations.CardLtResidueField (Set.range η)) (hP : Desingularization.NonarchimedeanAnalysis.IsLargeValuedField k P) (hj : j ≤ n) (ht : IsSeparatingBasis k t) (S : TangentModelData p η t j)
     (D : ModelPointsCondition S) (g : P ≃ₐ[k] P) (hg : ∀ x, ‖g x‖ = ‖x‖) (a : Fin n → P) (ha : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a)

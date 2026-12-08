@@ -58,6 +58,7 @@ theorem exists_isUnitIn_forall_not_le_of_finite (hb : ChartAxioms k) {A R : Suba
     exact hbN.2 ⟨hbN.1, (hbOf O hO).2.1.2.1, hle hinvR⟩
   · exact hAO (hAR''.trans hle)
 
+omit [FaithfulSMul k K] in
 theorem spanIn_subset {R : Subalgebra k K} {T : Set K} (hT : T ⊆ R) : spanIn R T ⊆ R := fun x hx => by
   have := NormalizedBlowupProperties.mul_mem_of_mem_spanIn (le_refl R) (c := 1) (fun y hy => by rw [mul_one]; exact hT hy) hx
   rwa [mul_one] at this

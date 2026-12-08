@@ -9,6 +9,7 @@ namespace Desingularization.PolydiscAutomorphisms.SubstitutionInverse
 section
 variable {R : Type u} [CommRing R] {σ : Type} [Fintype σ] [DecidableEq σ]
 
+omit [DecidableEq σ] in
 lemma subst_subst {a b : σ → MvPowerSeries σ R} (ha : ∀ i, constantCoeff (a i) = 0)
     (hb : ∀ i, constantCoeff (b i) = 0) (f : MvPowerSeries σ R) :
     subst b (subst a f) = subst (fun s => subst b (a s)) f :=

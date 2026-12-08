@@ -37,6 +37,7 @@ theorem norm_convolution_lt_one {s t : ℕ → Ω} (hs : ∀ e, ‖s e‖ ≤ 1)
   · calc ‖s p.1‖ * ‖t p.2‖ ≤ ‖s p.1‖ * 1 := by gcongr; exact ht _
       _ < 1 := by rw [mul_one]; exact hs' _ h1
 
+omit [IsUltrametricDist Ω] in
 theorem inverse_mem_of_convolution {s t : ℕ → Ω} (hs0 : s 0 = 1) (hs : ∀ e, s e ∈ R)
     (hst : ∀ e, convolution s t e = if e = 0 then 1 else 0) : ∀ e, t e ∈ R := by
   intro e

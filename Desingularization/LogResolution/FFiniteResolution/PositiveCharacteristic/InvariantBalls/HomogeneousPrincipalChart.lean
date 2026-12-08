@@ -49,6 +49,7 @@ structure HomogeneousPrincipalChart (A : LocalizedFrame k) (affineChart : Subalg
   hom : BirationalSubalgebras.IsHomogeneous A.F.G g
   pi : ∀ R ∈ spec affineChart, A.F.π R = spanIn R {g}
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_homogeneousPrincipalChart_mem_spec (L : CommutativeAlgebraHypotheses k) (A : LocalizedFrame k) {R : Subalgebra k A.K} (hR : R ∈ A.space) :
     ∃ affineChart g, HomogeneousPrincipalChart A affineChart g ∧ R ∈ spec affineChart := by
   classical

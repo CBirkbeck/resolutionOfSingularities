@@ -80,6 +80,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   unfold distinguishedPowerSeries
   rw [← map_mul, ← map_sub, e]
 
+omit [CharP O p] [PerfectRing O p] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.PolydiscEvaluation.DistinguishedQuotient.span_distinguishedPowerSeries_eq_ker_mapQuotientMk {ξ : WittVector p O} {a₀ : O} {u : (WittVector p O)ˣ}
     (hξ : ξ = WittVector.teichmuller p a₀ + (p : WittVector p O) * u) :
     Ideal.span {(distinguishedPowerSeries (p := p) (n := n) a₀
@@ -101,6 +102,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     (g : MvPowerSeries (Fin n) (WittVector p O)) :
     quotientDistinguishedEquiv hξ (Ideal.Quotient.mk _ g) = mapQuotientMk ξ g := rfl
 
+omit [CharP O p] [PerfectRing O p] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.PolydiscEvaluation.DistinguishedQuotient.exists_map_mapQuotientMk_eq (ξ : WittVector p O)
     (ψ : MvPowerSeries (Fin n) (WittVector p O) →ₐ[WittVector p O] WittVector p O) :
     ∃ Ψ : MvPowerSeries (Fin n) (WittVector p O ⧸ Ideal.span {ξ}) →+*

@@ -9,6 +9,7 @@ section
 variable {E : Type u} [NormedField E] {ι : Type} [Fintype ι] [DecidableEq ι] {p : ℕ} [hp : Fact p.Prime]
   {S : Type} [Fintype S] [DecidableEq S] {Q : Type u} [CommRing Q] [CharP Q p]
 
+omit [Fintype S] in
 lemma orderGE_pow {d : ℕ} {f : MvPowerSeries S Q} (hf : OrderGE d f) : ∀ k : ℕ, OrderGE (d * k) (f ^ k)
   | 0 => by simpa using orderGE_zero_left (1 : MvPowerSeries S Q)
   | k + 1 => by

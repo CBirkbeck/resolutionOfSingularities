@@ -24,10 +24,12 @@ omit [Desingularization.PerfectBaseField k] in
 theorem monomials_congr {π π' : Desingularization.LogRegularModels.IdealSheaf k K} {R : Subalgebra k K} (h : π R = π' R) : Desingularization.LogRegularModels.monomials π R = Desingularization.LogRegularModels.monomials π' R := by
   unfold Desingularization.LogRegularModels.monomials; rw [h]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isLogBlowupPoint_congr {π π' : Desingularization.LogRegularModels.IdealSheaf k K} {R S : Subalgebra k K} (h : π R = π' R) : IsLogBlowupPoint π R S ↔ IsLogBlowupPoint π' R S := by
   unfold IsLogBlowupPoint; rw [monomials_congr h]
 
 variable {j j' : ℕ}
+omit [Desingularization.PerfectBaseField k] in
 theorem maxDerivNorm_congr {F : Desingularization.LogRegularModels.TorusInvariantPair k K j} {F' : Desingularization.LogRegularModels.TorusInvariantPair k K j'} {s s' J J' : Desingularization.LogRegularModels.IdealSheaf k K} {w : Desingularization.LogRegularModels.SeminormPoint k K} (n : ℕ)
     (hc : ∀ R, IsCenterOnNormalizedBlowup F s w R ↔ IsCenterOnNormalizedBlowup F' s' w R) (hp : ∀ R, IsCenterOnNormalizedBlowup F s w R → Desingularization.LogRegularModels.pullback F.X F.π R = Desingularization.LogRegularModels.pullback F'.X F'.π R)
     (hJ : ∀ R, IsCenterOnNormalizedBlowup F s w R → Desingularization.LogRegularModels.pullback F.X J R = Desingularization.LogRegularModels.pullback F'.X J' R) : maxDerivNorm F s J n w = maxDerivNorm F' s' J' n w := by
@@ -43,6 +45,7 @@ theorem maxDerivNorm_congr {F : Desingularization.LogRegularModels.TorusInvarian
     refine ⟨R, h', ?_⟩
     rw [hasLogTaylorExpansion_congr (hp R h'), hJ R h']; exact ht
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isGoodAtCenter_congr {F : Desingularization.LogRegularModels.TorusInvariantPair k K j} {F' : Desingularization.LogRegularModels.TorusInvariantPair k K j'} {s s' : Desingularization.LogRegularModels.IdealSheaf k K} {w : Desingularization.LogRegularModels.SeminormPoint k K}
     (hc : ∀ R, IsCenterOnNormalizedBlowup F s w R ↔ IsCenterOnNormalizedBlowup F' s' w R) (hp : ∀ R, IsCenterOnNormalizedBlowup F s w R → Desingularization.LogRegularModels.pullback F.X F.π R = Desingularization.LogRegularModels.pullback F'.X F'.π R) :
     IsLogRegularAtCenterOnBlowup F s w ↔ IsLogRegularAtCenterOnBlowup F' s' w := by
@@ -93,10 +96,12 @@ theorem pullback_pullback_eq_of_dominates (Fm : CubeTorusBallProperties k) (hR :
     (hd : ∃ z ∈ C.X, Desingularization.LogRegularModels.Dominates R z) (J : Desingularization.LogRegularModels.IdealSheaf k B.K) : Desingularization.LogRegularModels.pullback C.X (Desingularization.LogRegularModels.pullback B.space J) R = Desingularization.LogRegularModels.pullback B.space J R :=
   ((Fm.localizationProperties B _ C c₀ hR.set.loc).2.2.2.1 R hl hd).2 J
 
+omit [Desingularization.PerfectBaseField k] in
 theorem pullback_boundaryIdeal_eq_of_isModelCenter (L : LocalAlgebraInputs k) (Fm : CubeTorusBallProperties k) (hR : IsRoundConstruction A B i T N s V H a b c M e C c₀ c₁) {σ : Desingularization.LogRegularModels.IdealSheaf k B.K} {u : B.Point} {R}
     (h : IsCenterOnNormalizedBlowup C σ u R) : Desingularization.LogRegularModels.pullback C.X C.π R = B.uniformizerIdeal R :=
   pullback_boundaryIdeal_eq_of_dominates Fm hR (L.valuation_point.cen_loc h.2) (exists_dominates_of_mem_normalizedBlowup h.1)
 
+omit [Desingularization.PerfectBaseField k] in
 theorem pullback_pullback_eq_of_isModelCenter (L : LocalAlgebraInputs k) (Fm : CubeTorusBallProperties k) (hR : IsRoundConstruction A B i T N s V H a b c M e C c₀ c₁) {σ : Desingularization.LogRegularModels.IdealSheaf k B.K} {u : B.Point} {R}
     (h : IsCenterOnNormalizedBlowup C σ u R) (J : Desingularization.LogRegularModels.IdealSheaf k B.K) : Desingularization.LogRegularModels.pullback C.X (Desingularization.LogRegularModels.pullback B.space J) R = Desingularization.LogRegularModels.pullback B.space J R :=
   pullback_pullback_eq_of_dominates Fm hR (L.valuation_point.cen_loc h.2) (exists_dominates_of_mem_normalizedBlowup h.1) J

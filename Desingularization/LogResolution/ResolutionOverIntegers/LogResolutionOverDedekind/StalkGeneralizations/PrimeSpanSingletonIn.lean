@@ -60,6 +60,7 @@ end
 section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] {R : Subalgebra k K}
 
+omit [FaithfulSMul k K] in
 theorem mem_spanIn_singleton_of_mem_nonUnitsIn {O : Subalgebra k K} (hRO : R ≤ O) (hval : IsValuationSubalgebra O) [IsNoetherianRing O]
     (hcen : ∀ t ∈ O, ∃ s ∈ R, IsUnitIn O s ∧ s * t ∈ R) {x : K} (hxO : x ∈ nonUnitsIn O) (hx0 : x ≠ 0)
     (hpr : IsPrimeSpanSingletonIn R x) (hxnu : x ∈ nonUnitsIn R) {z : K} (hz : z ∈ R) (hzO : z ∈ nonUnitsIn O) : z ∈ spanIn R {x} := by

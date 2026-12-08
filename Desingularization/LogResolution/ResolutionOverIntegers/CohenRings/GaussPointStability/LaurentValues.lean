@@ -39,6 +39,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   · exact zpow_mem_of_mem_of_inv_mem (subalgebra_le_away hB c (coordinate_mem_subalgebra c i)) (coordinate_inv_mem_away hB c hi) _
   · rw [ha0 i hi, zpow_zero]; exact one_mem _
 
+omit [FaithfulSMul k K'] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ToricChartBoundaryGenerator.adjoin_union_le_laurentValues_away (hB : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ChartAxioms k) (c : ZariskiChart p F₀.π F₀.X) {E : Set K'}
     (hE : ∀ χ ∈ E, IsLaurentMonomial c X'.v χ) :
     Algebra.adjoin k (((mapToExtensionField (K' := K') c.A : Subalgebra k K') : Set K') ∪ E) ≤ laurentValues X' (away c.A (coordinateProduct c)) := by

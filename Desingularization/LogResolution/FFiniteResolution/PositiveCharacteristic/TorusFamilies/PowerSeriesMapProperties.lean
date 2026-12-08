@@ -8,6 +8,7 @@ universe u
 
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem powerSeriesMapProperties : PowerSeriesMapProperties k where
   exists_powerSeriesHom_compose := FlattenedPowerSeries.exists_algHom_compExpansion k
   dbl_move := FlattenedPowerSeries.isConstantCoeffSection_compExpansion_of_isConstantCoeffSection k

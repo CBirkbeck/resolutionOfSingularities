@@ -48,6 +48,7 @@ theorem pderiv_systemRightSide [CharP E p] (n : ℕ) (j k : γ ⊕ β) : pderiv 
   rw [Derivation.leibniz, Derivation.leibniz_pow, pderiv_C, smul_zero, add_zero, nsmul_eq_mul, hp0, zero_mul,
     smul_zero]
 
+omit [Fintype γ] [DecidableEq γ] in
 theorem aeval_systemRightSide_mem (S : Subring E) (hT : ∀ I, (T I : E) ∈ S) (h1 : ∀ c, (alK c : E) ∈ S)
     (h0 : ∀ i, (c0 i : E) ∈ S) {V : γ ⊕ β → E} (hV : ∀ l, V l ∈ S) (n : ℕ) (j : γ ⊕ β) :
     aeval V (systemRightSide p K0 eI ex c0 alK P T n j) ∈ S := by
@@ -80,6 +81,7 @@ theorem valuation_prod_pow_sub_prod_pow_le {V V' : γ ⊕ β → E} {B d : ℝ�
 variable (Dm : ℕ) (hdeg : ∀ j I, ∀ m ∈ (P j I).support, ∑ i ∈ m.support, m i ≤ Dm)
 include hdeg
 
+omit [Fintype γ] [DecidableEq γ] [Fintype J] in
 theorem valuation_aeval_expandedPolynomial_sub_le (h1 : ∀ c, w (alK c : E) ≤ 1) (h0 : ∀ i, w (c0 i : E) ≤ 1) {V V' : γ ⊕ β → E} {B d : ℝ≥0}
     (hB : 1 ≤ B) (hVX : ∀ i, w (V (Sum.inl i)) ≤ B) (hVU : ∀ k, w (V (Sum.inr k)) ≤ 1)
     (hVX' : ∀ i, w (V' (Sum.inl i)) ≤ B) (hVU' : ∀ k, w (V' (Sum.inr k)) ≤ 1) (hd : ∀ l, w (V l - V' l) ≤ d)

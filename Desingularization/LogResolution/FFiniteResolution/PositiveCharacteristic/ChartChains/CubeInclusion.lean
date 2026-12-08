@@ -30,10 +30,12 @@ theorem isRestriction_unique {K K' : Type u} [Field K] [Algebra k K] [Field K'] 
   subst hR hv
   rfl
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_isGaussPoint (hL : BallAppending.CommutativeAlgebraHypotheses k) (hGaussPointExistsUnique : GlobalPresentations.GaussPointExistsUnique k) (A : LocalizedFrame k) (w : A.Point) (hw : w ∈ A.F.tube A.space) :
     ∃ η, A.c.IsGaussPoint w η :=
   (hGaussPointExistsUnique A.K A.j A.F A.F.X A.F.X A.c (hL.localResolutionHypotheses.sm A.K A.j A.F) (isOpenIn_self A.F) A.F.inv w hw).1.exists
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isGaussPoint_mem_normalizedTube_and_levelSet (hL : BallAppending.CommutativeAlgebraHypotheses k) (hFC : BallAppending.FamilyHypotheses k) (hGaussPointExistsUnique : GlobalPresentations.GaussPointExistsUnique k) (hGaussPointSeparation : GlobalPresentations.GaussPointSeparation k) (A : LocalizedFrame k)
     (w : A.Point) (hw : w ∈ A.F.normalizedTube) (η : A.Point) (hη : A.c.IsGaussPoint w η) :
     η ∈ A.F.normalizedTube ∧ IsGaussPoint A η ∧ η ∈ A.levelSet w ∧ ∀ w' ∈ A.levelSet w, A.c.IsGaussPoint w' η := by

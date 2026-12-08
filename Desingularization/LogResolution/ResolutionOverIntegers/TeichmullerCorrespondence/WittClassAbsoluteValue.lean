@@ -32,6 +32,7 @@ theorem isNonarchimedean_untiltFieldAbsoluteValue : IsNonarchimedean (untiltFiel
 
 noncomputable abbrev wittClass (x : WittVector p O) : UntiltField V ξ := algebraMap (UntiltRing V ξ) (UntiltField V ξ) (Ideal.Quotient.mk _ x)
 
+omit [IsDomain (UntiltRing V ξ)] in
 theorem untiltFieldAbsoluteValue_wittClass (x : WittVector p O) : untiltFieldAbsoluteValue V hC hξ (wittClass V x) = (untiltNorm V ξ x : ℝ) := by
   rw [untiltFieldAbsoluteValue_apply, (hC ξ hξ).2.2.2.2.2.1, (hC ξ hξ).1]
 
@@ -41,6 +42,7 @@ theorem exists_untiltFieldAbsoluteValue_eq (hN : UntiltNormIsValuation V) : ∀ 
   refine ⟨wittClass V (WittVector.teichmuller p c), ?_⟩
   rw [untiltFieldAbsoluteValue_wittClass, (hN ξ hξ).1 c, hc]; rfl
 
+omit [IsDomain (UntiltRing V ξ)] in
 theorem exists_wittClass_eq_of_le_one (z : UntiltField V ξ) (hz : untiltFieldAbsoluteValue V hC hξ z ≤ 1) : ∃ x : WittVector p O, z = wittClass V x := by
   have : untiltFieldNorm V ξ z ≤ 1 := by rw [untiltFieldAbsoluteValue_apply] at hz; exact_mod_cast hz
   obtain ⟨y, rfl⟩ := ((hC ξ hξ).2.2.2.2.2.2 z).1 this

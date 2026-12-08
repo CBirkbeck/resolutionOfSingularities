@@ -25,6 +25,7 @@ theorem boundsMutually_trans (C : NormCalculus k) {A : LocalizedFrame k} {r s t 
 end ExistsSliceAtWallPoint
 
 open Desingularization.SemistableReduction.Cubes.ExistsSliceAtWallPoint in
+omit [Desingularization.PerfectBaseField k] in
 theorem slicingBound_of_slicing (L : LocalAlgebraInputs k) (Fm : CubeTorusBallProperties k) (C : NormCalculus k) (h2 : ExistsSimultaneousSlices k) : ExistsSliceAtWallPoint k := by
   intro A B i μ N M a b s₁ s₂ Ξ hc hM ha hb hs₁ hs₂ hΞ
   have pst : ∀ J, A.IsStable J → B.IsStable (pullAlong i A.space J) := (Fm.cubeProperties A B i Unit _ _ hc).2.2.2.1

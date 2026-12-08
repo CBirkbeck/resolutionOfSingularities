@@ -98,6 +98,7 @@ theorem isGaussTuple_of_append {F : IntermediateField k Ω} {N M : ℕ} {a : Fin
     simp [Finsupp.mapDomain_apply_of_injective (Fin.castAdd_injective _ _), h1]
   rwa [hp] at h
 
+omit [IsUltrametricDist Ω] in
 theorem map_mem_adjoinTuple_of_fixes_of_permutes {L : IntermediateField k Ω} {M : ℕ} {b : Fin M → Ω} (j : Ω ≃ₐ[k] Ω) (τ : Fin M → Fin M)
     (hjL : ∀ f ∈ L, j f = f) (hjb : ∀ i, j (b i) = b (τ i)) : ∀ f ∈ adjoinTuple L b, j f ∈ adjoinTuple L b := by
   have hle : adjoinTuple L b ≤ (adjoinTuple L b).map (j.symm : Ω →ₐ[k] Ω) := by

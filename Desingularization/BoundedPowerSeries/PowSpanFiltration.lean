@@ -219,6 +219,7 @@ omit [Fact (Nat.Prime p)] [CharP Rg p] in
 theorem pow_pow_mem_powSpanFiltration {e n : ℕ} (h : n < e) (i : Fin N) : z i ^ p ^ n ∈ powSpanFiltration (E := E) p z e :=
   subset_span ⟨(i, ⟨n, h⟩), rfl⟩
 
+omit [Fact (Nat.Prime p)] [CharP Rg p] in
 theorem powSpanFiltration_mono {e e' : ℕ} (h : e ≤ e') : powSpanFiltration (E := E) p z e ≤ powSpanFiltration p z e' := by
   rw [powSpanFiltration, span_le]
   rintro _ ⟨⟨i, n⟩, rfl⟩
@@ -235,6 +236,7 @@ theorem spanFrobeniusImage_powSpanFiltration_le (e : ℕ) : spanFrobeniusImage p
   rw [← pow_mul, ← pow_succ]
   exact pow_pow_mem_powSpanFiltration p z (by omega) i
 
+omit [Fact (Nat.Prime p)] [CharP Rg p] in
 theorem powSpanFiltration_add_two_le (e : ℕ) :
     powSpanFiltration (E := E) p z (e + 2) ≤ powSpanFiltration p z (e + 1) ⊔ spanFrobeniusImage p (powSpanFiltration p z (e + 1)) := by
   rw [powSpanFiltration, span_le]

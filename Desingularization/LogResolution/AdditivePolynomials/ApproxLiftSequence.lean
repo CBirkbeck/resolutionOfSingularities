@@ -19,6 +19,7 @@ section
 variable {A : Subring P} {g : P → PowerSeries P} {δ : ℝ} (h : IsApproxHom A g δ)
 include h
 
+omit [IsUltrametricDist P] in
 theorem IsApproxHom.coeffNormLe_map_zero : CoeffNormLe δ (g 0) := by
   have := h.add 0 0 InUnitBall.zero InUnitBall.zero
   rw [add_zero, sub_self, zero_sub] at this
@@ -102,6 +103,7 @@ include H
 omit [CharP P p] [Fact (Nat.Prime p)] in
 theorem IsApproxLift.seriesBasis_mem_and_coeffNormLe_one (i : Fin s) : zs i ∈ restrictedSubring N ∧ CoeffNormLe 1 (zs i) := isRestrictedSeriesLE_iff.1 (H.zs i).1
 
+omit [CharP P p] [Fact (Nat.Prime p)] in
 theorem IsApproxLift.digitMonomial_mem_and_coeffNormLe_one (I : Fin s → Fin p) : digitMonomial zs I ∈ restrictedSubring N ∧ CoeffNormLe 1 (digitMonomial zs I) :=
   ⟨prod_mem fun i _ => pow_mem (H.seriesBasis_mem_and_coeffNormLe_one i).1 _, coeffNormLe_one_prod _ _ fun i _ => by simpa using (H.seriesBasis_mem_and_coeffNormLe_one i).2.pow (I i : ℕ)⟩
 

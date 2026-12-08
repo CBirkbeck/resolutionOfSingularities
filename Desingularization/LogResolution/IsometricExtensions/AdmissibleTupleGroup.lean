@@ -71,6 +71,7 @@ lemma evalTsum_zero (f : Desingularization.NonarchimedeanAnalysis.Polydisc.Polyd
     simp only [Pi.zero_apply]
     exact zero_pow (Finsupp.mem_support_iff.1 hm)
 
+omit [IsUltrametricDist P] in
 lemma evalPoint_zero (τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : evalPoint τ 0 = fun m => constantCoeff (τ m) := by
   funext m; exact evalTsum_zero _
 

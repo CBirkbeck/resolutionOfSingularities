@@ -36,6 +36,7 @@ lemma norm_aeval_eq_of_norm_coeff_eq (hG : AffinoidFrames.IsGaussVariables P w) 
     (norm_aeval_le_of_norm_coeff_le P w hG.1 G1 (norm_nonneg _) fun I => (h I).le.trans (norm_coeff_le_norm_aeval P w hG G2 I))
     (norm_aeval_le_of_norm_coeff_le P w hG.1 G2 (norm_nonneg _) fun I => (h I).ge.trans (norm_coeff_le_norm_aeval P w hG G1 I))
 
+omit [IsUltrametricDist H] in
 lemma algebraicIndependent (hG : AffinoidFrames.IsGaussVariables P w) : AlgebraicIndependent P w := by
   rw [algebraicIndependent_iff_injective_aeval]
   intro G1 G2 h

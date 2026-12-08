@@ -7,6 +7,7 @@ namespace Desingularization.SemistableReduction.AdditivePolynomials.GaussPointIs
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P]
 
+omit [IsUltrametricDist P] in
 lemma subst_elim_subst_X_inl {σ τ : Type} [Finite σ] [Finite τ] (f : MvPowerSeries σ P) :
     subst (Sum.elim (fun m => (X m : MvPowerSeries σ P)) (fun _ : τ => 0))
       (subst (fun m => (X (Sum.inl m) : MvPowerSeries (σ ⊕ τ) P)) f) = f := by

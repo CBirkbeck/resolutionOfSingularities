@@ -29,6 +29,7 @@ omit [Desingularization.PerfectBaseField k] in
 theorem seminormPoint_toFun_mul (w : Desingularization.LogRegularModels.SeminormPoint k K) {x y : K} (hx : x ∈ w.R) (hy : y ∈ w.R) : w.v (x * y) = w.v x * w.v y :=
   w.mul x hx y hy
 
+omit [Desingularization.PerfectBaseField k] in
 theorem toFun_le_mul_of_mem_mulIdeal_principalIdeal {ζ : Desingularization.LogRegularModels.SeminormPoint k K} {Rc y : Subalgebra k K} {Ξ₁ : Desingularization.LogRegularModels.IdealSheaf k K} {j m : K} (hcRc : ζ.HasCenter Rc)
     (hcy : ζ.HasCenter y) (hj : j ∈ Rc) (hj0 : j ≠ 0) (hm : m ∈ Rc) (hΞ : Ξ₁ Rc ⊆ Rc)
     (hyj : ∀ a ∈ Ξ₁ Rc, a / j ∈ y) :

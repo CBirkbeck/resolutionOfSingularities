@@ -47,6 +47,7 @@ lemma norm_eval₂_multiset_prod_X_sub_C (t : Q) (s : Multiset P) :
   | empty => simp
   | cons z s ih => simp [eval₂_mul, ih]
 
+omit [IsUltrametricDist Q] in
 theorem norm_coeff_mul_pow_natDegree_le_norm_eval₂ [IsUltrametricDist P] [IsAlgClosed P] {t : Q} {s : ℝ} (hs : 0 < s)
     (G : P[X]) (hG : ∀ z ∈ G.roots, s * max 1 ‖z‖ ≤ ‖t - ι z‖) (hι : ∀ x, ‖ι x‖ = ‖x‖) (i : ℕ) :
     ‖G.coeff i‖ * s ^ G.natDegree ≤ ‖G.eval₂ ι t‖ := by

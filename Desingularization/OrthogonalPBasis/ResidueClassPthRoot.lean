@@ -115,6 +115,7 @@ omit [IsUltrametricDist Ω] [CharP Ω p] in
 lemma pthRoot_pow [IsAlgClosed Ω] (w : Ω) : pthRoot (p := p) w ^ p = w :=
   Classical.choose_spec (IsAlgClosed.exists_pow_nat_eq w hp.out.pos)
 
+omit [IsUltrametricDist Ω] [CharP Ω p] in
 lemma norm_pthRoot_le [IsAlgClosed Ω] (w : Ω) : ‖pthRoot (p := p) w‖ ≤ max 1 ‖w‖ := by
   by_contra h
   push Not at h
@@ -141,6 +142,7 @@ lemma coeff_sum_monomial_mul_pow (g : (Fin n → Fin p) → MvPowerSeries (Fin n
   simp_rw [coeff_monomial_mul_pow]
   rw [Finset.sum_ite_eq]; simp
 
+omit [IsUltrametricDist Ω] in
 lemma eq_sum_monomial_mul_residueClassPthRoot_pow [IsAlgClosed Ω] (f : MvPowerSeries (Fin n) Ω) :
     f = ∑ R : Fin n → Fin p, monomial (finsuppOfResidues R) 1 * residueClassPthRoot f R ^ p := by
   ext K

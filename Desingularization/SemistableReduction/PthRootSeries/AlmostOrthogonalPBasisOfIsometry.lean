@@ -24,6 +24,7 @@ lemma supported_sum {ι : Type*} (s : Finset ι) (f : ι → MvPowerSeries τ S)
 instance instCharPMvPowerSeries : CharP (MvPowerSeries τ S) p :=
   charP_of_injective_ringHom (f := (C : S →+* MvPowerSeries τ S)) MvPowerSeries.C_injective p
 
+omit [IsUltrametricDist S] in
 theorem ringHom_ext_of_constantCoeff_of_pBasis (u : σ → F)
     (hspan : ∀ x : F, ∃ a : (σ → Fin p) → F, x = ∑ I, (∏ m, u m ^ (I m : ℕ)) * a I ^ p)
     (T1 T2 : F →+* MvPowerSeries τ S) (hc : ∀ x, constantCoeff (T1 x) = constantCoeff (T2 x))

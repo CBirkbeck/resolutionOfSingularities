@@ -27,6 +27,7 @@ variable {p L K}
 
 lemma gradedBasisElem_mem (i : GradedBasisIndex L K) : gradedBasisElem L K i ∈ L (i.1 + 1) := (gradedPieceBasis L i.1 i.2).2.1
 
+omit [FiniteDimensional κ A] in
 lemma eq_zero_of_mem_gradedPiece_of_mem_succ_succ (k : ℕ) (w : A) (hw : w ∈ gradedPiece L k) (h2 : w ∈ L (k + 2)) : w = 0 := by
   have := (isCompl_complLevel L k).disjoint
   rw [Submodule.disjoint_def] at this
@@ -39,6 +40,7 @@ lemma prodExpBasis_add (hL : IsNilpotentFiltration p L K) (t t' : GradedBasisInd
   rw [truncatedExp_smul_mul_smul p _ (hL.pz _ (hL.le_of_le (by omega) (gradedBasisElem_mem i)))]
   rfl
 
+omit [CharP κ p] in
 lemma prodExpBasis_zero : prodExpBasis p L K (0 : GradedBasisIndex L K → κ) = 1 := by
   unfold prodExpBasis; simp [truncatedExp_zero]
 

@@ -79,6 +79,7 @@ variable [Fact (BoundaryContainsParameters B.F tt)]
 
 noncomputable abbrev _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.LambdaIdeal.cubeVariableImage : D.K₂ := algebraMap (T.Kf (i+2)) D.K₂ (T.μ (i+1))
 
+omit [IsLocalRing k] [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.LambdaIdeal.exists_mem_frame_dominates [FaithfulSMul k D.K₂] {R₀ : Subalgebra k D.K₂} (hR₀ : R₀ ∈ D.X2.F.X) :
     ∃ Rc ∈ (T.X' (i+2)).F.X, Dominates (comapBase (K := T.Kf (i+2)) R₀) Rc := by
   obtain ⟨-, -, S, -, ⟨f, hfS, hf0⟩, hS⟩ :=

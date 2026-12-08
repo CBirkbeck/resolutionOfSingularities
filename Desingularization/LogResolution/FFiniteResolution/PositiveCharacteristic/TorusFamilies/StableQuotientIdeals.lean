@@ -32,6 +32,7 @@ omit [Desingularization.LogResolution.FFiniteCharPos k] in
 lemma isStable_boundaryIdeal (hSO : StableUnderIdealOps k) (hI : IdealSheafProperties k) (A : LocalizedFrame k) : A.IsStable A.boundaryIdeal :=
   isStableIdeal_congr A.c (fun _ hR => (hI.pull_self A.F.var A.F.idl hR).symm) (hSO A.K A.j A.F A.c).1
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 lemma isStable_quotientCenterIdeal (hSO : StableUnderIdealOps k) (hI : IdealSheafProperties k) (A : LocalizedFrame k) (N M : ℕ) (a b : IdealSheaf k A.K)
     (ha : A.IsStable a) (hb : A.IsStable b) : A.IsStable (quotientCenterIdeal A N M a b) := by
   have hops := (hSO A.K A.j A.F A.c).2

@@ -65,6 +65,7 @@ variable {K K₂ : Type u} [Field K] [Algebra k K] [FaithfulSMul k K] [Field K�
   [Algebra K K₂] [IsScalarTower k K K₂]
 variable {j : ℕ} {F : EquivariantBoundaryVariety k K j} {F₂ : EquivariantBoundaryVariety k K₂ (j + 1)} {T : K₂} {r₀ : ℕ}
 
+omit [IsLocalRing k] [CharZero k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.PullUpTrace.boundaryIdeal_principal_of_mem_model (hPr : ∀ R ∈ F.X, IsPrincipalAt F.π R) {s : IdealSheaf k K} (hs : F.IsAdmissibleIdeal F.X s) :
     ∀ R ∈ normalizedBlowup F.X s, frameBoundaryIdeal F R ⊆ R ∧ pullback F.X F.π R ⊆ R ∧ ∃ g, g ≠ 0 ∧ g ∈ R ∧
       frameBoundaryIdeal F R = spanIn R {g} ∧ pullback F.X F.π R ⊆ spanIn R {g} := by

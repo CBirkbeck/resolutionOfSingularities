@@ -19,6 +19,7 @@ theorem coordinate_mem_laurentSubalgebra {p : ℕ} {π : IdealSheaf k K} {U : Po
     (i : Fin c.n) : algebraMap K K' ((c.xA i : c.A) : K) ∈ Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.Polydisc.LaurentSubalgebraEvaluation.laurentSubalgebra c.A (boundaryMonomial c) v :=
   Algebra.subset_adjoin (Or.inl (Or.inl (Or.inl ⟨_, rfl⟩)))
 
+omit [IsScalarTower k K K'] in
 theorem inv_coordinate_mem_laurentSubalgebra {p : ℕ} {π : IdealSheaf k K} {U : PointSpace k K} (c : ZariskiChart p π U) {l : ℕ} (v : Fin l → K')
     (hπ : ((boundaryMonomial c : c.A) : K) ≠ 0) (i : Fin c.n) (hi : i ∈ c.C.xs) :
     (algebraMap K K' ((c.xA i : c.A) : K))⁻¹ ∈ Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.Polydisc.LaurentSubalgebraEvaluation.laurentSubalgebra c.A (boundaryMonomial c) v := by

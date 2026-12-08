@@ -66,6 +66,7 @@ theorem localizationAt_le_localizationAt_iff {A : Subalgebra Λ K} {p P : Ideal 
     obtain ⟨a, b, hb, rfl⟩ := (mem_localizationAt hp).1 hx
     exact (mem_localizationAt hP).2 ⟨a, b, fun hb' => hb (h hb'), rfl⟩
 
+omit [FaithfulSMul Λ K] in
 theorem mem_spanIn_idealSet_iff {A : Subalgebra Λ K} (P : Ideal A) {x : K} :
     x ∈ spanIn A (idealSet P) ↔ x ∈ idealSet P := by
   constructor

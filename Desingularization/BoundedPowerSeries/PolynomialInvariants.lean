@@ -19,6 +19,7 @@ variable (γ : R →ₐ[κ] R[X]) (h0 : ∀ g, (γ g).coeff 0 = g)
   (hit : ∀ g l m, (γ ((γ g).coeff m)).coeff l = ((l + m).choose l : R) * (γ g).coeff (l + m))
 include h0
 
+omit [IsDomain R] in
 lemma mem_invariants_of_natDegree_eq_zero {g : R} (h : (γ g).natDegree = 0) : g ∈ invariants γ := by
   rw [mem_invariants_iff, eq_C_of_natDegree_eq_zero h, h0]
 
@@ -30,6 +31,7 @@ lemma ne_zero_of_natDegree_pos {g : R} (h : 0 < (γ g).natDegree) : γ g ≠ 0 :
 
 include hit
 
+omit [IsDomain R] in
 lemma leadingCoeff_mem_invariants (g : R) : (γ g).coeff (γ g).natDegree ∈ invariants γ := by
   rw [mem_invariants_iff]
   ext l

@@ -10,10 +10,12 @@ variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos 
 section
 variable {A : LocalizedFrame k}
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem mem_interior_of_near (P : A.Point → Prop) (S : Set (NormalizedTube A)) (hPS : ∀ u : NormalizedTube A, P u.1 → u ∈ S) (u : NormalizedTube A)
     (h : IsEventuallyOnNormalizedTube A.F P u.1) : u ∈ interior S :=
   interior_mono (fun z hz => hPS z hz) ((near_iff_mem_interior P u).1 h)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem near_of_mem_interior (P : A.Point → Prop) (S : Set (NormalizedTube A)) (hSP : ∀ u ∈ S, P u.1) (u : NormalizedTube A)
     (h : u ∈ interior S) : IsEventuallyOnNormalizedTube A.F P u.1 :=
   (near_iff_mem_interior P u).2 (interior_mono (fun z hz => hSP z hz) h)
@@ -24,6 +26,7 @@ theorem log_sub_le_mul_iff_logNorm_sub_le (L : CommutativeAlgebraHypotheses k) (
   rw [logNorm_sub_le_iff L]
   exact log_sub_log_le_iff (idealNorm_powIdeal_pos L a _ w) (idealNorm_powIdeal_pos L b _ w)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem linearIndependent_log_of_logNorm {r : ℕ} (a : Fin r → StableRationalIdeal A) (w : NormalizedTube A) (h : LinearIndependent ℚ fun l => logNorm (a l) w) :
     LinearIndependent ℚ fun l => A.logIdealNorm (a l).1.1 w.1 := by
   have hs := linearIndependent_natCast_mul (fun l => (a l).1.2) (fun l => (a l).2.2) h

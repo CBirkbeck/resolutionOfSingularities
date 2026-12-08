@@ -42,6 +42,7 @@ lemma exists_polynomial_near_of_mem_span_polynomialRelations (j : TateAlgebra (F
           rw [div_mul_eq_mul_div, div_lt_iff₀ (by positivity)]; nlinarith [norm_nonneg (ofPolynomial A)]
 
 set_option maxHeartbeats 1600000 in
+omit [CompleteSpace F] [IsUltrametricDist P] [CompleteSpace P] in
 lemma exists_polynomial_near_of_mem_closedRelationIdeal (j : TateAlgebra (Fin M) F) (hj : j ∈ closedRelationIdeal ι x') {δ : ℝ} (hδ : 0 < δ) :
     ∃ A : MvPolynomial (Fin M) F, MvPolynomial.eval₂ ι x' A = 0 ∧ ‖j - ofPolynomial A‖ < δ := by
   have hj' : j ∈ closure (Ideal.span (polynomialRelations ι x') : Set (TateAlgebra (Fin M) F)) := by

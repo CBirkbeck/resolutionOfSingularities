@@ -19,6 +19,7 @@ theorem composeList_preservesCoeffs_and_mapsToUnitMultiple (hM : BirationalAlgeb
   refine ⟨hA.word_keeps l z.zero_mem hk, fun m hm => hA.word_scales l hk fun p hp => ?_⟩
   exact ((hch.pi c (hM.self C).1 (isOpenIn_self C.var) C.inv).2 z hz p (hmem p hp)).2 m hm
 
+omit [Desingularization.PerfectBaseField k] in
 theorem coeff_composeList_ballPresentation_mem_nonunits (hb : BirationalAlgebra.SubalgebraSpectrumProperties k) (hM : BirationalAlgebra.NormalizedBlowupModelProperties k) (hch : PresentationChainWordProperties k) (hA : CoeffSpanProperties k) (hBS : BallRankConditions.BallPresentationCoeffSmall k)
     {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {T : B.K} {N : ℕ} {s : Desingularization.LogRegularModels.IdealSheaf k A.K} {V : Desingularization.LogRegularModels.Model k A.K}
     {C : Desingularization.LogRegularModels.TorusInvariantPair k B.K B.j} {c : PresentationChain C C.X} {J' : Desingularization.LogRegularModels.IdealSheaf k B.K} (hset : IsBallLocalization A B i T N s V C c J')

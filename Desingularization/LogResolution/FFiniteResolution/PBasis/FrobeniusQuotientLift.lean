@@ -68,6 +68,7 @@ theorem exists_lift_quotient_of_pow_mem (ht : IsPBasis p t) (J J' : Ideal C) (h 
     conv_rhs => rw [eq_sum_pMonomial_mul_components_pow ht f]
     simp only [F, map_sum, map_mul, map_pMonomial, factor_frobeniusQuotient, map_pow, hu']
 
+omit [CharP R p] in
 theorem sub_mem_of_pow_mem_of_eq_on_pBasis (ht : IsPBasis p t) (J J' : Ideal C) (h : ∀ x ∈ J, x ^ p ∈ J') (φ ψ : R →+* C)
     (h1 : ∀ i, φ (t i) = ψ (t i)) (h2 : ∀ x, φ x - ψ x ∈ J) (f : R) : φ f - ψ f ∈ J' := by
   rw [eq_sum_pMonomial_mul_components_pow ht f]

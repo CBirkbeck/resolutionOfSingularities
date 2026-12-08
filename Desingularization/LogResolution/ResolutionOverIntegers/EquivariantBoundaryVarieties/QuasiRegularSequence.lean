@@ -4,6 +4,7 @@ namespace Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.M
 
 variable {A : Type*} [CommRing A] {ι : Type*} [Fintype ι] [DecidableEq ι] (x : ι → A)
 
+omit [DecidableEq ι] in
 theorem isQuasiRegular_empty (J : Ideal A) : IsQuasiRegular x J ∅ := by
   intro n T c hT hs a ha
   have h0 : ∀ b ∈ T, b = 0 := fun b hb => funext fun i => (hT b hb).1 i (Finset.notMem_empty i)

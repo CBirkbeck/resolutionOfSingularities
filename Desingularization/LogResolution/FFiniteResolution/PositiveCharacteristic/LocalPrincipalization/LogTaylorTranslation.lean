@@ -16,6 +16,7 @@ theorem isPoint_of_mem (L : CommutativeAlgebraHypotheses k) {s : IdealSheaf k K}
   obtain ⟨A, hA, hRA⟩ := Set.mem_iUnion₂.1 hR
   exact ⟨A, hch A hA, hRA⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_isLogTaylorTranslation (L : CommutativeAlgebraHypotheses k) {s : IdealSheaf k K} (hs : F.IsAdmissibleIdeal F.X s) {R : Subalgebra k K} (hR : R ∈ normalizedBlowup F.X s)
     (c : LogCoordinates R (pullback F.X F.π R)) :
     ∃ τ : K →ₐ[(⊥ : Subfield k)] MvPowerSeries (Fin c.r ⊕ Fin c.c ⊕ Fin c.d) K, (∀ f, constantCoeff (τ f) = f) ∧

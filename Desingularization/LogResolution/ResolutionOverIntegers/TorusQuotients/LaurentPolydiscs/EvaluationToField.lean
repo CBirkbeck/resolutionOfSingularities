@@ -23,6 +23,7 @@ theorem evalToField_eq_aeval_comp_map (A : Subalgebra k K) {l : ℕ} (v : Fin l 
   · intro i
     simp [evalToField]
 
+omit [Algebra k K'] [IsScalarTower k K K'] in
 theorem evalToField_injective_of_algebraicIndependent (A : Subalgebra k K) {l : ℕ} {v : Fin l → K'} (hv : AlgebraicIndependent K v) :
     Function.Injective (evalToField A v) := by
   rw [evalToField_eq_aeval_comp_map]
@@ -39,6 +40,7 @@ theorem evalToField_X (A : Subalgebra k K) {l : ℕ} (v : Fin l → K') (i : Fin
     evalToField A v (MvPolynomial.X i) = v i := by
   simp [evalToField]
 
+omit [IsScalarTower k K K'] in
 theorem evalToField_mem_laurentSubalgebra (A : Subalgebra k K) (πB : A) {l : ℕ} (v : Fin l → K') (f : MvPolynomial (Fin l) A) :
     evalToField A v f ∈ laurentSubalgebra A πB v := by
   induction f using MvPolynomial.induction_on with
@@ -62,6 +64,7 @@ noncomputable def evalToLaurentSubalgebra (A : Subalgebra k K) (πB : A) {l : �
 noncomputable def constMulProdX (A : Subalgebra k K) (πB : A) (l : ℕ) : MvPolynomial (Fin l) A :=
   MvPolynomial.C πB * ∏ i, MvPolynomial.X i
 
+omit [Algebra k K'] [IsScalarTower k K K'] in
 theorem evalToField_constMulProdX (A : Subalgebra k K) (πB : A) {l : ℕ} (v : Fin l → K') :
     evalToField A v (constMulProdX A πB l) = algebraMap K K' (πB : K) * ∏ i, v i := by
   simp [constMulProdX, evalToField_C, evalToField_X, map_prod]

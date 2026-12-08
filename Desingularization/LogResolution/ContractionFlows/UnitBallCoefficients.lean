@@ -263,6 +263,7 @@ lemma coeffNormLeOne_C {c : Q} (hc : ‖c‖ ≤ 1) : CoeffNormLeOne (MvPolynomi
   classical
   rw [MvPolynomial.coeff_C]; split_ifs <;> simp [hc]
 
+omit [IsUltrametricDist Q] in
 lemma coeffNormLeOne_one : CoeffNormLeOne (1 : MvPolynomial σ Q) := by
   simpa using coeffNormLeOne_C (σ := σ) (c := (1 : Q)) (by simp)
 

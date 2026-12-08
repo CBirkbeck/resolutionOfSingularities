@@ -18,6 +18,7 @@ omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStable_principalIdeal (Fm : FamilyProperties k) (hc : IsCubeOneVariable A B i T N) : B.IsStable (principalIdeal T) :=
   ((Fm.cubeProperties A B i Unit (fun _ => T) (fun _ => N) hc).2.2.2.2.2.1 ()).1
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStable_wallIdeal (Fm : FamilyProperties k) (Cc : OrderCalculus k) (hc : IsCubeOneVariable A B i T N) (ha : A.IsStable a) (hb : A.IsStable b) :
     B.IsStable (wallIdeal i A.space T M a b) := by
   unfold wallIdeal
@@ -68,6 +69,7 @@ theorem exists_center_isPrincipalAt_pullback (L : CommutativeAlgebraHypotheses k
     rw [pullback_pullbackIdeal_eq_of_isCubeOneVariable L hR.set.cube hl hd]
     exact ⟨g, hg⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem dominates_of_isCenterOnModel (L : CommutativeAlgebraHypotheses k) {σ : IdealSheaf k B.K} {u : B.Point} {S z : Subalgebra k B.K} (h : IsCenterOnBlowup C σ u S) (hz : z ∈ C.X)
     (hcz : u.HasCenterOn z) : Dominates S z := by
   obtain ⟨z', hz', d⟩ := exists_dominates_of_mem_normalizedBlowup h.1

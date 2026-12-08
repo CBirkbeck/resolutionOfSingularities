@@ -91,6 +91,7 @@ theorem isWeightedSum_of_mem_span {s : K'} (hs : s ∈ Submodule.span k (homogen
     refine Finset.sum_congr rfl fun p _ => ?_
     simp only [Pi.smul_apply, map_smul, smul_mul_assoc]
 
+omit [DecidableEq ι] in
 theorem mul_mem_homogeneousMonomials (hv : ∀ a, v a ≠ 0) {x y : K'} (hx : x ∈ homogeneousMonomials G i v) (hy : y ∈ homogeneousMonomials G i v) : x * y ∈ homogeneousMonomials G i v := by
   obtain ⟨l, e, f, hf, rfl⟩ := hx
   obtain ⟨l', e', f', hf', rfl⟩ := hy
@@ -98,6 +99,7 @@ theorem mul_mem_homogeneousMonomials (hv : ∀ a, v a ≠ 0) {x y : K'} (hx : x 
   rw [map_mul, monomial_add hv]
   ring
 
+omit [DecidableEq ι] in
 theorem one_mem_homogeneousMonomials : (1 : K') ∈ homogeneousMonomials G i v := ⟨0, 0, 1, G.one, by simp [monomial_zero]⟩
 
 theorem coe_adjoin_homogeneousMonomials_eq_span (hv : ∀ a, v a ≠ 0) :

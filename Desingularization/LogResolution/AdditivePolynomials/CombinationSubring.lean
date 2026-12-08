@@ -58,6 +58,7 @@ noncomputable def mapCoeffsOnCombination (L : Subring P) (d : K' →+* K') (x : 
   if h : ∃ y, ∃ (ι : Type) (_ : Fintype ι) (c : ι → K') (g : ι → L),
       x = ∑ i, (c i : P) * g i ∧ y = ∑ i, (d (c i) : P) * g i then h.choose else 0
 
+omit [IsUltrametricDist P] in
 lemma mapCoeffsOnCombination_sum_mul (hd : IsIsometricOnCombinations (L := L) d) {ι : Type} [Fintype ι] (c : ι → K') (g : ι → L) :
     mapCoeffsOnCombination L d (∑ i, (c i : P) * g i) = ∑ i, (d (c i) : P) * g i := by
   have h : ∃ y, ∃ (ι' : Type) (_ : Fintype ι') (c' : ι' → K') (g' : ι' → L),

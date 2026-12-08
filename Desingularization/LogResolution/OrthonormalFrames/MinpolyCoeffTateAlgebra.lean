@@ -211,6 +211,7 @@ lemma memTateAlgebra_mul_of_mem {K' : Subfield P} {w : Fin m → P} {ρ : ℝ} {
     refine tsum_congr fun I => ?_
     rw [MvPowerSeries.coeff_smul, mul_assoc]
 
+omit [CompleteSpace P] in
 lemma exists_radius_memTateAlgebra_minpoly_coeff (K' : Subfield P) (hK' : ∀ r : ℝ, 0 ≤ r → ∃ x ∈ K', ‖x‖ = r) (w : Fin m → P)
     (Kc : Subfield P) (hKK : K' ≤ Kc) (A : Subring P) (hKA : ∀ c ∈ K', c ∈ A)
     (hunit : ∀ y ∈ A, ‖y‖ ≤ 1 → ∀ i, MemTateAlgebra K' w 1 ((minpoly Kc y).coeff i : Kc)) :

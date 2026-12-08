@@ -15,6 +15,7 @@ theorem valuation_le_one_iff_mem {O : Subalgebra k K} (h : IsValuationSubalgebra
 omit [FaithfulSMul k K] in
 theorem smul_eq_coe_mul {R : Subalgebra k K} (r : R) (x : K) : r • x = (r : K) * x := rfl
 
+omit [FaithfulSMul k K] in
 theorem valuation_lt_pow_of_mem_span_pow {O R : Subalgebra k K} (h : IsValuationSubalgebra O) (hRO : R ≤ O) {I : Set K} {f : K} (hf : f ≠ 0)
     (hI : ∀ x ∈ I, (toValuationSubring O h).valuation x < (toValuationSubring O h).valuation f) :
     ∀ j, 1 ≤ j → ∀ c ∈ (Submodule.span R I ^ j : Submodule R K), (toValuationSubring O h).valuation c < (toValuationSubring O h).valuation f ^ j := by
@@ -46,6 +47,7 @@ theorem valuation_lt_pow_of_mem_span_pow {O R : Subalgebra k K} (h : IsValuation
     rw [pow_succ] at hc
     exact hBm n 1 (mul_le_mul' (fun x hx => ih x hx) hB1 hc)
 
+omit [FaithfulSMul k K] in
 theorem valuation_lt_of_not_mem_spanIn {O : Subalgebra k K} (h : IsValuationSubalgebra O) {I : Set K} {f : K} (hn : f ∉ spanIn O I) :
     f ≠ 0 ∧ ∀ x ∈ I, (toValuationSubring O h).valuation x < (toValuationSubring O h).valuation f := by
   set v := (toValuationSubring O h).valuation

@@ -113,6 +113,7 @@ theorem toFun_sum_lt {w : LocalSeminorm k K} {M : ℝ} (hM : 0 < M) (hv0 : w.v 0
     have h2 := ih fun i hi => h i (Finset.mem_insert_of_mem hi)
     exact ⟨add_mem h1.1 h2.1, lt_of_le_of_lt (w.add _ h1.1 _ h2.1) (max_lt h1.2 h2.2)⟩
 
+omit [FaithfulSMul k K] in
 theorem le_pow_of_mem_span_pow {R : Subalgebra k K} {w : LocalSeminorm k K} (c : w.IsCentredAt R) {I : Set K} (hI : I ⊆ w.R) {t : ℝ}
     (ht : 0 ≤ t) (hv : ∀ g ∈ I, w.v g ≤ t) :
     ∀ j : ℕ, ∀ x ∈ (Submodule.span R I ^ j : Submodule R K), x ∈ w.R ∧ w.v x ≤ t ^ j := by

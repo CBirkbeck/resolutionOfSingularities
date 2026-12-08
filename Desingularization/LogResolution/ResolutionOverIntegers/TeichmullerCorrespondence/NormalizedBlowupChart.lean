@@ -49,6 +49,7 @@ theorem div_mem_of_mem_span {Ach R : Subalgebra k K} {T : Set K} {s : K} (hAR : 
     show (r : K) * a / s ∈ R
     rw [mul_div_assoc]; exact mul_mem (hAR r.2) ha
 
+omit [FaithfulSMul k K] in
 theorem div_pow_mem_of_mem_span_pow {Ach R : Subalgebra k K} {T : Set K} {s : K} (hAR : Ach ≤ R)
     (hTR : ∀ t ∈ T, t / s ∈ R) : ∀ d : ℕ, ∀ x ∈ Submodule.span Ach T ^ d, x / s ^ d ∈ R := by
   intro d

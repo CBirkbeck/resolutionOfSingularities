@@ -9,6 +9,7 @@ section
 variable {P Q : Type u} [NormedField P] [IsUltrametricDist P] [NormedField Q] [IsUltrametricDist Q]
   {j : ℕ} {i : P →+* Q}
 
+omit [IsUltrametricDist P] [IsUltrametricDist Q] in
 lemma evalTsum_zero_map [CompleteSpace P] [CompleteSpace Q] (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :
     Desingularization.NonarchimedeanAnalysis.evalTsum (0 : Fin j → Q) (map i f) = i (Desingularization.NonarchimedeanAnalysis.evalTsum 0 f) := by
   rw [evalTsum_zero_eq_constantCoeff, evalTsum_zero_eq_constantCoeff, constantCoeff_map]

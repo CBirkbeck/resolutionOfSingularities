@@ -23,6 +23,7 @@ theorem exists_eq_one_tmul_of_surjective (hs : Function.Surjective (algebraMap C
     obtain ⟨b', rfl⟩ := hw
     exact ⟨b + b', by rw [TensorProduct.tmul_add]⟩
 
+omit [IsUltrametricDist N'] in
 theorem tensorSpectrum_subsingleton_of_surjective (hs : Function.Surjective (algebraMap C N)) :
     (tensorSpectrum C N N').Subsingleton := by
   intro x hx y hy

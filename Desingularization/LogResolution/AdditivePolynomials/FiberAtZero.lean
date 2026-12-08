@@ -8,6 +8,7 @@ open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.Non
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] {n j : ℕ}
 
+omit [IsUltrametricDist P] in
 lemma coeff_fiberAt_zero (hj : j ≤ n) (F : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P) (I : Desingularization.NonarchimedeanAnalysis.FrameIndex n j →₀ ℕ) :
     coeff I (restrictToFiberAt hj 0 F) = coeff (Finsupp.mapDomain Subtype.val I) F := by
   show Desingularization.NonarchimedeanAnalysis.evalTsum 0 (fiberCoeff hj F I) = _

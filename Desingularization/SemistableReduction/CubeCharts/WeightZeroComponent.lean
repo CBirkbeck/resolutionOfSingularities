@@ -75,6 +75,7 @@ theorem exists_eq_of_mem_component_zero (G : Desingularization.LogRegularModels.
   obtain ⟨rfl, rfl⟩ := eq_and_eq_of_weight_eq σ hw
   exact ⟨g, hg, by simp [monomial_zero]⟩
 
+omit [DecidableEq ι] in
 theorem map_mem_component_zero (G : Desingularization.LogRegularModels.TorusGrading k K j) (G' : Desingularization.LogRegularModels.TorusGrading k K' j') (σ : Fin j' ≃ Fin j ⊕ ι) (i : K →ₐ[k] K') (v : ι → K')
     (hwt : ∀ l (e : ι → ℤ) f, f ∈ G.pc l → i f * ∏ a, v a ^ e a ∈ G'.pc (fun b => Sum.elim l e (σ b)))
     {g : K} (hg : g ∈ G.pc 0) : i g ∈ G'.pc 0 := by

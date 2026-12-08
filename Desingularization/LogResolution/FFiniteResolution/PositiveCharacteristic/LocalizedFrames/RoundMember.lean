@@ -54,6 +54,7 @@ variable (L : CommutativeAlgebraHypotheses k) (Fm : FamilyProperties k) (Cc : Or
 variable {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {T : B.K} {N ν : ℕ} {I a b : IdealSheaf k A.K}
 include L Fm Cc h4
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem roundMember_isEquivalentAt_refinedIdeal (M : RoundMember A B i T N ν I a b) (hI : A.IsStable I) (ha : A.IsStable a) (hb : A.IsStable b) {w : A.Point} (hw : w ∈ A.F.normalizedTube)
     (hO : A.IsDominatedAt M.s a w ∧ A.IsDominatedAt M.s b w ∧ maxDerivNorm A.F M.s I (ν + 1) w = ballSup A.F M.s I 1 w) :
     w ∈ A.F.tube M.V ∧ IsLogRegularAtCenter A.F M.s w ∧ IsLogRegularAtCenter A.F M.s₂ w ∧ A.IsEquivalentAt M.s M.s₂ w ∧ A.IsDominatedAt M.s₂ a w ∧ A.IsDominatedAt M.s₂ b w ∧

@@ -16,6 +16,7 @@ omit [IsUltrametricDist P] in
 lemma charP_mvPowerSeries (p : ℕ) [CharP P p] : CharP (MvPowerSeries σ P) p :=
   charP_of_injective_algebraMap (algebraMap P (MvPowerSeries σ P)).injective p
 
+omit [IsUltrametricDist P] in
 lemma pow_char_pow_sub_pow_char_pow (p : ℕ) [Fact p.Prime] [CharP P p] (F G : MvPowerSeries σ P) (d : ℕ) :
     F ^ p ^ d - G ^ p ^ d = (F - G) ^ p ^ d := by
   have := charP_mvPowerSeries (σ := σ) (P := P) p

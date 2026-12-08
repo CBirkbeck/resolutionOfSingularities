@@ -14,6 +14,7 @@ variable (p : Desingularization.LogResolution.ExistenceOfResolution.ComponentLog
 
 namespace ToricResolutionMonomial
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] in
 theorem toricResolutionMonomialIdeal_of_logBlowupTrans (hLC : LogBlowupTrans.{u} p) (hTT : ToricResolutionLogBlowup.{u} p) (hK1 : LogBlowupPreservesGoodChartSpace.{u} p)
     (hL0 : SncPrincipalOfSncBoundary.{u} p) : ToricResolutionMonomialIdeal.{u} p := by
   have hNMO := normalizedBlowup_isOpen_in_model.{u} p

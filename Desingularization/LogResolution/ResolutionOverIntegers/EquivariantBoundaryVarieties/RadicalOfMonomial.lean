@@ -16,6 +16,7 @@ theorem monomial_mem {R : Subalgebra k K} {r : ℕ} {x : Fin r → K} (hx : ∀ 
     monomial x a ∈ R :=
   Subalgebra.prod_mem _ fun i _ => Subalgebra.pow_mem _ (hx i) _
 
+omit [FaithfulSMul k K] in
 theorem monomial_mem_spanIn_monomial_of_le {R : Subalgebra k K} {r : ℕ} {x : Fin r → K} (hx : ∀ i, x i ∈ R) {a c : Fin r → ℕ}
     (h : c ≤ a) : monomial x a ∈ spanIn R {monomial x c} := by
   rw [OrderLattice.mem_spanIn_singleton]

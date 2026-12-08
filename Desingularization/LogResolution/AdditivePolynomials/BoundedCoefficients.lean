@@ -115,6 +115,7 @@ theorem hasOrderAtLeast_sum {ι : Type*} (s : Finset ι) {n : ℕ} (g : ι → M
     rw [Finset.sum_insert ha]
     exact (h a (Finset.mem_insert_self _ _)).add (ih fun i hi => h i (Finset.mem_insert_of_mem hi))
 
+omit [IsUltrametricDist P] in
 theorem charP_mvPowerSeries : CharP (MvPowerSeries τ P) p := by
   refine charP_of_injective_algebraMap (R := P) ?_ p
   intro a b h

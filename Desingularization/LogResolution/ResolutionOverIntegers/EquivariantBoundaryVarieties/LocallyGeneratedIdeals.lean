@@ -7,6 +7,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension
 universe u
 variable {k : Type u} [CommRing k] {K : Type u} [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem spanIn_spanIn {R S : Subalgebra k K} (h : R ≤ S) (A : Set K) :
     spanIn S (spanIn R A) = spanIn S A :=
   congrArg (fun N : Submodule S K => (N : Set K)) (span_span_of_le h A)
@@ -34,6 +35,7 @@ theorem mul_mem_spanIn {R : Subalgebra k K} {A : Set K} {r x : K} (hr : r ∈ R)
   show r * x ∈ Submodule.span R A
   simpa [Subalgebra.smul_def] using this
 
+omit [FaithfulSMul k K] in
 theorem spanIn_subset_of_subset {R : Subalgebra k K} {A : Set K} (hA : A ⊆ R) : spanIn R A ⊆ R :=
   fun x hx => mem_of_mem_span_of_subset hA x hx
 
@@ -70,6 +72,7 @@ theorem exists_pow_mul_mem_on_spec_away (hB : ChartAxioms k) {chart : Subalgebra
   rw [hJf R hR]
   exact spanIn_subset_of_le (le_of_mem_spec hB hR) Sf hn
 
+omit [FaithfulSMul k K] in
 theorem pow_mul_mem_of_le {J : IdealSheaf k K} {R : Subalgebra k K} (hJ : ∃ S, J R = spanIn R S) {f s : K} (hf : f ∈ R)
     {n m : ℕ} (hnm : n ≤ m) (h : f ^ n * s ∈ J R) : f ^ m * s ∈ J R := by
   obtain ⟨S, hS⟩ := hJ

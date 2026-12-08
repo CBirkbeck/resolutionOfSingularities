@@ -8,6 +8,7 @@ section
 variable {p : ℕ} [hp : Fact p.Prime] {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P]
   {G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p j P}
 
+omit [IsUltrametricDist P] in
 lemma coe_algebraMap_boundedSubalgebra (a : P) : ((algebraMap P G.O a : G.O) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = C a := by
   simp [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.algebraMap_mvPowerSeries_eq_C]
 
@@ -119,6 +120,7 @@ section
 variable {p : ℕ} [hp : Fact p.Prime] {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P]
   [CharP P p] {G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p j P}
 
+omit [IsUltrametricDist P] in
 lemma exists_approx_pow_of_forall_boundedSubalgebra {K : Subfield G.E} (N : ℕ) {c : ℝ} (hc1 : c < 1) (hc2 : 1 / 2 ≤ c)
     (h : ∀ f : G.O, ∃ s ∈ K, ‖G.ψ f ^ p ^ N - s‖ ≤ c * ‖G.ψ f‖ ^ p ^ N) (z : G.E) :
     ∃ s ∈ K, ‖z ^ p ^ N - s‖ ≤ c * ‖z‖ ^ p ^ N := by
@@ -146,6 +148,7 @@ lemma exists_approx_pow_of_forall_boundedSubalgebra {K : Subfield G.E} (N : ℕ)
     _ ≤ max _ _ := IsUltrametricDist.norm_add_le_max _ _
     _ ≤ c * ‖z‖ ^ p ^ N := max_le h2 h1
 
+omit [IsUltrametricDist P] in
 theorem eq_top_of_exists_approx_pow {K F : Subfield G.E} (hKF : K ≤ F) (hu : ∀ m, G.ψ (G.u m) ∈ F)
     (hF : IsClosed (F : Set G.E)) {c : ℝ} (hc0 : 0 < c) (hc1 : c < 1) (e : ℕ)
     (hrad : ∀ z : G.E, ∃ s ∈ K, ‖z ^ p ^ (e + 1) - s‖ ≤ c * ‖z‖ ^ p ^ (e + 1)) : F = ⊤ := by

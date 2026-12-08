@@ -57,6 +57,7 @@ lemma exists_rowDet_ne_zero (u : τ → β → P) (γ : β → τ → P) (hsum :
   rw [h1] at h2
   exact one_ne_zero h2
 
+omit [DecidableEq τ] in
 theorem exists_norm_le_norm_sum_smul (u : τ → β → P) (γ : β → τ → P) (hγ : ∀ I t, ‖γ I t‖ ≤ 1)
     (hsum : ∀ I, ∑ t, γ I t • u t = Pi.single I 1) :
     ∃ σ : β → τ, ∀ Z : β → P, ∀ J, ‖Z J‖ ≤ ‖∑ J', Z J' • u (σ J')‖ := by

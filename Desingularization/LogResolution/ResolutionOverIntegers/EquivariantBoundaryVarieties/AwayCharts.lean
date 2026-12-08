@@ -22,6 +22,7 @@ omit [FaithfulSMul k K] in
 theorem away_le {A C : Subalgebra k K} {f : K} (h : A ≤ C) (hf : f⁻¹ ∈ C) : away A f ≤ C :=
   Algebra.adjoin_le (Set.union_subset h (Set.singleton_subset_iff.2 hf))
 
+omit [FaithfulSMul k K] in
 theorem mem_away_iff {A : Subalgebra k K} {f x : K} (hf : f ∈ A) (h0 : f ≠ 0) :
     x ∈ away A f ↔ ∃ n : ℕ, f ^ n * x ∈ A := by
   constructor
@@ -53,6 +54,7 @@ theorem mem_away_iff {A : Subalgebra k K} {f x : K} (hf : f ∈ A) (h0 : f ≠ 0
     rw [e]
     exact mul_mem (pow_mem (inv_mem_away A f) _) (le_away A f hn)
 
+omit [FaithfulSMul k K] in
 theorem spanIn_mono {R S : Subalgebra k K} (h : R ≤ S) (T : Set K) : spanIn R T ⊆ spanIn S T := by
   intro x hx
   unfold spanIn at *

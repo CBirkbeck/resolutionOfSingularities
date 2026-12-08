@@ -7,6 +7,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_normalizedBlowup_liesOver_isLogRegularAtCenter (H : LocalResolutionHypotheses k) (hS : MonomializationCalculus k) (hLS : BlowupMonomializesOnLogRegularLocus k) (hLR : LogResolutionOfLogRegularLocus k) (A : LocalizedFrame k) (J I : IdealSheaf k A.K)
     (hJ : A.IsStable J) (hI : A.IsStable I) (hsee : ∀ w ∈ A.F.normalizedTube, A.IsDominatedAt I J w) :
     ∃ I₁ a, A.IsStable I₁ ∧ A.IsStable a ∧ BirationalSubalgebras.LiesOver (normalizedBlowup A.space a) (normalizedBlowup A.space I₁) ∧
@@ -35,6 +36,7 @@ theorem eq_spanIn_one_of_one_mem_boundaryIdeal (A : LocalizedFrame k) {J : Ideal
   have hmem : (⟨x, hx⟩ : R) • (1 : A.K) ∈ span R (J R) := smul_mem _ _ (subset_span hn)
   simpa [Subalgebra.smul_def, spanIn] using hmem
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isSimpleNormalCrossingsAt_and_isPrincipalAt_of_liesOver (H : LocalResolutionHypotheses k) (hI : IdealSheafProperties k) (hPt : ValuativePointProperties k) (hM : ModelProperties k) (hMonomialIdealProperties : MonomialIdealProperties k) (A : LocalizedFrame k) (J I₁ a : IdealSheaf k A.K)
     (hJ : A.IsStable J) (hI₁ : A.IsStable I₁) (ha : A.IsStable a) (hov : BirationalSubalgebras.LiesOver (normalizedBlowup A.space a) (normalizedBlowup A.space I₁))
     (hsnc : ∀ R' ∈ normalizedBlowup A.space a, ∀ R ∈ normalizedBlowup A.space I₁, Dominates R' R → IsLogRegular A.boundaryIdeal R → IsSimpleNormalCrossingsAt A.boundaryIdeal R')

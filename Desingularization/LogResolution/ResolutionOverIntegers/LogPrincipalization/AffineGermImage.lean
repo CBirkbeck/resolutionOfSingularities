@@ -18,6 +18,7 @@ theorem spanIn_image_eq_image_map_span (P : Subalgebra k K) {A : Type u} [CommRi
   rw [spanIn, e, Submodule.span_image, Submodule.map_coe]
   rfl
 
+omit [FaithfulSMul k K] in
 theorem map_eq_span_singleton_of_spanIn_image_eq (P : Subalgebra k K) {A : Type u} [CommRing A] (ρ : A →+* P) (s : Ideal A) (j : P)
     (h : spanIn P ((fun a => (ρ a : K)) '' (s : Set A)) = spanIn P {(j : K)}) : Ideal.map ρ s = Ideal.span {j} := by
   have h1 := spanIn_image_eq_image_map_span P ρ (s : Set A)

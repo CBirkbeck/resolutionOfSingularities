@@ -29,6 +29,7 @@ theorem coords_mem_adjoin_boundary_param {κ : Subfield Ω} {l : IntermediateFie
   · left; exact ⟨i, by simp [coords, CoordinateChart.boundary, Fin.append_left]⟩
   · right; exact ⟨i, by simp [coords, Fin.append_right]⟩
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem maximalIdeal_eq_span_coords {κ : Subfield Ω} {l : IntermediateField κ Ω} (S : CoordinateChart p w κ l) [IsLocalRing S.ambientSubring]
     (hdom : ∀ f : S.ambientSubring, f ∈ maximalIdeal S.ambientSubring ↔ w (f : Ω) < 1) :
     maximalIdeal S.ambientSubring = Ideal.span (Set.range (fun k => (⟨coords S k, coords_mem_ambientSubring S k⟩ : S.ambientSubring))) := by

@@ -42,6 +42,7 @@ theorem parameters_mem (j : Fin d.C.c) : d.C.y j ∈ d.R := d.C.yR j
 omit [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) K] [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem boundaryGenerator_mem_point : d.g ∈ d.R := MonomialBlowupCenter.pullback_boundaryIdeal_subset h.F d.R (by rw [d.hg]; exact Submodule.subset_span rfl)
 
+omit [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) K] [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem boundaryGenerator_mem_component : d.g ∈ h.O := d.hRO d.boundaryGenerator_mem_point
 
 noncomputable def residueBoundaryGenerator : h.KH := h.ρ ⟨d.g, d.boundaryGenerator_mem_component⟩
@@ -55,8 +56,10 @@ noncomputable def otherIndexEquiv : Fin (d.C.r - 1) ≃ {l : Fin d.C.r // l ≠ 
 
 noncomputable def residueOtherBoundaryEquation (k : Fin (d.C.r - 1)) : h.KH := d.residueBoundaryEquation (d.otherIndexEquiv k)
 
+omit [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) K] [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem residueBoundaryEquation_mem (l : Fin d.C.r) : d.residueBoundaryEquation l ∈ d.residuePoint := Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.BoundedMonomialCoordinates.ResidueMapLift.apply_mem_residueSubalgebra d.hRO (d.boundaryEquation_mem l)
 
+omit [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) K] [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem residueParameter_mem (j : Fin d.C.c) : d.residueParameter j ∈ d.residuePoint := Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.BoundedMonomialCoordinates.ResidueMapLift.apply_mem_residueSubalgebra d.hRO (d.parameters_mem j)
 
 def tracePrime (O' : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K) : Ideal d.residuePoint :=

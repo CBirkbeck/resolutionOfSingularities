@@ -27,6 +27,7 @@ lemma aux_mul_le {x y : F} (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1) : ‖x * y�
   rw [norm_mul]
   nlinarith [norm_nonneg x, norm_nonneg y]
 
+omit [IsUltrametricDist F] in
 lemma aux_pow_le {x : F} (hx : ‖x‖ ≤ 1) (n : ℕ) : ‖x ^ n‖ ≤ 1 := by
   induction n with
   | zero => simp
@@ -38,6 +39,7 @@ lemma aux_sum_le {ι : Type*} (s : Finset ι) (f : ι → F) (h : ∀ i ∈ s, �
     ‖∑ i ∈ s, f i‖ ≤ 1 :=
   Finset.sum_induction f (fun z => ‖z‖ ≤ 1) (fun _ _ ha hb => aux_add_le ha hb) (by simp) h
 
+omit [IsUltrametricDist F] in
 lemma aux_prod_le {ι : Type*} (s : Finset ι) (f : ι → F) (h : ∀ i ∈ s, ‖f i‖ ≤ 1) :
     ‖∏ i ∈ s, f i‖ ≤ 1 :=
   Finset.prod_induction f (fun z => ‖z‖ ≤ 1) (fun _ _ ha hb => aux_mul_le ha hb) (by simp) h
@@ -210,6 +212,7 @@ lemma norm_add_le_one {x y : F} (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1) : ‖x
 lemma norm_sub_le_one {x y : F} (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1) : ‖x - y‖ ≤ 1 :=
   aux_sub_le hx hy
 
+omit [IsUltrametricDist F] in
 lemma norm_mul_le_one {x y : F} (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1) : ‖x * y‖ ≤ 1 :=
   aux_mul_le hx hy
 

@@ -22,11 +22,13 @@ omit [IsUltrametricDist P] in
 lemma map_neg (x : V) : ν (-x) = ν x := by
   have := h.smul (-1) x; simpa using this
 
+omit [IsUltrametricDist P] in
 lemma nonneg (x : V) : 0 ≤ ν x := by
   have h1 := h.add x (-x)
   rw [add_neg_cancel, h.map_zero, h.map_neg] at h1
   simpa using h1
 
+omit [IsUltrametricDist P] in
 lemma map_sub_comm (x y : V) : ν (x - y) = ν (y - x) := by
   rw [← neg_sub, h.map_neg]
 

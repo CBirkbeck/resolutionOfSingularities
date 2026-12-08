@@ -71,6 +71,7 @@ theorem normalization_le {C R : Subalgebra Λ K} (h : C ≤ R) (hN : ∀ x : K, 
   intro x hx
   exact hN x (isIntegral_mono h hx)
 
+omit [FaithfulSMul Λ K] in
 theorem le_normalization (C : Subalgebra Λ K) : C ≤ Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.normalization C := fun x hx =>
   (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupLocalization.mem_normalization_iff).2 (isIntegral_algebraMap (R := C) (x := ⟨x, hx⟩))
 

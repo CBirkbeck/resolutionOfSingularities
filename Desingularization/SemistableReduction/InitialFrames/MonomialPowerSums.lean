@@ -21,9 +21,11 @@ lemma pow_char_eq_map_frobenius_expand (g : MvPowerSeries σ N) :
   haveI : ExpChar N p := ExpChar.prime hp.out
   exact (map_frobenius_expand p _).symm
 
+omit [Fintype σ] [DecidableEq σ] [IsUltrametricDist N] in
 lemma coeff_smul_pow_char (g : MvPowerSeries σ N) (K' : σ →₀ ℕ) : coeff (p • K') (g ^ p) = coeff K' g ^ p := by
   rw [pow_char_eq_map_frobenius_expand, coeff_map, coeff_expand_smul, frobenius_def]
 
+omit [Fintype σ] [DecidableEq σ] [IsUltrametricDist N] in
 lemma coeff_pow_char_eq_zero_of_not_dvd (g : MvPowerSeries σ N) {K : σ →₀ ℕ} {m : σ} (h : ¬ p ∣ K m) :
     coeff K (g ^ p) = 0 := by
   rw [pow_char_eq_map_frobenius_expand, coeff_map, coeff_expand_of_not_dvd _ _ _ h, map_zero]
@@ -61,6 +63,7 @@ def digitsMod (K : σ →₀ ℕ) : σ → Fin p := fun m => ⟨K m % p, Nat.mod
 
 noncomputable def exponentDiv (K : σ →₀ ℕ) : σ →₀ ℕ := Finsupp.mapRange (· / p) (Nat.zero_div p) K
 
+omit [DecidableEq σ] in
 lemma exponentOfFin_digitsMod_add_smul_exponentDiv (K : σ →₀ ℕ) : exponentOfFin (digitsMod (p := p) K) + p • exponentDiv (p := p) K = K := by
   ext m
   simp [exponentOfFin_apply, digitsMod, exponentDiv, Nat.mod_add_div]

@@ -11,6 +11,7 @@ def idealOfSpan (R : Subalgebra k K) (S : Set K) : Ideal R := (Submodule.span R 
 omit [FaithfulSMul k K] in
 theorem mem_idealOfSpan_iff {R : Subalgebra k K} {S : Set K} (x : R) : x ∈ idealOfSpan R S ↔ (x : K) ∈ spanIn R S := Iff.rfl
 
+omit [FaithfulSMul k K] in
 theorem mem_radicalIn_iff {R : Subalgebra k K} {S : Set K} {f : K} :
     f ∈ radicalIn R S ↔ ∃ h : f ∈ R, (⟨f, h⟩ : R) ∈ (idealOfSpan R S).radical := by
   constructor
@@ -78,6 +79,7 @@ theorem radicalIn_idem (R : Subalgebra k K) (S : Set K) : radicalIn R (radicalIn
     exact ⟨hf, n * m, by rw [pow_mul]; exact hm⟩
   · exact subset_radicalIn radicalIn_subset
 
+omit [FaithfulSMul k K] in
 theorem radicalIn_subset_radicalIn_of_le {R R' : Subalgebra k K} (h : R ≤ R') {S : Set K} : radicalIn R S ⊆ radicalIn R' S :=
   fun _ ⟨hf, n, hn⟩ => ⟨h hf, n, OrderLattice.spanIn_mono_subalgebra h hn⟩
 

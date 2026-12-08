@@ -26,6 +26,7 @@ theorem prod_erase_update_pow [DecidableEq (Fin r)] (k : Fin r → Fin p) (j : F
       ∏ i ∈ Finset.univ.erase j, β i ^ (k i : ℕ) :=
   Finset.prod_congr rfl (fun i hi => by rw [Function.update_of_ne (Finset.ne_of_mem_erase hi)])
 
+omit [Fact (Nat.Prime p)] in
 theorem truncMonomial_update_succ (k : Fin r → Fin p) (j : Fin r) (h : (k j : ℕ) + 1 < p) :
     truncMonomial p β (Function.update k j ⟨k j + 1, h⟩) = truncMonomial p β k * β j := by
   classical
@@ -97,6 +98,7 @@ theorem generator_mul_mem_spanMulTruncMonomial (j : Fin r) {y : Rg} (hy : y ∈ 
   | add a b _ _ ha hb => rw [mul_add]; exact add_mem ha hb
   | smul c a _ ha => rw [mul_smul_comm]; exact smul_mem _ _ ha
 
+omit [Fact (Nat.Prime p)] in
 theorem mul_mem_spanMulTruncMonomial_of_mem {x : Rg} (hx : x ∈ P) {y : Rg} (hy : y ∈ spanMulTruncMonomial p P β) : x * y ∈ spanMulTruncMonomial p P β := by
   induction hy using Submodule.span_induction with
   | mem w hw =>

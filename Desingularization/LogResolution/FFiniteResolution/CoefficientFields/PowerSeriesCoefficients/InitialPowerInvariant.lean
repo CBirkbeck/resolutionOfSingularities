@@ -47,6 +47,7 @@ def pPowerSpanLocalizedBoundarySubring (R : Subring Ω) (hw : ∀ y : R, w (y : 
         ((∏ j, x j) ^ (p * m) * a) * ((∏ j, x j) ^ (p * m') * b) := by ring
     rw [e]; exact mul_mem_pPowerSpan R hw τ hτ hm hm'
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem mem_pPowerSpanLocalizedBoundary_of_pow_mul_mem (R : Subring Ω) (hw : ∀ y : R, w (y : Ω) ≤ 1) {r : ℕ} (x : Fin r → Ω) {N : ℕ} (τ : Fin N → Ω)
     {y a : Ω} (hy0 : y ≠ 0) (k : ℕ) (hk : (∏ j, x j) ^ k / y ∈ adicCompletion w R)
     (ha : y ^ p * a ∈ pPowerSpanLocalizedBoundary (p := p) (w := w) R x τ) : a ∈ pPowerSpanLocalizedBoundary (p := p) (w := w) R x τ := by

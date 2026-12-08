@@ -14,6 +14,7 @@ namespace WindowHypotheses
 section
 variable {Λ K : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [FaithfulSMul Λ K]
 
+omit [FaithfulSMul Λ K] in
 theorem liesOver_zero {V : ℕ → PointSpace Λ K} {L : ℕ}
     (hst : ∀ i < L, ∀ R ∈ V (i + 1), ∃ R₀ ∈ V i, Dominates R R₀) : ∀ i ≤ L, Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.LiesOver (V i) (V 0) := by
   intro i

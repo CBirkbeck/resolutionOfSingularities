@@ -37,6 +37,7 @@ lemma boundedPowerSeriesRingHom_boundedConst (a : A) : boundedPowerSeriesRingHom
 
 noncomputable def boundedX (A : Type u) [NormedField A] [IsUltrametricDist A] : _root_.Desingularization.LogResolution.ArtinSchreierFlows.BoundedSeriesFractionField.boundedSeries A := ⟨X, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X _⟩
 
+omit [IsUltrametricDist Q] in
 lemma boundedPowerSeriesRingHom_boundedX : boundedPowerSeriesRingHom Z ι hι (boundedX A) = Z.ζ ⟨X, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X _⟩ := by
   rw [boundedPowerSeriesRingHom_apply]; congr 1; exact Subtype.ext (map_X ι ())
 

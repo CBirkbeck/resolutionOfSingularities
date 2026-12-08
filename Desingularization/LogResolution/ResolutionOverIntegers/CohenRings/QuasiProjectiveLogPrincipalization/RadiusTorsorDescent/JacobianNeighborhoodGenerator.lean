@@ -40,6 +40,7 @@ def IsJacobianNeighborhoodGenerator (V W : PointSpace Λ K) (R : Subalgebra Λ K
         IsChartLift c' (AlgHom.id Λ K) P j' τ' → (untiltNorm Vp (j' (c'.C.definingEquation p)) (j' D) : ℝ) = P.seminorm g
 
 set_option maxHeartbeats 1600000 in
+omit [IsLocalRing Λ] in
 theorem exists_chart_generating_jacobianIdeal (hM : ModelProperties Λ) (hPt : ValuativePointProperties Λ) (hVT : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ValuativeCriterion Λ) (hAC : MonicPolynomialsHaveRoots Vp) (hBig : TubeCoveredByUntiltPoints Vp t F)
     (hInd : JacobianNormIndependentOfCharts Vp t F) {V W : PointSpace Λ K} (hV : IsSncInvariantOpen F V) (hW : IsSncInvariantOpen F W) (hWV : Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.StablePrincipalization.LiesOver W V)
     (gen : Subalgebra Λ K → K)

@@ -18,12 +18,14 @@ omit [DecidableEq ι] in
 theorem monomial_mem_monomialIdeal {E : Set (ι → ℕ)} {a : ι → ℕ} (ha : a ∈ E) : monomial x a ∈ monomialIdeal x E :=
   Ideal.subset_span ⟨a, ha, rfl⟩
 
+omit [DecidableEq ι] in
 theorem monomialIdeal_le_monomialDegreeIdeal (E : Set (ι → ℕ)) (n : ℕ) : monomialIdeal x (E ∩ {a | n ≤ totalDegree a}) ≤ monomialDegreeIdeal x Finset.univ n := by
   unfold monomialIdeal monomialDegreeIdeal
   apply Ideal.span_mono
   rintro _ ⟨a, ⟨_, h⟩, rfl⟩
   exact ⟨a, ⟨supportedIn_univ a, h⟩, rfl⟩
 
+omit [DecidableEq ι] in
 theorem monomial_mul_mem_monomialIdeal_inter_totalDegree {E : Set (ι → ℕ)} (hE : IsUpperSet E) {a : ι → ℕ} (ha : a ∈ E) {m : ℕ} {g : A}
     (hg : g ∈ monomialDegreeIdeal x Finset.univ m) : monomial x a * g ∈ monomialIdeal x (E ∩ {b | m + totalDegree a ≤ totalDegree b}) := by
   induction hg using Submodule.span_induction with
@@ -38,6 +40,7 @@ theorem monomial_mul_mem_monomialIdeal_inter_totalDegree {E : Set (ι → ℕ)} 
   | add y z _ _ hy hz => rw [mul_add]; exact add_mem hy hz
   | smul r y _ hy => rw [smul_eq_mul, mul_left_comm]; exact Ideal.mul_mem_left _ _ hy
 
+omit [DecidableEq ι] in
 theorem monomial_mul_mem_monomialIdeal_of_mem_preimage_add {E : Set (ι → ℕ)} (b : ι → ℕ) {g : A} (hg : g ∈ monomialIdeal x {a | a + b ∈ E}) : monomial x b * g ∈ monomialIdeal x E := by
   induction hg using Submodule.span_induction with
   | mem y hy =>
@@ -48,6 +51,7 @@ theorem monomial_mul_mem_monomialIdeal_of_mem_preimage_add {E : Set (ι → ℕ)
   | add y z _ _ hy hz => rw [mul_add]; exact add_mem hy hz
   | smul r y _ hy => rw [smul_eq_mul, mul_left_comm]; exact Ideal.mul_mem_left _ _ hy
 
+omit [DecidableEq ι] in
 theorem exists_sum_monomial_add_of_mem_monomialIdeal {E : Set (ι → ℕ)} {n : ℕ} {g : A} (hg : g ∈ monomialIdeal x (E ∩ {a | n ≤ totalDegree a})) :
     ∃ T : Finset (ι → ℕ), (∀ a ∈ T, a ∈ E ∧ totalDegree a = n) ∧ ∃ c : (ι → ℕ) → A,
       ∃ v ∈ monomialIdeal x (E ∩ {a | n + 1 ≤ totalDegree a}), g = ∑ a ∈ T, monomial x a * c a + v := by
@@ -66,6 +70,7 @@ theorem exists_sum_monomial_add_of_mem_monomialIdeal {E : Set (ι → ℕ)} {n :
 variable (hQ : IsQuasiRegular x ⊥ Finset.univ)
 include hQ
 
+omit [DecidableEq ι] in
 theorem coeff_mem_monomialDegreeIdeal_one_of_sum_mem_succ {n : ℕ} {T : Finset (ι → ℕ)} {c : (ι → ℕ) → A} (hT : ∀ a ∈ T, totalDegree a = n)
     (hs : ∑ a ∈ T, monomial x a * c a ∈ monomialDegreeIdeal x Finset.univ (n + 1)) : ∀ a ∈ T, c a ∈ monomialDegreeIdeal x Finset.univ 1 := by
   intro a ha

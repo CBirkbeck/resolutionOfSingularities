@@ -44,6 +44,7 @@ theorem isMonomial_prod (hRS : RegularChartLogCoord k) {K : Type u} [Field K] [A
     exact ((hRS.mon C).2.2.2.1 _ _ (h a (Finset.mem_insert_self a s))
       (ih fun b hb => h b (Finset.mem_insert_of_mem hb))).1
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_logRegularLocalRing_liesOverRegularChart (hRS : RegularChartLogCoord k) (hGE : GaussExtensionProperties k) (hB : PowerSeriesHomExtensionLaws k) (hRM : MonomialOfRadicalEqBoundary k)
     {A₀ Ac A₁ : LocalizedFrame k} {ι : Type} [Fintype ι] [DecidableEq ι] {ic : A₀.K →ₐ[k] Ac.K} {μ : ι → Ac.K} {η : A₀.Point}
     {Ξ : IdealSheaf k Ac.K} {Q : Set (ι → ℝ)} (X : CellDecomposition A₀ Ac ic μ η Ξ Q) [DecidableEq X.Γ] {i₁ : A₀.K →ₐ[k] A₁.K}

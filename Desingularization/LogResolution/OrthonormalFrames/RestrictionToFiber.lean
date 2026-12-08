@@ -84,6 +84,7 @@ lemma restrictToFiber_eq_killCompl (f : Desingularization.NonarchimedeanAnalysis
   rw [coeff_killCompl, Finsupp.embDomain_eq_mapDomain]
   rfl
 
+omit [IsUltrametricDist Q] in
 lemma restrictToFiber_baseToAll (hj : j ≤ n) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q) : restrictToFiber (j := j) (DeckTransformations.baseToAll hj f) = C (constantCoeff f) := by
   ext I
   rw [restrictToFiber_eq_killCompl, coeff_killCompl, coeff_C]

@@ -20,6 +20,7 @@ theorem isFrac_of_mem_space {K : Type u} [Field K] [Algebra k K] {j : ℕ} (F : 
   exact ⟨a, Algebra.subset_adjoin (Or.inl ha), b, Algebra.subset_adjoin (Or.inl hb), hb0, rfl⟩
 end ThetaCubeExists
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem of_thetaCubeExists_of_cells (n : ℕ) (hC : ExistsCellDecomposition k) (hH : HomogeneousComponentsOfStableIdeal k) (hT : ThetaCubeExists k n) (hF : GoodIdealOnSquareExists k) (hG : GaussExtensionProperties k) :
     LocalConclusionNonMonomial k n := by
   intro A₀ Ac ι _ ic μ η Ξ J₀ Q hn hIn hNS

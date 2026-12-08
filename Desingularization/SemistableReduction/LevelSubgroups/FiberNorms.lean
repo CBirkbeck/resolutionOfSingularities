@@ -20,6 +20,7 @@ lemma isBounded_embedding (h : S.M) : Desingularization.NonarchimedeanAnalysis.H
 
 variable {S hj}
 
+omit [CompleteSpace P] in
 lemma isBounded_extendedCombination {r : ℕ} {c : Fin r → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hc : ∀ s, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (c s)) (h : Fin r → S.M) :
     Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (extendedCombination S hj c h) :=
   Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sum _ _ fun s _ => Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_mul (isBdd_extendVars hj (hc s)) (isBounded_embedding S _)
@@ -29,6 +30,7 @@ lemma fiberNorm_eval_eq_supNorm_fiberAt {x : Fin j → P} (hx : Desingularizatio
     fiberCombinationSupNorm S hj x (fun s => Desingularization.NonarchimedeanAnalysis.evalTsum x (c s)) h = Desingularization.NonarchimedeanAnalysis.supNorm (restrictFiberAt hj x (extendedCombination S hj c h)) := by
   unfold fiberCombinationSupNorm extendedCombination; rw [fiberAt_sum_extendVars_mul_eq_sum_smul hj hx c _ hc (fun s => isBounded_embedding S _)]
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma fiberNorm_eval_C (x : Fin j → P) {r : ℕ} (c : Fin r → P) (h : Fin r → S.M) :
     fiberCombinationSupNorm S hj x c h = fiberCombinationSupNorm S hj x (fun s => Desingularization.NonarchimedeanAnalysis.evalTsum x (C (c s) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) h := by
   simp only [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_C]

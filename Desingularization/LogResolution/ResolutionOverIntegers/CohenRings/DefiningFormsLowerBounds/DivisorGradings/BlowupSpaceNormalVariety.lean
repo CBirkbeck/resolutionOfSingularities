@@ -64,6 +64,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   rw [e]
   exact Algebra.FiniteType.out.map ψ
 
+omit [IsDomain Λ] [IsLocalRing Λ] [CharZero Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.DivisorVariety.isNoetherianRing_imageInResidueField {L L' : Type u} [Field L] [Algebra Λ L] [Field L'] [Algebra Λ L'] (η : Subalgebra Λ L)
     (ρ : η →ₐ[Λ] L') {A : Subalgebra Λ L} (hA : A.FG) (hAη : A ≤ η) : IsNoetherianRing (imageInResidueField η ρ A) :=
   have : Algebra.FiniteType Λ (imageInResidueField η ρ A) := (Subalgebra.fg_iff_finiteType _).1 (imageInResidueField_fg η ρ hA hAη)

@@ -110,6 +110,7 @@ def quotientToGroupAlgebra (M : ℕ) : QuotientDefiningMonomialPow C M →+* Quo
     rw [map_mul, ← map_mul]
     simp only [definingQuotientToGroupAlgebra, Ideal.Quotient.lift_mk, RingHom.comp_apply, map_mul, mk_monomial_pow_eq_zero, map_zero, mul_zero])
 
+omit [DecidableEq G] in
 theorem quotientToGroupAlgebra_mk (M : ℕ) (s : S) : quotientToGroupAlgebra C G M (Ideal.Quotient.mk _ (Ideal.Quotient.mk _ s)) =
     Ideal.Quotient.mk (definingIdealGroupAlgebra C G M) (algebraMap (QuotientPow C M) (QuotientPowGroupAlgebra C G M) (Ideal.Quotient.mk _ s)) := rfl
 
@@ -119,6 +120,7 @@ def character (M : ℕ) : Multiplicative G →* QuotientPowGroupAlgebra C G M �
 def groupAlgebraLift (M : ℕ) : AddMonoidAlgebra (QuotientDefiningMonomialPow C M) G →+* QuotientPowGroupAlgebra C G M ⧸ definingIdealGroupAlgebra C G M :=
   AddMonoidAlgebra.liftNCRingHom (quotientToGroupAlgebra C G M) (character C G M) (fun _ _ => Commute.all _ _)
 
+omit [DecidableEq G] in
 theorem groupAlgebraLift_single_mk (M : ℕ) (l : G) (s : S) :
     groupAlgebraLift C G M (single l (Ideal.Quotient.mk _ (Ideal.Quotient.mk _ s))) =
       Ideal.Quotient.mk (definingIdealGroupAlgebra C G M) (single l (Ideal.Quotient.mk _ s)) := by

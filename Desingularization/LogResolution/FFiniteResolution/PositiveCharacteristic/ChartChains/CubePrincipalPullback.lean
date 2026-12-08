@@ -29,6 +29,7 @@ theorem exists_dominated_hasCenter_of_isCube (hL : CommutativeAlgebraHypotheses 
   obtain ⟨h1, h2, h3, -⟩ := (hg g hπ).2 a
   exact ⟨h1, h2, h3⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem pullbackIdeal_eq_spanIn_image (hL : CommutativeAlgebraHypotheses k) (hQ : ExistsUniqueCenterOfMemMonomialCube k) {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {ι : Type} [Fintype ι]
     {v : ι → B.K} {N : ι → ℕ} (hc : IsCube A B i v N) {w : A.Point} {w' : B.Point} (hr : IsRestriction i w' w)
     {R₃ : Subalgebra k A.K} (hR₃ : R₃ ∈ A.space) (hc₃ : w.HasCenterOn R₃)
@@ -79,6 +80,7 @@ noncomputable def rescaleCompAlgHom {K : Type u} [Field K] [Algebra k K] {σ : T
       · subst h; simp
       · simp }
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem preservesRingAndMonomials_scaled_of_cellData (hS : PowerSeriesHomExtensionLaws k) (hR : RegularChartLogCoord k) {A₀ Ac : LocalizedFrame k} {ι : Type} [Fintype ι] {ic : A₀.K →ₐ[k] Ac.K}
     {μ : ι → Ac.K} {η : A₀.Point} {Ξ : IdealSheaf k Ac.K} {Q : Set (ι → ℝ)} (X : CellDecomposition A₀ Ac ic μ η Ξ Q) {A₁ AU : LocalizedFrame k}
     (i₁ : A₀.K →ₐ[k] A₁.K) (v : X.Γ × ι → A₁.K)

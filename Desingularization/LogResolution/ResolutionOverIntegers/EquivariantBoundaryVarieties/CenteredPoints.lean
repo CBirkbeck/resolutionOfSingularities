@@ -35,6 +35,7 @@ theorem isLocalRing_isNoetherianRing_of_isChartPoint [IsNoetherianRing k] {R : S
   obtain ⟨hL, -, -, hN, hF, hI, -⟩ := NormalAffineChart.isLocalSubalgebra_and_isNormal_of_isChartPoint hR
   exact ⟨NormalAffineChart.isLocalSubalgebra_iff.1 hL, hN, hF, hI⟩
 
+omit [FaithfulSMul k K] in
 theorem mem_maximalIdeal_of_not_isUnitIn {R : Subalgebra k K} (hL : IsLocalRing R.toSubring) {x : K} (hx : x ∈ R) (hu : ¬ IsUnitIn R x) :
     (⟨x, hx⟩ : R.toSubring) ∈ maximalIdeal R.toSubring := by
   rw [mem_maximalIdeal, mem_nonunits_iff]
@@ -56,6 +57,7 @@ theorem exists_dvr_dominating_not_mem_of_not_mem [IsNoetherianRing k] {R : Subal
   obtain ⟨V, a1, a2, a3, a4⟩ := exists_dvr_dominating_not_mem R.toSubring f hf
   exact ⟨V, a1, fun x hx => a2 hx, fun x hx hu => a3 ⟨x, hx⟩ (mem_maximalIdeal_of_not_isUnitIn h1 hx hu), a4⟩
 
+omit [FaithfulSMul k K] in
 theorem toFun_lt_one_of_inv_not_mem {w : LocalSeminorm k K} (hw : w.R = ⊤) {O : Set K} (hO : ∀ x, w.v x ≤ 1 ↔ x ∈ O) {x : K} (hx : x ≠ 0)
     (h : x⁻¹ ∉ O) : w.v x < 1 := by
   have h1 : w.v x * w.v x⁻¹ = 1 := by

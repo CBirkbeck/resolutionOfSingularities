@@ -124,6 +124,7 @@ end Desingularization.SemistableReduction.ImmediateExtensions
 namespace Desingularization.SemistableReduction.AlgClosedValuedFields.AlgClosedValuedFields
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k] (p : ℕ) [Fact p.Prime] [CharP k p]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem forAllAlgClosedValued_pthRootInfDistLe : ForAllAlgClosedValued k fun Ω _ _ w => LocalMonomialization.PthRootInfDistLe k Ω w p := fun Ω _ _ _ w =>
   ImmediateExtensions.pthRootInfDistLe_of_henselization (ImmediateExtensions.HenselizationClosureDistance.henselizationIsImmediateIdempotent w) fun F E hE =>
     ImmediateExtensions.HenselizationCompletion.isConjugateIsometric_of_henselization_eq w E p (((ImmediateExtensions.HenselizationClosureDistance.henselizationIsImmediateIdempotent w) F).2.2.2 E hE).2.1

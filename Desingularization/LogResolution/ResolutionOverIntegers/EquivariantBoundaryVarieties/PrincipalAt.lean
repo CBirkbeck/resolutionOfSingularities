@@ -31,6 +31,7 @@ theorem isPrincipalAt_idealMul {X Y : IdealSheaf k K} {R : Subalgebra k K} (hX :
   rw [span_eq_singleton_of_eq_spanIn ha, span_eq_singleton_of_eq_spanIn hb, span_mul_span, Set.singleton_mul_singleton] at e
   exact isPrincipalAt_of_span_eq_singleton rfl e
 
+omit [FaithfulSMul k K] in
 theorem isPrincipalAt_idealPow {X : IdealSheaf k K} {R : Subalgebra k K} (hX : IsPrincipalAt X R) (n : ℕ) :
     IsPrincipalAt (idealPow X n) R := by
   obtain ⟨a, ha⟩ := hX

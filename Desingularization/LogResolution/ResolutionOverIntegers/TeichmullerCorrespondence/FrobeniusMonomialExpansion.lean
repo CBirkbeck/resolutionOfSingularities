@@ -51,6 +51,7 @@ theorem isFrobeniusMonomialExpansion_mul (s : ℕ) {c d : B} (hc : IsFrobeniusMo
   rw [this]
   exact isFrobeniusMonomialExpansion_pow_mul_prod p t s _ _
 
+omit [CharP B p] in
 theorem isFrobeniusMonomialExpansion_one (s : ℕ) : IsFrobeniusMonomialExpansion p s t 1 := by
   simpa using isFrobeniusMonomialExpansion_pow_mul_prod p t s 1 0
 
@@ -72,6 +73,7 @@ theorem isFrobeniusMonomialExpansion_intCast (s : ℕ) (z : ℤ) : IsFrobeniusMo
   · rw [Int.cast_negSucc]
     exact isFrobeniusMonomialExpansion_neg p t s (isFrobeniusMonomialExpansion_natCast p t s _)
 
+omit [CharP B p] in
 theorem isFrobeniusMonomialExpansion_coord (s : ℕ) (i : Fin n) : IsFrobeniusMonomialExpansion p s t (t i) := by
   have := isFrobeniusMonomialExpansion_pow_mul_prod p t s 1 (fun j => if j = i then 1 else 0)
   simpa [pow_ite] using this

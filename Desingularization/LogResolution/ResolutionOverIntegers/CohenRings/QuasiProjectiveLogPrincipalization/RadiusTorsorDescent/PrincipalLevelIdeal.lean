@@ -78,6 +78,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   rw [Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.InterpolatingIdeals.RadiusTorsorConstruction.PullbackComapBase.mem_spanIn_singleton_iff]
   exact ⟨fun h => ⟨x, h, (mul_one x).symm⟩, fun ⟨c, hc, e⟩ => by rw [e, mul_one]; exact hc⟩
 
+omit [IsLocalRing k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.IdealNormEquality.dvd_or_dvd_of_isPrincipalAt_levelIdeal {R : Subalgebra k K} (hR : IsLocalSubalgebra R) {π la : IdealSheaf k K} {m g : K}
     (hm : la R = spanIn R {m}) (hg : π R = spanIn R {g}) (u v : ℕ)
     (hP : IsPrincipalAt (Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.levelIdeal π la unitIdeal u v) R) :

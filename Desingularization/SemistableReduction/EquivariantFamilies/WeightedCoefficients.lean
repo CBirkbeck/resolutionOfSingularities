@@ -121,6 +121,7 @@ theorem weightedCoeff_C_mul (c : Ω) (φ : Polynomial Ω) (i : ℕ) :
     weightedCoeff (Polynomial.C c * φ) r i = ‖c‖ * weightedCoeff φ r i := by
   unfold weightedCoeff; rw [coeff_C_mul, norm_mul, mul_assoc]
 
+omit [IsUltrametricDist Ω] in
 theorem IsWeightedCoeffBoundedAbove.C_mul (hr : 0 ≤ r) {φ : Polynomial Ω} {a : ℕ} (hφ : IsWeightedCoeffBoundedAbove φ r a) {c : Ω} (hc : ‖c‖ ≤ 1) :
     IsWeightedCoeffBoundedAbove (Polynomial.C c * φ) r a := by
   have key : ∀ i, weightedCoeff (Polynomial.C c * φ) r i ≤ weightedCoeff φ r i := fun i => by

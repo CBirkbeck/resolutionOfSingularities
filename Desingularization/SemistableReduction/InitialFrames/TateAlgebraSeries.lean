@@ -116,6 +116,7 @@ noncomputable def tateEval (φ : F →+* R) (w : σ → R) (f : TateAlgebra σ F
 
 variable {φ : F →+* R} {w : σ → R}
 
+omit [IsUltrametricDist R] in
 lemma tateEval_ofPolynomial (Q : MvPolynomial σ F) : tateEval φ w (ofPolynomial Q) = MvPolynomial.eval₂ φ w Q := by
   rw [tateEval, toSeries_ofPolynomial, evalSeries_coe]
 

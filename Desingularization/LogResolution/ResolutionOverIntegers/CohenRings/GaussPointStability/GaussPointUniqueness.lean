@@ -89,6 +89,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   obtain ⟨A, hA, hRA, -⟩ := (isOpenSubspace_self X'.F.var).2 R hR
   exact eq_of_toFun_eq_on_mem_spec H.base h.1 h'.1 hA hRA fun f hf => (h.2 R hR hc f hf).trans (h'.2 R hR hc f hf).symm
 
+omit [FaithfulSMul k K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.GaussPoint.gaussPoint_eq_of_isGaussPoint [IsLocalRing k] (H : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.GaussPoint.GaussPointAssumptions k) {w g : LocalSeminorm k K'} (hw : w ∈ Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.boundaryTube X'.F X'.F.X) (h : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsGaussPoint V t N X' w g) :
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.gaussPoint V t N X' w = g := by
   have hex : ∃ g, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsGaussPoint V t N X' w g := ⟨g, h⟩

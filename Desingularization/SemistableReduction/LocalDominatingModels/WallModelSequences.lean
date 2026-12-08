@@ -14,6 +14,7 @@ theorem isNormal_isLocalSubalgebra_of_mem_normalizedBlowup (L : LocalAlgebraInpu
   obtain ⟨h1, h2, -⟩ := L.base.pt ⟨A', hA, hs⟩
   exact ⟨h2, h1⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isPrincipalAt_pullback_iff_torificIdeal (L : LocalAlgebraInputs k) (C : NormCalculus k) {a b r : Desingularization.LogRegularModels.IdealSheaf k A.K} {Ξ X₁ X₂ X₃ : Desingularization.LogRegularModels.IdealSheaf k B.K} {d : ℕ}
     (m : IsWallModelSequence A B i μ M a b Ξ X₁ X₂ X₃ d r) {u : B.Point} {w : A.Point} {R₀ R₁ R' R'' : Subalgebra k B.K}
     (t : WallCenterData A B i μ M a b Ξ X₁ X₂ X₃ r u w R₀ R₁ R' R'') {S : Subalgebra k B.K} (hN : BirationalAlgebra.IsNormal S)

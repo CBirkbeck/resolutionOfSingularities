@@ -18,6 +18,7 @@ omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isNormalizedBlowup_normalizedBlowup (L : CommutativeAlgebraHypotheses k) (F : TorusVarietyWithBoundary k K j) {s} (hs : F.IsAdmissibleIdeal F.X s) : F.IsNormalizedBlowup (normalizedBlowup F.X s) :=
   L.model.isModel_normalizedBlowup (L.model.self F).1 hs
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isNormalSeparatedVariety_normalizedBlowup (L : CommutativeAlgebraHypotheses k) (F : TorusVarietyWithBoundary k K j) {s} (hs : F.IsAdmissibleIdeal F.X s) : IsNormalSeparatedVariety (normalizedBlowup F.X s) :=
   (L.model.var (isNormalizedBlowup_normalizedBlowup L F hs)).1
 
@@ -25,6 +26,7 @@ theorem isAdmissibleIdeal_pullback (L : CommutativeAlgebraHypotheses k) (F : Tor
     F.IsAdmissibleIdeal (normalizedBlowup F.X s) (pullback F.X a) :=
   L.model.pullbackIdealQuasiCoherent K j F _ _ a (isNormalizedBlowup_normalizedBlowup L F hs) (isOpenIn_self L (isNormalSeparatedVariety_normalizedBlowup L F hs)) ha
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem mem_top_of_isCoherentIdeal {W : BirationalSpace k K} {J : IdealSheaf k K} (L : CommutativeAlgebraHypotheses k) (hv : IsNormalSeparatedVariety W) (hJ : IsCoherentIdeal W J)
     (ht : (⊤ : Subalgebra k K) ∈ W) (x : K) : x ∈ J ⊤ := by
   obtain ⟨-, -, T, -, ⟨f, hfT, hf0⟩, hT⟩ := L.idls.at_pt (isOpenIn_self L hv) hJ ht
@@ -51,6 +53,7 @@ theorem isLogRegular_pullback_boundaryIdeal_top (L : CommutativeAlgebraHypothese
   rw [L.idls.pull_self F.var F.idl (top_mem_space L F)]
   exact F.reg ⊤ (top_mem_space L F) (one_mem_boundaryIdeal_top L F)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isOpenIn_isPrincipalAt_locus (L : CommutativeAlgebraHypotheses k) (G : TorusGrading k K j) {W : BirationalSpace k K} {J : IdealSheaf k K} (hv : IsNormalSeparatedVariety W)
     (hG : G.IsCoveredByGradedCharts W) (hJ : IsCoherentIdeal W J) (hJG : G.IsHomogeneousIdeal W J) :
     IsOpenIn {R ∈ W | IsPrincipalAt J R} W ∧ G.IsCoveredByGradedCharts {R ∈ W | IsPrincipalAt J R} ∧
@@ -73,9 +76,11 @@ include h
 omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem mem_support (x : K) : x ∈ w.R := by rw [h]; exact Algebra.mem_top
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem toFun_mul (x y : K) : w.v (x * y) = w.v x * w.v y :=
   w.mul x (mem_support h x) y (mem_support h y)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem toFun_pos {x : K} (hx : x ≠ 0) : 0 < w.v x := by
   refine lt_of_le_of_ne (w.nonneg x) (Ne.symm fun h0 => ?_)
   have := ((w.supp x (mem_support h x)).1 h0)

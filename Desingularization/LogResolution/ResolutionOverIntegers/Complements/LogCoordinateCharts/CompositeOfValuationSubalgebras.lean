@@ -31,6 +31,7 @@ lemma apply_inv_of_isUnitIn {η : Subalgebra k K} (ρ : η →ₐ[k] K') {z : K}
     rw [← map_mul, h, map_one]
   exact eq_inv_of_mul_eq_one_right h2
 
+omit [IsNoetherianRing k] [FaithfulSMul k K] [FaithfulSMul k K'] in
 lemma isValuationSubalgebra_composite {η : Subalgebra k K} (hη : IsValuationSubalgebra η) (ρ : η →ₐ[k] K')
     (hker : ∀ z : η, ρ z = 0 ↔ ¬ IsUnitIn η (z : K)) {O' : Subalgebra k K'} (hO' : IsValuationSubalgebra O') : IsValuationSubalgebra (composite η ρ O') := by
   have key : ∀ w ∈ η, w ∈ composite η ρ O' ∨ w⁻¹ ∈ composite η ρ O' := by

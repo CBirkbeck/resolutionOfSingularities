@@ -54,6 +54,7 @@ lemma isNearBoundedCombination_add_of_norm_le {z e : H} (h : IsNearBoundedCombin
   have : z + e - l = (z - l) + e := by ring
   rw [this]; exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le hz he)
 
+omit [IsUltrametricDist H] in
 lemma isNearBoundedCombination_mul_left {c z : H} (hc : c ∈ polynomialValues P w) (hc1 : ‖c‖ ≤ 1) (h : IsNearBoundedCombination P w b δ z) :
     IsNearBoundedCombination P w b δ (c * z) := by
   obtain ⟨l, hl, hz⟩ := h

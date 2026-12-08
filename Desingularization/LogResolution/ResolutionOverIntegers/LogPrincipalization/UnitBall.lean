@@ -62,6 +62,7 @@ omit [FaithfulSMul k K] in
 theorem toFun_inv_mul_toFun_of_isUnitIn {w : LocalSeminorm k K} {x : K} (hx : IsUnitIn w.R x) : w.v x⁻¹ * w.v x = 1 := by
   rw [← w.mul _ hx.2.2 _ hx.1, inv_mul_cancel₀ hx.2.1, w.one]
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_unitBall_of_toFun_eq_one {w : LocalSeminorm k K} {x : K} (hx : x ∈ w.R) (h1 : w.v x = 1) : IsUnitIn (unitBall w) x := by
   have hu := isUnitIn_point_of_toFun_ne_zero hx (by rw [h1]; exact one_ne_zero)
   have := toFun_inv_mul_toFun_of_isUnitIn hu
@@ -86,6 +87,7 @@ theorem isLocalSubalgebra_unitBall (w : LocalSeminorm k K) : IsLocalSubalgebra (
     exact isUnitIn_unitBall_of_toFun_eq_one hm (le_antisymm e1 e2)
   · left; exact isUnitIn_unitBall_of_toFun_eq_one hx h
 
+omit [FaithfulSMul k K] in
 theorem unitBall_dominates_of_isCentredAt {w : LocalSeminorm k K} {R : Subalgebra k K} (c : w.IsCentredAt R) : Dominates (unitBall w) R := by
   refine ⟨fun x hx => ⟨c.1 hx, (c.2 x hx).1⟩, ?_⟩
   rintro x ⟨hx, hnu⟩

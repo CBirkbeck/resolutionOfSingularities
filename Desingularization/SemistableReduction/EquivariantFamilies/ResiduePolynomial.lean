@@ -89,6 +89,7 @@ section
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
   {K : IntermediateField k Ω} [IsAlgClosed Ω]
 
+omit [IsAlgClosed Ω] in
 theorem exists_residue_polynomial_norm_eval_lt_one (htriv : ∀ c : k, ‖algebraMap k Ω c‖ ≤ 1)
     (hB : BddAbove {m | ∃ W : Fin m → K, Desingularization.AlgebraicIndependentResidues k (Desingularization.restrict (FormalFlows.normValuation Ω) K) W})
     (C : MonomialChart (FormalFlows.normValuation Ω) K) : ∀ e : Ω, e ∈ K → ‖e‖ = 1 →

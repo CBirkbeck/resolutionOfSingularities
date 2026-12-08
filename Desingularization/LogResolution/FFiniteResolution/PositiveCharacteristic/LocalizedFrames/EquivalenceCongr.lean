@@ -48,6 +48,7 @@ theorem ballSup_congr (J : IdealSheaf k K) (r : ℝ) (h : ∀ R, IsCenterOnBlowu
   unfold ballSup; simp_rw [h]
 end
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem gammaRadius_congr (A : LocalizedFrame k) {s s' : IdealSheaf k A.K} {w : A.Point} (I : IdealSheaf k A.K) (ν : ℕ)
     (h : ∀ R, IsCenterOnBlowup A.F s w R ↔ IsCenterOnBlowup A.F s' w R) : gammaRadius A s I ν w = gammaRadius A s' I ν w := by
   unfold gammaRadius; simp_rw [maxDerivNorm_congr I _ h, ballSup_congr I 1 h]
@@ -84,6 +85,7 @@ section
 variable (Cc : OrderCalculus k) (A : LocalizedFrame k)
 include Cc
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isLogRefinement_trans {s s₁ s₂ : IdealSheaf k A.K} (hs : A.IsStable s) (h1 : A.IsStable s₁) (h2 : A.IsStable s₂)
     (l1 : IsLogRefinement A.F s s₁) (l2 : IsLogRefinement A.F s₁ s₂) : IsLogRefinement A.F s s₂ := by
   intro w hw R S hR hS
@@ -124,6 +126,7 @@ theorem isDominatedAt_self {s : IdealSheaf k A.K} (hs : A.IsStable s) {w : A.Poi
     A.IsDominatedAt s s w :=
   ((Cc.see.ops A s s s hs.1 hs.1 hs.1 w hw).2.2.2.2.2 h).1
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isEquivalentAt_of_isCenterOnModel_iff {s s' : IdealSheaf k A.K} (hs : A.IsStable s) (hs' : A.IsStable s') {w : A.Point} (hw : w ∈ A.F.tube A.space)
     (h : ∀ R, IsCenterOnBlowup A.F s w R ↔ IsCenterOnBlowup A.F s' w R) (hg : IsLogRegularAtCenter A.F s w) : A.IsEquivalentAt s s' w := by
   have hg' : IsLogRegularAtCenter A.F s' w := (isLogRegularAtCenter_congr h).1 hg

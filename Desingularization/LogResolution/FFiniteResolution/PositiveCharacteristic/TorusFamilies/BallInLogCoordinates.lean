@@ -42,6 +42,7 @@ theorem liesOver_space (h : IsBallLocalization A B i T N s V C c J') : LiesOver 
   obtain ⟨R0, hR0, -, -, -, -, -, -, hdom⟩ := h.op.1 hR
   exact ⟨R0, hR0, hdom⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isCoherentIdeal_boundaryIdeal (h : IsBallLocalization A B i T N s V C c J') (hIdealSheafProperties : IdealSheafProperties k) : IsCoherentIdeal V A.boundaryIdeal :=
   (hIdealSheafProperties.pull_idl A.F.var (isOpenIn_self h) (liesOver_space h) A.F.idl).1
 

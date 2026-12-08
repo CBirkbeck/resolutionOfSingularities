@@ -80,6 +80,7 @@ variable {H : ℕ → Type u} [∀ n, NormedField (H n)] [∀ n, IsUltrametricDi
   {Rg : Subring (∀ n, H n)} {π : Rg →+* K} {E : Type u} [NormedField E] [IsUltrametricDist E]
   {m : ℕ}
 
+omit [∀ n, IsUltrametricDist (H n)] in
 lemma mvPolynomial_ext_of_map_evalRingHom_eq {P Q : MvPolynomial (Fin m) Rg} (h : ∀ n, map (evalRingHom Rg n) P = map (evalRingHom Rg n) Q) :
     P = Q := by
   refine MvPolynomial.ext _ _ fun α => ?_

@@ -83,6 +83,7 @@ noncomputable def chartZeroCoordInSubalgebra (s : Fin (N + 1) → KY) (a : Fin (
 
 noncomputable def chartCoordInSubalgebra (s : Fin (N + 1) → KY) (a : Fin (N + 1)) : Fin N → twoChartSubalgebra (Λ := Λ) s a := fun i => ⟨chartCoord s a i, chartCoord_mem_twoChartSubalgebra a i⟩
 
+omit [IsDomain Λ] [FaithfulSMul Λ KY] in
 theorem range_chartCoordInSubalgebra (a : Fin (N + 1)) :
     Set.range (chartCoordInSubalgebra (Λ := Λ) s a) = ((↑) : twoChartSubalgebra (Λ := Λ) s a → KY) ⁻¹' Set.range (chartCoord s a) := by
   ext y; constructor
@@ -131,6 +132,7 @@ theorem algebraicIndependent_chartCoord (hs : ∀ a, s a ≠ 0) (hx : AlgebraicI
     h0.lift_cardinalMk_le_trdeg
   exact hT.1.map' (f := (twoChartSubalgebra (Λ := Λ) s a).val) Subtype.val_injective
 
+omit [IsDomain Λ] [FaithfulSMul Λ KY] in
 theorem projectiveChart_eq_adjoin_chartCoord (hs : ∀ a, s a ≠ 0) (a : Fin (N + 1)) :
     projectiveChart (k := Λ) s a = Algebra.adjoin Λ (Set.range (chartCoord s a)) := by
   refine le_antisymm (Algebra.adjoin_le ?_) (Algebra.adjoin_le ?_)

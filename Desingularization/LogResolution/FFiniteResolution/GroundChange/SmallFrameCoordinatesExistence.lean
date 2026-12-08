@@ -107,6 +107,7 @@ end
 
 variable (k : Type u) [Field k] (p : ℕ) [Fact p.Prime]
 
+omit [Fact (Nat.Prime p)] in
 theorem existsSmallFrameCoordsAtFlatLevels : ExistsSmallFrameCoordsAtFlatLevels.{u} p k := by
   intro K P _ _ _ _ _ v G η n t s e' j hj hη hFr hsj Y hs he hk F Δ hW
   exact exists_norm_le_groundRadius_vecMul_frameMatrix_eq Y.T.toUltrametricSetting F Δ

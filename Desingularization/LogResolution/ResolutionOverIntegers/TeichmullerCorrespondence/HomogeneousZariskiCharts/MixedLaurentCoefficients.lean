@@ -47,6 +47,7 @@ theorem evalCoeffsSubalgebra_mem_mixedLaurentExtension (D : Subalgebra Λ K₂) 
   | add P Q hP hQ => rw [map_add]; exact add_mem hP hQ
   | mul_X P i hP => rw [map_mul, evalCoeffsSubalgebra_X]; exact mul_mem hP (Algebra.subset_adjoin (Or.inl (Or.inr ⟨i, rfl⟩)))
 
+omit [Algebra Λ K₃] [IsScalarTower Λ K₂ K₃] in
 theorem evalCoeffsSubalgebra_invertedVarsMonomial (D : Subalgebra Λ K₂) {e₁ e₂ : ℕ} (z : Fin (e₁ + e₂) → K₃) :
     evalCoeffsSubalgebra D z (invertedVarsMonomial D e₁ e₂) = ∏ i : Fin e₁, z (Fin.castAdd e₂ i) := by
   simp [invertedVarsMonomial, map_prod, evalCoeffsSubalgebra_X]

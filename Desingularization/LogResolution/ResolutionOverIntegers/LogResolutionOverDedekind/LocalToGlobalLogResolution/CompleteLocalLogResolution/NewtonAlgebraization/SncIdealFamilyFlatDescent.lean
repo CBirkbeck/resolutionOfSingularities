@@ -188,6 +188,7 @@ namespace SncFlatDescent
 
 variable {O O' : Type u} [CommRing O] [CommRing O'] [IsLocalRing O] [IsLocalRing O']
 
+omit [IsLocalRing O] [IsLocalRing O'] in
 theorem map_span_prod_pow (φ : O →+* O') {n : ℕ} (z : Fin n → O) (e : Fin n → ℕ) :
     (Ideal.span {∏ k, z k ^ e k}).map φ = Ideal.span {∏ k, φ (z k) ^ e k} := by
   rw [map_span_singleton, map_prod]; simp only [map_pow]

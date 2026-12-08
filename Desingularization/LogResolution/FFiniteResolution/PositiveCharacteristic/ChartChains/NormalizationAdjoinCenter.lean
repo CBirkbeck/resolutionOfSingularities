@@ -24,6 +24,7 @@ omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem le_of_mem_spec (hB : SubalgebraSpecProperties k) {A R : Subalgebra k K} (h : R ∈ spec A) : A ≤ R :=
   ((hB.spec_iff.1 h).2).1
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem subset_of_mem_spec_normalization_adjoin (hB : SubalgebraSpecProperties k) {S : Set K} {R : Subalgebra k K}
     (h : R ∈ spec (GlobalPresentations.normalization (Algebra.adjoin k S))) : S ⊆ R := fun x hx =>
   le_of_mem_spec hB h (le_normalization _ (Algebra.subset_adjoin hx))
@@ -54,6 +55,7 @@ theorem spanIn_singleton_one (R : Subalgebra k K) : spanIn R {(1 : K)} = (R : Se
 variable (C : OrderCalculus k)
 include C
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStable_principalIdeal_prod (A : LocalizedFrame k) {α : Type} (s : Finset α) (w : α → A.K) (h : ∀ a, A.IsStable (principalIdeal (w a))) :
     A.IsStable (principalIdeal (∏ a ∈ s, w a)) := by
   classical

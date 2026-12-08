@@ -110,6 +110,7 @@ theorem apply_mem_normalization_residueImage {O ξ : Subalgebra k K} (ρ : ξ �
     ρ ⟨f, hf⟩ ∈ GlobalPresentations.normalization (residueImage ρ O) :=
   le_normalize _ (Subalgebra.mem_map.2 ⟨⟨f, hf⟩, hfO, rfl⟩)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isGeneratedOn_preimageIdeal_chartPreimagePowIdeal (hB : SubalgebraSpecProperties k) (hI : IntegralClosureProperties k) (hRB : ClosureNormalizationProperties k) {X : BirationalSpace k K} (hX : IsNormalSeparatedVariety X)
     {ξ : Subalgebra k K} (hξ : ξ ∈ X) {ρ : ξ →ₐ[k] K'} (hρ : IsResidueMap ξ ρ) {π' a : IdealSheaf k K'} {s d : ℕ}
     (hJ' : IsCoherentIdeal (restrictSpace X ρ) (Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.integralClosureIdeal (mulIdeal (powIdeal π' s) (powIdeal a d)))) {O : Subalgebra k K} (hO : GlobalPresentations.IsAffineChart O)

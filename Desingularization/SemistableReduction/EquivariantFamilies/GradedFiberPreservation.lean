@@ -86,6 +86,7 @@ variable {I : Type*} {E : I → Type*} [∀ i, NormedField (E i)] [∀ i, IsUltr
   [∀ i, Algebra k (E i)] {T : ∀ i, Desingularization.AbsorbingWords.GaussFamily k (E i) (normAbsoluteValue K) N} {n : ℕ}
   {S : Desingularization.AbsorbingWords.MoveSystem k κ (Desingularization.AbsorbingWords.isometricAut k (Desingularization.AbsorbingWords.RealHahnSeries κ)) (Desingularization.AbsorbingWords.PointClassOver k κ (normAbsoluteValue K)) (Desingularization.AbsorbingWords.GradedEmbedding k κ (normAbsoluteValue K)) I N n}
 
+omit [∀ i, IsUltrametricDist (E i)] in
 theorem movePreservesIndex_of_isGradedTrivial (hC : IsAttachedSystem T S) (t : I) {a : Fin N → Desingularization.AbsorbingWords.RealHahnSeries κ} (Φ : IsometricFamily K a)
     (hΦ : Φ.IsGradedTrivial) (hT : ∀ {b a' Q Q'}, (T t).IsTransformedEmbedding b a' Q Q' → Φ.Moves b a' Q Q') :
     S.MovePreservesIndex t := by

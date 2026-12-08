@@ -43,6 +43,7 @@ end
 
 variable [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem pullback_eq_spanIn_of_mem_spec (hL : BallAppending.CommutativeAlgebraHypotheses k) (A : LocalizedFrame k) {s J : IdealSheaf k A.K} (hs : A.IsStable s) (hJ : IsCoherentIdeal A.space J)
     {y₀ y₁ : Subalgebra k A.K} (hy₀ : y₀ ∈ normalizedBlowup A.space s) (hy₁ : y₁ ∈ spec y₀) :
     y₁ ∈ normalizedBlowup A.space s ∧ y₀ ≤ y₁ ∧ pullback A.space J y₁ = spanIn y₁ (pullback A.space J y₀) := by

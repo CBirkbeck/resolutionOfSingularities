@@ -33,6 +33,7 @@ theorem isUnitIn_of_one_mem_spanIn {R : Subalgebra k K} {m : K} (hm : m ∈ R) (
   rw [hinv]
   exact a.2
 
+omit [FaithfulSMul k K] in
 theorem eq_zero_of_one_mem_radicalIn {R : Subalgebra k K} {T : Set K} (C : LogCoordinates R T) (h1 : (1 : K) ∈ radicalIn R T)
     (a : Fin C.r → ℤ) : a = 0 := by
   obtain ⟨a₀, ha₀, hord, hrad⟩ := C.bdry

@@ -34,6 +34,7 @@ lemma formalPartialDeriv_C (b : Fin j) (c : P) : Desingularization.Nonarchimedea
 
 variable [IsUltrametricDist P]
 
+omit [IsUltrametricDist P] in
 lemma jacobian_translateSubst (e : Fin j → P) : Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst e) = 1 := by
   have h1 := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.jacobian_X (j := j) (P := P)
   unfold Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian at h1 ⊢

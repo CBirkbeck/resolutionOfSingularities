@@ -90,6 +90,7 @@ theorem reindex_inl_eq_coord (i : At.ι) (a : Fin At.r) :
   show Y.ib ((Y.L (lk.e i)).doubleChart.tiltCoord (Fin.cast lk.hr a)) = At.X a
   rw [(tiltChartCoordinatesCompatible Vp Λ kb red t FV TD ek (Y.L (lk.e i)).doubleChart).1, lk.hX]
 
+omit [IsLocalRing Λ] [CharP kb p] [Desingularization.LogResolution.FFiniteCharPos kb] in
 theorem reindex_inr_inl_eq_theta (i : At.ι) (m : Fin At.M) :
     Y.ib ((Y.L (lk.e i)).doubleChart.xbD (chartCoordEquiv Y At lk i (Sum.inr (Sum.inl m))) : TD.Kb) = (At.Y i).θA m := by
   show Y.ib (((Y.L (lk.e i)).doubleChart.xbD (coordIndexEquiv _ (Sum.inr (Sum.inl _)))) : TD.Kb) = (At.Y i).θA _

@@ -36,6 +36,7 @@ omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStable_powDivIdeal (hD : ∀ n, A.IsStable (D n)) (L n : ℕ) : A.IsStable (powDivIdeal D L n) :=
   ((hC.see.st A).2.2 _ _ (hD n) (hD n)).2.2 _
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStable_pairIdeal (ht : A.IsStable t) (hW₁ : A.IsStable W₁) (hD : ∀ n, A.IsStable (D n)) (L n m : ℕ) :
     A.IsStable (crossSumIdeal t W₁ D d L n m) := by
   have h := (hC.see.st A).2.2

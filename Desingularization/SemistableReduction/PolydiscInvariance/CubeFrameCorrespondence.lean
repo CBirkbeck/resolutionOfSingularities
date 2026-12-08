@@ -75,6 +75,7 @@ theorem exists_mem_component_eq_mul_prod_zpow (hCubeGradingDetermined : BallFami
   obtain ⟨f, hf, rfl⟩ := h2
   exact ⟨l, f, hf, n, rfl⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isHomogeneous_apply_of_isCube (hCubeGradingDetermined : BallFamilies.CubeGradingDetermined k) {A B B' : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {i' : A.K →ₐ[k] B'.K}
     {ι ι' : Type} [Fintype ι] [Fintype ι'] {v : ι → B.K} {v' : ι' → B'.K} {N : ι → ℕ} {N' : ι' → ℕ}
     (hcube : IsCube A B i v N) (hcube' : IsCube A B' i' v' N') (κ : B.K ≃ₐ[k] B'.K) (e : ι ≃ ι')

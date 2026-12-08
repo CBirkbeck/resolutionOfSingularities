@@ -55,6 +55,7 @@ theorem localizationAtUnitNorm_le_centerSubalgebra (hle : ∀ q : B, ‖(q : Ω)
   have h1 : ‖(q : Ω)‖ = 1 := le_antisymm (hle q) (not_lt.1 fun h => (hsm q h).ne hq)
   exact ⟨p, p.2, q, q.2, normValuation_eq_one_iff.2 h1, rfl⟩
 
+omit [IsUltrametricDist Ω] in
 theorem isIntegrallyClosed_localizationAtUnitNorm [IsIntegrallyClosed B] : IsIntegrallyClosed (localizationAtUnitNorm B σ₀) := by
   let _ : Algebra B (localizationAtUnitNorm B σ₀) := (Subalgebra.inclusion le_localizationAtUnitNorm).toRingHom.toAlgebra
   let M : Submonoid B :=
@@ -78,6 +79,7 @@ theorem isIntegrallyClosed_localizationAtUnitNorm [IsIntegrallyClosed B] : IsInt
       rw [Subtype.ext this]
   exact isIntegrallyClosed_of_isLocalization (localizationAtUnitNorm B σ₀) M hM
 
+omit [IsUltrametricDist Ω] in
 theorem exists_extension_localizationAtUnitNorm (σ : B →ₐ[k] Ω) (hσ : ∀ q : B, ‖σ₀ q‖ = 1 → σ q ≠ 0) :
     ∃ σ' : localizationAtUnitNorm B σ₀ →ₐ[k] Ω, ∀ (p q : B) (f : localizationAtUnitNorm B σ₀), ‖σ₀ q‖ = 1 → (f : Ω) = p / q → σ' f = σ p / σ q := by
   classical

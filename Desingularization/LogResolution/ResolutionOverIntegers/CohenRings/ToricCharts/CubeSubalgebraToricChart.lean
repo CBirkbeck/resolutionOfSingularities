@@ -10,6 +10,7 @@ universe u
 section
 variable {Λ : Type u} [CommRing Λ] {K : Type u} [Field K] [Algebra Λ K] [FaithfulSMul Λ K]
 
+omit [FaithfulSMul Λ K] in
 theorem div_mem_away {A : Subalgebra Λ K} {a b c d : K} (ha : a ∈ A) (hc : c ∈ A) (hd : b * c = d) (hd0 : d ≠ 0) :
     a / b ∈ away A d := by
   subst hd

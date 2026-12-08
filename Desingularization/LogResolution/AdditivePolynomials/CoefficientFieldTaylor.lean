@@ -15,6 +15,7 @@ omit [CharP P p] in
 lemma norm_baseCoords_le_one (i : Fin j) : ‖((T.u i : T.K') : P)‖ ≤ 1 :=
   (T.opb.2 0 (fun _ => ⟨0, (Fact.out : p.Prime).pos⟩)).2 i
 
+omit [CharP P p] in
 lemma norm_coeff_baseSeries_le_one (i : Fin j) (I : Fin n ⊕ Fin n' →₀ ℕ) : ‖coeff I (T.st i)‖ ≤ 1 := by
   classical
   rw [T.st_eq, map_sub, coeff_C]
@@ -29,6 +30,7 @@ omit [Fact (Nat.Prime p)] [CharP P p] in
 lemma constantCoeff_baseSeries (i : Fin j) : constantCoeff (T.st i) = 0 := by
   rw [T.st_eq, map_sub, T.constantCoeff_taylor, constantCoeff_C, sub_self]
 
+omit [Fact (Nat.Prime p)] [CharP P p] in
 lemma hasSubst_baseSeries : HasSubst T.st := hasSubst_of_constantCoeff_zero (constantCoeff_baseSeries T)
 
 noncomputable def substBaseSeries : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.boundedSeries (Fin j) P →+* Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.boundedSeries (Fin n ⊕ Fin n') P :=
@@ -77,13 +79,16 @@ omit [Fact (Nat.Prime p)] in
 lemma coeff_coeffFieldTaylorAmbient (x : T.K') (I : Fin j →₀ ℕ) : coeff I (coeffFieldTaylorAmbient T hTay x) = ((coeff I (coeffFieldTaylor T hTay x) : T.K') : P) := by
   rw [coeffFieldTaylorAmbient, RingHom.comp_apply, coeff_map]; rfl
 
+omit [Fact (Nat.Prime p)] in
 lemma norm_coeff_coeffFieldTaylorAmbient_le (x : T.K') (I : Fin j →₀ ℕ) : ‖coeff I (coeffFieldTaylorAmbient T hTay x)‖ ≤ ‖(x : P)‖ := by
   rw [coeff_coeffFieldTaylorAmbient]; exact (isTaylorMap_coeffFieldTaylor T hTay).le x I
 
+omit [Fact (Nat.Prime p)] in
 lemma constantCoeff_coeffFieldTaylorAmbient (x : T.K') : constantCoeff (coeffFieldTaylorAmbient T hTay x) = x := by
   rw [← coeff_zero_eq_constantCoeff_apply, coeff_coeffFieldTaylorAmbient, coeff_zero_eq_constantCoeff_apply,
     (isTaylorMap_coeffFieldTaylor T hTay).const]
 
+omit [Fact (Nat.Prime p)] in
 lemma coeffFieldTaylorAmbient_baseCoords (i : Fin j) : coeffFieldTaylorAmbient T hTay (T.u i) = C ((T.u i : T.K') : P) + X i := by
   rw [coeffFieldTaylorAmbient, RingHom.comp_apply, (isTaylorMap_coeffFieldTaylor T hTay).gen, map_add, map_C, map_X]; rfl
 

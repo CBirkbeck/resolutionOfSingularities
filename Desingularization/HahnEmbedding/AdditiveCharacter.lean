@@ -175,6 +175,7 @@ lemma totalDegree_translate_prod_X (c : σ → κ) (m : Multiset σ) :
       · simp [h3]
       · exact (hX _).trans_lt (by omega)
 
+omit [IsAlgClosed κ] in
 lemma totalDegree_translate_sub_le (c : σ → κ) (P : MvPolynomial σ κ) {d : ℕ} (h : P.totalDegree ≤ d + 1) :
     (translate c P - P).totalDegree ≤ d := by
   classical

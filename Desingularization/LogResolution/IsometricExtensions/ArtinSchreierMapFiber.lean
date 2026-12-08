@@ -114,6 +114,7 @@ lemma natDegree_artinSchreierPoly {p : ℕ} (hp : 2 ≤ p) (π d : H) : (artinSc
     · rw [natDegree_neg, natDegree_X_pow]
       exact ((natDegree_C_mul_le _ _).trans natDegree_X_le).trans_lt (by omega)
 
+omit [IsUltrametricDist H] in
 lemma artinSchreierPoly_ne_zero {p : ℕ} (hp : 2 ≤ p) (π d : H) : artinSchreierPoly p π d ≠ 0 := by
   intro h
   have := natDegree_artinSchreierPoly hp π d

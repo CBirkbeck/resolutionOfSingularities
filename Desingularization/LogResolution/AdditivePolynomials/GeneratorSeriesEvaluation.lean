@@ -22,16 +22,19 @@ lemma isRestricted_map (ι : E →+* Pf) (hι : ∀ y, ‖ι y‖ = ‖y‖) {σ
 variable (ι : E →+* Pf) (hι : ∀ y, ‖ι y‖ = ‖y‖) {m : ℕ} (x : Fin m → Pf) (hx : ∀ l, ‖x l‖ ≤ 1)
 include hι hx
 
+omit [IsUltrametricDist E] in
 lemma evalMap_add {G H : MvPowerSeries (Fin m) E} (hG : Desingularization.NonarchimedeanAnalysis.IsRestricted G) (hH : Desingularization.NonarchimedeanAnalysis.IsRestricted H) :
     evalMap ι x (G + H) = evalMap ι x G + evalMap ι x H := by
   unfold evalMap; rw [map_add]
   exact Desingularization.LogResolution.AnalyticFrames.CoefficientLiftOfAction.evalTsum_add hx (isRestricted_map ι hι hG) (isRestricted_map ι hι hH)
 
+omit [IsUltrametricDist E] in
 lemma evalMap_mul {G H : MvPowerSeries (Fin m) E} (hG : Desingularization.NonarchimedeanAnalysis.IsRestricted G) (hH : Desingularization.NonarchimedeanAnalysis.IsRestricted H) :
     evalMap ι x (G * H) = evalMap ι x G * evalMap ι x H := by
   unfold evalMap; rw [map_mul]
   exact Desingularization.LogResolution.AnalyticFrames.CoefficientLiftOfAction.evalTsum_mul hx (isRestricted_map ι hι hG) (isRestricted_map ι hι hH)
 
+omit [IsUltrametricDist E] in
 lemma evalMap_sub {G H : MvPowerSeries (Fin m) E} (hG : Desingularization.NonarchimedeanAnalysis.IsRestricted G) (hH : Desingularization.NonarchimedeanAnalysis.IsRestricted H) :
     evalMap ι x (G - H) = evalMap ι x G - evalMap ι x H := by
   unfold evalMap; rw [map_sub]
@@ -125,6 +128,7 @@ lemma isRestricted_X {m : ℕ} (l : Fin m) : Desingularization.NonarchimedeanAna
   by_contra h
   rw [coeff_X, ite_eq_right (by simpa using h), norm_zero] at hI; linarith
 
+omit [IsUltrametricDist E] in
 lemma isRestricted_frameCoord {m : ℕ} (l : Fin m) : Desingularization.NonarchimedeanAnalysis.IsRestricted (frameCoord (H := E) l) := by
   unfold frameCoord; split_ifs
   · exact WeightedEvaluation.WeightedSpace.isRestricted_one
@@ -238,6 +242,7 @@ def generatorValue (q : Fin Δ.Fr.m ⊕ Fin Δ.Fr.M1) : K := Sum.elim F.h F.h1 (
 
 variable [CompleteSpace P]
 
+omit [Fact (Nat.Prime p)] in
 lemma evalMap_basis_setYZero_generatorSeries_inl (l : Fin Δ.Fr.m) :
     evalMap T.K'.subtype (fun l => F.x (Fin.cast Δ.em l)) (setYZero (generatorSeries Δ.Fr.M Δ.Fr.a (Sum.inl l))) =
       η (F.h (Fin.cast Δ.em l)) := by

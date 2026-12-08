@@ -24,6 +24,7 @@ theorem mem_equalizerSubalgebra {z : Ω} : z ∈ equalizerSubalgebra π π' ↔ 
   · rintro ⟨hz, h⟩
     exact ⟨⟨z, hz⟩, h, rfl⟩
 
+omit [IsUltrametricDist Ω] in
 theorem mem_equalizerSubalgebra_of_mul_mem {f g : Ω} (hf : f ∈ B) (hg : g ∈ equalizerSubalgebra π π') (hfg : f * g ∈ equalizerSubalgebra π π')
     (hne : ∀ hg' : g ∈ B, π ⟨g, hg'⟩ ≠ 0) : f ∈ equalizerSubalgebra π π' := by
   obtain ⟨hgB, hg⟩ := (mem_equalizerSubalgebra π π').1 hg

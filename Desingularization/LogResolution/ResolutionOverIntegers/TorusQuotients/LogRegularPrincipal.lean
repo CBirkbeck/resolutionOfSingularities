@@ -59,6 +59,7 @@ theorem isMonomialIdealAt_self_of_eq_spanIn {P : IdealSheaf k K} {R : Subalgebra
     rw [hg, Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.CoherentIdeal.spanIn_spanIn le_rfl] at h1
     rw [hg]; exact h1
 
+omit [FaithfulSMul k K] in
 theorem subset_radicalIn_of_isMonomialIdealAt {π J : IdealSheaf k K} {R : Subalgebra k K} (hm : IsMonomialIdealAt π J R) (hne : ∃ f ∈ J R, f ≠ 0) :
     π R ⊆ radicalIn R (J R) := by
   by_cases h : ∃ g, g ∈ J R ∩ boundaryMonoid π R

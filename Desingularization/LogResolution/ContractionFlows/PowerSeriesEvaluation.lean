@@ -18,6 +18,7 @@ lemma finite_setOf_le_norm_coeff_of_coeffTendstoZero {f : PowerSeries P} (hf : C
   exact (Set.finite_Iio N).subset fun n hn => by
     by_contra h; exact absurd (hN n (not_lt.1 h)) (not_lt.2 hn)
 
+omit [IsUltrametricDist P] in
 lemma finite_setOf_le_norm_coeff_mul_pow {f : PowerSeries P} (hf : CoeffTendstoZero f) {t : P} (ht : ‖t‖ ≤ 1) {ε : ℝ} (hε : 0 < ε) :
     {n | ε ≤ ‖PowerSeries.coeff n f * t ^ n‖}.Finite :=
   (finite_setOf_le_norm_coeff_of_coeffTendstoZero hf hε).subset fun n hn => by
@@ -55,6 +56,7 @@ lemma evalPowerSeries_eq_sum_range_of_coeff_eq_zero {f : PowerSeries P} {N : ℕ
   tsum_eq_sum fun n hn => by
     rw [Finset.mem_range, not_lt] at hn; rw [hf n (by omega), zero_mul]
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma evalPowerSeries_coe (F : Polynomial P) (t : P) : evalPowerSeries t (F : PowerSeries P) = F.eval t := by
   rw [evalPowerSeries_eq_sum_range_of_coeff_eq_zero (N := F.natDegree) (fun n hn => by
     rw [Polynomial.coeff_coe, Polynomial.coeff_eq_zero_of_natDegree_lt hn]),
@@ -127,6 +129,7 @@ lemma tsum_comm_of_finite_setOf_le_norm {α β : Type*} (h : α → β → P)
 
 variable {σ : Type} [Fintype σ] [DecidableEq σ]
 
+omit [Fintype σ] [DecidableEq σ] in
 lemma prod_pow_evalPowerSeries_eq_monomialOfFamily {X : σ → PowerSeries P} (hX : ∀ s, CoeffTendstoZero (X s)) {t : P} (ht : ‖t‖ ≤ 1) (I : σ →₀ ℕ) :
     (I.prod fun m e => evalPowerSeries t (X m) ^ e) = evalPowerSeries t (monomialOfFamily X I) := by
   rw [monomialOfFamily_eq_prod_pow, evalPowerSeries_prod _ _ (fun s _ => coeffTendstoZero_pow (hX s) _) ht, Finsupp.prod]

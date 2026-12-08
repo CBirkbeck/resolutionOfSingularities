@@ -9,6 +9,7 @@ namespace Desingularization.LogResolution.FiberSystems.ArtinSchreierTowerFiber
 section
 variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P]
 
+omit [IsUltrametricDist P] in
 lemma isPolydiscAutomorphism_X : Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydiscAutomorphism (fun m => (X m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) :=
   ⟨fun m => ⟨hasIntegralCoeffs_X m, by simp⟩, by rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.jacobian_X]; simp⟩
 
@@ -16,10 +17,12 @@ lemma isAutFixingOrigin_X : IsAutFixingOrigin (fun m => (X m : Desingularization
 
 lemma isArtinSchreierTower_zero_X (p : ℕ) : IsArtinSchreierTower p 0 (fun m => (X m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) := IsArtinSchreierTower.base _ isAutFixingOrigin_X
 
+omit [IsUltrametricDist P] in
 lemma mapPoint_X [CompleteSpace P] (a : Fin j → P) : mapPoint (fun m => (X m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) a = a := by
   funext m
   exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_X a m
 
+omit [IsUltrametricDist P] in
 lemma zero_mem_fiberThroughOrigin [CompleteSpace P] (β : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : (0 : Fin j → P) ∈ Desingularization.NonarchimedeanAnalysis.Polydisc.fiberThroughOrigin β :=
   ⟨fun m => by simp, fun m => Desingularization.LogResolution.FiberSystems.ConstantDisplacement.evalTsum_zero _⟩
 

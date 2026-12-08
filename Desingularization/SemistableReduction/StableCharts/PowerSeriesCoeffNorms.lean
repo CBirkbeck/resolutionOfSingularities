@@ -17,6 +17,7 @@ theorem powerSeriesCoeff_mul (e : ℕ) (f g : E) :
     powerSeriesCoeff τ e (f * g) = ∑ p ∈ Finset.HasAntidiagonal.antidiagonal e, powerSeriesCoeff τ p.1 f * powerSeriesCoeff τ p.2 g := by
   simp [powerSeriesCoeff, map_mul, PowerSeries.coeff_mul]
 
+omit [IsUltrametricDist Ω] in
 theorem powerSeriesCoeff_mul_eq_sum_range (e : ℕ) (f g : E) :
     powerSeriesCoeff τ e (f * g) = ∑ i ∈ Finset.range (e + 1), powerSeriesCoeff τ i f * powerSeriesCoeff τ (e - i) g := by
   rw [powerSeriesCoeff_mul, Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk]

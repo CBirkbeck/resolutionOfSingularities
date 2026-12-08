@@ -114,11 +114,14 @@ noncomputable def pointOnChartRing (Y : PushedValuationWithFamilies X) : X.C₂.
   map_add' x y := map_add Y.Q ⟨x, mem_adjoinTuple_gaussVariable_of_mem_secondChart Y x.2⟩ ⟨y, mem_adjoinTuple_gaussVariable_of_mem_secondChart Y y.2⟩
   commutes' c := Y.Q.commutes c
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem pointOnChartRing_apply (Y : PushedValuationWithFamilies X) (f : X.C₂.R) : pointOnChartRing Y f = Y.Q ⟨f, mem_adjoinTuple_gaussVariable_of_mem_secondChart Y f.2⟩ := rfl
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem norm_pointOnChartRing_sub_lt_one [CompleteSpace Ω] (Y : PushedValuationWithFamilies X) (f : X.C₂.R) : ‖pointOnChartRing Y f - f‖ < 1 :=
   norm_embedding_sub_lt_one Y ⟨⟨f, MonomialElements.mem_of_mem_centerRing X.C₂ f.2⟩, mem_thirdChart_of_mem_secondChart f.2⟩ ⟨f, mem_adjoinTuple_gaussVariable_of_mem_secondChart Y f.2⟩ rfl
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem norm_pointOnChartRing_monomialCoords [CompleteSpace Ω] (Y : PushedValuationWithFamilies X) (i : Fin X.C₂.r) (f : X.C₂.R) (hf : (f : Ω) = X.C₂.x i) :
     ‖pointOnChartRing Y f‖ = ‖X.C₂.x i‖ := by
   have hm : X.C₃.IsMonomial (X.C₂.x i) := MonomialElements.isMonomial_of_isDominatedBy (X.h₃ true).le (MonomialElements.isMonomial_monomialCoords X.C₂ i)

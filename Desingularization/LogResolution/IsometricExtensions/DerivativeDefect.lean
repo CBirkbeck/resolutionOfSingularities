@@ -108,6 +108,7 @@ omit [IsUltrametricDist P] [CharP P p] [PerfectRing P p] in
 lemma constantCoeff_taylor_sub_C (x : G.E) : constantCoeff (G.taylor x - C x) = 0 := by
   rw [map_sub, G.constantCoeff_taylor, constantCoeff_C, sub_self]
 
+omit [IsUltrametricDist P] [CharP P p] [PerfectRing P p] in
 lemma coeff_single_taylor_mul (b : Fin j) (x y : G.E) :
     coeff (Finsupp.single b 1) (G.taylor (x * y)) =
       x * coeff (Finsupp.single b 1) (G.taylor y) + y * coeff (Finsupp.single b 1) (G.taylor x) := by
@@ -121,6 +122,7 @@ lemma coeff_single_taylor_mul (b : Fin j) (x y : G.E) :
     map_sub, map_sub, coeff_single_one_C, coeff_single_one_C]
   ring
 
+omit [IsUltrametricDist P] [PerfectRing P p] in
 lemma coeff_single_taylor_pow_char (b : Fin j) (x : G.E) : coeff (Finsupp.single b 1) (G.taylor (x ^ p)) = 0 := by
   have := charP_field G
   have : CharP (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j G.E) p := charP_of_injective_algebraMap (algebraMap G.E (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j G.E)).injective p
@@ -147,6 +149,7 @@ lemma partialDeriv_mul (b : Fin j) (f g : G.O) : partialDeriv G b (f * g) = f * 
     simp only [coe_partialDeriv, Subalgebra.coe_mul, Subalgebra.coe_add, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.formalPartialDeriv_eq_pderiv, Derivation.leibniz,
       smul_eq_mul])
 
+omit [PerfectRing P p] in
 lemma partialDeriv_pow_char (b : Fin j) (f : G.O) : partialDeriv G b (f ^ p) = 0 := by
   have : CharP (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) p := charP_of_injective_algebraMap (algebraMap P (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)).injective p
   apply Subtype.ext
@@ -154,6 +157,7 @@ lemma partialDeriv_pow_char (b : Fin j) (f : G.O) : partialDeriv G b (f ^ p) = 0
     CharP.cast_eq_zero, zero_mul]
   rfl
 
+omit [CharP P p] [PerfectRing P p] in
 lemma partialDeriv_coordinate (b m : Fin j) : partialDeriv G b (G.u m) = if b = m then 1 else 0 := by
   classical
   apply Subtype.ext
@@ -163,6 +167,7 @@ lemma partialDeriv_coordinate (b m : Fin j) : partialDeriv G b (G.u m) = if b = 
 noncomputable def derivativeDefect (b : Fin j) (f : G.O) : G.E :=
   coeff (Finsupp.single b 1) (G.taylor (G.ψ f)) - G.ψ (partialDeriv G b f)
 
+omit [CharP P p] [PerfectRing P p] in
 lemma derivativeDefect_add (b : Fin j) (f g : G.O) : derivativeDefect G b (f + g) = derivativeDefect G b f + derivativeDefect G b g := by
   simp only [derivativeDefect, map_add, partialDeriv_add]; ring
 

@@ -33,6 +33,7 @@ theorem exists_supNorm_eq_nnnorm (c : ι →₀ M) (hc : c ≠ 0) : ∃ i, supNo
     (fun i => ‖c i‖₊)
   exact ⟨i, hi⟩
 
+omit [IsUltrametricDist M] in
 theorem supNorm_smul (m : M) (c : ι →₀ M) : supNorm (m • c) = ‖m‖₊ * supNorm c := by
   refine le_antisymm (supNorm_le fun i => ?_) ?_
   · rw [Finsupp.smul_apply, smul_eq_mul, nnNorm_mul]
@@ -43,6 +44,7 @@ theorem supNorm_smul (m : M) (c : ι →₀ M) : supNorm (m • c) = ‖m‖₊ 
     rw [hi, ← nnNorm_mul, ← smul_eq_mul, ← Finsupp.smul_apply]
     exact nnnorm_le_supNorm _ _
 
+omit [IsUltrametricDist M] in
 theorem supNorm_eq_zero {c : ι →₀ M} : supNorm c = 0 ↔ c = 0 := by
   refine ⟨fun h => ?_, fun h => h ▸ supNorm_zero⟩
   ext i
@@ -65,6 +67,7 @@ theorem gaussNorm_add_le_max (x y : M ⊗[κ] A) : gaussNorm b (x + y) ≤ max (
 theorem gaussNorm_smul (m : M) (x : M ⊗[κ] A) : gaussNorm b (m • x) = ‖m‖₊ * gaussNorm b x := by
   unfold gaussNorm; rw [map_smul]; exact supNorm_smul _ _
 
+omit [IsUltrametricDist M] in
 theorem gaussNorm_zero : gaussNorm b (0 : M ⊗[κ] A) = 0 := by unfold gaussNorm; rw [map_zero]; exact supNorm_zero
 
 theorem gaussNorm_eq_zero {x : M ⊗[κ] A} : gaussNorm b x = 0 ↔ x = 0 := by
@@ -90,6 +93,7 @@ theorem nnnorm_algebraMap_le (c : κ) : ‖algebraMap κ M c‖₊ ≤ 1 := by
   · simp [hc]
   · rw [htriv c hc]
 
+omit [IsUltrametricDist M] in
 theorem gaussNorm_one_tmul_le (a : A) : gaussNorm b ((1 : M) ⊗ₜ[κ] a) ≤ 1 :=
   supNorm_le fun i => by rw [baseChangeBasis_repr_one_tmul]; exact nnnorm_algebraMap_le htriv _
 

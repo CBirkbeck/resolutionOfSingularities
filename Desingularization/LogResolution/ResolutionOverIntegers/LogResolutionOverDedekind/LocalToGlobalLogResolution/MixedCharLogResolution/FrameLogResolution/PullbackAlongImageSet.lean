@@ -52,6 +52,7 @@ variable {k K KH : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k 
 
 def imageSet (O : Subalgebra k K) (ρ : O →ₐ[k] KH) (T : Set K) : Set KH := {z | ∃ t : O, (t : K) ∈ T ∧ z = ρ t}
 
+omit [FaithfulSMul k K] in
 theorem map_mem_spanIn_imageSet_of_mem_spanIn {R1 : Subalgebra k K} (hR1O : R1 ≤ O) {S : Subalgebra k KH} (hRS : residueSubalgebra O ρ R1 ≤ S) {T : Set K}
     (hTO : T ⊆ O) {x : K} (hx : x ∈ spanIn R1 T) : ∀ hxO : x ∈ O, ρ ⟨x, hxO⟩ ∈ spanIn S (imageSet O ρ T) := by
   have hx' := hx

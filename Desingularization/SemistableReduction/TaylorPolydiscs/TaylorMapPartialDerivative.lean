@@ -89,6 +89,7 @@ lemma eq_on_pow_of_leibniz (ψ : O →+* E) {Δ₁ Δ₂ : O → E}
   | zero => rw [pow_zero, h1]
   | succ n ih => rw [pow_succ, h₁, h₂, ih, hy]
 
+omit [IsUltrametricDist P] [IsUltrametricDist E] in
 lemma eq_on_prod_pow_of_leibniz (ψ : O →+* E) {Δ₁ Δ₂ : O → E}
     (h₁ : ∀ f g, Δ₁ (f * g) = Δ₁ f * ψ g + ψ f * Δ₁ g)
     (h₂ : ∀ f g, Δ₂ (f * g) = Δ₂ f * ψ g + ψ f * Δ₂ g) (h1 : Δ₁ 1 = Δ₂ 1) {x : Fin m → O}

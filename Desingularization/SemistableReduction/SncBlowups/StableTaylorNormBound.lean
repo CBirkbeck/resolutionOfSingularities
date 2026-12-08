@@ -16,6 +16,7 @@ omit [Desingularization.PerfectBaseField k] in
 theorem pullback_self (hI : CoherentIdealProperties k) (A : LocalizedFrame k) {J : Desingularization.LogRegularModels.IdealSheaf k A.K} (hJ : Desingularization.LogRegularModels.IsCoherentIdeal A.space J) {R} (hR : R ∈ A.space) :
     Desingularization.LogRegularModels.pullback A.space J R = J R := hI.pull_self A.F.var hJ hR
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isCosupportedIn_boundaryIdeal_of_isAdmissibleIdeal (hI : CoherentIdealProperties k) (A : LocalizedFrame k) {J : Desingularization.LogRegularModels.IdealSheaf k A.K} (hJ : A.F.IsAdmissibleIdeal A.space J) : Desingularization.LogRegularModels.IsCosupportedIn A.space J A.F.π := by
   intro R hR
   rw [← pullback_self hI A A.F.idl hR]; exact hJ.2.2 R hR
@@ -28,6 +29,7 @@ theorem exp_neg_one_pos_and_lt_half : 0 < Real.exp (-1) ∧ Real.exp (-1) < 1 / 
   rw [Real.exp_neg, one_div]
   exact inv_strictAnti₀ (by norm_num) (by linarith [Real.add_one_lt_exp (one_ne_zero (α := ℝ))])
 
+omit [Desingularization.PerfectBaseField k] in
 theorem idealNorm_unitIdeal_le_one (hPt : SeminormPointProperties k) (A : LocalizedFrame k) {w : A.Point} (hw : ∃ R ∈ A.space, w.HasCenter R) : Desingularization.LogRegularModels.idealNorm A.space A.unitIdeal w ≤ 1 :=
   (hPt.norm_ops A.F.var (isCoherentIdeal_unitIdeal A) (isCoherentIdeal_unitIdeal A) hw).2.2.2.2.2.1
 

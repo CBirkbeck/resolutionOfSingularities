@@ -88,6 +88,7 @@ theorem exists_eq_spanIn_singleton_of_mem_of_subset_spanIn (hB : SubalgebraSpecP
     rw [← hIs]
     exact Submodule.span_mono (Set.singleton_subset_iff.mpr htI) hx
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_eq_spanIn_singleton_of_spanIn_eq_singleton (hB : SubalgebraSpecProperties k) (hS : PowerSeriesHomExtensionLaws k) : ∀ {K : Type u} [Field K] [Algebra k K] {σ : Type} [Finite σ] (τ : PowerSeriesHom k K σ)
     {z ξ : Subalgebra k K} {I : Set K} {g : K}, IsConstantCoeffSection τ →
     IsPoint z → Preserves τ z → IsGenericTranslate τ z ξ → I ⊆ z → spanIn z I = I → Preserves τ I → spanIn ξ I = spanIn ξ {g} →

@@ -20,6 +20,7 @@ def ExistsSmallFrameCoordsAtLevelsOfKind (κ : Desingularization.LogResolution.D
 
 variable [Fact p.Prime]
 
+omit [Fact (Nat.Prime p)] in
 theorem existsSmallFrameCoordsAtLevelsOfKind (κ : Desingularization.LogResolution.DeckTransformations.QuotientKind) : ExistsSmallFrameCoordsAtLevelsOfKind.{u} p k κ := by
   intro K P _ _ _ _ _ v G η n t s e' j hj hη hFr hsj Y hs he hk F Δ
   exact exists_norm_le_groundRadius_vecMul_frameMatrix_eq Y.T.toUltrametricSetting F Δ

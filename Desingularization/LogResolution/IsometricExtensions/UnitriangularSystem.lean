@@ -84,6 +84,7 @@ lemma map_monomial_eq_prod_C_add_X_pow {q : ℕ} (I : Fin j → Fin q) :
     φ (∏ m, f m ^ (I m : ℕ)) = ∏ m, (C (f m) + X m : MvPowerSeries (Fin j) H) ^ (I m : ℕ) := by
   rw [map_prod]; simp only [map_pow, hφf]
 
+omit [IsUltrametricDist H] in
 lemma supportLeWithCoeffOne_map_monomial {q : ℕ} (I : Fin j → Fin q) : SupportLeWithCoeffOne (φ (∏ m, f m ^ (I m : ℕ))) (boxIndexToFinsupp I) := by
   rw [map_monomial_eq_prod_C_add_X_pow f φ hφf, ← sum_smul_single_eq_boxIndexToFinsupp]
   exact supportLeWithCoeffOne_prod_C_add_X_pow (fun m => f m) (fun m => (I m : ℕ)) Finset.univ

@@ -83,6 +83,7 @@ theorem coe_ne_zero_of_map_ne_zero {b : R} (hb : π b ≠ 0) : (b : Ω) ≠ 0 :=
   apply hb
   rw [show b = 0 from Subtype.ext h, map_zero]
 
+omit [IsUltrametricDist Ω] in
 theorem evalFraction_eq_div {s : Ω} {a b : R} (hb : π b ≠ 0) (hs : s = (a : Ω) / b) :
     evalFraction π s = π a / π b := by
   have hg : IsRegularFraction π s := ⟨a, b, hb, hs⟩

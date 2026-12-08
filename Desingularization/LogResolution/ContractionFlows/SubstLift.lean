@@ -16,6 +16,7 @@ lemma constantCoeff_map_eq_zero (iP : P →+* Q) {σ : Type} {f : MvPowerSeries 
     (hf : constantCoeff f = 0) : constantCoeff (map iP f) = 0 := by
   rw [constantCoeff_map, hf, map_zero]
 
+omit [IsUltrametricDist P] in
 theorem exists_subst_lift_of_pow_eq_subst_map {n p : ℕ} [Fact p.Prime] [CharP P p] [CharP Q p] (iP : P →+* Q)
     (hiso : ∀ x, ‖iP x‖ = ‖x‖)
     (i : Fin n) {c0 d : Fin n → MvPowerSeries (Fin n) P}

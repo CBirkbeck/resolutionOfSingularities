@@ -92,6 +92,7 @@ omit [Algebra κ B] [IsScalarTower κ B R] in
 lemma prodTruncatedExp_zero : prodTruncatedExp p κ b (0 : (Σ k, ι k) → B) = 1 := by
   unfold prodTruncatedExp; simp [truncatedExp_zero]
 
+omit [Algebra κ B] [IsScalarTower κ B R] in
 lemma prodTruncatedExp_neg_mul (h : IsAdaptedNilpotentFiltration p L K ι b) (t : (Σ k, ι k) → B) : prodTruncatedExp p κ b (-t) * prodTruncatedExp p κ b t = 1 := by
   rw [← prodTruncatedExp_add h, neg_add_cancel, prodTruncatedExp_zero]
 

@@ -8,6 +8,7 @@ universe u
 
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem ballFamilyHasseNormLE (hV : NormalVarietyProperties k) (hN : NormalizedBlowupChartDescription k) (hP : SeminormPointProperties k) (hM : NormalizedBlowupModelProperties k) (hCh : PresentationChainWordProperties k) (hST : LogSubmersiveTaylorSubstitution k)
     (hDeformationExtension : DeformationExtensionProperties k) (hLogChartBallPresentation : LogChartBallPresentationProperties k) (hCF : Cubes.CubeProperties k) : Cubes.BallFamilyHasseNormLE k := by
   intro A B i T N s V C c J' c' hBS hApp σ hσ u hu hGd w hw I hI n

@@ -108,11 +108,13 @@ lemma norm_coeff_hasseDeriv_le {σ : Type} [Fintype σ] (I J : σ →₀ ℕ) (f
   rw [coeff_hasseDeriv, norm_mul]
   exact mul_le_of_le_one_left (norm_nonneg _) (norm_prod_choose_le_one I J)
 
+omit [IsUltrametricDist P] in
 lemma hasseDeriv_sub {σ : Type} [Fintype σ] (I : σ →₀ ℕ) (f g : MvPowerSeries σ P) :
     hasseDeriv I (f - g) = hasseDeriv I f - hasseDeriv I g := by
   ext J
   rw [map_sub, coeff_hasseDeriv, coeff_hasseDeriv, coeff_hasseDeriv, map_sub, mul_sub]
 
+omit [IsUltrametricDist P] in
 lemma hasseDeriv_baseToAll_eq_zero (hj : j ≤ n) (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (I : Desingularization.NonarchimedeanAnalysis.FrameIndex n j →₀ ℕ) (hI : I ≠ 0) :
     hasseDeriv (Finsupp.mapDomain Subtype.val I) (baseToAll hj g) = 0 := by
   ext J

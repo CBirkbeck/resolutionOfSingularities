@@ -152,6 +152,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   obtain ⟨R', hR's, hcen⟩ := hp.cen_ex hCle (fun f hf => (hCow hf).2)
   exact ⟨R', ⟨A, m₁, m₂, hD, hR's⟩, hcen⟩
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.BoundaryContainsParameters B.F tt)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.CubeTorsorLogResolution.CenteredTubePoints.TubePointCentering.torsorTubePointsCentredInLogBlowup [FaithfulSMul k K] : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.CubeTorsorLogResolution.CenteredTubePoints.TorsorTubePointsCentredInLogBlowup V tt T i := by
   intro r₀ D Uc m hDom hIsLogBlowup w₂ hw hres
   have := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.RadiusTorsorFrame.CubeQuasiProjectivity.faithfulSMul_cubeTower_field T (i+2)

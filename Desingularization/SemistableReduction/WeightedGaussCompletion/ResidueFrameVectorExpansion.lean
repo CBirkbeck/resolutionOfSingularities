@@ -17,6 +17,7 @@ theorem mul_mem_span_subfield (P L : Subfield K) {x y : K} (hx : x ∈ Submodule
   rintro _ ⟨a, ha, b, hb, rfl⟩
   exact L.mul_mem ha hb
 
+omit [IsUltrametricDist K] in
 theorem mem_span_of_mem_closure_union (P L : Subfield K) {x : K}
     (hx : x ∈ Subring.closure ((P : Set K) ∪ (L : Set K))) : x ∈ Submodule.span P (L : Set K) := by
   induction hx using Subring.closure_induction with

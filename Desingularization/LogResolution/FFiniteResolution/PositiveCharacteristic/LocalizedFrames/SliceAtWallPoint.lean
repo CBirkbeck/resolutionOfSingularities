@@ -26,6 +26,7 @@ theorem isEquivalentAt_trans (C : OrderCalculus k) {A : LocalizedFrame k} {r s t
 end ExistsSliceAtWallPoint
 
 open Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending.ExistsSliceAtWallPoint in
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem existsSliceAtWallPoint_of_existsSimultaneousSlices (L : CommutativeAlgebraHypotheses k) (Fm : FamilyProperties k) (C : OrderCalculus k) (h2 : ExistsSimultaneousSlices k) : ExistsSliceAtWallPoint k := by
   intro A B i μ N M a b s₁ s₂ Ξ hc hM ha hb hs₁ hs₂ hΞ
   have pst : ∀ J, A.IsStable J → B.IsStable (pullbackIdeal i A.space J) := (Fm.cubeProperties A B i Unit _ _ hc).2.2.2.1

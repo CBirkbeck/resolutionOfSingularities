@@ -23,6 +23,7 @@ theorem idealNorm_eq_toFun_of_forall_le {W : PointSpace k K} {J : IdealSheaf k K
   rintro _ ⟨f, hf, rfl⟩
   exact hb f hf
 
+omit [FaithfulSMul k K] in
 theorem exists_finite_generators {W : PointSpace k K} {J : IdealSheaf k K} {R : Subalgebra k K} (hW : IsNormalVariety W) (hJ : IsCoherentIdeal W J) (hR : R ∈ W) :
     ∃ S : Set K, S.Finite ∧ S ⊆ R ∧ (∃ f ∈ S, f ≠ 0) ∧ J R = spanIn R S := by
   obtain ⟨⟨s, -, -, hs, hWs⟩, -⟩ := hW

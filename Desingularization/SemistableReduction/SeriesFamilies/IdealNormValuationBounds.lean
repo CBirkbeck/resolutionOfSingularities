@@ -91,6 +91,7 @@ theorem exists_dominates_span_eq_of_pull_eq_span (hb : BirationalAlgebra.Subalge
   rw [← hg, hpE]
   exact spanIn_mono hdom.1 _ hn
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_mem_eq_mul_of_valuation_le_idealNorm (hb : BirationalAlgebra.SubalgebraSpectrumProperties k) (hV : BirationalAlgebra.NormalVarietyProperties k) (hI : BirationalAlgebra.CoherentIdealProperties k) (hvt : BirationalAlgebra.ValuativeCriterion k) (hicl : BirationalAlgebra.IntegralClosureProperties k)
     (hpt : BirationalAlgebra.SeminormPointProperties k) (hset : Cubes.IsBallLocalization A B i T N s V C c J') {E : Desingularization.LogRegularModels.IdealSheaf k B.K} (hE : B.F.IsAdmissibleIdeal B.space E)
     {z : Subalgebra k B.K} (hz : z ∈ C.X) {g : B.K} (hg : Desingularization.LogRegularModels.pullback B.space E z = Desingularization.LogRegularModels.spanIn z {g}) {f' : B.K}
@@ -119,6 +120,7 @@ theorem exists_mem_eq_mul_of_valuation_le_idealNorm (hb : BirationalAlgebra.Suba
   obtain ⟨a, ha, e⟩ := (CubeCodimension.mem_spanIn_singleton_iff z g f').1 hf'i
   exact ⟨a, ha, e⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem valuation_le_idealNorm_and_idealNorm_pos (hb : BirationalAlgebra.SubalgebraSpectrumProperties k) (hV : BirationalAlgebra.NormalVarietyProperties k) (hI : BirationalAlgebra.CoherentIdealProperties k) (hicl : BirationalAlgebra.IntegralClosureProperties k) (hpt : BirationalAlgebra.SeminormPointProperties k)
     (hM : BirationalAlgebra.NormalizedBlowupModelProperties k) (hlf : Cubes.LocalizationProperties k) (hset : Cubes.IsBallLocalization A B i T N s V C c J') {E : Desingularization.LogRegularModels.IdealSheaf k B.K}
     (hE : B.F.IsAdmissibleIdeal B.space E) {z : Subalgebra k B.K} (hz : z ∈ C.X) {g : B.K} (hg : Desingularization.LogRegularModels.pullback B.space E z = Desingularization.LogRegularModels.spanIn z {g})

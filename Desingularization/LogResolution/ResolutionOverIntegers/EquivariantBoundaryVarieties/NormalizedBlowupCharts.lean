@@ -5,6 +5,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Desing
 universe u
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem le_normalization (A : Subalgebra k K) : A ≤ Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.normalization A := fun x hx =>
   mem_normalization_iff.2 (isIntegral_algebraMap (R := A) (x := ⟨x, hx⟩))
 
@@ -22,6 +23,7 @@ theorem normalization_mono (hb : ChartAxioms k) {A B : Subalgebra k K} (h : A �
     Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.normalization A ≤ Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.normalization B :=
   normalization_le hb (h.trans (le_normalization B)) (isNormal_normalization hb B)
 
+omit [FaithfulSMul k K] in
 theorem le_of_mem_spec {B R : Subalgebra k K} (h : R ∈ spec B) : B ≤ R := by
   obtain ⟨p, -, rfl⟩ := h
   exact le_localizationAt B p
@@ -36,6 +38,7 @@ theorem isUnitIn_of_dominates {R'' R' : Subalgebra k K} (hd : Dominates R' R'') 
   by_contra h
   exact (hd.2 ⟨hx, h⟩).2 hu
 
+omit [FaithfulSMul k K] in
 theorem le_of_isLocalizationOf_of_dominates {A R R'' R' : Subalgebra k K} (hl : IsLocalizationOf A R) (hA : A ≤ R'') (hR : R ≤ R')
     (hd : Dominates R' R'') : R ≤ R'' := by
   intro x hx
@@ -82,6 +85,7 @@ theorem dominates_trans {R1 R2 R3 : Subalgebra k K} (h1 : Dominates R2 R1) (h2 :
 omit [FaithfulSMul k K] in
 theorem dominates_refl (R : Subalgebra k K) : Dominates R R := ⟨le_rfl, le_rfl⟩
 
+omit [FaithfulSMul k K] in
 theorem spanIn_mono {R R' : Subalgebra k K} (h : R ≤ R') {S : Set K} : spanIn R S ⊆ spanIn R' S := by
   intro x hx
   have hx' : x ∈ Submodule.span R' ((Submodule.span R S : Submodule R K) : Set K) :=

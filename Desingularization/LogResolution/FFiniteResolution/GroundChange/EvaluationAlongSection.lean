@@ -281,6 +281,7 @@ lemma sectionValue_ne_zero (a : ℝ) : sectionValue π a ≠ 0 := Units.ne_zero 
 omit [IsUltrametricDist F] in
 lemma sectionValue_natCast_mul (k : ℕ) (a : ℝ) : sectionValue π ((k : ℝ) * a) = sectionValue π a ^ k := by
   rw [← nsmul_eq_mul, sectionValue, ofAdd_nsmul, map_pow, Units.val_pow_eq_pow_val]; rfl
+omit [IsUltrametricDist F] in
 lemma sectionValue_neg (a : ℝ) : sectionValue π (-a) = (sectionValue π a)⁻¹ := by
   refine eq_inv_of_mul_eq_one_left ?_
   rw [← sectionValue_add, neg_add_cancel, sectionValue_zero]
@@ -296,6 +297,7 @@ omit [IsUltrametricDist F] in
 lemma evalAlongSection_apply (g : ℝ →₀ L) : evalAlongSection π L g = g.sum fun a b => (b : F) * sectionValue π a := by
   rw [evalAlongSection, Finsupp.liftAddHom_apply]; rfl
 
+omit [IsUltrametricDist F] in
 lemma evalAlongSection_eq_sum_support (g : ℝ →₀ L) : evalAlongSection π L g = ∑ a ∈ g.support, (g a : F) * sectionValue π a := by
   rw [evalAlongSection_apply]; rfl
 
@@ -326,6 +328,7 @@ lemma exists_norm_evalAlongSection_le (hπ : ∀ a, ‖((π a : Fˣ) : F)‖ = R
   rw [evalAlongSection_eq_sum_support]; refine h.trans_eq ?_
   rw [norm_mul]; simp [sectionValue, hπ]
 
+omit [IsUltrametricDist F] in
 lemma exists_evalAlongSection_eq_of_mem_closure (x : F) (hx : x ∈ Subring.closure ((L : Set F) ∪ Set.range fun a => ((π a : Fˣ) : F))) :
     ∃ g : ℝ →₀ L, x = evalAlongSection π L g := by
   let φ := AddMonoidAlgebra.lift L F ℝ ((Units.coeHom F).comp π)
@@ -431,6 +434,7 @@ lemma monomial_update (z : Fin n → F) (I : Fin n → Fin p) (i : Fin n) (v : F
     · simp [Function.update_apply, h]
   rw [this, Finset.prod_update_of_mem (Finset.mem_univ _)]
 
+omit [Fact (Nat.Prime p)] in
 lemma monomial_mul_eq_monomial_update_mul_pow (hp2 : 2 ≤ p) (z : Fin n → F) (I : Fin n → Fin p) (i : Fin n) :
     monomial p z I * z i = monomial p z (Function.update I i (I i + 1)) *
       (if (I i : ℕ) + 1 = p then z i else 1) ^ p := by
@@ -494,10 +498,12 @@ lemma norm_monomial_eq_exp_logNormMonomial (ht0 : ∀ a, (t a : NT) ≠ 0) (I : 
   refine Finset.prod_congr rfl fun a _ => ?_
   rw [norm_pow, Real.exp_nat_mul, logNormGenerator, Real.exp_log (norm_pos_iff.mpr (ht0 a))]
 
+omit [Fact (Nat.Prime p)] [CharP NT p] in
 lemma norm_monomial_normalizedCoord (hπ : ∀ a, ‖((π a : NTˣ) : NT)‖ = Real.exp (Multiplicative.toAdd a)) (ht0 : ∀ a, (t a : NT) ≠ 0)
     (I : Fin n → Fin p) : ‖monomial p (normalizedCoord π t) I‖ = 1 := by
   rw [monomial_normalizedCoord, norm_mul, norm_monomial_eq_exp_logNormMonomial p t ht0, norm_sectionValue π hπ, ← Real.exp_add, add_neg_cancel, Real.exp_zero]
 
+omit [IsUltrametricDist NT] in
 lemma norm_normalizedCoord (hπ : ∀ a, ‖((π a : NTˣ) : NT)‖ = Real.exp (Multiplicative.toAdd a)) (ht0 : ∀ a, (t a : NT) ≠ 0)
     (a : Fin n) : ‖normalizedCoord π t a‖ = 1 := by
   rw [normalizedCoord, norm_div, norm_sectionValue π hπ, logNormGenerator, Real.exp_log (norm_pos_iff.mpr (ht0 a)), div_self (norm_pos_iff.mpr (ht0 a)).ne']

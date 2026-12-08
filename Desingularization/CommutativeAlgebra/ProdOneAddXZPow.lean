@@ -14,13 +14,16 @@ theorem isUnit_one_add_X (i : ι) : IsUnit (1 + X i : MvPowerSeries ι k) := by
 
 noncomputable def oneAddXUnit (i : ι) : (MvPowerSeries ι k)ˣ := (isUnit_one_add_X i).unit
 
+omit [Fintype ι] [DecidableEq ι] in
 theorem coe_oneAddXUnit (i : ι) : ((oneAddXUnit i : (MvPowerSeries ι k)ˣ) : MvPowerSeries ι k) = 1 + X i := rfl
 
 noncomputable def prodOneAddXZPow (p : ι → ℤ) : (MvPowerSeries ι k)ˣ := ∏ i, oneAddXUnit i ^ p i
 
+omit [DecidableEq ι] in
 theorem prodOneAddXZPow_add (p q : ι → ℤ) : (prodOneAddXZPow (p + q) : (MvPowerSeries ι k)ˣ) = prodOneAddXZPow p * prodOneAddXZPow q := by
   simp only [prodOneAddXZPow, Pi.add_apply, zpow_add, Finset.prod_mul_distrib]
 
+omit [DecidableEq ι] in
 theorem coe_prodOneAddXZPow_natCast (q : ι → ℕ) : ((prodOneAddXZPow (fun i => (q i : ℤ)) : (MvPowerSeries ι k)ˣ) : MvPowerSeries ι k) =
     ((∏ i, (1 + MvPolynomial.X i) ^ q i : MvPolynomial ι k) : MvPowerSeries ι k) := by
   have hX : ∀ i, MvPolynomial.coeToMvPowerSeries.ringHom (MvPolynomial.X i : MvPolynomial ι k) = X i :=

@@ -18,6 +18,7 @@ lemma mvPolynomial_pow_char_eq_sum (T : MvPolynomial (Fin j) P) :
   refine Finset.sum_congr rfl fun I _ => ?_
   rw [MvPolynomial.monomial_pow]
 
+omit [IsUltrametricDist P] in
 lemma mvPolynomial_coeff_smul_pow_char (T : MvPolynomial (Fin j) P) (I : Fin j →₀ ℕ) :
     MvPolynomial.coeff (p • I) (T ^ p) = MvPolynomial.coeff I T ^ p := by
   classical
@@ -38,6 +39,7 @@ lemma mvPolynomial_coeff_smul_pow_char (T : MvPolynomial (Fin j) P) (I : Fin j �
     rw [hinj h] at hJ
     exact hI hJ
 
+omit [IsUltrametricDist P] in
 lemma mvPolynomial_coeff_pow_char_eq_zero_of_ne_smul (T : MvPolynomial (Fin j) P) {K : Fin j →₀ ℕ} (hK : ¬∃ I, K = p • I) :
     MvPolynomial.coeff K (T ^ p) = 0 := by
   classical
@@ -47,6 +49,7 @@ lemma mvPolynomial_coeff_pow_char_eq_zero_of_ne_smul (T : MvPolynomial (Fin j) P
   intro h
   exact hK ⟨J, h.symm⟩
 
+omit [IsUltrametricDist P] in
 lemma coeff_pow_char_eq_coeff_truncBox_pow (H : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (K : Fin j →₀ ℕ) :
     coeff K (H ^ p) = MvPolynomial.coeff K (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.truncBox K.degree H ^ p) := by
   have := Desingularization.LogResolution.FiberSystems.ArtinSchreierTower.charP_polydiscSeries (j := j) (P := P) p

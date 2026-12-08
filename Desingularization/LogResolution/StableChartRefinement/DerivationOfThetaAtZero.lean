@@ -15,9 +15,11 @@ noncomputable abbrev closureSubring (K : IntermediateField k Ω) : Subring Ω :=
 omit [CompleteSpace Ω] in
 theorem fourthScale_mem_adjoinParameters (Y : PushedValuation X) : ((X.ν₄ : K) : Ω) ∈ adjoinParameters Y := (le_sup_left : K ≤ adjoinParameters Y) (X.ν₄ : K).2
 
+omit [CompleteSpace Ω] in
 theorem scaledParams_div_gaussVariable_mem_closureAdjoinParameters (Y : PushedValuation X) (i : Fin X.e) : Y.s' i / Y.u ∈ closureAdjoinParameters Y :=
   le_topologicalClosure _ ((adjoinParameters Y).div_mem (scaledParams_mem_adjoinParameters Y i) (gaussVariable_mem_adjoinParameters Y))
 
+omit [CompleteSpace Ω] in
 theorem scaledParameter_mem_closureAdjoinParameters (Y : PushedValuation X) (i : Fin X.e) : scaledParameter Y i ∈ closureAdjoinParameters Y :=
   le_topologicalClosure _ ((adjoinParameters Y).mul_mem (fourthScale_mem_adjoinParameters Y) ((adjoinParameters Y).div_mem (scaledParams_mem_adjoinParameters Y i) (gaussVariable_mem_adjoinParameters Y)))
 

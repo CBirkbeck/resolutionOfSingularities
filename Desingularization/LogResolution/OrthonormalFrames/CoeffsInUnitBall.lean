@@ -21,6 +21,7 @@ lemma coeffsInUnitBall_C {a : Q} (ha : ‖a‖ ≤ 1) : CoeffsInUnitBall (C a : 
   · exact ha
   · simp
 
+omit [IsUltrametricDist Q] in
 lemma coeffsInUnitBall_one : CoeffsInUnitBall (1 : MvPowerSeries σ Q) := by
   simpa using coeffsInUnitBall_C (σ := σ) (a := (1 : Q)) (by simp)
 

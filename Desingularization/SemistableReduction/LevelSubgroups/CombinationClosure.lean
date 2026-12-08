@@ -81,6 +81,7 @@ lemma closureExtend_mul (y z : combinationClosure K' L) : closureExtend L d (y *
     rw [this, closureExtend_combinationToClosure hd, closureExtend_combinationToClosure hd, closureExtend_combinationToClosure hd]; exact mapCoeffsOnCombination_mul hd a.2 b.2
 
 include hd in
+omit [CompleteSpace P] in
 lemma closureExtend_one : closureExtend L d 1 = 1 := by
   have : (1 : combinationClosure K' L) = combinationToClosure K' L 1 := rfl
   rw [this, closureExtend_combinationToClosure hd]; exact mapCoeffsOnCombination_one hd

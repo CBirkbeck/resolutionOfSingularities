@@ -22,6 +22,7 @@ def AdmitsRadicalCoordinates (N : IntermediateField k M') : Prop :=
     IsSeparatingTranscendenceBasisOver (B.map (codRestrictField ι N hN)) yN ∧ IsUniversalPolydiscFiber (B.map (codRestrictField ι N hN)) yN (η.comp N.val) ΨN ∧ IsRadicialFreeSubst p c ∧
     (∀ h, ΨN (codRestrictField ι N hN h) = subst c (Ψ h)) ∧ SpansBounded c ΨN
 
+omit [IsUltrametricDist P] in
 theorem admitsRadicalCoordinates_fieldRange {y : Fin m → M} (hy : IsSeparatingTranscendenceBasisOver B y) (hf : IsUniversalPolydiscFiber B y (η.comp ι) Ψ) :
     AdmitsRadicalCoordinates p ι B η Ψ ι.fieldRange := by
   let e : M ≃ₐ[k] ι.fieldRange := AlgEquiv.ofInjectiveField ι

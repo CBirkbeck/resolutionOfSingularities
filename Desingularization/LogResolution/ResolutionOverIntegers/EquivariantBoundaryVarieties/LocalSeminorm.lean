@@ -32,6 +32,7 @@ theorem localSeminorm_neg (w : LocalSeminorm k K) {x : K} (hx : x ∈ w.R) : w.v
     nlinarith
   rw [neg_eq_neg_one_mul, w.mul _ (neg_mem (one_mem _)) _ hx, h1, one_mul]
 
+omit [FaithfulSMul k K] in
 theorem localSeminorm_sum_le (w : LocalSeminorm k K) {ι : Type*} (s : Finset ι) (f : ι → K) {M : ℝ} (hM : 0 ≤ M)
     (h : ∀ i ∈ s, f i ∈ w.R ∧ w.v (f i) ≤ M) : (∑ i ∈ s, f i) ∈ w.R ∧ w.v (∑ i ∈ s, f i) ≤ M := by
   classical
@@ -70,6 +71,7 @@ theorem localSeminorm_le_one_of_isIntegral (w : LocalSeminorm k K) {C : Subalgeb
       pow_le_pow_right₀ hlt.le (by simp only [Finset.mem_range] at hi; omega)
     nlinarith [w.nonneg (algebraMap C K (p.coeff i)), hc.2, pow_nonneg (w.nonneg x) i]
 
+omit [FaithfulSMul k K] in
 theorem closedUnitBall_le (w : LocalSeminorm k K) : closedUnitBall w ≤ w.R := fun _ hy => hy.1
 
 theorem normalizedBlowupChart_le_closedUnitBall (hB : ChartAxioms k) (w : LocalSeminorm k K) (hn : IsNormal w.R) {A : Subalgebra k K} {S : Set K} {s : K}

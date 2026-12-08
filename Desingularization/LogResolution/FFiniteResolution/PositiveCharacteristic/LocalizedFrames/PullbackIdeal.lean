@@ -183,6 +183,7 @@ theorem exists_dominates_map_of_isCubeOneVariable (hc : IsCubeOneVariable A B i 
   obtain ⟨R, hR, hd, -⟩ := h
   exact ⟨R, hR, hd⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem pullback_pullbackIdeal (L : CommutativeAlgebraHypotheses k) (hc : IsCubeOneVariable A B i T N) {R₁} (h₁ : R₁ ∈ B.space) {z} (hz : BirationalSubalgebras.IsLocalSubalgebra z)
     (hd : Dominates z R₁) (J : IdealSheaf k A.K) : pullback B.space (pullbackIdeal i A.space J) z = pullbackIdeal i A.space J z := by
   obtain ⟨R₀, h₀, d₀⟩ := exists_dominates_map_of_isCubeOneVariable hc h₁
@@ -190,6 +191,7 @@ theorem pullback_pullbackIdeal (L : CommutativeAlgebraHypotheses k) (hc : IsCube
     pullbackIdeal_eq_spanIn_image L.var A.F.var h₀ hz (dominates_trans hd d₀)]
   exact congrArg (fun N : Submodule z B.K => (N : Set B.K)) (span_span_of_le hd.1 (i '' J R₀))
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem span_pullbackIdeal_ne_bot (L : CommutativeAlgebraHypotheses k) {R₀} (h₀ : R₀ ∈ A.space) {z : Subalgebra k B.K} (hz : BirationalSubalgebras.IsLocalSubalgebra z)
     (hd : Dominates z (R₀.map i)) {J} (hJ : IsCoherentIdeal A.space J) : span z (pullbackIdeal i A.space J z) ≠ ⊥ := by
   obtain ⟨-, T', -, -, hGenerators, -, f, hf, hf0⟩ := exists_finite_generators_of_isCoherentIdeal L (isOpenIn_of_subset A.F.inv subset_rfl) hJ h₀
@@ -199,6 +201,7 @@ theorem span_pullbackIdeal_ne_bot (L : CommutativeAlgebraHypotheses k) {R₀} (h
   rw [h, mem_bot, map_eq_zero] at this
   exact hf0 this
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem toFun_eq_idealNorm_of_isRestriction (L : CommutativeAlgebraHypotheses k) {u : B.Point} {w : A.Point} (hw : IsRestriction i u w) {z} (hz : u.HasCenterOn z) {R₀}
     (h₀ : R₀ ∈ A.space) (hd : Dominates z (R₀.map i)) {J} (hJ : IsCoherentIdeal A.space J) {f}
     (hf : pullbackIdeal i A.space J z = spanIn z {f}) : u.v f = A.idealNorm J w ∧ f ∈ z := by
@@ -242,6 +245,7 @@ omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem mem_of_isCubeOneVariable (Fm : FamilyProperties k) (hc : IsCubeOneVariable A B i T N) {R₁} (h₁ : R₁ ∈ B.space) : T ∈ R₁ :=
   ((Fm.cubeProperties A B i Unit _ _ hc).2.2.2.2.2.1 ()).2 R₁ h₁ |>.1
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStable_wallIdeal (Fm : FamilyProperties k) (C : OrderCalculus k) (hc : IsCubeOneVariable A B i T N) {a b} (ha : A.IsStable a) (hb : A.IsStable b) (M : ℕ) :
     B.IsStable (principalIdeal (T ^ M)) ∧ B.IsStable (wallIdeal i A.space T M a b) := by
   have hT : B.IsStable (principalIdeal (T ^ M)) := by

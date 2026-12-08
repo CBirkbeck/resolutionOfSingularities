@@ -63,6 +63,7 @@ theorem exists_evalPoint_eq_of_mem_adjoin (t : σ → Ω) (θ : Ω) {g : Ω} (hg
   | mul x y _ _ hx hy =>
     obtain ⟨H, rfl⟩ := hx; obtain ⟨K, rfl⟩ := hy; exact ⟨H * K, map_mul _ _ _⟩
 
+omit [Finite σ] in
 theorem exists_mul_evalPoint_eq (t : σ → Ω) (θ : Ω) {x : Ω} (hx : x ∈ localizationAtCenterSubalgebra w (Algebra.adjoin k (insert θ (Set.range t)))) :
     ∃ H1 H2 : (MvPolynomial σ k)[X], w (evalPoint t θ H2) = 1 ∧ x * evalPoint t θ H2 = evalPoint t θ H1 := by
   obtain ⟨g, hg, h, hh, h1, rfl⟩ := hx

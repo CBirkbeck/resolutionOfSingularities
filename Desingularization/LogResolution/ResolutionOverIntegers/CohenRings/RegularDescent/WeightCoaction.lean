@@ -21,6 +21,7 @@ omit [DecidableEq M] in
 theorem weightCoaction_X (i : σ) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WeightGradingCoaction.weightCoaction w (X i : MvPolynomial σ κ) = single (w i) (X i) := by
   simp [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WeightGradingCoaction.weightCoaction, aeval_X]
 
+omit [DecidableEq M] in
 theorem weightCoaction_monomial (d : σ →₀ ℕ) (c : κ) :
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WeightGradingCoaction.weightCoaction w (monomial d c : MvPolynomial σ κ) = single (Finsupp.weight w d) (monomial d c) := by
   induction d using Finsupp.induction with
@@ -50,11 +51,13 @@ theorem weightCoaction_eq_single_of_isWeightedHomogeneous {G : MvPolynomial σ �
   · simp [h]
   · simp [h, Ne.symm h]
 
+omit [DecidableEq M] in
 theorem counit_comp_weightCoaction : (Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ExistsZariskiChartOnPolynomialExtension.counit (MvPolynomial σ κ)).comp (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WeightGradingCoaction.weightCoaction (κ := κ) w) = RingHom.id _ := by
   apply MvPolynomial.ringHom_ext
   · intro c; simp only [RingHom.comp_apply, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WeightGradingCoaction.weightCoaction_C, Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ExistsZariskiChartOnPolynomialExtension.counit_single, RingHom.id_apply]
   · intro i; simp only [RingHom.comp_apply, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WeightGradingCoaction.weightCoaction_X, Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ExistsZariskiChartOnPolynomialExtension.counit_single, RingHom.id_apply]
 
+omit [DecidableEq M] in
 theorem mapCoeffRingHom_weightCoaction_comp_eq_comul_comp : (Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ExistsZariskiChartOnPolynomialExtension.mapCoeffRingHom (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WeightGradingCoaction.weightCoaction (κ := κ) w)).comp (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WeightGradingCoaction.weightCoaction w) = (Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ExistsZariskiChartOnPolynomialExtension.comul (MvPolynomial σ κ)).comp (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WeightGradingCoaction.weightCoaction w) := by
   apply MvPolynomial.ringHom_ext
   · intro c; simp only [RingHom.comp_apply, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WeightGradingCoaction.weightCoaction_C, Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ExistsZariskiChartOnPolynomialExtension.mapCoeffRingHom_single, Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ExistsZariskiChartOnPolynomialExtension.comul_single]
@@ -64,6 +67,7 @@ section
 
 variable {T : Type*} [CommRing T] (ρ : T →+* AddMonoidAlgebra T M) (ψ : MvPolynomial σ κ →+* T)
 
+omit [DecidableEq M] in
 theorem mapCoeffRingHom_comp_weightCoaction_of_C_of_X (hC : ∀ c, ρ (ψ (C c)) = single 0 (ψ (C c))) (hX : ∀ i, ρ (ψ (X i)) = single (w i) (ψ (X i))) :
     (Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ExistsZariskiChartOnPolynomialExtension.mapCoeffRingHom ψ).comp (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WeightGradingCoaction.weightCoaction w) = ρ.comp ψ := by
   apply MvPolynomial.ringHom_ext

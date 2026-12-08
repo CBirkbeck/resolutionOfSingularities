@@ -80,6 +80,7 @@ theorem mul_inv_pow_mem_of_mem_pow {C : Subalgebra k L} {S : Set L} {g : L} (hS 
     rw [key]
     exact mul_mem (ih a ha) (hS b hb)
 
+omit [FaithfulSMul k L] in
 theorem mul_inv_pow_mem_of_mem_span_pow {R C : Subalgebra k L} (hRC : R ≤ C) {S : Set L} {g : L} (hS : ∀ s ∈ S, s * g⁻¹ ∈ C)
     (n : ℕ) {z : L} (hz : z ∈ ((span R S) ^ n : Submodule R L)) : z * (g ^ n)⁻¹ ∈ C := by
   rw [span_pow] at hz

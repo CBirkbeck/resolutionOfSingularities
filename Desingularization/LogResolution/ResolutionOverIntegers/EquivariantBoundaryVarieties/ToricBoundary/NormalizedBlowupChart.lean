@@ -30,6 +30,7 @@ omit [FaithfulSMul k K] in
 theorem dominates_trans {A B C : Subalgebra k K} (h1 : Dominates A B) (h2 : Dominates B C) : Dominates A C :=
   ⟨le_trans h2.1 h1.1, fun _ hx => h1.2 (h2.2 hx)⟩
 
+omit [FaithfulSMul k K] in
 theorem liesOver_trans {W W' W'' : PointSpace k K} (h1 : LiesOver W W') (h2 : LiesOver W' W'') : LiesOver W W'' := by
   intro R hR
   obtain ⟨R', hR', h⟩ := h1 R hR
@@ -56,6 +57,7 @@ omit [FaithfulSMul k K] in
 theorem div_mem_of_isUnitIn {R : Subalgebra k K} {x y : K} (hx : IsUnitIn R x) (hy : IsUnitIn R y) : x / y ∈ R := by
   rw [div_eq_mul_inv]; exact R.mul_mem hx.1 hy.2.2
 
+omit [FaithfulSMul k K] in
 theorem normalizedBlowupChart_eq {R : Subalgebra k K} {T : Set K} {s : K} {r : ℕ} (e : Fin r → Kˣ) (a : K → Fin r → ℤ)
     (hsT : s ∈ T) (hu : ∀ t ∈ T, IsUnitIn R (t / Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.LocalToricChart.monomial e (a t))) (g : ℕ → K) (n : ℕ) (hg0 : g 0 = s)
     (hgT : ∀ i, g i ∈ T) (hTg : ∀ t ∈ T, ∃ i ∈ Set.Iic n, g i = t) :

@@ -18,6 +18,7 @@ theorem dominates_of_isCentredAt (hP : ValuativePointProperties Λ) {X : PointSp
   obtain rfl := hP.cen_uniq hX hR1 hR0 (EmptyNormSphere.isCentredAt_of_dominates hcS hd) hc0
   exact hd
 
+omit [FaithfulSMul Λ K] in
 theorem pullback_subset_of_dominates {X : PointSpace Λ K} {J : IdealSheaf Λ K} {S R : Subalgebra Λ K} (hd : Dominates R S) :
     pullback X J S ⊆ pullback X J R := by
   refine NormSphereGermAxioms.spanIn_subset_spanIn_of_le hd.1 ?_

@@ -44,6 +44,7 @@ omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogRe
 theorem isCoherentIdeal_pullback_boundaryIdeal (h : IsGoodChartSpace p F D V) : IsCoherentIdeal V (pullback F.X F.π) :=
   ((Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.ToricExtensionProperties.idealSheafProperties.{u} p).pull_idl F.var (isOpenSubspace_self (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.ToricExtensionProperties.varietyProperties.{u} p) h.2.2.1) h.2.2.2.1 F.idl).1
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] in
 theorem isCoherentIdeal_boundaryIdealWithDivisors (h : IsGoodChartSpace p F D V) : IsCoherentIdeal V (Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors (pullback F.X F.π) D) :=
   ((Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.ToricExtensionProperties.idealSheafProperties.{u} p).ops (isCoherentIdeal_pullback_boundaryIdeal h) (isCoherentIdeal_allDivisorsIdeal h)).1
 

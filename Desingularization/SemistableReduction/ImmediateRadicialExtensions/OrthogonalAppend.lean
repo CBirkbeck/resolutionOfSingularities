@@ -74,6 +74,7 @@ theorem isOrthogonal_append (hx : IsValueIndependent p v x) (hW : ∀ i, v (W i)
   convert this using 2 with I
   simp [basisMonomial_append]
 
+omit [CharP K p] in
 theorem exists_approx_basisMonomial_append (hx : IsValueIndependent p v x) (hxa : ∀ g, g ≠ 0 → IsMonomialValue p v x (v g))
     (hWa : ∀ u, v u ≤ 1 → ∃ a : (Fin b → Fin p) → K, (∀ I, v (a I) ≤ 1) ∧
         v (u - ∑ I, basisMonomial W I * a I ^ p) < 1)

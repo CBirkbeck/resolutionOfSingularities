@@ -9,6 +9,7 @@ open Desingularization.SemistableReduction.LocalMonomialization Desingularizatio
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 variable {K : IntermediateField k Ω}
 
+omit [IsUltrametricDist Ω] in
 theorem map_aeval_mem_powerSeriesCoeffsIn (U : Subalgebra k Ω) (τ : K →ₐ[k] PowerSeries K) {ι : Type*} (v : ι → K)
     (hv : ∀ i, τ (v i) ∈ powerSeriesCoeffsIn U) (p : MvPolynomial ι k) : τ (MvPolynomial.aeval v p) ∈ powerSeriesCoeffsIn U := by
   induction p using MvPolynomial.induction_on with
@@ -73,6 +74,7 @@ theorem coeff_C_add_C_mul_X (f ν : K) (n : ℕ) :
       if n = 0 then f else if n = 1 then ν else 0 := by
   rcases n with _ | _ | n <;> simp [PowerSeries.coeff_C, PowerSeries.coeff_C_mul, PowerSeries.coeff_X]
 
+omit [IsUltrametricDist Ω] in
 theorem compositionLawAt_of_apply_eq_C_add_C_mul_X (τ : K →ₐ[k] PowerSeries K) (c f ν : K)
     (hf : τ f = PowerSeries.C f + PowerSeries.C ν * PowerSeries.X)
     (hν : τ ν = PowerSeries.C ν + PowerSeries.C (c * ν) * PowerSeries.X) : CompositionLawAt τ c f := by

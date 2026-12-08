@@ -39,6 +39,7 @@ variable {p j : ℕ} [Fact p.Prime] {P : Type u} [NormedField P] [IsUltrametricD
   {S : G.E →+* Q} (hS : ∀ x, ‖S x‖ = ‖x‖)
 include hS
 
+omit [IsUltrametricDist P] [PerfectRing P p] in
 lemma zero_differenceSystem_of_close (π : G.E) (hπ0 : 0 < ‖π‖) (T : G.E →+* Q) (hT : ∀ x, ‖T x‖ ≤ ‖x‖) {d : ℝ}
     (hd0 : 0 ≤ d) (hd1 : d < 1) (hd : ∀ x, ‖T x - S x‖ ≤ d * ‖x‖)
     (hβ : ∀ i, T (G.ψ (β i)) = S (G.ψ (β i)))

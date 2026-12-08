@@ -20,6 +20,7 @@ theorem residueEvalAtT_C (a : η) : residueEvalAtT η ρ T₁ (C a) = algebraMap
 omit [Algebra Λ L₁] [IsScalarTower Λ L L₁] in
 theorem residueEvalAtT_X : residueEvalAtT η ρ T₁ X = T₁ := by simp [residueEvalAtT]
 
+omit [Algebra Λ L₁] [IsScalarTower Λ L L₁] in
 theorem residueEvalAtT_eq_zero_iff (hT₁ : Transcendental L T₁) (g : η[X]) :
     residueEvalAtT η ρ T₁ g = 0 ↔ ∀ i, ρ (g.coeff i) = 0 := by
   rw [residueEvalAtT_eq_aeval, ← map_zero (aeval (R := L) T₁), (transcendental_iff_injective.1 hT₁).eq_iff, Polynomial.ext_iff]
@@ -43,6 +44,7 @@ noncomputable def residueKernel (hT : Transcendental K T) : Ideal (polynomialSub
 omit [Algebra Λ L₁] [IsScalarTower Λ L L₁] in
 theorem residueKernel_isPrime (hT : Transcendental K T) : (residueKernel η T ρ T₁ hT).IsPrime := RingHom.ker_isPrime _
 
+omit [Algebra Λ L₁] [IsScalarTower Λ L L₁] in
 theorem mem_residueKernel (hT : Transcendental K T) (g : η[X]) :
     (⟨evalAtT η T g, evalAtT_mem η T g⟩ : polynomialSubalgebra η T) ∈ residueKernel η T ρ T₁ hT ↔ residueEvalAtT η ρ T₁ g = 0 := by
   rw [residueKernel, RingHom.mem_ker, residueEvalOnPolynomialSubalgebra_evalAtT]
@@ -61,6 +63,7 @@ theorem mem_localizationAtResidueKernel (hT : Transcendental K T) {x : K'} :
 omit [Algebra Λ L₁] [IsScalarTower Λ L L₁] in
 theorem polynomialSubalgebra_le_localizationAtResidueKernel (hT : Transcendental K T) : polynomialSubalgebra η T ≤ localizationAtResidueKernel η T ρ T₁ hT := le_localizationAt _ _
 
+omit [Algebra Λ L₁] [IsScalarTower Λ L L₁] in
 theorem evalAtT_mem_localizationAtResidueKernel (hT : Transcendental K T) (g : η[X]) : evalAtT η T g ∈ localizationAtResidueKernel η T ρ T₁ hT :=
   polynomialSubalgebra_le_localizationAtResidueKernel η T ρ T₁ hT (evalAtT_mem η T g)
 
@@ -76,9 +79,11 @@ omit [Algebra Λ L₁] [IsScalarTower Λ L L₁] in
 theorem evalAtT_ne_zero_of_residueEvalAtT_ne_zero (hT : Transcendental K T) {b : η[X]} (hb : residueEvalAtT η ρ T₁ b ≠ 0) : evalAtT η T b ≠ 0 :=
   evalAtT_ne_zero η T hT (fun h => hb (by rw [h, map_zero]))
 
+omit [Algebra Λ L₁] [IsScalarTower Λ L L₁] in
 theorem isLocalRing_localizationAtResidueKernel (hT : Transcendental K T) : IsLocalRing (localizationAtResidueKernel η T ρ T₁ hT) :=
   isLocalRing_localizationAt (residueKernel_isPrime η T ρ T₁ hT)
 
+omit [Algebra Λ L₁] [IsScalarTower Λ L L₁] in
 theorem mem_localizationAtResidueKernel_of_isIntegral [IsIntegrallyClosed η] (hfr : ∀ x : K, ∃ a ∈ η, ∃ b ∈ η, b ≠ 0 ∧ x = a / b)
     (hT : Transcendental K T) (hK' : IntermediateField.adjoin K {T} = ⊤) (x : K')
     (hx : IsIntegral (localizationAtResidueKernel η T ρ T₁ hT) x) : x ∈ localizationAtResidueKernel η T ρ T₁ hT :=

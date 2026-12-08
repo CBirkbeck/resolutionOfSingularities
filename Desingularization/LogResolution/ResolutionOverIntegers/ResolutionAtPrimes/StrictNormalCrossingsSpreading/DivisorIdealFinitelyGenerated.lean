@@ -26,6 +26,7 @@ theorem le_iff_of_mem_spec {A R' O : Subalgebra k K} (hR' : R' ∈ spec A) :
       exact (hn b hb ⟨hAO hb, hc⟩).2 hbu
     rw [div_eq_mul_inv]; exact O.mul_mem (hAO ha) hbO.2.2
 
+omit [IsNoetherianRing k] [FaithfulSMul k K] in
 theorem exists_unitIn_mem_nonUnitsIn_of_finset {A R' : Subalgebra k K} (s : Finset (Subalgebra k K))
     (h : ∀ O ∈ s, A ≤ O ∧ ∃ c ∈ A, c ∈ nonUnitsIn O ∧ IsUnitIn R' c) :
     ∃ c ∈ A, IsUnitIn R' c ∧ ∀ O ∈ s, c ∈ nonUnitsIn O := by

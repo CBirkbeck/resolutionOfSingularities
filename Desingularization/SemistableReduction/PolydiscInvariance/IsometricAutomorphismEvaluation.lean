@@ -17,6 +17,7 @@ omit [IsUltrametricDist Ω] in
 theorem evalAt_apply (κ : K →ₐ[k] Ω) (a : Fin N → Ω) (Q : MvPolynomial (Fin N) K) :
     evalAt κ a Q = MvPolynomial.eval₂ (κ : K →+* Ω) a Q := rfl
 
+omit [IsUltrametricDist Ω] in
 theorem trdeg_adjoin_range_evalAt_lt_cardinal_omega (hfin : Algebra.EssFiniteType k K) (P : K →ₐ[k] Ω) (a : Fin N → Ω) :
     Algebra.trdeg k (IntermediateField.adjoin k ((evalAt P a).range : Set Ω)) < Cardinal.aleph0 := by
   classical

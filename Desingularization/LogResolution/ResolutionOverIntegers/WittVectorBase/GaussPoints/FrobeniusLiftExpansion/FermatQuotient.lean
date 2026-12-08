@@ -56,6 +56,7 @@ theorem natCast_ne_zero : (p : MvPolynomial (Fin N) Λ) ≠ 0 := by
 noncomputable def fermatQuotient (hF : ∀ x : Λ, (p : Λ) ∣ x ^ p - φ x) (g : MvPolynomial (Fin N) Λ) :
     MvPolynomial (Fin N) Λ := Classical.choose (dvd_expandMap_sub_pow hF g)
 
+omit [IsDomain Λ] [CharZero Λ] in
 theorem mul_fermatQuotient (hF : ∀ x : Λ, (p : Λ) ∣ x ^ p - φ x) (g : MvPolynomial (Fin N) Λ) :
     (p : MvPolynomial (Fin N) Λ) * fermatQuotient hF g = expandMap (N := N) p φ g - g ^ p :=
   (Classical.choose_spec (dvd_expandMap_sub_pow hF g)).symm

@@ -50,6 +50,7 @@ theorem isGeneratedOn_starIdeal (hI : IdealSheafProperties k) (hL : OrdIsMonoidV
       exact subset_spanIn_of_isUnitIn_mem (Submodule.subset_span ⟨g, hg, rfl⟩) hug
     · exact spanIn_subset_self (hΓA.trans hAR₁)
 
+omit [FaithfulSMul k K] in
 theorem spanIn_spanIn_of_le {R₀ R₁ : Subalgebra k K} (hle : R₀ ≤ R₁) (S : Set K) :
     spanIn R₁ (spanIn R₀ S) = spanIn R₁ S := by
   apply Set.Subset.antisymm

@@ -50,6 +50,7 @@ theorem isLocalRing_of_mem_or_inv_mem {K : Type u} [Field K] [Algebra (Desingula
     rw [this]
     exact O.add_mem O.one_mem h
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] in
 theorem existsResidueMap : ExistsResidueMap.{u} p := by
   intro K _ _ O hO
   have : IsLocalRing O := isLocalRing_of_mem_or_inv_mem p hO.1

@@ -46,6 +46,7 @@ theorem totalDegree_le_of_coeff_eq_zero {R S : Type*} [CommSemiring R] [CommSemi
 theorem totalDegree_coeffReduction_le (a : MvPolynomial (Fin e) K₀) : (coeffReduction K₀ a).totalDegree ≤ a.totalDegree :=
   totalDegree_le_of_coeff_eq_zero a _ (fun I h => by rw [coeff_coeffReduction, h, subfieldResidue_zero])
 
+omit [IsUltrametricDist Ω] in
 theorem norm_prod_pow_le_one {s : Fin e → Ω} (hs : ∀ i, ‖s i‖ ≤ 1) (I : Fin e →₀ ℕ) :
     ‖I.prod fun i k => s i ^ k‖ ≤ 1 := by
   unfold Finsupp.prod

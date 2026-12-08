@@ -97,6 +97,7 @@ theorem isWeightedSum_of_mem_span {s : K'} (hs : s ∈ Submodule.span k (monomia
     refine Finset.sum_congr rfl fun p _ => ?_
     simp only [Pi.smul_apply, map_smul, smul_mul_assoc]
 
+omit [DecidableEq ι] in
 theorem mul_mem_monomialSet (hv : ∀ a, v a ≠ 0) {x y : K'} (hx : x ∈ monomialSet G i v) (hy : y ∈ monomialSet G i v) : x * y ∈ monomialSet G i v := by
   obtain ⟨l, e, f, hf, rfl⟩ := hx
   obtain ⟨l', e', f', hf', rfl⟩ := hy
@@ -104,6 +105,7 @@ theorem mul_mem_monomialSet (hv : ∀ a, v a ≠ 0) {x y : K'} (hx : x ∈ monom
   rw [map_mul, monomial_add hv]
   ring
 
+omit [DecidableEq ι] in
 theorem one_mem_monomialSet : (1 : K') ∈ monomialSet G i v := ⟨0, 0, 1, G.one, by simp [monomial_zero]⟩
 
 theorem adjoin_monomialSet_eq_span (hv : ∀ a, v a ≠ 0) :

@@ -27,6 +27,7 @@ variable {Λ κ : Type u} [CommRing Λ] [IsLocalRing Λ] [Field κ] [CharP κ p]
   (pu : (untiltSide hB bx h).HasCenters V) (pt : (tiltSide hB bx h).HasCenters V)
 
 include hB hAC in
+omit [FaithfulSMul Λ K] in
 theorem exists_untiltPoint_tiltPoint_of_corresponds {ju jt : D.S →+* WittVector p O} (hu : LiesOnChart V D.C ju)
     (hc : Corresponds V D.C ju ((WittVector.constantCoeff).comp jt)) :
     ∃ (P : UntiltPoint V Λ K t) (τP : TiltPoint V κ Kb), D.IsChartLift V P ju ∧

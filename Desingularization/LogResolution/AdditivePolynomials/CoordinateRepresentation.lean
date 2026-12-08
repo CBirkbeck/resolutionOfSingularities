@@ -45,6 +45,7 @@ noncomputable def frameActionPolynomial (C : S.CoordinateFrame) (δ : S.AA ≃+*
 
 variable [CompleteSpace P]
 
+omit [CompleteSpace P] in
 lemma nonempty_coordinateRepresentation : Nonempty S.CoordinateRepresentation := by
   choose r p h eq using fun l => S.exists_eq_sum_smul_expansion_of_mem_span _ (S.coord l)
   exact ⟨⟨r, p, h, eq⟩⟩

@@ -92,9 +92,11 @@ omit [IsUltrametricDist P] in
 lemma norm_coeff_exponentResiduePart_le {F : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hF : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs F) (m : ℕ) (I : Fin j →₀ ℕ) :
     ‖coeff I (exponentResiduePart (p := p) a m F)‖ ≤ Desingularization.NonarchimedeanAnalysis.supNorm F := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm hF _
 
+omit [IsUltrametricDist P] in
 lemma isBounded_exponentResiduePart {F : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hF : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs F) (m : ℕ) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (exponentResiduePart (p := p) a m F) :=
   Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_of_norm_coeff_le (norm_coeff_exponentResiduePart_le a hF m)
 
+omit [IsUltrametricDist P] in
 lemma supNorm_exponentResiduePart_le {F : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hF : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs F) (m : ℕ) : Desingularization.NonarchimedeanAnalysis.supNorm (exponentResiduePart (p := p) a m F) ≤ Desingularization.NonarchimedeanAnalysis.supNorm F :=
   Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg F) (norm_coeff_exponentResiduePart_le a hF m)
 

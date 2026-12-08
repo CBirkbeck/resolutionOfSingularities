@@ -45,6 +45,7 @@ variable {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] {K₀ : Subfield 
 
 noncomputable scoped instance instNormedAlgebraSubfield (Kc : Subfield Ω) : NormedAlgebra Kc Ω := normedAlgebraSubfield Kc
 
+omit [IsUltrametricDist Ω] in
 theorem aeval_mem_adjoinClosure (a : MvPolynomial (Fin e) K₀) : MvPolynomial.aeval s a ∈ adjoinClosure K₀ s :=
   adjoinSubfield_le_adjoinClosure (PowerSpanApproximation.aeval_mem_of_le (E := adjoinSubfield K₀ s) le_sup_left
     (fun i => le_sup_right (a := K₀) (Subfield.subset_closure ⟨i, rfl⟩)) a)

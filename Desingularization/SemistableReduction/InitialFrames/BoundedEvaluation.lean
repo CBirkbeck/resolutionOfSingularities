@@ -74,6 +74,7 @@ lemma evalBounded_congr {f g : MvPowerSeries (Fin m) Q} (hf : Desingularization.
     evalBounded hO ζ f hf = evalBounded hO ζ g (h ▸ hf) := by subst h; rfl
 
 include hζ in
+omit [CompleteSpace Q] [IsUltrametricDist H] [CompleteSpace H] in
 lemma eq_of_evalBounded_eq {f g : MvPowerSeries (Fin m) Q} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (hg : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g)
     (h : evalBounded hO ζ f hf = evalBounded hO ζ g hg) : f = g := by
   have h0 : evalBounded hO ζ (f - g) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sub hf hg) = 0 := by rw [evalBounded_sub hO ζ hf hg, h, sub_self]
@@ -86,9 +87,11 @@ variable {τ : Fin m → MvPowerSeries (Fin m) Q} (hτ : ∀ l, CoeffsNormLeOne 
 noncomputable def substSeriesImage (l : Fin m) : H := evalBounded hO ζ (τ l) (UniversalPolydiscs.TateAlgebraEvaluation.IsRestricted.isBounded (hτR l))
 
 include hζ hτ in
+omit [IsUltrametricDist Q] [CompleteSpace Q] [IsUltrametricDist H] [CompleteSpace H] in
 lemma norm_substSeriesImage_le_one (l : Fin m) : ‖substSeriesImage hO ζ hτR l‖ ≤ 1 := by
   rw [substSeriesImage, norm_evalBounded hO ζ hζ]; exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le zero_le_one (hτ l)
 
+omit [CompleteSpace Q] [IsUltrametricDist H] [CompleteSpace H] in
 lemma evalBounded_aeval (p : MvPolynomial (Fin m) Q) :
     evalBounded hO ζ (MvPolynomial.aeval τ p) (UniversalPolydiscs.TateAlgebraEvaluation.IsRestricted.isBounded (UniversalPolydiscs.TateAlgebraEvaluation.isRestricted_aeval hτR p)) =
       MvPolynomial.eval₂ (constEmbedding hO ζ) (substSeriesImage hO ζ hτR) p := by

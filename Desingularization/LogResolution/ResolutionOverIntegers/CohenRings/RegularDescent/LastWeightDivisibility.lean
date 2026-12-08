@@ -33,6 +33,7 @@ theorem dvd_last_weight_of_away {j : ℕ} {G : TorusGrading Λ K (j + 1)} {C x :
   have := dvd_sub h1 (dvd_mul_of_dvd_right h2 (k : ℤ))
   simpa using this
 
+omit [FaithfulSMul Λ K] in
 theorem exists_sub_mul_zpow_mem_spanIn {j : ℕ} {G : TorusGrading Λ K (j + 1)} {C x : Subalgebra Λ K} {r : ℕ} {xp : Fin r → K} {d : ℕ}
     (hd : 0 < d) (hdiv : ∀ (l : Fin (j + 1) → ℤ) (a : K), a ∈ C → a ∈ G.pc l → IsUnitIn x a → (d : ℤ) ∣ l (Fin.last j))
     (hN : HomogeneousNonUnitsMemSpan G C x xp) {ν : K} {wν : Fin (j + 1) → ℤ} (hνC : ν ∈ C) (hνi : ν⁻¹ ∈ C) (hν0 : ν ≠ 0)

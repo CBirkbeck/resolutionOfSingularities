@@ -38,6 +38,7 @@ theorem toFun_prod_pow_pos {K : Type u} [Field K] [Algebra k K] (w : GlobalPrese
     rw [pow_succ, w.mul _ (w.R.pow_mem (hmem _) n) _ (hmem _)]
     exact mul_pos ih (hpos _)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem toFun_pos_of_div_mem_of_mem_tube (hL : CommutativeAlgebraHypotheses k) (A : LocalizedFrame k) {Ξ₁ : IdealSheaf k A.K} (hΞ : A.F.IsAdmissibleIdeal A.space Ξ₁) {ζ : A.Point} (hζ : ζ ∈ A.F.tube A.space)
     {Rc y : Subalgebra k A.K} (hRc : Rc ∈ A.space) (hcRc : ζ.HasCenterOn Rc) (hcy : ζ.HasCenterOn y) {j : A.K} (hj : j ∈ Rc)
     (hj0 : j ≠ 0) (hyj : ∀ a ∈ Ξ₁ Rc, a / j ∈ y) : 0 < ζ.v j := by

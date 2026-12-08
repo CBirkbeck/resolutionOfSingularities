@@ -17,6 +17,7 @@ omit [DecidableEq G] in
 @[simp] theorem counit_single (l : G) (b : B) : counit (single l b : AddMonoidAlgebra B G) = b := by
   simp [counit]
 
+omit [DecidableEq G] in
 theorem counit_eq_sum (f : AddMonoidAlgebra B G) : counit f = f.coeff.sum (fun _ b => b) := by
   conv_lhs => rw [← sum_coeff_single f]
   rw [Finsupp.sum, Finsupp.sum, map_sum]
@@ -37,9 +38,11 @@ def weightPiece (ρ : B →+* AddMonoidAlgebra B G) (l : G) : AddSubgroup B wher
 omit [DecidableEq G] in
 theorem mem_weightPiece_iff {ρ : B →+* AddMonoidAlgebra B G} {l : G} {b : B} : b ∈ weightPiece ρ l ↔ ρ b = single l b := Iff.rfl
 
+omit [DecidableEq G] in
 theorem one_mem_weightPiece (ρ : B →+* AddMonoidAlgebra B G) : (1 : B) ∈ weightPiece ρ 0 := by
   rw [mem_weightPiece_iff, map_one]; rfl
 
+omit [DecidableEq G] in
 theorem mul_mem_weightPiece (ρ : B →+* AddMonoidAlgebra B G) {l l' : G} {a b : B} (ha : a ∈ weightPiece ρ l)
     (hb : b ∈ weightPiece ρ l') : a * b ∈ weightPiece ρ (l + l') := by
   rw [mem_weightPiece_iff] at *

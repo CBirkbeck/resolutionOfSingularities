@@ -87,6 +87,7 @@ theorem seenLocus_rationalIdealPow (s : StableModel F) (a : RationalIdeal F) (q 
   exact isMonomiallyBoundedAt_idealPow_iff h s a q.1.num.toNat (by omega) w
 
 include h in
+omit [FaithfulSMul Λ K] in
 theorem mem_seenLocus_of_logNorm_eq_near (s : StableModel F) (a b J J' : RationalIdeal F) (x y : ℝ) (w : NormSphere F) (ha : w ∈ principalLocusLevelZero s a) (hb : w ∈ principalLocusLevelZero s b)
     (hx : x < logNorm a w - logNorm b w) (hy : logNorm a w - logNorm b w < y)
     (hJJ : ∀ w', x < logNorm a w' - logNorm b w' → logNorm a w' - logNorm b w' < y → logNorm J w' = logNorm J' w')

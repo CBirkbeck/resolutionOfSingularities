@@ -52,6 +52,7 @@ variable {B : Subalgebra k Ω}
 omit [IsUltrametricDist Ω] in
 theorem evalAt_eq_eval₂ (p : MvPolynomial (Fin N) B) : evalAt B a p = eval₂ (B.val : B →+* Ω) a p := rfl
 
+omit [IsUltrametricDist Ω] in
 theorem evalAt_eq_sum (p : MvPolynomial (Fin N) B) :
     evalAt B a p = ∑ d ∈ p.support, ((p.coeff d : B) : Ω) * ∏ i ∈ d.support, a i ^ d i := by
   rw [evalAt_eq_eval₂, eval₂_eq]; rfl
@@ -61,8 +62,10 @@ theorem evalMapped_eq_sum (φ : B →ₐ[k] Ω) (p : MvPolynomial (Fin N) B) :
     evalMapped φ a p = ∑ d ∈ p.support, φ (p.coeff d) * ∏ i ∈ d.support, a i ^ d i := by
   rw [evalMapped, coe_eval₂Hom, eval₂_eq]; rfl
 
+omit [IsUltrametricDist Ω] in
 theorem evalAt_C (b : B) : evalAt B a (C b) = b := by rw [evalAt_eq_eval₂, eval₂_C]; rfl
 
+omit [IsUltrametricDist Ω] in
 theorem evalAt_X (i : Fin N) : evalAt B a (X i : MvPolynomial (Fin N) B) = a i := by rw [evalAt_eq_eval₂, eval₂_X]
 
 omit [IsUltrametricDist Ω] in

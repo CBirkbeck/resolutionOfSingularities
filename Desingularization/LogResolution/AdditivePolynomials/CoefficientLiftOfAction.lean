@@ -53,6 +53,7 @@ def IsCoeffLiftOfAction (D : ℕ → C → C) (x : C) (p : Polynomial P) : Prop 
 variable (hD : IsLiftedGaAction K' C D)
 include hD
 
+omit [IsUltrametricDist P] in
 lemma isCoeffLiftOfAction_one : IsCoeffLiftOfAction D 1 1 := by
   refine ⟨by simp, coeffsNormLeOne_one, fun m => ?_⟩
   rcases Nat.eq_zero_or_pos m with rfl | hm

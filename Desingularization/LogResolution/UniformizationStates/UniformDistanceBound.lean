@@ -9,6 +9,7 @@ namespace Desingularization.LogResolution.AlgClosedValuedFields.UnitFractions
 
 variable {M : Type u} [NormedField M] [IsUltrametricDist M] {K' : Subfield M} {e : ℕ} {s : Fin e → M}
 
+omit [IsUltrametricDist M] in
 lemma exists_common_denominator_of_isUnitFraction {ι : Type*} [Fintype ι] (σ : ι → M) (hσ : ∀ i, IsUnitFraction K' s (σ i)) :
     ∃ (a : ι → MvPolynomial (Fin e) K') (h : MvPolynomial (Fin e) K'),
       ‖aeval s h‖ = 1 ∧ ∀ i, σ i = aeval s (a i) / aeval s h := by

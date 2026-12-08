@@ -39,6 +39,7 @@ theorem toFun_prod (w : LocalSeminorm k K) {ι : Type*} (s : Finset ι) (g : ι 
       w.mul _ (h a (Finset.mem_insert_self a s)) _ (prod_mem fun i hi => h i (Finset.mem_insert_of_mem hi)),
       ih fun i hi => h i (Finset.mem_insert_of_mem hi)]
 
+omit [FaithfulSMul k K] in
 theorem toFun_eq_zero_of_mem_spanIn (w : LocalSeminorm k K) {A : Subalgebra k K} (hA : A ≤ w.R) {T : Set K} (hT : T ⊆ A)
     (h : ∀ g ∈ T, w.v g = 0) {x : K} (hx : x ∈ spanIn A T) : w.v x = 0 := by
   have hx' : x ∈ Submodule.span A T := hx

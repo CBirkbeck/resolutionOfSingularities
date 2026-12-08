@@ -30,6 +30,7 @@ theorem mem_coarseGrading_of_mem {i : ι} {x : A} (h : x ∈ 𝒜 i) : x ∈ coa
   have : i ≠ i' := fun e => hi' (e ▸ rfl)
   exact decompose_of_mem_ne 𝒜 h this
 
+omit [DecidableEq ι'] in
 theorem decompose_mem_coarseGrading (x : A) (i : ι) : (decompose 𝒜 x i : A) ∈ coarseGrading 𝒜 f (f i) :=
   mem_coarseGrading_of_mem (decompose 𝒜 x i).2
 

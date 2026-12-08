@@ -98,6 +98,7 @@ omit [IsLocalRing k] [CharZero k] [Fact (Desingularization.LogResolution.Existen
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.LogBlowupTube.HomogeneousCoherentIdeals.isHomogeneousCoherent_unitIdeal {I : IdealSheaf k L} (hI : IsHomogeneousCoherent G Y I) : IsHomogeneousCoherent G Y unitIdeal :=
   ⟨((Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.ToricExtension.idealSheafProperties k).ops hI.1 hI.1).2.2.2.2, ((Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.ToricExtension.idealSheafProperties k).ops_inv hI.1 hI.2 hI.2).2.2.2.2⟩
 
+omit [IsLocalRing k] [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.LogBlowupTube.HomogeneousCoherentIdeals.isHomogeneousCoherent_levelIdeal {π lam : IdealSheaf k L} (hl : IsHomogeneousCoherent G Y lam) (hp : IsHomogeneousCoherent G Y π) (u : ℕ) : IsHomogeneousCoherent G Y (Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.levelIdeal π lam unitIdeal u 16) :=
   isHomogeneousCoherent_idealAdd (isHomogeneousCoherent_idealPow hl 16) (isHomogeneousCoherent_idealMul (isHomogeneousCoherent_idealPow (isHomogeneousCoherent_unitIdeal hl) 16) (isHomogeneousCoherent_idealPow hp u))
 

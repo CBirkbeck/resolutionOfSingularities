@@ -10,6 +10,7 @@ variable {k K : Type u} [Field k] [Field K] [Algebra k K] {S : Scheme.{u}} [IsIn
 section
 variable {U : S.Opens} (hU : IsAffineOpen U) (hne : genericPoint S ∈ U)
 
+omit [QuasiSeparatedSpace ↥S] in
 theorem imageOfClosedPoint_mem_preimage (hne : genericPoint S ∈ U) : imageOfClosedPoint S ∈ fromNormalization S ⁻¹ᵁ U := by
   show fromNormalization S (imageOfClosedPoint S) ∈ U
   rw [fromNormalization_imageOfClosedPoint]; exact hne

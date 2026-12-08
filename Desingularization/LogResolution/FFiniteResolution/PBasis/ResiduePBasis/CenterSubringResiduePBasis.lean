@@ -24,6 +24,7 @@ theorem coe_sum_pMonomial_mul_pow_intermediateField {ι : Type} [Fintype ι] [De
   simp only [map_mul, map_pow, Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.ResiduePIndependence.map_pMonomial] at this
   exact this
 
+omit [IsScalarTower ↥κ ↥(restrict w L).valuationSubring ↥L] in
 theorem centerSubring_residuePBasis_of_isPBasis {ι : Type} [Fintype ι] [DecidableEq ι]
     (k1 : IntermediateField κ (ResidueField (Desingularization.restrict w L).valuationSubring))
     (hin : ∀ x : centerLocalizationSubring w D, centerLocalizationToResidueField w L D hD x ∈ k1)

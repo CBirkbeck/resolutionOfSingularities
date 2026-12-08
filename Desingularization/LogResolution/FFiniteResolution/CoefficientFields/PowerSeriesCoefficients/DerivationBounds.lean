@@ -326,6 +326,7 @@ theorem derivation_sum_apply {ι : Type*} (s : Finset ι) (D : ι → Derivation
 
 end DerivationPBasis
 
+omit [Fact (Nat.Prime p)] in
 theorem distToPthPowersLeSupDerivation_of_existsDerivationBound (hExistsDerivationBound : ExistsDerivationBoundOfDistToPthPowers.{u} p) : DistToPthPowersLeSupDerivation.{u} p := by
   intro K _ _ v m t isLog hB hlog hle d hd a
   set S := Finset.univ.sup (fun i => v (d i a))

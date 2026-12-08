@@ -7,6 +7,7 @@ open MvPolynomial
 variable {E : Type*} [NormedField E] [IsUltrametricDist E] {p : ℕ} [Fact p.Prime] [CharP E p]
 variable {K' : Subfield E} {j m : ℕ} {u : Fin j → K'} {w : Fin m → E}
 
+omit [IsUltrametricDist E] [CharP E p] in
 lemma norm_digitMonomial_le_one (hu : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p u) {a : ℕ} (D : Fin a → Fin j → Fin p) :
     ‖digitMonomial u D‖ ≤ 1 := by
   rw [digitMonomial, norm_prod]

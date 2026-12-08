@@ -93,6 +93,7 @@ theorem adjoinTuple_map_le_adjoin_range_evalThroughPoint (j : Ω ≃ₐ[k] Ω) (
     rw [← e]; exact memC _
 
 set_option maxHeartbeats 600000 in
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem isGaussTuple_append_mul_of_liesOver (j : Ω ≃ₐ[k] Ω) (hj : ∀ z, ‖j z‖ = ‖z‖) (hja : ∀ i, j (a i) = a i) (P : Point Z)
     (hP : LiesOver Z ((j : Ω →ₐ[k] Ω).comp (centerSubalgebraSupAdjoin Z.R₁ a).val) P) (s : Fin X.e → Ω) (hs : IsGenericParam Z P s) :
     IsGaussTuple (normValuation Ω) (Z.Qb.fieldRange.map (j : Ω →ₐ[k] Ω)).val (Fin.append a fun i => s i * P.2 0) 1 := by

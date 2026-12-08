@@ -69,6 +69,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   refine ⟨h1, h2, fun hn => ?_⟩
   rw [h3, (D.S.e.ker ⟨x, hx⟩).2 hn, map_zero]
 
+omit [IsNoetherianRing Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.TowerResidueMap.towerResidueMap_mem_piece_zero {y : D.S.KY} (hy : y ∈ D.S.e.η) (h1 : y ∈ D.ym.η) (h2 : D.ym.ρ ⟨y, h1⟩ ∈ D.xm.η) :
     D.xm.ρ ⟨_, h2⟩ ∈ (D.XT.FX D.j).G.pc 0 := by
   obtain ⟨h1', h2', h3⟩ := exists_towerResidueMap_eq_tower_inclusion D ⟨y, hy⟩
@@ -81,6 +82,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.EmbeddedPointData.radiusExponent
   omega
 
+omit [IsNoetherianRing Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.TowerResidueMap.isUnitIn_towerGenericPoint_coordinate (i : Fin D.j) : IsUnitIn D.xm.η (D.ym.T i) := by
   obtain ⟨hT, hπ⟩ := mem_and_boundaryIdeal_eq_spanIn_coordinate_pow D _ D.xm.mem i
   have h1 := D.xm.off

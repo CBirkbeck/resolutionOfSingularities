@@ -32,6 +32,7 @@ theorem CoeffsMemClosure.of_C {e : ℕ} {c : Ω} (hc : c ∈ closureSubfield K) 
   · exact hc
   · exact zero_mem _
 
+omit [IsUltrametricDist Ω] in
 theorem CoeffsMemClosure.one {e : ℕ} : CoeffsMemClosure K (1 : MvPolynomial (Fin e) Ω) := by
   rw [← C_1]
   exact CoeffsMemClosure.of_C (one_mem _)

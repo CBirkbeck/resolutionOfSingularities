@@ -65,6 +65,7 @@ lemma exists_bdd_jacobian_eq_det (F : Fin j → Desingularization.Nonarchimedean
     (Matrix.of fun a b => (⟨Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b (F a), Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_formalPartialDeriv (hF a) b⟩ : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.boundedSeries (Fin j) P))
   exact this.trans rfl
 
+omit [CompleteSpace P] in
 lemma isBdd_jacobian (F : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (hF : ∀ m, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (F m)) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian F) := by
   obtain ⟨D, hD, -⟩ := exists_bdd_jacobian_eq_det F hF
   rw [← hD]; exact D.2

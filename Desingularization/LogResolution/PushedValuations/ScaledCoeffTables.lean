@@ -43,6 +43,7 @@ omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem norm_coeff_additiveSystem_le_one (hGK : IsGaussTuple (normValuation Ω) K.val a 1) (t : Fin n) (l : Fin X.e) (j : Fin X.e ⊕ Fin X.e) (i : ℕ) :
     ‖(X.ψ t l j).coeff i‖ ≤ 1 := Desingularization.LogResolution.PushedBall.StableToricRefinement.FamilyEquivariance.CenterNormBounds.norm_le_one_of_mem_centerSubalgebraAdjoin X.C₂ hGK _ (X.ψ_mem t l j i).1
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem coeff_additiveSystem_mem_adjoinedField (Z : GaussExtension Y) (t : Fin n) (l : Fin X.e) (j : Fin X.e ⊕ Fin X.e) (i : ℕ) :
     (X.ψ t l j).coeff i ∈ FamilyEquivariance.adjoinedField Z :=
   (le_sup_left.trans le_sup_left : adjoinTuple K a ≤ FamilyEquivariance.adjoinedField Z) (mem_adjoinTuple_of_mem_centerSubalgebraAdjoin X.C₂ _ (X.ψ_mem t l j i).1)
@@ -53,6 +54,7 @@ noncomputable def scaledSourceCoeffTable (X : ChartTower p K a FF ℓA) (Y : Pus
 noncomputable def scaledTargetCoeffTable (X : ChartTower p K a FF ℓA) (Y : PushedValuationWithFamilies X) (t : Fin n) : Fin X.e → Fin X.e → ℕ → Ω :=
   fun l j i => targetCoeffTable X t id l j i * Y.u ^ (p ^ X.D - p ^ i)
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem norm_gaussVariable_lt_one : ‖Y.u‖ < 1 := by
   rw [norm_gaussVariable]; exact_mod_cast Y.ru_lt
 
@@ -79,6 +81,7 @@ theorem scaledTargetCoeffTable_leading (t : Fin n) : (Matrix.of fun l j => scale
 omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem norm_det_leadingCoeffMatrix (t : Fin n) : ‖(leadingCoeffMatrix X t).det‖ = 1 := (X.ψ_lead t).2
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem additiveSystemEval_scaled_eq_zero (hp : 0 < p) (t : Fin n) (s τ : Fin X.e → Ω) (hsys : ∀ l, additiveSystemValue p (X.ψ t l) id s τ = 0) :
     ∀ l, additiveSystemEval p X.D (scaledSourceCoeffTable X Y t) (fun j => s j * Y.u) l + additiveSystemEval p X.D (scaledTargetCoeffTable X Y t) (fun j => τ j * Y.u) l = 0 := by
   intro l

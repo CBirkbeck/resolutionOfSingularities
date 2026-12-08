@@ -18,6 +18,7 @@ theorem subset_of_isTaylorCoeffIdeal {K : Type u} [Field K] [Algebra k K] {π a 
   intro f hf; rw [e]
   exact subset_span ⟨f, hf, 0, by rw [MvPowerSeries.coeff_zero_eq_constantCoeff_apply, h0]⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem sSup_image_taylorCoeffIdeal_le_of_mem_link (H : Hypotheses k) (hS : PrincipalizationCalculus k) (hPt : SeminormPointProperties k) (hI : CoherentIdealProperties k) (A : LocalizedFrame k) (σ I I₁ a MI : Desingularization.LogRegularModels.IdealSheaf k A.K)
     (hσ : A.IsStable σ) (hI0 : A.IsStable I) (hI₁ : A.IsStable I₁) (ha : A.IsStable a)
     (heq : ∀ w ∈ A.F.link, Desingularization.LogRegularModels.idealNorm A.space σ w ≤ Real.exp (-1) * Desingularization.LogRegularModels.idealNorm A.space A.unitIdeal w → HasNeighborhoodOnLink A.F (A.BoundsMutually I A.unitIdeal) w)

@@ -168,6 +168,7 @@ lemma coeff_eq_apply (f : MvPowerSeries σ R) (K : σ →₀ ℕ) : coeff K f = 
 omit [DecidableEq σ] in
 lemma formalInverse_apply (m : σ) (K : σ →₀ ℕ) : formalInverse E A B m K = newtonIterate E A B (K.degree + 1) m K := rfl
 
+omit [DecidableEq σ] in
 lemma coeff_formalInverse (m : σ) (K : σ →₀ ℕ) :
     coeff K (formalInverse E A B m) = coeff K (newtonIterate E A B (K.degree + 1) m) := by
   rw [coeff_eq_apply, coeff_eq_apply, formalInverse_apply]
@@ -212,6 +213,7 @@ lemma hasOrderAtLeast_two_subst_nonlinearPart (m : σ) (G : σ → MvPowerSeries
   have := this K (by omega)
   rwa [map_sub, h0, sub_zero] at this
 
+omit [DecidableEq σ] in
 lemma hasOrderAtLeast_one_newtonStep (G : σ → MvPowerSeries σ R) (hG : ∀ i, HasOrderAtLeast 1 (G i)) (m : σ) :
     HasOrderAtLeast 1 (newtonStep E A B G m) := by
   refine hasOrderAtLeast_sum _ _ fun l _ => HasOrderAtLeast.smul _ ((hasOrderAtLeast_one_X l).sub ?_)

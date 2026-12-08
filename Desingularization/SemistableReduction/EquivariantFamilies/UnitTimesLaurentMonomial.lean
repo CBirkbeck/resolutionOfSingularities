@@ -41,6 +41,7 @@ theorem isUnitTimesLaurentMonomial_inv (hinv : ∀ f ∈ S, ‖f‖ = 1 → f⁻
   refine ⟨e⁻¹, hinv e he he1, by rw [norm_inv, he1, inv_one], -a, ?_⟩
   simp only [mul_inv, Pi.neg_apply, zpow_neg, Finset.prod_inv_distrib]
 
+omit [IsUltrametricDist Ω] in
 theorem isUnitTimesLaurentMonomial_zpow (hx : ∀ i, x i ≠ 0) (hinv : ∀ f ∈ S, ‖f‖ = 1 → f⁻¹ ∈ S) {f : Ω} (hf : IsUnitTimesLaurentMonomial S x f) (n : ℤ) :
     IsUnitTimesLaurentMonomial S x (f ^ n) := by
   have hn : ∀ m : ℕ, IsUnitTimesLaurentMonomial S x (f ^ m) := by
@@ -51,6 +52,7 @@ theorem isUnitTimesLaurentMonomial_zpow (hx : ∀ i, x i ≠ 0) (hinv : ∀ f �
   · simpa using hn m
   · rw [zpow_neg, zpow_natCast]; exact isUnitTimesLaurentMonomial_inv hinv (hn m)
 
+omit [IsUltrametricDist Ω] in
 theorem isUnitTimesLaurentMonomial_prod (hx : ∀ i, x i ≠ 0) {ι : Type*} (s : Finset ι) (f : ι → Ω) (hf : ∀ i ∈ s, IsUnitTimesLaurentMonomial S x (f i)) :
     IsUnitTimesLaurentMonomial S x (∏ i ∈ s, f i) := by
   classical

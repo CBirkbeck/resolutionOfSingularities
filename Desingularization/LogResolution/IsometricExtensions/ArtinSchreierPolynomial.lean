@@ -59,6 +59,7 @@ lemma evalPoint_comp {w u : Fin j → Desingularization.NonarchimedeanAnalysis.P
     evalPoint (fun m => Desingularization.NonarchimedeanAnalysis.Polydisc.comp w (u m)) a = evalPoint u (evalPoint w a) := by
   funext m; exact evalTsum_comp hw ha (HasIntegralCoeffs.hasBoundedCoeffs (hu m).1)
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma evalPoint_X (a : Fin j → P) : evalPoint (fun m => (X m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) a = a := by
   funext m; exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_X a m
 
@@ -98,6 +99,7 @@ lemma natDegree_artinSchreierPoly (c y : P) : (artinSchreierPoly p c y).natDegre
   rw [e, Polynomial.natDegree_sub_eq_left_of_natDegree_lt (by rwa [Polynomial.natDegree_X_pow]),
     Polynomial.natDegree_X_pow]
 
+omit [IsUltrametricDist P] in
 lemma artinSchreierPoly_ne_zero (c y : P) : artinSchreierPoly p c y ≠ 0 := by
   intro h; have := natDegree_artinSchreierPoly (p := p) c y; rw [h, Polynomial.natDegree_zero] at this
   exact hp.out.ne_zero this.symm

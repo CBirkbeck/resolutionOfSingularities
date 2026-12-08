@@ -113,6 +113,7 @@ lemma IsGenericTuple.algebraicIndependent (fS : (AlgebraicIndependent.matroid L 
   exact (algebraicIndependent_subtype_range hinj).1
     (AlgebraicIndependent.matroid_indep_iff.1 hI)
 
+omit [IsAlgClosed κ] in
 lemma isGenericTuple_of_algebraicIndependent {y : ι → κ} (h : AlgebraicIndependent (closureField L S) y) : IsGenericTuple L S y :=
   eRk_union_range_of_algebraicIndependent h
 
@@ -121,6 +122,7 @@ lemma IsGenericTuple.comp (fS : (AlgebraicIndependent.matroid L κ).IsRkFinite S
     (hf : Function.Injective f) : IsGenericTuple L S (y ∘ f) :=
   isGenericTuple_of_algebraicIndependent ((h.algebraicIndependent fS).comp f hf)
 
+omit [IsAlgClosed κ] in
 lemma exists_isGenericTuple (hinf : ¬ (AlgebraicIndependent.matroid L κ).IsRkFinite univ)
     (fS : (AlgebraicIndependent.matroid L κ).IsRkFinite S) (ι : Type*) [Fintype ι] :
     ∃ y : ι → κ, IsGenericTuple L S y := by

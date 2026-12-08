@@ -15,6 +15,7 @@ omit [IsUltrametricDist E] [Fact (Nat.Prime p)] [CharP E p] in
 lemma reducedMonomial_mem (I : Fin j → Fin p) : reducedMonomial u I ∈ K' :=
   K'.prod_mem fun i _ => K'.pow_mem (u i).2 _
 
+omit [IsUltrametricDist E] [Fact (Nat.Prime p)] [CharP E p] in
 lemma digitMonomial_mem {a : ℕ} (D : Fin a → Fin j → Fin p) : digitMonomial u D ∈ K' :=
   K'.prod_mem fun t _ => K'.pow_mem (reducedMonomial_mem u _) _
 
@@ -30,6 +31,7 @@ lemma digitMonomial_cons {a : ℕ} (I : Fin j → Fin p) (D : Fin a → Fin j �
 omit [IsUltrametricDist E] [Fact (Nat.Prime p)] [CharP E p] in
 lemma digitMonomial_fin_zero (D : Fin 0 → Fin j → Fin p) : digitMonomial u D = 1 := by simp [digitMonomial]
 
+omit [IsUltrametricDist E] in
 lemma sum_digitMonomial_succ_eq_sum_reducedMonomial {a : ℕ} (c : (Fin (a + 1) → Fin j → Fin p) → E) :
     ∑ D, digitMonomial u D * c D ^ (p ^ (a + 1)) =
       ∑ I, reducedMonomial u I * (∑ D : Fin a → Fin j → Fin p, digitMonomial u D * c (Fin.cons I D) ^ (p ^ a)) ^ p := by

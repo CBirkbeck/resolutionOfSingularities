@@ -64,6 +64,7 @@ lemma formalPartialDeriv_X (l c : Fin j) : Desingularization.NonarchimedeanAnaly
     have := congrArg (fun F => F l) h
     simp [Finsupp.single_apply, Ne.symm hlc] at this
 
+omit [CompleteSpace P] in
 lemma isPolydiscAutomorphism_translateSubst {a : Fin j → P} (ha : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a) : Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydiscAutomorphism (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst a) := by
   obtain ⟨ρ, h0, h1, hr⟩ := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.exists_lt_one_forall_norm_le ha
   refine Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.isPolydiscAutomorphism_of_isAdmissibleSubst h1 (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.isAdmissibleSubst_translateSubst h1.le hr) ?_

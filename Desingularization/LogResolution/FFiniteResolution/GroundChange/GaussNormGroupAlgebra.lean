@@ -38,6 +38,7 @@ omit [IsUltrametricDist N] in
 lemma gaussNorm_le {f : AddMonoidAlgebra N ℝ} {C : ℝ≥0} (h : ∀ γ, weightedCoeff f γ ≤ C) : gaussNorm f ≤ C :=
   Finset.sup_le fun γ _ => h γ
 
+omit [IsUltrametricDist N] in
 lemma gaussNorm_zero : gaussNorm (0 : AddMonoidAlgebra N ℝ) = 0 := by
   refine le_antisymm (gaussNorm_le fun γ => ?_) zero_le
   simp [weightedCoeff]
@@ -51,6 +52,7 @@ lemma weightedCoeff_single (γ δ : ℝ) (b : N) :
   · rw [h]
   · simp
 
+omit [IsUltrametricDist N] in
 lemma gaussNorm_single (γ : ℝ) (b : N) : gaussNorm (AddMonoidAlgebra.single γ b) = ‖b‖₊ * expWeight γ := by
   refine le_antisymm (gaussNorm_le fun δ => ?_) ?_
   · rw [weightedCoeff_single]; split_ifs <;> simp
@@ -69,6 +71,7 @@ lemma gaussNorm_add_le (f g : AddMonoidAlgebra N ℝ) : gaussNorm (f + g) ≤ ma
     _ = max (weightedCoeff f γ) (weightedCoeff g γ) := by rw [max_mul_of_nonneg _ _ zero_le]; rfl
     _ ≤ max (gaussNorm f) (gaussNorm g) := max_le_max (weightedCoeff_le_gaussNorm f γ) (weightedCoeff_le_gaussNorm g γ)
 
+omit [IsUltrametricDist N] in
 lemma gaussNorm_pos {f : AddMonoidAlgebra N ℝ} (hf : f ≠ 0) : 0 < gaussNorm f := by
   have : f.coeff ≠ 0 := fun h => hf (AddMonoidAlgebra.coeff_injective (by rw [h]; rfl))
   obtain ⟨γ, hγ⟩ := Finsupp.support_nonempty_iff.2 this
@@ -302,6 +305,7 @@ lemma coeff_sum_single_eq_zero {n : ℕ} (b : Fin n → N) (γ : Fin n → ℝ) 
   refine Finset.sum_eq_zero fun i _ => ?_
   rw [AddMonoidAlgebra.coeff_single, Finsupp.single_apply, ite_eq_right (hδ i)]
 
+omit [IsUltrametricDist N] in
 lemma gaussNorm_sum_single {n : ℕ} (b : Fin n → N) (γ : Fin n → ℝ) (hγ : Function.Injective γ) :
     (gaussNorm (∑ i, AddMonoidAlgebra.single (γ i) (b i)) : ℝ) = ⨆ i, ‖b i‖ * Real.exp (γ i) := by
   set S := ∑ i, AddMonoidAlgebra.single (γ i) (b i)
@@ -902,6 +906,7 @@ omit [IsUltrametricDist N] in
 private lemma isLowerTriangular_map {Ω : Type u} [Field Ω] (ι : N →+* Ω) {X : Matrix (Fin m) (Fin m) N} (h : IsLowerTriangular X) :
     IsLowerTriangular (X.map ι) := fun a l hal => by rw [Matrix.map_apply, h a l hal, map_zero]
 
+omit [IsUltrametricDist N] in
 private lemma forallIsometricEmbeddingPairs_norm_sub_mul_inv_le (hcp : ∀ a, 0 < c a) (K : Subfield N) (M B : Matrix (Fin m) (Fin m) N) (hMl : IsLowerTriangular M)
     (hMd : ∀ a, M a a ∈ K ∧ M a a ≠ 0) (hBl : IsLowerTriangular B) (hBK : ∀ a l, B a l ∈ K)
     (hdB : ∀ a, B a a = M a a)

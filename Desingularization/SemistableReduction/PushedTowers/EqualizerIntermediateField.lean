@@ -30,6 +30,7 @@ theorem eqOn_adjoinTuple {L : IntermediateField k Ω} {m : ℕ} {x : Fin m → �
   intro f hf
   exact hle hf
 
+omit [IsUltrametricDist Ω] in
 theorem adjoinTuple_adjoinTuple_eq_append (L : IntermediateField k Ω) {m s : ℕ} (b : Fin m → Ω) (u : Fin s → Ω) :
     adjoinTuple (adjoinTuple L b) u = adjoinTuple L (Fin.append b u) := by
   apply le_antisymm

@@ -35,6 +35,7 @@ noncomputable def coordNumeratorMem (k : Fin r) : unitImageSubmonoid u₁ := ⟨
 
 noncomputable def coordRatio (k : Fin r) : LocalizationAtUnitImage u₁ := IsLocalization.mk' _ (ofChartAlgebra p c₁ J₁ r₁ (coordNumerator hC k)) (coordDenominatorMem hC k)
 
+omit [Fact (Nat.Prime p)] in
 lemma isUnit_coordRatio (k : Fin r) : IsUnit (coordRatio hC k) := by
   refine isUnit_iff_exists_inv.mpr ⟨IsLocalization.mk' (LocalizationAtUnitImage u₁) (ofChartAlgebra p c₁ J₁ r₁ (coordDenominator hC k)) (coordNumeratorMem hC k), ?_⟩
   rw [coordRatio, ← IsLocalization.mk'_mul, IsLocalization.mk'_eq_iff_eq_mul, one_mul, Submonoid.coe_mul]
@@ -79,6 +80,7 @@ lemma localizationLift_localizationMk_mul (x : TorsorAlgebra p c₁.C J₁ r₁)
 omit [Fact (Nat.Prime p)] in
 lemma localizationLift_algebraMap (x : TorsorAlgebra p c₁.C J₁ r₁) : localizationLift u₁ (algebraMap _ _ x) = u₁ x := IsLocalization.lift_eq _ _
 
+omit [Fact (Nat.Prime p)] in
 lemma localizationLift_chartElementFraction (s₂ : c₂.A) : localizationLift u₁ (chartElementFraction hC s₂) = u₂ (ofChartAlgebra p c₂ J₂ r₂ s₂) := by
   have h1 := localizationLift_localizationMk_mul (u₁ := u₁) (ofChartAlgebra p c₁ J₁ r₁ (reprNumerator hC s₂)) (reprDenominatorMem hC s₂)
   have h2 := hC.cS (reprNumerator hC s₂) (reprDenominator hC s₂) s₂ 1 (by rw [chartElement_one, mul_one, chartElement_mul_reprDenominator])

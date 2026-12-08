@@ -53,6 +53,7 @@ variable (L : LocalAlgebraInputs k) (Fm : CubeTorusBallProperties k) (Cc : NormC
 variable {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {T : B.K} {N ν : ℕ} {I a b : Desingularization.LogRegularModels.IdealSheaf k A.K}
 include L Fm Cc h4
 
+omit [Desingularization.PerfectBaseField k] in
 theorem mem_tube_openSet_and_isGoodAtCenter (M : CubeRoundData A B i T N ν I a b) (hI : A.IsStable I) (ha : A.IsStable a) (hb : A.IsStable b) {w : A.Point} (hw : w ∈ A.F.link)
     (hO : A.ModelBoundsTaylorNorm M.s a w ∧ A.ModelBoundsTaylorNorm M.s b w ∧ maxDerivNorm A.F M.s I (ν + 1) w = ballSup A.F M.s I 1 w) :
     w ∈ A.F.tube M.V ∧ IsLogRegularAtCenterOnBlowup A.F M.s w ∧ IsLogRegularAtCenterOnBlowup A.F M.s₂ w ∧ A.BoundsMutually M.s M.s₂ w ∧ A.ModelBoundsTaylorNorm M.s₂ a w ∧ A.ModelBoundsTaylorNorm M.s₂ b w ∧

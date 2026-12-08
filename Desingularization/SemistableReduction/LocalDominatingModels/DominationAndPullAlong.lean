@@ -181,6 +181,7 @@ theorem exists_dominates_map_of_isOneVariableCube (hc : IsOneVariableCube A B i 
   obtain ⟨R, hR, hd, -⟩ := h
   exact ⟨R, hR, hd⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem pullback_pullAlong (L : LocalAlgebraInputs k) (hc : IsOneVariableCube A B i T N) {R₁} (h₁ : R₁ ∈ B.space) {z} (hz : BirationalAlgebra.IsLocalSubalgebra z)
     (hd : Desingularization.LogRegularModels.Dominates z R₁) (J : Desingularization.LogRegularModels.IdealSheaf k A.K) : Desingularization.LogRegularModels.pullback B.space (pullAlong i A.space J) z = pullAlong i A.space J z := by
   obtain ⟨R₀, h₀, d₀⟩ := exists_dominates_map_of_isOneVariableCube hc h₁
@@ -188,6 +189,7 @@ theorem pullback_pullAlong (L : LocalAlgebraInputs k) (hc : IsOneVariableCube A 
     pullAlong_eq_spanIn_image_of_dominates L.var A.F.var h₀ hz (dominates_trans hd d₀)]
   exact congrArg (fun N : Submodule z B.K => (N : Set B.K)) (span_coe_span_of_le hd.1 (i '' J R₀))
 
+omit [Desingularization.PerfectBaseField k] in
 theorem span_pullAlong_ne_bot (L : LocalAlgebraInputs k) {R₀} (h₀ : R₀ ∈ A.space) {z : Subalgebra k B.K} (hz : BirationalAlgebra.IsLocalSubalgebra z)
     (hd : Desingularization.LogRegularModels.Dominates z (R₀.map i)) {J} (hJ : Desingularization.LogRegularModels.IsCoherentIdeal A.space J) : span z (pullAlong i A.space J z) ≠ ⊥ := by
   obtain ⟨-, T', -, -, hTJ, -, f, hf, hf0⟩ := exists_finite_generators_of_isCoherentIdeal L (isOpenSubspace_of_subset A.F.inv subset_rfl) hJ h₀
@@ -197,6 +199,7 @@ theorem span_pullAlong_ne_bot (L : LocalAlgebraInputs k) {R₀} (h₀ : R₀ ∈
   rw [h, mem_bot, map_eq_zero] at this
   exact hf0 this
 
+omit [Desingularization.PerfectBaseField k] in
 theorem toFun_eq_idealNorm_of_isRestriction (L : LocalAlgebraInputs k) {u : B.Point} {w : A.Point} (hw : IsRestriction i u w) {z} (hz : u.HasCenter z) {R₀}
     (h₀ : R₀ ∈ A.space) (hd : Desingularization.LogRegularModels.Dominates z (R₀.map i)) {J} (hJ : Desingularization.LogRegularModels.IsCoherentIdeal A.space J) {f}
     (hf : pullAlong i A.space J z = Desingularization.LogRegularModels.spanIn z {f}) : u.v f = A.idealNorm J w ∧ f ∈ z := by
@@ -240,6 +243,7 @@ omit [Desingularization.PerfectBaseField k] in
 theorem mem_of_isOneVariableCube (Fm : CubeTorusBallProperties k) (hc : IsOneVariableCube A B i T N) {R₁} (h₁ : R₁ ∈ B.space) : T ∈ R₁ :=
   ((Fm.cubeProperties A B i Unit _ _ hc).2.2.2.2.2.1 ()).2 R₁ h₁ |>.1
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isStable_wallIdeal (Fm : CubeTorusBallProperties k) (C : NormCalculus k) (hc : IsOneVariableCube A B i T N) {a b} (ha : A.IsStable a) (hb : A.IsStable b) (M : ℕ) :
     B.IsStable (principalIdeal (T ^ M)) ∧ B.IsStable (wallIdeal i A.space T M a b) := by
   have hT : B.IsStable (principalIdeal (T ^ M)) := by

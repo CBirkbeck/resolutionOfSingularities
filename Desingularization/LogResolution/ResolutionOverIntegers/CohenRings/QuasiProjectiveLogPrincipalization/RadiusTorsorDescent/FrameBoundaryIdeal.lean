@@ -43,6 +43,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   obtain ⟨A, _, hRA, _⟩ := hV.pt hW hR
   exact (hB.spec_iff.1 hRA).1
 
+omit [IsDomain k] [IsLocalRing k] [IsNoetherianRing k] [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.IdealNormEquality.isPrincipalAt_boundaryIdeal_frame [FaithfulSMul k K] (hB : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ChartAxioms k) (hV : VarietyProperties k) :
     ∀ R ∈ (T.X' (i+2)).F.X, IsPrincipalAt (T.X' (i+2)).F.π R := by
   have : FaithfulSMul k (T.Kf (i+2)) := by

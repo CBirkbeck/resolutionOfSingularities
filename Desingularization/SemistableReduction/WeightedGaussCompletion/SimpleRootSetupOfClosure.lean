@@ -58,6 +58,7 @@ end ResidueFieldFrameSetup
 namespace ResidueFieldFrameSetup
 variable (Z : ReductionSetup p KK)
 
+omit [Fact (Nat.Prime p)] [CompleteSpace KK] [CharP KK p] in
 theorem norm_sum_le_one_of_matrixDistLe (M' : Matrix (Fin Z.F.m) (Fin Z.F.m) Z.K') (hWi : MatrixDistLe M' Z.F.M 1) (a : Fin Z.F.m) :
     ‖∑ l, ((M' a l : Z.K') : KK) * Z.h l‖ ≤ 1 := by
   rw [sum_mul_generators_eq_of_frameMatrix]
@@ -65,6 +66,7 @@ theorem norm_sum_le_one_of_matrixDistLe (M' : Matrix (Fin Z.F.m) (Fin Z.F.m) Z.K
   rw [norm_mul]
   exact mul_le_one₀ (hWi a b).1 (norm_nonneg _) (Z.x_le b)
 
+omit [Fact (Nat.Prime p)] [CompleteSpace KK] [CharP KK p] in
 theorem norm_coeff_le_norm_sum_frame (M' : Matrix (Fin Z.F.m) (Fin Z.F.m) Z.K') (K1 : Subfield Z.K')
     (hM' : IsLowerTriangularWithDiagIn K1 (fun a => Z.F.M a a) M') (hWi : MatrixDistLe M' Z.F.M 1) (c : Fin Z.F.m → KK)
     (hc : ∀ a, c a ∈ K1.map (baseFieldEmbedding Z)) (a : Fin Z.F.m) :

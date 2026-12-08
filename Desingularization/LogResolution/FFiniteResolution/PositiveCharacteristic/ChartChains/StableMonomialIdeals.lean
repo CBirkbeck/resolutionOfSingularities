@@ -82,6 +82,7 @@ theorem isStable_principalIdeal_prod (C : OrderCalculus k) (A : LocalizedFrame k
     rw [Finset.prod_insert ha, ← mulIdeal_principalIdeal_principalIdeal]
     exact ((C.see.st A).2.2 _ _ (h a) ih).1
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStable_principalIdeal_pow (C : OrderCalculus k) (A : LocalizedFrame k) (x : A.K) (h : A.IsStable (principalIdeal x)) (n : ℕ) : A.IsStable (principalIdeal (x ^ n)) := by
   have hh := isStable_principalIdeal_prod C A (Finset.range n) (fun _ => x) (fun _ => h)
   simpa using hh
@@ -94,6 +95,7 @@ theorem isStable_prodIdeal (hC : OrderCalculus k) (A : LocalizedFrame k) (l : Li
   | cons I l ih =>
     exact (((hC.see.st A).2.2 I (prodIdeal l) (h I (by simp)) (ih fun J hJ => h J (by simp [hJ])))).1
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isPrincipalAt_of_isPrincipalAt_prodIdeal (hC : OrderCalculus k) (A : LocalizedFrame k) {s : IdealSheaf k A.K} (hs : A.F.IsAdmissibleIdeal A.space s) {R : Subalgebra k A.K}
     (hR : R ∈ normalizedBlowup A.space s) (l : List (IdealSheaf k A.K)) (h : ∀ I ∈ l, A.IsStable I)
     (hp : IsPrincipalAt (pullback A.space (prodIdeal l)) R) : ∀ I ∈ l, IsPrincipalAt (pullback A.space I) R := by

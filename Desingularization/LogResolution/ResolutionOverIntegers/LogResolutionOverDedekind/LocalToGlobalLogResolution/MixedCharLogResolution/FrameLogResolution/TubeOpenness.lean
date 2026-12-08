@@ -18,6 +18,7 @@ omit [FaithfulSMul k K] in
 theorem le_localizationAt (A : Subalgebra k K) (q : Ideal A) : A ≤ localizationAt A q :=
   fun _ hx => Algebra.subset_adjoin (Or.inl hx)
 
+omit [FaithfulSMul k K] in
 theorem le_of_mem_spec {A R : Subalgebra k K} (h : R ∈ spec A) : A ≤ R := by
   obtain ⟨q, -, rfl⟩ := h; exact le_localizationAt A q
 
@@ -34,6 +35,7 @@ omit [FaithfulSMul k K] in
 theorem isUnitIn_mul {R : Subalgebra k K} {a b : K} (ha : IsUnitIn R a) (hb : IsUnitIn R b) : IsUnitIn R (a * b) :=
   ⟨mul_mem ha.1 hb.1, mul_ne_zero ha.2.1 hb.2.1, by rw [mul_inv]; exact mul_mem ha.2.2 hb.2.2⟩
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_prod {R : Subalgebra k K} {ι : Type*} (s : Finset ι) (g : ι → K) (h : ∀ i ∈ s, IsUnitIn R (g i)) :
     IsUnitIn R (∏ i ∈ s, g i) := by
   classical
@@ -47,6 +49,7 @@ omit [FaithfulSMul k K] in
 theorem isUnitIn_of_not_mem_nonUnitsIn {O : Subalgebra k K} {b : K} (hb : b ∈ O) (hn : b ∉ nonUnitsIn O) : IsUnitIn O b := by
   by_contra h; exact hn ⟨hb, h⟩
 
+omit [FaithfulSMul k K] in
 theorem localizationAt_le_of_forall_mem_nonUnitsIn {B O : Subalgebra k K} {q : Ideal B} (hBO : B ≤ O)
     (h : ∀ b : B, (b : K) ∈ nonUnitsIn O → b ∈ q) : localizationAt B q ≤ O := by
   refine Algebra.adjoin_le ?_

@@ -14,6 +14,7 @@ theorem C_inv_mul_map_mul_eq_of_map_eq_C_mul {k : Type u} [Field k] {K : Type u}
 
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem rankCodimAt_of_isRestrictionToClosure (hB : SubalgebraSpecProperties k) (hV : VarietyProperties k) (hM : ModelProperties k) (hC : ChainProperties k) (hSA : PowerSeriesMapProperties k) (hSnc : RegularParameterProperties k)
     (hRB : ClosureNormalizationProperties k) (hCB : TransverseCutProperties k) (hCA : CodimLEIffRankEverywhere k) (hWR : RestrictionWordsExist k)
     (A : BallAppending.LocalizedFrame k) (K' : Type u) [Field K'] [Algebra k K'] (F' : TorusVarietyWithBoundary k K' A.j) (c' : PresentationChain F' F'.X)

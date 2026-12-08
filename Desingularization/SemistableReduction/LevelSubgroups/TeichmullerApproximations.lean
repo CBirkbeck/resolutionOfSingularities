@@ -19,6 +19,7 @@ section
 variable {A : Subring P} {g : P → PowerSeries P} {δ : ℝ} (h : IsApproxHom A g δ)
 include h
 
+omit [IsUltrametricDist P] in
 theorem IsApproxHom.map_zero : CoeffsNormLE δ (g 0) := by
   have := h.add 0 0 InUnitBall.zero InUnitBall.zero
   rw [add_zero, sub_self, zero_sub] at this
@@ -102,6 +103,7 @@ include H
 omit [CharP P p] [Fact (Nat.Prime p)] in
 theorem TeichmullerLiftHypotheses.seriesGenerator_mem_and_coeffsNormLE_one (i : Fin s) : zs i ∈ restrictedSeries N ∧ CoeffsNormLE 1 (zs i) := isRestrictedGaussNormLE_iff.1 (H.zs i).1
 
+omit [CharP P p] [Fact (Nat.Prime p)] in
 theorem TeichmullerLiftHypotheses.boundedMonomial_mem_and_coeffsNormLE_one (I : Fin s → Fin p) : boundedMonomial zs I ∈ restrictedSeries N ∧ CoeffsNormLE 1 (boundedMonomial zs I) :=
   ⟨prod_mem fun i _ => pow_mem (H.seriesGenerator_mem_and_coeffsNormLE_one i).1 _, coeffsNormLE_one_prod _ _ fun i _ => by simpa using (H.seriesGenerator_mem_and_coeffsNormLE_one i).2.pow (I i : ℕ)⟩
 

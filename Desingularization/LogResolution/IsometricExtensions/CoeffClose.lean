@@ -77,6 +77,7 @@ lemma norm_coeff_comp_sub_comp_le [CompleteSpace P] {ρ ε : ℝ} (hρ0 : 0 ≤ 
   have := coeffClose_monomialSubst hε (fun m => (hτ m).1) (fun m => (hτ' m).1) h I J
   rwa [map_sub] at this
 
+omit [IsUltrametricDist P] in
 lemma isAdmissibleSubst_X {ρ : ℝ} (hρ0 : 0 ≤ ρ) : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst ρ (fun m => (X m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) := fun m =>
   ⟨hasIntegralCoeffs_X m, by simpa using hρ0⟩
 

@@ -55,6 +55,7 @@ theorem exists_mem_tensorSpectrum_of_mem_closedApproxSpectrum {s : Finset N} {z 
   obtain ⟨⟨w, z'⟩, ⟨hw, -⟩, rfl⟩ := hz
   exact ⟨w, hw, fun u => extendFromAdjoinFinset_apply_adjoinFinsetTensorInclusion s _ u⟩
 
+omit [IsUltrametricDist N] [IsUltrametricDist N'] in
 theorem ofReal_comp_mem_closedApproxSpectrum {x : N ⊗[C] N' → ℝ} (hx : x ∈ tensorSpectrum C N N') (s : Finset N) :
     (fun t => ENNReal.ofReal (x t)) ∈ closedApproxSpectrum C N' s := by
   classical
@@ -66,6 +67,7 @@ theorem ofReal_comp_mem_closedApproxSpectrum {x : N ⊗[C] N' → ℝ} (hx : x �
     rw [h.choose_spec]
   · simp only [extendFromAdjoinFinset, dite_eq_right h]
 
+omit [IsUltrametricDist N] [IsUltrametricDist N'] in
 theorem closedApproxSpectrum_subset_of_subset {s s' : Finset N} (hss : s ⊆ s') : closedApproxSpectrum C N' s' ⊆ closedApproxSpectrum C N' s := by
   classical
   intro z hz

@@ -34,6 +34,7 @@ omit [DecidableEq ι] in
 theorem intMonomial_ne_zero (t : ι → K) (ht0 : ∀ i, t i ≠ 0) (γ : ι → ℤ) : intMonomial t γ ≠ 0 :=
   Finset.prod_ne_zero_iff.2 fun i _ => zpow_ne_zero _ (ht0 i)
 
+omit [DecidableEq ι] in
 theorem intMonomial_eq_mul_pow_of_eq_add_mul (t : ι → K) (ht0 : ∀ i, t i ≠ 0) (q : ℕ) {γ γ₀ δ : ι → ℤ} (h : ∀ i, γ i = γ₀ i + q * δ i) :
     intMonomial t γ = intMonomial t γ₀ * intMonomial t δ ^ q := by
   have : γ = γ₀ + q • δ := funext fun i => by rw [h i]; simp
@@ -212,6 +213,7 @@ variable {t : ι → K}
 def IsSumOfPowMulMonomials (S : Set K) (G : AddSubmonoid (ι → ℤ)) (t : ι → K) (q : ℕ) (x : K) : Prop :=
   ∃ s : Multiset (K × (ι → ℤ)), (∀ z ∈ s, z.1 ∈ S ∧ z.2 ∈ G) ∧ x = (s.map (powMulMonomial t q)).sum
 
+omit [DecidableEq ι] in
 theorem isSumOfPowMulMonomials_mul (ht0 : ∀ i, t i ≠ 0) {S : Subring K} {G : AddSubmonoid (ι → ℤ)} {q : ℕ} {x y : K}
     (hx : IsSumOfPowMulMonomials S G t q x) (hy : IsSumOfPowMulMonomials S G t q y) : IsSumOfPowMulMonomials S G t q (x * y) := by
   obtain ⟨s, hs, rfl⟩ := hx

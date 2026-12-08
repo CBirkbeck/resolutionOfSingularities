@@ -58,6 +58,7 @@ end
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] (p : ℕ) [hp : Fact p.Prime] [CharP P p]
 
+omit [IsUltrametricDist P] in
 theorem exists_subst_eq_of_artinSchreier_solution {π c β ρ γ κ : P} {H g q e y : PowerSeries P} {B : ℝ}
     (hπ : π ≠ 0) (hc : c * π ^ p = 1) (hρ0 : ρ ≠ 0) (hρ : ρ ^ p = β) (hγ : γ * β = ρ)
     (hγ1 : ‖γ‖ < 1) (hB : 0 ≤ B) (hg : ∀ n, ‖PowerSeries.coeff n g‖ ≤ B) (hq : CoeffsNormLeOne q)

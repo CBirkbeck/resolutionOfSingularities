@@ -135,6 +135,7 @@ noncomputable def mapAdjoinPoint (hT : ∀ h ∈ H₀, φ h ∈ T) (Γ : T →�
     (Algebra.adjoin k (H₀ : Set L)).map ϑ →ₐ[k] Ω :=
   (Γ.comp (restrictAdjoin φ H₀ T hT)).comp (adjoinEquivMap ϑ H₀).symm.toAlgHom
 
+omit [IsUltrametricDist Ω] [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem mapAdjoinPoint_adjoinEquivMap (hT : ∀ h ∈ H₀, φ h ∈ T) (Γ : T →ₐ[k] Ω) (x : Algebra.adjoin k (H₀ : Set L)) :
     mapAdjoinPoint φ ϑ H₀ T hT Γ (adjoinEquivMap ϑ H₀ x) = Γ ⟨φ x, adjoin_le_comap φ H₀ T hT x.2⟩ := by
   show Γ (restrictAdjoin φ H₀ T hT ((adjoinEquivMap ϑ H₀).symm (adjoinEquivMap ϑ H₀ x))) = _
@@ -157,6 +158,7 @@ omit [IsUltrametricDist Ω] [Desingularization.LogResolution.IsPerfectPrimeField
 theorem map_adjoin_eq_adjoin_image : (Algebra.adjoin k (H₀ : Set L)).map ϑ = Algebra.adjoin k ((fun f => ϑ f) '' (H₀ : Set L)) :=
   AlgHom.map_adjoin ϑ _
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem centerRing_eq_centerSubalgebra_map_adjoin {K : IntermediateField k Ω} (C' : ValuationChart (normValuation Ω) K)
     (hC' : (C'.R : Set Ω) = centerLocalization (normValuation Ω) (Algebra.adjoin k ((fun f => ϑ f) '' (H₀ : Set L)))) :
     C'.R = centerSubalgebra (normValuation Ω) ((Algebra.adjoin k (H₀ : Set L)).map ϑ) :=

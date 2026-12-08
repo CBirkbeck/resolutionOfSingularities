@@ -82,6 +82,7 @@ theorem existsUnique_isCenterOnModel (L : CommutativeAlgebraHypotheses k) : ∀ 
   intro K _ _ j F s w hs hw
   exact existsUnique_isCenterInBlowup L.localResolutionHypotheses hw hs
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem dominates_iff_isPrincipalAt_of_isCenterOnModel (L : CommutativeAlgebraHypotheses k) : ∀ {K : Type u} [Field K] [Algebra k K] {j} {F : TorusVarietyWithBoundary k K j} {s s' w R S}, F.IsAdmissibleIdeal F.X s → F.IsAdmissibleIdeal F.X s' →
     w ∈ F.tube F.X → IsCenterOnBlowup F s w R → IsCenterOnBlowup F s' w S → (Dominates S R ↔ IsPrincipalAt (pullback F.X s) S) := by
   intro K _ _ j F s s' w R S hs hs' hw hR hS
@@ -92,6 +93,7 @@ theorem dominates_iff_isPrincipalAt_of_isCenterOnModel (L : CommutativeAlgebraHy
   · intro d; exact IsPrincipalSubmodule.of_le d.1 (C.isPrincipalSubmodule_of_isCenterInBlowup L.localResolutionHypotheses hs hR)
   · intro p; exact dominates_of_le hR.2 hS.2 (C.le_of_isPrincipalSubmodule L.localResolutionHypotheses hs hR hS p)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isPrincipalAt_mulIdeal_iff (L : CommutativeAlgebraHypotheses k) : ∀ {K : Type u} [Field K] [Algebra k K] {j} {F : TorusVarietyWithBoundary k K j} {s a b R}, F.IsAdmissibleIdeal F.X s → F.IsAdmissibleIdeal F.X a →
     F.IsAdmissibleIdeal F.X b → R ∈ normalizedBlowup F.X s → (IsPrincipalAt (pullback F.X (mulIdeal a b)) R ↔ IsPrincipalAt (pullback F.X a) R ∧ IsPrincipalAt (pullback F.X b) R) := by
   intro K _ _ j F s a b R hs ha hb hR
@@ -114,6 +116,7 @@ theorem isPrincipalAt_mulIdeal_iff (L : CommutativeAlgebraHypotheses k) : ∀ {K
     exact ⟨⟨x, hx⟩, ⟨y, hy⟩⟩
   · rintro ⟨p, q⟩; exact p.mul q
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isPrincipalAt_of_dominates (L : CommutativeAlgebraHypotheses k) : ∀ {K : Type u} [Field K] [Algebra k K] {j} {F : TorusVarietyWithBoundary k K j} {s s' a R S}, F.IsAdmissibleIdeal F.X s → F.IsAdmissibleIdeal F.X s' →
     R ∈ normalizedBlowup F.X s → S ∈ normalizedBlowup F.X s' → Dominates S R → IsPrincipalAt (pullback F.X a) R → IsPrincipalAt (pullback F.X a) S := by
   intro K _ _ j F s s' a R S hs hs' hR hS d hp
@@ -125,6 +128,7 @@ theorem isPrincipalAt_of_dominates (L : CommutativeAlgebraHypotheses k) : ∀ {K
   rw [isPrincipalAt_iff_isPrincipalSubmodule eS]
   exact IsPrincipalSubmodule.of_le d.1 hp
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_monomial_pullback_eq_spanIn_of_isPrincipalAt (L : CommutativeAlgebraHypotheses k) : ∀ {K : Type u} [Field K] [Algebra k K] {j} {F : TorusVarietyWithBoundary k K j} {s a R}, F.IsAdmissibleIdeal F.X s → F.IsAdmissibleIdeal F.X a →
     R ∈ normalizedBlowup F.X s → IsPrincipalAt (pullback F.X a) R → ∃ m ∈ monomials (pullback F.X F.π) R, pullback F.X a R = spanIn R {m} ∧
       ∀ w ∈ F.tube {R}, idealNorm F.X a w = w.v m := by
@@ -163,6 +167,7 @@ theorem exists_monomial_pullback_eq_spanIn_of_isPrincipalAt (L : CommutativeAlge
       nlinarith [w.nonneg r, w.nonneg g]
     · exact (mem_and_toFun_le_of_mem_span c sub pos.le hle g gN).2
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem modelControlsIdealAt_of_isPrincipalAtCenter (L : CommutativeAlgebraHypotheses k) : ∀ {K : Type u} [Field K] [Algebra k K] {j} {F : TorusVarietyWithBoundary k K j} {s a w}, BoundaryIdealPrincipal F → F.IsAdmissibleIdeal F.X s →
     F.IsAdmissibleIdeal F.X a → w ∈ F.tube F.X → IsLogRegularAtCenter F s w → IsPrincipalAtCenter F s a w → ModelControlsIdealAt F s a w := by
   intro K _ _ j F s a w hπ hs ha hw hg hpa
@@ -174,6 +179,7 @@ theorem modelControlsIdealAt_of_isPrincipalAtCenter (L : CommutativeAlgebraHypot
   rw [isPrincipalAt_iff_isPrincipalSubmodule (C.pullback_eq_span hR'.2 le a)] at pR'
   exact C.modelControlsIdealAt_of_isMonomialSubmodule L.localResolutionHypotheses hs ha hR' gR (C.isMonomialSubmodule_of_isPrincipalSubmodule hπ ha hR'.2 le pR')
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem pullback_subset_iff_idealNorm_le (L : CommutativeAlgebraHypotheses k) : ∀ {K : Type u} [Field K] [Algebra k K] {j} {F : TorusVarietyWithBoundary k K j} {s a b R w}, F.IsAdmissibleIdeal F.X s →
     F.IsAdmissibleIdeal F.X a → F.IsAdmissibleIdeal F.X b → R ∈ normalizedBlowup F.X s → IsPrincipalAt (pullback F.X (addIdeal a b)) R → w ∈ F.tube {R} →
     (pullback F.X b R ⊆ pullback F.X a R ↔ idealNorm F.X b w ≤ idealNorm F.X a w) := by

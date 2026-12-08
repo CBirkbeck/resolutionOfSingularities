@@ -9,6 +9,7 @@ omit [FaithfulSMul k K] in
 theorem coe_ne_zero_of_not_mem {A : Subalgebra k K} {p : Ideal A} {b : A} (hb : b ∉ p) : (b : K) ≠ 0 :=
   fun h => hb (by rw [show b = 0 from Subtype.ext h]; exact zero_mem _)
 
+omit [FaithfulSMul k K] in
 theorem mem_localizationAt_iff {A : Subalgebra k K} {p : Ideal A} (hp : p.IsPrime) {x : K} :
     x ∈ localizationAt A p ↔ ∃ a b : A, b ∉ p ∧ x = a / b := by
   have h1 : (1 : A) ∉ p := (Ideal.ne_top_iff_one p).1 hp.ne_top
@@ -31,6 +32,7 @@ theorem mem_localizationAt_iff {A : Subalgebra k K} {p : Ideal A} (hp : p.IsPrim
     rw [div_eq_mul_inv]
     exact mul_mem (le_localizationAt A p a.2) (Algebra.subset_adjoin (Or.inr ⟨b, hb, rfl⟩))
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_localizationAt {A : Subalgebra k K} {p : Ideal A} {b : A} (hb : b ∉ p) : IsUnitIn (localizationAt A p) (b : K) :=
   ⟨le_localizationAt _ p b.2, coe_ne_zero_of_not_mem hb, Algebra.subset_adjoin (Or.inr ⟨b, hb, rfl⟩)⟩
 

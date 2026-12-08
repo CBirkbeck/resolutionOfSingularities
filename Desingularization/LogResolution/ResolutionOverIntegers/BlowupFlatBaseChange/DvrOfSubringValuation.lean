@@ -24,6 +24,7 @@ omit [IsNoetherianRing ↥C] in
 theorem mem_subringValuationLEIdeal_iff (hv : ∀ c : C, v (c : K) ≤ 1) {γ : Γ₀} {c : C} :
     c ∈ subringValuationLEIdeal C v hv γ ↔ v (c : K) ≤ γ := Iff.rfl
 
+omit [IsNoetherianRing ↥C] in
 theorem subringValuationLEIdeal_lt_of_lt (hv : ∀ c : C, v (c : K) ≤ 1) {γ γ' : Γ₀} (h : γ < γ') (c : C)
     (hc : v (c : K) = γ') : subringValuationLEIdeal C v hv γ < subringValuationLEIdeal C v hv γ' := by
   refine lt_of_le_of_ne (fun a ha => le_trans ((mem_subringValuationLEIdeal_iff hv).mp ha) h.le) ?_

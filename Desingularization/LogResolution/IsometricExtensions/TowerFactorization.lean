@@ -14,6 +14,7 @@ lemma hasIntegralCoeffs_X (m : Fin j) : Desingularization.NonarchimedeanAnalysis
   rw [coeff_X]
   split_ifs <;> simp
 
+omit [IsUltrametricDist P] in
 lemma isPolydiscAutomorphism_X : Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydiscAutomorphism (fun m => (X m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) :=
   ⟨fun m => ⟨hasIntegralCoeffs_X m, by simp⟩, by rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.jacobian_X]; simp⟩
 

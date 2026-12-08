@@ -38,6 +38,7 @@ lemma evalFrame_eq_evalSeriesVia {m : ℕ} (ι : E →+* Pf) (x : Fin m → Pf) 
   unfold evalFrame Desingularization.NonarchimedeanAnalysis.evalTsum evalSeriesVia monomialValue
   simp only [coeff_map]
 
+omit [IsUltrametricDist E] [IsUltrametricDist Pf] in
 lemma evalFrame_coe {m : ℕ} (ι : E →+* Pf) (x : Fin m → Pf) (Q : MvPolynomial (Fin m) E) :
     evalFrame ι x (Q : MvPowerSeries (Fin m) E) = MvPolynomial.eval₂ ι x Q := by
   rw [evalFrame_eq_evalSeriesVia, evalSeriesVia_coe]
@@ -51,6 +52,7 @@ lemma evalFrame_one {m : ℕ} (ι : E →+* Pf) (x : Fin m → Pf) : evalFrame �
 lemma evalFrame_X {m : ℕ} (ι : E →+* Pf) (x : Fin m → Pf) (l : Fin m) : evalFrame ι x (X l) = x l := by
   rw [← MvPolynomial.coe_X, evalFrame_coe, MvPolynomial.eval₂_X]
 
+omit [IsUltrametricDist E] in
 lemma isRestricted_X {m : ℕ} (l : Fin m) : Desingularization.NonarchimedeanAnalysis.IsRestricted (X l : MvPowerSeries (Fin m) E) := by
   rw [← MvPolynomial.coe_X]; exact isRestricted_coe _
 

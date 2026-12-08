@@ -15,9 +15,11 @@ omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem mem_centerSubalgebraAdjoin_of_mem_sup (C : ValuationChart (normValuation Ω) K) (b : Fin M → Ω) {z : Ω} (hz : z ∈ C.R ⊔ Algebra.adjoin k (range b)) :
     z ∈ centerSubalgebraSupAdjoin C b := ⟨z, hz, 1, Subalgebra.one_mem _, by simp, by simp⟩
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem mem_centerSubalgebraAdjoin_of_mem_centerRing (C : ValuationChart (normValuation Ω) K) (b : Fin M → Ω) {z : Ω} (hz : z ∈ C.R) : z ∈ centerSubalgebraSupAdjoin C b :=
   mem_centerSubalgebraAdjoin_of_mem_sup C b ((le_sup_left : C.R ≤ _) hz)
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem apply_mem_centerSubalgebraAdjoin (C : ValuationChart (normValuation Ω) K) (b : Fin M → Ω) (i : Fin M) : b i ∈ centerSubalgebraSupAdjoin C b :=
   mem_centerSubalgebraAdjoin_of_mem_sup C b ((le_sup_right : Algebra.adjoin k (range b) ≤ _) (Algebra.subset_adjoin ⟨i, rfl⟩))
 

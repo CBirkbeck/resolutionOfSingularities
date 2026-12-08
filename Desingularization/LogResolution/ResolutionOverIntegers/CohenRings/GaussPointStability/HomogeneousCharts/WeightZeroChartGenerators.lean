@@ -78,6 +78,7 @@ theorem mem_span_weightZeroCharacterProducts_of_mem : ∀ x ∈ monomialChart H 
   | add x y _ _ hx hy => exact M.add_mem hx hy
   | mul x y _ _ hx hy => exact hmul x y hx hy
 
+omit [FaithfulSMul k K''] in
 theorem weightZeroCharacter_mem_comapBase {x : H.wt.ker} (hx : (x : ExponentLattice H.s H.cc) ∈ torificChartMonoid (positiveOrthant H.s) H.wt g) :
     weightZeroCharacter H x ∈ comapBase (K := K') (monomialChart H g) := by
   show IsScalarTower.toAlgHom k K' K'' (weightZeroCharacter H x) ∈ monomialChart H g
@@ -88,6 +89,7 @@ theorem comapBase_le_comapBase_monomialChart (hinv : Desingularization.LogResolu
 
 noncomputable def weightZeroChartGenerators : Set K' := (comapBase (K := K') E : Set K') ∪ weightZeroCharacter H '' {x | (x : ExponentLattice H.s H.cc) ∈ torificChartMonoid (positiveOrthant H.s) H.wt g}
 
+omit [FaithfulSMul k K''] in
 theorem comapBase_monomialChart_le_adjoin (hT : Transcendental K' T) :
     comapBase (K := K') (monomialChart H g) ≤ Algebra.adjoin k (weightZeroChartGenerators H g) := by
   intro x hx

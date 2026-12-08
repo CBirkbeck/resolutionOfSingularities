@@ -43,6 +43,7 @@ theorem pBasisConstCoeff_neg (hPB : Desingularization.LogResolution.ThickLocalUn
   rw [add_neg_cancel, pBasisConstCoeff_zero] at h
   exact (neg_eq_of_add_eq_zero_right h.symm).symm
 
+omit [CharP K p] in
 theorem pBasisConstCoeff_pow_mul_prod (hPB : Desingularization.LogResolution.ThickLocalUniformization.IsPBasis p (logCoordinates e y W)) (v : K) (γ : Fin r ⊕ Fin c ⊕ Fin d → Fin p) :
     pBasisConstCoeff p e y W hPB (v ^ p * ∏ i, logCoordinates e y W i ^ (γ i : ℕ)) = if γ = 0 then v else 0 := by
   classical

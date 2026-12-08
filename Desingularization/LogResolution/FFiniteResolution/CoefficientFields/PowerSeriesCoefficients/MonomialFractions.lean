@@ -291,6 +291,7 @@ theorem val_mem_ambientSubring {κ : Subfield Ω} {l : IntermediateField κ Ω} 
     ((s : l) : Ω) ∈ C.ambientSubring :=
   Subalgebra.mem_map.mpr ⟨_, s.2, rfl⟩
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem isMonomialInCompletion_of_isUnitTimesMonomial {κ : Subfield Ω} {l L : IntermediateField κ Ω} (Sp : CoordinateChart p w κ l) (C : CoordinateChart p w κ L)
     (hr : Desingularization.rationalRank (Desingularization.restrict w L) = Desingularization.rationalRank (Desingularization.restrict w l)) (hSpC : (Sp.ambientSubring : Set Ω) ⊆ C.ambientSubring)
     (hbdC : ∀ i, C.boundary p w i = Sp.boundary p w (Fin.cast hr i)) {g : l} (hg : Desingularization.IsUnitTimesMonomial Sp.S Sp.x g) :
@@ -315,6 +316,7 @@ theorem isMonomialInCompletion_of_isUnitTimesMonomial {κ : Subfield Ω} {l L : 
     congr 1
     exact (Fintype.prod_equiv (finCongr hr) _ _ (fun j => rfl)).symm
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem closure_le_monomialFractions_of_isDenRefinement {κ : Subfield Ω} {l : IntermediateField κ Ω} (S0 Sp : CoordinateChart p w κ l)
     (href : S0.IsDenRefinement p w Sp) (R : Subring Ω) (hw : ∀ y : R, w (y : Ω) ≤ 1) {r : ℕ} (x : Fin r → Ω)
     (hx0 : ∀ i, x i ≠ 0) (hSpR : (Sp.ambientSubring : Set Ω) ⊆ R) (hunitR : ∀ e ∈ R, w e = 1 → e⁻¹ ∈ R)

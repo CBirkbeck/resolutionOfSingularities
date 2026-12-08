@@ -92,6 +92,7 @@ theorem exists_dominated_mem_monomials_of_pullback_eq_span (hb : BirationalSubal
   rw [← hg, hpE]
   exact spanIn_mono hdom.1 _ hn
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_mem_eq_mul_of_forall_tube_le_idealNorm (hb : BirationalSubalgebras.SubalgebraSpecProperties k) (hV : BirationalSubalgebras.VarietyProperties k) (hI : BirationalSubalgebras.IdealSheafProperties k) (hvt : BirationalSubalgebras.ValuativeCriterion k) (hicl : BirationalSubalgebras.IntegralClosureProperties k)
     (hpt : BirationalSubalgebras.ValuativePointProperties k) (hset : BallAppending.IsBallLocalization A B i T N s V C c J') {E : IdealSheaf k B.K} (hE : B.F.IsAdmissibleIdeal B.space E)
     {z : Subalgebra k B.K} (hz : z ∈ C.X) {g : B.K} (hg : pullback B.space E z = spanIn z {g}) {f' : B.K}
@@ -120,6 +121,7 @@ theorem exists_mem_eq_mul_of_forall_tube_le_idealNorm (hb : BirationalSubalgebra
   obtain ⟨a, ha, e⟩ := (CubePullbackMonomials.mem_spanIn_singleton_iff z g f').1 hf'i
   exact ⟨a, ha, e⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem toFun_le_idealNorm_and_pos (hb : BirationalSubalgebras.SubalgebraSpecProperties k) (hV : BirationalSubalgebras.VarietyProperties k) (hI : BirationalSubalgebras.IdealSheafProperties k) (hicl : BirationalSubalgebras.IntegralClosureProperties k) (hpt : BirationalSubalgebras.ValuativePointProperties k)
     (hM : BirationalSubalgebras.ModelProperties k) (hlf : BallAppending.LocalizationProperties k) (hset : BallAppending.IsBallLocalization A B i T N s V C c J') {E : IdealSheaf k B.K}
     (hE : B.F.IsAdmissibleIdeal B.space E) {z : Subalgebra k B.K} (hz : z ∈ C.X) {g : B.K} (hg : pullback B.space E z = spanIn z {g})

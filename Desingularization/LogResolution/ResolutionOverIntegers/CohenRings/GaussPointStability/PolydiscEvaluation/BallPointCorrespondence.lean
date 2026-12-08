@@ -26,6 +26,7 @@ theorem apply_X_of_comp_mapQuotientMk (ξ : WittVector p O) (ψ : MvPowerSeries 
     Ψ (MvPowerSeries.X i) = Ideal.Quotient.mk _ (ψ (MvPowerSeries.X i)) := by
   rw [← hΨ, mapQuotientMk, MvPowerSeries.map_X]
 
+omit [CharP O p] [PerfectRing O p] in
 theorem span_apply_distinguishedPowerSeries {ξ : WittVector p O} {a₀ : O} {u : (WittVector p O)ˣ}
     (hξ : ξ = WittVector.teichmuller p a₀ + (p : WittVector p O) * u)
     (ψ : MvPowerSeries (Fin n) (WittVector p O) →ₐ[WittVector p O] WittVector p O) :

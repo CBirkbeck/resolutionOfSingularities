@@ -71,6 +71,7 @@ theorem exists_mem_spanIn_eq_singleton_of_eq_singleton {L : Subalgebra k K} (hL 
     refine ⟨c * (t / g), mul_mem hc hu.1, ?_⟩
     field_simp
 
+omit [FaithfulSMul k K] in
 theorem adjoin_div_le_of_subset_spanIn_singleton {R R' : Subalgebra k K} (h : R ≤ R') {J : Set K} {j : K} (hj : j ≠ 0)
     (hJ : J ⊆ spanIn R' {j}) : Algebra.adjoin k ((R : Set K) ∪ (fun f => f / j) '' J) ≤ R' := by
   rw [Algebra.adjoin_le_iff]
@@ -89,6 +90,7 @@ theorem eq_of_mem_spec_of_le_of_dominates {T R' Q : Subalgebra k K} (hR' : R' �
     (hQ : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsLocalSubalgebra Q) : R' = Q :=
   eq_of_mem_spec_of_dominates hQ (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.mem_spec_of_le_of_le hR' hTQ hd.1) hd
 
+omit [FaithfulSMul k K] in
 theorem subset_spanIn_singleton_of_dominates {Q R' : Subalgebra k K} (hQ : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsLocalSubalgebra Q) (hd : Dominates R' Q) {J : Set K}
     {t j : K} (ht : t ∈ J) (hj : j ∈ J) (hj0 : j ≠ 0) (hJQ : J ⊆ spanIn Q {t})
     (hJR : J ⊆ spanIn R' {j}) : J ⊆ spanIn Q {j} := by

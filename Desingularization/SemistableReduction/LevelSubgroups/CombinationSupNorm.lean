@@ -19,6 +19,7 @@ lemma bddAbove_range_norm_sum (c : Fin r → E) : BddAbove (Set.range fun I => �
   rw [norm_mul]
   exact mul_le_mul_of_nonneg_left (hB s I) (norm_nonneg _)
 
+omit [IsUltrametricDist E] in
 lemma norm_sum_le_combinationSupNorm (c : Fin r → E) (I : ι) : ‖∑ s, c s * A s I‖ ≤ combinationSupNorm A c := le_ciSup (bddAbove_range_norm_sum hB c) I
 
 omit hB [IsUltrametricDist E] in

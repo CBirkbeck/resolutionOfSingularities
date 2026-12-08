@@ -36,6 +36,7 @@ omit [IsUltrametricDist E] [CompleteSpace E] in
 lemma isRestricted_mapSubtypeSeries {c : MvPowerSeries (Fin m) K'} (hc : Desingularization.NonarchimedeanAnalysis.IsRestricted c) : Desingularization.NonarchimedeanAnalysis.IsRestricted (mapSubtypeSeries K' m c) :=
   fun δ hδ => hc δ hδ
 
+omit [CompleteSpace E] in
 lemma memTateAlgebra_evalTsum_mapSubtypeSeries {c : MvPowerSeries (Fin m) K'} (hc : Desingularization.NonarchimedeanAnalysis.IsRestricted c) :
     Desingularization.LogResolution.DeckTransformations.MemTateAlgebra K' w (Desingularization.NonarchimedeanAnalysis.supNorm c) (Desingularization.NonarchimedeanAnalysis.evalTsum w (mapSubtypeSeries K' m c)) :=
   ⟨mapSubtypeSeries K' m c, isRestricted_mapSubtypeSeries hc, fun I => ⟨(coeff I c).2, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm (hasBoundedCoeffs_of_isRestricted hc) I⟩, rfl⟩

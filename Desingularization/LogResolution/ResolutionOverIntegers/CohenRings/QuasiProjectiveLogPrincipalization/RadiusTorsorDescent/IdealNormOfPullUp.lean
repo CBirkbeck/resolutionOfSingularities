@@ -93,6 +93,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   intro R hR hd
   exact (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.ToricExtension.varietyProperties k).dom_eq F.var hR hmem hl hd (RadiusTorsor.dominates_refl _)
 
+omit [IsLocalRing k] [CharZero k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.PullUpTrace.idealNorm_pullUp_eq_idealNorm_restriction (hRadiusTorsor : IsRadiusTorsorVariable F F₂ T r₀) (hr : 0 < r₀) (hPr : ∀ R ∈ F.X, IsPrincipalAt F.π R)
     {J : IdealSheaf k K} (hJ : IsCoherentIdeal F.X J) {w' : LocalSeminorm k K₂} {R'₁ : Subalgebra k K₂} (hR'₁ : R'₁ ∈ F₂.X)
     (hc' : w'.IsCentredAt R'₁) : idealNorm F₂.X (pullToExtension F.X J) w' = idealNorm F.X J (Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.restrictToSubfield (K := K) w') := by

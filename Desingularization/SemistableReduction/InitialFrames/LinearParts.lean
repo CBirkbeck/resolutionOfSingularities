@@ -12,6 +12,7 @@ variable {m : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P]
 noncomputable def linearPart (ρ : Fin m → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P) : Matrix (Fin m) (Fin m) P :=
   Matrix.of fun a b => coeff (Finsupp.single b 1) (ρ a)
 
+omit [IsUltrametricDist P] in
 lemma coeff_single_one_monomialSubst_eq_zero {ρ : Fin m → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P} (h0 : ∀ a, constantCoeff (ρ a) = 0)
     (d : Fin m →₀ ℕ) (b : Fin m) (hd : ∀ a, d ≠ Finsupp.single a 1) :
     coeff (Finsupp.single b 1) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst ρ d) = 0 := by
@@ -59,6 +60,7 @@ lemma constantCoeff_partialDeriv (b : Fin m) (f : Desingularization.Nonarchimede
   rw [← coeff_zero_eq_constantCoeff_apply, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_formalPartialDeriv]
   simp
 
+omit [IsUltrametricDist P] in
 lemma constantCoeff_jacobian_eq_det_linearPart (ρ : Fin m → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P) : constantCoeff (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian ρ) = (linearPart ρ).det := by
   unfold Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian
   rw [RingHom.map_det]

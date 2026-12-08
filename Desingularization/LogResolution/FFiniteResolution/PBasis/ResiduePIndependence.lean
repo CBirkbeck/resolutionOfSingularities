@@ -435,6 +435,7 @@ def toFrobeniusModule (x : R) : FrobeniusModule p R := x
 omit [ExpChar R p] in
 theorem toFrobeniusModule_add (x y : R) : (toFrobeniusModule (x + y) : FrobeniusModule p R) = toFrobeniusModule x + toFrobeniusModule y := rfl
 
+omit [ExpChar R p] in
 theorem toFrobeniusModule_sum {ι : Type*} (s : Finset ι) (f : ι → R) : (toFrobeniusModule (∑ i ∈ s, f i) : FrobeniusModule p R) = ∑ i ∈ s, toFrobeniusModule (f i) := by
   classical
   induction s using Finset.induction_on with

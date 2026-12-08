@@ -15,6 +15,7 @@ noncomputable def residueThroughExtension : D.xm.η →ₐ[Λ] D.XT.KT (D.j + 1)
   P.fiberResidueMap.comp (((IsScalarTower.toAlgHom Λ D.H.K D.Hp.K).comp D.xm.η.val).codRestrict P.ξ
     (fun x => algebraMap_mem_fiberPoint P x.2))
 
+omit [IsNoetherianRing Λ] in
 theorem residueThroughExtension_apply (x : D.xm.η) : residueThroughExtension P x = P.fiberResidueMap ⟨_, algebraMap_mem_fiberPoint P x.2⟩ := rfl
 
 end Desingularization.LogResolution.ExistenceOfResolution.NormalizedBlowupCharts.DivisorConstruction.TorusGradingExtension

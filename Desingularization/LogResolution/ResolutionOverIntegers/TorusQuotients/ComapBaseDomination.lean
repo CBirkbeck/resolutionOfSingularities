@@ -12,6 +12,7 @@ variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k 
 omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem mem_comapBase {R' : Subalgebra k K'} {x : K} : x ∈ comapBase (K := K) R' ↔ algebraMap K K' x ∈ R' := Iff.rfl
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem isUnitIn_comapBase_iff {R' : Subalgebra k K'} {x : K} : IsUnitIn (comapBase (K := K) R') x ↔ IsUnitIn R' (algebraMap K K' x) := by
   unfold IsUnitIn
   rw [mem_comapBase, mem_comapBase, map_inv₀, map_ne_zero]
@@ -31,6 +32,7 @@ theorem dominates_comapBase {R' R0 : Subalgebra k K'} (h : Dominates R' R0) :
   have h0 : algebraMap K K' f ∈ nonUnitsIn R0 := ⟨hf, fun hu => hnu (isUnitIn_comapBase_iff.2 hu)⟩
   exact ⟨h.1 hf, fun hu => (h.2 h0).2 (isUnitIn_comapBase_iff.1 hu)⟩
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem isValuationSubalgebra_comapBase {O' : Subalgebra k K'} (h : IsValuationSubalgebra O') : IsValuationSubalgebra (comapBase (K := K) O') := by
   intro x
   rcases h (algebraMap K K' x) with h1 | h1
@@ -47,6 +49,7 @@ theorem isLocalSubalgebra_comapBase {R' : Subalgebra k K'} (h : IsLocalSubalgebr
     rw [isUnitIn_comapBase_iff, map_sub, map_one]
     exact h1
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem isNormal_comapBase {R' : Subalgebra k K'} (h : IsNormal R') : IsNormal (comapBase (K := K) R') := by
   intro x hx
   rw [mem_comapBase]
@@ -90,6 +93,7 @@ theorem pow_mem_piece {j : ℕ} (G : TorusGrading k K j) {u : K} {e : Fin j → 
     rw [pow_succ, succ_nsmul]
     exact G.mul _ _ _ _ ih hu
 
+omit [FaithfulSMul k K] in
 theorem zpow_mem_piece {j : ℕ} (G : TorusGrading k K j) {u : K} {e : Fin j → ℤ} (hu : u ∈ G.pc e) (n : ℤ) :
     u ^ n ∈ G.pc (n • e) := by
   cases n with

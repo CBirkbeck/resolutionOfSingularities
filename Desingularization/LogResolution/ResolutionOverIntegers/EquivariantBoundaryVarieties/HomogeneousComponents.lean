@@ -113,6 +113,7 @@ theorem component_mem_of_isHomogeneous {A : Subalgebra k K} (hA : G.IsHomogeneou
   · rw [DirectSum.of_eq_of_ne l a _ (Ne.symm hl)]
     exact A.zero_mem
 
+omit [FaithfulSMul k K] in
 theorem coeRingHom_apply_eq_sum (r : HomogeneousDirectSum G) [∀ (i : Fin j → ℤ) (x : G.pc i), Decidable (x ≠ 0)] :
     coeRingHom G r = ∑ a ∈ r.support, ((r a : G.pc a) : K) := by
   conv_lhs => rw [← DirectSum.sum_support_of r]

@@ -72,6 +72,7 @@ theorem mem_adjoinInverse_of_mem {A : Subalgebra k K} {h x : K} (hx : x ∈ A) :
 omit [FaithfulSMul k K] in
 theorem inv_mem_adjoinInverse (A : Subalgebra k K) (h : K) : h⁻¹ ∈ adjoinInverse A h := Algebra.subset_adjoin (Or.inr rfl)
 
+omit [FaithfulSMul k K] in
 theorem fg_adjoinInverse {A : Subalgebra k K} (hA : A.FG) (h : K) : (adjoinInverse A h).FG := by
   classical
   obtain ⟨s, hs⟩ := hA
@@ -89,6 +90,7 @@ theorem fg_adjoinInverse {A : Subalgebra k K} (hA : A.FG) (h : K) : (adjoinInver
     · rw [Set.mem_singleton_iff] at hx
       exact Algebra.subset_adjoin (by rw [hx]; exact Finset.mem_coe.2 (Finset.mem_insert_self _ _))
 
+omit [FaithfulSMul k K] in
 theorem isLocalizationAway_adjoinInverse {A : Subalgebra k K} {g : A} (hg : (g : K) ≠ 0) :
     let _ : Algebra A (adjoinInverse A (g : K)) := (Subalgebra.inclusion (fun _ hx => mem_adjoinInverse_of_mem hx)).toAlgebra
     IsLocalization.Away g (adjoinInverse A (g : K)) := by
@@ -191,6 +193,7 @@ theorem exists_surjective_ringHom_adjoinInverse_ker_eq_span (AA : Subalgebra Λ 
   rw [e2, e3]
   exact hc a b hab
 
+omit [FaithfulSMul Λ K₃] [FaithfulSMul κ Kb] in
 theorem exists_mem_piece_and_eq_mk_of_mem_piece {n : ℕ} (G : TorusGrading Λ K₃ n) (Gb : TorusGrading κ Kb n) (AA : Subalgebra Λ K₃) (AAb : Subalgebra κ Kb)
     (α : Fin r → ℕ) (X : Fin r → AA) (Xb : Fin r → AAb)
     (eκ : AA ⧸ Ideal.span {∏ i, X i ^ α i} ≃+* AAb ⧸ Ideal.span {∏ i, Xb i ^ α i}) (g : AA) (hb : AAb)

@@ -79,6 +79,7 @@ theorem coeffNormLe_linearForm (hW : ∀ a, CoeffNormLe 1 (W a)) {c : ℝ} (hc :
     CoeffNormLe c (linearForm W ℓ) :=
   coeffNormLe_sum _ _ hc fun a _ => by simpa using (coeffNormLe_C (h a)).mul (hW a)
 
+omit [IsUltrametricDist Ω] in
 theorem IsFirstOrderExpansion.mono {c c' : ℝ} {T : MvPolynomial σ Ω} {v : Ω} {ℓ : Fin m → Ω} (h : IsFirstOrderExpansion lam W c T v ℓ)
     (hc : c ≤ c') : IsFirstOrderExpansion lam W c' T v ℓ :=
   ⟨h.1.trans hc, fun a => (h.2.1 a).trans hc,
@@ -100,6 +101,7 @@ theorem IsFirstOrderExpansion.coeffNormLe (hl : ‖lam‖ ≤ 1) (hW : ∀ a, Co
   rw [e]
   exact ((h.coeffNormLe_sub_C hl hW).mono (mul_le_of_le_one_right hc hl)).add (coeffNormLe_C h.1)
 
+omit [IsUltrametricDist Ω] in
 theorem isFirstOrderExpansion_C {c : ℝ} {x : Ω} (h : ‖x‖ ≤ c) : IsFirstOrderExpansion lam W c (C x) x 0 := by
   have hc : 0 ≤ c := (norm_nonneg _).trans h
   refine ⟨h, fun a => by simpa using hc, ?_⟩
@@ -131,6 +133,7 @@ theorem IsFirstOrderExpansion.mul (hl : ‖lam‖ ≤ 1) (hW : ∀ a, CoeffNormL
     ((((coeffNormLe_C h.1).mul h'.2.2).mono (le_of_eq (by ring))).add
       (((coeffNormLe_C h'.1).mul h.2.2).mono (le_of_eq (by ring))))
 
+omit [IsUltrametricDist Ω] in
 theorem IsCloseWithin.mono {c c' η : ℝ} (hη : 0 ≤ η) {T T' : MvPolynomial σ Ω} (h : IsCloseWithin c η T T') (hc : c ≤ c') :
     IsCloseWithin c' η T T' :=
   ⟨h.1.mono hc, h.2.1.mono hc, h.2.2.mono (mul_le_mul_of_nonneg_right hc hη)⟩

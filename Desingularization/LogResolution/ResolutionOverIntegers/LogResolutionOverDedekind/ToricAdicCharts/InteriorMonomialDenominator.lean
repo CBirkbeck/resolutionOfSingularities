@@ -62,6 +62,7 @@ theorem hasInteriorMonomialDenominator (hB1 : ∀ a ∈ Q', ∃ b ∈ Q, ∃ n :
   | hm m a => exact hasInteriorMonomialDenominator_mul_includeSubalgebra T hQ a (hasInteriorMonomialDenominator_includeMonoidAlgebra T hQ hB1 m)
   | hadd x y hx hy => exact hasInteriorMonomialDenominator_add T hQ hx hy
 
+omit [Algebra Λ K'] [IsScalarTower Λ K K'] in
 theorem exists_interiorMonomial_pow_mul_eq_zero_of_toExtensionField (hB1 : ∀ a ∈ Q', ∃ b ∈ Q, ∃ n : ℕ, a + n • Fin.append β (0 : Fin l → ℤ) = Fin.append b 0)
     (x : MonoidAlgebraTensor T hQ) (hx : toExtensionField T hQ tt x = 0) : ∃ N : ℕ, includeSubalgebra T hQ (interiorMonomial T) ^ N * x = 0 := by
   obtain ⟨N, a, h⟩ := hasInteriorMonomialDenominator T hQ hB1 x

@@ -31,6 +31,7 @@ omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem norm_symm_apply_of_isCompatibleAutomorphism (hg : IsCompatibleAutomorphism Z g) : ∀ y, ‖g.symm y‖ = ‖y‖ := fun y => by
   rw [← hg.1 (g.symm y), AlgEquiv.apply_symm_apply]
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem movesBoundaryByUnits_symm_of_isCompatibleAutomorphism (hg : IsCompatibleAutomorphism Z g) (E : InvariantHenselization Z g) : E.MovesBoundaryByUnits g.symm := by
   intro i
   obtain ⟨w, hw, hw1, he⟩ := movesBoundaryByUnits_of_isCompatibleAutomorphism hg E i
@@ -73,6 +74,7 @@ theorem restrictToAdjoin_compAutomorphism_monomialCoords (E : InvariantHenseliza
   simp only [Subalgebra.coe_mul]
   rw [hf, he]
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem isCenteredPoint_restrictToAdjoin_compAutomorphism (E : InvariantHenselization Z g) (h : Ω ≃ₐ[k] Ω) (hh : ∀ f ∈ E.S, h f ∈ E.S) (hiso : ∀ y, ‖h y‖ = ‖y‖)
     (hr : E.MovesBoundaryByUnits h) (σ : E.S →ₐ[k] Ω) (hσ : E.IsPoint σ) (hσ' : IsCentredPoint (centerSubalgebraSupAdjoin Z.R₁ a) Z.R₁.x (E.restrictToAdjoin σ)) :
     IsCentredPoint (centerSubalgebraSupAdjoin Z.R₁ a) Z.R₁.x (E.restrictToAdjoin (E.compAutomorphism h hh σ)) := by
@@ -82,6 +84,7 @@ theorem isCenteredPoint_restrictToAdjoin_compAutomorphism (E : InvariantHenseliz
   rw [restrictToAdjoin_compAutomorphism_monomialCoords E h hh σ i w hw he f hf, norm_mul, norm_apply_eq_one_of_norm_eq_one E σ hσ w hw hw1, mul_one]
   exact hσ'.2 i _ rfl
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem isInUnitBallOf_compAutomorphism (E : InvariantHenselization Z g) (h : Ω ≃ₐ[k] Ω) (hh : ∀ f ∈ E.S, h f ∈ E.S) (hr : E.MovesBoundaryByUnits h)
     (σ σ' : E.S →ₐ[k] Ω) (hσ : E.IsPoint σ) (hσ' : E.IsPoint σ') (hp : IsCentredPoint (centerSubalgebraSupAdjoin Z.R₁ a) Z.R₁.x (E.restrictToAdjoin σ))
     (hs : IsInUnitBallOf Z.R₁.x (E.restrictToAdjoin σ) (E.restrictToAdjoin σ')) (hc : ∃ θ : ℝ, θ < 1 ∧ ∀ f, ‖σ' f - σ f‖ ≤ θ) :

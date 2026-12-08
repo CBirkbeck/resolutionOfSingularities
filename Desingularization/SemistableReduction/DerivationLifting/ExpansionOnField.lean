@@ -44,6 +44,7 @@ omit [IsUltrametricDist Q] in
 lemma expansionOnField_apply {η : K →ₐ[k] Q} {B₀ : IntermediateField k K} {m : ℕ} (H : PolydiscHull η ⊤ B₀ m) (h : K) :
     expansionOnField H h = H.ex ⟨h, trivial⟩ := rfl
 
+omit [IsUltrametricDist Q] in
 lemma isContractiveFiberMap_expansionOnField {η : K →ₐ[k] Q} {B₀ B : IntermediateField k K} {m : ℕ} (H : PolydiscHull η ⊤ B₀ m)
     (hB : B = B₀) : IsContractivePolydiscMap B η (expansionOnField H) where
   const h := by rw [expansionOnField_apply, H.const]

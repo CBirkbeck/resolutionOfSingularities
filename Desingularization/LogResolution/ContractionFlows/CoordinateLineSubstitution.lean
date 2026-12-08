@@ -63,6 +63,7 @@ lemma constantCoeff_axisLine {n : ℕ} (i₀ : Fin n) (c : E) (m : Fin n) : cons
   · rw [map_mul]; exact mul_eq_zero_of_right _ (PowerSeries.constantCoeff_X (R := E))
   · simp
 
+omit [IsUltrametricDist E] in
 lemma coeff_subst_axisLine {n : ℕ} (i₀ : Fin n) (c : E) (f : MvPowerSeries (Fin n) E) (d : ℕ) :
     PowerSeries.coeff d (subst (axisLine i₀ c) f : PowerSeries E) = coeff (Finsupp.single i₀ d) f * c ^ d := by
   classical

@@ -84,6 +84,7 @@ theorem spanIn_subset_spanIn_of_le {R₀ R : Subalgebra k K} (h : R₀ ≤ R) (X
     rw [this]
     exact (Submodule.span R X).smul_mem _ hy
 
+omit [FaithfulSMul k K] in
 theorem spanIn_spanIn_of_le {R₀ R : Subalgebra k K} (h : R₀ ≤ R) (X : Set K) :
     spanIn R (spanIn R₀ X) = spanIn R X := by
   apply Set.Subset.antisymm

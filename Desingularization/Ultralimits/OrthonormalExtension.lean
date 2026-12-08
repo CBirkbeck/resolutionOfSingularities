@@ -74,6 +74,7 @@ lemma exists_isOrthonormal (hN : IsUltrametricNorm N) (hsph : Desingularization.
     obtain ⟨ω, hω⟩ := ih (by omega)
     exact exists_isOrthonormal_succ hN hsph honto (by omega) hω
 
+omit [IsUltrametricDist P] in
 lemma exists_eq_sum_smul_of_isOrthonormal (hN : IsUltrametricNorm N) {ω : Fin j → Fin j → P} (hω : IsOrthonormal N ω) (x : Fin j → P) :
     ∃ c : Fin j → P, x = ∑ i, c i • ω i := by
   have hli : LinearIndependent P ω := by

@@ -49,6 +49,7 @@ theorem mem_algebraicClosure_of_mem_localHenselization {L : IntermediateField k 
   obtain ⟨p, hp, q, hq, -, rfl⟩ := hgc
   exact div_mem (hsup hp) (hsup hq)
 
+omit [IsUltrametricDist Ω] in
 theorem mem_algebraicClosure_trans {F L : IntermediateField k Ω} (hLF : ∀ x ∈ L, x ∈ algebraicClosure F Ω) {g : Ω}
     (hg : g ∈ algebraicClosure L Ω) : g ∈ algebraicClosure F Ω := by
   rw [mem_algebraicClosure_iff, isAlgebraic_iff_isIntegral] at hg ⊢

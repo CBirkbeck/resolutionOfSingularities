@@ -54,6 +54,7 @@ theorem evalHom_eq_sum (A : Subalgebra Λ K) {e : ℕ} (z : Fin e → K') (y : M
     evalHom A z y = ∑ μ ∈ y.support, algebraMap K K' ((y.coeff μ : A) : K) * ∏ i, z i ^ μ i := by
   rw [evalHom, coe_eval₂Hom, eval₂_eq']; rfl
 
+omit [IsScalarTower Λ K K'] in
 theorem coeff_mem_piece_of_evalHom_mem_piece (G : TorusGrading Λ K j) (G' : TorusGrading Λ K' j) (hgr : ∀ l x, x ∈ G.pc l → algebraMap K K' x ∈ G'.pc l)
     {A : Subalgebra Λ K} (hInv : G.IsHomogeneous A) {e : ℕ} (z : Fin e → K') (hz : AlgebraicIndependent K z)
     (w : Fin e → Fin j → ℤ) (hw : ∀ i, z i ∈ G'.pc (w i)) (y : MvPolynomial (Fin e) A) (L : Fin j → ℤ)

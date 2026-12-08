@@ -33,6 +33,7 @@ theorem frobeniusPow_teichmuller (m : ℕ) (c : R) : frobeniusPow p R m (teichmu
   | zero => simp [frobeniusPow_zero]
   | succ m ih => rw [frobeniusPow_succ_eq_frobenius_frobeniusPow, ih, frobenius_teichmuller_eq_teichmuller_pow, ← pow_mul, ← pow_succ]
 
+omit [CharP R p] in
 theorem frobeniusPow_succ_verschiebung (m : ℕ) (x : WittVector p R) :
     frobeniusPow p R (m + 1) (verschiebung x) = frobeniusPow p R m x * p := by
   rw [frobeniusPow_succ_eq_frobeniusPow_frobenius, frobenius_verschiebung, map_mul, map_natCast]
@@ -132,6 +133,7 @@ theorem exists_eq_teichmuller_add_verschiebung (w : WittVector p R) :
     simpa using this
   rw [← h2]; ring
 
+omit [CharP R p] in
 theorem verschiebung_mem_verschiebungIdeal_one (w : WittVector p R) : verschiebung w ∈ verschiebungIdeal p R 1 := by
   rw [mem_verschiebungIdeal_iff]
   intro i hi

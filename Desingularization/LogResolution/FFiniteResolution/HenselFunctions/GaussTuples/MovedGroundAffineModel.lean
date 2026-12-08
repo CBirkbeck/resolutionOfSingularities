@@ -20,11 +20,13 @@ omit [IsUltrametricDist Ω] in
 theorem map_sup_of_algHom {L : IntermediateField k Ω} (f : L →ₐ[k] Ω) (S T : Subalgebra k L) :
     (S ⊔ T).map f = S.map f ⊔ T.map f := (Subalgebra.gc_map_comap f).l_sup
 
+omit [IsUltrametricDist Ω] in
 theorem comap_val_sup_of_le {L : IntermediateField k Ω} {B T : Subalgebra k Ω} (hB : B ≤ L.toSubalgebra)
     (hT : T ≤ L.toSubalgebra) : (B ⊔ T).comap L.val = B.comap L.val ⊔ T.comap L.val := by
   apply Subalgebra.map_injective (f := L.val) Subtype.val_injective
   rw [map_sup_of_algHom, map_val_comap_val_of_le hB, map_val_comap_val_of_le hT, map_val_comap_val_of_le (sup_le hB hT)]
 
+omit [IsUltrametricDist Ω] in
 theorem map_comap_val_adjoin_of_forall_eq (L : IntermediateField k Ω) (Q : L →ₐ[k] Ω) {S : Set Ω} (hS : S ⊆ L)
     (hfix : ∀ f : L, (f : Ω) ∈ S → Q f = f) :
     ((Algebra.adjoin k S).comap L.val).map Q = Algebra.adjoin k S := by

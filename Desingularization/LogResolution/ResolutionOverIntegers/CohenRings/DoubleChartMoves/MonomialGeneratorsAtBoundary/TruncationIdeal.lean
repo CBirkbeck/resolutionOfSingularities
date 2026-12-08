@@ -31,6 +31,7 @@ theorem natCast_mem_span_monomial_naturalEquation : (p : D.S₁) ∈ Ideal.span 
   rw [e]
   exact Ideal.add_mem _ (Ideal.sub_mem _ hF hd) (Ideal.mul_mem_right _ _ hx)
 
+omit [Fact (Nat.Prime p)] in
 theorem span_natCast_monomial_pow_le_truncationIdeal (M₀ : ℕ) : Ideal.span {(p : D.S₁), D.G.ι₁ D.c.C.monomial} ^ M₀ ≤ truncationIdeal p D M₀ := by
   have h1 : Ideal.span {(p : D.S₁), D.G.ι₁ D.c.C.monomial} ≤ Ideal.span {D.G.ι₁ D.c.C.monomial, D.G.FFn} := by
     rw [Ideal.span_le]

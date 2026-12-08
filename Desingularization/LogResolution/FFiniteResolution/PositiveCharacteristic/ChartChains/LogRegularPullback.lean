@@ -21,6 +21,7 @@ theorem seminormPoint_ext {K : Type u} [Field K] [Algebra k K] {w w' : SeminormP
   subst this
   rfl
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isRestriction_unique {K K' : Type u} [Field K] [Algebra k K] [Field K'] [Algebra k K'] {i : K →ₐ[k] K'}
     {u : SeminormPoint k K'} {w w' : SeminormPoint k K} (h : IsRestriction i u w) (h' : IsRestriction i u w') : w = w' :=
   seminormPoint_ext (h.1.trans h'.1.symm) (fun f => (h.2 f).trans (h'.2 f).symm)
@@ -36,12 +37,14 @@ omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem one_mem_monomials {π : IdealSheaf k K} {R : Subalgebra k K} (hπ : π R ⊆ R) : (1 : K) ∈ monomials π R :=
   ⟨R.one_mem, one_ne_zero, fun f hf => ⟨hπ hf, 1, by rw [pow_one, mem_spanIn_singleton]; exact ⟨f, hπ hf, by ring⟩⟩⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem pow_mem_monomials {π : IdealSheaf k K} {R : Subalgebra k K} (hπ : π R ⊆ R) {m : K} (hm : m ∈ monomials π R) (n : ℕ) :
     m ^ n ∈ monomials π R := by
   induction n with
   | zero => rw [pow_zero]; exact one_mem_monomials hπ
   | succ n ih => rw [pow_succ]; exact mul_mem_monomials ih hm
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem prod_mem_monomials {π : IdealSheaf k K} {R : Subalgebra k K} (hπ : π R ⊆ R) {α : Type} (s : Finset α) (m : α → K)
     (hm : ∀ a ∈ s, m a ∈ monomials π R) : (∏ a ∈ s, m a) ∈ monomials π R :=
   Finset.prod_induction _ (fun x => x ∈ monomials π R) (fun _ _ h h' => mul_mem_monomials h h') (one_mem_monomials hπ) hm
@@ -56,6 +59,7 @@ theorem div_mem_monomials {π : IdealSheaf k K} {R : Subalgebra k K} {m m' : K} 
   rw [mem_spanIn_singleton]
   exact ⟨a * m', R.mul_mem ha hm'.1, by rw [hfa]; field_simp [hm'.2.1]⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem pullback_boundaryIdeal_subset (hL : CommutativeAlgebraHypotheses k) {j : ℕ} (F : TorusVarietyWithBoundary k K j) (z : Subalgebra k K) : pullback F.X F.π z ⊆ z := by
   apply spanIn_subset
   rintro f ⟨R, hR, hd, hf⟩
@@ -66,6 +70,7 @@ theorem isCenterOnModel_unique (hC : OrderCalculus k) {j : ℕ} {F : TorusVariet
     (hw : w ∈ F.tube F.X) {R R' : Subalgebra k K} (h : IsCenterOnBlowup F s w R) (h' : IsCenterOnBlowup F s w R') : R = R' :=
   (hC.cn.ex hs hw).unique h h'
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isLogRegular_pullback_of_isLogRegularAtCenter (hC : OrderCalculus k) {j : ℕ} {F : TorusVarietyWithBoundary k K j} {s : IdealSheaf k K} {w : SeminormPoint k K} (hs : F.IsAdmissibleIdeal F.X s)
     (hw : w ∈ F.tube F.X) (hg : IsLogRegularAtCenter F s w) {R : Subalgebra k K} (h : IsCenterOnBlowup F s w R) : IsLogRegular (pullback F.X F.π) R := by
   obtain ⟨R', h', hg'⟩ := hg

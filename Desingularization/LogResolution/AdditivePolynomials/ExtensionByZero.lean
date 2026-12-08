@@ -56,6 +56,7 @@ omit [IsUltrametricDist P] in
 lemma map_baseToAll (hj : j ≤ n) (g : P →+* P) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : map g (baseToAll hj f) = baseToAll hj (map g f) := by
   ext I; rw [coeff_map, coeff_baseToAll, coeff_baseToAll]; split_ifs <;> simp [coeff_map]
 
+omit [IsUltrametricDist P] in
 lemma monomialSubst_mapDomain_castLE (hj : j ≤ n) (A : Fin n → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P) (B : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)
     (hA : ∀ m, A (Fin.castLE hj m) = baseToAll hj (B m)) (d : Fin j →₀ ℕ) :
     Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst A (Finsupp.mapDomain (Fin.castLE hj) d) = baseToAll hj (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst B d) := by
@@ -125,6 +126,7 @@ lemma evalTsum_map {g : P →+* P} (hg : ∀ x, ‖g x‖ = ‖x‖) {b : Fin n 
   congr 1; funext I
   simp only [Function.comp, map_mul, coeff_map, map_monomialEval]
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma monomialEval_extendByZero_mapDomain (hj : j ≤ n) (c : Fin j → P) (d : Fin j →₀ ℕ) :
     Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval (extendByZero (n := n) c) (Finsupp.mapDomain (Fin.castLE hj) d) = Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval c d := by
   unfold Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval

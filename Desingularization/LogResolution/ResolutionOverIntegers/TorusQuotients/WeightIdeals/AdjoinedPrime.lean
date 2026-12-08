@@ -63,6 +63,7 @@ theorem isUnitIn_localizationAt_adjoinPrime_iff [p₀.IsPrime] (b : polynomialCh
 omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem localizationAt_adjoinPrime_mem_spec [p₀.IsPrime] : localizationAt (polynomialChart A v) (adjoinPrime A hind p₀) ∈ spec (polynomialChart A v) := ⟨_, adjoinPrime_isPrime A hind p₀, rfl⟩
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem isUnitIn_localizationAt_adjoinPrime_algebraMap_iff [p₀.IsPrime] (a : A) :
     IsUnitIn (localizationAt (polynomialChart A v) (adjoinPrime A hind p₀)) (algebraMap K K' (a : K)) ↔ a ∉ p₀ := by
   rw [← mem_adjoinPrime_algebraMap_iff A hind p₀ a]

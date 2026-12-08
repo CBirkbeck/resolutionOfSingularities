@@ -43,6 +43,7 @@ theorem isSeparable_of_derivative_ne_zero (tt : Fin D → Ω) (θ : Ω) (G : Pol
   apply hd'
   rw [h0, map_zero]
 
+omit [IsUltrametricDist Ω] in
 theorem isSeparable_of_mem_fractionField_adjoin (tt : Fin D → Ω) (θ : Ω) (hθ : IsSeparable (IntermediateField.adjoin k (Set.range tt)) θ)
     {x : Ω} (hx : x ∈ fractionField (Algebra.adjoin k (insert θ (Set.range tt)))) :
     IsSeparable (IntermediateField.adjoin k (Set.range tt)) x := by

@@ -49,6 +49,7 @@ lemma exists_coeffPowRoot_eq_coeff_powAdditivityDefect_mul (d : Fin r → ℕ) (
     have := hA _ ((key m hm).trans (by rw [hb m hm, mul_zero]))
     exact congrFun this l
 
+omit [CharP κ p] in
 lemma prime_pow_mul_div_eq_of_coeffPowRoot_ne_zero (d : Fin r → ℕ) (f : Fin r → MvPolynomial (Fin 2) κ) (h0 : ∀ l, constantCoeff (f l) = 0)
     (N : ℕ) (l : Fin r) (m : Fin 2 →₀ ℕ) (hm : m.degree = N) (hx : coeffPowRoot p (d l) (f l) m ≠ 0) :
     p ^ d l * (N / p ^ d l) = N ∧ 1 ≤ N / p ^ d l := by

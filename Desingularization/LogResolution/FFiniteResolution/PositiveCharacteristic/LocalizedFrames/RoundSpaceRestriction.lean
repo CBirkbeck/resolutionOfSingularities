@@ -83,6 +83,7 @@ end
 section
 variable {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {T : B.K} {N : ℕ}
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem pullbackIdeal_subset_of_dominates (L : CommutativeAlgebraHypotheses k) (hcube : IsCubeOneVariable A B i T N) {g : IdealSheaf k A.K} (hg : IsCoherentIdeal A.space g)
     {z : Subalgebra k B.K} (hzl : BirationalSubalgebras.IsLocalSubalgebra z) {R' : Subalgebra k B.K} (hR' : R' ∈ B.space) (hd : Dominates z R') :
     pullbackIdeal i A.space g z ⊆ z := by

@@ -7,6 +7,7 @@ universe u
 section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_div_iff {R : Subalgebra k K} {a b : K} (hb : IsUnitIn R b) :
     IsUnitIn R (a / b) ↔ IsUnitIn R a := by
   constructor

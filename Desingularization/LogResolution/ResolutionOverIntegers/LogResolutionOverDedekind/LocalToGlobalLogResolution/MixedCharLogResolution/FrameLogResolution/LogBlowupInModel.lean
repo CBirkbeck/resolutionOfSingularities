@@ -28,6 +28,7 @@ theorem exists_isAdmissibleIdeal_isOpenSubspace_normalizedBlowup (K : Type u) [F
   rw [e, hN.congr (fun R hR => (heq R hR).symm)]
   exact (hN.res (hM.var hW).1 hJ'.1 hVo).2
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] in
 theorem logBlowupOpenInModel : LogBlowupOpenInModel.{u} p := by
   intro K _ _ F m D _ _ W V V₁ hW hVW hlog
   obtain ⟨J', hJ'i, -, hcos, rfl⟩ := hlog

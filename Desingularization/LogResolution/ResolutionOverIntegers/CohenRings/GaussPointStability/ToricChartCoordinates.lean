@@ -28,6 +28,7 @@ noncomputable def _root_.Desingularization.LogResolution.ExistenceOfResolution.C
 omit [FaithfulSMul k K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ToricChartBoundaryGenerator.coordinate_mem_subalgebra (c : ZariskiChart p F₀.π F₀.X) (i : Fin c.n) : coordinate c i ∈ c.A := (Subtype.prop _)
 
+omit [FaithfulSMul k K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ToricChartBoundaryGenerator.invertedElement_mem_subalgebra (c : ZariskiChart p F₀.π F₀.X) : coordinateProduct c ∈ c.A := prod_mem fun i _ => coordinate_mem_subalgebra c i
 
 omit [FaithfulSMul k K] in

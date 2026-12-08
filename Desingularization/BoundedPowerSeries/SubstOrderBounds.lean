@@ -38,8 +38,10 @@ lemma hasOrderAtLeast_one_of_constantCoeff_eq_zero {f : PolydiscSeries j P} (h :
   have : J = 0 := (Finsupp.degree_eq_zero_iff _).1 (by omega)
   subst this; rw [coeff_zero_eq_constantCoeff_apply, h]
 
+omit [IsUltrametricDist P] [DecidableEq (Fin j)] in
 lemma hasOrderAtLeast_one_X (m : Fin j) : HasOrderAtLeast 1 (X m : PolydiscSeries j P) := hasOrderAtLeast_one_of_constantCoeff_eq_zero (constantCoeff_X m)
 
+omit [IsUltrametricDist P] in
 lemma hasOrderAtLeast_monomialSubst {κ : Fin j → PolydiscSeries j P} (hκ : ∀ m, HasOrderAtLeast 1 (κ m)) (I : Fin j →₀ ℕ) :
     HasOrderAtLeast I.degree (monomialSubst κ I) := by
   induction I using Finsupp.induction with

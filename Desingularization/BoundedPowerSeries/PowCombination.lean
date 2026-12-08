@@ -80,6 +80,7 @@ lemma isPowCombination_mul {s : ℕ} {z : Fin s → R} {A : Subring R} (hz : ∀
   exact isPowCombination_monomialProd_mul_pow z _ (A.mul_mem (A.prod_mem fun i _ => A.pow_mem (hz i) _)
     (A.mul_mem (hc I) (hc' J)))
 
+omit [CharP R p] in
 lemma isPowCombination_one {s : ℕ} (z : Fin s → R) (A : Subring R) : IsPowCombination p z A 1 := by
   have := isPowCombination_monomialProd_mul_pow (p := p) z (A := A) 0 A.one_mem
   rwa [monomialProd_zero, one_pow, mul_one] at this

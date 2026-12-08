@@ -12,6 +12,7 @@ variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : 
 section
 variable {K L : IntermediateField k Ω}
 
+omit [IsUltrametricDist Ω] in
 theorem comap_val_sup_adjoin (A : Subalgebra k Ω) (hA : ∀ x ∈ A, x ∈ L) (S : Set Ω) (hS : ∀ s ∈ S, s ∈ L) :
     (A ⊔ Algebra.adjoin k S).comap L.val = A.comap L.val ⊔ Algebra.adjoin k (L.val ⁻¹' S) := by
   apply Subalgebra.map_injective (f := L.val) Subtype.val_injective

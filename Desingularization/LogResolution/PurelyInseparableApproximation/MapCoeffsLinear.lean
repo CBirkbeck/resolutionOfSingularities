@@ -39,6 +39,7 @@ lemma norm_evalTsum_mapCoeffsLinear_le {P : Subfield H} {w : Fin m → H} (hG : 
   norm_evalTsum_le hG.1 (isRestricted_mapCoeffsLinear π hπ hd) (norm_nonneg _) fun I =>
     (hπ _).trans (norm_coeff_le_norm_evalTsum P w hG hd hP I)
 
+omit [IsUltrametricDist H] [CompleteSpace H] in
 lemma mapCoeffsLinear_mul (V d : MvPowerSeries (Fin m) H) (hV : ∀ I, coeff I V ∈ K') :
     mapCoeffsLinear π (d * V) = mapCoeffsLinear π d * V := by
   ext I
@@ -53,11 +54,13 @@ lemma mapCoeffsLinear_mul (V d : MvPowerSeries (Fin m) H) (hV : ∀ I, coeff I V
   rw [e, map_smul, coeff_mapCoeffsLinear, smul_eq_mul]
   exact mul_comm _ _
 
+omit [IsUltrametricDist H] [CompleteSpace H] in
 lemma mapCoeffsLinear_sub (d e : MvPowerSeries (Fin m) H) : mapCoeffsLinear π (d - e) = mapCoeffsLinear π d - mapCoeffsLinear π e := by
   ext I
   rw [coeff_mapCoeffsLinear, map_sub, map_sub, map_sub, coeff_mapCoeffsLinear, coeff_mapCoeffsLinear]
   rfl
 
+omit [IsUltrametricDist H] [CompleteSpace H] in
 lemma mapCoeffsLinear_eq_self (hπ1 : ∀ c : K', π c = c) (U : MvPowerSeries (Fin m) H) (hU : ∀ I, coeff I U ∈ K') :
     mapCoeffsLinear π U = U := by
   ext I
@@ -74,6 +77,7 @@ lemma isRestricted_coe_mvPolynomial (V : MvPolynomial (Fin m) H) : Desingulariza
   rw [Finset.mem_coe, MvPolynomial.mem_support_iff]
   intro h0; rw [h0, norm_zero] at h1; linarith
 
+omit [IsUltrametricDist H] [CompleteSpace H] in
 lemma evalTsum_coe_mvPolynomial (w : Fin m → H) (V : MvPolynomial (Fin m) H) :
     Desingularization.NonarchimedeanAnalysis.evalTsum w (V : MvPowerSeries (Fin m) H) = MvPolynomial.eval w V := by
   rw [evalTsum_eq_tsum, tsum_eq_sum (s := V.support) (fun I hI => by

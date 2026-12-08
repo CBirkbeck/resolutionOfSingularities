@@ -16,6 +16,7 @@ lemma jacobianAtOrigin_map {Q : Type u} [NormedField Q] (i : P →+* Q) (F : σ 
   rw [RingHom.map_det]
   congr 1
 
+omit [IsUltrametricDist P] in
 theorem exists_map_isUniversalPolydiscFiber (hf : IsUniversalPolydiscFiber B y η Ψ) (Q : Type u) [NormedField Q] [IsUltrametricDist Q]
     [Algebra k Q] (i : P →ₐ[k] Q) (hi : Desingularization.SemistableReduction.UniversalPolydiscs.IsIsometric i) :
     ∃ Ψ' : L →ₐ[k] MvPowerSeries σ Q, (∀ h, Ψ' h = map (i : P →+* Q) (Ψ h)) ∧

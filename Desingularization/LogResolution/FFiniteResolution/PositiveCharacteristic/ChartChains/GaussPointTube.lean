@@ -79,6 +79,7 @@ theorem cellRadius_mem_Ioo (hin : LocalHypotheses A₀ Ac ic μ η Ξ J₀ Q) (X
 omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem idealNorm_boundaryIdeal_eq_exp_neg_one (hin : LocalHypotheses A₀ Ac ic μ η Ξ J₀ Q) : A₀.idealNorm A₀.F.π η = Real.exp (-1) := hin.mem.2
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem cubeGaussExtension_mem_tube_idealNorm_eq_exp (hFL : FamilyProperties k) (hGC : GaussPointsOfCubes k) (hin : LocalHypotheses A₀ Ac ic μ η Ξ J₀ Q)
     (X : CellDecomposition A₀ Ac ic μ η Ξ Q) {A₁ : LocalizedFrame k} {i₁ : A₀.K →ₐ[k] A₁.K} {v : X.Γ × ι → A₁.K} {η₁ : A₁.Point}
     (hcube : IsCube A₀ A₁ i₁ v (fun _ => 1)) (hg : IsGaussExtension i₁ v (fun a => X.r a.1 a.2) η η₁) :

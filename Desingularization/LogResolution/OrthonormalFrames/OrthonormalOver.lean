@@ -15,6 +15,7 @@ def IsOrthonormalOver {m : ℕ} (w : Fin m → Q) : Prop :=
 omit [IsUltrametricDist Q] in
 theorem smul_eq_coe_mul (c : F) (x : Q) : c • x = (c : Q) * x := rfl
 
+omit [IsUltrametricDist Q] in
 theorem linearIndependent_of_isOrthonormalOver {m : ℕ} {w : Fin m → Q} (hw : IsOrthonormalOver F w) : LinearIndependent F w := by
   rw [Fintype.linearIndependent_iff]
   intro g hg i
@@ -45,6 +46,7 @@ theorem exists_best_approximation (hF : Desingularization.AbsorbingWords.Spheric
   rw [e, e, pi_norm_const, pi_norm_const] at h1
   exact h1
 
+omit [IsUltrametricDist Q] in
 theorem sum_mul_mem_submodule {m : ℕ} (c : Fin m → F) (w : Fin m → Q) (V : Submodule F Q) (hw : ∀ i, w i ∈ V) :
     ∑ i, (c i : Q) * w i ∈ V :=
   V.sum_mem fun i _ => by rw [← smul_eq_coe_mul]; exact V.smul_mem _ (hw i)

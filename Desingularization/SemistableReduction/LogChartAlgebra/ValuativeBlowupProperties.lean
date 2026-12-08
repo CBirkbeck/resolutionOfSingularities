@@ -30,12 +30,15 @@ universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 omit [Desingularization.PerfectBaseField k] in
 theorem subalgebraSpectrumProperties : SubalgebraSpectrumProperties k := Desingularization.SemistableReduction.BirationalAlgebra.subalgebraSpectrumProperties k
+omit [Desingularization.PerfectBaseField k] in
 theorem gradingProperties : GradingProperties k := gradingProperties_of_subalgebraSpectrumProperties k (subalgebraSpectrumProperties k)
 theorem normalVarietyProperties : NormalVarietyProperties k := normalVarietyProperties_of_gradingProperties k (subalgebraSpectrumProperties k) (gradingProperties k)
 theorem normalizationFinite : NormalizationFinite k := Desingularization.SemistableReduction.BirationalAlgebra.normalizationFinite k
 theorem idealSheafAxioms : CoherentIdealProperties k := coherentIdealProperties_of_normalVarietyProperties (subalgebraSpectrumProperties k) (gradingProperties k) (normalVarietyProperties k)
+omit [Desingularization.PerfectBaseField k] in
 theorem integralClosureAxioms : IntegralClosureProperties k := integralClosureProperties_of_subalgebraSpectrumProperties k (subalgebraSpectrumProperties k)
 theorem valuativeCriterion : ValuativeCriterion k := Desingularization.SemistableReduction.BirationalAlgebra.valuativeCriterion k (subalgebraSpectrumProperties k) (integralClosureAxioms k)
+omit [Desingularization.PerfectBaseField k] in
 theorem krullProperty : KrullProperty k := krullProperty_of_subalgebraSpectrumProperties k (subalgebraSpectrumProperties k)
 theorem coeffPreservationProperties : Desingularization.SemistableReduction.BallFamilies.CoeffPreservationProperties k :=
   Desingularization.SemistableReduction.BallFamilies.coeffPreservationProperties k (subalgebraSpectrumProperties k) (krullProperty k) (integralClosureAxioms k) (normalizationFinite k) (Desingularization.SemistableReduction.BallFamilies.FamilyAxioms.coeffSpanProperties k) (Desingularization.SemistableReduction.BallFamilies.FamilyAxioms.deformationExtensionProperties k)

@@ -43,6 +43,7 @@ theorem mem_of_isBallLocalization (hb : BirationalSubalgebras.SubalgebraSpecProp
     simpa using this
   exact Algebra.subset_adjoin hint
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem ballAppendCodimBound_of_codAtOfNotIsUnitCenter (hb : BirationalSubalgebras.SubalgebraSpecProperties k) (hM : BirationalSubalgebras.ModelProperties k) (hlf : LocalizationProperties k) (hCodimZeroOfUnitRadius : CodimZeroOfUnitRadius k) (hrtc : CodimLEOfRankCodim k)
     (hstep : RankCodimAtCenterOfNotIsUnitIn k) : BallAppendCodimBound k := by
   intro A B i T N s V C c J' c' E m hset happ hcod hE hEpr hyp u hu

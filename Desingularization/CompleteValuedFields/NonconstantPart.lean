@@ -40,6 +40,7 @@ omit [IsUltrametricDist F] [CompleteSpace F] in
 lemma constantCoeff_nonconstantPart (δ : Fin j → PolydiscSeries j F) (m : Fin j) : constantCoeff (nonconstantPart δ m) = 0 := by
   simp [nonconstantPart]
 
+omit [IsUltrametricDist F] [CompleteSpace F] in
 lemma isAdmissibleSubst_zero_nonconstantPart {δ : Fin j → PolydiscSeries j F} (hδ : IsIntegralConstantCoeffLtOne δ) : IsAdmissibleSubst 0 (nonconstantPart δ) := fun m =>
   ⟨fun I => by
     rw [nonconstantPart, map_sub, coeff_C]
@@ -69,6 +70,7 @@ lemma hasSubst_C_mul_recenterSubConstantCoeff : HasSubst fun a => C κ * recente
   hasSubst_of_constantCoeff_zero fun a => by
     rw [map_mul, constantCoeff_recenterSubConstantCoeff hβ hc hfib, mul_zero]
 
+omit [IsUltrametricDist F] [CompleteSpace F] in
 lemma hasSubst_C_mul_subConstantCoeff : HasSubst fun a => C κ * subConstantCoeff β a :=
   hasSubst_of_constantCoeff_zero fun a => by rw [map_mul, constantCoeff_subConstantCoeff, mul_zero]
 

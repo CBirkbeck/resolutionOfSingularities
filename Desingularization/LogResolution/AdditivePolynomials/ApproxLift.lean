@@ -35,11 +35,13 @@ theorem InUnitBall.one {A : Subring P} : InUnitBall A 1 := ⟨A.one_mem, by simp
 omit [IsUltrametricDist P] in
 theorem InUnitBall.zero {A : Subring P} : InUnitBall A 0 := ⟨A.zero_mem, by simp⟩
 
+omit [IsUltrametricDist P] in
 theorem InUnitBall.pow {A : Subring P} {y : P} (h : InUnitBall A y) (n : ℕ) : InUnitBall A (y ^ n) := by
   induction n with
   | zero => simpa using (InUnitBall.one : InUnitBall A 1)
   | succ n ih => rw [pow_succ]; exact ih.mul h
 
+omit [IsUltrametricDist P] in
 theorem InUnitBall.prod {A : Subring P} {ι : Type*} (s : Finset ι) (f : ι → P) (h : ∀ i ∈ s, InUnitBall A (f i)) :
     InUnitBall A (∏ i ∈ s, f i) := by
   classical
@@ -74,6 +76,7 @@ theorem pBasisCoeff_mem_and_eq_sum {y : P} (hy : y ∈ A) : (∀ I, pBasisCoeff 
 theorem inUnitBall_evalMonomial (I : Fin s → Fin p) : InUnitBall A (evalMonomial z I) :=
   InUnitBall.prod _ _ fun i _ => (show InUnitBall A (z i) from ⟨(hR.1 i).1, (hR.1 i).2⟩).pow _
 
+omit [IsUltrametricDist P] in
 theorem inUnitBall_pBasisCoeff {y : P} (hy : InUnitBall A y) (I : Fin s → Fin p) (hp : p ≠ 0) : InUnitBall A (pBasisCoeff p A z y I) := by
   refine ⟨(pBasisCoeff_mem_and_eq_sum hR hy.1).1 I, ?_⟩
   have h := hR.2.2 (pBasisCoeff p A z y) (pBasisCoeff_mem_and_eq_sum hR hy.1).1 I
@@ -82,6 +85,7 @@ theorem inUnitBall_pBasisCoeff {y : P} (hy : InUnitBall A y) (I : Fin s → Fin 
 
 variable [CharP P p] [Fact p.Prime]
 
+omit [IsUltrametricDist P] in
 theorem pBasisCoeff_eq_of_eq_sum {y : P} (hy : y ∈ A) {c : (Fin s → Fin p) → P} (hc : ∀ I, c I ∈ A)
     (hyc : y = ∑ I, evalMonomial z I * c I ^ p) : pBasisCoeff p A z y = c := by
   funext J

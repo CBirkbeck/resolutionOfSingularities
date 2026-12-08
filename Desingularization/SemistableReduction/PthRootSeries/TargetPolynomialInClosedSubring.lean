@@ -91,6 +91,7 @@ lemma targetPolynomial_eval₂ {j : ℕ} (β : Fin j → MvPowerSeries (Fin j) P
       ι (MvPowerSeries.constantCoeff (β m)) + if m = i then ι lam * t ^ q else 0 := by
   unfold targetPolynomial; split_ifs <;> simp
 
+omit [IsUltrametricDist P] in
 lemma norm_targetPolynomial_eval₂_le (hι : ∀ x, ‖ι x‖ = ‖x‖) {j : ℕ} (β : Fin j → MvPowerSeries (Fin j) P)
     (i : Fin j) (lam : P) (q : ℕ) {B : ℝ} (hB1 : 1 ≤ B)
     (hB : ∀ m I, ‖MvPowerSeries.coeff I (β m)‖ ≤ B) (hlam : ‖lam‖ ≤ B) {t : Q} (ht : ‖t‖ ≤ 1)

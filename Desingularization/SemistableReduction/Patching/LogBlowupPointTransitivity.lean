@@ -58,6 +58,7 @@ include L
 omit [Desingularization.PerfectBaseField k] in
 theorem isOpenSubspace_self {j} (F : Desingularization.LogRegularModels.TorusInvariantPair k K j) : Desingularization.LogRegularModels.IsOpenSubspace F.X F.X := ⟨subset_rfl, fun _ hR => L.var.pt F.var hR⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem pullback_boundaryIdeal_subset_spanIn {j} {F : Desingularization.LogRegularModels.TorusInvariantPair k K j} {s : Desingularization.LogRegularModels.IdealSheaf k K} (hs : F.IsAdmissibleIdeal F.X s) {R S : Subalgebra k K}
     (hR : R ∈ Desingularization.LogRegularModels.normalizedBlowup F.X s) (lS : BirationalAlgebra.IsLocalSubalgebra S) (hSR : Desingularization.LogRegularModels.Dominates S R) :
     Desingularization.LogRegularModels.pullback F.X F.π R ⊆ R ∧ (∀ f ∈ Desingularization.LogRegularModels.pullback F.X F.π R, f ∈ Desingularization.LogRegularModels.pullback F.X F.π S) ∧

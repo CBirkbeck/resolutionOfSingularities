@@ -20,6 +20,7 @@ theorem exists_dominates_map_of_isCubeOneVariable (hcube : IsCubeOneVariable A B
   obtain ⟨R, hR, hd, -⟩ := hR'
   exact ⟨R, hR, hd⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isDeterminedNear_pullbackIdeal_of_isCubeOneVariable (L : CommutativeAlgebraHypotheses k) (hcube : IsCubeOneVariable A B i T N) {z : Subalgebra k B.K} (hz : BirationalSubalgebras.IsLocalSubalgebra z)
     (g : IdealSheaf k A.K) : IsDeterminedNear B.space (pullbackIdeal i A.space g) z :=
   isDeterminedNear_pullbackIdeal L.var A.F.var (exists_dominates_map_of_isCubeOneVariable hcube) (fun _ hR' => isLocalSubalgebra_of_mem_variety L.base L.var B.F.var hR') hz g
@@ -37,6 +38,7 @@ theorem isStable_pullbackIdeal_of_isCubeOneVariable (Fm : FamilyProperties k) (h
     B.IsStable (pullbackIdeal i A.space g) :=
   (Fm.cubeProperties _ _ _ _ _ _ hcube).2.2.2.1 g hg
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStable_principalIdeal_pow (Fm : FamilyProperties k) (C : OrderCalculus k) (hcube : IsCubeOneVariable A B i T N) (M : ℕ) : B.IsStable (principalIdeal (T ^ M)) := by
   rw [principalIdeal_pow]
   exact ((C.see.st B).2.2 _ _ (isStable_principalIdeal_of_isCubeOneVariable Fm hcube) (isStable_principalIdeal_of_isCubeOneVariable Fm hcube)).2.2 M
@@ -122,6 +124,7 @@ theorem mulIdeal_principalIdeal_pow_pullbackIdeal_eq {z : Subalgebra k B.K} {b :
   unfold mulIdeal principalIdeal
   rw [hg, spanIn_mul_spanIn, Set.singleton_mul_singleton]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem wallIdeal_apply_eq_spanIn {z : Subalgebra k B.K} {a b : IdealSheaf k A.K} {f g : B.K} (M : ℕ) (hf : pullbackIdeal i A.space a z = spanIn z {f})
     (hg : pullbackIdeal i A.space b z = spanIn z {g}) : wallIdeal i A.space T M a b z = spanIn z ({T ^ M * g} ∪ {f}) := by
   unfold wallIdeal addIdeal

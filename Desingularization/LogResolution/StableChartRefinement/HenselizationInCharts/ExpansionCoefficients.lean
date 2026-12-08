@@ -17,6 +17,7 @@ theorem expansionCoeff_mul (e : ℕ) (f g : E) :
     expansionCoeff τ e (f * g) = ∑ p ∈ Finset.HasAntidiagonal.antidiagonal e, expansionCoeff τ p.1 f * expansionCoeff τ p.2 g := by
   simp [expansionCoeff, map_mul, PowerSeries.coeff_mul]
 
+omit [IsUltrametricDist Ω] in
 theorem expansionCoeff_mul_eq_sum_range (e : ℕ) (f g : E) :
     expansionCoeff τ e (f * g) = ∑ i ∈ Finset.range (e + 1), expansionCoeff τ i f * expansionCoeff τ (e - i) g := by
   rw [expansionCoeff_mul, Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk]

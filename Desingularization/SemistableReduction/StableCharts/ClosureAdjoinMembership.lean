@@ -14,9 +14,11 @@ noncomputable abbrev closureSubring (K : IntermediateField k Ω) : Subring Ω :=
 omit [CompleteSpace Ω] in
 theorem fourthNormalizer_mem_adjoinUAndS (Y : PushedEmbedding X) : ((X.ν₄ : K) : Ω) ∈ adjoinUAndS Y := (le_sup_left : K ≤ adjoinUAndS Y) (X.ν₄ : K).2
 
+omit [CompleteSpace Ω] in
 theorem pushVariables_div_parameter_mem_closureAdjoinUAndS (Y : PushedEmbedding X) (i : Fin X.e) : Y.s' i / Y.u ∈ closureAdjoinUAndS Y :=
   le_topologicalClosure _ ((adjoinUAndS Y).div_mem (pushVariables_mem_adjoinUAndS Y i) (parameter_mem_adjoinUAndS Y))
 
+omit [CompleteSpace Ω] in
 theorem scaledRatio_mem_closureAdjoinUAndS (Y : PushedEmbedding X) (i : Fin X.e) : scaledRatio Y i ∈ closureAdjoinUAndS Y :=
   le_topologicalClosure _ ((adjoinUAndS Y).mul_mem (fourthNormalizer_mem_adjoinUAndS Y) ((adjoinUAndS Y).div_mem (pushVariables_mem_adjoinUAndS Y i) (parameter_mem_adjoinUAndS Y)))
 

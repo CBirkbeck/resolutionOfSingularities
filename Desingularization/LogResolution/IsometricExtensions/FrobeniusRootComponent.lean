@@ -159,6 +159,7 @@ noncomputable def pderivBounded (m : Fin n) (f : O) : O :=
   ⟨MvPowerSeries.pderiv (R := P) m (f : MvPowerSeries (Fin n) P), (hO _).mpr (hasBoundedCoeffs_pderiv ((hO _).mp f.2) m)⟩
 
 include hO hX in
+omit [IsUltrametricDist P] in
 lemma eq_sum_prod_X_pow_mul_frobeniusRootComponent_pow {p : ℕ} [Fact p.Prime] [CharP P p] [PerfectRing P p] (f : O) : f = ∑ K : Fin n → Fin p, (∏ m, (⟨X m, hX m⟩ : O) ^ (K m : ℕ)) *
     (⟨frobeniusRootComponent (f : MvPowerSeries (Fin n) P) K, (hO _).mpr (hasBoundedCoeffs_frobeniusRootComponent ((hO _).mp f.2) K)⟩ : O) ^ p := by
   apply Subtype.ext

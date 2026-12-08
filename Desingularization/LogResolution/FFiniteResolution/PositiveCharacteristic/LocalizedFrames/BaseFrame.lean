@@ -25,10 +25,12 @@ omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem monomials_congr {π π' : IdealSheaf k K} {R : Subalgebra k K} (h : π R = π' R) : monomials π R = monomials π' R := by
   unfold monomials; rw [h]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isLogBlowupPoint_congr {π π' : IdealSheaf k K} {R S : Subalgebra k K} (h : π R = π' R) : IsLogBlowupPoint π R S ↔ IsLogBlowupPoint π' R S := by
   unfold IsLogBlowupPoint; rw [monomials_congr h]
 
 variable {j j' : ℕ}
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem maxDerivNorm_congr {F : TorusVarietyWithBoundary k K j} {F' : TorusVarietyWithBoundary k K j'} {s s' J J' : IdealSheaf k K} {w : SeminormPoint k K} (n : ℕ)
     (hc : ∀ R, IsCenterOnBlowup F s w R ↔ IsCenterOnBlowup F' s' w R) (hp : ∀ R, IsCenterOnBlowup F s w R → pullback F.X F.π R = pullback F'.X F'.π R)
     (hJ : ∀ R, IsCenterOnBlowup F s w R → pullback F.X J R = pullback F'.X J' R) : maxDerivNorm F s J n w = maxDerivNorm F' s' J' n w := by
@@ -44,6 +46,7 @@ theorem maxDerivNorm_congr {F : TorusVarietyWithBoundary k K j} {F' : TorusVarie
     refine ⟨R, h', ?_⟩
     rw [hasTaylorFamily_congr (hp R h'), hJ R h']; exact ht
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isLogRegularAtCenter_congr {F : TorusVarietyWithBoundary k K j} {F' : TorusVarietyWithBoundary k K j'} {s s' : IdealSheaf k K} {w : SeminormPoint k K}
     (hc : ∀ R, IsCenterOnBlowup F s w R ↔ IsCenterOnBlowup F' s' w R) (hp : ∀ R, IsCenterOnBlowup F s w R → pullback F.X F.π R = pullback F'.X F'.π R) :
     IsLogRegularAtCenter F s w ↔ IsLogRegularAtCenter F' s' w := by
@@ -94,10 +97,12 @@ theorem pullback_pullback_eq_of_dominates (Fm : FamilyProperties k) (hR : IsBall
     (hd : ∃ z ∈ C.X, Dominates R z) (J : IdealSheaf k B.K) : pullback C.X (pullback B.space J) R = pullback B.space J R :=
   ((Fm.localizationProperties B _ C c₀ hR.set.loc).2.2.2.1 R hl hd).2 J
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem pullback_boundaryIdeal_eq_of_isCenterOnModel (L : CommutativeAlgebraHypotheses k) (Fm : FamilyProperties k) (hR : IsBallRound A B i T N s V H a b c M e C c₀ c₁) {σ : IdealSheaf k B.K} {u : B.Point} {R}
     (h : IsCenterOnBlowup C σ u R) : pullback C.X C.π R = B.boundaryIdeal R :=
   pullback_boundaryIdeal_eq_of_dominates Fm hR (L.valuation_point.cen_loc h.2) (exists_dominates_of_mem_normalizedBlowup h.1)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem pullback_pullback_eq_of_isCenterOnModel (L : CommutativeAlgebraHypotheses k) (Fm : FamilyProperties k) (hR : IsBallRound A B i T N s V H a b c M e C c₀ c₁) {σ : IdealSheaf k B.K} {u : B.Point} {R}
     (h : IsCenterOnBlowup C σ u R) (J : IdealSheaf k B.K) : pullback C.X (pullback B.space J) R = pullback B.space J R :=
   pullback_pullback_eq_of_dominates Fm hR (L.valuation_point.cen_loc h.2) (exists_dominates_of_mem_normalizedBlowup h.1) J

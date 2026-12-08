@@ -41,6 +41,7 @@ theorem gluedIdeal_apply_eq_of_mem (hD : IsBoundaryComponentDecomposition F V C)
     ext f
     exact ⟨fun h => h.1, fun h => ⟨h, fun i' hi' => absurd hi' (hnC i')⟩⟩
 
+omit [FaithfulSMul k K] in
 theorem isEmpty_of_forall_notMem_withoutOtherPieces (hD : IsBoundaryComponentDecomposition F V C) {R : Subalgebra k K} (hR : R ∈ V) (h : ∀ i, R ∉ withoutOtherPieces V C i) :
     IsEmpty (Fin n) := by
   refine ⟨fun i => ?_⟩

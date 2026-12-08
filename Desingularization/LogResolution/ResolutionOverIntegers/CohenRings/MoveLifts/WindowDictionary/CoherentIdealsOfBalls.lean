@@ -51,6 +51,7 @@ variable {V : PerfectCompleteValuation p O} {Λ kb : Type u} [CommRing Λ] [IsLo
   {K Kb : Type u} [Field K] [Algebra Λ K] [FaithfulSMul Λ K] [Field Kb] [Algebra kb Kb] [FaithfulSMul kb Kb]
   {jj : ℕ} (T : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltPairWithChartBasis V Λ K kb Kb t jj)
 
+omit [Desingularization.LogResolution.FFiniteCharPos kb] in
 theorem exists_coherentIdeal_idealNorm_eq_pow_of_ball {red₀ : Λ →+* kb} {e : ℕ} {s : Fin e → Λ} {φ : Λ →+* Λ} {hW : FrobeniusLiftBase Λ p kb red₀ s t φ}
     (hT : NormFunctionTransfer V Λ kb hW) (hAC : MonicPolynomialsHaveRoots V) (Ib : IdealSheaf kb Kb) (hIi : IsCoherentIdeal T.Fb.X Ib)
     (hIc : IsCosupportedIn T.Fb.X Ib (pullback T.Fb.X T.Fb.π))

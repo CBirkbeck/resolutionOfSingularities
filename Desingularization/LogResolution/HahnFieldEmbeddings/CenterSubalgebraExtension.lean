@@ -51,6 +51,7 @@ theorem apply_mul_apply_eq_of_eq_div (π₁ : centerSubalgebra (normValuation Ω
   show (f : Ω) * (h : Ω) = (g : Ω)
   rw [hf, div_mul_cancel₀ _ (ne_zero_of_norm_eq_one hh)]
 
+omit [IsUltrametricDist Ω] in
 theorem div_apply_eq_div_apply_of_div_eq (φ : B →ₐ[k] Ω) {g h g' h' : B} (hh : ‖(h : Ω)‖ = 1) (hh' : ‖(h' : Ω)‖ = 1)
     (q : ‖φ h‖ = 1) (q' : ‖φ h'‖ = 1) (he : (g : Ω) / (h : Ω) = (g' : Ω) / (h' : Ω)) :
     φ g / φ h = φ g' / φ h' := by

@@ -5,6 +5,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem ExistsGoodModelOnProductCube.logBlowupPullbackCube_of_monomialsMapUnderCube (L : Cubes.LocalAlgebraInputs k) (hCC : CentersOnCubesAndBlowups k) (hMC : ExistsGoodModelOnProductCube.MonomialsMapUnderCube k) : ExistsGoodModelOnProductCube.LogBlowupPullbackCube k := by
   intro A B i ι _ v N hcube s s' w ζ R S R' S' hs hs' _hw hζ hres hR hS _hgood hLogBlowupPoint hR' hS'
   have hB := L.base

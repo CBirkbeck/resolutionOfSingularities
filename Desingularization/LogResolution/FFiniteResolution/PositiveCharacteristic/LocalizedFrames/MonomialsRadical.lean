@@ -22,6 +22,7 @@ theorem mem_spanIn_singleton_iff {R : Subalgebra k K} {m f : K} : f ∈ spanIn R
   · rintro ⟨r, hr, rfl⟩
     exact ⟨⟨r, hr⟩, rfl⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem subset_radicalIn_of_eq_spanIn {S : Subalgebra k K} {P : Set K} {p m : K} (hP : P = spanIn S {p}) (hp : p ∈ radicalIn S {m}) :
     P ⊆ radicalIn S {m} := by
   intro f hf
@@ -38,6 +39,7 @@ theorem mem_monomials_of_mem_radicalIn {X : BirationalSpace k K} {π : IdealShea
     (hP : pullback X π S = spanIn S {p}) (hm : m ∈ S) (h0 : m ≠ 0) (hp : p ∈ radicalIn S {m}) : m ∈ monomials (pullback X π) S :=
   ⟨hm, h0, subset_radicalIn_of_eq_spanIn hP hp⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem mul_mem_monomials {π : IdealSheaf k K} {R : Subalgebra k K} {a b : K} (ha : a ∈ monomials π R) (hb : b ∈ monomials π R) :
     a * b ∈ monomials π R := by
   refine ⟨mul_mem ha.1 hb.1, mul_ne_zero ha.2.1 hb.2.1, fun f hf => ?_⟩
@@ -67,6 +69,7 @@ theorem pullback_congr {X : BirationalSpace k K} {I J : IdealSheaf k K} (h : ∀
   · rintro ⟨R, hR, hd, hf⟩
     exact ⟨R, hR, hd, (h R hR).symm ▸ hf⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem pullback_eq_spanIn_singleton (L : CommutativeAlgebraHypotheses k) {X : BirationalSpace k K} (hX : IsNormalSeparatedVariety X) {J : IdealSheaf k K} {R S : Subalgebra k K} {p : K}
     (hR : R ∈ X) (hJ : J R = spanIn R {p}) (hS : BirationalSubalgebras.IsLocalSubalgebra S) (hSR : Dominates S R) : pullback X J S = spanIn S {p} := by
   rw [L.idls.pull_at hX hR hS hSR, hJ, spanIn_spanIn_of_le hSR.1]
@@ -87,6 +90,7 @@ theorem mem_monomials_of_dominates (L : CommutativeAlgebraHypotheses k) {X : Bir
   exact mem_monomials_of_mem_radicalIn (pullback_eq_spanIn_singleton L hX hR₀ hπ hS (dominates_trans hSR hRR₀)) (hSR.1 hm.1) hm.2.1
     ⟨hSR.1 hpRR, n, mem_spanIn_singleton_iff.2 ⟨r, hSR.1 hr, e⟩⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem toFun_pos_of_mem_monomials (L : CommutativeAlgebraHypotheses k) {j : ℕ} {F : TorusVarietyWithBoundary k K j} (hpp : BoundaryIdealPrincipal F) {x R₀ : Subalgebra k K} {m : K}
     (hR₀ : R₀ ∈ F.X) (hxR₀ : Dominates x R₀) (hm : m ∈ monomials (pullback F.X F.π) x) {w : SeminormPoint k K} (hw : w ∈ F.tube {x}) :
     0 < w.v m := by

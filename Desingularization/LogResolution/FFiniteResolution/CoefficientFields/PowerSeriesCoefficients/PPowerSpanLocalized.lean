@@ -134,6 +134,7 @@ theorem neg_mem_pPowerSpan (R : Subring Ω) {N : ℕ} (τ : Fin N → Ω) {f : �
   refine Finset.sum_congr rfl fun I _ => ?_
   rw [neg_pow, neg_one_pow_char Ω p]; ring
 
+omit [CharP Ω p] in
 theorem prod_pow_mem_pPowerSpan (R : Subring Ω) (hw : ∀ y : R, w (y : Ω) ≤ 1) {N : ℕ} (τ : Fin N → Ω)
     (hτ : ∀ i, τ i ∈ adicCompletion w R) (e : Fin N → ℕ) : (∏ i, τ i ^ e i) ∈ pPowerSpan p w R τ := by
   have hp : 0 < p := (Fact.out : p.Prime).pos
@@ -218,6 +219,7 @@ variable (R : Subring Ω) (hw : ∀ y : R, w (y : Ω) ≤ 1) {μ : Ω} (hμ : μ
   (hτ : ∀ i, τ i ∈ adicCompletion w R)
 include hw hμ
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem pow_mul_mem_pPowerSpan_of_le {f : Ω} {m m' : ℕ} (hm : m ≤ m') (h : μ ^ (p * m) * f ∈ pPowerSpan p w R τ) :
     μ ^ (p * m') * f ∈ pPowerSpan p w R τ := by
   have e : μ ^ (p * m') * f = (μ ^ (m' - m)) ^ p * (μ ^ (p * m) * f) := by
@@ -297,6 +299,7 @@ theorem boundary_ne_zero {κ : Subfield Ω} {l : IntermediateField κ Ω} (C : C
   intro h0; apply h
   exact Subtype.ext h0
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem exists_pow_boundary_mul_inv_mem_of_isUnitTimesMonomial {κ : Subfield Ω} {l : IntermediateField κ Ω} (C : CoordinateChart p w κ l) (R' : Subring Ω)
     (hCR : ∀ s : C.S, ((s : l) : Ω) ∈ R') {g : l} (hg : Desingularization.IsUnitTimesMonomial C.S C.x g) :
     ∃ m : ℕ, (∏ i, C.boundary p w i) ^ m * (g : Ω)⁻¹ ∈ R' := by
@@ -488,6 +491,7 @@ theorem inv_mem_of_valuation_eq_one (R : Subring Ω) [IsLocalRing R]
   rw [← eq_inv_of_mul_eq_one_left e2]
   exact (((u⁻¹ : Rˣ) : R)).2
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem mem_closure_centerLocalization_of_mem_ambientSubring {κ : Subfield Ω} {l : IntermediateField κ Ω} (C : CoordinateChart p w κ l) (U : Ω) {z : Ω}
     (hz : z ∈ C.ambientSubring) : z ∈ Subring.closure (Desingularization.LogResolution.LocalMonomialization.centerLocalization w ((C.S.map l.val) ⊔ Algebra.adjoin κ {U})) := by
   obtain ⟨s, hs, rfl⟩ := hz

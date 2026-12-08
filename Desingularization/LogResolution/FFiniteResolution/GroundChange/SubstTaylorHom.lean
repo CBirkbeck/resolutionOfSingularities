@@ -100,6 +100,7 @@ lemma hasSubst_lift : HasSubst Y.T.lift := hasSubst_of_constantCoeff_zero fun a 
 noncomputable def substTaylorHom : Y.T.KK →+* Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries (n - j) P :=
   (MvPowerSeries.substAlgHom (hasSubst_lift Y)).toRingHom.comp Y.T.taylor
 
+omit [Fact (Nat.Prime p)] in
 lemma substTaylorHom_apply (x : Y.T.KK) : substTaylorHom Y x = subst Y.T.lift (Y.T.taylor x) := by
   simp [substTaylorHom, coe_substAlgHom]
 
@@ -139,12 +140,15 @@ lemma substTaylorHom_coeffField (x : Y.T.K') : substTaylorHom Y ⟨x, Y.T.le₂ 
 open Classical in
 noncomputable def substTaylorExtByZero (x : P) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries (n - j) P := if h : x ∈ Y.T.KK then substTaylorHom Y ⟨x, h⟩ else 0
 
+omit [Fact (Nat.Prime p)] in
 lemma substTaylorExtByZero_eq_substTaylorHom (x : Y.T.KK) : substTaylorExtByZero Y x = substTaylorHom Y x := by
   rw [substTaylorExtByZero, dite_eq_left x.2]
 
+omit [Fact (Nat.Prime p)] in
 lemma substTaylorExtByZero_add {x y : P} (hx : x ∈ Y.T.KK) (hy : y ∈ Y.T.KK) : substTaylorExtByZero Y (x + y) = substTaylorExtByZero Y x + substTaylorExtByZero Y y := by
   rw [substTaylorExtByZero, dite_eq_left (Y.T.KK.add_mem hx hy), substTaylorExtByZero, dite_eq_left hx, substTaylorExtByZero, dite_eq_left hy, ← map_add]; rfl
 
+omit [Fact (Nat.Prime p)] in
 lemma substTaylorExtByZero_mul {x y : P} (hx : x ∈ Y.T.KK) (hy : y ∈ Y.T.KK) : substTaylorExtByZero Y (x * y) = substTaylorExtByZero Y x * substTaylorExtByZero Y y := by
   rw [substTaylorExtByZero, dite_eq_left (Y.T.KK.mul_mem hx hy), substTaylorExtByZero, dite_eq_left hx, substTaylorExtByZero, dite_eq_left hy, ← map_mul]; rfl
 

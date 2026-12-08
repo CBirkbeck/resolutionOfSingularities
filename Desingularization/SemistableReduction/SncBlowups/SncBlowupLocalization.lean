@@ -11,6 +11,7 @@ omit [Desingularization.PerfectBaseField k] in
 theorem isOpenSubspace_self (hV : BirationalAlgebra.NormalVarietyProperties k) {K : Type u} [Field K] [Algebra k K] {W : Desingularization.LogRegularModels.Model k K} (hW : Desingularization.LogRegularModels.IsNormalVariety W) :
     Desingularization.LogRegularModels.IsOpenSubspace W W := ⟨subset_rfl, fun _ hR => hV.pt hW hR⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_localization_frame_normalizedBlowup (hE : ExistsLocalization k) (hN : BirationalAlgebra.NormalizedBlowupChartDescription k) (hV : BirationalAlgebra.NormalVarietyProperties k) (A : LocalizedFrame k) (J : Desingularization.LogRegularModels.IdealSheaf k A.K) (hJ : A.IsStable J) :
     ∃ (F' : Desingularization.LogRegularModels.TorusInvariantPair k A.K A.j) (c' : PresentationChain F' F'.X) (pp : IsPrincipalUniformizer F'), F'.X = Desingularization.LogRegularModels.normalizedBlowup A.space J ∧
       Cubes.IsFrameLocalization A.F F' A.c c' J := by

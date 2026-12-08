@@ -25,12 +25,14 @@ lemma substMapRingHom_apply (g : Q ≃ₐ[k] Q) (ρ : Desingularization.Nonarchi
     substMapRingHom g ρ hρ f = subst ρ (map (g : Q →+* Q) f) := by
   rw [substMapRingHom, RingHom.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe, coe_substAlgHom]
 
+omit [IsUltrametricDist Q] in
 lemma substMapRingHom_smul (g : Q ≃ₐ[k] Q) (ρ : Desingularization.NonarchimedeanAnalysis.FrameIndex n j → MvPowerSeries (Desingularization.NonarchimedeanAnalysis.FrameIndex n j) Q)
     (hρ : ∀ l, constantCoeff (ρ l) = 0) (c : Q) (f : MvPowerSeries (Desingularization.NonarchimedeanAnalysis.FrameIndex n j) Q) :
     substMapRingHom g ρ hρ (c • f) = g c • substMapRingHom g ρ hρ f := by
   rw [smul_eq_C_mul, smul_eq_C_mul, map_mul, substMapRingHom_apply g ρ hρ (C c), map_C, subst_C]
   rfl
 
+omit [IsUltrametricDist Q] in
 lemma substMapRingHom_C (g : Q ≃ₐ[k] Q) (ρ : Desingularization.NonarchimedeanAnalysis.FrameIndex n j → MvPowerSeries (Desingularization.NonarchimedeanAnalysis.FrameIndex n j) Q)
     (hρ : ∀ l, constantCoeff (ρ l) = 0) (c : Q) :
     substMapRingHom g ρ hρ (C c) = C (g c) := by
@@ -89,6 +91,7 @@ theorem hasNormDetectingFibers_of_subst_map (Φ Φ' : L →ₐ[k] Desingularizat
     rw [← e1, ← e2]
     exact hI''.trans hI'
 
+omit [IsUltrametricDist Q] in
 lemma subst_map_symm_subst_map_eq_self (g : Q ≃ₐ[k] Q) (ρ ρ₂ : Desingularization.NonarchimedeanAnalysis.FrameIndex n j → MvPowerSeries (Desingularization.NonarchimedeanAnalysis.FrameIndex n j) Q)
     (hρ : ∀ l, constantCoeff (ρ l) = 0) (hρ₂ : ∀ l, constantCoeff (ρ₂ l) = 0)
     (hc : (fun l => subst ρ₂ (map (g.symm : Q →+* Q) (ρ l))) = fun l => (X l : MvPowerSeries (Desingularization.NonarchimedeanAnalysis.FrameIndex n j) Q))

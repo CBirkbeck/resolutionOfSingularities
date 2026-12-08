@@ -18,6 +18,7 @@ structure IsGaussNormPoint : Prop where
 
 variable {K' s}
 
+omit [IsUltrametricDist M] in
 lemma IsGaussNormPoint.hasIntegralCoeffs_of_norm_aeval_le_one (H : IsGaussNormPoint K' s) (a : MvPolynomial (Fin e) K') (h : ‖aeval s a‖ ≤ 1) : HasIntegralCoeffs K' a :=
   fun I => (norm_coeff_le_norm_aeval K' s H.hs a I).trans h
 
@@ -43,6 +44,7 @@ lemma IsGaussNormPoint.norm_aeval_eq_one_iff (H : IsGaussNormPoint K' s) (a : Mv
   · rintro ⟨ha, h0⟩
     exact le_antisymm (H.norm_aeval_le_one ha) (not_lt.1 fun hlt => h0 ((H.reduceCoeffs_eq_zero_iff ha).2 hlt))
 
+omit [IsUltrametricDist M] in
 lemma IsGaussNormPoint.eq_zero_of_aeval_eq_zero (H : IsGaussNormPoint K' s) (a : MvPolynomial (Fin e) K') (h : aeval s a = 0) : a = 0 := by
   ext I
   have := norm_coeff_le_norm_aeval K' s H.hs a I

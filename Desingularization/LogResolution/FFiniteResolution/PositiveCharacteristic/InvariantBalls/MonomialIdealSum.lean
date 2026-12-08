@@ -28,6 +28,7 @@ theorem spanIn_image_mul_monomial_eq_mulIdeal (R : Subalgebra k B.K) (a : ι →
     rw [this]
     exact subset_spanIn R _ ⟨r * x1, mul_mem_spanIn hr hx1, rfl⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem monomialIdealSum_singleton (R : Subalgebra k B.K) (a : ι → ℕ) :
     monomialIdealSum A B i v {a} J R = mulIdeal (pullbackIdeal i A.space (J a)) (principalIdeal (monomial v a)) R := by
   unfold monomialIdealSum
@@ -35,6 +36,7 @@ theorem monomialIdealSum_singleton (R : Subalgebra k B.K) (a : ι → ℕ) :
   congr 1
   ext x; simp [monomial]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem monomialIdealSum_cons (R : Subalgebra k B.K) (a : ι → ℕ) (D : Finset (ι → ℕ)) (h : a ∉ D) :
     monomialIdealSum A B i v (Finset.cons a D h) J R = addIdeal (mulIdeal (pullbackIdeal i A.space (J a)) (principalIdeal (monomial v a))) (monomialIdealSum A B i v D J) R := by
   show spanIn R _ = spanIn R (_ ∪ _)

@@ -12,6 +12,7 @@ omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isOpenIn_self (hV : BirationalSubalgebras.VarietyProperties k) {K : Type u} [Field K] [Algebra k K] {W : BirationalSpace k K} (hW : IsNormalSeparatedVariety W) :
     IsOpenIn W W := ⟨subset_rfl, fun _ hR => hV.pt hW hR⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_localization_normalizedBlowup_of_isStable (hE : ExistsLocalization k) (hN : BirationalSubalgebras.NormalizedBlowupProperties k) (hV : BirationalSubalgebras.VarietyProperties k) (A : LocalizedFrame k) (J : IdealSheaf k A.K) (hJ : A.IsStable J) :
     ∃ (F' : TorusVarietyWithBoundary k A.K A.j) (c' : PresentationChain F' F'.X) (pp : BoundaryIdealPrincipal F'), F'.X = normalizedBlowup A.space J ∧
       BallAppending.IsLocalization A.F F' A.c c' J := by
@@ -72,6 +73,7 @@ def SncStrataInvariant (A : LocalizedFrame k) (φ : IdealSheaf k A.K) {N : ℕ} 
 def remainingStrata (A : LocalizedFrame k) (φ : IdealSheaf k A.K) (s : ℕ) (D : Set (Subalgebra k A.K)) : Set (Subalgebra k A.K) :=
   {ξ | (∃ r, s < r ∧ IsStratumGenericPoint A φ ξ r) ∧ ξ ∉ D}
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem remainingStrata_finite (hF : StrataFiniteness k) (A : LocalizedFrame k) (φ : IdealSheaf k A.K) {N : ℕ} (E : Fin N → IdealSheaf k A.K) (s : ℕ)
     (D : Set (Subalgebra k A.K)) (hP : IsBoundaryComponentIdeals A φ E) : (remainingStrata A φ s D).Finite :=
   (hF A φ hP.phi (isSimpleNormalCrossingsAt_of_isBoundaryComponentIdeals A hP)).2.1.subset (fun _ ⟨⟨r, _, h⟩, _⟩ => ⟨r, h⟩)

@@ -74,6 +74,7 @@ lemma admissible_of_isIntegral_of_supNorm_sub_X_le {δ : Fin j → Desingulariza
   rw [coeff_zero_eq_constantCoeff_apply, map_sub, constantCoeff_X, sub_zero] at h
   exact h.trans (hd m)⟩
 
+omit [IsUltrametricDist P] in
 lemma admissible_X {ρ : ℝ} (hρ0 : 0 ≤ ρ) : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst ρ (fun m => (X m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) := fun m =>
   ⟨isIntegral_X m, by rw [constantCoeff_X, norm_zero]; exact hρ0⟩
 

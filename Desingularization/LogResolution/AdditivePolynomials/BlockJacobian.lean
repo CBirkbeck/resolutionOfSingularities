@@ -107,6 +107,7 @@ lemma coordinateSeries_base_eq_baseToAll (S : TangentModelData p η t j) (hj : j
     S.Φ ⟨t (Fin.castLE hj m), S.base_mem ⟨Fin.castLE hj m, m.2⟩⟩ = baseToAll hj (baseMap S hj m) :=
   eq_baseToAll_fiberCoeff_of_varsSubset hj (S.base ⟨Fin.castLE hj m, m.2⟩)
 
+omit [IsUltrametricDist P] in
 lemma coordinateSeries_eq_baseToAll_of_eq_base (S : TangentModelData p η t j) (hj : j ≤ n) (x : Fin n → S.M)
     (hx : ∀ m : Fin j, (x (Fin.castLE hj m) : K) = t (Fin.castLE hj m)) (m : Fin j) :
     S.Φ (x (Fin.castLE hj m)) = baseToAll hj (baseMap S hj m) := by

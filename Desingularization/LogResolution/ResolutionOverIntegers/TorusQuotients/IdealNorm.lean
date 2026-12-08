@@ -50,6 +50,7 @@ theorem isSeenMonomiallyAt_congr {j : ℕ} {F : EquivariantBoundaryVariety k K j
   obtain ⟨R, hR, c, T, hT, hs, hv⟩ := h
   exact ⟨R, hR, c, T, hT, e R hR c ▸ hs, fun m hm => n ▸ hv m hm⟩
 
+omit [FaithfulSMul k K] in
 theorem mem_spanIn_of_le {R S : Subalgebra k K} (h : R ≤ S) {A : Set K} {x : K} (hx : x ∈ spanIn R A) : x ∈ spanIn S A := by
   show x ∈ span S A
   rw [← span_span_of_le h A]

@@ -72,6 +72,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   · obtain ⟨f, hf, h0⟩ := hT0
     exact ⟨f, hf, h0⟩
 
+omit [IsLocalRing k] [CharZero k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.RankZeroPieces.exists_isAdmissibleIdeal_mem_of_pos_valuation (F : EquivariantBoundaryVariety k L 0) (η : LocalSeminorm k L) (A : Subalgebra k L) (h : L) (hη : η.R = ⊤)
     (hπ : idealNorm F.X F.π η < 1) (hA : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsNormalAffineChart A) (hAX : spec A ⊆ F.X) (hc : ∃ R ∈ spec A, η.IsCentredAt R)
     (hh : h ∈ A) (hh0 : h ≠ 0) (hv : 0 < η.v h) :

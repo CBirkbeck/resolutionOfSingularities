@@ -35,6 +35,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     evalAtElement P T g = aeval T (g.map (P.R.val : P.R →+* K')) := by
   simp [evalAtElement, aeval_def, eval₂_map]
 
+omit [Algebra k K''] [IsScalarTower k K' K''] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.CubeExtensionSubalgebra.evalAtElement_injective (P : UntiltPoint V k K' tΛ) [IsDomain (UntiltRing V P.ξ)] (T : K'') (hT : Transcendental K' T) : Function.Injective (evalAtElement P T) := by
   intro a b h
   rw [evalAtElement_eq_aeval, evalAtElement_eq_aeval] at h

@@ -37,6 +37,7 @@ lemma coeffsNormLeOne_sub_C {σ : Type} {F : Type u} [NormedField F] (f : MvPowe
   · rw [map_sub, coeff_C, ite_eq_right hI, sub_zero]
     exact h I
 
+omit [IsUltrametricDist P] in
 theorem taylorMap_eq_subst_taylorCoordSubCoord [Fact p.Prime] [CharP k p] (L : FieldTower S₀ hj w₀ E)
     (tay : L.KK →+* MvPowerSeries (Fin n ⊕ Fin 0) E.Q) (htc : ∀ x, constantCoeff (tay x) = x)
     (htle : ∀ x I, ‖coeff I (tay x)‖ ≤ ‖x‖)
@@ -74,6 +75,7 @@ theorem taylorMap_eq_subst_taylorCoordSubCoord [Fact p.Prime] [CharP k p] (L : F
   rw [← hψ, ← heq]
   rfl
 
+omit [IsUltrametricDist P] in
 theorem exists_taylorMap_baseField [Fact p.Prime] [CharP k p] (hExistsUniqueTaylorMap : UniversalPolydiscs.ExistsUniqueTaylorMap.{u} p) (L : FieldTower S₀ hj w₀ E)
     (tay : L.KK →+* MvPowerSeries (Fin n ⊕ Fin 0) E.Q) (htc : ∀ x, constantCoeff (tay x) = x) :
     ∃ tay' : L.K' →+* Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j E.Q, (∀ x, constantCoeff (tay' x) = x) ∧

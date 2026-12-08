@@ -22,6 +22,7 @@ def submonoidOfIsUnitIn (A₀ R : Subalgebra Λ K) : Submonoid A₀ where
     show IsUnitIn R ((a * b : A₀) : K)
     push_cast; exact isUnitIn_mul ha hb
 
+omit [FaithfulSMul Λ K] in
 theorem exists_untiltPoint_liesOver {m : ℕ} (t : Fin m → Λ) (V : PerfectCompleteValuation p O) (hC : UntiltFieldIsValued V)
     (ξ : WittVector p O) (hξ : IsDistinguished V ξ) (w : LocalSeminorm Λ K) (A₀ : Subalgebra Λ K) (h1 : ∀ a ∈ A₀, a ∈ w.R)
     (hfr : ∀ x ∈ w.R, ∃ a ∈ A₀, ∃ b ∈ A₀, w.v b ≠ 0 ∧ x = a / b)

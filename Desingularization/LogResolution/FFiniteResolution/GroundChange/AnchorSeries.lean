@@ -35,6 +35,7 @@ lemma monomialWeight_single (i : τ) (n : ℕ) : monomialWeight w (Finsupp.singl
 omit [DecidableEq τ] [IsUltrametricDist H] in
 lemma weightedCoeffBounded_zero {θ : ℝ} (hθ : 0 ≤ θ) : WeightedCoeffBounded w (0 : MvPowerSeries τ H) θ := fun e => by simp [hθ]
 
+omit [DecidableEq τ] in
 lemma weightedCoeffBounded_add (hw : ∀ i, 0 ≤ w i) {f g : MvPowerSeries τ H} {θ : ℝ} (hf : WeightedCoeffBounded w f θ) (hg : WeightedCoeffBounded w g θ) :
     WeightedCoeffBounded w (f + g) θ := fun e => by
   rw [map_add]
@@ -44,6 +45,7 @@ lemma weightedCoeffBounded_add (hw : ∀ i, 0 ≤ w i) {f g : MvPowerSeries τ H
     _ = max (‖coeff e f‖ * monomialWeight w e) (‖coeff e g‖ * monomialWeight w e) := max_mul_of_nonneg _ _ h0
     _ ≤ θ := max_le (hf e) (hg e)
 
+omit [DecidableEq τ] in
 lemma weightedCoeffBounded_sum (hw : ∀ i, 0 ≤ w i) {ι : Type*} (s : Finset ι) (f : ι → MvPowerSeries τ H) {θ : ℝ}
     (hθ : 0 ≤ θ) (h : ∀ i ∈ s, WeightedCoeffBounded w (f i) θ) : WeightedCoeffBounded w (∑ i ∈ s, f i) θ := fun e => by
   rw [map_sum]
@@ -116,6 +118,7 @@ variable {σ τ : Type} [Fintype σ] [DecidableEq σ] [DecidableEq τ] {H : Type
 omit [Fintype σ] [DecidableEq σ] [DecidableEq τ] [IsUltrametricDist H] in
 lemma prod_pow_eq_monomialPow (Z : σ → MvPowerSeries τ H) (d : σ →₀ ℕ) : (d.prod fun s e => Z s ^ e) = monomialPow Z d := rfl
 
+omit [Fintype σ] in
 lemma norm_coeff_subst_mul_monomialWeight_le (Z : σ → MvPowerSeries τ H) (hZ : HasSubst Z) {w : τ → ℝ} (hw : ∀ i, 0 ≤ w i)
     {θ : ℝ} (hθ0 : 0 ≤ θ) (hθ1 : θ ≤ 1) (hZw : ∀ s, WeightedCoeffBounded w (Z s) θ) (hZd : ∀ s, TotalDegreeLE (Z s) 1)
     (f : MvPowerSeries σ H) (hf : ∀ d, ‖coeff d f‖ ≤ 1) (e : τ →₀ ℕ) :
@@ -140,6 +143,7 @@ lemma coeff_zero_monomialPow (Z : σ → MvPowerSeries τ H) (hZ0 : ∀ s, const
     rw [coeff_zero_eq_constantCoeff_apply, monomialPow, Finsupp.prod, map_prod]
     exact Finset.prod_eq_zero hi (by rw [map_pow, hZ0, zero_pow (Finsupp.mem_support_iff.1 hi)])
 
+omit [Fintype σ] [DecidableEq τ] [IsUltrametricDist H] in
 lemma coeff_zero_subst (Z : σ → MvPowerSeries τ H) (hZ : HasSubst Z) (hZ0 : ∀ s, constantCoeff (Z s) = 0)
     (f : MvPowerSeries σ H) : coeff 0 (subst Z f) = constantCoeff f := by
   rw [coeff_subst hZ, finsum_eq_single _ 0]
@@ -253,6 +257,7 @@ omit [IsUltrametricDist M1] in
 lemma constantCoeff_yPart (j : Fin F.m ⊕ Fin F.M1) : constantCoeff (yPart (M1 := M1) F j) = 0 := by
   rcases j with l | r <;> simp [yPart]
 
+omit [IsUltrametricDist M1] in
 lemma constantCoeff_substFamily (s : Fin F.e0 ⊕ Fin F.e'') : constantCoeff (substFamily F ze' s) = 0 := by
   rcases s with i | b
   · simp [substFamily]
@@ -263,6 +268,7 @@ lemma constantCoeff_substFamily (s : Fin F.e0 ⊕ Fin F.e'') : constantCoeff (su
 lemma hasSubst_substFamily : HasSubst (substFamily F ze') :=
   hasSubst_of_constantCoeff_zero (constantCoeff_substFamily F ze')
 
+omit [IsUltrametricDist M1] in
 lemma totalDegreeLE_substFamily (s : Fin F.e0 ⊕ Fin F.e'') : TotalDegreeLE (substFamily F ze' s) 1 := by
   have h0 : TotalDegreeLE (0 : MvPowerSeries (Fin F.m ⊕ Fin F.M1) M1) 1 := by simpa using totalDegreeLE_C (τ := Fin F.m ⊕ Fin F.M1) (0 : M1) 1
   rcases s with i | b
@@ -301,6 +307,7 @@ lemma vecMul_single_zero_eq (Bm : Matrix (Fin F.m) (Fin F.m) M1) (htri : ∀ a l
   · subst h; exact h00
   · exact htri _ _ (by rw [Fin.lt_def]; exact Nat.pos_of_ne_zero fun h' => h (Fin.ext h'))
 
+omit [IsUltrametricDist M1] in
 lemma vecMul_single_zero_inv_eq (Bm : Matrix (Fin F.m) (Fin F.m) M1) (hdet : IsUnit Bm.det)
     (htri : ∀ a l, a < l → Bm a l = 0) (h00 : Bm ⟨0, F.m_pos⟩ ⟨0, F.m_pos⟩ = 1) :
     Matrix.vecMul (Pi.single ⟨0, F.m_pos⟩ 1 : Fin F.m → M1) Bm⁻¹ = Pi.single ⟨0, F.m_pos⟩ 1 := by
@@ -312,6 +319,7 @@ lemma vecMul_single_one_apply (Bm : Matrix (Fin F.m) (Fin F.m) M1) (l l' : Fin F
     Matrix.vecMul (Pi.single l 1 : Fin F.m → M1) Bm l' = Bm l l' := by
   simp [Matrix.vecMul, dotProduct, Pi.single_apply]
 
+omit [IsUltrametricDist M1] in
 lemma frameLinearForms_eq (Bm : Matrix (Fin F.m) (Fin F.m) M1) (a' : Matrix (Fin F.M1) (Fin F.m) M1)
     (j : Fin F.m ⊕ Fin F.M1) :
     frameLinearForms Bm a' j = yPart F j + ∑ l', C (Matrix.vecMul (Sum.elim (fun l => (Pi.single l 1 : Fin F.m → M1))

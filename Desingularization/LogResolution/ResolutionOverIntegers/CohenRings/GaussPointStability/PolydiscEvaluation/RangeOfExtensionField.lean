@@ -30,6 +30,7 @@ omit [Algebra k K'] [IsScalarTower k K K'] in
 theorem range_toExtensionField {p : ℕ} {π : IdealSheaf k K} {U : PointSpace k K} (c : ZariskiChart p π U) :
     Set.range (toExtensionField (K' := K') c) = Set.range (fun a : c.A => algebraMap K K' (a : K)) := rfl
 
+omit [IsScalarTower k K K'] in
 theorem laurentSubalgebra_eq {p : ℕ} {π : IdealSheaf k K} {U : PointSpace k K} (c : ZariskiChart p π U) {l : ℕ} (v : Fin l → K') :
     laurentSubalgebra (k := k) c v = Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.Polydisc.LaurentSubalgebraEvaluation.laurentSubalgebra c.A (boundaryMonomial c) v := by
   unfold laurentSubalgebra Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.Polydisc.LaurentSubalgebraEvaluation.laurentSubalgebra

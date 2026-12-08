@@ -53,6 +53,7 @@ theorem norm_le_one_of_isGaussTuple (hga : IsGaussTuple (normValuation Ω) K.val
   have : ‖a i‖ = 1 := by rw [← coe_nnNorm, h]; rfl
   exact this.le
 
+omit [CompleteSpace Ω] in
 theorem norm_le_one_of_mem_productChartRing (hB : LargeField k Ω) (hga : IsGaussTuple (normValuation Ω) K.val a 1) (X : ChartTowerData p K a FF ℓA) :
     ∀ z ∈ productChartRing X.C₂ a, ‖z‖ ≤ 1 :=
   Desingularization.SemistableReduction.FormalFlows.ProductChartPushforward.GaussSolutions.norm_le_one_of_mem_productChartRing hB (norm_le_one_of_isGaussTuple hga) X.C₂

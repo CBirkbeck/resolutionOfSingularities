@@ -89,6 +89,7 @@ theorem expansionCoeff_of_eq_C (τ : K →ₐ[k] PowerSeries K) {z : K} (hz : τ
   simp only [expansionCoeff, hz, PowerSeries.coeff_C]
   split_ifs <;> simp
 
+omit [IsUltrametricDist Ω] in
 theorem satisfiesLawAt_of_eq_C (τ : K →ₐ[k] PowerSeries K) (c : K) {z : K} (hz : τ z = PowerSeries.C z) : SatisfiesLawAt τ c z := by
   intro n e2
   rw [Finset.sum_eq_single 0]
@@ -223,6 +224,7 @@ theorem coeff_C_add_C_mul_X (f ν : K) (n : ℕ) :
       if n = 0 then f else if n = 1 then ν else 0 := by
   rcases n with _ | _ | n <;> simp [PowerSeries.coeff_C, PowerSeries.coeff_C_mul, PowerSeries.coeff_X]
 
+omit [IsUltrametricDist Ω] in
 theorem satisfiesLawAt_of_eq_C_add_C_mul_X (τ : K →ₐ[k] PowerSeries K) (c f ν : K)
     (hf : τ f = PowerSeries.C f + PowerSeries.C ν * PowerSeries.X)
     (hν : τ ν = PowerSeries.C ν + PowerSeries.C (c * ν) * PowerSeries.X) : SatisfiesLawAt τ c f := by

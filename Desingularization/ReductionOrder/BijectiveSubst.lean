@@ -14,6 +14,7 @@ lemma subst_subst_eq_self_of_subst_eq_X {a b : σ → MvPowerSeries σ R} (ha : 
   have : (fun s => subst b (a s)) = (X : σ → MvPowerSeries σ R) := funext hab
   rw [this, subst_self]; rfl
 
+omit [DecidableEq σ] in
 theorem bijective_subst_of_subst_eq_X {a b : σ → MvPowerSeries σ R} (ha : ∀ k, HasOrderGE 1 (a k)) (hb : ∀ k, HasOrderGE 1 (b k))
     (hab : ∀ k, subst b (a k) = X k) (hba : ∀ k, subst a (b k) = X k) :
     Function.Bijective (fun f : MvPowerSeries σ R => subst a f) :=

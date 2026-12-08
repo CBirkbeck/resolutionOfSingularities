@@ -36,6 +36,7 @@ variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos 
 omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem subalgebraSpecProperties : SubalgebraSpecProperties k := subalgebraSpec_properties k
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem gradedSubalgebraProperties : GradedSubalgebraProperties k := homogeneousDecomposition_of_spec k (subalgebraSpecProperties k)
 
 theorem varietyProperties : VarietyProperties k := varietyProperties_of_subalgebraSpecProperties k (subalgebraSpecProperties k) (gradedSubalgebraProperties k)
@@ -44,10 +45,12 @@ theorem normalizationFinite : NormalizationFinite k := normalizationFinite_of_fF
 
 theorem idealSheafProperties : IdealSheafProperties k := Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.idealSheafProperties (subalgebraSpecProperties k) (gradedSubalgebraProperties k) (varietyProperties k)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem integralClosureProperties : IntegralClosureProperties k := integralClosureIdeal_properties_of_spec k (subalgebraSpecProperties k)
 
 theorem valuativeCriterion : ValuativeCriterion k := Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.valuativeCriterion k (subalgebraSpecProperties k) (integralClosureProperties k)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem krullProperty : KrullProperty k := Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.krullProperty k (subalgebraSpecProperties k)
 
 theorem preservationProperties : Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.PreservationProperties k :=

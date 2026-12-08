@@ -27,6 +27,7 @@ theorem isHenselianMap_evalPoint {R : Subring K} (hR : R ≤ v.integer) {J : Ide
   · obtain ⟨c', hc'⟩ := h3 c
     exact ⟨c', by simpa using hc'⟩
 
+omit [IsUltrametricDist F] [CompleteSpace F] [IsAlgClosed F] in
 theorem isHenselianMap_comp_C (R : Subring K) (hR : R ≤ v.integer) (m : ℕ) :
     IsHenselianMap (F := F) (Desingularization.HenselianFunctions.maximalIdealMvPolynomial v R m) (HenselianExtensionMap.idealValuationLtOne v R hR) (C : R →+* MvPolynomial (Fin m) R) (RingHom.id R)
       (fun π => π.comp C) :=

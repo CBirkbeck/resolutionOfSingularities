@@ -15,6 +15,7 @@ theorem isPoint_of_mem_normalizedBlowup (L : LocalAlgebraInputs k) {s : Desingul
   obtain ⟨A, hA, hRA⟩ := Set.mem_iUnion₂.1 hR
   exact ⟨A, hch A hA, hRA⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_taylor_isLogTranslation (L : LocalAlgebraInputs k) {s : Desingularization.LogRegularModels.IdealSheaf k K} (hs : F.IsAdmissibleIdeal F.X s) {R : Subalgebra k K} (hR : R ∈ Desingularization.LogRegularModels.normalizedBlowup F.X s)
     (c : Desingularization.LogRegularModels.LogCoordinates R (Desingularization.LogRegularModels.pullback F.X F.π R)) :
     ∃ τ : K →ₐ[k] MvPowerSeries (Fin c.r ⊕ Fin c.c ⊕ Fin c.d) K, (∀ f, constantCoeff (τ f) = f) ∧

@@ -19,6 +19,7 @@ theorem mem_of_eq_adjoinTuple (hL : L = adjoinTuple K z) (i : Fin m) : z i ∈ L
 noncomputable def aevalTuple (hL : L = adjoinTuple K z) : MvPolynomial (Fin m) K →ₐ[k] L :=
   aevalTower (inclusion (le_of_eq_adjoinTuple hL)) fun i => ⟨z i, mem_of_eq_adjoinTuple hL i⟩
 
+omit [IsUltrametricDist Ω] in
 theorem map_aevalTuple (hL : L = adjoinTuple K z) (P : L →ₐ[k] Ω) (F : MvPolynomial (Fin m) K) :
     P (aevalTuple hL F) = eval₂ (P.comp (inclusion (le_of_eq_adjoinTuple hL)) : K →+* Ω) (fun i => P ⟨z i, mem_of_eq_adjoinTuple hL i⟩) F := by
   induction F using MvPolynomial.induction_on with

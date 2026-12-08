@@ -27,11 +27,13 @@ lemma IsUltrametricNorm.map_neg (hN : IsUltrametricNorm N) (x : Fin j → P) : N
   have := hN.smul (-1) x
   rwa [neg_one_smul, norm_neg, norm_one, one_mul] at this
 
+omit [IsUltrametricDist P] in
 lemma IsUltrametricNorm.nonneg (hN : IsUltrametricNorm N) (x : Fin j → P) : 0 ≤ N x := by
   by_cases hx : x = 0
   · rw [hx, hN.map_zero]
   · exact (hN.pos x hx).le
 
+omit [IsUltrametricDist P] in
 lemma IsUltrametricNorm.map_sub_le_max (hN : IsUltrametricNorm N) (x y : Fin j → P) : N (x - y) ≤ max (N x) (N y) := by
   rw [sub_eq_add_neg, ← hN.map_neg y]; exact hN.add _ _
 

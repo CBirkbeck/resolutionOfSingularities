@@ -54,10 +54,12 @@ theorem weightedCoeffBoundedUpToDegree_neg {w : σ → ℝ≥0} {f : MvPowerSeri
     (hf : WeightedCoeffBoundedUpToDegree v w f B d) : WeightedCoeffBoundedUpToDegree v w (-f) B d := fun e he => by
   simpa [mvWeightedValue, v.map_neg] using hf e he
 
+omit [DecidableEq σ] in
 theorem weightedCoeffBoundedUpToDegree_sub {w : σ → ℝ≥0} {f g : MvPowerSeries σ K} {B : ℝ≥0} {d : ℕ}
     (hf : WeightedCoeffBoundedUpToDegree v w f B d) (hg : WeightedCoeffBoundedUpToDegree v w g B d) : WeightedCoeffBoundedUpToDegree v w (f - g) B d := by
   rw [sub_eq_add_neg]; exact weightedCoeffBoundedUpToDegree_add hf (weightedCoeffBoundedUpToDegree_neg hg)
 
+omit [DecidableEq σ] in
 theorem weightedCoeffBoundedUpToDegree_sum {ι : Type*} (s : Finset ι) {w : σ → ℝ≥0} (f : ι → MvPowerSeries σ K) {B : ℝ≥0}
     {d : ℕ} (h : ∀ i ∈ s, WeightedCoeffBoundedUpToDegree v w (f i) B d) : WeightedCoeffBoundedUpToDegree v w (∑ i ∈ s, f i) B d := by
   classical

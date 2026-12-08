@@ -16,6 +16,7 @@ lemma seriesMap_base_eq_baseToAll_baseMap (hj : j ≤ n) (S : TangentModelData p
     S.Φ ⟨t (Fin.castLE hj m), S.base_mem ⟨Fin.castLE hj m, m.2⟩⟩ = baseToAll hj (baseMap S hj m) := by
   rw [Desingularization.LogResolution.ArtinSchreierFlows.BaseChangeConjugation.baseToAll_eq_rename, baseMap, fiberCoeff_zero, rename_killCompl_of_varsSubset hj (S.base ⟨Fin.castLE hj m, m.2⟩)]
 
+omit [IsUltrametricDist P] in
 theorem exists_hasBoundedCoeffs_baseMap_eq_subst (L : FieldTower S₀ hj w₀ E) {β : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P}
     (hfac₀ : ∀ m, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (β m) ∧ baseMap S₀ hj m = subst w₀ (β m))
     (S : TangentModelData p L.η t j) (hModelEq : S.M = S₀.M)

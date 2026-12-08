@@ -86,6 +86,7 @@ theorem exists_pos_le_norm_sub_of_isArtinSchreierTower {p : ℕ} [Fact p.Prime] 
 section
 variable {H : Type u} [NormedField H] [IsUltrametricDist H] [CompleteSpace H] {ι : E →+* H}
 
+omit [IsUltrametricDist E] [CompleteSpace E] in
 lemma fiberInOpenPolydisc_subset_singleton (hι : IsIsometric ι) {v v' : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j E} (hv : IsIntegralNoConstant v) (hv' : IsIntegralNoConstant v')
     (h1 : ∀ m, subst v (v' m) = X m) (z : Fin j → H) : fiberInOpenPolydisc ι v z ⊆ {evalMapped ι v' z} := by
   rintro e ⟨he, hz⟩

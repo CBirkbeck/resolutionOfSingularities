@@ -136,6 +136,7 @@ theorem eq_of_reflTransGen {PY : Type u} (R : PY → PY → Prop) (g : PY → �
 
 section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
+omit [FaithfulSMul k K] in
 theorem invariantIdeal_one {j : ℕ} (G : TorusGrading k K j) (V : PointSpace k K) : G.IsHomogeneousIdeal V (unitIdeal : IdealSheaf k K) := by
   intro A _ _ _
   refine ⟨{1}, ?_, ?_, ?_⟩

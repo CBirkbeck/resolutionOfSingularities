@@ -12,6 +12,7 @@ noncomputable def restrictToSubalgebra (w : LocalSeminorm Λ K) (A : Subalgebra 
 omit [FaithfulSMul Λ K] in
 theorem restrictToSubalgebra_apply (w : LocalSeminorm Λ K) (A : Subalgebra Λ K) (a : A) : (restrictToSubalgebra w A a : ℝ) = w.v a := rfl
 
+omit [FaithfulSMul Λ K] in
 theorem isMulUltrametricSeminorm_restrictToSubalgebra (w : LocalSeminorm Λ K) (A : Subalgebra Λ K) (h1 : A ≤ w.R) : IsMulUltrametricSeminorm (restrictToSubalgebra w A) := by
   refine ⟨Subtype.ext (PointOfCenter.toFun_zero w), Subtype.ext w.one,
     fun x y => Subtype.ext (w.mul _ (h1 x.2) _ (h1 y.2)), fun x y => ?_⟩

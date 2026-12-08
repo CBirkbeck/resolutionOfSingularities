@@ -107,6 +107,7 @@ def ExistsTriangularApproxInClosureSup : Prop := ForallDescentLevel k p .top fun
         (∀ a, A'' a a = ((π (Multiplicative.ofAdd (Real.log ‖F.A a a‖)) : Pˣ) : P)) ∧
         IsFrameDistLE A'' (Matrix.diagonal (fun a => ((π (Multiplicative.ofAdd (Real.log ‖F.A a a‖)) : Pˣ) : P) * (F.A a a)⁻¹) * F.A) 1
 
+omit [Fact (Nat.Prime p)] in
 theorem notWoundOfNoRemoved_of_existsTriangularApproxInClosureSup (hPi : ExistsSectionOfIsAlgClosed.{u}) (hK2 : ExistsSeparableSubfieldPairCondition k p) (hPB : SeparableExtensionHasOrthoPBasisOfGroundMem k p) (hT : GaussSectionAndNormFormula k p)
     (hD : ExistsTriangularApproxInClosureSup k p) (hS3 : NoLowerTriangularFrameNearOfGaussCompositumClosure k p) : NotWoundOfNoRemoved k p := by
   intro K P _ _ _ _ _ v G η n t s e' j hj hη hF hsj Y he hjs hjn hDk F Δ hO hW

@@ -15,6 +15,7 @@ theorem summable_norm_mul_pow {a : ℕ → Ω} {ζ : Ω} (ha : ∀ e, ‖a e‖ 
   rw [norm_mul, norm_pow]
   exact mul_le_of_le_one_left (by positivity) (ha e)
 
+omit [IsUltrametricDist Ω] in
 theorem summable_mul_pow [CompleteSpace Ω] {a : ℕ → Ω} {ζ : Ω} (ha : ∀ e, ‖a e‖ ≤ 1) (hζ : ‖ζ‖ < 1) :
     Summable fun e => a e * ζ ^ e := (summable_norm_mul_pow ha hζ).of_norm
 
@@ -41,6 +42,7 @@ theorem norm_tsum_mul_pow_sub_const_lt_one [CompleteSpace Ω] {a : ℕ → Ω} {
     _ = ‖ζ‖ := one_mul _
 
 open Finset in
+omit [IsUltrametricDist Ω] in
 theorem tsum_antidiagonal_mul_pow_eq_mul [CompleteSpace Ω] {a b : ℕ → Ω} {ζ : Ω} (ha : ∀ e, ‖a e‖ ≤ 1) (hb : ∀ e, ‖b e‖ ≤ 1)
     (hζ : ‖ζ‖ < 1) :
     ∑' e, (∑ p ∈ antidiagonal e, a p.1 * b p.2) * ζ ^ e = (∑' e, a e * ζ ^ e) * ∑' e, b e * ζ ^ e := by

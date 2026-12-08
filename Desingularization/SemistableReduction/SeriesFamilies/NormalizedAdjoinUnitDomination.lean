@@ -44,6 +44,7 @@ lemma inv_div_mem_of_isGeneratedOn (hB : SubalgebraSpectrumProperties k) {A : Lo
   rw [hGb.2 R hR] at h2
   exact div_mem_of_mem_spanIn_singleton hg0 h2
 
+omit [Desingularization.PerfectBaseField k] in
 lemma forall_mem_spec_normalizedAdjoinUnit_dominates (hB : SubalgebraSpectrumProperties k) (hNF : NormalizationFinite k) (hNI : NormalizationInvariant k) (hGrad : GradingProperties k) (hGL : MuInvariantChartDescends k)
     (hI : CoherentIdealProperties k) {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {μ : B.K} {N M : ℕ} {a b : Desingularization.LogRegularModels.IdealSheaf k A.K}
     (hc : IsOneVariableCube A B i μ N) (hM : 0 < M) (G : Desingularization.LogRegularModels.TorusGrading k B.K 1)

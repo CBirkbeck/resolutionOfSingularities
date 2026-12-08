@@ -8,10 +8,12 @@ namespace SpecializationExtension
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 variable {L : IntermediateField k Ω} {A : PowerSeriesFlow L} {z' : L} [CompleteSpace Ω]
 
+omit [CompleteSpace Ω] in
 theorem series_one (P : L →ₐ[k] Ω) (x : Ω) : series A P x 1 = 1 := by
   have h := (termsTendstoZero_algebraMap A P x 1).2
   rwa [map_one, map_one] at h
 
+omit [CompleteSpace Ω] in
 theorem series_zero (P : L →ₐ[k] Ω) (x : Ω) : series A P x 0 = 0 := by
   have h := (termsTendstoZero_algebraMap A P x 0).2
   rwa [map_zero, map_zero] at h

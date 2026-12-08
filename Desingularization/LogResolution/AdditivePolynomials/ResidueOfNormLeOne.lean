@@ -24,6 +24,7 @@ private lemma nlo_mul {x y : F} (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1) : ‖x
   rw [norm_mul]
   nlinarith [norm_nonneg x, norm_nonneg y]
 
+omit [IsUltrametricDist F] in
 private lemma nlo_pow {x : F} (hx : ‖x‖ ≤ 1) (n : ℕ) : ‖x ^ n‖ ≤ 1 := by
   induction n with
   | zero => simp
@@ -123,6 +124,7 @@ lemma norm_sum_le_one {ι : Type*} (s : Finset ι) (f : ι → F) (h : ∀ i ∈
     exact nlo_add (h i (Finset.mem_insert_self i t))
       (ih fun j hj => h j (Finset.mem_insert_of_mem hj))
 
+omit [IsUltrametricDist F] in
 lemma norm_prod_le_one {ι : Type*} (s : Finset ι) (f : ι → F) (h : ∀ i ∈ s, ‖f i‖ ≤ 1) :
     ‖∏ i ∈ s, f i‖ ≤ 1 := by
   classical
@@ -217,6 +219,7 @@ lemma norm_add_le_one {x y : F} (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1) : ‖x
 lemma norm_sub_le_one {x y : F} (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1) : ‖x - y‖ ≤ 1 := by
   exact nlo_sub hx hy
 
+omit [IsUltrametricDist F] in
 lemma norm_mul_le_one {x y : F} (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1) : ‖x * y‖ ≤ 1 := by
   exact nlo_mul hx hy
 

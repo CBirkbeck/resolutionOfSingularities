@@ -147,12 +147,14 @@ omit [IsUltrametricDist H] in
 lemma prod_const_pow_eq_pow_degree (c : H) (I : Fin j →₀ ℕ) : (I.prod fun _ e => c ^ e) = c ^ I.degree := by
   rw [Finsupp.prod, Finsupp.degree_apply, Finset.prod_pow_eq_pow_sum]
 
+omit [IsUltrametricDist H] in
 lemma mono_const_mul (c : H) (y : Fin j → H) (I : Fin j →₀ ℕ) :
     Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval (fun m => c * y m) I = c ^ I.degree * Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval y I := by
   unfold Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval
   rw [← prod_const_pow_eq_pow_degree c I, ← Finsupp.prod_mul]
   simp only [mul_pow]
 
+omit [IsUltrametricDist H] in
 lemma coeff_rescale_const (c : H) (G : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j H) (I : Fin j →₀ ℕ) :
     coeff I (rescale (fun _ => c) G) = c ^ I.degree * coeff I G := by
   rw [coeff_rescale, prod_const_pow_eq_pow_degree]

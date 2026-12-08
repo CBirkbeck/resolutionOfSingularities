@@ -138,8 +138,10 @@ omit [IsUltrametricDist P] in
 lemma taylor_C (c : P) : taylor (C c : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = C (C c) := by
   ext I; rw [coeff_taylor, hasseDeriv_C, coeff_C]
 
+omit [IsUltrametricDist P] in
 lemma taylor_zero : taylor (0 : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = 0 := by simpa using taylor_C (j := j) (0 : P)
 
+omit [IsUltrametricDist P] in
 lemma taylor_one : taylor (1 : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = 1 := by simpa using taylor_C (j := j) (1 : P)
 
 omit [IsUltrametricDist P] in
@@ -185,6 +187,7 @@ lemma VanishesToTotalDegree.mul_left {n : ℕ} {G : IteratedPowerSeries j P} (hG
   rw [map_add] at h1 h2
   rw [hG x.2 y.2 (by omega), mul_zero]
 
+omit [IsUltrametricDist P] in
 lemma VanishesToTotalDegree.mul_right {n : ℕ} {F : IteratedPowerSeries j P} (hF : VanishesToTotalDegree n F) (G : IteratedPowerSeries j P) : VanishesToTotalDegree n (F * G) := by
   rw [mul_comm]; exact hF.mul_left G
 

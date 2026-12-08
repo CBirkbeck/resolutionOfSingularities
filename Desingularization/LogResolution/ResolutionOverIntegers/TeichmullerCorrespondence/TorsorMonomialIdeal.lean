@@ -50,6 +50,7 @@ theorem isSurjectiveOnLocalRings : IsSurjectiveOnLocalRings F₁.X (spec AA₀) 
     obtain ⟨R', hR', hd⟩ := (c.isNormalAffineChart_laurentChart_of_isLocalEquationChart (c.isLocalEquationChart a)).2.2.1 R ha
     exact ⟨R', c.spec_laurentChart_subset a hR', hd ▸ dominates_refl _⟩
 
+omit [FaithfulSMul Λ K₁] [FaithfulSMul Λ K₂] in
 theorem isLocallyProductAffineTorusGraded : IsLocallyProductAffineTorusGraded F₁.G G₂ F₁.X (spec AA₀) := by
   intro R' hR'
   obtain ⟨a, ha⟩ := c.exists_mem_spec_laurentChart hR'

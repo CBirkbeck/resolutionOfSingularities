@@ -42,6 +42,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
 
 variable {n l : ℕ} {S : Type u} [CommRing S]
 
+omit [CharP O p] [PerfectRing O p] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.BallPointReading.UntiltPointOfRingHom.map_coord_eq_add_logFactor_mul_teichmuller (C : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S) (j : S →+* WittVector p O) (ρ : O)
     (J : S →+* MvPowerSeries (Fin (n + l)) (WittVector p O))
     (hJ : ∀ i, J (C.coord i) = MvPowerSeries.C (j (C.coord i)) +

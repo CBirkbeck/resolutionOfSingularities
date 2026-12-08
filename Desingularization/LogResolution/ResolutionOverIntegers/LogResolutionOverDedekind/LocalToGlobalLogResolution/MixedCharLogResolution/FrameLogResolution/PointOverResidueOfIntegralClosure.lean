@@ -19,6 +19,7 @@ theorem idealNorm_congr {k L : Type u} [CommRing k] [Field L] [Algebra k L] (W :
   · rintro ⟨R, hR, hc, f, hf, rfl⟩; exact ⟨R, hR, hc, f, by rwa [← h R hR], rfl⟩
   · rintro ⟨R, hR, hc, f, hf, rfl⟩; exact ⟨R, hR, hc, f, by rwa [h R hR], rfl⟩
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] in
 theorem existsPointOverResidue_of_residueImageIntegrallyClosedOffBoundary (hN : ResidueImageIntegrallyClosedOffBoundary.{u} p) : ExistsPointOverResidue.{u} p := by
   intro K _ _ _ F hF m D hD _ W hW O hOD KH _ _ _ ρ hρ FH hFH w' hw'
   have hI := Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.NormalizedBlowupProperties.idealSheafAxioms p

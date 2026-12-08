@@ -109,6 +109,7 @@ lemma coeffTendstoZeroOnClosedDisc_mul {f g : PowerSeries P} {r : ℝ} (hr : 0 �
     calc _ ≤ A * (ε / (A + 1)) := mul_le_mul (hA _) (hN2 _ h2) (by positivity) hA0
       _ ≤ ε := by rw [mul_div_assoc', div_le_iff₀ (by positivity)]; nlinarith
 
+omit [IsUltrametricDist P] in
 lemma coeffTendstoZeroOnClosedDisc_one {r : ℝ} (hr : 0 ≤ r) : CoeffTendstoZeroOnClosedDisc (1 : PowerSeries P) r := by
   rw [coeffTendstoZeroOnClosedDisc_iff hr]
   intro ε hε
@@ -141,6 +142,7 @@ lemma gaussBound_prod {ι : Type*} (s : Finset ι) (f : ι → PowerSeries P) (a
     exact gaussBound_mul hr (h b (Finset.mem_insert_self b s))
       (ih fun i hi => h i (Finset.mem_insert_of_mem hi))
 
+omit [IsUltrametricDist P] in
 lemma coeffTendstoZeroOnClosedDisc_of_coeffsNormLeOne {f : PowerSeries P} (hf : CoeffsNormLeOne f) {r : ℝ} (h0 : 0 ≤ r) (h1 : r < 1) :
     CoeffTendstoZeroOnClosedDisc f r :=
   squeeze_zero (fun n => by positivity) (fun n => by

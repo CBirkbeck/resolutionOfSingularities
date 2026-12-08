@@ -58,6 +58,7 @@ namespace IsOrthonormalBasisOverSubst
 variable {w : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} {d : ℕ} {bas : Fin d → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hB : IsOrthonormalBasisOverSubst w d bas)
 include hB
 
+omit [IsUltrametricDist P] in
 lemma admissible_zero : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst 0 w := Desingularization.SemistableReduction.UniversalPolydiscs.ArtinSchreierTower.admissible_zero_iff.2 hB.w0
 
 lemma subst_eq_comp (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : subst w f = Desingularization.NonarchimedeanAnalysis.Polydisc.comp w f :=
@@ -101,6 +102,7 @@ lemma subst_pow {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscS
   | zero => simp [hB.subst_one]
   | succ n ih => rw [pow_succ, hB.subst_mul (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_pow hf n) hf, ih, pow_succ]
 
+omit [CompleteSpace P] in
 lemma constantCoeff_subst (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : constantCoeff (subst w f) = constantCoeff f := by
   rw [hB.subst_eq_comp, Desingularization.SemistableReduction.ArtinSchreierDiscs.BaseChangeJacobian.constantCoeff_comp_eq_evalAt]
   simp only [(hB.w0 _).2]

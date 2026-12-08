@@ -27,6 +27,7 @@ lemma gaussNorm_le_of_forall_weightedCoeffNorm_le (F : MvPolynomial (Fin j) S) (
 omit [IsUltrametricDist S] in
 lemma gaussNorm_zero : gaussNorm l (0 : MvPolynomial (Fin j) S) = 0 := by simp [gaussNorm]
 
+omit [IsUltrametricDist S] in
 lemma gaussNorm_one : gaussNorm l (1 : MvPolynomial (Fin j) S) = 1 := by
   apply le_antisymm
   · apply gaussNorm_le_of_forall_weightedCoeffNorm_le
@@ -65,6 +66,7 @@ lemma gaussNorm_mul_le (F G : MvPolynomial (Fin j) S) : gaussNorm l (F * G) ≤ 
         rw [weightedCoeffNorm, weightedCoeffNorm, ← hx, map_add, pow_add, nnNorm_mul]; ring
     _ ≤ gaussNorm l F * gaussNorm l G := mul_le_mul' (weightedCoeffNorm_le_gaussNorm l F _) (weightedCoeffNorm_le_gaussNorm l G _)
 
+omit [IsUltrametricDist S] in
 lemma gaussNorm_pos {F : MvPolynomial (Fin j) S} (hl : 0 < l) (hF : F ≠ 0) : 0 < gaussNorm l F := by
   obtain ⟨I, hI⟩ := (MvPolynomial.support_nonempty).2 hF
   refine lt_of_lt_of_le ?_ (weightedCoeffNorm_le_gaussNorm l F I)

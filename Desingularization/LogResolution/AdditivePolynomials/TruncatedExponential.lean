@@ -92,6 +92,7 @@ omit [Algebra κ B] [IsScalarTower κ B R] in
 lemma prodExpFamily_zero : prodExpFamily p κ b (0 : (Σ k, ι k) → B) = 1 := by
   unfold prodExpFamily; simp [truncatedExp_zero]
 
+omit [Algebra κ B] [IsScalarTower κ B R] in
 lemma prodExpFamily_neg_mul (h : IsAdaptedFiltration p L K ι b) (t : (Σ k, ι k) → B) : prodExpFamily p κ b (-t) * prodExpFamily p κ b t = 1 := by
   rw [← prodExpFamily_add h, neg_add_cancel, prodExpFamily_zero]
 

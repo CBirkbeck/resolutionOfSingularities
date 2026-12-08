@@ -17,6 +17,7 @@ theorem mem_radicalIn_iff {R : Subalgebra k K} {Y : Set K} {f : K} (hf : f ∈ R
   · rintro ⟨n, hn⟩
     exact ⟨hf, n, by simpa [Submodule.mem_comap, spanIn] using hn⟩
 
+omit [IsNoetherianRing k] [FaithfulSMul k K] in
 theorem spanIn_subset_radicalIn {R : Subalgebra k K} {X Y : Set K} (hX : X ⊆ radicalIn R Y) : spanIn R X ⊆ radicalIn R Y := by
   intro x hx
   unfold spanIn at hx
@@ -95,6 +96,7 @@ theorem finset_prod_mem_nonUnitsIn {ι : Type*} (F : Finset ι) (T : ι → Set 
         (ih (fun j hj => hv j (Finset.mem_insert_of_mem hj)) (fun j hj => hT j (Finset.mem_insert_of_mem hj))
           (fun j hj => hTn j (Finset.mem_insert_of_mem hj)) y hy i hi hle)
 
+omit [IsNoetherianRing k] [FaithfulSMul k K] in
 theorem pow_card_mem_spanIn_finset_prod {ι : Type*} (F : Finset ι) (T : ι → Set K) (R' : Subalgebra k K) {b : K}
     (hb : ∀ i ∈ F, b ∈ spanIn R' (T i)) : b ^ F.card ∈ spanIn R' (∏ i ∈ F, T i) := by
   classical

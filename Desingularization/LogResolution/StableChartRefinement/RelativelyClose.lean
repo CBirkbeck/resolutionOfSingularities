@@ -26,10 +26,12 @@ theorem familyParams_mem_adjoinTuple_append (i : Fin X.e) : Y.c i ∈ adjoinTupl
   (le_sup_right : _ ≤ adjoinTuple Y.Q.fieldRange (Fin.append a Y.c))
     (IntermediateField.subset_adjoin k _ ⟨Fin.natAdd N i, by simp⟩)
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem apply_tuple_eq_of_isCompatibleAutomorphism (hg : IsCompatibleAutomorphism Z g) (i : Fin N) : g (a i) = a i := by
   rw [hg.2.1 _ (tuple_mem_adjoinTuple_append (Y := Y) i)]
   simpa using Y.Θp.apply_param_eq (Fin.castAdd X.e i)
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem apply_familyParams_eq_of_isCompatibleAutomorphism (hg : IsCompatibleAutomorphism Z g) (i : Fin X.e) : g (Y.c i) = Y.c i := by
   rw [hg.2.1 _ (familyParams_mem_adjoinTuple_append (Y := Y) i)]
   simpa using Y.Θp.apply_param_eq (Fin.natAdd N i)
@@ -186,6 +188,7 @@ theorem isRelativelyClose_of_isMonomial (π π' : centerSubalgebraSupAdjoin Z.R�
     exact this (norm_eq_zero.1 hfn.symm)
   exact isRelativelyClose_of_mul hf0 hrV hEU
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem norm_mul_sub_mul_lt_one_of_isInUnitBallOf (π π' : centerSubalgebraSupAdjoin Z.R₁ a →ₐ[k] Ω) (hπ : IsCentredPoint (centerSubalgebraSupAdjoin Z.R₁ a) Z.R₁.x π) (hs : IsInUnitBallOf Z.R₁.x π π')
     (P P' : Point Z) (hP : LiesOver Z π P) (hP' : LiesOver Z π' P') (c c' : Fin X.e → Ω) (hc : ∀ i, ‖c i * P.2 0‖ ≤ 1)
     (hcc : ∀ i, ‖(c - c') i‖₊ * Y.ru < 1) : ∀ i, ‖c' i * P'.2 0 - c i * P.2 0‖ < 1 := by

@@ -57,6 +57,7 @@ lemma exists_graphFst_near_of_monic_eval_lt_one {A : Subfield P} {G : Subring (P
       simp only [eval₂_sub, eval₂_X, eval₂_C] at h
       exact lt_of_le_of_lt (le_mul_of_one_le_left (norm_nonneg _) hc1) h
 
+omit [IsUltrametricDist E₂] in
 lemma exists_graphFst_near_of_residue_isRoot {A : Subfield P} {G : Subring (P × E₂)} (hG : IsIsometricGraph A G)
     (hroot : ∀ p : G[X], 0 < p.natDegree → ∃ c : G, p.IsRoot c) (u : P) (hu : ‖u‖ ≤ 1)
     (q : (Desingularization.NonarchimedeanAnalysis.NormResidueField P)[X]) (hq : q.Monic) (hq0 : 0 < q.natDegree) (hqc : ∀ i, ∃ c : G, ‖graphFst G c‖ ≤ 1 ∧ residue (graphFst G c) = q.coeff i)

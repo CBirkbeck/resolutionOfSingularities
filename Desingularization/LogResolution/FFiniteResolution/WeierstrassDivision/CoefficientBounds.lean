@@ -724,14 +724,17 @@ lemma CoeffBoundedPoly.smul (hr : 0 ≤ r) {c : Ω} (hc : ‖c‖ ≤ s) {p : Mv
   rw [AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul, norm_mul]; exact mul_le_mul hc (hp m) (norm_nonneg _) ((norm_nonneg _).trans hc)
 lemma CoeffBoundedPoly.zero (hr : 0 ≤ r) : CoeffBoundedPoly r (0 : MvPolynomial (Fin e) Ω) := fun m => by simpa using hr
 
+omit [IsUltrametricDist Ω] in
 lemma CoeffBoundedProd.mono {x : PolyVecProd Ω e N} (h : CoeffBoundedProd r x) (hrs : r ≤ s) : CoeffBoundedProd s x :=
   ⟨fun i => (h.1 i).mono hrs, fun j => (h.2 j).trans hrs⟩
 lemma CoeffBoundedProd.add {x y : PolyVecProd Ω e N} (hx : CoeffBoundedProd r x) (hy : CoeffBoundedProd r y) : CoeffBoundedProd r (x + y) :=
   ⟨fun i => (hx.1 i).add (hy.1 i), fun j => (norm_add_le_max _ _).trans (max_le (hx.2 j) (hy.2 j))⟩
+omit [IsUltrametricDist Ω] in
 lemma CoeffBoundedProd.neg {x : PolyVecProd Ω e N} (hx : CoeffBoundedProd r x) : CoeffBoundedProd r (-x) :=
   ⟨fun i => (hx.1 i).neg, fun j => by simpa using hx.2 j⟩
 lemma CoeffBoundedProd.sub {x y : PolyVecProd Ω e N} (hx : CoeffBoundedProd r x) (hy : CoeffBoundedProd r y) : CoeffBoundedProd r (x - y) := by
   rw [sub_eq_add_neg]; exact hx.add hy.neg
+omit [IsUltrametricDist Ω] in
 lemma CoeffBoundedProd.zero (hr : 0 ≤ r) : CoeffBoundedProd r (0 : PolyVecProd Ω e N) := ⟨fun i => Desingularization.LogResolution.FFiniteRings.WeierstrassNoetherNormalization.KoszulTateAlgebra.CoeffBoundedPoly.zero hr, fun j => by simpa using hr⟩
 lemma CoeffBoundedProd.sum {ι : Type*} (t : Finset ι) (hr : 0 ≤ r) {f : ι → PolyVecProd Ω e N}
     (h : ∀ k ∈ t, CoeffBoundedProd r (f k)) : CoeffBoundedProd r (∑ k ∈ t, f k) := by
@@ -741,6 +744,7 @@ lemma CoeffBoundedProd.sum {ι : Type*} (t : Finset ι) (hr : 0 ≤ r) {f : ι �
   | insert a t ha ih =>
     rw [Finset.sum_insert ha]
     exact (h a (Finset.mem_insert_self _ _)).add (ih fun k hk => h k (Finset.mem_insert_of_mem hk))
+omit [IsUltrametricDist Ω] in
 lemma CoeffBoundedProd.smul (hr : 0 ≤ r) {c : Ω} (hc : ‖c‖ ≤ s) {x : PolyVecProd Ω e N} (hx : CoeffBoundedProd r x) : CoeffBoundedProd (s * r) (c • x) :=
   ⟨fun i => (hx.1 i).smul hr hc, fun j => by
     simp only [Prod.smul_snd, Pi.smul_apply, smul_eq_mul, norm_mul]
@@ -751,6 +755,7 @@ lemma CoeffBoundedMatrix.sum {ι : Type*} (t : Finset ι) (hr : 0 ≤ r) {f : ι
     (h : ∀ k ∈ t, CoeffBoundedMatrix r (f k)) : CoeffBoundedMatrix r (∑ k ∈ t, f k) := fun i j => by
   simp only [Finset.sum_apply]
   exact Desingularization.LogResolution.FFiniteRings.WeierstrassNoetherNormalization.KoszulTateAlgebra.CoeffBoundedPoly.sum t hr fun k hk => h k hk i j
+omit [IsUltrametricDist Ω] in
 lemma CoeffBoundedMatrix.smul (hr : 0 ≤ r) {c : Ω} (hc : ‖c‖ ≤ s) {a : PolyMatrix Ω e} (ha : CoeffBoundedMatrix r a) : CoeffBoundedMatrix (s * r) (c • a) :=
   fun i j => (ha i j).smul hr hc
 
@@ -781,8 +786,10 @@ variable {F₁}
 omit [IsUltrametricDist Ω] in
 lemma coeffBoundedPoly_mapSubfieldPoly (hF : ∀ x ∈ F₁, ‖x‖ ≤ 1) (p : MvPolynomial (Fin e) F₁) : CoeffBoundedPoly 1 (mapSubfieldPoly F₁ p) := fun m => by
   rw [mapSubfieldPoly, coeff_map]; exact hF _ (coeff m p).2
+omit [IsUltrametricDist Ω] in
 lemma coeffBoundedProd_mapSubfieldProd (hF : ∀ x ∈ F₁, ‖x‖ ≤ 1) (x : PolyVecProd F₁ e N) : CoeffBoundedProd 1 (mapSubfieldProd F₁ x) :=
   ⟨fun i => coeffBoundedPoly_mapSubfieldPoly hF _, fun j => hF _ (x.2 j).2⟩
+omit [IsUltrametricDist Ω] in
 lemma coeffBoundedMatrix_mapSubfieldMatrix (hF : ∀ x ∈ F₁, ‖x‖ ≤ 1) (a : PolyMatrix F₁ e) : CoeffBoundedMatrix 1 (mapSubfieldMatrix F₁ a) := fun i j => coeffBoundedPoly_mapSubfieldPoly hF _
 
 omit [IsUltrametricDist Ω] in
@@ -790,8 +797,10 @@ lemma mapSubfieldPoly_add (p q : MvPolynomial (Fin e) F₁) : mapSubfieldPoly F�
 omit [IsUltrametricDist Ω] in
 lemma mapSubfieldPoly_smul (c : F₁) (p : MvPolynomial (Fin e) F₁) : mapSubfieldPoly F₁ (c • p) = (c : Ω) • mapSubfieldPoly F₁ p := by
   simp [mapSubfieldPoly, smul_eq_C_mul, map_mul, map_C]
+omit [IsUltrametricDist Ω] in
 lemma mapSubfieldProd_add (x y : PolyVecProd F₁ e N) : mapSubfieldProd F₁ (x + y) = mapSubfieldProd F₁ x + mapSubfieldProd F₁ y := by
   refine Prod.ext (funext fun i => ?_) (funext fun j => ?_) <;> simp [mapSubfieldProd, mapSubfieldPoly_add]
+omit [IsUltrametricDist Ω] in
 lemma mapSubfieldProd_smul (c : F₁) (x : PolyVecProd F₁ e N) : mapSubfieldProd F₁ (c • x) = (c : Ω) • mapSubfieldProd F₁ x := by
   refine Prod.ext (funext fun i => ?_) (funext fun j => ?_) <;> simp [mapSubfieldProd, mapSubfieldPoly_smul]
 
@@ -851,6 +860,7 @@ lemma basisMonomials_constr_monomial {V : Type*} [AddCommGroup V] [Module Ω V] 
   have := (basisMonomials (Fin e) Ω).constr_basis Ω g m
   simpa [coe_basisMonomials] using this
 
+omit [IsUltrametricDist Ω] in
 lemma baseChangeLinearMapPoly_monomial (s0 : MvPolynomial (Fin e) F₁ →ₗ[F₁] PolyVecProd F₁ e N) (m : Fin e →₀ ℕ) :
     baseChangeLinearMapPoly F₁ s0 (monomial m 1) = mapSubfieldProd F₁ (s0 (monomial m 1)) := basisMonomials_constr_monomial _ m
 
@@ -873,6 +883,7 @@ lemma baseChangeLinearMapPoly_mapSubfieldPoly (s0 : MvPolynomial (Fin e) F₁ �
     rw [h1, map_smul, baseChangeLinearMapPoly_monomial, h2, map_smul, mapSubfieldProd_smul]
   · rw [mapSubfieldPoly_add, map_add, hp, hq, map_add, mapSubfieldProd_add]
 
+omit [IsUltrametricDist Ω] in
 lemma baseChangeLinearMapProd_eq_sum (s1 : PolyVecProd F₁ e N →ₗ[F₁] PolyMatrix F₁ e) (x : PolyVecProd Ω e N) :
     baseChangeLinearMapProd F₁ s1 x = ∑ i, ∑ v ∈ (x.1 i).support, coeff v (x.1 i) • mapSubfieldMatrix F₁ (s1 (Pi.single i (monomial v 1), 0)) +
       ∑ j, x.2 j • mapSubfieldMatrix F₁ (s1 (0, Pi.single j 1)) := by
@@ -913,6 +924,7 @@ lemma mapSubfieldProd_inr_single (j : Fin N) :
     · subst hl; simp [mapSubfieldProd]
     · simp [mapSubfieldProd, Pi.single_apply, hl]
 
+omit [IsUltrametricDist Ω] in
 lemma baseChangeLinearMapProd_inl_monomial (s1 : PolyVecProd F₁ e N →ₗ[F₁] PolyMatrix F₁ e) (i : Fin e) (m : Fin e →₀ ℕ) :
     baseChangeLinearMapProd F₁ s1 (Pi.single i (monomial m 1), 0) = mapSubfieldMatrix F₁ (s1 (Pi.single i (monomial m 1), 0)) := by
   rw [baseChangeLinearMapProd, LinearMap.coprod_apply, map_zero, add_zero, LinearMap.sum_apply]
@@ -1055,8 +1067,10 @@ omit [IsUltrametricDist Ω] in
 lemma coeffTendsToZero_iff_mvPowerSeries_isRestricted (f : MvPowerSeries (Fin e) Ω) : CoeffTendsToZero f ↔ MvPowerSeries.IsRestricted (fun _ => (1 : ℝ)) f := by
   simp [CoeffTendsToZero, MvPowerSeries.IsRestricted, Finsupp.prod]
 
+omit [IsUltrametricDist Ω] in
 lemma CoeffTendsToZero.add {f g : MvPowerSeries (Fin e) Ω} (hf : CoeffTendsToZero f) (hg : CoeffTendsToZero g) : CoeffTendsToZero (f + g) := by
   rw [coeffTendsToZero_iff_mvPowerSeries_isRestricted] at *; exact MvPowerSeries.isRestricted.add _ hf hg
+omit [IsUltrametricDist Ω] in
 lemma CoeffTendsToZero.neg {f : MvPowerSeries (Fin e) Ω} (hf : CoeffTendsToZero f) : CoeffTendsToZero (-f) := by
   rw [coeffTendsToZero_iff_mvPowerSeries_isRestricted] at *; exact MvPowerSeries.isRestricted.neg _ hf
 lemma CoeffTendsToZero.sub {f g : MvPowerSeries (Fin e) Ω} (hf : CoeffTendsToZero f) (hg : CoeffTendsToZero g) : CoeffTendsToZero (f - g) := by
@@ -1528,6 +1542,7 @@ theorem summable_coeff_mul_prod_pow {f : MvPowerSeries (Fin e) Ω} (hf : CoeffTe
   NonarchimedeanAddGroup.summable_of_tendsto_cofinite_zero (squeeze_zero_norm (fun m => by
     rw [norm_mul]; exact mul_le_of_le_one_right (norm_nonneg _) (norm_prod_pow_le_one hY m)) hf)
 
+omit [CompleteSpace Ω] in
 theorem norm_evalRestricted_le {f : MvPowerSeries (Fin e) Ω} {Y : Fin e → Ω} (hY : ∀ i, ‖Y i‖ ≤ 1) {r : ℝ}
     (hr0 : 0 ≤ r) (hr : ∀ m, ‖coeff m f‖ ≤ r) : ‖evalRestricted f Y‖ ≤ r :=
   norm_tsum_le_of_forall_norm_le hr0 fun m => by
@@ -1636,11 +1651,13 @@ theorem norm_algHom_le (χ : tateAlgebra Ω e →ₐ[Ω] Ω) (f : tateAlgebra Ω
 
 noncomputable def tateMonomial (m : Fin e →₀ ℕ) (a : Ω) : tateAlgebra Ω e := algebraMap Ω (tateAlgebra Ω e) a * ∏ i, tateX i ^ m i
 
+omit [CompleteSpace Ω] in
 theorem coe_tateMonomial (m : Fin e →₀ ℕ) (a : Ω) :
     ((tateMonomial m a : tateAlgebra Ω e) : MvPowerSeries (Fin e) Ω) = MvPowerSeries.monomial m a := by
   rw [MvPowerSeries.monomial_eq', Finsupp.prod_fintype _ _ (fun i => pow_zero _)]
   simp [tateMonomial, tateX, MvPowerSeries.algebraMap_apply]
 
+omit [CompleteSpace Ω] in
 theorem algHom_tateMonomial (φ : tateAlgebra Ω e →ₐ[Ω] Ω) (m : Fin e →₀ ℕ) (a : Ω) :
     φ (tateMonomial m a) = a * ∏ i, φ (tateX i) ^ m i := by
   simp [tateMonomial, map_prod, map_pow]

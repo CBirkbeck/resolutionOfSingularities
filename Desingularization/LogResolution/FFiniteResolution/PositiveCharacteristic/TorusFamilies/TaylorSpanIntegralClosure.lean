@@ -42,6 +42,7 @@ theorem idealNorm_nonneg {K : Type u} [Field K] [Algebra k K] (W : BirationalSpa
   exact w.nonneg f
 
 variable (k)
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem of_bound (hB : MonomialValuationBound k) (hGO : GoodLocusIsOpen k) (hPQ : PullbackIsAdmissible k) (hMM : TaylorCoeffIdealMonomial k)
     (hMS : MonomialIdealSeen k) : DominatesOfCodimZero k := by
   intro A hcod s J hs hJ w hw hGd
@@ -62,6 +63,7 @@ theorem of_bound (hB : MonomialValuationBound k) (hGO : GoodLocusIsOpen k) (hPQ 
   rw [← hMono]
   exact apply_subset_apply_of_isLogDerivativeClosure hMOf hf
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem toFun_le_idealNorm_of_mem_integralClosure (hV : BirationalSubalgebras.VarietyProperties k) (hI : BirationalSubalgebras.IdealSheafProperties k) (hM : BirationalSubalgebras.ModelProperties k) (hPt : BirationalSubalgebras.ValuativePointProperties k) (hG : GaussNormProperties k)
     (A : LocalizedFrame k) {s J : IdealSheaf k A.K} (hs : A.F.IsAdmissibleIdeal A.space s) (hJ : IsCoherentIdeal A.space J) {w : A.Point} {z : Subalgebra k A.K}
     (hz : z ∈ normalizedBlowup A.space s) (hw : w.HasCenterOn z) {μ : A.K} (hμ : μ ∈ integralClosureIdeal z (pullback A.space J z)) (hμz : μ ∈ z) :

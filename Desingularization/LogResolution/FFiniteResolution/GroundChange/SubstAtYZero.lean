@@ -23,6 +23,7 @@ lemma substAtYZero_X (F : FrobeniusFiniteFrame p E κ) (i) : substAtYZero F (MvP
 
 lemma isRestricted_substAtYZero (F : FrobeniusFiniteFrame p E κ) (Q) : Desingularization.NonarchimedeanAnalysis.IsRestricted (substAtYZero F Q) := isRestricted_restrictYZero_eval₂ F Q
 
+omit [IsUltrametricDist E] in
 lemma restrictYZero_frameLinearForms_inl {m M1 : ℕ} (M : Matrix (Fin m) (Fin m) E) (a : Matrix (Fin M1) (Fin m) E) (l : Fin m) :
     restrictYZero (frameLinearForms M a (Sum.inl l)) = ∑ l', C (M⁻¹ l l') * frameCoord l' := by
   rw [restrictYZero_eq_setYZeroRingHom]
@@ -102,6 +103,7 @@ lemma isLinearCombinationModIdeal_coe (F : FrobeniusFiniteFrame p E κ) (P : MvP
     have h2 := memSpanRestrictedMultipliers_mul _ (isRestricted_sum_C_mul_substAtYZero F c R) (memSpanRestrictedMultipliers_X_sub_frameCoord F l)
     convert memSpanRestrictedMultipliers_add h1 h2 using 1; ring
 
+omit [IsUltrametricDist E] in
 lemma supNorm_rename_le {m m' : ℕ} (e : Fin m ↪ Fin m') {G : MvPowerSeries (Fin m) E} {c : ℝ} (hc : 0 ≤ c)
     (h : ∀ I, ‖coeff I G‖ ≤ c) : Desingularization.NonarchimedeanAnalysis.supNorm (rename e G) ≤ c :=
   supNorm_le_of_forall_norm_coeff_le fun K => by

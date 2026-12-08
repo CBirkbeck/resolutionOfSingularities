@@ -97,6 +97,7 @@ noncomputable def extend (Q : M →+* P) (x : S.fractionSubfield) : P :=
   S.monoidAlgebraLiftOf Q (x.2 : ∃ a b : MonoidAlgebra S.K' M, S.monoidAlgebraLift b ≠ 0 ∧ (x : P) = S.monoidAlgebraLift a / S.monoidAlgebraLift b).choose /
     S.monoidAlgebraLiftOf Q (x.2 : ∃ a b : MonoidAlgebra S.K' M, S.monoidAlgebraLift b ≠ 0 ∧ (x : P) = S.monoidAlgebraLift a / S.monoidAlgebraLift b).choose_spec.choose
 
+omit [CompleteSpace P] in
 lemma extend_eq_div (Q : M →+* P) (hiso : ∀ c, ‖S.monoidAlgebraLiftOf Q c‖ = ‖S.monoidAlgebraLift c‖) (x : S.fractionSubfield) (a b : MonoidAlgebra S.K' M)
     (hb : S.monoidAlgebraLift b ≠ 0) (hx : (x : P) = S.monoidAlgebraLift a / S.monoidAlgebraLift b) : S.extend Q x = S.monoidAlgebraLiftOf Q a / S.monoidAlgebraLiftOf Q b := by
   have hs := (x.2 : ∃ a b : MonoidAlgebra S.K' M, S.monoidAlgebraLift b ≠ 0 ∧ (x : P) = S.monoidAlgebraLift a / S.monoidAlgebraLift b).choose_spec.choose_spec

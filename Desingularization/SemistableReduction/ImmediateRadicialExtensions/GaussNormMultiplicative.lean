@@ -81,6 +81,7 @@ theorem gaussNorm_pow (h : DivisionHypotheses v θ ρ A W) {r : ℝ≥0} (hr0 : 
   | zero => rw [pow_zero, pow_zero, gaussNorm_of_isIndexZero h.const hr isIndexZero_one, map_one]
   | succ M ih => rw [pow_succ, gaussNorm_mul h hr0 hr (A.pow_mem ha M) ha, ih, pow_succ]
 
+omit [CompleteSpace F] in
 theorem exists_nnnorm_sub_sum_sub_pow_mul_le (hσ0 : ∀ x, ‖σ0 x‖₊ = v x) (O : IsResidueLift h σ0 ρ' jH) (hW0 : 0 < v W) (g : A) {δ : ℝ≥0}
     (hδ : 0 < δ) (M : ℕ) : ∃ (ys : ℕ → A ⧸ residueZeroIdeal h) (x : A),
       ‖σ0 g - ∑ i ∈ Finset.range M, σ0 W ^ i * jH (ys i) - σ0 (W ^ M * x)‖₊ ≤ δ ∧

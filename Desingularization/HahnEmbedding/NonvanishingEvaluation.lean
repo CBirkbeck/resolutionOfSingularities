@@ -21,12 +21,14 @@ lemma isGenericTupleOver_empty_of_isGenericTuple_family {J : Type*} [Fintype J] 
   have h1 := hy.comp fS (f := fun i : Fin N => (j, i)) fun a b hab => (Prod.ext_iff.1 hab).2
   exact isGenericTuple_iff_isGenericTupleOver.1 (isGenericTuple_of_subset isRkFinite_empty fS (empty_subset _) h1)
 
+omit [IsAlgClosed κ] in
 lemma aeval_ne_zero_of_isGenericTupleOver (H : GenericAdditiveFamily h u) {α : Fin N → κ} (hα : IsGenericTupleOver L ∅ α) :
     MvPolynomial.aeval α u ≠ 0 := by
   have h1 := (isGenericTuple_iff_isGenericTupleOver.2 hα).algebraicIndependent isRkFinite_empty
   have h2 := h1.restrictScalars (algebraMap L (closureField L (∅ : Set κ))).injective
   exact fun h0 => H.u0 (h2 (by rw [h0, map_zero]))
 
+omit [IsAlgClosed κ] in
 lemma valueWord_eq_one_of_algebraicIndependent (H : GenericAdditiveFamily h u) {J : Type} [Fintype J] {m : ℕ} (ε : Fin m → ℤ) (a : Fin m → J)
     (y y' : J → Fin N → κ) (s : Fin m → κ)
     (hy : AlgebraicIndependent (closureField L (range s)) (fun x : J × Fin N => y x.1 x.2))

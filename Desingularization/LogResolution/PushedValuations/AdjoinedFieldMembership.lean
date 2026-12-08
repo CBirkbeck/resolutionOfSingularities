@@ -42,6 +42,7 @@ omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem gaussVars_mem_adjoinedField (Z : GaussExtension Y) (i : Fin Z.m) : Z.b i ∈ FamilyEquivariance.adjoinedField Z := by
   simpa [ChartDynamics.allGaussVars] using FamilyEquivariance.variables_mem_adjoinedField Z i.succ
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem map_mem_closure_adjoinedField (Z : GaussExtension Y) (h : Ω ≃ₐ[k] Ω) (hK : ∀ f ∈ K, h f ∈ Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.henselizationOver κg (normValuation Ω) (adjoinTuple K a))
     (ha : ∀ i, h (a i) = a i) (hu : h Y.u = Y.u) (hb : ∀ i, h (Z.b i) = Z.b i) :
     ∀ z ∈ FamilyEquivariance.adjoinedField Z, ∀ ε : ℝ, 0 < ε → ∃ c ∈ FamilyEquivariance.adjoinedField Z, ‖h z - c‖ < ε := by

@@ -157,6 +157,7 @@ open Desingularization.SemistableReduction.LocalMonomialization
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 variable {L : IntermediateField k Ω} [CompleteSpace Ω]
 
+omit [CompleteSpace Ω] in
 theorem exists_common_denominator (A : FormalFlow L) {N : ℕ} (p : MvPolynomial (Fin N) L) :
     ∃ h : L, (h : Ω) ∈ A.Sg ∧ (h : Ω) ≠ 0 ∧ ∀ m, ((h * p.coeff m : L) : Ω) ∈ A.Sg := by
   classical

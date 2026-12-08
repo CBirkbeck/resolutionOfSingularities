@@ -124,9 +124,11 @@ lemma evalTsum_C (a : σ → P) (c : P) : evalTsum a (C c) = c := by
   rw [evalTsum_eq, tsum_eq_single 0 (fun I hI => by simp [coeff_C, hI])]
   simp [monomialEval_zero]
 
+omit [Finite σ] [IsUltrametricDist P] [CompleteSpace P] in
 lemma evalTsum_one (a : σ → P) : evalTsum a (1 : MvPowerSeries σ P) = 1 := by
   simpa using evalTsum_C a (1 : P)
 
+omit [Finite σ] [IsUltrametricDist P] [CompleteSpace P] in
 lemma evalTsum_zero (a : σ → P) : evalTsum a (0 : MvPowerSeries σ P) = 0 := by
   simpa using evalTsum_C a (0 : P)
 

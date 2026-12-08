@@ -35,6 +35,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     (hTSubPullback (Finset.mem_coe.2 hm))
   rwa [(Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.ToricExtension.valuativePointProperties Λ).norm_pull F.var hWV hWM.1 hI.1 ⟨R, hR, hc⟩] at h1
 
+omit [IsLocalRing Λ] [CharZero Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.LocalSncPrincipalization.LocalMonomialization.isSeen_of_pullback_eq_idealMul_monomial {F : EquivariantBoundaryVariety Λ K 0} {t t' : StableModel F} {m₀ : IdealSheaf Λ K} {d : ℕ}
     (hm₀ : IsCoherentIdeal (normalizedBlowup F.X t.1) m₀)
     (hpull : ∀ R ∈ normalizedBlowup F.X t.1, pullback F.X t'.1 R = idealMul (idealPow (pullback F.X t.1) d) m₀ R)

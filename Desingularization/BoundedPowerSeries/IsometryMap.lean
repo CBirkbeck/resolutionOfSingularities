@@ -83,6 +83,7 @@ theorem isPolydiscAutomorphism_comp [CompleteSpace P] {τ σ' : Fin j → Polydi
     constantCoeff_comp ha1' hρ0 hρ1 (hasIntegralCoeffs_jacobian fun m => (ha2' m).1).hasBoundedCoeffs, norm_mul, hτ.2, mul_one]
   exact norm_evalTsum_eq_one (hasIntegralCoeffs_jacobian fun m => (ha2' m).1) hσ.2 fun m => (hτ.1 m).2
 
+omit [IsUltrametricDist P] in
 lemma isPolydiscAutomorphism_map (g : P →+* P) (hg : ∀ x, ‖g x‖ = ‖x‖) {τ : Fin j → PolydiscSeries j P} (hτ : IsPolydiscAutomorphism τ) :
     IsPolydiscAutomorphism (fun m => map g (τ m)) := by
   refine ⟨fun m => ⟨hasIntegralCoeffs_map g hg (hτ.1 m).1, ?_⟩, ?_⟩

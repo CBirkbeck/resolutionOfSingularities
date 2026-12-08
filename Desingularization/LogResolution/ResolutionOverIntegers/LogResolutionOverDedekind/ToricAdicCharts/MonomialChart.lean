@@ -72,6 +72,7 @@ theorem exists_eq_unit_mul_unitMonomial_of_mem_boundaryMonoid (T : IsMonomialCha
     mul_div_assoc, div_self hm.2.1, mul_one]
   exact hc
 
+omit [FaithfulSMul k K] in
 theorem exists_eq_sub_of_isUnitIn_unitMonomial (T : IsMonomialChart A Q e α β) (hS : S ∈ spec A) (hαS : unitMonomial e α ∈ nonUnitsIn S) {b : Fin r → ℤ}
     (hu : IsUnitIn S (unitMonomial e b)) :
     ∃ d ∈ Q, ∃ b' ∈ Q, IsUnitIn S (unitMonomial e d) ∧ IsUnitIn S (unitMonomial e b') ∧ b = d - b' := by

@@ -66,6 +66,7 @@ lemma eval_C (c : P) (t : P) : eval (PowerSeries.C c) t = c := by
   rw [tsum_eq_single 0 (fun m hm => by simp [PowerSeries.coeff_C, hm])]
   simp
 
+omit [IsUltrametricDist P] in
 lemma eval_one (t : P) : eval (1 : PowerSeries P) t = 1 := by
   simpa using eval_C (1 : P) t
 

@@ -141,11 +141,13 @@ private lemma isWeightedRestricted_of_finite_support {R ε : ℝ} {f : MvPowerSe
   simp only [Set.mem_ofPred_eq, h I hn, norm_zero, zero_mul] at hI
   linarith
 
+omit [IsUltrametricDist E] in
 private lemma isWeightedRestricted_C {R ε : ℝ} (c : E) : IsWeightedRestricted R ε (C c : MvPowerSeries (Fin m ⊕ Fin M1) E) := by
   classical
   refine isWeightedRestricted_of_finite_support {0} (Set.finite_singleton _) fun I hI => ?_
   exact (by rw [coeff_C, ite_eq_right (Set.mem_singleton_iff.not.1 hI)] : coeff I (C c : MvPowerSeries (Fin m ⊕ Fin M1) E) = 0)
 
+omit [IsUltrametricDist E] in
 private lemma isWeightedRestricted_X {R ε : ℝ} (i : Fin m ⊕ Fin M1) : IsWeightedRestricted R ε (X i : MvPowerSeries (Fin m ⊕ Fin M1) E) := by
   classical
   refine isWeightedRestricted_of_finite_support {Finsupp.single i 1} (Set.finite_singleton _) fun I hI => ?_
@@ -247,6 +249,7 @@ omit [IsUltrametricDist E] in
 private lemma coeff_restrictYZero (f : MvPowerSeries (Fin m ⊕ Fin M1) E) (J : Fin m →₀ ℕ) :
     coeff J (restrictYZero f) = coeff (Finsupp.mapDomain Sum.inl J) f := rfl
 
+omit [IsUltrametricDist E] in
 private lemma restrictYZero_C (c : E) : restrictYZero (C c : MvPowerSeries (Fin m ⊕ Fin M1) E) = C c := by
   classical
   ext J
@@ -258,6 +261,7 @@ private lemma restrictYZero_C (c : E) : restrictYZero (C c : MvPowerSeries (Fin 
       exact h (Finsupp.mapDomain_injective Sum.inl_injective (h'.trans Finsupp.mapDomain_zero.symm))
     rw [ite_eq_right this, ite_eq_right h]
 
+omit [IsUltrametricDist E] in
 private lemma restrictYZero_X_inl (l : Fin m) :
     restrictYZero (X (Sum.inl l) : MvPowerSeries (Fin m ⊕ Fin M1) E) = X l := by
   classical
@@ -270,6 +274,7 @@ private lemma restrictYZero_X_inl (l : Fin m) :
       exact h (Finsupp.mapDomain_injective Sum.inl_injective (h'.trans Finsupp.mapDomain_single.symm))
     rw [ite_eq_right this, ite_eq_right h]
 
+omit [IsUltrametricDist E] in
 private lemma restrictYZero_X_inr (r : Fin M1) :
     restrictYZero (X (Sum.inr r) : MvPowerSeries (Fin m ⊕ Fin M1) E) = 0 := by
   classical
@@ -282,6 +287,7 @@ private lemma restrictYZero_X_inr (r : Fin M1) :
     exact zero_ne_one this
   rw [ite_eq_right this]
 
+omit [IsUltrametricDist E] in
 private lemma isRestricted_restrictYZero {R ε : ℝ} (hR : 1 ≤ R) {f : MvPowerSeries (Fin m ⊕ Fin M1) E}
     (hf : IsWeightedRestricted R ε f) : Desingularization.NonarchimedeanAnalysis.IsRestricted (restrictYZero f) := by
   intro δ hδ
@@ -307,17 +313,21 @@ private lemma evalFrame_eq_evalSeriesVia (ι : E →+* Pf) (x : Fin m → Pf) (G
   unfold evalFrame Desingularization.NonarchimedeanAnalysis.evalTsum evalSeriesVia monomialValue
   simp only [coeff_map]
 
+omit [IsUltrametricDist E] [IsUltrametricDist Pf] in
 private lemma evalFrame_zero (ι : E →+* Pf) (x : Fin m → Pf) : evalFrame ι x 0 = 0 := by
   rw [evalFrame_eq_evalSeriesVia]; exact evalSeriesVia_zero
 
+omit [IsUltrametricDist E] [IsUltrametricDist Pf] in
 private lemma evalFrame_C (ι : E →+* Pf) (x : Fin m → Pf) (c : E) : evalFrame ι x (C c) = ι c := by
   rw [evalFrame_eq_evalSeriesVia, ← MvPolynomial.coe_C, evalSeriesVia_coe, MvPolynomial.eval₂_C]
 
+omit [IsUltrametricDist E] [IsUltrametricDist Pf] in
 private lemma evalFrame_X (ι : E →+* Pf) (x : Fin m → Pf) (l : Fin m) : evalFrame ι x (X l) = x l := by
   rw [evalFrame_eq_evalSeriesVia, ← MvPolynomial.coe_X, evalSeriesVia_coe, MvPolynomial.eval₂_X]
 
 noncomputable def scaledPoint (x : Fin m → Pf) (c : Pf) : Fin m ⊕ Fin M1 → Pf := Sum.elim (fun l => x l * c) (fun _ => 0)
 
+omit [IsUltrametricDist E] [IsUltrametricDist Pf] in
 private lemma evalSeriesVia_scaledPoint_rescale (ι : E →+* Pf) (x : Fin m → Pf) {a : E} (b : E) (ha0 : a ≠ 0)
     (f : MvPowerSeries (Fin m ⊕ Fin M1) E) :
     evalSeriesVia ι (scaledPoint x (ι a⁻¹)) (rescale (scaleVector a b) f) = evalFrame ι x (restrictYZero f) := by

@@ -74,6 +74,7 @@ omit [FaithfulSMul k K] in
 theorem dominates_trans {A B C : Subalgebra k K} (h1 : Dominates C B) (h2 : Dominates B A) : Dominates C A :=
   ⟨h2.1.trans h1.1, h2.2.trans h1.2⟩
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem dominates_comapBase {R' R0 : Subalgebra k K'} (h : Dominates R' R0) :
     Dominates (comapBase (K := K) R') (comapBase (K := K) R0) := by
   refine ⟨fun _ hx => h.1 hx, ?_⟩
@@ -81,6 +82,7 @@ theorem dominates_comapBase {R' R0 : Subalgebra k K'} (h : Dominates R' R0) :
   have h0 : algebraMap K K' f ∈ nonUnitsIn R0 := ⟨hf, fun hu => hnu (isUnitIn_comapBase_iff.2 hu)⟩
   exact ⟨h.1 hf, fun hu => (h.2 h0).2 (isUnitIn_comapBase_iff.1 hu)⟩
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem isLocalSubalgebra_comapBase {R' : Subalgebra k K'} (h : IsLocalSubalgebra R') : IsLocalSubalgebra (comapBase (K := K) R') := by
   intro x hx
   rcases h _ hx with h1 | h1

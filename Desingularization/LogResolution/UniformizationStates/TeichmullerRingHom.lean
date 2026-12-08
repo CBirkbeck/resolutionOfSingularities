@@ -56,6 +56,7 @@ theorem TeichmullerLimitData.teichmullerApprox_one (J : TeichmullerLimitData ℓ
       rw [Pi.single_eq_of_ne hI, J.teichmullerApprox_zero, zero_pow (Fact.out : p.Prime).ne_zero, mul_zero])
       (fun h => absurd (Finset.mem_univ _) h), Pi.single_eq_same, ih, one_pow, mul_one, ringMonomial_zeroExponent]
 
+omit [CharP F p] in
 theorem TeichmullerLimitData.teichmullerLift_one (J : TeichmullerLimitData ℓ p u e π ν Nn vH ϑ c σ) : teichmullerLift ℓ p u e σ 1 = 1 := by
   have := J.tendsto_teichmullerLift 1
   simp only [J.teichmullerApprox_one, map_one] at this

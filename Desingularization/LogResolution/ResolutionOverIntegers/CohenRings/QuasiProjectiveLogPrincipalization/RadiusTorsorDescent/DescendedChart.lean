@@ -64,6 +64,7 @@ noncomputable def chartComapBase (hb : Function.Bijective (algebraMap K K')) {π
     exact c.hx i
   pi := hpi
 
+omit [Fact (Nat.Prime p)] in
 theorem descendedChart_map_apply (hb : Function.Bijective (algebraMap K K')) {π' : IdealSheaf k K'} {U' : PointSpace k K'} (c : ZariskiChart p π' U') (π : IdealSheaf k K) (U : PointSpace k K)
     (hch : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsNormalAffineChart (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.comapBase (K := K) c.A))
     (hsub : spec (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.comapBase (K := K) c.A) ⊆ U)

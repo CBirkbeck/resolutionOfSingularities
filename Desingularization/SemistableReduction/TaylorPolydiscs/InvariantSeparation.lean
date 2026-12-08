@@ -84,6 +84,7 @@ end
 section
 variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P]
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma mapPoint_idTuple (x : Fin j → P) : mapPoint idTuple x = x := by funext m; exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_X x m
 
 theorem exists_invariant_evalAt_ne_of_not_mem [Infinite P] (hinv : AutomorphismHasInverse.{u}) {Δ Γ : Set (Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)} {ρ : ℝ}

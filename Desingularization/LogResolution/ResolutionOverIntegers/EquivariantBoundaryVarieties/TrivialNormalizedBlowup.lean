@@ -13,6 +13,7 @@ theorem exists_isNormalAffineChart_mem_spec_subset {W : PointSpace k K} (hW : Is
   obtain ⟨A, hA, hRA⟩ := hR
   exact ⟨A, hs A hA, hRA, Set.subset_biUnion_of_mem (u := fun A => spec A) hA⟩
 
+omit [FaithfulSMul k K] in
 theorem isChartPoint_of_mem {V : PointSpace k K} (hV : IsNormalVariety V) {R : Subalgebra k K} (hR : R ∈ V) : IsChartPoint R := by
   obtain ⟨A, hA, hRA, -⟩ := exists_isNormalAffineChart_mem_spec_subset hV hR
   exact ⟨A, hA, hRA⟩
@@ -46,6 +47,7 @@ theorem spanIn_singleton_one (R : Subalgebra k K) : spanIn R {(1:K)} = (R : Set 
   · intro hx
     exact ⟨⟨x, hx⟩, by rw [Subalgebra.smul_def, smul_eq_mul, mul_one]⟩
 
+omit [FaithfulSMul k K] in
 theorem isCoherentIdeal_apply_subset {W : PointSpace k K} {J : IdealSheaf k K} (hW : IsNormalVariety W) (hJ : IsCoherentIdeal W J) {R : Subalgebra k K}
     (hR : R ∈ W) : J R ⊆ R := by
   obtain ⟨A, hA, hRA, hAW⟩ := exists_isNormalAffineChart_mem_spec_subset hW hR
@@ -65,6 +67,7 @@ theorem one_mem_boundaryMonoid_pullback {X : PointSpace k K} {π₀ : IdealSheaf
   rw [spanIn_singleton_one, pow_one]
   exact pullback_apply_subset hX hπ R hf
 
+omit [FaithfulSMul k K] in
 theorem isCoherentIdeal_unitIdeal (W : PointSpace k K) : IsCoherentIdeal W (unitIdeal : IdealSheaf k K) := by
   intro A _ _
   refine ⟨{1}, Set.finite_singleton 1, ?_, ⟨1, rfl, one_ne_zero⟩, fun R _ => (spanIn_singleton_one R).symm⟩

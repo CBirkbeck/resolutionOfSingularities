@@ -30,6 +30,7 @@ lemma exists_uniform_bound_lt_one_fin {t : ℕ} (f : Fin t → ℝ) (h : ∀ l, 
 section
 variable {σ : Type} {E : Type u} [NormedField E] [IsUltrametricDist E]
 
+omit [IsUltrametricDist E] in
 lemma hasBoundedCoeffs_of_isRestricted {f : MvPowerSeries σ E} (hf : Desingularization.NonarchimedeanAnalysis.IsRestricted f) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f := by
   obtain ⟨A, -, hA⟩ := exists_pos_norm_le_of_tendsToZeroCofinite (t := fun I => coeff I f) hf
   exact ⟨A, hA⟩

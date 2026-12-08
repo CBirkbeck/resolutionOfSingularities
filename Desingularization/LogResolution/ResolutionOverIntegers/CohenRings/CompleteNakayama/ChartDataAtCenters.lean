@@ -55,6 +55,7 @@ theorem quotientPrime_isPrime {n : ℕ} {S' : Type u} [CommRing S'] (C' : Strict
   Ideal.map_isPrime_of_surjective Ideal.Quotient.mk_surjective
     (by rw [Ideal.mk_ker]; exact (Ideal.span_singleton_le_iff_mem _).mpr hFF)
 
+omit [Fact (Nat.Prime p)] in
 theorem monomial_ne_zero_of_isPartOfRegularSystemOfParameters {n : ℕ} {S' : Type u} [CommRing S'] (C' : StrictLogChart p n S') (z : Ideal S') [z.IsPrime]
     (hpz : (p : S') ∈ z) (hxz : C'.monomial ∈ z) [(quotientPrime C' z).IsPrime] [IsRegularLocalRing (Localization.AtPrime (quotientPrime C' z))]
     (hrsp : ∀ (s : ℕ) (ι : Fin s → Fin n), Function.Injective ι → (∀ k, ι k ∈ C'.xs ∧ C'.coord (ι k) ∈ z) →

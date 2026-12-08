@@ -9,6 +9,7 @@ open IsLocalRing Desingularization.LogResolution.ExistenceOfResolution.ToricExte
 
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem nonUnitsIn_eq_spanIn_iff {R : Subalgebra k K} [IsLocalRing R] (S : Set R) :
     nonUnitsIn R = spanIn R (Subtype.val '' S) ↔ maximalIdeal R = Ideal.span S := by
   have hsp : spanIn R (Subtype.val '' S) =
@@ -50,6 +51,7 @@ theorem nonUnitsIn_eq_spanIn_iff {R : Subalgebra k K} [IsLocalRing R] (S : Set R
       rw [← h] at h1
       exact (hnon ⟨x, hxR⟩).2 h1
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_pow {R : Subalgebra k K} {x : K} (h : IsUnitIn R x) (n : ℕ) : IsUnitIn R (x ^ n) := by
   induction n with
   | zero => simpa using B.isU_one R

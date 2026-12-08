@@ -55,6 +55,7 @@ theorem exists_tensorSpectrum_of_mem_adjoinFinsetSpectrumSet {s : Finset N} {z :
   obtain ⟨⟨w, z'⟩, ⟨hw, -⟩, rfl⟩ := hz
   exact ⟨w, hw, fun u => extendFromAdjoinFinset_adjoinFinsetTensorInclusion s _ u⟩
 
+omit [IsUltrametricDist N] [IsUltrametricDist N'] in
 theorem ofReal_mem_adjoinFinsetSpectrumSet {x : N ⊗[C] N' → ℝ} (hx : x ∈ tensorSpectrum C N N') (s : Finset N) :
     (fun t => ENNReal.ofReal (x t)) ∈ adjoinFinsetSpectrumSet C N' s := by
   classical
@@ -66,6 +67,7 @@ theorem ofReal_mem_adjoinFinsetSpectrumSet {x : N ⊗[C] N' → ℝ} (hx : x ∈
     rw [h.choose_spec]
   · simp only [extendFromAdjoinFinset, dite_eq_right h]
 
+omit [IsUltrametricDist N] [IsUltrametricDist N'] in
 theorem adjoinFinsetSpectrumSet_subset_of_subset {s s' : Finset N} (hss : s ⊆ s') : adjoinFinsetSpectrumSet C N' s' ⊆ adjoinFinsetSpectrumSet C N' s := by
   classical
   intro z hz

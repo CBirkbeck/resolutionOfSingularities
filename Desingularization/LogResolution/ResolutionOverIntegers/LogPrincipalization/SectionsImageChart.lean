@@ -79,6 +79,7 @@ theorem functionFieldHom_mem_point_genericPoint (w : S.functionField) : M.φ w �
 omit [FaithfulSMul k K] in
 theorem le_preimage_top (U : S.Opens) : U ≤ M.s ⁻¹ᵁ ⊤ := fun _ _ => trivial
 
+omit [FaithfulSMul k K] in
 theorem sectionsToField_algebraMap (U : S.Opens) (hη : genericPoint S ∈ U) (c : k) :
     sectionsToField M U hη ((M.s.appLE ⊤ U (le_preimage_top M U)).hom ((Scheme.ΓSpecIso (CommRingCat.of k)).inv.hom c)) =
       algebraMap k K c := by

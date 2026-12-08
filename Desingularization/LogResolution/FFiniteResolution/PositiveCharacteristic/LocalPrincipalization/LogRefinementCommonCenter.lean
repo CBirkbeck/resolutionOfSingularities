@@ -85,6 +85,7 @@ theorem isStableIdeal_mulList (H : LocalResolutionHypotheses k) (c : Presentatio
   | b :: l, h => ((H.so _ _ F c).2 _ _ (isStableIdeal_mulList H c h₀ l fun b' hb' => h b' (by simp [hb']))
       (h b (by simp))).2.1
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isPrincipalAt_of_isPrincipalAt_mulList (H : LocalResolutionHypotheses k) (Cf : CenterAndPrincipalityProperties k) (c : PresentationChain F F.X) {s₀ m T} (hm : F.IsAdmissibleIdeal F.X m)
     (hT : T ∈ normalizedBlowup F.X m) (h₀ : c.IsStableIdeal F.X s₀) :
     ∀ l : List (IdealSheaf k K), (∀ b ∈ l, c.IsStableIdeal F.X b) → IsPrincipalAt (pullback F.X (mulList s₀ l)) T →
@@ -113,6 +114,7 @@ end
 end MonomialProductLists
 open Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending.MonomialProductLists
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_isLogRefinement_isPrincipalAtCenter (L : CommutativeAlgebraHypotheses k) (_D : LogOrderNumericalProperties k) (Cf : CenterAndPrincipalityProperties k) (Lb : LogBlowupProperties k) :
     ∀ (A : LocalizedFrame k) s J, A.IsStable s → A.IsStable J → ∃ s', A.IsStable s' ∧ IsLogRefinement A.F s s' ∧
       ∀ w ∈ A.F.tube A.space, A.IsDominatedAt s J w → IsPrincipalAtCenter A.F s' J w := by
@@ -153,6 +155,7 @@ theorem isDominatedAt_trans (L : CommutativeAlgebraHypotheses k) (_D : LogOrderN
   exact CubeVariables.ResolutionPredicates.modelControlsIdealAt_trans H A.pp u₂ C ht.1 hs₁.1 ht₂.1 hJ.1 e1 c₁
     (C.isMonomialSubmodule_of_isPrincipalSubmodule A.pp hJ.1 c₁.2 (C.le_of_isCenterInBlowup c₁) (st₁.isPrincipalSubmodule H C hs.1 hJ.1 r c₁ h2))
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem maxDerivNorm_ballSup_eq_of_isEquivalentAt (L : CommutativeAlgebraHypotheses k) (_D : LogOrderNumericalProperties k) (Cf : CenterAndPrincipalityProperties k) (Lb : LogBlowupProperties k) :
     ∀ (A : LocalizedFrame k) s s' J, A.IsStable s → A.IsStable s' → A.F.IsAdmissibleIdeal A.space J → ∀ w ∈ A.F.tube A.space, A.IsEquivalentAt s s' w →
       (∀ n, maxDerivNorm A.F s' J n w = maxDerivNorm A.F s J n w) ∧ ∀ r, 0 ≤ r → r ≤ 1 → ballSup A.F s' J r w = ballSup A.F s J r w := by

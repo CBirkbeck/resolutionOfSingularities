@@ -169,6 +169,7 @@ lemma exists_eq_exponentOfFin_add_smul {q : ℕ} (hq : 0 < q) (K : Fin n →₀ 
   ext m
   simp [exponentOfFin_apply, Nat.mod_add_div]
 
+omit [IsUltrametricDist P] in
 lemma isBdd_monomialOfFin {q : ℕ} (I : Fin n → Fin q) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (monomialOfFin I : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P) := by
   rw [monomialOfFin_eq]; exact ⟨1, fun K => by rw [coeff_monomial]; split_ifs <;> simp⟩
 

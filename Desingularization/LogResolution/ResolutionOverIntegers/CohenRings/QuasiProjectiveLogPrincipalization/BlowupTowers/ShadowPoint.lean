@@ -59,6 +59,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
 noncomputable def _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.PointShadow.vanishingPrime (Q : UntiltPoint Vp Λ K t) {R : Subalgebra Λ K} (h : R ≤ Q.R) : Ideal R :=
   RingHom.ker (Q.η.comp (Subalgebra.inclusion h))
 
+omit [FaithfulSMul Λ K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.PointShadow.notMem_vanishingPrime_iff_isUnitIn (Q : UntiltPoint Vp Λ K t) {R : Subalgebra Λ K} (h : R ≤ Q.R) (x : R) :
     x ∉ vanishingPrime Q h ↔ IsUnitIn Q.R (x : K) := by
   rw [vanishingPrime, RingHom.mem_ker]
@@ -165,6 +166,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     w.IsCentredAt R0 ↔ Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsCenter Q R0 := by
   unfold LocalSeminorm.IsCentredAt Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsCenter; rw [hw.1]; simp only [hw.2]
 
+omit [FaithfulSMul Λ K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.PointShadow.untiltIdealNorm_eq_idealNorm {Q : UntiltPoint Vp Λ K t} {w : LocalSeminorm Λ K} (hw : w.R = Q.R ∧ ∀ f, w.v f = Q.seminorm f) (W : PointSpace Λ K)
     (J : IdealSheaf Λ K) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.untiltIdealNorm W J Q = idealNorm W J w := by
   unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.untiltIdealNorm idealNorm; simp only [isCenteredAt_iff_isCenter hw, hw.2]

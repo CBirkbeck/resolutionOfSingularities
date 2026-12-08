@@ -40,6 +40,7 @@ lemma jacobianAtOrigin_towerDecompositionBase (β : Fin j → G.O) (hβ : Desing
       intro h'; exact h (Finsupp.single_left_injective one_ne_zero h').symm
   rw [hM, Matrix.det_one]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_towerDecomposition_succ (hBD : Desingularization.NonarchimedeanAnalysis.Polydisc.FirstBreakFiniteDeckGroup k p) (hQuotientIsTower : QuotientIsTower k p) (hQuotientHomogeneous : QuotientHomogeneous k p) (hFE : FibersUnderBaseChange k p)
     (hTL : TowerProperties.{u} p) {β : Fin j → G.O} (S : TowerDecomposition k p G β) :
     ∃ (S' : TowerDecomposition k p G β) (w' : Fin j → G.O) (r' : ℕ), IsArtinSchreierTower p r' (fun m => (w' m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) ∧

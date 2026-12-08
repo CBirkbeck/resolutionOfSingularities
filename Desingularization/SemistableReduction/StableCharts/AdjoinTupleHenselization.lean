@@ -22,9 +22,11 @@ theorem isSeparable_mono {E F : IntermediateField k Ω} (h : E ≤ F) {x : Ω} (
   have : IsScalarTower E F Ω := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   exact hx.tower_top F
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 theorem mul_mem_adjoinTuple : (z' : Ω) * a j ∈ adjoinTuple L a :=
   mul_mem (le_adjoinTuple z'.2) (Desingularization.SemistableReduction.EquivariantActions.ActionExtension.apply_mem_adjoinTuple L a j)
 
+omit [CompleteSpace Ω] in
 theorem sum_range_coeff_mul_pow_mem_adjoinTuple (f : L) (β : Ω) (hβ : β ∈ adjoinTuple L a) (n : ℕ) :
     ∑ e ∈ Finset.range n, A.coeff e f * β ^ e ∈ adjoinTuple L a :=
   sum_mem fun e _ => mul_mem (le_adjoinTuple (axisCoeff A e f).2) (pow_mem hβ e)

@@ -19,6 +19,7 @@ omit [Algebra k K'] [IsScalarTower k K K'] in
 theorem eval_eq_aeval (P : (w.R)[X]) : evalAtT w T P = aeval T (P.map (algebraMap w.R K)) := by
   rw [aeval_def, eval₂_map]; rfl
 
+omit [Algebra k K'] [IsScalarTower k K K'] in
 theorem eval_injective (hT : Transcendental K T) : Function.Injective (evalAtT w T) := by
   rw [injective_iff_map_eq_zero]
   intro P hP

@@ -29,11 +29,13 @@ theorem sub_mem_verschiebungIdeal_iff {n : ℕ} {x y : WittVector p R} :
   · intro h i
     simpa using h i.1 i.2
 
+omit [CharP R p] in
 theorem verschiebungIdeal_le_of_le {m n : ℕ} (h : m ≤ n) : verschiebungIdeal p R n ≤ verschiebungIdeal p R m := by
   intro x hx
   rw [mem_verschiebungIdeal_iff] at hx ⊢
   exact fun i hi => hx i (lt_of_lt_of_le hi h)
 
+omit [CharP R p] in
 theorem eq_of_forall_sub_mem_verschiebungIdeal {x y : WittVector p R} (h : ∀ n, x - y ∈ verschiebungIdeal p R n) : x = y := by
   ext i
   exact sub_mem_verschiebungIdeal_iff.1 (h (i + 1)) i (Nat.lt_succ_self i)
@@ -118,6 +120,7 @@ theorem frobenius_teichmuller_eq_teichmuller_pow (c : R) :
       teichmuller_coeff_pos p (c ^ p) (n + 1) (Nat.succ_pos n)]
     exact zero_pow hp.out.ne_zero
 
+omit [CharP R p] in
 theorem sub_teichmuller_coeff_zero_mem_verschiebungIdeal_one (x : WittVector p R) : x - teichmuller p (x.coeff 0) ∈ verschiebungIdeal p R 1 := by
   rw [sub_mem_verschiebungIdeal_iff]
   intro i hi
@@ -154,6 +157,7 @@ def subringAddIdeal {S : Type*} [CommRing S] (B : Subring S) (I : Ideal S) : Sub
 theorem le_subringAddIdeal {S : Type*} [CommRing S] (B : Subring S) (I : Ideal S) : B ≤ subringAddIdeal B I :=
   fun x hx => ⟨x, hx, by simp⟩
 
+omit [CharP R p] in
 theorem exists_sub_mem_verschiebungIdeal_of_cauchy (f : ℕ → WittVector p R) (hf : ∀ n m, n ≤ m → f m - f n ∈ verschiebungIdeal p R (n + 1)) :
     ∃ L : WittVector p R, ∀ n, L - f n ∈ verschiebungIdeal p R (n + 1) := by
   refine ⟨WittVector.mk p (fun i => (f i).coeff i), fun n => ?_⟩

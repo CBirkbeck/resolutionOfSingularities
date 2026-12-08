@@ -37,6 +37,7 @@ theorem eq_zero_of_ofComponents_eq_zero {t : Fin D → K} (ht : IsPBasis p t) (a
   have h2 := hu 0 (by simp [hp.out.ne_zero])
   rw [h1, h2]
 
+omit [CharP K p] in
 theorem prod_pow_ne_zero_of_isPBasis {t : Fin D → K} (ht : IsPBasis p t) (J : Fin D → Fin p) : (∏ i, t i ^ (J i : ℕ)) ≠ 0 := by
   classical
   intro h0
@@ -56,6 +57,7 @@ def BoundedMultipliers (p : ℕ) (v : Valuation K ℝ≥0) (t : Fin D → K) (l 
 
 variable {v : Valuation K ℝ≥0} {t : Fin D → K}
 
+omit [CharP K p] in
 theorem BoundedMultipliers.const (c : K) : BoundedMultipliers p v t fun _ => c :=
   ⟨v c ^ p, fun a => by rw [ofComponents_const_mul, map_mul, map_pow]⟩
 

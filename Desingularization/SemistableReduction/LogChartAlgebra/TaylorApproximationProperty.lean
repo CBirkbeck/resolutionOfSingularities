@@ -19,6 +19,7 @@ omit [IsLocalRing ↥Q.R] in
 theorem taylorModW_algebraMap (c : k) : Q.taylorModW (algebraMap k Q.R c) = algebraMap k (MvPowerSeries Q.TaylorVars Q.R) c := by
   rw [taylorModW, RingHom.comp_apply, taylorRingHom_algebraMap, Desingularization.CommutativeAlgebraAndCones.CommutativeAlgebra.ProductsOfOneAddX.zeroVarsRingHom_C, MvPowerSeries.algebraMap_apply]
 
+omit [IsLocalRing ↥Q.R] in
 theorem taylorModW_residueCoord (j : Fin Q.L.d) : Q.taylorModW ⟨Q.L.W j, Q.residueCoord_mem_subalgebra j⟩ = C ⟨Q.L.W j, Q.residueCoord_mem_subalgebra j⟩ := by
   classical
   ext N
@@ -32,6 +33,7 @@ theorem taylorModW_residueCoord (j : Fin Q.L.d) : Q.taylorModW ⟨Q.L.W j, Q.res
   · exfalso; apply h1; subst h2; intro i _; rfl
   · rfl
 
+omit [IsLocalRing ↥Q.R] in
 theorem coeff_zero_taylorModW (f : Q.R) : coeff 0 (Q.taylorModW f) = f := by
   simp only [coeff_taylorModW, Finsupp.coe_zero, Pi.zero_apply, implies_true, ite_true, hasseOperator_zero]
 

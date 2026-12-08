@@ -17,6 +17,7 @@ omit [Desingularization.PerfectBaseField k] in
 theorem isNormalizedBlowupModel_normalizedBlowup (L : LocalAlgebraInputs k) (F : Desingularization.LogRegularModels.TorusInvariantPair k K j) {s} (hs : F.IsAdmissibleIdeal F.X s) : F.IsNormalizedBlowupModel (Desingularization.LogRegularModels.normalizedBlowup F.X s) :=
   L.model.isModel_blowup (L.model.self F).1 hs
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isNormalVariety_normalizedBlowup (L : LocalAlgebraInputs k) (F : Desingularization.LogRegularModels.TorusInvariantPair k K j) {s} (hs : F.IsAdmissibleIdeal F.X s) : Desingularization.LogRegularModels.IsNormalVariety (Desingularization.LogRegularModels.normalizedBlowup F.X s) :=
   (L.model.var (isNormalizedBlowupModel_normalizedBlowup L F hs)).1
 
@@ -24,6 +25,7 @@ theorem isAdmissibleIdeal_pullback_normalizedBlowup (L : LocalAlgebraInputs k) (
     F.IsAdmissibleIdeal (Desingularization.LogRegularModels.normalizedBlowup F.X s) (Desingularization.LogRegularModels.pullback F.X a) :=
   L.model.pullbackIdealQuasiCoherent K j F _ _ a (isNormalizedBlowupModel_normalizedBlowup L F hs) (isOpenSubspace_self L (isNormalVariety_normalizedBlowup L F hs)) ha
 
+omit [Desingularization.PerfectBaseField k] in
 theorem mem_top_of_isCoherentIdeal {W : Desingularization.LogRegularModels.Model k K} {J : Desingularization.LogRegularModels.IdealSheaf k K} (L : LocalAlgebraInputs k) (hv : Desingularization.LogRegularModels.IsNormalVariety W) (hJ : Desingularization.LogRegularModels.IsCoherentIdeal W J)
     (ht : (⊤ : Subalgebra k K) ∈ W) (x : K) : x ∈ J ⊤ := by
   obtain ⟨-, -, T, -, ⟨f, hfT, hf0⟩, hT⟩ := L.idls.at_pt (isOpenSubspace_self L hv) hJ ht
@@ -50,6 +52,7 @@ theorem isLogRegular_boundaryIdeal_top (L : LocalAlgebraInputs k) (F : Desingula
   rw [L.idls.pull_self F.var F.idl (top_mem_variety L F)]
   exact F.reg ⊤ (top_mem_variety L F) (one_mem_boundaryIdeal_top L F)
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isOpenSubspace_setOf_isPrincipalAt (L : LocalAlgebraInputs k) (G : Desingularization.LogRegularModels.TorusGrading k K j) {W : Desingularization.LogRegularModels.Model k K} {J : Desingularization.LogRegularModels.IdealSheaf k K} (hv : Desingularization.LogRegularModels.IsNormalVariety W)
     (hG : G.IsCoveredByInvariantCharts W) (hJ : Desingularization.LogRegularModels.IsCoherentIdeal W J) (hJG : G.IsInvariantIdeal W J) :
     Desingularization.LogRegularModels.IsOpenSubspace {R ∈ W | IsPrincipalAt J R} W ∧ G.IsCoveredByInvariantCharts {R ∈ W | IsPrincipalAt J R} ∧
@@ -72,8 +75,10 @@ include h
 omit [Desingularization.PerfectBaseField k] in
 theorem mem_ring (x : K) : x ∈ w.R := by rw [h]; exact Algebra.mem_top
 
+omit [Desingularization.PerfectBaseField k] in
 theorem toFun_mul (x y : K) : w.v (x * y) = w.v x * w.v y := w.mul x (mem_ring h x) y (mem_ring h y)
 
+omit [Desingularization.PerfectBaseField k] in
 theorem toFun_pos {x : K} (hx : x ≠ 0) : 0 < w.v x := by
   refine lt_of_le_of_ne (w.nonneg x) (Ne.symm fun h0 => ?_)
   have := ((w.supp x (mem_ring h x)).1 h0)

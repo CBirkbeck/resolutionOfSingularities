@@ -15,6 +15,7 @@ omit [IsUltrametricDist Ω] in
 theorem localHenselization_mono {B B' : Subalgebra k Ω} (h : B ≤ B') : localHenselization κg w B ⊆ localHenselization κg w B' :=
   Desingularization.LogResolution.PushedBall.LocalHenselization.localHenselization_mono h
 
+omit [IsUltrametricDist Ω] in
 theorem centerLocalization_subset_localHenselization (B : Subalgebra k Ω) (hκ : ∀ c ∈ κg, c ∈ B) : centerLocalization w B ⊆ localHenselization κg w B :=
   fun _ hg => LocalHenselization.mem_localHenselization_of_mem_centerLocalization (fun c hc => le_centerSubalgebra w B (hκ c hc)) hg
 

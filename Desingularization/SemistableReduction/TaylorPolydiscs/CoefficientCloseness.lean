@@ -20,6 +20,7 @@ lemma isIntegral_C {c : P} (hc : ‖c‖ ≤ 1) : Desingularization.Nonarchimede
   classical
   intro I; rw [coeff_C]; split_ifs <;> simp [hc]
 
+omit [IsUltrametricDist P] in
 lemma isIntegral_one : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (1 : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := by
   simpa using isIntegral_C (j := j) (c := (1 : P)) (by simp)
 
@@ -96,6 +97,7 @@ lemma admissible_zero_iff {τ : Fin j → Desingularization.NonarchimedeanAnalys
   · intro h m; exact ⟨(h m).1, norm_le_zero_iff.1 (h m).2⟩
   · intro h m; exact ⟨(h m).1, by rw [(h m).2, norm_zero]⟩
 
+omit [IsUltrametricDist P] in
 lemma constantCoeff_eq_zero_of_admissible_zero {τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (h : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst 0 τ) (m : Fin j) : constantCoeff (τ m) = 0 :=
   (admissible_zero_iff.1 h m).2
 
@@ -221,6 +223,7 @@ lemma pderiv_X (b m : Fin j) : Desingularization.NonarchimedeanAnalysis.formalPa
   classical
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.formalPartialDeriv_eq_pderiv, MvPowerSeries.pderiv_X]; split_ifs <;> simp_all
 
+omit [IsUltrametricDist P] in
 lemma pderiv_artinSchreierSubst [Fact p.Prime] [CharP P p] (a b m : Fin j) (π : P) :
     Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b (artinSchreierSubst p a π m) = if b = m then (if m = a then -C (π ^ (p - 1)) else 1) else 0 := by
   classical

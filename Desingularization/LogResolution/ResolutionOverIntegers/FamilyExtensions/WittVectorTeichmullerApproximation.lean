@@ -64,9 +64,11 @@ omit [IsDomain K] [CharP K p] [PerfectRing K p] in
 theorem bddBelow_norm_image_teichmuller_dvd (z : WittVector p K) : BddBelow (V.v '' {a | teichmuller p a ∣ z}) :=
   ⟨0, by rintro _ ⟨a, _, rfl⟩; exact V.nonneg a⟩
 
+omit [IsDomain K] [CharP K p] [PerfectRing K p] in
 theorem wittDigitNorm_le_of_teichmuller_dvd {z : WittVector p K} {a : K} (h : teichmuller p a ∣ z) : wittDigitNorm p V z ≤ V.v a :=
   csInf_le (bddBelow_norm_image_teichmuller_dvd z) ⟨a, h, rfl⟩
 
+omit [IsDomain K] [CharP K p] [PerfectRing K p] in
 theorem le_wittDigitNorm {z : WittVector p K} {t : ℝ} (h : ∀ a, teichmuller p a ∣ z → t ≤ V.v a) :
     t ≤ wittDigitNorm p V z :=
   le_csInf (nonempty_norm_image_teichmuller_dvd z) (by rintro _ ⟨a, ha, rfl⟩; exact h a ha)

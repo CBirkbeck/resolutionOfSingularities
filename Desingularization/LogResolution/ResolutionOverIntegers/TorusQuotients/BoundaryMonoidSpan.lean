@@ -33,6 +33,7 @@ theorem mul_mem_boundaryMonoid {π : IdealSheaf k K} {R : Subalgebra k K} {m m' 
   show ((s * t : R) : K) * (m * m') = f ^ (a + b)
   rw [pow_add, ← e1, ← e2]; push_cast; ring
 
+omit [FaithfulSMul k K] in
 theorem pow_succ_mem_boundaryMonoid {π : IdealSheaf k K} {R : Subalgebra k K} {m : K} (h : m ∈ boundaryMonoid π R) : ∀ n : ℕ, m ^ (n + 1) ∈ boundaryMonoid π R
   | 0 => by rw [zero_add, pow_one]; exact h
   | n + 1 => by rw [pow_succ]; exact mul_mem_boundaryMonoid (pow_succ_mem_boundaryMonoid h n) h

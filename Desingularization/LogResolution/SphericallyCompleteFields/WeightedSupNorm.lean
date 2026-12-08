@@ -18,6 +18,7 @@ lemma weightedSupNorm_C (hr0 : 0 < r) (hr1 : r ≤ 1) (c : E) : Desingularizatio
     · simp
   · simpa using Desingularization.PowerSeriesHomomorphisms.WeightedSupNorm.le_weightedSupNorm (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_C (σ := Fin n) c) hr0.le hr1 0
 
+omit [IsUltrametricDist E] in
 lemma weightedSupNorm_le_one {f : MvPowerSeries (Fin n) E} (hr0 : 0 ≤ r) (hr1 : r ≤ 1)
     (h : ∀ I, ‖coeff I f‖ ≤ 1) : Desingularization.PowerSeriesHomomorphisms.WeightedSupNorm.weightedSupNorm r f ≤ 1 :=
   Desingularization.PowerSeriesHomomorphisms.WeightedSupNorm.weightedSupNorm_le fun I => mul_le_one₀ (h I) (pow_nonneg hr0 _) (pow_le_one₀ hr0 hr1)
@@ -94,6 +95,7 @@ theorem pow_degree_mul_norm_pow_le_norm_sum (hr0 : 0 < r) (hr1 : r ≤ 1) (hO : 
       = r ^ (Desingularization.PowerSeriesHomomorphisms.WeightedSupNorm.reducedExponent K).degree * (‖ψ D‖ ^ p * ‖b K‖ ^ p) := by ring
     _ ≤ _ := h1
 
+omit [IsUltrametricDist H] [CharP H p] in
 theorem exists_eq_sum_prod_X_pow_mul_pow (hO : ∀ f, f ∈ O ↔ Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (rt : Ω → Ω) (hrt : ∀ c, rt c ^ p = c)
     (hfrac : ∀ x : H, ∃ f d : O, ψ d ≠ 0 ∧ x = ψ f / ψ d) (x : H) :
     ∃ c : (Fin n → Fin p) → H, x = ∑ J, (∏ s, ψ ⟨X s, X_mem hO s⟩ ^ (J s : ℕ)) * c J ^ p := by

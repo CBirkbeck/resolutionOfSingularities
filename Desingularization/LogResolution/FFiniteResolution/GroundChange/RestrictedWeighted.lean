@@ -234,12 +234,15 @@ theorem isRestrictedWeighted_restrictYZero {m M1 : ℕ} {R : ℝ} {f : MvPowerSe
   rw [weight, hx, hy, pow_zero, mul_one]
   exact hJ'
 
+omit [IsUltrametricDist E] in
 theorem isRestrictedWeighted_C {σ : Type} (w : (σ →₀ ℕ) → ℝ) (c : E) : IsRestrictedWeighted w (MvPowerSeries.C c : MvPowerSeries σ E) := by
   rw [← MvPolynomial.coe_C]; exact isRestrictedWeighted_coe w _
 
+omit [IsUltrametricDist E] in
 theorem isRestrictedWeighted_X {σ : Type} (w : (σ →₀ ℕ) → ℝ) (s : σ) : IsRestrictedWeighted w (MvPowerSeries.X s : MvPowerSeries σ E) := by
   rw [← MvPolynomial.coe_X]; exact isRestrictedWeighted_coe w _
 
+omit [IsUltrametricDist E] in
 theorem isRestrictedWeighted_one {σ : Type} (w : (σ →₀ ℕ) → ℝ) : IsRestrictedWeighted w (1 : MvPowerSeries σ E) := by
   rw [← MvPolynomial.coe_one]; exact isRestrictedWeighted_coe w _
 
@@ -314,6 +317,7 @@ theorem norm_lt_one_of_residue_eq_zero (a : (NormedField.valuation (K := E)).val
   have hu : IsUnit a := ⟨⟨a, ⟨_, hinv⟩, hmul, by rw [mul_comm]; exact hmul⟩, rfl⟩
   exact ((IsLocalRing.mem_maximalIdeal a).1 hm) hu
 
+omit [IsUltrametricDist E] in
 theorem exists_truncation_totalDegree_le {m : ℕ} (G : MvPowerSeries (Fin m) E) (d : ℕ) :
     ∃ G0 : MvPolynomial (Fin m) E, G0.totalDegree ≤ d ∧ ∀ I, MvPowerSeries.coeff I (G0 : MvPowerSeries (Fin m) E) =
       if I.degree ≤ d then MvPowerSeries.coeff I G else 0 := by

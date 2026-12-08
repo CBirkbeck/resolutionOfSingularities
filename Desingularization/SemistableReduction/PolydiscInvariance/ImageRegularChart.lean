@@ -44,6 +44,7 @@ theorem imageRegularChart_coordinates [Desingularization.PerfectBaseField k] (hP
 noncomputable def equivImage (hL : IsImageField P L) : K ≃ₐ[k] L :=
   P.equivFieldRange.trans (IntermediateField.equivOfEq (PullbackChart.eq_fieldRange hL).symm)
 
+omit [IsUltrametricDist Ω] in
 theorem coe_equivImage_apply (hL : IsImageField P L) (f : K) : ((equivImage hL f : L) : Ω) = P f := rfl
 
 theorem equivImage_symm_eq (hL : IsImageField P L) {f : K} {z : L} (h : (z : Ω) = P f) : (equivImage hL).symm z = f := by
@@ -57,9 +58,11 @@ theorem apply_equivImage_symm (hL : IsImageField P L) (z : L) : P ((equivImage h
 noncomputable def transportToImage (hL : IsImageField P L) (α : SeriesAlgHom k K Unit) : L →ₐ[k] PowerSeries L :=
   ((MvPowerSeries.mapAlgHom (σ := Unit) (equivImage hL).toAlgHom).comp α).comp (equivImage hL).symm.toAlgHom
 
+omit [IsUltrametricDist Ω] in
 theorem coeff_transportToImage (hL : IsImageField P L) (α : SeriesAlgHom k K Unit) (z : L) (n : ℕ) :
     PowerSeries.coeff n (transportToImage hL α z) = equivImage hL (coeff (Finsupp.single () n) (α ((equivImage hL).symm z))) := rfl
 
+omit [IsUltrametricDist Ω] in
 theorem transportToImage_apply (hL : IsImageField P L) (α : SeriesAlgHom k K Unit) (z : L) :
     transportToImage hL α z = MvPowerSeries.map (equivImage hL).toAlgHom.toRingHom (α ((equivImage hL).symm z)) := rfl
 

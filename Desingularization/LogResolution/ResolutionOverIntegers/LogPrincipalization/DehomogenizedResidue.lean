@@ -25,6 +25,7 @@ theorem evalDehomogenized_homogeneousCoordinatePolynomials (hs : ∀ a, s a ≠ 
   · simp [homogeneousCoordinatePolynomials, hs 0]
   · simp [homogeneousCoordinatePolynomials, evalDehomogenized]
 
+omit [IsDomain Λ] in
 theorem algebraMap_ne_zero_of_evalDehomogenized_ne_zero {b : AffinePolynomialRing Λ N} (hb : evalDehomogenized s b ≠ 0) : algebraMap (AffinePolynomialRing Λ N) (PolynomialFractionField Λ N) b ≠ 0 := by
   intro h
   apply hb

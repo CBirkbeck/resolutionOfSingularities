@@ -41,6 +41,7 @@ lemma isStable_partialSumIdeal (C : NormCalculus k) {A : LocalizedFrame k} {t : 
   | 0 => ht 0
   | N + 1 => ((C.see.st A).2.2 _ _ (isStable_partialSumIdeal C ht N) (ht (N + 1))).2.1
 
+omit [Desingularization.PerfectBaseField k] in
 lemma isMaxOfRange_idealNorm_partialSumIdeal (L : LocalAlgebraInputs k) (C : NormCalculus k) {A : LocalizedFrame k} {t : ℕ → Desingularization.LogRegularModels.IdealSheaf k A.K} (ht : ∀ n, A.IsStable (t n)) {x : A.Point}
     (hx : x ∈ A.F.tube A.space) : ∀ N, IsMaxOfRange (A.idealNorm (partialSumIdeal t N) x) (fun n => A.idealNorm (t n) x) N
   | 0 => IsMaxOfRange.zero _
@@ -59,6 +60,7 @@ omit [Desingularization.PerfectBaseField k] in
 lemma isStable_powIdeal (C : NormCalculus k) {A : LocalizedFrame k} {a : Desingularization.LogRegularModels.IdealSheaf k A.K} (ha : A.IsStable a) (n : ℕ) : A.IsStable (powIdeal a n) :=
   ((C.see.st A).2.2 _ _ ha ha).2.2 n
 
+omit [Desingularization.PerfectBaseField k] in
 lemma isStable_mulIdeal_powIdeal_cumulativeDegree (C : NormCalculus k) (S : StableIdealData A s W' g₁ g₂ ν D d) (n : ℕ) : A.IsStable (mulIdeal (D n) (powIdeal s (cumulativeDegree d ν - d n))) :=
   isStable_mulIdeal C (S.hD n) (isStable_powIdeal C S.hs _)
 lemma isStable_mixedTerm (C : NormCalculus k) (S : StableIdealData A s W' g₁ g₂ ν D d) (n : ℕ) : A.IsStable (mixedTerm D (fun n => cumulativeDegree d ν - d n) s g₁ g₂ ν n) :=
@@ -70,6 +72,7 @@ lemma isStable_balancedTerm (C : NormCalculus k) (S : StableIdealData A s W' g�
   isStable_mulIdeal C (isStable_powIdeal C (isStable_mulIdeal C (isStable_mulIdeal_powIdeal_cumulativeDegree C S n) (isStable_powIdeal C S.h2 _)) _) (isStable_powIdeal C (isStable_termSumIdeal C S) _)
 lemma isStable_balancedSumIdeal (C : NormCalculus k) (S : StableIdealData A s W' g₁ g₂ ν D d) : A.IsStable (balancedSumIdeal s g₁ g₂ ν D d) := isStable_partialSumIdeal C (isStable_balancedTerm C S) ν
 
+omit [Desingularization.PerfectBaseField k] in
 lemma idealNorm_mulIdeal_powIdeal_eq_maxDerivNorm (L : LocalAlgebraInputs k) (C : NormCalculus k) (S : StableIdealData A s W' g₁ g₂ ν D d) {x : A.Point} (hx : x ∈ A.F.tube A.space) (hG : IsLogRegularAtCenterOnBlowup A.F s x) {n : ℕ}
     (hn : n ≤ ν) : A.idealNorm (mulIdeal (D n) (powIdeal s (cumulativeDegree d ν - d n))) x = A.idealNorm s x ^ cumulativeDegree d ν * maxDerivNorm A.F s W' n x := by
   have h := idealNorm_mul_add_pow_integralClosure L (S.hD n) (isStable_powIdeal C S.hs (cumulativeDegree d ν - d n)) hx

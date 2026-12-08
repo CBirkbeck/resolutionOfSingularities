@@ -29,10 +29,12 @@ theorem isRestriction_unique {K K' : Type u} [Field K] [Algebra k K] [Field K'] 
   subst hR hv
   rfl
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_isGaussPoint_of_mem_tube (hL : Cubes.LocalAlgebraInputs k) (hGaussPointUnique : BallPresentations.GaussPointUnique k) (A : LocalizedFrame k) (w : A.Point) (hw : w ∈ A.F.tube A.space) :
     ∃ η, A.c.IsGaussPoint w η :=
   (hGaussPointUnique A.K A.j A.F A.F.X A.F.X A.c (hL.resolutionHypotheses_of_logRegularChartProperties.sm A.K A.j A.F) (isOpenSubspace_self A.F) A.F.inv w hw).1.exists
 
+omit [Desingularization.PerfectBaseField k] in
 theorem mem_link_and_isGaussPoint_of_isGaussPoint (hL : Cubes.LocalAlgebraInputs k) (hFC : Cubes.FamilyResults k) (hGaussPointUnique : BallPresentations.GaussPointUnique k) (hGaussPointSeparation : BallPresentations.GaussPointSeparation k) (A : LocalizedFrame k)
     (w : A.Point) (hw : w ∈ A.F.link) (η : A.Point) (hη : A.c.IsGaussPoint w η) :
     η ∈ A.F.link ∧ IsGaussPoint A η ∧ η ∈ A.levelSet w ∧ ∀ w' ∈ A.levelSet w, A.c.IsGaussPoint w' η := by

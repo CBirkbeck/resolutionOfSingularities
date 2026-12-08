@@ -34,6 +34,7 @@ theorem isStable_principalIdeal_variable_and_mem_monomials {S : Finset Variable}
 def variableRationalIdeal (L : CommutativeAlgebraHypotheses k) (Fm : FamilyProperties k) (C : OrderCalculus k) (Y : CubeSystem k) {S : Finset Variable} (v : Variable) (hv : v ∈ S) : StableRationalIdeal (Y.A S) :=
   ⟨(principalIdeal (Y.μ v hv), 1), (isStable_principalIdeal_variable_and_mem_monomials L Fm C Y v hv).1, one_pos⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem logNorm_variableRationalIdeal {S : Finset Variable} (v : Variable) (hv : v ∈ S) (w : NormalizedTube (Y.A S)) :
     logNorm (variableRationalIdeal L Fm C Y v hv) w = Real.log (w.1.v (Y.μ v hv)) := by
   show Real.log ((Y.A S).idealNorm (principalIdeal (Y.μ v hv)) w.1) / ((1 : ℕ) : ℝ) = _
@@ -67,6 +68,7 @@ theorem preimage_dominatedLocus_subset_pullback {S T : Finset Variable} (h : S �
   (C.see.up _ _ _ _ _ _ (Y.cube h) s.1 J.1.1 (isAdmissibleIdeal_stableIdeal s) (isAdmissibleIdeal_stableRationalIdeal J) u.1 u.2.1 (restrictPoint Fm Y h u).1
     (isRestriction_restrictPoint Fm Y h u) (isLogRegularAtCenter_of_mem_dominatedLocus L C hu)).2 hu
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem continuous_logNorm {S : Finset Variable} (J : StableRationalIdeal (Y.A S)) : Continuous (logNorm J) :=
   ((continuous_idealNorm J.1.1 (isCoherentIdeal_and_isCosupportedIn_of_isAdmissibleIdeal (isAdmissibleIdeal_stableRationalIdeal J))).log fun u => (idealNorm_pos L (isAdmissibleIdeal_stableRationalIdeal J) u.2.1).ne').div_const _
 

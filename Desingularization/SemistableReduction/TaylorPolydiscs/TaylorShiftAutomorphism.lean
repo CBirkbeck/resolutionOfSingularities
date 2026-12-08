@@ -60,6 +60,7 @@ theorem norm_det_linearPart_taylor_eq_one [CompleteSpace P] {v : Fin j → Desin
   have : ‖M.det‖ < 1 := lt_of_le_of_ne hM hne
   nlinarith [norm_nonneg A.det, norm_nonneg M.det]
 
+omit [IsUltrametricDist P] [CharP P p] in
 theorem isAutFixingOrigin_taylor_sub_C (σ0 : G.E →+* G.E) (hσ0 : ∀ x, ‖σ0 x‖ = ‖x‖) (y : Fin j → G.E) (hy : ∀ m, ‖y m‖ ≤ 1)
     (hdet : ‖(Matrix.of fun a b => coeff (Finsupp.single b 1) (G.taylor (y a))).det‖ = 1) :
     IsAutFixingOrigin (fun m => map σ0 (G.taylor (y m)) - C (σ0 (y m))) := by

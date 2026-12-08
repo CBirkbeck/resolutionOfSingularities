@@ -52,14 +52,17 @@ theorem isGivenByPresentedFunction_of_integer (r : (extensionValuation Z).intege
   · rw [hϑ j c ϑ h]; show _ = (Desingularization.HenselianFunctions.evalPoint (integerInclusion Z) _) (C r); rw [Desingularization.HenselianFunctions.evalPoint, eval₂Hom_C]; rfl
   · rw [hQ]; show _ = (Desingularization.HenselianFunctions.evalPoint (integerInclusion Z) _) (C r); rw [Desingularization.HenselianFunctions.evalPoint, eval₂Hom_C]; rfl
 
+omit [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem isGivenByPresentedFunction_zero : IsGivenByPresentedFunction Z 0 := by
   have := isGivenByPresentedFunction_of_integer Z 0 (fun j c ϑ _ => by simp) (by simp)
   simpa using this
 
+omit [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem isGivenByPresentedFunction_one : IsGivenByPresentedFunction Z 1 := by
   have := isGivenByPresentedFunction_of_integer Z 1 (fun j c ϑ _ => by simp) (by simp)
   simpa using this
 
+omit [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem isGivenByPresentedFunction_variables (i : Fin (Z.m + 1)) : IsGivenByPresentedFunction Z ⟨ChartDynamics.allGaussVars Z i, variables_mem_extensionField Z i⟩ := by
   have hr : (⟨ChartDynamics.allGaussVars Z i, variables_mem_extensionField Z i⟩ : extensionField Z) ∈ (extensionValuation Z).integer :=
     (mem_integer_extensionValuation_iff Z _).2 (by

@@ -21,6 +21,7 @@ lemma coeffsNormLeOne_C {a : Q} (ha : ‖a‖ ≤ 1) : CoeffsNormLeOne (C a : Mv
   · exact ha
   · simp
 
+omit [IsUltrametricDist Q] in
 lemma coeffsNormLeOne_one : CoeffsNormLeOne (1 : MvPowerSeries σ Q) := by
   simpa using coeffsNormLeOne_C (σ := σ) (a := (1 : Q)) (by simp)
 

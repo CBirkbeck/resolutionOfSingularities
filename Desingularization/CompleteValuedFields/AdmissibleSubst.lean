@@ -125,15 +125,18 @@ lemma comp_coe (τ : Fin j → Polydisc.PolydiscSeries j P) (p : MvPolynomial (F
     RingHom.id_apply, coeff_C_mul]
   rfl
 
+omit [IsUltrametricDist P] in
 lemma comp_one (τ : Fin j → Polydisc.PolydiscSeries j P) : Polydisc.comp τ 1 = 1 := by
   simpa using comp_coe τ 1
 
+omit [IsUltrametricDist P] in
 lemma comp_C (τ : Fin j → Polydisc.PolydiscSeries j P) (a : P) : Polydisc.comp τ (C a) = C a := by
   have := comp_coe τ (MvPolynomial.C a)
   rw [MvPolynomial.coe_C, MvPolynomial.aeval_C, MvPowerSeries.algebraMap_apply,
     Algebra.algebraMap_self, RingHom.id_apply] at this
   exact this
 
+omit [IsUltrametricDist P] in
 lemma comp_X (τ : Fin j → Polydisc.PolydiscSeries j P) (m : Fin j) : Polydisc.comp τ (X m) = τ m := by
   have := comp_coe τ (MvPolynomial.X m)
   rwa [MvPolynomial.coe_X, MvPolynomial.aeval_X] at this

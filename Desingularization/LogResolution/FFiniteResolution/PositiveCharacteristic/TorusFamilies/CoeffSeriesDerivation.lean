@@ -86,6 +86,7 @@ omit [DecidableEq σ] in
 theorem coeff_derivCoeffSeries (hk : Preserves τ z) (D : z → ResidueField z) (f : z) (d : σ →₀ ℕ) :
     coeff d (derivCoeffSeries hk D f) = D (coeffSubalg hk f d) := rfl
 
+omit [DecidableEq σ] in
 theorem coeff_zero_derivCoeffSeries_of_isConstantCoeffSection (hm : IsConstantCoeffSection τ) (hk : Preserves τ z) (D : z → ResidueField z) (f : z) :
     coeff 0 (derivCoeffSeries hk D f) = D f := by
   rw [coeff_derivCoeffSeries, coeffSubalg_apply_zero_of_isConstantCoeffSection hm]

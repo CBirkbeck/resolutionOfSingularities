@@ -18,6 +18,7 @@ noncomputable def equivImage (P : K →ₐ[k] Ω) (L : IntermediateField k Ω) (
     obtain ⟨f, hf⟩ := (hL z).1 z.2
     exact ⟨f, Subtype.ext hf⟩⟩
 
+omit [IsUltrametricDist Ω] in
 theorem coe_equivImage_apply (P : K →ₐ[k] Ω) (L : IntermediateField k Ω) (hL : IsImageField P L) (f : K) :
     ((equivImage P L hL f : L) : Ω) = P f := rfl
 

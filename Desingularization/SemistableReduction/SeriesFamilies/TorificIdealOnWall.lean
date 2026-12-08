@@ -56,6 +56,7 @@ lemma isAdmissible_of_isMember (hS : CoeffSpanProperties k) (hChF : Presentation
     obtain ⟨pA, -, hind⟩ := (hP R0 hR0).1 p hpm
     exact isAdmissible_of_inducesFixing i (fun _ : Unit => μ) () hind
 
+omit [Desingularization.PerfectBaseField k] in
 lemma preservesCoeffs_torificIdeal_of_mem_wall (hK : CoeffPreservationProperties k) (hS : CoeffSpanProperties k) (hB : SubalgebraSpectrumProperties k) (hCF : CubeProperties k) (hChF : PresentationChainWordProperties k)
     {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {μ : B.K} {N M : ℕ} {a b : Desingularization.LogRegularModels.IdealSheaf k A.K} {Ξ : Desingularization.LogRegularModels.IdealSheaf k B.K}
     (hc : IsOneVariableCube A B i μ N) (hΞ : B.IsStable Ξ) {R' : Subalgebra k B.K} (hR' : R' ∈ wall A B i μ M a b Ξ)
@@ -63,6 +64,7 @@ lemma preservesCoeffs_torificIdeal_of_mem_wall (hK : CoeffPreservationProperties
   obtain ⟨R0, hR0, hd, hl, -, -⟩ := exists_dominates_mu_mem_of_mem_wall hB hCF hc hR'
   exact preservesCoeffs_torificIdeal hK (isAdmissible_of_isMember hS hChF hc hR0 hd hl hp) (isEquivariant_normalizedBlowup hChF hΞ R' hR'.1 p hp) M
 
+omit [Desingularization.PerfectBaseField k] in
 lemma exists_generator_mapsToUnitMultiple (hK : CoeffPreservationProperties k) (hB : SubalgebraSpectrumProperties k) (hV : NormalVarietyProperties k) (hNormalizedBlowupChartDescription : NormalizedBlowupChartDescription k) (hCoherentIdealProperties : CoherentIdealProperties k) (hIcl : IntegralClosureProperties k)
     (hStab : StableIdealSheafProperties k) (hTor : HasTorusPresentations k) (hChF : PresentationChainWordProperties k) {B : LocalizedFrame k} {Ξ : Desingularization.LogRegularModels.IdealSheaf k B.K} (hΞ : B.IsStable Ξ)
     {R' : Subalgebra k B.K} (hR' : R' ∈ Desingularization.LogRegularModels.normalizedBlowup B.space Ξ) {p : LocalPresentation k B.K} (hp : IsMember B.c R' p) :

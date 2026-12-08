@@ -30,9 +30,11 @@ theorem quotientInverse_eval₂Hom (G : EtaleDeformationData p B N S₁) (y : Mv
   have h := RingHom.congr_fun G.hr y
   rwa [RingHom.comp_apply] at h
 
+omit [Fact (Nat.Prime p)] in
 theorem quotientInverse_structureMap (G : EtaleDeformationData p B N S₁) (s : S) : G.r (G.ι₁ s) = Ideal.Quotient.mk _ (MvPolynomial.C s) := by
   simpa using quotientInverse_eval₂Hom G (MvPolynomial.C s)
 
+omit [Fact (Nat.Prime p)] in
 theorem quotientInverse_var (G : EtaleDeformationData p B N S₁) (i : Fin nB) : G.r (G.bv i) = Ideal.Quotient.mk _ (MvPolynomial.X i) := by
   simpa using quotientInverse_eval₂Hom G (MvPolynomial.X i)
 

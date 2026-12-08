@@ -49,6 +49,7 @@ theorem laurentMonomial_add (c : Desingularization.LogResolution.ExistenceOfReso
   rw [prod_zpow_add _ _ _ hz.1 hw.1, prod_zpow_add _ _ _ hz.2 hw.2]
   ring
 
+omit [Algebra k K'] [IsScalarTower k K K'] in
 theorem laurentMonomial_sub (c : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ZariskiChart p π U) {l : ℕ} (v : Fin l → K') {z w : (Fin c.n → ℤ) × (Fin l → ℤ)}
     (hz : laurentMonomial c v z ≠ 0) (hw : laurentMonomial c v w ≠ 0) : laurentMonomial c v (z - w) = laurentMonomial c v z / laurentMonomial c v w := by
   rw [sub_eq_add_neg, laurentMonomial_add c v hz (by rw [laurentMonomial_neg]; exact inv_ne_zero hw), laurentMonomial_neg, div_eq_mul_inv]
@@ -72,12 +73,14 @@ theorem isHomogeneous_laurentMonomial (c : Desingularization.LogResolution.Exist
   rw [Finset.sum_const_zero, zero_add] at this
   exact ⟨_, this⟩
 
+omit [IsScalarTower k K K'] in
 theorem isHomogeneous_of_isLaurentMonomial (c : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ZariskiChart p π U) {l : ℕ} (v : Fin l → K') (G : TorusGrading k K' l)
     (hK : ∀ f : K, algebraMap K K' f ∈ G.pc 0) (hv : ∀ i, v i ∈ G.pc (Pi.single i 1)) {χ : K'}
     (h : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsLaurentMonomial c v χ) : IsHomogeneous G χ := by
   obtain ⟨z, -, rfl⟩ := (isLaurentMonomial_iff c v χ).1 h
   exact isHomogeneous_laurentMonomial c v G hK hv z
 
+omit [Algebra k K'] [IsScalarTower k K K'] in
 theorem isLaurentMonomial_variable (c : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ZariskiChart p π U) {l : ℕ} (v : Fin l → K') (j : Fin l) :
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsLaurentMonomial c v (v j) := by
   classical

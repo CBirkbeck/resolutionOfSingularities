@@ -63,6 +63,7 @@ omit [IsUltrametricDist Ω] in
 theorem zpow_eq_pow_toNat_div_pow_toNat {z : Ω} (hz : z ≠ 0) (m : ℤ) : z ^ m = z ^ m.toNat / z ^ (-m).toNat := by
   rw [← zpow_natCast, ← zpow_natCast, ← zpow_sub₀ hz]; congr 1; omega
 
+omit [IsUltrametricDist Ω] in
 theorem prod_zpow_eq_div_prod_pow_toNat {r : ℕ} {z : Fin r → Ω} (hz : ∀ i, z i ≠ 0) (m : Fin r → ℤ) :
     ∏ i, z i ^ m i = (∏ i, z i ^ (m i).toNat) / ∏ i, z i ^ (-m i).toNat := by
   rw [← Finset.prod_div_distrib]; exact Finset.prod_congr rfl fun i _ => zpow_eq_pow_toNat_div_pow_toNat (hz i) (m i)

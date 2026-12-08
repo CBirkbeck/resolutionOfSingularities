@@ -121,6 +121,7 @@ lemma isIsometric_of_norm_sub_le (T ι : E →+* H) (hι : IsIsometric ι) {ρ :
 
 variable [CompleteSpace H]
 
+omit [IsUltrametricDist H] [CompleteSpace H] in
 lemma apply_eq_of_norm_sub_le_of_forall_exists_pow_eq {p : ℕ} [Fact p.Prime] [CharP H p] (T ι : E →+* H) {ρ : ℝ} (h0 : 0 ≤ ρ)
     (h1 : ρ < 1) (hT : ∀ a, ‖T a - ι a‖ ≤ ρ * ‖a‖) {c : E} (hc : ∀ N : ℕ, ∃ d : E, d ^ (p ^ N) = c) :
     T c = ι c := by

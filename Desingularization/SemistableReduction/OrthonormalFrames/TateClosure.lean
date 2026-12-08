@@ -66,6 +66,7 @@ lemma eval_map_subtype (A : MvPolynomial (Fin m) P) :
     MvPolynomial.eval w (MvPolynomial.map P.subtype A) = MvPolynomial.eval₂ P.subtype w A :=
   MvPolynomial.eval_map _ _ _
 
+omit [IsUltrametricDist H] in
 lemma norm_coeff_le_norm_eval₂_of_isGaussVariables (hG : IsGaussVariables P w) (A : MvPolynomial (Fin m) P) (I : Fin m →₀ ℕ) :
     ‖((A.coeff I : P) : H)‖ ≤ ‖MvPolynomial.eval₂ P.subtype w A‖ := by
   have := hG.2 (MvPolynomial.map P.subtype A)
@@ -89,6 +90,7 @@ lemma tateClosure_subset_closure_adjoinSubfield {Pc : Subfield H} (hPc : (Pc : S
     (tateClosure P w : Set H) ⊆ Pc := by
   rw [coe_tateClosure_eq_closure, hPc]; exact closure_mono polynomialValues_subset_adjoinSubfield
 
+omit [IsUltrametricDist H] in
 lemma exists_div_eq_of_mem_adjoinSubfield {r : H} (hr : r ∈ adjoinSubfield P w) : ∃ a ∈ polynomialValues P w, ∃ b ∈ polynomialValues P w, a / b = r := by
   have hsub : Subring.closure ((P : Set H) ∪ Set.range w) ≤ polynomialValues P w := by
     rw [Subring.closure_le]
@@ -115,6 +117,7 @@ lemma summable_coeff_mul_monomial_of_isRestricted (hw : ∀ i, ‖w i‖ ≤ 1) 
     _ ≤ ‖coeff I c‖ := by
       rw [norm_mul]; exact mul_le_of_le_one_right (norm_nonneg _) (norm_monomial_eval_le_one hw I)
 
+omit [CompleteSpace H] in
 lemma norm_le_of_memTateAlgebra {ρ : ℝ} {y : H} (hw : ∀ i, ‖w i‖ ≤ 1) (h : MemTateAlgebra P w ρ y) : ‖y‖ ≤ ρ := by
   obtain ⟨c, -, hc, rfl⟩ := h
   have h0 : 0 ≤ ρ := (norm_nonneg _).trans (hc 0).2

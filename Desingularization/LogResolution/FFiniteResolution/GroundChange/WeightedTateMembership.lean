@@ -35,6 +35,7 @@ lemma norm_prod_le_of_norm_one_le (h1 : ‖(1:H)‖ ≤ 1) {ι : Type*} (s : Fin
     rw [Finset.prod_insert ha, Finset.prod_insert ha]
     exact (norm_mul_le _ _).trans (mul_le_mul_of_nonneg_left ih (norm_nonneg _))
 
+omit [IsUltrametricDist H] in
 lemma norm_finsuppProd_pow_le (h1 : ‖(1:H)‖ ≤ 1) (a : σ → H) (I : σ →₀ ℕ) :
     ‖I.prod fun m e => a m ^ e‖ ≤ I.prod fun m e => ‖a m‖ ^ e := by
   unfold Finsupp.prod
@@ -54,6 +55,7 @@ omit [IsUltrametricDist H] in
 lemma evalTerm_sub (a : σ → H) (f g : MvPowerSeries σ H) : evalTerm a (f - g) = evalTerm a f - evalTerm a g := by
   funext I; simp only [evalTerm, map_sub, sub_mul, Pi.sub_apply]
 
+omit [IsUltrametricDist H] in
 lemma evalAtRing_one (a : σ → H) : evalAtRing a 1 = 1 := by
   classical
   rw [evalAtRing_eq_tsum, tsum_eq_single 0]
@@ -259,9 +261,11 @@ lemma MemWeightedTate.mono {R R' ε ε' : ℝ} (h0R : 0 ≤ R') (hR : R' ≤ R) 
   refine (hf δ hδ).subset fun I hI => ?_
   exact (show δ ≤ _ from hI).trans (mul_le_mul_of_nonneg_left (radiusEpsWeight_mono h0R hR h0 hε I) (norm_nonneg _))
 
+omit [IsUltrametricDist E] in
 lemma MemWeightedTate.zero {R ε : ℝ} : MemWeightedTate R ε (0 : MvPowerSeries (Fin m ⊕ Fin M1) E) :=
   MemWeightedTate.of_finite (by simp)
 
+omit [IsUltrametricDist E] in
 lemma MemWeightedTate.of_C {R ε : ℝ} (c : E) : MemWeightedTate R ε (MvPowerSeries.C c : MvPowerSeries (Fin m ⊕ Fin M1) E) := by
   classical
   refine MemWeightedTate.of_finite ((Set.finite_singleton 0).subset fun I hI => ?_)
@@ -271,6 +275,7 @@ lemma MemWeightedTate.of_C {R ε : ℝ} (c : E) : MemWeightedTate R ε (MvPowerS
 lemma MemWeightedTate.one {R ε : ℝ} : MemWeightedTate R ε (1 : MvPowerSeries (Fin m ⊕ Fin M1) E) := by
   simpa using (MemWeightedTate.of_C (R := R) (ε := ε) (m := m) (M1 := M1) (1 : E))
 
+omit [IsUltrametricDist E] in
 lemma MemWeightedTate.of_X {R ε : ℝ} (i : Fin m ⊕ Fin M1) : MemWeightedTate R ε (MvPowerSeries.X i : MvPowerSeries (Fin m ⊕ Fin M1) E) := by
   classical
   refine MemWeightedTate.of_finite ((Set.finite_singleton (Finsupp.single i 1)).subset fun I hI => ?_)
@@ -473,6 +478,7 @@ lemma norm_evalTerm_map_le (h1 : ‖(1:H)‖ ≤ 1) (T₁ : E →+* H) (hT : ∀
 
 variable [CompleteSpace H]
 
+omit [IsUltrametricDist E] in
 lemma summable_evalTerm_map_of_memWeightedTate (h1 : ‖(1:H)‖ ≤ 1) (T₁ : E →+* H) (hT : ∀ y, ‖T₁ y‖ ≤ ‖y‖) (z : Fin m ⊕ Fin M1 → H)
     {R ε : ℝ} (hX : ∀ l, ‖z (Sum.inl l)‖ ≤ R) (hY : ∀ r, ‖z (Sum.inr r)‖ ≤ ε)
     {G : MvPowerSeries (Fin m ⊕ Fin M1) E} (hG : MemWeightedTate R ε G) : Summable (evalTerm z (MvPowerSeries.map T₁ G)) :=

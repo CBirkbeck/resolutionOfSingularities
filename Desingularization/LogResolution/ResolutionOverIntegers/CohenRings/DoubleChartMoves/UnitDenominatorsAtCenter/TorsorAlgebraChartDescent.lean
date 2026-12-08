@@ -23,6 +23,7 @@ lemma coord_of_label_inr {n : ℕ} {S : Type u} [CommRing S] (C : Desingularizat
   unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltChartAtlas.torsorCoord
   rw [h]
 
+omit [Fact (Nat.Prime p)] in
 lemma equiv_coord_relabel_eq {n₁ n₂ : ℕ} {S₁ S₂ : Type u} [CommRing S₁] [CommRing S₂] (C₁ : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n₁ S₁) (C₂ : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n₂ S₂)
     (eS : S₁ ≃+* S₂) (hn : n₁ = n₂) (J₁ : Finset (Fin n₁)) (J₂ : Finset (Fin n₂)) {r r' : ℕ}
     (ε : TorsorAlgebra p C₁ J₁ r' ≃+* TorsorAlgebra p C₂ J₂ r') (ht : ∀ i, eS (C₁.coord i) = C₂.coord (Fin.cast hn i))

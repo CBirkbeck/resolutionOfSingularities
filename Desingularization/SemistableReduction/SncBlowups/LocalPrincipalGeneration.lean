@@ -108,6 +108,7 @@ theorem map_mem_normalize_image {O ξ : Subalgebra k K} (ρ : ξ →ₐ[k] K') {
     ρ ⟨f, hf⟩ ∈ Desingularization.LogRegularModels.normalization (residueImage ρ O) :=
   le_normalize _ (Subalgebra.mem_map.2 ⟨⟨f, hf⟩, hfO, rfl⟩)
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isGeneratedOn_preimageIdeal_integralClosureIdeal (hB : SubalgebraSpectrumProperties k) (hI : IntegralClosureProperties k) (hRB : NormalizedClosureProperties k) {X : Desingularization.LogRegularModels.Model k K} (hX : Desingularization.LogRegularModels.IsNormalVariety X)
     {ξ : Subalgebra k K} (hξ : ξ ∈ X) {ρ : ξ →ₐ[k] K'} (hρ : IsResidueMap ξ ρ) {π' a : Desingularization.LogRegularModels.IdealSheaf k K'} {s d : ℕ}
     (hJ' : Desingularization.LogRegularModels.IsCoherentIdeal (restrictSpace X ρ) (Desingularization.SemistableReduction.BirationalAlgebra.integralClosureIdeal (mulIdeal (powIdeal π' s) (powIdeal a d)))) {O : Subalgebra k K} (hO : Desingularization.LogRegularModels.IsAffineChart O)

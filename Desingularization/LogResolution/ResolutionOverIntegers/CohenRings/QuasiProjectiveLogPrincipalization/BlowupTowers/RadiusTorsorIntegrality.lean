@@ -50,6 +50,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   rw [hc]
   exact hP
 
+omit [HasBoundaryVarietyAxioms k] [FaithfulSMul k K] [FaithfulSMul k K₂] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.PullToExtensionStability.isIntegral_of_mem_radiusTorsorOfIdeals_zero {j : ℕ} {G : TorusGrading k K j} {V' : PointSpace k K} {N D : IdealSheaf k K} {T : K₂} {R' : Subalgebra k K₂}
     (hR' : R' ∈ radiusTorsorOfIdeals G V' N D 0 T) {x : K₂} (hx : x ∈ R') : IsIntegral K x := by
   obtain ⟨A, m₁, m₂, -, q, -, rfl⟩ := hR'

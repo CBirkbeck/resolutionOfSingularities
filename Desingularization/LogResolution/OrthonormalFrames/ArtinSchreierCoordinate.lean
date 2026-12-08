@@ -29,10 +29,12 @@ lemma norm_natCast_mul_lt_one {π : P} (hπ : ‖π‖ < 1) (n : ℕ) : ‖(n : 
         mul_le_mul_of_nonneg_right (IsUltrametricDist.norm_natCast_le_one P n) (norm_nonneg _)
     _ < 1 := by rw [one_mul]; exact hπ
 
+omit [CompleteSpace P] in
 lemma inOpenUnitPolydisc_update_add {x : Fin j → P} (hx : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc x) (a : Fin j) {π : P} (hπ : ‖π‖ < 1) :
     Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc (Function.update x a (x a + π)) :=
   inOpenUnitPolydisc_update hx a (lt_of_le_of_lt (IsUltrametricDist.norm_add_le_max _ _) (max_lt (hx a) hπ))
 
+omit [CompleteSpace P] in
 lemma evalTsum_update_natCast_mul_of_isTranslationInvariant {a : Fin j} {π : P} (hπ : ‖π‖ < 1) {g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hg : IsTranslationInvariant a π g) {x : Fin j → P}
     (hx : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc x) (n : ℕ) :
     Desingularization.NonarchimedeanAnalysis.evalTsum (Function.update x a ((n : P) * π)) g = Desingularization.NonarchimedeanAnalysis.evalTsum (Function.update x a 0) g := by

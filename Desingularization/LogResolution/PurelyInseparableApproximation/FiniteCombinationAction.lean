@@ -85,6 +85,7 @@ lemma sum_smul_mul_sum_smul {r r' : ℕ} (c : Fin r → Q) (h : Fin r → L) (c'
   refine Finset.sum_congr rfl fun s _ => Finset.sum_congr rfl fun t _ => ?_
   rw [map_mul, smul_mul_smul_comm]
 
+omit [IsUltrametricDist Q] in
 lemma IsFiniteCombination.mul {f f' : MvPowerSeries (Fin m) Q} (hf : IsFiniteCombination ex f) (hf' : IsFiniteCombination ex f') : IsFiniteCombination ex (f * f') := by
   obtain ⟨r, c, h, rfl⟩ := hf
   obtain ⟨r', c', h', rfl⟩ := hf'

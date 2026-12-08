@@ -9,6 +9,7 @@ variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos 
 
 namespace RankLEForAll
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_mem_support_idealNorm_eq_of_isStable (L : CommutativeAlgebraHypotheses k) (A : LocalizedFrame k) {J : IdealSheaf k A.K} (hJ : A.IsStable J) {w : A.Point} (hw : w ∈ A.F.tube A.space) :
     ∃ f ∈ w.R, A.idealNorm J w = w.v f ∧ 0 < w.v f := by
   obtain ⟨hwX, h1, R, hR, c⟩ := hw
@@ -28,6 +29,7 @@ theorem toFun_inv_of_pos {K : Type u} [Field K] [Algebra k K] (w : SeminormPoint
   rw [mul_inv_cancel₀ hu.2.1, w.one] at e
   exact eq_inv_of_mul_eq_one_right e.symm
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem trdeg_eq_effectiveDim_add_rank (L : CommutativeAlgebraHypotheses k) (A : LocalizedFrame k) : Algebra.trdeg k A.K = ((A.effectiveDim + A.rank : ℕ) : Cardinal) := by
   have h11 := (L.residueGradingTrdeg A.K A.K A.j A.F A.F.G ⊤ (Subalgebra.topEquiv : (⊤ : Subalgebra k A.K) ≃ₐ[k] A.K).toAlgHom
     (PrincipalLocus.top_mem_space L A.F) (Subalgebra.topEquiv : (⊤ : Subalgebra k A.K) ≃ₐ[k] A.K).surjective

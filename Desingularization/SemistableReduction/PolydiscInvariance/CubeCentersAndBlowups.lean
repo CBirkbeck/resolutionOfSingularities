@@ -187,6 +187,7 @@ theorem isCube_center_mem_spec_adjoin (hF : Cubes.CubeTorusBallProperties k) (hQ
       unfold cubeChartOfGenerator; rw [e2]
     exact this ▸ hspec
 
+omit [Desingularization.PerfectBaseField k] in
 theorem centersOnCubesAndBlowups_of_normCalculus (hL : Cubes.LocalAlgebraInputs k) (hF : Cubes.CubeTorusBallProperties k) (hC : Cubes.NormCalculus k) (hQ : BallFamilies.CubeBlowupLiesOverBlowup k) : CentersOnCubesAndBlowups k :=
   ⟨fun A B i ι _ v N hc s hs z hz w y y' p hzw hy hy' hp => isCube_center_mem_spec_adjoin hF hQ A B i ι v N hc s hs z hz w y y' p hzw hy hy' hp,
    fun A s a b w y y' f g hs ha hb hw hy hy' hfa hgb hfg => mulIdeal_addIdeal_center_mem_spec_adjoin_div hL hC A s a b w y y' f g hs ha hb hw hy hy' hfa hgb hfg⟩

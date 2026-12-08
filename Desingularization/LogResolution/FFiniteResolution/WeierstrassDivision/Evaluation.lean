@@ -63,6 +63,7 @@ theorem norm_prod_pow_sub_prod_pow_le {a : ℕ} (z z' : Fin a → Ω) (m : Fin a
     (fun i => by rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hz i))
     (fun i => norm_pow_sub_pow_le _ _ _ δ hδ (hz' i) (hz i) (h i))
 
+omit [IsUltrametricDist Ω] in
 theorem tendsto_prod_pow_cofinite_zero {k : ℕ} (y : Fin k → Ω) (hy : ∀ i, ‖y i‖ < 1) :
     Tendsto (fun n : Fin k →₀ ℕ => ∏ i, y i ^ n i) cofinite (𝓝 0) := by
   classical
@@ -117,6 +118,7 @@ theorem coeff_mapCoeffField {a : ℕ} (H : MvPowerSeries (Fin a) F₁) (m : Fin 
     MvPowerSeries.coeff m (mapCoeffField F₁ H) = ((MvPowerSeries.coeff m H : F₁) : Ω) := by
   simp [mapCoeffField, MvPowerSeries.coeff_map]
 
+omit [CompleteSpace Ω] in
 theorem norm_coeff_substPoint_le_one (hF : IsCoefficientField F₁) {k a : ℕ} (y : Fin k → Ω) (hy : ∀ i, ‖y i‖ < 1)
     (G : MvPowerSeries (Fin k ⊕ Fin a) F₁) (m : Fin a →₀ ℕ) :
     ‖MvPowerSeries.coeff m (substPoint F₁ y G)‖ ≤ 1 := by
@@ -263,6 +265,7 @@ theorem norm_coeff_substPoint_sub_coeff_le (hF : IsCoefficientField F₁) {k a :
             zero_le_one
       _ ≤ ρ := by rw [one_mul]; exact (pow_le_of_le_one (norm_nonneg _) (hy i).le hi).trans (hρ i)
 
+omit [CompleteSpace Ω] in
 theorem infinite_of_isCoefficientField [IsAlgClosed Ω] (hF : IsCoefficientField F₁) : Infinite F₁ := by
   by_contra hfin
   rw [not_infinite_iff_finite] at hfin

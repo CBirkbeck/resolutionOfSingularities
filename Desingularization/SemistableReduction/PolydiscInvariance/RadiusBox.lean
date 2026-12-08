@@ -25,6 +25,7 @@ theorem isClosed_radiusBox {A : LocalizedFrame k} {ι : Type} (η : A.Point) (N 
   exact isClosed_iInter fun a => (isClosed_le continuous_const (continuous_apply a)).inter
     (isClosed_le (continuous_apply a) continuous_const)
 
+omit [Desingularization.PerfectBaseField k] in
 theorem pos_of_mem_radiusBox (hL : Cubes.LocalAlgebraInputs k) {A : LocalizedFrame k} {ι : Type} {η : A.Point} (hη : η ∈ A.F.tube A.space) (N : ι → ℕ) :
     ∀ c ∈ radiusBox η N, ∀ a, 0 < c a :=
   fun c hc a => lt_of_lt_of_le (pow_pos (idealNorm_boundaryIdeal_pos hL A hη) _) (hc a).1

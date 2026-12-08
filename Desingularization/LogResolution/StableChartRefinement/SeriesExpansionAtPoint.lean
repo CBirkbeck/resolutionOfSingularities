@@ -10,6 +10,7 @@ section
 variable {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [CompleteSpace Ω] {k : Type u} [Field k] [Algebra k Ω]
 variable {K : IntermediateField k Ω}
 
+omit [CompleteSpace Ω] in
 theorem isAdmissible_span_restrict_lt_one (C : ValuationChart (normValuation Ω) K) :
     Desingularization.HenselianFunctions.IsAdmissible (Ideal.span {r : centerSubring C | restrict (normValuation Ω) K (r : K) < 1}) (restrictPoint K.val (centerSubring C)) := by
   have hval : ∀ r : centerSubring C, restrictPoint K.val (centerSubring C) r = ((r : K) : Ω) := fun _ => rfl

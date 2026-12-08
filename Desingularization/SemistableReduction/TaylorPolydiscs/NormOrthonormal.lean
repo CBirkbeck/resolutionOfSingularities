@@ -74,6 +74,7 @@ theorem exists_best_approximation_fin (hsph : Desingularization.AbsorbingWords.S
     _ ≤ _ := h1
     _ = _ := key c'
 
+omit [IsUltrametricDist P] in
 theorem exists_best_approximation (hsph : Desingularization.AbsorbingWords.SphericallyComplete P) {ι : Type*} [Fintype ι] (g : ι → E) (x : E) :
     ∃ c : ι → P, ∀ c' : ι → P, ‖x - ∑ i, c i • g i‖ ≤ ‖x - ∑ i, c' i • g i‖ := by
   let e := Fintype.equivFin ι
@@ -95,6 +96,7 @@ theorem IsNormOrthonormal.norm_eq_one {ι : Type*} [Fintype ι] [DecidableEq ι]
   have h := hv.2 (Pi.single i 1) i
   simpa [Pi.single_apply] using h
 
+omit [IsUltrametricDist P] in
 theorem norm_sum_smul_le_of_norm_le {ι : Type*} [Fintype ι] {v : ι → E} (hv : ∀ i, ‖v i‖ ≤ 1) (c : ι → P) {C : ℝ}
     (hC : 0 ≤ C) (h : ∀ i, ‖c i‖ ≤ C) : ‖∑ i, c i • v i‖ ≤ C := by
   refine norm_sum_le_of_norm_le _ _ hC fun i _ => ?_
@@ -138,6 +140,7 @@ theorem norm_residual_le_norm_add_span {ι : Type*} [Fintype ι] (U : ι → E) 
 variable (hE : ∀ c : P, ‖algebraMap P E c‖ = ‖c‖)
 
 include hE in
+omit [IsUltrametricDist P] in
 theorem norm_le_norm_add_normalized_residual {ι : Type*} [Fintype ι] (U : ι → E) (y : E) (c : ι → P)
     (hc : ∀ c' : ι → P, ‖y - ∑ i, c i • U i‖ ≤ ‖y - ∑ i, c' i • U i‖) (l : P)
     (hl : ‖l‖ = ‖y - ∑ i, c i • U i‖) (hl0 : l ≠ 0) (d : ι → P) (γ : P) :

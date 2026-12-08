@@ -77,6 +77,7 @@ theorem eq_of_ord_eq_isFacetFunctional (T : Desingularization.LogResolution.Exis
   intro x
   rw [isUnitIn_iff_not_mem_span hR h₁A hR₁ hGR hI hG₁ hS₁ x, isUnitIn_iff_not_mem_span hR h₂A hR₂ hGR hI hG₂ hS₂ x]
 
+omit [FaithfulSMul k K] in
 theorem exists_eq_sub_of_ord_nonneg (T : Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.ToricAdicChart p A Q e α β) {R : Subalgebra k K} (hR : R ∈ spec A) {V : PointSpace k K}
     {π' : IdealSheaf k K}
     (h2 : ∀ φ : (Fin r → ℤ) →+ ℤ, IsFacetFunctional (Q : Set (Fin r → ℤ)) φ → (∀ a ∈ Q, IsUnitIn R (unitMonomial e a) → φ a = 0) →

@@ -34,6 +34,7 @@ omit [FaithfulSMul k K] in
 theorem ord_eq_zero_iff_isUnitIn (hO : OrdIsAdditiveAlong π ξ) {m : K} (hm : m ∈ boundaryMonoid π ξ) : ord π ξ m = 0 ↔ IsUnitIn ξ m :=
   (hO.1 m hm m hm).2.2.2
 
+omit [FaithfulSMul k K] in
 theorem ord_eq_of_isUnitIn_div (hO : OrdIsAdditiveAlong π ξ) {m m' : K} (hm : m ≠ 0) (hu : IsUnitIn ξ (m' / m)) :
     ord π ξ m' = ord π ξ m := by
   have : m' = m' / m * m := by field_simp

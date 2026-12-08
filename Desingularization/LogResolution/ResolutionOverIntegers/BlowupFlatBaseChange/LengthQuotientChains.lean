@@ -85,6 +85,7 @@ theorem length_map_mkQ_eq_length_quotient_span (x : A) (hx : x ≠ 0) (J : Ideal
   rw [e1] at e2
   exact WithTop.add_right_cancel hfin (e2.trans (add_comm _ _))
 
+omit [IsNoetherianRing A] in
 theorem succ_le_length_quotient_span_of_ideal_chain (x : A) (hx : x ≠ 0) (J : Ideal A) (hfin : Module.length A (A ⧸ J) ≠ ⊤)
     (r : ℕ) (N : ℕ → Ideal A) (hstep : ∀ i < r + 1, N i < N (i + 1))
     (h0 : Ideal.span {x} * J ≤ N 0) (hr : N (r + 1) ≤ J) :

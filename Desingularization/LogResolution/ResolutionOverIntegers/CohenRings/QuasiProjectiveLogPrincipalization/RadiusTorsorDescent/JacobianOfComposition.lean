@@ -15,6 +15,7 @@ theorem jacobianDet_rfl {n : ℕ} (E : Fin n → MvPowerSeries (Fin n) (WittVect
   unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.StablePrincipalization.jacobianDet jacobianDet
   rfl
 
+omit [CharP O p] [PerfectRing O p] in
 theorem jacobianDet_subst {n n' n'' : ℕ} (h : n = n') (h' : n' = n'')
     (E : Fin n → MvPowerSeries (Fin n') (WittVector p O)) (Θ : Fin n' → MvPowerSeries (Fin n'') (WittVector p O))
     (hE : ∀ i, constantCoeff (E i) = 0) (hΘ : ∀ k, constantCoeff (Θ k) = 0) :
@@ -72,6 +73,7 @@ noncomputable def comp {C : Desingularization.LogResolution.ExistenceOfResolutio
   wπ_unit := (L.wπ_unit.map M.Φ).mul M.wπ_unit
   hπ := by rw [RingHom.comp_apply, L.hπ, map_mul, M.hπ]; ring
 
+omit [Fact (Nat.Prime p)] in
 theorem comp_Φ {C : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S} {C' : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n' S'} {C'' : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n'' S''}
     (L : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.LogLift p C C') (M : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.LogLift p C' C'') : (comp L M).Φ = M.Φ.comp L.Φ := rfl
 

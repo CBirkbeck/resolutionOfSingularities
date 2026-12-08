@@ -45,6 +45,7 @@ theorem algebraMap_mem_range_stalkToField (x : S) (c : k) : algebraMap k K c ∈
 noncomputable def stalkImage (x : S) : Subalgebra k K :=
   { (stalkToField M x).range with algebraMap_mem' := algebraMap_mem_range_stalkToField M x }
 
+omit [FaithfulSMul k K] in
 theorem point_eq_stalkImage (x : S) : M.point x = stalkImage M x := by
   rw [FunctionFieldModel.point]
   have : (Set.range fun a : S.presheaf.stalk x => M.φ ((stalkToFunctionField x).hom a)) = (stalkImage M x : Set K) := by

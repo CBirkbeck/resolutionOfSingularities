@@ -27,6 +27,7 @@ lemma thetaGen_mem_thetaImageField (l : Fin Δ.Fr.m) : thetaGen T F Δ G l ∈ t
 
 noncomputable def constFieldMap : Subfield G.E := (constField T G G').map (extensionHomRange T G G').subtype
 
+omit [CharP P p] in
 lemma mem_constFieldMap_iff (x : G.E) : x ∈ constFieldMap T G G' ↔ ∃ c, x = G.ψ (algebraMap P G.O c) := by
   constructor
   · rintro ⟨_, ⟨c, rfl⟩, rfl⟩; exact ⟨c, coe_constMap T G G' c⟩

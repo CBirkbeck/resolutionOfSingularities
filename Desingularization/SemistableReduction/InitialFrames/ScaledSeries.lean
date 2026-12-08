@@ -15,6 +15,7 @@ noncomputable def scale (π : Q) (g : Desingularization.NonarchimedeanAnalysis.P
 omit [IsUltrametricDist Q] in
 lemma coeff_scale (π : Q) (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q) (I : Fin j →₀ ℕ) : coeff I (scale π g) = π ^ I.degree * coeff I g := rfl
 
+omit [IsUltrametricDist Q] in
 lemma evalAt_scale (π : Q) (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q) (b : Fin j → Q) :
     Desingularization.NonarchimedeanAnalysis.evalTsum b (scale π g) = Desingularization.NonarchimedeanAnalysis.evalTsum (fun m => π * b m) g := by
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_eq, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_eq]
@@ -41,6 +42,7 @@ lemma isRestricted_scale {π : Q} (hπ : ‖π‖ < 1) {g : Desingularization.No
     rw [mul_comm]; exact mul_le_mul (hC I) h1 (by positivity) hC0
   linarith
 
+omit [IsUltrametricDist Q] in
 lemma pderiv_scale (π : Q) (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q) (m : Fin j) : Desingularization.NonarchimedeanAnalysis.formalPartialDeriv m (scale π g) = C π * scale π (Desingularization.NonarchimedeanAnalysis.formalPartialDeriv m g) := by
   ext I
   rw [coeff_C_mul, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_formalPartialDeriv, coeff_scale, coeff_scale, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_formalPartialDeriv]

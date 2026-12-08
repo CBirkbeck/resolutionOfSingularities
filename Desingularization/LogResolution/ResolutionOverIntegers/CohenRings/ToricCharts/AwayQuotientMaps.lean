@@ -10,6 +10,7 @@ open IsLocalRing Desingularization.LogResolution.ExistenceOfResolution.ToricExte
 section
 variable {Λ K : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [FaithfulSMul Λ K]
 
+omit [FaithfulSMul Λ K] in
 theorem exists_common_denominator {A R : Subalgebra Λ K} (hloc : IsLocalizationOf A R) {ι : Type} [Fintype ι] (x : ι → K) (hx : ∀ i, x i ∈ R) :
     ∃ s ∈ A, IsUnitIn R s ∧ ∀ i, x i ∈ away A s := by
   classical
@@ -27,6 +28,7 @@ theorem exists_common_denominator {A R : Subalgebra Λ K} (hloc : IsLocalization
     rw [e]
     exact mul_mem (AwayLocalization.le_away A _ (mul_mem (ha i) (prod_mem fun j _ => hb j))) (AwayLocalization.inv_mem_away A _)
 
+omit [FaithfulSMul Λ K] in
 theorem away_le_away_mul {A : Subalgebra Λ K} {s b : K} (hb : b ∈ A) (h0 : s * b ≠ 0) : away A s ≤ away A (s * b) := by
   refine AwayLocalization.away_le (AwayLocalization.le_away A _) ?_
   have hb0 : b ≠ 0 := right_ne_zero_of_mul h0
@@ -44,6 +46,7 @@ theorem awayQuotientMapOfLe_mk (A : Subalgebra Λ K) {s t e : K} (hle : away A s
     awayQuotientMapOfLe A hle he (Ideal.Quotient.mk _ x) = Ideal.Quotient.mk _ (Subalgebra.inclusion hle x) :=
   Ideal.quotientMap_mk
 
+omit [FaithfulSMul Λ K] in
 theorem mul_pow_mem_away_of_mul_pow_mul_mem {A : Subalgebra Λ K} {s b y : K} (hs0 : s ≠ 0) (m : ℕ) (hm : (s * b) ^ m * y ∈ A) :
     y * b ^ m ∈ away A s := by
   have h1 : s ^ m * (s⁻¹) ^ m = 1 := by rw [← mul_pow, mul_inv_cancel₀ hs0, one_pow]

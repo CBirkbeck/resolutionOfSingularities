@@ -15,6 +15,7 @@ def adjoinInvUnits : Subalgebra k K' :=
 
 variable {i C baseAlgebra R1}
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_eq_div_of_mem_adjoinInvUnits (hAC : baseAlgebra.map i ≤ C) {y : K'} (hy : y ∈ adjoinInvUnits i C baseAlgebra R1) :
     ∃ c ∈ C, ∃ s ∈ baseAlgebra, IsUnitIn R1 s ∧ y = c / i s := by
   unfold adjoinInvUnits at hy

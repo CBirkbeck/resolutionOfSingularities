@@ -99,6 +99,7 @@ noncomputable def uncurryRingHom : MvPowerSeries σ (MvPowerSeries σ R) →+* M
 lemma coeff_uncurryRingHom (F : MvPowerSeries σ (MvPowerSeries σ R)) (M : σ ⊕ σ →₀ ℕ) :
     coeff M (uncurryRingHom F) = coeff (inlPart M) (coeff (inrPart M) F) := rfl
 
+omit [DecidableEq σ] in
 lemma eq_iff_inlPart_eq_and_inrPart_eq (M N : σ ⊕ σ →₀ ℕ) : M = N ↔ inlPart M = inlPart N ∧ inrPart M = inrPart N :=
   ⟨fun h => by subst h; simp, fun ⟨h1, h2⟩ => by rw [← sumElim_inlPart_inrPart M, ← sumElim_inlPart_inrPart N, h1, h2]⟩
 

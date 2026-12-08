@@ -56,6 +56,7 @@ theorem hasBasicOpenNeighborhood_mem_spanIn {mm : Ideal E} (hm : IsGradedMaximal
   rw [this]
   exact AwayLocalization.mul_mem_submodule (AwayLocalization.inv_mem_away E _) (AwayLocalization.spanIn_mono (AwayLocalization.le_away E _) G hat)
 
+omit [FaithfulSMul k K''] in
 theorem mem_spanIn_homogeneousElemsOf_of_mem {mm : Ideal E} (hm : IsGradedMaximal (weightSubmodule (K' := K') T E) mm) {b : E} (hb : b ∈ mm) :
     (b : K'') ∈ spanIn E (homogeneousElemsOf (K' := K') (T := T) mm) := by
   have hb' : b ∈ (mm.homogeneousCore (weightSubmodule (K' := K') T E)).toIdeal := by

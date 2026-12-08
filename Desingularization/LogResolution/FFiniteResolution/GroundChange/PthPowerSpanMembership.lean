@@ -80,6 +80,7 @@ end
 
 section
 variable {p}
+omit [Fact (Nat.Prime p)] in
 private lemma isOrthonormalPBasis_div_pow_cast {F : Type u} [NormedField F] {j' j : ℕ} (hjj : j' = j) (tK μ : Fin j → F)
     (hμ : ∀ m, μ m ≠ 0) (hn : ∀ m, ‖tK m‖ = ‖μ m‖ ^ p) (hpb : Desingularization.LogResolution.ThickLocalUniformization.IsPBasis p tK)
     (ho : ∀ (c : (Fin j → Fin p) → F) (J : Fin j → Fin p), ‖monomial p tK J‖ * ‖c J‖ ^ p ≤
@@ -262,6 +263,7 @@ lemma memPthPowerSpan_monomial (I : Fin j → Fin p) : MemPthPowerSpan p L u (mo
   · intro J _ hJ; simp [hJ, zero_pow (Fact.out : p.Prime).ne_zero]
   · intro h; exact absurd (Finset.mem_univ _) h
 
+omit [CharP E p] in
 lemma memPthPowerSpan_monomial_mul (hu : ∀ a, u a ∈ L) (I J : Fin j → Fin p) : MemPthPowerSpan p L u (monomial p u I * monomial p u J) := by
   have hp0 : 0 < p := (Fact.out : p.Prime).pos
   let R : Fin j → Fin p := fun a => ⟨((I a : ℕ) + J a) % p, Nat.mod_lt _ hp0⟩
@@ -284,6 +286,7 @@ lemma memPthPowerSpan_mul (hu : ∀ a, u a ∈ L) {x y : E} (hx : MemPthPowerSpa
   rw [this]
   exact memPthPowerSpan_pow_mul (L.mul_mem (hc I) (hd J)) (memPthPowerSpan_monomial_mul hu I J)
 
+omit [CharP E p] in
 lemma memPthPowerSpan_one : MemPthPowerSpan p L u 1 := by
   have := memPthPowerSpan_monomial (L := L) (u := u) (fun _ => ⟨0, (Fact.out : p.Prime).pos⟩)
   simpa [monomial] using this
@@ -322,6 +325,7 @@ lemma memPthPowerSpan_prod (hu : ∀ a, u a ∈ L) {β : Type*} (s : Finset β) 
     rw [Finset.prod_insert hb]
     exact memPthPowerSpan_mul hu (hf b (Finset.mem_insert_self _ _)) (ih fun b' hb' => hf b' (Finset.mem_insert_of_mem hb'))
 
+omit [CharP E p] in
 lemma memPthPowerSpan_self_apply (a : Fin j) : MemPthPowerSpan p L u (u a) := by
   classical
   have hp1 : 1 < p := (Fact.out : p.Prime).one_lt

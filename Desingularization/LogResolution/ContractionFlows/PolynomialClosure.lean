@@ -18,6 +18,7 @@ omit [IsUltrametricDist P] in
 lemma eval₂_mem_polynomialClosure (t : Q) (W : P[X]) : W.eval₂ ι t ∈ polynomialClosure ι t :=
   Subring.le_topologicalClosure _ ⟨W, rfl⟩
 
+omit [IsUltrametricDist P] in
 lemma map_mem_polynomialClosure (t : Q) (c : P) : ι c ∈ polynomialClosure ι t := by
   simpa using eval₂_mem_polynomialClosure ι t (C c)
 
@@ -32,6 +33,7 @@ lemma exists_norm_sub_eval₂_lt_of_mem_polynomialClosure {t y : Q} (hy : y ∈ 
 
 variable [CompleteSpace Q]
 
+omit [IsUltrametricDist P] [CompleteSpace Q] in
 lemma inv_mem_polynomialClosure_of_norm_sub_one_lt {t u : Q} (hu : u ∈ polynomialClosure ι t) (h1 : ‖u - 1‖ < 1) : u⁻¹ ∈ polynomialClosure ι t :=
   inv_mem_of_norm_sub_lt (polynomialClosure ι t) (isClosed_polynomialClosure ι t) (c₀ := 1) (by rw [inv_one]; exact (polynomialClosure ι t).one_mem) hu
     (by rwa [norm_one])

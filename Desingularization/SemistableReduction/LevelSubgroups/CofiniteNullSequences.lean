@@ -39,6 +39,7 @@ lemma tendsToZeroCofinite_mul_of_bounded {ι : Type*} {t s : ι → P} (h : Tend
   calc δ ≤ ‖t i‖ * ‖s i‖ := hi
     _ ≤ ‖t i‖ * B' := mul_le_mul_of_nonneg_left ((hs i).trans (le_max_left _ _)) (norm_nonneg _)
 
+omit [IsUltrametricDist P] in
 lemma tendsToZeroCofinite_prod_mul {ι κ : Type*} {f : ι → P} {g : κ → P} (hf : TendsToZeroCofinite f) (hg : TendsToZeroCofinite g) :
     TendsToZeroCofinite fun x : ι × κ => f x.1 * g x.2 := by
   intro δ hδ
@@ -123,6 +124,7 @@ lemma isRestricted_sub {f g : MvPowerSeries σ P} (hf : Desingularization.Nonarc
     Desingularization.NonarchimedeanAnalysis.IsRestricted (f - g) := by
   rw [sub_eq_add_neg]; exact isRestricted_add hf (isRestricted_neg hg)
 
+omit [IsUltrametricDist P] in
 lemma isRestricted_smul (c : P) {f : MvPowerSeries σ P} (hf : Desingularization.NonarchimedeanAnalysis.IsRestricted f) : Desingularization.NonarchimedeanAnalysis.IsRestricted (c • f) := by
   have := tendsToZeroCofinite_mul_of_bounded (t := fun I => coeff I f) (s := fun _ => c) hf (B := ‖c‖) (fun _ => le_rfl)
   intro δ hδ

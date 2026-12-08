@@ -14,6 +14,7 @@ lemma neg_pow_char (y : N) : (-y) ^ p = -(y ^ p) := by
   rw [zero_sub, zero_pow (Fact.out : p.Prime).ne_zero, zero_sub] at this
   exact this
 
+omit [IsUltrametricDist N] in
 lemma exists_norm_sub_pow_char_le (hz : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p z) (hz' : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p (fun s => (z s : N))) (κ : K) :
     ∃ κ₁ : K, ∀ x : N, ‖x - κ₁‖ ^ p ≤ ‖x ^ p - κ‖ := by
   obtain ⟨c, hc⟩ := hz.1 κ

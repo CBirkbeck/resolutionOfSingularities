@@ -152,6 +152,7 @@ omit [CompleteSpace Q] in
 lemma norm_sub_le_max (x y : Q) : ‖x - y‖ ≤ max ‖x‖ ‖y‖ := by
   rw [sub_eq_add_neg, ← norm_neg y]; exact IsUltrametricDist.norm_add_le_max _ _
 
+omit [CompleteSpace Q] in
 theorem norm_le_supNorm_of_norm_le_one_on_unitBall (honto : ∀ r : ℝ, 0 ≤ r → ∃ a : Q, ‖a‖ = r) (q : TateAlgebra m Q →+* Q)
     (hqa : ∀ a, q (algebraMap Q (TateAlgebra m Q) a) = a)
     (h1 : ∀ f : TateAlgebra m Q, Desingularization.NonarchimedeanAnalysis.supNorm (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m Q) ≤ 1 → ‖q f‖ ≤ 1)

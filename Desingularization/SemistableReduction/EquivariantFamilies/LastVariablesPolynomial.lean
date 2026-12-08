@@ -56,6 +56,7 @@ theorem toPolynomialInLastVariables_ne_zero {n c : ℕ} {P : MvPolynomial (Fin (
     (map_eq_zero_iff _ (sumAlgEquiv k (Fin c) (Fin n)).injective).1 h
   exact (map_eq_zero_iff _ (rename_injective _ (finSumFinSwapEquiv n c).symm.injective)).1 h1
 
+omit [IsUltrametricDist Ω] in
 theorem aeval_append_eq_sum_toPolynomialInLastVariables {n c : ℕ} (W : Fin n → Ω) (ζ : Fin c → Ω)
     (P : MvPolynomial (Fin (n + c)) k) :
     aeval (Fin.append W ζ) P =

@@ -50,6 +50,7 @@ theorem positivePart_mul_self_le (R : Subalgebra k K) (I : Set K) (f : K) : posi
   rw [← pow_add]
   exact le_iSup_of_le (i + j + 1) (by rw [show i + 1 + (j + 1) = i + j + 1 + 1 by omega])
 
+omit [FaithfulSMul k K] in
 theorem one_sup_positivePart_mul_le (R : Subalgebra k K) (I : Set K) (f : K) {N : Submodule R K} (hN : N ≤ 1) :
     (1 ⊔ positivePart R I f) * (N ⊔ positivePart R I f) ≤ N ⊔ positivePart R I f := by
   rw [Submodule.sup_mul, Submodule.mul_sup, Submodule.mul_sup, one_mul, one_mul]
@@ -88,6 +89,7 @@ theorem mem_span_sup_positivePart_of_mem_spanQuotientsUnion {R : Subalgebra k K}
     show (a : K) * (x : K) ∈ _
     exact one_sup_positivePart_mul_le R I f hN1 (Submodule.mul_mem_mul (mem_one_sup_positivePart_of_mem_adjoinQuotients a.2) hx)
 
+omit [FaithfulSMul k K] in
 theorem exists_pow_mul_eq_sum_of_mem_positivePart {R : Subalgebra k K} {I : Set K} {f : K} (hf : f ≠ 0) {q : K} (hq : q ∈ positivePart R I f) :
     ∃ n : ℕ, ∃ c : ℕ → K, (∀ i, c i ∈ (Submodule.span R I ^ i : Submodule R K)) ∧
       f ^ n * q = ∑ i ∈ Finset.range n, c (n - i) * f ^ i := by

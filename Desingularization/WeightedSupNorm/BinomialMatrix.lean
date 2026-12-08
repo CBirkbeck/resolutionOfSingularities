@@ -76,6 +76,7 @@ lemma reducedDegree_le (J : Fin n → Fin p) : reducedDegree J ≤ n * p := by
   calc reducedDegree J ≤ ∑ _s : Fin n, p := Finset.sum_le_sum fun s _ => (J s).2.le
     _ = n * p := by simp
 
+omit [CharP H p] in
 theorem norm_le_of_norm_sum_binomialMatrix_mul_le {β : Fin n → H} (hβ : ∀ s, ‖β s‖ ≤ 1) (a : (Fin n → Fin p) → H) {B : ℝ}
     (hB : ∀ K, ‖∑ I, binomialMatrix β I K * a I‖ ≤ B) : ∀ J, ‖a J‖ ≤ B := by
   have hB0 : 0 ≤ B := (norm_nonneg _).trans (hB (fun _ => ⟨0, hp.out.pos⟩))

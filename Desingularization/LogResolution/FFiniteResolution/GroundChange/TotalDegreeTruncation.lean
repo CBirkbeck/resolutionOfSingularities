@@ -28,6 +28,7 @@ lemma totalDegree_truncTotalDegree_le (d : ℕ) (G : MvPowerSeries (Fin m) E) : 
   simp only [Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hα
   exact hα
 
+omit [IsUltrametricDist E] in
 lemma coeff_coe_truncTotalDegree (d : ℕ) (G : MvPowerSeries (Fin m) E) (α : Fin m →₀ ℕ) :
     MvPowerSeries.coeff α ((truncTotalDegree d G : MvPolynomial (Fin m) E) : MvPowerSeries (Fin m) E) =
       if α.degree ≤ d then MvPowerSeries.coeff α G else 0 := by

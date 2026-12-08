@@ -23,6 +23,7 @@ theorem mvPolynomialEvalCoords_eq_aeval (m : MvPolynomial (Fin n) A) :
     mvPolynomialEvalCoords A z m = MvPolynomial.aeval z (MvPolynomial.map A.val.toRingHom m) := by
   rw [MvPolynomial.aeval_def, MvPolynomial.eval₂_map]; rfl
 
+omit [Algebra Λ Kh] [IsScalarTower Λ K Kh] in
 theorem mvPolynomialEvalCoords_injective (hz : AlgebraicIndependent K z) : Function.Injective (mvPolynomialEvalCoords A z) := by
   intro m m' h
   rw [mvPolynomialEvalCoords_eq_aeval, mvPolynomialEvalCoords_eq_aeval] at h

@@ -14,6 +14,7 @@ lemma isUltrametricSeminorm_norm (hF : ∀ a : F, ‖algebraMap F V a‖ = ‖a�
   add x y := IsUltrametricDist.norm_add_le_max x y
   smul a x := by rw [Algebra.smul_def, norm_mul, hF]
 
+omit [IsUltrametricDist F] in
 lemma norm_smul_of_norm_algebraMap (hF : ∀ a : F, ‖algebraMap F V a‖ = ‖a‖) (a : F) (x : V) : ‖a • x‖ = ‖a‖ * ‖x‖ :=
   (isUltrametricSeminorm_norm hF).smul a x
 

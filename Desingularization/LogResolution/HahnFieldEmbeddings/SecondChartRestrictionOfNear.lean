@@ -31,6 +31,7 @@ theorem isCentredPoint_of_near (C : ValuationChart (normValuation Ω) K) (π₀ 
     rw [e, hR]
     exact hΛx i
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem comp_inclusion_eq_of_eq_on_centerRing (X : ChartTower p K a FF ℓA) (π' : centerSubalgebraSupAdjoin X.C₂ a →ₐ[k] Ω) (Λ : X.C₂.R →ₐ[k] Ω) (v : Fin N → Ω)
     (hR : ∀ f : X.C₂.R, π' (Subalgebra.inclusion (MonomialElements.centerRing_le_centerSubalgebraAdjoin X.C₂ a) f) = Λ f)
     (ha : ∀ i (f : centerSubalgebraSupAdjoin X.C₂ a), (f : Ω) = a i → π' f = v i) (P₁ : centerSubalgebraSupAdjoin X.C₁ a →ₐ[k] Ω)

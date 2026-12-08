@@ -280,6 +280,7 @@ theorem hasMonomialNormalForm (x : TensorSubalgebra T hQ) : HasMonomialNormalFor
   | hadd x y hx hy => exact hasMonomialNormalForm_add T hQ hQ'T hα' hx hy
 
 include hQ'T in
+omit [Algebra Λ K'] [IsScalarTower Λ K K'] in
 theorem exists_interiorMonomial_pow_mul_eq_zero_of_tensorToField (tt : Fin l → K'ˣ) (ht : AlgebraicIndependent K (fun i => (tt i : K'))) (x : TensorSubalgebra T hQ)
     (hx : tensorToField T hQ tt x = 0) : ∃ N : ℕ, tensorInteriorMonomial T hQ hα' ^ N * x = 0 := by
   obtain ⟨N, D, s, h⟩ := hasMonomialNormalForm T hQ hQ'T hα' x

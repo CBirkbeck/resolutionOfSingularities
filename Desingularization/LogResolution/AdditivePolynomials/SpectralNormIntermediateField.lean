@@ -26,6 +26,7 @@ lemma norm_eq_spectralValue_minpoly {x : P} (hx : IsIntegral E x) :
   rw [spectralNorm, e] at h
   exact h
 
+omit [IsUltrametricDist P] in
 theorem norm_algEquiv_apply_of_isIntegral (g : P ≃ₐ[E] P) {x : P} (hx : IsIntegral E x) : ‖g x‖ = ‖x‖ := by
   rw [norm_eq_spectralValue_minpoly hx, norm_eq_spectralValue_minpoly (hx.map g), minpoly.algEquiv_eq]
 

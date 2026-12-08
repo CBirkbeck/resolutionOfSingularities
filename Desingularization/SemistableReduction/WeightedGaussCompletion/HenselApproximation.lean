@@ -29,6 +29,7 @@ omit [IsUltrametricDist K] in
 theorem coeffsMem_map_subtype (H : Subfield K) (F : H[X]) : CoeffsMem H (F.map H.subtype) := fun i => by
   rw [coeff_map]; exact (F.coeff i).2
 
+omit [IsUltrametricDist K] in
 theorem coeffsMem_modByMonic {H : Subfield K} {F G : K[X]} (hF : CoeffsMem H F) (hG : CoeffsMem H G) (hm : G.Monic) :
     CoeffsMem H (F %ₘ G) := by
   obtain ⟨F', hF'⟩ := mem_lifts_of_coeffsMem hF
@@ -36,6 +37,7 @@ theorem coeffsMem_modByMonic {H : Subfield K} {F G : K[X]} (hF : CoeffsMem H F) 
   rw [← hF', coe_mapRingHom, ← hG', ← map_modByMonic _ hm']
   exact coeffsMem_map_subtype H _
 
+omit [IsUltrametricDist K] in
 theorem coeffsMem_divByMonic {H : Subfield K} {F G : K[X]} (hF : CoeffsMem H F) (hG : CoeffsMem H G) (hm : G.Monic) :
     CoeffsMem H (F /ₘ G) := by
   obtain ⟨F', hF'⟩ := mem_lifts_of_coeffsMem hF

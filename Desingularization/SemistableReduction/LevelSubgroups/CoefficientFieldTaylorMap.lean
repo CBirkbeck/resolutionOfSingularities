@@ -15,6 +15,7 @@ omit [CharP P p] in
 lemma norm_baseCoords_le_one (i : Fin j) : ‖((T.u i : T.K') : P)‖ ≤ 1 :=
   (T.opb.2 0 (fun _ => ⟨0, (Fact.out : p.Prime).pos⟩)).2 i
 
+omit [CharP P p] in
 lemma norm_coeff_toDisc_le_one (i : Fin j) (I : Fin n ⊕ Fin n' →₀ ℕ) : ‖coeff I (T.st i)‖ ≤ 1 := by
   classical
   rw [T.st_eq, map_sub, coeff_C]
@@ -29,6 +30,7 @@ omit [Fact (Nat.Prime p)] [CharP P p] in
 lemma constantCoeff_toDisc (i : Fin j) : constantCoeff (T.st i) = 0 := by
   rw [T.st_eq, map_sub, T.constantCoeff_taylor, constantCoeff_C, sub_self]
 
+omit [Fact (Nat.Prime p)] [CharP P p] in
 lemma hasSubst_toDisc : HasSubst T.st := hasSubst_of_constantCoeff_zero (constantCoeff_toDisc T)
 
 noncomputable def substBounded : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.boundedSeries (Fin j) P →+* Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.boundedSeries (Fin n ⊕ Fin n') P :=
@@ -77,13 +79,16 @@ omit [Fact (Nat.Prime p)] in
 lemma coeff_coeffFieldTaylorInAmbient (x : T.K') (I : Fin j →₀ ℕ) : coeff I (coeffFieldTaylorInAmbient T hTay x) = ((coeff I (coeffFieldTaylor T hTay x) : T.K') : P) := by
   rw [coeffFieldTaylorInAmbient, RingHom.comp_apply, coeff_map]; rfl
 
+omit [Fact (Nat.Prime p)] in
 lemma norm_coeff_coeffFieldTaylorInAmbient_le (x : T.K') (I : Fin j →₀ ℕ) : ‖coeff I (coeffFieldTaylorInAmbient T hTay x)‖ ≤ ‖(x : P)‖ := by
   rw [coeff_coeffFieldTaylorInAmbient]; exact (isTaylorMap_coeffFieldTaylor T hTay).le x I
 
+omit [Fact (Nat.Prime p)] in
 lemma constantCoeff_coeffFieldTaylorInAmbient (x : T.K') : constantCoeff (coeffFieldTaylorInAmbient T hTay x) = x := by
   rw [← coeff_zero_eq_constantCoeff_apply, coeff_coeffFieldTaylorInAmbient, coeff_zero_eq_constantCoeff_apply,
     (isTaylorMap_coeffFieldTaylor T hTay).const]
 
+omit [Fact (Nat.Prime p)] in
 lemma coeffFieldTaylorInAmbient_baseCoords (i : Fin j) : coeffFieldTaylorInAmbient T hTay (T.u i) = C ((T.u i : T.K') : P) + X i := by
   rw [coeffFieldTaylorInAmbient, RingHom.comp_apply, (isTaylorMap_coeffFieldTaylor T hTay).gen, map_add, map_C, map_X]; rfl
 

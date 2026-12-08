@@ -29,11 +29,13 @@ noncomputable def _root_.Desingularization.LogResolution.ExistenceOfResolution.C
     MvPowerSeries (Fin n₀) (WittVector p O) →ₐ[WittVector p O] MvPowerSeries (Fin (n₀ + l)) (WittVector p O) :=
   MvPowerSeries.substAlgHom (hasSubst_scaledEmbedding n₀ l ρ)
 
+omit [CharP O p] [PerfectRing O p] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.PolydiscEvaluation.ScaledEmbedding.scaledEmbedding_X (n₀ l : ℕ) (ρ : O) (i : Fin n₀) :
     scaledEmbedding n₀ l ρ (MvPowerSeries.X i) = algebraMap (WittVector p O) (MvPowerSeries (Fin (n₀ + l))
       (WittVector p O)) (WittVector.teichmuller p ρ) * MvPowerSeries.X (Fin.castAdd l i) :=
   MvPowerSeries.substAlgHom_X _ i
 
+omit [CharP O p] [PerfectRing O p] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.PolydiscEvaluation.ScaledEmbedding.scaledEmbedding_distinguishedPowerSeries (n₀ l : ℕ) (ρ π₀ : O) (h : MvPowerSeries (Fin n₀) (WittVector p O)) :
     scaledEmbedding n₀ l ρ (distinguishedPowerSeries π₀ h) = distinguishedPowerSeries π₀ (scaledEmbedding n₀ l ρ h) := by
   unfold distinguishedPowerSeries

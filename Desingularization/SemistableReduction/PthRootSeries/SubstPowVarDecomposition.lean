@@ -80,6 +80,7 @@ lemma coeffsNormLeOne_substPowVar {i : Fin n} (m : Fin n) : CoeffsNormLeOne (sub
   · exact coeffsNormLeOne_pow (coeffsNormLeOne_X m) p
   · exact coeffsNormLeOne_X m
 
+omit [CharP P p] in
 theorem exists_sum_subst_substPowVar_mul_X_pow (i : Fin n) {c0 d : Fin n → MvPowerSeries (Fin n) P}
     (hc0 : ∀ m, CoeffsNormLeOne (c0 m) ∧ constantCoeff (c0 m) = 0)
     (hd : ∀ m, CoeffsNormLeOne (d m) ∧ constantCoeff (d m) = 0)

@@ -28,6 +28,7 @@ theorem coeff_prod_X_add_C_eq_sum_powersetCard (s : ι → Ω) {k : ℕ} (hk : k
       ∑ t ∈ (univ : Finset ι).powersetCard (Fintype.card ι - k), ∏ i ∈ t, s i := by
   rw [Finset.prod_X_add_C_coeff _ _ (by simpa using hk), card_univ]
 
+omit [IsUltrametricDist Ω] [DecidableEq ι] in
 theorem norm_coeff_zero_prod_X_add_C (s : ι → Ω) :
     ‖(∏ i, (X + Polynomial.C (s i))).coeff 0‖ = ∏ i, ‖s i‖ := by
   rw [coeff_prod_X_add_C_eq_sum_powersetCard s (Nat.zero_le _), Nat.sub_zero, ← card_univ, powersetCard_self, sum_singleton,

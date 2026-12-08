@@ -71,6 +71,7 @@ theorem isImmediate_bot : IsImmediate (⊥ : IntermediateField C Ω) := by
   obtain ⟨c, rfl⟩ := IntermediateField.mem_bot.1 hz
   exact ⟨c, by simpa using norm_pos_iff.2 hz0⟩
 
+omit [IsUltrametricDist Ω] [IsAlgClosed Ω] in
 theorem exists_maximal_isImmediate :
     ∃ K : IntermediateField C Ω, IsImmediate K ∧
       ∀ K' : IntermediateField C Ω, IsImmediate K' → K ≤ K' → K' ≤ K := by

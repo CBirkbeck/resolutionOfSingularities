@@ -66,6 +66,7 @@ noncomputable def ordPComp (hτ : Desingularization.NonarchimedeanAnalysis.Polyd
     rw [this, sub_self, mul_zero]
   hp := fun f => Subtype.ext (by rw [coe_compRingHom_iterate, comp_iterate_eq_self_of_X hτ hρ0 hρ1 hper f.2])
 
+omit [CharP P p] in
 lemma coe_ordPComp_divDiff (hτ : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst ρ τ) (hρ0 : 0 ≤ ρ) (hρ1 : ρ < 1) (hπ0 : π ≠ 0)
     (hper : ∀ m, (Desingularization.NonarchimedeanAnalysis.Polydisc.comp τ)^[p] (X m) = X m) (f : BoundedSeries j P) :
     (((ordPComp π hτ hρ0 hρ1 hπ0 hper).D f : BoundedSeries j P) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) =

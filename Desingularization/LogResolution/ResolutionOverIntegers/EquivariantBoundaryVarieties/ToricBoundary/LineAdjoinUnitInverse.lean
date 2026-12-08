@@ -67,6 +67,7 @@ end
 section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem away_le_away_mul (hB : ChartAxioms k) {A : Subalgebra k K} {d b : K} (hd : d ∈ A) (hb : b ∈ A) (hb0 : b ≠ 0) :
     away A d ≤ away A (d * b) := by
   refine Algebra.adjoin_le ?_

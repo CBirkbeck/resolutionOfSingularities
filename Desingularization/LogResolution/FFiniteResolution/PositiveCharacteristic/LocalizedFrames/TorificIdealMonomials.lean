@@ -12,6 +12,7 @@ omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem weightIdeal_subset (R : Subalgebra k B.K) (l : ℕ) : weightIdeal i μ l R ⊆ R :=
   fun f hf => mem_of_mem_span_of_subset (fun g (h : g ∈ {f : B.K | f ∈ R ∧ ∃ x, f = i x * μ ^ l}) => h.1) f hf
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem torificIdeal_subset (R : Subalgebra k B.K) : torificIdeal i μ M R ⊆ R := fun f hf =>
   mem_of_mem_span_of_subset (by rintro _ ⟨a, ha, rfl⟩; exact prod_mem fun l _ => weightIdeal_subset R _ (ha l)) f hf
 

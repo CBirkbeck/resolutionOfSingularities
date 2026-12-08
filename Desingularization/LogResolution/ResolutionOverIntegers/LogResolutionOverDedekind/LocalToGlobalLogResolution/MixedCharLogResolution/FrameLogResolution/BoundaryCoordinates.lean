@@ -34,6 +34,7 @@ variable {p : Desingularization.LogResolution.ExistenceOfResolution.ComponentLog
 
 abbrev boundaryCoord (l : Fin d.C.r) : d.R := d.regularParameters (Sum.inl l)
 
+omit [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) K] [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem coe_boundaryCoord (l : Fin d.C.r) : ((boundaryCoord d l : d.R) : K) = d.C.boundaryEquation l := rfl
 
 theorem boundaryGenerator_eq_unit_mul_prod_pow : ∃ bn : Fin d.C.r → ℕ, bn d.i = 0 ∧ ∃ uB : d.R, IsUnit uB ∧

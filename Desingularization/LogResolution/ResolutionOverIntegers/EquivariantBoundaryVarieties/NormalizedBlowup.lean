@@ -41,6 +41,7 @@ theorem isNormalAffineChart_normalizedBlowupChart (hnf : NormalizationFinite k) 
   rintro _ ⟨f, hf, rfl⟩
   exact isHomogeneous_div (hGS f hf) hGs
 
+omit [FaithfulSMul k K] in
 theorem spanIn_spanIn {R R' : Subalgebra k K} (h : R ≤ R') (S : Set K) :
     spanIn R' (spanIn R S) = spanIn R' S := by
   unfold spanIn

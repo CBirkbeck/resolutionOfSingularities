@@ -44,6 +44,7 @@ theorem valuation_sub_aeval_truncatedExpansion_le [hp : Fact p.Prime] [CharP E p
         rw [one_mul, ← pow_mul]
         exact pow_le_pow_of_le_one zero_le hρ (by have := hp.out.two_le; nlinarith)
 
+omit [Fintype γ] [DecidableEq γ] in
 theorem valuation_aeval_systemRightSide_sub_self_le [Fact p.Prime] [CharP E p] (s : α ⊕ β → kst) (χ : kst →+* E)
     (hex : ∀ c, c = ∑ I, (∏ i, s i ^ eI I i) * ex c I ^ p) {ρ0 : ℝ≥0} (hρ : ρ0 ≤ 1)
     (hcl : ∀ c, w (χ c - alK c) ≤ ρ0) (hc0 : ∀ i, (c0 i : E) = χ (s (Sum.inl i))) (hs1 : ∀ i, w (χ (s i)) ≤ 1)

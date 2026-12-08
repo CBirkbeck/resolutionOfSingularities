@@ -76,6 +76,7 @@ variable {k K Q : Type u} [Field k] [Field K] [Algebra k K] [NormedField Q] [IsU
 omit [IsUltrametricDist Q] in
 lemma isBdd_embedding (S : PowerSeriesModel p η t j) (h : S.M) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (S.Φ h) := ⟨_, S.vc.contr h⟩
 
+omit [IsUltrametricDist Q] in
 lemma isBdd_baseMap (S : PowerSeriesModel p η t j) (hj : j ≤ n) (m : Fin j) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (AffinoidFrames.baseMap S hj m) := by
   obtain ⟨C, hC⟩ := isBdd_embedding S ⟨t (Fin.castLE hj m), S.base_mem ⟨Fin.castLE hj m, m.2⟩⟩
   exact ⟨C, fun J => hC _⟩

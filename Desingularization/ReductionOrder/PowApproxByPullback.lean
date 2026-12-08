@@ -72,7 +72,7 @@ variable {p : ℕ} (hq : IsQuotientPolydisc p w) (hU0 : ∀ m, PowerSeries.const
   (hU : ∀ m, HasIntegralCoeffs (U m)) (hr : PowApproxByPullback w q c) (hc : c < 1)
 include hq hU0 hU
 
-omit hU0 hU in
+omit hU0 hU [IsUltrametricDist P] in
 lemma subst_sub_subst (a b : PolydiscSeries j P) : subst w a - subst w b = subst w (a - b) := by
   have hs := hasSubst_of_constantCoeff_eq_zero (fun m => (hasIntegralCoeffs_and_constantCoeff_eq_zero_of_isQuotientPolydisc hq m).2)
   simp only [← MvPowerSeries.substAlgHom_apply hs, map_sub]
@@ -93,7 +93,7 @@ include hr in
 lemma hasIntegralCoeffs_lineRestriction {f : PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs f) : HasIntegralCoeffs (lineRestriction w U q c f) :=
   hasIntegralCoeffs_subst_of_norm_coeff_le_one hU0 hU (hasIntegralCoeffs_chosenPowApprox_and_supNorm_sub_le hr hf).1
 
-omit hU0 hU in
+omit hU0 hU [IsUltrametricDist P] in
 lemma subst_mul (a b : PolydiscSeries j P) : subst w (a * b) = subst w a * subst w b := by
   have hs := hasSubst_of_constantCoeff_eq_zero (fun m => (hasIntegralCoeffs_and_constantCoeff_eq_zero_of_isQuotientPolydisc hq m).2)
   have := map_mul (MvPowerSeries.substAlgHom (R := P) hs) a b

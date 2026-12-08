@@ -22,6 +22,7 @@ theorem isOpenIn_self {K : Type u} [Field K] [Algebra k K] {W : BirationalSpace 
   rw [hWs]
   exact Set.mem_biUnion hA hR'
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStable_integralClosureIdeal_and_normalizedBlowup_eq (hL : BallAppending.CommutativeAlgebraHypotheses k) (hFC : BallAppending.FamilyHypotheses k) (A : LocalizedFrame k) {I : IdealSheaf k A.K} (hI : A.IsStable I) :
     A.IsStable (Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.integralClosureIdeal I) ∧ IsStrictlyStable A.c A.space (Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.integralClosureIdeal I) ∧ normalizedBlowup A.space (Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.integralClosureIdeal I) = normalizedBlowup A.space I := by
   have hInv : IsStable A.c A.space I := ⟨hI.1.1, hI.1.2.1, hI.2⟩

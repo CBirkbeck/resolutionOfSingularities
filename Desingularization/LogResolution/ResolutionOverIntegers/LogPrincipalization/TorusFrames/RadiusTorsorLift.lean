@@ -38,6 +38,7 @@ section
 variable {Λ K K₂ : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [FaithfulSMul Λ K] [Field K₂] [Algebra Λ K₂]
   [FaithfulSMul Λ K₂] [Algebra K K₂] [IsScalarTower Λ K K₂]
 
+omit [FaithfulSMul Λ K] in
 theorem exists_isCentredAt_spec_radiusTorsorChart (hp : ValuativePointProperties Λ) {r₀ : ℕ} {T : K₂} {w : LocalSeminorm Λ K} {w₂ : LocalSeminorm Λ K₂} (hres : w₂.RestrictsTo w)
     (hvT : w₂.v T ^ r₀ = Real.exp (-1)) (hTUnit : IsUnitIn w₂.R T) (hnorm : ∀ x : K₂, IsIntegral w₂.R x → x ∈ w₂.R)
     {A R : Subalgebra Λ K} {m₁ m₂ : K} (hAR : A ≤ R) (hm₁A : m₁ ∈ A) (hm₂R : IsUnitIn R m₂) (hwc : w.IsCentredAt R)

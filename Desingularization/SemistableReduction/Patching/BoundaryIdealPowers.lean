@@ -58,9 +58,11 @@ theorem exists_tube_modelBoundsTaylorNorm_iff_idealNorm_eq (D : TaylorNormNumeri
   · rw [e]; exact (hiff.1 h).2
   · rw [← e, h]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isPrincipalAtCenter_self (L : LocalAlgebraInputs k) {s : Desingularization.LogRegularModels.IdealSheaf k K} (hs : F.IsAdmissibleIdeal F.X s) {w} (hg : IsLogRegularAtCenterOnBlowup F s w) : IsPrincipalAtCenterOnBlowup F s s w :=
   let ⟨R, hc, _⟩ := hg; ⟨R, hc, MonomialPrincipalization.isPrincipalAt_of_mem_normalizedBlowup L.resolutionHypotheses_of_logRegularChartProperties hs hc.1⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isPrincipalAtCenter_boundaryIdeal (L : LocalAlgebraInputs k) (hπ : IsPrincipalUniformizer F) {s : Desingularization.LogRegularModels.IdealSheaf k K} {w} (hw : w ∈ F.tube F.X) (hg : IsLogRegularAtCenterOnBlowup F s w) :
     IsPrincipalAtCenterOnBlowup F s F.π w := by
   obtain ⟨R, hc, _⟩ := hg
@@ -131,6 +133,7 @@ theorem exists_modelBoundsTaylorNorm_iff_idealNorm_eq (L : LocalAlgebraInputs k)
   refine ⟨η, ⟨hη, ?_⟩, fun J hJ => (hk J hJ).1⟩
   rw [(hk _ hπq).1.1 hsee]; exact hw.2
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isStable_one_boundaryIdeal_mul_add_pow (L : LocalAlgebraInputs k) (D : TaylorNormNumericalProperties k) (Cn : CenterPrincipalityOpennessProperties k) (Bp : GaussPointOfBallExists k) (h1 : CubeProperties k) (h2 : CubePreservesGood k) :
     ∀ (A : LocalizedFrame k), A.IsStable A.unitIdeal ∧ A.IsStable A.F.π ∧ ∀ a b, A.IsStable a → A.IsStable b → A.IsStable (mulIdeal a b) ∧ A.IsStable (addIdeal a b) ∧
     ∀ n, A.IsStable (powIdeal a n) := by
@@ -139,6 +142,7 @@ theorem isStable_one_boundaryIdeal_mul_add_pow (L : LocalAlgebraInputs k) (D : T
   refine ⟨?_, so.1, fun a b ha hb => ⟨(so.2 a b ha hb).2.1, (so.2 a b ha hb).1, (so.2 a b ha hb).2.2⟩⟩
   rw [IdealNormAtCenter.one_eq_powIdeal_zero]; exact (so.2 _ _ so.1 so.1).2.2 0
 
+omit [Desingularization.PerfectBaseField k] in
 theorem modelBoundsTaylorNorm_pullback_iff_of_restriction (L : LocalAlgebraInputs k) (D : TaylorNormNumericalProperties k) (Cn : CenterPrincipalityOpennessProperties k) (Bp : GaussPointOfBallExists k) (h1 : CubeProperties k) (h2 : CubePreservesGood k)
     (hq : ∀ (A B : LocalizedFrame k) (i : A.K →ₐ[k] B.K) (ι : Type) [Fintype ι] (v : ι → B.K) (N : ι → ℕ), IsCube A B i v N →
       ∀ J, A.F.IsAdmissibleIdeal A.space J → B.F.IsAdmissibleIdeal B.space (pullAlong i A.space J)) :

@@ -40,6 +40,7 @@ noncomputable def _root_.Desingularization.LogResolution.ExistenceOfResolution.C
 noncomputable def _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.TowerResidueMap.mapViaLevelResidue : D.xm.η →ₐ[Λ] D.XT.KT (D.j + 1) :=
   (IsScalarTower.toAlgHom Λ (D.XT.KT D.j) (D.XT.KT (D.j + 1))).comp D.xm.ρ
 
+omit [IsNoetherianRing Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.TowerResidueMap.fiberComposite_apply (x : D.xm.η) : mapViaTorsorResidue P x = P.fiberResidueMap ⟨_, algebraMap_mem_fiberPoint P x.2⟩ := rfl
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.TowerResidueMap.residueComposites_eq_of_mem_base {y : D.S.KY} (hye : y ∈ D.S.e.η) (hy : y ∈ D.ym.η) (h : D.ym.ρ ⟨y, hy⟩ ∈ D.xm.η) :

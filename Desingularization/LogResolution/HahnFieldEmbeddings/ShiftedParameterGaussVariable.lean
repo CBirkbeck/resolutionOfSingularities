@@ -22,6 +22,7 @@ theorem shiftedParameter_mul_gaussVariable (Z : GaussExtension Y) (j : Fin Z.m) 
   rw [variables_zero, variables_succ, sub_mul, div_mul_cancel₀ _ hu, div_mul_cancel₀ _ hu]
   rfl
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem norm_le_one_and_norm_sub_arrowParameterValues_lt_one (Z : GaussExtension Y) (j : Fin Z.m) (c : Fin X.e → Polynomial k) (π₁ π₁' : centerSubalgebraSupAdjoin Z.R₁ a →ₐ[k] Ω)
     (hπ₁ : IsCentredPoint (centerSubalgebraSupAdjoin Z.R₁ a) Z.R₁.x π₁) (hπ₁' : IsCentredPoint (centerSubalgebraSupAdjoin Z.R₁ a) Z.R₁.x π₁') (hInUnitBall : IsInUnitBallOf Z.R₁.x π₁ π₁')
     (hπ₁a : ∀ i (f : centerSubalgebraSupAdjoin Z.R₁ a), (f : Ω) = a i → π₁ f = a i)

@@ -155,6 +155,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     ring
   · rw [ha l hl, pow_zero, pow_zero, pow_zero, mul_one]
 
+omit [CharP O p] [PerfectRing O p] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.FormalExpansionFunctoriality.formalExpansion_toRingHom_coord_eq_mul_logUnitFactor (C : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S) (C' : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n' S')
     (L : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.LogLift p C C') (j' : S' →+* WittVector p O)
     (J' : S' →+* MvPowerSeries (Fin n') (WittVector p O)) (hJ' : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.IsFormalExpansionMap C' j' J')
@@ -189,6 +190,7 @@ noncomputable def _root_.Desingularization.LogResolution.ExistenceOfResolution.C
   if i ∈ C.xs then logUnitFactor C C' L j' J' i - 1
   else J' (L.Φ (C.coord i)) - algebraMap (WittVector p O) _ (j' (L.Φ (C.coord i)))
 
+omit [CharP O p] [PerfectRing O p] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.FormalExpansionFunctoriality.constantCoeff_coordinateDifference (C : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S) (C' : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n' S')
     (L : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.LogLift p C C') (j' : S' →+* WittVector p O)
     (J' : S' →+* MvPowerSeries (Fin n') (WittVector p O)) (hJ' : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.IsFormalExpansionMap C' j' J')

@@ -34,6 +34,7 @@ lemma isIntegralPolyOver_C {c : P} (hc : c ∈ E) (hc1 : ‖c‖ ≤ 1) :
     · exact ⟨hc, hc1⟩
     · simp [E.zero_mem]
 
+omit [IsUltrametricDist P] in
 lemma isIntegralPolyOver_one : IsIntegralPolyOver E (1 : MvPolynomial σ P) := by
   simpa using isIntegralPolyOver_C E (σ := σ) E.one_mem (by simp)
 
@@ -66,6 +67,7 @@ def IsPolynomialCombination (y : P) : Prop := ∃ q : (Fin M → Fin D) → MvPo
 
 variable {D x a₀ E}
 
+omit [IsUltrametricDist P] in
 lemma isPolynomialCombination_zero : IsPolynomialCombination E D x a₀ 0 := ⟨fun _ => 0, fun _ => isIntegralPolyOver_zero E, by simp⟩
 
 lemma isPolynomialCombination_add {y y' : P} (h : IsPolynomialCombination E D x a₀ y) (h' : IsPolynomialCombination E D x a₀ y') : IsPolynomialCombination E D x a₀ (y + y') := by
@@ -111,6 +113,7 @@ lemma boundedMonomial_update (J : Fin M → Fin D) (a : Fin M) (v : Fin D) :
   refine Finset.prod_congr rfl fun b hb => ?_
   rw [Function.update_of_ne (Finset.ne_of_mem_erase hb)]
 
+omit [IsUltrametricDist P] in
 lemma boundedMonomial_eq_mul_prod_erase (J : Fin M → Fin D) (a : Fin M) :
     boundedMonomial D x J = x a ^ (J a : ℕ) * ∏ b ∈ Finset.univ.erase a, x b ^ (J b : ℕ) := by
   classical

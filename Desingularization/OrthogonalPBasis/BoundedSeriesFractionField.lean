@@ -98,6 +98,7 @@ lemma prod_boundedSeriesX_pow (R : Fin n → Fin p) : ∏ m, boundedSeriesX (Ω 
   rw [← prod_X_pow_eq_monomial R]
   simp only [SubmonoidClass.coe_finsetProd, SubmonoidClass.coe_pow, boundedSeriesX]
 
+omit [CharP Ω p] in
 lemma prod_boundedSeriesToNormedFractionField_X_pow (R : Fin n → Fin p) :
     (∏ m, boundedSeriesToNormedFractionField n Ω (boundedSeriesX m) ^ (R m : ℕ)) = boundedSeriesToNormedFractionField n Ω (boundedSeriesMonomial R) := by
   rw [← prod_boundedSeriesX_pow, map_prod]; simp [map_pow]

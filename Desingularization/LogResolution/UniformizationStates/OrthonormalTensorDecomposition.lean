@@ -35,6 +35,7 @@ section
 variable {C M N' : Type u} [NormedField C] [IsUltrametricDist C] [NormedField M] [IsUltrametricDist M]
   [NormedField N'] [IsUltrametricDist N'] [NormedAlgebra C M] [NormedAlgebra C N']
 
+omit [IsUltrametricDist M] in
 theorem exists_eq_sum_tmul_isOrthonormal (hsph : Desingularization.AbsorbingWords.SphericallyComplete C) (hon : ∀ r : ℝ, 0 ≤ r → ∃ a : C, ‖a‖ = r)
     (z : M ⊗[C] N') : ∃ (d : ℕ) (m : Fin d → M) (c : Fin d → N'),
       Desingularization.LogResolution.FiberSystems.ProjectiveTensorNorm.IsOrthonormal (P := C) c ∧ z = ∑ r, m r ⊗ₜ[C] c r := by

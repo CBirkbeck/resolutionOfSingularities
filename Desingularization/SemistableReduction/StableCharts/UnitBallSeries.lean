@@ -103,10 +103,12 @@ theorem norm_tsum_succ_mul_pow_le (s : ℕ → Ω) (hs : ∀ e, ‖s e‖ ≤ 1)
 
 variable [CompleteSpace Ω]
 
+omit [IsUltrametricDist Ω] in
 theorem summable_mul_pow_of_norm_le_one (s : ℕ → Ω) (hs : ∀ e, ‖s e‖ ≤ 1) (hc : ‖c‖ < 1) :
     Summable (fun e => s e * c ^ e) :=
   (summable_norm_mul_pow_of_norm_le_one s hs hc).of_norm
 
+omit [IsUltrametricDist Ω] in
 theorem tsum_mul_pow_mul_tsum_eq_tsum_antidiagonal (s t : ℕ → Ω) (hs : ∀ e, ‖s e‖ ≤ 1) (ht : ∀ e, ‖t e‖ ≤ 1) (hc : ‖c‖ < 1) :
     (∑' e, s e * c ^ e) * (∑' e, t e * c ^ e) =
       ∑' e, (∑ p ∈ Finset.HasAntidiagonal.antidiagonal e, s p.1 * t p.2) * c ^ e := by

@@ -8,6 +8,7 @@ universe u
 section
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem le_of_dominates_of_le (L : LocalAlgebraInputs k) {K : Type u} [Field K] [Algebra k K] {X : Desingularization.LogRegularModels.Model k K} (hX : Desingularization.LogRegularModels.IsNormalVariety X)
     {R R1 S : Subalgebra k K} (hR : R ∈ X) (hR1 : R1 ∈ X) (hS : BirationalAlgebra.IsLocalSubalgebra S) (hRS : R ≤ S) (hd : Desingularization.LogRegularModels.Dominates S R1) :
     R ≤ R1 := by

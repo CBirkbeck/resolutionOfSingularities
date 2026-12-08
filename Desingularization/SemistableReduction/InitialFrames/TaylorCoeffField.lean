@@ -53,6 +53,7 @@ lemma supN_taylor_eq_norm (hc : ∀ x, constantCoeff (tay' x) = x)
   have h := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm ⟨‖(x : P)‖, hle x⟩ 0
   rwa [coeff_zero_eq_constantCoeff_apply, hc] at h
 
+omit [IsUltrametricDist P] in
 theorem exists_isometric_conj_taylor [CharP P p] (hBig : Desingularization.NonarchimedeanAnalysis.IsLargeValuedField k P) (hUE : UniversalPolydiscs.IsometryExtends.{u}) (hBE : UniversalPolydiscs.ExistsBigExtension k)
     (hu : Desingularization.FiniteGeneration.FormalPartialDerivatives.SpansOverPthPowers p u) (h5 : ∀ x I, coeff I (tay' x) ∈ K')
     (hc : ∀ x, constantCoeff (tay' x) = x) (hu' : ∀ m, tay' (u m) = C (u m : P) + X m)

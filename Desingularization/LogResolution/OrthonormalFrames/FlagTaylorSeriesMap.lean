@@ -11,6 +11,7 @@ variable {σ : Type} [Fintype σ] [DecidableEq σ] {P : Type u} [NormedField P] 
 lemma norm_natCast_le_one (a : ℕ) : ‖(a : P)‖ ≤ 1 :=
   (isUltrametricDist_iff_forall_norm_natCast_le_one.1 inferInstance) a
 
+omit [DecidableEq σ] in
 lemma hasBoundedCoeffs_hasseDeriv (K : σ →₀ ℕ) {f : MvPowerSeries σ P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (hasseDeriv K f) := by
   obtain ⟨C0, hC⟩ := hf
   refine ⟨C0, fun L => ?_⟩
@@ -53,6 +54,7 @@ open Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition
 variable {n : ℕ} {P Q : Type u} [NormedField P] [IsUltrametricDist P] [NormedField Q] [IsUltrametricDist Q]
   {p : ℕ} [hp : Fact p.Prime] [CharP P p] [CharP Q p]
 
+omit [IsUltrametricDist Q] in
 theorem coeff_taylor_eq_hasseDeriv (hac : ∀ (N : ℕ) (x : P), ∃ y : P, y ^ p ^ N = x)
     (O : Subalgebra P (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P)) (hO : ∀ f, f ∈ O ↔ Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (ξ : O →+* Q) (iP : P →+* Q)
     (hξC : ∀ c, ξ (algebraMap P O c) = iP c)
@@ -109,6 +111,7 @@ variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsU
 omit [IsUltrametricDist P] in
 lemma hasBoundedCoeffs_seriesMap (S : TangentModelData p ι t j) (h : S.M) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (S.Φ h) := ⟨_, S.vc.contr h⟩
 
+omit [IsUltrametricDist P] in
 lemma pointEmbedding_mem_completedFirstVarsField (h : S₀.M) : L.η h ∈ L.KKj := by
   have := L.O_le ⟨S₀.Φ h, (L.O_eq _).2 (hasBoundedCoeffs_seriesMap S₀ h)⟩
   rwa [L.ξ_L h _ rfl] at this

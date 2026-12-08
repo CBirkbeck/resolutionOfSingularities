@@ -11,6 +11,7 @@ variable (V : PerfectCompleteValuation p O) {Λ kb : Type u} [CommRing Λ] [IsLo
   {K Kb : Type u} [Field K] [Algebra Λ K] [FaithfulSMul Λ K] [Field Kb] [Algebra kb Kb] [FaithfulSMul kb Kb]
   {m : ℕ} {t : Fin m → Λ} {jj : ℕ} (T : TiltPairWithChartBasis V Λ K kb Kb t jj)
 
+omit [IsLocalRing Λ] [CharP kb p] [FaithfulSMul kb Kb] in
 theorem exists_untiltMaxNorm_eq_idealNorm (hB : ChartAxioms Λ) (hVa : VarietyProperties Λ) (hI : IdealSheafProperties Λ) (hP : ValuativePointProperties Λ) {D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.DoubleChart p Λ K kb Kb}
     (hD : D ∈ T.ch) {O' : PointSpace Λ K} {J : IdealSheaf Λ K} (hO : IsOpenSubspace O' T.F.X) (hsub : spec D.R ⊆ O')
     {S : Finset K} (hSne : S.Nonempty) (hSD : ∀ f ∈ S, f ∈ D.R) (hJS : ∀ R ∈ spec D.R, J R = spanIn R (S : Set K))
@@ -30,6 +31,7 @@ theorem exists_untiltMaxNorm_eq_idealNorm (hB : ChartAxioms Λ) (hVa : VarietyPr
   exact (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.NormFunctionTransfer.seminorm_affineRing_eq_untiltNorm_of_isChartLift V D P j h ⟨f, hSD f hf⟩ s hs).trans
     (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.NormFunctionTransfer.seminorm_affineRing_eq_untiltNorm_of_isChartLift V D P' j h' ⟨f, hSD f hf⟩ s hs).symm
 
+omit [IsLocalRing Λ] [CharP kb p] [FaithfulSMul Λ K] in
 theorem exists_tiltMaxNorm_eq_idealNorm (hB : ChartAxioms kb) (hVa : VarietyProperties kb) (hI : IdealSheafProperties kb) (hP : ValuativePointProperties kb) {D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.DoubleChart p Λ K kb Kb}
     (hD : D ∈ T.ch) {Ob : PointSpace kb Kb} {Jb : IdealSheaf kb Kb} (hO : IsOpenSubspace Ob T.Fb.X) (hsub : spec D.Rb ⊆ Ob)
     {S : Finset Kb} (hSne : S.Nonempty) (hSD : ∀ f ∈ S, f ∈ D.Rb)

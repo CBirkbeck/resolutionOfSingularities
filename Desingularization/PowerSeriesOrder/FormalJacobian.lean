@@ -32,6 +32,7 @@ lemma formalPartialDeriv_pow_char [CharP P p] (b : Fin j) (f : PolydiscSeries j 
 
 variable (K' : Subfield P) (u : Fin j → K') (tay' : K' →+* PolydiscSeries j P)
 
+omit [IsUltrametricDist P] in
 theorem formalPartialDeriv_taylor [CharP P p] (hu : SpansOverPthPowers p u) (h5 : ∀ x I, coeff I (tay' x) ∈ K')
     (hc : ∀ x, constantCoeff (tay' x) = x) (hu' : ∀ m, tay' (u m) = C (u m : P) + X m)
     (b : Fin j) (x : K') :

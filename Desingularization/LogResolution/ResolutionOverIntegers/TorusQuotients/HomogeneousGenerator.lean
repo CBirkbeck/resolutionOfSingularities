@@ -51,6 +51,7 @@ theorem algebraMap_mem_spanIn_image {R₀ : Subalgebra k K} {R : Subalgebra k K'
     rw [map_mul]
     exact Submodule.smul_mem _ (⟨_, hc⟩ : R) a
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem spanIn_image_spanIn_eq {R₀ : Subalgebra k K} {R : Subalgebra k K'} (hd : R₀ ≤ comapBase R) (S : Set K) :
     spanIn R ((algebraMap K K') '' spanIn R₀ S) = spanIn R ((algebraMap K K') '' S) := by
   unfold spanIn

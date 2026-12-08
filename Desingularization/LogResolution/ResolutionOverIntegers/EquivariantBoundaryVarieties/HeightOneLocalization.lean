@@ -47,6 +47,7 @@ theorem exists_dvd_pow_of_not_isUnit {D : Type u} [CommRing D] [IsDomain D] [IsD
   rw [mul_pow, ← pow_mul]
   exact Dvd.dvd.mul_left (pow_dvd_pow ϖ (by nlinarith [Nat.pos_of_ne_zero hj])) _
 
+omit [FaithfulSMul k K] in
 theorem localizationAt_maximalIdeal {R : Subalgebra k K} [IsLocalRing R] : localizationAt R (maximalIdeal R) = R := by
   refine le_antisymm (Algebra.adjoin_le (Set.union_subset (fun x hx => hx) ?_)) (le_localizationAt R _)
   rintro x ⟨b, hb, rfl⟩

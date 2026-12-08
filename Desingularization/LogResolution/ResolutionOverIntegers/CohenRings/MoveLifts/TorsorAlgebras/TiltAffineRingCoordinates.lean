@@ -134,6 +134,7 @@ theorem coord_mem_tiltAffineRing (CD : TiltChart TD ek) (hX : ∀ a, CD.tiltCoor
   rw [← hX k]
   exact (CD.xbD _).2
 
+omit [IsLocalRing Λ] [CharP kb p] [Desingularization.LogResolution.FFiniteCharPos kb] in
 theorem tiltUniformizer_eq_prod_tiltCoord_pow (CD : TiltChart TD ek) (hX : ∀ a, CD.tiltCoord a = TD.tiltCoord a) :
     CD.D.πRb = ∏ k, (⟨TD.tiltCoord k, coord_mem_tiltAffineRing CD hX k⟩ : CD.D.Rb) ^ TD.α k := by
   apply Subtype.ext

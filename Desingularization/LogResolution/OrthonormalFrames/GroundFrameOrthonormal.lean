@@ -26,6 +26,7 @@ theorem adjoinRangeClosure_subset : adjoinRangeClosure T.K'.subtype F.x ⊆ T.to
     · exact Subring.subset_closure (Or.inl (F.A_mem a l))
     · exact Subring.subset_closure (Or.inr ⟨F.h l, rfl⟩)
 
+omit [Fact (Nat.Prime p)] [CharP P p] in
 theorem exists_isRestricted_evalMap_eq_of_mem : ∀ y ∈ adjoinRangeClosure T.K'.subtype F.x, ∃ c : MvPowerSeries (Fin F.M) T.K', Desingularization.NonarchimedeanAnalysis.IsRestricted c ∧
     (∀ I, ‖coeff I c‖ ≤ ‖y‖) ∧ evalMap T.K'.subtype F.x c = y := by
   intro y hy

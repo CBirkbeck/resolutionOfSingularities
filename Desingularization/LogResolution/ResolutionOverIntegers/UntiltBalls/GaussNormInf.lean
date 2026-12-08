@@ -24,6 +24,7 @@ noncomputable def pSubTeichmullerMul (π₀ : O) (h' : MvPowerSeries (Fin n) (Wi
   algebraMap (WittVector p O) _ (p : WittVector p O) -
     algebraMap (WittVector p O) _ (WittVector.teichmuller p π₀) * h'
 
+omit [CharP O p] [PerfectRing O p] in
 lemma rescaleByTeichmuller_algebraMap (ρ : O) (x : WittVector p O) :
     rescaleByTeichmuller (p := p) (n := n) ρ
         (algebraMap (WittVector p O) (MvPowerSeries (Fin n) (WittVector p O)) x) =

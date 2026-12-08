@@ -15,10 +15,12 @@ omit [Field κ] in
 theorem mem_blockCoordinateRange {J : Type*} (α : J → Fin N → κ) (i : J) (j : Fin N) : α i j ∈ blockCoordinateRange α :=
   ⟨(i, j), rfl⟩
 
+omit [Field κ] in
 theorem range_subset_blockCoordinateRange {J : Type*} (α : J → Fin N → κ) (i : J) : range (α i) ⊆ blockCoordinateRange α := by
   rintro _ ⟨j, rfl⟩
   exact mem_blockCoordinateRange α i j
 
+omit [Field κ] in
 theorem isRkFinite_blockCoordinateRange {J : Type*} [Finite J] (M : Matroid κ) (α : J → Fin N → κ) :
     M.IsRkFinite (blockCoordinateRange α) := isRkFinite_range M _
 

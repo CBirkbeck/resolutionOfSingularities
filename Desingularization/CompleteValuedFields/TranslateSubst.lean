@@ -58,6 +58,7 @@ lemma evalTsum_aeval {a : Fin j → P} (ha : Polydisc.InOpenUnitPolydisc a) {σ'
   rw [h1]
   exact MvPolynomial.comp_aeval_apply (f := s) (φ := evalAlgHom a ha) (p := p)
 
+omit [CompleteSpace P] in
 lemma norm_evalTsum_apply_le (hτ : IsAdmissibleSubst ρ τ) (hρ0 : 0 ≤ ρ) (hρ1 : ρ ≤ 1) {a : Fin j → P}
     (ha : ∀ m, ‖a m‖ ≤ ρ) (m : Fin j) : ‖evalTsum a (τ m)‖ ≤ ρ := by
   simpa using norm_evalTsum_le_of_isCoeffBoundedPow hρ0 hρ1 ha zero_le_one (isCoeffBoundedPow_of_isAdmissibleSubst hτ m)

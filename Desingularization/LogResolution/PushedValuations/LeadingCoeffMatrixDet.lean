@@ -29,6 +29,7 @@ theorem exists_frobenius_relation_of_additiveSystemEval (hp : 1 < p) (hGK : IsGa
     simp only [Matrix.neg_apply, neg_mul, Finset.sum_neg_distrib]
     linear_combination h
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem isUnit_det_leadingCoeffMatrix (t : Fin n) : IsUnit (leadingCoeffMatrix X t).det := by
   refine isUnit_iff_ne_zero.2 fun h0 => ?_
   have := norm_det_leadingCoeffMatrix (X := X) t

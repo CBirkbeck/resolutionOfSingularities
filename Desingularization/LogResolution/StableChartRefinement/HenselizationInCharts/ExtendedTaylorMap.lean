@@ -20,11 +20,14 @@ def familyElem (i : Fin m) : adjoinFamily L b := ⟨b i, apply_mem_adjoinFamily 
 
 noncomputable def inclusion : L →+* adjoinFamily L b := (IntermediateField.inclusion (le_adjoinFamily (L := L) b)).toRingHom
 
+omit [IsUltrametricDist Ω] in
 @[simp] theorem coe_inclusion (f : L) : ((inclusion b f : adjoinFamily L b) : Ω) = f := rfl
+omit [IsUltrametricDist Ω] in
 @[simp] theorem coe_familyElem (i : Fin m) : ((familyElem (L := L) b i : adjoinFamily L b) : Ω) = b i := rfl
 
 noncomputable def evalFamily : MvPolynomial (Fin m) L →+* adjoinFamily L b := MvPolynomial.eval₂Hom (inclusion b) (familyElem b)
 
+omit [IsUltrametricDist Ω] in
 theorem coe_evalFamily (p : MvPolynomial (Fin m) L) :
     ((evalFamily b p : adjoinFamily L b) : Ω) = MvPolynomial.eval₂ (L.val : L →+* Ω) b p := by
   change (adjoinFamily L b).val.toRingHom (MvPolynomial.eval₂ (inclusion b) (familyElem b) p) = _
@@ -46,6 +49,7 @@ theorem evalFamily_injective (hr : ∀ i, 0 < r i) (hG : IsGaussPoint (normValua
     exact absurd h (not_le.2 (mul_pos (pos_iff_ne_zero.2 hne) hpos))
   simpa using this
 
+omit [IsUltrametricDist Ω] in
 theorem exists_eq_evalFamily_div (x : adjoinFamily L b) : ∃ p q : MvPolynomial (Fin m) L, evalFamily b q ≠ 0 ∧ x = evalFamily b p / evalFamily b q := by
   let F : IntermediateField k Ω :=
     { carrier := {x | ∃ p q : MvPolynomial (Fin m) L, (evalFamily b q : Ω) ≠ 0 ∧ x = (evalFamily b p : Ω) / evalFamily b q}
@@ -79,9 +83,11 @@ variable (b) (τ : L →ₐ[k] PowerSeries L)
 noncomputable def taylorOnPolynomials : MvPolynomial (Fin m) L →+* PowerSeries (adjoinFamily L b) :=
   MvPolynomial.eval₂Hom ((PowerSeries.map (inclusion b)).comp τ.toRingHom) (fun i => PowerSeries.C (familyElem b i))
 
+omit [IsUltrametricDist Ω] in
 theorem taylorOnPolynomials_C (f : L) : taylorOnPolynomials b τ (MvPolynomial.C f) = PowerSeries.map (inclusion b) (τ f) := by
   simp [taylorOnPolynomials]
 
+omit [IsUltrametricDist Ω] in
 theorem taylorOnPolynomials_X (i : Fin m) : taylorOnPolynomials b τ (MvPolynomial.X i) = PowerSeries.C (familyElem b i) := by
   simp [taylorOnPolynomials]
 

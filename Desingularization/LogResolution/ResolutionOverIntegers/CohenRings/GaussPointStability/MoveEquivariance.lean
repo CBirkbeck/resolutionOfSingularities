@@ -34,6 +34,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   have hn : ¬ P.seminorm 1 < 1 := fun hlt => (h1.2.mp hlt) hu
   exact le_antisymm h1.1 (not_lt.mp hn)
 
+omit [FaithfulSMul k K'] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.MoveEquivariance.untiltIdealNorm_one {W : PointSpace k K'} {P : UntiltPoint V k K' t} (h : ∃ R ∈ W, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsCenter P R) :
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.untiltIdealNorm W (unitIdeal : IdealSheaf k K') P = 1 := by
   obtain ⟨R, hR, hc⟩ := h

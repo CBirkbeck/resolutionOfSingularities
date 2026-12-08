@@ -212,6 +212,7 @@ theorem apply_exchangeCoord_eq_add {κ : Subfield Ω} {l : IntermediateField κ 
   rw [h, Finset.sum_range_succ, Finset.sum_range_one, hHa.1 _ (ExchangeNextChart.mem_adicCompletion_of_mem _ hw), hHa.2.2.2.2.2.1]
   ring
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem valuation_fold_sub_lt_one_of_isHasseDerivationAlong {κ : Subfield Ω} {l : IntermediateField κ Ω} (S : CoordinateChart p w κ l) {wc : Ω} {wlog : Bool}
     {DD : ℕ → Ω → Ω} (hHa : IsHasseDerivationAlong p w S wc wlog DD) (s : Ω → Ω) {δ : Ω} (hδ : w δ < 1)
     (hS : ∀ g ∈ S.ambientSubring, ValuationHasSum w (fun i => DD i g * δ ^ i) (s g)) (hw : wc ∈ S.ambientSubring) :
@@ -328,6 +329,7 @@ theorem exists_ringEquiv_close_of_isTriviallyValued (K K1 : Subfield Ω) (hK : I
   rw [Valuation.map_sub_swap]
   exact hf2 x
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem valuation_sub_le_of_isHasseDerivationAlong {κ : Subfield Ω} {l : IntermediateField κ Ω} (S : CoordinateChart p w κ l) {wc : Ω} {wlog : Bool}
     {DD : ℕ → Ω → Ω} (hD : IsHasseDerivationAlong p w S wc wlog DD) (s : Ω → Ω) {δ : Ω} (hδ : w δ < 1)
     (hs : ∀ g ∈ S.ambientSubring, ValuationHasSum w (fun i => DD i g * δ ^ i) (s g)) {g : Ω} (hg : g ∈ S.ambientSubring) :
@@ -407,6 +409,7 @@ theorem mem_of_mem_ambientSubring {κ : Subfield Ω} {l : IntermediateField κ �
   obtain ⟨y, -, rfl⟩ := (show g ∈ S.S.map l.val from hg)
   exact y.2
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem mem_ambientSubring_of_isMonomialInChart {κ : Subfield Ω} {l : IntermediateField κ Ω} (C : CoordinateChart p w κ l) {g : Ω}
     (hm : IsMonomialInChart p w C g) (h1 : w g = 1) : g ∈ C.ambientSubring := by
   obtain ⟨gl, rfl, e, a, he⟩ := hm

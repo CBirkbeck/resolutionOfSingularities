@@ -14,6 +14,7 @@ section
 variable {k K : Type u} [CommRing k] [IsNoetherianRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
 open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.LogRegularLocus in
+omit [IsNoetherianRing k] in
 theorem isSncAt_of_span_eq_nonUnitsIn {π : IdealSheaf k K} {R : Subalgebra k K} [IsLocalRing R] [IsNoetherianRing R] {t c : ℕ}
     (x : Fin t → K) (y : Fin c → K)
     (hxR : ∀ i, x i ∈ R) (hyR : ∀ j, y j ∈ R) (hx0 : ∀ i, x i ≠ 0)
@@ -100,6 +101,7 @@ theorem exists_isNormalAffineChart_mem_spec {W : PointSpace k K} (hW : IsNormalV
   simp only [Set.mem_iUnion]
   exact ⟨A, hA, hR'⟩
 
+omit [IsNoetherianRing k] [FaithfulSMul k K] in
 theorem isChartPoint_of_mem {W : PointSpace k K} (hW : IsNormalVariety W) {R : Subalgebra k K} (hR : R ∈ W) :
     IsChartPoint R := by
   obtain ⟨A, hA, hRA, -⟩ := exists_isNormalAffineChart_mem_spec hW hR

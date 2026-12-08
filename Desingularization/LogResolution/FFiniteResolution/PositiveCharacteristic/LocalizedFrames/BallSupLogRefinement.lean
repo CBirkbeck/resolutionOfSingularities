@@ -12,6 +12,7 @@ universe u
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 variable {A : LocalizedFrame k}
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem ballSup_eq_of_isLogRefinement (C : OrderCalculus k) {s s' : IdealSheaf k A.K} (hs : A.IsStable s) (hs' : A.IsStable s') (hLR : IsLogRefinement A.F s s')
     {w : A.Point} (hw : w ∈ A.F.tube A.space) {R y : Subalgebra k A.K} (hR : R ∈ normalizedBlowup A.space s') (hwR : w.HasCenterOn R)
     (hy : y ∈ normalizedBlowup A.space s) (hgy : IsLogRegular A.boundaryIdeal y) (hd : Dominates R y) :

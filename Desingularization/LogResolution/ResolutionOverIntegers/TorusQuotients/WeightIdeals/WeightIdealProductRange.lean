@@ -161,6 +161,7 @@ theorem foldr_idealMul_weightIdeal_eq {j : ℕ} (G : TorusGrading k K'' (j + 1))
         (fun R' => spanIn R' {1}) R₁, f = x * y}
     rw [h, ih]
 
+omit [Algebra k K'] [IsScalarTower k K' K''] in
 theorem weightIdealProduct_eq_weightIdealRangeProduct {j : ℕ} (G : TorusGrading k K'' (j + 1)) (T : K'') {R₁ : Subalgebra k K''}
     (h : ∀ w : ℤ, Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.weightIdeal G w R₁ = weightIdeal (K' := K') T w R₁) (r : ℕ) : weightIdealProduct G r R₁ = weightIdealRangeProduct (K' := K') T r R₁ := by
   unfold weightIdealProduct weightIdealRangeProduct

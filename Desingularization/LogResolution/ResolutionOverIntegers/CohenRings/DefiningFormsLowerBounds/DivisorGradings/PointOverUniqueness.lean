@@ -37,6 +37,7 @@ theorem image_injOn (hB : Desingularization.LogResolution.ExistenceOfResolution.
   exact eq_of_isCentredAt FY.var hRY1 hRY2 c1 c2
 
 open Classical in
+omit [IsLocalRing Λ] in
 theorem eq_liftPoint (e : ClosedEmbedding F FY) {wY : LocalSeminorm Λ KY} {w : LocalSeminorm Λ K} (hov : e.PointOver wY w) (hX : wY.R ∈ FY.X) :
     wY = liftSeminorm e hov.1 (isLocalSubalgebra_of_mem FY.var hX) w hov.2.1.symm := by
   refine point_ext rfl (funext fun x => ?_)

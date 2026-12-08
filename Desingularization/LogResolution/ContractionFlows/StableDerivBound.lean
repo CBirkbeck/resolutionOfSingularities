@@ -49,6 +49,7 @@ lemma norm_coeff_hasseDerivAlong_le_normalizingConst_pow (l : ℕ) (f : Desingul
     ‖coeff I (hasseDerivAlong T i (p ^ (N₀ + l)) f)‖ ≤ ‖L.κ ^ p ^ l‖ := by
   rw [norm_pow]; exact hst l f hf I
 
+omit [IsUltrametricDist P] [Infinite P] in
 lemma normalizedHasseDerivPrimePow_coord_pow_charPow (l : ℕ) : normalizedHasseDerivPrimePow T i p (N₀ + l) (L.κ ^ p ^ l) (L.e L.m₀ ^ p ^ l) = 1 := by
   rw [normalizedHasseDerivPrimePow_apply, hasseDerivAlong_coord_pow_charPow H i N₀ L hst, smul_eq_C_mul, ← map_mul, inv_mul_cancel₀ (normalizingConst_pow_ne_zero H i N₀ L hst l),
     map_one]
@@ -61,6 +62,7 @@ lemma mem_succ_of_normalizedHasseDerivPrimePow_eq_zero (l : ℕ) (x : Desingular
   rw [normalizedHasseDerivPrimePow_apply] at hd
   exact (smul_eq_zero.1 hd).resolve_left (inv_ne_zero (normalizingConst_pow_ne_zero H i N₀ L hst l))
 
+omit [CharP P p] [Infinite P] in
 lemma normalizedHasseDerivPrimePow_eq_zero_of_mem_succ (l : ℕ) (x : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (hx : x ∈ integralOfLevelSubring T i p (N₀ + (l + 1))) :
     normalizedHasseDerivPrimePow T i p (N₀ + l) (L.κ ^ p ^ l) x = 0 := by
   rw [normalizedHasseDerivPrimePow_apply, ← add_assoc] at *

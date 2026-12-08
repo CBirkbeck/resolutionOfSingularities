@@ -386,9 +386,11 @@ omit [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem coe_linearChangeInclRingHom_apply {d a : ℕ} (h : d ≤ a) (A : Matrix (Fin a) (Fin a) F₁) (hA : IsUnit A) (x : substSeries F₁ hS d) :
     (linearChangeInclRingHom hS hLin h A hA x : MvPowerSeries (Fin a) Ω) = linearSubst (A.map (↑)) (embedFirstVars h x.1) := rfl
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem linearChangeInclRingHom_refl_one_apply {a : ℕ} (x : substSeries F₁ hS a) : linearChangeInclRingHom hS hLin le_rfl 1 isUnit_one x = x :=
   Subtype.ext (by rw [coe_linearChangeInclRingHom_apply, map_coe_one, linearSubst_one, embedFirstVars_refl])
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem isField_substSeries_zero : IsField (substSeries F₁ hS 0) := by
   have hC : ∀ x : substSeries F₁ hS 0, (x : MvPowerSeries (Fin 0) Ω) = C (constantCoeff (x : MvPowerSeries (Fin 0) Ω)) := by
     intro x
@@ -410,6 +412,7 @@ theorem isField_substSeries_zero : IsField (substSeries F₁ hS 0) := by
 
 theorem primeChainLengthLE_substSeries_zero : PrimeChainLengthLE (substSeries F₁ hS 0) 0 := primeChainLengthLE_zero_of_isField (isField_substSeries_zero hS hLin)
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem exists_finite_generators_mod_of_ne_zero (hC : ContainsConstantsAndVariables F₁) (hDiv : WeierstrassDivisionExists F₁) (hPrep : WeierstrassPreparation F₁) {a : ℕ} (f : substSeries F₁ hS (a + 1)) (hf : f ≠ 0) :
     ∃ (B : Matrix (Fin (a + 1)) (Fin (a + 1)) F₁) (hB' : IsUnit B) (n : ℕ) (w : Fin n → substSeries F₁ hS (a + 1)),
       ∀ r : substSeries F₁ hS (a + 1), ∃ (q : substSeries F₁ hS (a + 1)) (b : Fin n → substSeries F₁ hS a),
@@ -529,6 +532,7 @@ theorem exists_linearChangeInclRingHom_of_hasDimension {a d : ℕ} {q : Ideal (s
   simp only [hyx] at hf
   exact hf
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem exists_injective_finite_of_hasDimension {a d : ℕ} {q : Ideal (substSeries F₁ hS a)} (hd : HasDimension hS q d) :
     ∃ φ : substSeries F₁ hS d →+* substSeries F₁ hS a ⧸ q, Function.Injective φ ∧ φ.Finite := by
   classical
@@ -581,6 +585,7 @@ theorem mem_primeKerZeroLastVars {d i : ℕ} (hi : i ≤ d) (x : substSeries F�
     x ∈ (primeKerZeroLastVars hS d i hi).asIdeal ↔ killCompl (R := Ω) (Fin.castLEEmb hi) x.1 = 0 := by
   simp [primeKerZeroLastVars]
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem primeKerZeroLastVars_succ_lt (hC : ContainsConstantsAndVariables F₁) {d i : ℕ} (hi : i < d) :
     primeKerZeroLastVars hS d (i + 1) hi < primeKerZeroLastVars hS d i hi.le := by
   classical

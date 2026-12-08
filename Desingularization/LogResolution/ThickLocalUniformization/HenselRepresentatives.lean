@@ -28,6 +28,7 @@ theorem map_algebraMap_of_isCompletionExtension {π : R →+* F} {π' : AdicComp
     π' (algebraMap R (AdicCompletion (maximalIdeal R) R) a) = π a :=
   RingHom.congr_fun h.1 a
 
+omit [IsNoetherianRing R] [IsUltrametricDist F] [CompleteSpace F] in
 theorem isHenselRepresentative_algebraMap (hR : ClosedUnderRingOperations κ (maximalIdeal R) (F := F)) (a : R) :
     IsHenselRepresentative κ F (algebraMap R (AdicCompletion (maximalIdeal R) R) a) :=
   ⟨fun π => π a, a, hR.1 a, fun _ _ _ h => (map_algebraMap_of_isCompletionExtension h a).symm, by simp⟩

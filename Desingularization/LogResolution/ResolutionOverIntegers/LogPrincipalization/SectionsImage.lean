@@ -40,6 +40,7 @@ theorem sectionsToField_map {U V : S.Opens} (h : V ≤ U) (hη : genericPoint S 
   simp only [sectionsToField, RingHom.comp_apply]
   rw [← ConcreteCategory.comp_apply, TopCat.Presheaf.germ_res]
 
+omit [FaithfulSMul k K] in
 theorem algebraMap_mem_range_sectionsToField (U : S.Opens) (hη : genericPoint S ∈ U) (c : k) :
     algebraMap k K c ∈ (sectionsToField M U hη).range := by
   rw [← M.kcomp c]
@@ -50,6 +51,7 @@ theorem algebraMap_mem_range_sectionsToField (U : S.Opens) (hη : genericPoint S
 noncomputable def sectionsImage (U : S.Opens) (hη : genericPoint S ∈ U) : Subalgebra k K :=
   { (sectionsToField M U hη).range with algebraMap_mem' := algebraMap_mem_range_sectionsToField M U hη }
 
+omit [FaithfulSMul k K] in
 theorem mem_point {x : S} {y : K} : y ∈ M.point x ↔ ∃ z, stalkToField M x z = y := by
   constructor
   · intro hy
@@ -75,6 +77,7 @@ end SectionsIdeal
 namespace SectionsIdeal
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] {S : Scheme.{u}} [IsIntegral S] (M : FunctionFieldModel S k K)
 
+omit [FaithfulSMul k K] in
 theorem sectionsToField_ne_zero {U : S.Opens} (hη : genericPoint S ∈ U) {b : Γ(S, U)} (hb : b ≠ 0) : sectionsToField M U hη b ≠ 0 :=
   fun h => hb (sectionsToField_injective M U hη (h.trans (map_zero _).symm))
 

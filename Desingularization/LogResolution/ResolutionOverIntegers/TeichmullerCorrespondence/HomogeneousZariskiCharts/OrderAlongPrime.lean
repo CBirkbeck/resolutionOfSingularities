@@ -8,6 +8,7 @@ open Classical in
 noncomputable def orderAlong (J : IdealSheaf Λ K) (E : Subalgebra Λ K) : ℕ :=
   if h : ∃ n t, t ≠ 0 ∧ spanIn E {t} = nonUnitsIn E ∧ J E = spanIn E {t ^ n} then h.choose else 0
 
+omit [FaithfulSMul Λ K] in
 theorem eq_of_spanIn_pow_eq {E : Subalgebra Λ K} {t : K} (ht0 : t ≠ 0) (htE : t ∈ E) (htu : ¬ IsUnitIn E t) {a b : ℕ}
     (h : spanIn E {t ^ a} = spanIn E {t ^ b}) : a = b := by
   have key : ∀ a b : ℕ, a < b → spanIn E {t ^ a} = spanIn E {t ^ b} → False := by
@@ -41,6 +42,7 @@ theorem orderAlong_eq {J : IdealSheaf Λ K} {E : Subalgebra Λ K} {t : K} {m : �
     ((has.pow _).spanIn_eq.symm.trans hJ'.symm).trans hJ
   exact eq_of_spanIn_pow_eq ht0 htN.1 htN.2 h2
 
+omit [FaithfulSMul Λ K] in
 theorem isUnitIn_prod {ι : Type*} {E : Subalgebra Λ K} (s : Finset ι) (f : ι → K) (h : ∀ j ∈ s, IsUnitIn E (f j)) :
     IsUnitIn E (∏ j ∈ s, f j) :=
   Finset.prod_induction f (IsUnitIn E) (fun _ _ ha hb => AwayLocalization.isUnitIn_mul ha hb) (NormalAffineChart.isUnitIn_one E) h

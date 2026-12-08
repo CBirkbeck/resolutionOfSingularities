@@ -104,6 +104,7 @@ omit [IsUltrametricDist Ω] [Desingularization.LogResolution.IsPerfectPrimeField
 theorem val_eq_val_comp_inclusion (B B' : Subalgebra k Ω) (h : B ≤ B') : B.val = B'.val.comp (Subalgebra.inclusion h) :=
   AlgHom.ext fun _ => rfl
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem isCenteredPoint_val_secondChart (hw : ∀ c : k, c ≠ 0 → ‖algebraMap k Ω c‖ = 1) (ha : ∀ i, ‖a i‖ ≤ 1) :
     IsCentredPoint (centerSubalgebraSupAdjoin X.C₂ a) X.C₂.x (centerSubalgebraSupAdjoin X.C₂ a).val :=
   ⟨fun f => ⟨norm_le_one_of_mem_centerSubalgebraAdjoin hw X.C₂ ha f f.2, id⟩, fun i f hf => by simp only [Subalgebra.coe_val]; rw [hf]⟩

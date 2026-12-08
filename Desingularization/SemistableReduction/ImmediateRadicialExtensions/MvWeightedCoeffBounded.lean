@@ -54,10 +54,12 @@ theorem mvWeightedCoeffBounded_neg {w : σ → ℝ≥0} {f : MvPowerSeries σ K}
     (hf : MvWeightedCoeffBounded v w f B d) : MvWeightedCoeffBounded v w (-f) B d := fun e he => by
   simpa [mvWeightedCoeff, v.map_neg] using hf e he
 
+omit [DecidableEq σ] in
 theorem mvWeightedCoeffBounded_sub {w : σ → ℝ≥0} {f g : MvPowerSeries σ K} {B : ℝ≥0} {d : ℕ}
     (hf : MvWeightedCoeffBounded v w f B d) (hg : MvWeightedCoeffBounded v w g B d) : MvWeightedCoeffBounded v w (f - g) B d := by
   rw [sub_eq_add_neg]; exact mvWeightedCoeffBounded_add hf (mvWeightedCoeffBounded_neg hg)
 
+omit [DecidableEq σ] in
 theorem mvWeightedCoeffBounded_sum {ι : Type*} (s : Finset ι) {w : σ → ℝ≥0} (f : ι → MvPowerSeries σ K) {B : ℝ≥0}
     {d : ℕ} (h : ∀ i ∈ s, MvWeightedCoeffBounded v w (f i) B d) : MvWeightedCoeffBounded v w (∑ i ∈ s, f i) B d := by
   classical

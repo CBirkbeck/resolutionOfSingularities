@@ -50,6 +50,7 @@ noncomputable def comp {C : LogChart n S} {C' : LogChart n' S'} {C'' : LogChart 
   wπ_unit := (L.wπ_unit.map M.Φ).mul M.wπ_unit
   hπ := by rw [RingHom.comp_apply, L.hπ, map_mul, M.hπ]; ring
 
+omit [Fact (Nat.Prime p)] in
 theorem comp_toRingHom {C : LogChart n S} {C' : LogChart n' S'} {C'' : LogChart n'' S''} (L : LogChartHom p C C')
     (M : LogChartHom p C' C'') : (comp L M).Φ = M.Φ.comp L.Φ := rfl
 

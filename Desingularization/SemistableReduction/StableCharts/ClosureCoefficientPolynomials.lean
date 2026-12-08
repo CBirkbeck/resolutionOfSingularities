@@ -32,6 +32,7 @@ theorem CoeffsInClosure.constant {e : ℕ} {c : Ω} (hc : c ∈ topologicalClosu
   · exact hc
   · exact zero_mem _
 
+omit [IsUltrametricDist Ω] in
 theorem CoeffsInClosure.one {e : ℕ} : CoeffsInClosure K (1 : MvPolynomial (Fin e) Ω) := by
   rw [← C_1]
   exact CoeffsInClosure.constant (one_mem _)

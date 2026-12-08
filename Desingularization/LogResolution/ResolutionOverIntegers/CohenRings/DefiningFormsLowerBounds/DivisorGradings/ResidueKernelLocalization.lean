@@ -25,6 +25,7 @@ universe u
 section
 variable (Λ : Type u) [CommRing Λ] [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] (p : ℕ) [Fact p.Prime] {e m : ℕ} {t : Fin m → Λ}
 
+omit [IsLocalRing Λ] [Fact (Nat.Prime p)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.SliceResidueIsomorphism.point_eq_localizationAtResidueKernel (D : DivisorConstructionData.{u} Λ p e t) (X : TorsorPointExtension.GenericTorsorPoint D) :
     X.ξ = localizationAtResidueKernel D.xm.η D.Tp D.xm.ρ (D.XT.T D.j) D.isRadiusTorsorFrame.1 := by
   have hB := chartAxioms_of_isNoetherianRing Λ

@@ -25,6 +25,7 @@ theorem baseChangeMap_tmul (m : M) (a : A) : baseChangeMap σ (m ⊗ₜ[κ] a) =
   simp [baseChangeMap, Algebra.TensorProduct.map_tmul]
 
 include hR in
+omit [IsDomain (M ⊗[κ] A)] [IsDomain (M ⊗[κ] A')] in
 theorem basisNorm_baseChangeMap (z : M ⊗[κ] A) : Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.gaussNorm (Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.vectorSpaceBasis κ A') (baseChangeMap σ z) = Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.gaussNorm (Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.vectorSpaceBasis κ A) z := by
   classical
   set b := Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.vectorSpaceBasis κ A

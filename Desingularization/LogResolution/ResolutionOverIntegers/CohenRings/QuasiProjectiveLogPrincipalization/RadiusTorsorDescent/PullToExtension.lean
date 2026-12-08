@@ -99,6 +99,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   rw [faithfulSMul_iff_algebraMap_injective, IsScalarTower.algebraMap_eq k K D.K₂]
   exact (algebraMap K D.K₂).injective.comp (FaithfulSMul.algebraMap_injective k K)
 
+omit [IsLocalRing k] [CharZero k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.RadiusTorsorFrame.RadiusTorsorLogBlowup.isLocalSubalgebra_and_integrallyClosed_of_mem_space [FaithfulSMul k K] {r₀ : ℕ} (D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.CubeTorsorLogResolution.RadiusTorsorFrame T i r₀) :
     ∀ R' ∈ D.X2.F.X, IsLocalSubalgebra R' ∧ (∀ x : D.K₂, IsIntegral R' x → x ∈ R') ∧
       ∃ A m₁ m₂, IsRadiusTorsorChartData (T.X' (i+2)).F.G (T.X' (i+2)).F.X (T.X' (i+2)).F.π unitIdeal A m₁ m₂ ∧
@@ -129,6 +130,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     [IsScalarTower k K₁ K₂] (w : LocalSeminorm k K₂) :
     Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.restrictToSubfield (K := K₁) w = Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricExtensionTube.restrict (K := K₁) w := rfl
 
+omit [IsLocalRing k] [CharZero k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.RadiusTorsorFrame.RadiusTorsorLogBlowup.pos_and_radiusTorsorHypotheses [FaithfulSMul k K] {r₀ : ℕ} (D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.CubeTorsorLogResolution.RadiusTorsorFrame T i r₀) :
     0 < r₀ ∧ Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.RadiusTorsorHypotheses (T.X' (i+2)).F (T.X' (i+2)).F.X (T.X' (i+2)).F.X (T.X' (i+2)).F.π unitIdeal r₀ := by
   have := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.RadiusTorsorFrame.CubeQuasiProjectivity.faithfulSMul_cubeTower_field T (i+2)

@@ -92,6 +92,7 @@ theorem isRegularLocalRing_of_ringEquiv_adicCompletion (hC : AdicCompletionNoeth
   · intro i
     exact (MulEquiv.prime_iff e.toMulEquiv).mpr (hP i)
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem completionIsRegularWithCoords_of_ringEquiv (hC : AdicCompletionNoetherianDimPrime.{u}) {κ : Subfield Ω} {n : ℕ} {τ : Fin n → Ω} (d : RegularLocalChartData p w κ τ)
     (he : haveI := d.reg
       ∃ e : AdicCompletion (maximalIdeal d.R) d.R ≃+* completionSubring w d.R.toSubring (regularLocalChartData_valuation_le_one d),

@@ -7,6 +7,7 @@ open Desingularization.SemistableReduction.AlgClosedValuedFields Desingularizati
 
 variable {P : Type u} [NormedField P] [IsUltrametricDist P]
 
+omit [IsUltrametricDist P] in
 theorem exists_common_degree_integral_relation {M : ℕ} (CC : Subring P) (x : Fin M → P)
     (hint : ∀ a, ∃ f : Polynomial P, f.Monic ∧ (∀ i, f.coeff i ∈ CC ∧ ‖f.coeff i‖ ≤ 1) ∧
       f.eval (x a) = 0) :

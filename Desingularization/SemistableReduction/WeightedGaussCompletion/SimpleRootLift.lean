@@ -60,6 +60,7 @@ theorem coeff_polynomialOfCoeffs (z : ℕ → K) (n i : ℕ) : (polynomialOfCoef
       have : i ≠ b := by intro h; subst h; exact hi (Finset.mem_range.1 hb)
       simp [this]
 
+omit [IsUltrametricDist K] in
 theorem degree_polynomialOfCoeffs_lt (z : ℕ → K) (n : ℕ) : (polynomialOfCoeffs z n).degree < n := by
   rw [degree_lt_iff_coeff_zero]
   intro m hm; rw [coeff_polynomialOfCoeffs, ite_eq_right (by exact_mod_cast (not_lt.2 hm))]

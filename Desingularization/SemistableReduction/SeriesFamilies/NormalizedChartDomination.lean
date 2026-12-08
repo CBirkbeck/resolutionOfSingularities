@@ -25,6 +25,7 @@ theorem ne_zero_of_isOneVariableCube {A B : LocalizedFrame k} {i : A.K →ₐ[k]
   rw [h] at ht
   exact ht isAlgebraic_zero
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_dominated_mem_space_of_normalizedChart (hB : SubalgebraSpectrumProperties k) {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {μ : B.K} {N M : ℕ} {a b : Desingularization.LogRegularModels.IdealSheaf k A.K}
     (hc : IsOneVariableCube A B i μ N) (hM : 0 < M) {D : Subalgebra k A.K} {f g : A.K} (hf : f ≠ 0) (hg : g ≠ 0)
     (hDU : Desingularization.LogRegularModels.spec D ⊆ wallQuotientOpen A N M a b) (hDa : ∀ R ∈ Desingularization.LogRegularModels.spec D, Desingularization.LogRegularModels.pullback A.space a R = Desingularization.LogRegularModels.spanIn R {f})

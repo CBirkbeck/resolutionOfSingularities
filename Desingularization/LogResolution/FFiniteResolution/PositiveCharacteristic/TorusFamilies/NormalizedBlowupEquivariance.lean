@@ -57,6 +57,7 @@ lemma preservesRangeAndScales_of_isMember (hS : PowerSeriesMapProperties k) (hCh
     obtain ⟨pA, -, hind⟩ := (hP R0 hR0).1 p hpm
     exact preservesRangeAndScales_of_inducesFixingVariables i (fun _ : Unit => μ) () hind
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 lemma preserves_torificIdeal_of_mem_wall (hK : PreservationProperties k) (hS : PowerSeriesMapProperties k) (hB : SubalgebraSpecProperties k) (hCF : CubeProperties k) (hChF : ChainProperties k)
     {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {μ : B.K} {N M : ℕ} {a b : IdealSheaf k A.K} {Ξ : IdealSheaf k B.K}
     (hc : IsCubeOneVariable A B i μ N) (hΞ : B.IsStable Ξ) {R' : Subalgebra k B.K} (hR' : R' ∈ wall A B i μ M a b Ξ)
@@ -64,6 +65,7 @@ lemma preserves_torificIdeal_of_mem_wall (hK : PreservationProperties k) (hS : P
   obtain ⟨R0, hR0, hd, hl, -, -⟩ := exists_dominates_of_mem_wall hB hCF hc hR'
   exact preserves_torificIdeal hK (preservesRangeAndScales_of_isMember hS hChF hc hR0 hd hl hp) (isEquivariant_normalizedBlowup hChF hΞ R' hR'.1 p hp) M
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 lemma exists_generator_isUnitMultiple_of_mem_normalizedBlowup (hK : PreservationProperties k) (hB : SubalgebraSpecProperties k) (hV : VarietyProperties k) (hNormalizedBlowupProperties : NormalizedBlowupProperties k) (hIdealSheafProperties : IdealSheafProperties k) (hIcl : IntegralClosureProperties k)
     (hStab : StabilityProperties k) (hTor : TorusPresentationProperties k) (hChF : ChainProperties k) {B : LocalizedFrame k} {Ξ : IdealSheaf k B.K} (hΞ : B.IsStable Ξ)
     {R' : Subalgebra k B.K} (hR' : R' ∈ normalizedBlowup B.space Ξ) {p : LocalPresentation k B.K} (hp : IsMember B.c R' p) :

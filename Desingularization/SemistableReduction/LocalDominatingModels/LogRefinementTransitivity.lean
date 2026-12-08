@@ -47,6 +47,7 @@ theorem ballSup_congr (J : Desingularization.LogRegularModels.IdealSheaf k K) (r
   unfold ballSup; simp_rw [h]
 end
 
+omit [Desingularization.PerfectBaseField k] in
 theorem gammaRadius_congr (A : LocalizedFrame k) {s s' : Desingularization.LogRegularModels.IdealSheaf k A.K} {w : A.Point} (I : Desingularization.LogRegularModels.IdealSheaf k A.K) (ν : ℕ)
     (h : ∀ R, IsCenterOnNormalizedBlowup A.F s w R ↔ IsCenterOnNormalizedBlowup A.F s' w R) : gammaRadius A s I ν w = gammaRadius A s' I ν w := by
   unfold gammaRadius; simp_rw [maxDerivNorm_congr I _ h, ballSup_congr I 1 h]
@@ -83,6 +84,7 @@ section
 variable (Cc : NormCalculus k) (A : LocalizedFrame k)
 include Cc
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isLogRefinement_trans {s s₁ s₂ : Desingularization.LogRegularModels.IdealSheaf k A.K} (hs : A.IsStable s) (h1 : A.IsStable s₁) (h2 : A.IsStable s₂)
     (l1 : IsLogRefinement A.F s s₁) (l2 : IsLogRefinement A.F s₁ s₂) : IsLogRefinement A.F s s₂ := by
   intro w hw R S hR hS
@@ -123,6 +125,7 @@ theorem modelBoundsTaylorNorm_self {s : Desingularization.LogRegularModels.Ideal
     A.ModelBoundsTaylorNorm s s w :=
   ((Cc.see.ops A s s s hs.1 hs.1 hs.1 w hw).2.2.2.2.2 h).1
 
+omit [Desingularization.PerfectBaseField k] in
 theorem boundsMutually_of_isModelCenter_iff {s s' : Desingularization.LogRegularModels.IdealSheaf k A.K} (hs : A.IsStable s) (hs' : A.IsStable s') {w : A.Point} (hw : w ∈ A.F.tube A.space)
     (h : ∀ R, IsCenterOnNormalizedBlowup A.F s w R ↔ IsCenterOnNormalizedBlowup A.F s' w R) (hg : IsLogRegularAtCenterOnBlowup A.F s w) : A.BoundsMutually s s' w := by
   have hg' : IsLogRegularAtCenterOnBlowup A.F s' w := (isGoodAtCenter_congr h).1 hg

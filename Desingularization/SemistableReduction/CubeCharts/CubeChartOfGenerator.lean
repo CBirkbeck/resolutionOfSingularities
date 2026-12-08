@@ -37,6 +37,7 @@ theorem toFun_prod_pow_pos {K : Type u} [Field K] [Algebra k K] (w : Desingulari
     rw [pow_succ, w.mul _ (w.R.pow_mem (hmem _) n) _ (hmem _)]
     exact mul_pos ih (hpos _)
 
+omit [Desingularization.PerfectBaseField k] in
 theorem toFun_pos_of_forall_div_mem (hL : LocalAlgebraInputs k) (A : LocalizedFrame k) {Ξ₁ : Desingularization.LogRegularModels.IdealSheaf k A.K} (hΞ : A.F.IsAdmissibleIdeal A.space Ξ₁) {ζ : A.Point} (hζ : ζ ∈ A.F.tube A.space)
     {Rc y : Subalgebra k A.K} (hRc : Rc ∈ A.space) (hcRc : ζ.HasCenter Rc) (hcy : ζ.HasCenter y) {j : A.K} (hj : j ∈ Rc)
     (hj0 : j ≠ 0) (hyj : ∀ a ∈ Ξ₁ Rc, a / j ∈ y) : 0 < ζ.v j := by

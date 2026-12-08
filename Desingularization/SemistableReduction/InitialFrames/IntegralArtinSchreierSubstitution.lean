@@ -64,6 +64,7 @@ lemma constantCoeff_artinSchreierComp {w : Fin j → Desingularization.Nonarchim
 noncomputable def taylorAtSubSubst {B : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hB0 : ∀ a, constantCoeff (B a) = 0) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : IteratedPowerSeries j P :=
   map (substHom hB0) (taylor f) - C (subst B f)
 
+omit [IsUltrametricDist P] in
 lemma coeff_taylorAtSubSubst {B : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hB0 : ∀ a, constantCoeff (B a) = 0) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (I : Fin j →₀ ℕ) :
     coeff I (taylorAtSubSubst hB0 f) = subst B (hasseDeriv I f) - if I = 0 then subst B f else 0 := by
   rw [taylorAtSubSubst, map_sub, coeff_map, coeff_taylor, substHom_apply, coeff_C]
@@ -112,14 +113,17 @@ omit [CharP P p] in
 lemma map_subringValHom_artinSchreierSubstSubring (a : Fin j) (π : P) (b : Fin j) : map (subringValHom O) (artinSchreierSubstSubring O p a π b) = artinSchreierSubstSeries p a π b := by
   unfold artinSchreierSubstSubring artinSchreierSubstSeries; split_ifs <;> simp [map_sub, map_pow, map_mul, map_X, map_C, subringValHom_apply, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.algebraMap_mvPowerSeries_eq_C]
 
+omit [CharP P p] in
 lemma coeffsMemSubring_artinSchreierSubstSeries (a : Fin j) (π : P) (b : Fin j) : CoeffsMemSubring O (artinSchreierSubstSeries p a π b) := fun I => by
   rw [← map_subringValHom_artinSchreierSubstSubring O, coeff_map, subringValHom_apply]; exact (coeff I (artinSchreierSubstSubring O p a π b)).2
 
+omit [CharP P p] in
 lemma mapEvaluation_artinSchreierSubstSeries {Q : Type u} [NormedField Q] (ξ : O →+* Q) (a : Fin j) (π : P) (b : Fin j) :
     mapEvaluation O ξ (artinSchreierSubstSeries p a π b) = UniversalPolydiscs.artinSchreierSubst p a (ξ (algebraMap P O π)) b := by
   rw [← map_subringValHom_artinSchreierSubstSubring O, mapEvaluation, liftCoeffs_map_subringValHom]
   unfold artinSchreierSubstSubring UniversalPolydiscs.artinSchreierSubst; split_ifs <;> simp [map_sub, map_pow, map_mul, map_X, map_C]
 
+omit [IsUltrametricDist P] in
 lemma coeffsMemSubring_of_isIntegral_coeff (hO : ∀ f, f ∈ O ↔ Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) {F : IteratedPowerSeries j P} (h : ∀ I, Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (coeff I F)) : CoeffsMemSubring O F :=
   fun I => (hO _).2 (isBounded_of_isIntegral (h I))
 

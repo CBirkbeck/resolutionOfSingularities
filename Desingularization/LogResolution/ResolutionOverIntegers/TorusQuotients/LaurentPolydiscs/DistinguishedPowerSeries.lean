@@ -63,6 +63,7 @@ theorem distinguishedPowerSeries_eq_algebraMap_inv_mul {ξ : WittVector p O} {a�
   unfold distinguishedPowerSeries
   rw [← map_mul, ← map_sub, e]
 
+omit [CharP O p] [PerfectRing O p] in
 theorem span_distinguishedPowerSeries_eq_ker_reduceCoeffs {ξ : WittVector p O} {a₀ : O} {u : (WittVector p O)ˣ}
     (hξ : ξ = WittVector.teichmuller p a₀ + (p : WittVector p O) * u) :
     Ideal.span {(distinguishedPowerSeries (p := p) (n := n) a₀

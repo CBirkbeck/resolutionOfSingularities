@@ -36,6 +36,7 @@ theorem norm_arrowParameterValues_le_one_of_le_one (cv : Fin X.e → Ω) (hc : �
     · rw [norm_scaledParams_eq_one Y i]
     · rw [norm_neg]; exact hc i
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem norm_arrowParameterValues_constantsAtRatio_le_one (hB : IsLargeHahnField k Ω) (_hG : IsGaussTuple (normValuation Ω) K.val a 1) (Z : GaussExtension Y) {j : Fin Z.m} (hj : Z.r j = Y.ru)
     (c : Fin X.e → Polynomial k) : ∀ i, ‖arrowParameterValues Y (constantsAtRatio Z j c) i‖ ≤ 1 :=
   norm_arrowParameterValues_le_one_of_le_one _ fun i => norm_constantsAtRatio_le_one hB.triv Z hj c i

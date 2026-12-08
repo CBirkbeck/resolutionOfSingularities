@@ -32,6 +32,7 @@ theorem IsTrueOnHomogeneousBasicOpenNhd.and {Φ Ψ : Subalgebra Λ K → Prop} (
   · exact hD1 d h
   · exact hD2 d h
 
+omit [FaithfulSMul Λ K] in
 theorem IsTrueOnHomogeneousBasicOpenNhd.forall_mem {ι : Type*} (s : Finset ι) {Φ : ι → Subalgebra Λ K → Prop} (h : ∀ i ∈ s, IsTrueOnHomogeneousBasicOpenNhd G A R (Φ i)) :
     IsTrueOnHomogeneousBasicOpenNhd G A R (fun R' => ∀ i ∈ s, Φ i R') := by
   classical

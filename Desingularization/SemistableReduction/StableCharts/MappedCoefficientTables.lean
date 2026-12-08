@@ -43,9 +43,11 @@ theorem extendByZero_apply_coe {S : Subalgebra k Ω} (π : S →ₐ[k] Ω) (f : 
   classical
   unfold extendByZero; rw [dite_eq_left f.2]
 
+omit [IsUltrametricDist Ω] in
 theorem extendByZero_zero {S : Subalgebra k Ω} (π : S →ₐ[k] Ω) : extendByZero π 0 = 0 := by
   have := extendByZero_apply_coe π 0; rw [map_zero] at this; exact this
 
+omit [IsUltrametricDist Ω] in
 theorem extendByZero_one {S : Subalgebra k Ω} (π : S →ₐ[k] Ω) : extendByZero π 1 = 1 := by
   have := extendByZero_apply_coe π 1; rw [map_one] at this; exact this
 

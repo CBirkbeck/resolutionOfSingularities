@@ -42,7 +42,7 @@ theorem tensorToTensorResidueField_tmul (e : E) (n : N') :
     tensorToTensorResidueField (E := E) hx (e ⊗ₜ n) = e ⊗ₜ toFractionRingQuotient (isMultiplicativeSeminorm_of_mem_tensorSpectrum hx) ((1 : C₁) ⊗ₜ n) := by
   simp [tensorToTensorResidueField, tensorLiftRingHom_tmul]
 
-omit [IsUltrametricDist C₁] [IsUltrametricDist N'] in
+omit [IsUltrametricDist C₁] [IsUltrametricDist N'] [IsUltrametricDist E] in
 theorem tensorToTensorResidueField_tensorMapLeft (t : C₁ ⊗[C] N') :
     tensorToTensorResidueField (E := E) hx (tensorMapLeft (IsScalarTower.toAlgHom C C₁ E) t) =
       (1 : E) ⊗ₜ toFractionRingQuotient (isMultiplicativeSeminorm_of_mem_tensorSpectrum hx) t := by

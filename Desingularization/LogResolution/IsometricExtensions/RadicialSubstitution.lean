@@ -19,6 +19,7 @@ lemma CoeffClose.add {ε : ℝ} {f f' g g' : Desingularization.NonarchimedeanAna
   have e : f + g - (f' + g') = (f - f') + (g - g') := by ring
   rw [e, map_add]; exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le (h1 I) (h2 I))
 
+omit [CompleteSpace P] in
 lemma coeffClose_sum {ι : Type*} (s : Finset ι) {ε : ℝ} (hε : 0 ≤ ε) (F F' : ι → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)
     (h : ∀ i ∈ s, CoeffClose ε (F i) (F' i)) : CoeffClose ε (∑ i ∈ s, F i) (∑ i ∈ s, F' i) := by
   classical

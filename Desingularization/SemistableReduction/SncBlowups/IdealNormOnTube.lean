@@ -6,6 +6,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem idealNorm_eq_of_mem_tube (H : Hypotheses k) (hPt : SeminormPointProperties k) (hI : CoherentIdealProperties k) (A : LocalizedFrame k) (a MI : Desingularization.LogRegularModels.IdealSheaf k A.K) (V₀ : Desingularization.LogRegularModels.Model k A.K)
     (hsub : V₀ ⊆ A.space) (hvar : Desingularization.LogRegularModels.IsNormalVariety V₀) (hqa : Desingularization.LogRegularModels.IsCoherentIdeal V₀ a) (hqMI : Desingularization.LogRegularModels.IsCoherentIdeal V₀ MI) (ha : A.IsStable a)
     (hs : ∀ R ∈ V₀, a R ⊆ MI R ∧ MI R ⊆ R)

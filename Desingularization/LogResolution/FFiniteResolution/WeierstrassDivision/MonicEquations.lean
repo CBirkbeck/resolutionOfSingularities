@@ -53,6 +53,7 @@ private theorem coeff_substPoint {k a : ℕ} (y : Fin k → Ω) (G : MvPowerSeri
       ((MvPowerSeries.coeff (Finsupp.sumFinsuppEquivProdFinsupp.symm (n, m)) G : F₁) : Ω) * ∏ i, y i ^ n i :=
   rfl
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 theorem memSubstSeries_embedFirstVars {d a : ℕ} (h : d ≤ a) (c : MvPowerSeries (Fin d) Ω) (hc : MemSubstSeries F₁ c) :
     MemSubstSeries F₁ (embedFirstVars h c) := by
   classical
@@ -100,6 +101,7 @@ theorem memSubstSeries_embedFirstVars {d a : ℕ} (h : d ≤ a) (c : MvPowerSeri
     rw [coeff_rename, dite_eq_right (fun H => hs ((hsupp n).1 H))]
     simp
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 theorem eval_embedFirstVars {d a : ℕ} (h : d ≤ a) (c : MvPowerSeries (Fin d) Ω) (w : Fin a → Ω) :
     eval (embedFirstVars h c) w = eval c (fun i => w (Fin.castLE h i)) := by
   classical
@@ -135,6 +137,7 @@ private theorem norm_prod_pow_le_norm_pow {ι : Type*} [Fintype ι] [DecidableEq
   exact Finset.prod_le_one₀ (fun i _ => norm_nonneg _)
     (fun i _ => by rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hz i))
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 private theorem tendsto_prod_pow_cofinite_zero {k : ℕ} (y : Fin k → Ω) (hy : ∀ i, ‖y i‖ < 1) :
     Tendsto (fun n : Fin k →₀ ℕ => ∏ i, y i ^ n i) cofinite (𝓝 0) := by
   classical
@@ -175,6 +178,7 @@ private theorem norm_coe_le_one_of_isCoefficientField (hF : IsCoefficientField F
   · rw [h, norm_zero]; exact zero_le_one
   · exact (hF.1 _ x.2 h).le
 
+omit [CompleteSpace Ω] in
 private theorem norm_coeff_substPoint_le_one (hF : IsCoefficientField F₁) {k a : ℕ} (y : Fin k → Ω) (hy : ∀ i, ‖y i‖ < 1)
     (G : MvPowerSeries (Fin k ⊕ Fin a) F₁) (m : Fin a →₀ ℕ) :
     ‖MvPowerSeries.coeff m (substPoint F₁ y G)‖ ≤ 1 := by
@@ -357,6 +361,7 @@ private theorem norm_coeff_prod_X_sub_C_le_one_and_lt_one (s : Multiset Ω) (hs 
       | zero => exact lt_of_le_of_lt hz ha
       | succ j => exact lt_of_le_of_lt (hs' j) (max_lt (h2 j (by omega)) ha)
 
+omit [CompleteSpace Ω] in
 theorem norm_coeff_lt_one_of_norm_root_lt_one [IsAlgClosed Ω] (p : Polynomial Ω) (hp : p.Monic)
     (hr : ∀ ξ : Ω, p.eval ξ = 0 → ‖ξ‖ < 1) : ∀ j < p.natDegree, ‖p.coeff j‖ < 1 := by
   intro j hj
@@ -593,6 +598,7 @@ private theorem coe_linearSubstOfFirstVar (hS : SubstSeriesIsSubring F₁) (hLin
     ((linearSubstEmbedFirstVarsRingHom hS hLin h1 A hA r : substSeries F₁ hS a) : MvPowerSeries (Fin a) Ω) =
       linearSubst (A.map (↑)) (embedFirstVars h1 (r : MvPowerSeries (Fin 1) Ω)) := rfl
 
+omit [IsAlgClosed Ω] in
 private theorem eval_linearSubstOfFirstVar (hS : SubstSeriesIsSubring F₁) (hLin : LinearSubstPreserves F₁) {a : ℕ} (h1 : 1 ≤ a)
     (A : Matrix (Fin a) (Fin a) F₁) (hA : IsUnit A) (r : substSeries F₁ hS 1) (z : Fin a → Ω) (hz : z ∈ OpenUnitPolydisc a) :
     eval ((linearSubstEmbedFirstVarsRingHom hS hLin h1 A hA r : substSeries F₁ hS a) : MvPowerSeries (Fin a) Ω) z =

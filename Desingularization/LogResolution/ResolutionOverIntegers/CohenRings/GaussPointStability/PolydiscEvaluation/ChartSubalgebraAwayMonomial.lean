@@ -112,6 +112,7 @@ noncomputable def varUnits : Fin l → (laurentSubalgebra (k := k) c v)ˣ := fun
   ⟨⟨v i, var_mem_laurentSubalgebra c i⟩, ⟨(v i)⁻¹, inv_var_mem_laurentSubalgebra c i⟩, Subtype.ext (mul_inv_cancel₀ (hv i)),
     Subtype.ext (inv_mul_cancel₀ (hv i))⟩
 
+omit [IsScalarTower k K K'] in
 theorem map_mul_unitMonomial {F : Type*} [CommRing F] (e : laurentSubalgebra (k := k) c v →+* F) {x : K'} (hx : x ∈ laurentSubalgebra (k := k) c v)
     {b : K'} (hb : b ∈ chartSubalgebraAwayMonomial (k := k) (K' := K') c) (d : Fin l →₀ ℤ) (hxe : x = b * (unitMonomial (coordinateUnits hv) d : K')) :
     e ⟨x, hx⟩ = e ⟨b, chartSubalgebraAwayMonomial_le_laurentSubalgebra c v hb⟩ * (unitMonomial (fun i => Units.map e.toMonoidHom (varUnits c hv i)) d : F) := by

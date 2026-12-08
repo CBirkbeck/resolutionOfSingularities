@@ -8,6 +8,7 @@ section
 variable {p j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P] [hp : Fact p.Prime] [CharP P p]
   [PerfectRing P p] (G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p j P)
 
+omit [CompleteSpace P] in
 lemma constantCoeff_jacobian_taylor_sub_C (w : Fin j → G.O) :
     constantCoeff (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian fun m => G.taylor (G.ψ (w m)) - C (G.ψ (w m))) =
       toGaussField G (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian fun m => (w m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) (hasBoundedCoeffs_jacobian fun m => hasBoundedCoeffs_of_mem_boundedSubalgebra G (w m)) := by

@@ -9,6 +9,7 @@ variable {C N N₂ N' : Type u} [NormedField C] [NormedField N] [NormedField N�
   [IsUltrametricDist N] [IsUltrametricDist N₂] [IsUltrametricDist N']
   [NormedAlgebra C N] [NormedAlgebra C N₂] [NormedAlgebra C N']
 
+omit [IsUltrametricDist N] [IsUltrametricDist N'] in
 theorem isConnected_tensorSpectrum_of_eq_of_comp_eq (hAm : Desingularization.NonarchimedeanAnalysis.AmalgamationProperty.{u}) (f : N →ₐ[C] N₂) (hf : ∀ a, ‖f a‖ = ‖a‖)
     (hinj : ∀ y₁ ∈ tensorSpectrum C N₂ N', ∀ y₂ ∈ tensorSpectrum C N₂ N',
       (fun t => y₁ (tensorMapLeft f t)) = (fun t => y₂ (tensorMapLeft f t)) → y₁ = y₂)
@@ -47,6 +48,7 @@ theorem exists_tensorMapLeft_eq_pow_char_pow {p : ℕ} [Fact p.Prime] [CharP C p
     rw [add_pow_char_pow, map_add, map_pow, map_pow, h₁, h₂, ← pow_mul, ← pow_mul, ← pow_add,
       ← pow_add, add_comm m₂ m₁]
 
+omit [IsUltrametricDist N] [IsUltrametricDist N₂] [IsUltrametricDist N'] in
 theorem eq_of_comp_tensorMapLeft_eq_of_pow_mem_range {p : ℕ} [Fact p.Prime] [CharP C p] (f : N →ₐ[C] N₂)
     (hp : ∀ l : N₂, ∃ m : ℕ, ∃ k : N, f k = l ^ p ^ m)
     {y₁ y₂ : N₂ ⊗[C] N' → ℝ} (h₁ : y₁ ∈ tensorSpectrum C N₂ N') (h₂ : y₂ ∈ tensorSpectrum C N₂ N')

@@ -19,8 +19,10 @@ lemma coe_adjoinPoint_mem_closure (z : adjoinPoint P w) : (z : H) ∈ Pc := by
 
 def toClosure (z : adjoinPoint P w) : Pc := ⟨z, coe_adjoinPoint_mem_closure Pc hPc z⟩
 
+omit [CompleteSpace H] in
 lemma isometry_toClosure : Isometry (toClosure Pc hPc) := Isometry.of_dist_eq fun _ _ => rfl
 
+omit [CompleteSpace H] in
 lemma denseRange_toClosure : DenseRange (toClosure Pc hPc) := by
   rw [DenseRange, Subtype.dense_iff]
   intro x hx
@@ -38,14 +40,19 @@ lemma completeSpace_closure : CompleteSpace Pc := by
     exact isClosed_closure
   exact hcl.completeSpace_coe
 
+omit [CompleteSpace H] in
 lemma toClosure_mul (a b : adjoinPoint P w) : toClosure Pc hPc (a * b) = toClosure Pc hPc a * toClosure Pc hPc b := rfl
+omit [CompleteSpace H] in
 lemma toClosure_add (a b : adjoinPoint P w) : toClosure Pc hPc (a + b) = toClosure Pc hPc a + toClosure Pc hPc b := rfl
+omit [CompleteSpace H] in
 lemma toClosure_one : toClosure Pc hPc (1 : adjoinPoint P w) = 1 := rfl
+omit [CompleteSpace H] in
 lemma toClosure_zero : toClosure Pc hPc (0 : adjoinPoint P w) = 0 := rfl
 
 variable (g : P ≃+* P) (hg : ∀ c : P, ‖((g c : P) : H)‖ = ‖(c : H)‖)
 
 include hg in
+omit [CompleteSpace H] in
 lemma isometry_toClosure_adjoinAction : Isometry fun z => toClosure Pc hPc (adjoinAction hG g z) := by
   refine Isometry.of_dist_eq fun a b => ?_
   show dist ((adjoinAction hG g a : adjoinPoint P w) : H) (adjoinAction hG g b) = dist (a : H) b

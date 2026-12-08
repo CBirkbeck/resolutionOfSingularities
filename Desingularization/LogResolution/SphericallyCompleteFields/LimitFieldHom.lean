@@ -48,6 +48,7 @@ noncomputable def limitFieldHom (hc : ScaledUltralimitData H t U K Rg π) (hc' :
     rw [RingHom.mem_ker] at hx ⊢
     rw [RingHom.comp_apply, ← norm_eq_zero, norm_proj_componentwiseSeqHom, hx, norm_zero]⟩
 
+omit [∀ n, IsUltrametricDist (H n)] [∀ n, IsUltrametricDist (H' n)] [IsUltrametricDist K] [IsUltrametricDist K'] in
 lemma limitFieldHom_apply_proj (hc : ScaledUltralimitData H t U K Rg π) (hc' : ScaledUltralimitData H' t U K' Rg' π')
     (ι : ∀ n, H n →+* H' n) (hι : ∀ n x, ‖ι n x‖ = ‖x‖) (x : Rg) :
     limitFieldHom hc hc' ι hι (π x) = π' (componentwiseSeqHom hc hc' ι hι x) :=

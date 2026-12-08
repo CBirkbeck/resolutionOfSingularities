@@ -13,9 +13,11 @@ theorem isIntegral_of_le {A B : Subalgebra k K} (h : A ≤ B) {x : K} (hx : IsIn
   have : IsScalarTower A B K := IsScalarTower.of_algebraMap_eq fun _ => rfl
   exact hx.tower_top
 
+omit [FaithfulSMul k K] in
 theorem le_normalization (A : Subalgebra k K) : A ≤ Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.normalization A := fun y hy =>
   mem_normalization.2 (isIntegral_algebraMap (R := A) (x := (⟨y, hy⟩ : A)))
 
+omit [FaithfulSMul k K] in
 theorem normalization_mono {A B : Subalgebra k K} (h : A ≤ B) : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.normalization A ≤ Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.normalization B := fun _ hx =>
   mem_normalization.2 (isIntegral_of_le h (mem_normalization.1 hx))
 

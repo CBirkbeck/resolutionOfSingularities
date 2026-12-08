@@ -44,6 +44,7 @@ noncomputable def constantCoeffAlgHom (n : ℕ) :
   { (constantCoeff : MvPowerSeries (Fin n) (WittVector p O) →+* WittVector p O) with
     commutes' := fun x => constantCoeff_algebraMap x }
 
+omit [CharP O p] [PerfectRing O p] in
 theorem constantCoeffAlgHom_apply {n : ℕ} (f : MvPowerSeries (Fin n) (WittVector p O)) :
     constantCoeffAlgHom n f = constantCoeff f := rfl
 

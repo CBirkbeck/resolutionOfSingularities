@@ -37,6 +37,7 @@ omit [IsUltrametricDist K] [CompleteSpace K] in
 theorem baseClosure_le_compositumClosure : S.baseClosure ≤ S.compositumClosure := fun _ hx => closure_mono (fun _ hy => S.le0 hy) hx
 omit [IsUltrametricDist K] [CompleteSpace K] in
 theorem compositum_le_compositumClosure : S.compositum ≤ S.compositumClosure := le_topologicalClosure _
+omit [IsUltrametricDist K] [CompleteSpace K] in
 theorem baseClosureAdjoinRoot_le_compositumClosureAdjoinRoot : S.baseClosureAdjoinRoot ≤ S.compositumClosureAdjoinRoot := sup_le_sup_right S.baseClosure_le_compositumClosure _
 omit [IsUltrametricDist K] [CompleteSpace K] in
 theorem compositumClosure_le_compositumClosureAdjoinRoot : S.compositumClosure ≤ S.compositumClosureAdjoinRoot := le_sup_left
@@ -46,6 +47,7 @@ omit [IsUltrametricDist K] [CompleteSpace K] in
 theorem baseClosure_le_baseClosureAdjoinRoot : S.baseClosure ≤ S.baseClosureAdjoinRoot := le_sup_left
 omit [CompleteSpace K] in
 theorem norm_root_le_one : ‖S.θ‖ ≤ 1 := Desingularization.SemistableReduction.AdditivePolynomials.NearlyInvariantElements.norm_root_le_one S.chartGerm S.g1 S.g0
+omit [IsUltrametricDist K] [CompleteSpace K] in
 theorem coeffsMem_compositumClosure_definingPoly : CoeffsMem S.compositumClosure S.g := fun i => S.baseClosure_le_compositumClosure (S.gH i)
 
 theorem isIntegral_residue_root_baseClosure : IsIntegral (residueSubfield S.baseClosure) (residue S.θ) ∧ ∃ μ ν : K[X], IsUnramifiedFactorization S.baseClosure S.θ S.g μ ν :=

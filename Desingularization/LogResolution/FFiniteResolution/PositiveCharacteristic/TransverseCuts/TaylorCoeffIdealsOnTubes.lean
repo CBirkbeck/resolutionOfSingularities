@@ -21,6 +21,7 @@ theorem subset_of_isTaylorCoeffIdeal {K : Type u} [Field K] [Algebra k K] {π a 
   rw [e]
   exact subset_span ⟨f, hf, 0, by rw [MvPowerSeries.coeff_zero_eq_constantCoeff_apply, h0]⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem sSup_image_taylorCoeffIdeal_le_of_mem_normalizedTube (H : LocalResolutionHypotheses k) (hS : MonomializationCalculus k) (hPt : ValuativePointProperties k) (hI : IdealSheafProperties k) (A : LocalizedFrame k) (σ I I₁ a MI : IdealSheaf k A.K)
     (hσ : A.IsStable σ) (hI0 : A.IsStable I) (hI₁ : A.IsStable I₁) (ha : A.IsStable a)
     (heq : ∀ w ∈ A.F.normalizedTube, idealNorm A.space σ w ≤ Real.exp (-1) * idealNorm A.space A.oneIdeal w → IsEventuallyOnNormalizedTube A.F (A.IsEquivalentAt I A.oneIdeal) w)

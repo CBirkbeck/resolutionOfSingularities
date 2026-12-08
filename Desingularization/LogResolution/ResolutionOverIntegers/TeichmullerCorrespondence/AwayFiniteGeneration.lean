@@ -54,6 +54,7 @@ theorem spec_away_subset (hB : ChartAxioms Λ) {B : Subalgebra Λ Kh} {f : Kh} (
     have hf0'' : f ^ l ≠ 0 := pow_ne_zero _ hf0
     field_simp
 
+omit [FaithfulSMul Λ Kh] in
 theorem away_mul (B : Subalgebra Λ Kh) {x y : Kh} (hx : x ∈ B) (hy : y ∈ B) (hx0 : x ≠ 0) (hy0 : y ≠ 0) :
     away B (x * y) = away (away B x) y := by
   apply le_antisymm
@@ -93,6 +94,7 @@ theorem fg_adjoin_union {S : Subalgebra Λ Kh} (hS : S.FG) {F : Set Kh} (hF : F.
       exact this hu
     · exact Algebra.subset_adjoin (by simp [hu])
 
+omit [FaithfulSMul Λ Kh] in
 theorem fg_away {B : Subalgebra Λ Kh} (hB : B.FG) (D : Kh) : (away B D).FG :=
   fg_adjoin_union hB (Set.finite_singleton _)
 

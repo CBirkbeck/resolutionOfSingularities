@@ -18,10 +18,12 @@ theorem gaussRadius_inv_le_radius (Y : PushedValuation X) : Y.ru⁻¹ ≤ X.ρ :
   rw [inv_le_iff_one_le_mul₀' Y.ru_pos, mul_comm]
   exact Y.ru_gt.le
 
+omit [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem existsGenericSolution_of_existsBounded (Y : PushedValuation X) (h1 : ExistsBoundedSolution Y) (h2 : SolutionIsGeneric Y) : ExistsGenericSolution Y := fun t => by
   obtain ⟨s, hs, hb⟩ := h1 t
   exact ⟨s, hs, fun i => (hb i).trans (gaussRadius_inv_le_radius Y), h2 t s hs hb⟩
 
+omit [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem existsGenericInverseSolution_of_existsBounded (Y : PushedValuation X) (h1 : ExistsBoundedInverseSolution Y) (h2 : InverseSolutionIsGeneric Y) : ExistsGenericInverseSolution Y := fun t => by
   obtain ⟨s, hs, hb⟩ := h1 t
   exact ⟨s, hs, fun i => (hb i).trans (gaussRadius_inv_le_radius Y), h2 t s hs hb⟩

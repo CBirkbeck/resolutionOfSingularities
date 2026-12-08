@@ -106,12 +106,14 @@ lemma someAddSingleNone_none (e : ℕ) (I : α →₀ ℕ) : someAddSingleNone e
   rw [Finsupp.embDomain_of_notMem_range]; · simp
   simp
 
+omit [Fintype α] in
 lemma someAddSingleNone_injective (e : ℕ) : Function.Injective (someAddSingleNone (α := α) e) := by
   intro I I' h
   ext l
   have := congrArg (fun d => d (some l)) h
   simpa [someAddSingleNone_some] using this
 
+omit [Fintype α] in
 lemma eq_someAddSingleNone (d : Option α →₀ ℕ) :
     d = someAddSingleNone (d none) (Finsupp.comapDomain some d (Option.some_injective α).injOn) := by
   ext o

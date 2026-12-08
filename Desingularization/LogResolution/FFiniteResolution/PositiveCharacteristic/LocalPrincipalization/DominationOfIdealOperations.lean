@@ -59,9 +59,11 @@ theorem exists_gaussPoint_idealNorm_eq_iff (D : LogOrderNumericalProperties k) (
   · rw [e]; exact (hiff.1 h).2
   · rw [← e, h]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isPrincipalAtCenter_self (L : CommutativeAlgebraHypotheses k) {s : IdealSheaf k K} (hs : F.IsAdmissibleIdeal F.X s) {w} (hg : IsLogRegularAtCenter F s w) : IsPrincipalAtCenter F s s w :=
   let ⟨R, hc, _⟩ := hg; ⟨R, hc, MonomialProductLists.isPrincipalAt_of_mem_normalizedBlowup L.localResolutionHypotheses hs hc.1⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isPrincipalAtCenter_boundaryIdeal (L : CommutativeAlgebraHypotheses k) (hπ : BoundaryIdealPrincipal F) {s : IdealSheaf k K} {w} (hw : w ∈ F.tube F.X) (hg : IsLogRegularAtCenter F s w) :
     IsPrincipalAtCenter F s F.π w := by
   obtain ⟨R, hc, _⟩ := hg
@@ -132,6 +134,7 @@ theorem exists_isDominatedAt_iff_idealNorm_eq (L : CommutativeAlgebraHypotheses 
   refine ⟨η, ⟨hη, ?_⟩, fun J hJ => (hk J hJ).1⟩
   rw [(hk _ hπq).1.1 hsee]; exact hw.2
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStable_oneIdeal_boundaryIdeal_mulIdeal_addIdeal (L : CommutativeAlgebraHypotheses k) (D : LogOrderNumericalProperties k) (Cn : CenterAndPrincipalityProperties k) (Bp : ExistsGaussPointOfBall k) (h1 : CubeProperties k) (h2 : CubePreservesLogRegular k) :
     ∀ (A : LocalizedFrame k), A.IsStable A.oneIdeal ∧ A.IsStable A.F.π ∧ ∀ a b, A.IsStable a → A.IsStable b → A.IsStable (mulIdeal a b) ∧ A.IsStable (addIdeal a b) ∧
     ∀ n, A.IsStable (powIdeal a n) := by
@@ -140,6 +143,7 @@ theorem isStable_oneIdeal_boundaryIdeal_mulIdeal_addIdeal (L : CommutativeAlgebr
   refine ⟨?_, so.1, fun a b ha hb => ⟨(so.2 a b ha hb).2.1, (so.2 a b ha hb).1, (so.2 a b ha hb).2.2⟩⟩
   rw [IdealNormOfPowers.one_eq_pow_zero]; exact (so.2 _ _ so.1 so.1).2.2 0
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isDominatedAt_pullbackIdeal_iff_of_isCube (L : CommutativeAlgebraHypotheses k) (D : LogOrderNumericalProperties k) (Cn : CenterAndPrincipalityProperties k) (Bp : ExistsGaussPointOfBall k) (h1 : CubeProperties k) (h2 : CubePreservesLogRegular k)
     (hq : ∀ (A B : LocalizedFrame k) (i : A.K →ₐ[k] B.K) (ι : Type) [Fintype ι] (v : ι → B.K) (N : ι → ℕ), IsCube A B i v N →
       ∀ J, A.F.IsAdmissibleIdeal A.space J → B.F.IsAdmissibleIdeal B.space (pullbackIdeal i A.space J)) :

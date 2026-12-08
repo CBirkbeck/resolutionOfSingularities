@@ -43,6 +43,7 @@ end
 
 variable [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem pullback_eq_spanIn_of_mem_spec (hL : Cubes.LocalAlgebraInputs k) (A : LocalizedFrame k) {s J : Desingularization.LogRegularModels.IdealSheaf k A.K} (hs : A.IsStable s) (hJ : Desingularization.LogRegularModels.IsCoherentIdeal A.space J)
     {y₀ y₁ : Subalgebra k A.K} (hy₀ : y₀ ∈ Desingularization.LogRegularModels.normalizedBlowup A.space s) (hy₁ : y₁ ∈ Desingularization.LogRegularModels.spec y₀) :
     y₁ ∈ Desingularization.LogRegularModels.normalizedBlowup A.space s ∧ y₀ ≤ y₁ ∧ Desingularization.LogRegularModels.pullback A.space J y₁ = Desingularization.LogRegularModels.spanIn y₁ (Desingularization.LogRegularModels.pullback A.space J y₀) := by

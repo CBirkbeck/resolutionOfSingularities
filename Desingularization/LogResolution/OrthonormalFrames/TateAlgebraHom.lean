@@ -90,6 +90,7 @@ omit [IsUltrametricDist Q] [IsUltrametricDist H] in
 lemma completeSpace_fieldRange_of_sphericallyComplete (hsph : Desingularization.AbsorbingWords.SphericallyComplete Q) : CompleteSpace ι.fieldRange :=
   Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete (CoefficientMaps.sphericallyComplete_fieldRange ι hι hsph)
 
+omit [IsUltrametricDist Q] [IsUltrametricDist H] in
 lemma isClosed_fieldRange_of_sphericallyComplete (hsph : Desingularization.AbsorbingWords.SphericallyComplete Q) : IsClosed (ι.fieldRange : Set H) := by
   have := completeSpace_fieldRange_of_sphericallyComplete ι hι hsph
   exact (completeSpace_coe_iff_isComplete.1 this).isClosed

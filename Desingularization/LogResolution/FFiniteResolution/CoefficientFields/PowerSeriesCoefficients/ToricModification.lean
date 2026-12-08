@@ -29,6 +29,7 @@ theorem chartField_subset_of_ring_subset {Ω : Type u} [Field Ω] [CharP Ω p] {
   · exact hF ⟨_, d0.R.algebraMap_mem c⟩
   · exact hF ⟨x, hx⟩
 
+omit [Fact (Nat.Prime p)] in
 theorem rationalRank_restrict_chartField {Ω : Type u} [Field Ω] [CharP Ω p] (w : Valuation Ω ℝ≥0) {κ₀ : Subfield Ω}
     (K : IntermediateField κ₀ Ω) {N : ℕ} {τ : Fin N → Ω} (d0 : RegularLocalChartData p w κ₀ τ) (hRk : HasRankAndResidueCoords p w K d0)
     (hF : ∀ f : d0.R, (f : Ω) ∈ closureSubfield w (K : Set Ω)) : Desingularization.rationalRank (Desingularization.restrict w (chartField d0)) = d0.r := by

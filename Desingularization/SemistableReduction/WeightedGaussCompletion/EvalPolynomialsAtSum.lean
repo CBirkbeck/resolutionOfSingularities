@@ -20,6 +20,7 @@ lemma coe_matrixGenSum_eq_sum (a : Fin Δ.Fr.m) :
     (matrixGenSum T F Δ a : P) = ∑ l', (Δ.Fr.M a l' : P) * η (F.h (Fin.cast Δ.em l')) := by
   rw [matrixGenSum]; push_cast; rfl
 
+omit [CharP P p] in
 lemma coe_evalPolynomialsAtSum (l : Fin d.i) : (evalPolynomialsAtSum T F Δ d l : P) = MvPolynomial.eval₂ T.K'.subtype
     (fun a => ∑ l', (Δ.Fr.M a l' : P) * η (F.h (Fin.cast Δ.em l'))) (d.Y l) := by
   rw [evalPolynomialsAtSum, coe_eval₂_coeffFieldInclusion]

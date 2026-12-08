@@ -34,6 +34,7 @@ theorem algebraMap_maximalIdeal_mem_nonUnitsIn (hb : ChartAxioms Λ) {p : ℕ} {
   rw [e] at this
   exact this
 
+omit [IsNoetherianRing Λ] in
 theorem exists_chart_localization_at_isMaximal_le (hb : ChartAxioms Λ) (hg : GradingProperties Λ) (hid : IdealSheafProperties Λ) {p : ℕ} {mt : ℕ} {t : Fin mt → Λ}
     (hO : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogRegularToricCharts.SncLocusOpen Λ t) (hmax : maximalIdeal Λ = Ideal.span (insert (p : Λ) (Set.range t)))
     {j : ℕ} (F : EquivariantBoundaryVariety Λ K j) (hsc1 : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.BoundaryContainsParameters F t) (hFp : F.p = p) {W U : PointSpace Λ K} (hW : F.IsBlowupModel W)

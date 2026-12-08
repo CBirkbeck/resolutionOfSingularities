@@ -92,6 +92,7 @@ theorem mem_of_mem_pPowerSpan {S : Subfield F} (ht : ∀ i, t i ∈ S) {x : F} (
 omit [CharP F p] in
 theorem monomial_zero : monomial p t 0 = 1 := by simp [monomial]
 
+omit [CharP F p] in
 theorem pow_mem_pPowerSpan {S : Subfield F} {c : F} (hc : c ∈ S) : c ^ p ∈ pPowerSpan p t S := by
   simpa [monomial_zero] using monomial_mul_pow_mem_pPowerSpan (p := p) (t := t) 0 hc
 

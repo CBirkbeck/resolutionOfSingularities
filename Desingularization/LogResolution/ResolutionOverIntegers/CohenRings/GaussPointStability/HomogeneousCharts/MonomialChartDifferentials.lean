@@ -24,6 +24,7 @@ theorem character_symm_mem_adjoin {F : Set K''} (G : Set (Fin r' → ℤ)) (hG :
     have e : ((a + b, (0 : Fin f' → ℤ)) : (Fin r' → ℤ) × (Fin f' → ℤ)) = (a, 0) + (b, 0) := by simp
     rw [e, map_add, H.χ_add]; exact Subalgebra.mul_mem _ ha hb
 
+omit [FaithfulSMul k K''] in
 theorem monomialChart_fg (hE0 : (weightZeroPart (K' := K') E).FG) (hQfg : Q''.FG) (hmem : TorificMonoidEqProdNat H ψ Q'' g) :
     (monomialChart H g).FG := by
   classical

@@ -29,6 +29,7 @@ theorem isPrincipalAt_or_isSncAt_pullback_of_liesOver {X V : PointSpace k K} {π
 theorem isPrincipalAt_or_isSncAt_pullback_of_isGoodOverBase {X V : PointSpace k K} {π : IdealSheaf k K} (hπ : ∀ R ∈ X, IsPrincipalAt π R) (hG : IsGoodOverBase X π V) :
     ∀ R ∈ V, IsPrincipalAt (pullback X π) R ∨ IsSncAt (pullback X π) R := isPrincipalAt_or_isSncAt_pullback_of_liesOver hπ hG.1 hG.2.2.1 hG.2.2.2.1
 
+omit [IsDomain k] in
 theorem isPrincipalAt_boundaryIdeal_of_frameOverBase {K' : Type u} [Field K'] [Algebra k K'] [Algebra K K'] [IsScalarTower k K K'] (B : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.SncBase k K) {l : ℕ}
     (X' : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.FrameOverBase B.F l K') : ∀ R ∈ X'.F.X, IsPrincipalAt X'.F.π R :=
   Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.PrincipalBoundaryIdeal.isPrincipalAt_boundaryIdeal_frameOverBase (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.ToricExtension.chartAxioms k) (fun R hR => (B.snc R hR).2) X'

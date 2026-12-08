@@ -27,6 +27,7 @@ def powerSeriesCoeffsIn (U : Subalgebra k Ω) : Subring (PowerSeries K) where
 
 variable {D : ℕ}
 
+omit [IsUltrametricDist Ω] in
 theorem apply_aeval_mem_powerSeriesCoeffsIn (U : Subalgebra k Ω) (τ : K →ₐ[k] PowerSeries K) (tt : Fin D → K)
     (hτt : ∀ i, τ (tt i) ∈ powerSeriesCoeffsIn U) (p : MvPolynomial (Fin D) k) : τ (MvPolynomial.aeval tt p) ∈ powerSeriesCoeffsIn U := by
   induction p using MvPolynomial.induction_on with

@@ -6,6 +6,7 @@ open Desingularization.LogResolution.BirationalAlgebra.ToricFans (IsFacetFunctio
 universe u
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem isChartPoint_of_mem {V : PointSpace k K} (hV : IsNormalVariety V) {R : Subalgebra k K} (hR : R ∈ V) : IsChartPoint R := by
   obtain ⟨A, hA, hRA, -⟩ := (isOpenSubspace_self hV).2 R hR
   exact ⟨A, hA, hRA⟩

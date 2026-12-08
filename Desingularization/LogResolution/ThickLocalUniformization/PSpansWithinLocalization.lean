@@ -11,11 +11,13 @@ open Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness D
 variable {p : ℕ} [hp : Fact p.Prime] {g F : Type u} [Field g] [Field F] [CharP F p] [Algebra g F]
   {ι ι' : Type} [Fintype ι] [DecidableEq ι] [Fintype ι'] [DecidableEq ι']
 
+omit [CharP F p] in
 theorem hasPBasisComponentsIn_self {T : ι → F} {B : Subalgebra g F} (hT : ∀ i, T i ∈ B) (i : ι) : HasPBasisComponentsIn p T B (T i) := by
   have := hasPBasisComponentsIn_prod_pow (p := p) T B hT (Pi.single i 1)
   rwa [Finset.prod_eq_single i (fun j _ hj => by simp [Pi.single_eq_of_ne hj]) (by simp), Pi.single_eq_same,
     pow_one] at this
 
+omit [CharP F p] in
 theorem hasPBasisComponentsIn_one {T : ι → F} {B : Subalgebra g F} (hT : ∀ i, T i ∈ B) : HasPBasisComponentsIn p T B 1 := by
   simpa using hasPBasisComponentsIn_prod_pow (p := p) T B hT 0
 
@@ -29,6 +31,7 @@ theorem hasPBasisComponentsIn_sum_pMonomial_mul_pow {T : ι → F} {t : ι' → 
   | zero => simpa using hasPBasisComponentsIn_one hT
   | succ n ih => rw [pow_succ]; exact hasPBasisComponentsIn_mul T B hT ih (ht i)
 
+omit [CharP F p] in
 theorem pSpansWithin_of_isRingOfFractionsIn {t : ι → F} {A B : Subalgebra g F} (h : IsRingOfFractionsIn A B) (hA : ∀ a ∈ A, HasPBasisComponentsIn p t B a) :
     PSpansWithin p (B : Set F) t := by
   intro f hf

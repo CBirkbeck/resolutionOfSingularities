@@ -17,10 +17,12 @@ theorem parameterNorm_inv_le_radius (Y : PushedEmbedding X) : Y.ru⁻¹ ≤ X.ρ
   rw [inv_le_iff_one_le_mul₀' Y.ru_pos, mul_comm]
   exact Y.ru_gt.le
 
+omit [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem existsGenericSolution_of_existsSmallSolution (Y : PushedEmbedding X) (h1 : ExistsSmallSolution Y) (h2 : SolutionsGaussOverImage Y) : ExistsGenericSolution Y := fun t => by
   obtain ⟨s, hs, hb⟩ := h1 t
   exact ⟨s, hs, fun i => (hb i).trans (parameterNorm_inv_le_radius Y), h2 t s hs hb⟩
 
+omit [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem existsGenericSolutionInverse_of_existsSmallSolutionSymm (Y : PushedEmbedding X) (h1 : ExistsSmallSolutionSymm Y) (h2 : SolutionsGaussOverSymmImage Y) : ExistsGenericSolutionInverse Y := fun t => by
   obtain ⟨s, hs, hb⟩ := h1 t
   exact ⟨s, hs, fun i => (hb i).trans (parameterNorm_inv_le_radius Y), h2 t s hs hb⟩

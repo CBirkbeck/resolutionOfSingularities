@@ -12,6 +12,7 @@ namespace Desingularization.LogResolution.ExistenceOfResolution.ComponentLogReso
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] {A : Subalgebra k K}
   {r : ℕ} {Q : AddSubmonoid (Fin r → ℤ)} {e : Fin r → Kˣ} {α β : Fin r → ℤ}
 
+omit [FaithfulSMul k K] in
 theorem isPrime_span_unitMonomial_not_mem_face {A : Subalgebra k K} {r : ℕ} {Q : AddSubmonoid (Fin r → ℤ)}
     {e : Fin r → Kˣ} {α β : Fin r → ℤ} (T : IsMonomialChart A Q e α β) {R : Subalgebra k K} (hR : R ∈ spec A) (hαR : unitMonomial e α ∈ nonUnitsIn R)
     (F : AddSubmonoid (Fin r → ℤ)) (hface : ∀ a ∈ Q, ∀ b ∈ Q, a + b ∈ F → a ∈ F)
@@ -106,6 +107,7 @@ theorem isPrime_span_unitMonomial_not_mem_face {A : Subalgebra k K} {r : ℕ} {Q
     have h5 := WithTop.coe_le_coe.1 h4
     simp only [M] at h5; omega
 
+omit [FaithfulSMul k K] in
 theorem exists_isUnitIn_div_pow_of_mem (T : IsMonomialChart A Q e α β) {ξ : Subalgebra k K} (hξA : ξ ∈ spec A) (hαξ : unitMonomial e α ∈ nonUnitsIn ξ)
     {φ : (Fin r → ℤ) →+ ℤ} (hφ0 : ∀ q ∈ Q, 0 ≤ φ q) {g : K} (hgξ : g ∈ ξ)
     (hU4 : ∀ b, IsUnitIn ξ (unitMonomial e b / g ^ (φ b)))

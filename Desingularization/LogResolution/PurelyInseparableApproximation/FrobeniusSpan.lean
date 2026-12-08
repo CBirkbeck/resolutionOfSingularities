@@ -78,6 +78,7 @@ lemma inFrobeniusSpan_mul {a b : K} (ha : InFrobeniusSpan (p ^ D) y a) (hb : InF
   rw [this]
   exact inFrobeniusSpan_monomial_mul_pow _ _
 
+omit [CharP K p] in
 lemma inFrobeniusSpan_one : InFrobeniusSpan (p ^ D) y (1 : K) := by
   simpa using inFrobeniusSpan_monomial_mul_pow (y := y) (D := D) (fun _ => 0) 1
 
@@ -88,6 +89,7 @@ lemma inFrobeniusSpan_pow {a : K} (ha : InFrobeniusSpan (p ^ D) y a) (e : ℕ) :
     rw [pow_succ]
     exact inFrobeniusSpan_mul ih ha
 
+omit [CharP K p] in
 lemma inFrobeniusSpan_pow_char_pow (f : K) : InFrobeniusSpan (p ^ D) y (f ^ p ^ D) := by
   simpa using inFrobeniusSpan_monomial_mul_pow (y := y) (D := D) (fun _ => 0) f
 

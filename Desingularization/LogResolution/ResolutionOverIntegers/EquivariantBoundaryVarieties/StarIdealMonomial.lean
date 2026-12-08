@@ -21,6 +21,7 @@ theorem isMonomialIdealAt_of_eq_spanIn (π J : IdealSheaf k K) (R : Subalgebra k
     have := Submodule.span_le.mpr hsub
     exact this hx
 
+omit [FaithfulSMul k K] in
 theorem isMonomialIdealAt_starIdeal (V : PointSpace k K) (π : IdealSheaf k K) (η : Subalgebra k K) (w : components V π η → ℚ) (N : ℕ)
     (R : Subalgebra k K) : IsMonomialIdealAt π (starIdeal V π η w N) R :=
   isMonomialIdealAt_of_eq_spanIn π _ R
@@ -33,6 +34,7 @@ def idealOfSpan (R : Subalgebra k K) (T : Set K) : Ideal R :=
 omit [FaithfulSMul k K] in
 theorem mem_idealOfSpan {R : Subalgebra k K} {T : Set K} (x : R) : x ∈ idealOfSpan R T ↔ (x : K) ∈ spanIn R T := Iff.rfl
 
+omit [FaithfulSMul k K] in
 theorem mem_radicalIn_iff {R : Subalgebra k K} {T : Set K} (x : R) : (x : K) ∈ radicalIn R T ↔ x ∈ (idealOfSpan R T).radical := by
   constructor
   · rintro ⟨-, n, hn⟩
@@ -91,6 +93,7 @@ theorem one_mem_boundaryMonoid {π : IdealSheaf k K} {R : Subalgebra k K} (hπ :
   rw [pow_one]
   exact Submodule.mem_span_singleton.mpr ⟨⟨f, hfR⟩, by change f * 1 = f; rw [mul_one]⟩
 
+omit [FaithfulSMul k K] in
 theorem pow_mem_boundaryMonoid {π : IdealSheaf k K} {R : Subalgebra k K} {m : K} (hπ : π R ⊆ R) (hm : m ∈ boundaryMonoid π R) (n : ℕ) :
     m ^ n ∈ boundaryMonoid π R := by
   induction n with

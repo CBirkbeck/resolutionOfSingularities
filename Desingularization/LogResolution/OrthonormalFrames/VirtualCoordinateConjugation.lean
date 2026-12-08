@@ -151,6 +151,7 @@ omit [IsUltrametricDist Q] in
 lemma isIsometric_symm (g : Q ≃ₐ[k] Q) (hg : IsIsometric g) : IsIsometric (g.symm : Q → Q) := fun x => by
   have := hg (g.symm x); rw [AlgEquiv.apply_symm_apply] at this; exact this.symm
 
+omit [IsUltrametricDist Q] in
 lemma subst_map_comp_eq_X {ι : Type} [Fintype ι] [DecidableEq ι] (g : Q ≃ₐ[k] Q) (F : ι → MvPowerSeries ι Q)
     (hF : jacobianAtOrigin F ≠ 0)
     (τ τ₂ : ι → MvPowerSeries ι Q) (hτ : ∀ m, constantCoeff (τ m) = 0) (hτ₂ : ∀ m, constantCoeff (τ₂ m) = 0)

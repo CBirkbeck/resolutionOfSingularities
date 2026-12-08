@@ -20,6 +20,7 @@ theorem evalPoint_comp_scaledMapToValuationInteger {R : Subring K} (hR : R ≤ v
   unfold scaledMapToValuationInteger
   rw [← RingHom.comp_assoc, Desingularization.HenselianFunctions.Overconvergence.evalPoint_comp_scaleVars, Desingularization.HenselianFunctions.Overconvergence.evalPoint_comp_map]
 
+omit [IsUltrametricDist F] [CompleteSpace F] [IsAlgClosed F] in
 theorem isHenselianMap_comp_scaledMapToValuationInteger {R : Subring K} (hR : R ≤ v.integer) (hγ : γg.toSubring ≤ R) {m : ℕ} (μ : v.integer) :
     IsHenselianMap (F := F) (groundPolynomial γg v.integer m) (groundPolynomial γg R m) (Desingularization.HenselianFunctions.maximalIdealMvPolynomial v v.integer m) (Desingularization.HenselianFunctions.maximalIdealMvPolynomial v R m) C C (fun ω => ω.comp (scaledMapToValuationInteger hR μ)) := by
   refine isHenselianMap_comp_ringHom _ (fun p hp => ?_) (fun c => ⟨Subring.inclusion hR c, by simp [scaledMapToValuationInteger, Desingularization.HenselianFunctions.scaleVars]⟩)

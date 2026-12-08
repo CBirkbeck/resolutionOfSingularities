@@ -30,6 +30,7 @@ theorem exists_homogeneous_span_map_eq_of_map_eq_span_singleton [IsLocalRing Rl]
 variable [IsDomain A] (q : Ideal A) [q.IsPrime] [IsLocalization.AtPrime Rl q] [IsLocalRing Rl]
   [IsNoetherianRing Rl]
 
+omit [IsNoetherianRing Rl] in
 theorem exists_homogeneous_associated_of_map_eq_span_prod_pow {m : ℕ} (x : Fin m → Rl) (α : Fin m → ℕ) (hreg : IsRegularLocalRing Rl)
     (hx : ∀ i, x i ∈ maximalIdeal Rl)
     (hli : LinearIndependent (ResidueField Rl) (fun i => (maximalIdeal Rl).toCotangent ⟨x i, hx i⟩))

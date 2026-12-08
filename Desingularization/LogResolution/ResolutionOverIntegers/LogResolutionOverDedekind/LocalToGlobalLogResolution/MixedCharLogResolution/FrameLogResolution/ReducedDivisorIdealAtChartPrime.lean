@@ -17,6 +17,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModificatio
 section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem pullback_subset_of_dominates (W : PointSpace k K) (J : IdealSheaf k K) {R₀ R : Subalgebra k K} (hd : Dominates R R₀) :
     pullback W J R₀ ⊆ pullback W J R := by
   intro f hf

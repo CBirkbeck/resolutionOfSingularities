@@ -26,6 +26,7 @@ theorem stalkToFunctionField_surjective : Function.Surjective (stalkToFunctionFi
 
 variable {ρ}
 
+omit [IsClosedImmersion ι] in
 theorem ker_stalkToFunctionField_le (hρ : IsResidueMap _ ρ) : RingHom.ker (stalkToFunctionField ι) ≤ RingHom.ker (stalkToResidueField M ι ρ) := by
   intro a ha
   rw [RingHom.mem_ker] at ha ⊢
@@ -61,6 +62,7 @@ theorem functionFieldHom_stalkMap (hρ : IsResidueMap _ ρ) (y : Y) (a : S.presh
   exact (Scheme.Hom.stalkSpecializes_stalkMap_apply ι (genericPoint Y) y
     ((genericPoint_spec Y).specializes (Set.mem_univ y)) a).symm
 
+omit [IsClosedImmersion ι] in
 theorem stalkToResidueField_algebraMap (c : k) (a : S.presheaf.stalk (ι.base (genericPoint Y)))
     (ha : stalkToField M _ a = algebraMap k K c) : stalkToResidueField M ι ρ a = algebraMap k KH c := by
   rw [stalkToResidueField_apply, ← ρ.commutes c]

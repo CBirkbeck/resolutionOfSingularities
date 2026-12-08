@@ -46,6 +46,7 @@ theorem chartIndex_isDominatedBy_of_isDominatedBy {C : MonomialChart (normValuat
   rw [S.eA.apply_symm_apply]
   exact S.isDominatedBy_trans D.top hC
 
+omit [Desingularization.PerfectBaseField k] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem mem_productChartRing_of_isDominatedBy {C : MonomialChart (normValuation Ω) K} (hC : D.Ctop.IsDominatedBy C) : ∀ x ∈ productChartRing D.baseChart a, x ∈ productChartRing C a := by
   intro x hx
   have h1 := ((D.baseIdentification).mem ⟨x, mem_adjoinTuple_of_mem_productChartRing _ x hx⟩).2 hx

@@ -76,12 +76,14 @@ section
 variable {E : Type u} [NormedField E] [IsUltrametricDist E] {n : ℕ}
   {T : E →+* MvPowerSeries (Fin n) E} (hT0 : ∀ x, constantCoeff (T x) = x)
 
+omit [IsUltrametricDist E] in
 lemma constantCoeff_subst_axisLine {i₀ : Fin n} (c : E) {D : Fin n → MvPowerSeries (Fin n) E}
     (hD0 : ∀ i, constantCoeff (D i) = 0) (i : Fin n) :
     constantCoeff (subst (axisLine i₀ c) (D i)) = 0 := by
   rw [constantCoeff_subst_of_constantCoeff_eq_zero (constantCoeff_axisLine i₀ c), hD0]
 
 include hT0 in
+omit [IsUltrametricDist E] in
 lemma coeff_zero_flowMap (z : Fin n → PowerSeries E) (hz : ∀ i, constantCoeff (z i) = 0) (x : E) :
     PowerSeries.coeff 0 (flowMap T z hz x) = x := by
   show coeff (Finsupp.single () 0) _ = _
@@ -96,16 +98,19 @@ lemma norm_coeff_flowMap_le (hTle : ∀ x I, ‖coeff I (T x)‖ ≤ ‖x‖) (z
   exact norm_coeff_subst_le hz (fun s e => by rw [Finsupp.unique_single e]; exact hz1 s _) (T x)
     (norm_nonneg x) (hTle x) (Finsupp.single () m)
 
+omit [IsUltrametricDist E] in
 lemma flowMap_eq_C_of_eq_C (z : Fin n → PowerSeries E) (hz : ∀ i, constantCoeff (z i) = 0) (x : E)
     (hx : T x = C x) : flowMap T z hz x = PowerSeries.C x := by
   rw [flowMap_apply, hx, subst_C]; rfl
 
+omit [IsUltrametricDist E] in
 lemma flowMap_eq_C_add_of_eq_C_add_X (z : Fin n → PowerSeries E) (hz : ∀ i, constantCoeff (z i) = 0) (u : E) (m : Fin n)
     (hu : T u = C u + X m) : flowMap T z hz u = PowerSeries.C u + z m := by
   rw [flowMap_apply, hu, ← substAlgHom_apply (hasSubst_of_constantCoeff_zero hz), map_add,
     substAlgHom_apply, substAlgHom_apply, subst_C, subst_X (hasSubst_of_constantCoeff_zero hz)]
   rfl
 
+omit [IsUltrametricDist E] in
 lemma subst_subst_axisLine_scaledTaylorSystem {bv : Fin n → E} {κ c : E} {i₀ : Fin n} {D : Fin n → MvPowerSeries (Fin n) E}
     (hD0 : ∀ i, constantCoeff (D i) = 0) (hDE : ∀ m, subst D (scaledTaylorSystem T bv κ m) = X m) (m : Fin n) :
     subst (fun i => subst (axisLine i₀ c) (D i)) (scaledTaylorSystem T bv κ m) = axisLine i₀ c m := by

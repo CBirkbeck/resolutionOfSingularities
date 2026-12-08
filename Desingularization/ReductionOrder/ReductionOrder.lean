@@ -69,11 +69,13 @@ lemma reductionOrder_add (x y : PowerSeries P) : min (reductionOrder x) (reducti
     · rw [h]; exact (min_le_left _ _).trans (low x hx)
     · rw [h]; exact (min_le_right _ _).trans (low y hy)
 
+omit [IsUltrametricDist P] in
 lemma reductionOrder_eq_zero_iff {x : PowerSeries P} : reductionOrder x = 0 ↔ 1 ≤ ‖constantCoeff x‖ := by
   have := reductionOrder_eq_coe_iff (x := x) (m := 0)
   simp only [Nat.cast_zero, not_lt_zero, false_implies, implies_true, and_true, coeff_zero_eq_constantCoeff_apply] at this
   exact this
 
+omit [IsUltrametricDist P] in
 lemma isCloseCoeffwise_zero_iff {x : PowerSeries P} : IsCloseCoeffwise x 0 ↔ reductionOrder x = ⊤ := by
   rw [reductionOrder_eq_top_iff]; simp [IsCloseCoeffwise]
 

@@ -51,6 +51,7 @@ theorem apply_mul_apply_inclusion_eq_of_eq_div (π₁ : localizationAtCenterSuba
   show (f : Ω) * (h : Ω) = (g : Ω)
   rw [hf, div_mul_cancel₀ _ (ne_zero_of_norm_eq_one hh)]
 
+omit [IsUltrametricDist Ω] in
 theorem apply_div_eq_of_div_eq (φ : B →ₐ[k] Ω) {g h g' h' : B} (hh : ‖(h : Ω)‖ = 1) (hh' : ‖(h' : Ω)‖ = 1)
     (q : ‖φ h‖ = 1) (q' : ‖φ h'‖ = 1) (he : (g : Ω) / (h : Ω) = (g' : Ω) / (h' : Ω)) :
     φ g / φ h = φ g' / φ h' := by

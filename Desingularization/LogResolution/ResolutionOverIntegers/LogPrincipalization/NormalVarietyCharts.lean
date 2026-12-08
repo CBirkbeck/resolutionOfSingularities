@@ -42,6 +42,7 @@ theorem sectionsToField_baseToSections (U : S.Opens) (h : genericPoint S ∈ U) 
   rw [CommRingCat.comp_apply, TopCat.Presheaf.germ_res_apply]
   rfl
 
+omit [FaithfulSMul k K] in
 theorem fg_chart {U : S.Opens} (hU : IsAffineOpen U) (h : genericPoint S ∈ U) : (chart M U h).FG := by
   have H := HasRingHomProperty.appLE (P := @LocallyOfFiniteType) M.s M.ft ⟨⊤, isAffineOpen_top _⟩ ⟨U, hU⟩ (by simp)
   have hft : (baseToSections M U).FiniteType :=
@@ -66,7 +67,9 @@ theorem exists_isAffineOpen_mem (x : S) : ∃ U : S.Opens, IsAffineOpen U ∧ x 
   exact ⟨U, hU, hxU⟩
 
 noncomputable def affineNeighborhood (x : S) : S.Opens := (exists_isAffineOpen_mem x).choose
+omit [IsIntegral S] in
 theorem isAffineOpen_affineNeighborhood (x : S) : IsAffineOpen (affineNeighborhood x) := (exists_isAffineOpen_mem x).choose_spec.1
+omit [IsIntegral S] in
 theorem mem_affineNeighborhood (x : S) : x ∈ affineNeighborhood x := (exists_isAffineOpen_mem x).choose_spec.2
 end AffineCharts
 

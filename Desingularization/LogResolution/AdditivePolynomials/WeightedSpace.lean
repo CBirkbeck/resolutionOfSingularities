@@ -143,9 +143,11 @@ lemma MemWeightedSpace.of_finite {R ε : ℝ} {f : MvPowerSeries (Fin m ⊕ Fin 
   rw [show coeff I f = 0 from h0, norm_zero, zero_mul] at hI'
   linarith
 
+omit [IsUltrametricDist E] in
 lemma MemWeightedSpace.zero {R ε : ℝ} : MemWeightedSpace R ε (0 : MvPowerSeries (Fin m ⊕ Fin M1) E) :=
   MemWeightedSpace.of_finite (by simp)
 
+omit [IsUltrametricDist E] in
 lemma MemWeightedSpace.const {R ε : ℝ} (c : E) : MemWeightedSpace R ε (MvPowerSeries.C c : MvPowerSeries (Fin m ⊕ Fin M1) E) := by
   classical
   refine MemWeightedSpace.of_finite ((Set.finite_singleton 0).subset fun I hI => ?_)
@@ -155,6 +157,7 @@ lemma MemWeightedSpace.const {R ε : ℝ} (c : E) : MemWeightedSpace R ε (MvPow
 lemma MemWeightedSpace.one {R ε : ℝ} : MemWeightedSpace R ε (1 : MvPowerSeries (Fin m ⊕ Fin M1) E) := by
   simpa using (MemWeightedSpace.const (R := R) (ε := ε) (m := m) (M1 := M1) (1 : E))
 
+omit [IsUltrametricDist E] in
 lemma MemWeightedSpace.monomial_X {R ε : ℝ} (i : Fin m ⊕ Fin M1) : MemWeightedSpace R ε (MvPowerSeries.X i : MvPowerSeries (Fin m ⊕ Fin M1) E) := by
   classical
   refine MemWeightedSpace.of_finite ((Set.finite_singleton (Finsupp.single i 1)).subset fun I hI => ?_)

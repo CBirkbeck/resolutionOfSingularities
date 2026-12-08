@@ -72,6 +72,7 @@ noncomputable def taylorPointHom {a : Fin j → H} (ha : ∀ m, ‖a m‖ < 1) :
 
 variable {a : Fin j → H} (ha : ∀ m, ‖a m‖ < 1)
 
+omit [IsUltrametricDist E] in
 lemma taylorPointHom_apply (x : E) : taylorPointHom htle hS ha x = evalTsum a (map S (tay x)) := rfl
 
 lemma taylorPointHom_apply_of_taylor_eq {u : Fin j → E} (htu : ∀ m, tay (u m) = C (u m) + X m) (m : Fin j) :
@@ -79,6 +80,7 @@ lemma taylorPointHom_apply_of_taylor_eq {u : Fin j → E} (htu : ∀ m, tay (u m
   rw [taylorPointHom_apply, htu, map_add, map_C, map_X,
     PolydiscSeriesComposition.evalTsum_add ha (PolydiscSeriesComposition.hasBoundedCoeffs_C _) (PolydiscSeriesComposition.hasBoundedCoeffs_X _), PolydiscSeriesComposition.evalTsum_C, PolydiscSeriesComposition.evalTsum_X]
 
+omit [IsUltrametricDist E] in
 lemma norm_taylorPointHom_le (x : E) : ‖taylorPointHom htle hS ha x‖ ≤ ‖x‖ :=
   (PolydiscSeriesComposition.norm_evalTsum_le_supNorm (fun m => (ha m).le) _ (hasBoundedCoeffs_map htle hS x)).trans
     (PolydiscSeriesComposition.supNorm_le (norm_nonneg _) fun I => by rw [coeff_map, hS]; exact htle x I)

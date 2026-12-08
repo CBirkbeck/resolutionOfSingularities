@@ -48,6 +48,7 @@ noncomputable def transportedPoint (hT : ∀ h ∈ H₀, φ h ∈ T) (Γ : T →
     (Algebra.adjoin k (H₀ : Set L)).map ϑ →ₐ[k] Ω :=
   (Γ.comp (restrictAdjoin φ H₀ T hT)).comp (adjoinEquivMap ϑ H₀).symm.toAlgHom
 
+omit [IsUltrametricDist Ω] in
 theorem transportedPoint_adjoinEquivMap (hT : ∀ h ∈ H₀, φ h ∈ T) (Γ : T →ₐ[k] Ω) (x : Algebra.adjoin k (H₀ : Set L)) :
     transportedPoint φ ϑ H₀ T hT Γ (adjoinEquivMap ϑ H₀ x) = Γ ⟨φ x, adjoin_le_comap φ H₀ T hT x.2⟩ := by
   show Γ (restrictAdjoin φ H₀ T hT ((adjoinEquivMap ϑ H₀).symm (adjoinEquivMap ϑ H₀ x))) = _

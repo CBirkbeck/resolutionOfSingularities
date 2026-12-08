@@ -39,6 +39,7 @@ omit [IsAlgClosed C] in
 theorem mem_artinSchreierRange_iff {Q : C[X]} : Q ∈ artinSchreierRange p C ↔ ∃ R : C[X], R ^ p - R = Q := by
   simp [artinSchreierRange, frobenius_def]
 
+omit [IsAlgClosed C] in
 theorem pow_sub_self_mem_artinSchreierRange (R : C[X]) : R ^ p - R ∈ artinSchreierRange p C := mem_artinSchreierRange_iff.mpr ⟨R, rfl⟩
 
 theorem C_mem_artinSchreierRange (a : C) : Polynomial.C a ∈ artinSchreierRange p C := by

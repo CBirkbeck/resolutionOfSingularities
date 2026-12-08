@@ -176,6 +176,7 @@ omit [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRi
 theorem mem_closure_iff {S : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) h.KH} : S ∈ h.closure ↔ ∃ A : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K, Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsNormalAffineChart A ∧
     spec A ⊆ h.Wa ∧ A ≤ h.O ∧ S ∈ spec (residueSubalgebra h.O h.ρ A) := Iff.rfl
 
+omit [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) K] [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem exists_mem_modelSpace_center_of_mem_closure {S : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) h.KH} (hS : S ∈ h.closure) {V : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) h.KH} (hV : IsValuationSubalgebra V)
     (hd : Dominates V S) : ∃ c ∈ h.Wa, Dominates (compositeValuationRing h.O h.ρ V) c ∧ c ≤ h.O ∧ S = residueSubalgebra h.O h.ρ c := by
   have hb := Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.NormalizedBlowupProperties.specAxioms.{u} p

@@ -39,6 +39,7 @@ omit [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ] in
 theorem localSeminorm_ext {L : Type u} [Field L] [Algebra Λ L] {w w' : LocalSeminorm Λ L} (hR : w.R = w'.R) (hv : w.v = w'.v) : w = w' := by
   cases w; cases w'; cases hR; cases hv; rfl
 
+omit [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ] in
 theorem eq_of_over_of_over {S : EmbeddedPointData.{u} Λ p e t} {XT : BlowupTorsorTower S} {j : ℕ} {H : BundledBoundaryVariety.{u} Λ p t j} (xm : TowerGenericPoint XT H)
     {w' : LocalSeminorm Λ (XT.KT j)} (hw' : w'.R ∈ (XT.FX j).X) {w1 w2 : LocalSeminorm Λ H.K} (h1 : w1.R ∈ H.F.X) (h2 : w2.R ∈ H.F.X)
     (o1 : Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.PointOverResidue xm.η xm.ρ w1 w') (o2 : Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.PointOverResidue xm.η xm.ρ w2 w') : w1 = w2 := by

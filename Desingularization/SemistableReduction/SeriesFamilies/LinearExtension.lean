@@ -45,6 +45,7 @@ theorem coeff_evalCoeffsRingHom [DecidableEq σ] (τ : K →+* MvPowerSeries σ 
       rw [hpq] at this; exact add_right_cancel this
     · exact hpq
 
+omit [Finite σ] in
 theorem evalCoeffsRingHom_eq_linearExtension (τ : K →+* MvPowerSeries σ K) (F : MvPowerSeries σ K) : evalCoeffsRingHom τ F = linearExtension (⇑τ) F := by
   classical
   ext d

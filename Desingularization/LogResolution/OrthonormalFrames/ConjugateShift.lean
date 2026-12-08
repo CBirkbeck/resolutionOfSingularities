@@ -81,6 +81,7 @@ omit [CompleteSpace E.Q] in
 lemma norm_conjugateShift_le (m : Fin j) : ‖conjugateShift (Y := Y) E σ m‖ ≤ uniformConst D :=
   (norm_sub_le_uniformConst_mul_of_mem_coeffField D E σ hσ (Y.uj m).2).trans (mul_le_of_le_one_right (uniformConst_nonneg D) (norm_coeffCoords_le_one m))
 
+omit [CompleteSpace E.Q] in
 lemma norm_conjugateShift_lt_one (m : Fin j) : ‖conjugateShift (Y := Y) E σ m‖ < 1 := (norm_conjugateShift_le D E σ hσ m).trans_lt (uniformConst_lt_one D)
 
 lemma evalHom_conjugateShift_of_mem_coeffField (hUU : FiberSystems.RingHomUniqueAndDisplaced.{u} p) {x : P} (hx : x ∈ Y.Kj) :

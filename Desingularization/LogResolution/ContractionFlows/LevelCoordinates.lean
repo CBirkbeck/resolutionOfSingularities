@@ -29,6 +29,7 @@ lemma coeffNormLeOne_levelMaps (T : ArtinSchreierTower j P) (l : ℕ) (m : Fin j
 omit [IsUltrametricDist P] in
 lemma norm_artinSchreierParam_le_one (T : ArtinSchreierTower j P) (l : ℕ) : ‖T.π l‖ ≤ 1 := (T.π_lt l).2.le
 
+omit [IsUltrametricDist P] in
 lemma constantCoeff_nextLevelMap (hp : 0 < p) (T : ArtinSchreierTower j P) (l : ℕ) (m : Fin j) : constantCoeff (nextLevelMap p T l m) = 0 :=
   constantCoeff_artinSchreierConj hp (constantCoeff_levelMaps T (l + 1)) _ _ m
 

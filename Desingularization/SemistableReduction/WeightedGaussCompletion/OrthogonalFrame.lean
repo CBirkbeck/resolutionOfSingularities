@@ -46,6 +46,7 @@ theorem det_mem_of_forall_mem (T : Subfield K) {n : ℕ} (A : Matrix (Fin n) (Fi
   rw [Matrix.det_apply']
   exact T.sum_mem fun p _ => T.mul_mem (intCast_mem T _) (T.prod_mem fun i _ => hA _ _)
 
+omit [IsUltrametricDist K] [CompleteSpace K] in
 theorem inv_apply_mem_of_forall_mem (T : Subfield K) {n : ℕ} (A : Matrix (Fin n) (Fin n) K) (hA : ∀ i j, A i j ∈ T) :
     ∀ i j, A⁻¹ i j ∈ T := by
   intro i j

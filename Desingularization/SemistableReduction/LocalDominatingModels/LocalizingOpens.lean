@@ -16,6 +16,7 @@ theorem idealNorm_pos (L : LocalAlgebraInputs k) {A : LocalizedFrame k} {J : Des
   obtain ⟨R₀, C⟩ := exists_hasUniqueCenter L.resolutionHypotheses_of_logRegularChartProperties hw
   exact (C.exists_eq_idealNorm_and_pos_and_le L.resolutionHypotheses_of_logRegularChartProperties hJ).2.1
 
+omit [Desingularization.PerfectBaseField k] in
 theorem modelBoundsTaylorNorm_powIdeal (C : NormCalculus k) {A : LocalizedFrame k} {s a : Desingularization.LogRegularModels.IdealSheaf k A.K} (hs : A.F.IsAdmissibleIdeal A.space s) (ha : A.F.IsAdmissibleIdeal A.space a) {w : A.Point}
     (hw : w ∈ A.F.tube A.space) (h : A.ModelBoundsTaylorNorm s a w) (n : ℕ) : A.ModelBoundsTaylorNorm s (powIdeal a n) w := by
   have o := C.see.ops A s a a hs ha ha w hw

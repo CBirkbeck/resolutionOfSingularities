@@ -15,6 +15,7 @@ theorem isNormal_and_isLocal_of_mem_normalizedBlowup (L : CommutativeAlgebraHypo
   obtain ⟨h1, h2, -⟩ := L.base.pt ⟨A', hA, hs⟩
   exact ⟨h2, h1⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isPrincipalAt_pullback_iff_torificIdeal (L : CommutativeAlgebraHypotheses k) (C : OrderCalculus k) {a b r : IdealSheaf k A.K} {Ξ X₁ X₂ X₃ : IdealSheaf k B.K} {d : ℕ}
     (m : MemberModels A B i μ M a b Ξ X₁ X₂ X₃ d r) {u : B.Point} {w : A.Point} {R₀ R₁ R' R'' : Subalgebra k B.K}
     (t : WallPointCenters A B i μ M a b Ξ X₁ X₂ X₃ r u w R₀ R₁ R' R'') {S : Subalgebra k B.K} (hN : BirationalSubalgebras.IsNormal S)

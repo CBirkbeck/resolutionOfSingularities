@@ -13,6 +13,7 @@ variable {k K : Type u} [CommRing k] [IsLocalRing k] [Field K] [Algebra k K] [Fa
 omit [IsLocalRing k] [FaithfulSMul k K] [Fact (Nat.Prime p)] in
 theorem unitMonomial_mem (T : ToricAdicChart p A Q e α β) {q : Fin r → ℤ} (hq : q ∈ Q) : unitMonomial e q ∈ A := T.emem q hq
 
+omit [IsLocalRing k] [FaithfulSMul k K] [Fact (Nat.Prime p)] in
 theorem unitMonomial_mem_of_mem_spec (T : ToricAdicChart p A Q e α β) {R : Subalgebra k K} (hR : R ∈ spec A) {q : Fin r → ℤ}
     (hq : q ∈ Q) : unitMonomial e q ∈ R := by
   obtain ⟨P, -, rfl⟩ := hR

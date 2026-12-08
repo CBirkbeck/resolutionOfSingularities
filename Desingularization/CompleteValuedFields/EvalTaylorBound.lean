@@ -14,6 +14,7 @@ theorem monomialEval_add_single (x : Fin j → K) (J : Fin j →₀ ℕ) (n : Fi
   rw [Finsupp.prod_add_index' (fun _ => pow_zero _) (fun _ _ _ => pow_add _ _ _)]
   simp [Finsupp.prod_single_index]
 
+omit [IsUltrametricDist K] in
 theorem leibniz_monomialEval_add_single (x : Fin j → K) (J : Fin j →₀ ℕ) (m n : Fin j) :
     (((J + Finsupp.single n 1 : Fin j →₀ ℕ) m : ℕ) : K) * monomialEval x (J + Finsupp.single n 1 - Finsupp.single m 1) =
       x n * ((J m : K) * monomialEval x (J - Finsupp.single m 1)) + (if m = n then monomialEval x J else 0) := by
@@ -111,6 +112,7 @@ theorem norm_tsum_le_of_forall_norm_le {ι : Type*} [Nonempty ι] (u : ι → K)
     ‖∑' J, u J‖ ≤ B :=
   (IsUltrametricDist.norm_tsum_le _).trans (ciSup_le hu)
 
+omit [IsUltrametricDist K] in
 theorem evalTsum_formalPartialDeriv (F : MvPowerSeries (Fin j) K) (a : Fin j → K) (m : Fin j) :
     evalTsum a (formalPartialDeriv m F) = ∑' J, coeff J F * ((J m : K) * monomialEval a (J - Finsupp.single m 1)) := by
   rw [evalTsum_eq_tsum]

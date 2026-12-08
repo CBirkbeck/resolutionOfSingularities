@@ -128,6 +128,7 @@ omit [IsUltrametricDist E] in
 lemma coeff_hasseDeriv (I J : σ →₀ ℕ) (f : MvPowerSeries σ E) :
     coeff J (hasseDeriv I f) = (∏ s, ((J s + I s).choose (I s) : E)) * coeff (J + I) f := rfl
 
+omit [IsUltrametricDist E] in
 lemma constantCoeff_hasseDeriv (I : σ →₀ ℕ) (f : MvPowerSeries σ E) :
     constantCoeff (hasseDeriv I f) = coeff I f := by
   rw [← coeff_zero_eq_constantCoeff_apply, coeff_hasseDeriv]

@@ -6,6 +6,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem GoodIdealOnSquareExists.logBlowupLiftsToCube_of_monomialsMapToCube (L : BallAppending.CommutativeAlgebraHypotheses k) (hCC : CentersOnCubesAndBlowups k) (hMC : GoodIdealOnSquareExists.MonomialsMapToCube k) : GoodIdealOnSquareExists.LogBlowupLiftsToCube k := by
   intro A B i ι _ v N hcube s s' w ζ R S R' S' hs hs' _hw hζ hres hR hS _hgood hLogBlowupPoint hR' hS'
   have hB := L.base

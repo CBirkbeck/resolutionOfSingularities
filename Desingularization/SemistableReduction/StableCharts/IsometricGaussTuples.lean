@@ -184,6 +184,7 @@ theorem exists_eq_div_of_le_adjoin_range {A : Type u} [CommRing A] [Algebra k A]
   · exact ⟨0, 1, by simp, by simp [h0]⟩
   · exact ⟨g, h, h0, rfl⟩
 
+omit [IsUltrametricDist Ω] in
 theorem adjoinTuple_algHom_mem {F : IntermediateField k Ω} {m : ℕ} {b : Fin m → Ω} (φ : adjoinTuple F b →ₐ[k] Ω)
     (M : IntermediateField k Ω) (hF : ∀ (f : F) (f' : adjoinTuple F b), (f : Ω) = f' → φ f' ∈ M)
     (hb : ∀ i (f' : adjoinTuple F b), (f' : Ω) = b i → φ f' ∈ M) : ∀ x, φ x ∈ M := by

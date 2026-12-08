@@ -59,6 +59,7 @@ theorem exists_bound_neg_le (s : Finset (Fin j → ℤ)) : ∃ M : ℕ, ∀ l �
   have h2 : -(l i) ≤ ((-(l i)).toNat : ℤ) := Int.self_le_toNat _
   omega
 
+omit [FaithfulSMul k K] in
 theorem evalPolynomial_monomial {R : Subalgebra k K} (e : Fin j →₀ ℕ) (r : R) :
     evalPolynomial R (MvPolynomial.monomial e r) = algebraMap K (RationalFunctionField K j) (r : K) * Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.TorusInvariantNormalization.laurentMonomial (expToDegree e) := by
   rw [evalPolynomial_eq_algebraMap_map, map_monomial, algebraMap_monomial]; rfl

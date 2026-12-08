@@ -31,6 +31,7 @@ lemma coe_fallingBinomial_eq_prod (S : Desingularization.NonarchimedeanAnalysis.
   show (h : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) - ((k : BoundedSeries j P) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) * ((S.π : BoundedSeries j P) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = _
   rw [hπS, show ((k : BoundedSeries j P) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = C (k : P) from by rw [map_natCast]; rfl, ← map_mul]
 
+omit [CharP P p] in
 lemma IsPeriodicContraction.coe_π (H : IsPeriodicContraction p τ a₀) : ((H.ordP.π : BoundedSeries j P) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = C (constantCoeff (τ a₀)) := by
   show ((algebraMap P (BoundedSeries j P) (constantCoeff (τ a₀)) : BoundedSeries j P) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = _
   rw [Subalgebra.coe_algebraMap, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.algebraMap_mvPowerSeries_eq_C]

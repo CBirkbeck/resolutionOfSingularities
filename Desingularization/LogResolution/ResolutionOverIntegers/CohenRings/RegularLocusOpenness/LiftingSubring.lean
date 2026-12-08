@@ -37,6 +37,7 @@ theorem exists_mem_liftingSubring_coeff_zero_eq (hs : Desingularization.LogResol
   · have := sub_mem_verschiebungIdeal_iff.1 (hL 0) 0 (Nat.zero_lt_one)
     rw [this, hf0]; rfl
 
+omit [CharP R p] in
 theorem coeff_zero_eq_of_sub_mem_verschiebungIdeal {k : ℕ} {x y : WittVector p R} (h : x - y ∈ verschiebungIdeal p R (k + 1)) :
     x.coeff 0 = y.coeff 0 :=
   sub_mem_verschiebungIdeal_iff.1 h 0 (Nat.succ_pos k)

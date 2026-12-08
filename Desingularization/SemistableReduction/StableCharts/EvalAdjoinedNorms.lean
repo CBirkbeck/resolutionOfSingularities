@@ -44,6 +44,7 @@ theorem norm_powerSeriesCoeff_inv_mul_pow_lt {E : IntermediateField k Ω} (τ : 
 section
 variable {L : IntermediateField k Ω} {m : ℕ} {b : Fin m → Ω} {r : Fin m → ℝ≥0}
 
+omit [IsUltrametricDist Ω] in
 theorem evalAdjoined_eq_sum (p : MvPolynomial (Fin m) L) :
     evalAdjoined b p = ∑ d ∈ p.support, baseInclusion b (p.coeff d) * ∏ i, adjoinedElement b i ^ d i := by
   simp [evalAdjoined, MvPolynomial.eval₂_eq']

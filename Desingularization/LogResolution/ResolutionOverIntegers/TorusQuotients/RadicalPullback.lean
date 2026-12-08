@@ -60,6 +60,7 @@ theorem spanIn_image_subset_radicalIn_pullToExtension (hv : VarietyProperties k)
   rw [← map_pow]
   exact Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.TorsorLogResolution.TorsorChart.algebraMap_mem_spanIn_image_of_le_comapBase hdx.1 hn
 
+omit [FaithfulSMul k K'] in
 theorem pullToExtension_eq_spanIn_singleton_of_eq (hv : VarietyProperties k) {X : PointSpace k K} (hX : IsNormalVariety X) {J : IdealSheaf k K} {R' : Subalgebra k K'}
     (hl : IsLocalSubalgebra R') {Rw : Subalgebra k K} (hRw : Rw ∈ X) (hdw : Dominates (comapBase (K := K) R') Rw) {m : K}
     (hm : J Rw = spanIn Rw {m}) : pullToExtension X J R' = spanIn R' {algebraMap K K' m} := by

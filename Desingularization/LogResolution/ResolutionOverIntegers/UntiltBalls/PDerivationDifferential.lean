@@ -15,6 +15,7 @@ omit [z.IsPrime] in
 theorem natCast_quotient_eq_zero (hpz : (p : IntMvPolynomial N) ∈ z) : ((p : ℕ) : IntMvPolynomial N ⧸ z) = 0 := by
   rw [← map_natCast (Ideal.Quotient.mk z)]; exact Ideal.Quotient.eq_zero_iff_mem.mpr hpz
 
+omit [z.IsPrime] in
 theorem add_pow_prime_quotient (hpz : (p : IntMvPolynomial N) ∈ z) (a b : IntMvPolynomial N ⧸ z) : (a + b) ^ p = a ^ p + b ^ p := by
   obtain ⟨r, hr⟩ := exists_add_pow_prime_eq hp.out a b
   rw [hr, natCast_quotient_eq_zero hpz]; ring
@@ -34,6 +35,7 @@ theorem deltaDifferential_add (hpz : (p : IntMvPolynomial N) ∈ z) {x y : IntMv
   | succ i =>
     simp only [pDerivationRow, Fin.cases_succ, Pi.add_apply, map_add, add_pow_prime_quotient hpz]
 
+omit [z.IsPrime] in
 theorem deltaDifferential_mul (hpz : (p : IntMvPolynomial N) ∈ z) (s : IntMvPolynomial N) {x : IntMvPolynomial N} (hx : x ∈ z) :
     pDerivationRow p z (s * x) = (Ideal.Quotient.mk z s) ^ p • pDerivationRow p z x := by
   funext k
@@ -46,6 +48,7 @@ theorem deltaDifferential_mul (hpz : (p : IntMvPolynomial N) ∈ z) (s : IntMvPo
     simp only [pDerivationRow, Fin.cases_succ, Pi.smul_apply, smul_eq_mul, pderiv_mul, map_add, map_mul,
       mk_eq_zero_of_mem hx, mul_zero, zero_add, mul_pow]
 
+omit [z.IsPrime] in
 theorem mk_delta_eq_zero_of_mem_sq (hpz : (p : IntMvPolynomial N) ∈ z) {q : IntMvPolynomial N} (hq : q ∈ z ^ 2) :
     Ideal.Quotient.mk z (frobeniusDefect p q) = 0 := by
   rw [pow_two] at hq
@@ -70,6 +73,7 @@ theorem deltaDifferential_eq_zero_of_mem_sq (hpz : (p : IntMvPolynomial N) ∈ z
     simp only [pDerivationRow, Fin.cases_succ, Pi.zero_apply,
       mk_eq_zero_of_mem (Desingularization.LogResolution.ExistenceOfResolution.SmoothIsRegular.pderiv_mem_of_mem_sq z i hq), zero_pow hp.out.ne_zero]
 
+omit [z.IsPrime] in
 theorem deltaDifferential_natCast (hpz : (p : IntMvPolynomial N) ∈ z) : pDerivationRow p z (p : IntMvPolynomial N) = Pi.single 0 1 := by
   funext k
   cases k using Fin.cases with

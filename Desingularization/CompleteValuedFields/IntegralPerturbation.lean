@@ -18,6 +18,7 @@ omit [IsUltrametricDist P] in
 lemma hasIntegralCoeffs_C {c : P} (hc : ‖c‖ ≤ 1) : Polydisc.HasIntegralCoeffs (C c : Polydisc.PolydiscSeries j P) := fun I => by
   rw [coeff_C]; split_ifs <;> simp [hc]
 
+omit [IsUltrametricDist P] in
 lemma hasIntegralCoeffs_one : Polydisc.HasIntegralCoeffs (1 : Polydisc.PolydiscSeries j P) := by simpa using hasIntegralCoeffs_C (j := j) (c := (1 : P)) (by simp)
 
 omit [IsUltrametricDist P] in
@@ -79,6 +80,7 @@ lemma prod_monomial_one {ι : Type*} (s : Finset ι) (f : ι → Fin j →₀ �
   | empty => simp
   | insert b s hb ih => rw [Finset.prod_insert hb, ih, monomial_mul_monomial, one_mul, Finset.sum_insert hb]
 
+omit [IsUltrametricDist P] in
 lemma monomialSubst_expandVar (hp : 1 ≤ p) (I : Fin j →₀ ℕ) :
     PolydiscSeriesComposition.monomialSubst (expandVar (P := P) p a) I = monomial (expandExponent p a I) 1 := by
   classical

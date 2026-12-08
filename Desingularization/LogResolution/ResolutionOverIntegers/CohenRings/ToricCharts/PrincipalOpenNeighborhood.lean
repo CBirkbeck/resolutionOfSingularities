@@ -23,6 +23,7 @@ theorem isUnitIn_of_mul_isUnitIn_left {R : Subalgebra Λ K} {x y : K} (hx : x �
   rw [e]
   exact R.mul_mem hy h.2.2
 
+omit [FaithfulSMul Λ K] in
 theorem isUnitIn_pow {R : Subalgebra Λ K} {x : K} (hx : IsUnitIn R x) : ∀ n : ℕ, IsUnitIn R (x ^ n)
   | 0 => by rw [pow_zero]; exact isUnitIn_one R
   | n + 1 => by rw [pow_succ]; exact isUnitIn_mul (isUnitIn_pow hx n) hx
@@ -43,6 +44,7 @@ theorem HasPrincipalOpenNeighborhood.mono {A R : Subalgebra Λ K} {P P' : Subalg
   obtain ⟨s, hs, hu, hP'⟩ := h
   exact ⟨s, hs, hu, fun R' hR' hu' => hP R' (hP' R' hR' hu')⟩
 
+omit [FaithfulSMul Λ K] in
 theorem HasPrincipalOpenNeighborhood.true (A R : Subalgebra Λ K) : HasPrincipalOpenNeighborhood A R (fun _ => True) :=
   ⟨1, A.one_mem, isUnitIn_one R, fun _ _ _ => trivial⟩
 

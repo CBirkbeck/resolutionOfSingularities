@@ -51,6 +51,7 @@ end
 
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem mem_wallValuations_iff (hB : SubalgebraSpectrumProperties k) {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {μ : B.K} {N M : ℕ} {a b : Desingularization.LogRegularModels.IdealSheaf k A.K}
     (hc : IsOneVariableCube A B i μ N) {D R₀ : Subalgebra k A.K} (hR₀ : R₀ ∈ Desingularization.LogRegularModels.spec D) {f g : A.K} (hf : f ≠ 0) (hg : g ≠ 0)
     (ha : Desingularization.LogRegularModels.pullback A.space a R₀ = Desingularization.LogRegularModels.spanIn R₀ {f}) (hb : Desingularization.LogRegularModels.pullback A.space b R₀ = Desingularization.LogRegularModels.spanIn R₀ {g}) (O : Subalgebra k B.K) :

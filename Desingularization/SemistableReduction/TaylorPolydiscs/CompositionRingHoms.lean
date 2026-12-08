@@ -48,6 +48,7 @@ lemma norm_psi_sub_psi_coordinate_eq_supNorm (δ : Fin j → G.O) (m : Fin j) :
     ‖G.ψ (δ m) - G.ψ (G.u m)‖ = Desingularization.NonarchimedeanAnalysis.supNorm ((δ m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) - X m) := by
   rw [← map_sub, G.iso, ← G.u_eq m]; rfl
 
+omit [Fact (Nat.Prime p)] [IsUltrametricDist P] [CompleteSpace P] [CharP P p] [PerfectRing P p] in
 lemma admissible_taylorDisplacement (δ : Fin j → G.O) {ρ : ℝ} (hρ1 : ρ ≤ 1) (hδ : ∀ m, Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (δ m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P))
     (hd : ∀ m, Desingularization.NonarchimedeanAnalysis.supNorm ((δ m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) - X m) ≤ ρ) : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst ρ (taylorDisplacement G δ) := fun m => by
   have hc : ‖constantCoeff (taylorDisplacement G δ m)‖ ≤ ρ := by

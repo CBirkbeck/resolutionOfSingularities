@@ -22,6 +22,7 @@ theorem untiltHomRestrict_apply (a : A) : untiltHomRestrict P A hA a = P.η ⟨a
 noncomputable def evalCoordsHom (t : Fin n → UntiltField V P.ξ) : adjoinCoords A z →+* UntiltField V P.ξ :=
   (MvPolynomial.eval₂Hom (untiltHomRestrict P A hA) t).comp (mvPolynomialEquivAdjoin A z hz).symm.toRingHom
 
+omit [IsDomain (UntiltRing V P.ξ)] in
 theorem evalCoordsHom_algebraMap (t : Fin n → UntiltField V P.ξ) (r : Λ) :
     evalCoordsHom P A hA z hz t (algebraMap Λ (adjoinCoords A z) r) = P.η (algebraMap Λ P.R r) := by
   have e : (mvPolynomialEquivAdjoin A z hz).symm (algebraMap Λ (adjoinCoords A z) r) = MvPolynomial.C (algebraMap Λ A r) := by

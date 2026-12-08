@@ -48,6 +48,7 @@ lemma fiberAt_map {x : Fin j → P} (hx : Desingularization.NonarchimedeanAnalys
   rw [coeff_fiberAt_eq_evalTsum_fiberCoeff, coeff_map, coeff_fiberAt_eq_evalTsum_fiberCoeff, fiberCoeff_map, eval_map i hi hx (hasBoundedCoeffs_fiberCoeff_of_hasBoundedCoeffs hj hF I)]
 
 include hi hΦ in
+omit [CompleteSpace Q] in
 lemma fiberNorm_baseChange {x : Fin j → P} (hx : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc x) {r : ℕ} (c : Fin r → P) (h : Fin r → S.M) :
     fiberCombinationSupNorm S' hj (fun m => i (x m)) (fun s => i (c s)) (fun s => modelCast hM (h s)) = fiberCombinationSupNorm S hj x c h := by
   unfold fiberCombinationSupNorm

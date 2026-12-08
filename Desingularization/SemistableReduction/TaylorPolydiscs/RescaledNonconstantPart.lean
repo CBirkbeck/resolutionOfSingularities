@@ -29,6 +29,7 @@ lemma isRestricted_rescaledNonconstPart {β : Fin j → Desingularization.Nonarc
   · rw [norm_zero]
     exact (norm_nonneg _).trans (hB 0)
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma evalAt_map_rescaledNonconstPart (i : P →+* Q) (hi : ∀ x, ‖i x‖ = ‖x‖) {β : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hb : ∀ m, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (β m))
     (l : P) {z : Fin j → Q} (hz : ∀ m, ‖i l * z m‖ < 1) (x : Fin j) :
     Desingularization.NonarchimedeanAnalysis.evalTsum z (map i (rescaledNonconstPart β l x)) =

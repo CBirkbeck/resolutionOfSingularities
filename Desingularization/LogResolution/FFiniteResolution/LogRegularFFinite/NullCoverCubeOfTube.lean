@@ -46,6 +46,7 @@ private theorem mem_closure_of_mem (R : Subalgebra k K) (I : Set K) {f : K} (hf 
   · simp only [h, ite_false]
     exact Submodule.zero_mem _
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 private theorem stable_of_strictStable {V : BirationalSpace k K} (m : PresentationFamily V) (W : BirationalSpace k K) (J : IdealSheaf k K)
     (h : m.StrictlyStabilizesIdeal W J) : m.StabilizesIdeal W J :=
   fun R hR p hp f hf d => mem_closure_of_mem R (J R) (h R hR p hp f hf d)

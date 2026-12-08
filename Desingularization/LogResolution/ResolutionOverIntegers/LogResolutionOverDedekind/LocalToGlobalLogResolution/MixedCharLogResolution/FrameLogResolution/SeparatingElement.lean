@@ -19,6 +19,7 @@ theorem valuationRing_of_isValuationSubalgebra {O : Subalgebra k K} (hO : IsValu
           · exact ⟨0, Or.inl (Subtype.ext (by simp [hb]))⟩
           · exact ⟨⟨(a : K) / b, h⟩, Or.inr (Subtype.ext (by push_cast; field_simp))⟩ }
 
+omit [IsNoetherianRing k] in
 theorem eq_of_le_of_isDVRSubalgebra (hV : VarietyProperties k) {W : PointSpace k K} (hW : IsNormalVariety W) {O O' : Subalgebra k K} (hOW : O ∈ W)
     (hO'W : O' ∈ W) (hO : Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.IsDVRSubalgebra O) (hO' : Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.IsDVRSubalgebra O') (hle : O ≤ O') :
     O = O' := by

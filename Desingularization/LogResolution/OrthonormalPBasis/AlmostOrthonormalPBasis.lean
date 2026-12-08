@@ -18,6 +18,7 @@ lemma rpow_one_div_le_exp_div_mul_rpow_of_le {a μ s τ : ℝ} (ha : 0 ≤ a) (h
     _ = Real.exp (μ / τ) * s ^ (1 / τ) := by
         rw [Real.mul_rpow (Real.exp_pos μ).le hs, ← Real.exp_mul, mul_one_div]
 
+omit [∀ n, IsUltrametricDist (H n)] [IsUltrametricDist K] in
 theorem isOrthonormalPBasis_of_isAlmostOrthonormalPBasis (hc : ScaledUltralimitData H t U K Rg π) {ι : Type} [Fintype ι] [DecidableEq ι] (w : ι → Rg)
     (μ : ℕ → ℝ) (hμt : ∀ n, μ n ≤ t n)
     (hμlim : Tendsto (fun n => μ n / t n) U (𝓝 0))
@@ -94,6 +95,7 @@ lemma exists_pow_pow_eq_of_perfect {E : Type u} [Field E] (P : Subfield E) (perf
     obtain ⟨y, hy, rfl⟩ := perf z hz
     exact ⟨y, hy, by rw [← pow_mul, pow_succ']⟩
 
+omit [∀ n, IsUltrametricDist (H n)] [IsUltrametricDist K] in
 theorem exists_norm_eq_and_forall_exists_pow_pow_eq (hc : ScaledUltralimitData H t U K Rg π) {E : Type u} [NormedField E] (T : ∀ n, E →+* H n)
     (hT : ∀ n x, ‖T n x‖ = ‖x‖) (P : Subfield E) (perf : ∀ x ∈ P, ∃ y ∈ P, y ^ p = x)
     (onto : ∀ ρ : ℝ, 0 ≤ ρ → ∃ x ∈ P, ‖x‖ = ρ) :
@@ -128,6 +130,7 @@ theorem exists_norm_eq_and_forall_exists_pow_pow_eq (hc : ScaledUltralimitData H
     show T n (ys n) ^ p ^ e = T n (xs n)
     rw [← map_pow, hys n]
 
+omit [∀ n, IsUltrametricDist (H n)] [IsUltrametricDist K] in
 lemma norm_proj_eq_exp_one_of_eventually_norm_eq_exp (hc : ScaledUltralimitData H t U K Rg π) (x : Rg)
     (h : ∀ᶠ n in U, ‖(x : ∀ n, H n) n‖ = Real.exp (t n)) : ‖π x‖ = Real.exp 1 :=
   norm_apply_eq_of_eventually_rpow_eq hc.lim x _ (h.mono fun n hn => by

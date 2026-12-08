@@ -159,6 +159,7 @@ lemma sum_eq_sum_equivFin {M : Type*} [AddCommMonoid M] (s : Finset ℝ) (h : �
 
 variable {K πA πB σ}
 
+omit [IsUltrametricDist A] in
 lemma norm_groupAlgebraHomSource_eq (hσ : ∀ x, ‖σ x‖ = ‖(x : A)‖) (hGA : IsGaussSection K πA) (hGB : IsGaussSection σ.fieldRange πB)
     (x : AddMonoidAlgebra K ℝ) : ‖groupAlgebraHomSource K πA x‖ = ‖groupAlgebraHomTarget K πB σ x‖ := by
   set s := x.coeff.support
@@ -175,6 +176,7 @@ lemma groupAlgebraHomSource_eq_iff (hσ : ∀ x, ‖σ x‖ = ‖(x : A)‖) (hG
     (x y : AddMonoidAlgebra K ℝ) : groupAlgebraHomSource K πA x = groupAlgebraHomSource K πA y ↔ groupAlgebraHomTarget K πB σ x = groupAlgebraHomTarget K πB σ y := by
   rw [← sub_eq_zero, ← map_sub, ← norm_eq_zero, norm_groupAlgebraHomSource_eq hσ hGA hGB, norm_eq_zero, map_sub, sub_eq_zero]
 
+omit [IsUltrametricDist A] in
 lemma exists_eq_div_of_mem_sup_closure (x : A) (hx : x ∈ K ⊔ Subfield.closure (Set.range fun a => ((πA a : Aˣ) : A))) :
     ∃ f g : AddMonoidAlgebra K ℝ, groupAlgebraHomSource K πA g ≠ 0 ∧ x = groupAlgebraHomSource K πA f / groupAlgebraHomSource K πA g := by
   have hle : K ⊔ Subfield.closure (Set.range fun a => ((πA a : Aˣ) : A)) ≤
@@ -314,6 +316,7 @@ private lemma coeff_basisComponent (i : ι) (H : MvPolynomial (Fin m) (Polynomia
     coeff μ (coeffwiseBasisCoord e i H) = e.repr (coeff μ H) i := by
   exact coeff_sum_monomial_coeff (fun c => e.repr c i) (by simp) H μ
 
+omit [DecidableEq ι] in
 private lemma basisComponent_smul_map (i : ι) (r : (Polynomial (SeparableClosure κ))) (w : MvPolynomial (Fin m) κ) :
     coeffwiseBasisCoord e i (r • map (Polynomial.C.comp (algebraMap κ (SeparableClosure κ))) w) = e.repr r i • w := by
   ext μ
@@ -321,6 +324,7 @@ private lemma basisComponent_smul_map (i : ι) (r : (Polynomial (SeparableClosur
     ← Algebra.smul_def, map_smul, Finsupp.smul_apply, smul_eq_mul]
   exact mul_comm _ _
 
+omit [DecidableEq ι] in
 private lemma totalDegree_basisComponent_le (i : ι) (H : MvPolynomial (Fin m) (Polynomial (SeparableClosure κ))) : (coeffwiseBasisCoord e i H).totalDegree ≤ H.totalDegree := by
   have hsub : (coeffwiseBasisCoord e i H).support ⊆ H.support := by
     intro μ hμ
@@ -729,6 +733,7 @@ def ExistsBoundedDegreeSetWithWoundReduction : Prop := ForallDescentLevel k p .t
       ∀ AK : Matrix (Fin F.M) (Fin F.M) Y.T.K', (∀ a l, (AK a l : P) = F.A a l) →
         ∃ I₂ : Set (MvPolynomial (Fin F.M) K₂), TotalDegreeBounded I₂ ∧ IsWound (frameReduction AK (MvPolynomial.map K₂.subtype '' I₂))
 
+omit [Fact (Nat.Prime p)] in
 theorem existsBoundedDegreeSetWithWoundReduction_of_memOfInvariant (hCh : CharPBigField k p) (hTO : IsOrthoPBasisBaseGenerators k p) (hMemOfPairInvariant : MemOfInvariantUnderEmbeddingPairs.{u} p) (hExistsBoundedDegree : ExistsBoundedDegreeLiftOfReducedIdeal k p) :
     ExistsBoundedDegreeSetWithWoundReduction k p := by
   intro K P _ _ _ _ _ v G η n t s e' j hj hη hF hsj Y he hjs hjn hDk F Δ hO hW B K₂ θ tK aK mmK htK haK hmmK

@@ -24,6 +24,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   unfold spanIn
   rw [Submodule.span_empty, Submodule.span_zero_singleton]
 
+omit [FaithfulSMul k K'] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.BoundaryIdealPullback.exists_pullToExtension_eq_spanIn_singleton (hV : VarietyProperties k) {X : PointSpace k K} (hX : IsNormalVariety X) {J : IdealSheaf k K}
     (hJ : ∀ R ∈ X, ∃ g, J R = spanIn R {g}) {R₀ : Subalgebra k K'} (hl : IsLocalSubalgebra (comapBase (K := K) R₀)) :
     ∃ g, pullToExtension X J R₀ = spanIn R₀ {g} := by

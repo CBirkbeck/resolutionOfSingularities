@@ -42,6 +42,7 @@ theorem isUnitMulLaurentMonomial_inv (hinv : ∀ f ∈ S, ‖f‖ = 1 → f⁻¹
   refine ⟨e⁻¹, hinv e he he1, by rw [norm_inv, he1, inv_one], -a, ?_⟩
   simp only [mul_inv, Pi.neg_apply, zpow_neg, Finset.prod_inv_distrib]
 
+omit [IsUltrametricDist Ω] in
 theorem isUnitMulLaurentMonomial_zpow (hx : ∀ i, x i ≠ 0) (hinv : ∀ f ∈ S, ‖f‖ = 1 → f⁻¹ ∈ S) {f : Ω} (hf : IsUnitMulLaurentMonomial S x f) (n : ℤ) :
     IsUnitMulLaurentMonomial S x (f ^ n) := by
   have hn : ∀ m : ℕ, IsUnitMulLaurentMonomial S x (f ^ m) := by
@@ -56,6 +57,7 @@ theorem isUnitMulLaurentMonomial_zpow (hx : ∀ i, x i ≠ 0) (hinv : ∀ f ∈ 
   · rw [zpow_neg, zpow_natCast]
     exact isUnitMulLaurentMonomial_inv hinv (hn m)
 
+omit [IsUltrametricDist Ω] in
 theorem isUnitMulLaurentMonomial_prod (hx : ∀ i, x i ≠ 0) {ι : Type*} (s : Finset ι) (f : ι → Ω) (hf : ∀ i ∈ s, IsUnitMulLaurentMonomial S x (f i)) :
     IsUnitMulLaurentMonomial S x (∏ i ∈ s, f i) := by
   classical

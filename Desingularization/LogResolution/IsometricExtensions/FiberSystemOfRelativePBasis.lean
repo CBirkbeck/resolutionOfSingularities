@@ -17,6 +17,7 @@ lemma jacobianAtOrigin_map {Q : Type u} [NormedField Q] (i : P →+* Q) (F : σ 
   rw [RingHom.map_det]
   congr 1
 
+omit [IsUltrametricDist P] in
 theorem exists_isFiberSystem_map (hf : IsFiberSystem B y η Ψ) (Q : Type u) [NormedField Q] [IsUltrametricDist Q]
     [Algebra k Q] (i : P →ₐ[k] Q) (hi : Desingularization.LogResolution.FiberSystems.IsIsometric i) :
     ∃ Ψ' : L →ₐ[k] MvPowerSeries σ Q, (∀ h, Ψ' h = map (i : P →+* Q) (Ψ h)) ∧

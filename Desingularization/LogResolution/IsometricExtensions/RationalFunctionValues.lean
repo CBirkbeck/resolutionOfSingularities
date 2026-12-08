@@ -53,6 +53,7 @@ lemma dvd_of_coeff_pow_ne_zero (G : MvPolynomial (Fin j) Om) {K : Fin j →₀ �
   · rw [← h']; simp
   · exact absurd rfl hd
 
+omit [IsUltrametricDist H] in
 lemma mod_eq_of_coeff_monomial_mul_pow_ne_zero (I : Fin j → Fin p) (c : Om) (G : MvPolynomial (Fin j) Om) {K : Fin j →₀ ℕ}
     (h : (monomial (finsuppOfFin I) c * G ^ p).coeff K ≠ 0) (m : Fin j) : K m % p = I m := by
   classical

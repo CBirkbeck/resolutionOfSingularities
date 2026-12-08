@@ -31,6 +31,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   obtain ⟨hL, hLo⟩ := hb.spec_iff.1 hR
   exact hb.spec_iff.2 ⟨isLocalSubalgebra_imageInResidueField P.η P.ρ hRη hL, isLocalizationOf_imageInResidueField P.η P.ρ hRη hLo⟩
 
+omit [IsDomain Λ] [IsNoetherianRing Λ] [CharZero Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.DivisorVariety.eq_of_dominates_of_mem_divisorSpace (hFrobeniusLiftBase : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase Λ p κ red s t φ) (hFN : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FiniteNormalization Λ) {D : DivisorConstructionData.{u} Λ p e t} (P : DivisorPointData D) : ∀ R ∈ P.divisorSpace, ∀ R' ∈ P.divisorSpace, ∀ O : Subalgebra Λ P.K',
     (∀ x : P.K', x ∈ O ∨ x⁻¹ ∈ O) → Dominates O R → Dominates O R' → R = R' := by
   rintro _ ⟨R₁, h₁, h₁η, rfl, -⟩ _ ⟨R₂, h₂, h₂η, rfl, -⟩ O hO d₁ d₂

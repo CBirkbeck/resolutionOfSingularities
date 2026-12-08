@@ -21,11 +21,13 @@ lemma additivePolyMatrixHom_elementaryMatrix_apply (i j : ι) (q : κ[X]) (z : M
   · subst h; simp [elementaryMatrix, characterEval_add_left, characterEval_single_left]
   · simp [elementaryMatrix, characterEval_single_left, h]
 
+omit [IsAlgClosed κ] in
 lemma characterEval_elementaryMatrix (i j : ι) (q : κ[X]) (ψ : ι → κ[X]) (z : Multiplicative (ι → κ)) :
     characterEval p ψ (additivePolyMatrixHom p (elementaryMatrix i j q) z).toAdd =
       characterEval p (ψ + Pi.single j (additiveComp p (ψ i) q)) z.toAdd := by
   rw [additivePolyMatrixHom_elementaryMatrix_apply, characterEval_add_right, characterEval_add_left, characterEval_single_left, characterEval_single_right, additivePolyEval_additiveComp]
 
+omit [IsAlgClosed κ] in
 lemma additivePolyMatrixHom_elementaryMatrix_injective {i j : ι} (h : i ≠ j) (q : κ[X]) :
     Function.Injective (additivePolyMatrixHom p (elementaryMatrix i j q) : Multiplicative (ι → κ) → _) := by
   intro x y e

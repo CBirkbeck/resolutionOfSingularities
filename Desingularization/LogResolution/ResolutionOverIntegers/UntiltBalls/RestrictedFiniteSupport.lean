@@ -46,6 +46,7 @@ theorem hasFiniteSupport_add {n : ℕ} {f g : MvPowerSeries (Fin n) (WittVector 
   simp only [Set.mem_union, Set.mem_ofPred_eq, not_or, not_not] at hc
   exact hI (by rw [map_add, hc.1, hc.2, add_zero])
 
+omit [CharP O p] [PerfectRing O p] in
 theorem hasFiniteSupport_algebraMap_mul {n : ℕ} (x : WittVector p O) {g : MvPowerSeries (Fin n) (WittVector p O)}
     (hg : HasFiniteSupport g) :
     HasFiniteSupport (algebraMap (WittVector p O) _ x * g) := by
@@ -53,6 +54,7 @@ theorem hasFiniteSupport_algebraMap_mul {n : ℕ} (x : WittVector p O) {g : MvPo
   intro h0
   exact hI (by rw [coeff_algebraMap_mul, h0, mul_zero])
 
+omit [CharP O p] [PerfectRing O p] in
 theorem hasFiniteSupport_mul {n : ℕ} {f g : MvPowerSeries (Fin n) (WittVector p O)} (hf : HasFiniteSupport f) (hg : HasFiniteSupport g) :
     HasFiniteSupport (f * g) := by
   refine ((hf.image2 (· + ·) hg)).subset ?_

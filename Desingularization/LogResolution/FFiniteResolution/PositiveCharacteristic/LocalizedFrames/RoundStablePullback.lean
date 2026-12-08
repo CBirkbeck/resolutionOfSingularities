@@ -23,6 +23,7 @@ theorem isStableIdeal_pullback_of_isRound (Fm : FamilyProperties k) (Cc : OrderC
     RT.2.2.2.2.2.1 b hb.1 (fun y hy => ((Cc.cn.pr_mul hs.1 ha.1 hb.1 (round.rad.op.1 hy)).1 (prV y hy)).2)
   exact ⟨RT.2.2.2.1 _ (CF.2.2.2.1 a ha) hPa, RT.2.2.2.1 _ (CF.2.2.2.1 b hb) hPb⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exp_neg_one_pow_le_of_isRadiusFunction (L : CommutativeAlgebraHypotheses k) (A : LocalizedFrame k) {s : IdealSheaf k A.K} {V : BirationalSpace k A.K} {H aG bG cG : IdealSheaf k A.K} {M e : ℕ}
     (hbG : A.IsStable bG) (rad : IsRadiusFunction A s V H aG bG cG M e) (G : A.Point → ℝ)
     (hg : ∀ w ∈ A.F.tube V, 0 < G w ∧ G w ^ M * A.idealNorm bG w = A.idealNorm aG w) {M₀ : ℕ}

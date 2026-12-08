@@ -19,6 +19,7 @@ theorem exists_isRestriction_idealNorm_eq_of_mem_tube (Fm : FamilyProperties k) 
   obtain ⟨w, hwt, hwr, -, hn, -⟩ := (Fm.cubeProperties A B i Unit _ _ hc).2.2.2.2.2.2.1 u hB
   exact ⟨cz, hB, w, ⟨hwt.1, hwt.2.1, y, rfl, hasCenter_of_isRestriction hwr cz hd⟩, hwr, hn⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem idealNorm_principalIdeal_pow (L : CommutativeAlgebraHypotheses k) (Fm : FamilyProperties k) (hc : IsCubeOneVariable A B i T N) {u : B.Point} (hu : u ∈ B.F.tube B.space) (M : ℕ) :
     idealNorm B.F.X (principalIdeal (T ^ M)) u = u.v T ^ M := by
   obtain ⟨-, -, R, hR, cR⟩ := hu

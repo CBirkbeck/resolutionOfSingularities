@@ -9,6 +9,7 @@ variable {Λ : Type u} [CommRing Λ] {K K' L L₁ : Type u} [Field K] [Field K']
   [Algebra K K'] [IsScalarTower Λ K K'] [Field L] [Field L₁] [Algebra Λ L] [Algebra Λ L₁] [Algebra L L₁]
   [IsScalarTower Λ L L₁] (η : Subalgebra Λ K) (T : K') (ρ : η →ₐ[Λ] L) (T₁ : L₁) (hT : Transcendental K T)
 
+omit [Algebra Λ L₁] [IsScalarTower Λ L L₁] in
 theorem isUnitIn_localizationAtResidueKernel_algebraMap {s : K} (h : IsUnitIn η s) : IsUnitIn (localizationAtResidueKernel η T ρ T₁ hT) (algebraMap K K' s) :=
   ⟨polynomialSubalgebra_le_localizationAtResidueKernel η T ρ T₁ hT (algebraMap_mem_polynomialSubalgebra η T ⟨s, h.1⟩), (_root_.map_ne_zero _).2 h.2.1, by
     rw [← map_inv₀]; exact polynomialSubalgebra_le_localizationAtResidueKernel η T ρ T₁ hT (algebraMap_mem_polynomialSubalgebra η T ⟨_, h.2.2⟩)⟩

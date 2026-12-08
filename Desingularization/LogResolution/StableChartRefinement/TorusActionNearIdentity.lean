@@ -23,6 +23,7 @@ theorem apply_eq_self_of_mem_adjoin (j : Ω ≃ₐ[k] Ω) (ha : ∀ i, j (a i) =
     exact ha i
   exact fun x hx => this hx
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem apply_eq_self_of_mem_centerOfAdjoin (j : Ω ≃ₐ[k] Ω) (ha : ∀ i, j (a i) = a i) : ∀ x ∈ centerSubalgebraAdjoin k a, j x = x := by
   rintro _ ⟨g, hg, h, hh, -, rfl⟩
   rw [map_div₀, apply_eq_self_of_mem_adjoin j ha g hg, apply_eq_self_of_mem_adjoin j ha h hh]

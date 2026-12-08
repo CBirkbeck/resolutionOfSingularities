@@ -30,6 +30,7 @@ omit [Desingularization.PerfectBaseField k] in
 lemma isStable_uniformizerIdeal (hSO : IsStableUnderIdealOps k) (hI : CoherentIdealProperties k) (A : LocalizedFrame k) : A.IsStable A.uniformizerIdeal :=
   isStable_congr A.c (fun _ hR => (hI.pull_self A.F.var A.F.idl hR).symm) (hSO A.K A.j A.F A.c).1
 
+omit [Desingularization.PerfectBaseField k] in
 lemma isStable_wallQuotientIdeal (hSO : IsStableUnderIdealOps k) (hI : CoherentIdealProperties k) (A : LocalizedFrame k) (N M : ℕ) (a b : Desingularization.LogRegularModels.IdealSheaf k A.K)
     (ha : A.IsStable a) (hb : A.IsStable b) : A.IsStable (wallQuotientIdeal A N M a b) := by
   have hops := (hSO A.K A.j A.F A.c).2

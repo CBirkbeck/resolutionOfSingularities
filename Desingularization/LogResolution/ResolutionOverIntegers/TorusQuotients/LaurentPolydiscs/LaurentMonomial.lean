@@ -149,6 +149,7 @@ theorem exists_algebraMap_eq_of_mem_piece_zero {l : ℕ} (G : TorusGrading k K' 
   refine ⟨r.coeff m / s.coeff m, ?_⟩
   rw [map_div₀, ← e, mul_div_cancel_right₀ _ hsm]
 
+omit [Algebra k K] [IsScalarTower k K K'] in
 theorem exists_eq_algebraMap_mul_laurentMonomial_of_mem_piece {l : ℕ} (G : TorusGrading k K' l) (v : Fin l → K') (hv : ∀ i, v i ≠ 0)
     (hdeg : ∀ i, v i ∈ G.pc (Pi.single i 1)) (hK : ∀ f : K, algebraMap K K' f ∈ G.pc 0)
     (hgen : IntermediateField.adjoin K (Set.range v) = ⊤) (d : Fin l →₀ ℤ) {x : K'}

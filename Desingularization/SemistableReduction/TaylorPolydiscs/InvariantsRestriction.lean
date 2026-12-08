@@ -34,6 +34,7 @@ theorem finiteType_invariants [hft : Algebra.FiniteType κ A] (h0 : ∀ f, (γ f
 
 variable (Γ' : Subgroup (A ≃ₐ[κ] A))
 
+omit [IsDomain A] in
 theorem map_mem_invariants (hcomm : ∀ g ∈ Γ', ∀ f n, (γ (g f)).coeff n = g ((γ f).coeff n)) {g : A ≃ₐ[κ] A}
     (hg : g ∈ Γ') {x : A} (hx : x ∈ invariants γ) : g x ∈ invariants γ := by
   rw [mem_invariants_iff] at hx ⊢

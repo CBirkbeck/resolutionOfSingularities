@@ -44,12 +44,14 @@ omit [∀ i, IsUltrametricDist (E i)] in
 theorem defField_index_pointClass_eq_residueFieldImage [IsScalarTower k g K] (hC : IsAttachedSystem T S) (Q : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ) (hQ : Q ∈ Desingularization.AbsorbingWords.pointsOver k κ (normAbsoluteValue K))
     (gQ : HasResidueMap ι₀ Q) : (S.L (S.xi (pointClass (normAbsoluteValue K) Q hQ gQ)) : Set κ) = Desingularization.AbsorbingWords.residueFieldImage Q := hC.2.1 Q hQ gQ
 
+omit [∀ i, IsUltrametricDist (E i)] in
 theorem defField_index_pointClass_subset_residueField [IsScalarTower k g K] (hC : IsAttachedSystem T S) (Q : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ) (hQ : Q ∈ Desingularization.AbsorbingWords.pointsOver k κ (normAbsoluteValue K))
     (gQ : HasResidueMap ι₀ Q) : (S.L (S.xi (pointClass (normAbsoluteValue K) Q hQ gQ)) : Set κ) ⊆ Desingularization.AbsorbingWords.GaussPointIsometries.residueIntermediateField Q := fun c hc => by
   rw [defField_index_pointClass_eq_residueFieldImage hC Q hQ gQ] at hc
   obtain ⟨f, hf, rfl⟩ := hc
   exact Desingularization.AbsorbingWords.GaussPointIsometries.mem_residueIntermediateField_iff.2 ⟨f, hf, rfl⟩
 
+omit [∀ i, IsUltrametricDist (E i)] in
 theorem residueIntermediateField_subset_defField_index [IsScalarTower k g K] (hC : IsAttachedSystem T S) (Q : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ) (hQ : Q ∈ Desingularization.AbsorbingWords.pointsOver k κ (normAbsoluteValue K))
     (gQ : HasResidueMap ι₀ Q) : (Desingularization.AbsorbingWords.GaussPointIsometries.residueIntermediateField Q : Set κ) ⊆ S.L (S.xi (pointClass (normAbsoluteValue K) Q hQ gQ)) := fun c hc => by
   rw [defField_index_pointClass_eq_residueFieldImage hC Q hQ gQ]

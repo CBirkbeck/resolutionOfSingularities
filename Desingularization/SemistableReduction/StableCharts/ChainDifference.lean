@@ -22,6 +22,7 @@ def chainDiff (hS₁ : LetterChainState (F := F) 𝒜 j0 jt m μ hμ rm Y₁ jc�
     (π : MvPolynomial (Fin m) (𝒜.R jt) →+* F) : F :=
   Pt₁ π (Subring.inclusion hS₁.h0c b) - Pt₂ π (Subring.inclusion hS₂.h0c b)
 
+omit [IsUltrametricDist F] [CompleteSpace F] [IsAlgClosed F] in
 theorem chainDiff_isHenselianFunction (hS₁ : LetterChainState (F := F) 𝒜 j0 jt m μ hμ rm Y₁ jc₁ Pt₁ Pk₁ U₁ Mk₁)
     (hS₂ : LetterChainState (F := F) 𝒜 j0 jt m μ hμ rm Y₂ jc₂ Pt₂ Pk₂ U₂ Mk₂) (b : 𝒜.R j0) :
     Desingularization.HenselianFunctions.IsHenselianFunction (Desingularization.HenselianFunctions.maximalIdealMvPolynomial v (𝒜.R jt) m) (chainDiff 𝒜 hS₁ hS₂ b) := by

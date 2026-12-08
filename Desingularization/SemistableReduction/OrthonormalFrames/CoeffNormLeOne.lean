@@ -179,6 +179,7 @@ lemma norm_coeff_subst_le (ha0 : ∀ i, constantCoeff (a i) = 0) (ha1 : ∀ i, H
         mul_le_mul (hg d) (hasCoeffNormLeOne_finsuppProd_pow a ha1 d e) (norm_nonneg _) hC
     _ = C := mul_one C
 
+omit [IsUltrametricDist Q] in
 lemma coeff_subst_eq_zero_of_degree_lt (ha0 : ∀ i, constantCoeff (a i) = 0) {g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q} {N : ℕ}
     (hg : ∀ I : Fin j →₀ ℕ, I.degree < N → coeff I g = 0) {e : σ →₀ ℕ} (he : e.degree < N) :
     coeff e (subst a g) = 0 := by

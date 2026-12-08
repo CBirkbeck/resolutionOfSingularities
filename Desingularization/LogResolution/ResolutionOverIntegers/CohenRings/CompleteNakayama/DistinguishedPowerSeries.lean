@@ -31,6 +31,7 @@ theorem quotient_mk_eq_of_constantCoeff_eq {x y : WittVector p O}
   obtain ⟨z, hz⟩ := PowerSeriesReductionMap.exists_eq_p_mul_of_constantCoeff_eq_zero (x - y) (by rw [map_sub, h, sub_self])
   exact Ideal.mem_span_singleton'.2 ⟨z, by rw [hz, mul_comm]⟩
 
+omit [PerfectRing O p] in
 theorem constantCoeff_eq_of_quotient_mk_eq {x y : WittVector p O}
     (h : Ideal.Quotient.mk (Ideal.span {(p : WittVector p O)}) x = Ideal.Quotient.mk _ y) :
     (WittVector.constantCoeff : WittVector p O →+* O) x

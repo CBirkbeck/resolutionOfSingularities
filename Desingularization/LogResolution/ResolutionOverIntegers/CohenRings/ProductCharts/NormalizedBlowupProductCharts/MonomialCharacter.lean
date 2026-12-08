@@ -52,12 +52,14 @@ theorem IsOneUnit.fractionNorm_eq_one {x : FractionRing O} (h : IsOneUnit Vp x) 
   rw [fractionNorm_one]
   exact h
 
+omit [IsDomain O] in
 theorem IsOneUnit.ne_zero {x : FractionRing O} (h : IsOneUnit Vp x) : x ≠ 0 := by
   intro h0
   have := h.fractionNorm_eq_one
   rw [h0, ← map_zero (algebraMap O (FractionRing O)), ExistsChartFormOfTiltPoint.norm_algebraMap, map_zero] at this
   exact zero_ne_one this
 
+omit [IsDomain O] in
 theorem IsOneUnit.mul {x y : FractionRing O} (hx : IsOneUnit Vp x) (hy : IsOneUnit Vp y) : IsOneUnit Vp (x * y) := by
   unfold IsOneUnit
   rw [show x * y - 1 = x * (y - 1) + (x - 1) by ring]

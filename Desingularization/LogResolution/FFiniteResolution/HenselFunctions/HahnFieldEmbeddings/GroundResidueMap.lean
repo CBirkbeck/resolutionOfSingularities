@@ -171,6 +171,7 @@ omit [CompleteSpace (Desingularization.AbsorbingWords.RealHahnSeries κ)] in
 theorem coe_henselianField_eq : ((RelativeHenselization.sharpClosureIntermediateField κg (adjoinTuple K a) : IntermediateField k (Desingularization.AbsorbingWords.RealHahnSeries κ)) : Set (Desingularization.AbsorbingWords.RealHahnSeries κ)) =
     Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.henselizationOver κg (normValuation (Desingularization.AbsorbingWords.RealHahnSeries κ)) (adjoinTuple K a) := Set.ext fun _ => Iff.rfl
 
+omit [CompleteSpace (Desingularization.AbsorbingWords.RealHahnSeries κ)] in
 theorem exists_mem_adjoin_norm_sub_lt : ∀ x ∈ RelativeHenselization.sharpClosureIntermediateField κg (adjoinTuple K a), ∀ ε : ℝ, 0 < ε → ∃ c ∈ adjoinTuple K a, ‖x - c‖ < ε := by
   intro x hx ε hε
   have := RelativeHenselization.mem_closure_of_mem_henselizationOver (RelativeHenselization.mem_sharpClosureIntermediateField_iff.1 hx)

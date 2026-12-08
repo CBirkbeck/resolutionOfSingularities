@@ -20,6 +20,7 @@ lemma coversModSmul_mul {Λ : AddSubgroup (C → ℤ)} {a b : ℕ} (ha : CoversM
   refine ⟨l + a • l', Λ.add_mem hl (Λ.nsmul_mem hl' _), z, ?_⟩
   rw [smul_add, smul_smul, add_assoc]
 
+omit [Fintype C] in
 lemma exists_prime_not_coversModSmul {Λ : AddSubgroup (C → ℤ)} (hfi : Λ.FiniteIndex) (hne : Λ ≠ ⊤) :
     ∃ p : ℕ, p.Prime ∧ ¬ CoversModSmul Λ p := by
   by_contra h

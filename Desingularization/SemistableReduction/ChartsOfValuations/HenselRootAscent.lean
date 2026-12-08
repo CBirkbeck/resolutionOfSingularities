@@ -32,6 +32,7 @@ theorem mem_localizationAtCenterSubalgebra_sup_adjoin_self {K : IntermediateFiel
 end ChartEnlargement
 open Desingularization.SemistableReduction.Charts.ChartEnlargement
 
+omit [Desingularization.PerfectBaseField k] [IsAlgClosed Ω] in
 theorem existsChartOfAdjoinHenselRoot_of_chartsIntegrallyClosed (hw : ∀ c : k, c ≠ 0 → w (algebraMap k Ω c) = 1) (hE : ChartExtendsSameResidueField k Ω w)
     (hN : ChartsIntegrallyClosed k Ω w) : ExistsChartOfAdjoinHenselRoot k Ω w := by
   intro K K' C G θ₀ θ hK' h

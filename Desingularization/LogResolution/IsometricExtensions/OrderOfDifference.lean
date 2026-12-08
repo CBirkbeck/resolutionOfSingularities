@@ -38,6 +38,7 @@ lemma monomialSubst_single (τ : Fin j → Desingularization.NonarchimedeanAnaly
 
 variable {N : ℕ} {ε ε' : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j K}
 
+omit [IsUltrametricDist K] in
 lemma hasOrderAtLeast_pow_sub_pow (h0 : ∀ m, constantCoeff (ε m) = 0) (h0' : ∀ m, constantCoeff (ε' m) = 0)
     (hd : ∀ m, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast (N + 1) (ε m - ε' m)) (a : Fin j) (b : ℕ) :
     Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast b (ε a ^ b) ∧ Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast b (ε' a ^ b) ∧ Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast (N + b) (ε a ^ b - ε' a ^ b) := by
@@ -62,6 +63,7 @@ lemma hasOrderAtLeast_monomialSubst_sub (h0 : ∀ m, constantCoeff (ε m) = 0) (
     rw [monomialSubst_single, monomialSubst_single, Finsupp.degree_single]
     exact hasOrderAtLeast_pow_sub_pow h0 h0' hd a b
 
+omit [IsUltrametricDist K] in
 lemma coeff_comp_eq_sum_degree_le (h0 : ∀ m, constantCoeff (ε m) = 0) (H : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j K) (J : Fin j →₀ ℕ) :
     coeff J (Desingularization.NonarchimedeanAnalysis.Polydisc.comp ε H) = ∑ I ∈ (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.finite_setOf_degree_le (σ := Fin j) J.degree).toFinset,
       coeff I H * coeff J (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst ε I) := by

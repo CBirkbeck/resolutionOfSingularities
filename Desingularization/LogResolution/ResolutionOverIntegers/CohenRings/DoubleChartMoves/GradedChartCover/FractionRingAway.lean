@@ -23,6 +23,7 @@ omit [Fact (Nat.Prime p)] in
 theorem toFractionRingAway_apply (x : S₁) : toFractionRingAway G₀ g₀ x = algebraMap _ _ (algebraMap _
     (Localization.Away (Ideal.Quotient.mk (Ideal.span {G₀.FFn}) g₀)) (Ideal.Quotient.mk (Ideal.span {G₀.FFn}) x)) := rfl
 
+omit [Fact (Nat.Prime p)] in
 theorem toFractionRingAway_eq_zero_iff (x : S₁) : toFractionRingAway G₀ g₀ x = 0 ↔ ∃ m : ℕ, g₀ ^ m * x ∈ Ideal.span {G₀.FFn} := by
   rw [toFractionRingAway_apply, IsFractionRing.to_map_eq_zero_iff,
     IsLocalization.map_eq_zero_iff (Submonoid.powers (Ideal.Quotient.mk (Ideal.span {G₀.FFn}) g₀))]
@@ -136,6 +137,7 @@ theorem awayLiftToFractionRing_injective (hdiv : ∃ f, g = g₀ * f) : Function
     (Ideal.Quotient.mk (Ideal.span {G₀.FFn}) g)) (Ideal.Quotient.mk (Ideal.span {G₀.FFn}) g)).pow m
   exact hu.mul_left_eq_zero.mp han
 
+omit [Fact (Nat.Prime p)] in
 theorem exists_awayLiftToFractionRing_eq {X : FractionRing (Localization.Away (Ideal.Quotient.mk (Ideal.span {G₀.FFn}) g₀))} {z : S₁}
     {m : ℕ} (h : X * toFractionRingAway G₀ g₀ g ^ m = toFractionRingAway G₀ g₀ z) :
     ∃ a, awayLiftToFractionRing G₀ g₀ g hgι a = X ∧ a * algebraMap _ _ (Ideal.Quotient.mk (Ideal.span {G₀.FFn}) g) ^ m =
@@ -170,6 +172,7 @@ theorem exists_naturalEquation_eq_sub_monomial_mul : ∃ g', G.FFn = (p : S₁) 
   rw [StrictLogChart.definingEquation, map_sub, map_mul, map_natCast] at hc
   linear_combination -hc
 
+omit [Fact (Nat.Prime p)] in
 theorem adicIdeal_eq_span_monomial : adicIdeal p G = Ideal.span {Ideal.Quotient.mk (Ideal.span {G.FFn}) (G.ι₁ C.monomial)} := by
   obtain ⟨g', hg⟩ := exists_naturalEquation_eq_sub_monomial_mul G
   have h0 : Ideal.Quotient.mk (Ideal.span {G.FFn}) G.FFn = 0 :=

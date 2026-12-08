@@ -37,10 +37,12 @@ lemma norm_evalTerm_le (x : E) (I : σ →₀ ℕ) : ‖evalTerm φ T z x I‖ �
 variable [CompleteSpace R]
 
 include hφ hT hc0 hc hz in
+omit [DecidableEq σ] in
 lemma summable_evalTerm (x : E) : Summable (evalTerm φ T z x) :=
   summable_of_norm_le_geometric Finsupp.degree (Finsupp.finite_of_degree_le) hc0 hc (norm_evalTerm_le φ hφ u T hT z c hc0 hz x)
 
 include hφ hT hc0 hc hz in
+omit [DecidableEq σ] in
 lemma summable_evalTerm_mul_evalTerm (x y : E) :
     Summable fun kl : (σ →₀ ℕ) × (σ →₀ ℕ) => evalTerm φ T z x kl.1 * evalTerm φ T z y kl.2 := by
   refine summable_of_norm_le_geometric (fun kl : (σ →₀ ℕ) × (σ →₀ ℕ) => kl.1.degree + kl.2.degree)

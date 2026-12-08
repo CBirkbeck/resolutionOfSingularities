@@ -21,6 +21,7 @@ theorem X_mem_boundedSeries (i : σ) : (X i : MvPowerSeries σ K) ∈ boundedSer
 noncomputable def constBounded : K →+* boundedSeries hWeightedBoundProperties η hR σ :=
   (C : K →+* MvPowerSeries σ K).codRestrict (boundedSeries hWeightedBoundProperties η hR σ).toSubring (C_mem_boundedSeries hWeightedBoundProperties η hR)
 
+omit [Finite σ] in
 theorem coe_constBounded (f : K) : ((constBounded hWeightedBoundProperties η hR f : boundedSeries hWeightedBoundProperties η hR σ) : MvPowerSeries σ K) = C f := rfl
 
 noncomputable def contractionBounded (ω : SeriesAlgHom k K σ) (hfix : IsInvariantUnderUnitPolydisc η ω) : K →+* boundedSeries hWeightedBoundProperties η hR σ :=

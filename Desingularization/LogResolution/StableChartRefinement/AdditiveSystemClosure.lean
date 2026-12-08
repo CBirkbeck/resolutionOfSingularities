@@ -26,11 +26,13 @@ omit [CompleteSpace Ω] in
 theorem mem_closure_of_mem_henselizationOver {L : IntermediateField k Ω} {z : Ω} (hz : z ∈ Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.henselizationOver κg (normValuation Ω) L) :
     z ∈ closure (L : Set Ω) := LocalHenselization.henselizationOver_subset_closure _ L hz
 
+omit [CompleteSpace Ω] in
 theorem toAlgEquiv_mem_closure_adjoinTuple (Φ : AutomorphismFamily κg K a) {f : Ω} (hf : f ∈ adjoinTuple K a) : Φ.g f ∈ closure ((adjoinTuple K a : IntermediateField k Ω) : Set Ω) := by
   refine mem_closure_of_mem_henselizationOver (κg := κg) ?_
   have h : Φ.g f ∈ Φ.g '' Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.henselizationOver κg (normValuation Ω) (adjoinTuple K a) := ⟨f, StableToricRefinement.mem_henselizationOver_of_mem _ f hf, rfl⟩
   rwa [Φ.hens_eq] at h
 
+omit [CompleteSpace Ω] in
 theorem toAlgEquiv_symm_mem_closure_adjoinTuple (Φ : AutomorphismFamily κg K a) {f : Ω} (hf : f ∈ adjoinTuple K a) :
     Φ.g.symm f ∈ closure ((adjoinTuple K a : IntermediateField k Ω) : Set Ω) := by
   refine mem_closure_of_mem_henselizationOver (κg := κg) ?_
@@ -52,6 +54,7 @@ theorem norm_coeff_additiveSystem_le_one (hB : IsLargeHahnField k Ω) (hga : IsG
     rw [this]; simp
   exact norm_le_one_of_mem_centerSubalgebraAdjoin hB ha X.C₂ _ ((X.ψ_mem t l j i).1)
 
+omit [CompleteSpace Ω] in
 theorem isGaussTuple_normalizedParameter (Y : PushedValuation X) : IsGaussTuple (normValuation Ω) (adjoinTuple K a).val (normalizedParameter Y) (fun _ => Y.ru⁻¹) := by
   have h1 := Desingularization.LogResolution.AdditiveWords.GaussTupleAppend.isGaussTuple_of_append Y.gauss
   have h2 := Desingularization.LogResolution.AdditiveWords.GaussTupleAppend.isGaussTuple_comp_of_injective h1 (Fin.castAdd_injective X.e X.e)

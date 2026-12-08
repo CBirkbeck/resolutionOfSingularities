@@ -78,6 +78,7 @@ lemma memPowSpanMonomials_mul {a b : K} (ha : MemPowSpanMonomials (p ^ D) y a) (
   rw [this]
   exact memPowSpanMonomials_prod_pow_mul_pow _ _
 
+omit [CharP K p] in
 lemma memPowSpanMonomials_one : MemPowSpanMonomials (p ^ D) y (1 : K) := by
   simpa using memPowSpanMonomials_prod_pow_mul_pow (y := y) (D := D) (fun _ => 0) 1
 
@@ -88,6 +89,7 @@ lemma memPowSpanMonomials_pow {a : K} (ha : MemPowSpanMonomials (p ^ D) y a) (e 
     rw [pow_succ]
     exact memPowSpanMonomials_mul ih ha
 
+omit [CharP K p] in
 lemma memPowSpanMonomials_iterateFrobenius (f : K) : MemPowSpanMonomials (p ^ D) y (f ^ p ^ D) := by
   simpa using memPowSpanMonomials_prod_pow_mul_pow (y := y) (D := D) (fun _ => 0) f
 

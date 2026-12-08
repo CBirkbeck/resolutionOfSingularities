@@ -72,6 +72,7 @@ lemma commute_wordProduct {m : ℕ} {β : Fin m → Fin N → κ} {z : Fin m →
     rw [wordProduct_succ]
     exact (hc 0).mul_right (ih (β := Fin.tail β) (z := Fin.tail z) fun j => hc j.succ)
 
+omit [IsAlgClosed κ] in
 lemma isAdditiveToMul_wordProduct_of_commute {m : ℕ} {β : Fin m → Fin N → κ} (hA : ∀ j, IsAdditiveToMul (h (β j)))
     (hC : ∀ i j s t, Commute (h (β i) s) (h (β j) t)) : IsAdditiveToMul (wordProduct h β) := by
   induction m with
@@ -86,6 +87,7 @@ lemma isAdditiveToMul_wordProduct_of_commute {m : ℕ} {β : Fin m → Fin N →
     simp only [mul_assoc]
     rw [← mul_assoc (h _ (t 0)), hc.eq, mul_assoc]
 
+omit [IsAlgClosed κ] in
 lemma wordProduct_single {m : ℕ} {β : Fin m → Fin N → κ} (hA : ∀ j, IsAdditiveToMul (h (β j))) (j : Fin m)
     (s : κ) : wordProduct h β (Pi.single j s) = h (β j) s := by
   induction m with

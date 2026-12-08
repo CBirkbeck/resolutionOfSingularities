@@ -12,6 +12,7 @@ theorem mem_adjoinTuple_iff {L : IntermediateField k Ω} {m : ℕ} {b : Fin m �
     x ∈ adjoinTuple L b ↔ x ∈ adjoin L (Set.range b) := by
   rw [adjoinTuple, ← restrictScalars_adjoin_eq_sup]; rfl
 
+omit [IsUltrametricDist Ω] in
 theorem fieldRange_le_adjoinTuple {L : IntermediateField k Ω} {m : ℕ} {b : Fin m → Ω} (Qb : adjoinTuple L b →ₐ[k] Ω)
     (Q : L →ₐ[k] Ω) (hQ : ∀ (f : L) (f' : adjoinTuple L b), (f : Ω) = f' → Qb f' = Q f)
     (hb : ∀ i (f' : adjoinTuple L b), (f' : Ω) = b i → Qb f' = b i) : Qb.fieldRange ≤ adjoinTuple Q.fieldRange b := by

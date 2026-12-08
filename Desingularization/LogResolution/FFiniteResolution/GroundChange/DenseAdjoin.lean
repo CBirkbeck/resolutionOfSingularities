@@ -1077,7 +1077,9 @@ theorem DenseGaussHypotheses.generator_mem_completedAdjoin (H : DenseGaussHypoth
 omit [IsUltrametricDist N] in
 theorem mem_extension_of_mem_completedAdjoin {x : N} (hx : x ∈ E) : x ∈ K1 := K1.algebraMap_mem ⟨x, hx⟩
 
+omit [IsUltrametricDist N] in
 theorem DenseGaussHypotheses.mem_extension_of_mem_constants (H : DenseGaussHypotheses p K' C T tC tK E K1) {x : N} (hx : x ∈ C) : x ∈ K1 := mem_extension_of_mem_completedAdjoin (H.mem_completedAdjoin_of_mem_constants hx)
+omit [IsUltrametricDist N] in
 theorem DenseGaussHypotheses.generator_mem_extension (H : DenseGaussHypotheses p K' C T tC tK E K1) : T ∈ K1 := mem_extension_of_mem_completedAdjoin H.generator_mem_completedAdjoin
 
 omit [IsUltrametricDist N] in
@@ -1133,6 +1135,7 @@ theorem polyOfCoeffs_eval (C : Subfield N) {m : ℕ} (c : Fin m → N) (hc : ∀
     ((polyOfCoeffs C c hc).map C.subtype).eval y = ∑ i, c i * y ^ (i : ℕ) := by
   simp [polyOfCoeffs, Polynomial.eval_finsetSum, Polynomial.map_sum]
 
+omit [IsUltrametricDist N] in
 theorem polyOfCoeffs_ne_zero (C : Subfield N) {m : ℕ} (c : Fin m → N) (hc : ∀ i, c i ∈ C) (h : ∃ i, c i ≠ 0) :
     polyOfCoeffs C c hc ≠ 0 := by
   obtain ⟨i, hi⟩ := h
@@ -1320,6 +1323,7 @@ variable {p : ℕ} [Fact p.Prime] [CompleteSpace N] [CharP N p] {K' C : Subfield
 def IsFiniteSeparableInBoth (K' C : Subfield N) (K1 : IntermediateField E N) (F : IntermediateField C N) : Prop :=
   (∀ x ∈ F, x ∈ K1 ∧ x ∈ K') ∧ FiniteDimensional C F ∧ Algebra.IsSeparable C F
 
+omit [Fact (Nat.Prime p)] [CompleteSpace N] [CharP N p] in
 theorem DenseGaussHypotheses.exists_isFiniteSeparableInBoth_forall_separable_mem (H : DenseGaussHypotheses p K' C T tC tK E K1) [FiniteDimensional E K1] :
     ∃ F : IntermediateField C N, IsFiniteSeparableInBoth K' C K1 F ∧ ∀ c ∈ K1, c ∈ K' → IsSeparable C c → c ∈ F := by
   classical

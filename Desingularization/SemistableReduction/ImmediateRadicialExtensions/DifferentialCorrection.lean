@@ -22,6 +22,7 @@ theorem derivation_aeval_eq_derivative_smul (δ : Derivation k K M) (F0 : Interm
       ← Nat.cast_smul_eq_nsmul K, smul_smul, smul_smul]
     congr 1
 
+omit [IsScalarTower k K M] in
 theorem derivation_eq_zero_of_isSeparable (δ : Derivation k K M) {n : ℕ} (τ : Fin n → K)
     (hsep : ∀ g : K, IsSeparable (IntermediateField.adjoin k (Set.range τ)) g)
     (hτ : ∀ i, δ (τ i) = 0) (g : K) : δ g = 0 := by

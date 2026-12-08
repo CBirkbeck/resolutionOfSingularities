@@ -24,6 +24,7 @@ def supportIdeal (w : LocalSeminorm k K) (A : Subalgebra k K) (hA : A ≤ w.R) :
     push_cast
     rw [w.mul _ (hA c.2) _ (hA a.2), ha, mul_zero]
 
+omit [FaithfulSMul k K] in
 theorem supportIdeal_isPrime (w : LocalSeminorm k K) (A : Subalgebra k K) (hA : A ≤ w.R) : (supportIdeal w A hA).IsPrime := by
   refine ⟨?_, ?_⟩
   · rw [Ideal.ne_top_iff_one]

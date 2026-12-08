@@ -120,6 +120,7 @@ lemma embedding_baseCoord (S : PowerSeriesModel p η t j) (hj : j ≤ n) (m : Fi
     S.Φ ⟨t (Fin.castLE hj m), S.base_mem ⟨Fin.castLE hj m, m.2⟩⟩ = extendVars hj (baseMap S hj m) :=
   eq_extendVars_of_varsSubset_lt hj (S.base ⟨Fin.castLE hj m, m.2⟩)
 
+omit [IsUltrametricDist P] in
 lemma embedding_eq_extendVars_baseMap_of_eq (S : PowerSeriesModel p η t j) (hj : j ≤ n) (x : Fin n → S.M)
     (hx : ∀ m : Fin j, (x (Fin.castLE hj m) : K) = t (Fin.castLE hj m)) (m : Fin j) :
     S.Φ (x (Fin.castLE hj m)) = extendVars hj (baseMap S hj m) := by

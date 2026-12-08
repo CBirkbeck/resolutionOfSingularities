@@ -66,6 +66,7 @@ noncomputable def reductionMap : G.O' →+* Localization.Away G.h₀ := G.modπ.
 omit [Fact (Nat.Prime p)] in
 theorem reductionMap_apply (x : G.O') : reductionMap G x = G.modπ (Ideal.Quotient.mk _ x) := rfl
 
+omit [Fact (Nat.Prime p)] in
 theorem psiM_toTarget_chartMap_eq_zero (s : S) (hs : s ∈ C.completionIdeal) : reductionMap G (G.φ (Ideal.Quotient.mk _ (G.ι₁ s))) = 0 := by
   rw [reductionMap_apply, G.hmod_s, show (Ideal.Quotient.mk _ s : QuotientPMonomial p C) = 0 from Ideal.Quotient.eq_zero_iff_mem.2 hs,
     map_zero, map_zero]

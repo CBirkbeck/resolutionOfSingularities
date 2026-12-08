@@ -28,6 +28,7 @@ theorem span_image_span (i : K →ₐ[k] K') {R : Subalgebra k K} {R0 : Subalgeb
       simpa [Subalgebra.smul_def, map_mul] using this
   · exact Submodule.span_mono (Set.image_mono Submodule.subset_span)
 
+omit [Desingularization.PerfectBaseField k] in
 theorem pullAlong_mulIdeal (L : LocalAlgebraInputs k) (i : K →ₐ[k] K') {X : Desingularization.LogRegularModels.Model k K} (hX : Desingularization.LogRegularModels.IsNormalVariety X) {R0 : Subalgebra k K'}
     (hl : BirationalAlgebra.IsLocalSubalgebra R0) (I g : Desingularization.LogRegularModels.IdealSheaf k K) : pullAlong i X (mulIdeal I g) R0 = mulIdeal (pullAlong i X I) (pullAlong i X g) R0 := by
   by_cases h : ∃ R ∈ X, Desingularization.LogRegularModels.Dominates R0 (R.map i)
@@ -117,6 +118,7 @@ theorem isPrincipalAt_pullback_powIdeal_zero {K : Type u} [Field K] [Algebra k K
     simp only [powIdeal, pow_zero]
     exact Submodule.mem_one.2 ⟨1, map_one _⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isPrincipalAt_pullback_powIdeal (Cc : NormCalculus k) (A : LocalizedFrame k) {s s₂ : Desingularization.LogRegularModels.IdealSheaf k A.K} (hs : A.IsStable s) (hs₂ : A.IsStable s₂) {y : Subalgebra k A.K}
     (hy : y ∈ Desingularization.LogRegularModels.normalizedBlowup A.space s₂) (h : IsPrincipalAt (Desingularization.LogRegularModels.pullback A.space s) y) : ∀ d, IsPrincipalAt (Desingularization.LogRegularModels.pullback A.space (powIdeal s d)) y
   | 0 => isPrincipalAt_pullback_powIdeal_zero s s₂ hy
@@ -133,6 +135,7 @@ theorem exists_finite_spanIn_eq (L : LocalAlgebraInputs k) {K : Type u} [Field K
   have hAR : Ac ≤ R := ((L.base.spec_iff).1 hRA).2.1
   exact ⟨S, hS, ⟨f, hf⟩, fun x hx => hAR (hSA hx), hJS R hRA⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem idealNorm_mono (L : LocalAlgebraInputs k) {K : Type u} [Field K] [Algebra k K] {W : Desingularization.LogRegularModels.Model k K} {J J' : Desingularization.LogRegularModels.IdealSheaf k K}
     (hW : Desingularization.LogRegularModels.IsNormalVariety W) (hJ : Desingularization.LogRegularModels.IsCoherentIdeal W J) (hJ' : Desingularization.LogRegularModels.IsCoherentIdeal W J') (hsub : ∀ R ∈ W, J R ⊆ J' R) {w : Desingularization.LogRegularModels.SeminormPoint k K}
     {R : Subalgebra k K} (hR : R ∈ W) (hc : w.HasCenter R) : Desingularization.LogRegularModels.idealNorm W J w ≤ Desingularization.LogRegularModels.idealNorm W J' w := by

@@ -48,6 +48,7 @@ lemma subtype_comp_thetaCoeffField : (extensionHomRange T G G').subtype.comp (th
   RingHom.ext fun x => coe_thetaCoeffField T G G' tay' htl hte x
 
 include hte in
+omit [CharP P p] in
 lemma eval₂_map_thetaCoeffField {σ : Type} (Q : MvPolynomial σ T.K') (pt : σ → T.KK) :
     MvPolynomial.eval₂ (extensionHomRange T G G').subtype (fun l => taylorEmbedding T G (pt l))
       (MvPolynomial.map (thetaCoeffField T G G' tay' htl) Q) = taylorEmbedding T G (MvPolynomial.eval₂ (coeffFieldInclusion T) pt Q) := by

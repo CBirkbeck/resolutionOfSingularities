@@ -42,6 +42,7 @@ variable {p : ℕ} (Ψ : L →ₐ[k] MvPowerSeries (Fin m) P) (G : Desingulariza
 
 noncomputable def gaussRingHom : tensorSubalgebra Ψ →+* G.E := G.ψ.comp (Subalgebra.inclusion hle).toRingHom
 
+omit [IsUltrametricDist P] in
 lemma norm_gaussRingHom (t : tensorSubalgebra Ψ) : ‖gaussRingHom Ψ G hle t‖ = Desingularization.NonarchimedeanAnalysis.supNorm (t : MvPowerSeries (Fin m) P) := G.iso _
 
 noncomputable def imageSubfield : Subfield G.E := Subfield.closure ((gaussRingHom Ψ G hle).range : Set G.E)
@@ -49,6 +50,7 @@ noncomputable def imageSubfield : Subfield G.E := Subfield.closure ((gaussRingHo
 noncomputable def gaussRingHomToImage : tensorSubalgebra Ψ →+* imageSubfield Ψ G hle :=
   (gaussRingHom Ψ G hle).codRestrict (imageSubfield Ψ G hle) fun t => Subfield.subset_closure ⟨t, rfl⟩
 
+omit [IsUltrametricDist P] in
 lemma coe_gaussRingHomToImage (t : tensorSubalgebra Ψ) : (gaussRingHomToImage Ψ G hle t : G.E) = gaussRingHom Ψ G hle t := rfl
 
 lemma norm_gaussRingHomToImage (t : tensorSubalgebra Ψ) : ‖gaussRingHomToImage Ψ G hle t‖ = Desingularization.NonarchimedeanAnalysis.supNorm (t : MvPowerSeries (Fin m) P) := norm_gaussRingHom Ψ G hle t
@@ -56,6 +58,7 @@ lemma norm_gaussRingHomToImage (t : tensorSubalgebra Ψ) : ‖gaussRingHomToImag
 noncomputable instance instAlgebraImageSubfield : Algebra P (imageSubfield Ψ G hle) :=
   ((gaussRingHomToImage Ψ G hle).comp (algebraMap P (tensorSubalgebra Ψ))).toAlgebra
 
+omit [IsUltrametricDist P] in
 lemma algebraMap_imageSubfield (c : P) : algebraMap P (imageSubfield Ψ G hle) c = gaussRingHomToImage Ψ G hle (algebraMap P (tensorSubalgebra Ψ) c) := rfl
 
 lemma norm_algebraMap_imageSubfield (c : P) : ‖algebraMap P (imageSubfield Ψ G hle) c‖ = ‖c‖ := by
@@ -71,8 +74,10 @@ noncomputable instance instNormedAlgebraImageSubfield : NormedAlgebra P (imageSu
 noncomputable def gaussAlgHom : tensorSubalgebra Ψ →ₐ[P] imageSubfield Ψ G hle :=
   { gaussRingHomToImage Ψ G hle with commutes' := fun c => rfl }
 
+omit [IsUltrametricDist P] in
 lemma gaussAlgHom_apply (t : tensorSubalgebra Ψ) : gaussAlgHom Ψ G hle t = gaussRingHomToImage Ψ G hle t := rfl
 
+omit [IsUltrametricDist P] in
 lemma exists_eq_div_of_mem_range_gaussAlgHom (x : imageSubfield Ψ G hle) : ∃ a ∈ (gaussAlgHom Ψ G hle).range, ∃ b ∈ (gaussAlgHom Ψ G hle).range, x = a / b := by
   obtain ⟨y, hy, w, hw, e⟩ := Subfield.mem_closure_iff.1 x.2
   rw [Subring.closure_eq] at hy hw

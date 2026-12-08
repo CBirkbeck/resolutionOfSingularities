@@ -17,6 +17,7 @@ omit [FaithfulSMul k K'] in
 theorem eval_congr (X : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltPoint V k K' tt) {x y : K'} (h : x = y) (hx : x ∈ X.R) (hy : y ∈ X.R) :
     X.η ⟨x, hx⟩ = X.η ⟨y, hy⟩ := by subst h; rfl
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem eval_homogeneous_of_twist_by_oneUnits (S : PolydiscData V F₀ N X' P) (hRL : S.chartRing ≤ laurentSubalgebra (k := k) S.c X'.v)
     {Q : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltPoint V k K' tt} [IsDomain (UntiltRing V Q.ξ)] {q : PolydiscPoint p O S.c.n l} (hq : IsOpenUnitBallPoint V q.1 q.2.1)
     (hQ : IsPolydiscPointOf S.c S.J S.tiltUniformizer S.h S.vb X'.v Q q) (γ : Fin l → Oˣ)

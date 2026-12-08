@@ -33,6 +33,7 @@ lemma isIntegral_mul {f g : Desingularization.NonarchimedeanAnalysis.Polydisc.Po
     ((Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_mul_le (isBounded_of_isIntegral hf) (isBounded_of_isIntegral hg)).trans
       (mul_le_one₀ (supNorm_le_one_of_isIntegral hf) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg _) (supNorm_le_one_of_isIntegral hg)))
 
+omit [IsUltrametricDist P] in
 lemma isIntegral_C {c : P} (hc : ‖c‖ ≤ 1) : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (C c : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :=
   isIntegral_of_supNorm_le_one (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_C c) (by rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_C]; exact hc)
 

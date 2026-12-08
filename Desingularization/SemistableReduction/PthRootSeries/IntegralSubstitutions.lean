@@ -30,6 +30,7 @@ lemma IsIntegralNoConstant.comp {c₁ c₂ : Fin m → Desingularization.Nonarch
     IsIntegralNoConstant fun i => subst c₂ (c₁ i) :=
   fun i => ⟨h2.isInt_subst (h1 i).1, constantCoeff_subst_eq_zero h2.hasSubst (fun l => (h2 l).2) (h1 i).2⟩
 
+omit [IsUltrametricDist P] in
 lemma IsIntegralNoConstant.subst_subst {c₁ c₂ : Fin m → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P} (h1 : IsIntegralNoConstant c₁) (h2 : IsIntegralNoConstant c₂) (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P) :
     subst c₂ (subst c₁ g) = subst (fun i => subst c₂ (c₁ i)) g :=
   subst_comp_subst_apply h1.hasSubst h2.hasSubst g
@@ -44,6 +45,7 @@ lemma isInt_mul {f g : Desingularization.NonarchimedeanAnalysis.Polydisc.Polydis
   have h4 : Desingularization.NonarchimedeanAnalysis.supNorm g ≤ 1 := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le zero_le_one hg
   nlinarith [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg f, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg g]
 
+omit [IsUltrametricDist P] in
 lemma IsIntegralNoConstant.subst_sum_mul {c : Fin m → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P} (h : IsIntegralNoConstant c) {ι : Type*} (s : Finset ι)
     (a b : ι → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P) : subst c (∑ i ∈ s, a i * b i) = ∑ i ∈ s, subst c (a i) * subst c (b i) := by
   rw [← coe_substAlgHom h.hasSubst, map_sum]

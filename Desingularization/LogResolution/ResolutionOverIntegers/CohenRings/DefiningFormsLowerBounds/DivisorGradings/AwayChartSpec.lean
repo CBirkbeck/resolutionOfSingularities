@@ -68,6 +68,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   | zero => rw [pow_zero]; exact ⟨one_mem R, one_ne_zero, by simp⟩
   | succ n ih => rw [pow_succ]; exact Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.IsUnitIn.mul ih h
 
+omit [IsDomain Λ] [IsNoetherianRing Λ] [CharZero Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.DivisorVarietyLocalization.mem_spec_and_isUnitIn_of_mem_spec_away (hFrobeniusLiftBase : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase Λ p κ red s t φ) {B : Subalgebra Λ K} {f : K} (hf : f ∈ B) (h0 : f ≠ 0) {R : Subalgebra Λ K}
     (hR : R ∈ spec (away B f)) : R ∈ spec B ∧ IsUnitIn R f := by
   have hb := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.chartAxioms_of_frobeniusLiftBase Λ hFrobeniusLiftBase

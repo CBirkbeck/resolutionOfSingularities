@@ -33,6 +33,7 @@ omit [IsNoetherianRing k] [FaithfulSMul k K] in
 theorem isUnitIn_mul {R : Subalgebra k K} {a b : K} (ha : IsUnitIn R a) (hb : IsUnitIn R b) : IsUnitIn R (a * b) :=
   ⟨mul_mem ha.1 hb.1, mul_ne_zero ha.2.1 hb.2.1, by rw [mul_inv]; exact mul_mem ha.2.2 hb.2.2⟩
 
+omit [IsNoetherianRing k] [FaithfulSMul k K] in
 theorem exists_isUnitIn_forall_finset_away {A R : Subalgebra k K} {ι : Type*} (s : Finset ι)
     (P : ι → Subalgebra k K → Prop) (hmono : ∀ i, ∀ B B' : Subalgebra k K, B ≤ B' → P i B → P i B')
     (hloc : ∀ i ∈ s, ∃ b ∈ A, IsUnitIn R b ∧ P i (away A b)) :

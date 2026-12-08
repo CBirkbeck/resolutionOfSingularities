@@ -21,6 +21,7 @@ theorem evalPolynomial_eq_algebraMap_map (a : MvPolynomial (Fin j) R) :
     · intro i; rw [evalPolynomial, eval₂Hom_X', RingHom.comp_apply, map_X]; rfl
   exact RingHom.congr_fun this a
 
+omit [FaithfulSMul k K] in
 theorem evalPolynomial_injective : Function.Injective (evalPolynomial (j := j) R) := by
   intro a b h
   rw [evalPolynomial_eq_algebraMap_map, evalPolynomial_eq_algebraMap_map] at h

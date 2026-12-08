@@ -48,6 +48,7 @@ structure IsInvariantPrincipalChart (A : LocalizedFrame k) (A0 : Subalgebra k A.
   hom : BirationalAlgebra.IsHomogeneous A.F.G g
   pi : ∀ R ∈ Desingularization.LogRegularModels.spec A0, A.F.π R = Desingularization.LogRegularModels.spanIn R {g}
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_isInvariantPrincipalChart_mem_spec (L : LocalAlgebraInputs k) (A : LocalizedFrame k) {R : Subalgebra k A.K} (hR : R ∈ A.space) :
     ∃ A0 g, IsInvariantPrincipalChart A A0 g ∧ R ∈ Desingularization.LogRegularModels.spec A0 := by
   classical

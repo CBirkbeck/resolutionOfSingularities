@@ -59,6 +59,7 @@ theorem isPrime_map_toQuotient : (q.map fch.ι).IsPrime := by
     Function.Injective.isDomain (quotEquivQuotMap fch hxι q hxq).symm.toRingHom (quotEquivQuotMap fch hxι q hxq).symm.injective
   exact (Ideal.Quotient.isDomain_iff_prime _).1 this
 
+omit [q.IsPrime] in
 theorem comap_map_toQuotient : (q.map fch.ι).comap fch.ι = q := by
   have h := ker_mk_map_comp_toQuotient fch hxι q hxq
   rw [← RingHom.comap_ker, Ideal.mk_ker] at h

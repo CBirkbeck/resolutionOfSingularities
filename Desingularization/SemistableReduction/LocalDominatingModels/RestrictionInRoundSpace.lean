@@ -82,6 +82,7 @@ end
 section
 variable {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {T : B.K} {N : ℕ}
 
+omit [Desingularization.PerfectBaseField k] in
 theorem pullAlong_apply_subset (L : LocalAlgebraInputs k) (hcube : IsOneVariableCube A B i T N) {g : Desingularization.LogRegularModels.IdealSheaf k A.K} (hg : Desingularization.LogRegularModels.IsCoherentIdeal A.space g)
     {z : Subalgebra k B.K} (hzl : BirationalAlgebra.IsLocalSubalgebra z) {R' : Subalgebra k B.K} (hR' : R' ∈ B.space) (hd : Desingularization.LogRegularModels.Dominates z R') :
     pullAlong i A.space g z ⊆ z := by

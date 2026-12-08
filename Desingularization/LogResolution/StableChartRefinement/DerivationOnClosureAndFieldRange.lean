@@ -32,6 +32,7 @@ omit [CompleteSpace Ω] in
 theorem gaussVariable_mem_fieldRange_embedding (Y : PushedValuation X) : Y.u ∈ Y.Q.fieldRange :=
   ⟨⟨Y.u, (le_sup_right : adjoin k _ ≤ adjoinTuple K ![Y.u]) (subset_adjoin k _ ⟨0, rfl⟩)⟩, Y.Q_u _ rfl⟩
 
+omit [CompleteSpace Ω] in
 theorem gaussVariable_ne_zero (Y : PushedValuation X) : Y.u ≠ 0 := fun h => by
   have := (PushedFamilies.nnnorm_gaussVariable_scaledParams_familyParams Y).1
   rw [h, nnNorm_zero] at this

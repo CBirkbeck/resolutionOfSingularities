@@ -45,6 +45,7 @@ lemma iterateFrobeniusEquiv_symm_pow_self (A : ℕ) (x : Q) : (iterateFrobeniusE
   rw [iterateFrobeniusEquiv_apply, iterateFrobenius_def] at h
   exact h
 
+omit [IsUltrametricDist Q] in
 lemma iterateFrobenius_iterateFrobeniusEquiv_symm (A : ℕ) (y : Q) : iterateFrobenius Q p A ((iterateFrobeniusEquiv Q p A).symm y) = y := by
   rw [iterateFrobenius_def]; exact iterateFrobeniusEquiv_symm_apply_pow A y
 
@@ -71,9 +72,11 @@ noncomputable def frobeniusRootExpansion [CharP K p] {m : ℕ} (A : ℕ) (hA : �
     rw [map_pow]
     exact iterateFrobeniusEquiv_symm_pow_self A _
 
+omit [IsUltrametricDist Q] in
 lemma frobeniusRootExpansion_apply [CharP K p] {m : ℕ} (A : ℕ) (hA : ∀ g : K, g ^ p ^ A ∈ M) (Ψ : M →ₐ[k] Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m Q) (h : K) :
     frobeniusRootExpansion A hA Ψ h = map ((iterateFrobeniusEquiv Q p A).symm : Q →+* Q) (Ψ ⟨h ^ p ^ A, hA h⟩) := rfl
 
+omit [IsUltrametricDist Q] in
 lemma norm_iterateFrobeniusEquiv_symm_pow (A : ℕ) (y : Q) : ‖(iterateFrobeniusEquiv Q p A).symm y‖ ^ p ^ A = ‖y‖ := by
   rw [← norm_pow, iterateFrobeniusEquiv_symm_apply_pow]
 

@@ -23,6 +23,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem integralClosureMonomialOfHomogeneousIdeal_of_monomialsMapUnderCube (hL : LocalAlgebraInputs k) (hFL : CubeTorusBallProperties k) (hC : NormCalculus k) (hMC : MonomialsMapUnderCube k) (hPC : IsPrincipalAtPullbackCube k) :
     IntegralClosureMonomialOfHomogeneousIdeal k := by
   intro A₀ Ac AU B ι υ _ _ ic μ iU u N jc jU Ξ₁ S J n z hcube hsq hΞ hJ hhom hz hzR hprin

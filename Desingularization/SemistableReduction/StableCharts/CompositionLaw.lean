@@ -18,6 +18,7 @@ theorem powerSeriesCoeff_of_eq_C (τ : K →ₐ[k] PowerSeries K) {z : K} (hz : 
   simp only [powerSeriesCoeff, hz, PowerSeries.coeff_C]
   split_ifs <;> simp
 
+omit [IsUltrametricDist Ω] in
 theorem compositionLawAt_of_eq_C (τ : K →ₐ[k] PowerSeries K) (c : K) {z : K} (hz : τ z = PowerSeries.C z) :
     CompositionLawAt τ c z := by
   intro n e2

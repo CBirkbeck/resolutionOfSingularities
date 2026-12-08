@@ -56,6 +56,7 @@ lemma degree_le_order_prod_pow {τ : σ → MvPowerSeries σ P} (hτ : ∀ i, co
   rw [this]
   exact Finset.sum_le_sum fun s _ => le_order_pow_of_constantCoeff_eq_zero _ (hτ s)
 
+omit [Fintype σ] in
 lemma coeff_single_one_prod_pow_eq_zero {τ : σ → MvPowerSeries σ P} (hτ : ∀ i, constantCoeff (τ i) = 0)
     (d : σ →₀ ℕ) (b : σ) (hd : d.degree ≠ 1) :
     coeff (Finsupp.single b 1) (d.prod fun s e => τ s ^ e) = 0 := by

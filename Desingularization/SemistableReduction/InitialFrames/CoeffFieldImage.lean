@@ -29,6 +29,7 @@ omit [IsUltrametricDist P] [CompleteSpace P] [CompleteSpace Q] in
 lemma isRestricted_substSeries (l : Fin m) : Desingularization.NonarchimedeanAnalysis.IsRestricted (substSeries ψ hwA l) := (ψ ⟨w l, hwA l⟩).2
 
 include hψ in
+omit [IsUltrametricDist P] [CompleteSpace P] [CompleteSpace Q] in
 lemma coeffsNormLeOne_substSeries (hw : ∀ l, ‖w l‖ ≤ 1) (l : Fin m) : CoeffsNormLeOne (substSeries ψ hwA l) := fun I =>
   (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm (UniversalPolydiscs.TateAlgebraEvaluation.IsRestricted.isBounded (isRestricted_substSeries ψ hwA l)) I).trans ((hψ _).trans_le (hw l))
 
@@ -59,6 +60,7 @@ lemma pointEval_evalAt (hAc : IsClosed (A : Set P)) (hw : ∀ l, ‖w l‖ ≤ 1
 noncomputable def coeffFieldAdjoinClosure : Subfield H := (adjoinSubfield (coeffFieldImage i hO ζ (K' := K')) (substSeriesImage hO ζ (isRestricted_substSeries ψ hwA))).topologicalClosure
 
 include hζ hi in
+omit [IsUltrametricDist P] [CompleteSpace P] [CompleteSpace Q] [IsUltrametricDist H] [CompleteSpace H] in
 lemma memTateAlgebra_evalAt_map {c : MvPowerSeries (Fin m) P} (hc : Desingularization.NonarchimedeanAnalysis.IsRestricted c)
     (hcK : ∀ I, coeff I c ∈ K') {ρ : ℝ} (hρ : ∀ I, ‖coeff I c‖ ≤ ρ) :
     MemTateAlgebra (coeffFieldImage i hO ζ (K' := K')) (substSeriesImage hO ζ (isRestricted_substSeries ψ hwA)) ρ

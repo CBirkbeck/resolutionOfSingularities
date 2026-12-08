@@ -58,6 +58,7 @@ theorem pullback_subset {X : PointSpace Λ K} {J : IdealSheaf Λ K} (hJ : ∀ R 
   | add a b _ _ ha hb => exact add_mem ha hb
   | smul r a _ ha => rw [Subalgebra.smul_def, smul_eq_mul]; exact mul_mem r.2 ha
 
+omit [FaithfulSMul Λ K] in
 theorem pullback_subset_nonUnitsIn {X : PointSpace Λ K} {J : IdealSheaf Λ K} (hJ : ∀ R ∈ X, J R ⊆ R) {R : Subalgebra Λ K}
     (h1 : (1 : K) ∉ pullback X J R) : pullback X J R ⊆ nonUnitsIn R := by
   intro x hx

@@ -23,6 +23,7 @@ def HasRelativeFiberData (N : IntermediateField k M') : Prop :=
     IsRelativePBasis (B.map (codRestrictField ι N hN)) yN ∧ IsFiberSystem (B.map (codRestrictField ι N hN)) yN (η.comp N.val) ΨN ∧ IsRadicialSubst p c ∧
     (∀ h, ΨN (codRestrictField ι N hN h) = subst c (Ψ h)) ∧ SpansBddSeries c ΨN
 
+omit [IsUltrametricDist P] in
 theorem hasRelativeFiberData_fieldRange {y : Fin m → M} (hy : IsRelativePBasis B y) (hf : IsFiberSystem B y (η.comp ι) Ψ) :
     HasRelativeFiberData p ι B η Ψ ι.fieldRange := by
   let e : M ≃ₐ[k] ι.fieldRange := AlgEquiv.ofInjectiveField ι

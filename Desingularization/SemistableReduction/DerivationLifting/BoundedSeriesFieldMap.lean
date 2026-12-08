@@ -33,6 +33,7 @@ noncomputable def subfieldEquivMap (S : Subfield Q) : S ≃+* S.map j :=
 omit [IsUltrametricDist Q] [IsUltrametricDist Q'] in
 @[simp] lemma coe_subfieldEquivMap (S : Subfield Q) (x : S) : ((subfieldEquivMap j S x : S.map j) : Q') = j x := rfl
 
+omit [IsUltrametricDist Q] [IsUltrametricDist Q'] in
 lemma apply_subfieldEquivMap_symm (S : Subfield Q) (y : S.map j) : j ((subfieldEquivMap j S).symm y : Q) = y := by
   rw [← coe_subfieldEquivMap, RingEquiv.apply_symm_apply]
 
@@ -94,6 +95,7 @@ noncomputable def pushBoundedSeries (S : Subfield Q) (f : {f : PowerSeries S // 
     {f : PowerSeries (S.map j) // Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f} :=
   ⟨PowerSeries.map ((subfieldEquivMap j S) : S →+* S.map j) f.1, isBdd_map_of_norm_eq _ (fun x => hj x) f.2⟩
 
+omit [IsUltrametricDist Q] [IsUltrametricDist Q'] in
 lemma pullBoundedSeries_pushBoundedSeries (S : Subfield Q) (f : {f : PowerSeries S // Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f}) :
     pullBoundedSeries hj S (pushBoundedSeries hj S f) = f := by
   apply Subtype.ext

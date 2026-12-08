@@ -21,6 +21,7 @@ lemma norm_extendedPoint_lt_one (i : Fin n) : ‖extendedPoint (n := n) a'H i‖
   · exact ha _
   · simp
 
+omit [CompleteSpace P] in
 lemma evalAt_extendedPoint_taylor (y : H) : ι (Desingularization.NonarchimedeanAnalysis.evalTsum (extendedPoint (n := n) a'H) (T y)) =
     Desingularization.NonarchimedeanAnalysis.evalTsum (extendBasePoint hj fun m => ι (a'H m)) (map ι (T y)) := by
   have key := PointwiseOrthonormalFrame.eval_map ι hι (x := extendedPoint (n := n) a'H)

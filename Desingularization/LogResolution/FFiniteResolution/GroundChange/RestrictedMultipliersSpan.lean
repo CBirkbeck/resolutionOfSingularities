@@ -11,6 +11,7 @@ open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.Non
 section
 variable {σ : Type} {E : Type u} [NormedField E] [IsUltrametricDist E]
 
+omit [IsUltrametricDist E] in
 lemma bddAbove_norm_coeff_of_isRestricted {f : MvPowerSeries σ E} (hf : Desingularization.NonarchimedeanAnalysis.IsRestricted f) :
     BddAbove (Set.range fun I => ‖coeff I f‖) := by
   obtain ⟨A, -, hA⟩ := exists_pos_norm_le_of_tendsToZeroCofinite (P := E) (t := fun I => coeff I f) hf
@@ -59,6 +60,7 @@ lemma supNorm_mul_le {f g : MvPowerSeries σ E} (hf : Desingularization.Nonarchi
     rw [norm_mul]
     exact mul_le_mul (norm_coeff_le_supNorm hf _) (norm_coeff_le_supNorm hg _) (norm_nonneg _) (supNorm_nonneg f)
 
+omit [IsUltrametricDist E] in
 lemma isRestricted_one : Desingularization.NonarchimedeanAnalysis.IsRestricted (1 : MvPowerSeries σ E) := by
   have := Desingularization.LogResolution.AnalyticFrames.CoefficientLiftOfAction.isRestricted_C (σ := σ) (1 : E); rwa [map_one] at this
 
@@ -103,6 +105,7 @@ def MemSpanRestrictedMultipliers {n : ℕ} (g : Fin n → MvPowerSeries (Fin r) 
 
 variable {n : ℕ} {g : Fin n → MvPowerSeries (Fin r) E}
 
+omit [IsUltrametricDist E] in
 lemma memSpanRestrictedMultipliers_zero : MemSpanRestrictedMultipliers g 0 := ⟨fun _ => 0, fun _ => Desingularization.LogResolution.AnalyticFrames.CoefficientLiftOfAction.isRestricted_zero, by simp⟩
 
 lemma memSpanRestrictedMultipliers_add {A B : MvPowerSeries (Fin r) E} (hA : MemSpanRestrictedMultipliers g A) (hB : MemSpanRestrictedMultipliers g B) : MemSpanRestrictedMultipliers g (A + B) := by

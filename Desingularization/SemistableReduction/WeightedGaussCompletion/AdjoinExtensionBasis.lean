@@ -16,6 +16,7 @@ def extensionBasisInCompositum (Z : ReductionSetup p KK) (i : Fin Z.e) : Z.compo
 abbrev adjoinExtensionBasis (Z : ReductionSetup p KK) : Subfield Z.compositum :=
   Subfield.closure (((perfectSubfieldInCompositum Z : Subfield Z.compositum) : Set Z.compositum) ∪ Set.range (extensionBasisInCompositum Z))
 
+omit [Fact (Nat.Prime p)] [CompleteSpace KK] [CharP KK p] in
 theorem adjoinExtensionBasis_le_comap (Z : ReductionSetup p KK) : adjoinExtensionBasis Z ≤ (ResidueFieldFrameSetup.perfectAdjoinExtensionBasis Z).comap Z.compositum.subtype := by
   refine Subfield.closure_le.2 fun t ht => ?_
   rw [ResidueFieldFrameSetup.perfectAdjoinExtensionBasis_eq_closure] at *
@@ -23,6 +24,7 @@ theorem adjoinExtensionBasis_le_comap (Z : ReductionSetup p KK) : adjoinExtensio
   · exact Subfield.subset_closure (Or.inl ht)
   · exact Subfield.subset_closure (Or.inr ⟨i, rfl⟩)
 
+omit [Fact (Nat.Prime p)] [CompleteSpace KK] [CharP KK p] in
 theorem mem_adjoinExtensionBasis_of_coe_mem (Z : ReductionSetup p KK) (y : Z.compositum) (hy : (y : KK) ∈ ResidueFieldFrameSetup.perfectAdjoinExtensionBasis Z) : y ∈ adjoinExtensionBasis Z := by
   have hle : ResidueFieldFrameSetup.perfectAdjoinExtensionBasis Z ≤ (adjoinExtensionBasis Z).map Z.compositum.subtype := by
     rw [ResidueFieldFrameSetup.perfectAdjoinExtensionBasis_eq_closure]
@@ -47,6 +49,7 @@ def perfectSubfieldToCompositum (Z : ReductionSetup p KK) : Z.F.P →+* Z.compos
   map_zero' := rfl
   map_add' _ _ := rfl
 
+omit [Fact (Nat.Prime p)] [CompleteSpace KK] in
 theorem norm_coeff_le_norm_eval_extensionBasis (hPB : OrthonormalPBasisTransfer.{u} p) (Z : ReductionSetup p KK) (G : MvPolynomial (Fin Z.e) Z.compositum)
     (hG : ∀ I, G.coeff I ∈ perfectSubfieldInCompositum Z) (I : Fin Z.e →₀ ℕ) :
     ‖G.coeff I‖ ≤ ‖MvPolynomial.eval (extensionBasisInCompositum Z) G‖ := by

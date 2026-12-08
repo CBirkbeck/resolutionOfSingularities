@@ -11,6 +11,7 @@ theorem normFun_apply (x : Ω) : (NormedField.toAbsoluteValue Ω) x = ‖x‖ :=
 theorem isNonarchimedean_normFun : IsNonarchimedean (NormedField.toAbsoluteValue Ω) :=
   IsUltrametricDist.isNonarchimedean_norm
 
+omit [IsUltrametricDist Ω] in
 theorem gaussNorm_X_sub_C (ρ : Ω) :
     (X - C ρ).gaussNorm (NormedField.toAbsoluteValue Ω) 1 = max 1 ‖ρ‖ := by
   apply le_antisymm

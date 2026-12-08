@@ -4,10 +4,12 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Submod
 universe u
 variable {k : Type u} [CommRing k] {K : Type u} [Field K] [Algebra k K] [FaithfulSMul k K] {j : ℕ} {F : EquivariantBoundaryVariety k K j}
 
+omit [FaithfulSMul k K] in
 theorem spanIn_one (R : Subalgebra k K) : spanIn R {1} = (R : Set K) := by
   ext x
   refine ⟨fun h => mem_of_mem_span_of_subset (S := R) (by simp) x h, fun h => mem_span_singleton.2 ⟨⟨x, h⟩, mul_one x⟩⟩
 
+omit [FaithfulSMul k K] in
 theorem exists_finite_generators_of_isCoherentIdeal {W : PointSpace k K} (hW : F.G.IsCoveredByHomogeneousCharts W) {J} (hJ : IsCoherentIdeal W J) {R} (hR : R ∈ W) :
     ∃ T : Set K, T.Finite ∧ T ⊆ R ∧ (∃ f ∈ T, f ≠ 0) ∧ J R = spanIn R T := by
   obtain ⟨A, a, -, b, c⟩ := hW R hR

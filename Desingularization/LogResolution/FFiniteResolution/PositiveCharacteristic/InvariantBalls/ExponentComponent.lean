@@ -51,6 +51,7 @@ theorem map_le_cubeChartOfGenerator {affineChart : Subalgebra k A.K} {g : A.K} :
   apply le_normalization
   exact Algebra.subset_adjoin (Or.inl (Or.inl hx))
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem mul_mem_of_isCoherentIdeal (L : CommutativeAlgebraHypotheses k) {Φ : IdealSheaf k B.K} (hΦi : IsCoherentIdeal B.space Φ) {Q : Subalgebra k B.K} (hQ : Q ∈ B.space) {r x : B.K}
     (hr : r ∈ Q) (hx : x ∈ Φ Q) : r * x ∈ Φ Q := by
   have e := (L.idls.at_pt (isOpenIn_self L B.F.var) hΦi hQ).2.1

@@ -41,6 +41,7 @@ theorem idealNorm_nonneg {K : Type u} [Field K] [Algebra k K] (W : Desingulariza
   exact w.nonneg f
 
 variable (k)
+omit [Desingularization.PerfectBaseField k] in
 theorem detectsOfCodimZero_of_monomialValuationLeNorm (hB : MonomialValuationLeNorm k) (hGO : GoodLocusIsOpen k) (hPQ : PullbackIsQuasiCoherent k) (hMM : TaylorCoeffIdealMonomial k)
     (hMS : MonomialIdealBoundsTaylor k) : DetectsOfCodimZero k := by
   intro A hcod s J hs hJ w hw hGd
@@ -61,6 +62,7 @@ theorem detectsOfCodimZero_of_monomialValuationLeNorm (hB : MonomialValuationLeN
   rw [← hMono]
   exact subset_of_isTaylorCoeffIdeal hMOf hf
 
+omit [Desingularization.PerfectBaseField k] in
 theorem valuation_le_idealNorm_of_mem_integralClosure (hV : BirationalAlgebra.NormalVarietyProperties k) (hI : BirationalAlgebra.CoherentIdealProperties k) (hM : BirationalAlgebra.NormalizedBlowupModelProperties k) (hPt : BirationalAlgebra.SeminormPointProperties k) (hG : GaussNormProperties k)
     (A : LocalizedFrame k) {s J : Desingularization.LogRegularModels.IdealSheaf k A.K} (hs : A.F.IsAdmissibleIdeal A.space s) (hJ : Desingularization.LogRegularModels.IsCoherentIdeal A.space J) {w : A.Point} {z : Subalgebra k A.K}
     (hz : z ∈ Desingularization.LogRegularModels.normalizedBlowup A.space s) (hw : w.HasCenter z) {μ : A.K} (hμ : μ ∈ Desingularization.LogRegularModels.integralClosureIdeal z (Desingularization.LogRegularModels.pullback A.space J z)) (hμz : μ ∈ z) :

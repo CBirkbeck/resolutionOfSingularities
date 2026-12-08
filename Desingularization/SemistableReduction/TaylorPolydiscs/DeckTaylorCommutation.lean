@@ -51,6 +51,7 @@ lemma taylorThenCompDeck_eq_compDeckThenTaylor_prod_pow (K : Fin j → Fin p) :
     taylorThenCompDeck G hρ0 hρ1 hδ hd (∏ m, G.u m ^ (K m : ℕ)) = compDeckThenTaylor G hρ0 hρ1 hδ hd (∏ m, G.u m ^ (K m : ℕ)) := by
   simp only [map_prod, map_pow, taylorThenCompDeck_eq_compDeckThenTaylor_coord G hρ0 hρ1 hδ hd]
 
+omit [Fact (Nat.Prime p)] [CharP P p] [PerfectRing P p] in
 lemma fil_compDeckThenTaylor_prod_pow (K : Fin j → Fin p) : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsCoeffBoundedPow ρ 1 0 (compDeckThenTaylor G hρ0 hρ1 hδ hd (∏ m, G.u m ^ (K m : ℕ))) := by
   rw [map_prod]
   refine Finset.prod_induction _ (fun h => Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsCoeffBoundedPow ρ 1 0 h)

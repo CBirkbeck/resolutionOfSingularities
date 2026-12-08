@@ -42,6 +42,7 @@ omit [IsUltrametricDist F] [CompleteSpace F] [IsUltrametricDist F'] [CompleteSpa
 lemma map_centeredAtZero (β : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j F) (m : Fin j) : map i (Desingularization.NonarchimedeanAnalysis.PolydiscRecentering.subConstantCoeff β m) = Desingularization.NonarchimedeanAnalysis.PolydiscRecentering.subConstantCoeff (fun l => map i (β l)) m := by
   simp [Desingularization.NonarchimedeanAnalysis.PolydiscRecentering.subConstantCoeff, constantCoeff_map]
 
+omit [CompleteSpace F'] in
 lemma map_centeredAt {β : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j F} (hβ : ∀ m, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (β m)) {c : Fin j → F} (hc : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc c) (m : Fin j) :
     map i (Desingularization.NonarchimedeanAnalysis.PolydiscRecentering.recenterSubConstantCoeff β c m) = Desingularization.NonarchimedeanAnalysis.PolydiscRecentering.recenterSubConstantCoeff (fun l => map i (β l)) (fun l => i (c l)) m := by
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscRecentering.recenterSubConstantCoeff, Desingularization.NonarchimedeanAnalysis.PolydiscRecentering.recenterSubConstantCoeff, map_sub, Desingularization.NonarchimedeanAnalysis.PolydiscRecentering.map_comp i hi (Desingularization.NonarchimedeanAnalysis.PolydiscRecentering.isIntegralConstantCoeffLtOne_translateSubst hc) (hβ m), map_C, constantCoeff_map]

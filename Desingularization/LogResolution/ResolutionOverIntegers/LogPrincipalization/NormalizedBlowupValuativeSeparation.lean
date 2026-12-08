@@ -24,6 +24,7 @@ theorem algebraMap_mem_range_stalkToField (x : S) (c : k) : algebraMap k K c ∈
     TopCat.Presheaf.germ_stalkSpecializes _ _ _
   rw [← key]; rfl
 
+omit [FaithfulSMul k K] in
 theorem point_eq_range_stalkToField (x : S) : (M.point x : Set K) = Set.range (stalkToField M x) := by
   apply le_antisymm
   · let T : Subalgebra k K := { (stalkToField M x).range with algebraMap_mem' := algebraMap_mem_range_stalkToField M x }

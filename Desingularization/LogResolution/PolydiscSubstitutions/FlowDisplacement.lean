@@ -90,6 +90,7 @@ variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsU
   {Y : DescentLevel p η t (j + 1) hj .flat} {W : LineFlow Y} (Z : FlowStartData W) [CharP Z.E.Q p] [Fact p.Prime]
   (hT : ExistsUniqueTaylorMap.{u} p)
 
+omit [CharP Z.E.Q p] [Fact (Nat.Prime p)] in
 theorem subst_flowSeriesSumZero_normalFormSeries (m : Fin (j + 1)) :
     subst (flowSeriesSumZero Z) (subst (fun l => (X (Sum.inl l) : MvPowerSeries (Fin (j + 1) ⊕ Fin 1) Z.E.Q))
       (map (Z.E.i : P →+* Z.E.Q) (Y.β' m))) =

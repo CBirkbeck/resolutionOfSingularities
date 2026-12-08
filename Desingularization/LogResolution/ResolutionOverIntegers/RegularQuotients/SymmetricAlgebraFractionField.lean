@@ -96,6 +96,7 @@ noncomputable def fractionFieldLift (hF : IsFractionField AA₀) (φ : AA₀ →
   letI := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.isFractionRing_of_isFractionField hF
   IsFractionRing.lift (A := AA₀) (K := K₂) (g := (AA.val.comp φ).toRingHom) (Subtype.val_injective.comp hφ)
 
+omit [FaithfulSMul Λ K₂] in
 theorem fractionFieldLift_coe (hF : IsFractionField AA₀) (φ : AA₀ →ₐ[Λ] AA) (hφ : Function.Injective φ) (x : AA₀) :
     fractionFieldLift hF φ hφ (x : K₂) = ((φ x : AA) : K₃) := by
   let _ := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.isFractionRing_of_isFractionField hF
@@ -106,6 +107,7 @@ theorem algebraMap_eq_fractionFieldLift_algebraMap (hF : IsFractionField AA₀) 
   have e1 : algebraMap Λ K₂ c = ((algebraMap Λ AA₀ c : AA₀) : K₂) := rfl
   rw [e1, fractionFieldLift_coe, AlgHom.commutes]; rfl
 
+omit [FaithfulSMul Λ K₂] in
 theorem algebraicIndependent_of_eval₂_eq_zero [Algebra K₂ K₃] {e : ℕ} (hF : IsFractionField AA₀) (φ : AA₀ →ₐ[Λ] AA)
     (hmap : ∀ x : AA₀, algebraMap K₂ K₃ (x : K₂) = ((φ x : AA) : K₃)) (z : Fin e → AA)
     (hz : ∀ q : MvPolynomial (Fin e) AA₀, MvPolynomial.eval₂ φ.toRingHom z q = 0 → q = 0) :

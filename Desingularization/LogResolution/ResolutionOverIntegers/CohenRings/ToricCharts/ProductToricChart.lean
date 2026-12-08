@@ -152,6 +152,7 @@ theorem isUnitIn_comap (φ : K →ₐ[k] K') {R'' : Subalgebra k K'} {x : K} (h 
   rw [map_inv₀]
   exact h.2.2
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem isLocalSubalgebra_comap (φ : K →ₐ[k] K') {R'' : Subalgebra k K'} (hL : IsLocalSubalgebra R'') : IsLocalSubalgebra (R''.comap φ) := by
   intro x hx
   rcases hL _ ((Subalgebra.mem_comap _ _ _).1 hx) with h | h

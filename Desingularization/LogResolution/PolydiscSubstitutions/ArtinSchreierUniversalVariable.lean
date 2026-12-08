@@ -8,6 +8,7 @@ open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.Non
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] (p : ℕ) [hp : Fact p.Prime] [CharP P p]
 
+omit [IsUltrametricDist P] in
 theorem isArtinSchreierUniversal_X_of_artinSchreier_eq {π : P} {H y : PowerSeries P} (hπ : π ≠ 0) (hy : CoeffNormLeOne y)
     (hyEq : y ^ p - PowerSeries.C (π ^ (p - 1)) * y = H) : Desingularization.LogResolution.ArtinSchreierFlows.IsArtinSchreierUniversal p π H PowerSeries.X y := by
   refine ⟨PowerSeries.constantCoeff_X, ?_, ⟨1, by simp⟩, by simp, hy, by rw [PowerSeries.X_subst, hyEq], ?_⟩

@@ -20,6 +20,7 @@ theorem evalAtT_C (a : η) : evalAtT η T (C a) = algebraMap K K' a := by simp [
 omit [Algebra Λ K'] [IsScalarTower Λ K K'] in
 theorem evalAtT_X : evalAtT η T X = T := by simp [evalAtT]
 
+omit [Algebra Λ K'] [IsScalarTower Λ K K'] in
 theorem evalAtT_injective (hT : Transcendental K T) : Function.Injective (evalAtT η T) := by
   intro a b h
   rw [evalAtT_eq_aeval, evalAtT_eq_aeval] at h

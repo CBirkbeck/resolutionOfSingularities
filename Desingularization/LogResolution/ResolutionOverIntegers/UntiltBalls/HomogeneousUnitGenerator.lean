@@ -23,6 +23,7 @@ theorem isHomogeneous_prod {G : TorusGrading k K j} {ι : Type*} (s : Finset ι)
 
 variable [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_prod {R : Subalgebra k K} {ι : Type*} (s : Finset ι) (f : ι → K) (h : ∀ i ∈ s, IsUnitIn R (f i)) :
     IsUnitIn R (∏ i ∈ s, f i) := by
   classical

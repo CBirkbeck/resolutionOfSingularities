@@ -37,16 +37,19 @@ lemma isCoordinates_unique {f : PolydiscSeries j P} {c c' : Fin d → PolydiscSe
 lemma coordinates_eq_of_isCoordinates {f : PolydiscSeries j P} (hf : HasBoundedCoeffs f) {c : Fin d → PolydiscSeries j P} (hc : IsCoordinates w bas f c) : coordinates w bas f = c :=
   isCoordinates_unique hQ (isCoordinates_coordinates hQ hf) hc
 
+omit [IsUltrametricDist P] in
 lemma hasBoundedCoeffs_coordinates {f : PolydiscSeries j P} (hf : HasBoundedCoeffs f) (i : Fin d) : HasBoundedCoeffs (coordinates w bas f i) := (isCoordinates_coordinates hQ hf).1 i
 
+omit [IsUltrametricDist P] in
 lemma supNorm_coordinates_le {f : PolydiscSeries j P} (hf : HasBoundedCoeffs f) (i : Fin d) : supNorm (coordinates w bas f i) ≤ supNorm f := by
   have h := isCoordinates_coordinates hQ hf
   have := hQ.hiso _ h.1 i
   rwa [← h.2] at this
 
-omit hQ in
+omit hQ [IsUltrametricDist P] in
 lemma hasBoundedCoeffs_basis_of_isQuotientBasis (hQ : IsQuotientBasis w bas) (t : Fin d) : HasBoundedCoeffs (bas t) := hasBoundedCoeffs_of_hasIntegralCoeffs (hQ.hbas t)
 
+omit [IsUltrametricDist P] in
 lemma isCoordinates_basis_single (t : Fin d) : IsCoordinates w bas (bas t) (Pi.single t 1) := by
   classical
   refine ⟨fun i => ?_, ?_⟩

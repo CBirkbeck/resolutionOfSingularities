@@ -15,6 +15,7 @@ lemma lt_pow_degree_add_one (J : Fin j →₀ ℕ) : ∀ i, J i < p ^ (J.degree 
   have h2 := Finsupp.le_degree i J
   omega
 
+omit [IsUltrametricDist P] in
 lemma coeff_pow_char_pow_eq_zero (N : ℕ) (Q : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (J : Fin j →₀ ℕ) (hJ : ∀ i, J i < p ^ N) (h0 : J ≠ 0) :
     coeff J (Q ^ p ^ N) = 0 := by
   have := Desingularization.SemistableReduction.UniversalPolydiscs.TaylorMap.coeff_mul_pow_char_pow (p := p) N (1 : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) Q J hJ

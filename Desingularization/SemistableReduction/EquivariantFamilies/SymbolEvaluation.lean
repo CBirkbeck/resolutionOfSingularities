@@ -48,6 +48,7 @@ theorem isHenselianFunctionWithResidue_intCast [CompleteSpace F] (I : Ideal (MvP
   · refine Ideal.Quotient.eq.1 ?_
     rw [ha]; simp
 
+omit [IsUltrametricDist F] in
 theorem isHenselianFunctionWithResidue_eval₂Hom_symbols [CompleteSpace F] (I : Ideal (MvPolynomial (Fin n) R))
     (h : R → (MvPolynomial (Fin n) R →+* F) → F) (hh : ∀ c, Desingularization.HenselianFunctions.IsHenselianFunctionWithResidue I (h c) (C c))
     (q : MvPolynomial R ℤ) (a0 : MvPolynomial (Fin n) R)

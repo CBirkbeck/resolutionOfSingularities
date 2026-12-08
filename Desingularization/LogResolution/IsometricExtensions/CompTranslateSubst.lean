@@ -39,6 +39,7 @@ lemma monomialEval_zero_of_ne_zero_of_ultrametric (I : Fin j →₀ ℕ) (hI : I
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval, Finsupp.prod]
   exact Finset.prod_eq_zero (Finsupp.mem_support_iff.2 (by simpa using hm)) (by simp; omega)
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma evalTsum_zero_eq_constantCoeff_of_ultrametric (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : Desingularization.NonarchimedeanAnalysis.evalTsum (0 : Fin j → P) f = constantCoeff f := by
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_eq, tsum_eq_single 0 (fun I hI => by rw [monomialEval_zero_of_ne_zero_of_ultrametric I hI, mul_zero]), Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval_zero,
     mul_one, coeff_zero_eq_constantCoeff_apply]

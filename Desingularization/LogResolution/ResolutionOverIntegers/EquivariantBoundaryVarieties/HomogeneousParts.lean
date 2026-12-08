@@ -27,6 +27,7 @@ theorem mem_homogeneousPart_of_mem_piece (G : TorusGrading k K j) {P : Submodule
     (h2 : x ∈ P) : x ∈ homogeneousPart G P :=
   (le_iSup (fun m => G.pc m ⊓ P) l) (Submodule.mem_inf.mpr ⟨h1, h2⟩)
 
+omit [FaithfulSMul k K] in
 theorem mul_mem_homogeneousPart (G : TorusGrading k K j) {P Q Z : Submodule k K}
     (h : ∀ x y, x ∈ P → y ∈ Q → x * y ∈ Z) {x y : K} (hx : x ∈ homogeneousPart G P) (hy : y ∈ homogeneousPart G Q) :
     x * y ∈ homogeneousPart G Z := by
@@ -49,6 +50,7 @@ theorem exists_sum_piece_of_mem_homogeneousPart (G : TorusGrading k K j) {P : Su
   exact ⟨f.support, f, fun l => Submodule.mem_inf.mp (hf l),
     fun l hl => Finsupp.notMem_support_iff.mp hl, rfl⟩
 
+omit [FaithfulSMul k K] in
 theorem piece_mem_of_sum_mem_of_le_homogeneousPart (G : TorusGrading k K j) {N : Submodule k K} (hN : N ≤ homogeneousPart G N)
     (s : Finset (Fin j → ℤ)) (c : (Fin j → ℤ) → K) (hc : ∀ l, c l ∈ G.pc l)
     (hy : (∑ l ∈ s, c l) ∈ N) : ∀ l ∈ s, c l ∈ N := by
@@ -86,6 +88,7 @@ theorem span_le_homogeneousPart (G : TorusGrading k K j) {A : Subalgebra k K} {S
         simpa [Subalgebra.smul_def] using this) ha h
     simpa [Subalgebra.smul_def] using this
 
+omit [FaithfulSMul k K] in
 theorem exists_finite_isHomogeneous_adjoin_eq_of_fg (G : TorusGrading k K j) {A : Subalgebra k K} (hA : G.IsHomogeneous A) (hfg : A.FG) :
     ∃ T : Set K, T.Finite ∧ (∀ f ∈ T, IsHomogeneous G f) ∧ A = Algebra.adjoin k T := by
   classical

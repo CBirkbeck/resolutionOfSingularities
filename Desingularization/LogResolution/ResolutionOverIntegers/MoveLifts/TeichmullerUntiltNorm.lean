@@ -30,6 +30,7 @@ theorem exists_eq_teichmuller_constantCoeff_add_mul (x : WittVector p O) : ∃ y
     (by rw [map_sub, PowerSeriesReductionMap.constantCoeff_teichmuller, sub_self])
   exact ⟨y, by rw [← hy]; ring⟩
 
+omit [CharP O p] [PerfectRing O p] in
 theorem constantCoeff_mem_span_of_mem_span_pair {ξ : WittVector p O} {c : O}
     (hξc : WittVector.constantCoeff ξ ∈ Ideal.span {c}) {x : WittVector p O}
     (hx : x ∈ Ideal.span ({WittVector.teichmuller p c, ξ} : Set (WittVector p O))) :

@@ -32,6 +32,7 @@ def _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis
     (∀ m, coordinateMonomial (K' := K') c (e m) * laurentMonomial X'.v d ∈ toricChart c.A (E : Set K')) ∧
     f = ∑ m, chartElement c (s m) * coordinateMonomial (K' := K') c (e m) * laurentMonomial X'.v d
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] [Fact (Nat.Prime p)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.StableNormOnToricChart.chartElement_mem_away_toricChart {c : ZariskiChart p F₀.π F₀.X} (E : Set K') (f : K') (s : c.A) :
     chartElement (K' := K') c s ∈ away (toricChart c.A E) f :=
   GradingProperties.le_away _ _ (chartElement_mem_toricChart E s)

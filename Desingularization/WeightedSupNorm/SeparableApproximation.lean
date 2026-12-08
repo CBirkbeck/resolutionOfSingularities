@@ -32,6 +32,7 @@ theorem isIntegral_of_mem_sup_closure (Kc : Subfield Kb) {θ : Kb} (hθ : IsInte
     (⟨x, hx⟩ : IntermediateField.adjoin Kc {θ})).algebraMap (B := Kb)
   simpa using this
 
+omit [IsUltrametricDist Kb] in
 theorem sup_closure_mul_eq (Kc : Subfield Kb) {c : Kb} (hc : c ∈ Kc) (hc0 : c ≠ 0) (θ : Kb) :
     Kc ⊔ Subfield.closure {c * θ} = Kc ⊔ Subfield.closure {θ} := by
   apply sup_closure_eq_of_mem_of_mem

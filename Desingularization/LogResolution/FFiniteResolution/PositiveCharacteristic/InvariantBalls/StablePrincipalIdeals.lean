@@ -23,6 +23,7 @@ omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isOpenIn_self (L : CommutativeAlgebraHypotheses k) {K : Type u} [Field K] [Algebra k K] {W : BirationalSpace k K} (hW : IsNormalSeparatedVariety W) :
     IsOpenIn W W := ⟨subset_rfl, fun _ hR => L.var.pt hW hR⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem apply_subset_of_isCoherentIdeal (L : CommutativeAlgebraHypotheses k) {K : Type u} [Field K] [Algebra k K] {W : BirationalSpace k K} (hW : IsNormalSeparatedVariety W) {J}
     (hJ : IsCoherentIdeal W J) {R} (h : R ∈ W) : J R ⊆ R :=
   (L.idls.at_pt (isOpenIn_self L hW) hJ h).1
@@ -35,6 +36,7 @@ theorem exists_dominates_map_of_isCube (hc : IsCube A B i v N) {R₁} (h₁ : R�
   obtain ⟨R, hR, hd, -⟩ := h
   exact ⟨R, hR, hd⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem pullback_pullbackIdeal_eq_spanIn_image (L : CommutativeAlgebraHypotheses k) (hc : IsCube A B i v N) {z : Subalgebra k B.K} (hz : BirationalSubalgebras.IsLocalSubalgebra z) {R₁}
     (h₁ : R₁ ∈ B.space) (hd : Dominates z R₁) {R₀} (h₀ : R₀ ∈ A.space) (hd0 : Dominates z (R₀.map i)) (J : IdealSheaf k A.K) :
     pullback B.space (pullbackIdeal i A.space J) z = spanIn z (i '' J R₀) := by
@@ -100,6 +102,7 @@ omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStable_principalIdeal_one (C : OrderCalculus k) : B.IsStable (principalIdeal (1 : B.K)) := by
   rw [principalIdeal_one]; exact (C.see.st B).1
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStable_principalIdeal_pow (C : OrderCalculus k) {a : B.K} (ha : B.IsStable (principalIdeal a)) (n : ℕ) : B.IsStable (principalIdeal (a ^ n)) := by
   induction n with
   | zero => rw [pow_zero]; exact isStable_principalIdeal_one C

@@ -64,6 +64,7 @@ lemma isRestrictedGaussNormLE_C {a : ℝ} {c : P} (hc : c ∈ N) (h : ‖c‖ �
     simp only [PowerSeries.coeff_succ_C, norm_zero]
     exact tendsto_const_nhds
 
+omit [IsUltrametricDist P] in
 lemma isRestrictedGaussNormLE_one : IsRestrictedGaussNormLE N 1 (1 : PowerSeries P) := by
   simpa using isRestrictedGaussNormLE_C (N := N) N.one_mem (by simp) zero_le_one
 

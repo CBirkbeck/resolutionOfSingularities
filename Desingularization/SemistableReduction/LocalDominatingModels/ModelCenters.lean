@@ -23,6 +23,7 @@ theorem powIdeal_zero {K : Type u} [Field K] [Algebra k K] (I : Desingularizatio
   · rintro ⟨y, rfl⟩; exact y.2
   · intro hx; exact ⟨⟨x, hx⟩, rfl⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem modelBoundsTaylorNorm_iff_of_isFrameLocalization (L : LocalAlgebraInputs k) (LF : LocalizationProperties k) {A : LocalizedFrame k} {s : Desingularization.LogRegularModels.IdealSheaf k A.K} {F' : Desingularization.LogRegularModels.TorusInvariantPair k A.K A.j} {c' : PresentationChain F' F'.X}
     (hl : IsFrameLocalization A.F F' A.c c' s) {w : A.Point} (hw : w ∈ F'.tube F'.X) {I I' : Desingularization.LogRegularModels.IdealSheaf k A.K}
     (hc : ∀ R, IsCenterOnNormalizedBlowup F' I' w R ↔ IsCenterOnNormalizedBlowup A.F I w R) {J : Desingularization.LogRegularModels.IdealSheaf k A.K} (hJ : A.F.IsAdmissibleIdeal A.space J) :
@@ -55,6 +56,7 @@ theorem isPrincipalAt_pullback_of_mem_normalizedBlowup (L : LocalAlgebraInputs k
     IsPrincipalAt (Desingularization.LogRegularModels.pullback A.space s) R :=
   (L.normalizedBlowupChartDescription.var A.F.var hs.1).2.2.1 R hR
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_isModelCenter_isLogRegular_isPrincipalAt (L : LocalAlgebraInputs k) (C : NormCalculus k) {A : LocalizedFrame k} {I₀ E e s₁ : Desingularization.LogRegularModels.IdealSheaf k A.K} (h₀ : A.IsStable I₀) (hE : A.IsStable E)
     (he : A.IsStable e) (h₁ : A.IsStable s₁) (hr : IsLogRefinement A.F I₀ s₁)
     (hst : ∀ w ∈ A.F.tube A.space, A.ModelBoundsTaylorNorm I₀ (mulIdeal E e) w → IsPrincipalAtCenterOnBlowup A.F s₁ (mulIdeal E e) w) {w : A.Point}

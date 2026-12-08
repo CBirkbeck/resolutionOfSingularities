@@ -20,6 +20,7 @@ omit [DecidableEq σ] in
 lemma addMulIndex_apply (J : σ → Fin p) (K : σ →₀ ℕ) (a : σ) : addMulIndex J K a = J a + p * K a := by
   simp [addMulIndex]
 
+omit [DecidableEq σ] in
 lemma addMulIndex_injective (J : σ → Fin p) : Function.Injective (addMulIndex J) := by
   intro K K' h
   ext a
@@ -27,17 +28,20 @@ lemma addMulIndex_injective (J : σ → Fin p) : Function.Injective (addMulIndex
   simp only [addMulIndex_apply] at this
   exact Nat.eq_of_mul_eq_mul_left hp.out.pos (by omega)
 
+omit [DecidableEq σ] in
 lemma modIndex_addMulIndex (J : σ → Fin p) (K : σ →₀ ℕ) : modIndex (addMulIndex J K) = J := by
   funext a
   apply Fin.ext
   simp only [modIndex, addMulIndex_apply]
   rw [Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt (J a).2]
 
+omit [DecidableEq σ] in
 lemma addMulIndex_modIndex_divIndex (K : σ →₀ ℕ) : addMulIndex (modIndex (p := p) K) (divIndex p K) = K := by
   ext a
   simp only [addMulIndex_apply, modIndex, divIndex]
   simp [Nat.mod_add_div]
 
+omit [DecidableEq σ] in
 lemma monomialValue_addMulIndex {R : Type u} [NormedCommRing R] (w : σ → R) (J : σ → Fin p) (K : σ →₀ ℕ) :
     monomialValue w (addMulIndex J K) = (∏ x, w x ^ (J x : ℕ)) * monomialValue w K ^ p := by
   rw [monomialValue, monomialValue, Finsupp.prod_fintype _ _ (fun _ => pow_zero _),
@@ -52,6 +56,7 @@ omit [IsUltrametricDist F] in
 lemma eq_sum_basisMonomial_mul_pBasisCoords_pow (hu : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p u) (c : F) : c = ∑ I, basisMonomial u I * pBasisCoords hu c I ^ p :=
   Classical.choose_spec (hu.1 c)
 
+omit [IsUltrametricDist F] in
 lemma norm_pBasisCoords_pow_le (hu : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p u) (c : F) (I : Fin j → Fin p) : ‖pBasisCoords hu c I‖ ^ p ≤ ‖c‖ := by
   have h := (hu.2 (pBasisCoords hu c) I).1
   have e := eq_sum_basisMonomial_mul_pBasisCoords_pow hu c

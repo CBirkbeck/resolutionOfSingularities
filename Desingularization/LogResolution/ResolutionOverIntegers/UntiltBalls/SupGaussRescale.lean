@@ -59,6 +59,7 @@ noncomputable def divTeichmullerPow {n : ℕ} (σ : O) (D : ℕ) (G : MvPowerSer
     MvPowerSeries (Fin n) (WittVector p O) :=
   fun I => WittVector.teichmuller p σ ^ (totalDegree I - (D + 1)) * MvPowerSeries.coeff I G
 
+omit [CharP O p] [PerfectRing O p] in
 theorem rescaleByTeichmuller_eq_C_mul_divTeichmullerPow {n : ℕ} (σ : O) (D : ℕ) (G : MvPowerSeries (Fin n) (WittVector p O))
     (hG : ∀ I, I ≤ boxIndex n D → MvPowerSeries.coeff I G = 0) :
     rescaleByTeichmuller σ G = MvPowerSeries.C (WittVector.teichmuller p σ ^ (D + 1)) * divTeichmullerPow σ D G := by

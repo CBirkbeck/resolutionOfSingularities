@@ -16,6 +16,7 @@ theorem norm_eval_le_sum_of_norm_eq (a y : ℕ → P) (hy : ∀ j, ‖y j‖ = �
   rw [norm_mul, norm_prod]
   simp [norm_pow, hy]
 
+omit [IsUltrametricDist P] in
 theorem exists_tendsto_norm_eval_ultrafilter (U : Ultrafilter ℕ) (H : ℕ → P ≃ₐ[k] P) (hH : ∀ n x, ‖H n x‖ = ‖x‖) (a : ℕ → P)
     (F : MvPolynomial ℕ P) : ∃ L : ℝ,
       Tendsto (fun n => ‖MvPolynomial.eval (fun j => H n (a j)) F‖) (U : Filter ℕ) (𝓝 L) := by

@@ -18,6 +18,7 @@ theorem exists_restriction_of_mem_tube (Fm : CubeTorusBallProperties k) (hc : Is
   obtain ⟨w, hwt, hwr, -, hn, -⟩ := (Fm.cubeProperties A B i Unit _ _ hc).2.2.2.2.2.2.1 u hB
   exact ⟨cz, hB, w, ⟨hwt.1, hwt.2.1, y, rfl, hasCenter_of_isRestriction_of_dominates hwr cz hd⟩, hwr, hn⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem idealNorm_principalIdeal_pow (L : LocalAlgebraInputs k) (Fm : CubeTorusBallProperties k) (hc : IsOneVariableCube A B i T N) {u : B.Point} (hu : u ∈ B.F.tube B.space) (M : ℕ) :
     Desingularization.LogRegularModels.idealNorm B.F.X (principalIdeal (T ^ M)) u = u.v T ^ M := by
   obtain ⟨-, -, R, hR, cR⟩ := hu

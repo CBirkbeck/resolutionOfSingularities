@@ -30,6 +30,7 @@ noncomputable def pthRootSeries (rt : P → P) (f : MvPowerSeries σ P) : MvPowe
 variable {rt : P → P} (hrt : ∀ x, rt x ^ p = x) (f : MvPowerSeries σ P)
 include hrt
 
+omit [Fintype σ] [DecidableEq σ] in
 lemma coeff_pthRootSeries_pow_of_dvd {J : σ →₀ ℕ} (h : ∀ m, p ∣ J m) : coeff J (pthRootSeries p rt f ^ p) = coeff J f := by
   obtain ⟨I, rfl⟩ := exists_eq_nsmul_of_forall_dvd h
   rw [coeff_nsmul_pow_eq_coeff_pow]
@@ -47,7 +48,7 @@ lemma eq_C_mul_pthRootRemainder_add_pow {κ : P} (hκ : κ ≠ 0) : f = C κ * p
 lemma coeff_pthRootRemainder_of_dvd (κ : P) {J : σ →₀ ℕ} (h : ∀ m, p ∣ J m) : coeff J (pthRootRemainder p rt f κ) = 0 := by
   rw [pthRootRemainder, coeff_C_mul, map_sub, coeff_pthRootSeries_pow_of_dvd hrt f h, sub_self, mul_zero]
 
-omit hrt in
+omit hrt [Fintype σ] [DecidableEq σ] in
 lemma coeff_pthRootRemainder_of_not_dvd (κ : P) {J : σ →₀ ℕ} {m : σ} (hm : ¬ p ∣ J m) :
     coeff J (pthRootRemainder p rt f κ) = κ⁻¹ * coeff J f := by
   rw [pthRootRemainder, coeff_C_mul, map_sub, coeff_pow_eq_zero_of_not_dvd _ hm, sub_zero]

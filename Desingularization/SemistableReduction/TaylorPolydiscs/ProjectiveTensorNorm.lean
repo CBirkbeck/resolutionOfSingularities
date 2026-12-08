@@ -82,6 +82,7 @@ theorem projectiveTensorNorm_le_of_tmul_sum_eq {z : E ⊗[P] N} {m : ℕ} {y : F
     projectiveTensorNorm P z ≤ C :=
   csInf_le ⟨0, fun _ hx => hx.1⟩ ⟨hC, m, y, n, h, hb⟩
 
+omit [IsUltrametricDist P] [IsUltrametricDist E] [IsUltrametricDist N] in
 theorem projectiveTensorNorm_nonneg (z : E ⊗[P] N) : 0 ≤ projectiveTensorNorm P z :=
   le_csInf (projectiveTensorNorm_boundSet_nonempty z) fun _ hx => hx.1
 

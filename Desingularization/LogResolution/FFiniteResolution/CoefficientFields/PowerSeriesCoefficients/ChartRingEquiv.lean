@@ -48,6 +48,7 @@ private lemma absoluteCoords_mem_ambientSubring {κ : Subfield Ω} {l : Intermed
 
 private lemma restrict_apply {κ : Subfield Ω} (l : IntermediateField κ Ω) (x : l) : Desingularization.restrict w l x = w (x : Ω) := rfl
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 private lemma exists_pos_mul_le_sum_pMonomial_of_isThick {κ : Subfield Ω} {l : IntermediateField κ Ω} (S : CoordinateChart p w κ l)
     (hT : ThickLocalUniformization.IsThick p (Desingularization.restrict w l)) (hC : IsCoordPBasis p w S) :
     ∃ c : ℝ≥0, 0 < c ∧ ∀ (a : (Fin (Desingularization.rationalRank (Desingularization.restrict w l) + S.c + S.s) → Fin p) → Ω), (∀ I, a I ∈ S.ambientSubring) →

@@ -34,6 +34,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   refine Finset.prod_congr rfl fun i _ => ?_
   rw [map_pow, map_pow, c.hx i]
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.StableNormOnToricChart.toFun_chartBoundaryGenerator_eq_untiltNorm {m : ℕ} {t : Fin m → k} (hCy : UntiltFieldIsValued V) {F₀ : EquivariantBoundaryVariety k K 0} {c : ZariskiChart p F₀.π F₀.X}
     {Q : UntiltPoint V k K' t} {wQ : LocalSeminorm k K'} (hwQ : Q.LiesOver wQ) {j : c.S →+* WittVector p O} {τ : Fin c.n → O}
     (hl : IsChartLift c (IsScalarTower.toAlgHom k K K') Q j τ) :

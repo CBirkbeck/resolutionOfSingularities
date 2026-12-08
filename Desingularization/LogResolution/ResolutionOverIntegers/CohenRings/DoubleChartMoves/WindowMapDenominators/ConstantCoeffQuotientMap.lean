@@ -98,6 +98,7 @@ omit [CharP O p] [PerfectRing O p] in
 theorem constantCoeffQuotientMap_mk {n : ℕ} (Φ g : MvPowerSeries (Fin n) (WittVector p O)) :
     constantCoeffQuotientMap Φ (Ideal.Quotient.mk _ g) = Ideal.Quotient.mk _ (constantCoeff g) := rfl
 
+omit [CharP O p] [PerfectRing O p] in
 theorem exists_mk_eq_of_constantCoeffQuotientMap_eq {n : ℕ} {Φ : MvPowerSeries (Fin n) (WittVector p O)}
     {x : MvPowerSeries (Fin n) (WittVector p O) ⧸ Ideal.span {Φ}} {w : WittVector p O}
     (h : constantCoeffQuotientMap Φ x = Ideal.Quotient.mk _ w) : ∃ g, Ideal.Quotient.mk _ g = x ∧ constantCoeff g = w := by

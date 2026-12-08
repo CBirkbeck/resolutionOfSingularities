@@ -50,6 +50,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   refine ⟨P.ρ ⟨g, hR₂η hgR⟩, ?_⟩
   rw [boundaryIdeal_imageInResidueField_eq_spanIn hFrobeniusLiftBase hFN P hR₂ hR₂η (S := {g}) (Set.singleton_subset_iff.2 hgR) hg, imageOfSet_singleton]
 
+omit [IsDomain Λ] [IsNoetherianRing Λ] [CharZero Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.DivisorVarietyLocalization.residueChar_mem_boundaryIdeal_imageInResidueField (hFrobeniusLiftBase : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase Λ p κ red s t φ) (hFN : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FiniteNormalization Λ) {D : DivisorConstructionData.{u} Λ p e t} (P : DivisorPointData D) {R₂ : Subalgebra Λ D.Hp.K} (hR₂ : R₂ ∈ D.blowupSpace)
     (hR₂η : R₂ ≤ P.η) : ((D.Hp.F.p : ℕ) : P.K') ∈ P.boundaryIdeal (imageInResidueField P.η P.ρ R₂) := by
   obtain ⟨R0, hR0, hd⟩ := blowupSpace_liesOver hFrobeniusLiftBase hFN D R₂ hR₂

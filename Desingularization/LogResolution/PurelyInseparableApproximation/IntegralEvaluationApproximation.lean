@@ -105,6 +105,7 @@ theorem exists_norm_sub_evalIntegral_lt_one_of_mul_pow_mem (hG : IsGaussVariable
     _ = ‖(z * g - f) + (f - g * evalIntegral P w GQ)‖ := by congr 1; ring
     _ < 1 := lt_of_le_of_lt (IsUltrametricDist.norm_add_le_max _ _) (max_lt hgf hlt2)
 
+omit [CompleteSpace H] in
 theorem exists_norm_sub_eval₂_lt_norm_of_mul_pow_mem (hG : IsGaussVariables P w) (hnorm : ∀ r : ℝ, 0 ≤ r → ∃ x ∈ P, ‖x‖ = r) {Pc : Subfield H}
     (hPc : (Pc : Set H) = closure (adjoinVariables P w : Set H)) {z c : H} (hz : z ∈ Pc) (hz0 : z ≠ 0)
     (hc : c ∈ tateAlgebra P w) (hc0 : c ≠ 0) (hcz : ∀ n : ℕ, c * z ^ n ∈ tateAlgebra P w) :

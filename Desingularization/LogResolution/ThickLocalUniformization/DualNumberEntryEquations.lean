@@ -149,6 +149,7 @@ theorem differentialAt_map {σ : Type} [Fintype σ] (r v : σ → A) (R : MvPoly
     differentialAt (algebraMap A E ∘ r) (map (algebraMap A E) R) (algebraMap A E ∘ v) = algebraMap A E (differentialAt r R v) := by
   simp only [differentialAt, pderiv_map, aeval_map_algebraMap, map_sum, map_mul, Function.comp_apply]
 
+omit [Algebra κ A] [IsScalarTower κ A E] in
 theorem differentialAt_entryEquation (r v : RestrictedUnknowns p n ⊕ SeriesEntryIndex p n → A) (l : Fin p.r) (q : Fin (numEntries p n l)) : differentialAt r (entryEquation b p l q) v =
     v (Sum.inl (Sum.inr ⟨l, q⟩)) - entryLinearForm b p (RingHom.id A) (fun x => v (Sum.inl (Sum.inl x))) l q := by
   have h := eval₂_dualNumberMk r v (entryEquation b p l q)
@@ -156,6 +157,7 @@ theorem differentialAt_entryEquation (r v : RestrictedUnknowns p n ⊕ SeriesEnt
   simp only [entryLinearForm, dualNumberMk_mul_algebraMap, sum_dualNumberMk, dualNumberMk_sub] at h
   exact (dualNumberMk_inj h).2.symm
 
+omit [Algebra κ A] [IsScalarTower κ A E] in
 theorem sum_coord_aeval_and_differentialAt (P : MvPolynomial (Fin p.m ⊕ Fin p.r) E) (R : Fin n → MvPolynomial (RestrictedUnknowns p n ⊕ SeriesEntryIndex p n) A)
     (h : substGenericPoint b p P = ∑ J, map (algebraMap A E) (R J) * C (b J)) (r v : RestrictedUnknowns p n ⊕ SeriesEntryIndex p n → A) :
     ∑ J, algebraMap A E (aeval r (R J)) * b J = aeval (originalValues b p (RingHom.id E) (algebraMap A E ∘ r)) P ∧

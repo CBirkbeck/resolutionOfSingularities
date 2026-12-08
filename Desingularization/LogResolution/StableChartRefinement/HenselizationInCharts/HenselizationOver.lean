@@ -50,6 +50,7 @@ def sharpClosureIntermediateField (κ : Subfield Ω) (L : IntermediateField k Ω
 omit [CompleteSpace Ω] in
 theorem mem_sharpClosureIntermediateField_iff {z : Ω} : z ∈ sharpClosureIntermediateField κ L ↔ z ∈ henselizationOver κ (normValuation Ω) L := Iff.rfl
 
+omit [CompleteSpace Ω] in
 theorem le_sharpClosureIntermediateField : L ≤ sharpClosureIntermediateField κ L := fun _ hz => mem_henselizationOver_of_mem hz
 
 omit [CompleteSpace Ω] in

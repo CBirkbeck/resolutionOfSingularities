@@ -14,6 +14,7 @@ omit [FaithfulSMul Λ K] [FaithfulSMul Λ Kh] in
 theorem comapBaseInclusion_coe (R' : Subalgebra Λ Kh) (x : comapBase (K := K) R') :
     ((comapBaseInclusion R' x : R') : Kh) = algebraMap K Kh x := rfl
 
+omit [FaithfulSMul Λ K] [FaithfulSMul Λ Kh] in
 theorem isUnitIn_comapBase_iff {R' : Subalgebra Λ Kh} {x : K} (hx : x ∈ comapBase (K := K) R') :
     IsUnitIn R' (algebraMap K Kh x) ↔ IsUnitIn (comapBase (K := K) R') x := by
   constructor

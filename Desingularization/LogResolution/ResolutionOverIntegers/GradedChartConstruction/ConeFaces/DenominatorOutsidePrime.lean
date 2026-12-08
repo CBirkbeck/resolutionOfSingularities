@@ -33,6 +33,7 @@ theorem hasDenominatorOutsidePrime_add (A : Subalgebra k K) (B : Subalgebra k K'
   rw [this]
   exact B.add_mem (B.mul_mem (hAB t) hsx) (B.mul_mem (hAB s) hty)
 
+omit [IsScalarTower k K K'] in
 theorem hasDenominatorOutsidePrime_sum (A : Subalgebra k K) (B : Subalgebra k K') (𝔭 : Ideal A) (hp : 𝔭.IsPrime)
     (hAB : ∀ a : A, algebraMap K K' (a : K) ∈ B) {ι : Type*} (t : Finset ι) (f : ι → K')
     (hf : ∀ i ∈ t, HasDenominatorOutsidePrime A B 𝔭 (f i)) : HasDenominatorOutsidePrime A B 𝔭 (∑ i ∈ t, f i) :=

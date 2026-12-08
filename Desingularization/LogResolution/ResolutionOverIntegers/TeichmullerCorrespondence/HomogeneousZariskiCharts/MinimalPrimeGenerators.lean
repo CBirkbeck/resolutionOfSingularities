@@ -4,6 +4,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension
 universe u
 variable {Λ K : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [FaithfulSMul Λ K]
 
+omit [FaithfulSMul Λ K] in
 theorem mem_spanIn_singleton_of_isPrimeIn {R : Subalgebra Λ K} {x y : K} (hx : x ∈ R) (hy0 : y ≠ 0) (hPx : IsPrimeIn R (spanIn R {x}))
     (hPy : IsPrimeIn R (spanIn R {y})) (h : y ∈ spanIn R {x}) : x ∈ spanIn R {y} := by
   obtain ⟨r, hr, rfl⟩ := mem_spanIn_singleton_iff.1 h

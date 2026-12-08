@@ -27,6 +27,7 @@ theorem hasCoeffsIn_one {σ : Type} (S : Subalgebra k K) : HasCoeffsIn (S : Set 
   · exact S.one_mem
   · exact S.zero_mem
 
+omit [Desingularization.PerfectBaseField k] in
 theorem hasCoeffsIn_pow {σ : Type} {S : Subalgebra k K} {F : MvPowerSeries σ K} (hF : HasCoeffsIn (S : Set K) F) (n : ℕ) :
     HasCoeffsIn (S : Set K) (F ^ n) := by
   induction n with

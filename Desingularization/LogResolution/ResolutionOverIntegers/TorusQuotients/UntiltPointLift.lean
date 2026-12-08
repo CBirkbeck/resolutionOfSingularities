@@ -41,6 +41,7 @@ theorem one_not_mem_boundaryIdeal_of_idealNorm_lt_one {j : ℕ} (F : Equivariant
   rw [w.one] at this
   linarith
 
+omit [FaithfulSMul k K] in
 theorem isOpenSubspace_self {j : ℕ} (F : EquivariantBoundaryVariety k K j) : IsOpenSubspace F.X F.X :=
   ⟨subset_rfl, fun _ hR => LiftedSeminorms.exists_isNormalAffineChart_of_mem F.var hR⟩
 

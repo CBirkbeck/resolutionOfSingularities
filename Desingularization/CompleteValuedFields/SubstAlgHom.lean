@@ -120,6 +120,7 @@ lemma hasOrderAtLeast_monomialSubst {τ : Fin j → Polydisc.PolydiscSeries j P}
     rw [one_mul] at this
     exact this.mul ih
 
+omit [IsUltrametricDist P] in
 theorem comp_eq_subst {τ : Fin j → Polydisc.PolydiscSeries j P} (h0 : ∀ m, constantCoeff (τ m) = 0)
     (f : Polydisc.PolydiscSeries j P) : Polydisc.comp τ f = subst τ f := by
   ext J

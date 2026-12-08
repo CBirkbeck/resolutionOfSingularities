@@ -33,6 +33,7 @@ lemma evalMonomial_mul_left (c : P) (z : Fin m → P) (I : Fin m →₀ ℕ) :
   rw [Finset.prod_mul_distrib, Finset.prod_pow_eq_pow_sum]
   rfl
 
+omit [IsUltrametricDist P] in
 lemma eval_mul_left_eq_eval_rescale (c : P) (z : Fin m → P) (f : MvPowerSeries (Fin m) P) :
     Desingularization.NonarchimedeanAnalysis.evalTsum (fun l => c * z l) f = Desingularization.NonarchimedeanAnalysis.evalTsum z (rescale c f) := by
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_eq, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_eq]

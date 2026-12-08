@@ -96,6 +96,7 @@ omit [CompleteSpace Ω] in
 theorem nnnorm_param_lt_one : ‖(z' : Ω)‖₊ < 1 := hz.trans_lt ((radius_le_radiusCap A).trans_lt A.cap_lt)
 
 include hG hz in
+omit [CompleteSpace Ω] in
 theorem nnnorm_mul_coord_le_one_mul : ‖(z' : Ω) * a j‖₊ ≤ 1 * ‖(z' : Ω)‖₊ := by rw [nnnorm_mul_coord_eq hG, one_mul]
 
 include hG hz in

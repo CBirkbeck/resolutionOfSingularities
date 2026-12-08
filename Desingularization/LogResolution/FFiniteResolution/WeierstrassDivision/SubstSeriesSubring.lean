@@ -133,6 +133,7 @@ theorem substInl_renameInl {ι κ : Type*} [Fintype ι] [Fintype κ] {a : ℕ} (
   · rw [← e.symm.prod_comp]
     simp [Finsupp.equivCongrLeft_apply, Finsupp.equivMapDomain_apply]
 
+omit [CompleteSpace Ω] in
 theorem memIntegralSubstSeries_substInl {ι : Type*} [Fintype ι] {a : ℕ} (y : ι → Ω) (hy : ∀ i, ‖y i‖ < 1)
     (G : MvPowerSeries (ι ⊕ Fin a) F₁) : MemIntegralSubstSeries F₁ (substInl F₁ y G) := by
   refine ⟨Fintype.card ι, y ∘ (Fintype.equivFin ι).symm, renameInl (Fintype.equivFin ι) G, fun i => hy _, ?_⟩
@@ -218,13 +219,16 @@ theorem memIntegralSubstSeries_add (hF : IsCoefficientField F₁) {a : ℕ} {f g
   rw [substPoint_eq_substInl, substPoint_eq_substInl, e]
   exact memIntegralSubstSeries_substInl _ (norm_sum_elim_lt_one y y' hy hy') _
 
+omit [CompleteSpace Ω] in
 theorem memIntegralSubstSeries_neg {a : ℕ} {f : MvPowerSeries (Fin a) Ω} (hf : MemIntegralSubstSeries F₁ f) : MemIntegralSubstSeries F₁ (-f) := by
   obtain ⟨k, y, G, hy, rfl⟩ := hf
   exact ⟨k, y, -G, hy, by rw [substPoint_eq_substInl, substPoint_eq_substInl, substInl_neg]⟩
 
+omit [CompleteSpace Ω] in
 theorem memIntegralSubstSeries_one {a : ℕ} : MemIntegralSubstSeries F₁ (1 : MvPowerSeries (Fin a) Ω) :=
   ⟨0, Fin.elim0, 1, fun i => i.elim0, by rw [substPoint_eq_substInl, substInl_one]⟩
 
+omit [CompleteSpace Ω] in
 theorem memIntegralSubstSeries_zero {a : ℕ} : MemIntegralSubstSeries F₁ (0 : MvPowerSeries (Fin a) Ω) :=
   ⟨0, Fin.elim0, 0, fun i => i.elim0, by rw [substPoint_eq_substInl, substInl_zero]⟩
 

@@ -145,6 +145,7 @@ end
 
 section
 variable {p}
+omit [Fact (Nat.Prime p)] in
 private lemma isOrthonormalPBasis_cast_div_pow_of_orthogonal_monomial {F : Type u} [NormedField F] {j' j : ℕ} (hjj : j' = j) (tK μ : Fin j → F)
     (hμ : ∀ m, μ m ≠ 0) (hn : ∀ m, ‖tK m‖ = ‖μ m‖ ^ p) (hpb : Desingularization.LogResolution.ThickLocalUniformization.IsPBasis p tK)
     (ho : ∀ (c : (Fin j → Fin p) → F) (J : Fin j → Fin p), ‖monomial p tK J‖ * ‖c J‖ ^ p ≤
@@ -224,16 +225,19 @@ lemma isRestricted_map (ι : E →+* Pf) (hι : ∀ y, ‖ι y‖ = ‖y‖) {σ
 variable (ι : E →+* Pf) (hι : ∀ y, ‖ι y‖ = ‖y‖) {m : ℕ} (x : Fin m → Pf) (hx : ∀ l, ‖x l‖ ≤ 1)
 include hι hx
 
+omit [IsUltrametricDist E] in
 lemma evalFrame_add {G H : MvPowerSeries (Fin m) E} (hG : Desingularization.NonarchimedeanAnalysis.IsRestricted G) (hH : Desingularization.NonarchimedeanAnalysis.IsRestricted H) :
     evalFrame ι x (G + H) = evalFrame ι x G + evalFrame ι x H := by
   unfold evalFrame; rw [map_add]
   exact Desingularization.LogResolution.AnalyticFrames.CoefficientLiftOfAction.evalTsum_add hx (isRestricted_map ι hι hG) (isRestricted_map ι hι hH)
 
+omit [IsUltrametricDist E] in
 lemma evalFrame_mul {G H : MvPowerSeries (Fin m) E} (hG : Desingularization.NonarchimedeanAnalysis.IsRestricted G) (hH : Desingularization.NonarchimedeanAnalysis.IsRestricted H) :
     evalFrame ι x (G * H) = evalFrame ι x G * evalFrame ι x H := by
   unfold evalFrame; rw [map_mul]
   exact Desingularization.LogResolution.AnalyticFrames.CoefficientLiftOfAction.evalTsum_mul hx (isRestricted_map ι hι hG) (isRestricted_map ι hι hH)
 
+omit [IsUltrametricDist E] in
 lemma evalFrame_sub {G H : MvPowerSeries (Fin m) E} (hG : Desingularization.NonarchimedeanAnalysis.IsRestricted G) (hH : Desingularization.NonarchimedeanAnalysis.IsRestricted H) :
     evalFrame ι x (G - H) = evalFrame ι x G - evalFrame ι x H := by
   unfold evalFrame; rw [map_sub]
@@ -327,6 +331,7 @@ lemma isRestricted_X {m : ℕ} (l : Fin m) : Desingularization.NonarchimedeanAna
   by_contra h
   rw [coeff_X, ite_eq_right (by simpa using h), norm_zero] at hI; linarith
 
+omit [IsUltrametricDist E] in
 lemma isRestricted_frameCoord {m : ℕ} (l : Fin m) : Desingularization.NonarchimedeanAnalysis.IsRestricted (frameCoord (H := E) l) := by
   unfold frameCoord; split_ifs
   · exact ResidualIndependence.WeightedTateMembership.isRestricted_one
@@ -440,6 +445,7 @@ def generatorValue (q : Fin Δ.Fr.m ⊕ Fin Δ.Fr.M1) : K := Sum.elim F.h F.h1 (
 
 variable [CompleteSpace P]
 
+omit [Fact (Nat.Prime p)] in
 lemma evalFrame_frameLinearForms_inl_eq_generators (l : Fin Δ.Fr.m) :
     evalFrame T.K'.subtype (fun l => F.x (Fin.cast Δ.em l)) (restrictYZero (frameLinearForms Δ.Fr.M Δ.Fr.a (Sum.inl l))) =
       η (F.h (Fin.cast Δ.em l)) := by
@@ -613,7 +619,7 @@ lemma evalFrame_eq_zero_of_memIdealRelationsAtZeroWithUnit [CharP K p] [CharP P 
   refine Finset.sum_eq_zero fun i _ => ?_
   rw [evalFrame_mul T.K'.subtype norm_subtype_coeffField _ (norm_values_le_one F Δ) (hq i) (isRestricted_relationsAtZero F Δ i), evalFrame_relationsAtZero F Δ i, mul_zero]
 
-omit [CompleteSpace P] in
+omit [CompleteSpace P] [Fact (Nat.Prime p)] in
 lemma isFrameValues_values : IsFrameValues p Δ.Fr T.K'.subtype (fun l => F.x (Fin.cast Δ.em l)) := by
   refine ⟨values_zero_eq_one F Δ, norm_values_le_one F Δ, fun b l => ?_⟩
   have h := F.orth (fun a => ((b (Fin.cast Δ.em.symm a) : T.K') : P)) (fun a => (b _).2) (Fin.cast Δ.em l)

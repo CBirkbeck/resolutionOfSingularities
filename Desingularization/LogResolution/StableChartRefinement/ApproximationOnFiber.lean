@@ -48,6 +48,7 @@ theorem isAdmissible_span_lt_one (R : Subring K) (P : R →+* F) (h1 : ∀ r, �
   | add x y _ _ hx hy => rw [map_add]; exact (IsUltrametricDist.norm_add_le_max _ _).trans_lt (max_lt hx hy)
   | smul a x _ hx => rw [smul_eq_mul, map_mul, norm_mul]; exact lt_of_le_of_lt (mul_le_of_le_one_left (norm_nonneg _) (h1 a)) hx
 
+omit [IsAlgClosed F] in
 theorem exists_hasSum_expansion_on_fiber {R : Subring K} {g : Subring R} (hg : IsGround g) {e : ℕ} {f : (MvPolynomial (Fin e) R →+* F) → F} {b₀}
     (hf : IsPresentedFunctionWithResidue (g.map C) (Desingularization.HenselianFunctions.maximalIdealMvPolynomial v R e) f b₀) (P : R →+* F) (h1 : ∀ r, ‖P r‖ ≤ 1)
     (h2 : ∀ r : R, v (r : K) < 1 → ‖P r‖ < 1) (L : Subfield F) (hL : ∀ x, P x ∈ L) :

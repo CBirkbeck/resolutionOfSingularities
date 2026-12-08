@@ -24,6 +24,7 @@ lemma IntegralMatrixProductSeq.det_ne_zero (h : IntegralMatrixProductSeq A B c) 
   rw [h0, norm_zero] at this
   linarith [h.pos]
 
+omit [IsUltrametricDist P] in
 lemma IntegralMatrixProductSeq.isUnit_det (h : IntegralMatrixProductSeq A B c) (n : ℕ) : IsUnit (A n).det :=
   isUnit_iff_ne_zero.2 (h.det_ne_zero n)
 
@@ -52,8 +53,10 @@ noncomputable def infNormDet (A : ℕ → Matrix (Fin j) (Fin j) P) : ℝ := ⨅
 omit [IsUltrametricDist P] in
 lemma IntegralMatrixProductSeq.le_infNormDet (h : IntegralMatrixProductSeq A B c) : c ≤ infNormDet A := le_ciInf fun n => h.hdet n
 
+omit [IsUltrametricDist P] in
 lemma IntegralMatrixProductSeq.infNormDet_pos (h : IntegralMatrixProductSeq A B c) : 0 < infNormDet A := h.pos.trans_le h.le_infNormDet
 
+omit [IsUltrametricDist P] in
 lemma IntegralMatrixProductSeq.infNormDet_le_normDet (h : IntegralMatrixProductSeq A B c) (n : ℕ) : infNormDet A ≤ normDet A n := ciInf_le h.bddBelow_range_normDet n
 
 lemma IntegralMatrixProductSeq.norm_inv_apply_le_inv (h : IntegralMatrixProductSeq A B c) (n : ℕ) (a b : Fin j) : ‖(A n)⁻¹ a b‖ ≤ c⁻¹ :=

@@ -95,6 +95,7 @@ omit [DecidableEq σ] in
 lemma ConstantCoeffsZero.hasSubst {X : σ → PowerSeries P} (h : ConstantCoeffsZero X) : HasSubst X :=
   hasSubst_of_constantCoeff_zero fun s => h s
 
+omit [Fintype σ] [DecidableEq σ] in
 lemma coeffVanishBelow_degree_monomialOfFamily {X : σ → PowerSeries P} (h : ConstantCoeffsZero X) (I : σ →₀ ℕ) : CoeffVanishBelow I.degree (monomialOfFamily X I) := by
   rw [monomialOfFamily_eq_prod_pow, Finsupp.degree]
   apply coeffVanishBelow_prod
@@ -131,6 +132,7 @@ end
 section
 variable {σ : Type} [Fintype σ] [DecidableEq σ] {P : Type u} [NormedField P] [IsUltrametricDist P]
 
+omit [Fintype σ] [DecidableEq σ] in
 lemma weightedCoeffBounded_monomialOfFamily {r θ : ℝ} (hr : 0 < r) (hθ : 0 ≤ θ) {X : σ → PowerSeries P} (hX : ∀ s, WeightedCoeffBounded r (X s) θ)
     (I : σ →₀ ℕ) : WeightedCoeffBounded r (monomialOfFamily X I) (θ ^ I.degree) := by
   have hd : θ ^ I.degree = ∏ s ∈ I.support, θ ^ I s := by rw [Finset.prod_pow_eq_pow_sum]; rfl
@@ -199,6 +201,7 @@ lemma weightedCoeffBounded_monomialOfFamily_sub {r δ : ℝ} (hr : 0 < r) (hδ :
   exact weightedCoeffBounded_prod_sub _ hr hδ _ _ (fun s _ => hp X hX s) (fun s _ => hp Y hY s) fun s _ =>
     weightedCoeffBounded_prod_sub _ hr hδ _ _ (fun _ _ => hX s) (fun _ _ => hY s) fun _ _ => hXY s
 
+omit [IsUltrametricDist P] in
 lemma coeffVanishBelow_monomialOfFamily_sub {k : ℕ} {X Y : σ → PowerSeries P} (hXY : ∀ s, CoeffVanishBelow k (X s - Y s)) (I : σ →₀ ℕ) :
     CoeffVanishBelow k (monomialOfFamily X I - monomialOfFamily Y I) := by
   rw [monomialOfFamily_eq_prod_prod_range, monomialOfFamily_eq_prod_prod_range]
@@ -247,19 +250,23 @@ lemma coeffTendstoZero_iff_isRestricted (f : PowerSeries P) : CoeffTendstoZero f
 lemma coeffTendstoZero_mul {f g : PowerSeries P} (hf : CoeffTendstoZero f) (hg : CoeffTendstoZero g) : CoeffTendstoZero (f * g) := by
   rw [coeffTendstoZero_iff_isRestricted] at *; exact PowerSeries.isRestricted.mul 1 hf hg
 
+omit [IsUltrametricDist P] in
 lemma coeffTendstoZero_add {f g : PowerSeries P} (hf : CoeffTendstoZero f) (hg : CoeffTendstoZero g) : CoeffTendstoZero (f + g) := by
   rw [coeffTendstoZero_iff_isRestricted] at *; exact PowerSeries.isRestricted.add 1 hf hg
 
+omit [IsUltrametricDist P] in
 lemma coeffTendstoZero_neg {f : PowerSeries P} (hf : CoeffTendstoZero f) : CoeffTendstoZero (-f) := by
   rw [coeffTendstoZero_iff_isRestricted] at *; exact PowerSeries.isRestricted.neg 1 hf
 
 lemma coeffTendstoZero_sub {f g : PowerSeries P} (hf : CoeffTendstoZero f) (hg : CoeffTendstoZero g) : CoeffTendstoZero (f - g) := by
   rw [sub_eq_add_neg]; exact coeffTendstoZero_add hf (coeffTendstoZero_neg hg)
 
+omit [IsUltrametricDist P] in
 lemma coeffTendstoZero_C (c : P) : CoeffTendstoZero (PowerSeries.C c) := by rw [coeffTendstoZero_iff_isRestricted]; exact PowerSeries.isRestricted_C 1 c
 
 lemma coeffTendstoZero_one : CoeffTendstoZero (1 : PowerSeries P) := by simpa using coeffTendstoZero_C (1 : P)
 
+omit [IsUltrametricDist P] in
 lemma coeffTendstoZero_X : CoeffTendstoZero (PowerSeries.X : PowerSeries P) := by
   have : (PowerSeries.X : PowerSeries P) = PowerSeries.monomial 1 1 := by
     ext n; simp [PowerSeries.coeff_X, PowerSeries.coeff_monomial]

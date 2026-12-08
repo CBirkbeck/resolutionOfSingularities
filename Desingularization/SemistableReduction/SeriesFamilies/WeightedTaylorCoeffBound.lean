@@ -44,6 +44,7 @@ def IsWeightedTaylorCoeffBound {K : Type u} [Field K] [Algebra k K] {j : ℕ} (F
     (τ : K →ₐ[k] MvPowerSeries (Fin L.r ⊕ Fin L.c ⊕ Fin L.d) K), (∀ f, constantCoeff (τ f) = f) → IsLogTranslation L 1 τ →
     ∀ f ∈ Desingularization.LogRegularModels.pullback F.X J R, ∀ d, w.v (coeff d (τ f)) * φ (Finsupp.degree d) ≤ M
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isWeightedTaylorCoeffBound_pullAlong (hV : NormalVarietyProperties k) (hN : NormalizedBlowupChartDescription k) (hCubeBlowupLiesOverBlowup : CubeBlowupLiesOverBlowup k) (hQF : CubeRestrictionOfPoints k) (hQP : CubePullbackIdeals k) (hCubeTaylorMapsSubstitution : CubeTaylorMapsSubstitution k)
     (hT : LogCharts.ExistsUniqueTaylorMapAtPoint k) (hLogChartBallPresentation : LogChartBallPresentationProperties k)
     {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {ι : Type} [Fintype ι] {v : ι → B.K} {N : ι → ℕ} (hc : IsCube A B i v N)
@@ -64,6 +65,7 @@ theorem isWeightedTaylorCoeffBound_pullAlong (hV : NormalVarietyProperties k) (h
   rw [hJ'] at hf'
   exact v_coeff_mul_le_on_extension_of_bound hLogChartBallPresentation i hr hR'.2 hyR τ τ' hk hk' c hcc hsub hPy hφ hφ0 hM (h y hy L τ h0 h1) f' hf' d'
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isWeightedTaylorCoeffBound_of_pullAlong (hV : NormalVarietyProperties k) (hN : NormalizedBlowupChartDescription k) (hCubeBlowupLiesOverBlowup : CubeBlowupLiesOverBlowup k) (hQF : CubeRestrictionOfPoints k) (hQP : CubePullbackIdeals k) (hCubeTaylorMapsSubstitution : CubeTaylorMapsSubstitution k) (hCubeGoodnessPullback : CubeGoodnessPullback k)
     (hT : LogCharts.ExistsUniqueTaylorMapAtPoint k) (hLogChartBallPresentation : LogChartBallPresentationProperties k)
     {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {ι : Type} [Fintype ι] {v : ι → B.K} {N : ι → ℕ} (hc : IsCube A B i v N)

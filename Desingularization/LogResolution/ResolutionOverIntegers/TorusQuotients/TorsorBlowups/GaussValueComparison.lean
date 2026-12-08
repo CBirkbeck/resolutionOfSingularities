@@ -14,6 +14,7 @@ theorem isUnitIn_div {R : Subalgebra k K} {a b : K} (ha : IsUnitIn R a) (hb : Is
   · rw [inv_div, div_eq_mul_inv]
     exact mul_mem hb.1 ha.2.2
 
+omit [FaithfulSMul k K'] in
 theorem toFun_eq_of_gaussValue_eq_of_le (w u : LocalSeminorm k K) {t : ℝ} (ht : 0 < t) {T : K'} (hT : Transcendental K T) {r : ℕ} (hr0 : 0 < r)
     {m₁ m₂ : K} (h1w : IsUnitIn w.R m₁) (h2w : IsUnitIn w.R m₂) (h1u : IsUnitIn u.R m₁) (h2u : IsUnitIn u.R m₂)
     (hrw : t ^ r * w.v m₂ = w.v m₁) (hru : t ^ r * u.v m₂ = u.v m₁) {w' u' : LocalSeminorm k K'}

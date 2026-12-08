@@ -13,6 +13,7 @@ section
 variable {k K KH : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] [Field KH] [Algebra k KH]
   {O : Subalgebra k K} {ρ : O →ₐ[k] KH}
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_residueSubalgebra_iff (hρ : IsResidueMap O ρ) {R : Subalgebra k K} (hRO : R ≤ O) (hl : IsLocalSubalgebra R) {x : K} (hx : x ∈ R) :
     IsUnitIn (residueSubalgebra O ρ R) (ρ ⟨x, hRO hx⟩) ↔ IsUnitIn R x := by
   constructor
@@ -68,6 +69,7 @@ section
 variable {k K KH : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] [Field KH] [Algebra k KH]
   {O : Subalgebra k K} {ρ : O →ₐ[k] KH}
 
+omit [FaithfulSMul k K] in
 theorem map_mem_point_of_residueSubalgebra_eq {Rw : Subalgebra k K} (hRO : Rw ≤ O) {w' : LocalSeminorm k KH} (hres : residueSubalgebra O ρ Rw = w'.R) {x : K}
     (hx : x ∈ Rw) : ρ ⟨x, hRO hx⟩ ∈ w'.R := by
   rw [← hres]

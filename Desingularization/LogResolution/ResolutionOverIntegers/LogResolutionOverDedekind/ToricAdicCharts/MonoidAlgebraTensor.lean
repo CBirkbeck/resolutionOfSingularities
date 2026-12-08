@@ -253,6 +253,7 @@ theorem hasMonomialDenominator (hq₀ : q₀ ∈ Q) (hD1 : ∀ a ∈ Q', ∃ b �
   | hm m a => exact hasMonomialDenominator_mul_includeSubalgebra T hQ hq₀ a (hasMonomialDenominator_includeMonoidAlgebra T hQ hq₀ hD1 m)
   | hadd x y hx hy => exact hasMonomialDenominator_add T hQ hq₀ hx hy
 
+omit [Algebra Λ K'] [IsScalarTower Λ K K'] in
 theorem exists_alphaMonomial_pow_mul_eq_zero_of_toExtensionField (hq₀ : q₀ ∈ Q) (hD1 : ∀ a ∈ Q', ∃ b ∈ Q, ∃ s t : ℤ, a = Fin.append (b + s • α + t • q₀) 0)
     (hD2 : ∃ a ∈ Q', ∃ s : ℤ, Fin.append (-q₀) (0 : Fin l → ℤ) = a + s • Fin.append α 0)
     (x : MonoidAlgebraTensor T hQ) (hx : toExtensionField T hQ tt x = 0) : ∃ N : ℕ, alphaMonomial T hQ hα' ^ N * x = 0 := by

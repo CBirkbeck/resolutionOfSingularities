@@ -45,6 +45,7 @@ theorem chartIndex_le_index_of_isDominatedBy {C : ValuationChart (normValuation 
   rw [S.chart_index]
   exact S.isDominatedBy_trans D.top hC
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem mem_centerSubalgebraAdjoin_of_isDominatedBy {C : ValuationChart (normValuation Ω) K} (hC : D.Ctop.IsDominatedBy C) : ∀ x ∈ centerSubalgebraSupAdjoin D.baseChart a, x ∈ centerSubalgebraSupAdjoin C a := by
   intro x hx
   haveI : Fact (C.IsCenterOfFiniteType κg) := ⟨D.isCenterOfFiniteType_of_isDominatedBy hC⟩

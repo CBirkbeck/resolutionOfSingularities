@@ -47,6 +47,7 @@ variable (hC : IsAttachedSystem T S) (t : I) (j₀ : Fin N) (ℓ ℓi : Parametr
     Q' = (if b then ℓ else ℓi).act Q ![a' j₀])
 include hC hact
 
+omit [∀ i, IsUltrametricDist (E i)] in
 theorem movePreservesIndex_of_preservesResidueClass (hgr : PreservesResidueClass ℓ) : S.MovePreservesIndex t := by
   intro y b hb
   obtain ⟨Q, hQ, gQ, rfl⟩ := exists_eq_pointClass y
@@ -61,6 +62,7 @@ theorem movePreservesIndex_of_preservesResidueClass (hgr : PreservesResidueClass
   exact (index_pointClass_eq_of_sameGraded hC hQ hQ' gQ gQ' (hgr Q _ (isIsometricPoint_of_mem_pointsOver hQ) fun i => by
     fin_cases i; exact Desingularization.AbsorbingWords.RealHahnSeries.norm_C_le_one _)).symm
 
+omit [∀ i, IsUltrametricDist (E i)] in
 theorem move_move_eq_move_of_eq_add (hadd : ∀ P s t, PreservesValuation (normValuation (Desingularization.AbsorbingWords.RealHahnSeries κ)) P → ‖s‖ ≤ 1 → ‖t‖ ≤ 1 →
       Desingularization.LogResolution.PushedBall.IsNear (ℓ.act (ℓ.act P ![t]) ![s]) (ℓ.act P ![s + t]))
     (y : PointClassOver K (normAbsoluteValue K) ι₀) (a a' a'' : Fin N → κ)
@@ -104,6 +106,7 @@ theorem exists_isLegal_move_ne_of_not_isNear {a : Fin N → Desingularization.Ab
 
 end
 
+omit [∀ i, IsUltrametricDist (E i)] in
 theorem movePreservesIndex_of_isResiduallyTrivial (hC : IsAttachedSystem T S) (t : I) {κg : Subfield (Desingularization.AbsorbingWords.RealHahnSeries κ)} {a : Fin N → Desingularization.AbsorbingWords.RealHahnSeries κ}
     (Φ : AutomorphismFamily κg K a) (hΦ : Φ.IsResiduallyTrivial) (hT : ∀ {b a' Q Q'}, (T t).IsTransformedEmbedding b a' Q Q' → Φ.MovesTo b a' Q Q') :
     S.MovePreservesIndex t := by

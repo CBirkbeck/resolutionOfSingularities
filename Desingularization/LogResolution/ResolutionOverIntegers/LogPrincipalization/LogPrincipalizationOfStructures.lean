@@ -87,6 +87,7 @@ theorem exists_logCoordinates_of_regular_of_one_mem {R : Subalgebra k K} {πR : 
 
 variable [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem le_normalization (A : Subalgebra k K) : A ≤ ToricExtension.normalization A := fun x hx =>
   mem_normalization.2 (isIntegral_algebraMap (R := A) (A := K) (x := ⟨x, hx⟩))
 

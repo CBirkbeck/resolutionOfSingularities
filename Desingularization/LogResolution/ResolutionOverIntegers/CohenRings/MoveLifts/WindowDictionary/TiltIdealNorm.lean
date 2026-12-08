@@ -67,6 +67,7 @@ theorem exists_corresponds_of_isChartLift (hAC : MonicPolynomialsHaveRoots V) {D
     (existsTiltPointOfChartPoint V Λ K kb Kb) D P j h
   exact ⟨τP, D, hD, j, τ, h, hτ, hc⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos kb] [FaithfulSMul kb Kb] in
 theorem exists_corresponds_of_mem_boundaryTube {red₀ : Λ →+* kb} {e : ℕ} {s : Fin e → Λ} {φ : Λ →+* Λ} (hW : FrobeniusLiftBase Λ p kb red₀ s t φ)
     (hAC : MonicPolynomialsHaveRoots V) {P : UntiltPoint V Λ K t} {w : LocalSeminorm Λ K} (hP : P.LiesOver w) (hw : w ∈ Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.boundaryTube T.F T.F.X) :
     ∃ τ, T.Corresponds P τ := by

@@ -34,6 +34,7 @@ theorem exists_pos_mul_valuation_pow_le_sum_pMonomial (h : IsThickPBasisRing p v
   rwa [Fintype.sum_equiv E.symm (fun i => pMonomial p t (E.symm i) * a (E.symm i) ^ p)
     (fun J => pMonomial p t J * a J ^ p) fun _ => rfl] at this
 
+omit [CharP K p] in
 theorem exists_pos_forall_valuation_lt_mem_pow (h : IsThickPBasisRing p v R t) (m : Ideal R) (hm : ∀ r, r ∈ m ↔ v (r : K) < 1) (N : ℕ) :
     ∃ ε : ℝ≥0, 0 < ε ∧ ∀ a : R, v (a : K) < ε → a ∈ m ^ N := by
   classical

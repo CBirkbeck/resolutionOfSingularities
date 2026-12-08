@@ -43,6 +43,7 @@ theorem mem_span_of_mem_idealIntegralClosure (hIc : IntegralClosureProperties k)
   have := mul_mem_span_of_mem_span_image_div h0 hn
   rwa [one_mul] at this
 
+omit [FaithfulSMul k K] in
 theorem mem_span_of_le {R S : Subalgebra k K} (h : R ≤ S) {A : Set K} {x : K} (hx : x ∈ span R A) : x ∈ span S A := by
   rw [← span_span_of_le h A]; exact subset_span hx
 

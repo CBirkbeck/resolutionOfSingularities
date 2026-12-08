@@ -56,10 +56,12 @@ theorem uniformizerCharacter_eq : T''.uniformizerCharacter = toAdicCompletionAwa
   simp only [ToricAdicChartPair.uniformizerCharacter, hα, hχ]
 
 include hα hg hχ in
+omit [Fact (Nat.Prime p)] in
 theorem boundaryEquation_eq : T''.boundaryEquation = toAdicCompletionAway T h T.boundaryEquation := by
   rw [ToricAdicChartPair.boundaryEquation, ToricAdicChartPair.boundaryEquation, uniformizerCharacter_eq T h T'' hα hχ, hg, map_sub, map_mul, map_natCast]
 
 include hα hχ in
+omit [Fact (Nat.Prime p)] in
 theorem map_completionIdealAway_eq_span : (completionIdealAway T h).map (algebraMap (Localization.Away h) (AdicCompletion (completionIdealAway T h) (Localization.Away h))) =
     Ideal.span {T''.boundaryEquation, T''.uniformizerCharacter} := by
   rw [map_completionIdealAway]

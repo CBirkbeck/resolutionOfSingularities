@@ -19,6 +19,7 @@ lemma mem_graphSwap {G : Subring (E₁ × E₂)} {z : E₂ × E₁} : z ∈ grap
   · intro h
     exact ⟨z.swap, h, by simp⟩
 
+omit [IsUltrametricDist E₁] [IsUltrametricDist E₂] in
 lemma maximal_graphSwap {G : Subring (E₁ × E₂)} (hG : Maximal (IsIsometricGraph (⊤ : Subfield E₁)) G) :
     Maximal (IsIsometricGraph (⊤ : Subfield E₂)) (graphSwap G) := by
   have gd : ∀ {H : Subring (E₁ × E₂)}, IsIsometricGraph (⊤ : Subfield E₁) H → IsIsometricGraph (⊤ : Subfield E₂) (graphSwap H) :=

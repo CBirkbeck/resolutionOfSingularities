@@ -32,6 +32,7 @@ theorem isLocalFraction_mul {r r' : K} (hq : q.IsPrime) (h : IsLocalFraction q B
   push_cast
   linear_combination ((s' : K) * r') * e + (t : K) * e'
 
+omit [FaithfulSMul Λ K] in
 theorem isLocalFraction_algebraMap (hq : q.IsPrime) (c : Λ) : IsLocalFraction q B (algebraMap Λ K c) := by
   have := isLocalFraction_coe (B := B) hq (B.algebraMap_mem c)
   simpa using this

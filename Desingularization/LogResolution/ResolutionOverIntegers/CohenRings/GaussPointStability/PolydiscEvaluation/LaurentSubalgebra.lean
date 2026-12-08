@@ -98,6 +98,7 @@ omit [IsScalarTower k K K'] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.PolydiscEvaluation.LaurentExpansion.inv_var_mem_laurentSubalgebra (c : ZariskiChart p π U) {l : ℕ} (v : Fin l → K') (i : Fin l) : (v i)⁻¹ ∈ laurentSubalgebra (k := k) c v :=
   Algebra.subset_adjoin (Or.inr ⟨i, rfl⟩)
 
+omit [IsScalarTower k K K'] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.PolydiscEvaluation.LaurentExpansion.evalPolynomial_mem_laurentSubalgebra (c : ZariskiChart p π U) {l : ℕ} (v : Fin l → K') (B : MvPolynomial (Fin l) c.A) :
     evalPolynomial c v B ∈ laurentSubalgebra (k := k) c v := by
   induction B using MvPolynomial.induction_on with

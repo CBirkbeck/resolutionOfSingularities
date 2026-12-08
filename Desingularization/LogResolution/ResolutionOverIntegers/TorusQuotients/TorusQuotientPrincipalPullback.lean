@@ -75,6 +75,7 @@ variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [Field K'] [Alge
 omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem mem_comapBase {R' : Subalgebra k K'} {x : K} : x ∈ comapBase (K := K) R' ↔ algebraMap K K' x ∈ R' := Iff.rfl
 
+omit [FaithfulSMul k K] in
 theorem exists_spanIn_comapBase_eq_spanIn_singleton {R' : Subalgebra k K'} (hL : IsLocalSubalgebra R') (S : Set K)
     (h : ∃ g, spanIn R' (algebraMap K K' '' S) = spanIn R' {g}) :
     ∃ s, spanIn (comapBase (K := K) R') S = spanIn (comapBase (K := K) R') {s} := by

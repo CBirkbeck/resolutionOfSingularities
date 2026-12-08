@@ -23,6 +23,7 @@ lemma tendsto_norm_ultralimitNorm {x : ∀ a, H a} (hx : IsBoundedFamily x) :
   obtain ⟨b, -, hb⟩ := isCompact_Icc.ultrafilter_le_nhds (U.map (fun a => ‖x a‖)) hle
   exact ⟨b, by rw [Ultrafilter.coe_map] at hb; exact hb⟩
 
+omit [∀ a, IsUltrametricDist (H a)] in
 lemma ultralimitNorm_eq_of_tendsto {x : ∀ a, H a} (hx : IsBoundedFamily x) {b : ℝ}
     (h : Tendsto (fun a => ‖x a‖) U (𝓝 b)) : ultralimitNorm U x = b :=
   tendsto_nhds_unique (tendsto_norm_ultralimitNorm U hx) h
@@ -65,6 +66,7 @@ lemma ultralimitNorm_add_le_max {x y : ∀ a, H a} (hx : IsBoundedFamily x) (hy 
     ((tendsto_norm_ultralimitNorm U hx).max (tendsto_norm_ultralimitNorm U hy))
     (Eventually.of_forall fun a => IsUltrametricDist.norm_add_le_max (x a) (y a))
 
+omit [∀ a, IsUltrametricDist (H a)] in
 lemma ultralimitNorm_nonneg {x : ∀ a, H a} (hx : IsBoundedFamily x) : 0 ≤ ultralimitNorm U x :=
   ge_of_tendsto (tendsto_norm_ultralimitNorm U hx) (Eventually.of_forall fun a => norm_nonneg _)
 

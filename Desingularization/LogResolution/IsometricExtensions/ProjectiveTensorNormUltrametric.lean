@@ -8,6 +8,7 @@ section
 variable {P E N : Type*} [NormedField P] [IsUltrametricDist P] [NormedField E] [IsUltrametricDist E]
   [NormedField N] [IsUltrametricDist N] [Algebra P E] [Algebra P N]
 
+omit [IsUltrametricDist P] [IsUltrametricDist E] [IsUltrametricDist N] in
 theorem projectiveTensorNorm_le_of_eq_sum_tmul_fintype {z : E ⊗[P] N} {ι : Type*} [Fintype ι] {y : ι → E} {n : ι → N}
     (h : z = ∑ i, y i ⊗ₜ[P] n i) {C : ℝ} (hC : 0 ≤ C) (hb : ∀ i, ‖y i‖ * ‖n i‖ ≤ C) :
     projectiveTensorNorm P z ≤ C := by
@@ -17,6 +18,7 @@ theorem projectiveTensorNorm_le_of_eq_sum_tmul_fintype {z : E ⊗[P] N} {ι : Ty
   exact (Fintype.sum_equiv e.symm (fun t => y (e.symm t) ⊗ₜ[P] n (e.symm t))
     (fun i => y i ⊗ₜ[P] n i) (fun t => rfl)).symm
 
+omit [IsUltrametricDist P] [IsUltrametricDist E] [IsUltrametricDist N] in
 theorem projectiveTensorNorm_le_of_isOrthonormal {a : ℕ} {v : Fin a → E} (hv : IsOrthonormal (P := P) v) {mm : Fin a → N}
     {z : E ⊗[P] N} (h : z = ∑ r, v r ⊗ₜ[P] mm r) {C : ℝ} (hC : 0 ≤ C) (hb : ∀ r, ‖mm r‖ ≤ C) :
     projectiveTensorNorm P z ≤ C :=
@@ -30,6 +32,7 @@ variable (hE : ∀ c : P, ‖algebraMap P E c‖ = ‖c‖) (hN : ∀ c : P, ‖
   (hsph : Desingularization.AbsorbingWords.SphericallyComplete P) (hon : ∀ r : ℝ, 0 ≤ r → ∃ a : P, ‖a‖ = r)
 
 include hE in
+omit [IsUltrametricDist P] [IsUltrametricDist E] in
 theorem isOrthonormal_single {u : E} (hu : ‖u‖ = 1) : IsOrthonormal (P := P) (fun _ : Fin 1 => u) := by
   refine ⟨fun _ => hu.le, fun c i => ?_⟩
   rw [Fin.sum_univ_one, norm_smul_eq_mul_norm hE, hu, mul_one, Subsingleton.elim i 0]

@@ -20,6 +20,7 @@ lemma hasBoundedCoeffs_seriesMap (h : S.M) : Desingularization.NonarchimedeanAna
 
 variable {S hj}
 
+omit [CompleteSpace P] in
 lemma hasBoundedCoeffs_liftCombination {r : ℕ} {c : Fin r → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hc : ∀ s, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (c s)) (h : Fin r → S.M) :
     Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (liftCombination S hj c h) :=
   Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sum _ _ fun s _ => Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_mul (hasBoundedCoeffs_baseToAll hj (hc s)) (hasBoundedCoeffs_seriesMap S _)
@@ -29,6 +30,7 @@ lemma blockNorm_evalTsum_eq_supNorm_fiberAt {x : Fin j → P} (hx : Desingulariz
     blockNorm S hj x (fun s => Desingularization.NonarchimedeanAnalysis.evalTsum x (c s)) h = Desingularization.NonarchimedeanAnalysis.supNorm (restrictToFiberAt hj x (liftCombination S hj c h)) := by
   unfold blockNorm liftCombination; rw [fiberAt_sum_baseToAll_mul hj hx c _ hc (fun s => hasBoundedCoeffs_seriesMap S _)]
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma blockNorm_evalTsum_C (x : Fin j → P) {r : ℕ} (c : Fin r → P) (h : Fin r → S.M) :
     blockNorm S hj x c h = blockNorm S hj x (fun s => Desingularization.NonarchimedeanAnalysis.evalTsum x (C (c s) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) h := by
   simp only [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_C]

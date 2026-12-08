@@ -19,8 +19,10 @@ variable {K₀ : Subfield Ω} {e : ℕ} {s : Fin e → Ω}
 omit [IsUltrametricDist Ω] in
 theorem adjoinRange_le_closureAdjoinRange : adjoinRange K₀ s ≤ closureAdjoinRange K₀ s := fun x hx => subset_closure hx
 
+omit [IsUltrametricDist Ω] in
 theorem le_closureAdjoinRange : K₀ ≤ closureAdjoinRange K₀ s := fun x hx => adjoinRange_le_closureAdjoinRange (le_sup_left (a := K₀) hx)
 
+omit [IsUltrametricDist Ω] in
 theorem apply_mem_closureAdjoinRange (i : Fin e) : s i ∈ closureAdjoinRange K₀ s :=
   adjoinRange_le_closureAdjoinRange (le_sup_right (a := K₀) (Subfield.subset_closure ⟨i, rfl⟩))
 
@@ -40,6 +42,7 @@ variable (hG : ∀ G : MvPolynomial (Fin e) Ω, (∀ I, G.coeff I ∈ K₀) → 
   (hs1 : ∀ i, ‖s i‖ ≤ 1)
 
 include hG in
+omit [IsUltrametricDist Ω] in
 theorem norm_coeff_le_norm_aeval (a : MvPolynomial (Fin e) K₀) (I : Fin e →₀ ℕ) :
     ‖((a.coeff I : K₀) : Ω)‖ ≤ ‖MvPolynomial.aeval s a‖ := Desingularization.LogResolution.AlgClosedValuedFields.ApproximateSpan.norm_coeff_le_norm_aeval hG a I
 

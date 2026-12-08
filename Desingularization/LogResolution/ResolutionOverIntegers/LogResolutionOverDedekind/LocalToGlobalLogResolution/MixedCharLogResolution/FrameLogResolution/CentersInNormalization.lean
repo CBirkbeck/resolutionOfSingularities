@@ -65,6 +65,7 @@ theorem exists_center_le_localizationAt {W : PointSpace (Desingularization.LogRe
   have hz' : ρ z ∈ localizationAt B q := hz
   rw [← hzy']; exact hz'
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] in
 theorem exists_center_of_mem_spec_normalization {W : PointSpace (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K} {O : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K} {ρ : O →ₐ[Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p] KH}
     (hker : ∀ x : O, ρ x = 0 ↔ ¬ IsUnitIn O (x : K)) {A : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K} (hAW : spec A ⊆ W) (hAO : A ≤ O)
     {S : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) KH} (hS : S ∈ spec (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.normalization ((A.comap O.val).map ρ))) :

@@ -55,6 +55,7 @@ theorem closedPointImage_eq_genericPoint : closedPointImage S = genericPoint (no
     rw [← hr]; exact (specFunctionFieldToNormalization S).denseRange.closure_range
   exact IsGenericPoint.eq (S := Set.univ) hd (genericPoint_spec (normalization S))
 
+omit [QuasiSeparatedSpace ↥S] in
 theorem closedPointImage_specializes_genericPoint : closedPointImage S ⤳ genericPoint (normalization S) := by rw [closedPointImage_eq_genericPoint]
 
 noncomputable def normalizationStalkToFunctionField : (normalization S).presheaf.stalk (closedPointImage S) ⟶ S.functionField := Scheme.stalkClosedPointTo (specFunctionFieldToNormalization S)
@@ -78,6 +79,7 @@ theorem stalkMap_closedPointImage_comp_eq_stalkSpecializes (h0 : genericPoint S 
   erw [TopCat.Presheaf.stalkSpecializes_comp]
   rfl
 
+omit [QuasiSeparatedSpace ↥S] in
 theorem normalizationStalkToFunctionField_comp_stalkMap (x' : normalization S) (h : closedPointImage S ⤳ x') :
     (fromNormalization S).stalkMap x' ≫ (normalization S).presheaf.stalkSpecializes h ≫ normalizationStalkToFunctionField S = stalkToFunctionField (fromNormalization S x') := by
   rw [← Category.assoc, ← Scheme.Hom.stalkSpecializes_stalkMap, Category.assoc,

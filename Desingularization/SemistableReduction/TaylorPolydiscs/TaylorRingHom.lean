@@ -53,6 +53,7 @@ lemma mk_taylorPolynomial_apply_basis (N : ℕ) (m : σ) :
     (by simp [basisMonomial, Pi.single_apply])]
   simp [shiftedMonomial, Pi.single_apply]
 
+omit [Fintype σ] in
 lemma lt_pow_degree_succ_of_mem_antidiagonal {J J1 J2 : σ →₀ ℕ} (h : (J1, J2) ∈ Finset.HasAntidiagonal.antidiagonal J) :
     (∀ m, J1 m < p ^ (J.degree + 1)) ∧ ∀ m, J2 m < p ^ (J.degree + 1) := by
   have h' := Finset.HasAntidiagonal.mem_antidiagonal.1 h

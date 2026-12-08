@@ -45,6 +45,7 @@ theorem isClosed_setOf_isBoundedNonarchAbsValue : IsClosed {v : A → ℝ | IsBo
 def NormalizedSeminorms (A : Subalgebra k K) (S : Set K) : Set (A → ℝ) :=
   {v | IsBoundedNonarchAbsValue v ∧ (∀ s ∈ S, evalOrZero v s ≤ Real.exp (-1)) ∧ ∃ s ∈ S, evalOrZero v s = Real.exp (-1)}
 
+omit [FaithfulSMul k K] in
 theorem isCompact_normalizedSeminorms {S : Set K} (hS : S.Finite) : IsCompact (NormalizedSeminorms A S) := by
   have e : NormalizedSeminorms A S = {v : A → ℝ | IsBoundedNonarchAbsValue v} ∩ (⋂ s ∈ S, {v | evalOrZero v s ≤ Real.exp (-1)}) ∩
       (⋃ s ∈ S, {v | evalOrZero v s = Real.exp (-1)}) := by

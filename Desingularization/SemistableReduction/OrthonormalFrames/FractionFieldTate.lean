@@ -14,6 +14,7 @@ noncomputable def fractionFieldTate (P : Subfield H) (w : Fin m → H) : Subfiel
 omit [CompleteSpace H] in
 lemma mem_fractionFieldTate_of_mem_tateClosure {x : H} (hx : x ∈ tateClosure P w) : x ∈ fractionFieldTate P w := Subfield.subset_closure hx
 
+omit [CompleteSpace H] in
 lemma mem_fractionFieldTate_of_mem_adjoinSubfield {x : H} (hx : x ∈ adjoinSubfield P w) : x ∈ fractionFieldTate P w := by
   obtain ⟨a, ha, b, hb, rfl⟩ := exists_div_eq_of_mem_adjoinSubfield hx
   exact (fractionFieldTate P w).div_mem (mem_fractionFieldTate_of_mem_tateClosure (polynomialValues_le_tateClosure ha)) (mem_fractionFieldTate_of_mem_tateClosure (polynomialValues_le_tateClosure hb))

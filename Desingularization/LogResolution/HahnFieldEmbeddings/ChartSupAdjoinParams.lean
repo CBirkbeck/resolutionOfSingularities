@@ -33,20 +33,24 @@ def pointOnChartSup (Z : GaussExtension Y) (P : Z.R₁.R →ₐ[k] Ω) (v : Fin 
 
 variable {Z : GaussExtension Y}
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem pointOnChartSup_apply_of_mem_chart (P : Z.R₁.R →ₐ[k] Ω) (v : Fin (N + X.e) → Ω) (f : chartSupAdjoinParams Z) (hf : (f : Ω) ∈ Z.R₁.R) :
     pointOnChartSup Z P v f = P ⟨f, hf⟩ := by
   have e := MonomialElements.pointOnAdjoin_eq_eval₂ Z.R₁.R (mem_fieldRange_extendedPoint_of_mem_chart Z) (isGaussTuple_append_of_gaussExtension Z) P v f (MvPolynomial.C ⟨f, hf⟩) (by simp [MonomialElements.evalAt_apply])
   rw [eval₂_C] at e
   exact e
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem pointOnChartSup_apply_param (P : Z.R₁.R →ₐ[k] Ω) (v : Fin (N + X.e) → Ω) (i : Fin (N + X.e)) (f : chartSupAdjoinParams Z)
     (hf : (f : Ω) = Fin.append a Y.c i) : pointOnChartSup Z P v f = v i := by
   have e := MonomialElements.pointOnAdjoin_eq_eval₂ Z.R₁.R (mem_fieldRange_extendedPoint_of_mem_chart Z) (isGaussTuple_append_of_gaussExtension Z) P v f (MvPolynomial.X i) (by simp [MonomialElements.evalAt_apply, hf])
   rw [eval₂_X] at e
   exact e
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem norm_le_one_of_mem_chartSupAdjoinParams (f : chartSupAdjoinParams Z) : ‖(f : Ω)‖ ≤ 1 := SecondChartExtension.norm_le_one_of_mem_sup_adjoin Z.R₁ (isGaussTuple_append_of_gaussExtension Z) f.2
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem pointOnChartSup_eq_eval₂ (P : Z.R₁.R →ₐ[k] Ω) (v : Fin (N + X.e) → Ω) (f : chartSupAdjoinParams Z) (Pg : MvPolynomial (Fin (N + X.e)) Z.R₁.R)
     (hPg : (f : Ω) = eval₂ (Z.R₁.R.val : Z.R₁.R →+* Ω) (Fin.append a Y.c) Pg) :
     pointOnChartSup Z P v f = eval₂ (P : Z.R₁.R →+* Ω) v Pg :=

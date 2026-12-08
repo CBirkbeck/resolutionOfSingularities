@@ -34,6 +34,7 @@ lemma isIntegral_sub {f g : Desingularization.NonarchimedeanAnalysis.Polydisc.Po
 
 variable [CompleteSpace P]
 
+omit [CompleteSpace P] in
 lemma bddAbove_norm_sub_eval_integralInvariants (Γ : Set (Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) {x y : Fin j → P} (hx : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc x) (hy : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc y) :
     BddAbove ((fun f => ‖Desingularization.NonarchimedeanAnalysis.evalTsum x f - Desingularization.NonarchimedeanAnalysis.evalTsum y f‖) '' integralInvariants Γ) := by
   refine ⟨1, ?_⟩

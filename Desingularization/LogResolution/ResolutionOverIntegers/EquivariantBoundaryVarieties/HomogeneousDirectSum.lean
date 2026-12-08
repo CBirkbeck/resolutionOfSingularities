@@ -17,6 +17,7 @@ omit [FaithfulSMul k K] in
 theorem coeRingHom_of (l : Fin j → ℤ) (y : G.pc l) : coeRingHom G (of (fun l => G.pc l) l y) = y :=
   DirectSum.coeRingHom_of _ _ _
 
+omit [FaithfulSMul k K] in
 theorem coeRingHom_injective : Function.Injective (coeRingHom G) := by
   have e : ∀ x, coeRingHom G x = DirectSum.coeLinearMap G.pc x := by
     intro x
@@ -29,6 +30,7 @@ theorem coeRingHom_injective : Function.Injective (coeRingHom G) := by
   apply hinj
   rw [← e, ← e, h]
 
+omit [FaithfulSMul k K] in
 theorem exists_coeRingHom_eq_of_mem_iSup {x : K} (hx : x ∈ ⨆ l, G.pc l) : ∃ r, coeRingHom G r = x := by
   refine Submodule.iSup_induction G.pc (motive := fun x => ∃ r, coeRingHom G r = x) hx
     (fun l x hx => ⟨of (fun l => G.pc l) l ⟨x, hx⟩, coeRingHom_of _ _ _⟩) ⟨0, map_zero _⟩ ?_
@@ -57,6 +59,7 @@ theorem twist_of (t : Fin j → kˣ) (l : Fin j → ℤ) (y : G.pc l) :
 theorem character_mul_character_inv (l : Fin j → ℤ) (t : Fin j → kˣ) : character l t * character l t⁻¹ = 1 := by
   rw [character_apply, character_apply, characterUnits_inv, ← Units.val_mul, mul_inv_cancel, Units.val_one]
 
+omit [FaithfulSMul k K] in
 theorem twist_comp_twist_inv (t : Fin j → kˣ) : (twist G t).comp (twist G t⁻¹) = RingHom.id _ := by
   apply DirectSum.ringHom_ext
   intro l y

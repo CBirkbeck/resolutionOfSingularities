@@ -9,9 +9,11 @@ lemma mem_point_of_eq_top (w : LocalSeminorm k K) (hw : w.R = ⊤) (x : K) : x �
   rw [hw]
   exact Algebra.mem_top
 
+omit [FaithfulSMul k K] in
 lemma toFun_mul (w : LocalSeminorm k K) (hw : w.R = ⊤) (x y : K) : w.v (x * y) = w.v x * w.v y :=
   w.mul x (mem_point_of_eq_top w hw x) y (mem_point_of_eq_top w hw y)
 
+omit [FaithfulSMul k K] in
 lemma toFun_ne_zero (w : LocalSeminorm k K) (hw : w.R = ⊤) {x : K} (hx : x ≠ 0) : w.v x ≠ 0 := by
   intro h
   have h2 := (w.supp x (mem_point_of_eq_top w hw x)).1 h

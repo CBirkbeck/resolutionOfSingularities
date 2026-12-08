@@ -38,6 +38,7 @@ theorem isZeroSectionUnitAt_mul (D : NaturalChartAtPoint p F₀ N X' V R) (x y :
     (D.c.fch.ι a) * h₂ - (Ideal.Quotient.mk _ D.c.C.monomial * Ideal.Quotient.mk _ y₁) * hse -
     (Ideal.Quotient.mk _ D.c.C.monomial * Ideal.Quotient.mk _ y₂) * hsa
 
+omit [Fact (Nat.Prime p)] in
 theorem hasMonomialGeneratorsModAdicPower_of_orbitGradedQuotient (D : NaturalChartAtPoint p F₀ N X' V R) (hO : ∀ M₀, 1 ≤ M₀ → Nonempty (OrbitGradedQuotient p D M₀)) :
     HasMonomialGeneratorsModAdicPower p D := by
   intro M₀ w a z m ha hz

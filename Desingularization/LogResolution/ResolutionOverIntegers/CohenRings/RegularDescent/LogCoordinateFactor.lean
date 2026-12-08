@@ -76,6 +76,7 @@ theorem formalExpansion_prod_coord_pow (C' : StrictLogChart p n' S') (j' : S' �
     ring
   · rw [ha l hl, pow_zero, pow_zero, pow_zero, mul_one]
 
+omit [CharP O p] [PerfectRing O p] in
 theorem formalExpansion_toRingHom_coord_eq_mul_logCoordFactor (C : StrictLogChart p n S) (C' : StrictLogChart p n' S') (L : LogLift p C C') (j' : S' →+* WittVector p O)
     (J' : S' →+* MvPowerSeries (Fin n') (WittVector p O)) (hJ' : IsFormalExpansionMap C' j' J') (i : Fin n) (hi : i ∈ C.xs) :
     J' (L.Φ (C.coord i)) = algebraMap (WittVector p O) _ (j' (L.Φ (C.coord i))) * logCoordFactor C C' L j' J' i := by

@@ -27,6 +27,7 @@ omit [FaithfulSMul k K] in
 theorem zero_mem_of_spanIn_eq {R' : Subalgebra k K} {I : Set K} (hI : spanIn R' I = I) : (0 : K) ∈ I := by
   rw [← hI]; exact Submodule.zero_mem _
 
+omit [FaithfulSMul k K] in
 theorem spanIn_subset_extendByClosure {R : Subalgebra k K} {V' : PointSpace k K} {J : IdealSheaf k K}
     (hJ : ∀ R' ∈ V', spanIn R' (J R') = J R') {T : Set K} (hT : T ⊆ extendByClosure V' J R) :
     spanIn R T ⊆ extendByClosure V' J R := by

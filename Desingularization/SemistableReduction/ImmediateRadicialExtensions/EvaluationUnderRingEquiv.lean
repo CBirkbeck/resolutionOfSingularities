@@ -23,6 +23,7 @@ lemma ev_comp {τ σ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydi
   funext a
   exact Desingularization.NonarchimedeanAnalysis.PolydiscRecentering.evalTsum_comp hτ hx (hσ.hasBoundedCoeffs a)
 
+omit [IsUltrametricDist Q] [CompleteSpace Q] in
 lemma ev_X {x : Fin j → Q} : Desingularization.NonarchimedeanAnalysis.PolydiscRecentering.evalAtTuple (fun m => (X m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q)) x = x := by
   funext m
   simp [Desingularization.NonarchimedeanAnalysis.PolydiscRecentering.evalAtTuple, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_X]
@@ -38,6 +39,7 @@ lemma inD_ringEquiv_apply {x : Fin j → Q} (hx : Desingularization.Nonarchimede
   rw [hg]
   exact hx m
 
+omit [IsUltrametricDist Q] [CompleteSpace Q] in
 lemma inD_ringEquiv_symm_apply {x : Fin j → Q} (hx : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc x) : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc fun m => g.symm (x m) := fun m => by
   rw [norm_ringEquiv_symm_apply g hg]
   exact hx m

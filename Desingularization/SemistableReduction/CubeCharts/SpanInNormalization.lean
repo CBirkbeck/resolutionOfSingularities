@@ -97,6 +97,7 @@ theorem isPoint_of_mem (hL : LocalAlgebraInputs k) {W : Desingularization.LogReg
   obtain ⟨A, hA, hRA, -⟩ := hL.var.pt h hR
   exact ⟨A, hA, hRA⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isPoint_of_mem_normalizedBlowup (hL : LocalAlgebraInputs k) {W : Desingularization.LogRegularModels.Model k K} (h : Desingularization.LogRegularModels.IsNormalVariety W) {J : Desingularization.LogRegularModels.IdealSheaf k K} (hJ : Desingularization.LogRegularModels.IsCoherentIdeal W J)
     {R : Subalgebra k K} (hR : R ∈ Desingularization.LogRegularModels.normalizedBlowup W J) : IsPoint R :=
   isPoint_of_mem hL (hL.normalizedBlowupChartDescription.var h hJ).1 hR
@@ -106,6 +107,7 @@ theorem isIntegral_of_le (hL : LocalAlgebraInputs k) {A B : Subalgebra k K} (h :
   rw [hL.base.normal_val] at hz ⊢
   exact fun O hO hBO => hz O hO (h.trans hBO)
 
+omit [Desingularization.PerfectBaseField k] in
 theorem normalization_le (hL : LocalAlgebraInputs k) {A R : Subalgebra k K} (hR : IsNormal R) (h : A ≤ R) : Desingularization.LogRegularModels.normalization A ≤ R := by
   unfold Desingularization.LogRegularModels.normalization
   rw [Algebra.adjoin_le_iff]
@@ -120,6 +122,7 @@ theorem le_normalization (A : Subalgebra k K) : A ≤ Desingularization.LogRegul
   show IsIntegral A z
   exact isIntegral_algebraMap (R := A) (x := (⟨z, hz⟩ : A))
 
+omit [Desingularization.PerfectBaseField k] in
 theorem normalization_mono (hL : LocalAlgebraInputs k) {A B : Subalgebra k K} (h : A ≤ B) : Desingularization.LogRegularModels.normalization A ≤ Desingularization.LogRegularModels.normalization B := by
   unfold Desingularization.LogRegularModels.normalization
   exact Algebra.adjoin_mono fun z hz => isIntegral_of_le hL h hz
@@ -136,6 +139,7 @@ theorem toFun_le_one_of_hasCenter {w : Desingularization.LogRegularModels.Semino
 
 variable {j : ℕ}
 
+omit [Desingularization.PerfectBaseField k] in
 theorem idealNorm_eq_max_of_spanIn_eq (hL : LocalAlgebraInputs k) {F : Desingularization.LogRegularModels.TorusInvariantPair k K j} {J : Desingularization.LogRegularModels.IdealSheaf k K} (hJ : F.IsAdmissibleIdeal F.X J) {w : Desingularization.LogRegularModels.SeminormPoint k K}
     (hw : w ∈ F.tube F.X) {R : Subalgebra k K} (hR : R ∈ F.X) (hc : w.HasCenter R) {T : Set K} (hT : T.Finite)
     (hTne : T.Nonempty) (hTR : T ⊆ R) (hJT : J R = Desingularization.LogRegularModels.spanIn R T) :

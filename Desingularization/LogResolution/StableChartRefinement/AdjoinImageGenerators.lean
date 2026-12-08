@@ -18,11 +18,13 @@ theorem adjoin_image_eq_map {L : IntermediateField k Ω} (H₀ : Set L) (φ : L 
     Algebra.adjoin k ((fun f => φ f) '' H₀) = (Algebra.adjoin k H₀).map φ := by
   rw [AlgHom.map_adjoin]
 
+omit [IsUltrametricDist Ω] in
 theorem exists_apply_eq_of_mem_adjoin_image {L : IntermediateField k Ω} {H₀ : Set L} {φ : L →ₐ[k] Ω} {z : Ω}
     (hz : z ∈ Algebra.adjoin k ((fun f => φ f) '' H₀)) : ∃ z' ∈ Algebra.adjoin k H₀, φ z' = z := by
   rw [adjoin_image_eq_map] at hz
   exact Subalgebra.mem_map.1 hz
 
+omit [IsUltrametricDist Ω] in
 theorem apply_mem_adjoin_image {L : IntermediateField k Ω} {H₀ : Set L} (φ : L →ₐ[k] Ω) {z' : L}
     (hz : z' ∈ Algebra.adjoin k H₀) : φ z' ∈ Algebra.adjoin k ((fun f => φ f) '' H₀) := by
   rw [adjoin_image_eq_map]

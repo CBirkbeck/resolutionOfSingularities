@@ -74,6 +74,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
       (isUnitRadiusQuotient_of_domain D hB hV hMo hUU hr₀ hd)
     exact ⟨t, ht.2, hto.1, fun R hR => (hgood R hR).1, hprI⟩
 
+omit [IsLocalRing k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.TowerLeafDescent.leafDomainConditions_of_principalizationData (hB : ChartAxioms k) (hV : VarietyProperties k) (hMo : ModelProperties k) (hUU : TorusFrameHypotheses.RadiusQuotientIsUnitOverTorsor k) (hCD : TorusFrameHypotheses.ExistsCenterInDescent k)
     (hDescentAtRadiusVariable : RadiusVariableDescent.DescentAtRadiusVariable V (T.X' i).F D.X2.F (fun W J => Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsStableOn V tb (some B.N) (T.X' i) W W J)
       (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsEquivariant V tb (some B.N) (T.X' i)) (RadiusTorsorTower.IsTorsorEquivariant D V tb) κ tb D.Tt r₀)

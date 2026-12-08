@@ -27,6 +27,7 @@ lemma norm_sub_le_max (a b : P) : ‖a - b‖ ≤ max ‖a‖ ‖b‖ := by
 
 variable [CompleteSpace P]
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma exists_isAdmissibleSubst_radius_lt_one {τ : Fin j → PolydiscSeries j P} (h : IsIntegralConstantCoeffLtOne τ) {a : Fin j → P} (ha : InOpenUnitPolydisc a) :
     ∃ ρ : ℝ, 0 ≤ ρ ∧ ρ < 1 ∧ IsAdmissibleSubst ρ τ ∧ ∀ m, ‖a m‖ ≤ ρ := by
   obtain ⟨ρ, h0, h1, h2, h3⟩ := exists_lt_one_norm_le_of_two_inOpenUnitPolydisc (a := fun m => constantCoeff (τ m)) (b := a)
@@ -42,6 +43,7 @@ lemma monomialEval_zero (I : Fin j →₀ ℕ) (hI : I ≠ 0) : monomialEval (0 
   simp only [Pi.zero_apply]
   exact zero_pow (by simpa using hm)
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma evalTsum_zero (f : PolydiscSeries j P) : evalTsum (0 : Fin j → P) f = constantCoeff f := by
   rw [evalTsum_eq, tsum_eq_single 0 (fun I hI => by rw [monomialEval_zero I hI, mul_zero])]
   simp [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval_zero, coeff_zero_eq_constantCoeff_apply]

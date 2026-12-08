@@ -75,6 +75,7 @@ theorem inclusion_comp_inclusion (Y : CubeSystem k) {R S T : Finset CubeVariable
     (Y.i h').comp (Y.i h) = Y.i h'' :=
   AlgHom.ext fun f => Y.i_i h h' f
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem cubeSquare_cubeVariables_extraVars (Y : CubeSystem k) (i : ℕ) {υ : Type} [Fintype υ] (N : υ → ℕ) (hN : ∀ a, 0 < N a) :
     CubeSquare (Y.A ∅) (Y.A (CubeVariables.cubeVariables i)) (Y.A (extraVars N)) (Y.A (CubeVariables.cubeVariables i ∪ extraVars N)) (Y.i (Finset.empty_subset _))
       (fun b : ↥(CubeVariables.cubeVariables i) => Y.μ b.1 b.2) (Y.i (Finset.empty_subset _)) (fun a => Y.μ (extraVar N a) (extraVar_mem_extraVars N a)) N

@@ -14,6 +14,7 @@ theorem laurentMonomial_eq_prod_inl_mul_prod_inr {r c : ℕ} (v : Fin r ⊕ Fin 
     laurentMonomial v e = (∏ j, v (Sum.inl j) ^ e (Sum.inl j)) * ∏ l, v (Sum.inr l) ^ e (Sum.inr l) := by
   simp only [laurentMonomial, Fintype.prod_sum_type]
 
+omit [IsUltrametricDist Ω] in
 theorem prod_mul_prod_pow_zpow_mul_prod_zpow_eq {r c : ℕ} (x'' : Fin r → Ω) (ζ : Fin c → Ω) (hζ : ∀ l, ζ l ≠ 0)
     (N : ℤ) (A : Fin r → ℤ) (B : Fin c → ℤ) :
     (∏ j, (x'' j * (∏ l, ζ l) ^ N) ^ A j) * ∏ l, ζ l ^ B l =

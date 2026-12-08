@@ -32,6 +32,7 @@ theorem coeff_sumFinsuppEquiv_symm_monomial (a b a' b' : σ →₀ ℕ) (c : K) 
 theorem C_mul_X_eq_monomial {τ : Type} (c : K) (i : τ) : (C c * X i : MvPowerSeries τ K) = monomial (Finsupp.single i 1) c := by
   rw [X_def, ← monomial_zero_eq_C_apply, monomial_mul_monomial, zero_add, mul_one]
 
+omit [DecidableEq σ] in
 theorem monomial_sumFinsuppEquiv_symm_zero_zero (c : K) : (monomial ((sumFinsuppEquiv σ).symm (0, 0)) c : MvPowerSeries (σ ⊕ σ) K) = C c := by
   rw [sumFinsuppEquiv_symm_zero_zero, monomial_zero_eq_C_apply]
 

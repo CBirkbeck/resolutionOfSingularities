@@ -22,6 +22,7 @@ theorem continuous_derivation_of_bounded {E : IntermediateField k Ω} (D : Deriv
   have := hD (a - b)
   exact_mod_cast this
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 theorem derivation_mem_closure_of_mem_closure {E : IntermediateField k Ω} (hKE : K ≤ E) (D : Derivation k E Ω) (M : ℝ≥0)
     (hD : ∀ g : E, ‖D g‖₊ ≤ M * ‖(g : Ω)‖₊) (hK : ∀ f : K, D ⟨f, hKE f.2⟩ ∈ K) (z : E)
     (hz : (z : Ω) ∈ closure (K : Set Ω)) : D z ∈ closure (K : Set Ω) := by

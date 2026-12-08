@@ -21,6 +21,7 @@ theorem germ_appLE_eq_stalkMap_germ (w : S') (V : S.Opens) (hV : ν.base w ∈ V
   rw [Scheme.Hom.germ_stalkMap_apply, Scheme.Hom.appLE, CommRingCat.comp_apply,
     TopCat.Presheaf.germ_res_apply]
 
+omit [FaithfulSMul k K] in
 theorem stalkToField_germ_appLE (hC : IsFunctionFieldCompatible M M' ν) (w : S') (V : S.Opens) (hV : ν.base w ∈ V) (U : S'.Opens)
     (hw : w ∈ U) (e : U ≤ ν ⁻¹ᵁ V) (a : Γ(S, V)) :
     stalkToField M' w ((S'.presheaf.germ U w hw).hom (ν.appLE V U e a)) = sectionsToField M V (genericPoint_mem_of_mem hV) a := by

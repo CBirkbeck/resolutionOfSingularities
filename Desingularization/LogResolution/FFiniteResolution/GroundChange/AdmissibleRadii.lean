@@ -36,6 +36,7 @@ lemma isWeightedRestricted_iff (R ε : ℝ) (f : MvPowerSeries (Fin m ⊕ Fin M1
     IsWeightedRestricted R ε f ↔ ∀ δ : ℝ, 0 < δ → {I | δ ≤ ‖f I‖ * radiusEpsWeight R ε I}.Finite := by
   unfold IsWeightedRestricted radiusEpsWeight; simp only [mul_assoc]
 
+omit [IsUltrametricDist E] in
 lemma exists_norm_mul_radiusEpsWeight_le {R ε : ℝ} {f : MvPowerSeries (Fin m ⊕ Fin M1) E} (hf : IsWeightedRestricted R ε f) :
     ∃ B : ℝ, 0 < B ∧ ∀ I, ‖f I‖ * radiusEpsWeight R ε I ≤ B := by
   classical
@@ -55,6 +56,7 @@ lemma exists_norm_mul_radiusEpsWeight_le {R ε : ℝ} {f : MvPowerSeries (Fin m 
 
 variable {R ε : ℝ}
 
+omit [IsUltrametricDist E] in
 lemma isWeightedRestricted_zero : IsWeightedRestricted R ε (0 : MvPowerSeries (Fin m ⊕ Fin M1) E) := by
   rw [isWeightedRestricted_iff]; intro δ hδ
   convert Set.finite_empty using 1; ext I
@@ -80,6 +82,7 @@ lemma isWeightedRestricted_add {f g : MvPowerSeries (Fin m ⊕ Fin M1) E} (hf : 
   have h4 : ‖(f + g) I‖ = ‖f I + g I‖ := rfl
   linarith
 
+omit [IsUltrametricDist E] in
 lemma isWeightedRestricted_neg {f : MvPowerSeries (Fin m ⊕ Fin M1) E} (hf : IsWeightedRestricted R ε f) : IsWeightedRestricted R ε (-f) := by
   rw [isWeightedRestricted_iff] at *
   intro δ hδ
@@ -120,6 +123,7 @@ lemma isWeightedRestricted_mul {f g : MvPowerSeries (Fin m ⊕ Fin M1) E} (hf : 
     rw [div_le_iff₀ hBf]
     nlinarith
 
+omit [IsUltrametricDist E] in
 lemma isWeightedRestricted_C (c : E) : IsWeightedRestricted R ε (C c : MvPowerSeries (Fin m ⊕ Fin M1) E) := by
   classical
   rw [isWeightedRestricted_iff]; intro δ hδ
@@ -132,6 +136,7 @@ lemma isWeightedRestricted_C (c : E) : IsWeightedRestricted R ε (C c : MvPowerS
     rw [coeff_C, ite_eq_right (by simpa using h)]
   rw [this, norm_zero, zero_mul] at hI; linarith
 
+omit [IsUltrametricDist E] in
 lemma isWeightedRestricted_X (i : Fin m ⊕ Fin M1) : IsWeightedRestricted R ε (X i : MvPowerSeries (Fin m ⊕ Fin M1) E) := by
   classical
   rw [isWeightedRestricted_iff]; intro δ hδ
@@ -217,6 +222,7 @@ lemma radiusEpsWeight_mapDomain_inl (R ε : ℝ) (I : Fin m →₀ ℕ) :
     Finsupp.sum_mapDomain_index (fun i => by cases i <;> rfl) (fun i _ _ => by cases i <;> rfl)]
   simp [Finsupp.sum, Finsupp.degree_apply]
 
+omit [IsUltrametricDist E] in
 lemma isRestricted_restrictYZero {R ε : ℝ} (hR : 1 ≤ R) {f : MvPowerSeries (Fin m ⊕ Fin M1) E} (hf : IsWeightedRestricted R ε f) :
     Desingularization.NonarchimedeanAnalysis.IsRestricted (restrictYZero f) := by
   intro δ hδ
@@ -390,6 +396,7 @@ lemma isRestricted_X (l : Fin m) : Desingularization.NonarchimedeanAnalysis.IsRe
   by_contra h
   rw [coeff_X, ite_eq_right (by simpa using h), norm_zero] at hI; linarith
 
+omit [IsUltrametricDist K] in
 lemma isRestricted_frameCoord (l : Fin m) : Desingularization.NonarchimedeanAnalysis.IsRestricted (frameCoord (H := K) l) := by
   unfold frameCoord; split_ifs
   · simpa using (Desingularization.LogResolution.AnalyticFrames.CoefficientLiftOfAction.isRestricted_C (σ := Fin m) (1 : K))
@@ -541,6 +548,7 @@ instance instIsClosedClosure {R : Type u} [NormedCommRing R] (I : Ideal R) : IsC
 section
 variable {E H : Type u} [NormedField E] [IsUltrametricDist E] [NormedField H] [IsUltrametricDist H] [CompleteSpace H] {m M1 : ℕ}
 
+omit [IsUltrametricDist E] in
 lemma exists_evalAtRing_mk_eq_mk_evalSubst (T₁ : E →+* H) (hT₁ : ∀ y, ‖T₁ y‖ ≤ ‖y‖)
     (zs : Fin m ⊕ Fin M1 → MvPowerSeries (Fin m) H) (hzr : ∀ i, Desingularization.NonarchimedeanAnalysis.IsRestricted (zs i)) {R ε : ℝ}
     (hX : ∀ l, Desingularization.NonarchimedeanAnalysis.supNorm (zs (Sum.inl l)) ≤ R) (hY : ∀ r, Desingularization.NonarchimedeanAnalysis.supNorm (zs (Sum.inr r)) ≤ ε)

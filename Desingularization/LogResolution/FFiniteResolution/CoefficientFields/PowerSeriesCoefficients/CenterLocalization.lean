@@ -75,6 +75,7 @@ private noncomputable def integerSubalgebra : Subalgebra κ Ω :=
 omit [Fact (Nat.Prime p)] [CharP Ω p] in
 private lemma mem_valuationSubring_iff {x : Ω} : x ∈ integerSubalgebra C ↔ w x ≤ 1 := Valuation.mem_integer_iff _ _
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem valuation_le_one_of_mem_adjoinSubalgebra (hU : w U ≤ 1) : ∀ x ∈ adjoinSubalgebra p w C U, w x ≤ 1 := by
   have h1 : C.S.map l.val ≤ integerSubalgebra C := by
     intro x hx
@@ -203,6 +204,7 @@ private lemma adjoinSubalgebra_subset_range (U : Ω) : (adjoinSubalgebra p w C U
     exact ⟨Polynomial.X, by simp [polynomialEvalRingHom]⟩
   exact sup_le h1 h2
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem centerLocalization_isNoetherianRing
     (hR : ∀ f, f ∈ centerLocalization p w C U ↔ ∃ g ∈ adjoinSubalgebra p w C U, ∃ h ∈ adjoinSubalgebra p w C U, w h = 1 ∧ f = g / h) :
     IsNoetherianRing (centerLocalization p w C U) := by
@@ -308,9 +310,11 @@ def pCombinationsSubring (ht : ∀ i, t i ∈ R) : Subring Ω where
     refine mul_mem_pCombinations R t ht ?_ hf
     simpa [Desingularization.LogResolution.PBasisDegree.PDegree.pMonomial_zeroExponent] using pMonomial_mul_pow_mem_pCombinations (p := p) R t (Desingularization.LogResolution.PBasisDegree.PDegree.zeroExponent p) (R.neg_mem R.one_mem)
 
+omit [CharP Ω p] in
 theorem pow_mem_pCombinations {c : Ω} (hc : c ∈ R) : c ^ p ∈ pCombinations (p := p) R t := by
   simpa [Desingularization.LogResolution.PBasisDegree.PDegree.pMonomial_zeroExponent] using pMonomial_mul_pow_mem_pCombinations (p := p) R t (Desingularization.LogResolution.PBasisDegree.PDegree.zeroExponent p) hc
 
+omit [CharP Ω p] in
 theorem coord_mem_pCombinations (i : ι) : t i ∈ pCombinations (p := p) R t := by
   simpa [Desingularization.LogResolution.PBasisDegree.PDegree.pMonomial_singleExponent] using pMonomial_mul_pow_mem_pCombinations (p := p) R t (Desingularization.LogResolution.PBasisDegree.PDegree.singleExponent p i) R.one_mem
 
@@ -484,6 +488,7 @@ theorem adjoinSubalgebra_le_sup_adjoin : adjoinSubalgebra p w C U ≤ (l ⊔ κ�
     subst hx
     exact (le_sup_right : κ⟮x⟯ ≤ l ⊔ κ⟮x⟯) (IntermediateField.mem_adjoin_simple_self κ x)
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem mem_sup_adjoin_of_mem_centerLocalization : ∀ f ∈ centerLocalization p w C U, f ∈ (l ⊔ κ⟮U⟯ : IntermediateField κ Ω) := by
   intro f hf
   have : centerLocalization p w C U ≤ (l ⊔ κ⟮U⟯ : IntermediateField κ Ω).toSubfield.toSubring := by
@@ -569,6 +574,7 @@ omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem mem_centerLocalization_of_mem_adjoinSubalgebra : ∀ x ∈ adjoinSubalgebra p w C U, x ∈ centerLocalization p w C U := fun x hx =>
   Subring.subset_closure ⟨x, hx, 1, Subalgebra.one_mem _, map_one w, (div_one x).symm⟩
 
+omit [Fact (Nat.Prime p)] in
 theorem consCoords_mem_centerLocalization : ∀ i, consCoords p w C U i ∈ centerLocalization p w C U := by
   intro i
   refine Fin.cases ?_ (fun j => ?_) i

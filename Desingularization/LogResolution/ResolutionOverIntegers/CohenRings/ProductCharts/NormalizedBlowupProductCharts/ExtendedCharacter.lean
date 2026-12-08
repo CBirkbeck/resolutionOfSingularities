@@ -24,6 +24,7 @@ section
 variable (hψ : IsUnitBallPoint Vp π R z ψ) (hmz : ∀ m ∈ boundaryMonoid π R, z.seminorm m ≠ 0) (hπR : π R ⊆ (R : Set K))
 
 include hmz hπR in
+omit [IsDomain O] in
 theorem residueMap_laurentMonomial_ne_zero {q : Fin C.r → ℤ} (hq : q ∈ C.Q) : z.η ⟨laurentMonomial C q, hRz (laurentMonomial_mem C hq)⟩ ≠ 0 := by
   intro h
   apply hmz _ (laurentMonomial_mem_boundaryMonoid C hπR hq)

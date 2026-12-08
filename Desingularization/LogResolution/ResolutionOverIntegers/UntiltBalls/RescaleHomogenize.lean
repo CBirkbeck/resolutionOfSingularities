@@ -20,6 +20,7 @@ theorem coeff_rescaleHomogenize {n : ℕ} (ρ : O) (D : ℕ) (G : MvPolynomial (
   rw [rescaleHomogenize, MvPolynomial.coeff_sum]
   simp only [MvPolynomial.coeff_monomial, Finset.sum_ite_eq']
 
+omit [CharP O p] [PerfectRing O p] in
 theorem rescaleByTeichmuller_rescaleHomogenize {n : ℕ} (ρ : O) (D : ℕ) (G : MvPolynomial (Fin n) (WittVector p O))
     (hD : ∀ I ∈ G.support, totalDegree I ≤ D) :
     rescaleByTeichmuller ρ (rescaleHomogenize ρ D G : MvPowerSeries (Fin n) (WittVector p O)) =
@@ -39,6 +40,7 @@ theorem prod_mul_pow_eq_pow_totalDegree_mul {n : ℕ} (c : WittVector p O) (x : 
   simp only [Finsupp.prod, mul_pow, Finset.prod_mul_distrib, Finset.prod_pow_eq_pow_sum, totalDegree,
     Finsupp.sum]
 
+omit [CharP O p] [PerfectRing O p] in
 theorem aeval_rescaleHomogenize {n : ℕ} (ρ : O) (D : ℕ) (G : MvPolynomial (Fin n) (WittVector p O))
     (hD : ∀ I ∈ G.support, totalDegree I ≤ D) (β : Fin n → O) :
     MvPolynomial.aeval (fun j => WittVector.teichmuller p (ρ * β j)) (rescaleHomogenize ρ D G) =

@@ -35,6 +35,7 @@ theorem secondChartRingHom_mem_subalgebra (E : InvariantHenselization Z g) (r : 
   rw [secondChartRingHom_eq_extendedPoint Z r]
   exact E.adjoin_le (centerRing_chart_le_centerSubalgebraAdjoin Z (extendedPoint_mem_centerRing_chart Z (centerRing_secondChart_le_thirdChart X r.2)))
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem restrictToCenterSubring_extendedSecondChartPoint_eq [CompleteSpace Ω] (hB : IsLargeHahnField k Ω)
     (hGaussTupleAdjoin : IsGaussTuple (normValuation Ω) (adjoinTuple (adjoinTuple K ![Y.u]) Z.b).val a 1) (hGQ : IsGaussTuple (normValuation Ω) Z.Qb.fieldRange.val a 1)
     (E : InvariantHenselization Z g) (σ : E.S →ₐ[k] Ω) (r : centerSubring X.C₂) :
@@ -77,6 +78,7 @@ theorem secondChartRingHom_secondScale_div_mem_chart (Z : GaussExtension Y) : se
   rw [e]
   exact mul_mem m2 m1
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem secondScale_mul_div_mem_subalgebra (E : InvariantHenselization Z g) (i : Fin X.e) : secondChartRingHom Y X.ν₂ * (Y.c i / Y.u) ∈ E.S := by
   have e : secondChartRingHom Y X.ν₂ * (Y.c i / Y.u) = secondChartRingHom Y X.ν₂ / Y.u * Y.c i := by ring
   rw [e]

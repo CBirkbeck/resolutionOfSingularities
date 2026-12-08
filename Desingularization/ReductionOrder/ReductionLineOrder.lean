@@ -25,6 +25,7 @@ lemma hasIntegralCoeffs_sum {ι : Type*} (s : Finset ι) {F : ι → PolydiscSer
     rw [Finset.sum_insert ha]
     exact hasIntegralCoeffs_add (h a (Finset.mem_insert_self a s)) (ih fun i hi => h i (Finset.mem_insert_of_mem hi))
 
+omit [IsUltrametricDist P] in
 lemma hasIntegralCoeffs_divXOfFirstVar {f : PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs f) (m : Fin j) : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (divXOfFirstVar m f) := norm_coeff_divXOfFirstVar_le zero_le_one hf
 
 noncomputable def reductionLineOrder (w : Fin j → PolydiscSeries j P) (U : Fin j → PowerSeries P) (q : ℕ) (c : ℝ) (f : PolydiscSeries j P) :
@@ -74,6 +75,7 @@ theorem min_reductionLineOrder_le_add {f h : PolydiscSeries j P} (hf : Desingula
   rw [reductionOrder_eq_of_isCloseCoeffwise (lineRestriction_add hq hU0 hU hr hc hqk hf hh)]
   exact reductionOrder_add _ _
 
+omit [CharP P p] in
 theorem reductionLineOrder_eq_zero_iff {f : PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs f) : reductionLineOrder w U q c f = 0 ↔ ‖constantCoeff f‖ = 1 := by
   unfold reductionLineOrder
   rw [reductionOrder_eq_zero_iff, one_le_norm_constantCoeff_lineRestriction_iff hq hU0 hU hr hc (one_le_q hq hU0 hU hr hc hqk) hf]

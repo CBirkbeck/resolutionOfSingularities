@@ -15,6 +15,7 @@ omit [FaithfulSMul Λ K] in
 theorem mem_idealOfSet {A : Subalgebra Λ K} {S : Set K} (hS : S ⊆ A) {s : K} (hs : s ∈ S) :
     (⟨s, hS hs⟩ : A) ∈ idealOfSet A S := Ideal.subset_span hs
 
+omit [FaithfulSMul Λ K] in
 theorem subset_idealSet_of_idealOfSet_le {A : Subalgebra Λ K} {S : Set K} (hS : S ⊆ A) {P : Ideal A} (hP : idealOfSet A S ≤ P) : S ⊆ idealSet P :=
   fun s hs => ⟨⟨s, hS hs⟩, hP (mem_idealOfSet hS hs), rfl⟩
 
@@ -22,6 +23,7 @@ omit [FaithfulSMul Λ K] in
 theorem idealOfSet_le {A : Subalgebra Λ K} {S : Set K} {P : Ideal A} (h : ∀ a : A, (a : K) ∈ S → a ∈ P) :
     idealOfSet A S ≤ P := Ideal.span_le.2 fun a ha => h a ha
 
+omit [FaithfulSMul Λ K] in
 theorem isHomogeneousIdeal_of_mem_minimalPrimes {j : ℕ} (G : TorusGrading Λ K j) {A : Subalgebra Λ K} (hA : G.IsHomogeneous A) {S : Set K}
     (hSh : ∀ s ∈ S, IsHomogeneous G s) {P : Ideal A} (hP : P ∈ (idealOfSet A S).minimalPrimes) : IsHomogeneousIdeal G P := by
   classical
@@ -39,6 +41,7 @@ theorem isHomogeneousIdeal_of_mem_minimalPrimes {j : ℕ} (G : TorusGrading Λ K
   refine Submodule.sum_mem _ fun l _ => mem_spanIn_of_mem ⟨⟨_, hPh l ha, rfl⟩, ⟨l, ?_⟩⟩
   exact (DirectSum.decompose (subalgebraPiece G A) a l).2
 
+omit [FaithfulSMul Λ K] in
 theorem homogeneousElements_subset {j : ℕ} (G : TorusGrading Λ K j) {A : Subalgebra Λ K} (P : Ideal A) : homogeneousElements G P ⊆ (A : Set K) :=
   fun _ hx => idealSet_subset P hx.1
 

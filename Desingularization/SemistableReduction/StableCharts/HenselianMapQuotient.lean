@@ -9,6 +9,7 @@ section
 variable {K : Type u} [Field K] {v : Valuation K ℝ≥0}
 variable {F : Type u} [NormedField F] [IsUltrametricDist F] [CompleteSpace F] [IsAlgClosed F]
 
+omit [IsUltrametricDist F] [CompleteSpace F] [IsAlgClosed F] in
 theorem isHenselianMap_comp_splitVariablesHom (R : Subring K) {M M' : ℕ} (μ : R) (q : ℕ)
     (Lo : Fin M' → MvPolynomial (Fin M') (MvPolynomial (Fin M) R)) :
     IsHenselianMap (F := F) ((Desingularization.HenselianFunctions.maximalIdealMvPolynomial v R M).map (algebraMap (MvPolynomial (Fin M) R) (MvPolynomial (Fin M') (MvPolynomial (Fin M) R) ⧸ relationIdeal μ q Lo)))
@@ -30,6 +31,7 @@ theorem isHenselianMap_comp_splitVariablesHom (R : Subring K) {M M' : ℕ} (μ :
     exact Ideal.mem_map_of_mem _ (Ideal.subset_span ⟨r, hr, rfl⟩))
   exact hle hp
 
+omit [IsUltrametricDist F] [CompleteSpace F] [IsAlgClosed F] in
 theorem isHenselianMap_comp_algebraMap_quotient (R : Subring K) {M M' : ℕ} (μ : R) (q : ℕ)
     (Lo : Fin M' → MvPolynomial (Fin M') (MvPolynomial (Fin M) R)) :
     IsHenselianMap (F := F) ((Desingularization.HenselianFunctions.maximalIdealMvPolynomial v R M).map (algebraMap (MvPolynomial (Fin M) R) (MvPolynomial (Fin M') (MvPolynomial (Fin M) R) ⧸ relationIdeal μ q Lo)))

@@ -131,8 +131,10 @@ variable {F G : MvPowerSeries σ K} {z w : Ω}
 omit [IsUltrametricDist Ω] in
 theorem coe_mvPolynomial (Q : MvPolynomial σ K) : HasValueAt P b (Q : MvPowerSeries σ K) (evalHom P b Q) :=
   ⟨CoeffsBoundedBy.exists_coe_mvPolynomial Q, fun ε hε => ⟨Q, 1, by simp, by simpa using CoeffsBoundedBy.one, by simpa using CoeffsBoundedBy.zero hε.le, by simpa using hε.le⟩⟩
+omit [IsUltrametricDist Ω] in
 theorem hasValueAt_C (c : K) : HasValueAt P b (C c : MvPowerSeries σ K) (P c) := by
   simpa [evalHom] using coe_mvPolynomial (P := P) (b := b) (MvPolynomial.C c)
+omit [IsUltrametricDist Ω] in
 theorem hasValueAt_X (i : σ) : HasValueAt P b (X i : MvPowerSeries σ K) (b i) := by
   simpa [evalHom] using coe_mvPolynomial (P := P) (b := b) (MvPolynomial.X i)
 omit [IsUltrametricDist Ω] in

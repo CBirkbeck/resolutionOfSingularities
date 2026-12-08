@@ -16,6 +16,7 @@ theorem exists_finite_generators_of_isCoherentIdeal (hL : BallAppending.Commutat
   have hTSubJ : T ⊆ J R := fun x hx => by rw [hJT]; exact Submodule.subset_span hx
   exact ⟨h1, T, hT, ⟨f, hfT⟩, hTSubJ.trans h1, hJT, f, hTSubJ hfT, hf0⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem toFun_le_idealNorm_of_mem_pullback (hL : BallAppending.CommutativeAlgebraHypotheses k) (A : LocalizedFrame k) {s J : IdealSheaf k A.K} (hs : A.F.IsAdmissibleIdeal A.space s) (hJ : IsCoherentIdeal A.space J)
     {w : A.Point} {R : Subalgebra k A.K} (hR : R ∈ normalizedBlowup A.space s) (hw : w.HasCenterOn R) :
     ∀ f ∈ pullback A.space J R, w.v f ≤ A.idealNorm J w := by

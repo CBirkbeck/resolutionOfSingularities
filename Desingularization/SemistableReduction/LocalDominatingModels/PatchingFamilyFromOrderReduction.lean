@@ -6,6 +6,7 @@ namespace TaylorNormInduction
 universe u
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem maxDerivNorm_eq_ballSup_of_le (C : NormCalculus k) {A : LocalizedFrame k} {s a I : Desingularization.LogRegularModels.IdealSheaf k A.K} (hs : A.IsStable s) (ha : A.IsStable a) (hI : A.IsStable I) {ν₀ ν : ℕ}
     (hle : ν₀ ≤ ν) (h0 : ∀ w ∈ A.F.tube A.F.X, IsLogRegularAtCenterOnBlowup A.F s w → maxDerivNorm A.F s I ν₀ w = ballSup A.F s I 1 w) {w : A.Point}
     (hw : w ∈ A.F.tube A.space) (hsa : A.ModelBoundsTaylorNorm s a w) : maxDerivNorm A.F s I ν w = ballSup A.F s I 1 w := by

@@ -40,6 +40,7 @@ theorem isHenselianMap_evalPoint {R : Subring K} (hR : R ≤ v.integer) {gR : Su
       rw [hE]
       simpa [Desingularization.HenselianFunctions.evalPoint] using hb c
 
+omit [IsUltrametricDist F] [CompleteSpace F] [IsAlgClosed F] in
 theorem isHenselianMap_comp_C (R : Subring K) (hR : R ≤ v.integer) (m : ℕ) :
     IsHenselianMap (F := F) (groundPolynomial γg R m) (groundIn γg R) (Desingularization.HenselianFunctions.maximalIdealMvPolynomial v R m) (PointExtension.valuationLtOneIdeal v R hR) (C : R →+* MvPolynomial (Fin m) R)
       (RingHom.id R) (fun π => π.comp C) :=
@@ -60,6 +61,7 @@ theorem groundPolynomial_map {R R' : Subring K} (hγ : γg.toSubring ≤ R') (h 
   congr 1
   exact RingHom.ext hφ
 
+omit [IsAlgClosed F] in
 theorem isHenselianMap_restrict {R R' : Subring K} (hR : R ≤ v.integer) (h : R' ≤ R) (hγ : γg.toSubring ≤ R') {J : Ideal B}
     {κ : B₀ →+* B} {Pt : (B →+* F) → (R →+* F)}
     (hPt : IsHenselianMap gB (groundIn γg R) J (PointExtension.valuationLtOneIdeal v R hR) κ (RingHom.id R) Pt) :

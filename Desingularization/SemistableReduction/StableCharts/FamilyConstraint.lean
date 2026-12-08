@@ -33,6 +33,7 @@ theorem pointRingHom_eq_comp_of_isDominatedBy {C : MonomialChart (normValuation 
   rw [algHom_comp_inclusion_eq_comp π (D.mem_productChartRing_of_isDominatedBy hC) hCS h,
     pointRingHom_comp_inclusion D.baseIdentification (S.sameElements_chartRing_productChartRing C) (D.mem_productChartRing_of_isDominatedBy hC) (S.𝒜.le_R _ _ (D.chartIndex_isDominatedBy_of_isDominatedBy hC (Nat.zero_le 31))), ringHom_comp_inclusion_comp_inclusion]
 
+omit [Desingularization.PerfectBaseField k] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem pointRingHom_comp_inclusion_apply {C : MonomialChart (normValuation Ω) K} (hC : D.Ctop.IsDominatedBy C) (S' : Subalgebra k Ω) (hCS : productChartRing C a ≤ S')
     (π : S' →ₐ[k] Ω) {l : ℕ} (hl : l ≤ 31) (f : S.𝒜.R (D.j l)) (hf : ((f : adjoinTuple K a) : Ω) ∈ S') :
     ((pointRingHom (S.sameElements_chartRing_productChartRing C) (π.comp (Subalgebra.inclusion hCS))).comp

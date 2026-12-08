@@ -16,6 +16,7 @@ theorem scaleRoots_comp_C_mul_X (μ : Kb[X]) (c : Kb) :
   · rw [mul_assoc, ← pow_add, Nat.sub_add_cancel h, mul_comm]
   · rw [coeff_eq_zero_of_natDegree_lt (by omega)]; simp
 
+omit [IsUltrametricDist Kb] in
 theorem exists_mul_simpleRoot_monic_integral (Kc : Subfield Kb) (hsmall : ∀ r : ℝ, 0 < r → ∃ c ∈ Kc, c ≠ 0 ∧ ‖c‖ ≤ r)
     (θ₀ : Kb) (hsep : IsSeparable Kc θ₀) :
     ∃ c ∈ Kc, c ≠ 0 ∧ ∃ f : Kb[X], f.Monic ∧ (∀ i, f.coeff i ∈ Kc ∧ ‖f.coeff i‖ ≤ 1) ∧

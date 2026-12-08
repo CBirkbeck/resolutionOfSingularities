@@ -16,6 +16,7 @@ theorem isLogRegularAtCenter_of_isDominatedAt (C : OrderCalculus k) {A : Localiz
     (hw : w ∈ A.F.tube A.space) (h : A.IsDominatedAt s a w) : IsLogRegularAtCenter A.F s w :=
   ((C.see.ops A s a a hs.1 ha.1 ha.1 w hw).2.2.2.2.1) h
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isDominatedAt_self (C : OrderCalculus k) {A : LocalizedFrame k} {s a : IdealSheaf k A.K} (hs : A.IsStable s) (ha : A.IsStable a) {w : A.Point}
     (hw : w ∈ A.F.tube A.space) (h : A.IsDominatedAt s a w) : A.IsDominatedAt s s w :=
   ((C.see.ops A s a a hs.1 ha.1 ha.1 w hw).2.2.2.2.2 (isLogRegularAtCenter_of_isDominatedAt C hs ha hw h)).1
@@ -54,6 +55,7 @@ theorem pointwiseLogOrderReductionAt_of_lower (C : OrderCalculus k) (Fm : Family
     | succ m =>
       exact h A m ν hc hL fun B hB hcB => ih B (m + 1) hcB (lower_of_dim_eq hB hL)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_isOpen_nhds_sub_mem (L : CommutativeAlgebraHypotheses k) {A : LocalizedFrame k} {a b : IdealSheaf k A.K} (ha : A.IsStable a) (hb : A.IsStable b) {w : A.Point}
     (hw : w ∈ A.F.tube A.space) {U : Set ℝ} (hU : IsOpen U) (hwU : A.logIdealNorm a w - A.logIdealNorm b w ∈ U) :
     ∃ N, @IsOpen _ A.F.normTopology N ∧ w ∈ N ∧ ∀ w' ∈ N, A.logIdealNorm a w' - A.logIdealNorm b w' ∈ U := by

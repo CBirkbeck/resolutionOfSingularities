@@ -27,6 +27,7 @@ lemma valuation_sub_sum_pBasisCoeff_lt (hgr : Desingularization.NonarchimedeanAn
   simp only [pBasisCoeff, hx, dite_false, pBasisMonomial]
   exact this
 
+omit [CharP K p] in
 lemma valuation_pBasisMonomial_mul_pBasisCoeff_pow_le (hgr : Desingularization.NonarchimedeanAnalysis.IsGradedPBasis v p t s) (x : K) (I : Desingularization.NonarchimedeanAnalysis.FinBelow n s → Fin p) :
     v (pBasisMonomial t I * pBasisCoeff v hgr x I ^ p) ≤ v x := by
   rcases eq_or_ne x 0 with rfl | hx

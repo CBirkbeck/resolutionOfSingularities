@@ -16,6 +16,7 @@ lemma linearIndependent_of_isOrthonormal {t : ℕ} {b : Fin t → P} (hb : IsOrt
   rw [h0, norm_zero] at hle
   exact Subtype.ext (norm_le_zero_iff.1 hle)
 
+omit [IsUltrametricDist P] in
 lemma mem_span_of_inSpan {t : ℕ} {b : Fin t → P} {z : P} (hz : InSpan K' b z) :
     z ∈ Submodule.span K' (Set.range b) :=
   mem_of_inSpan (V := Submodule.span K' (Set.range b)) (fun l => Submodule.subset_span ⟨l, rfl⟩) hz

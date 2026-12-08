@@ -7,7 +7,7 @@ open MvPowerSeries Desingularization.NonarchimedeanAnalysis.PolydiscSeriesCompos
 variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsUltrametricDist P]
   [Algebra k P] [CompleteSpace P] {n : ℕ}
 
-omit [CompleteSpace P] in
+omit [CompleteSpace P] [Field K] in
 lemma norm_eq_of_distLE {η Q : K → P} {d : ℝ} (hd : d < 1) (h : Desingularization.NonarchimedeanAnalysis.DistLE η Q d) (x : K) :
     ‖Q x‖ = ‖η x‖ := by
   refine le_antisymm (norm_le_of_distLE hd h x) ?_

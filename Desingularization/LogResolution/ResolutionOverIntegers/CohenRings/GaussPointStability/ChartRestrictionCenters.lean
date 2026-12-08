@@ -137,6 +137,7 @@ theorem v_coeff_zero_sub_lt_one_of_isNear {n : ℕ} {S : Type u} [CommRing S] {C
     calc V.v (w.coeff 0) * V.v ϖ ≤ 1 * V.v ϖ := mul_le_mul_of_nonneg_right (V.le_one _) zero_le
       _ < 1 := by rw [one_mul]; exact hϖ
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem exists_zariskiChart_lt_one_iff_of_inBall (hCy : UntiltFieldIsValued V) {F₀ : EquivariantBoundaryVariety k K 0} {P Q : UntiltPoint V k K' t} {r : NNReal}
     (hb : InBall (p := p) (π := F₀.π) (U := F₀.X) (IsScalarTower.toAlgHom k K K') P Q r false) :
     ∃ c : ZariskiChart p F₀.π F₀.X,

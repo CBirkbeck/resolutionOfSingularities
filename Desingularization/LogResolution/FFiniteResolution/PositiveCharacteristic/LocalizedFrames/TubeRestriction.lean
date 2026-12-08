@@ -12,6 +12,7 @@ theorem compactSpace_normalizedTube (L : CommutativeAlgebraHypotheses k) : Compa
   letI : TopologicalSpace A.Point := A.F.normTopology
   exact isCompact_iff_compactSpace.mp (L.tubeTopology.lcompact A.K A.j A.F).1
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem hausdorffSpace_normalizedTube (L : CommutativeAlgebraHypotheses k) : T2Space (NormalizedTube A) := by
   letI : TopologicalSpace A.Point := A.F.normTopology
   let ι := {J : IdealSheaf k A.K // IsCoherentIdeal A.F.X J ∧ IsCosupportedIn A.F.X J A.F.π}
@@ -33,6 +34,7 @@ theorem seminormPoint_ext {K : Type u} [Field K] [Algebra k K] {w w' : GlobalPre
   subst this
   rfl
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isRestriction_unique {K K' : Type u} [Field K] [Algebra k K] [Field K'] [Algebra k K'] {i : K →ₐ[k] K'}
     {u : GlobalPresentations.SeminormPoint k K'} {w w' : GlobalPresentations.SeminormPoint k K} (h : IsRestriction i u w) (h' : IsRestriction i u w') : w = w' :=
   seminormPoint_ext (h.1.trans h'.1.symm) fun f => (h.2 f).trans (h'.2 f).symm
@@ -50,6 +52,7 @@ theorem exists_isRestriction {S T : Finset Variable} (h : S ⊆ T) (u : Normaliz
 noncomputable def restrictPoint {S T : Finset Variable} (h : S ⊆ T) (u : NormalizedTube (Y.A T)) : NormalizedTube (Y.A S) :=
   (exists_isRestriction Fm Y h u).choose
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isRestriction_restrictPoint {S T : Finset Variable} (h : S ⊆ T) (u : NormalizedTube (Y.A T)) : IsRestriction (Y.i h) u.1 (restrictPoint Fm Y h u).1 :=
   (exists_isRestriction Fm Y h u).choose_spec
 

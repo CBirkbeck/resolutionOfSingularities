@@ -109,6 +109,7 @@ omit [FaithfulSMul Λ K₁] [FaithfulSMul Λ K₂] in
 theorem spec_laurentChart_subset (a : Fin N) : spec (laurentChart (B a) (torusFiberCoords (x a) lam)) ⊆ spec AA₀ := by
   rw [c.spec_eq]; exact Set.subset_iUnion (fun a => spec (laurentChart (B a) (torusFiberCoords (x a) lam))) a
 
+omit [FaithfulSMul Λ K₁] in
 theorem coord_mem (i : Fin r) : lam i ∈ AA₀ := by
   refine (c.hb.mem_local).2 (fun R hR => ?_)
   obtain ⟨a, ha⟩ := c.exists_mem_spec_laurentChart hR

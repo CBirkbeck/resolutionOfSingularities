@@ -18,6 +18,7 @@ lemma coeffsNormLeOne_sub_of_coeffsNormLeOne {f g : Desingularization.Nonarchime
   rw [map_sub, sub_eq_add_neg]
   exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le (hf I) (by rw [norm_neg]; exact hg I))
 
+omit [IsUltrametricDist P] in
 lemma coeffsNormLeOne_X_var (m : Fin j) : CoeffsNormLeOne (X m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := ((isCoeffwiseInjectiveSubst_X (j := j) (P := P)).1 m).1
 
 omit [IsUltrametricDist P] in
@@ -30,11 +31,13 @@ lemma coeff_add_single_X_mul (m₀ : Fin j) (K : Desingularization.Nonarchimedea
   rw [X_def, coeff_monomial_mul]
   simp
 
+omit [IsUltrametricDist P] in
 lemma coeffsNormLeOne_of_X_mul {m₀ : Fin j} {K : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (h : CoeffsNormLeOne ((X m₀ : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) * K)) : CoeffsNormLeOne K := by
   intro I
   rw [← coeff_add_single_X_mul m₀ K I]
   exact h _
 
+omit [IsUltrametricDist P] in
 lemma eq_zero_of_X_mul_eq_zero {m₀ : Fin j} {K : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (h : (X m₀ : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) * K = 0) : K = 0 := by
   ext I
   rw [← coeff_add_single_X_mul m₀ K I, h, map_zero, map_zero]
@@ -57,8 +60,10 @@ omit [IsUltrametricDist P] in
 lemma constantCoeff_setVarZero (m : Fin j) : constantCoeff (setVarZero (P := P) m₀ m) = 0 := by
   unfold setVarZero; split_ifs <;> simp
 
+omit [IsUltrametricDist P] in
 lemma hasSubst_shear : HasSubst (shear m₀ τ) := hasSubst_of_constantCoeff_zero (constantCoeff_shear m₀ τ)
 
+omit [IsUltrametricDist P] in
 lemma hasSubst_setVarZero : HasSubst (setVarZero (P := P) m₀) := hasSubst_of_constantCoeff_zero (constantCoeff_setVarZero m₀)
 
 lemma coeffsNormLeOne_shear (hτ : ∀ m, CoeffsNormLeOne (τ m)) (m : Fin j) : CoeffsNormLeOne (shear m₀ τ m) := by

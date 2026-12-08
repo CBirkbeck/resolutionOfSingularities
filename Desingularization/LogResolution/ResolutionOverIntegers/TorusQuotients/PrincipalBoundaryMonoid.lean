@@ -30,6 +30,7 @@ omit [FaithfulSMul Λ K] in
 theorem one_mem_boundaryMonoid {π : IdealSheaf Λ K} {R : Subalgebra Λ K} (hπ : π R ⊆ R) : (1 : K) ∈ boundaryMonoid π R :=
   ⟨R.one_mem, one_ne_zero, fun f hf => ⟨hπ hf, 1, by rw [pow_one]; exact EmptyNormSphere.mem_spanIn_singleton_one (hπ hf)⟩⟩
 
+omit [FaithfulSMul Λ K] in
 theorem pow_mem_boundaryMonoid {π : IdealSheaf Λ K} {R : Subalgebra Λ K} (hπ : π R ⊆ R) {m : K} (hm : m ∈ boundaryMonoid π R) (n : ℕ) :
     m ^ n ∈ boundaryMonoid π R := by
   induction n with

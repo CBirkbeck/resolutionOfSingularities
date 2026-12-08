@@ -29,6 +29,7 @@ theorem gaussVariable_mem_fieldRange (Y : PushedValuation X) : Y.u ∈ Y.Q.field
 noncomputable def restrictToBase (Y : PushedValuation X) (χ : Y.Q.fieldRange →ₐ[k] Ω) : K →ₐ[k] Ω :=
   χ.comp ((IntermediateField.inclusion (baseFieldImage_le_fieldRange Y)).comp (toFieldRange (pushedPoint Y)))
 
+omit [CompleteSpace Ω] in
 theorem restrictToBase_apply (Y : PushedValuation X) (χ : Y.Q.fieldRange →ₐ[k] Ω) (f : K) : restrictToBase Y χ f = χ ⟨pushedPoint Y f, pushedPoint_mem_fieldRange Y f⟩ := rfl
 
 omit [CompleteSpace Ω] in

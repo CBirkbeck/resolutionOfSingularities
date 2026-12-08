@@ -81,6 +81,7 @@ lemma continuousExtension_mul (y z : combinationClosure K' L) : continuousExtens
     rw [this, continuousExtension_toCombinationClosure hd, continuousExtension_toCombinationClosure hd, continuousExtension_toCombinationClosure hd]; exact mapCoeffsOnCombination_mul hd a.2 b.2
 
 include hd in
+omit [CompleteSpace P] in
 lemma continuousExtension_one : continuousExtension L d 1 = 1 := by
   have : (1 : combinationClosure K' L) = toCombinationClosure K' L 1 := rfl
   rw [this, continuousExtension_toCombinationClosure hd]; exact mapCoeffsOnCombination_one hd

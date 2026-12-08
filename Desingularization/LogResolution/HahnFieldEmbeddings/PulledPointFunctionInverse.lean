@@ -91,6 +91,7 @@ theorem symm_apply_embedding (Z : GaussExtension Y) (g : Ω ≃ₐ[k] Ω) (hg : 
   rw [AlgEquiv.apply_symm_apply] at e
   rw [AlgEquiv.symm_apply_eq, e]
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem pulledPointFunction_apply_val_eq_symm (Z : GaussExtension Y) (g : Ω ≃ₐ[k] Ω) (hg : IsCompatibleAutomorphism Z g) (hA : ContainsChartGenerators Y A) (b : centerSubring X.C₁) :
     pulledPointFunction hA b (A.val : A →+* Ω) = g.symm (Z.Qb ⟨((b : K) : Ω), mem_adjoinTuple_of_mem_thirdChart Z (centerRing_secondChart_le_thirdChart X (centerRing_firstChart_le_secondChart X b.2))⟩) := by
   let f' : adjoinTuple K ![Y.u] := ⟨((b : K) : Ω), (le_sup_left : K ≤ adjoinTuple K ![Y.u]) (b : K).2⟩

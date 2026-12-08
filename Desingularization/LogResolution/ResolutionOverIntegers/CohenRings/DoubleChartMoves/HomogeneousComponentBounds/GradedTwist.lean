@@ -46,6 +46,7 @@ theorem induction_homogeneous_of_mem_completionIdeal_pow (M : ℕ) (Q : S → Pr
       rwa [add_sub_cancel] at this
   exact key _ s rfl
 
+omit [Fact (Nat.Prime p)] in
 theorem exists_gradedTwist_ringHom_of_isAdicComplete {B : Type*} [CommRing B] (I : Ideal B) [IsAdicComplete I B] (f : S →+* B) (hf : C.completionIdeal ≤ I.comap f)
     (χ : (Fin J → ℤ) → B) (h0 : χ 0 = 1) (hmul : ∀ u v, χ (u + v) = χ u * χ v) :
     ∃ fc : S →+* B, ∀ u s, s ∈ 𝒢.𝒜 u → fc s = χ u * f s := by

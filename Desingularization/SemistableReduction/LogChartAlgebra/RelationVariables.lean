@@ -34,6 +34,7 @@ theorem pderiv_rename_relationVariables_of_ne {c d : ℕ} (h : σ ≃ Fin c ⊕ 
   | none => simp [relationVariables] at ho; exact hil ho.symm
   | some j => simp [relationVariables] at ho
 
+omit [DecidableEq σ] in
 theorem pderiv_rename_relationVariables_self {c d : ℕ} (h : σ ≃ Fin c ⊕ Fin d) (i : Fin c)
     (P : MvPolynomial (Option (Fin d)) k) :
     pderiv (h.symm (Sum.inl i)) (rename (relationVariables h i) P) = rename (relationVariables h i) (pderiv none P) :=

@@ -30,6 +30,7 @@ lemma reduction_surjective (c : ZariskiChart p π U) : Function.Surjective (redu
 end ReductionSurjectivity
 
 open Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltChartAtlas.ReductionSurjectivity in
+omit [Fact (Nat.Prime p)] in
 theorem reducedChartAlgebraCondition (Λ : Type u) [CommRing Λ] : TorsorAlgebraFiniteType.{u} p Λ := by
   intro kb _ red m t ek K _ _ π U c hc J r' hA
   have : Algebra.FiniteType Λ c.A := (Subalgebra.fg_iff_finiteType _).mp hA

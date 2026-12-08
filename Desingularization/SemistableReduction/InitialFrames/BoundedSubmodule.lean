@@ -160,6 +160,7 @@ lemma mono_zero_of_ne_zero (I : σ →₀ ℕ) (hI : I ≠ 0) : Desingularizatio
   simp only [Pi.zero_apply]
   exact zero_pow (by simpa using hm)
 
+omit [Fintype σ] in
 lemma evalAt_zero_eq_constantCoeff (f : MvPowerSeries σ P) : Desingularization.NonarchimedeanAnalysis.evalTsum (0 : σ → P) f = constantCoeff f := by
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_eq, tsum_eq_single 0 (fun I hI => by rw [mono_zero_of_ne_zero I hI, mul_zero])]
   simp [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval, coeff_zero_eq_constantCoeff_apply]

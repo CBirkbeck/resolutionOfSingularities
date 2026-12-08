@@ -24,6 +24,7 @@ omit [IsUltrametricDist Q] in
 lemma expansionOfHullTop_apply {η : K →ₐ[k] Q} {B₀ : IntermediateField k K} {m : ℕ} (H : PolydiscHull η ⊤ B₀ m) (h : K) :
     expansionOfHullTop H h = H.ex ⟨h, trivial⟩ := rfl
 
+omit [IsUltrametricDist Q] in
 lemma isContractingPolydisc_expansionOfHullTop {η : K →ₐ[k] Q} {B₀ B : IntermediateField k K} {m : ℕ} (H : PolydiscHull η ⊤ B₀ m)
     (hB : B = B₀) : IsContractingPolydisc B η (expansionOfHullTop H) where
   const h := by rw [expansionOfHullTop_apply, H.const]

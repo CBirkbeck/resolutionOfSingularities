@@ -31,6 +31,7 @@ theorem exp_neg_one_pow_le_of_exp_neg_lt (x : ℝ) (n : ℕ) (hx : x = Real.exp 
 
 end TubePoints
 
+omit [Desingularization.PerfectBaseField k] in
 theorem ExistsGoodModelOnProductCube.gaussPointsOfSquare_of_cubeGaussPoints (hG : GaussExtensionProperties k) (hGC : CubeGaussPoints k) : ExistsGoodModelOnProductCube.GaussPointsOfSquare k := by
   intro A₀ Ac AU B ι υ _ _ ic μ iU u N jc jU c r η η' ζ hc hsq hη hcb hrb hη' hζ
   have hπ : A₀.idealNorm A₀.F.π η = Real.exp (-1) := hη.2
@@ -64,6 +65,7 @@ theorem ExistsGoodModelOnProductCube.gaussPointsOfSquare_of_cubeGaussPoints (hG 
       (η := η) (η' := ζ') (η'' := ζ) hVc hVBc (fun _ => rfl) (fun _ => rfl) hpos
     exact (t2.2 hζ').2 hζ
 
+omit [Desingularization.PerfectBaseField k] in
 theorem ExistsGoodModelOnProductCube.varsOfComplementInCube : ExistsGoodModelOnProductCube.VarsOfComplementInCube k := Desingularization.SemistableReduction.CubeTranslations.TubePoints.varsOfComplementInCube k
 
 end Desingularization.SemistableReduction.CubeTranslations

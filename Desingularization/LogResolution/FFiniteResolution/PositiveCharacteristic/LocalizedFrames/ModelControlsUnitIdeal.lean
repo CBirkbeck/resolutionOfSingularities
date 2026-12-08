@@ -22,6 +22,7 @@ theorem isCenterOnModel_one_of_hasCenter (L : CommutativeAlgebraHypotheses k) {K
     {R : Subalgebra k K} (hR : R ∈ F.X) (c : w.HasCenterOn R) : IsCenterOnBlowup F (fun R => (R : Set K)) w R :=
   ⟨(L.normalizedBlowup.of_princ F.var (isAdmissibleIdeal_top (F := F)).1 hR).2 ⟨1, (spanIn_one R).symm⟩, c⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem modelControlsIdealAt_one_of_isPrincipalAt (L : CommutativeAlgebraHypotheses k) (C : OrderCalculus k) (LF : LocalizationProperties k) {A : LocalizedFrame k} {s : IdealSheaf k A.K}
     {F' : TorusVarietyWithBoundary k A.K A.j} {c' : PresentationChain F' F'.X} (hl : IsLocalization A.F F' A.c c' s) (pp : BoundaryIdealPrincipal F') {w : A.Point}
     (hw : w ∈ F'.tube F'.X) {R} (hR : R ∈ F'.X) (c : w.HasCenterOn R) (g : IsLogRegular A.boundaryIdeal R) {J : IdealSheaf k A.K}

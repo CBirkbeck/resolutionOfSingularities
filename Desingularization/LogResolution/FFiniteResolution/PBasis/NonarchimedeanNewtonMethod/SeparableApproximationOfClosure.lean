@@ -14,6 +14,7 @@ variable {γ J : Type*} [Fintype γ] [DecidableEq γ] [Fintype J]
 variable {P : γ ⊕ β → J → MvPolynomial γ kst}
 variable (w : Valuation E ℝ≥0)
 
+omit [Fintype γ] [DecidableEq γ] in
 theorem valuation_eval₂_le_pow_of_degree_le (χ : kst →+* E) (hχ : ∀ c, w (χ c) ≤ 1) (g : γ → E) {B : ℝ≥0} (hB : 1 ≤ B)
     (hg : ∀ i, w (g i) ≤ B) (Dm : ℕ) (Q : MvPolynomial γ kst)
     (hdeg : ∀ m ∈ Q.support, ∑ i ∈ m.support, m i ≤ Dm) : w (eval₂ χ g Q) ≤ B ^ Dm := by

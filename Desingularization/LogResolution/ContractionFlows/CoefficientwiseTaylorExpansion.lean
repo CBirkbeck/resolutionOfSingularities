@@ -59,6 +59,7 @@ lemma optionEquivLeft_coeffwiseTaylor (tay' : K' →+* MvPowerSeries (Fin n) P) 
   simp only [coeffwiseTaylor, RingHom.comp_apply]
   exact (optionEquivLeft (Fin n) P).apply_symm_apply _
 
+omit [IsUltrametricDist P] in
 lemma coeff_optionElim_coeffwiseTaylor (tay' : K' →+* MvPowerSeries (Fin n) P) (f : PowerSeries K') (m : ℕ)
     (I : Fin n →₀ ℕ) :
     coeff (I.optionElim m) (coeffwiseTaylor tay' f) = coeff I (tay' (PowerSeries.coeff m f)) := by
@@ -78,6 +79,7 @@ lemma coeff_optionElim_flowInCoords (tay' : K' →+* MvPowerSeries (Fin n) P) (�
       rename (Function.Embedding.some : Fin n ↪ Option (Fin n)) (C ((u i : K') : P)) by
       rw [rename_C], coeff_optionElim_rename_some]
 
+omit [IsUltrametricDist P] in
 lemma coeffwiseTaylor_C (tay' : K' →+* MvPowerSeries (Fin n) P) (y : K') :
     coeffwiseTaylor tay' (PowerSeries.C y) =
       subst (fun m => (X (some m) : MvPowerSeries (Option (Fin n)) P)) (tay' y) := by
@@ -86,6 +88,7 @@ lemma coeffwiseTaylor_C (tay' : K' →+* MvPowerSeries (Fin n) P) (y : K') :
       X ∘ ⇑(Function.Embedding.some : Fin n ↪ Option (Fin n)) := rfl
   rw [optionEquivLeft_coeffwiseTaylor, PowerSeries.map_C, e, ← rename_eq_subst, optionEquivLeft_rename_some]
 
+omit [IsUltrametricDist P] in
 lemma coeffwiseTaylor_X (tay' : K' →+* MvPowerSeries (Fin n) P) :
     coeffwiseTaylor tay' PowerSeries.X = (X none : MvPowerSeries (Option (Fin n)) P) := by
   apply (optionEquivLeft (Fin n) P).injective

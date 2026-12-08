@@ -13,6 +13,7 @@ variable {k K : Type u} [Field k] [Field K] [Algebra k K]
 section
 variable {σ : Type} [Finite σ] {τ : PowerSeriesHom k K σ} {z ξ : Subalgebra k K} {π : IdealSheaf k K}
 
+omit [Finite σ] in
 theorem DescentHypotheses.exists_isResiduePBasisLift_nonUnitsIn_eq_spanIn [Desingularization.LogResolution.FFiniteCharPos k] (hB : BirationalSubalgebras.SubalgebraSpecProperties k) (H : DescentHypotheses τ z ξ π) (c : LogCoordinates ξ (π ξ)) (E : Set K)
     (hEz : E ⊆ nonUnitsIn z) (hEs : ∀ f ∈ E, IsUnitMultiple z τ f) (hEξ : ∀ a ∈ c.Q, a ≠ 0 → Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.LogCharts.laurentMonomial c.e a ∈ spanIn ξ E) :
     ∃ (d' : ℕ) (W' : Fin d' → K), IsResiduePBasisLift z W' ∧ d' ≤ c.c + c.d ∧

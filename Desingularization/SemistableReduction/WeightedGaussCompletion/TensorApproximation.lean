@@ -21,6 +21,7 @@ lemma tensorCongrLeft_sum_tmul (g : P ≃ₐ[k] P) (r : ℕ) (c : Fin r → P) (
     tensorCongrLeft g (∑ a, c a ⊗ₜ[k] h a) = ∑ a, g (c a) ⊗ₜ[k] h a := by
   rw [map_sum]; rfl
 
+omit [CharP P p] in
 lemma norm_sum_sub_lt_one_of_norm_tensorToField_sub_lt_one (g g' : P ≃ₐ[k] P) (r : ℕ) (c : Fin r → P) (h : Fin r → K)
     (hlt : ‖tensorToField T G (tensorCongrLeft g (∑ a, c a ⊗ₜ[k] h a)) - tensorToField T G (tensorCongrLeft g' (∑ a, c a ⊗ₜ[k] h a))‖ < 1) :
     ‖∑ a, g (c a) * η (h a) - ∑ a, g' (c a) * η (h a)‖ < 1 := by

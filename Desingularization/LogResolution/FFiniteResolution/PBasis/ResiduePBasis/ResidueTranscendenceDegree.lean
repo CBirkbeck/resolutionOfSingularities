@@ -64,6 +64,7 @@ theorem isAlgebraic_residueField_of_maximal {m : ℕ} (W : Fin m → v.valuation
   funext i
   refine Fin.cases ?_ (fun j => ?_) i <;> simp
 
+omit [Algebra κ K] [IsScalarTower κ (↥v.valuationSubring) K] in
 theorem trdeg_eq_of_maximal_algebraicIndependent {m : ℕ} (W : Fin m → v.valuationSubring)
     (hW : AlgebraicIndependent κ (fun i => residue v.valuationSubring (W i)))
     (hmax : ∀ W' : Fin (m + 1) → v.valuationSubring,

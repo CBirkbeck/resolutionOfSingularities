@@ -58,6 +58,7 @@ lemma exists_bounded_approx_X (hVC : Desingularization.NonarchimedeanAnalysis.Is
   have hd : d < p ^ d := Nat.lt_pow_self hp.out.one_lt
   rw [map_sub, hI I (fun m' => lt_of_le_of_lt (Finsupp.le_degree m' I) (by omega)), sub_self]
 
+omit [IsUltrametricDist P] in
 lemma exists_linear_combination_coeff_eq_single (hVC : Desingularization.NonarchimedeanAnalysis.IsVirtualCoordinates p η Φ) (m : Fin n) :
     ∃ (r : ℕ) (h : Fin r → L) (a : Fin r → P),
       ∀ m', ∑ s, a s * coeff (Finsupp.single m' 1) (Φ (h s)) = if m' = m then 1 else 0 := by

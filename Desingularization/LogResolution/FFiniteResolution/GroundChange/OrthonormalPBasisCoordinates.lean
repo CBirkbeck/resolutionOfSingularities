@@ -182,12 +182,15 @@ omit [Fact (Nat.Prime p)] in
 private lemma hasSubst_lift (T : HullSetting p η n n' j m G) : HasSubst T.lift :=
   hasSubst_of_constantCoeff_zero (fun a => (T.lift_int a).2)
 
+omit [Fact (Nat.Prime p)] in
 private lemma taylorRestriction_add (T : HullSetting p η n n' j m G) (x y : T.KK) : T.taylorRestriction (x + y) = T.taylorRestriction x + T.taylorRestriction y := by
   simp only [HullSetting.taylorRestriction, map_add, subst_add (hasSubst_lift T)]
 
+omit [Fact (Nat.Prime p)] in
 private lemma taylorRestriction_mul (T : HullSetting p η n n' j m G) (x y : T.KK) : T.taylorRestriction (x * y) = T.taylorRestriction x * T.taylorRestriction y := by
   simp only [HullSetting.taylorRestriction, map_mul, subst_mul (hasSubst_lift T)]
 
+omit [Fact (Nat.Prime p)] in
 private lemma taylorRestriction_sub (T : HullSetting p η n n' j m G) (x y : T.KK) : T.taylorRestriction (x - y) = T.taylorRestriction x - T.taylorRestriction y := by
   simp only [HullSetting.taylorRestriction, map_sub, subst_sub (hasSubst_lift T)]
 

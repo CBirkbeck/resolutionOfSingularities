@@ -117,6 +117,7 @@ lemma finset_prod_X_pow_eq_monomial (n : σ → ℕ) (s : Finset σ) :
   | insert a s ha ih =>
     rw [Finset.prod_insert ha, Finset.sum_insert ha, ih, X_pow_eq, monomial_mul_monomial, one_mul]
 
+omit [IsUltrametricDist P] in
 lemma prod_X_pow_eq_monomial (n : σ → ℕ) :
     (∏ l, (X l : MvPowerSeries σ P) ^ n l) = monomial (Finsupp.equivFunOnFinite.symm n) 1 := by
   have h : (∑ l, Finsupp.single l (n l)) = Finsupp.equivFunOnFinite.symm n := by

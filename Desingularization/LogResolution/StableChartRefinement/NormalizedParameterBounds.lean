@@ -20,6 +20,7 @@ theorem pointLevel_subset_of_le (X : ChartTower p K a FF ℓA) {m l : ℕ} (h : 
     · exact (X.lev_anti m).trans (ih (Nat.lt_succ_iff.1 hl))
     · rw [le_antisymm h hl]
 
+omit [CompleteSpace Ω] in
 theorem nnnorm_normalizedParameter_eq (Y : PushedValuation X) (i : Fin X.e) : ‖normalizedParameter Y i‖₊ = Y.ru⁻¹ := by
   obtain ⟨hu, hs, -⟩ := nnnorm_gaussVariable_scaledParams_familyParams Y
   simp [normalizedParameter, nnNorm_div, hu, hs i]
@@ -42,6 +43,7 @@ theorem norm_secondScale_mul_normalizedParameter_le_one (Y : PushedValuation X) 
       _ ≤ 1 := h1
   exact_mod_cast h2
 
+omit [CompleteSpace Ω] in
 theorem isAdmissible_evalPoint_restrictPoint (X : ChartTower p K a FF ℓA) (σ : Fin X.e → Ω) (hσ : ∀ i, ‖σ i‖ ≤ 1) :
     Desingularization.HenselianFunctions.IsAdmissible (Desingularization.HenselianFunctions.maximalIdealMvPolynomial (Desingularization.restrict (normValuation Ω) K) (centerSubring X.C₂) X.e) (Desingularization.HenselianFunctions.evalPoint (restrictPoint K.val (centerSubring X.C₂)) σ) := by
   refine PointExtension.isAdmissible_evalPoint_of_norm_le_one (v := Desingularization.restrict (normValuation Ω) K) (centerSubring X.C₂) (restrictPoint K.val (centerSubring X.C₂))

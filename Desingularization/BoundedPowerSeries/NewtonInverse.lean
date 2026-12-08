@@ -56,6 +56,7 @@ lemma orderGE_one_of_constantCoeff_eq_zero {f : MvPowerSeries σ R} (h : constan
     exact (Finsupp.degree_eq_zero_iff K).1 h0
   subst this; simpa using h
 
+omit [Fintype σ] in
 lemma OrderGE.pow {f : MvPowerSeries σ R} (hf : OrderGE 1 f) : ∀ e : ℕ, OrderGE e (f ^ e)
   | 0 => orderGE_zero_left _
   | e + 1 => by rw [pow_succ, add_comm]; exact (OrderGE.pow hf e).mul hf |>.mono (by omega)
@@ -188,6 +189,7 @@ lemma orderGE_two_subst_nonlinearPart (m : σ) (G : σ → MvPowerSeries σ R) (
   have := this K (by omega)
   rwa [map_sub, h0, sub_zero] at this
 
+omit [DecidableEq σ] in
 lemma constantCoeff_newtonStep (G : σ → MvPowerSeries σ R) (hG : ∀ i, constantCoeff (G i) = 0) (m : σ) :
     constantCoeff (newtonStep E A B G m) = 0 := by
   simp only [newtonStep, map_sum]
@@ -239,6 +241,7 @@ lemma sum_smul_sum_smul_of_mul_eq_one {A B : Matrix σ σ R} (hAB : A * B = 1) (
   simp only [this, hAB, Matrix.one_apply, ite_smul, one_smul, zero_smul, Finset.sum_ite_eq,
     Finset.mem_univ, ite_true]
 
+omit [DecidableEq σ] in
 lemma subst_sum_smul_X_add {G : σ → MvPowerSeries σ R} (hG : ∀ i, constantCoeff (G i) = 0)
     (c : σ → R) (f : MvPowerSeries σ R) :
     subst G (∑ l, c l • X l + f) = ∑ l, c l • G l + subst G f := by

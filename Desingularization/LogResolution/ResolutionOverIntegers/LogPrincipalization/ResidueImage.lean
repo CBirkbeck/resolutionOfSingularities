@@ -19,6 +19,7 @@ theorem mem_residueImage {R : Subalgebra Λ (PolynomialFractionField Λ N)} {z :
   · rintro ⟨x, hx, hxη, rfl⟩
     exact ⟨⟨x, hxη⟩, hx, rfl⟩
 
+omit [FaithfulSMul Λ K] in
 theorem isUnitIn_residueImage_iff {R : Subalgebra Λ (PolynomialFractionField Λ N)} (hRη : R ≤ localizationAtKernel s) (hloc : IsLocalSubalgebra R) {x : PolynomialFractionField Λ N} (hx : x ∈ R) :
     IsUnitIn R x ↔ IsUnitIn (residueImage s R) (residue s x) := by
   constructor

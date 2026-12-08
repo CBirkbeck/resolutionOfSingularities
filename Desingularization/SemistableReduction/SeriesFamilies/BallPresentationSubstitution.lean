@@ -34,6 +34,7 @@ variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 variable {A B : Cubes.LocalizedFrame k} {i : A.K →ₐ[k] B.K} {T : B.K} {N : ℕ} {s : Desingularization.LogRegularModels.IdealSheaf k A.K} {V : Desingularization.LogRegularModels.Model k A.K}
   {C : Desingularization.LogRegularModels.TorusInvariantPair k B.K B.j} {c : PresentationChain C C.X} {J' : Desingularization.LogRegularModels.IdealSheaf k B.K}
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_subst_subst_of_isBallPresentationAt (hb : BirationalAlgebra.SubalgebraSpectrumProperties k) (hV : BirationalAlgebra.NormalVarietyProperties k) (hI : BirationalAlgebra.CoherentIdealProperties k) (hNormBlowupChartDescription : BirationalAlgebra.NormalizedBlowupChartDescription k) (hDeformationExtension : DeformationExtensionProperties k)
     (hLogChartBallPresentation : LogChartBallPresentationProperties k) (hset : Cubes.IsBallLocalization A B i T N s V C c J') {z : Subalgebra k B.K} (hz : z ∈ C.X)
     {p : LocalPresentation k B.K} (hp : IsBallPresentationAt i A.uniformizerIdeal V ![T] T z p) {y : Subalgebra k A.K} (hy : y ∈ V)

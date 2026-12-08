@@ -19,6 +19,7 @@ theorem mem_space_zero_iff_comapBase_mem (b : BaseGermData k p κ t K) {R' : Sub
   · intro h
     exact ⟨_, h, mapToExtensionField_comapBase b.T.base_bij.2 R'⟩
 
+omit [IsLocalRing k] in
 theorem mapToExtensionField_mem_space_zero_iff (b : BaseGermData k p κ t K) {R : Subalgebra k K} :
     mapToExtensionField (K' := b.T.Kf 0) R ∈ (b.T.X' 0).F.X ↔ R ∈ b.B.F.X := by
   rw [mem_space_zero_iff_comapBase_mem, comapBase_mapToExtensionField]
@@ -63,6 +64,7 @@ theorem mem_normSphere_zero_iff [FaithfulSMul k K] (hI : IdealSheafProperties k)
   simp only [Set.mem_ofPred_eq]
   rw [mem_tube_zero_iff hI, idealNorm_boundaryIdeal_zero_eq hI]
 
+omit [IsLocalRing k] in
 theorem exists_isCentredAt_zero_of_mem_normSphere (b : BaseGermData k p κ t K) {u : LocalSeminorm k (b.T.Kf 0)} (hu : u ∈ (b.T.X' 0).F.normSphere) :
     ∃ R ∈ b.B.F.X, u.IsCentredAt (mapToExtensionField R) ∧ (Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.restrictToSubfield (K := K) u).IsCentredAt R := by
   obtain ⟨R, hR, hc⟩ := (exists_isCentredAt_zero_iff b u).1 hu.1.2.2

@@ -13,6 +13,7 @@ omit [Fintype σ] [DecidableEq σ] [IsUltrametricDist P] in
 lemma coeff_formalPartialDeriv (l : σ) (G : MvPowerSeries σ P) (J : σ →₀ ℕ) :
     coeff J (Desingularization.NonarchimedeanAnalysis.formalPartialDeriv l G) = ((J l + 1 : ℕ) : P) * coeff (J + Finsupp.single l 1) G := rfl
 
+omit [Fintype σ] [DecidableEq σ] [IsUltrametricDist P] in
 lemma formalPartialDeriv_eq_pderiv (l : σ) (G : MvPowerSeries σ P) : Desingularization.NonarchimedeanAnalysis.formalPartialDeriv l G = MvPowerSeries.pderiv (R := P) l G := by
   ext I; rw [coeff_pderiv, coeff_formalPartialDeriv]; push_cast; ring
 
@@ -30,6 +31,7 @@ lemma formalPartialDeriv_one (l : σ) : Desingularization.NonarchimedeanAnalysis
 lemma formalPartialDeriv_X (l l' : σ) : Desingularization.NonarchimedeanAnalysis.formalPartialDeriv l (X l' : MvPowerSeries σ P) = if l' = l then 1 else 0 := by
   rw [formalPartialDeriv_eq_pderiv, pderiv_X, Pi.single_apply]
 
+omit [Fintype σ] [DecidableEq σ] in
 lemma norm_coeff_formalPartialDeriv_le {C : ℝ} (l : σ) {G : MvPowerSeries σ P} (hG : ∀ I, ‖coeff I G‖ ≤ C) (J : σ →₀ ℕ) :
     ‖coeff J (Desingularization.NonarchimedeanAnalysis.formalPartialDeriv l G)‖ ≤ C := by
   rw [coeff_formalPartialDeriv, norm_mul]
@@ -226,6 +228,7 @@ lemma coeff_zero_subst (hX0 : ConstantCoeffsZero X) (H : MvPowerSeries σ P) :
     rw [mem_multiIndicesDegreeLe, Nat.le_zero, Finsupp.degree_eq_zero_iff] at hI; simp [hI])]
   simp [monomialOfFamily_zero]
 
+omit [IsUltrametricDist P] in
 lemma coeff_linearTerm_of_le {k : ℕ} {Z : σ → PowerSeries P} (hX0 : ConstantCoeffsZero X) (hZ : ∀ l, CoeffVanishBelow k (Z l))
     (G : MvPowerSeries σ P) : ∀ j, j ≤ k → PowerSeries.coeff j (linearTerm X Z G) =
       if j = k then ∑ l, coeff (Finsupp.single l 1) G * PowerSeries.coeff k (Z l) else 0 := by

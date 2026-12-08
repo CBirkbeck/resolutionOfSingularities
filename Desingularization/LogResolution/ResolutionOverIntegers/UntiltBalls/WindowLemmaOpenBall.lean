@@ -30,6 +30,7 @@ theorem rescaleByTeichmuller_X {n : ℕ} (ρ : O) (i : Fin n) :
     simp [Finsupp.prod_single_index]
   · simp
 
+omit [CharP O p] [PerfectRing O p] in
 theorem rescaleByTeichmuller_distinguishedPowerSeries {n : ℕ} (ρ π₀ : O) (h : MvPowerSeries (Fin n) (WittVector p O)) :
     rescaleByTeichmuller ρ (distinguishedPowerSeries π₀ h) = distinguishedPowerSeries π₀ (rescaleByTeichmuller ρ h) := by
   rw [← scaleAlgHom_apply, ← scaleAlgHom_apply, distinguishedPowerSeries, distinguishedPowerSeries, map_sub, map_mul, AlgHom.commutes,

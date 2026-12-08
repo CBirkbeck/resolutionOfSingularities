@@ -55,6 +55,7 @@ theorem eq_of_isModelCenter (hC : NormCalculus k) {j : ℕ} {F : Desingularizati
     (hw : w ∈ F.tube F.X) {R R' : Subalgebra k K} (h : IsCenterOnNormalizedBlowup F s w R) (h' : IsCenterOnNormalizedBlowup F s w R') : R = R' :=
   (hC.cn.ex hs hw).unique h h'
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isLogRegular_of_isGoodAtCenter (hC : NormCalculus k) {j : ℕ} {F : Desingularization.LogRegularModels.TorusInvariantPair k K j} {s : Desingularization.LogRegularModels.IdealSheaf k K} {w : Desingularization.LogRegularModels.SeminormPoint k K} (hs : F.IsAdmissibleIdeal F.X s)
     (hw : w ∈ F.tube F.X) (hg : IsLogRegularAtCenterOnBlowup F s w) {R : Subalgebra k K} (h : IsCenterOnNormalizedBlowup F s w R) : Desingularization.LogRegularModels.IsLogRegular (Desingularization.LogRegularModels.pullback F.X F.π) R := by
   obtain ⟨R', h', hg'⟩ := hg

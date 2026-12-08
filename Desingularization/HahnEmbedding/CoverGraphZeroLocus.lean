@@ -68,6 +68,7 @@ lemma degreeLT_of_degreeLT_of_characterEval_add_mem (hinf : ¬ (AlgebraicIndepen
   have := characterDegree_lt_of_degreeLT hd h0'
   exact degreeLT_of_characterDegree_lt (by omega)
 
+omit [IsAlgClosed κ] [Fact (Nat.Prime p)] [CharP κ p] in
 lemma mem_span_autClosure_of_degreeLT {ι : Type*} [Fintype ι] {C : Subgroup (Multiplicative (ι → κ))}
     (hC : ∀ σ : κ ≃ₐ[L] κ, ∀ c ∈ C, σ • c ∈ C) (d : ℕ) {χ : ι → κ[X]}
     (hχ : χ ∈ charAnnihilator p {y | Multiplicative.ofAdd y ∈ C}) (hd : DegreeLT d χ) :

@@ -39,6 +39,7 @@ omit [IsDomain Λ] in
 theorem top_mem_space : (⊤ : Subalgebra Λ K) ∈ F.X :=
   (varietyProperties_of_gradingProperties (k := Λ) (chartAxioms_of_isNoetherianRing Λ) (gradingProperties_of_chartAxioms (k := Λ) (chartAxioms_of_isNoetherianRing Λ))).top F.var
 
+omit [IsDomain Λ] in
 theorem isFractionField_projectiveChart_zero (hs : ∀ a, s a ≠ 0) (hXo : IsOpenSubspace F.X (projectiveClosure (k := Λ) s)) :
     IsFractionField (projectiveChart (k := Λ) s 0) := by
   have hB := chartAxioms_of_isNoetherianRing Λ
