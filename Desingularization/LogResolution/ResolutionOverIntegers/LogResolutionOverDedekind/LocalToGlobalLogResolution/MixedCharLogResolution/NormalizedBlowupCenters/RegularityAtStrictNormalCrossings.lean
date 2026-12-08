@@ -9,6 +9,7 @@ variable {r c : ℕ} (f : Fin r ⊕ Fin c → B) (hf : ∀ i, f i ∈ maximalIde
   (hdim : ringKrullDim B = ((r + c : ℕ) : WithBot ℕ∞))
 include hf hspan hdim
 
+omit hf in
 theorem isRegularLocalRing : IsRegularLocalRing B := isRegularLocalRing_of_span_eq_maximalIdeal f hspan (by rw [hdim]; simp)
 
 end Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.MonomialPowerIdeal

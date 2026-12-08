@@ -19,7 +19,7 @@ theorem isNormal_imagePoint (hb : ChartAxioms Λ) {R O : Subalgebra Λ K} (hRpt 
   set f := MonomialDegreeIdeal.maximalIdealGenerators C (MonomialDegreeIdeal.boundaryEquation_mem C hS) with hfdef
   have hf := MonomialDegreeIdeal.maximalIdealGenerators_mem_maximalIdeal C hS
   have hspan := MonomialDegreeIdeal.span_maximalIdealGenerators C hS
-  have : IsRegularLocalRing R := MonomialDegreeIdeal.isRegularLocalRing f hf hspan C.dim
+  have : IsRegularLocalRing R := MonomialDegreeIdeal.isRegularLocalRing f hspan C.dim
   have hli := MonomialDegreeIdeal.linearIndependent_toCotangent f hf hspan C.dim
   set xi : R := f (Sum.inl i) with hxidef
   have hxiK : (xi : K) = C.boundaryEquation i := rfl

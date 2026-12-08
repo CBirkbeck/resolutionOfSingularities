@@ -16,7 +16,7 @@ theorem exists_monomial_generator_of_isStrictNormalCrossingsPrincipal (π : Idea
   classical
   obtain ⟨⟨C, hC⟩, g, hg⟩ := h
   have hreg : IsRegularLocalRing R :=
-    MonomialDegreeIdeal.isRegularLocalRing (MonomialDegreeIdeal.maximalIdealGenerators C (MonomialDegreeIdeal.boundaryEquation_mem C hC)) (MonomialDegreeIdeal.maximalIdealGenerators_mem_maximalIdeal C hC) (MonomialDegreeIdeal.span_maximalIdealGenerators C hC) C.dim
+    MonomialDegreeIdeal.isRegularLocalRing (MonomialDegreeIdeal.maximalIdealGenerators C (MonomialDegreeIdeal.boundaryEquation_mem C hC)) (MonomialDegreeIdeal.span_maximalIdealGenerators C hC) C.dim
   have hgπ : g ∈ π R := by rw [hg]; exact Submodule.subset_span rfl
   have hgR : g ∈ R := hπsub hgπ
   have hg0 : g ≠ 0 := by

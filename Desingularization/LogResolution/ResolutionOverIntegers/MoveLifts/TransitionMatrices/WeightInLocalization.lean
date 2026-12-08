@@ -51,6 +51,7 @@ theorem hasCoeffsOfWeight_zero (w₀ : W) : HasCoeffsOfWeight H w₀ (0 : MvPoly
 variable {h : MvPolynomial σ A} (hh : HasCoeffsOfWeight H 0 h) (h0 : constantCoeff h = 1)
 include hh h0
 
+omit hmul in
 theorem one_mem_grade_zero : (1 : A) ∈ H 0 := by
   have := hh 0; rwa [← constantCoeff_eq, h0] at this
 
@@ -60,8 +61,8 @@ theorem hasWeightInLocalization_algebraMap {w₀ : W} {P : MvPolynomial σ A} (h
 theorem hasWeightInLocalization_add {w₀ : W} {y y' : Localization.Away h} (hy : HasWeightInLocalization H h w₀ y) (hy' : HasWeightInLocalization H h w₀ y') : HasWeightInLocalization H h w₀ (y + y') := by
   obtain ⟨m, P, hP, e⟩ := hy
   obtain ⟨m', P', hP', e'⟩ := hy'
-  refine ⟨m + m', P * h ^ m' + P' * h ^ m, hasCoeffsOfWeight_add (by simpa using hasCoeffsOfWeight_mul hmul hP (hasCoeffsOfWeight_pow hmul (one_mem_grade_zero hmul hh h0) hh m'))
-    (by simpa using hasCoeffsOfWeight_mul hmul hP' (hasCoeffsOfWeight_pow hmul (one_mem_grade_zero hmul hh h0) hh m)), ?_⟩
+  refine ⟨m + m', P * h ^ m' + P' * h ^ m, hasCoeffsOfWeight_add (by simpa using hasCoeffsOfWeight_mul hmul hP (hasCoeffsOfWeight_pow hmul (one_mem_grade_zero hh h0) hh m'))
+    (by simpa using hasCoeffsOfWeight_mul hmul hP' (hasCoeffsOfWeight_pow hmul (one_mem_grade_zero hh h0) hh m)), ?_⟩
   rw [map_add, map_mul, map_mul, map_pow, map_pow, ← e, ← e']; ring
 
 theorem hasWeightInLocalization_mul {w₁ w₂ : W} {y y' : Localization.Away h} (hy : HasWeightInLocalization H h w₁ y) (hy' : HasWeightInLocalization H h w₂ y') : HasWeightInLocalization H h (w₁ + w₂) (y * y') := by
@@ -80,7 +81,7 @@ theorem hasWeightInLocalization_one : HasWeightInLocalization H h 0 1 := by
   have := hasWeightInLocalization_algebraMap hmul hh h0 (P := 1) (fun d => by
     classical
     rw [coeff_one]; split_ifs
-    · exact one_mem_grade_zero hmul hh h0
+    · exact one_mem_grade_zero hh h0
     · exact zero_mem _)
   rwa [map_one] at this
 

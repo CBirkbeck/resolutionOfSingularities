@@ -15,7 +15,7 @@ theorem tensorEmbedding_injective : Function.Injective (Desingularization.PowerS
   exact IsFractionRing.injective (M ⊗[κ] A) (FractionRing (M ⊗[κ] A)) this
 
 theorem exists_mul_tensorEmbedding_eq_tensorEmbedding (y : Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.GaussField A hR) : ∃ n d : M ⊗[κ] A, d ≠ 0 ∧ y * Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.tensorToGaussField hR d = Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.tensorToGaussField hR n := by
-  obtain ⟨n, d, hd, h⟩ := Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.exists_mul_algebraMap_eq_algebraMap (Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.gaussNorm_mul (Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.vectorSpaceBasis κ A) hR.triv hR.res) (fun _ => Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.gaussNorm_eq_zero _) y.ofAbs
+  obtain ⟨n, d, hd, h⟩ := Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.exists_mul_algebraMap_eq_algebraMap y.ofAbs
   refine ⟨n, d, hd, ?_⟩
   apply WithAbs.ofAbs_injective
   exact h

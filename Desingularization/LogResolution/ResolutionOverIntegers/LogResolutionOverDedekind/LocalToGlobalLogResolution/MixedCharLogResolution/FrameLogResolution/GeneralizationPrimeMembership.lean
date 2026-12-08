@@ -139,7 +139,7 @@ theorem exists_regularParameterSystem_of_isSncAt [IsNoetherianRing k] (M : Funct
   have := StrictNormalCrossings.isLocalRing_point M w
   have := Desingularization.LogResolution.ExistenceOfResolution.WittVectorBase.QuasiProjectiveModels.LocallyNoetherianModel.isNoetherianRing_point M w
   have hreg : IsRegularLocalRing (M.point w) :=
-    MonomialDegreeIdeal.isRegularLocalRing (MonomialDegreeIdeal.maximalIdealGenerators C (MonomialDegreeIdeal.boundaryEquation_mem C hS)) (MonomialDegreeIdeal.maximalIdealGenerators_mem_maximalIdeal C hS) (MonomialDegreeIdeal.span_maximalIdealGenerators C hS) C.dim
+    MonomialDegreeIdeal.isRegularLocalRing (MonomialDegreeIdeal.maximalIdealGenerators C (MonomialDegreeIdeal.boundaryEquation_mem C hS)) (MonomialDegreeIdeal.span_maximalIdealGenerators C hS) C.dim
   have hreg' : IsRegularLocalRing (S.presheaf.stalk w) := IsRegularLocalRing.of_ringEquiv (stalkEquivPoint M w).symm
   set se := stalkEquivPoint M w with hse
   set z := MonomialDegreeIdeal.maximalIdealGenerators C (MonomialDegreeIdeal.boundaryEquation_mem C hS) with hz

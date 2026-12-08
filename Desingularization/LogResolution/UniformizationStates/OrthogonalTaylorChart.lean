@@ -125,8 +125,8 @@ theorem exists_mem_openUnitPolydisc_evalTsum_eq {P : Type u} [NormedField P] [Is
   have hH2 : ∀ j (J : Fin n →₀ ℕ), J.degree < 2 → coeff J (H j) = 0 := by
     intro j J hJ
     by_cases hJ0 : J = 0
-    · subst hJ0; rw [coeff_zero_eq_constantCoeff_apply]; exact Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm.constantCoeff_nonlinearPart hD0 hE1 j
-    · exact Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm.coeff_nonlinearPart_of_degree_lt_two hD0 hE1 j J hJ0 hJ
+    · subst hJ0; rw [coeff_zero_eq_constantCoeff_apply]; exact Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm.constantCoeff_nonlinearPart hD0 j
+    · exact Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm.coeff_nonlinearPart_of_degree_lt_two hE1 j J hJ0 hJ
   have hH1 : ∀ j J, ‖coeff J (H j)‖ ≤ 1 := by
     intro j J
     by_cases hJ : J.degree < 2

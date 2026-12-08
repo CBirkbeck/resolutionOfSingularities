@@ -23,7 +23,7 @@ theorem exists_isLabelledSncCoordinates_of_isSncWithDivisors (T : Subalgebra k K
   have hxm := MonomialDegreeIdeal.boundaryEquation_mem C hC'
   have hf := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.MonomialPowerIdeal.maximalIdealGenerators_mem_maximalIdeal C hC'
   have hspan := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.MonomialPowerIdeal.span_maximalIdealGenerators C hC'
-  have hreg : IsRegularLocalRing T := MonomialDegreeIdeal.isRegularLocalRing _ hf hspan C.dim
+  have hreg : IsRegularLocalRing T := MonomialDegreeIdeal.isRegularLocalRing _ hspan C.dim
   let e : Fin C.r → T := fun l => MonomialDegreeIdeal.maximalIdealGenerators C hxm (Sum.inl l)
   have he : ∀ l, (e l : KH) = C.boundaryEquation l := fun l => rfl
   have hrsp : IsPartOfRegularSystemOfParameters T e := by

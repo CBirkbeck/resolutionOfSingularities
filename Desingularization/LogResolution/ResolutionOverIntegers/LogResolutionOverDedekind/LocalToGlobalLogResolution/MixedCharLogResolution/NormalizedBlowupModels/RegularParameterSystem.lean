@@ -60,7 +60,7 @@ theorem exists_regularParameterSystem_of_isSncAt [IsNoetherianRing k] (M : Funct
   have := isNoetherianRing_point M w
   have hreg : IsRegularLocalRing (M.point w) :=
     Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.MonomialPowerIdeal.isRegularLocalRing (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.MonomialPowerIdeal.maximalIdealGenerators C (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.MonomialPowerIdeal.boundaryEquation_mem_of_isPositiveOrthant C hS))
-      (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.MonomialPowerIdeal.maximalIdealGenerators_mem_maximalIdeal C hS) (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.MonomialPowerIdeal.span_maximalIdealGenerators C hS) C.dim
+       (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.MonomialPowerIdeal.span_maximalIdealGenerators C hS) C.dim
   have hreg' : IsRegularLocalRing (S.presheaf.stalk w) := IsRegularLocalRing.of_ringEquiv (stalkEquivPoint M w).symm
   set se := stalkEquivPoint M w with hse
   set z := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.MonomialPowerIdeal.maximalIdealGenerators C (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.MonomialPowerIdeal.boundaryEquation_mem_of_isPositiveOrthant C hS) with hz

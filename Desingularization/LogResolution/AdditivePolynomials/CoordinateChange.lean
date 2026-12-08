@@ -45,7 +45,7 @@ lemma subst_baseSeries (G : Desingularization.NonarchimedeanAnalysis.Polydisc.Po
 variable (hw : Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydiscAutomorphism Y.w)
 include hw
 
-omit [Fact (Nat.Prime p)] [CharP P p] in
+omit [Fact (Nat.Prime p)] [CharP P p] hw in
 lemma comp_coordChange_eq_subst (G : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : Desingularization.NonarchimedeanAnalysis.Polydisc.comp Y.w G = subst Y.w G := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_eq_subst (constantCoeff_coordChange Y) G
 
 include Fr in
@@ -63,7 +63,7 @@ lemma eq_zero_of_subst_coordSeries_baseToAll_eq_zero {F : Desingularization.Nona
   have hG : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs G := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_comp ha2' hρ0 hρ1.le hF
   have hFG : F = Desingularization.NonarchimedeanAnalysis.Polydisc.comp Y.w G := by
     rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_comp ha1' ha2' hρ0 hρ1 hF]; simp only [h1]; exact (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_X_self F).symm
-  have hst : subst Y.T.st G = 0 := by rw [subst_baseSeries, ← comp_coordChange_eq_subst Y hw, ← hFG, h]
+  have hst : subst Y.T.st G = 0 := by rw [subst_baseSeries, ← comp_coordChange_eq_subst Y, ← hFG, h]
   have hG0 : G = 0 := by
     have := Y.T.st_iso G hG
     rw [hst, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_zero] at this
@@ -95,7 +95,7 @@ theorem fiberCoeff_taylorCompleted_eq_comp_taylor (hKj : Y.Kj = Y.T.K')
   have hb2 : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (Desingularization.NonarchimedeanAnalysis.Polydisc.comp Y.w ((U.taylor x : U.O) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_comp ha hρ0 hρ1.le (hasBoundedCoeffs_taylor U x)
   have key : subst Y.c (baseToAll hj (fiberCoeff hj (Y.tayj x') 0 - Desingularization.NonarchimedeanAnalysis.Polydisc.comp Y.w ((U.taylor x : U.O) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P))) = 0 := by
     rw [baseToAll_sub, ← coe_substAlgHom (hasSubst_coordSeries Y), map_sub, coe_substAlgHom, ← h4, ← h3, ← h1, hc, h2,
-      subst_baseSeries, comp_coordChange_eq_subst Y hw, sub_self]
+      subst_baseSeries, comp_coordChange_eq_subst Y, sub_self]
   exact sub_eq_zero.1 (eq_zero_of_subst_coordSeries_baseToAll_eq_zero Y Fr hw (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sub hb1 hb2) key)
 
 end

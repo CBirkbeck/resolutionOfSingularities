@@ -622,7 +622,7 @@ theorem primeKerZeroLastVars_succ_lt (hC : ContainsConstantsAndVariables F₁) {
     have := congrArg (coeff (Finsupp.single (⟨i, Nat.lt_succ_self i⟩ : Fin (i + 1)) 1)) h
     simp [coeff_X] at this
 
-omit [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω] in
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω] hLin in
 theorem exists_ltSeries_substSeries_length_eq (hC : ContainsConstantsAndVariables F₁) (d : ℕ) :
     ∃ p : LTSeries (PrimeSpectrum (substSeries F₁ hS d)), p.length = d := by
   refine ⟨LTSeries.mk d (fun j => primeKerZeroLastVars hS d (d - j) (Nat.sub_le _ _)) ?_, rfl⟩
@@ -646,7 +646,7 @@ theorem hasDimension_unique (hC : ContainsConstantsAndVariables F₁) (hDiv : We
       let := φ.toAlgebra
       have : Module.Finite (substSeries F₁ hS e) (substSeries F₁ hS a ⧸ q) := hφ
       exact primeChainLengthLE_of_isIntegral (primeChainLengthLE_substSeries hS hLin hC hDiv hPrep e)
-    obtain ⟨p, hp⟩ := exists_ltSeries_substSeries_length_eq hS hLin hC e'
+    obtain ⟨p, hp⟩ := exists_ltSeries_substSeries_length_eq hS hC e'
     obtain ⟨p', hp'⟩ : ∃ p' : LTSeries (PrimeSpectrum (substSeries F₁ hS a ⧸ q)), p'.length = p.length := by
       let := φ'.toAlgebra
       have : Module.Finite (substSeries F₁ hS e') (substSeries F₁ hS a ⧸ q) := hφ'

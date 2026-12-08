@@ -647,21 +647,21 @@ theorem norm_coe_coeff_le_one (r : F[X]) (i : ℕ) : ‖((r.coeff i : F) : Ω)�
   · rw [h, norm_zero]; exact zero_le_one
   · exact (hF _ (r.coeff i).2 h).le
 
-omit [IsUltrametricDist Ω] in
+omit [IsUltrametricDist Ω] hF in
 theorem aeval_eq_sum_range_coeff (x : Ω) (r : F[X]) :
     aeval x r = ∑ i ∈ Finset.range (r.natDegree + 1), ((r.coeff i : F) : Ω) * x ^ i := by
   rw [aeval_eq_sum_range]
   rfl
 
 theorem norm_aeval_le_one {x : Ω} (hx : ‖x‖ ≤ 1) (r : F[X]) : ‖aeval x r‖ ≤ 1 := by
-  rw [aeval_eq_sum_range_coeff F hF]
+  rw [aeval_eq_sum_range_coeff F]
   refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one fun i _ => ?_
   rw [norm_mul, norm_pow]
   exact (mul_le_of_le_one_left (pow_nonneg (norm_nonneg _) _) (norm_coe_coeff_le_one F hF r i)).trans (pow_le_one₀ (norm_nonneg _) hx)
 
 theorem norm_aeval_sub_aeval_le {x x' : Ω} (hx : ‖x‖ ≤ 1) (hx' : ‖x'‖ ≤ 1) (r : F[X]) :
     ‖aeval x r - aeval x' r‖ ≤ ‖x - x'‖ := by
-  rw [aeval_eq_sum_range_coeff F hF, aeval_eq_sum_range_coeff F hF, ← Finset.sum_sub_distrib]
+  rw [aeval_eq_sum_range_coeff F, aeval_eq_sum_range_coeff F, ← Finset.sum_sub_distrib]
   refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg (norm_nonneg _) fun i _ => ?_
   rw [← mul_sub, norm_mul]
   calc ‖((r.coeff i : F) : Ω)‖ * ‖x ^ i - x' ^ i‖ ≤ 1 * ‖x - x'‖ :=

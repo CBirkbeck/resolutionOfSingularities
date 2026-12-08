@@ -17,6 +17,7 @@ theorem eq_of_isUnitIn_div_laurentMonomial (D : LogCoordinates R T) {b b' : Fin 
 
 include hMonomialDivisorEqUnitMulMonomial hMonomialsMemMono hT
 
+omit hMonomialUnitExponentEqZero in
 theorem exists_isUnitIn_div_laurentMonomial (C C' : LogCoordinates R T) (c : Fin C.r → ℤ) : ∃ b, IsUnitIn R (laurentMonomial C.e c / laurentMonomial C'.e b) := by
   have hc : c ∈ AddSubgroup.closure (C.Q : Set (Fin C.r → ℤ)) := C.gen ▸ AddSubgroup.mem_top c
   induction hc using AddSubgroup.closure_induction with
@@ -35,7 +36,7 @@ theorem exists_isUnitIn_div_laurentMonomial (C C' : LogCoordinates R T) (c : Fin
 
 theorem exists_addMonoidHom_isUnitIn_div_laurentMonomial (C C' : LogCoordinates R T) :
     ∃ g : (Fin C.r → ℤ) →+ (Fin C'.r → ℤ), ∀ c, IsUnitIn R (laurentMonomial C.e c / laurentMonomial C'.e (g c)) := by
-  choose g hg using exists_isUnitIn_div_laurentMonomial hMonomialDivisorEqUnitMulMonomial hMonomialsMemMono hMonomialUnitExponentEqZero hR hT C C'
+  choose g hg using exists_isUnitIn_div_laurentMonomial hMonomialDivisorEqUnitMulMonomial hMonomialsMemMono hR hT C C'
   refine ⟨AddMonoidHom.mk' g fun c1 c2 => ?_, fun c => hg c⟩
   apply eq_of_isUnitIn_div_laurentMonomial hMonomialUnitExponentEqZero hR C'
   have h1 := isUnitIn_div_symm (hg (c1 + c2))

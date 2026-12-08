@@ -40,20 +40,21 @@ theorem apply_one : g 1 = 1 := by
 theorem fractionRingValue_algebraMap (t : T) : fractionRingValue g (algebraMap T (FractionRing T) t) = g t := by
   rw [fractionRingValue_eq_div hmul h0 _ t 1 one_ne_zero (by rw [map_one, mul_one]), apply_one hmul h0, div_one]
 
+omit hmul h0 in
 theorem exists_mul_algebraMap_eq_algebraMap (x : FractionRing T) : ∃ n d : T, d ≠ 0 ∧
     x * algebraMap T (FractionRing T) d = algebraMap T (FractionRing T) n := by
   obtain ⟨⟨n, d⟩, h⟩ := IsLocalization.surj (nonZeroDivisors T) x
   exact ⟨n, d, nonZeroDivisors.ne_zero d.2, h⟩
 
 theorem fractionRingValue_mul (x y : FractionRing T) : fractionRingValue g (x * y) = fractionRingValue g x * fractionRingValue g y := by
-  obtain ⟨n, d, hd, hx⟩ := exists_mul_algebraMap_eq_algebraMap hmul h0 x
-  obtain ⟨n', d', hd', hy⟩ := exists_mul_algebraMap_eq_algebraMap hmul h0 y
+  obtain ⟨n, d, hd, hx⟩ := exists_mul_algebraMap_eq_algebraMap x
+  obtain ⟨n', d', hd', hy⟩ := exists_mul_algebraMap_eq_algebraMap y
   rw [fractionRingValue_eq_div hmul h0 x n d hd hx, fractionRingValue_eq_div hmul h0 y n' d' hd' hy,
     fractionRingValue_eq_div hmul h0 (x * y) (n * n') (d * d') (mul_ne_zero hd hd') (by
       rw [map_mul, map_mul, ← hx, ← hy]; ring), hmul, hmul, mul_div_mul_comm]
 
 theorem fractionRingValue_eq_zero (x : FractionRing T) : fractionRingValue g x = 0 ↔ x = 0 := by
-  obtain ⟨n, d, hd, hx⟩ := exists_mul_algebraMap_eq_algebraMap hmul h0 x
+  obtain ⟨n, d, hd, hx⟩ := exists_mul_algebraMap_eq_algebraMap x
   rw [fractionRingValue_eq_div hmul h0 x n d hd hx]
   have hgd : g d ≠ 0 := fun h => hd ((h0 d).mp h)
   rw [div_eq_zero_iff, or_iff_left hgd, h0]
@@ -68,8 +69,8 @@ theorem fractionRingValue_eq_zero (x : FractionRing T) : fractionRingValue g x =
 
 theorem fractionRingValue_add_le_max (hadd : ∀ x y, g (x + y) ≤ max (g x) (g y)) (x y : FractionRing T) :
     fractionRingValue g (x + y) ≤ max (fractionRingValue g x) (fractionRingValue g y) := by
-  obtain ⟨n, d, hd, hx⟩ := exists_mul_algebraMap_eq_algebraMap hmul h0 x
-  obtain ⟨n', d', hd', hy⟩ := exists_mul_algebraMap_eq_algebraMap hmul h0 y
+  obtain ⟨n, d, hd, hx⟩ := exists_mul_algebraMap_eq_algebraMap x
+  obtain ⟨n', d', hd', hy⟩ := exists_mul_algebraMap_eq_algebraMap y
   have hgd : g d ≠ 0 := fun h => hd ((h0 d).mp h)
   have hgd' : g d' ≠ 0 := fun h => hd' ((h0 _).mp h)
   rw [fractionRingValue_eq_div hmul h0 x n d hd hx, fractionRingValue_eq_div hmul h0 y n' d' hd' hy,

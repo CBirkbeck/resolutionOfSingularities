@@ -62,7 +62,7 @@ theorem exists_unit_mul_monomial_map_eq [IsNoetherianRing B] {r c : ℕ} (f : Fi
     (mb : S) (hmb : mb ≠ 0)
     (hP : ∏ l ∈ Finset.univ.erase i, φ (f (Sum.inl l)) ∈ (Ideal.span {mb}).radical) :
     ∃ (γ : Fin r → ℕ) (u : B), IsUnit u ∧ γ i = 0 ∧ φ (u * ∏ l, f (Sum.inl l) ^ γ l) = mb := by
-  have hB : IsRegularLocalRing B := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.MonomialDegreeIdeal.isRegularLocalRing f hf hspan hdim
+  have hB : IsRegularLocalRing B := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.MonomialDegreeIdeal.isRegularLocalRing f hspan hdim
   have hx2 := IsRegularLocalRing.notMem_maximalIdeal_sq f hf
     (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.MonomialDegreeIdeal.linearIndependent_toCotangent f hf hspan hdim) (Sum.inl i)
   have hA : IsRegularLocalRing (B ⧸ Ideal.span {f (Sum.inl i)}) :=

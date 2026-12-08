@@ -109,6 +109,6 @@ theorem isRegularLocalRingOfSnc (k : Type u) [CommRing k] [IsNoetherianRing k] :
   intro K _ _ _ π R hR ⟨C, hS⟩
   have := isLocalRing_of_isChartPoint hR
   have := isNoetherianRing_of_isChartPoint hR
-  exact isRegularLocalRing (maximalIdealGenerators C (boundaryEquation_mem C hS)) (maximalIdealGenerators_mem_maximalIdeal C hS) (span_maximalIdealGenerators C hS) C.dim
+  exact isRegularLocalRing (maximalIdealGenerators C (boundaryEquation_mem C hS)) (span_maximalIdealGenerators C hS) C.dim
 
 end Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.MonomialDegreeIdeal

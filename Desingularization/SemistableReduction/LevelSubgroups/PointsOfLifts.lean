@@ -35,7 +35,7 @@ lemma pointOfLift_apply (y : CC) : pointOfLift hφ t ht y = evalAt (φ₀ y) t :
 lemma pointOfLift_sub_eq_evalAt (y : CC) : pointOfLift hφ t ht y - y = evalAt (φ₀ y - PowerSeries.C (y : P)) t := by
   rw [evalAt_sub (isRestricted_of_isRestrictedSeriesLift hφ y) (isRestricted_C _) ht, evalAt_C]; rfl
 
-omit [IsUltrametricDist P] [CompleteSpace P] in
+omit [IsUltrametricDist P] [CompleteSpace P] ht in
 lemma coeff_sub_C (y : CC) (m : ℕ) :
     PowerSeries.coeff m (φ₀ y - PowerSeries.C (y : P)) = if m = 0 then 0 else PowerSeries.coeff m (φ₀ y) := by
   rcases Nat.eq_zero_or_pos m with rfl | hm
@@ -51,7 +51,7 @@ lemma norm_pointOfLift_sub_le {c : ℝ} (hc : ∀ y : CC, (y : P) ∈ K' → ∀
     (y : CC) (hy : (y : P) ∈ K') : ‖pointOfLift hφ t ht y - y‖ ≤ max c 0 * ‖(y : P)‖ := by
   rw [pointOfLift_sub_eq_evalAt hφ ht]
   refine norm_evalAt_le ht (mul_nonneg (le_max_right _ _) (norm_nonneg _)) fun m => ?_
-  rw [coeff_sub_C hφ ht]
+  rw [coeff_sub_C hφ]
   split_ifs with h
   · simp; exact mul_nonneg (le_max_right _ _) (norm_nonneg _)
   · exact (hc y hy m (Nat.pos_of_ne_zero h)).trans

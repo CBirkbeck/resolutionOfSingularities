@@ -40,13 +40,14 @@ variable {r c : ℕ} (f : Fin r ⊕ Fin c → B) (hf : ∀ i, f i ∈ maximalIde
   (hdim : ringKrullDim B = ((r + c : ℕ) : WithBot ℕ∞))
 include hf hspan hdim
 
+omit hf in
 theorem isRegularLocalRing : IsRegularLocalRing B := isRegularLocalRing_of_span_eq_maximalIdeal f hspan (by rw [hdim]; simp)
 
 theorem linearIndependent_toCotangent : LinearIndependent (ResidueField B) (fun i => (maximalIdeal B).toCotangent ⟨f i, hf i⟩) :=
   linearIndependent_toCotangent_of_span_eq_maximalIdeal f hf hspan (by rw [hdim]; simp)
 
 theorem isPrime_span_image_comp_inl (S : Set (Fin r)) : (Ideal.span ((fun i => f (Sum.inl i)) '' S)).IsPrime := by
-  have := isPrime_span_image_of_isRegularLocalRing f hf (linearIndependent_toCotangent f hf hspan hdim) (isRegularLocalRing f hf hspan hdim) (Sum.inl '' S)
+  have := isPrime_span_image_of_isRegularLocalRing f hf (linearIndependent_toCotangent f hf hspan hdim) (isRegularLocalRing f hspan hdim) (Sum.inl '' S)
   rwa [Set.image_image] at this
 
 theorem notMem_span_image_comp_inl {S : Set (Fin r)} {i : Fin r} (hi : i ∉ S) :

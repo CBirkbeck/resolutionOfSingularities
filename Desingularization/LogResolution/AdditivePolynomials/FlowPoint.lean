@@ -35,7 +35,7 @@ lemma pointAt_apply (y : CC) : pointAt hφ t ht y = evalSeries (φ₀ y) t := rf
 lemma pointAt_sub_eq_evalSeries (y : CC) : pointAt hφ t ht y - y = evalSeries (φ₀ y - PowerSeries.C (y : P)) t := by
   rw [evalSeries_sub (coeffTendstoZero_of_isPowerSeriesLift hφ y) (coeffTendstoZero_C _) ht, evalSeries_C]; rfl
 
-omit [IsUltrametricDist P] [CompleteSpace P] in
+omit [IsUltrametricDist P] [CompleteSpace P] ht in
 lemma coeff_sub_C (y : CC) (m : ℕ) :
     PowerSeries.coeff m (φ₀ y - PowerSeries.C (y : P)) = if m = 0 then 0 else PowerSeries.coeff m (φ₀ y) := by
   rcases Nat.eq_zero_or_pos m with rfl | hm
@@ -51,7 +51,7 @@ lemma norm_pointAt_sub_le {c : ℝ} (hc : ∀ y : CC, (y : P) ∈ K' → ∀ m, 
     (y : CC) (hy : (y : P) ∈ K') : ‖pointAt hφ t ht y - y‖ ≤ max c 0 * ‖(y : P)‖ := by
   rw [pointAt_sub_eq_evalSeries hφ ht]
   refine norm_evalSeries_le ht (mul_nonneg (le_max_right _ _) (norm_nonneg _)) fun m => ?_
-  rw [coeff_sub_C hφ ht]
+  rw [coeff_sub_C hφ]
   split_ifs with h
   · simp; exact mul_nonneg (le_max_right _ _) (norm_nonneg _)
   · exact (hc y hy m (Nat.pos_of_ne_zero h)).trans

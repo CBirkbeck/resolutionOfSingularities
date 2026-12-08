@@ -194,19 +194,19 @@ theorem existsJacobianCoordinatesAtPolynomialPrime : Desingularization.Semistabl
 omit [Fact (Nat.Prime p)] [CharP k p] p hE n in
 theorem torusActsByAutomorphisms : Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.TorusActsByAutomorphisms k := by
   exact Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.torusActsByAutomorphisms_of_infinite_perfect k
-omit hE in
+omit hE n in
 theorem normalEqInfLocalizationsHeightOne : Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.NormalEqInfLocalizationsHeightOne.{u} := by
   exact Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.normalEqInfLocalizationsHeightOne
-omit hE in
+omit hE n in
 theorem starSubdivisionFiniteIndexIff : Desingularization.CommutativeAlgebraAndCones.RationalCones.StarSubdivisionFiniteIndexIff := by
   exact Desingularization.CommutativeAlgebraAndCones.RationalCones.starSubdivisionFiniteIndexIff
-omit hE in
+omit hE n in
 theorem starSubdivisionIndexLt : Desingularization.CommutativeAlgebraAndCones.RationalCones.StarSubdivisionIndexLt := by
   exact Desingularization.CommutativeAlgebraAndCones.RationalCones.starSubdivisionIndexLt
 omit [Desingularization.PerfectBaseField k] [Fact (Nat.Prime p)] [CharP k p] p hE n in
 theorem trdegResidueEqEffPlusRank : Desingularization.SemistableReduction.BallPresentations.TrdegResidueEqEffPlusRank k := by
   exact Desingularization.SemistableReduction.BirationalAlgebra.trdegResidue_eq_eff_add_rank k
-omit hE in
+omit hE n in
 theorem etaleOfFormallyUnramifiedOverNormalDomain : Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.EtaleOfFormallyUnramifiedOverNormalDomain.{u} := by
   exact Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.etaleOfFormallyUnramifiedOverNormalDomain
 omit [Desingularization.PerfectBaseField k] [Fact (Nat.Prime p)] [CharP k p] p hE n in
@@ -216,7 +216,7 @@ omit [Fact (Nat.Prime p)] [CharP k p] p hE n in
 theorem logChartMaximalIdealSpan : Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.LogCoordinates.LogChartMaximalIdealSpan k := by
   exact Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.logChartMaximalIdealSpan_of_subalgebraSpectrumProperties k
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.chartSpectrum_properties k)
-omit hE in
+omit hE n in
 theorem existsNonzeroBoxPoint : Desingularization.CommutativeAlgebraAndCones.RationalCones.ExistsNonzeroBoxPoint := by
   exact Desingularization.CommutativeAlgebraAndCones.RationalCones.existsNonzeroBoxPoint
 omit [Desingularization.PerfectBaseField k] [Fact (Nat.Prime p)] [CharP k p] p n hE in
@@ -240,7 +240,7 @@ theorem existsLogCoordinatesWithResidueParameter : Desingularization.SemistableR
 omit [Fact (Nat.Prime p)] [CharP k p] in
 theorem inducedPresentationProperties : Desingularization.SemistableReduction.BallFamilies.ResidueMapInducedPresentationProperties k := by
   exact Desingularization.SemistableReduction.BallFamilies.inducedPresentationProperties k
-omit hE in
+omit hE n in
 theorem torificationLatticeSplits : Desingularization.SemistableReduction.BallFamilies.TorificationLatticeSplits := by
   exact Desingularization.SemistableReduction.BallFamilies.torificationLatticeSplits
 omit [Fact (Nat.Prime p)] [CharP k p] p hE n in
@@ -295,11 +295,11 @@ theorem blowupIdentification : Desingularization.SemistableReduction.SingularLoc
 omit [Fact (Nat.Prime p)] [CharP k p] p hE n in
 theorem sncLogCoordIsNormal : Desingularization.SemistableReduction.SingularLocusIdeals.SncLogCoordIsNormal k := by
   exact Desingularization.SemistableReduction.SingularLocusIdeals.sncLogCoordIsNormal_of_perfectBaseField k
-omit hE in
+omit hE n in
 theorem etaleOverMonomialSubalgebra : Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.EtaleLogCharts.EtaleOverMonomialSubalgebra k := by
   exact Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.EtaleLogCharts.etaleOverMonomialSubalgebra_of_saturatedIsNormal k
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.chartSpectrum_properties k)
-    (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.etaleOfFormallyUnramifiedOverNormalDomain k p n)
+    (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.etaleOfFormallyUnramifiedOverNormalDomain k p)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.saturatedMonoidAlgebraIsNormal k)
 omit [Fact (Nat.Prime p)] [CharP k p] p hE n in
 theorem logChartTaylorExistsUnique : Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.LogChartTaylorExistsUnique k := by
@@ -352,11 +352,11 @@ omit [Fact (Nat.Prime p)] [CharP k p] p hE n in
 theorem unitMonomialExponentMemUnitFaceGroup : Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.UnitMonomialExponentMemUnitFaceGroup k := by
   exact Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.unitMonomialExponentMemUnitFaceGroup k
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.chartSpectrum_properties k)
-omit hE in
+omit hE n in
 theorem taylorPreservesMonomialDivisor : Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.TaylorPreservesMonomialDivisor k := by
   exact Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.taylorPreservesMonomialDivisor_of_subalgebraSpectrumProperties k
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.chartSpectrum_properties k)
-    (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.normalEqInfLocalizationsHeightOne k p n)
+    (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.normalEqInfLocalizationsHeightOne k p)
 omit [Desingularization.PerfectBaseField k] [Fact (Nat.Prime p)] [CharP k p] p hE n in
 theorem invSpaceInter : Desingularization.SemistableReduction.GermFamilies.ResolutionHypotheses.InvSpaceInter k := by
   exact Desingularization.SemistableReduction.BirationalAlgebra.GradingProperties.invSpaceInter
@@ -382,7 +382,7 @@ theorem normalizationInvariant : Desingularization.SemistableReduction.Birationa
 theorem unramifiedOverMonoidAlgebraGood : Desingularization.SemistableReduction.BallFamilies.UnramifiedOverMonoidAlgebraGood k := by
   exact Desingularization.SemistableReduction.BallFamilies.unramifiedOverMonoidAlgebraGood k
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.saturatedMonoidAlgebraIsNormal k)
-    (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.etaleOfFormallyUnramifiedOverNormalDomain k p n)
+    (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.etaleOfFormallyUnramifiedOverNormalDomain k p)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.logChartPointHasLogCoord k p n hE)
 omit [Fact (Nat.Prime p)] [CharP k p] p hE n in
 theorem denominatorsAlongUnitSection : Desingularization.SemistableReduction.BallFamilies.DenominatorsAlongUnitSection k := by
@@ -397,7 +397,7 @@ theorem existsLogChartNearPoint : Desingularization.SemistableReduction.Biration
   exact Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.existsLogChartNearPoint_of_etaleOverMonomialSubalgebra k
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.chartSpectrum_properties k)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.dimensionFormula k p n hE)
-    (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.etaleOverMonomialSubalgebra k p n)
+    (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.etaleOverMonomialSubalgebra k p)
 theorem monomialUnitExponentZero : Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.MonomialUnitExponentZero k := by
   exact Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.monomialUnitExponentZero_of_existsLogChartNearPoint k
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.chartSpectrum_properties k)
@@ -427,7 +427,7 @@ theorem taylorMapUniqueUpToReparametrization : Desingularization.SemistableReduc
   exact Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.taylorMapUniqueUpToReparametrization k
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.chartSpectrum_properties k)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.existsUniqueTaylorMapAtPoint k p n hE)
-    (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.taylorPreservesMonomialDivisor k p n)
+    (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.taylorPreservesMonomialDivisor k p)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.monoidMonomialsAreMonomial k)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.coeffSpanProperties k)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.deformationExtensionProperties k)
@@ -485,24 +485,24 @@ theorem cubePullbackIdeals : Desingularization.SemistableReduction.BallFamilies.
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.varietyProperties k p n hE)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.idealSheaf_properties k p n hE)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.gradingProperties k)
-omit hE in
+omit hE n in
 theorem carrierOfBirationalCharts : Desingularization.SemistableReduction.BallFamilies.CarrierOfBirationalCharts k := by
   exact Desingularization.SemistableReduction.BallFamilies.carrierOfBirationalCharts_of_coeffSpanProperties k
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.chartSpectrum_properties k)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.coeffSpanProperties k)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.deformationExtensionProperties k)
-    (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.etaleOfFormallyUnramifiedOverNormalDomain k p n)
+    (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.etaleOfFormallyUnramifiedOverNormalDomain k p)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.denominatorsAlongUnitSection k)
-omit hE in
+omit hE n in
 theorem carrierOfBall : Desingularization.SemistableReduction.BallFamilies.CarrierOfBall k := by
   exact Desingularization.SemistableReduction.BallFamilies.carrierOfBall_of_carrierOfBirationalCharts k
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.coeffSpanProperties k)
-    (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.carrierOfBirationalCharts k p n)
+    (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.carrierOfBirationalCharts k p)
 theorem quotientUnramifiedOverMonomials : Desingularization.SemistableReduction.BallFamilies.QuotientUnramifiedOverMonomials k := by
   exact Desingularization.SemistableReduction.BallFamilies.quotientUnramifiedOverMonomials_of_existsLogChartNearPoint k
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.chartSpectrum_properties k)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.muInvariantChartDescends k)
-    (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.torificationLatticeSplits k p n)
+    (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.torificationLatticeSplits k p)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.existsLogChartNearPoint k p n hE)
 omit [Fact (Nat.Prime p)] [CharP k p] in
 theorem existsHomogeneousLogCoord : Desingularization.SemistableReduction.BallFamilies.ExistsHomogeneousLogCoord k := by
@@ -633,7 +633,7 @@ theorem logSubmersiveTaylorSubstitution : Desingularization.SemistableReduction.
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.monoidMonomialsAreMonomial k)
 theorem carrierBaseChange : Desingularization.SemistableReduction.BallFamilies.CarrierBaseChange k := by
   exact Desingularization.SemistableReduction.BallFamilies.carrierBaseChange_of_carrierOfBirationalCharts k
-    (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.carrierOfBirationalCharts k p n)
+    (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.carrierOfBirationalCharts k p)
 omit [Fact (Nat.Prime p)] [CharP k p] in
 theorem wallIsInvariantOpen : Desingularization.SemistableReduction.BallFamilies.WallIsInvariantOpen k := by
   exact Desingularization.SemistableReduction.BallFamilies.wallIsInvariantOpen k
@@ -677,7 +677,7 @@ theorem monomialDivisorUnitTimesMonomial : Desingularization.SemistableReduction
   exact Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.monomialDivisorUnitTimesMonomial k
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.chartSpectrum_properties k)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.existsUniqueTaylorMapAtPoint k p n hE)
-    (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.taylorPreservesMonomialDivisor k p n)
+    (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.taylorPreservesMonomialDivisor k p)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.taylorStableIdealMonomial k p n hE)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.monoidMonomialsAreMonomial k)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.coeffSpanProperties k)
@@ -688,7 +688,7 @@ theorem monomialIdealBoundsTaylor : Desingularization.SemistableReduction.GermFa
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.birationalModel_properties k p n hE)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.existsUniqueTaylorMapAtPoint k p n hE)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.monoidMonomialsAreMonomial k)
-    (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.taylorPreservesMonomialDivisor k p n)
+    (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.taylorPreservesMonomialDivisor k p)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.coeffSpanProperties k)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.deformationExtensionProperties k)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.gaussNormProperties k p n hE)
@@ -699,7 +699,7 @@ theorem valuation_le_of_gaussNorm_taylorCoeff_le : Desingularization.SemistableR
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.birationalModel_properties k p n hE)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.existsUniqueTaylorMapAtPoint k p n hE)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.monoidMonomialsAreMonomial k)
-    (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.taylorPreservesMonomialDivisor k p n)
+    (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.taylorPreservesMonomialDivisor k p)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.coeffSpanProperties k)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.deformationExtensionProperties k)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.gaussNormProperties k p n hE)
@@ -732,7 +732,7 @@ theorem logBlowupLocalProperties : Desingularization.SemistableReduction.GermFam
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.existsUniqueTaylorMapAtPoint k p n hE)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.monomialDivisorUnitTimesMonomial k p n hE)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.monoidMonomialsAreMonomial k)
-    (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.taylorPreservesMonomialDivisor k p n)
+    (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.taylorPreservesMonomialDivisor k p)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.coeffSpanProperties k)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.deformationExtensionProperties k)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.gaussNormProperties k p n hE)
@@ -853,7 +853,7 @@ theorem torificationBlowupPreservesGood : Desingularization.SemistableReduction.
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.chartSpectrum_properties k)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.unramifiedOverMonoidAlgebraGood k p n hE)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.muInvariantChartDescends k)
-    (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.torificationLatticeSplits k p n)
+    (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.torificationLatticeSplits k p)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.existsTorificationData k p n hE)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.quotientUnramifiedOverMonomials k p n hE)
 theorem sncLogCoordProperties : Desingularization.SemistableReduction.SingularLocusIdeals.SncLogCoordProperties k := by
@@ -948,7 +948,7 @@ theorem starSubdivisionRemovesMinimalNonSimplicial : Desingularization.Semistabl
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.normalizedBlowup_basic_properties k p n hE)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.localToricStructure k p n hE)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.starSubdivisionCharts k p n hE)
-    (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.starSubdivisionFiniteIndexIff k p n)
+    (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.starSubdivisionFiniteIndexIff k p)
 theorem starSubdivisionLowersMultiplicity : Desingularization.SemistableReduction.BirationalAlgebra.ToricResolution.StarSubdivisionLowersMultiplicity k := by
   exact Desingularization.SemistableReduction.BirationalAlgebra.ToricResolution.starSubdivisionLowersMultiplicity k
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.chartSpectrum_properties k)
@@ -956,8 +956,8 @@ theorem starSubdivisionLowersMultiplicity : Desingularization.SemistableReductio
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.normalizedBlowup_basic_properties k p n hE)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.localToricStructure k p n hE)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.starSubdivisionCharts k p n hE)
-    (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.existsNonzeroBoxPoint k p n)
-    (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.starSubdivisionIndexLt k p n)
+    (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.existsNonzeroBoxPoint k p)
+    (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.starSubdivisionIndexLt k p)
 omit [Fact (Nat.Prime p)] [CharP k p] in
 theorem isStableUnderIdealOps : Desingularization.SemistableReduction.GermFamilies.ResolutionHypotheses.IsStableUnderIdealOps k := by
   exact Desingularization.SemistableReduction.BallFamilies.BlowupLifts.isStableUnderIdealOps k
@@ -1274,7 +1274,7 @@ theorem existsBallFamily : Desingularization.SemistableReduction.BallFamilies.Ex
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.coeffSpanProperties k)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.cubeProperties k p n hE)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.existsLogChartNearPoint k p n hE)
-    (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.carrierOfBall k p n)
+    (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.carrierOfBall k p)
 theorem ballFamily_hasseNorm_le : Desingularization.SemistableReduction.Cubes.BallFamilyHasseNormLE k := by
   exact Desingularization.SemistableReduction.BallFamilies.ballFamilyHasseNormLE k
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.varietyProperties k p n hE)
@@ -1554,7 +1554,7 @@ theorem standingHypotheses : Desingularization.SemistableReduction.Cubes.LocalAl
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.logChartSaturatedExtension k),
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.logChartTaylorExistsUnique k),
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.monomialDivisorUnitTimesMonomial k p n hE),
-    (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.taylorPreservesMonomialDivisor k p n),
+    (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.taylorPreservesMonomialDivisor k p),
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.monoidMonomialsAreMonomial k),
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.torusActsByAutomorphisms k),
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.reparametrizationGaussNorm k p n hE),

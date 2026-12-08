@@ -79,6 +79,7 @@ theorem isRegularLocalModel_map {R : Subalgebra k K} {m : ℕ} {z : Fin m → R}
     simp
   · rw [← ringKrullDim_eq_of_ringEquiv φ.toRingEquiv]; exact hdim
 
+omit he in
 theorem isUnitTimesMonomial_map {R : Subalgebra k K} {m : ℕ} {x : Fin m → R} {ψ : K} (h : Desingularization.IsUnitTimesMonomial R x ψ) :
     Desingularization.IsUnitTimesMonomial (R.map (e : K →ₐ[k] K')) (fun i => e.subalgebraMap R (x i)) (e ψ) := by
   obtain ⟨u, a, rfl⟩ := h
@@ -92,7 +93,7 @@ theorem isLocalizationOfMonomialQuotientAlgebra_map {A R : Subalgebra k K} {A' :
   subst hA
   classical
   obtain ⟨s, b, hs, hb, hmb, hB, hR⟩ := h
-  refine ⟨s.image e, e b, ?_, Subalgebra.mem_map.2 ⟨b, hb, rfl⟩, isUnitTimesMonomial_map e he hmb, ?_⟩
+  refine ⟨s.image e, e b, ?_, Subalgebra.mem_map.2 ⟨b, hb, rfl⟩, isUnitTimesMonomial_map e hmb, ?_⟩
   · intro a ha
     obtain ⟨a0, ha0, rfl⟩ := Finset.mem_image.1 ha
     exact Subalgebra.mem_map.2 ⟨a0, hs a0 ha0, rfl⟩
@@ -164,7 +165,7 @@ theorem monomialChartUniformization_map (h : Desingularization.MonomialChartUnif
     exact Subalgebra.map_mono hAR
   · have hψ' : e.symm ψ ∈ Ψ'.image e.symm := Finset.mem_image_of_mem _ hψ
     obtain ⟨hm, hin⟩ := hmon _ hψ'
-    refine ⟨by simpa using isUnitTimesMonomial_map e he hm, fun hv => ?_⟩
+    refine ⟨by simpa using isUnitTimesMonomial_map e hm, fun hv => ?_⟩
     have : v (e.symm ψ) ≤ 1 := by rw [valuation_symm_apply e he]; exact hv
     exact Subalgebra.mem_map.2 ⟨_, hin this, e.apply_symm_apply ψ⟩
 

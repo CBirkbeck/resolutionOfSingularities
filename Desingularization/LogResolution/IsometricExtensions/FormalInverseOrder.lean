@@ -178,6 +178,7 @@ variable (hE0 : ∀ m, constantCoeff (E m) = 0)
   (hE1 : ∀ m l, coeff (Finsupp.single l 1) (E m) = A m l)
 include hE0 hE1
 
+omit hE0 in
 lemma coeff_nonlinearPart_eq_zero_of_degree_lt_two (m : σ) (J : σ →₀ ℕ) (hJ : J ≠ 0) (hJ2 : J.degree < 2) :
     coeff J (nonlinearPart E A m) = 0 := by
   have h1 : J.degree = 1 := by
@@ -192,20 +193,20 @@ lemma coeff_nonlinearPart_eq_zero_of_degree_lt_two (m : σ) (J : σ →₀ ℕ) 
     intro h; exact hb (Finsupp.single_left_injective one_ne_zero h).symm
   · simp
 
-omit [DecidableEq σ] in
+omit [DecidableEq σ] hE1 in
 lemma constantCoeff_nonlinearPart (m : σ) : constantCoeff (nonlinearPart E A m) = 0 := by
   simp [nonlinearPart, hE0, map_sum]
 
 lemma hasOrderAtLeast_two_subst_nonlinearPart (m : σ) (G : σ → MvPowerSeries σ R) (hG : ∀ i, HasOrderAtLeast 1 (G i)) :
     HasOrderAtLeast 2 (subst G (nonlinearPart E A m)) := by
   have := hasOrderAtLeast_subst_sub (k := 1) (m := 2) hG (fun _ => zero_hasOrderAtLeast 1) (by norm_num)
-    (fun i => by simpa using hG i) (nonlinearPart E A m) (coeff_nonlinearPart_eq_zero_of_degree_lt_two hE0 hE1 m)
+    (fun i => by simpa using hG i) (nonlinearPart E A m) (coeff_nonlinearPart_eq_zero_of_degree_lt_two hE1 m)
   intro K hK
   have h0 : coeff K (subst (fun _ : σ => (0 : MvPowerSeries σ R)) (nonlinearPart E A m)) = 0 := by
     rw [coeff_subst HasSubst.zero]
     refine finsum_eq_zero_of_forall_eq_zero fun J => ?_
     by_cases hJ : J = 0
-    · subst hJ; simp [coeff_zero_eq_constantCoeff_apply, constantCoeff_nonlinearPart hE0 hE1]
+    · subst hJ; simp [coeff_zero_eq_constantCoeff_apply, constantCoeff_nonlinearPart hE0]
     · obtain ⟨i, hi⟩ : ∃ i, J i ≠ 0 := by
         by_contra hc; push Not at hc; exact hJ (Finsupp.ext hc)
       rw [Finsupp.prod_fintype _ _ (fun _ => pow_zero _),
@@ -213,31 +214,32 @@ lemma hasOrderAtLeast_two_subst_nonlinearPart (m : σ) (G : σ → MvPowerSeries
   have := this K (by omega)
   rwa [map_sub, h0, sub_zero] at this
 
-omit [DecidableEq σ] in
+omit [DecidableEq σ] hE1 in
 lemma hasOrderAtLeast_one_newtonStep (G : σ → MvPowerSeries σ R) (hG : ∀ i, HasOrderAtLeast 1 (G i)) (m : σ) :
     HasOrderAtLeast 1 (newtonStep E A B G m) := by
   refine hasOrderAtLeast_sum _ _ fun l _ => HasOrderAtLeast.smul _ ((hasOrderAtLeast_one_X l).sub ?_)
   exact hasOrderAtLeast_one_iff.2 (constantCoeff_subst_eq_zero (hasSubst_of_hasOrderAtLeast_one hG)
-    (fun i => hasOrderAtLeast_one_iff.1 (hG i)) (constantCoeff_nonlinearPart hE0 hE1 _))
+    (fun i => hasOrderAtLeast_one_iff.1 (hG i)) (constantCoeff_nonlinearPart hE0 _))
 
-omit [DecidableEq σ] in
+omit [DecidableEq σ] hE1 in
 lemma hasOrderAtLeast_one_newtonIterate : ∀ k m, HasOrderAtLeast 1 (newtonIterate E A B k m)
   | 0, m => by simpa [newtonIterate] using zero_hasOrderAtLeast 1
-  | k + 1, m => hasOrderAtLeast_one_newtonStep hE0 hE1 _ (hasOrderAtLeast_one_newtonIterate k) m
+  | k + 1, m => hasOrderAtLeast_one_newtonStep hE0 _ (hasOrderAtLeast_one_newtonIterate k) m
 
+omit hE0 in
 lemma hasOrderAtLeast_newtonStep_sub {d : ℕ} (G G' : σ → MvPowerSeries σ R) (hG : ∀ i, HasOrderAtLeast 1 (G i))
     (hG' : ∀ i, HasOrderAtLeast 1 (G' i)) (hd : ∀ i, HasOrderAtLeast (d + 1) (G i - G' i)) (m : σ) :
     HasOrderAtLeast (d + 2) (newtonStep E A B G m - newtonStep E A B G' m) := by
   simp only [newtonStep, ← Finset.sum_sub_distrib, ← smul_sub]
   refine hasOrderAtLeast_sum _ _ fun l _ => HasOrderAtLeast.smul _ ?_
-  have := hasOrderAtLeast_subst_sub (m := 2) hG hG' (by norm_num) hd (nonlinearPart E A l) (coeff_nonlinearPart_eq_zero_of_degree_lt_two hE0 hE1 l)
+  have := hasOrderAtLeast_subst_sub (m := 2) hG hG' (by norm_num) hd (nonlinearPart E A l) (coeff_nonlinearPart_eq_zero_of_degree_lt_two hE1 l)
   have h : X l - subst G (nonlinearPart E A l) - (X l - subst G' (nonlinearPart E A l)) =
       -(subst G (nonlinearPart E A l) - subst G' (nonlinearPart E A l)) := by ring
   rw [h]; exact (this.mono (by omega)).neg
 
 lemma hasOrderAtLeast_newtonIterate_sub_succ : ∀ k m, HasOrderAtLeast (k + 1) (newtonIterate E A B (k + 1) m - newtonIterate E A B (k + 2) m)
-  | 0, m => (hasOrderAtLeast_one_newtonIterate hE0 hE1 1 m).sub (hasOrderAtLeast_one_newtonIterate hE0 hE1 2 m)
-  | k + 1, m => hasOrderAtLeast_newtonStep_sub hE0 hE1 _ _ (hasOrderAtLeast_one_newtonIterate hE0 hE1 _) (hasOrderAtLeast_one_newtonIterate hE0 hE1 _) (hasOrderAtLeast_newtonIterate_sub_succ k) m
+  | 0, m => (hasOrderAtLeast_one_newtonIterate hE0 1 m).sub (hasOrderAtLeast_one_newtonIterate hE0 2 m)
+  | k + 1, m => hasOrderAtLeast_newtonStep_sub hE1 _ _ (hasOrderAtLeast_one_newtonIterate hE0 _) (hasOrderAtLeast_one_newtonIterate hE0 _) (hasOrderAtLeast_newtonIterate_sub_succ k) m
 
 lemma coeff_newtonIterate_eq_of_degree_lt (K : σ →₀ ℕ) (m : σ) :
     ∀ j, K.degree + 1 ≤ j → coeff K (newtonIterate E A B j m) = coeff K (newtonIterate E A B (K.degree + 1) m) := by

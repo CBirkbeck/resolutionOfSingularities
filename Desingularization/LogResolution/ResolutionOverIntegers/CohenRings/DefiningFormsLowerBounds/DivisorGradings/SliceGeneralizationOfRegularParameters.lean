@@ -67,10 +67,10 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   have : IsNoetherianRing (imageInResidueField P.η P.ρ R) := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.DivisorSlice.isNoetherianRing_imageInResidueField P.η P.ρ hRη
   obtain ⟨⟨C, hS⟩, -⟩ := hsnc
   have : IsRegularLocalRing (imageInResidueField P.η P.ρ x) :=
-    MonomialDegreeIdeal.isRegularLocalRing (MonomialDegreeIdeal.maximalIdealGenerators C (MonomialDegreeIdeal.boundaryEquation_mem C hS)) (MonomialDegreeIdeal.maximalIdealGenerators_mem_maximalIdeal C hS) (MonomialDegreeIdeal.span_maximalIdealGenerators C hS) C.dim
+    MonomialDegreeIdeal.isRegularLocalRing (MonomialDegreeIdeal.maximalIdealGenerators C (MonomialDegreeIdeal.boundaryEquation_mem C hS)) (MonomialDegreeIdeal.span_maximalIdealGenerators C hS) C.dim
   obtain ⟨⟨Cx, hSx⟩, -⟩ := D.snc x hx
   have : IsRegularLocalRing x :=
-    MonomialDegreeIdeal.isRegularLocalRing (MonomialDegreeIdeal.maximalIdealGenerators Cx (MonomialDegreeIdeal.boundaryEquation_mem Cx hSx)) (MonomialDegreeIdeal.maximalIdealGenerators_mem_maximalIdeal Cx hSx) (MonomialDegreeIdeal.span_maximalIdealGenerators Cx hSx) Cx.dim
+    MonomialDegreeIdeal.isRegularLocalRing (MonomialDegreeIdeal.maximalIdealGenerators Cx (MonomialDegreeIdeal.boundaryEquation_mem Cx hSx)) (MonomialDegreeIdeal.span_maximalIdealGenerators Cx hSx) Cx.dim
   obtain ⟨c, g, hgspan, hind⟩ := ker_generated_by_part_of_regular_system_of_parameters x (imageInResidueField P.η P.ρ x) (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.DivisorSlice.residueOnImage P.η P.ρ hxη).toRingHom (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.DivisorSlice.residueOnImage_surjective P.η P.ρ hxη)
   have hgm : ∀ k, g k ∈ maximalIdeal x := fun k =>
     MaximalIdealSquare.ker_le_maximalIdeal_of_surjective _ (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.DivisorSlice.residueOnImage_surjective P.η P.ρ hxη) (hgspan ▸ Ideal.subset_span ⟨k, rfl⟩)

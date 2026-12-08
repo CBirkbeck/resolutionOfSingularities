@@ -27,6 +27,7 @@ lemma neg_mem_nonUnitsIn {y : K} (hy : y ∈ nonUnitsIn R) : -y ∈ nonUnitsIn R
 lemma sub_mem_nonUnitsIn {x y : K} (hx : x ∈ nonUnitsIn R) (hy : y ∈ nonUnitsIn R) : x - y ∈ nonUnitsIn R := by
   rw [sub_eq_add_neg]; exact add_mem_nonUnitsIn hB hL hx (neg_mem_nonUnitsIn hB hL hy)
 
+omit hB hL in
 lemma zero_mem_nonUnitsIn : (0 : K) ∈ nonUnitsIn R := ⟨R.zero_mem, fun h => h.2.1 rfl⟩
 
 end
@@ -256,7 +257,7 @@ lemma isResiduePBasisLift_localRingAtCenter : IsResiduePBasisLift (localRingAtCe
       rw [e]
       refine sub_mem_nonUnitsIn hB hL hs ?_
       exact Finset.sum_induction _ (· ∈ nonUnitsIn (localRingAtCenter C hres hv)) (fun x y hx hy => add_mem_nonUnitsIn hB hL hx hy)
-        (zero_mem_nonUnitsIn hB hL) (fun β _ => mul_mem_nonUnitsIn hB hL (hprod β) (hdiff β))
+        (zero_mem_nonUnitsIn) (fun β _ => mul_mem_nonUnitsIn hB hL (hprod β) (hdiff β))
     have hrN := h3 r hr (hrefl _ hRsum hs') β
     have e : c β = (c β - i (r β)) + i (r β) := by ring
     rw [e]; exact add_mem_nonUnitsIn hB hL (hcr β) (algHom_mem_nonUnitsIn_localRingAtCenter C hres hv hB hrN)

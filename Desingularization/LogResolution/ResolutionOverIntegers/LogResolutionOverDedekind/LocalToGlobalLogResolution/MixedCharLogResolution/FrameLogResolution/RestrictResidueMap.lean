@@ -14,7 +14,7 @@ theorem isRegularLocalRing_of_ker_eq_span {B S : Type v} [CommRing B] [IsLocalRi
     (hspan : Ideal.span (Set.range f) = maximalIdeal B) (hdim : ringKrullDim B = ((r + c : ℕ) : WithBot ℕ∞))
     (φ : B →+* S) (hφ : Function.Surjective φ) (i : Fin r) (hker : RingHom.ker φ = Ideal.span {f (Sum.inl i)}) :
     IsRegularLocalRing S := by
-  have hB : IsRegularLocalRing B := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.MonomialDegreeIdeal.isRegularLocalRing f hf hspan hdim
+  have hB : IsRegularLocalRing B := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.MonomialDegreeIdeal.isRegularLocalRing f hspan hdim
   have hx2 := IsRegularLocalRing.notMem_maximalIdeal_sq f hf
     (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.MonomialDegreeIdeal.linearIndependent_toCotangent f hf hspan hdim) (Sum.inl i)
   have hA : IsRegularLocalRing (B ⧸ Ideal.span {f (Sum.inl i)}) :=

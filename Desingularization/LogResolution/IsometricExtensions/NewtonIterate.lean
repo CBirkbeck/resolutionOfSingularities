@@ -42,8 +42,8 @@ lemma vanishesBelowDegree_formalInverse_sub_newtonIterate (j : ℕ) (m : σ) : V
 
 lemma vanishesBelowDegree_two_nonlinearPart (m : σ) : VanishesBelowDegree 2 (nonlinearPart E A m) := fun J hJ => by
   by_cases h0 : J = 0
-  · subst h0; rw [coeff_zero_eq_constantCoeff_apply]; exact constantCoeff_nonlinearPart hE0 hE1 m
-  · exact coeff_nonlinearPart_of_degree_lt_two hE0 hE1 m J h0 hJ
+  · subst h0; rw [coeff_zero_eq_constantCoeff_apply]; exact constantCoeff_nonlinearPart hE0 m
+  · exact coeff_nonlinearPart_of_degree_lt_two hE1 m J h0 hJ
 
 lemma coeff_single_one_formalInverse (m l : σ) : coeff (Finsupp.single l 1) (formalInverse E A B m) = B m l := by
   rw [coeff_formalInverse, Finsupp.degree_single, newtonIterate_succ]

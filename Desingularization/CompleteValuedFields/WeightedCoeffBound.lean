@@ -179,8 +179,8 @@ theorem norm_coeff_inverse_le_of_coeffEqOnBox_subst {N : ℕ} (hN : 1 ≤ N) (F 
     intro m J
     split_ifs with hJ
     · by_cases hJ0 : J = 0
-      · subst hJ0; rw [coeff_zero_eq_constantCoeff_apply, constantCoeff_nonlinearPart hF0 hE1]; simp
-      · rw [coeff_nonlinearPart_of_degree_lt_two hF0 hE1 m J hJ0 hJ, norm_zero]
+      · subst hJ0; rw [coeff_zero_eq_constantCoeff_apply, constantCoeff_nonlinearPart hF0]; simp
+      · rw [coeff_nonlinearPart_of_degree_lt_two hE1 m J hJ0 hJ, norm_zero]
     · have hJ0 : J ≠ 0 := by rintro rfl; simp at hJ
       have : coeff J (nonlinearPart F M m) = coeff J (F m) := by
         simp only [nonlinearPart, map_sub, map_sum, coeff_smul, coeff_X_of_two_le_degree (K := J) (by omega), mul_zero,

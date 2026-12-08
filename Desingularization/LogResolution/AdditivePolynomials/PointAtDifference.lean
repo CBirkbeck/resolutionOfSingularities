@@ -47,8 +47,8 @@ lemma norm_coeff_le_norm_pointAt_sub (y : CC) (m : ℕ) (hm : 0 < m) :
     ‖PowerSeries.coeff m (φ₀ y)‖ ≤ ‖pointAt hφ u hu.1.le y - y‖ := by
   rw [pointAt_sub_eq_evalSeries hφ hu.1.le]
   have := norm_coeff_le_norm_evalSeries hu (coeffTendstoZero_sub (coeffTendstoZero_of_isPowerSeriesLift hφ y) (coeffTendstoZero_C (y : P))) (fun j => ?_) m
-  · rwa [coeff_sub_C hφ hu.1.le, ite_eq_right hm.ne'] at this
-  · rw [coeff_sub_C hφ hu.1.le]
+  · rwa [coeff_sub_C hφ, ite_eq_right hm.ne'] at this
+  · rw [coeff_sub_C hφ]
     split_ifs
     · exact zero_mem _
     · exact IntermediateField.subset_adjoin k _ (((hφ.1 y).1).1 j).1
@@ -60,7 +60,7 @@ lemma norm_pointAt_sub_lt {y : CC} (hy : (y : P) ≠ 0)
   obtain ⟨B, hB0, hBR, hB⟩ := exists_uniform_bound_lt_of_tendsto_zero (coeffTendstoZero_of_isPowerSeriesLift hφ y) (norm_pos_iff.2 hy) h
   rw [pointAt_sub_eq_evalSeries hφ ht]
   refine lt_of_le_of_lt (norm_evalSeries_le ht hB0 fun m => ?_) hBR
-  rw [coeff_sub_C hφ ht]
+  rw [coeff_sub_C hφ]
   split_ifs with h0
   · simpa using hB0
   · exact hB m (Nat.pos_of_ne_zero h0)
