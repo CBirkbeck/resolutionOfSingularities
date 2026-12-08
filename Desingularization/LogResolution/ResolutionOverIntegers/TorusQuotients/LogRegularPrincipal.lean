@@ -36,6 +36,7 @@ theorem isLogRegularPrincipal_of_isStrictNormalCrossingsPrincipal {π : IdealShe
   obtain ⟨⟨C, -⟩, hg⟩ := h
   exact ⟨⟨C⟩, hg⟩
 
+omit [FaithfulSMul k K] in
 theorem isMonomialIdealAt_self_of_eq_spanIn {P : IdealSheaf k K} {R : Subalgebra k K} (hsub : P R ⊆ (R : Set K)) (hne : ∃ f ∈ P R, f ≠ 0)
     {g : K} (hg : P R = spanIn R {g}) : IsMonomialIdealAt P P R := by
   have hgP : g ∈ P R := hg ▸ Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.CoherentIdeal.subset_spanIn R _ (Set.mem_singleton g)

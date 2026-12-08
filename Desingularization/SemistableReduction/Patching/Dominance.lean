@@ -52,6 +52,7 @@ theorem dominates_of_mem_normalizedBlowup {X : Desingularization.LogRegularModel
   obtain rfl := L.valuation_point.cen_uniq hX h1 hR (hasCenter_of_dominates hc' hd) hc
   exact hd
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isLogBlowupPoint_of_dominates {j} {F : Desingularization.LogRegularModels.TorusInvariantPair k K j} {s s' W : Desingularization.LogRegularModels.IdealSheaf k K} {w : Desingularization.LogRegularModels.SeminormPoint k K}
     {y y' x x' : Subalgebra k K} (hs : F.IsAdmissibleIdeal F.X s) (hs' : F.IsAdmissibleIdeal F.X s') (hW : F.IsAdmissibleIdeal F.X W)
     (hw : w ∈ F.tube F.X) (cy : IsCenterOnNormalizedBlowup F s w y) (cy' : IsCenterOnNormalizedBlowup F s' w y') (cx : IsCenterOnNormalizedBlowup F W w x) (cx' : IsCenterOnNormalizedBlowup F (mulIdeal W s') w x')

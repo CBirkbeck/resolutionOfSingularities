@@ -58,12 +58,14 @@ omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem norm_gaussVariable_lt_one : ‖Y.u‖ < 1 := by
   rw [norm_gaussVariable]; exact_mod_cast Y.ru_lt
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem norm_scaledSourceCoeffTable_le_one (hGK : IsGaussTuple (normValuation Ω) K.val a 1) (t : Fin n) : ∀ l j i, ‖scaledSourceCoeffTable X Y t l j i‖ ≤ 1 := fun l j i => by
   unfold scaledSourceCoeffTable sourceCoeffTable
   rw [norm_mul, norm_pow]
   exact mul_le_one₀ (norm_coeff_additiveSystem_le_one hGK t l _ i) (pow_nonneg (norm_nonneg _) _)
     (pow_le_one₀ (norm_nonneg _) norm_gaussVariable_lt_one.le)
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem norm_scaledTargetCoeffTable_le_one (hGK : IsGaussTuple (normValuation Ω) K.val a 1) (t : Fin n) : ∀ l j i, ‖scaledTargetCoeffTable X Y t l j i‖ ≤ 1 := fun l j i => by
   unfold scaledTargetCoeffTable targetCoeffTable
   rw [norm_mul, norm_pow]

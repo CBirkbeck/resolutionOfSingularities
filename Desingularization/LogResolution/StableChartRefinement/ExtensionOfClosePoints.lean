@@ -15,6 +15,7 @@ variable {κg : Subfield Ω}
 variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : Fin n → AutomorphismFamily κg K a}
   {ℓA : Fin nA → ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTower p K a FF ℓA}
 
+omit [IsAlgClosed Ω] in
 theorem extendsOfClose (hB : IsLargeHahnField k Ω) (hE : HasLocalMonomialization κg (normValuation Ω) K) (hga : IsGaussTuple (normValuation Ω) K.val a 1) : ExtendsOfClose X := by
   intro P hP W hW
   rw [X.close_def] at hW

@@ -54,16 +54,19 @@ lemma hasSubst_sumElim_X_finZeroElim : HasSubst (Sum.elim (fun a => (X a : MvPow
     · simp
     · exact a.elim0
 
+omit [IsUltrametricDist Q] in
 lemma coeffsNormLeOne_dropEmptyVars {F : MvPowerSeries (Fin n ⊕ Fin 0) Q} (hF : CoeffsNormLeOne F) : CoeffsNormLeOne (dropEmptyVars F) := fun L => by
   obtain ⟨K, rfl⟩ := exists_embDomain_sumElim_eq L
   rw [coeff_embDomain_dropEmptyVars]; exact hF K
 
+omit [IsUltrametricDist Q] in
 lemma constantCoeff_dropEmptyVars {F : MvPowerSeries (Fin n ⊕ Fin 0) Q} (hF : constantCoeff F = 0) :
     constantCoeff (dropEmptyVars F) = 0 := by
   rw [← coeff_zero_eq_constantCoeff_apply]
   have : (0 : Fin n →₀ ℕ) = Finsupp.embDomain ⟨_, sumElim_id_finZeroElim_injective⟩ 0 := by simp
   rw [this, coeff_embDomain_dropEmptyVars, coeff_zero_eq_constantCoeff_apply, hF]
 
+omit [IsUltrametricDist Q] in
 lemma supNorm_le_supNorm_dropEmptyVars {F : MvPowerSeries (Fin n ⊕ Fin 0) Q} (hF : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs F) : Desingularization.NonarchimedeanAnalysis.supNorm F ≤ Desingularization.NonarchimedeanAnalysis.supNorm (dropEmptyVars F) := by
   have hb : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (dropEmptyVars F) := ⟨Desingularization.NonarchimedeanAnalysis.supNorm F, fun L => by
     obtain ⟨K, rfl⟩ := exists_embDomain_sumElim_eq L

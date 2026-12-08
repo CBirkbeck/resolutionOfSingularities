@@ -16,6 +16,7 @@ theorem le_normalization {k : Type u} [Field k] {K : Type u} [Field K] [Algebra 
 section
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_finite_isInvariantPrincipalChart_cover (L : LocalAlgebraInputs k) (A : LocalizedFrame k) : ∃ s : Finset (Subalgebra k A.K × A.K),
     (∀ c ∈ s, IsInvariantPrincipalChart A c.1 c.2) ∧ ∀ R ∈ A.space, ∃ c ∈ s, R ∈ Desingularization.LogRegularModels.spec c.1 := by
   classical

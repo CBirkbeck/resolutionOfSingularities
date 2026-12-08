@@ -30,6 +30,7 @@ lemma coeff_single_monomialSubst_eq_zero {ρ : Fin m → Desingularization.Nonar
       exact hd a rfl
     omega
 
+omit [IsUltrametricDist P] in
 lemma coeff_single_subst {ρ : Fin m → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P} (h0 : ∀ a, constantCoeff (ρ a) = 0)
     (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P) (b : Fin m) :
     coeff (Finsupp.single b 1) (subst ρ f) =

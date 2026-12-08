@@ -19,6 +19,7 @@ structure GlobalDivisorData {j : ℕ} (G : TorusGrading Λ K j) (A : Subalgebra 
 section
 variable {j : ℕ} {G : TorusGrading Λ K j} {A : Subalgebra Λ K} {S : Set K} {J : IdealSheaf Λ K} {r : ℕ} {P : Fin r → Ideal A}
 
+omit [FaithfulSMul Λ K] in
 theorem GlobalDivisorData.isHomogeneousIdeal (d : GlobalDivisorData G A S J r P) (i : Fin r) : IsHomogeneousIdeal G (P i) :=
   isHomogeneousIdeal_of_mem_minimalPrimes G d.inv d.hom (d.min i)
 

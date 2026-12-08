@@ -84,6 +84,7 @@ theorem weightZeroCharacter_mem_comapBase {x : H.wt.ker} (hx : (x : ExponentLatt
   show IsScalarTower.toAlgHom k K' K'' (weightZeroCharacter H x) ∈ monomialChart H g
   rw [toAlgHom_apply, algebraMap_weightZeroCharacter]; exact TorificChartMonoid.character_mem_monomialChart H g hx
 
+omit [FaithfulSMul k K''] in
 theorem comapBase_le_comapBase_monomialChart (hinv : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.WeightedBlowupChart.IsWeightInvariant (K' := K') T E) : comapBase (K := K') E ≤ comapBase (K := K') (monomialChart H g) :=
   fun _ hx => WeightIdeal.le_monomialChart H hinv g hx
 

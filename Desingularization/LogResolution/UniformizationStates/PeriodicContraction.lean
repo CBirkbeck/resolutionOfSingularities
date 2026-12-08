@@ -46,6 +46,7 @@ lemma IsPeriodicContraction.isAdmissibleSubst (H : IsPeriodicContraction p τ a�
 noncomputable def IsPeriodicContraction.ordP (H : IsPeriodicContraction p τ a₀) : Desingularization.NonarchimedeanAnalysis.DividedDifferenceStructure.DividedDifferenceData (BoundedSeries j P) p :=
   ordPComp (constantCoeff (τ a₀)) H.isAdmissibleSubst (norm_nonneg _) H.lt H.ne H.per
 
+omit [CharP P p] in
 lemma IsPeriodicContraction.coe_divDiff (H : IsPeriodicContraction p τ a₀) (f : BoundedSeries j P) :
     ((H.ordP.D f : BoundedSeries j P) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = differenceQuotient τ (constantCoeff (τ a₀)) f := coe_ordPComp_divDiff _ _ _ _ _ _ f
 

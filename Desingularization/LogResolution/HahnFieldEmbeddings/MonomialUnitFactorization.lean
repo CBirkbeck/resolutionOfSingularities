@@ -21,6 +21,7 @@ theorem zpow_mem_subalgebra_of_norm_eq_one {Z : GaussExtension Y} {g : Ω ≃ₐ
   · rw [zpow_negSucc]
     exact E.inv _ (pow_mem hw _) (by rw [norm_pow, hw1, one_pow])
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem exists_extendedPoint_eq_mul_monomial_symm_eq_mul_unit (Z : GaussExtension Y) {g : Ω ≃ₐ[k] Ω} (hg : IsCompatibleAutomorphism Z g) (E : InvariantHenselization Z g) (i : Fin X.C₂.r) :
     ∃ (f : adjoinTuple (adjoinTuple K ![Y.u]) Z.b) (e : Ω) (m : Fin Z.R₁.r → ℤ) (ε : Ω), (f : Ω) = X.C₂.x i ∧ e ∈ Z.R₁.R ∧
       ‖e‖ = 1 ∧ Z.Qb f = e * ∏ j, Z.R₁.x j ^ m j ∧ ε ∈ localHenselization Y.pushedGround (normValuation Ω) (centerSubalgebraSupAdjoin Z.R₁ (Fin.append a Y.c)) ∧

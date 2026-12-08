@@ -123,6 +123,7 @@ noncomputable def boundedSeriesFieldMap [CompleteSpace Q] {N₀ N : Subfield Q} 
     rw [pullBoundedSeries_pushBoundedSeries, pullBoundedSeries_pushBoundedSeries, ← map_div₀, ← map_sub, hj]; exact hfg
   closed := isClosed_map_of_isClosed hj N Z.closed
 
+omit [IsUltrametricDist Q] [IsUltrametricDist Q'] in
 lemma boundedSeriesFieldMap_embed [CompleteSpace Q] {N₀ N : Subfield Q} (Z : BoundedSeriesField N₀ N) (f) :
     (boundedSeriesFieldMap hj Z).ζ f = j (Z.ζ (pullBoundedSeries hj N₀ f)) := rfl
 end

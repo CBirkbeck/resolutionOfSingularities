@@ -25,6 +25,7 @@ def SatisfiesFamilyConstraint (t : Fin n) (Q : productChartRing D.baseChart a �
   ∃ π5 ∈ S.𝒜.centredPoints Ω (D.j 5), ∃ h : S.𝒜.R (D.j 0) ≤ S.𝒜.R (D.j 5), π5.comp (Subring.inclusion h) = pointRingHom D.baseIdentification Q ∧
     ∀ l, s' l ^ (p ^ TH.D) + eval₂ (Desingularization.HenselianFunctions.evalPoint π5 (Fin.append s 0)) s' (D.Lo' (nearIndexFamilySwap n nA t) l) = 0
 
+omit [Desingularization.PerfectBaseField k] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem pointRingHom_eq_comp_of_isDominatedBy {C : MonomialChart (normValuation Ω) K} (hC : D.Ctop.IsDominatedBy C) (S' : Subalgebra k Ω) (hCS : productChartRing C a ≤ S')
     (h : productChartRing D.baseChart a ≤ S') (π : S' →ₐ[k] Ω) {l : ℕ} (hl : l ≤ 31) (h0l : S.𝒜.R (D.j 0) ≤ S.𝒜.R (D.j l)) :
     pointRingHom D.baseIdentification (π.comp (Subalgebra.inclusion h)) =

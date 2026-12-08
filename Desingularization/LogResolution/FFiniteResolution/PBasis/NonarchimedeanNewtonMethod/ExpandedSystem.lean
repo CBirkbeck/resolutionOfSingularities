@@ -105,6 +105,7 @@ theorem valuation_aeval_expandedPolynomial_sub_le (h1 : ∀ c, w (alK c : E) ≤
           mul_le_mul' (valuation_aeval_truncatedExpansion_le_one w h1 h0 hVU' n _) (valuation_prod_pow_sub_prod_pow_le w hB hVX hVX' hd m (hdeg j I m hm))
       _ = B ^ Dm * d := one_mul _
 
+omit [Fintype γ] [DecidableEq γ] in
 theorem valuation_aeval_systemRightSide_sub_le [Fact p.Prime] [CharP E p] (h1 : ∀ c, w (alK c : E) ≤ 1) (h0 : ∀ i, w (c0 i : E) ≤ 1)
     {Tb : ℝ≥0} (hT : ∀ I, w (T I : E) ≤ Tb) {V V' : γ ⊕ β → E} {B d : ℝ≥0}
     (hB : 1 ≤ B) (hVX : ∀ i, w (V (Sum.inl i)) ≤ B) (hVU : ∀ k, w (V (Sum.inr k)) ≤ 1)

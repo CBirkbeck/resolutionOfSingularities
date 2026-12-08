@@ -220,6 +220,7 @@ lemma isOrderAtLeast_one_newtonStep (G : σ → MvPowerSeries σ R) (hG : ∀ i,
   exact isOrderAtLeast_one_iff.2 (constantCoeff_subst_eq_zero (hasSubst_of_isOrderAtLeast_one hG)
     (fun i => isOrderAtLeast_one_iff.1 (hG i)) (constantCoeff_nonlinearPart hE0 hE1 _))
 
+omit [DecidableEq σ] in
 lemma isOrderAtLeast_one_newtonIterate : ∀ k m, IsOrderAtLeast 1 (newtonIterate E A B k m)
   | 0, m => by simpa [newtonIterate] using zero_isOrderAtLeast 1
   | k + 1, m => isOrderAtLeast_one_newtonStep hE0 hE1 _ (isOrderAtLeast_one_newtonIterate k) m

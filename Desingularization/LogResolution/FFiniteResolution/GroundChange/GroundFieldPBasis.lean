@@ -206,6 +206,7 @@ theorem closure_residueSubfield_unitGenerators_le_range :
   · exact ⟨MvPolynomial.C ⟨y, hy⟩, by simp; rfl⟩
   · exact ⟨MvPolynomial.X l, by simp⟩
 
+omit [IsUltrametricDist E] in
 theorem norm_aeval_unitGenerators (Q : MvPolynomial (Fin D.d) D.κ) (hQ : Q ≠ 0) : ‖MvPolynomial.aeval D.W Q‖ = 1 := by
   classical
   have he : MvPolynomial.aeval D.W Q = D.evalGenerators (MvPolynomial.rename (Sum.inl : Fin D.d → Fin D.d ⊕ Fin D.r) Q) := by

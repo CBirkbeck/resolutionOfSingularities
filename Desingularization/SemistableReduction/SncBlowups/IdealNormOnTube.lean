@@ -49,6 +49,7 @@ theorem idealNorm_eq_of_mem_tube (H : Hypotheses k) (hPt : SeminormPointProperti
     exact (Real.rpow_le_rpow_iff (le_trans (w.nonneg 0) (le_sSup_image_toFun c (hs R hR).2 ((hs R hR).1 z)))
       (le_trans (w.nonneg 0) (le_sSup_image_toFun c haR z)) ht).1 key
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isMonomialIdeal_integralClosure_of_subset (H : Hypotheses k) (hS : PrincipalizationCalculus k) (hPt : SeminormPointProperties k) (hI : CoherentIdealProperties k) (hMonomialIdealProperties : MonomialIdealProperties k) (hIntegralClosureEqOfNormEq : IntegralClosureEqOfNormEq k)
     (A : LocalizedFrame k) (J σ I I₁ a : Desingularization.LogRegularModels.IdealSheaf k A.K) (hσ : IsStablePrincipal A σ)
     (hg : ∀ R ∈ A.space, (1 : A.K) ∉ σ R → Desingularization.LogRegularModels.IsLogRegular A.F.π R ∧ IsPrincipalAt J R)

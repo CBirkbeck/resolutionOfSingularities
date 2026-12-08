@@ -45,6 +45,7 @@ theorem isStable_crossSumIdeal (ht : A.IsStable t) (hW₁ : A.IsStable W₁) (hD
   have h2 := (h _ _ (isStable_powMulIdeal hC A d ht hW₁ L n) (isStable_powDivIdeal hC A hD L m)).1
   exact (h _ _ h1 h2).2.1
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isStable_of_mem_principalizedIdealList (ht : A.IsStable t) (hW₁ : A.IsStable W₁) (hJ : A.IsStable J) (hD : ∀ n, A.IsStable (D n)) (ν : ℕ) :
     ∀ I ∈ principalizedIdealList t W₁ J D d ν, A.IsStable I := by
   intro I hI

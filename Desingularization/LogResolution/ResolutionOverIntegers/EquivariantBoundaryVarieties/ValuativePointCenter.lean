@@ -76,6 +76,7 @@ theorem centerPrime_isPrime (w : LocalSeminorm k K) (A : Subalgebra k K) (hA : A
     rw [e] at hab'
     nlinarith
 
+omit [FaithfulSMul k K] in
 theorem exists_mem_spec_isCentredAt {w : LocalSeminorm k K} {A : Subalgebra k K} (hA : A ≤ w.R) (h1 : ∀ f ∈ A, w.v f ≤ 1) :
     ∃ R ∈ spec A, w.IsCentredAt R := by
   set p := centerPrime w A hA h1
@@ -157,6 +158,7 @@ instance instIsLocalRingIntegers (w : LocalSeminorm k K) : IsLocalRing (integers
       · linarith [hf'.2]
     exact isUnit_of_toFun_eq_one hf' h1
 
+omit [FaithfulSMul k K] in
 theorem exists_isValuationSubalgebra_dominates (w : LocalSeminorm k K) : ∃ O, IsValuationSubalgebra O ∧ ∀ R, w.IsCentredAt R → Dominates O R := by
   obtain ⟨B, hB⟩ := (LocalSubring.mk (integers w).toSubring).exists_le_valuationSubring
   obtain ⟨h, hl⟩ := hB

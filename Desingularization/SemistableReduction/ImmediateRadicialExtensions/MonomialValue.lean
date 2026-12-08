@@ -47,6 +47,7 @@ lemma isMonomialValue_mul (hx : ∀ i, x i ≠ 0) {γ δ : ℝ≥0} (h1 : IsMono
       = (v (basisMonomial x I) * v (basisMonomial x J)) * (v c ^ p * v d ^ p) := by ring
     _ = _ := by rw [this, map_mul, map_mul, mul_pow, mul_pow]; ring
 
+omit [CharP K p] in
 lemma isMonomialValue_one : IsMonomialValue p v x 1 := by
   have := isMonomialValue_valuation_pow (p := p) (v := v) (x := x) (one_ne_zero (α := K))
   simpa using this

@@ -87,6 +87,7 @@ theorem normalizationStalkToFunctionField_comp_stalkMap (x' : normalization S) (
   simp only [stalkToFunctionField]
   erw [TopCat.Presheaf.stalkSpecializes_comp]
 
+omit [QuasiSeparatedSpace ↥S] in
 theorem normalizationStalkToFunctionField_comp_stalkMap_apply (x' : normalization S) (h : closedPointImage S ⤳ x') (a : S.presheaf.stalk (fromNormalization S x')) :
     (normalizationStalkToFunctionField S).hom (((normalization S).presheaf.stalkSpecializes h).hom ((fromNormalization S).stalkMap x' a)) = (stalkToFunctionField (fromNormalization S x')).hom a := by
   rw [← normalizationStalkToFunctionField_comp_stalkMap S x' h]; rfl

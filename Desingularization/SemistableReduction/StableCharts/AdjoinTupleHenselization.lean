@@ -31,6 +31,7 @@ theorem sum_range_coeff_mul_pow_mem_adjoinTuple (f : L) (β : Ω) (hβ : β ∈ 
     ∑ e ∈ Finset.range n, A.coeff e f * β ^ e ∈ adjoinTuple L a :=
   sum_mem fun e _ => mul_mem (le_adjoinTuple (axisCoeff A e f).2) (pow_mem hβ e)
 
+omit [CompleteSpace Ω] in
 theorem axisSeries_coord_mem_adjoinTuple (i : Fin A.D) : axisSeries A ((z' : Ω) * a j) (A.tt i) ∈ adjoinTuple L a := by
   obtain ⟨d, hd⟩ := A.poly i
   rw [axisSeries_eq_sum_range A _ (d := d) fun e he => hd e he]

@@ -87,6 +87,7 @@ theorem natCast_eq_boundaryEquation_add_mul (T : ToricAdicChartPair p Q c S) (f 
   letI := algebraMonoidAlgebra T.toToricFPair; letI := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{w} f
   rw [← map_mul, ← map_add, ToricAdicChartPair.boundaryEquation, sub_add_cancel, map_natCast]
 
+omit [Fact (Nat.Prime p)] in
 theorem primeAndMonomialIdeal_eq (T : ToricAdicChartPair p Q c S) (f : Q →+ Q') :
     letI := algebraMonoidAlgebra T.toToricFPair; letI := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{w} f
     primeAndMonomialIdeal p T.toToricFPair f (f T.α) = Ideal.span {((p : ℕ) : ToricCompletedBaseChange.CompletedBaseChange p Q Q' S),

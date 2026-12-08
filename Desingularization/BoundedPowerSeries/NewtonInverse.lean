@@ -61,6 +61,7 @@ lemma OrderGE.pow {f : MvPowerSeries σ R} (hf : OrderGE 1 f) : ∀ e : ℕ, Ord
   | 0 => orderGE_zero_left _
   | e + 1 => by rw [pow_succ, add_comm]; exact (OrderGE.pow hf e).mul hf |>.mono (by omega)
 
+omit [Fintype σ] in
 lemma orderGE_pow_sub_pow {d : ℕ} {x y : MvPowerSeries σ R} (hd : OrderGE (d + 1) (x - y))
     (hx : OrderGE 1 x) (hy : OrderGE 1 y) : ∀ e : ℕ, OrderGE (d + e) (x ^ e - y ^ e)
   | 0 => by simpa using orderGE_zero_right (R := R) (σ := σ) d
@@ -197,6 +198,7 @@ lemma constantCoeff_newtonStep (G : σ → MvPowerSeries σ R) (hG : ∀ i, cons
   rw [smul_eq_C_mul, map_mul, map_sub, constantCoeff_X,
     constantCoeff_subst_eq_zero (hasSubst_of_constantCoeff_eq_zero hG) hG (constantCoeff_nonlinearPart hE0 hE1 _), sub_zero, mul_zero]
 
+omit [DecidableEq σ] in
 lemma constantCoeff_newtonIterate : ∀ k m, constantCoeff (newtonIterate E A B k m) = 0
   | 0, m => by simp [newtonIterate]
   | k + 1, m => constantCoeff_newtonStep hE0 hE1 _ (constantCoeff_newtonIterate k) m

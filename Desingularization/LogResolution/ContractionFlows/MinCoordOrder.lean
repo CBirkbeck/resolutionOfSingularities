@@ -66,6 +66,7 @@ variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P]
   (hord : Desingularization.LogResolution.ArtinSchreierFlows.IsOrderFunction p T i ord)
 include hord
 
+omit [IsUltrametricDist P] in
 lemma order_one : ord 1 = 0 := (hord.2.1 1 coeffNormLeOne_one).2 (by simp)
 
 omit [IsUltrametricDist P] in

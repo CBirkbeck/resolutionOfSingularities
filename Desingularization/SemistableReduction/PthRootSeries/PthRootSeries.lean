@@ -45,6 +45,7 @@ lemma eq_C_mul_pthRootRemainder_add_pow {κ : P} (hκ : κ ≠ 0) : f = C κ * p
   unfold pthRootRemainder
   rw [← mul_assoc, ← map_mul, mul_inv_cancel₀ hκ, map_one, one_mul, sub_add_cancel]
 
+omit [Fintype σ] [DecidableEq σ] in
 lemma coeff_pthRootRemainder_of_dvd (κ : P) {J : σ →₀ ℕ} (h : ∀ m, p ∣ J m) : coeff J (pthRootRemainder p rt f κ) = 0 := by
   rw [pthRootRemainder, coeff_C_mul, map_sub, coeff_pthRootSeries_pow_of_dvd hrt f h, sub_self, mul_zero]
 

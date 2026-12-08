@@ -75,6 +75,7 @@ variable {a : Fin j → H} (ha : ∀ m, ‖a m‖ < 1)
 omit [IsUltrametricDist E] in
 lemma taylorPointHom_apply (x : E) : taylorPointHom htle hS ha x = evalTsum a (map S (tay x)) := rfl
 
+omit [IsUltrametricDist E] in
 lemma taylorPointHom_apply_of_taylor_eq {u : Fin j → E} (htu : ∀ m, tay (u m) = C (u m) + X m) (m : Fin j) :
     taylorPointHom htle hS ha (u m) = S (u m) + a m := by
   rw [taylorPointHom_apply, htu, map_add, map_C, map_X,
@@ -85,6 +86,7 @@ lemma norm_taylorPointHom_le (x : E) : ‖taylorPointHom htle hS ha x‖ ≤ ‖
   (PolydiscSeriesComposition.norm_evalTsum_le_supNorm (fun m => (ha m).le) _ (hasBoundedCoeffs_map htle hS x)).trans
     (PolydiscSeriesComposition.supNorm_le (norm_nonneg _) fun I => by rw [coeff_map, hS]; exact htle x I)
 
+omit [IsUltrametricDist E] in
 lemma norm_taylorPointHom_sub_le (htc : ∀ x, constantCoeff (tay x) = x) {ρ : ℝ} (hρ0 : 0 ≤ ρ) (hρ1 : ρ ≤ 1)
     (haρ : ∀ m, ‖a m‖ ≤ ρ) (x : E) : ‖taylorPointHom htle hS ha x - S x‖ ≤ ρ * ‖x‖ := by
   classical

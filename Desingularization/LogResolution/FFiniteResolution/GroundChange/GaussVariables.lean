@@ -346,6 +346,7 @@ theorem norm_hullBaseEmbedding (a : P) : ‖hullBaseEmbedding G a‖ = ‖a‖ :
 
 noncomputable def hullBaseRange : Subfield G.E := (hullBaseEmbedding G).fieldRange
 
+omit [IsUltrametricDist P] in
 theorem isClosed_hullBaseRange [CompleteSpace P] : IsClosed (hullBaseRange G : Set G.E) := by
   have hiso : Isometry (hullBaseEmbedding G) := AddMonoidHomClass.isometry_of_norm (hullBaseEmbedding G) (norm_hullBaseEmbedding G)
   have e : (hullBaseRange G : Set G.E) = Set.range (hullBaseEmbedding G) := by

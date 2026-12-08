@@ -20,6 +20,7 @@ theorem modelBoundsTaylorNorm_self (C : NormCalculus k) {A : LocalizedFrame k} {
     (hw : w ∈ A.F.tube A.space) (h : A.ModelBoundsTaylorNorm s a w) : A.ModelBoundsTaylorNorm s s w :=
   ((C.see.ops A s a a hs.1 ha.1 ha.1 w hw).2.2.2.2.2 (isGoodAtCenter_of_modelBoundsTaylorNorm C hs ha hw h)).1
 
+omit [Desingularization.PerfectBaseField k] in
 theorem of_modelBoundsTaylorNorm_self (C : NormCalculus k) (A : LocalizedFrame k) (ν : ℕ)
     (H : ∀ (a I s : Desingularization.LogRegularModels.IdealSheaf k A.K), A.IsStable a → A.IsStable I → A.IsStable s → ∀ w ∈ A.F.link, A.ModelBoundsTaylorNorm s a w →
       maxDerivNorm A.F s I ν w = ballSup A.F s I 1 w → A.ModelBoundsTaylorNorm s I w) : A.PointwiseOrderReduction ν := by

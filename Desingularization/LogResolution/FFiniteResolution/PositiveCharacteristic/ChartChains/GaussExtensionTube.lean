@@ -31,6 +31,7 @@ theorem isGaussExtension_mem_tube_isGaussPoint (hGC : GaussPointsOfCubes k) (hin
   obtain ⟨ht, hG, -⟩ := (hGC A₀ Ac ic ι μ (fun _ => 1) hin.cube).2 η ζ _ hin.mem.1 hr' hζ
   exact ⟨ht, hG hin.isG⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem not_isUnitIn_T_of_isCube (hL : CommutativeAlgebraHypotheses k) (hQ : ExistsUniqueCenterOfMemMonomialCube k) (hC : OrderCalculus k) (hUM : UnitRadiusInvariantUnderUnitBall k) (hGC : GaussPointsOfCubes k)
     (hin : LocalHypotheses A₀ Ac ic μ η Ξ J₀ Q) (hns : ∀ r ∈ Q, ∀ ζ, IsGaussExtension ic μ r η ζ → ¬ IsInvariantUnderUnitBall Ac Ξ ζ)
     {r : ι → ℝ} (hr : r ∈ Q) {ζ : Ac.Point} (hζ : IsGaussExtension ic μ r η ζ)

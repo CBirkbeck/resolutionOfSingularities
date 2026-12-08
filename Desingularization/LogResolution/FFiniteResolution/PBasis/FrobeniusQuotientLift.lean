@@ -90,6 +90,7 @@ theorem sub_mem_of_le_of_forall_succ_sub_mem (J : ℕ → Ideal C) (hJle : ∀ k
     have := (J m).add_mem ih (hmono (hf n))
     rwa [show f n - f m + (f (n+1) - f n) = f (n+1) - f m by ring] at this
 
+omit [CharP R p] in
 theorem ringHom_eq_of_filtration (ht : IsPBasis p t) (J : ℕ → Ideal C) (hJp : ∀ k, ∀ x ∈ J k, x ^ p ∈ J (k+1))
     (haus : ∀ x, (∀ k, x ∈ J k) → x = 0) (φ ψ : R →+* C) (h1 : ∀ i, φ (t i) = ψ (t i))
     (h0 : ∀ x, φ x - ψ x ∈ J 0) : φ = ψ := by

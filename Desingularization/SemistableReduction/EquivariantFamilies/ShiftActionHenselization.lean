@@ -80,6 +80,7 @@ theorem shiftAction_theta_mem_henselization (hHenselizationIsImmediateIdempotent
   rw [rootOfPoint_eq hS π hAdm θ' hroot' hnear']
   exact hθ'
 
+omit [IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ)] in
 theorem apply_mem_henselization_adjoinTuple (hHenselizationIsImmediateIdempotent : ImmediateExtensions.HenselizationIsImmediateIdempotent k (Desingularization.AbsorbingWords.RealHahnSeries κ) (normValuation (Desingularization.AbsorbingWords.RealHahnSeries κ)))
     (hHF : LocalMonomialization.HenselizationProperties k (Desingularization.AbsorbingWords.RealHahnSeries κ) (normValuation (Desingularization.AbsorbingWords.RealHahnSeries κ))) (H : ShiftHypotheses Ch j r u) (he : e = 1 ∨ e = -1)
     (htriv : ∀ c : k, ‖algebraMap k (Desingularization.AbsorbingWords.RealHahnSeries κ) c‖ ≤ 1) (hstd : Ch.IsStandardEtale θ G)

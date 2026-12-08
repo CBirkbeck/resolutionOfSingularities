@@ -25,6 +25,7 @@ theorem isUpwardClosed_mem (g : K'') : IsUpwardClosed (fun A : Subalgebra k K'' 
 omit [FaithfulSMul k K''] in
 theorem isUpwardClosed_isUnitIn (g : K'') : IsUpwardClosed (fun A : Subalgebra k K'' => IsUnitIn A g) := fun _ _ h hA => IsUpwardClosed.mono h hA
 
+omit [FaithfulSMul k K''] in
 theorem isUpwardClosed_mem_spanIn (G : Set K'') (g : K'') : IsUpwardClosed (fun A : Subalgebra k K'' => g ∈ spanIn A G) :=
   fun _ _ h hA => AwayLocalization.spanIn_mono h G hA
 

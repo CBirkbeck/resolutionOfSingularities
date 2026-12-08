@@ -39,6 +39,7 @@ def gluedIdeal (A : LocalizedFrame k) {ξ : Subalgebra k A.K} {r : ℕ} (E : Fin
   mulSumPowIdeal (preimageIdeal A.space ρ (Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.integralClosureIdeal (mulIdeal (powIdeal F'.π s) (powIdeal a d)))) (sumIdeal E) (closureIdeal ξ) e (2 * e)
 
 set_option maxHeartbeats 800000 in
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isSimpleNormalCrossingsAt_normalizedBlowup_gluedIdeal_of_chart (hB : SubalgebraSpecProperties k) (hI : IntegralClosureProperties k) (hId : IdealSheafProperties k) (hN : NormalizedBlowupProperties k) (hRB : ClosureNormalizationProperties k) (hCS : SncOnChartAfterBlowup k)
     {A : LocalizedFrame k} {ξ : Subalgebra k A.K} {r c : ℕ} {E : Fin r → IdealSheaf k A.K} {φ σ : IdealSheaf k A.K}
     {K' : Type u} [Field K'] [Algebra k K'] {F' : TorusVarietyWithBoundary k K' A.j} {c' : PresentationChain F' F'.X} {ρ : ξ →ₐ[k] K'}

@@ -27,6 +27,7 @@ theorem map_aevalTuple (hL : L = adjoinTuple K z) (P : L →ₐ[k] Ω) (F : MvPo
   | add F G hF hG => simp [hF, hG, eval₂_add]
   | mul_X F i hF => rw [map_mul, map_mul, hF, eval₂_mul]; simp [aevalTuple]
 
+omit [IsUltrametricDist Ω] in
 theorem coe_aevalTuple (hL : L = adjoinTuple K z) (F : MvPolynomial (Fin m) K) :
     (aevalTuple hL F : Ω) = eval₂ (K.val : K →+* Ω) z F :=
   map_aevalTuple hL L.val F

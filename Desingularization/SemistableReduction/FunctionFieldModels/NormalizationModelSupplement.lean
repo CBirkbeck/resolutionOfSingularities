@@ -46,6 +46,7 @@ theorem stalkToField_normalizationModel_stalkMap (x' : normalization S) (a : S.p
 section
 variable {U : S.Opens} (hU : IsAffineOpen U) (hne : genericPoint S ∈ U)
 
+omit [QuasiSeparatedSpace ↥S] in
 theorem genericPoint_normalization_mem_preimage (hne : genericPoint S ∈ U) : genericPoint (normalization S) ∈ fromNormalization S ⁻¹ᵁ U := by
   show fromNormalization S (genericPoint (normalization S)) ∈ U
   rw [fromNormalization_genericPoint]; exact hne

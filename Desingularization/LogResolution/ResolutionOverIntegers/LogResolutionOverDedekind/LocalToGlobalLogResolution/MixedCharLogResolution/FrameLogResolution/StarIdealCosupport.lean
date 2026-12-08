@@ -41,6 +41,7 @@ theorem mem_boundaryMonoid_of_pullback_eq_spanIn {K : Type u} [Field K] [Algebra
     exact Submodule.smul_mem _ _ ha
   exact (Submodule.span_le.mpr hsub) hf
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] in
 theorem starIdealIsCosupportedInBoundary_powerSeriesBaseRing (hL : ChartToricBoundaryLocalProperties.{u} p) : StarIdealIsCosupportedInBoundary.{u} p := by
   intro K _ _ _ F nD D V hGS η hηV h1η hηS w hw N R hR f hf
   have hI := Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.ToricExtensionProperties.idealSheafProperties.{u} p

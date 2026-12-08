@@ -69,6 +69,7 @@ theorem isSeenMonomiallyAt_of_subset_spanIn {j : ℕ} {F : EquivariantBoundaryVa
   intro m hm
   exact le_trans (hv m hm) (idealNorm_le_of_subset_spanIn h2 h12 w)
 
+omit [FaithfulSMul k K] in
 theorem isSeenMonomiallyAt_idealPow_iff {j : ℕ} (F : EquivariantBoundaryVariety k K j) (s : IdealSheaf k K) {w : LocalSeminorm k K} (P : IdealSheaf k K → Prop)
     (hPpow : ∀ a n, P a → P (idealPow a n)) (hPsub : ∀ a, P a → ∀ R0 ∈ F.X, a R0 ⊆ R0)
     (hmul : ∀ a b : IdealSheaf k K, P a → P b → (IsSeenMonomiallyAt F s (idealMul a b) w ↔ IsSeenMonomiallyAt F s a w ∧ IsSeenMonomiallyAt F s b w))

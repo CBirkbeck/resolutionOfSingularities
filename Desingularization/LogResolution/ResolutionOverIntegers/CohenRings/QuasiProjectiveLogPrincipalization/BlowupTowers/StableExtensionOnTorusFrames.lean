@@ -32,6 +32,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization D
 variable {Λ : Type u} [CommRing Λ] [IsDomain Λ] [IsNoetherianRing Λ] [CharZero Λ] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite Λ)]
   {K : Type u} [Field K] [Algebra Λ K] [FaithfulSMul Λ K]
 
+omit [CharZero Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.MonomialBlowup.exists_monomialBlowup_isStrictNormalCrossings {mt : ℕ} {tb : Fin mt → Λ} (hTP : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogRegularToricCharts.ToricPrincipalizationOfGoodOverBase Λ tb) (hGO : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogRegularToricCharts.LogRegularLocusOpen Λ tb)
     (hLC : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogRegularToricCharts.IsLogBlowupTransOfGoodOverBase Λ tb) {j : ℕ} (F : EquivariantBoundaryVariety Λ K j) (hsc : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.BoundaryContainsParameters F tb)
     (hπ : ∀ R ∈ F.X, IsPrincipalAt F.π R) {s J : IdealSheaf Λ K} (hs : F.IsAdmissibleIdeal F.X s) (hJ : F.IsAdmissibleIdeal F.X J) :

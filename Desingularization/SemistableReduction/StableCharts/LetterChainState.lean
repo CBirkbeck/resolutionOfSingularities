@@ -42,6 +42,7 @@ structure LetterChainState (j0 jt : 𝒜.ι) (m : ℕ) (μ : K) (hμ : μ ∈ �
     Mk s (π.comp (Subring.inclusion h0t)) =
       (Pt (Desingularization.HenselianFunctions.evalPoint π fun l => π ⟨μ, hμ⟩ * s l)).comp (Subring.inclusion h0c)
 
+omit [IsUltrametricDist F] [CompleteSpace F] [IsAlgClosed F] in
 theorem letterChainState_nil (j0 jt : 𝒜.ι) (h0t : 𝒜.R j0 ≤ 𝒜.R jt) (m : ℕ) (μ : K) (hμ : μ ∈ 𝒜.R jt) (rm : ℝ≥0)
     (Y : Finset K) (hY : ∀ x ∈ Y, x ∈ 𝒜.R jt) :
     LetterChainState (F := F) 𝒜 j0 jt m μ hμ rm Y jt (fun π => π.comp C) (fun P _ => P) (fun _ _ => 1) (fun _ Q => Q) where

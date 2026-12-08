@@ -50,6 +50,7 @@ theorem radius_le_one (Y : PushedValuation X) : radius Y ≤ 1 := by
   rw [inv_mul_le_iff₀ Y.ru_pos, mul_one]
   exact (nnnorm_fourthScale_lt_gaussRadius Y).le
 
+omit [CompleteSpace Ω] in
 theorem isGaussTuple_scaledParameter (Y : PushedValuation X) : IsGaussTuple (normValuation Ω) K.val (scaledParameter Y) (fun _ => radius Y) := by
   have h1 := isGaussTuple_of_append (isGaussTuple_gaussVariable_append_scaledParams Y)
   have hu : Y.u ∈ K ⊔ adjoin k (range ![Y.u]) := apply_mem_sup_adjoin_range K ![Y.u] 0

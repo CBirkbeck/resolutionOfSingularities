@@ -95,6 +95,7 @@ lemma exists_quotient_substHom_close (x : G.E) (hx : x ∈ extensionHomRange T G
   rw [← extensionHom_apply_psi, ← extensionHom_apply_psi, ← map_div₀, ← map_sub, norm_extensionHom]
   exact hab
 
+omit [CharP P p] in
 theorem norm_le_norm_sum_mul_taylorEmbedding (hO : T.OrthonormalPreserved) (hbig : Desingularization.NonarchimedeanAnalysis.IsLargeValuedField k P) {r : ℕ} (y : Fin r → T.KK)
     (hy : ∀ s, (y s : P) ∈ T.adjoinClosure ∧ ‖y s‖ ≤ 1)
     (hyo : ∀ c : Fin r → P, (∀ s, c s ∈ T.K') → ∀ s, ‖c s‖ ≤ ‖∑ b, c b * y b‖)

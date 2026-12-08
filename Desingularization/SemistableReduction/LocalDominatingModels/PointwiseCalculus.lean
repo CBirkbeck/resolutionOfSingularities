@@ -43,6 +43,7 @@ theorem logNorm_pullQIdeal {S T : Finset Desingularization.Patching.Variable} (h
   show Real.log ((Y.A T).idealNorm (pullAlong (Y.i h) (Y.A S).space a.1.1) w.1) / _ = Real.log ((Y.A S).idealNorm a.1.1 _) / _
   rw [idealNorm_pullAlong_eq_restrictPoint Fm Y h a.1.1 (isAdmissibleIdeal_stableQIdeal a).1 w]; rfl
 
+omit [Desingularization.PerfectBaseField k] in
 theorem logNorm_muQIdeal_eq_restrictPoint {S T : Finset Desingularization.Patching.Variable} (h : S ⊆ T) (v : Desingularization.Patching.Variable) (hv : v ∈ S) (w : LocusPoint (Y.A T)) :
     logNorm (muQIdeal L Fm C Y v (h hv)) w = logNorm (muQIdeal L Fm C Y v hv) (restrictPoint Fm Y h w) := by
   rw [logNorm_muQIdeal L Fm C, logNorm_muQIdeal L Fm C, ← Y.i_μ h v hv, (isRestriction_restrictPoint Fm Y h w).2]
@@ -59,6 +60,7 @@ theorem dominatedLocus_oneQIdeal_subset_muQIdeal {S : Finset Desingularization.P
   unfold Desingularization.LogRegularModels.spanIn
   rw [span_coe_span_of_le (X.le_of_isCenterInBlowup c)]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem preimage_restrictPoint_dominatedLocus_subset {S T : Finset Desingularization.Patching.Variable} (h : S ⊆ T) (s : StableModel (Y.A S)) (J : StableQIdeal (Y.A S)) :
     restrictPoint Fm Y h ⁻¹' dominatedLocus s J ⊆ dominatedLocus (pullModel Fm Y h s) (pullQIdeal Fm Y h J) := fun u hu =>
   (C.see.up _ _ _ _ _ _ (Y.cube h) s.1 J.1.1 (isAdmissibleIdeal_stableModel s) (isAdmissibleIdeal_stableQIdeal J) u.1 u.2.1 (restrictPoint Fm Y h u).1

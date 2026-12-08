@@ -8,6 +8,7 @@ universe u
 section
 variable {Λ K : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [FaithfulSMul Λ K]
 
+omit [FaithfulSMul Λ K] in
 theorem exists_extendsToRegularSystem_of_logCoordinates (R : Subalgebra Λ K) [IsLocalRing R] {πR : Set K} (C : LogCoordinates R πR)
     (hC : ∀ a, a ∈ C.Q ↔ ∀ i, 0 ≤ a i) :
     ∃ x : Fin C.r → R, ExtendsToRegularSystem x ∧ (∀ i, (x i : K) = C.e i) ∧ ∃ α : Fin C.r → ℕ, (∀ i, 1 ≤ α i) ∧

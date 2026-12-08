@@ -45,6 +45,7 @@ lemma isAut_idTuple : Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydi
   rw [e, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.jacobian_X]
   simp
 
+omit [IsUltrametricDist P] in
 lemma isAutFixingOrigin_X : IsAutFixingOrigin (fun m => X m : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :=
   ⟨isAut_idTuple, fun m => constantCoeff_X m⟩
 
@@ -92,6 +93,7 @@ lemma pderiv_artinSchreierSubst [Fact p.Prime] [CharP P p] (a b m : Fin j) (π :
   · rw [show artinSchreierSubst p a π m = X m by simp [artinSchreierSubst, h], pderiv_X]
     simp [h]
 
+omit [IsUltrametricDist P] in
 lemma jac_artinSchreierSubst [Fact p.Prime] [CharP P p] (a : Fin j) (π : P) :
     Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian (artinSchreierSubst p a π) = -C (π ^ (p - 1)) := by
   classical

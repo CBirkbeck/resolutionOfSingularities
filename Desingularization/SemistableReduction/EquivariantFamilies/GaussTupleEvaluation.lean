@@ -183,6 +183,7 @@ theorem coe_evalTupleInto {L M : IntermediateField k F} (hM1 : L ≤ M) {b : Fin
   rw [e] at this
   exact this
 
+omit [IsUltrametricDist F] in
 theorem exists_eq_evalTupleInto_div {L M : IntermediateField k F} (hM1 : L ≤ M) {b : Fin N → F}
     (hM2 : ∀ i, b i ∈ M) (hM3 : M ≤ L ⊔ adjoin k (range b)) (x : M) :
     ∃ p q, x = evalTupleInto hM1 hM2 p / evalTupleInto hM1 hM2 q := by

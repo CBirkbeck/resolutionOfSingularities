@@ -102,6 +102,7 @@ theorem fractionFieldLift_coe (hF : IsFractionField AA₀) (φ : AA₀ →ₐ[Λ
   let _ := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.isFractionRing_of_isFractionField hF
   exact IsFractionRing.lift_algebraMap (A := AA₀) (K := K₂) (g := (AA.val.comp φ).toRingHom) _ x
 
+omit [FaithfulSMul Λ K₂] in
 theorem algebraMap_eq_fractionFieldLift_algebraMap (hF : IsFractionField AA₀) (φ : AA₀ →ₐ[Λ] AA) (hφ : Function.Injective φ) (c : Λ) :
     algebraMap Λ K₃ c = fractionFieldLift hF φ hφ (algebraMap Λ K₂ c) := by
   have e1 : algebraMap Λ K₂ c = ((algebraMap Λ AA₀ c : AA₀) : K₂) := rfl

@@ -6,6 +6,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem cubeHypotheses_of_forall_modelBoundsTaylorNorm_near (hL : Cubes.LocalAlgebraInputs k) (hFL : Cubes.CubeTorusBallProperties k) (hFC : Cubes.FamilyResults k) (hC : Cubes.NormCalculus k) (hG : CubeGaussPoints k)
     (hGaussPointUnique : BallPresentations.GaussPointUnique k) (hGaussPointSeparation : BallPresentations.GaussPointSeparation k) (Y : CubeSystem k) (i : ℕ) (w : (Y.A ∅).Point)
     (Ξ : Desingularization.LogRegularModels.IdealSheaf k (Y.A (Desingularization.Patching.cubeVariables i)).K) (J₀ : Desingularization.LogRegularModels.IdealSheaf k (Y.A ∅).K) (Q : Set (↥(Desingularization.Patching.cubeVariables i) → ℝ))

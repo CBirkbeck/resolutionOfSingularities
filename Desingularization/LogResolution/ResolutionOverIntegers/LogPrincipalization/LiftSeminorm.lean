@@ -7,6 +7,7 @@ section
 variable {k K KY : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
   [Field KY] [Algebra k KY] [FaithfulSMul k KY] {F : EquivariantBoundaryVariety k K 0} {FY : EquivariantBoundaryVariety k KY 0}
 
+omit [FaithfulSMul k K] [FaithfulSMul k KY] in
 theorem residueMap_mem_point_of_imageSubalgebra_eq (e : ClosedEmbedding F FY) {RY : Subalgebra k KY} {w : LocalSeminorm k K} (himg : imageSubalgebra e RY = w.R)
     (x : e.η) (hx : (x : KY) ∈ RY) : e.ρ x ∈ w.R := himg ▸ residueMap_mem_imageSubalgebra e x hx
 

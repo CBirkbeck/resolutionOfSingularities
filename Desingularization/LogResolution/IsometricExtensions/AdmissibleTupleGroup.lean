@@ -54,6 +54,7 @@ omit [IsUltrametricDist P] in
 lemma hasIntegralCoeffs_X (l : Fin j) : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (X l : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := fun I => by
   rw [coeff_X]; split_ifs <;> simp
 
+omit [IsUltrametricDist P] in
 lemma comp_idTuple (τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : comp τ idTuple = τ := by
   funext m; exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_X τ m
 
@@ -108,6 +109,7 @@ lemma comp_assoc {τ σ δ : Fin j → Desingularization.NonarchimedeanAnalysis.
     comp τ (comp σ δ) = comp (comp τ σ) δ := by
   funext m; exact comp_comp hτ hσ (hasBoundedCoeffs_of_hasIntegralCoeffs (hδ m).1)
 
+omit [CompleteSpace P] in
 lemma inOpenUnitPolydisc_evalPoint {τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hτ : IsAdmissible τ) {a : Fin j → P} (ha : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a) : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc (evalPoint τ a) := by
   obtain ⟨ρ, h0, h1, hτ', -, hρ⟩ := exists_isAdmissibleSubst_of_isAdmissible hτ hτ ha
   exact fun m => lt_of_le_of_lt (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_evalTsum_apply_le hτ' h0 h1.le hρ m) h1

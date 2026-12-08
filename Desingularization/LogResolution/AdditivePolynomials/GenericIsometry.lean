@@ -126,6 +126,7 @@ noncomputable def extendRingHom (Q : M →+* P) (hiso : ∀ c, ‖S.monoidAlgebr
         (by rw [Subfield.coe_add, hx, hy, map_add, map_mul, map_mul, map_mul]; field_simp)]
     rw [map_add, map_mul, map_mul, map_mul]; field_simp
 
+omit [CompleteSpace P] in
 lemma extendRingHom_apply (Q : M →+* P) (hiso : ∀ c, ‖S.monoidAlgebraLiftOf Q c‖ = ‖S.monoidAlgebraLift c‖) (x : S.fractionSubfield) (a b : MonoidAlgebra S.K' M)
     (hb : S.monoidAlgebraLift b ≠ 0) (hx : (x : P) = S.monoidAlgebraLift a / S.monoidAlgebraLift b) : S.extendRingHom Q hiso x = S.monoidAlgebraLiftOf Q a / S.monoidAlgebraLiftOf Q b :=
   S.extendFun_eq_div Q hiso x a b hb hx

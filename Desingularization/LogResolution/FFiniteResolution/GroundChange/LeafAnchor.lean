@@ -84,6 +84,7 @@ theorem anchorFlowCoeff_of_anchorStart_of_movingCoordMem (hA : FlowMovesApproxHo
     one_ne_zero, ite_false, zero_add] at h1
   exact lt_of_le_of_lt h1 hρ₃
 
+omit [Fact (Nat.Prime p)] in
 theorem leafStep_of_leaf_of_anchorStart_of_movingCoordMem (hH : FiberSystemCloseToConstantAtFlowStart k p) (hA : FlowMovesApproxHomBounded k p) (hLay : LastCoordMemExactBasis k p) : FiberSystemCloseToConstantAtFlowStartOfWound k p :=
   fiberSystemCloseToConstantAtFlowStartOfWound_of_flowMovesApproxHomBounded k p hH hA (anchorFlowCoeff_of_anchorStart_of_movingCoordMem k p hA hLay)
 
@@ -241,6 +242,7 @@ theorem orthonormalFlat_of_orthonormality (hO : Desingularization.LogResolution.
   intro K P _ _ _ _ _ v G η n t s e' j hj hη hFr hsj Y hs he hkap
   exact hO K P η n 0 (j + 1) (n - (j + 1)) Y.T
 
+omit [Fact (Nat.Prime p)] in
 theorem leafAnchor_of_anchorStart_of_orthonormality (hA : FlowMovesApproxHomBounded k p) (hO : Desingularization.LogResolution.DeckTransformations.ForallOrthonormal k p) : ExistsLeafAnchor k p :=
   leafAnchor_of_anchorStart_of_orthonormalFlat k p hA (orthonormalFlat_of_orthonormality k p hO)
 

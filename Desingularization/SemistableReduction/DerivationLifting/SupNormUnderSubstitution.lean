@@ -78,6 +78,7 @@ lemma norm_coeff_subst_negNoneSubst (H : MvPowerSeries (Option α) Q) (d : Optio
   rw [negNoneSubst_eq_smul_X, ← rescale_eq_subst, coeff_rescale, norm_mul, Finsupp.prod, norm_prod]
   rw [Finset.prod_eq_one (fun o _ => by cases o <;> simp), one_mul]
 
+omit [IsUltrametricDist Q] in
 lemma isBdd_subst_negNoneSubst {H : MvPowerSeries (Option α) Q} (hH : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs H) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (subst (negNoneSubst (Q := Q)) H) :=
   ⟨Desingularization.NonarchimedeanAnalysis.supNorm H, fun d => by rw [norm_coeff_subst_negNoneSubst]; exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm hH d⟩
 

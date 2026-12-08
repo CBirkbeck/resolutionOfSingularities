@@ -106,6 +106,7 @@ noncomputable def carrierImage : Subfield H := (carrierEmbedding hO ζ).fieldRan
 noncomputable def carrierAdjoinClosure : Subfield H := (adjoinVariables (carrierImage hO ζ) (basisSeriesImage hO ζ (isRestricted_basisSeries ψ hwA))).topologicalClosure
 
 include hζ hψ in
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma memTateAlgebra_minpoly_coeff_carrierAdjoinClosure (hMT : MinpolyCoeffMemTate.{u}) (hsph : Desingularization.AbsorbingWords.SphericallyComplete Q)
     (honto : ∀ r : ℝ, 0 ≤ r → ∃ a : Q, ‖a‖ = r) (hw : ∀ l, ‖w l‖ ≤ 1)
     (hgE : ∀ (G : MvPolynomial (Fin m) Q) I, ‖G.coeff I‖ ≤ Desingularization.NonarchimedeanAnalysis.supNorm (MvPolynomial.aeval (basisSeries ψ hwA) G))

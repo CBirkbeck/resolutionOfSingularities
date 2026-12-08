@@ -53,6 +53,7 @@ lemma leafFiberAlgHom_apply (Φ : M →ₐ[k] Desingularization.NonarchimedeanAn
     leafFiberAlgHom Φ hj u hu h = subst (leafSubst hj u) (Φ h) := by
   simp [leafFiberAlgHom, coe_substAlgHom]
 
+omit [IsUltrametricDist P] in
 lemma leafFiberAlgHom_eq_C_add_line (Φ : M →ₐ[k] Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P) (hj : j + 1 ≤ n) (u : Fin (j + 1) → PowerSeries P)
     (hu : ∀ m, PowerSeries.constantCoeff (u m) = 0) (w β' : Fin (j + 1) → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries (j + 1) P)
     (U : Fin (j + 1) → PowerSeries P) (A : PowerSeries P) (lam : P)
@@ -89,6 +90,7 @@ lemma leafFiberAlgHom_eq_C_add_line (Φ : M →ₐ[k] Desingularization.Nonarchi
     unfold toMvPowerSeriesAt
     rw [subst_C]
 
+omit [IsUltrametricDist P] in
 lemma coeff_single_leafFiberAlgHom (Φ : M →ₐ[k] Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P) (hj : j + 1 ≤ n) (u : Fin (j + 1) → PowerSeries P)
     (hu : ∀ m, PowerSeries.constantCoeff (u m) = 0) (h : M) (b : Fin (n - j)) (hb : (b : ℕ) ≠ 0) :
     coeff (Finsupp.single b 1) (leafFiberAlgHom Φ hj u hu h) =

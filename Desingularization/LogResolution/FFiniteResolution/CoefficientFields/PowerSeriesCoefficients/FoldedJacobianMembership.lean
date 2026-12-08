@@ -84,6 +84,7 @@ theorem ambientSubring_le_refinedCenterRing (σ : UniformizationState p w κ₀ 
   Subring.subset_closure ⟨f, (le_sup_left : Sp.S.map σ.l.val ≤ Sp.S.map σ.l.val ⊔ Algebra.adjoin σ.κ {σ.U}) hf,
     1, Subalgebra.one_mem _, map_one w, (div_one f).symm⟩
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem localization_mem_of_isDenRefinement {κ : Subfield Ω} {l : IntermediateField κ Ω} (C C' : CoordinateChart p w κ l) (href : C.IsDenRefinement p w C')
     (L H : Subring Ω) {μ' : Ω} (hBL : ∀ z ∈ C.B, ((z : l) : Ω) ∈ L) (hκL : ∀ c : κ, (c : Ω) ∈ L)
     (hCH : ∀ s : C'.S, ((s : l) : Ω) ∈ H)

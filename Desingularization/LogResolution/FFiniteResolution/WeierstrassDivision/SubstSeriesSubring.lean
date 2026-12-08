@@ -284,9 +284,11 @@ theorem mapCoeffField_eq_substInl_extendEmptyInl {a : ℕ} (H : MvPowerSeries (F
 
 variable [CompleteSpace Ω]
 
+omit [CompleteSpace Ω] in
 theorem memIntegralSubstSeries_mapCoeffField {a : ℕ} (H : MvPowerSeries (Fin a) F₁) : MemIntegralSubstSeries F₁ (mapCoeffField F₁ H) := by
   rw [mapCoeffField_eq_substInl_extendEmptyInl]; exact memIntegralSubstSeries_substInl _ (fun i => i.elim0) _
 
+omit [CompleteSpace Ω] in
 theorem memIntegralSubstSeries_C_of_norm_lt_one {a : ℕ} (w : Ω) (hw : ‖w‖ < 1) :
     MemIntegralSubstSeries F₁ (MvPowerSeries.C w : MvPowerSeries (Fin a) Ω) := by
   rw [← substInl_X_inl (F₁ := F₁) (a := a) (fun _ : Fin 1 => w) 0]

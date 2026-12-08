@@ -17,6 +17,7 @@ lemma isBdd_mapCoeffsAlgHom_embedding (Y : TaylorData L) (E' : BigIsometricExten
   show ‖E'.i (coeff I (Y.S.Φ h))‖ ≤ _
   rw [E'.iso]; exact Y.S.vc.contr h I
 
+omit [IsUltrametricDist P] in
 theorem exists_mem_polydisc_eq_expansion_of_initial_coords_eq [Fact p.Prime] [CharP k p] (Y : TaylorData L) (H : PolydiscHull L.η ⊤ (adjoinInitial k t j) (n - j))
     (Ψ : (⊤ : IntermediateField k K) →ₐ[k] Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries (n - j) E.Q) (hOv : HasResiduePolydisc H Ψ)
     (hPo : IsUniversalPolydisc L.η ⊤ (adjoinInitial k t j) Ψ)

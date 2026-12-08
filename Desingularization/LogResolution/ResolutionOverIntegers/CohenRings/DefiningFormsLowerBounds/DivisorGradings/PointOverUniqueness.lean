@@ -57,6 +57,7 @@ theorem pointOver_unique (hB : Desingularization.LogResolution.ExistenceOfResolu
   · have hx2 : x ∉ wY2.R := hR ▸ hx
     rw [wY1.junk x hx, wY2.junk x hx2]
 
+omit [IsLocalRing Λ] in
 theorem center_iff_center_image (e : ClosedEmbedding F FY) {wY : LocalSeminorm Λ KY} {w : LocalSeminorm Λ K} (hov : e.PointOver wY w) (hX : wY.R ∈ FY.X)
     {RY' : Subalgebra Λ KY} (h' : RY' ≤ wY.R) (hl' : IsLocalSubalgebra RY') : wY.IsCentredAt RY' ↔ w.IsCentredAt (imageSubalgebra e RY') := by
   have := liftSeminorm_isCentredAt_iff e hov.1 (isLocalSubalgebra_of_mem FY.var hX) hov.2.1.symm h' hl'

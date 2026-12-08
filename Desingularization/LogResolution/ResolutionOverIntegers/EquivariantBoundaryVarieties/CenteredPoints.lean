@@ -65,6 +65,7 @@ theorem toFun_lt_one_of_inv_not_mem {w : LocalSeminorm k K} (hw : w.R = ⊤) {O 
   have hgt : 1 < w.v x⁻¹ := lt_of_not_ge fun h' => h ((hO _).1 h')
   nlinarith [w.nonneg x, w.nonneg x⁻¹]
 
+omit [FaithfulSMul k K] in
 theorem exists_isCentredAt_of_dominates {R : Subalgebra k K} (V : ValuationSubring K) [IsDiscreteValuationRing V] (hRV : (R : Set K) ⊆ V)
     (hdom : ∀ x ∈ R, ¬ IsUnitIn R x → V.valuation x < 1) :
     ∃ w : LocalSeminorm k K, w.R = ⊤ ∧ w.IsCentredAt R ∧ ∀ x, w.v x ≤ 1 ↔ x ∈ V := by
@@ -95,6 +96,7 @@ omit [FaithfulSMul k K] in
 theorem trivialPoint_toFun_le_one (x : K) : (trivialPoint : LocalSeminorm k K).v x ≤ 1 := by
   simp only [trivialPoint]; split_ifs <;> norm_num
 
+omit [FaithfulSMul k K] in
 theorem trivialPoint_isCentredAt_top : (trivialPoint : LocalSeminorm k K).R = ⊤ ∧ (trivialPoint : LocalSeminorm k K).IsCentredAt ⊤ :=
   ⟨rfl, isCentredAt_of_subset (O := Set.univ) rfl (fun x => iff_of_true (trivialPoint_toFun_le_one x) trivial) (Set.subset_univ _)
     fun f _ hu h0 _ => hu ⟨Algebra.mem_top, h0, Algebra.mem_top⟩⟩

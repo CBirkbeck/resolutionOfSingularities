@@ -58,6 +58,7 @@ lemma hasIntegralCoeffs_X (l : Fin j) : Desingularization.NonarchimedeanAnalysis
 omit [IsUltrametricDist P] in
 lemma isIntegralConstantCoeffLtOne_idTuple : IsIntegralConstantCoeffLtOne (idTuple : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := fun m => ⟨hasIntegralCoeffs_X m, by simp [idTuple]⟩
 
+omit [IsUltrametricDist P] in
 lemma comp_idTuple (τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : comp τ idTuple = τ := by
   funext m; exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_X τ m
 
@@ -112,6 +113,7 @@ lemma comp_assoc {τ σ δ : Fin j → Desingularization.NonarchimedeanAnalysis.
     comp τ (comp σ δ) = comp (comp τ σ) δ := by
   funext m; exact comp_comp_of_hasBoundedCoeffs hτ hσ (hasBoundedCoeffs_of_hasIntegralCoeffs (hδ m).1)
 
+omit [CompleteSpace P] in
 lemma inOpenUnitPolydisc_mapPoint {τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hτ : IsIntegralConstantCoeffLtOne τ) {a : Fin j → P} (ha : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a) : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc (mapPoint τ a) := by
   obtain ⟨ρ, h0, h1, hτ', -, hρ⟩ := exists_isAdmissibleSubst_of_isIntegralConstantCoeffLtOne hτ hτ ha
   exact fun m => lt_of_le_of_lt (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_evalTsum_apply_le hτ' h0 h1.le hρ m) h1
@@ -194,6 +196,7 @@ omit [IsUltrametricDist P] in
 lemma inOpenUnitPolydisc_map {a : Fin j → P} (ha : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a) : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc (fun m => g (a m)) := fun m => by
   rw [hg]; exact ha m
 
+omit [IsUltrametricDist P] in
 lemma isIntegralConstantCoeffLtOne_map {τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hτ : IsIntegralConstantCoeffLtOne τ) : IsIntegralConstantCoeffLtOne (fun m => map (g : P →+* P) (τ m)) := fun m =>
   ⟨hasIntegralCoeffs_map g hg (hτ m).1, by
     rw [← coeff_zero_eq_constantCoeff_apply, coeff_map, hg,

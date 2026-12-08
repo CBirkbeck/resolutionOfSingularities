@@ -68,12 +68,14 @@ theorem idealNorm_powIdeal_pos (L : LocalAlgebraInputs k) (a : StableQIdeal A) (
   rw [idealNorm_powIdeal L (isAdmissibleIdeal_stableQIdeal a).1 w.2.1]
   exact pow_pos (idealNorm_pos L (isAdmissibleIdeal_stableQIdeal a) w.2.1) _
 
+omit [Desingularization.PerfectBaseField k] in
 theorem logNorm_sub_le_iff (L : LocalAlgebraInputs k) (a b : StableQIdeal A) (w : LocusPoint A) (y : ℝ) : logNorm a w - logNorm b w ≤ y ↔
     A.idealNorm (powIdeal a.1.1 b.1.2) w.1 ≤ Real.exp (y * ((a.1.2 * b.1.2 : ℕ) : ℝ)) * A.idealNorm (powIdeal b.1.1 a.1.2) w.1 := by
   have hM : (0 : ℝ) < ((a.1.2 * b.1.2 : ℕ) : ℝ) := Nat.cast_pos.2 (Nat.mul_pos a.2.2 b.2.2)
   rw [logNorm_sub_eq L, div_le_iff₀ hM]
   exact log_sub_log_le_iff (idealNorm_powIdeal_pos L a _ w) (idealNorm_powIdeal_pos L b _ w)
 
+omit [Desingularization.PerfectBaseField k] in
 theorem le_logNorm_sub_iff (L : LocalAlgebraInputs k) (a b : StableQIdeal A) (w : LocusPoint A) (y : ℝ) : y ≤ logNorm a w - logNorm b w ↔
     Real.exp (y * ((a.1.2 * b.1.2 : ℕ) : ℝ)) * A.idealNorm (powIdeal b.1.1 a.1.2) w.1 ≤ A.idealNorm (powIdeal a.1.1 b.1.2) w.1 := by
   have hM : (0 : ℝ) < ((a.1.2 * b.1.2 : ℕ) : ℝ) := Nat.cast_pos.2 (Nat.mul_pos a.2.2 b.2.2)

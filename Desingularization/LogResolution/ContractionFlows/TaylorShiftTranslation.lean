@@ -102,6 +102,7 @@ theorem mvTaylorShiftSubConst_X {x : Fin j → P} (_hx : Desingularization.Nonar
   rw [mvTaylorShiftSubConst, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_X, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_X, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst]
   ring
 
+omit [CompleteSpace P] in
 theorem mvTaylorShiftSubConst_zero (F : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : mvTaylorShiftSubConst 0 F = F - C (constantCoeff F) := by
   have : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst (0 : Fin j → P) = fun m => X m := by
     funext m

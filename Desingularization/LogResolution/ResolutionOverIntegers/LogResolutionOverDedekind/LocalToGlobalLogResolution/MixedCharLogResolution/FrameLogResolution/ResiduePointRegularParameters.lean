@@ -27,8 +27,10 @@ instance instIsNoetherianRingPoint : IsNoetherianRing d.R := Desingularization.L
 
 def regularParameters : Fin d.C.r ⊕ Fin d.C.c → d.R := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.MonomialDegreeIdeal.maximalIdealGenerators d.C d.boundaryEquation_mem
 
+omit [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem coordinates_mem_maximalIdeal : ∀ j, d.regularParameters j ∈ maximalIdeal d.R := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.MonomialDegreeIdeal.maximalIdealGenerators_mem_maximalIdeal d.C d.hS
 
+omit [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem span_range_coordinates_eq_maximalIdeal : Ideal.span (Set.range d.regularParameters) = maximalIdeal d.R := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.MonomialDegreeIdeal.span_maximalIdealGenerators d.C d.hS
 
 def residueRingHom : d.R →+* d.residuePoint := restrictResidueMap h.ρ d.hRO

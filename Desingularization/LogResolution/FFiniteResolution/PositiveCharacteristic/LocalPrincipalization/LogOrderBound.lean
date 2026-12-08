@@ -28,6 +28,7 @@ theorem exists_isUnitIn_coeffSpansStabilizeFrom_localizationAway (L : Commutativ
   obtain ⟨n, hn⟩ := exists_coeffSpansStabilizeFrom_of_isLogChart L FC F hLC hSJA hSJ
   exact ⟨t, htA, htu, n, hn⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_coeffSpansStabilizeFrom_of_isLogRegular (L : CommutativeAlgebraHypotheses k) (FC : FamilyHypotheses k) {j : ℕ} (F : TorusVarietyWithBoundary k K j) {s J : IdealSheaf k K} (hs : F.IsAdmissibleIdeal F.X s)
     (hJ : F.IsAdmissibleIdeal F.X J) : ∃ ν, ∀ R ∈ normalizedBlowup F.X s, IsLogRegular (pullback F.X F.π) R → CoeffSpansStabilizeFrom F J R ν := by
   have hW : F.IsNormalizedBlowup (normalizedBlowup F.X s) := ⟨s, hs, rfl⟩

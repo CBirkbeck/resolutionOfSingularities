@@ -34,9 +34,11 @@ lemma norm_coeff_shiftedPart_le (f : Desingularization.NonarchimedeanAnalysis.Po
     ‖coeff J (shiftedPart f l)‖ ≤ ‖coeff (J + Finsupp.single l 1) f‖ := by
   rw [coeff_shiftedPart]; split_ifs <;> simp
 
+omit [IsUltrametricDist P] in
 lemma hasBoundedCoeffs_shiftedPart {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (l : Fin j) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (shiftedPart f l) :=
   Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_of_norm_coeff_le fun J => (norm_coeff_shiftedPart_le f l J).trans (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm hf _)
 
+omit [IsUltrametricDist P] in
 lemma supNorm_shiftedPart_le {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (l : Fin j) : Desingularization.NonarchimedeanAnalysis.supNorm (shiftedPart f l) ≤ Desingularization.NonarchimedeanAnalysis.supNorm f :=
   Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg f) fun J =>
     (norm_coeff_shiftedPart_le f l J).trans (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm hf _)
@@ -205,6 +207,7 @@ lemma hasBoundedCoeffs_geometricSeries {b : P} (hb : ‖b‖ ≤ 1) (l : Fin j) 
     · simp
 
 include hO in
+omit [IsUltrametricDist P] in
 theorem norm_map_X_lt_one {ψ : O →+* P} (hC : ∀ b : P, ψ (algebraMap P O b) = b) (l : Fin j) :
     ‖ψ ⟨X l, (hO _).2 (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X l)⟩‖ < 1 := by
   set y := ψ ⟨X l, (hO _).2 (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X l)⟩

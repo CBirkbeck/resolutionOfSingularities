@@ -97,6 +97,7 @@ lemma constantCoeff_shiftedVariable (i : Fin j) : MvPowerSeries.constantCoeff (s
   simp
 
 include hw0 in
+omit [IsUltrametricDist P] in
 lemma hasSubst_shiftedVariable : MvPowerSeries.HasSubst (shiftedVariable w c) :=
   MvPowerSeries.hasSubst_of_constantCoeff_zero (constantCoeff_shiftedVariable w c hw0)
 
@@ -145,6 +146,7 @@ lemma coeff_shiftedVariable (i : Fin j) (e : Option (Fin j) →₀ ℕ) :
   split_ifs with h <;> simp [h]
 
 include hw0 in
+omit [IsUltrametricDist P] in
 lemma hasBoundedCoeffs_shiftedVariable (hw1 : ∀ i n I, 0 < n → ‖MvPowerSeries.coeff I (PowerSeries.coeff n (w i))‖ ≤ 1)
     {ρ : ℝ} {N : ℕ} (hρ : ∀ i n I, 0 < n → n ≤ N →
       ‖MvPowerSeries.coeff I (PowerSeries.coeff n (w i))‖ ≤ ρ) (i : Fin j) :

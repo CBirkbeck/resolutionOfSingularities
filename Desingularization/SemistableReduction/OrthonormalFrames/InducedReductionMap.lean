@@ -23,6 +23,7 @@ lemma isCombinationOfImages_one : IsCombinationOfImages ex (1 : MvPowerSeries (F
   have := isCombinationOfImages_image hr 1; rwa [map_one] at this
 
 include hr in
+omit [IsUltrametricDist Q] in
 lemma isCombinationOfImages_C (c : Q) : IsCombinationOfImages ex (C c : MvPowerSeries (Fin m) Q) := by
   have := (isCombinationOfImages_one hr).smul hr c
   rwa [smul_eq_C_mul, mul_one] at this

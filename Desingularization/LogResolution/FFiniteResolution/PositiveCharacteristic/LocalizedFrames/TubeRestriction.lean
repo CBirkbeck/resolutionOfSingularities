@@ -56,6 +56,7 @@ omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isRestriction_restrictPoint {S T : Finset Variable} (h : S ⊆ T) (u : NormalizedTube (Y.A T)) : IsRestriction (Y.i h) u.1 (restrictPoint Fm Y h u).1 :=
   (exists_isRestriction Fm Y h u).choose_spec
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem restrictPoint_eq_of_isRestriction {S T : Finset Variable} (h : S ⊆ T) (u : NormalizedTube (Y.A T)) {w : NormalizedTube (Y.A S)} (hw : IsRestriction (Y.i h) u.1 w.1) :
     restrictPoint Fm Y h u = w :=
   Subtype.ext (isRestriction_unique (isRestriction_restrictPoint Fm Y h u) hw)
@@ -72,6 +73,7 @@ theorem restrictPoint_restrictPoint {R S T : Finset Variable} (h : R ⊆ S) (h' 
   · rw [b.1, a.1]; ext f; rw [Subalgebra.mem_comap, Subalgebra.mem_comap, Subalgebra.mem_comap, Y.i_i]
   · rw [b.2, a.2, Y.i_i]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem idealNorm_pullbackIdeal_eq_restrictPoint {S T : Finset Variable} (h : S ⊆ T) (J : IdealSheaf k (Y.A S).K) (hJ : IsCoherentIdeal (Y.A S).space J)
     (u : NormalizedTube (Y.A T)) : (Y.A T).idealNorm (pullbackIdeal (Y.i h) (Y.A S).space J) u.1 = (Y.A S).idealNorm J (restrictPoint Fm Y h u).1 := by
   obtain ⟨-, -, -, -, -, -, hres, -⟩ := Fm.cubeProperties _ _ _ _ _ _ (Y.cube h)

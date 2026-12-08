@@ -58,11 +58,13 @@ noncomputable def coeffAutOnAdjoin (hG : DeckTransformations.IsGaussVariables P 
     (IsFractionRing.ringEquivOfRingEquiv (MvPolynomial.mapEquiv (Fin m) g))).trans
     (algebraicIndependent_of_isGaussVariables P w hG).aevalEquivField.toRingEquiv
 
+omit [IsUltrametricDist H] in
 lemma coeffAutOnAdjoin_aevalEquivField (hG : DeckTransformations.IsGaussVariables P w) (g : P ≃+* P) (G : MvPolynomial (Fin m) P) :
     coeffAutOnAdjoin hG g ((algebraicIndependent_of_isGaussVariables P w hG).aevalEquivField (algebraMap _ (FractionRing _) G)) =
       (algebraicIndependent_of_isGaussVariables P w hG).aevalEquivField (algebraMap _ (FractionRing _) (G.map (g : P →+* P))) := by
   simp [coeffAutOnAdjoin]
 
+omit [IsUltrametricDist H] in
 lemma coe_aevalEquivField_algebraMap (hG : DeckTransformations.IsGaussVariables P w) (G : MvPolynomial (Fin m) P) :
     (((algebraicIndependent_of_isGaussVariables P w hG).aevalEquivField (algebraMap _ (FractionRing _) G) : adjoinRange P w) : H) =
       aeval w G :=
@@ -88,6 +90,7 @@ lemma coeffAutOnRatFunc_symm_coeffAutOnRatFunc (g : P ≃+* P) (q : FractionRing
     simp [coeffAutOnRatFunc, MvPolynomial.map_map, MvPolynomial.map_id]
   exact RingHom.congr_fun this q
 
+omit [IsUltrametricDist H] in
 lemma coeffAutOnAdjoin_apply (hG : DeckTransformations.IsGaussVariables P w) (g : P ≃+* P) (z : adjoinRange P w) :
     coeffAutOnAdjoin hG g z = (algebraicIndependent_of_isGaussVariables P w hG).aevalEquivField (coeffAutOnRatFunc g ((algebraicIndependent_of_isGaussVariables P w hG).aevalEquivField.symm z)) :=
   rfl

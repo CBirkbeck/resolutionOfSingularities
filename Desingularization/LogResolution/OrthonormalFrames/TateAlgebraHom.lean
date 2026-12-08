@@ -46,6 +46,7 @@ omit [CompleteSpace Q] [IsUltrametricDist H] [CompleteSpace H] in
 lemma norm_tateAlgebraHom (f : TateAlgebra m Q) : ‖tateAlgebraHom hO ζ f‖ = Desingularization.NonarchimedeanAnalysis.supNorm (f : MvPowerSeries (Fin m) Q) := hζ _
 
 include hζ in
+omit [CompleteSpace Q] [IsUltrametricDist H] [CompleteSpace H] in
 lemma eq_of_tateAlgebraHom_eq {f g : TateAlgebra m Q} (h : tateAlgebraHom hO ζ f = tateAlgebraHom hO ζ g) : f = g :=
   Subtype.ext (eq_of_boundedSeriesHom_eq hO ζ hζ (FiberSystems.TranslationComposition.IsRestricted.hasBoundedCoeffs f.2) (FiberSystems.TranslationComposition.IsRestricted.hasBoundedCoeffs g.2) h)
 
@@ -57,6 +58,7 @@ lemma tateAlgebraHom_compHom (c : TateAlgebra m Q) : tateAlgebraHom hO ζ (compH
   boundedSeriesHom_comp hO ζ hζ hτ hτR c.2
 
 include hζ hτ in
+omit [CompleteSpace Q] [IsUltrametricDist H] [CompleteSpace H] in
 lemma isGaussVariables_basisSeriesImage (hgE : ∀ (G : MvPolynomial (Fin m) Q) I, ‖G.coeff I‖ ≤ Desingularization.NonarchimedeanAnalysis.supNorm (MvPolynomial.aeval τ G)) :
     IsGaussVariables (carrierEmbedding hO ζ).fieldRange (basisSeriesImage hO ζ hτR) := by
   refine ⟨norm_basisSeriesImage_le_one hO ζ hζ hτ hτR, fun G hG I => ?_⟩

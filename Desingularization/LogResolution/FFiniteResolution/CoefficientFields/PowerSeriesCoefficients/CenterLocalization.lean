@@ -115,6 +115,7 @@ theorem mem_centerLocalization_iff (_hU : w U ≤ 1) (f : Ω) :
   · intro hf
     exact Subring.subset_closure hf
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem valuation_le_one_of_mem_centerLocalization (hU : w U ≤ 1) (f : centerLocalization p w C U) : w (f : Ω) ≤ 1 := by
   obtain ⟨g, hg, h, hh, hw, he⟩ := (mem_centerLocalization_iff C hU f).1 f.2
   rw [he, map_div₀, hw, div_one]

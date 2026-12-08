@@ -36,12 +36,14 @@ lemma HasOrderAndAgrees.mul {n k l : ℕ} {x y x' y' : Desingularization.Nonarch
     · exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast.add (hasOrderAtLeast_mono (h.1.mul (h'.2.2.2 hl0)) (by omega))
         (hasOrderAtLeast_mono ((h.2.2.2 hk0).mul h'.2.1) (by omega))
 
+omit [IsUltrametricDist E] in
 lemma HasOrderAndAgrees.pow {n k : ℕ} {x y : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j E} (h : HasOrderAndAgrees n k x y) (e : ℕ) :
     HasOrderAndAgrees n (k * e) (x ^ e) (y ^ e) := by
   induction e with
   | zero => simpa using hasOrderAndAgrees_one (j := j) (E := E) n
   | succ e ih => rw [pow_succ, pow_succ, Nat.mul_succ]; exact ih.mul h
 
+omit [IsUltrametricDist E] in
 lemma hasOrderAndAgrees_prod {n : ℕ} {ι : Type*} (s : Finset ι) (k : ι → ℕ) (x y : ι → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j E)
     (h : ∀ i ∈ s, HasOrderAndAgrees n (k i) (x i) (y i)) :
     HasOrderAndAgrees n (∑ i ∈ s, k i) (∏ i ∈ s, x i) (∏ i ∈ s, y i) := by

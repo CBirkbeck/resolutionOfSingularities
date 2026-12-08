@@ -39,6 +39,7 @@ theorem subalgebraSpecProperties : SubalgebraSpecProperties k := subalgebraSpec_
 omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem gradedSubalgebraProperties : GradedSubalgebraProperties k := homogeneousDecomposition_of_spec k (subalgebraSpecProperties k)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem varietyProperties : VarietyProperties k := varietyProperties_of_subalgebraSpecProperties k (subalgebraSpecProperties k) (gradedSubalgebraProperties k)
 
 theorem normalizationFinite : NormalizationFinite k := normalizationFinite_of_fFiniteCharPos k
@@ -48,6 +49,7 @@ theorem idealSheafProperties : IdealSheafProperties k := Desingularization.LogRe
 omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem integralClosureProperties : IntegralClosureProperties k := integralClosureIdeal_properties_of_spec k (subalgebraSpecProperties k)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem valuativeCriterion : ValuativeCriterion k := Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.valuativeCriterion k (subalgebraSpecProperties k) (integralClosureProperties k)
 
 omit [Desingularization.LogResolution.FFiniteCharPos k] in
@@ -63,6 +65,7 @@ theorem normalizedBlowupProperties : NormalizedBlowupProperties k := normalizedB
 
 theorem integralClosurePreservesInvariance : IntegralClosurePreservesInvariance k := Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.integralClosurePreservesInvariance k (subalgebraSpecProperties k) (gradedSubalgebraProperties k) (idealSheafProperties k) (normalizedBlowupProperties k)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem valuativePointProperties : ValuativePointProperties k := valuativePointProperties_of_integralClosureProperties k (integralClosureProperties k)
 
 theorem normalizedBlowupUniversalProperties : NormalizedBlowupUniversalProperties k := normalizedBlowupUniversalProperties_of_valuativePoint k (subalgebraSpecProperties k) (varietyProperties k) (idealSheafProperties k) (integralClosureProperties k) (normalizedBlowupProperties k) (valuativePointProperties k)

@@ -8,6 +8,7 @@ namespace Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModifi
 
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem exists_nonneg_isUnitIn_div_zpow_of_le_spanIn {ξ : Subalgebra k K} [IsNoetherianRing ξ] {g : K} (hgξ : g ∈ ξ) (hg0 : g ≠ 0)
     (hgu : ¬ IsUnitIn ξ g) (hnon : ∀ h ∈ ξ, ¬ IsUnitIn ξ h → h ∈ spanIn ξ {g}) {x : K} (hx : x ∈ ξ) (hx0 : x ≠ 0) :
     ∃ n : ℤ, 0 ≤ n ∧ IsUnitIn ξ (x / g ^ n) := by

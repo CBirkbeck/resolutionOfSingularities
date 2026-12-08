@@ -46,6 +46,7 @@ omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isCoherentIdeal_boundaryIdeal (h : IsBallLocalization A B i T N s V C c J') (hIdealSheafProperties : IdealSheafProperties k) : IsCoherentIdeal V A.boundaryIdeal :=
   (hIdealSheafProperties.pull_idl A.F.var (isOpenIn_self h) (liesOver_space h) A.F.idl).1
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isPoint_and_boundaryIdeal_nontrivial_of_mem (h : IsBallLocalization A B i T N s V C c J') (hIdealSheafProperties : IdealSheafProperties k) {y} (hy : y ∈ V) :
     IsPoint y ∧ A.boundaryIdeal y ⊆ y ∧ ∃ f ∈ A.boundaryIdeal y, f ≠ 0 := by
   obtain ⟨h1, -, T0, -, ⟨f, hf, hf0⟩, hT⟩ := hIdealSheafProperties.at_pt (isOpenIn_self h) (isCoherentIdeal_boundaryIdeal h hIdealSheafProperties) hy

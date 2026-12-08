@@ -20,6 +20,7 @@ theorem mem_radicalIn_iff {R : Subalgebra k K} {S : Set K} {f : K} :
   · rintro ⟨hf, n, hn⟩
     exact ⟨hf, n, by rw [mem_idealOfSpan_iff] at hn; simpa using hn⟩
 
+omit [FaithfulSMul k K] in
 theorem spanIn_radicalIn_subset (R : Subalgebra k K) (S : Set K) : spanIn R (radicalIn R S) ⊆ radicalIn R S := by
   intro f hf
   change f ∈ Submodule.span R (radicalIn R S) at hf

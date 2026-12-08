@@ -57,6 +57,7 @@ omit [Fact (Nat.Prime p)] in
 theorem embedding_subalgebra_mem_affineRing (P : ProductDoubleChartOverData F FGh ι X D zc) (a : zc.A) : ι (a : K) ∈ D.R :=
   baseSubalgebra_le_affineRing P (by rw [P.hB₀]; exact Algebra.subset_adjoin (Or.inl (Or.inl (Or.inl ⟨a, trivial, rfl⟩))))
 
+omit [Fact (Nat.Prime p)] in
 theorem generators_union_inv_subset_affineRing (P : ProductDoubleChartOverData F FGh ι X D zc) : localizationGenerators P ∪ {P.h₀⁻¹} ⊆ (D.R : Set Kh) := by
   rintro x (((⟨a, ha, rfl⟩ | ⟨z, rfl⟩) | ⟨z, hz, rfl⟩) | rfl)
   · exact embedding_subalgebra_mem_affineRing P ⟨a, ha⟩
@@ -97,6 +98,7 @@ def embeddingZariskiChart (P : ProductDoubleChartOverData F FGh ι X D zc) : zc.
 
 def comapZariskiChart (P : ProductDoubleChartOverData F FGh ι X D zc) (𝔮 : Ideal D.R) : Ideal zc.A := 𝔮.comap (embeddingZariskiChart P)
 
+omit [Fact (Nat.Prime p)] in
 theorem isPrime_comap (P : ProductDoubleChartOverData F FGh ι X D zc) {𝔮 : Ideal D.R} (h : 𝔮.IsPrime) : (comapZariskiChart P 𝔮).IsPrime :=
   Ideal.comap_isPrime _ _
 

@@ -66,6 +66,7 @@ lemma pow_div_mem_of_mem_wallValuations (hB : SubalgebraSpectrumProperties k) (h
     rw [he]; ring
   rw [e]; exact ho
 
+omit [Desingularization.PerfectBaseField k] in
 lemma exists_center_of_mem_wallValuations (hB : SubalgebraSpectrumProperties k) (hV : NormalVarietyProperties k) (hI : CoherentIdealProperties k) {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {μ : B.K} {N M : ℕ}
     {a b : Desingularization.LogRegularModels.IdealSheaf k A.K} (hc : IsOneVariableCube A B i μ N) (hM : 0 < M) (hb : A.IsStable b) {R₀ Rc : Subalgebra k A.K}
     (hR₀ : R₀ ∈ wallQuotientOpen A N M a b) (hRc : Rc ∈ A.space) (hloc : IsLocalSubalgebra R₀) (hd : Desingularization.LogRegularModels.Dominates R₀ Rc) {t : A.K}

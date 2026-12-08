@@ -142,6 +142,7 @@ theorem tiltUniformizer_eq_prod_tiltCoord_pow (CD : TiltChart TD ek) (hX : ∀ a
   rw [coe_tiltUniformizer_eq_prod_pow CD, map_prod]
   exact Finset.prod_congr rfl fun i _ => by rw [map_pow]; rfl
 
+omit [IsLocalRing Λ] [CharP kb p] [Desingularization.LogResolution.FFiniteCharPos kb] in
 theorem isUnit_coord_of_not_mem (CD : TiltChart TD ek) (hX : ∀ a, CD.tiltCoord a = TD.tiltCoord a) (k : Fin TD.r) (hk : k ∉ CD.P.I) :
     IsUnit (⟨TD.tiltCoord k, coord_mem_tiltAffineRing CD hX k⟩ : CD.D.Rb) := by
   classical

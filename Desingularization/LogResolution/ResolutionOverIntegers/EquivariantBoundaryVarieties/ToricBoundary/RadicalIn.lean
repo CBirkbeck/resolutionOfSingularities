@@ -51,6 +51,7 @@ theorem mul_mem_radicalIn {R : Subalgebra k K} {m x : K} (r : R) (hx : x ∈ rad
   refine mem_spanIn_singleton_iff.2 ⟨r ^ a * s, ?_⟩
   rw [mul_pow, ← hs]; push_cast; ring
 
+omit [IsNoetherianRing k] [FaithfulSMul k K] in
 theorem spanIn_subset_radicalIn {R : Subalgebra k K} {m : K} (hm : m ∈ R) {S : Set K} (hS : S ⊆ radicalIn R {m}) :
     spanIn R S ⊆ radicalIn R {m} := by
   intro x hx

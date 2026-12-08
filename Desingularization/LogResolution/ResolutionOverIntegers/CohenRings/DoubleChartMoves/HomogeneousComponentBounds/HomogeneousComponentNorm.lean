@@ -14,6 +14,7 @@ variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [Perfect
   {KV : Type u} [Field KV] [Algebra Λ KV] [FaithfulSMul Λ KV] {j : ℕ} {F : EquivariantBoundaryVariety Λ KV j}
   {V : PointSpace Λ KV} {Tv : IdealSheaf Λ KV} {r₀ : ℕ} {om : UntiltPointRel Vp Λ KV t}
 
+omit [FaithfulSMul Λ KV] in
 theorem homogeneousComponentNormLe (eqv : PointSpace Λ KV → Prop) (yy : TiltFrame Vp Λ kb red F V Tv r₀ om) :
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.ExistsDescentOfBallConstTiltIdeal.HomogeneousComponentNormLe eqv yy :=
   homogeneousComponentNormLe_of_twistedSumNormLe eqv yy (component_norm_le_sup_teichmuller_twisted_sum Vp) (twistedSumNormLeIdealNorm_of_tiltFrame eqv yy)

@@ -147,6 +147,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     linarith
   exact ⟨⟨ζ, w, ⟨hwX, hw1, R₀, ⟨hR₀X, hpull⟩, hcent⟩, hw0⟩, rfl⟩
 
+omit [CharP kb p] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.PointsOverCharts.TubePointExistence.exists_tubePoint_of_uniformizer_eq (Y : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltChartAtlas.ChartGluingConditions.LinkedChartProductData TD ek F₀ N X' V r₀ KY) (a : Fin Y.m) (E : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltChartAtlas.ProductExtension (Y.L a).doubleChart KY) (ζ : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltPoint Vp kb KY)
     (hAEq : E.A = Y.A a) (hπ : (E.πA : KY) = (Y.πA a : KY)) (hZ : E.IsIntegralCentredPoint ζ) : ∃ ζ' : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltChartAtlas.TubePoint Y, ζ'.1 = ζ := by
   obtain ⟨hs, hval, c, hc, hc0, hc1⟩ := hZ

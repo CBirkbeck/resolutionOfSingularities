@@ -24,6 +24,7 @@ theorem projectiveTensorNorm_le_of_isNormOrthonormal {a : ℕ} {v : Fin a → E}
     projectiveTensorNorm P z ≤ C :=
   projectiveTensorNorm_le_of_tmul_sum_eq h hC fun r => (mul_le_of_le_one_left (norm_nonneg _) (hv.1 r)).trans (hb r)
 
+omit [IsUltrametricDist P] [IsUltrametricDist E] [IsUltrametricDist N] in
 theorem projectiveTensorNorm_zero : projectiveTensorNorm P (0 : E ⊗[P] N) = 0 :=
   le_antisymm (projectiveTensorNorm_le_of_tmul_sum_eq (m := 0) (y := Fin.elim0) (n := Fin.elim0) (by simp) le_rfl
     (fun t => t.elim0)) (projectiveTensorNorm_nonneg _)

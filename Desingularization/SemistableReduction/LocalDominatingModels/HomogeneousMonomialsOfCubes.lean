@@ -7,6 +7,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isLocalizationOfHomogeneousMonomials_of_cubeProperties (L : LocalAlgebraInputs k) (h : CubeProperties k) (hCubeBlowupLiesOverBlowup : BallFamilies.CubeBlowupLiesOverBlowup k) : IsLocalizationOfHomogeneousMonomials k := by
   intro A B i μ N hc s hs u hu w hw hg y' R' hy' hLogBlowupPoint
   classical

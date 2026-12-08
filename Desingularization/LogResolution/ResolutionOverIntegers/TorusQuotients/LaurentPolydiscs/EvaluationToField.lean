@@ -58,6 +58,7 @@ noncomputable def evalToLaurentSubalgebra (A : Subalgebra k K) (πB : A) {l : �
     MvPolynomial (Fin l) A →+* laurentSubalgebra A πB v :=
   (evalToField A v).codRestrict (laurentSubalgebra A πB v) (evalToField_mem_laurentSubalgebra A πB v)
 
+omit [IsScalarTower k K K'] in
 @[simp] theorem coe_evalToLaurentSubalgebra (A : Subalgebra k K) (πB : A) {l : ℕ} (v : Fin l → K') (f : MvPolynomial (Fin l) A) :
     ((evalToLaurentSubalgebra A πB v f : laurentSubalgebra A πB v) : K') = evalToField A v f := rfl
 

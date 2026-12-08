@@ -13,6 +13,7 @@ variable {E : Type u} {Rg : Type u} [Field E] [CommRing Rg] [Algebra E Rg] (p : 
 
 def additiveElements : Submodule E Rg := span E (Set.range fun q : Fin N × ℕ => z q.1 ^ p ^ q.2)
 
+omit [Fact (Nat.Prime p)] [CharP Rg p] in
 theorem exists_mem_filtration_of_mem_additiveElements {x : Rg} (hx : x ∈ additiveElements (E := E) p z) : ∃ e, x ∈ Desingularization.PolydiscAutomorphisms.FrobeniusFiltration.powSpanFiltration (E := E) p z e := by
   induction hx using Submodule.span_induction with
   | mem x hx =>

@@ -71,6 +71,7 @@ lemma mul_mem_monomialPowSpan (hw : ∀ m, w m ∈ F0) {x y : M} (hx : x ∈ mon
   rw [this]
   exact mul_pow_char_mem_monomialPowSpan (prod_pow_mem_monomialPowSpan hw _) (F0.mul_mem (ha I) (hb J))
 
+omit [CharP M p] in
 lemma one_mem_monomialPowSpan (hw : ∀ m, w m ∈ F0) : (1 : M) ∈ monomialPowSpan (p := p) F0 w := by
   simpa using prod_pow_mem_monomialPowSpan (p := p) hw (fun _ => 0)
 

@@ -388,6 +388,7 @@ lemma mul_sub_mul_sub_linear_mem_pow_succ {p p' p0 q q' q0 dP dQ : C} (n : ℕ) 
   · rw [pow_succ]; exact Ideal.mul_mem_mul hdP cQ
   · rw [pow_succ']; exact Ideal.mul_mem_mul cP lQ
 
+omit [DecidableEq σ] in
 lemma hasLinearTaylorEstimate_mul {P Q : MvPolynomial σ R} (hP : HasLinearTaylorEstimate J f b P) (hQ : HasLinearTaylorEstimate J f b Q) : HasLinearTaylorEstimate J f b (P * Q) := by
   intro n δ δ' hδ hδ' hd
   have e1 : ∑ v, eval₂ f b (pderiv v (P * Q)) * (δ v - δ' v) =

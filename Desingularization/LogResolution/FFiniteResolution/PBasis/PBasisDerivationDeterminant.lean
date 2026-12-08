@@ -77,6 +77,7 @@ lemma iterate_pow_self_eq_factorial : ∀ k : ℕ, (L ^ k) (τ ^ k) = (k.factori
       nsmul_eq_mul]
 
 include hLτ hLnat in
+omit [CharP R p] in
 lemma iterate_pow_eq_zero_of_lt (k m : ℕ) (h : k < m) : (L ^ m) (τ ^ k) = 0 := by
   obtain ⟨j, rfl⟩ : ∃ j, m = j + 1 + k := ⟨m - k - 1, by omega⟩
   rw [pow_add, pow_succ]

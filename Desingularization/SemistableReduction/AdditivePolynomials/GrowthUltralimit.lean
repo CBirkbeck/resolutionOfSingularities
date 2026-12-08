@@ -106,6 +106,7 @@ lemma norm_map_valuationRingToSubring_of_norm_eq_one (hc : IsGrowthUltralimit H 
   norm_map_eq_of_eventually_rpow_eq hc.lim _ 1 (Eventually.of_forall fun n => by
     rw [← evalRingHom_apply, evalRingHom_valuationRingToSubring, hT, ha, Real.one_rpow])
 
+omit [∀ n, IsUltrametricDist (H n)] [IsUltrametricDist K] in
 lemma isLocalHom_comp_valuationRingToSubring (hc : IsGrowthUltralimit H t U K Rg π) (T : ∀ n, E →+* H n)
     (hT : ∀ n x, ‖T n x‖ = ‖x‖) : IsLocalHom (π.comp (valuationRingToSubring hc T hT)) := by
   refine ⟨fun a ha => (isUnit_iff_norm_eq_one a).2 ?_⟩

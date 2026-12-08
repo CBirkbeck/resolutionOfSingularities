@@ -54,6 +54,7 @@ theorem exists_algHom_localizationAt_ker {A : Subalgebra k K} {L : Type u} [Fiel
   rw [hval x a b hfb hx, hx, isUnitIn_div_iff (isUnitIn_localizationAt hb), AwayLocalization.isUnitIn_localizationAt_iff hp, div_eq_zero_iff,
     or_iff_left hfb, hpdef, RingHom.mem_ker, not_not]
 
+omit [FaithfulSMul k K] in
 theorem localizationAt_bot_eq_top {A : Subalgebra k K} {p : Ideal A} (hfr : ∀ x : K, ∃ a ∈ A, ∃ b ∈ A, b ≠ 0 ∧ x = a / b)
     (hp : p = ⊥) : localizationAt A p = ⊤ := by
   refine eq_top_iff.2 fun x _ => ?_
@@ -63,6 +64,7 @@ theorem localizationAt_bot_eq_top {A : Subalgebra k K} {p : Ideal A} (hfr : ∀ 
   rw [hp, Ideal.mem_bot] at h
   exact congrArg Subtype.val h
 
+omit [FaithfulSMul k K] in
 theorem localizationAt_le_localizationAt_of_le {A : Subalgebra k K} {p q : Ideal A} (h : q ≤ p) : localizationAt A p ≤ localizationAt A q := by
   refine Algebra.adjoin_le fun x hx => ?_
   rcases hx with hx | ⟨b, hb, rfl⟩

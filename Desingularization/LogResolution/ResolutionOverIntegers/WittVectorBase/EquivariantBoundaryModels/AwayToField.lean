@@ -67,6 +67,7 @@ theorem awayMap_coordinateRatio_mul (a b i : Fin (N + 1)) :
   simp only [OneMemClass.coe_one, one_mul, Submonoid.coe_mul, pow_one]
   ring
 
+omit [FaithfulSMul (Λ) K] in
 theorem awayToField_coordinateRatio_mul (a b i : Fin (N + 1))
     (ha : genericPoint S ∈ j ⁻¹ᵁ Proj.basicOpen (MvPolynomial.homogeneousSubmodule (Fin (N + 1)) (Λ))
       (MvPolynomial.X a))

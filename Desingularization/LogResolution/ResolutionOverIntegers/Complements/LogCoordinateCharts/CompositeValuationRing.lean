@@ -59,6 +59,7 @@ theorem not_isUnitIn_compositeValuationRing_of_eq_zero {z : KY} (hz : z ∈ yη)
   rw [map_mul, map_one, h0, zero_mul] at this
   exact zero_ne_one this
 
+omit [FaithfulSMul Λ KY] in
 theorem isLocalSubalgebra_compositeValuationRing : IsLocalSubalgebra (compositeValuationRing ρ (xη := xη)) := by
   intro z hz
   obtain ⟨hz1, hzx⟩ := (mem_compositeValuationRing ρ).1 hz

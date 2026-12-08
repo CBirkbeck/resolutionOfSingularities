@@ -118,6 +118,7 @@ lemma subst_subst_axisLine_scaledSystem {bv : Fin n → E} {κ c : E} {i₀ : Fi
     (hasSubst_of_constantCoeff_zero (constantCoeff_axisLine i₀ c)), hDE,
     MvPowerSeries.subst_X (hasSubst_of_constantCoeff_zero (constantCoeff_axisLine i₀ c))]
 
+omit [IsUltrametricDist E] in
 lemma flowMap_basis {bv : Fin n → E} {lam κ c : E} (hκ : κ ≠ 0) (hκc : κ * c = lam) {i₀ : Fin n}
     {D : Fin n → MvPowerSeries (Fin n) E} (hD0 : ∀ i, constantCoeff (D i) = 0)
     (hDE : ∀ m, subst D (scaledSystem T bv κ m) = X m) (m : Fin n) :

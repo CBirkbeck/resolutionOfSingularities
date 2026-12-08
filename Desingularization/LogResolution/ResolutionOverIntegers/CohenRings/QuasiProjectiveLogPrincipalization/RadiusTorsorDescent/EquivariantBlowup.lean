@@ -28,6 +28,7 @@ variable {k K K' : Type u} [CommRing k] [IsDomain k] [IsLocalRing k] [IsNoetheri
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p] {V : PerfectCompleteValuation p O} {mt : ℕ}
   {t : Fin mt → k} {F₀ : EquivariantBoundaryVariety k K 0} {N l : ℕ} {X : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.FrameOverBase F₀ l K'}
 
+omit [IsDomain k] [CharZero k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.EquivariantNormalizedBlowup.invSpace_and_equivariant_normalizedBlowup {κ : Type u} [Field κ] [CharP κ p] {red : k →+* κ} {e : ℕ} {sd : Fin e → k} {φ : k →+* k}
     (hB : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase k p κ red sd t φ) (hFN : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FiniteNormalization k) (hGO : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogRegularToricCharts.LogRegularLocusOpen k t)
     (hA : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsEquivariantOfStableOnBlowup k) (hBb : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.EquivariantClosedUnderOpenAndMonomialBlowupOverBase k)

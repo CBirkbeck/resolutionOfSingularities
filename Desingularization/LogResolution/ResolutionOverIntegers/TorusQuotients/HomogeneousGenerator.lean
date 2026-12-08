@@ -64,6 +64,7 @@ theorem spanIn_image_spanIn_eq {R₀ : Subalgebra k K} {R : Subalgebra k K'} (hd
     rintro _ ⟨x, hx, rfl⟩
     exact ⟨x, Submodule.subset_span hx, rfl⟩
 
+omit [FaithfulSMul k K'] in
 theorem pullToExtension_eq_spanIn_singleton_of_div_mem (hB : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ChartAxioms k) (hV : VarietyProperties k) {X : PointSpace k K} (hX : IsNormalVariety X) (J : IdealSheaf k K)
     {A₁ : Subalgebra k K} (hA₁X : spec A₁ ⊆ X) {S : Set K} (hS : ∀ R' ∈ spec A₁, J R' = spanIn R' S) {s : K}
     (hs : s ∈ S) {R : Subalgebra k K'} (hR : IsLocalSubalgebra R) (hA : A₁ ≤ comapBase (K := K) R)

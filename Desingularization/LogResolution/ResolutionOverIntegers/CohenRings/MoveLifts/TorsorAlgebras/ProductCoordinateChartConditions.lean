@@ -104,6 +104,7 @@ variable {Vp : PerfectCompleteValuation p O} {Λ kb : Type u} [CommRing Λ] [IsL
 omit [IsLocalRing Λ] [CharP kb p] [Desingularization.LogResolution.FFiniteCharPos kb] in
 theorem map_tiltCoord_mem (hX : ∀ a, L.doubleChart.tiltCoord a = TD.tiltCoord a) (k : Fin TD.r) : ib (TD.tiltCoord k) ∈ pk.A := pk.hRb ⟨_, coord_mem_tiltAffineRing L.doubleChart hX k⟩
 
+omit [IsLocalRing Λ] [CharP kb p] [Desingularization.LogResolution.FFiniteCharPos kb] in
 theorem chartUniformizer_eq_prod_pow (hX : ∀ a, L.doubleChart.tiltCoord a = TD.tiltCoord a) : pk.πA = ∏ k, (⟨ib (TD.tiltCoord k), map_tiltCoord_mem pk hX k⟩ : pk.A) ^ TD.α k := by
   apply Subtype.ext
   change _ = pk.A.val _

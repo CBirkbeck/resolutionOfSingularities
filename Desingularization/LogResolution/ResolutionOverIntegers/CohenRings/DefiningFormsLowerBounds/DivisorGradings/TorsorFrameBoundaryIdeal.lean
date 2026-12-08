@@ -116,6 +116,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
         rw [map_div₀]; field_simp
       rw [this]; exact R1.mul_mem hm2' hu.1
 
+omit [CharZero Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.DivisorTorusCoordinates.torusCoordinates_mem_and_blowupSpace_pullback_eq {D : DivisorConstructionData Λ p e t} (RV : Subalgebra Λ D.Hp.K) (hRV : RV ∈ D.blowupSpace) (i : Fin (D.j + 1)) :
     D.torusCoordinates i ∈ RV ∧ pullback D.Hp.F.X D.Hp.F.π RV = spanIn RV {D.torusCoordinates i ^ D.S.radiusExponent} := by
   obtain ⟨R1, hR1, g, hg, hg0, B, hB, hRVB, hdom⟩ := hRV

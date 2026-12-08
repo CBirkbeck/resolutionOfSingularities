@@ -40,6 +40,7 @@ variable [IsLocalRing R]
 noncomputable def reduction : MvPolynomial (Fin j) R →+* MvPolynomial (Fin j) (ResidueField R) :=
   MvPolynomial.map (residue R)
 
+omit [FaithfulSMul k K] in
 theorem evalPolynomial_ne_zero_of_reduction_ne_zero {b : MvPolynomial (Fin j) R} (hb : reduction R b ≠ 0) : evalPolynomial R b ≠ 0 := by
   intro h; apply hb
   rw [(map_eq_zero_iff _ (evalPolynomial_injective R)).1 h, map_zero]

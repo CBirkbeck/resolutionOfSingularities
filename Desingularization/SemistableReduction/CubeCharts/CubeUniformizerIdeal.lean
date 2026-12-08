@@ -83,6 +83,7 @@ theorem exists_lies_over_of_isCube (hL : LocalAlgebraInputs k) (hQ : CubePointLi
     hQ i ι v N A.F.X A.F.π (isCubeVariables_of_isCube hc) A.F.var A.F.idl A.pp R' hR'm
   exact ⟨R, hR, hd, hdom, hasCenter_of_dominates (hasCenter_comap_of_isRestriction i hr hc') hdom, hpull, fun g hπ => (hg g hπ).2⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem pullback_pullAlong_eq_spanIn_image_of_isCube (hL : LocalAlgebraInputs k) (hQ : CubePointLiesOverUniquePoint k) {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {ι : Type} [Fintype ι]
     {v : ι → B.K} {N : ι → ℕ} (hc : IsCube A B i v N) {w : A.Point} {w' : B.Point} (hr : IsRestriction i w' w)
     {R₃ : Subalgebra k A.K} (hR₃ : R₃ ∈ A.space) (hc₃ : w.HasCenter R₃)

@@ -125,6 +125,7 @@ theorem teichmuller_pow_mul_p_pow_mem_subringAddIdeal (hs : Desingularization.Lo
     rw [this]
     exact (verschiebungIdeal p R (N + 1)).neg_mem h2
 
+omit [CharP R p] in
 theorem exists_eq_teichmuller_add_verschiebung (w : WittVector p R) :
     ∃ w' : WittVector p R, w = teichmuller p (w.coeff 0) + verschiebung w' := by
   have := eq_iterate_verschiebung (n := 1) (mem_verschiebungIdeal_iff.1 (sub_teichmuller_coeff_zero_mem_verschiebungIdeal_one w))

@@ -9,6 +9,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem adjoinedPairTranscendental_of_ballProperties (hb : BirationalSubalgebras.SubalgebraSpecProperties k) (hV : BirationalSubalgebras.VarietyProperties k) (hI : BirationalSubalgebras.IdealSheafProperties k) (hNormalizedBlowupProperties : BirationalSubalgebras.NormalizedBlowupProperties k)
     (hvt : BirationalSubalgebras.ValuativeCriterion k) (hicl : BirationalSubalgebras.IntegralClosureProperties k) (hpt : BirationalSubalgebras.ValuativePointProperties k) (hM : BirationalSubalgebras.ModelProperties k) (hlf : BallAppending.LocalizationProperties k)
     (hCh : ChainProperties k) (hSA : PowerSeriesMapProperties k) (hPowerSeriesHomExtensionLaws : PowerSeriesHomExtensionLaws k) (hBallTranslationProperties : BallTranslationProperties k) : BallRankConditions.AdjoinedPairTranscendental k := by

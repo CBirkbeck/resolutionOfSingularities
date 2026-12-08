@@ -98,6 +98,7 @@ theorem faithfulSMul_twoChartSubalgebra (a : Fin (N + 1)) : FaithfulSMul Λ (two
   have := congrArg Subtype.val h
   simpa using this
 
+omit [IsDomain Λ] [FaithfulSMul Λ KY] in
 theorem isAlgebraic_twoChartSubalgebra (hs : ∀ a, s a ≠ 0) (a : Fin (N + 1)) :
     Algebra.IsAlgebraic (Algebra.adjoin Λ (Set.range (chartCoordInSubalgebra (Λ := Λ) s a))) (twoChartSubalgebra (Λ := Λ) s a) := by
   refine ⟨fun z => ?_⟩

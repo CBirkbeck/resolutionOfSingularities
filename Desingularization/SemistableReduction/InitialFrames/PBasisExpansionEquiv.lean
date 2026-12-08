@@ -54,6 +54,7 @@ lemma charP_coeffField [CharP k p] [Fact p.Prime] : CharP Y.T.K' p := by
   rw [CharP.charP_iff_prime_eq_zero (Fact.out : p.Prime)]
   exact Subtype.ext (by simp)
 
+omit [IsUltrametricDist P] in
 lemma exists_ne_zero_norm_lt {H : Type u} [NormedField H] (T : G.E →+* H) (hT : ∀ x, ‖T x‖ = ‖x‖) (hb : Desingularization.NonarchimedeanAnalysis.IsLargeValuedField k P) :
     ∀ ε : ℝ, 0 < ε → ∃ c : H, c ≠ 0 ∧ ‖c‖ < ε := by
   intro ε hε

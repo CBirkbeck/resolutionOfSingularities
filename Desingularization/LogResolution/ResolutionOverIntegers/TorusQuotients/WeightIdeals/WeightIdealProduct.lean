@@ -57,6 +57,7 @@ theorem span_weightIdealProduct_cons {T : K''} {R R'' : Subalgebra k K''} (h : R
   · rintro ⟨a, ha, b, hb, rfl⟩; exact ⟨a, ha, b, hb, rfl⟩
   · rintro ⟨a, ha, b, hb, rfl⟩; exact ⟨a, ha, b, hb, rfl⟩
 
+omit [Algebra k K'] [IsScalarTower k K' K''] [FaithfulSMul k K''] in
 theorem exists_span_weightIdealProduct_eq_span_weightIdeal_mul {T : K''} {R R'' : Subalgebra k K''} (h : R ≤ R'') : ∀ (L : List ℕ) (l : ℕ), l ∈ L →
     ∃ J : Submodule R'' K'', Submodule.span R'' (weightIdealProduct (K' := K') T L R) =
       Submodule.span R'' (weightIdeal (K' := K') T l R) * J

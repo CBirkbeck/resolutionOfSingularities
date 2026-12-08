@@ -90,6 +90,7 @@ lemma isClosed_fieldRange_of_sphericallyComplete (hsph : Desingularization.Absor
   rw [RingHom.coe_fieldRange]
   exact (isometry_embedding ι hc hι).isUniformInducing.isComplete_range.isClosed
 
+omit [IsUltrametricDist P] in
 lemma le_fieldRange_of_forall_exists_pow_eq {p : ℕ} [Fact p.Prime] [CharP P p] {P₀ : Subfield P}
     (hS : ∀ x ∈ P₀, ∃ y ∈ P₀, y ^ p = x) (hle : P₀ ≤ K') : P₀ ≤ ι.fieldRange := by
   intro x hx

@@ -31,6 +31,7 @@ theorem toFun_le_idealNorm_of_mem_pullback (hL : BallAppending.CommutativeAlgebr
   show w.v f ≤ idealNorm A.F.X J w
   rw [← h2]; exact h1 f hf
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem unitRadiusInvariantUnderUnitBall_of_familyHypotheses (hL : BallAppending.CommutativeAlgebraHypotheses k) (hF : BallAppending.FamilyHypotheses k) : UnitRadiusInvariantUnderUnitBall k := by
   intro A s η R hs hη hR hu
   obtain ⟨m, hm, q, hq, hqU⟩ := hu

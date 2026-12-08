@@ -175,6 +175,7 @@ lemma memIdealRelationsAtZeroWithUnit_rename_relationsAtZero (h : FrameEnlargeme
   rw [aeval_rename_of_frameEnlargement h]
   exact Ideal.subset_span ⟨i, rfl⟩
 
+omit [IsUltrametricDist Pf] [CompleteSpace Pf] in
 lemma memIdealRelationsAtZeroWithUnit_rename (h : FrameEnlargement F ι x F' x' e e1 ψ) {G : MvPowerSeries (Fin F.m) E} (hG : F.MemIdealRelationsAtZeroWithUnit G) :
     F'.MemIdealRelationsAtZeroWithUnit (rename e G) := by
   obtain ⟨q, q0, hq, hq0, rfl⟩ := hG

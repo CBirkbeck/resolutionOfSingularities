@@ -30,6 +30,7 @@ section
 variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P]
   {ρ : ℝ} {τ : Fin j → Polydisc.PolydiscSeries j P}
 
+omit [IsUltrametricDist P] in
 lemma comp_zero (τ : Fin j → Polydisc.PolydiscSeries j P) : Polydisc.comp τ 0 = 0 := by
   simpa using comp_C τ (0 : P)
 
@@ -134,6 +135,7 @@ theorem comp_eq_subst {τ : Fin j → Polydisc.PolydiscSeries j P} (h0 : ∀ m, 
   rw [tsum_eq_finsum hfin]
   rfl
 
+omit [IsUltrametricDist P] in
 theorem comp_X_self (f : Polydisc.PolydiscSeries j P) : Polydisc.comp (fun m => X m) f = f := by
   rw [comp_eq_subst (fun m => constantCoeff_X m), subst_self]; rfl
 

@@ -31,6 +31,7 @@ theorem adjoinTuple_zero (K : IntermediateField k Ω) (a : Fin 0 → Ω) : adjoi
 
 variable [Desingularization.LogResolution.IsPerfectPrimeField k] [IsAlgClosed Ω]
 
+omit [IsAlgClosed Ω] in
 theorem isSmallFiniteTypeOverGround_adjoinTuple_of_isGaussTuple (hw : ∀ c : k, c ≠ 0 → normValuation Ω (algebraMap k Ω c) = 1) :
     ∀ (N : ℕ) (K : IntermediateField k Ω) (a : Fin N → Ω) (r : Fin N → ℝ≥0), (∀ i, r i ≠ 0) →
       IsGaussTuple (normValuation Ω) K.val a r → IsSmallFiniteTypeOverGround κg K → HasLocalMonomialization κg (normValuation Ω) K →

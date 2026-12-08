@@ -50,6 +50,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   have hwA1 : ∀ a ∈ c.A, w0.v a ≤ 1 := fun a ha => by rw [hres.2]; exact (hcw.2 _ (hcA a ha)).1
   exact hPt.cen_ex hwA hwA1
 
+omit [Fact (Nat.Prime p)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.StableNormOnToricChart.mem_radicalIn_and_idealNorm_eq_of_away (hB : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ChartAxioms k) (hPt : ValuativePointProperties k) (hM : ModelProperties k)
     {c : ZariskiChart p F₀.π F₀.X} {E : Finset K'} {φ : K'}
     (hAX : spec (away (toricChart c.A (E : Set K')) φ) ⊆ X'.F.X) :

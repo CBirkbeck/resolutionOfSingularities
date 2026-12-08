@@ -70,6 +70,7 @@ omit [IsUltrametricDist E] [CharP E p] in
 lemma norm_pBasis_le_one (hu : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p u) (m : Fin j) : ‖((u m : K') : E)‖ ≤ 1 :=
   (hu.2 (fun _ => 0) (fun _ => ⟨0, (Fact.out : p.Prime).pos⟩)).2 m
 
+omit [IsUltrametricDist E] in
 theorem exists_eq_sum_digitMonomial_mul_pow (hu : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p u) (a : ℕ) :
     ∀ x ∈ K', ∃ c : (Fin a → Fin j → Fin p) → E, (∀ D, c D ∈ K') ∧
       x = ∑ D, digitMonomial u D * c D ^ (p ^ a) := by
@@ -88,6 +89,7 @@ theorem exists_eq_sum_digitMonomial_mul_pow (hu : Desingularization.Nonarchimede
     rw [hc I]
     simp
 
+omit [IsUltrametricDist E] in
 theorem norm_pow_le_norm_sum_digitMonomial_mul_pow (hu : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p u) (a : ℕ) :
     ∀ c : (Fin a → Fin j → Fin p) → E, (∀ D, c D ∈ K') →
       ∀ D0, ‖c D0‖ ^ (p ^ a) ≤ ‖∑ D, digitMonomial u D * c D ^ (p ^ a)‖ := by

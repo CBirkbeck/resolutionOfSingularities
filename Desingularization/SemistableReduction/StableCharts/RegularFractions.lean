@@ -102,9 +102,11 @@ theorem evalFraction_eq_div {s : Ω} {a b : R} (hb : π b ≠ 0) (hs : s = (a : 
 omit [IsUltrametricDist Ω] in
 theorem isRegularFraction_coe (r : R) : IsRegularFraction π r := ⟨r, 1, by rw [map_one]; exact one_ne_zero, by simp⟩
 
+omit [IsUltrametricDist Ω] in
 theorem evalFraction_coe (r : R) : evalFraction π r = π r := by
   rw [evalFraction_eq_div (a := r) (b := 1) (by rw [map_one]; exact one_ne_zero) (by simp), map_one, div_one]
 
+omit [IsUltrametricDist Ω] in
 theorem isRegularFraction_add {s t : Ω} (hs : IsRegularFraction π s) (ht : IsRegularFraction π t) :
     IsRegularFraction π (s + t) ∧ evalFraction π (s + t) = evalFraction π s + evalFraction π t := by
   obtain ⟨a, b, hb, rfl⟩ := hs
@@ -117,6 +119,7 @@ theorem isRegularFraction_add {s t : Ω} (hs : IsRegularFraction π s) (ht : IsR
   simp only [map_add, map_mul]
   field_simp
 
+omit [IsUltrametricDist Ω] in
 theorem isRegularFraction_mul {s t : Ω} (hs : IsRegularFraction π s) (ht : IsRegularFraction π t) :
     IsRegularFraction π (s * t) ∧ evalFraction π (s * t) = evalFraction π s * evalFraction π t := by
   obtain ⟨a, b, hb, rfl⟩ := hs
@@ -129,6 +132,7 @@ theorem isRegularFraction_mul {s t : Ω} (hs : IsRegularFraction π s) (ht : IsR
   simp only [map_mul]
   field_simp
 
+omit [IsUltrametricDist Ω] in
 theorem isRegularFraction_div {s t : Ω} (hs : IsRegularFraction π s) (ht : IsRegularFraction π t) (h0 : evalFraction π t ≠ 0) :
     IsRegularFraction π (s / t) ∧ evalFraction π (s / t) = evalFraction π s / evalFraction π t := by
   obtain ⟨a, b, hb, rfl⟩ := hs

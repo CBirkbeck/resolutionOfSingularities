@@ -32,6 +32,7 @@ theorem isLocalizationOf_component {A : Subalgebra (Desingularization.LogResolut
     IsLocalizationOf A h.O :=
   ((Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.NormalizedBlowupProperties.specAxioms p).spec_iff.1 ((Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.NormalizedBlowupProperties.varietyProperties p).chart_mem (isNormalVariety_modelSpace h) hAW (component_mem_modelSpace h) hAO)).2
 
+omit [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) K] [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem isFractionField_residueSubalgebra {A : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K} (hA : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsNormalAffineChart A) (hAW : spec A ⊆ h.Wa) (hAO : A ≤ h.O) :
     IsFractionField (residueSubalgebra h.O h.ρ A) :=
   isFractionField_map_comap h.res.1 (residueMap_eq_zero_iff h) (isLocalizationOf_component hA hAW hAO)

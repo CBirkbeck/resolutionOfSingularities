@@ -43,6 +43,7 @@ lemma supN_monomialMulPow_le_one (hξ : ∀ f : O, ‖ξ f‖ = Desingularizatio
   exact mul_le_one₀ h1 (by positivity) (pow_le_one₀ (norm_nonneg _) h2)
 
 include hc in
+omit [IsUltrametricDist Q] in
 theorem exists_integral_coeffs_monomial_mul_basis_pow (hξ : ∀ f : O, ‖ξ f‖ = Desingularization.NonarchimedeanAnalysis.supNorm (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P)) {d : ℕ} (bas : Fin d → O)
     (hint : ∀ i, Desingularization.NonarchimedeanAnalysis.supNorm (bas i : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P) ≤ 1)
     (hdec : ∀ f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f → ∃ a : Fin d → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P, (∀ i, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (a i)) ∧

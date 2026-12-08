@@ -45,6 +45,7 @@ theorem polynomialSubalgebra_le {S : Subalgebra Λ K'} (hη : ∀ a : η, algebr
   | monomial n a h =>
     rw [pow_succ, ← mul_assoc, map_mul, evalAtT_X]; exact mul_mem h hT
 
+omit [Algebra Λ K'] [IsScalarTower Λ K K'] in
 theorem evalAtT_ne_zero (hT : Transcendental K T) {b : η[X]} (hb : b ≠ 0) : evalAtT η T b ≠ 0 :=
   (map_ne_zero_iff _ (evalAtT_injective η T hT)).2 hb
 

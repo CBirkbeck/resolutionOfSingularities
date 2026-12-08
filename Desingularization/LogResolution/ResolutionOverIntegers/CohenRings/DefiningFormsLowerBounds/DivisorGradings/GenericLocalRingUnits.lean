@@ -95,6 +95,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   · rintro ⟨x, hx, rfl⟩
     exact ⟨R0, hR0, hle, rfl, x, hx, rfl⟩
 
+omit [IsDomain Λ] [IsNoetherianRing Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.StrictTransform.isUnitIn_genericLocalRing_of_dvd (e : Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.ClosedEmbedding F FY) {J : IdealSheaf Λ KY} (hJ : FY.IsAdmissibleIdeal FY.X J) {R0 : Subalgebra Λ KY}
     (hR0 : R0 ∈ FY.X) (hle : R0 ≤ e.η) {j0 : KY} (hj0 : j0 ∈ J R0) (hne : j0 ≠ 0)
     (hdiv : ∀ f ∈ J R0, f / j0 ∈ e.η) : IsUnitIn e.η j0 := by

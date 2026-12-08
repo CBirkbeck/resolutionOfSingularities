@@ -16,6 +16,7 @@ variable [Desingularization.LogResolution.IsPerfectPrimeField k]
 
 namespace ChartRingPoint
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem exists_point_extending_pointOnChartRing [CompleteSpace Ω] (Z : GaussExtension Y) (hGK : IsGaussTuple (normValuation Ω) K.val a 1) :
     ∃ ρ₀ : centerSubalgebraSupAdjoin X.C₂ a →ₐ[k] Ω, (∀ f : X.C₂.R, ρ₀ (Subalgebra.inclusion (MonomialElements.centerRing_le_centerSubalgebraAdjoin X.C₂ a) f) = pointOnChartRing Y f) ∧
       (∀ i (f : centerSubalgebraSupAdjoin X.C₂ a), (f : Ω) = a i → ρ₀ f = a i) ∧ IsCentredPoint (centerSubalgebraSupAdjoin X.C₂ a) X.C₂.x ρ₀ ∧

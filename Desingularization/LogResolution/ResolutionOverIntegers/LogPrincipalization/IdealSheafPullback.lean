@@ -28,6 +28,7 @@ theorem stalkToField_germ_appLE (hC : IsFunctionFieldCompatible M M' ν) (w : S'
   rw [← stalkToField_germ M V (ν.base w) hV, germ_appLE_eq_stalkMap_germ ν w V hV U hw e]
   exact hC w _
 
+omit [FaithfulSMul k K] in
 theorem spanIn_spanIn_of_le {R₁ R₂ : Subalgebra k K} (h : R₁ ≤ R₂) (T : Set K) :
     spanIn R₂ (spanIn R₁ T) = spanIn R₂ T :=
   Set.Subset.antisymm (spanIn_subset_of_subset (spanIn_mono_subalgebra h))

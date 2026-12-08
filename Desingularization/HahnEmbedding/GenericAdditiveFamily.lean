@@ -117,6 +117,7 @@ lemma smul_wordProduct (σ : κ ≃ₐ[L] κ) {m : ℕ} {β : Fin m → Fin N �
     rw [wordProduct_succ, wordProduct_succ, smul_mul', hσ, ih (β := Fin.tail β) (fun j => hσ j.succ)]
     rfl
 
+omit [IsAlgClosed κ] in
 lemma wordProduct_update {m : ℕ} {β : Fin m → Fin N → κ} (hA : ∀ j, IsAdditiveToMul (h (β j)))
     (hC : ∀ i j s t, Commute (h (β i) s) (h (β j) t)) (l : Fin m) (a : Fin N → κ)
     (ha : IsAdditiveToMul (h a)) (hC' : ∀ i j s t, Commute (h (Function.update β l a i) s)

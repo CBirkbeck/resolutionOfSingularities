@@ -42,6 +42,7 @@ theorem stalkToField_normalizationModel_stalkMap (x' : normalization S) (a : S.p
 section
 variable {U : S.Opens} (hU : IsAffineOpen U) (hne : genericPoint S ∈ U)
 
+omit [QuasiSeparatedSpace ↥S] in
 theorem genericPoint_normalization_mem_preimage (hne : genericPoint S ∈ U) : genericPoint (normalization S) ∈ normalizationMap S ⁻¹ᵁ U := by
   show normalizationMap S (genericPoint (normalization S)) ∈ U
   rw [normalizationMap_genericPoint]; exact hne
@@ -60,6 +61,7 @@ theorem sectionsToField_normalizationModel_app (a : Γ(S, U)) : sectionsToField 
   refine h.trans ?_
   exact congrArg M.φ (stalkToFunctionField_germ (show normalizationMap S (genericPoint (normalization S)) ∈ U from genericPoint_normalization_mem_preimage hne) a)
 
+omit [QuasiSeparatedSpace ↥S] in
 theorem stalkClosedPointToFunctionField_germ (b : Γ(normalization S, normalizationMap S ⁻¹ᵁ U)) :
     letI := ((fromSpecFunctionField S).app U).hom.toAlgebra
     (stalkClosedPointToFunctionField S).hom (((normalization S).presheaf.germ _ (imageClosedPoint S) (imageClosedPoint_mem_preimage hne)).hom b) =

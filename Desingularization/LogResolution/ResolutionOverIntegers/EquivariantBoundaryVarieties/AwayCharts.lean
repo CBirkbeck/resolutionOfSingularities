@@ -64,6 +64,7 @@ theorem spanIn_mono {R S : Subalgebra k K} (h : R ≤ S) (T : Set K) : spanIn R 
   | add x y _ _ a b => exact add_mem a b
   | smul r x _ a => exact mul_mem_submodule (h r.2) a
 
+omit [FaithfulSMul k K] in
 theorem mem_spanIn_away_iff {A : Subalgebra k K} {S : Set K} {f x : K} (hf : f ∈ A) (h0 : f ≠ 0) :
     x ∈ spanIn (away A f) S ↔ ∃ n : ℕ, f ^ n * x ∈ spanIn A S := by
   constructor
@@ -93,6 +94,7 @@ theorem mem_spanIn_away_iff {A : Subalgebra k K} {S : Set K} {f x : K} (hf : f �
     rw [e]
     exact mul_mem_submodule (pow_mem (inv_mem_away A f) _) (spanIn_mono (le_away A f) S hn)
 
+omit [FaithfulSMul k K] in
 theorem not_isUnitIn_localizationAt_of_mem {A : Subalgebra k K} {p : Ideal A} (hp : p.IsPrime) {a : A} (ha : a ∈ p) :
     ¬ IsUnitIn (localizationAt A p) (a : K) := by
   rintro ⟨-, h0, hi⟩
@@ -109,6 +111,7 @@ theorem isUnitIn_localizationAt_iff {A : Subalgebra k K} {p : Ideal A} (hp : p.I
     IsUnitIn (localizationAt A p) (a : K) ↔ a ∉ p :=
   ⟨fun h ha => not_isUnitIn_localizationAt_of_mem hp ha h, fun h => isUnitIn_localizationAt h⟩
 
+omit [FaithfulSMul k K] in
 theorem exists_isUnitIn_subset_away {A R : Subalgebra k K} {T : Set K} (hR : R ∈ spec A) (hT : T.Finite)
     (hTR : T ⊆ R) :
     ∃ f ∈ A, IsUnitIn R f ∧ T ⊆ away A f := by

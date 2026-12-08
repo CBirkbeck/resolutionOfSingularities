@@ -31,6 +31,7 @@ theorem eq_of_spanIn_pow_eq {E : Subalgebra Λ K} {t : K} (ht0 : t ≠ 0) (htE :
   · exact hab
   · exact (key b a hab h.symm).elim
 
+omit [FaithfulSMul Λ K] in
 theorem orderAlong_eq {J : IdealSheaf Λ K} {E : Subalgebra Λ K} {t : K} {m : ℕ} (ht0 : t ≠ 0)
     (ht : spanIn E {t} = nonUnitsIn E) (hJ : J E = spanIn E {t ^ m}) : orderAlong J E = m := by
   have hex : ∃ n t, t ≠ 0 ∧ spanIn E {t} = nonUnitsIn E ∧ J E = spanIn E {t ^ n} := ⟨m, t, ht0, ht, hJ⟩

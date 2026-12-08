@@ -32,6 +32,7 @@ theorem residueMap_inv (e : ClosedEmbedding F FY) {x : e.η} (hu : IsUnitIn e.η
   rw [map_mul, map_one] at h2
   exact eq_inv_of_mul_eq_one_right h2
 
+omit [FaithfulSMul k K] [FaithfulSMul k KY] in
 theorem isUnitIn_imageSubalgebra_iff (e : ClosedEmbedding F FY) {T : Subalgebra k KY} (hT : T ≤ e.η) (hl : IsLocalSubalgebra T)
     (x : e.η) (hx : (x : KY) ∈ T) : IsUnitIn (imageSubalgebra e T) (e.ρ x) ↔ IsUnitIn T (x : KY) := by
   constructor
@@ -88,6 +89,7 @@ theorem isUnitIn_liftSubalgebra (e : ClosedEmbedding F FY) {S : Subalgebra k K} 
   rw [residueMap_inv e hu]
   exact h.2.2
 
+omit [FaithfulSMul k K] [FaithfulSMul k KY] in
 theorem isLocalSubalgebra_liftSubalgebra (e : ClosedEmbedding F FY) {S : Subalgebra k K} (hS : IsLocalSubalgebra S) : IsLocalSubalgebra (liftSubalgebra e S) := by
   intro z hz
   obtain ⟨x, hx, rfl⟩ := (mem_liftSubalgebra e).1 hz

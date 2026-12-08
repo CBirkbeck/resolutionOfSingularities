@@ -176,6 +176,7 @@ lemma inv_zeroIndex_row (hBt : ∀ a l, a < l → B a l = 0) (hBd : ∀ a, B a a
   simp only [matrix_zeroIndex_row hBt hBd, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, ite_true] at h
   rw [h]; simp only [eq_comm]
 
+omit [IsUltrametricDist H] in
 lemma frameChangeMatrix_zeroIndex_row (hBt : ∀ a l, a < l → B a l = 0) (hBd : ∀ a, B a a = τ (F.M a a)) (l : Fin F.m) :
     frameChangeMatrix F τ B (zeroIndex F) l = if l = zeroIndex F then 1 else 0 := by
   unfold frameChangeMatrix
@@ -246,6 +247,7 @@ lemma weightedCoeffTendstoZero_xWeight_map_frameLinearForms (j : Fin F.m ⊕ Fin
     exact (weightedNullSubring (H := H) hw).add_mem (weightedCoeffTendstoZero_X _) ((weightedNullSubring (H := H) hw).sum_mem fun l _ =>
       (weightedNullSubring (H := H) hw).mul_mem (weightedCoeffTendstoZero_C _) (hlin l))
 
+omit [CompleteSpace H] in
 lemma evalSubst_frameCoordInl_changedPoint (hBt : ∀ a l, a < l → B a l = 0) (hBd : ∀ a, B a a = τ (F.M a a)) (l : Fin F.m) :
     evalSubst (frameCoordInl l : MvPowerSeries (Fin F.m ⊕ Fin F.M1) H) (changedPoint F τ B) = changedLinearForms F τ B l := by
   by_cases h : l = zeroIndex F
@@ -297,6 +299,7 @@ omit [CompleteSpace H] in
 lemma weightedCoeffTendstoZero_xWeight_map_approxHomTaylor (hτ : ∀ y, ‖τ y‖ = ‖y‖) (c : κ) : WeightedCoeffTendstoZero (xWeight F) (MvPowerSeries.map τ (F.alT c)) :=
   weightedCoeffTendstoZero_map F τ hτ (weightedCoeffTendstoZero_of_isWeightedRestricted F (F.alT_in 1 0 le_rfl le_rfl zero_lt_one (by rw [mul_one]; exact F.ρ_lt) c))
 
+omit [CompleteSpace H] in
 lemma weightedCoeffTendstoZero_xWeight_map_relationSeries (hτ : ∀ y, ‖τ y‖ = ‖y‖) (i : Fin F.nf) : WeightedCoeffTendstoZero (xWeight F) (MvPowerSeries.map τ (F.relationSeries i)) := by
   have hw := xWeight_nonneg F
   let S := weightedNullSubring (H := H) hw
@@ -482,6 +485,7 @@ section
 variable {p : ℕ} {E κ H : Type u} [NormedField E] [IsUltrametricDist E] [Field κ] [NormedField H]
   [IsUltrametricDist H] [CompleteSpace H]
 
+omit [CompleteSpace H] in
 lemma supNorm_evalSubst_changedLinearForms_le {F : FrobeniusFiniteFrame p E κ} {τ : E →+* H} {B : Matrix (Fin F.m) (Fin F.m) H}
     (hQ : ∀ l l', ‖frameChangeMatrix F τ B l l'‖ ≤ 1) {A : MvPowerSeries (Fin F.m) H} (hA : Desingularization.NonarchimedeanAnalysis.IsRestricted A) :
     Desingularization.NonarchimedeanAnalysis.supNorm (evalSubst A (changedLinearForms F τ B)) ≤ Desingularization.NonarchimedeanAnalysis.supNorm A := by

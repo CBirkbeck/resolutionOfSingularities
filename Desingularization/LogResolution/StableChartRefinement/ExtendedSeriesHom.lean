@@ -91,6 +91,7 @@ omit [IsUltrametricDist Ω] in
 theorem seriesMapMvPolynomial_X (i : Fin m) : seriesMapMvPolynomial b τ (MvPolynomial.X i) = PowerSeries.C (adjoinedGenerator b i) := by
   simp [seriesMapMvPolynomial]
 
+omit [IsUltrametricDist Ω] in
 theorem constantCoeff_seriesMapMvPolynomial (hτ0 : ∀ f, PowerSeries.constantCoeff (τ f) = f) (p : MvPolynomial (Fin m) L) :
     PowerSeries.constantCoeff (seriesMapMvPolynomial b τ p) = evalAtGenerators b p := by
   have : (PowerSeries.constantCoeff).comp (seriesMapMvPolynomial b τ) = evalAtGenerators b := by
@@ -113,6 +114,7 @@ theorem isFractionRing_adjoinTuple (hr : ∀ i, 0 < r i) (hG : IsGaussTuple (nor
     (faithfulSMul_iff_algebraMap_injective _ _).2 (evalAtGenerators_injective hr hG)
   exact IsFractionRing.of_field (R := MvPolynomial (Fin m) L) (K := adjoinTuple L b) fun z => let ⟨p, q, _, h⟩ := exists_eq_evalAtGenerators_div z; ⟨p, q, h⟩
 
+omit [IsUltrametricDist Ω] in
 theorem ringHom_ext_adjoinTuple {P : Type*} [CommRing P] {j j' : adjoinTuple L b →+* P}
     (hf : ∀ f : L, j (inclusionAdjoin b f) = j' (inclusionAdjoin b f)) (hb : ∀ i, j (adjoinedGenerator b i) = j' (adjoinedGenerator b i)) : j = j' := by
   have hev : ∀ p, j (evalAtGenerators b p) = j' (evalAtGenerators b p) := by

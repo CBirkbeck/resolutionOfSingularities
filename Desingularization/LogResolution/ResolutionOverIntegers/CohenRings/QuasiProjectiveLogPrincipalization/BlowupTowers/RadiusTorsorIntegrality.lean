@@ -77,6 +77,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
       exact (algebraicClosure K K₂).inv_mem hb
   exact (hmemL x).1 (hloc hx)
 
+omit [FaithfulSMul k K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.PullToExtensionStability.radius_pos_of_isRadiusTorsorVariable {j : ℕ} {F : EquivariantBoundaryVariety k K j} {F₂ : EquivariantBoundaryVariety k K₂ (j + 1)} {T : K₂} {r₀ : ℕ}
     (hRadiusTorsor : IsRadiusTorsorVariable F F₂ T r₀) : 0 < r₀ := by
   rcases Nat.eq_zero_or_pos r₀ with h0 | h

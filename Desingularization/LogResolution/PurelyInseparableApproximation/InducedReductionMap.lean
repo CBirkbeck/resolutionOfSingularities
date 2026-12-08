@@ -23,6 +23,7 @@ lemma isFiniteCombination_one : IsFiniteCombination ex (1 : MvPowerSeries (Fin m
   have := isFiniteCombination_generator hr 1; rwa [map_one] at this
 
 include hr in
+omit [IsUltrametricDist Q] in
 lemma isFiniteCombination_C (c : Q) : IsFiniteCombination ex (C c : MvPowerSeries (Fin m) Q) := by
   have := (isFiniteCombination_one hr).smul hr c
   rwa [smul_eq_C_mul, mul_one] at this

@@ -127,6 +127,7 @@ theorem mem_localHenselization_of_mem_sup_adjoin_append (hP : PrimitiveHenselRoo
     rw [range_append]
     exact Set.subset_union_left
 
+omit [Desingularization.PerfectBaseField k] in
 theorem mem_localHenselization_of_mem_sup_adjoin_append_of_pos (hw : ∀ c : k, c ≠ 0 → w (algebraMap k Ω c) = 1) (hP : PrimitiveHenselRootExists k Ω w)
     (hProd : ExistsGaussProductChart k Ω w) (C : MonomialChart w K) (M N : ℕ) (a : Fin N → Ω) (c : Fin M → Ω) (hN : 0 < N)
     (hGa : IsGaussTuple w K.val a 1) (hG : IsGaussTuple w K.val (Fin.append a c) 1) : ∀ z,

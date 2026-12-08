@@ -74,6 +74,7 @@ theorem pullbackIdeal_mulIdeal (L : CommutativeAlgebraHypotheses k) (i : K →�
     rw [this]; simp
 end
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem pullback_pullbackIdeal_mulIdeal (L : CommutativeAlgebraHypotheses k) (A B : LocalizedFrame k) (i : A.K →ₐ[k] B.K) (I g : IdealSheaf k A.K) :
     pullback B.space (pullbackIdeal i A.space (mulIdeal I g)) = pullback B.space (mulIdeal (pullbackIdeal i A.space I) (pullbackIdeal i A.space g)) := by
   funext R
@@ -146,6 +147,7 @@ theorem idealNorm_mono (L : CommutativeAlgebraHypotheses k) {K : Type u} [Field 
   have := (L.valuation_point.norm hW hR hc hT' hTn' hTR' hJT').2 g (hsub R hR (by rw [hJT]; exact Submodule.subset_span hg))
   rw [he]; exact this
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_exp_neg_one_pow_le_idealNorm (L : CommutativeAlgebraHypotheses k) (Cc : OrderCalculus k) (A : LocalizedFrame k) {a : IdealSheaf k A.K} (ha : A.IsStable a) :
     ∃ M₀ : ℕ, ∀ w ∈ A.F.normalizedTube, Real.exp (-1) ^ M₀ ≤ A.idealNorm a w := by
   have hπ : A.IsStable A.F.π := (Cc.see.st A).2.1

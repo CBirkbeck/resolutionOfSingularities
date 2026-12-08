@@ -104,6 +104,7 @@ theorem X_and_inv_mem_of_adjoin_eq (hA₂ : zc₂.A = Algebra.adjoin Λ (((mapTo
   rw [hA₂]
   exact ⟨Algebra.subset_adjoin (Or.inr ⟨i, hi, Or.inl rfl⟩), Algebra.subset_adjoin (Or.inr ⟨i, hi, Or.inr rfl⟩)⟩
 
+omit [Fact (Nat.Prime p)] in
 theorem algebraMap_algebraMap_mem_of_mem (hle₁ : zc₁.A ≤ Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.adjoinInverse A₁ a)
     (hA₂ : zc₂.A = Algebra.adjoin Λ (((mapToExtensionField (K' := K₂) (Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.adjoinInverse A₁ a) : Subalgebra Λ K₂) : Set K₂) ∪
       {x | ∃ i ∈ I, x = lam i ∨ x = (lam i)⁻¹} ∪ {x | ∃ i ∉ I, x = X i ∨ x = (X i)⁻¹}))

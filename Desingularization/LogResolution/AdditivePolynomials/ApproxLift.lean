@@ -73,6 +73,7 @@ theorem pBasisCoeff_mem_and_eq_sum {y : P} (hy : y ∈ A) : (∀ I, pBasisCoeff 
   have h : ∃ c : (Fin s → Fin p) → P, (∀ I, c I ∈ A) ∧ y = ∑ I, evalMonomial z I * c I ^ p := hR.2.1 y hy
   unfold pBasisCoeff; rw [dite_eq_left h]; exact h.choose_spec
 
+omit [IsUltrametricDist P] in
 theorem inUnitBall_evalMonomial (I : Fin s → Fin p) : InUnitBall A (evalMonomial z I) :=
   InUnitBall.prod _ _ fun i _ => (show InUnitBall A (z i) from ⟨(hR.1 i).1, (hR.1 i).2⟩).pow _
 
@@ -99,6 +100,7 @@ theorem pBasisCoeff_eq_of_eq_sum {y : P} (hy : y ∈ A) {c : (Fin s → Fin p) �
   rw [pow_eq_zero_iff (Fact.out : p.Prime).ne_zero, norm_eq_zero, sub_eq_zero] at h2
   exact h2.symm
 
+omit [IsUltrametricDist P] in
 theorem pBasisCoeff_add {y y' : P} (hy : y ∈ A) (hy' : y' ∈ A) :
     pBasisCoeff p A z (y + y') = fun I => pBasisCoeff p A z y I + pBasisCoeff p A z y' I := by
   refine pBasisCoeff_eq_of_eq_sum hR (A.add_mem hy hy') (fun I => A.add_mem ((pBasisCoeff_mem_and_eq_sum hR hy).1 I) ((pBasisCoeff_mem_and_eq_sum hR hy').1 I)) ?_

@@ -23,6 +23,7 @@ omit [FaithfulSMul k K] in
 theorem mem_range_algebraMap {A : Subalgebra k K} {y : K} (h : y ∈ A) : y ∈ Set.range (algebraMap A K) :=
   ⟨⟨y, h⟩, rfl⟩
 
+omit [FaithfulSMul k K] in
 theorem exists_pow_mul_isIntegral_of_isIntegral_away {A : Subalgebra k K} {f x : K} (hf : f ∈ A) (h0 : f ≠ 0) (hx : IsIntegral (away A f) x) :
     ∃ N : ℕ, IsIntegral A (f ^ N * x) := by
   obtain ⟨p, hp, hpx⟩ := hx

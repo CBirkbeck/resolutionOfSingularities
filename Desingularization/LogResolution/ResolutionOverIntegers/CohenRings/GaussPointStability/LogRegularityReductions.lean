@@ -64,6 +64,7 @@ section
 variable (Λ : Type u) [CommRing Λ] [IsLocalRing Λ] {p : ℕ} [Fact p.Prime] {κ : Type u} [Field κ] [CharP κ p]
   {red : Λ →+* κ} {e m : ℕ} {s : Fin e → Λ} {t : Fin m → Λ} {φ : Λ →+* Λ}
 
+omit [IsLocalRing Λ] in
 theorem existsLiftNearOfMemBallOfSeparated : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.SeparatedLiftNearBall.ExistsLiftNearOfMemBallOfSeparated Λ :=
   existsLiftNearOfMemBallOfSeparated_of_chartPointExtends Λ (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.nearAndDistLeOfChartChangeAnyBase_of_kunzRegularity (fun p _ => Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FlatnessAndRegularity.kunzRegularity p) Λ) Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.chartExtension
 

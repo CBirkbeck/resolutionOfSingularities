@@ -9,6 +9,7 @@ noncomputable section
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 variable {N : ℕ}
 
+omit [IsUltrametricDist Ω] in
 theorem exists_clear_denominators {B₀ R : Subalgebra k Ω} (a : Fin N → Ω) (ev : B₀ →ₐ[k] Ω) (pg : MvPolynomial (Fin N) R)
     (h : ∀ d, ∃ g h : B₀, ‖ev h‖ = 1 ∧ ((pg.coeff d : R) : Ω) = ev g / ev h) :
     ∃ (e : B₀) (p : MvPolynomial (Fin N) B₀), ‖ev e‖ = 1 ∧ evalMapped ev a p = ev e * evalAt R a pg := by

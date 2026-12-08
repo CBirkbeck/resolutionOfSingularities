@@ -75,10 +75,12 @@ variable {P : Type u} [NormedField P] [IsUltrametricDist P] {K' : Subfield P} {L
   {d : K' →+* K'} (hd : IsIsometricOnCombinations (L := L) d)
 include hd
 
+omit [IsUltrametricDist P] in
 lemma mapCoeffsOnCombination_mem {x : P} (hx : x ∈ combinationSubring K' L) : mapCoeffsOnCombination L d x ∈ combinationSubring K' L := by
   obtain ⟨ι, _, c, g, rfl⟩ := hx
   rw [mapCoeffsOnCombination_sum_mul hd]; exact ⟨ι, inferInstance, fun i => d (c i), g, rfl⟩
 
+omit [IsUltrametricDist P] in
 lemma mapCoeffsOnCombination_add {x y : P} (hx : x ∈ combinationSubring K' L) (hy : y ∈ combinationSubring K' L) :
     mapCoeffsOnCombination L d (x + y) = mapCoeffsOnCombination L d x + mapCoeffsOnCombination L d y := by
   obtain ⟨ι, _, c, g, rfl⟩ := hx
@@ -88,6 +90,7 @@ lemma mapCoeffsOnCombination_add {x y : P} (hx : x ∈ combinationSubring K' L) 
     simp [Fintype.sum_sum_type]
   rw [e, mapCoeffsOnCombination_sum_mul hd, mapCoeffsOnCombination_sum_mul hd, mapCoeffsOnCombination_sum_mul hd]; simp [Fintype.sum_sum_type]
 
+omit [IsUltrametricDist P] in
 lemma mapCoeffsOnCombination_neg {x : P} (hx : x ∈ combinationSubring K' L) : mapCoeffsOnCombination L d (-x) = -mapCoeffsOnCombination L d x := by
   obtain ⟨ι, _, c, g, rfl⟩ := hx
   have e : -∑ i, (c i : P) * g i = ∑ i, ((-c i : K') : P) * g i := by
@@ -98,6 +101,7 @@ lemma mapCoeffsOnCombination_sub {x y : P} (hx : x ∈ combinationSubring K' L) 
     mapCoeffsOnCombination L d (x - y) = mapCoeffsOnCombination L d x - mapCoeffsOnCombination L d y := by
   rw [sub_eq_add_neg, mapCoeffsOnCombination_add hd hx ((combinationSubring K' L).neg_mem hy), mapCoeffsOnCombination_neg hd hy, ← sub_eq_add_neg]
 
+omit [IsUltrametricDist P] in
 lemma mapCoeffsOnCombination_mul {x y : P} (hx : x ∈ combinationSubring K' L) (hy : y ∈ combinationSubring K' L) :
     mapCoeffsOnCombination L d (x * y) = mapCoeffsOnCombination L d x * mapCoeffsOnCombination L d y := by
   obtain ⟨ι, _, c, g, rfl⟩ := hx
@@ -111,20 +115,24 @@ lemma mapCoeffsOnCombination_mul {x y : P} (hx : x ∈ combinationSubring K' L) 
   refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun i' _ => ?_
   simp only [map_mul]; push_cast; ring
 
+omit [IsUltrametricDist P] in
 lemma mapCoeffsOnCombination_coe_left (k : K') : mapCoeffsOnCombination L d (k : P) = d k := by
   have e : (k : P) = ∑ _i : Unit, (k : P) * ((1 : L) : P) := by simp
   rw [e, mapCoeffsOnCombination_sum_mul hd]; simp
 
+omit [IsUltrametricDist P] in
 lemma mapCoeffsOnCombination_coe_right (g : L) : mapCoeffsOnCombination L d (g : P) = g := by
   have e : (g : P) = ∑ _i : Unit, ((1 : K') : P) * (g : P) := by simp
   rw [e, mapCoeffsOnCombination_sum_mul hd]; simp
 
 lemma mapCoeffsOnCombination_one : mapCoeffsOnCombination L d 1 = 1 := by simpa using mapCoeffsOnCombination_coe_left hd (1 : K')
 
+omit [IsUltrametricDist P] in
 lemma norm_mapCoeffsOnCombination {x : P} (hx : x ∈ combinationSubring K' L) : ‖mapCoeffsOnCombination L d x‖ = ‖x‖ := by
   obtain ⟨ι, _, c, g, rfl⟩ := hx
   rw [mapCoeffsOnCombination_sum_mul hd]; exact hd ι c g
 
+omit [IsUltrametricDist P] in
 lemma mapCoeffsOnCombination_mapCoeffsOnCombination_of_inverse {d' : K' →+* K'} (hd' : IsIsometricOnCombinations (L := L) d') (hdd : ∀ k, d (d' k) = k) {x : P}
     (hx : x ∈ combinationSubring K' L) : mapCoeffsOnCombination L d (mapCoeffsOnCombination L d' x) = x := by
   obtain ⟨ι, _, c, g, rfl⟩ := hx

@@ -61,6 +61,7 @@ include hB
 omit [IsUltrametricDist P] in
 lemma isAdmissibleSubst : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst 0 w := Desingularization.LogResolution.FiberSystems.ArtinSchreierTower.isAdmissibleSubst_zero_iff.2 hB.w0
 
+omit [IsUltrametricDist P] in
 lemma subst_eq_comp (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : subst w f = Desingularization.NonarchimedeanAnalysis.Polydisc.comp w f :=
   (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_eq_subst (fun m => (hB.w0 m).2) f).symm
 

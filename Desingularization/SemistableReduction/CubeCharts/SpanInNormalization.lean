@@ -165,6 +165,7 @@ universe u
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 variable {K : Type u} [Field K] [Algebra k K] {j : ℕ}
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_generators_of_dominates_isModelCenter (hL : LocalAlgebraInputs k) {F : Desingularization.LogRegularModels.TorusInvariantPair k K j} (hpp : GermFamilies.ResolutionHypotheses.IsPrincipalUniformizer F) {t W : Desingularization.LogRegularModels.IdealSheaf k K} (hW : F.IsAdmissibleIdeal F.X W)
     {w : Desingularization.LogRegularModels.SeminormPoint k K} (hw : w ∈ F.tube F.X) {x y : Subalgebra k K} (hx : IsCenterOnNormalizedBlowup F W w x) (hy : IsCenterOnNormalizedBlowup F t w y)
     (hxy : Desingularization.LogRegularModels.Dominates x y) :

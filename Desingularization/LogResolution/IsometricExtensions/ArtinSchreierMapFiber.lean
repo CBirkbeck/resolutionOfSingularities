@@ -151,6 +151,7 @@ lemma inOpenUnitPolydisc_artinSchreierMap {p : ℕ} (hp : 2 ≤ p) {a : Fin j} {
         (pow_lt_one₀ (norm_nonneg _) hπ (by omega)) (hy a).le
   · exact hy m
 
+omit [IsUltrametricDist H] in
 lemma encard_artinSchreierMap_fiber_le {p : ℕ} (hp : 2 ≤ p) (a : Fin j) (π : H) (t : Fin j → H) :
     {y | Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc y ∧ artinSchreierMap p a π y = t}.encard ≤ p := by
   classical

@@ -59,6 +59,7 @@ variable {k K K' K'' : Type u} [CommRing k] [Field K] [Algebra k K] [Field K'] [
   [Algebra K K'] [IsScalarTower k K K'] [Field K''] [Algebra k K''] [FaithfulSMul k K'']
   [Algebra K K''] [Algebra K' K''] [IsScalarTower k K K''] [IsScalarTower k K' K''] [IsScalarTower K K' K'']
 
+omit [IsScalarTower k K' K''] in
 theorem mem_span_piece_of_hasWeight (hB : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ChartAxioms k) (hG : GradingProperties k) {F₀ : EquivariantBoundaryVariety k K 0} {l : ℕ} {X' : FrameOverBase F₀ l K'}
     (X'' : FrameOverBase F₀ (l + 1) K'') {T : K''} (hv : X''.v = Fin.snoc (fun i => algebraMap K' K'' (X'.v i)) T)
     (hT : Transcendental K' T) {A R₁ : Subalgebra k K''} (hA : X''.F.G.IsHomogeneous A) (hR : R₁ ∈ spec A) (w : ℤ)

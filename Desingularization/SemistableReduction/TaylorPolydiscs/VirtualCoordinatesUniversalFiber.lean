@@ -69,6 +69,7 @@ lemma exists_linear_combination_coeff_eq_single (hVC : Desingularization.Nonarch
   simp only [coeff_smul, Finsupp.single_left_inj one_ne_zero] at key
   exact key.symm
 
+omit [IsUltrametricDist P] in
 lemma jacobianAtOrigin_ne_zero (hVC : Desingularization.NonarchimedeanAnalysis.IsVirtualCoordinates p η Φ) (t : Fin n → L) (T : Set L)
     (hT : T ⊆ ↑(⊥ : IntermediateField k L) ∪ Set.range t)
     (hsep : ∀ g : L, IsSeparable (IntermediateField.adjoin k T) g) :

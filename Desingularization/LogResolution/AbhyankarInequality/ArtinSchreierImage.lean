@@ -53,6 +53,7 @@ theorem C_mem_artinSchreierImage (a : C) : Polynomial.C a ∈ artinSchreierImage
   simp only [IsRoot, eval_sub, eval_pow, eval_X, eval_C, sub_eq_zero] at hx
   exact mem_artinSchreierImage_iff.mpr ⟨Polynomial.C x, by rw [← C_pow, ← C_sub, hx]⟩
 
+omit [IsAlgClosed C] in
 theorem monomial_sub_monomial_mem_artinSchreierImage (i : ℕ) : ∀ (j : ℕ) (b : C), monomial (i * p ^ j) (b ^ p ^ j) - monomial i b ∈ artinSchreierImage p C := by
   intro j
   induction j with

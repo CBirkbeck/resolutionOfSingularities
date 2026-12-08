@@ -62,6 +62,7 @@ lemma coeff_pow_char_eq_coeff_trunc_pow (H : Desingularization.NonarchimedeanAna
         _ ≤ (K.degree + 1) * p := Nat.le_mul_of_pos_right _ (by omega)), add_zero,
     ← MvPolynomial.coe_pow, MvPolynomial.coeff_coe]
 
+omit [IsUltrametricDist P] in
 lemma coeff_smul_pow_char (H : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (I : Fin j →₀ ℕ) : coeff (p • I) (H ^ p) = coeff I H ^ p := by
   rw [coeff_pow_char_eq_coeff_trunc_pow, mvPolynomial_coeff_smul_pow_char, ← MvPolynomial.coeff_coe, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_truncBox, ite_eq_left]
   rw [Finsupp.le_def]
@@ -71,6 +72,7 @@ lemma coeff_smul_pow_char (H : Desingularization.NonarchimedeanAnalysis.Polydisc
   rw [Finsupp.smul_apply, smul_eq_mul]
   exact Nat.le_mul_of_pos_left _ hp.out.pos
 
+omit [IsUltrametricDist P] in
 lemma coeff_pow_char_eq_zero_of_ne_smul (H : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) {K : Fin j →₀ ℕ} (hK : ¬∃ I, K = p • I) : coeff K (H ^ p) = 0 := by
   rw [coeff_pow_char_eq_coeff_trunc_pow, mvPolynomial_coeff_pow_char_eq_zero_of_ne_smul _ hK]
 

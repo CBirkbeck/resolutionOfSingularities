@@ -54,6 +54,7 @@ omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStable_principalIdeal_pow_of_isCubeOneVariable (C : OrderCalculus k) (Fm : FamilyProperties k) (hc : IsCubeOneVariable A B i μ N) (M : ℕ) : B.IsStable (principalIdeal (μ ^ M)) := by
   rw [principalIdeal_pow]; exact isStable_powIdeal C (isStable_principalIdeal_of_isCubeOneVariable Fm hc) M
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStable_wallIdeal (C : OrderCalculus k) (Fm : FamilyProperties k) (hc : IsCubeOneVariable A B i μ N) (M : ℕ) {a b : IdealSheaf k A.K} (ha : A.IsStable a)
     (hb : A.IsStable b) : B.IsStable (wallIdeal i A.space μ M a b) :=
   isStable_addIdeal C (isStable_mulIdeal C (isStable_principalIdeal_pow_of_isCubeOneVariable C Fm hc M) (isStable_pullbackIdeal Fm hc hb)) (isStable_pullbackIdeal Fm hc ha)
@@ -71,6 +72,7 @@ theorem isPrincipalAtCenter_principalIdeal {F : LocalizedFrame k} {s : IdealShea
   obtain ⟨R₀, h0, hd⟩ := exists_dominates_of_mem_normalizedBlowup h.1
   exact ⟨R, h, f, pullback_principalIdeal h0 hd f⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isDominatedAt_principalIdeal (C : OrderCalculus k) {F : LocalizedFrame k} {s : IdealSheaf k F.K} (hs : F.IsStable s) {f : F.K} (hf : F.IsStable (principalIdeal f)) {u : F.Point}
     (hu : u ∈ F.F.tube F.space) (hg : IsLogRegularAtCenter F.F s u) : F.IsDominatedAt s (principalIdeal f) u := by
   obtain ⟨R, hR, -⟩ := id hg

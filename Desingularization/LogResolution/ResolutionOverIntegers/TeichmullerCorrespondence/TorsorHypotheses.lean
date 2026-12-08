@@ -120,6 +120,7 @@ theorem coord_mem (i : Fin r) : lam i ∈ AA₀ := by
   rw [this]
   exact hle (mul_mem (mem_laurentChart _ _ i) (algebraMap_mem_laurentChart _ ((c.isLocalEquationChart a).2.2.2.1 i).1))
 
+omit [FaithfulSMul Λ K₁] in
 theorem prod_pow_mem : ∏ i, lam i ^ α i ∈ AA₀ :=
   Subalgebra.prod_mem _ (fun i _ => Subalgebra.pow_mem _ (c.coord_mem i) _)
 

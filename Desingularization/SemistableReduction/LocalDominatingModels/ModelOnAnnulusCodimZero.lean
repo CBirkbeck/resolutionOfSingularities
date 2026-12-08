@@ -8,6 +8,7 @@ universe u
 namespace ExistsModelOnAnnulusOfLowerCodim
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem existsModelOnAnnulus_of_codimLE_zero (Fm : CubeTorusBallProperties k) (C : NormCalculus k) (A : LocalizedFrame k) (hc : A.CodimLE 0) : A.ExistsModelOnAnnulus := by
   intro t W K₀ ht hW _ hK
   refine ⟨4, -3, -2, by norm_num, by norm_num, by norm_num, by norm_num, ?_⟩

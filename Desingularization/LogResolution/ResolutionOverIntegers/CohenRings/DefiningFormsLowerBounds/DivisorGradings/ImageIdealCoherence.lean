@@ -46,6 +46,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   obtain ⟨_, _, _, _, _, _, _, _, _, _, _, hFrobeniusLiftBase⟩ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum.ex (Λ := Λ)
   exact imageIdealIsCoherent_of_finiteNormalization hFrobeniusLiftBase (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.finiteNormalization_of_frobeniusLiftBase hFrobeniusLiftBase) K KY F FY e J hJ.1 (isCosupportedIn_of_isAdmissibleIdeal hJ)
 
+omit [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ] [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum Λ] [FaithfulSMul Λ K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.StrictTransform.isFractionField_imageSubalgebra (e : Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.ClosedEmbedding F FY) {A : Subalgebra Λ KY} (hηA : e.η ∈ spec A) : IsFractionField (imageSubalgebra e A) := by
   have hAη := NormalAffineChart.le_of_mem_spec hηA
   intro x

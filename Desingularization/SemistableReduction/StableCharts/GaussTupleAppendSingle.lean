@@ -29,6 +29,7 @@ theorem sup_adjoin_append_single (A : Subalgebra k Ω) (u₀ : Ω) {s : ℕ} (u 
       A ⊔ Algebra.adjoin k (Set.range (Fin.append ![u₀] u)) := by
   rw [range_append, range_single, Algebra.adjoin_union, sup_assoc]
 
+omit [IsUltrametricDist Ω] in
 theorem adjoinTuple_sup_adjoin_singleton (K₀ : IntermediateField k Ω) {j : ℕ} (T : Fin j → Ω) (u₀ : Ω) :
     adjoinTuple K₀ T ⊔ IntermediateField.adjoin k ((({u₀} : Finset Ω)) : Set Ω) = adjoinTuple K₀ (Fin.append T ![u₀]) := by
   rw [← adjoinTuple_adjoinTuple, adjoinTuple_single]

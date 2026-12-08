@@ -100,6 +100,7 @@ variable {Λ : Type u} [CommRing Λ] [IsDomain Λ] [CharZero Λ] {p : ℕ} [hp :
   (hpQ : (p : MvPolynomial (Fin N) Λ) ∈ Q)
 include hF hpQ
 
+omit [IsDomain Λ] [CharZero Λ] in
 theorem expandMap_sub_pow_mem (a : MvPolynomial (Fin N) Λ) : expandMap (N := N) p φ a - a ^ p ∈ Q := by
   rw [← mul_fermatQuotient hF a]; exact Q.mul_mem_right _ hpQ
 

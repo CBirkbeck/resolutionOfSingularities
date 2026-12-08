@@ -46,6 +46,7 @@ omit [FaithfulSMul k K] in
 theorem one_mem_radicalIn_of_one_mem_spanIn {R : Subalgebra k K} {I : Set K} (h : (1 : K) ∈ spanIn R I) : (1 : K) ∈ radicalIn R I :=
   ⟨R.one_mem, 1, by rw [pow_one]; exact h⟩
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_unitMonomial_of_isUnitIn {R : Subalgebra k K} {r : ℕ} {e : Fin r → Kˣ} {Q : AddSubmonoid (Fin r → ℤ)} {a₀ : Fin r → ℤ}
     (hmem : ∀ a ∈ Q, unitMonomial e a ∈ R) (hord : ∀ a ∈ Q, ∃ n : ℕ, n • a₀ - a ∈ Q)
     (hgen : AddSubgroup.closure (Q : Set (Fin r → ℤ)) = ⊤) (hu : IsUnitIn R (unitMonomial e a₀)) : ∀ a, IsUnitIn R (unitMonomial e a) := by

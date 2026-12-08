@@ -33,7 +33,7 @@ lemma memTateAlgebra_sub {y y' : E} (h : MemTateAlgebra K' w y) (h' : MemTateAlg
   rw [sub_eq_add_neg]
   exact memTateAlgebra_add hw h (memTateAlgebra_neg hw h')
 
-omit hw in
+omit hw [IsUltrametricDist E] [CompleteSpace E] in
 lemma memTateAlgebra_of_mem {c : E} (hc : c ∈ K') : MemTateAlgebra K' w c := ⟨_, memTateAlgebra_norm_of_mem hc⟩
 
 omit hw in

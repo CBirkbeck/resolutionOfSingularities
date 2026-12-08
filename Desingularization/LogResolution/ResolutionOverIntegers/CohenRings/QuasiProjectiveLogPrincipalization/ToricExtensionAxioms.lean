@@ -11,6 +11,7 @@ omit [IsDomain k] in
 theorem gradingProperties : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.GradingProperties k :=
   Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.gradingProperties_of_chartAxioms (k := k) (chartAxioms k)
 
+omit [IsDomain k] in
 theorem varietyProperties : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.VarietyProperties k :=
   Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.varietyProperties_of_gradingProperties (k := k) (chartAxioms k) (gradingProperties k)
 
@@ -34,6 +35,7 @@ theorem normalizedBlowupProperties [Fact (Desingularization.LogResolution.Existe
 theorem integralClosureInvariant [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IntegralClosureInvariant k :=
   Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.integralClosureInvariant_of_idealSheafProperties (k := k) (chartAxioms k) (gradingProperties k) (idealSheafProperties k) (normalizedBlowupProperties k)
 
+omit [IsDomain k] in
 theorem valuativeCriterion : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ValuativeCriterion k :=
   Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.valuativeCriterion_of_integralClosureProperties (k := k) (chartAxioms k) (integralClosureProperties k)
 
@@ -41,6 +43,7 @@ omit [IsDomain k] in
 theorem krullDomainProperty : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.KrullDomainProperty k :=
   Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.krullDomainProperty_of_chartAxioms (k := k) (chartAxioms k)
 
+omit [IsDomain k] in
 theorem valuativePointProperties : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ValuativePointProperties k :=
   Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.valuativePointProperties (k := k) (integralClosureProperties k)
 

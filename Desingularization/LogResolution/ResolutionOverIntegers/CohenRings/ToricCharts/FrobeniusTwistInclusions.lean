@@ -55,6 +55,7 @@ omit [CharP C p] in
 theorem frobeniusTwistIncludeLeft_mul_frobeniusTwistIncludeRight (c : C) (a : A) : frobeniusTwistIncludeLeft (p := p) A C c * frobeniusTwistIncludeRight (p := p) A C a = c ⊗ₜ[A] toFrobeniusTwist p a := by
   rw [frobeniusTwistIncludeLeft_apply, frobeniusTwistIncludeRight_apply, Algebra.TensorProduct.tmul_mul_tmul, mul_one, one_mul]
 
+omit [CharP C p] in
 theorem tmul_eq_frobeniusTwistIncludeLeft_mul (c : C) (a : FrobeniusTwist p A) :
     c ⊗ₜ[A] a = frobeniusTwistIncludeLeft (p := p) A C c * frobeniusTwistIncludeRight (p := p) A C (ofFrobeniusTwist p a) :=
   (frobeniusTwistIncludeLeft_mul_frobeniusTwistIncludeRight c (ofFrobeniusTwist p a)).symm

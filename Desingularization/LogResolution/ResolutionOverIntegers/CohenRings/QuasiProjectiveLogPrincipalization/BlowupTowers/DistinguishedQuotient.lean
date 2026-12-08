@@ -99,6 +99,7 @@ noncomputable def chartRingToDistinguishedQuotient (J : c.S →+* MvPowerSeries 
     c.S →+* MvPowerSeries (Fin c.n) (WittVector p O) ⧸ Ideal.span {distinguishedPowerSeries π₀ (rescaleByTeichmuller r h)} :=
   (Ideal.Quotient.mk _).comp ((rescaleByTeichmuller r).comp J)
 
+omit [CharP O p] [PerfectRing O p] in
 theorem chartRingToDistinguishedQuotient_eq_zero_of_mem_span (hJ : J (c.C.definingEquation p) = distinguishedPowerSeries π₀ h) : ∀ a ∈ Ideal.span {c.C.definingEquation p}, chartRingToDistinguishedQuotient c J r π₀ h a = 0 := by
   intro a ha
   obtain ⟨b, rfl⟩ := Ideal.mem_span_singleton'.1 ha

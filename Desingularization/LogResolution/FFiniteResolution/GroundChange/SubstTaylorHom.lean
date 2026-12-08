@@ -104,14 +104,17 @@ omit [Fact (Nat.Prime p)] in
 lemma substTaylorHom_apply (x : Y.T.KK) : substTaylorHom Y x = subst Y.T.lift (Y.T.taylor x) := by
   simp [substTaylorHom, coe_substAlgHom]
 
+omit [Fact (Nat.Prime p)] in
 lemma substTaylorHom_map_eq_expansion (h : K) : substTaylorHom Y ⟨η h, Y.T.L_le h⟩ = Y.T.H.ex ⟨h, trivial⟩ := by
   rw [substTaylorHom_apply]; exact Y.T.lift_L h
 
+omit [Fact (Nat.Prime p)] in
 lemma norm_coeff_substTaylorHom_le (x : Y.T.KK) (I) : ‖coeff I (substTaylorHom Y x)‖ ≤ ‖x‖ := by
   rw [substTaylorHom_apply]
   exact Desingularization.LogResolution.FiberSystems.TranslationComposition.norm_coeff_subst_le (fun a => (Y.T.lift_int a).2)
     (fun a => (Y.T.lift_int a).1) (norm_nonneg _) (Y.T.norm_coeff_taylor_le x) I
 
+omit [Fact (Nat.Prime p)] in
 lemma constantCoeff_substTaylorHom (x : Y.T.KK) : constantCoeff (substTaylorHom Y x) = x := by
   classical
   rw [substTaylorHom_apply, constantCoeff_subst (hasSubst_lift Y), finsum_eq_single _ 0]
@@ -129,6 +132,7 @@ omit [Fact (Nat.Prime p)] in
 lemma constantCoeff_baseSeries (i : Fin j) : constantCoeff (Y.T.st i) = 0 := by
   rw [Y.T.st_eq, map_sub, Y.T.constantCoeff_taylor, constantCoeff_C, sub_self]
 
+omit [Fact (Nat.Prime p)] in
 lemma substTaylorHom_coeffField (x : Y.T.K') : substTaylorHom Y ⟨x, Y.T.le₂ x.2⟩ = (C (x : P) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries (n - j) P) := by
   rw [substTaylorHom_apply, Y.tay'_eq, subst_comp_subst_apply (hasSubst_of_constantCoeff_zero (constantCoeff_baseSeries Y))
     (hasSubst_lift Y)]
@@ -152,6 +156,7 @@ omit [Fact (Nat.Prime p)] in
 lemma substTaylorExtByZero_mul {x y : P} (hx : x ∈ Y.T.KK) (hy : y ∈ Y.T.KK) : substTaylorExtByZero Y (x * y) = substTaylorExtByZero Y x * substTaylorExtByZero Y y := by
   rw [substTaylorExtByZero, dite_eq_left (Y.T.KK.mul_mem hx hy), substTaylorExtByZero, dite_eq_left hx, substTaylorExtByZero, dite_eq_left hy, ← map_mul]; rfl
 
+omit [Fact (Nat.Prime p)] in
 lemma substTaylorExtByZero_sum {ι : Type*} [Fintype ι] (f : ι → P) (hf : ∀ i, f i ∈ Y.T.KK) :
     substTaylorExtByZero Y (∑ i, f i) = ∑ i, substTaylorExtByZero Y (f i) := by
   set g : ι → Y.T.KK := fun i => ⟨f i, hf i⟩

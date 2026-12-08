@@ -40,6 +40,7 @@ theorem map_inv_of_isUnitIn {x : η} (hu : IsUnitIn η (x : L)) : ρ ⟨(x : L)�
   rw [map_mul, map_one] at h2
   exact eq_inv_of_mul_eq_one_right h2
 
+omit [FaithfulSMul k L] [FaithfulSMul k L'] in
 theorem isUnitIn_preimage (hker : ∀ x : η, ρ x = 0 ↔ ¬ IsUnitIn η (x : L)) {S : Subalgebra k L'} {x : η} (h : IsUnitIn S (ρ x)) :
     IsUnitIn (preimage η ρ S) (x : L) := by
   have hu := isUnitIn_of_ne_zero hker h.2.1
@@ -57,6 +58,7 @@ theorem isLocalSubalgebra_preimage (hker : ∀ x : η, ρ x = 0 ↔ ¬ IsUnitIn 
     have : IsUnitIn S (ρ (1 - x)) := by rwa [map_sub, map_one]
     simpa using isUnitIn_preimage hker this
 
+omit [FaithfulSMul k L] [FaithfulSMul k L'] in
 theorem not_isUnitIn_preimage {S : Subalgebra k L'} {x : η} (hx : (x : L) ∈ preimage η ρ S) (hn : ¬ IsUnitIn S (ρ x)) :
     ¬ IsUnitIn (preimage η ρ S) (x : L) := by
   rintro ⟨-, h0, hi⟩

@@ -8,6 +8,7 @@ universe u
 
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem cubeTaylorMapsSubstitution_of_taylorBallProperties (hB : SubalgebraSpectrumProperties k) (hNF : NormalizationFinite k) (hSA : CoeffSpanProperties k) (hDeformationExtension : DeformationExtensionProperties k) (hK : CoeffPreservationProperties k)
     (hLogChartBallPresentationProps : LogChartBallPresentationProperties k) (hST : LogSubmersiveTaylorSubstitution k) : CubeTaylorMapsSubstitution k := by
   intro K K' _ _ _ _ i ι _ v N R π g π' hQ hR hg hg0 hπ R' hR's hd hπ' C₀ C' τ τ' hτ0 hτT hτ'0 hτ'T

@@ -7,6 +7,7 @@ variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [Perfect
 variable {Λ K Kh : Type u} [CommRing Λ] [Field K] [Field Kh] [Algebra Λ K] [Algebra Λ Kh] [Algebra K Kh]
   [IsScalarTower Λ K Kh] [FaithfulSMul Λ K] [FaithfulSMul Λ Kh] {mm : ℕ} {tt : Fin mm → Λ}
 
+omit [FaithfulSMul Λ Kh] in
 theorem one_notMem_pullToExtension (hVar : VarietyProperties Λ) (hId : IdealSheafProperties Λ) (hPt : ValuativePointProperties Λ) {V : PerfectCompleteValuation p O} {jj : ℕ}
     (F : EquivariantBoundaryVariety Λ K jj) {P : UntiltPoint V Λ K tt} {Ph : UntiltPoint V Λ Kh tt} (hq : IsImageUntiltPoint P Ph) {w : LocalSeminorm Λ K} {wh : LocalSeminorm Λ Kh}
     (hPw : P.LiesOver w) (hPhw : Ph.LiesOver wh) {R : Subalgebra Λ K} (hRX : R ∈ F.X) (hRz : (1 : K) ∉ pullback F.X F.π R)

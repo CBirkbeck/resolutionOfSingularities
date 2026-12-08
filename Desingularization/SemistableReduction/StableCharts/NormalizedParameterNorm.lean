@@ -24,6 +24,7 @@ theorem nnnorm_normalizedParameter_eq_inv_parameterNorm (Y : PushedEmbedding X) 
   obtain ⟨hu, hs, -⟩ := nnnorm_pushedEmbedding_variables Y
   simp [normalizedParameter, nnNorm_div, hu, hs i]
 
+omit [CompleteSpace Ω] in
 theorem nnnorm_normalizedParameter_le_radius (Y : PushedEmbedding X) (i : Fin X.e) : ‖normalizedParameter Y i‖₊ ≤ X.ρ := by
   rw [nnnorm_normalizedParameter_eq_inv_parameterNorm]
   have h := Y.ru_gt

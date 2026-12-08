@@ -122,6 +122,7 @@ theorem movePreservesIndex_of_isResiduallyTrivial (hC : IsAttachedSystem T S) (t
   rw [hj4, ← hj2, ite_eq_left rfl, ← map_sub, hj1, hj2, hQ f, normAbsoluteValue_apply]
   exact hΦ f f.2 (by simpa using hf)
 
+omit [∀ i, IsUltrametricDist (E i)] in
 theorem movesCompose_of_hasGroupLaw (hC : IsAttachedSystem T S) (t : I) {κg : Subfield (Desingularization.AbsorbingWords.RealHahnSeries κ)} {a : Fin N → Desingularization.AbsorbingWords.RealHahnSeries κ} (Φ : AutomorphismFamily κg K a)
     (hΦ : Φ.HasGroupLaw) (hT : ∀ {b a' Q Q'}, (T t).IsTransformedEmbedding b a' Q Q' → Φ.MovesTo b a' Q Q')
     (htr : ∀ Q ∈ Desingularization.AbsorbingWords.pointsOver k κ (normAbsoluteValue K), HasResidueMap ι₀ Q → ∃ g : Desingularization.AbsorbingWords.isometricAut k (Desingularization.AbsorbingWords.RealHahnSeries κ), ∀ f : K, (g : Desingularization.AbsorbingWords.RealHahnSeries κ ≃ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ) f = Q f) :

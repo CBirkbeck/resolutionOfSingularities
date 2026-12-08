@@ -8,6 +8,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k] {K : Type u} [Field K] [Algebra k K] {j : ℕ} {F : TorusVarietyWithBoundary k K j}
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem mulIdeal_eq_mul_idealNorm_of_principal (L : CommutativeAlgebraHypotheses k) (FC : FamilyHypotheses k) (T : DerivNormAndBallSupViaTaylor k) {s J g : IdealSheaf k K} (hs : F.IsAdmissibleIdeal F.X s)
     (hJ : F.IsAdmissibleIdeal F.X J) {w : SeminormPoint k K} (hw : w ∈ F.tube F.X) (hg : IsLogRegularAtCenter F s w) (hπ : BoundaryIdealPrincipal F)
     (hgq : F.IsAdmissibleIdeal F.X g) (hpr : IsPrincipalAtCenter F s g w) :

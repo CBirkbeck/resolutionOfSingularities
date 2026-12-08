@@ -52,6 +52,7 @@ lemma fiberCoeff_extendedCombination {r : ℕ} (c : Fin r → Desingularization.
   rw [← linearMapFiberCoeff_apply, map_sum]
   exact Finset.sum_congr rfl fun s _ => by rw [linearMapFiberCoeff_apply, fiberCoeff_extendVars_mul_eq_mul]
 
+omit [CompleteSpace P] in
 lemma tensorSupNorm_le_iff {r : ℕ} {c : Fin r → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hc : ∀ s, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (c s)) (h : Fin r → S.M) (ρ : ℝ) :
     tensorSupNorm S hj c h ≤ ρ ↔ ∀ I, Desingularization.NonarchimedeanAnalysis.supNorm (∑ s, c s * frameCoeff hj (S.Φ (h s)) I) ≤ ρ := by
   have hE := isBounded_extendedCombination (S := S) (hj := hj) hc h

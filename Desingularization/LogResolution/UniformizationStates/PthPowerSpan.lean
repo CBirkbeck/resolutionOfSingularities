@@ -71,6 +71,7 @@ lemma mul_mem_pthPowerSpan (hw : ∀ m, w m ∈ F0) {x y : M} (hx : x ∈ pthPow
   rw [this]
   exact mul_pow_mem_pthPowerSpan (prod_pow_mem_pthPowerSpan hw _) (F0.mul_mem (ha I) (hb J))
 
+omit [CharP M p] in
 lemma one_mem_pthPowerSpan (hw : ∀ m, w m ∈ F0) : (1 : M) ∈ pthPowerSpan (p := p) F0 w := by
   simpa using prod_pow_mem_pthPowerSpan (p := p) hw (fun _ => 0)
 

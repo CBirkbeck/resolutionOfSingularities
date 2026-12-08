@@ -46,6 +46,7 @@ theorem trdeg_eq_effectiveDim_add_rank (L : CommutativeAlgebraHypotheses k) (A :
 end RankLEForAll
 
 open Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending.RankLEForAll in
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem rankLEForAll_of_orderCalculus (L : CommutativeAlgebraHypotheses k) (_C : OrderCalculus k) : RankLEForAll k := by
   intro A w hw r a b hab hli
   choose f hfR hf hfpos using fun l => exists_mem_support_idealNorm_eq_of_isStable L A (hab l).1 hw.1

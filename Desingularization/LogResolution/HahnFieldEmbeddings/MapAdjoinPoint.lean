@@ -142,6 +142,7 @@ theorem mapAdjoinPoint_adjoinEquivMap (hT : ∀ h ∈ H₀, φ h ∈ T) (Γ : T 
   rw [AlgEquiv.symm_apply_apply]
   rfl
 
+omit [IsUltrametricDist Ω] [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem norm_mapAdjoinPoint_sub_lt_one (hT : ∀ h ∈ H₀, φ h ∈ T) (Γ : T →ₐ[k] Ω)
     (hΓ : ∀ (f : L) (hf : φ f ∈ T), ‖Γ ⟨φ f, hf⟩ - ϑ f‖ < 1) (b : (Algebra.adjoin k (H₀ : Set L)).map ϑ) :
     ‖mapAdjoinPoint φ ϑ H₀ T hT Γ b - b‖ < 1 := by

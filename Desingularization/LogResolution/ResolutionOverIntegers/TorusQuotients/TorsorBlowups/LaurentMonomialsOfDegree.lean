@@ -34,6 +34,7 @@ theorem mul_mem_spanLaurentMonomialsOfDegree_add (hT0 : T ≠ 0) {n m : ℤ} {x 
   | add a b _ _ ha hb => rw [add_mul]; exact Submodule.add_mem _ ha hb
   | smul c a _ ha => rw [smul_mul_assoc]; exact Submodule.smul_mem _ c ha
 
+omit [Algebra k K] [IsScalarTower k K K'] in
 theorem mul_mem_iSup_spanLaurentMonomialsOfDegree (hT0 : T ≠ 0) {x y : K'} (hx : x ∈ ⨆ n, spanLaurentMonomialsOfDegree K T S R' B₀ n) (hy : y ∈ ⨆ n, spanLaurentMonomialsOfDegree K T S R' B₀ n) :
     x * y ∈ ⨆ n, spanLaurentMonomialsOfDegree K T S R' B₀ n := by
   induction hx using Submodule.iSup_induction' with

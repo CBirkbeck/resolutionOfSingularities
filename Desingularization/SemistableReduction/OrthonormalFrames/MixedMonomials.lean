@@ -28,6 +28,7 @@ lemma norm_subfieldMonomial_le_one (u : Fin j → K') (hO : Desingularization.No
   rw [norm_pow]
   exact pow_le_one₀ (norm_nonneg _) (norm_pBasis_apply_le_one u hO i)
 
+omit [IsUltrametricDist E] [CompleteSpace E] [CharP E p] in
 lemma norm_mixedMonomial_le_one (u : Fin j → K') (hO : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p u) {w : Fin m → E} (hw : ∀ k, ‖w k‖ ≤ 1)
     (α : (Fin j → Fin p) × (Fin m → Fin p)) : ‖mixedMonomial u w α‖ ≤ 1 := by
   unfold mixedMonomial

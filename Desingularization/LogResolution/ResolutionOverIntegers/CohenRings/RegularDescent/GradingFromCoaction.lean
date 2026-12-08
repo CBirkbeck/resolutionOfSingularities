@@ -64,6 +64,7 @@ theorem coeff_mem_weightPiece (hco : IsCoassociative ρ) (b : B) (l : G) : (ρ b
   · subst h; simp
   · rw [ite_eq_right h, ite_eq_right (Ne.symm h)]
 
+omit [DecidableEq G] in
 theorem sum_coeff_eq_of_isCounital (hε : IsCounital ρ) (b : B) : (ρ b).coeff.sum (fun _ c => c) = b := by
   rw [← counit_eq_sum, hε b]
 

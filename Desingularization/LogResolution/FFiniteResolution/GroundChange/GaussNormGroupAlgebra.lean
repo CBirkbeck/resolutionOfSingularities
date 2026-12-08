@@ -59,6 +59,7 @@ lemma gaussNorm_single (γ : ℝ) (b : N) : gaussNorm (AddMonoidAlgebra.single �
   · have := weightedCoeff_le_gaussNorm (AddMonoidAlgebra.single γ b) γ
     rwa [weightedCoeff_single, ite_eq_left rfl] at this
 
+omit [IsUltrametricDist N] in
 lemma gaussNorm_one : gaussNorm (1 : AddMonoidAlgebra N ℝ) = 1 := by
   rw [AddMonoidAlgebra.one_def, gaussNorm_single, expWeight_zero]; simp
 
@@ -108,6 +109,7 @@ lemma gaussNorm_mul_le (f g : AddMonoidAlgebra N ℝ) : gaussNorm (f * g) ≤ ga
       _ ≤ gaussNorm f * gaussNorm g := mul_le_mul' (weightedCoeff_le_gaussNorm f _) (weightedCoeff_le_gaussNorm g _)
   · simp
 
+omit [IsUltrametricDist N] in
 lemma exists_weightedCoeff_eq_gaussNorm (f : AddMonoidAlgebra N ℝ) (hf : f ≠ 0) :
     ∃ a0, weightedCoeff f a0 = gaussNorm f ∧ ∀ a, a0 < a → weightedCoeff f a < gaussNorm f := by
   have hc : f.coeff ≠ 0 := fun h => hf (AddMonoidAlgebra.coeff_injective (by rw [h]; rfl))
@@ -124,6 +126,7 @@ lemma exists_weightedCoeff_eq_gaussNorm (f : AddMonoidAlgebra N ℝ) (hf : f ≠
     have h0 : weightedCoeff f a = 0 := by simp [weightedCoeff, hs]
     rw [h0] at he; exact (gaussNorm_pos hf).ne he
 
+omit [IsUltrametricDist N] in
 lemma mem_support_of_weightedCoeff_eq_gaussNorm {f : AddMonoidAlgebra N ℝ} (hf : f ≠ 0) {a0 : ℝ} (h : weightedCoeff f a0 = gaussNorm f) :
     a0 ∈ f.coeff.support := by
   rw [Finsupp.mem_support_iff]
@@ -184,6 +187,7 @@ lemma gaussNorm_mul (f g : AddMonoidAlgebra N ℝ) : gaussNorm (f * g) = gaussNo
     rw [hcoef, IsUltrametricDist.nnNorm_add_eq_max_of_nnNorm_ne_nnNorm hne.ne', max_eq_left hne.le, hT0]
   rw [← hx]; exact weightedCoeff_le_gaussNorm _ _
 
+omit [IsUltrametricDist N] in
 lemma gaussNorm_eq_zero {f : AddMonoidAlgebra N ℝ} : gaussNorm f = 0 ↔ f = 0 :=
   ⟨fun h => by_contra fun hf => (gaussNorm_pos hf).ne' h, fun h => by rw [h, gaussNorm_zero]⟩
 

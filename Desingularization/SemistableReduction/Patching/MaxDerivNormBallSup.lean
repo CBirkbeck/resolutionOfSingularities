@@ -37,6 +37,7 @@ theorem exists_mem_pullback_toFun_eq_idealNorm (H : Hypotheses k) {R₀ R : Suba
   rw [C.pullback_eq_span hcn.2 (C.le_of_isCenterInBlowup hcn)]
   exact ⟨f, Submodule.subset_span hf, e⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem modelBoundsTaylorNorm_iff (L : LocalAlgebraInputs k) (T : TaylorMapComputesDerivNormAndBallSup k) {s J : Desingularization.LogRegularModels.IdealSheaf k K} (hs : F.IsAdmissibleIdeal F.X s) (hJ : F.IsAdmissibleIdeal F.X J) {w : Desingularization.LogRegularModels.SeminormPoint k K}
     (hw : w ∈ F.tube F.X) : ModelBoundsTaylorNorm F s J w ↔ IsLogRegularAtCenterOnBlowup F s w ∧ ballSup F s J 1 w ≤ Desingularization.LogRegularModels.idealNorm F.X J w := by
   constructor
@@ -59,6 +60,7 @@ theorem modelBoundsTaylorNorm_iff (L : LocalAlgebraInputs k) (T : TaylorMapCompu
     have := ((T K j F s J hs hJ w hw R hcn c τ h0 hT).2 1 zero_le_one le_rfl).1 f hf d
     rwa [one_pow, mul_one] at this
 
+omit [Desingularization.PerfectBaseField k] in
 theorem maxDerivNorm_ballSup_of_isGoodAtCenter (L : LocalAlgebraInputs k) (T : TaylorMapComputesDerivNormAndBallSup k) {s J : Desingularization.LogRegularModels.IdealSheaf k K} (hs : F.IsAdmissibleIdeal F.X s) (hJ : F.IsAdmissibleIdeal F.X J) {w : Desingularization.LogRegularModels.SeminormPoint k K}
     (hw : w ∈ F.tube F.X) (hg : IsLogRegularAtCenterOnBlowup F s w) :
     maxDerivNorm F s J 0 w = Desingularization.LogRegularModels.idealNorm F.X J w ∧ 0 < Desingularization.LogRegularModels.idealNorm F.X J w ∧ Monotone (fun n => maxDerivNorm F s J n w) ∧

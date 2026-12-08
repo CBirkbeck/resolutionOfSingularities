@@ -68,6 +68,7 @@ theorem piece_mem_of_sum_mem_of_le_homogeneousPart (G : TorusGrading k K j) {N :
   simp only [hl, ite_true, sub_eq_zero] at this
   rw [this]; exact (hd l).2
 
+omit [FaithfulSMul k K] in
 theorem span_le_homogeneousPart (G : TorusGrading k K j) {A : Subalgebra k K} {S : Set K} (hA : G.IsHomogeneous A)
     (hS : ∀ f ∈ S, IsHomogeneous G f) :
     (Submodule.span A S).restrictScalars k ≤ homogeneousPart G ((Submodule.span A S).restrictScalars k) := by
@@ -114,6 +115,7 @@ theorem exists_finite_isHomogeneous_adjoin_eq_of_fg (G : TorusGrading k K j) {A 
       obtain ⟨x, l, -, rfl⟩ := hf
       exact (hc x l).2
 
+omit [FaithfulSMul k K] in
 theorem isHomogeneous_adjoin_union (G : TorusGrading k K j) {A : Subalgebra k K} {S : Set K} (hA : G.IsHomogeneous A)
     (hS : ∀ f ∈ S, IsHomogeneous G f) : G.IsHomogeneous (Algebra.adjoin k ((A : Set K) ∪ S)) := by
   intro x hx

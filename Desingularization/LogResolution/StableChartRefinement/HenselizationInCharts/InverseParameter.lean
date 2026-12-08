@@ -54,11 +54,13 @@ theorem nnnorm_one_add_lawConst_mul_eq_one : ‖1 + (A.lawc : Ω) * ((z' : Ω) *
   exact max_eq_left h.le
 
 include hG hz in
+omit [CompleteSpace Ω] in
 theorem nnnorm_inverseParameter_le : ‖inverseParameter A z' j (a := a)‖₊ ≤ ‖(z' : Ω)‖₊ := by
   unfold inverseParameter
   rw [nnNorm_div, nnNorm_neg, nnnorm_one_add_lawConst_mul_eq_one A hG z' j hz, div_one, nnnorm_mul_coord_eq hG]
 
 include hG hz in
+omit [CompleteSpace Ω] in
 theorem inverseParameter_law_eq_zero : inverseParameter A z' j (a := a) + (z' : Ω) * a j + (A.lawc : Ω) * inverseParameter A z' j (a := a) * ((z' : Ω) * a j) = 0 := by
   have h1 : (1 + (A.lawc : Ω) * ((z' : Ω) * a j)) ≠ 0 := by
     intro h; have := nnnorm_one_add_lawConst_mul_eq_one A hG z' j hz; rw [h, nnNorm_zero] at this; exact zero_ne_one this

@@ -32,6 +32,7 @@ lemma hasSubst_baseToAll_coordChange : HasSubst (fun i => baseToAll hj (Y.w i)) 
 omit [Fact (Nat.Prime p)] [CharP P p] in
 lemma hasSubst_coordSeries : HasSubst Y.c := hasSubst_of_constantCoeff_zero fun m => (Y.c_int m).2
 
+omit [Fact (Nat.Prime p)] [CharP P p] in
 lemma baseToAll_subst_coordChange (G : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : baseToAll hj (subst Y.w G) = subst (fun i => baseToAll hj (Y.w i)) G := by
   unfold baseToAll
   rw [subst_comp_subst_apply (hasSubst_coordChange Y) (hasSubst_X_castLE hj)]

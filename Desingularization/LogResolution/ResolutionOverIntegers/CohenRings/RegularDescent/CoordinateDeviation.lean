@@ -23,6 +23,7 @@ theorem constantCoeff_coordDeviation (C : StrictLogChart p n S) (C' : StrictLogC
   · rw [map_sub, hJ'.1, MvPowerSeries.algebraMap_apply, Algebra.algebraMap_self,
       RingHom.id_apply, constantCoeff_C, sub_self]
 
+omit [CharP O p] [PerfectRing O p] in
 theorem formalExpansion_toRingHom_coord_eq_add_coordDeviation (C : StrictLogChart p n S) (C' : StrictLogChart p n' S') (L : LogLift p C C') (j' : S' →+* WittVector p O)
     (J' : S' →+* MvPowerSeries (Fin n') (WittVector p O)) (hJ' : IsFormalExpansionMap C' j' J') (i : Fin n) :
     J' (L.Φ (C.coord i)) = algebraMap (WittVector p O) _ (j' (L.Φ (C.coord i))) +

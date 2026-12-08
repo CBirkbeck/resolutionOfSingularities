@@ -43,6 +43,7 @@ theorem subset_of_isCoherentIdeal {X : PointSpace k K} {π₀ : IdealSheaf k K} 
   rw [hS R hRA]
   exact spanIn_subset_self (hSA.trans (le_of_mem_spec hRA))
 
+omit [FaithfulSMul k K] in
 theorem pullback_subset {X : PointSpace k K} {π₀ : IdealSheaf k K} (hX : IsNormalVariety X) (hπ : IsCoherentIdeal X π₀) (R : Subalgebra k K) :
     pullback X π₀ R ⊆ R := by
   apply spanIn_subset_self

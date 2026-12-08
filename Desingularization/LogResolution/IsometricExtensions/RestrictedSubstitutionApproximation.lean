@@ -71,6 +71,7 @@ lemma exists_isRestricted_subst_eq_of_approx [CompleteSpace P] {hv : Fin m → M
 section
 variable {τ : Fin m → MvPowerSeries (Fin m) P}
 
+omit [IsUltrametricDist P] in
 lemma constantCoeff_subst_of_constantCoeff_eq_zero (h0 : ∀ l, constantCoeff (τ l) = 0) (f : MvPowerSeries (Fin m) P) :
     constantCoeff (subst τ f) = constantCoeff f := by
   classical
@@ -101,6 +102,7 @@ omit [IsUltrametricDist P] in
 lemma monomialSubst_single_one (c : Fin m) : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst τ (Finsupp.single c 1) = τ c := by
   simp [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst, Finsupp.prod_single_index]
 
+omit [IsUltrametricDist P] in
 lemma coeff_single_one_subst (h0 : ∀ l, constantCoeff (τ l) = 0) (f : MvPowerSeries (Fin m) P)
     (b : Fin m) : coeff (Finsupp.single b 1) (subst τ f) =
       ∑ c, coeff (Finsupp.single c 1) f * coeff (Finsupp.single b 1) (τ c) := by

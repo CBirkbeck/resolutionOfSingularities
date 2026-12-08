@@ -248,6 +248,7 @@ theorem isMonomialInCompletion_pow (R : Subring Ω) (hw : ∀ x : R, w (x : Ω) 
   | zero => simpa using isMonomialInCompletion_one w R x
   | succ n ih => rw [pow_succ]; exact isMonomialInCompletion_mul w R hw x hx0 ih hm
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem isMonomialInCompletion_of_mul_eq_pow {κ : Subfield Ω} (K : IntermediateField κ Ω) {N : ℕ} {τ : Fin N → Ω}
     (d : RegularLocalChartData p w κ τ) (hF : CompletionIsRegularInClosure p w K d) {β ε δ : Ω}
     (hβ : IsMonomialInCompletion w d.R.toSubring (fun i => ((d.x i : d.R) : Ω)) β) (hβ0 : β ≠ 0)

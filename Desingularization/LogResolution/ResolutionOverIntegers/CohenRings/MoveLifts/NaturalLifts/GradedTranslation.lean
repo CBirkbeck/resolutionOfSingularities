@@ -71,6 +71,7 @@ theorem psiM_toTarget_chartMap_eq_zero (s : S) (hs : s ∈ C.completionIdeal) : 
   rw [reductionMap_apply, G.hmod_s, show (Ideal.Quotient.mk _ s : QuotientPMonomial p C) = 0 from Ideal.Quotient.eq_zero_iff_mem.2 hs,
     map_zero, map_zero]
 
+omit [Fact (Nat.Prime p)] in
 theorem span_le_ker_reductionMap_comp : Ideal.span {(p : S₁), G.ι₁ C.monomial} ≤
     RingHom.ker ((reductionMap G).comp (G.φ.comp (Ideal.Quotient.mk (Ideal.span {G.FFn})))) := by
   rw [Ideal.span_le]

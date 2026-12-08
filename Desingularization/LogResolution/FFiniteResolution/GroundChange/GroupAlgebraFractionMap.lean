@@ -172,6 +172,7 @@ lemma norm_groupAlgebraHomSource_eq (hσ : ∀ x, ‖σ x‖ = ‖(x : A)‖) (h
     _ = ⨆ i, ‖σ (x.coeff (γ i))‖ * Real.exp (γ i) := by simp_rw [hσ]
     _ = _ := h2.symm
 
+omit [IsUltrametricDist A] in
 lemma groupAlgebraHomSource_eq_iff (hσ : ∀ x, ‖σ x‖ = ‖(x : A)‖) (hGA : IsGaussSection K πA) (hGB : IsGaussSection σ.fieldRange πB)
     (x y : AddMonoidAlgebra K ℝ) : groupAlgebraHomSource K πA x = groupAlgebraHomSource K πA y ↔ groupAlgebraHomTarget K πB σ x = groupAlgebraHomTarget K πB σ y := by
   rw [← sub_eq_zero, ← map_sub, ← norm_eq_zero, norm_groupAlgebraHomSource_eq hσ hGA hGB, norm_eq_zero, map_sub, sub_eq_zero]
@@ -201,6 +202,7 @@ variable (hσ : ∀ x, ‖σ x‖ = ‖(x : A)‖) (hGA : IsGaussSection K πA) 
   (L : Subfield A) (hL : ∀ x ∈ L, ∃ f g : AddMonoidAlgebra K ℝ, groupAlgebraHomSource K πA g ≠ 0 ∧ x = groupAlgebraHomSource K πA f / groupAlgebraHomSource K πA g)
 include hσ hGA hGB
 
+omit [IsUltrametricDist A] in
 lemma groupAlgebraHomTarget_ne_zero (g : AddMonoidAlgebra K ℝ) (hg : groupAlgebraHomSource K πA g ≠ 0) : groupAlgebraHomTarget K πB σ g ≠ 0 := by
   rw [← norm_ne_zero_iff, ← norm_groupAlgebraHomSource_eq hσ hGA hGB]; exact norm_ne_zero_iff.2 hg
 

@@ -50,6 +50,7 @@ theorem spanIn_subset_spanIn {R : Subalgebra Λ K} {S T : Set K} (h : S ⊆ span
   unfold spanIn
   exact Submodule.span_le.2 h
 
+omit [FaithfulSMul Λ K] in
 theorem spanIn_spanIn {R E : Subalgebra Λ K} (h : R ≤ E) (T : Set K) :
     spanIn E (spanIn R T) = spanIn E T := by
   apply le_antisymm

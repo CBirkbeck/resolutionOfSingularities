@@ -43,12 +43,14 @@ lemma evalFrame_coe {m : ℕ} (ι : E →+* Pf) (x : Fin m → Pf) (Q : MvPolyno
     evalFrame ι x (Q : MvPowerSeries (Fin m) E) = MvPolynomial.eval₂ ι x Q := by
   rw [evalFrame_eq_evalSeriesVia, evalSeriesVia_coe]
 
+omit [IsUltrametricDist E] [IsUltrametricDist Pf] in
 lemma evalFrame_C {m : ℕ} (ι : E →+* Pf) (x : Fin m → Pf) (c : E) : evalFrame ι x (C c) = ι c := by
   rw [← MvPolynomial.coe_C, evalFrame_coe, MvPolynomial.eval₂_C]
 
 lemma evalFrame_one {m : ℕ} (ι : E →+* Pf) (x : Fin m → Pf) : evalFrame ι x 1 = 1 := by
   have := evalFrame_C ι x 1; rwa [map_one, map_one] at this
 
+omit [IsUltrametricDist E] [IsUltrametricDist Pf] in
 lemma evalFrame_X {m : ℕ} (ι : E →+* Pf) (x : Fin m → Pf) (l : Fin m) : evalFrame ι x (X l) = x l := by
   rw [← MvPolynomial.coe_X, evalFrame_coe, MvPolynomial.eval₂_X]
 
@@ -128,6 +130,7 @@ lemma setYZeroRingHom_X_inr (r : Fin M1) : setYZeroRingHom (m := m) (X (Sum.inr 
 omit [IsUltrametricDist E] in
 lemma setYZeroRingHom_C (c : E) : setYZeroRingHom (m := m) (M1 := M1) (C c) = C c := killCompl_C (R := E) c
 
+omit [IsUltrametricDist E] in
 lemma isRestricted_frameCoord (l : Fin m) : Desingularization.NonarchimedeanAnalysis.IsRestricted (frameCoord l : MvPowerSeries (Fin m) E) := by
   unfold frameCoord; split_ifs
   · exact isRestricted_one

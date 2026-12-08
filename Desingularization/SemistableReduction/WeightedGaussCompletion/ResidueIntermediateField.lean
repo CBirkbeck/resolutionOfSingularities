@@ -15,6 +15,7 @@ variable (S : SimpleRootSetup K)
 
 noncomputable abbrev perfectResidueField : Subfield (Desingularization.NonarchimedeanAnalysis.NormResidueField K) := residueSubfield S.P
 
+omit [IsUltrametricDist K] [CompleteSpace K] in
 theorem perfectSubfield_le_compositumClosureAdjoinRoot : S.P ≤ S.compositumClosureAdjoinRoot := fun _ hx => S.compositum_le_compositumClosureAdjoinRoot (S.perfectSubfield_le_compositum hx)
 
 noncomputable def residueIntermediateField : IntermediateField S.perfectResidueField (Desingularization.NonarchimedeanAnalysis.NormResidueField K) :=

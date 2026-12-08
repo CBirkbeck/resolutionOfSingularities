@@ -10,6 +10,7 @@ variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 variable {K K' : Type u} [Field K] [Algebra k K] [Field K'] [Algebra k K']
 variable (i : K →ₐ[k] K')
 
+omit [Desingularization.PerfectBaseField k] in
 theorem preservesCoeffs_adjoin_image_union (hSA : CoeffSpanProperties k) (hK : CoeffPreservationProperties k) {σ υ : Type} [Finite σ] {R : Subalgebra k K} {q₀ : SeriesAlgHom k K σ}
     (hq0 : PreservesCoeffs q₀ (R : Set K)) {p : K} (hps : MapsToUnitMultiple (R : Set K) q₀ p) (v : υ → K') (N : υ → ℕ)
     (hv0 : ∀ a, v a ≠ 0) (q : SeriesAlgHom k K' (σ ⊕ υ)) (hqi : ∀ f, q (i f) = renameInlMap i σ υ (q₀ f))

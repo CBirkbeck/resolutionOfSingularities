@@ -61,6 +61,7 @@ theorem exists_isRpow_idealNorm_rpow (w : LocalSeminorm k K) (t : ℝ) (ht : 0 <
       rw [this, Real.sSup_empty]
     rw [e1 _ fun R c => (rpowPoint_isCentredAt_iff w t ht R).1 c, e1 w fun _ c => c, Real.zero_rpow ht.ne']
 
+omit [FaithfulSMul k K] in
 theorem mem_iff_not_isUnitIn_localizationAt {A : Subalgebra k K} {p : Ideal A} (hp : p.IsPrime) (a : A) :
     a ∈ p ↔ ¬ IsUnitIn (localizationAt A p) (a : K) := by
   constructor

@@ -26,6 +26,7 @@ theorem isDominatedAt_powIdeal (C : OrderCalculus k) {A : LocalizedFrame k} {s a
     exact o.2.2.2.1.2 (o.2.2.2.2.1 h)
   · exact (o.2.2.1 n hn).2 h
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isDominatedAt_powMulBoundaryPow (C : OrderCalculus k) {A : LocalizedFrame k} {s a : IdealSheaf k A.K} (hs : A.IsStable s) (ha : A.IsStable a) {w : A.Point}
     (hw : w ∈ A.F.tube A.space) (h : A.IsDominatedAt s a w) (N U : ℕ) : A.IsDominatedAt s (powMulBoundaryPow A.F a N U) w := by
   have st := C.see.st A

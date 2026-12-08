@@ -48,6 +48,7 @@ lemma supp_pow_and_sub_of_supp_sub (h0 : ∀ m, constantCoeff (ε m) = 0) (h0' :
     simp only [pow_succ]
     exact supp_mul_and_sub_of_supp_sub ih.1 ih.2.1 ih.2.2 (supp_one_of_constantCoeff_eq_zero (h0 a)) (supp_one_of_constantCoeff_eq_zero (h0' a)) (hd a)
 
+omit [IsUltrametricDist K] in
 lemma supp_monoS_and_sub_of_supp_sub (h0 : ∀ m, constantCoeff (ε m) = 0) (h0' : ∀ m, constantCoeff (ε' m) = 0)
     (hd : ∀ m, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast (N + 1) (ε m - ε' m)) (I : Fin j →₀ ℕ) :
     Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast I.degree (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst ε I) ∧ Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast I.degree (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst ε' I) ∧

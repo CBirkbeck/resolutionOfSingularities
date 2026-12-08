@@ -15,6 +15,7 @@ section
 variable {k K KH : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] [Field KH] [Algebra k KH]
   {O : Subalgebra k K} {ρ : O →ₐ[k] KH}
 
+omit [FaithfulSMul k K] in
 theorem exists_dominates_residueSubalgebra_of_mem_normalizedClosure (hρ : IsResidueMap O ρ) {W : PointSpace k K} {S0 : Subalgebra k KH} (hS0 : S0 ∈ normalizedClosure W O ρ) :
     ∃ R1 ∈ W, R1 ≤ O ∧ Dominates S0 (residueSubalgebra O ρ R1) := by
   obtain ⟨chart, -, hA0W, hA0O, Q0, hQ0, rfl⟩ := hS0
@@ -37,6 +38,7 @@ namespace Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModifi
 
 variable {p : Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.CohenPowerSeriesBase.{u}} [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))]
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] in
 theorem isTubeNeighborhood_componentPart (hN : ResidueImageIntegrallyClosedOffBoundary.{u} p) (hQ : PullbackAlongIsCoherentCosupported.{u} p) {K : Type u} [Field K] [Algebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K]
     [FaithfulSMul (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K] (F : EquivariantBoundaryVariety (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K 0) (hF : IsAdmissibleFrame p true F) {m : ℕ}
     (D : Fin (m + 1) → Set (Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K)) (hD : Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.IsDivisorData F D) (hDS : IsFiberSaturated F D)

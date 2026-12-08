@@ -69,6 +69,7 @@ theorem isUnitIn_localizationAt_adjoinPrime_algebraMap_iff [p₀.IsPrime] (a : A
   rw [← mem_adjoinPrime_algebraMap_iff A hind p₀ a]
   exact isUnitIn_localizationAt_adjoinPrime_iff A hind p₀ ⟨_, algebraMap_mem_polynomialChart A v a⟩
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem comapBase_localizationAt_adjoinPrime_dominates [p₀.IsPrime] : Dominates (comapBase (K := K) (localizationAt (polynomialChart A v) (adjoinPrime A hind p₀))) (localizationAt A p₀) := by
   have hU : ∀ b : A, b ∉ p₀ → IsUnitIn (localizationAt (polynomialChart A v) (adjoinPrime A hind p₀)) (algebraMap K K' (b : K)) :=
     fun b hb => (isUnitIn_localizationAt_adjoinPrime_algebraMap_iff A hind p₀ b).2 hb

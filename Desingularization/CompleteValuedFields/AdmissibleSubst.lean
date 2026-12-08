@@ -26,6 +26,7 @@ lemma monomialSubst_add (τ : Fin j → Polydisc.PolydiscSeries j P) (I J : Fin 
 
 variable [IsUltrametricDist P] {ρ : ℝ} {τ : Fin j → Polydisc.PolydiscSeries j P}
 
+omit [IsUltrametricDist P] in
 lemma isCoeffBoundedPow_one (ρ : ℝ) : IsCoeffBoundedPow ρ 1 0 (1 : Polydisc.PolydiscSeries j P) :=
   isCoeffBoundedPow_exponent_zero_of_norm_coeff_le fun J => by rw [coeff_one]; split_ifs <;> simp
 

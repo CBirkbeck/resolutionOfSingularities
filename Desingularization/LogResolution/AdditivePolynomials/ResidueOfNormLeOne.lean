@@ -223,6 +223,7 @@ omit [IsUltrametricDist F] in
 lemma norm_mul_le_one {x y : F} (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1) : ‖x * y‖ ≤ 1 := by
   exact nlo_mul hx hy
 
+omit [IsUltrametricDist F] in
 lemma norm_pow_le_one {x : F} (hx : ‖x‖ ≤ 1) (n : ℕ) : ‖x ^ n‖ ≤ 1 := by
   exact nlo_pow hx n
 

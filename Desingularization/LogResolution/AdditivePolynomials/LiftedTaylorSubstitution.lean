@@ -20,6 +20,7 @@ omit [CharP P p] in
 theorem substLiftTaylor_apply (T : SettingWithHull p η n n' j m) (x : T.KK) : substLiftTaylor T x = subst T.lift (T.taylor x) := by
   simp [substLiftTaylor]
 
+omit [CharP P p] in
 theorem constantCoeff_substLiftTaylor (T : SettingWithHull p η n n' j m) (x : T.KK) : constantCoeff (substLiftTaylor T x) = x := by
   have e : T.taylor x = (T.taylor x - C (x : P)) + C (x : P) := by ring
   rw [substLiftTaylor_apply, e, subst_add (hasSubst_liftSeries T), subst_C, map_add,
@@ -37,6 +38,7 @@ theorem substLiftTaylor_of_mem_coeffField (T : SettingWithHull p η n n' j m) (c
     rw [substLiftTaylor_apply, ht, subst_add (hasSubst_liftSeries T), T.lift_st, subst_C, zero_add]
   · intro x; exact constantCoeff_substLiftTaylor T _
 
+omit [CharP P p] in
 theorem norm_coeff_substLiftTaylor_le (T : SettingWithHull p η n n' j m) (x : T.KK) (I : Fin m →₀ ℕ) :
     ‖coeff I (substLiftTaylor T x)‖ ≤ ‖(x : P)‖ := by
   rw [substLiftTaylor_apply]

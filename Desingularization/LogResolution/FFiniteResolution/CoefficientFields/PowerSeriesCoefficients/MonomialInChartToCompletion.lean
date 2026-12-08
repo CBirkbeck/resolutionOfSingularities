@@ -454,6 +454,7 @@ theorem mem_adicCompletion_of_tendsto_boundaryProd_series {κ' : Subfield Ω} {N
     exact regularLocalChartData_valuation_prod_lt_one d
   exact AdicCompletionSeries.series_mem_adicCompletion w d.R.toSubring hwS hc hI μS hμI e he F hF
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem sub_partialSum_div_boundaryProd_pow_mem_adicCompletion {κ' : Subfield Ω} {N : ℕ} {τ : Fin N → Ω} (d : RegularLocalChartData p w κ' τ) (a : ℕ → Ω)
     (ha : ∀ i, a i ∈ adicCompletion w d.R.toSubring) (ε : Ω) (hεμ : ε / d.boundaryProd ∈ adicCompletion w d.R.toSubring) (s : Ω)
     (hs : ValuationHasSum w (fun i => a i * ε ^ i) s) (J : ℕ) :
@@ -660,6 +661,7 @@ theorem mem_of_baseLeMonomialFractionRing {κ : Subfield Ω} {l : IntermediateFi
   obtain ⟨g, hg, rfl⟩ := Subalgebra.mem_map.mp hf
   exact mem_of_mem_localization_of_div_mem w R x C'.S C'.B C'.loc (Ds : Set Ω) hS'h hB'D hQs g hg
 
+omit [CharP Ω p] in
 theorem isMonomialInCompletion_of_isMonomialInChart_of_hasseDeriv {κ' : Subfield Ω} {N : ℕ} {τ : Fin N → Ω} (d : RegularLocalChartData p w κ' τ)
     {κ : Subfield Ω} {l : IntermediateField κ Ω} (C : CoordinateChart p w κ l)
     {wc : Ω} {wlog : Bool} {DD : ℕ → Ω → Ω} (hH : IsHasseDerivationAlong p w C wc wlog DD) {δ U' : Ω} {sig : Ω → Ω}

@@ -59,6 +59,7 @@ theorem exists_hasSum_expansion_on_fiber {R : Subring K} {g : Subring R} (hg : I
   have hP := isAdmissible_span_lt_one R P h1 h2
   exact ⟨c P, fun d => apply_mem_closure_of_isPresentedFunctionWithResidue hg (hc d) P hP L hL, (hc2 P hP).1, (hc2 P hP).2.1, (hc2 P hP).2.2⟩
 
+omit [IsAlgClosed F] in
 theorem eq_zero_on_fiber_of_eq_zero_at_gaussPoint {R : Subring K} {g : Subring R} (hg : IsGround g) {e : ℕ} {f : (MvPolynomial (Fin e) R →+* F) → F}
     (hf : IsPresentedFunction (g.map C) (Desingularization.HenselianFunctions.maximalIdealMvPolynomial v R e) f) (P : R →+* F) (h1 : ∀ r, ‖P r‖ ≤ 1)
     (h2 : ∀ r : R, v (r : K) < 1 → ‖P r‖ < 1) (L : Subfield F) (hL : ∀ x, P x ∈ L)
@@ -79,6 +80,7 @@ theorem eq_zero_on_fiber_of_eq_zero_at_gaussPoint {R : Subring K} {g : Subring R
   simp only [hz, zero_mul] at this
   exact this.unique hasSum_zero
 
+omit [IsAlgClosed F] in
 theorem exists_mvPolynomial_approx_on_fiber {g : Subring v.integer} (hg : IsGround g) {e : ℕ} {f : (MvPolynomial (Fin e) v.integer →+* F) → F}
     (hf : IsPresentedFunction (g.map C) (Desingularization.HenselianFunctions.maximalIdealMvPolynomial v v.integer e) f) (P : K →+* F) (hP : ∀ r, ‖P r‖₊ = v r) {ε : ℝ} (hε : 0 < ε) :
     ∃ q : MvPolynomial (Fin e) v.integer, ∀ s : Fin e → F, (∀ i, ‖s i‖ ≤ 1) →

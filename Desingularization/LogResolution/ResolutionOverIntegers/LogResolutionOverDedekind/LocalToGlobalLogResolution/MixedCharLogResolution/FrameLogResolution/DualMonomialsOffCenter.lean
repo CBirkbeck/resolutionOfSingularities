@@ -87,6 +87,7 @@ theorem ord_eq_one_of_generator_of_center (hB : ChartAxioms k) {π : IdealSheaf 
   apply hg.2.1
   exact isUnitIn_left_of_isUnitIn_mul hg.1.1 hmem (hbe ▸ hbu)
 
+omit [FaithfulSMul k K] in
 theorem unitMonomial_mem_boundaryMonoid_of_isBoundaryCompatibleChart {π : IdealSheaf k K} {m : ℕ} {D : Fin m → Set (Subalgebra k K)} {A : Subalgebra k K} {r : ℕ}
     {Q : AddSubmonoid (Fin r → ℤ)} {e : Fin r → Kˣ} {α β : Fin r → ℤ} {p : ℕ} (T : Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.ToricAdicChart p A Q e α β)
     (hb : Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.IsBoundaryCompatibleChart π D A e α β) {R : Subalgebra k K} (hRA : R ∈ spec A) {q : Fin r → ℤ} (hq : q ∈ Q)
@@ -167,6 +168,7 @@ theorem isSncWithDivisors_of_one_mem_pullback (h : IsGoodChartSpace p F D V) {R 
     have hα0 : unitMonomial e α ≠ 0 := by intro h0; rw [h0, mul_zero] at e1; exact one_ne_zero e1
     exact hα.2 ⟨hα.1, hα0, by rw [← eq_inv_of_mul_eq_one_left e1.symm]; exact hc⟩
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] in
 theorem hasDualMonomialsAt_self_of_one_mem_pullback (h : IsGoodChartSpace p F D V) {R : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K} (hR : R ∈ V)
     (h1 : (1 : K) ∈ pullback F.X F.π R) : HasDualMonomialsAt (Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors (pullback F.X F.π) D) V R R := by
   have hB := Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.ToricExtensionProperties.chartAxioms.{u} p

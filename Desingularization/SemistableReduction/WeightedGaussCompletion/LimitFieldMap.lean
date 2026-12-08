@@ -93,6 +93,7 @@ variable {H : ℕ → Type u} [∀ n, NormedField (H n)] [∀ n, IsUltrametricDi
   {K' : Type u} [NormedField K'] [IsUltrametricDist K'] {Rg' : Subring (∀ n, H n)}
   {π' : Rg' →+* K'}
 
+omit [IsUltrametricDist M] [IsUltrametricDist K] [∀ n, IsUltrametricDist (H n)] [IsUltrametricDist K'] in
 lemma limitFieldMap_eq_of_eqOn_subfield (hc : IsGrowthUltralimit (fun _ => M) t U K Rg π) (hc' : IsGrowthUltralimit H t U K' Rg' π')
     (ι₁ ι₂ : ∀ n, M →+* H n) (hι₁ : ∀ n x, ‖ι₁ n x‖ = ‖x‖) (hι₂ : ∀ n x, ‖ι₂ n x‖ = ‖x‖)
     (hag : ∀ n, ∀ x ∈ K1, ι₁ n x = ι₂ n x) {y : K} (hy : y ∈ limitSubring K1 Rg π) :

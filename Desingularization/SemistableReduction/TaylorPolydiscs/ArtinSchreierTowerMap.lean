@@ -16,6 +16,7 @@ lemma comp_comp_artinSchreierSubst_eq_subst_subst {w v : Fin j → Desingulariza
   funext m
   rw [subst_eq_comp (admissible_zero_artinSchreierSubst p hp.out.one_lt.le a hπ), subst_eq_comp hw]
 
+omit [CompleteSpace P] in
 lemma isAdmissible_of_isArtinSchreierTower {r : ℕ} {w : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (h : IsArtinSchreierTower p r w) : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst 0 w := by
   induction h with
   | base v hv => exact isAdmissible_of_isAutFixingOrigin hv

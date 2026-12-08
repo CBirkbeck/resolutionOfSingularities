@@ -7,6 +7,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem maxDerivNorm_mul_pow_le_idealNorm_iff (hL : Cubes.LocalAlgebraInputs k) (hC : Cubes.NormCalculus k) (A : LocalizedFrame k) {t W₁ : Desingularization.LogRegularModels.IdealSheaf k A.K} {D : ℕ → Desingularization.LogRegularModels.IdealSheaf k A.K} {d : ℕ → ℕ}
     (ht : A.IsStable t) (hW₁ : A.IsStable W₁) (hD : ∀ n, A.IsStable (D n))
     (hDd : ∀ n, ∀ w ∈ A.F.tube A.space, IsLogRegularAtCenterOnBlowup A.F t w → A.idealNorm (D n) w = A.idealNorm t w ^ d n * maxDerivNorm A.F t W₁ n w)

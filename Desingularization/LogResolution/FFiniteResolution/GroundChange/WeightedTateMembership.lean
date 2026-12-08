@@ -272,6 +272,7 @@ lemma MemWeightedTate.of_C {R ε : ℝ} (c : E) : MemWeightedTate R ε (MvPowerS
   by_contra h
   exact hI (by rw [MvPowerSeries.coeff_C]; exact ite_eq_right h)
 
+omit [IsUltrametricDist E] in
 lemma MemWeightedTate.one {R ε : ℝ} : MemWeightedTate R ε (1 : MvPowerSeries (Fin m ⊕ Fin M1) E) := by
   simpa using (MemWeightedTate.of_C (R := R) (ε := ε) (m := m) (M1 := M1) (1 : E))
 

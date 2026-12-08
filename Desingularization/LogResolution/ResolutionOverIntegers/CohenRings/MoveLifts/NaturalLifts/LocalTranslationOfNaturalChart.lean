@@ -103,6 +103,7 @@ noncomputable def liftMap (G : NaturalPolydiscChart p B N S₁) (r' : ℕ) : S �
 omit [Fact (Nat.Prime p)] in
 theorem liftMap_apply (G : NaturalPolydiscChart p B N S₁) (r' : ℕ) (s : S) : liftMap G r' s = reductionToAway G r' (G.tS s) := rfl
 
+omit [Fact (Nat.Prime p)] in
 theorem liftMap_monomial_eq_zero (G : NaturalPolydiscChart p B N S₁) (r' : ℕ) : liftMap G r' (∏ k, C.coord k ^ C.α k) = 0 := by
   rw [liftMap_apply, lift_monomial, map_mul, reductionToAway_chartMap_monomial_eq_zero, zero_mul]
 
@@ -211,6 +212,7 @@ omit [Fact (Nat.Prime p)] in
 theorem quotientToExpansionRing_mk (r' : ℕ) (s : S) : quotientToExpansionRing (p := p) C r' (Ideal.Quotient.mk _ s) = ofChartRing (p := p) (r' := r') C s :=
   Ideal.Quotient.lift_mk _ _ _
 
+omit [Fact (Nat.Prime p)] in
 theorem evaluation_comp_eq_of_section (G : NaturalPolydiscChart p B N S₁) (r' : ℕ) (ev : Localization.Away (denominatorPoly G r') →+* TorsorCoordRing p C r')
     (hev : ∀ x, ev (torsorCoordRingToAway G r' x) = x)
     (hb : ∀ b, ev (algebraMap _ _ (MvPolynomial.X b : MvPolynomial (Fin nB) (TorsorCoordRing p C r'))) = 0) :

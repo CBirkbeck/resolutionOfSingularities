@@ -73,6 +73,7 @@ theorem continuous_extendToClosure (h : ∀ r, ‖j₁ r‖ ≤ ‖j₀ r‖) : 
   (uniformContinuous_uniformly_extend (isUniformInducing_toRangeClosure j₀) (denseRange_toRangeClosure j₀)
     (uniformContinuous_of_norm_le h)).continuous
 
+omit [CompleteSpace F] in
 theorem rangeClosure_induction {p : rangeClosure j₀ → Prop} (hp : IsClosed {x | p x})
     (h : ∀ r, p ⟨j₀ r, mem_rangeClosure j₀ r⟩) (x : rangeClosure j₀) : p x :=
   DenseRange.induction_on (denseRange_toRangeClosure j₀) x hp fun r => h r

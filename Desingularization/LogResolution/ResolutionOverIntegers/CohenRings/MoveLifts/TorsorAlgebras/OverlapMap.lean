@@ -45,6 +45,7 @@ lemma isUnit_coordRatio (k : Fin r) : IsUnit (coordRatio hC k) := by
 noncomputable def torsorCoordImage (k : Fin r) : LocalizationAtUnitImage u₁ :=
   algebraMap _ _ (torsorVar p c₁.C J₁ r₁ (lab₁ k)) * coordRatio hC k
 
+omit [Fact (Nat.Prime p)] in
 lemma isUnit_torsorCoordImage (k : Fin r) : IsUnit (torsorCoordImage hC k) :=
   ((SquareZeroExtensionUniqueness.isUnit_unitCoord c₁.C J₁ r₁ (lab₁ k)).map _).mul (isUnit_coordRatio hC k)
 

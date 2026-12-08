@@ -83,6 +83,7 @@ theorem notMem_evalKernel_iff (Q : UntiltPoint Vp Λ K) {R : Subalgebra Λ K} (h
   rw [evalKernel, RingHom.mem_ker]
   exact eval_ne_zero_iff_isUnitIn Q (Subalgebra.inclusion h x)
 
+omit [FaithfulSMul Λ K] in
 theorem evalKernel_isPrime (Q : UntiltPoint Vp Λ K) {R : Subalgebra Λ K} (h : R ≤ Q.R) : (evalKernel Q h).IsPrime := by
   refine ⟨?_, ?_⟩
   · rw [Ideal.ne_top_iff_one]
@@ -100,6 +101,7 @@ omit [FaithfulSMul Λ K] in
 theorem le_localizedSubalgebra (Q : UntiltPoint Vp Λ K) {R : Subalgebra Λ K} (h : R ≤ Q.R) : R ≤ localizedSubalgebra Q h :=
   fun _ hx => Algebra.subset_adjoin (Or.inl hx)
 
+omit [FaithfulSMul Λ K] in
 theorem localizedSubalgebra_le (Q : UntiltPoint Vp Λ K) {R : Subalgebra Λ K} (h : R ≤ Q.R) : localizedSubalgebra Q h ≤ Q.R := by
   unfold localizedSubalgebra localizationAt
   rw [Algebra.adjoin_le_iff]

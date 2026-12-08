@@ -112,6 +112,7 @@ theorem bddAbove_exponents_of_valuation_ne_one (hκ₀ : ∀ c ∈ κ₀, c ≠ 
   have hle := Nat.le_of_dvd (Int.natAbs_pos.2 hi) hdvd
   exact (Nat.lt_pow_self hpf.out.one_lt).le.trans hle
 
+omit [CharP k p] in
 theorem pDepth_lt_pDepth_pow (hκ₀ : ∀ c ∈ κ₀, c ≠ 0 → w c = 1) (hx : Desingularization.MultiplicativelyIndependentValues w x) {t : Ω}
     (ht : t ∈ primeToPRootsOfTerms κ₀ p x) (h1 : w t ≠ 1) :
     pDepth w κ₀ p x (w t) < pDepth w κ₀ p x (w t ^ p) := by

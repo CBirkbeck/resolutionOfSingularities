@@ -34,6 +34,7 @@ lemma norm_prod_coordInCompletion_pow_le_one (I : Fin j → Fin p) : ‖∏ m, (
   exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun m _ => by
     rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (norm_coordInCompletion_le_one m)
 
+omit [CharP P p] in
 lemma boundedSeriesToCompletion_seriesPBasisSum (x : (Fin j → Fin p) → boundedSeries (Fin j) P) :
     boundedSeriesToCompletion j P ⟨seriesPBasisSum fun I => (x I : Polydisc.PolydiscSeries j P), hasBoundedCoeffs_seriesPBasisSum fun I => mem_boundedSeries.1 (x I).2⟩ =
       completionPBasisSum p fun I => boundedSeriesToCompletion j P (x I) := by

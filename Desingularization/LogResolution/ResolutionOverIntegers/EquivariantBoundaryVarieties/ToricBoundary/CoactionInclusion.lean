@@ -7,6 +7,7 @@ variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] 
 
 variable (G : TorusGrading k K j)
 
+omit [FaithfulSMul k K] in
 theorem eq_zero_of_sum_eq_zero_of_mem_piece {ι : Type*} (s : Finset ι) (deg : ι → (Fin j → ℤ)) (y : ι → K) (hinj : Set.InjOn deg s)
     (hy : ∀ i ∈ s, y i ∈ G.pc (deg i)) (h0 : ∑ i ∈ s, y i = 0) : ∀ i ∈ s, y i = 0 := by
   classical

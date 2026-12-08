@@ -40,6 +40,7 @@ theorem supportedOnLogCoordinates_add {q q' : (Fin c.n → ℤ) × (Fin l → �
     SupportedOnLogCoordinates c (q + q') :=
   fun i hi => by rw [Prod.fst_add, Pi.add_apply, hq i hi, hq' i hi, add_zero]
 
+omit [Algebra k K'] [IsScalarTower k K K'] in
 theorem laurentMonomial_nsmul (hx0 : ∀ i ∈ c.C.xs, algebraMap K K' ((c.xA i : c.A) : K) ≠ 0) (hv0 : ∀ j, v j ≠ 0)
     {q : (Fin c.n → ℤ) × (Fin l → ℤ)} (hq : SupportedOnLogCoordinates c q) (m : ℕ) : laurentMonomial c v (m • q) = laurentMonomial c v q ^ m := by
   induction m with

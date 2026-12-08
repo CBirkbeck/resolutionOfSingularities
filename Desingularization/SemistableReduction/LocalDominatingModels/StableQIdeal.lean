@@ -115,9 +115,11 @@ theorem modelBoundsTaylorNorm_powIdeal_iff {s : StableModel A} {a : Desingulariz
     A.ModelBoundsTaylorNorm s.1 (powIdeal a n) w.1 ↔ A.ModelBoundsTaylorNorm s.1 a w.1 :=
   (C.see.ops A s.1 a a (isAdmissibleIdeal_stableModel s) ha.1 ha.1 w.1 w.2.1).2.2.1 n hn
 
+omit [Desingularization.PerfectBaseField k] in
 theorem dominatedLocus_subset_oneQIdeal (s : StableModel A) (J : StableQIdeal A) : dominatedLocus s J ⊆ dominatedLocus s (oneQIdeal C) := fun w h =>
   (C.see.ops A s.1 A.unitIdeal A.unitIdeal (isAdmissibleIdeal_stableModel s) (isAdmissibleIdeal_stableQIdeal (oneQIdeal C)) (isAdmissibleIdeal_stableQIdeal (oneQIdeal C)) w.1 w.2.1).2.2.2.1.2 (isGoodAtCenter_of_mem_dominatedLocus L C h)
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isGoodAtCenter_of_mem_dominatedLocus_oneQIdeal {s : StableModel A} {w : LocusPoint A} (h : w ∈ dominatedLocus s (oneQIdeal C)) : IsLogRegularAtCenterOnBlowup A.F s.1 w.1 := isGoodAtCenter_of_mem_dominatedLocus L C h
 
 theorem dominatedLocus_oneQIdeal_subset_qIdealOfModel (s : StableModel A) : dominatedLocus s (oneQIdeal C) ⊆ dominatedLocus s (qIdealOfModel s) := fun w h =>
@@ -130,20 +132,24 @@ omit [Desingularization.PerfectBaseField k] in
 theorem dominatedLocus_trans (t s : StableModel A) (J : StableQIdeal A) : dominatedLocus t (qIdealOfModel s) ∩ dominatedLocus s J ⊆ dominatedLocus t J := fun w h =>
   C.see.trans A t.1 s.1 J.1.1 t.2 s.2 J.2.1 w.1 w.2.1 h.1 h.2
 
+omit [Desingularization.PerfectBaseField k] in
 theorem dominatedLocus_mulQIdeal (s : StableModel A) (a b : StableQIdeal A) : dominatedLocus s (mulQIdeal C a b) = dominatedLocus s a ∩ dominatedLocus s b := by
   ext w
   show A.ModelBoundsTaylorNorm s.1 (mulIdeal (powIdeal a.1.1 b.1.2) (powIdeal b.1.1 a.1.2)) w.1 ↔ A.ModelBoundsTaylorNorm s.1 a.1.1 w.1 ∧ A.ModelBoundsTaylorNorm s.1 b.1.1 w.1
   rw [(C.see.ops A s.1 _ _ (isAdmissibleIdeal_stableModel s) (isStable_powIdeal C a.2.1 _).1 (isStable_powIdeal C b.2.1 _).1 w.1 w.2.1).1,
     modelBoundsTaylorNorm_powIdeal_iff L C a.2.1 b.2.2, modelBoundsTaylorNorm_powIdeal_iff L C b.2.1 a.2.2]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem inter_dominatedLocus_subset_supQIdeal (s : StableModel A) (a b : StableQIdeal A) : dominatedLocus s a ∩ dominatedLocus s b ⊆ dominatedLocus s (supQIdeal C a b) := fun w h =>
   (C.see.ops A s.1 _ _ (isAdmissibleIdeal_stableModel s) (isStable_powIdeal C a.2.1 b.1.2).1 (isStable_powIdeal C b.2.1 a.1.2).1 w.1 w.2.1).2.1
     ((modelBoundsTaylorNorm_powIdeal_iff L C a.2.1 b.2.2).2 h.1) ((modelBoundsTaylorNorm_powIdeal_iff L C b.2.1 a.2.2).2 h.2)
 
+omit [Desingularization.PerfectBaseField k] in
 theorem dominatedLocus_ratPowQIdeal (s : StableModel A) (a : StableQIdeal A) (q : {q : ℚ // 0 < q}) : dominatedLocus s (ratPowQIdeal C a q) = dominatedLocus s a := by
   ext w
   exact modelBoundsTaylorNorm_powIdeal_iff L C a.2.1 (Int.lt_toNat.2 (Rat.num_pos.2 q.2))
 
+omit [Desingularization.PerfectBaseField k] in
 theorem mem_dominatedLocus_of_logNorm_sub_eq (s : StableModel A) (a b J J' : StableQIdeal A) (w : LocusPoint A) (ha : w ∈ dominatedLocus s a) (hb : w ∈ dominatedLocus s b)
     (h : ∀ w', logNorm a w' - logNorm b w' = logNorm a w - logNorm b w → logNorm J w' = logNorm J' w') (hJ : w ∈ dominatedLocus s J) :
     w ∈ dominatedLocus s J' := by

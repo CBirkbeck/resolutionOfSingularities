@@ -45,6 +45,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   have := faithfulSMul_extensionField D
   exact Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.TorsorLogResolution.TorusFrameDescent.liesOver_trans (Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.TorsorLogResolution.TorusFrameDescent.liesOver_of_subset hWo.1) ((ModelAxioms.modelProperties k).var hWm).2.2.1.1
 
+omit [IsLocalRing k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.RadiusTorsorAtLevel.RegularLogResolutionOfTorsor.towerLevel_self_of_radiusTorsorHypothesis {I : IdealSheaf k (T.Kf i)}
     (hStableOnEquivariant : ∀ W : PointSpace k D.K₂, (∃ Wm, D.X2.F.IsBlowupModel Wm ∧ IsOpenSubspace W Wm) → D.X2.F.G.IsCoveredByHomogeneousCharts W → RadiusTorsorTower.IsTorsorEquivariant D V tb W →
       RadiusTorsorTower.IsTorsorStableOn D V tb W (pullback W (RadiusTorsorTower.pullToTorsor D I)))
@@ -57,6 +58,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   exact TorsorPullbackAxioms.uu (k := k) (T.Kf i) D.K₂ i (T.X' i).F D.X2.F D.Tt r₀ W hr D.rad hπ (over_space_of_isOpenSubspace D hWm hWo)
     (fun R hR => Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.TorsorLogResolution.TowerBlowupStep.isLocalSubalgebra_of_isOpenSubspace hWo hR)
 
+omit [IsLocalRing k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.RadiusTorsorAtLevel.RegularLogResolutionOfTorsor.isPrincipalAt_pullback_of_over_radiusTorsor (hπ : ∀ R ∈ (T.X' i).F.X, IsPrincipalAt (T.X' i).F.π R) (hr : 0 < r₀) {ψ : IdealSheaf k (T.Kf i)}
     (hψ : (T.X' i).F.IsAdmissibleIdeal (T.X' i).F.X ψ) {Vb : PointSpace k (T.Kf i)} (hVd : IsSncDomain (T.X' i).F (fun _ => True) Vb)
     (hP : ∀ R ∈ Vb, IsPrincipalAt (pullback (T.X' i).F.X ψ) R) {W Wm : PointSpace k D.K₂} (hWm : D.X2.F.IsBlowupModel Wm)

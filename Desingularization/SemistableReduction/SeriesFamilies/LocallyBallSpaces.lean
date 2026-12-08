@@ -45,6 +45,7 @@ omit [Desingularization.PerfectBaseField k] in
 theorem isIdealSheaf_uniformizerIdeal (h : IsBallLocalization A B i T N s V C c J') (hCoherentIdealProperties : CoherentIdealProperties k) : Desingularization.LogRegularModels.IsCoherentIdeal V A.uniformizerIdeal :=
   (hCoherentIdealProperties.pull_idl A.F.var (isOpenIn_self h) (liesOver_space h) A.F.idl).1
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isPoint_uniformizerIdeal_le_and_ne_zero (h : IsBallLocalization A B i T N s V C c J') (hCoherentIdealProperties : CoherentIdealProperties k) {y} (hy : y ∈ V) :
     IsPoint y ∧ A.uniformizerIdeal y ⊆ y ∧ ∃ f ∈ A.uniformizerIdeal y, f ≠ 0 := by
   obtain ⟨h1, -, T0, -, ⟨f, hf, hf0⟩, hT⟩ := hCoherentIdealProperties.at_pt (isOpenIn_self h) (isIdealSheaf_uniformizerIdeal h hCoherentIdealProperties) hy

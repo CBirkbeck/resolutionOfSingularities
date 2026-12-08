@@ -33,6 +33,7 @@ noncomputable def digitExpansionPolynomial (P : DigitIndex j m p a → MvPolynom
   ∑ k : DigitIndex j m p a, ∑ L ∈ (P k).support,
     monomial (exponentFinsupp k.2 + p ^ a • L) (⟨digitMonomial u k.1, digitMonomial_mem u k.1⟩ * (P k).coeff L ^ (p ^ a))
 
+omit [IsUltrametricDist E] in
 lemma aeval_digitExpansionPolynomial (P : DigitIndex j m p a → MvPolynomial (Fin m) K') :
     aeval w (digitExpansionPolynomial u P) = ∑ k : DigitIndex j m p a, digitMonomial u k.1 * powerProduct w k.2 * (aeval w (P k)) ^ (p ^ a) := by
   rw [digitExpansionPolynomial, map_sum]
@@ -47,6 +48,7 @@ lemma aeval_digitExpansionPolynomial (P : DigitIndex j m p a → MvPolynomial (F
   simp only [← pow_mul, mul_comm (L _)]
   ring
 
+omit [IsUltrametricDist E] [CharP E p] in
 lemma coeff_digitExpansionPolynomial (P : DigitIndex j m p a → MvPolynomial (Fin m) K') (J0 : Fin m → Fin (p ^ a))
     (L0 : Fin m →₀ ℕ) :
     (((digitExpansionPolynomial u P).coeff (exponentFinsupp J0 + p ^ a • L0) : K') : E) =

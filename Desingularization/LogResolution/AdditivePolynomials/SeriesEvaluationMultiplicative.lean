@@ -114,6 +114,7 @@ lemma evalTsum_sub {G H : MvPowerSeries σ P} (hG : Desingularization.Nonarchime
   rw [evalTsum_eq_substPolynomialsCoeff ha, evalTsum_eq_substPolynomialsCoeff ha, evalTsum_eq_substPolynomialsCoeff ha,
     substPolynomialsCoeff_sub (fun ν => coeffsNormLeOne_C (ha ν)) hG hH]
 
+omit [CompleteSpace P] in
 lemma evalTsum_smul (c : P) (G : MvPowerSeries σ P) : Desingularization.NonarchimedeanAnalysis.evalTsum a (c • G) = c * Desingularization.NonarchimedeanAnalysis.evalTsum a G := by
   rw [evalTsum_eq_substPolynomialsCoeff ha, evalTsum_eq_substPolynomialsCoeff ha, substPolynomialsCoeff_smul (fun ν => coeffsNormLeOne_C (ha ν))]
 

@@ -78,6 +78,7 @@ theorem exists_presentationChain_normalizedBlowup (hL : BallAppending.Commutativ
   exact ⟨c', htor, hsame, (hF.chainProperties.isEquivariant_and_blowup_of_isStable A.c hX A.F.inv hInv).2,
     (hF.chainProperties.isEquivariant_and_blowup_of_isStable c' hVs hIs (hF.chainProperties.pi c' hMs hos hIs).1).1⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_isPresentationWordAt_preserves (hL : BallAppending.CommutativeAlgebraHypotheses k) (hF : BallAppending.FamilyHypotheses k) (A : LocalizedFrame k) {s : IdealSheaf k A.K} (hs : A.IsStable s)
     {R : Subalgebra k A.K} (hR : R ∈ normalizedBlowup A.space s) :
     ∃ l, A.c.IsPresentationWordAt R l ∧ (∀ p ∈ l, Preserves p.τ R) ∧ Preserves (wordExpansion l).τ R ∧
@@ -98,6 +99,7 @@ theorem exists_isPresentationWordAt_preserves (hL : BallAppending.CommutativeAlg
     (hF.stability.icl_rad c' hVs hIs hEqc' (isStable_of_sameFamiliesAt hsame hInvP)).1
   exact hSI.2 R hR p (hok.1 p hp)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isLogRegular_monomials_isPrincipalAt_descend (hL : BallAppending.CommutativeAlgebraHypotheses k) (hF : BallAppending.FamilyHypotheses k) (A : LocalizedFrame k) {s : IdealSheaf k A.K} (hs : A.IsStable s) {z ζ : A.Point}
     (hz : z ∈ A.F.tube A.space) (hg : A.c.IsGaussPoint z ζ) {z₀ ξ : Subalgebra k A.K} (hz₀ : IsCenterOnBlowup A.F s z z₀)
     (hξ : IsCenterOnBlowup A.F s ζ ξ) :

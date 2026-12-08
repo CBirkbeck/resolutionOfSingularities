@@ -101,6 +101,7 @@ lemma eq_prod_pow_of_leibniz (ψ : O →+* E) {Δ₁ Δ₂ : O → E}
   | insert a s ha ih =>
     rw [Finset.prod_insert ha, h₁, h₂, ih, eq_pow_of_leibniz ψ h₁ h₂ h1 (hx a)]
 
+omit [IsUltrametricDist E] in
 theorem coeff_single_inl_isTaylorMap_eq_pderivAddHom (p : ℕ) [Fact p.Prime] [CharP P p] [CharP E p] [IsAlgClosed P]
     (hO : ∀ f, f ∈ O ↔ Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (hX : ∀ l, X l ∈ O) (ψ : O →+* E) (z' : Fin m' → E)
     (hT : IsTaylorMap (Sum.elim (fun l => ψ ⟨X l, hX l⟩) z') T) (b : Fin m) (f : O) :

@@ -65,6 +65,7 @@ theorem exists_prime_localizationAt_eq_residueSubalgebra (hρ : IsResidueMap O �
   rw [← div_eq_mul_inv]
   exact (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.ChartCompatibility.TiltChartDomination.mem_localization_iff hQ).2 ⟨⟨_, haB⟩, ⟨_, hsB⟩, hsQ, rfl⟩
 
+omit [FaithfulSMul k K] in
 theorem exists_prime_of_mem_spec_residueSubalgebra (hρ : IsResidueMap O ρ) {A : Subalgebra k K} (hAO : A ≤ O) {S : Subalgebra k KH}
     (hS : S ∈ spec (residueSubalgebra O ρ A)) : ∃ P : Ideal A, P.IsPrime ∧ localizationAt A P ≤ O ∧ S = residueSubalgebra O ρ (localizationAt A P) := by
   obtain ⟨Q, hQ, rfl⟩ := hS

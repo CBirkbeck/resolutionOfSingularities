@@ -79,6 +79,7 @@ lemma mem_support_of_weightedCoeffNorm_pos {F : MvPolynomial (Fin j) S} {I : Fin
   intro h0
   simp [weightedCoeffNorm, h0] at h
 
+omit [IsUltrametricDist S] in
 lemma exists_weightedCoeffNorm_eq_gaussNorm_lex_max (hl : 0 < l) {F : MvPolynomial (Fin j) S} (hF : F ≠ 0) :
     ∃ I₀, weightedCoeffNorm l F I₀ = gaussNorm l F ∧ ∀ I, weightedCoeffNorm l F I = gaussNorm l F →
       (MonomialOrder.lex : MonomialOrder (Fin j)).toSyn I ≤

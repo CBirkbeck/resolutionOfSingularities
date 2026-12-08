@@ -42,6 +42,7 @@ lemma eq_zero_of_additivePolyEval_mem_closure (p : ℕ) [hp : Fact p.Prime] {D :
   rw [sub_eq_zero.1 hF, natDegree_C] at this
   exact pow_ne_zero _ hp.out.ne_zero this.symm
 
+omit [IsAlgClosed κ] in
 lemma noPolynomialLineInKer_of_ker_subset_closure (hinf : ¬ (AlgebraicIndependent.matroid L κ).IsRkFinite univ) (p : ℕ)
     [Fact p.Prime] {G : Type*} [Group G]
     {e : ℕ} {Θ : (Fin e → κ) → G} {T : Set κ} (fT : (AlgebraicIndependent.matroid L κ).IsRkFinite T)

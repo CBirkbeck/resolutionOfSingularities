@@ -7,6 +7,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem hasNeighborhoodOnLink_modelBoundsTaylorNorm_of_isFrameLocalization (L : LocalAlgebraInputs k) (C : NormCalculus k) (LF : LocalizationProperties k) {A : LocalizedFrame k} {J a b s₂ a' b' : Desingularization.LogRegularModels.IdealSheaf k A.K}
     (hJ : A.IsStable J) (ha : A.IsStable a) (hb : A.IsStable b) (ha' : A.IsStable a') (hb' : A.IsStable b') (h₂ : A.IsStable s₂)
     (pe : ∀ R ∈ Desingularization.LogRegularModels.normalizedBlowup A.space s₂, IsPrincipalAt (Desingularization.LogRegularModels.pullback A.space (addIdeal a' b')) R) {F' : Desingularization.LogRegularModels.TorusInvariantPair k A.K A.j} {c' : PresentationChain F' F'.X}

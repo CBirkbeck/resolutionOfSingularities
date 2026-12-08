@@ -385,6 +385,7 @@ private lemma length_le_finrank_of_independent (w' : Fin m → E)
     LinearIndependent.of_comp (B.val.toLinearMap) hli
   simpa using hli'.fintype_card_le_finrank
 
+omit [IsUltrametricDist E] in
 private lemma exists_maximal_length_independent_family (w' : Fin m → E)
     (B : IntermediateField (IntermediateField.adjoin K' (Set.range w')) E)
     [FiniteDimensional (IntermediateField.adjoin K' (Set.range w')) B] :

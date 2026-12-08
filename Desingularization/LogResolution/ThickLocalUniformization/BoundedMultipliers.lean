@@ -46,6 +46,7 @@ theorem prod_pow_ne_zero_of_isPBasis {t : Fin D → K} (ht : IsPBasis p t) (J : 
   have h1 := congrFun this J
   simp at h1
 
+omit [CharP K p] in
 theorem ne_zero_of_isPBasis {t : Fin D → K} (ht : IsPBasis p t) (i : Fin D) : t i ≠ 0 := by
   classical
   intro h0
@@ -84,6 +85,7 @@ theorem BoundedMultipliers.mul {l m : (Fin D → Fin p) → K} (hl : BoundedMult
   gcongr
   exact hC' a
 
+omit [CharP K p] in
 theorem BoundedMultipliers.prod {ι : Type} (s : Finset ι) (l : ι → (Fin D → Fin p) → K) (h : ∀ x ∈ s, BoundedMultipliers p v t (l x)) :
     BoundedMultipliers p v t fun I => ∏ x ∈ s, l x I := by
   classical

@@ -25,6 +25,7 @@ theorem localizationAtCenter_subset_localHenselization (B : Subalgebra k Ω) : l
   · exact ⟨1, one_mem _, 1, one_mem _, map_one w, by simp⟩
   · exact ⟨0, zero_mem _, 1, one_mem _, map_one w, by simp⟩
 
+omit [IsUltrametricDist Ω] in
 theorem mem_localHenselization_of_mem (B : Subalgebra k Ω) : ∀ f ∈ B, f ∈ localHenselization w B :=
   fun f hf => localizationAtCenter_subset_localHenselization w B (le_centerSubalgebra w B hf)
 end

@@ -462,6 +462,7 @@ lemma evalTsum_sum (hx : ∀ l, ‖x l‖ ≤ 1) {ι : Type*} (s : Finset ι) (f
         (Desingularization.LogResolution.AnalyticFrames.CoefficientLiftOfAction.isRestricted_sum _ _ fun i hi => hf i (Finset.mem_insert_of_mem hi)),
       ih fun i hi => hf i (Finset.mem_insert_of_mem hi)]
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma evalTsum_frameCoord (hm : 0 < m) (hx0 : x ⟨0, hm⟩ = 1) (l : Fin m) : Desingularization.NonarchimedeanAnalysis.evalTsum x (frameCoord (H := P) l) = x l := by
   unfold frameCoord; split_ifs with h
   · have : l = ⟨0, hm⟩ := Fin.ext h

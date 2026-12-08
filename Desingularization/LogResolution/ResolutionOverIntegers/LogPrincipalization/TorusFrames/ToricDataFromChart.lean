@@ -18,6 +18,7 @@ theorem isUnitIn_mul {R : Subalgebra Λ K} {a b : K} (ha : IsUnitIn R a) (hb : I
   rw [mul_inv]
   exact mul_mem ha.2.2 hb.2.2
 
+omit [FaithfulSMul Λ K] in
 theorem exists_le_away_of_fg_le_localizationAt {A B : Subalgebra Λ K} (hA : A.FG) {q : Ideal B} (hq : q.IsPrime) (hle : A ≤ localizationAt B q) :
     ∃ t : B, t ∉ q ∧ A ≤ away B (t : K) := by
   classical

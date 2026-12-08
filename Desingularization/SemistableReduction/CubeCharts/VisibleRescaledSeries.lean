@@ -29,6 +29,7 @@ theorem exists_isDeformation_mul_one_add_X (hDeformationExtensionProperties : De
     (fun f => by rw [hψ, constantCoeff_C]) (fun b => by split_ifs <;> simp)
   exact ⟨θ, hθm, fun f => by rw [hθi, hψ], hθv⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem mapsToUnitMultiple_div (hSA : CoeffSpanProperties k) {K : Type u} [Field K] [Algebra k K] {σ : Type} {S : Subalgebra k K}
     {τ : SeriesAlgHom k K σ} {a b : K} (ha : MapsToUnitMultiple (S : Set K) τ a) (hb : MapsToUnitMultiple (S : Set K) τ b) (hb0 : b ≠ 0) :
     MapsToUnitMultiple (S : Set K) τ (a / b) := by

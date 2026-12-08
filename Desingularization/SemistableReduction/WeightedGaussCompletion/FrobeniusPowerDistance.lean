@@ -40,6 +40,7 @@ lemma exists_norm_sub_pow_le_norm_pow_char_sub (hz : Desingularization.Nonarchim
   rw [e, hdI₀] at key
   exact key
 
+omit [IsUltrametricDist N] in
 lemma exists_norm_sub_pow_le_norm_pow_char_pow_sub (hz : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p z) (hz' : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p (fun s => (z s : N))) :
     ∀ (e : ℕ) (κ : K), ∃ κ₀ : K, ∀ x : N, ‖x - κ₀‖ ^ (p ^ e) ≤ ‖x ^ (p ^ e) - κ‖
   | 0, κ => ⟨κ, fun x => by simp⟩

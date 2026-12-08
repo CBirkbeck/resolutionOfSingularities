@@ -23,6 +23,7 @@ lemma map_taylorSubstNegLast (h : Q →+* Q') (Sy : Fin J → MvPowerSeries (Fin
   | none => simp [taylorSubstNegLast]
   | some l => rw [taylorSubstNegLast_some, taylorSubstNegLast_some, map_renameSumFinZeroToOne]
 
+omit [IsUltrametricDist Q] [IsUltrametricDist Q'] in
 lemma map_toDiscOfFlow (h : Q →+* Q') {Sy : Fin J → MvPowerSeries (Fin n ⊕ Fin 0) Q} (hS0 : ∀ l, constantCoeff (Sy l) = 0)
     {φ : Fin J → MvPowerSeries (Option (Fin J)) Q} (hφ0 : ∀ l, constantCoeff (φ l) = 0)
     (χ : Fin J → MvPowerSeries (Fin J) Q) (l : Fin J) :

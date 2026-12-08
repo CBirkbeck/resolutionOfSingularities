@@ -64,12 +64,14 @@ noncomputable def gaussNorm (z : M ⊗[κ] A) : NNReal := supNorm ((baseChangeBa
 theorem gaussNorm_add_le_max (x y : M ⊗[κ] A) : gaussNorm b (x + y) ≤ max (gaussNorm b x) (gaussNorm b y) := by
   unfold gaussNorm; rw [map_add]; exact supNorm_add_le_max _ _
 
+omit [IsUltrametricDist M] in
 theorem gaussNorm_smul (m : M) (x : M ⊗[κ] A) : gaussNorm b (m • x) = ‖m‖₊ * gaussNorm b x := by
   unfold gaussNorm; rw [map_smul]; exact supNorm_smul _ _
 
 omit [IsUltrametricDist M] in
 theorem gaussNorm_zero : gaussNorm b (0 : M ⊗[κ] A) = 0 := by unfold gaussNorm; rw [map_zero]; exact supNorm_zero
 
+omit [IsUltrametricDist M] in
 theorem gaussNorm_eq_zero {x : M ⊗[κ] A} : gaussNorm b x = 0 ↔ x = 0 := by
   unfold gaussNorm; rw [supNorm_eq_zero, LinearEquiv.map_eq_zero_iff]
 
@@ -97,6 +99,7 @@ omit [IsUltrametricDist M] in
 theorem gaussNorm_one_tmul_le (a : A) : gaussNorm b ((1 : M) ⊗ₜ[κ] a) ≤ 1 :=
   supNorm_le fun i => by rw [baseChangeBasis_repr_one_tmul]; exact nnnorm_algebraMap_le htriv _
 
+omit [IsUltrametricDist M] in
 theorem gaussNorm_one_tmul_of_ne_zero {a : A} (ha : a ≠ 0) : gaussNorm b ((1 : M) ⊗ₜ[κ] a) = 1 := by
   refine le_antisymm (gaussNorm_one_tmul_le b htriv a) ?_
   have : b.repr a ≠ 0 := by rwa [Ne, LinearEquiv.map_eq_zero_iff]

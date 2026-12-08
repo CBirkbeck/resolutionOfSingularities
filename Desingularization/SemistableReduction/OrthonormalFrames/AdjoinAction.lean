@@ -58,11 +58,13 @@ noncomputable def adjoinAction (hG : AffinoidFrames.IsGaussVariables P w) (g : P
     (IsFractionRing.ringEquivOfRingEquiv (MvPolynomial.mapEquiv (Fin m) g))).trans
     (algebraicIndependent P w hG).aevalEquivField.toRingEquiv
 
+omit [IsUltrametricDist H] in
 lemma adjoinAction_aevalEquivField_algebraMap (hG : AffinoidFrames.IsGaussVariables P w) (g : P ≃+* P) (G : MvPolynomial (Fin m) P) :
     adjoinAction hG g ((algebraicIndependent P w hG).aevalEquivField (algebraMap _ (FractionRing _) G)) =
       (algebraicIndependent P w hG).aevalEquivField (algebraMap _ (FractionRing _) (G.map (g : P →+* P))) := by
   simp [adjoinAction]
 
+omit [IsUltrametricDist H] in
 lemma coe_aevalEquivField_algebraMap (hG : AffinoidFrames.IsGaussVariables P w) (G : MvPolynomial (Fin m) P) :
     (((algebraicIndependent P w hG).aevalEquivField (algebraMap _ (FractionRing _) G) : adjoinPoint P w) : H) =
       aeval w G :=
@@ -88,6 +90,7 @@ lemma rationalFunctionAction_symm_rationalFunctionAction (g : P ≃+* P) (q : Fr
     simp [rationalFunctionAction, MvPolynomial.map_map, MvPolynomial.map_id]
   exact RingHom.congr_fun this q
 
+omit [IsUltrametricDist H] in
 lemma adjoinAction_apply (hG : AffinoidFrames.IsGaussVariables P w) (g : P ≃+* P) (z : adjoinPoint P w) :
     adjoinAction hG g z = (algebraicIndependent P w hG).aevalEquivField (rationalFunctionAction g ((algebraicIndependent P w hG).aevalEquivField.symm z)) :=
   rfl

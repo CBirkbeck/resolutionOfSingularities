@@ -81,6 +81,7 @@ theorem mem_boundaryMonoid_and_isBihomogeneous_of_mem_closure (hT0 : T ≠ 0) (h
   | one => exact ⟨one_mem_boundaryMonoid (ideal_subset_of_mem_boundaryMonoid hTm), 0, one_mem_degreePiece_zero T, 0, by rw [snoc_zero_zero]; exact G'.one⟩
   | mul x y _ _ hx hy => exact ⟨mul_mem_boundaryMonoid hx.1 hy.1, isBihomogeneous_mul hT0 hx.2 hy.2⟩
 
+omit [IsScalarTower k K K'] in
 theorem ne_zero_and_isBihomogeneous_of_mem_laurentMonomials (hT0 : T ≠ 0) (hup : ∀ d f, f ∈ G.pc d → algebraMap K K' f ∈ G'.pc (Fin.snoc d 0))
     (hTd : T ∈ G'.pc (Fin.snoc 0 1)) (hGh : ∀ h ∈ Gh, (∃ d, h ∈ G.pc d) ∧ algebraMap K K' h ∈ boundaryMonoid π' R')
     (hTm : T ∈ boundaryMonoid π' R') {χ : K'} (hχ : χ ∈ laurentMonomials ((algebraMap K K') '' Gh ∪ {T})) :

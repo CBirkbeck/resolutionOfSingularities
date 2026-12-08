@@ -8,6 +8,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem codAtOfNotIsUnitCenter_of_modelProperties (hb : BirationalSubalgebras.SubalgebraSpecProperties k) (hM : BirationalSubalgebras.ModelProperties k) (hch : ChainProperties k) (htor : TorusPresentationProperties k) (hA : PowerSeriesMapProperties k)
     (hadd : RatiosAlgIndependentAppendRatio k) (h1 : BallRankConditions.RankConditionAtBallPoint k) (h2 : BallRankConditions.RankConditionTransport k) (h3 : BallRankConditions.BallPresentationCoeffSmall k) (h5 : BallRankConditions.AdjoinedPairTranscendental k) :
     RankCodimAtCenterOfNotIsUnitIn k := by

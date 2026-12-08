@@ -56,6 +56,7 @@ theorem pointOnChartSup_eq_eval₂ (P : Z.R₁.R →ₐ[k] Ω) (v : Fin (N + X.e
     pointOnChartSup Z P v f = eval₂ (P : Z.R₁.R →+* Ω) v Pg :=
   MonomialElements.pointOnAdjoin_eq_eval₂ Z.R₁.R (mem_fieldRange_extendedPoint_of_mem_chart Z) (isGaussTuple_append_of_gaussExtension Z) P v f Pg hPg
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem norm_pointOnChartSup_le_one_and_lt_one (P : Z.R₁.R →ₐ[k] Ω) (hP : ∀ f : Z.R₁.R, ‖P f‖ ≤ 1 ∧ (‖(f : Ω)‖ < 1 → ‖P f‖ < 1))
     (v : Fin (N + X.e) → Ω) (hv : ∀ i, ‖v i‖ ≤ 1) (f : chartSupAdjoinParams Z) :
     ‖pointOnChartSup Z P v f‖ ≤ 1 ∧ (‖(f : Ω)‖ < 1 → ‖pointOnChartSup Z P v f‖ < 1) := by
@@ -75,6 +76,7 @@ theorem norm_pointOnChartSup_le_one_and_lt_one (P : Z.R₁.R →ₐ[k] Ω) (hP :
     rw [norm_mul]
     exact lt_of_le_of_lt (mul_le_of_le_one_right (norm_nonneg _) (hvp d)) ((hP _).2 hc)
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem norm_sub_pointOnChartSup_lt_one (P P₀ : Z.R₁.R →ₐ[k] Ω) (hP₀ : ∀ f, ‖P₀ f‖ ≤ 1) (hPNear : ∀ f, ‖P f - P₀ f‖ < 1)
     (v v₀ : Fin (N + X.e) → Ω) (hv : ∀ i, ‖v i‖ ≤ 1) (hv₀ : ∀ i, ‖v₀ i‖ ≤ 1) (hvv : ∀ i, ‖v i - v₀ i‖ < 1)
     (f : chartSupAdjoinParams Z) : ‖pointOnChartSup Z P v f - pointOnChartSup Z P₀ v₀ f‖ < 1 := by

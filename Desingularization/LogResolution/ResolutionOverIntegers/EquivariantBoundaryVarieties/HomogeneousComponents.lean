@@ -94,6 +94,7 @@ theorem pow_mul_apply_nsmul_add {m : Fin j → ℤ} (H : G.pc m) (z : Homogeneou
         (m + (n • m + b)) : G.pc (m + (n • m + b))) by rw [e]]
     rw [DirectSum.coe_of_mul_apply_add, ih, pow_succ', mul_assoc]
 
+omit [FaithfulSMul k K] in
 theorem component_mem_of_isHomogeneous {A : Subalgebra k K} (hA : G.IsHomogeneous A) (r : HomogeneousDirectSum G) (hr : coeRingHom G r ∈ A) (a : Fin j → ℤ) :
     ((r a : G.pc a) : K) ∈ A := by
   classical

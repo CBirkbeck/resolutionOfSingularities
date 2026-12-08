@@ -13,6 +13,7 @@ theorem jacobianDet_rfl {n : ℕ} (E : Fin n → MvPowerSeries (Fin n) (WittVect
   unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.StablePrincipalization.jacobianDet jacobianDet
   simp only [Fin.cast_eq_self]
 
+omit [CharP O p] [PerfectRing O p] in
 theorem jacobianDet_subst {n₁ n₂ n₃ : ℕ} (h₁ : n₁ = n₂) (h₂ : n₂ = n₃)
     (E₁ : Fin n₁ → MvPowerSeries (Fin n₂) (WittVector p O))
     (E₂ : Fin n₂ → MvPowerSeries (Fin n₃) (WittVector p O)) (hE₁ : ∀ i, constantCoeff (E₁ i) = 0)

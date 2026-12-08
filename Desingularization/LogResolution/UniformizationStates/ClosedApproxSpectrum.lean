@@ -89,6 +89,7 @@ theorem closedApproxSpectrum_subset_of_subset {s s' : Finset N} (hss : s ⊆ s')
     exact this.symm
   · simp only [extendFromAdjoinFinset, dite_eq_right h]
 
+omit [IsUltrametricDist N] in
 theorem isConnected_tensorSpectrum_of_adjoinFinset (h : ∀ s : Finset N, TensorSpectrumConnected C (adjoinFinset C s)) :
     ∀ (N' : Type u) [NormedField N'] [IsUltrametricDist N'] [NormedAlgebra C N'],
       IsConnected (tensorSpectrum C N N') := by

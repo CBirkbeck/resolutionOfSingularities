@@ -10,6 +10,7 @@ variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos 
 variable {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {T : B.K} {N : ℕ} {s : IdealSheaf k A.K} {V : BirationalSpace k A.K}
   {H a b c : IdealSheaf k A.K} {M e : ℕ} {C : TorusVarietyWithBoundary k B.K B.j} {c₀ c₁ : PresentationChain C C.X}
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem mem_monomials_of_dominates (L : CommutativeAlgebraHypotheses k) (Fm : FamilyProperties k) (hc : IsCubeOneVariable A B i T N) {R'' S : Subalgebra k B.K} (h'' : R'' ∈ B.space)
     (hlS : BirationalSubalgebras.IsLocalSubalgebra S) (dS : Dominates S R'') : T ∈ monomials B.boundaryIdeal S := by
   refine Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.ToricModels.MonomialIdeals.monomials_subset_of_le dS.1 ?_ (mem_monomials_of_mem_space L Fm hc h'')

@@ -77,6 +77,7 @@ theorem mapsIntoWithGaussNormLE_zero (FC : FamilyResults k) (hu : u.HasCenter z)
   simp only [map_zero, hv, ciSup_const]
   exact ht
 
+omit [Desingularization.PerfectBaseField k] in
 theorem mapsIntoWithGaussNormLE_of_mem_spanIn (FC : FamilyResults k) (hN : IsNoetherianRing z) (hu : u.HasCenter z) {R₀ : Subalgebra k K}
     (hR₀ : ∀ r ∈ R₀, HasCoeffsIn (z : Set K) (τ r)) {t : ℝ} (ht : 0 ≤ t) {S : Set K} (hS : ∀ x ∈ S, MapsIntoWithGaussNormLE z u τ t x) :
     ∀ f ∈ Desingularization.LogRegularModels.spanIn R₀ S, MapsIntoWithGaussNormLE z u τ t f := by
@@ -94,6 +95,7 @@ end
 section
 variable {K K' : Type u} [Field K] [Algebra k K] [Field K'] [Algebra k K']
 
+omit [Desingularization.PerfectBaseField k] in
 theorem taylorBalls_of_familyResults (L : LocalAlgebraInputs k) (FC : FamilyResults k) : BallFamilies.LogChartBallPresentationProperties k :=
   BallFamilies.taylorBall_of_logChartTaylor k L.taylorPt L.sepBasis L.monoForm L.chartTaylor L.chartGood L.base FC.keep FC.hDeformationExtension
 

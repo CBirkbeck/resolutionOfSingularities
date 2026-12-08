@@ -20,6 +20,7 @@ theorem map_div_of_isUnitIn {a s : K} (ha : a ∈ O) (hs : IsUnitIn O s) (h : a 
   have e : (⟨a / s, h⟩ : O) = ⟨a, ha⟩ * ⟨s⁻¹, hs.2.2⟩ := Subtype.ext (by simp [div_eq_mul_inv])
   rw [e, map_mul, ← apply_inv hs']
 
+omit [FaithfulSMul k K] in
 theorem isLocalSubalgebra_residueSubalgebra (hρ : IsResidueMap O ρ) {R : Subalgebra k K} (hRO : R ≤ O) (hl : IsLocalSubalgebra R) : IsLocalSubalgebra (residueSubalgebra O ρ R) := by
   intro z hz
   obtain ⟨x, hx, rfl⟩ := Subalgebra.mem_map.1 hz

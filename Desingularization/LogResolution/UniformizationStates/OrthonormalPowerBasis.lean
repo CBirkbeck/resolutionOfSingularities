@@ -59,6 +59,7 @@ lemma IsPowOrthonormalBasis.pow_zero_unit (F : Subfield M) : IsPowOrthonormalBas
     fun a t => by simp, fun x hx a ha t => ?_⟩
   simp at ha; rw [← ha]; exact hx
 
+omit [IsUltrametricDist M] in
 lemma IsPowOrthonormalBasis.exists_pow {T : Type} [Fintype T] {β : T → M} {F : Subfield M} (hβ : IsPowOrthonormalBasis (p ^ 1) β F) :
     ∀ n : ℕ, ∃ (T' : Type) (_ : Fintype T') (γ : T' → M), IsPowOrthonormalBasis (p ^ n) γ F
   | 0 => ⟨Unit, inferInstance, _, IsPowOrthonormalBasis.pow_zero_unit F⟩

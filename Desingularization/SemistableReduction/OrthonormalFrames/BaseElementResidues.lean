@@ -12,6 +12,7 @@ variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsU
   [Algebra k P] {p : ℕ} {η : K →ₐ[k] P} {n n' j : ℕ}
   (T : TangentSetting p η n n' j) (E : BigIsometricExtension k P) [LinearOrder (Fin n ⊕ Fin n')]
 
+omit [LinearOrder (Fin n ⊕ Fin n')] in
 lemma norm_sum_le_one_and_residue_sum {ι : Type*} (s : Finset ι) (x : ι → T.KK) (hx : ∀ i ∈ s, ‖(x i : P)‖ ≤ 1) :
     ‖((∑ i ∈ s, x i : T.KK) : P)‖ ≤ 1 ∧ residue T E (∑ i ∈ s, x i) = ∑ i ∈ s, residue T E (x i) := by
   classical
@@ -23,6 +24,7 @@ lemma norm_sum_le_one_and_residue_sum {ι : Type*} (s : Finset ι) (x : ι → T
     rw [Finset.sum_insert ha, Finset.sum_insert ha]
     exact ⟨by rw [Subfield.coe_add]; exact norm_add_le_one hxa h1, by rw [residue_add T E hxa h1, h2]⟩
 
+omit [LinearOrder (Fin n ⊕ Fin n')] in
 lemma norm_prod_le_one_and_residue_prod {ι : Type*} (s : Finset ι) (x : ι → T.KK) (hx : ∀ i ∈ s, ‖(x i : P)‖ ≤ 1) :
     ‖((∏ i ∈ s, x i : T.KK) : P)‖ ≤ 1 ∧ residue T E (∏ i ∈ s, x i) = ∏ i ∈ s, residue T E (x i) := by
   classical

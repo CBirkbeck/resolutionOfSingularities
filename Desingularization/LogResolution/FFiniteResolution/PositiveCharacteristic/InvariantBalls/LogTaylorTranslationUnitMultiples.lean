@@ -47,6 +47,7 @@ theorem isUnitMultiple_inv (hSA : PowerSeriesMapProperties k) {S : Subalgebra k 
     calc τ m⁻¹ = τ m⁻¹ * (τ m * (C m⁻¹ * u⁻¹)) := by rw [h2, mul_one]
       _ = C m⁻¹ * u⁻¹ := by rw [← mul_assoc, h1, one_mul]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isUnitMultiple_zpow (hSA : PowerSeriesMapProperties k) {S : Subalgebra k K} {τ : PowerSeriesHom k K σ} {m : K} (hm : m ≠ 0)
     (h : IsUnitMultiple (S : Set K) τ m) : ∀ n : ℤ, IsUnitMultiple (S : Set K) τ (m ^ n) := by
   have hnat : ∀ n : ℕ, IsUnitMultiple (S : Set K) τ (m ^ n) := by

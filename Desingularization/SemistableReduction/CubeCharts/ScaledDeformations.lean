@@ -39,6 +39,7 @@ theorem pullback_eq_spanIn_image_of_isCube (hL : LocalAlgebraInputs k) (hQ : Cub
   subst this
   rw [hL.idls.pull_at B.F.var hR' hS hSR', hpull, spanIn_spanIn_of_le hSR'.1]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem principal_pullback_of_principal_pullback (hL : LocalAlgebraInputs k) (hQ : CubePointLiesOverUniquePoint k) {A₀ A₁ AU : LocalizedFrame k} {i₁ : A₀.K →ₐ[k] A₁.K}
     {iU : A₀.K →ₐ[k] AU.K} {i : A₁.K →ₐ[k] AU.K} (hi : ∀ f, i (i₁ f) = iU f) {ι₁ ιU : Type} [Fintype ι₁]
     [Fintype ιU] {v : ι₁ → A₁.K} {u : ιU → AU.K} {N₁ : ι₁ → ℕ} {NU : ιU → ℕ} (hc₁ : IsCube A₀ A₁ i₁ v N₁)

@@ -22,6 +22,7 @@ omit [FaithfulSMul k K] in
 theorem isUnitAt_mul {R : Subalgebra k K} {x y : K} (hx : IsUnitIn R x) (hy : IsUnitIn R y) : IsUnitIn R (x * y) :=
   ⟨mul_mem hx.1 hy.1, mul_ne_zero hx.2.1 hy.2.1, by rw [mul_inv]; exact mul_mem hx.2.2 hy.2.2⟩
 
+omit [FaithfulSMul k K] in
 theorem isLocalization_of_mem_spec {A R : Subalgebra k K} (hR : R ∈ spec A) : IsLocalizationOf A R := by
   refine ⟨Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.BallChartLift.le_of_mem_spec hR, fun x hx => ?_⟩
   obtain ⟨P, hP, rfl⟩ := hR

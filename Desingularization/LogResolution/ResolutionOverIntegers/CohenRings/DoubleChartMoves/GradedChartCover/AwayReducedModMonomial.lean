@@ -45,6 +45,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.mem_span_singleton_self _)
   rw [toModMonomial_apply, h, map_zero, map_zero]
 
+omit [Fact (Nat.Prime p)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses.ZeroSection.toModMonomial_chartMap_definingEquation (G : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.NaturalPolydiscAlgebra p B N S₁) (g : S₁) : toModMonomial G g (G.ι₁ (C.definingEquation p)) = 0 := by
   have h := Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.ZeroSectionRestriction.map_eq_zero_of_mem_span_range (toModMonomial G g) _ (fun i => by rw [map_mul, map_mul, toModMonomial_chartMap_monomial, zero_mul, zero_mul]) G.hFFmod
   rw [map_sub, toModMonomial_naturalEquation, zero_sub, neg_eq_zero] at h

@@ -57,6 +57,7 @@ theorem one_sup_positivePart_mul_le (R : Subalgebra k K) (I : Set K) (f : K) {N 
   refine sup_le le_rfl (sup_le ?_ ((positivePart_mul_self_le R I f).trans le_sup_right))
   exact (mul_le_mul' le_rfl hN).trans (by rw [mul_one]; exact le_sup_right)
 
+omit [FaithfulSMul k K] in
 theorem mem_one_sup_positivePart_of_mem_adjoinQuotients {R : Subalgebra k K} {I : Set K} {f : K} {y : K} (hy : y ∈ adjoinQuotients R I f) :
     y ∈ (1 ⊔ positivePart R I f : Submodule R K) := by
   have h1 : ∀ x ∈ R, x ∈ (1 ⊔ positivePart R I f : Submodule R K) := fun x hx =>

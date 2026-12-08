@@ -133,6 +133,7 @@ theorem supNorm_pow_le_supNorm_sum_seriesMonomial (z : σ → A) (hz : Desingula
     simpa [hN1] using h1
   · simp [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg]
 
+omit [IsUltrametricDist A] in
 theorem exists_eq_sum_seriesMonomial_mul_pow (z : σ → A) (hz : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p z) (h : PowerSeries A) (hh : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs h) :
     ∃ c : (σ ⊕ Fin 1 → Fin p) → PowerSeries A, (∀ I, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (c I)) ∧ h = ∑ I, seriesMonomial z I * c I ^ p := by
   choose a ha using fun n => hz.1 (coeff n h)

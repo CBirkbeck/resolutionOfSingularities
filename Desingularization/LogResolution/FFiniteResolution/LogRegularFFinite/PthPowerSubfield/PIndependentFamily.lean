@@ -48,6 +48,7 @@ theorem pow_char_mem_pMonomialSumSet (c : A) : c ^ p ∈ pMonomialSumSet p t := 
   · intro I _ hI; simp [hI, zero_pow hp.out.ne_zero]
   · intro h; exact absurd (Finset.mem_univ _) h
 
+omit [CharP A p] in
 theorem one_mem_pMonomialSumSet : (1 : A) ∈ pMonomialSumSet p t := by simpa using pow_char_mem_pMonomialSumSet t (1 : A)
 
 omit [CharP A p] in
@@ -92,6 +93,7 @@ theorem family_pow_mul_mem_pMonomialSumSet (i : ι) (n : ℕ) {x : A} (hx : x �
   | zero => simpa using hx
   | succ n ih => rw [pow_succ', mul_assoc]; exact family_mul_mem_pMonomialSumSet t i ih
 
+omit [CharP A p] in
 theorem pMonomial_mul_mem_pMonomialSumSet (I : ι → Fin p) {x : A} (hx : x ∈ pMonomialSumSet p t) : pMonomial p t I * x ∈ pMonomialSumSet p t := by
   unfold pMonomial
   induction (Finset.univ : Finset ι) using Finset.induction_on with
@@ -214,6 +216,7 @@ theorem subfield_closure_subset_pMonomialSumSet {ι : Type} [Fintype ι] [Decida
       rw [inv_pow, hpx, mul_inv, ← mul_assoc, mul_inv_cancel₀ (pow_ne_zero _ h0), one_mul]
     rw [e]; exact mul_pow_mem_pMonomialSumSet t (pow_mem_pMonomialSumSet_of_mem t hx _) _
 
+omit [CharP κ p] in
 theorem mem_subfield_closure_of_mem_pMonomialSumSet {ι : Type} [Fintype ι] [DecidableEq ι] (t : ι → κ) {x : κ} (hx : x ∈ pMonomialSumSet p t) :
     x ∈ Subfield.closure (Set.range (fun x : κ => x ^ p) ∪ Set.range t) :=
   mem_subring_of_mem_pMonomialSumSet t (Subfield.closure (Set.range (fun x : κ => x ^ p) ∪ Set.range t)).toSubring

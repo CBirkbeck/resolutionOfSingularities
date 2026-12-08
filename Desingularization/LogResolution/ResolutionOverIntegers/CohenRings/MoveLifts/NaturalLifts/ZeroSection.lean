@@ -78,6 +78,7 @@ noncomputable def zeroSectionMod (G : NaturalPolydiscAlgebra p B N S₁) (M : �
     rw [zeroSectionModFun_eq_of_sub_mem_pow G M _ _ hzw, map_add, map_add]
     rfl
 
+omit [Fact (Nat.Prime p)] in
 theorem zeroSectionMod_eq_of_sub_mem_pow (G : NaturalPolydiscAlgebra p B N S₁) (M : ℕ) (z : S₁) (y : MvPolynomial (Fin nB) S)
     (hy : z - MvPolynomial.eval₂Hom G.ι₁ G.bv y ∈ Ideal.span {(p : S₁), G.ι₁ C.monomial} ^ M) :
     zeroSectionMod G M z = Ideal.Quotient.mk _ (MvPolynomial.constantCoeff y) :=

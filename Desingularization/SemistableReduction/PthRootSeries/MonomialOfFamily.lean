@@ -103,6 +103,7 @@ lemma orderAtLeast_monomialOfFamily {X : σ → PowerSeries P} (h : ConstantCoef
   intro s _
   simpa using orderAtLeast_pow (orderAtLeast_one_iff.2 (h s)) (I s)
 
+omit [Fintype σ] [DecidableEq σ] in
 lemma coeff_monomialOfFamily_eq_zero_of_lt_degree {X : σ → PowerSeries P} (h : ConstantCoeffsZero X) {I : σ →₀ ℕ} {d : ℕ} (hd : d < I.degree) :
     PowerSeries.coeff d (monomialOfFamily X I) = 0 := orderAtLeast_monomialOfFamily h I d hd
 
@@ -220,6 +221,7 @@ lemma weightedCoeffBound_subst_sub {r δ C : ℝ} (hr : 0 < r) (hδ : 0 ≤ δ) 
   exact (weightedCoeffBound_mul hr (norm_nonneg _) hδ (weightedCoeffBound_C (r := r) (coeff I G)) (weightedCoeffBound_monomialOfFamily_sub hr hδ hX hY hXY I)).mono
     (mul_le_mul_of_nonneg_right (hG I) hδ)
 
+omit [IsUltrametricDist P] in
 lemma orderAtLeast_subst_sub {k : ℕ} {X Y : σ → PowerSeries P} (hX0 : ConstantCoeffsZero X) (hY0 : ConstantCoeffsZero Y)
     (hXY : ∀ s, OrderAtLeast k (X s - Y s)) (G : MvPowerSeries σ P) : OrderAtLeast k (subst X G - subst Y G) := by
   intro d hd
@@ -259,12 +261,14 @@ omit [IsUltrametricDist P] in
 lemma coeffTendstoZero_neg {f : PowerSeries P} (hf : CoeffTendstoZero f) : CoeffTendstoZero (-f) := by
   rw [coeffTendstoZero_iff_isRestricted] at *; exact PowerSeries.isRestricted.neg 1 hf
 
+omit [IsUltrametricDist P] in
 lemma coeffTendstoZero_sub {f g : PowerSeries P} (hf : CoeffTendstoZero f) (hg : CoeffTendstoZero g) : CoeffTendstoZero (f - g) := by
   rw [sub_eq_add_neg]; exact coeffTendstoZero_add hf (coeffTendstoZero_neg hg)
 
 omit [IsUltrametricDist P] in
 lemma coeffTendstoZero_C (c : P) : CoeffTendstoZero (PowerSeries.C c) := by rw [coeffTendstoZero_iff_isRestricted]; exact PowerSeries.isRestricted_C 1 c
 
+omit [IsUltrametricDist P] in
 lemma coeffTendstoZero_one : CoeffTendstoZero (1 : PowerSeries P) := by simpa using coeffTendstoZero_C (1 : P)
 
 omit [IsUltrametricDist P] in

@@ -8,6 +8,7 @@ namespace Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModifi
 
 variable (p : Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.CohenPowerSeriesBase.{u}) [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))]
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] in
 theorem monomialDirectImage_of_monomialExpansionPersists (hE : MonomialExpansionPersists.{u} p) : MonomialDirectImage.{u} p := by
   intro K _ _ _ F m D V V₁ hGS hBlowupMonomial mm' _ hmono hcos R hR
   obtain ⟨J, hJ, hJm, hJc, rfl⟩ := hBlowupMonomial

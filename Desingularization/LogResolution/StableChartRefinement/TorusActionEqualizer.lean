@@ -82,6 +82,7 @@ theorem centerLocalization_centerSubalgebra (B : Subalgebra k Ω) : centerLocali
   refine ⟨g1 * h2, mul_mem hg1 hh2, h1 * g2, mul_mem hh1 hg2, by rw [map_mul, w1, wg2, one_mul], ?_⟩
   field_simp
 
+omit [IsUltrametricDist Ω] in
 theorem localHenselization_centerSubalgebra (B : Subalgebra k Ω) : localHenselization κg w (centerSubalgebra w B) = localHenselization κg w B := by
   have h : Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.centerSubring w (centerSubalgebra w B) = Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.centerSubring w B := by
     unfold Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.centerSubring; rw [centerLocalization_centerSubalgebra]
@@ -140,6 +141,7 @@ theorem symm_eq_of_isTorusAction {L z : Set Ω} {N : ℕ} {a : Fin N → Ω} (g 
         field_simp
       rw [key g hg hl, key g' hg' hl']
 
+omit [IsUltrametricDist Ω] in
 theorem eq_and_symm_eq_of_isTorusAction {K : IntermediateField k Ω} {N : ℕ} {a : Fin N → Ω} (u : Ω) {m : ℕ} (b : Fin m → Ω)
     (g g' : Ω ≃ₐ[k] Ω) (hg : IsTorusAction (K : Set Ω) (insert u (Set.range b)) a g)
     (hg' : IsTorusAction (K : Set Ω) (insert u (Set.range b)) a g') (hu : g u = g' u) (hb : ∀ i, g (b i) = g' (b i)) :

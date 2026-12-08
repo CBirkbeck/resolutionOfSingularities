@@ -81,6 +81,7 @@ theorem mem_boundedAlgebraicSeries_of_isBoundedOnPolydisc {σ : Type} {F : MvPow
   · rw [Polynomial.coeff_map]; exact (q.coeff i).2
   · rw [Polynomial.eval_map, ← Polynomial.aeval_def]; exact hq
 
+omit [IsUltrametricDist Ω] in
 theorem C_mem_boundedAlgebraicSeriesAlgebra (hR : η.R = ⊤) (hP : IsIsometricEmbedding η P) {σ : Type} (f : K) : (C f : MvPowerSeries σ K) ∈ boundedAlgebraicSeriesAlgebra η σ := by
   classical
   refine Algebra.subset_adjoin (mem_boundedAlgebraicSeries_of_isBoundedOnPolydisc (t := η.v f) ⟨fun d => by rw [hR]; trivial, fun d => ?_⟩ ?_)
@@ -90,6 +91,7 @@ theorem C_mem_boundedAlgebraicSeriesAlgebra (hR : η.R = ⊤) (hP : IsIsometricE
   · exact isAlgebraic_algebraMap (⟨C f, Algebra.subset_adjoin (Or.inl ⟨f, trivial, rfl⟩)⟩ :
       polynomialSubalgebra (⊤ : Subalgebra k K) σ)
 
+omit [IsUltrametricDist Ω] in
 theorem X_mem_boundedAlgebraicSeriesAlgebra (hR : η.R = ⊤) (hP : IsIsometricEmbedding η P) {σ : Type} (i : σ) : (X i : MvPowerSeries σ K) ∈ boundedAlgebraicSeriesAlgebra η σ := by
   classical
   refine Algebra.subset_adjoin (mem_boundedAlgebraicSeries_of_isBoundedOnPolydisc (t := 1) ⟨fun d => by rw [hR]; trivial, fun d => ?_⟩ ?_)

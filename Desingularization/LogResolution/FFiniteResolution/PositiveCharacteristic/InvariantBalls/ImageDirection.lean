@@ -59,9 +59,11 @@ noncomputable def transportAlgHom (α : PowerSeriesHom k K Unit) : L →ₐ[Prim
       congr 1
       exact Subtype.ext ((P.commutes c0).trans e) }
 
+omit [IsUltrametricDist Ω] in
 theorem transportAlgHom_apply (α : PowerSeriesHom k K Unit) (z : L) :
     transportAlgHom P L hL α z = MvPowerSeries.map (σ := Unit) (equivImage P L hL).toRingHom (α ((equivImage P L hL).symm z)) := rfl
 
+omit [IsUltrametricDist Ω] in
 theorem coeff_transportAlgHom (α : PowerSeriesHom k K Unit) (f : K) (z : L) (hz : (z : Ω) = P f) (n : ℕ) :
     ((PowerSeries.coeff n (transportAlgHom P L hL α z) : L) : Ω) = P (coeff (Finsupp.single () n) (α f)) := by
   change ((PowerSeries.coeff n (transportRingHom P L hL α z) : L) : Ω) = _
@@ -177,6 +179,7 @@ theorem exists_isAffineModel_imageSubalgebra_eq_centerLocalization [Desingulariz
     have hbu : IsUnitIn C.R b := (isUnitIn_localRing_iff C (hAR hb)).2 (by rw [← hP.2]; exact (normValuation_eq_one_iff _).1 h1)
     exact mem_imageSubalgebra.2 ⟨a * b⁻¹, mul_mem (hAR ha) hbu.2.2, by rw [map_mul, map_inv₀, div_eq_mul_inv]⟩
 
+omit [IsUltrametricDist Ω] in
 theorem exists_eq_sum_mul_coords_of_norm_lt_one (hP : IsIsometricEmbedding η P) (C : LogRegularLocalRing η) : ∀ f ∈ imageSubalgebra P C.R, ‖f‖ < 1 →
     ∃ a : Fin C.r ⊕ Fin C.c → Ω, (∀ i, a i ∈ imageSubalgebra P C.R) ∧
       f = ∑ i, a i * Sum.elim (fun i => P (C.x i)) (fun j => P (C.y j)) i := by
@@ -194,6 +197,7 @@ theorem exists_eq_sum_mul_coords_of_norm_lt_one (hP : IsIsometricEmbedding η P)
     exacts [apply_mem_imageSubalgebra (a i).2, apply_mem_imageSubalgebra (b j).2]
   · simp [Subalgebra.smul_def, map_add, map_sum, map_mul, Fintype.sum_sum_type]
 
+omit [IsUltrametricDist Ω] in
 theorem exists_norm_sub_residue_pBasis_sum_lt_one (hP : IsIsometricEmbedding η P) (C : LogRegularLocalRing η) (hq : ringExpChar K = ringExpChar Ω) : ∀ f ∈ imageSubalgebra P C.R,
     ∃ g : (Fin C.d → Fin (ringExpChar Ω)) → Ω, (∀ I, g I ∈ imageSubalgebra P C.R) ∧
       ‖f - ∑ I, (∏ l, P (C.W l) ^ (I l : ℕ)) * g I ^ ringExpChar Ω‖ < 1 := by

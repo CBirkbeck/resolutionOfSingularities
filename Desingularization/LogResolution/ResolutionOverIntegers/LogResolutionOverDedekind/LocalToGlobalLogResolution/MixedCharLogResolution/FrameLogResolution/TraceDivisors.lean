@@ -23,6 +23,7 @@ theorem mem_modelSpace_of_mem_divisors {j : Fin (h.m + 1)} {O' : Subalgebra (Des
   have hd := (h.dd.1 j).2 O' hO'
   exact ⟨mem_modelSpace_of_one_mem_boundaryIdeal h hd.1 hd.2.2, hd.2.1.1, hd.2.1.2.1⟩
 
+omit [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem isUnitIn_component_of_pullback_eq_span {R : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K} (hRW : R ∈ h.Wa) (hRO : R ≤ h.O) {g : K}
     (hg : pullback h.F.X h.F.π R = spanIn R {g}) : IsUnitIn h.O g := by
   obtain ⟨hOW, hvalO, -⟩ := mem_modelSpace_of_mem_divisors h h.hO
@@ -49,6 +50,7 @@ theorem isUnitIn_component_of_pullback_eq_span {R : Subalgebra (Desingularizatio
   refine ⟨hRO hgR, hg0, ?_⟩
   rw [← eq_inv_of_mul_eq_one_left e.symm]; exact ho
 
+omit [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem exists_boundaryEquation_mem_nonUnits_of_traceDivisors {R : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K} (hRW : R ∈ h.Wa) (hRO : R ≤ h.O)
     {πR : Set K} (C : LogCoordinates R πR) (hS : IsPositiveOrthant C) (hπR : πR = Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors (pullback h.F.X h.F.π) h.D R) (i : Fin C.r)
     (hiff : ∀ z ∈ R, z ∈ nonUnitsIn h.O ↔ z ∈ spanIn R {C.boundaryEquation i}) (hcen : ∀ t ∈ h.O, ∃ s ∈ R, IsUnitIn h.O s ∧ s * t ∈ R)

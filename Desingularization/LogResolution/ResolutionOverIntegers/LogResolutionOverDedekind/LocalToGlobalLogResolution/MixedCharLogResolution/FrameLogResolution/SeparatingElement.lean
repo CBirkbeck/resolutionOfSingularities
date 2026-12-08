@@ -52,6 +52,7 @@ theorem eq_of_le_of_isDVRSubalgebra (hV : VarietyProperties k) {W : PointSpace k
   rw [inv_eq_of_mul_eq_one_right hc']
   exact c.2
 
+omit [IsNoetherianRing k] in
 theorem exists_separating_element_of_ne (hV : VarietyProperties k) {W : PointSpace k K} (hW : IsNormalVariety W) {R O O' : Subalgebra k K} (hR : R ∈ W)
     (hOW : O ∈ W) (hO'W : O' ∈ W) (hO : Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.IsDVRSubalgebra O) (hO' : Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.IsDVRSubalgebra O')
     (hne : O ≠ O') (hRO : R ≤ O) (hRO' : R ≤ O') : ∃ e ∈ R, e ∈ nonUnitsIn O' ∧ e ∉ nonUnitsIn O := by

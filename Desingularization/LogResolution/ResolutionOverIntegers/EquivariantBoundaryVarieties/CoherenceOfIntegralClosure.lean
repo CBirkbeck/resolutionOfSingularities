@@ -146,6 +146,7 @@ theorem le_pow_of_mem_span_pow {R : Subalgebra k K} {w : LocalSeminorm k K} (c :
     rw [pow_succ] at hx
     exact hm j 1 (mul_le_mul' (fun y hy => ih y hy) h1 hx)
 
+omit [FaithfulSMul k K] in
 theorem le_of_mem_idealIntegralClosure {R : Subalgebra k K} {I : Set K} {f : K} {w : LocalSeminorm k K} {t : ℝ} (c : w.IsCentredAt R)
     (hI : I ⊆ w.R) (hf : f ∈ w.R) (hfi : f ∈ idealIntegralClosure R I) (ht : 0 ≤ t) (hv : ∀ g ∈ I, w.v g ≤ t) :
     w.v f ≤ t := by

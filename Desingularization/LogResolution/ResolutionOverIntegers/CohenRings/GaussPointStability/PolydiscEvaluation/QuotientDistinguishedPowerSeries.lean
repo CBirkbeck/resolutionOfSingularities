@@ -97,6 +97,7 @@ noncomputable def _root_.Desingularization.LogResolution.ExistenceOfResolution.C
       MvPowerSeries (Fin n) (WittVector p O ⧸ Ideal.span {ξ}) :=
   (Ideal.quotEquivOfEq (span_distinguishedPowerSeries_eq_ker_mapQuotientMk hξ)).trans (RingHom.quotientKerEquivOfSurjective (mapQuotientMk_surjective ξ))
 
+omit [CharP O p] [PerfectRing O p] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.PolydiscEvaluation.DistinguishedQuotient.quotientDistinguishedEquiv_mk {ξ : WittVector p O} {a₀ : O} {u : (WittVector p O)ˣ}
     (hξ : ξ = WittVector.teichmuller p a₀ + (p : WittVector p O) * u)
     (g : MvPowerSeries (Fin n) (WittVector p O)) :

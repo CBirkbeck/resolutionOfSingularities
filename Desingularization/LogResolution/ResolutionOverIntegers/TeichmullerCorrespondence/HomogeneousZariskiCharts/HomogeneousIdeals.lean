@@ -45,6 +45,7 @@ omit [FaithfulSMul Λ K] in
 theorem homogeneousElements_subset {j : ℕ} (G : TorusGrading Λ K j) {A : Subalgebra Λ K} (P : Ideal A) : homogeneousElements G P ⊆ (A : Set K) :=
   fun _ hx => idealSet_subset P hx.1
 
+omit [FaithfulSMul Λ K] in
 theorem exists_homogeneous_mem_not_mem {j : ℕ} {G : TorusGrading Λ K j} {A : Subalgebra Λ K} {P p : Ideal A} (hP : IsHomogeneousIdeal G P)
     (h : ¬ P ≤ p) : ∃ a : A, a ∈ P ∧ a ∉ p ∧ IsHomogeneous G (a : K) := by
   by_contra hc
@@ -57,6 +58,7 @@ theorem exists_homogeneous_mem_not_mem {j : ℕ} {G : TorusGrading Λ K j} {A : 
   obtain ⟨c, hc', hce⟩ := (mem_spanIn_idealSet_iff p).1 h1
   rwa [Subtype.ext hce] at hc'
 
+omit [FaithfulSMul Λ K] in
 theorem exists_finite_homogeneous_generators {j : ℕ} {G : TorusGrading Λ K j} {A : Subalgebra Λ K} (hAn : IsNoetherianRing A) {P : Ideal A}
     (hP : IsHomogeneousIdeal G P) : ∃ T ⊆ homogeneousElements G P, T.Finite ∧ idealSet P ⊆ spanIn A T := by
   obtain ⟨T, hT, hTf, hTe⟩ := AwayLocalization.exists_finite_subset_spanIn_eq hAn (homogeneousElements_subset G P)

@@ -17,17 +17,22 @@ omit [Fintype σ] [DecidableEq σ] [IsUltrametricDist P] in
 lemma formalPartialDeriv_eq_pderiv (l : σ) (G : MvPowerSeries σ P) : Desingularization.NonarchimedeanAnalysis.formalPartialDeriv l G = MvPowerSeries.pderiv (R := P) l G := by
   ext I; rw [coeff_pderiv, coeff_formalPartialDeriv]; push_cast; ring
 
+omit [Fintype σ] [DecidableEq σ] [IsUltrametricDist P] in
 lemma formalPartialDeriv_mul (l : σ) (G H : MvPowerSeries σ P) : Desingularization.NonarchimedeanAnalysis.formalPartialDeriv l (G * H) = G * Desingularization.NonarchimedeanAnalysis.formalPartialDeriv l H + H * Desingularization.NonarchimedeanAnalysis.formalPartialDeriv l G := by
   rw [formalPartialDeriv_eq_pderiv, formalPartialDeriv_eq_pderiv, formalPartialDeriv_eq_pderiv, Derivation.leibniz, smul_eq_mul, smul_eq_mul]
 
+omit [Fintype σ] [DecidableEq σ] [IsUltrametricDist P] in
 lemma formalPartialDeriv_add (l : σ) (G H : MvPowerSeries σ P) : Desingularization.NonarchimedeanAnalysis.formalPartialDeriv l (G + H) = Desingularization.NonarchimedeanAnalysis.formalPartialDeriv l G + Desingularization.NonarchimedeanAnalysis.formalPartialDeriv l H := by
   rw [formalPartialDeriv_eq_pderiv, formalPartialDeriv_eq_pderiv, formalPartialDeriv_eq_pderiv, map_add]
 
+omit [Fintype σ] [DecidableEq σ] [IsUltrametricDist P] in
 lemma formalPartialDeriv_smul (l : σ) (c : P) (G : MvPowerSeries σ P) : Desingularization.NonarchimedeanAnalysis.formalPartialDeriv l (c • G) = c • Desingularization.NonarchimedeanAnalysis.formalPartialDeriv l G := by
   rw [formalPartialDeriv_eq_pderiv, formalPartialDeriv_eq_pderiv, Derivation.map_smul]
 
+omit [Fintype σ] [DecidableEq σ] [IsUltrametricDist P] in
 lemma formalPartialDeriv_one (l : σ) : Desingularization.NonarchimedeanAnalysis.formalPartialDeriv l (1 : MvPowerSeries σ P) = 0 := by rw [formalPartialDeriv_eq_pderiv, pderiv_one]
 
+omit [Fintype σ] [IsUltrametricDist P] in
 lemma formalPartialDeriv_X (l l' : σ) : Desingularization.NonarchimedeanAnalysis.formalPartialDeriv l (X l' : MvPowerSeries σ P) = if l' = l then 1 else 0 := by
   rw [formalPartialDeriv_eq_pderiv, pderiv_X, Pi.single_apply]
 

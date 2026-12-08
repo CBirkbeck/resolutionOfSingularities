@@ -12,6 +12,7 @@ variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [Perfect
 variable {V : PerfectCompleteValuation p O} {F₀ : EquivariantBoundaryVariety k K 0} {N l : ℕ} {X' : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.FrameOverBase F₀ l K'} {m : ℕ} {t : Fin m → k}
   {P : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltPoint V k K' t}
 
+omit [FaithfulSMul k K'] in
 theorem correspondsToBallPoint_localizationAt (hCy : UntiltFieldIsValued V) (S : PolydiscData V F₀ N X' P) (E : K' → LaurentPowerSeries p O S.c.n l) (hE : IsLaurentRepresentation S E)
     (hRaL : S.chartRing ≤ laurentSubalgebra (k := k) S.c X'.v) {𝔭 : Ideal S.chartRing} (hp : 𝔭.IsPrime)
     (th : S.chartRing →+* (MvPowerSeries (Fin (S.c.n + l)) (WittVector p O) ⧸ Ideal.span {scaledDistinguishedPowerSeries S}))

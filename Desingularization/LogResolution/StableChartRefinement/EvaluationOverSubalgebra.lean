@@ -184,6 +184,7 @@ theorem norm_aevalOverSubalgebra_le_one (ha1 : ∀ i, ‖a i‖ = 1) (hB1 : ∀ 
   rw [norm_mul, norm_prod_pow_eq_one ha1, mul_one]
   exact hB1 _ (p.coeff d).2
 
+omit [IsUltrametricDist Ω] in
 theorem exists_aevalOverSubalgebra_eq_of_mem_sup_adjoin {g : Ω} (hg : g ∈ B ⊔ Algebra.adjoin k (Set.range a)) : ∃ p, aevalOverSubalgebra B a p = g := by
   have hle : B ⊔ Algebra.adjoin k (Set.range a) ≤ (aevalOverSubalgebra B a).range := by
     refine sup_le (fun b hb => ⟨C ⟨b, hb⟩, aevalOverSubalgebra_C _⟩) (Algebra.adjoin_le ?_)

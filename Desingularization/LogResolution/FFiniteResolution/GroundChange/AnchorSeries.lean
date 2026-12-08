@@ -265,6 +265,7 @@ lemma constantCoeff_substFamily (s : Fin F.e0 ⊕ Fin F.e'') : constantCoeff (su
     refine Finset.sum_eq_zero fun l _ => ?_
     split_ifs <;> simp
 
+omit [IsUltrametricDist M1] in
 lemma hasSubst_substFamily : HasSubst (substFamily F ze') :=
   hasSubst_of_constantCoeff_zero (constantCoeff_substFamily F ze')
 
@@ -331,6 +332,7 @@ lemma frameLinearForms_eq (Bm : Matrix (Fin F.m) (Fin F.m) M1) (a' : Matrix (Fin
     simp only [Matrix.vecMul, dotProduct, map_sum, map_mul, Finset.sum_mul, Finset.mul_sum, mul_assoc]
     exact Finset.sum_comm
 
+omit [IsUltrametricDist M1] in
 lemma frameLinearForms_coordPBasisIndex (Bm : Matrix (Fin F.m) (Fin F.m) M1) (hdet : IsUnit Bm.det) (htri : ∀ a l, a < l → Bm a l = 0)
     (h00 : Bm ⟨0, F.m_pos⟩ ⟨0, F.m_pos⟩ = 1) (al' : κ →+* M1) (a' : Matrix (Fin F.M1) (Fin F.m) M1)
     (hrow : ∀ b, Sum.elim (fun l => (Pi.single l 1 : Fin F.m → M1)) (fun r => a' r) (F.ssIdx b) -

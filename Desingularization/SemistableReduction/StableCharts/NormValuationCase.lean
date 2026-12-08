@@ -45,6 +45,7 @@ theorem pointExtendsToHenselization_normValuation (hw : ∀ c : k, c ≠ 0 → n
     PointExtendsToHenselization k Ω (normValuation Ω) :=
   pointExtendsToHenselization_of_pointsExtendToHenselization (chartHenselizationClosed_normValuation hw) hPointsExtend
 
+omit [CompleteSpace Ω] in
 theorem existsStableToricRefinementOfBallBound_normValuation (hw : ∀ c : k, c ≠ 0 → normValuation Ω (algebraMap k Ω c) = 1) (hPointsExtend : PointsExtendToHenselization k Ω) : ExistsStableToricRefinementOfBallBound k Ω (normValuation Ω) :=
   existsStableToricRefinementOfBallBound (existsToricRefinementMonomial_normValuation hw) (primitiveHenselRootExists_normValuation hw) (chartHenselizationClosed_normValuation hw) (Charts.TrivialOnBase.existsChartOfAdjoinHenselRoot_of_isTrivialOnBase hw) (Charts.TrivialOnBase.chartExtendsSameResidueField_of_isTrivialOnBase hw)
     (Charts.TrivialOnBase.coordinateIdealsPrime_of_isTrivialOnBase hw) (Charts.TrivialOnBase.chartExtendsTranscendentalResidue_of_isTrivialOnBase hw) (Charts.TrivialOnBase.gaussExtensionRatRankResTrdeg_of_isTrivialOnBase hw) (Charts.TrivialOnBase.residueTranscendentalOrHasMinpoly_of_isTrivialOnBase hw)

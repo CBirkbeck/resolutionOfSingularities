@@ -35,6 +35,7 @@ noncomputable def taylorThenCompDeck : G.O →+* Desingularization.Nonarchimedea
 noncomputable def compDeckThenTaylor : G.O →+* Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j G.E :=
   G.taylor.comp (G.ψ.comp (compBoundedRingHom G δ (admissible_of_isIntegral_of_supNorm_sub_X_le hδ hd) hρ0 hρ1))
 
+omit [Fact (Nat.Prime p)] [IsUltrametricDist P] [CompleteSpace P] [CharP P p] [PerfectRing P p] in
 lemma taylorThenCompDeck_apply (f : G.O) : taylorThenCompDeck G hρ0 hρ1 hδ hd f = Desingularization.NonarchimedeanAnalysis.Polydisc.comp (taylorDisplacement G δ) (G.taylor (G.ψ f)) := rfl
 
 omit [Fact (Nat.Prime p)] [CharP P p] [PerfectRing P p] in

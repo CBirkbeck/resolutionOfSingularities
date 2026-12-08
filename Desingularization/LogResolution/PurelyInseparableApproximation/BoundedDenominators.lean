@@ -36,6 +36,7 @@ noncomputable def boundedDenominators (P : Subfield H) (w : Fin m → H) (Pc : S
     rw [one_mul]
     exact (tateAlgebra P w).pow_mem (polynomialValues_le_tateAlgebra (mem_polynomialValues_of_mem c.2)) n
 
+omit [CompleteSpace H] in
 theorem mem_tateAlgebra_of_mul_pow_mem (hP3 : FiberSystems.ApproxByPolynomialsOfLeadingForms.{u}) (hG : IsGaussVariables P w)
     (hnorm : ∀ r : ℝ, 0 ≤ r → ∃ x ∈ P, ‖x‖ = r) {Pc : Subfield H}
     (hPc : (Pc : Set H) = closure (adjoinVariables P w : Set H)) {x c : H} (hx : x ∈ Pc)

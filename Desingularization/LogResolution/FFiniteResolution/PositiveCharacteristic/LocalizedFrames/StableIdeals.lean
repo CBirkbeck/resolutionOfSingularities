@@ -93,8 +93,10 @@ omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStable_levelIdeal (C : OrderCalculus k) : D.B.IsStable D.levelIdeal := isStable_addIdeal C _ (isStable_powIdeal C _ (isStable_boundaryIdeal C _) _) D.lam_st
 omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStable_commonValueAddUniformizer (C : OrderCalculus k) : D.B.IsStable D.coordinateAddBoundaryIdeal := isStable_addIdeal C _ D.lam_st (isStable_boundaryIdeal C _)
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStable_wallLevelIdeal (Fm : FamilyProperties k) (C : OrderCalculus k) (hW : A.IsStable W) : D.B.IsStable D.weightedLevelIdeal := isStable_mulIdeal C _ (D.isStable_pullbackOfW Fm hW) (D.isStable_levelIdeal C)
 theorem isStable_wallLevelCenterIdeal (Fm : FamilyProperties k) (C : OrderCalculus k) (hW : A.IsStable W) : D.B.IsStable D.weightedLevelRefinedIdeal := isStable_mulIdeal C _ (D.isStable_wallLevelIdeal Fm C hW) D.st_s'
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStable_weightedIdeal (Fm : FamilyProperties k) (C : OrderCalculus k) (hW : A.IsStable W) : D.B.IsStable D.twistedPullbackWeightIdeal :=
   isStable_mulIdeal C _ (D.isStable_pullbackOfW Fm hW) (isStable_mulIdeal C _ (isStable_powIdeal C _ D.st_s _) (isStable_powIdeal C _ (D.isStable_commonValueAddUniformizer C) _))
 end InductionStepData

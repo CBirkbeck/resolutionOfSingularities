@@ -49,10 +49,12 @@ lemma norm_coeff_restrictVarAt_le_supN {f : Desingularization.NonarchimedeanAnal
   · exact norm_tsum_coeff_mul_pow_le_supNorm hf hb _
   · simpa using Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg f
 
+omit [CompleteSpace P] in
 lemma isBounded_restrictVarAt {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (a : Fin j) {b : P} (hb : ‖b‖ ≤ 1) :
     Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (restrictVarAt a b f) :=
   ⟨_, norm_coeff_restrictVarAt_le_supN hf a hb⟩
 
+omit [CompleteSpace P] in
 lemma supNorm_restrictVarAt_le {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (a : Fin j) {b : P} (hb : ‖b‖ ≤ 1) :
     Desingularization.NonarchimedeanAnalysis.supNorm (restrictVarAt a b f) ≤ Desingularization.NonarchimedeanAnalysis.supNorm f := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg f) (norm_coeff_restrictVarAt_le_supN hf a hb)
 

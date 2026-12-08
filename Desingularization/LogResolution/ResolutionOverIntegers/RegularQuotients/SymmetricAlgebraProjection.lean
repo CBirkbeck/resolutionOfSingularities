@@ -70,6 +70,7 @@ theorem pullToExtension_eq_spanIn (X : PointSpace Λ K₂) (J : IdealSheaf Λ K�
     rw [hJ R hR]
     exact Submodule.subset_span rfl
 
+omit [FaithfulSMul Λ K₂] [FaithfulSMul Λ K₃] in
 theorem adjoin_eq_away (h : AA₀) (hh0 : (h : K₂) ≠ 0) {e : ℕ} (z : Fin e → AA) (w : Fin (0 + e) → K₃)
     (hw : ∀ i, w i = ((z (Fin.cast (zero_add e) i) : AA) : K₃))
     (hgen : ∀ a : AA, ∃ (k : ℕ) (q : MvPolynomial (Fin e) AA₀), φ h ^ k * a = MvPolynomial.eval₂ φ.toRingHom z q) :

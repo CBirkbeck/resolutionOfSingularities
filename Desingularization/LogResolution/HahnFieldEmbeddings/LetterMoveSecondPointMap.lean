@@ -33,6 +33,7 @@ theorem letterMove_apply_eq_secondPointMap [CompleteSpace Ω] (hB : IsLargeHahnF
   rw [← hm, e]
   rfl
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem restrictCenterSubring_secondChartPoint_apply [CompleteSpace Ω] (hB : IsLargeHahnField k Ω) (Z : GaussExtension Y)
     (hGaussAdjoin : IsGaussTuple (normValuation Ω) (adjoinTuple (adjoinTuple K ![Y.u]) Z.b).val a 1) (hGQ : IsGaussTuple (normValuation Ω) Z.Qb.fieldRange.val a 1)
     (π : centerSubalgebraSupAdjoin Z.R₁ a →ₐ[k] Ω) (r : centerSubring X.C₂) :

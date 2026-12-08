@@ -90,6 +90,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   simp only [imageOfInter, Subalgebra.mem_map, Subalgebra.mem_comap]; rfl
 omit [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ] [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum Λ] [FaithfulSMul Λ L] [FaithfulSMul Λ M] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.normalizedStrictTransformEqBlowup.apply_mem_imageOfInter {T : Subalgebra Λ L} (x : ξ) (hx : (x : L) ∈ T) : ρ x ∈ imageOfInter ρ T := (mem_imageOfInter_iff ρ).2 ⟨x, hx, rfl⟩
+omit [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ] [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum Λ] [FaithfulSMul Λ L] [FaithfulSMul Λ M] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.normalizedStrictTransformEqBlowup.imageOfInter_mono {T T' : Subalgebra Λ L} (h : T ≤ T') : imageOfInter ρ T ≤ imageOfInter ρ T' := by
   intro y hy; obtain ⟨x, hx, rfl⟩ := (mem_imageOfInter_iff ρ).1 hy; exact apply_mem_imageOfInter ρ x (h hx)
 omit [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ] [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum Λ] [FaithfulSMul Λ L] [FaithfulSMul Λ M] in
@@ -102,6 +103,7 @@ omit [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ] [Desingu
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.normalizedStrictTransformEqBlowup.mem_of_mem_preimageOfSubalgebra {S : Subalgebra Λ M} {x : ξ} (h : (x : L) ∈ preimageOfSubalgebra ρ S) : ρ x ∈ S := by
   obtain ⟨x', hx', e'⟩ := (mem_preimageOfSubalgebra_iff ρ).1 h
   rwa [show x = x' from Subtype.ext e'.symm]
+omit [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ] [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum Λ] [FaithfulSMul Λ L] [FaithfulSMul Λ M] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.normalizedStrictTransformEqBlowup.imageOfInter_preimageOfSubalgebra_le (S : Subalgebra Λ M) : imageOfInter ρ (preimageOfSubalgebra ρ S) ≤ S := by
   intro y hy; obtain ⟨x, hx, rfl⟩ := (mem_imageOfInter_iff ρ).1 hy; exact mem_of_mem_preimageOfSubalgebra ρ hx
 
@@ -134,6 +136,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   refine ⟨(mem_preimageOfSubalgebra_iff ρ).2 ⟨x, h.1, rfl⟩, hu.2.1, (mem_preimageOfSubalgebra_iff ρ).2 ⟨⟨(x : L)⁻¹, hu.2.2⟩, ?_, rfl⟩⟩
   rw [apply_inv ρ hu]; exact h.2.2
 
+omit [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ] [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum Λ] [FaithfulSMul Λ L] [FaithfulSMul Λ M] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.normalizedStrictTransformEqBlowup.isUnitIn_of_preimageOfSubalgebra {S : Subalgebra Λ M} {x : ξ} (h : IsUnitIn (preimageOfSubalgebra ρ S) (x : L)) : IsUnitIn S (ρ x) := by
   have hi : (x : L)⁻¹ ∈ ξ := preimageOfSubalgebra_le ρ S h.2.2
   have hu : IsUnitIn ξ (x : L) := ⟨x.2, h.2.1, hi⟩
@@ -141,6 +144,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   rw [← apply_inv ρ hu]
   exact mem_of_mem_preimageOfSubalgebra ρ (x := ⟨_, hi⟩) h.2.2
 
+omit [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ] [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum Λ] [FaithfulSMul Λ L] [FaithfulSMul Λ M] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.normalizedStrictTransformEqBlowup.isLocalSubalgebra_preimageOfSubalgebra {S : Subalgebra Λ M} (hS : IsLocalSubalgebra S) : IsLocalSubalgebra (preimageOfSubalgebra ρ S) := by
   intro z hz
   obtain ⟨x, hx, rfl⟩ := (mem_preimageOfSubalgebra_iff ρ).1 hz

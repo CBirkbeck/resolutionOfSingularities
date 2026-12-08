@@ -59,6 +59,7 @@ def CompletionIsRegularWithCoordsOfIsComplete : Prop :=
 
 variable {p Ω w}
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem completionIsRegularWithValuationMaxIdeal_of_withCoords {κ : Subfield Ω} {n : ℕ} {τ : Fin n → Ω} (d : RegularLocalChartData p w κ τ) (h : CompletionIsRegularWithCoords p Ω w d) :
     CompletionIsRegularWithValuationMaxIdeal p Ω w d := by
   obtain ⟨i1, h1, h3, h4, h5, h6⟩ := h

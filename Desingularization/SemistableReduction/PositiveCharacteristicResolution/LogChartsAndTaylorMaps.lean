@@ -373,6 +373,7 @@ theorem coeffSpanProperties : Desingularization.SemistableReduction.BallFamilies
 omit [Fact (Nat.Prime p)] [CharP k p] in
 theorem deformationExtensionProperties : Desingularization.SemistableReduction.BallFamilies.DeformationExtensionProperties k := by
   exact Desingularization.SemistableReduction.BallFamilies.deformationExtensionProperties_of_coeffSpanProperties k (Desingularization.SemistableReduction.LocalRefinement.LogChartPropositions.coeffSpanProperties k p n hE)
+omit [Fact (Nat.Prime p)] [CharP k p] in
 theorem reparametrizationGaussNorm : Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.ReparametrizationGaussNorm k := by
   exact Desingularization.SemistableReduction.Cubes.reparametrizationGaussNorm_of_gaussNormProperties (Desingularization.SemistableReduction.LocalRefinement.LogChartPropositions.chartSpectrum_properties k p n hE) (Desingularization.SemistableReduction.LocalRefinement.LogChartPropositions.coeffSpanProperties k p n hE) (Desingularization.SemistableReduction.LocalRefinement.LogChartPropositions.deformationExtensionProperties k p n hE)
       (Desingularization.SemistableReduction.LocalRefinement.LogChartPropositions.gaussNormProperties k p n hE)
@@ -382,6 +383,7 @@ theorem normalizedBlowup_integrallyClosed : Desingularization.SemistableReductio
 omit [Fact (Nat.Prime p)] [CharP k p] in
 theorem sncLogCoord_isNormal : Desingularization.SemistableReduction.SingularLocusIdeals.SncLogCoordIsNormal k := by
   exact Desingularization.SemistableReduction.SingularLocusIdeals.sncLogCoordIsNormal_of_perfectBaseField k
+omit [Fact (Nat.Prime p)] [CharP k p] in
 theorem scaledDirectionDictionary : Desingularization.SemistableReduction.CubeTranslations.ScaledDirectionDictionary k := by
   exact Desingularization.SemistableReduction.CubeTranslations.ScaledDirectionDictionary.scaledDirectionDictionary_of_coeffSpanProperties (Desingularization.SemistableReduction.LocalRefinement.LogChartPropositions.coeffSpanProperties k p n hE) (Desingularization.SemistableReduction.LocalRefinement.LogChartPropositions.deformationExtensionProperties k p n hE)
 omit [Fact (Nat.Prime p)] [CharP k p] in
@@ -395,8 +397,10 @@ theorem imageChartCorrespondence : Desingularization.SemistableReduction.CubeTra
   exact Desingularization.SemistableReduction.CubeTranslations.imageChartCorrespondence k
 theorem pointIsValuation : Desingularization.SemistableReduction.CubeTranslations.PointIsValuation k := by
   exact Desingularization.SemistableReduction.CubeTranslations.pointIsValuation k
+omit [Fact (Nat.Prime p)] [CharP k p] in
 theorem seriesCommuteSwapsWeightedBound : Desingularization.SemistableReduction.CubeTranslations.RhoCriteria.SeriesCommuteSwapsWeightedBound k := by
   exact Desingularization.SemistableReduction.CubeTranslations.RhoCriteria.seriesCommuteSwapsWeightedBound_of_weightedBoundProperties k (Desingularization.SemistableReduction.LocalRefinement.LogChartPropositions.weightedBoundProperties k p n hE) (Desingularization.SemistableReduction.LocalRefinement.LogChartPropositions.deformationExtensionProperties k p n hE)
+omit [Fact (Nat.Prime p)] [CharP k p] in
 theorem torusSplitsAlongWeightBasis : Desingularization.SemistableReduction.CubeTranslations.TorusSplitsAlongWeightBasis k := by
   exact Desingularization.SemistableReduction.CubeTranslations.torusSplitsAlongWeightBasis k (Desingularization.SemistableReduction.LocalRefinement.LogChartPropositions.weightedBoundProperties k p n hE) (Desingularization.SemistableReduction.LocalRefinement.LogChartPropositions.coeffSpanProperties k p n hE) (Desingularization.SemistableReduction.LocalRefinement.LogChartPropositions.deformationExtensionProperties k p n hE)
 omit [Desingularization.PerfectBaseField k] [Fact (Nat.Prime p)] [CharP k p] in
@@ -405,10 +409,13 @@ theorem scaledBallCarried : Desingularization.SemistableReduction.CubeTranslatio
 omit [Fact (Nat.Prime p)] [CharP k p] in
 theorem preservesCoeffsDescendsToSpecialization : Desingularization.SemistableReduction.CubeTranslations.PreservesCoeffsDescendsToSpecialization k := by
   exact Desingularization.SemistableReduction.CubeTranslations.preservesCoeffsDescendsToSpecialization k (Desingularization.SemistableReduction.LocalRefinement.LogChartPropositions.coeffSpanProperties k p n hE)
+omit [Fact (Nat.Prime p)] [CharP k p] in
 theorem torusSplitsIntoCoordinateTori : Desingularization.SemistableReduction.CubeTranslations.TorusSplitsIntoCoordinateTori k := by
   exact Desingularization.SemistableReduction.CubeTranslations.torusSplitsIntoCoordinateTori k (Desingularization.SemistableReduction.LocalRefinement.LogChartPropositions.weightedBoundProperties k p n hE) (Desingularization.SemistableReduction.LocalRefinement.LogChartPropositions.coeffSpanProperties k p n hE) (Desingularization.SemistableReduction.LocalRefinement.LogChartPropositions.deformationExtensionProperties k p n hE)
+omit [Fact (Nat.Prime p)] [CharP k p] in
 theorem preservedByTorusOfBasisTori : Desingularization.SemistableReduction.CubeTranslations.PreservedByTorusOfBasisTori k := by
   exact Desingularization.SemistableReduction.CubeTranslations.preservedByTorusOfBasisTori k (Desingularization.SemistableReduction.LocalRefinement.LogChartPropositions.coeffSpanProperties k p n hE) (Desingularization.SemistableReduction.LocalRefinement.LogChartPropositions.deformationExtensionProperties k p n hE)
+omit [Fact (Nat.Prime p)] [CharP k p] in
 theorem ballIsProductOfAxes : Desingularization.SemistableReduction.CubeTranslations.BallIsProductOfAxes k := by
   exact Desingularization.SemistableReduction.CubeTranslations.ballIsProductOfAxes_of_weightedBoundProperties k (Desingularization.SemistableReduction.LocalRefinement.LogChartPropositions.weightedBoundProperties k p n hE) (Desingularization.SemistableReduction.LocalRefinement.LogChartPropositions.coeffSpanProperties k p n hE) (Desingularization.SemistableReduction.LocalRefinement.LogChartPropositions.deformationExtensionProperties k p n hE)
 omit [Fact (Nat.Prime p)] [CharP k p] in
@@ -428,6 +435,7 @@ theorem varsOfComplementInCube : Desingularization.SemistableReduction.CubeTrans
   exact Desingularization.SemistableReduction.CubeTranslations.ExistsGoodModelOnProductCube.varsOfComplementInCube k
 theorem finiteNetBoundedRatios : Desingularization.SemistableReduction.CubeTranslations.CellDecompositionExists.FiniteNetBoundedRatios.{u} := by
   exact Desingularization.SemistableReduction.CubeTranslations.finiteNetBoundedRatios
+omit [Desingularization.PerfectBaseField k] [Fact (Nat.Prime p)] [CharP k p] in
 theorem integralClosureMul : Desingularization.SemistableReduction.CubeTranslations.ExistsGoodModelOnProductCube.IntegralClosureMul k := by
   exact Desingularization.SemistableReduction.CubeTranslations.ExistsGoodModelOnProductCube.integralClosureMul_of_valuativeCriterion k (Desingularization.SemistableReduction.LocalRefinement.LogChartPropositions.integralClosure_properties k p n hE)
 omit [Desingularization.PerfectBaseField k] [Fact (Nat.Prime p)] [CharP k p] in
@@ -449,6 +457,7 @@ theorem logChartTaylorExistsUnique : Desingularization.SemistableReduction.Birat
 omit [Fact (Nat.Prime p)] [CharP k p] in
 theorem logChartSaturatedExtension : Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.LogChartSaturatedExtension k := by
   exact Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.logChartSaturatedExtension_of_subalgebraSpectrumProperties k (Desingularization.SemistableReduction.LocalRefinement.LogChartPropositions.chartSpectrum_properties k p n hE)
+omit [Desingularization.PerfectBaseField k] [Fact (Nat.Prime p)] [CharP k p] in
 theorem valuativeCriterion : Desingularization.SemistableReduction.BirationalAlgebra.ValuativeCriterion k := by
   exact Desingularization.SemistableReduction.BirationalAlgebra.valuativeCriterion k (Desingularization.SemistableReduction.LocalRefinement.LogChartPropositions.chartSpectrum_properties k p n hE) (Desingularization.SemistableReduction.LocalRefinement.LogChartPropositions.integralClosure_properties k p n hE)
 omit [Desingularization.PerfectBaseField k] [Fact (Nat.Prime p)] [CharP k p] in
@@ -457,6 +466,7 @@ theorem krullProperty : Desingularization.SemistableReduction.BirationalAlgebra.
 omit [Fact (Nat.Prime p)] [CharP k p] in
 theorem dimensionFormulaAtPoint : Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.DimensionFormulaAtPoint k := by
   exact Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.dimensionFormulaAtPoint k (Desingularization.SemistableReduction.LocalRefinement.LogChartPropositions.chartSpectrum_properties k p n hE) (Desingularization.SemistableReduction.LocalRefinement.LogChartPropositions.dimensionFormula k p n hE)
+omit [Fact (Nat.Prime p)] [CharP k p] in
 theorem logChartPointHasLogCoord : Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.LogChartPointHasLogCoord k := by
   exact Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.LogCoordinates.logChartPointHasLogCoord_of_taylorExistsUnique (Desingularization.SemistableReduction.LocalRefinement.LogChartPropositions.chartSpectrum_properties k p n hE) (Desingularization.SemistableReduction.LocalRefinement.LogChartPropositions.logChartTaylorExistsUnique k p n hE)
       (Desingularization.SemistableReduction.LocalRefinement.LogChartPropositions.logChartTrdegEq k p n hE) (Desingularization.SemistableReduction.LocalRefinement.LogChartPropositions.logChartMaximalIdealSpan k p n hE) (Desingularization.SemistableReduction.LocalRefinement.LogChartPropositions.logChartResidueFieldSeparable k p n hE)
@@ -467,6 +477,7 @@ theorem monoidMonomialsAreMonomial : Desingularization.SemistableReduction.Birat
 omit [Fact (Nat.Prime p)] [CharP k p] in
 theorem logChartFaceGeneralization : Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.LogChartFaceGeneralization k := by
   exact Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.logChartFaceGeneralization k (Desingularization.SemistableReduction.LocalRefinement.LogChartPropositions.chartSpectrum_properties k p n hE)
+omit [Desingularization.PerfectBaseField k] [Fact (Nat.Prime p)] [CharP k p] in
 theorem valuationPoint_properties : Desingularization.SemistableReduction.BirationalAlgebra.SeminormPointProperties k := by
   exact Desingularization.SemistableReduction.BirationalAlgebra.seminormPointProperties_of_integralClosureProperties k (Desingularization.SemistableReduction.LocalRefinement.LogChartPropositions.integralClosure_properties k p n hE)
 omit [Desingularization.PerfectBaseField k] [Fact (Nat.Prime p)] [CharP k p] in
@@ -483,6 +494,7 @@ theorem invSpace_inter : Desingularization.SemistableReduction.GermFamilies.Reso
 omit [Desingularization.PerfectBaseField k] [Fact (Nat.Prime p)] [CharP k p] in
 theorem gradingProperties : Desingularization.SemistableReduction.BirationalAlgebra.GradingProperties k := by
   exact Desingularization.SemistableReduction.BirationalAlgebra.gradingProperties_of_subalgebraSpectrumProperties k (Desingularization.SemistableReduction.LocalRefinement.LogChartPropositions.chartSpectrum_properties k p n hE)
+omit [Fact (Nat.Prime p)] [CharP k p] in
 theorem coeffPreservationProperties : Desingularization.SemistableReduction.BallFamilies.CoeffPreservationProperties k := by
   exact Desingularization.SemistableReduction.BallFamilies.coeffPreservationProperties k (Desingularization.SemistableReduction.LocalRefinement.LogChartPropositions.chartSpectrum_properties k p n hE) (Desingularization.SemistableReduction.LocalRefinement.LogChartPropositions.krullProperty k p n hE) (Desingularization.SemistableReduction.LocalRefinement.LogChartPropositions.integralClosure_properties k p n hE)
       (Desingularization.SemistableReduction.LocalRefinement.LogChartPropositions.normalizationFinite k p n hE) (Desingularization.SemistableReduction.LocalRefinement.LogChartPropositions.coeffSpanProperties k p n hE) (Desingularization.SemistableReduction.LocalRefinement.LogChartPropositions.deformationExtensionProperties k p n hE)
@@ -491,10 +503,13 @@ theorem normalizationInvariant : Desingularization.SemistableReduction.Birationa
 theorem unramifiedOverMonoidAlgebraGood : Desingularization.SemistableReduction.BallFamilies.UnramifiedOverMonoidAlgebraGood k := by
   exact Desingularization.SemistableReduction.BallFamilies.unramifiedOverMonoidAlgebraGood k (Desingularization.SemistableReduction.LocalRefinement.LogChartPropositions.saturatedMonoidAlgebraIsNormal k p n hE) (Desingularization.SemistableReduction.LocalRefinement.LogChartPropositions.etaleOfFormallyUnramifiedOverNormalDomain k p n hE)
       (Desingularization.SemistableReduction.LocalRefinement.LogChartPropositions.logChartPointHasLogCoord k p n hE)
+omit [Fact (Nat.Prime p)] [CharP k p] in
 theorem denominatorsAlongUnitSection : Desingularization.SemistableReduction.BallFamilies.DenominatorsAlongUnitSection k := by
   exact Desingularization.SemistableReduction.BallFamilies.denominatorsAlongUnitSection_of_deformationExtension k (Desingularization.SemistableReduction.LocalRefinement.LogChartPropositions.deformationExtensionProperties k p n hE)
+omit [Fact (Nat.Prime p)] [CharP k p] in
 theorem translationBallCommutes : Desingularization.SemistableReduction.BallFamilies.TranslationBallCommutes k := by
   exact Desingularization.SemistableReduction.BallFamilies.translationBallCommutes_of_coeffSpanProperties k (Desingularization.SemistableReduction.LocalRefinement.LogChartPropositions.coeffSpanProperties k p n hE) (Desingularization.SemistableReduction.LocalRefinement.LogChartPropositions.deformationExtensionProperties k p n hE)
+omit [Fact (Nat.Prime p)] [CharP k p] in
 theorem gaussExtensionProperties : Desingularization.SemistableReduction.CubeTranslations.GaussExtensionProperties k := by
   exact Desingularization.SemistableReduction.CubeTranslations.gaussExtensionProperties_of_weightedBoundProperties k (Desingularization.SemistableReduction.LocalRefinement.LogChartPropositions.weightedBoundProperties k p n hE) (Desingularization.SemistableReduction.LocalRefinement.LogChartPropositions.coeffSpanProperties k p n hE) (Desingularization.SemistableReduction.LocalRefinement.LogChartPropositions.deformationExtensionProperties k p n hE)
 theorem toricRefinementExists : Desingularization.SemistableReduction.CubeTranslations.ToricRefinementExists k := by
@@ -513,6 +528,7 @@ theorem monomialUnitExponentZero : Desingularization.SemistableReduction.Biratio
 theorem radicalOfFaceComplementIsPrime : Desingularization.SemistableReduction.BirationalAlgebra.ToricResolution.RadicalOfFaceComplementIsPrime k := by
   exact Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.radicalOfFaceComplementIsPrime_of_logChartFace k (Desingularization.SemistableReduction.LocalRefinement.LogChartPropositions.chartSpectrum_properties k p n hE) (Desingularization.SemistableReduction.LocalRefinement.LogChartPropositions.existsLogChartNearPoint k p n hE)
       (Desingularization.SemistableReduction.LocalRefinement.LogChartPropositions.logChartFaceGeneralization k p n hE)
+omit [Desingularization.PerfectBaseField k] [Fact (Nat.Prime p)] [CharP k p] in
 theorem variety_properties : Desingularization.SemistableReduction.BirationalAlgebra.NormalVarietyProperties k := by
   exact Desingularization.SemistableReduction.BirationalAlgebra.normalVarietyProperties_of_gradingProperties k (Desingularization.SemistableReduction.LocalRefinement.LogChartPropositions.chartSpectrum_properties k p n hE) (Desingularization.SemistableReduction.LocalRefinement.LogChartPropositions.gradingProperties k p n hE)
 theorem existsUniqueTaylorMapAtPoint : Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.ExistsUniqueTaylorMapAtPoint k := by

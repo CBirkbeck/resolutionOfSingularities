@@ -58,6 +58,7 @@ theorem isNormalAffineChart_laurentChartAway [IsNoetherianRing Λ] (hb : ChartAx
     (adjoin_range_div_algebraMap_eq_top h.top _ (h.coord_ne_zero (c j))) (isNormalAffineChart_away_and_spec_eq hb h j).1
   exact ⟨H.1, H.2.1⟩
 
+omit [Algebra Λ K₂] [IsScalarTower Λ K₁ K₂] [FaithfulSMul Λ K₂] in
 theorem spec_away_away_subset_inter (hb : ChartAxioms Λ) (h : AffineCoverData G A₁ π E α B x lam f c) (j k : Fin m) :
     spec (away (away A₁ (f j)) (f k)) ⊆ spec (away A₁ (f j)) ∩ spec (away A₁ (f k)) := by
   intro R hR
@@ -90,6 +91,7 @@ omit [FaithfulSMul Λ K₁] [FaithfulSMul Λ K₂] in
 theorem algebraMap_mem_intersectionChart_of_mem {b : K₁} (hb : b ∈ A₁) : algebraMap K₁ K₂ b ∈ intersectionChart A₁ x lam f c :=
   mem_intersectionChart_iff.2 fun _ => algebraMap_mem_laurentChart _ (le_away _ _ hb)
 
+omit [FaithfulSMul Λ K₁] [FaithfulSMul Λ K₂] in
 theorem algebraMap_cover_mem_intersectionChart (h : AffineCoverData G A₁ π E α B x lam f c) (j : Fin m) : algebraMap K₁ K₂ (f j) ∈ intersectionChart A₁ x lam f c :=
   algebraMap_mem_intersectionChart_of_mem (h.fmem j)
 

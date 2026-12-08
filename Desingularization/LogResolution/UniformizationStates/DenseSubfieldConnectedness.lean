@@ -61,6 +61,7 @@ theorem eq_of_comp_tensorMapLeft_eq_of_dense (f : N →ₐ[C] N₂) (hd : ∀ l 
   have := key (|y₁ z - y₂ z| / 4) (by positivity)
   linarith
 
+omit [IsUltrametricDist N] [IsUltrametricDist N'] in
 theorem isConnected_tensorSpectrum_of_dense (hAm : Desingularization.NonarchimedeanAnalysis.AmalgamationProperty.{u}) (f : N →ₐ[C] N₂) (hf : ∀ a, ‖f a‖ = ‖a‖)
     (hd : ∀ l : N₂, ∀ ε : ℝ, 0 < ε → ∃ k : N, ‖l - f k‖ < ε) (h : IsConnected (tensorSpectrum C N N')) :
     IsConnected (tensorSpectrum C N₂ N') := by

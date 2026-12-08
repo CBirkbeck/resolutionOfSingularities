@@ -98,6 +98,7 @@ lemma IsIntegralVanishingAtZero.hasSubst (h : IsIntegralVanishingAtZero hv) : Ha
 omit [IsUltrametricDist P] in
 lemma IsIntegralVanishingAtZero.admissible_zero (h : IsIntegralVanishingAtZero hv) : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst 0 hv := fun l => ⟨fun I => h.int l I, by rw [h.zero l, norm_zero]⟩
 
+omit [IsUltrametricDist P] in
 lemma IsIntegralVanishingAtZero.subst_eq_comp (h : IsIntegralVanishingAtZero hv) (f : MvPowerSeries (Fin m) P) : subst hv f = Desingularization.NonarchimedeanAnalysis.Polydisc.comp hv f :=
   (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_eq_subst h.zero f).symm
 

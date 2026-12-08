@@ -17,6 +17,7 @@ omit [IsClosedImmersion ι] in
 theorem point_le_point_genericPoint (y : Y) : M.point (ι.base y) ≤ M.point (ι.base (genericPoint Y)) :=
   point_le_of_specializes M (genericPoint_specializes ι y)
 
+omit [IsClosedImmersion ι] in
 theorem stalkToField_mem_point_genericPoint (y : Y) (a : S.presheaf.stalk (ι.base y)) : stalkToField M (ι.base y) a ∈ M.point (ι.base (genericPoint Y)) :=
   point_le_point_genericPoint M ι y ((FunctionFieldModels.PullbackIdeal.mem_point_iff M).2 ⟨a, rfl⟩)
 

@@ -45,6 +45,7 @@ omit [IsUltrametricDist K] in
 theorem norm_extension_symm : ∀ x, ‖(hγ.extension.symm x : K)‖ = ‖(x : K)‖ := fun x => by
   rw [← hγ.norm_extension (hγ.extension.symm x), RingEquiv.apply_symm_apply]
 
+omit [IsUltrametricDist K] in
 theorem continuous_extension_symm : Continuous hγ.extension.symm := by
   have : Isometry hγ.extension.symm := Isometry.of_dist_eq fun x y => by
     simp only [dist_eq_norm]

@@ -21,6 +21,7 @@ universe u
 
 variable {Λ : Type u} [CommRing Λ] {p e m : ℕ} {t : Fin m → Λ} [IsNoetherianRing Λ] (D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.DivisorConstructionData Λ p e t)
 
+omit [IsNoetherianRing Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.TowerResidueMap.towerResidueMap_coordinate_eq_torusCoordinates (i : Fin D.j) : D.xm.ρ ⟨D.ym.T i, (isUnitIn_towerGenericPoint_coordinate D i).1⟩ = D.XT.torusCoordinates D.j i := by
   obtain ⟨_, h⟩ := exists_towerResidueMap_coordinate_eq_torusCoordinates D i
   exact h

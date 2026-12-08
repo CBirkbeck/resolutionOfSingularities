@@ -16,6 +16,7 @@ omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem torificIdeal_subset (R : Subalgebra k B.K) : torificIdeal i μ M R ⊆ R := fun f hf =>
   mem_of_mem_span_of_subset (by rintro _ ⟨a, ha, rfl⟩; exact prod_mem fun l _ => weightIdeal_subset R _ (ha l)) f hf
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_span_torificIdeal_eq_span_monomials (L : CommutativeAlgebraHypotheses k) (C : OrderCalculus k) (Fm : FamilyProperties k) (hc : IsCubeOneVariable A B i μ N)
     (m : MemberModels A B i μ M a b Ξ X₁ X₂ X₃ d r) {u : B.Point} {w : A.Point} {R₀ R₁ R' R'' : Subalgebra k B.K}
     (t : WallPointCenters A B i μ M a b Ξ X₁ X₂ X₃ r u w R₀ R₁ R' R'')

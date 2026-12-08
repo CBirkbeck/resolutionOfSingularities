@@ -25,6 +25,7 @@ omit [FaithfulSMul k K] in
 theorem isUnitIn_one (R : Subalgebra k K) : IsUnitIn R 1 :=
   ⟨one_mem _, one_ne_zero, by rw [inv_one]; exact one_mem _⟩
 
+omit [FaithfulSMul k K] in
 theorem not_isUnitIn_localizationAt_of_mem {B : Subalgebra k K} {q : Ideal B} (hq : q.IsPrime) {y : B} (hy : y ∈ q) :
     ¬ IsUnitIn (localizationAt B q) (y : K) := by
   rintro ⟨-, h0, hinv⟩

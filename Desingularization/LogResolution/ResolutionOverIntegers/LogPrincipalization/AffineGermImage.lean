@@ -40,6 +40,7 @@ theorem affineGermImage_subset_point (I : S.IdealSheafData) (x : S) (U : S.affin
     affineGermImage M I x U hx ⊆ M.point x := by
   rintro _ ⟨a, -, rfl⟩; exact stalkToField_mem_point M x _
 
+omit [FaithfulSMul k K] in
 theorem affineGermImage_subset_spanIn_affineGermImage (I : S.IdealSheafData) (x : S) (U V : S.affineOpens) (hx : x ∈ (U : S.Opens))
     (hxV : x ∈ (V : S.Opens)) : affineGermImage M I x V hxV ⊆ spanIn (M.point x) (affineGermImage M I x U hx) := by
   rintro _ ⟨v, hv, rfl⟩

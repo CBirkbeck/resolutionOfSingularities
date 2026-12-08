@@ -25,6 +25,7 @@ theorem mul_laurentEval_single_mem_piece (G : TorusGrading k K' l) (B : Subalgeb
   have := G.mul 0 _ _ _ (G.mul 0 0 _ _ (hK F) (hK β)) (laurentMonomial_mem_piece G hv hdeg d)
   simpa using this
 
+omit [IsScalarTower k K K'] in
 theorem laurentEval_injective (G : TorusGrading k K' l) (B : Subalgebra k K) {v : Fin l → K'} (hv : ∀ i, v i ≠ 0)
     (hdeg : ∀ i, v i ∈ G.pc (Pi.single i 1)) (hK : ∀ f : K, algebraMap K K' f ∈ G.pc 0) :
     Function.Injective (laurentEval B v hv) := by
@@ -41,6 +42,7 @@ theorem laurentEval_injective (G : TorusGrading k K' l) (B : Subalgebra k K) {v 
   rw [eq_sum_single_coeff f]
   exact Finset.sum_eq_zero fun d hd => by rw [hc d hd, AddMonoidAlgebra.single_zero]
 
+omit [IsScalarTower k K K'] in
 theorem mul_laurentEval_single_coeff_of_mul_laurentEval_eq (G : TorusGrading k K' l) (B : Subalgebra k K) {v : Fin l → K'} (hv : ∀ i, v i ≠ 0)
     (hdeg : ∀ i, v i ∈ G.pc (Pi.single i 1)) (hK : ∀ f : K, algebraMap K K' f ∈ G.pc 0) (F : K)
     (f g : LaurentRing B l) (h : algebraMap K K' F * laurentEval B v hv f = laurentEval B v hv g) (d : Fin l →₀ ℤ) :

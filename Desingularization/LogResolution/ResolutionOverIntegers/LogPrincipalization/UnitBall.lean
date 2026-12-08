@@ -69,6 +69,7 @@ theorem isUnitIn_unitBall_of_toFun_eq_one {w : LocalSeminorm k K} {x : K} (hx : 
   rw [h1, mul_one] at this
   exact ⟨⟨hx, h1.le⟩, hu.2.1, ⟨hu.2.2, this.le⟩⟩
 
+omit [FaithfulSMul k K] in
 theorem isLocalSubalgebra_unitBall (w : LocalSeminorm k K) : IsLocalSubalgebra (unitBall w) := by
   rintro x ⟨hx, hx1⟩
   rcases hx1.lt_or_eq with h | h

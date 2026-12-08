@@ -117,6 +117,7 @@ omit [IsAlgClosed κ] in
 lemma isGenericTuple_of_algebraicIndependent {y : ι → κ} (h : AlgebraicIndependent (closureField L S) y) : IsGenericTuple L S y :=
   eRk_union_range_of_algebraicIndependent h
 
+omit [IsAlgClosed κ] in
 lemma IsGenericTuple.comp (fS : (AlgebraicIndependent.matroid L κ).IsRkFinite S) {y : ι → κ}
     (h : IsGenericTuple L S y) {f : ι₁ → ι}
     (hf : Function.Injective f) : IsGenericTuple L S (y ∘ f) :=

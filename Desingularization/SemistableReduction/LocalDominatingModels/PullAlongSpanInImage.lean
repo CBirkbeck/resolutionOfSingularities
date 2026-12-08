@@ -18,6 +18,7 @@ theorem isLocalSubalgebra_of_mem (L : LocalAlgebraInputs k) {X : Desingularizati
   obtain ⟨A, -, hA, -⟩ := L.var.pt hX hR
   exact (L.base.spec_iff.1 hA).1
 
+omit [Desingularization.PerfectBaseField k] in
 theorem eq_of_dominates_map_of_mem (L : LocalAlgebraInputs k) (i : K →ₐ[k] K') {X : Desingularization.LogRegularModels.Model k K} (hX : Desingularization.LogRegularModels.IsNormalVariety X) {R R₁ : Subalgebra k K}
     (hR : R ∈ X) (hR₁ : R₁ ∈ X) {S : Subalgebra k K'} (hS : BirationalAlgebra.IsLocalSubalgebra S) (h₁ : Desingularization.LogRegularModels.Dominates S (R.map i))
     (h₂ : Desingularization.LogRegularModels.Dominates S (R₁.map i)) : R = R₁ :=

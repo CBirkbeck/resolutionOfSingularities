@@ -7,6 +7,7 @@ universe u
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
 open Desingularization.SemistableReduction.Cubes.OneVariableCubeSlices Desingularization.SemistableReduction.Cubes.ExistsSliceAtWallPoint in
+omit [Desingularization.PerfectBaseField k] in
 theorem existsPatchOnSliceForAllFrames_of_existsSimultaneousSlices (L : LocalAlgebraInputs k) (Fm : CubeTorusBallProperties k) (C : NormCalculus k) (h2 : ExistsSimultaneousSlices k) : ExistsPatchOnSliceForAllFrames k := by
   intro A B i ι _ _ v N hc a b J s₁ s₂ M Ξ ha hb hJ hs₁ hs₂ hM hΞ
   obtain ⟨r, hr, hS⟩ := slicingBound_of_slicing L Fm C h2 A B i (v default) (N default) M a b s₁ s₂ Ξ (isOneVariableCube_of_isCube hc) hM

@@ -118,6 +118,7 @@ lemma subst_subst_axisLine_scaledTaylorSystem {bv : Fin n → E} {κ c : E} {i�
     (hasSubst_of_constantCoeff_zero (constantCoeff_axisLine i₀ c)), hDE,
     subst_X (hasSubst_of_constantCoeff_zero (constantCoeff_axisLine i₀ c))]
 
+omit [IsUltrametricDist E] in
 lemma flowMap_subst_axisLine_apply_basis {bv : Fin n → E} {lam κ c : E} (hκ : κ ≠ 0) (hκc : κ * c = lam) {i₀ : Fin n}
     {D : Fin n → MvPowerSeries (Fin n) E} (hD0 : ∀ i, constantCoeff (D i) = 0)
     (hDE : ∀ m, subst D (scaledTaylorSystem T bv κ m) = X m) (m : Fin n) :

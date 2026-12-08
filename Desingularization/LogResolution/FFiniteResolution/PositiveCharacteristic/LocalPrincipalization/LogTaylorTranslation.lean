@@ -38,6 +38,7 @@ theorem exists_mem_pullback_toFun_eq_idealNorm (H : LocalResolutionHypotheses k)
   rw [C.pullback_eq_span hcn.2 (C.le_of_isCenterInBlowup hcn)]
   exact ⟨f, Submodule.subset_span hf, e⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem iff_isLogRegularAtCenter_and_le_idealNorm (L : CommutativeAlgebraHypotheses k) (T : DerivNormAndBallSupViaTaylor k) {s J : IdealSheaf k K} (hs : F.IsAdmissibleIdeal F.X s) (hJ : F.IsAdmissibleIdeal F.X J) {w : SeminormPoint k K}
     (hw : w ∈ F.tube F.X) : ModelControlsIdealAt F s J w ↔ IsLogRegularAtCenter F s w ∧ ballSup F s J 1 w ≤ idealNorm F.X J w := by
   constructor
@@ -60,6 +61,7 @@ theorem iff_isLogRegularAtCenter_and_le_idealNorm (L : CommutativeAlgebraHypothe
     have := ((T K j F s J hs hJ w hw R hcn c τ h0 hT).2 1 zero_le_one le_rfl).1 f hf d
     rwa [one_pow, mul_one] at this
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem numerical_properties_of_isLogRegularAtCenter (L : CommutativeAlgebraHypotheses k) (T : DerivNormAndBallSupViaTaylor k) {s J : IdealSheaf k K} (hs : F.IsAdmissibleIdeal F.X s) (hJ : F.IsAdmissibleIdeal F.X J) {w : SeminormPoint k K}
     (hw : w ∈ F.tube F.X) (hg : IsLogRegularAtCenter F s w) :
     maxDerivNorm F s J 0 w = idealNorm F.X J w ∧ 0 < idealNorm F.X J w ∧ Monotone (fun n => maxDerivNorm F s J n w) ∧

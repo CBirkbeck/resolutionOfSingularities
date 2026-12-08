@@ -86,6 +86,7 @@ theorem isLocalSubalgebra_of_isValuationSubalgebra {V : Subalgebra k K} (hV : Is
       rw [div_add_one h1, show x + (1 - x) = 1 by ring, one_div]
     exact ⟨sub_mem (one_mem _) hx, h1, e ▸ add_mem h (one_mem _)⟩
 
+omit [FaithfulSMul k K] in
 theorem exists_isPrime_dominates_localizationAt {V A : Subalgebra k K} (hV : IsValuationSubalgebra V) (hAV : A ≤ V) :
     ∃ q : Ideal A, q.IsPrime ∧ Dominates V (localizationAt A q) ∧ ∀ a : A, a ∈ q ↔ ¬ IsUnitIn V (a : K) := by
   have := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.AwayLocalization.isLocalRing_of_isLocalSubalgebra (isLocalSubalgebra_of_isValuationSubalgebra hV)

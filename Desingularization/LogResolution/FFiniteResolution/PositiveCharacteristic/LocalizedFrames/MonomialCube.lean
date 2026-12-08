@@ -77,6 +77,7 @@ theorem mem_space_of_mem_monomialCube (L : CommutativeAlgebraHypotheses k) (hb :
   rw [← Subalgebra.map_map]
   exact dominates_trans hd'' (dominates_map h hd')
 
+omit [Fintype κ] in
 theorem space_eq_monomialCube (L : CommutativeAlgebraHypotheses k) (hb : IsCube A B i v (fun a => N' (e (Sum.inl a))))
     (hc : IsCube A C (h.comp i) v' N') (hv : ∀ a, h (v a) = v' (e (Sum.inl a))) :
     C.F.X = monomialCube h B.F.X B.F.π (fun b => v' (e (Sum.inr b))) (fun b => N' (e (Sum.inr b))) := by
@@ -85,6 +86,7 @@ theorem space_eq_monomialCube (L : CommutativeAlgebraHypotheses k) (hb : IsCube 
   obtain ⟨_, _, R', hR', -, hd, hs⟩ := exists_dominates_mem_spec_cubeChart_of_isCube L hb hc hv hR
   exact ⟨R', hR', hd, hs⟩
 
+omit [Fintype κ] in
 theorem boundaryIdeal_eq_pullbackIdeal (L : CommutativeAlgebraHypotheses k) (hb : IsCube A B i v (fun a => N' (e (Sum.inl a))))
     (hc : IsCube A C (h.comp i) v' N') (hv : ∀ a, h (v a) = v' (e (Sum.inl a))) :
     ∀ R'' ∈ C.F.X, C.F.π R'' = pullbackIdeal h B.F.X B.F.π R'' := by

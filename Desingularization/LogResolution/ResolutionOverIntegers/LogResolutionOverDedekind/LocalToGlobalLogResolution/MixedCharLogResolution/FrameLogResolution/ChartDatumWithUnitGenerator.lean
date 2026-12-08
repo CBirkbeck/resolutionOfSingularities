@@ -57,6 +57,7 @@ theorem IsChartDatumWithUnitGenerator.isAdaptedChartDatum_withGenerator {h : Com
 section
 variable {k L : Type u} [CommRing k] [Field L] [Algebra k L] [FaithfulSMul k L]
 
+omit [FaithfulSMul k L] in
 theorem pullback_subset_of_dominates {X : PointSpace k L} {J : IdealSheaf k L} {R₁ R₂ : Subalgebra k L} (h : Dominates R₂ R₁) :
     pullback X J R₁ ⊆ pullback X J R₂ :=
   fun x hx => by

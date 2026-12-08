@@ -204,6 +204,7 @@ variable (p : ℕ) [hp : Fact p.Prime]
 variable {k : Type u} [Field k] {L P : Type u} [Field L] [Algebra k L] [NormedField P]
   [IsUltrametricDist P] [Algebra k P] {n : ℕ} {η : L →ₐ[k] P} {Φ : L →ₐ[k] MvPowerSeries (Fin n) P}
 
+omit [IsUltrametricDist P] in
 theorem jacobianAtOrigin_ne_zero_of_isVirtualCoordinates_of_isPBasis [CharP k p] (hVC : Desingularization.NonarchimedeanAnalysis.IsVirtualCoordinates p η Φ) (t : Fin n → L) {ι : Type} [Fintype ι]
     [DecidableEq ι] (τ : ι → L) (hτ : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.IsPBasis p τ)
     (hT : ∀ j, τ j ∈ (⊥ : IntermediateField k L) ∨ τ j ∈ Set.range t) :

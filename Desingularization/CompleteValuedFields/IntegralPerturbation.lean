@@ -36,6 +36,7 @@ lemma IsIntegralPerturbation.mul {c : P} (hc : ‖c‖ ≤ 1) {x y x' y' : Polyd
   exact hasIntegralCoeffs_add (hasIntegralCoeffs_add (hasIntegralCoeffs_mul hR hy') (hasIntegralCoeffs_mul hy hR'))
     (hasIntegralCoeffs_mul (hasIntegralCoeffs_mul (hasIntegralCoeffs_C hc) hR) hR')
 
+omit [IsUltrametricDist P] in
 lemma IsIntegralPerturbation.one (c : P) : IsIntegralPerturbation c (1 : Polydisc.PolydiscSeries j P) 1 := ⟨hasIntegralCoeffs_one, hasIntegralCoeffs_one, 0, fun I => by simp, by simp⟩
 
 lemma IsIntegralPerturbation.pow {c : P} (hc : ‖c‖ ≤ 1) {x y : Polydisc.PolydiscSeries j P} (h : IsIntegralPerturbation c x y) (n : ℕ) :

@@ -90,6 +90,7 @@ theorem restriction_unique {K' : Type u} [Field K'] [Algebra k K'] {i : K →ₐ
   subst ev eR; rfl
 end IdealNormAtCenter
 
+omit [Desingularization.PerfectBaseField k] in
 theorem modelBoundsTaylorNorm_mul_add_pow (L : LocalAlgebraInputs k) (D : TaylorNormNumericalProperties k) (Cn : CenterPrincipalityOpennessProperties k) (Bp : GaussPointOfBallExists k) (h1 : CubeProperties k) (h2 : CubePreservesGood k) :
     ∀ (A : LocalizedFrame k) s a b, A.F.IsAdmissibleIdeal A.space s → A.F.IsAdmissibleIdeal A.space a → A.F.IsAdmissibleIdeal A.space b → ∀ w ∈ A.F.tube A.space,
     (A.ModelBoundsTaylorNorm s (mulIdeal a b) w ↔ A.ModelBoundsTaylorNorm s a w ∧ A.ModelBoundsTaylorNorm s b w) ∧ (A.ModelBoundsTaylorNorm s a w → A.ModelBoundsTaylorNorm s b w → A.ModelBoundsTaylorNorm s (addIdeal a b) w) ∧
@@ -123,6 +124,7 @@ theorem modelBoundsTaylorNorm_mul_add_pow (L : LocalAlgebraInputs k) (D : Taylor
       fun h => absurd (sg _ ha h) hg, fun n _ => ⟨fun h => absurd (sg _ (q.2.2 n) h) hg, fun h => absurd (sg _ ha h) hg⟩,
       ⟨fun h => absurd (sg _ q1 h) hg, fun h => absurd h hg⟩, sg a ha, last⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_modelBoundsTaylorNorm_iff_idealNorm_eq (L : LocalAlgebraInputs k) (D : TaylorNormNumericalProperties k) (Cn : CenterPrincipalityOpennessProperties k) (Bp : GaussPointOfBallExists k) (h1 : CubeProperties k) (h2 : CubePreservesGood k) :
     ∀ (A : LocalizedFrame k) s, A.F.IsAdmissibleIdeal A.space s → ∀ w ∈ A.F.link, IsLogRegularAtCenterOnBlowup A.F s w → ∃ η ∈ A.F.link, ∀ J, A.F.IsAdmissibleIdeal A.space J →
     (A.ModelBoundsTaylorNorm s J w ↔ A.idealNorm J η = A.idealNorm J w) := by

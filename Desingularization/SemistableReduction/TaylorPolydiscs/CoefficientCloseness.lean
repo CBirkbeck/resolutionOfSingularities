@@ -235,6 +235,7 @@ lemma pderiv_artinSchreierSubst [Fact p.Prime] [CharP P p] (a b m : Fin j) (π :
     split_ifs <;> simp_all
   · rw [artinSchreierSubst_of_ne p π h, pderiv_X]; simp [h]
 
+omit [IsUltrametricDist P] in
 lemma jacobian_artinSchreierSubst [Fact p.Prime] [CharP P p] (a : Fin j) (π : P) :
     Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian (artinSchreierSubst p a π) = -C (π ^ (p - 1)) := by
   classical

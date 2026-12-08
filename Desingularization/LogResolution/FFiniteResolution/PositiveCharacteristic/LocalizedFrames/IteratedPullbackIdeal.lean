@@ -19,6 +19,7 @@ theorem isLocalSubalgebra_of_mem (L : CommutativeAlgebraHypotheses k) {X : Birat
   obtain ⟨A, -, hA, -⟩ := L.var.pt hX hR
   exact (L.base.spec_iff.1 hA).1
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem eq_of_dominates_map (L : CommutativeAlgebraHypotheses k) (i : K →ₐ[k] K') {X : BirationalSpace k K} (hX : IsNormalSeparatedVariety X) {R R₁ : Subalgebra k K}
     (hR : R ∈ X) (hR₁ : R₁ ∈ X) {S : Subalgebra k K'} (hS : BirationalSubalgebras.IsLocalSubalgebra S) (h₁ : Dominates S (R.map i))
     (h₂ : Dominates S (R₁.map i)) : R = R₁ :=

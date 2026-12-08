@@ -113,6 +113,7 @@ theorem variables_zero (Z : GaussExtension Y) : allGaussVars Z 0 = Y.u := rfl
 omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem variables_succ (Z : GaussExtension Y) (i : Fin Z.m) : allGaussVars Z i.succ = Z.b i := by simp [ChartDynamics.allGaussVars]
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem map_letterVarValue_eq_mul (Z : GaussExtension Y) (hA : Desingularization.LogResolution.AdditiveWords.LocalizationAtNormOne.ContainsChartGenerators Y A) (hvA : ∀ i, allGaussVars Z i ∈ A)
     (π : centerSubalgebraSupAdjoin Z.R₁ a →ₐ[k] Ω) (s : Fin X.e → Ω) (ψ : A →ₐ[k] Ω)
     (hψR : ∀ (f : A) (f₁ : centerSubalgebraSupAdjoin Z.R₁ a), (f : Ω) = f₁ → (f : Ω) ∈ Z.R₁.R → ψ f = π f₁)

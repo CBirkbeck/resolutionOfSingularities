@@ -75,11 +75,13 @@ private lemma totalDegreeLE_X (l : τ) : HasTotalDegreeLE (X l : MvPowerSeries �
   · subst h; simp
   · exact absurd rfl hJ
 
+omit [IsUltrametricDist H] in
 private lemma isHomogeneous_pow {f : MvPowerSeries τ H} {a : ℕ} (hf : HasTotalDegreeLE f a) (n : ℕ) : HasTotalDegreeLE (f ^ n) (n * a) := by
   induction n with
   | zero => simpa using totalDegreeLE_one (τ := τ) (H := H) 0
   | succ n ih => rw [pow_succ, Nat.succ_mul]; exact totalDegreeLE_mul ih hf
 
+omit [IsUltrametricDist H] in
 private lemma isHomogeneous_prod {ι : Type*} (s : Finset ι) (f : ι → MvPowerSeries τ H) (a : ι → ℕ)
     (h : ∀ i ∈ s, HasTotalDegreeLE (f i) (a i)) : HasTotalDegreeLE (∏ i ∈ s, f i) (∑ i ∈ s, a i) := by
   classical
@@ -372,6 +374,7 @@ theorem constantCoeff_taylorSubstFamily (s : Fin e0 ⊕ Fin e'') : constantCoeff
     refine Finset.sum_eq_zero fun l _ => ?_
     split_ifs <;> simp
 
+omit [IsUltrametricDist E] in
 theorem hasSubst_taylorSubstFamily : HasSubst (taylorSubstFamily e0 ssIdx ze) :=
   hasSubst_of_constantCoeff_zero (constantCoeff_taylorSubstFamily ssIdx ze)
 
@@ -438,6 +441,7 @@ theorem generatorSeries_eq (Bm : Matrix (Fin m) (Fin m) E) (a' : Matrix (Fin M1)
     simp only [Matrix.vecMul, dotProduct, map_sum, map_mul, Finset.sum_mul, Finset.mul_sum, mul_assoc]
     exact Finset.sum_comm
 
+omit [IsUltrametricDist E] in
 theorem generatorSeries_eq_C_add_linearSubstForm {κ : Type u} [Field κ] (ss : Fin e'' → κ) (Bm : Matrix (Fin m) (Fin m) E)
     (hdet : IsUnit Bm.det) (htri : ∀ a l, a < l → Bm a l = 0)
     (h00 : Bm ⟨0, m_pos⟩ ⟨0, m_pos⟩ = 1) (al : κ →+* E) (a' : Matrix (Fin M1) (Fin m) E)

@@ -38,9 +38,11 @@ omit [Fact (Nat.Prime p)] in
 theorem quotientInverse_var (G : EtaleDeformationData p B N S₁) (i : Fin nB) : G.r (G.bv i) = Ideal.Quotient.mk _ (MvPolynomial.X i) := by
   simpa using quotientInverse_eval₂Hom G (MvPolynomial.X i)
 
+omit [Fact (Nat.Prime p)] in
 theorem zeroSection_structureMap (G : EtaleDeformationData p B N S₁) (s : S) : zeroSection G (G.ι₁ s) = Ideal.Quotient.mk _ s := by
   simp [zeroSection, evalZeroQuotient, quotientInverse_structureMap]
 
+omit [Fact (Nat.Prime p)] in
 theorem zeroSection_var (G : EtaleDeformationData p B N S₁) (i : Fin nB) : zeroSection G (G.bv i) = 0 := by
   simp [zeroSection, evalZeroQuotient, quotientInverse_var]
 

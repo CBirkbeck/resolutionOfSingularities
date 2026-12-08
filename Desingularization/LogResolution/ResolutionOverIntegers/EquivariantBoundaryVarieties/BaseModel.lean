@@ -39,6 +39,7 @@ theorem isUnitIn_localizationAt {A : Subalgebra k K} {p : Ideal A} {b : A} (hb :
     IsUnitIn (localizationAt A p) (b : K) :=
   ⟨le_localizationAt _ p b.2, coe_ne_zero_of_not_mem hb, Algebra.subset_adjoin (Or.inr ⟨b, hb, rfl⟩)⟩
 
+omit [FaithfulSMul k K] in
 theorem mem_localizationAt_of_isIntegral {A : Subalgebra k K} {p : Ideal A} (hp : p.IsPrime)
     (hA : ∀ x : K, IsIntegral A x → x ∈ A)
     (x : K) (hx : IsIntegral (localizationAt A p) x) : x ∈ localizationAt A p := by

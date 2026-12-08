@@ -81,6 +81,7 @@ theorem localizationAtCenter_centerSubalgebra (B : Subalgebra k Ω) : localizati
   refine ⟨g1 * h2, mul_mem hg1 hh2, h1 * g2, mul_mem hh1 hg2, by rw [map_mul, w1, wg2, one_mul], ?_⟩
   field_simp
 
+omit [IsUltrametricDist Ω] in
 theorem localHenselization_centerSubalgebra (B : Subalgebra k Ω) : localHenselization w (localizationAtCenterSubalgebra w B) = localHenselization w B := by
   have key : ∀ θ : Ω, localizationSetAtCenter w (localizationAtCenterSubalgebra w B ⊔ Algebra.adjoin k {θ}) = localizationSetAtCenter w (B ⊔ Algebra.adjoin k {θ}) := by
     intro θ
@@ -149,6 +150,7 @@ theorem symm_eq_of_isTorusAction {L z : Set Ω} {N : ℕ} {a : Fin N → Ω} (g 
         field_simp
       rw [key g hg hl, key g' hg' hl']
 
+omit [IsUltrametricDist Ω] in
 theorem eq_and_symm_eq_of_isTorusAction {K : IntermediateField k Ω} {N : ℕ} {a : Fin N → Ω} (u : Ω) {m : ℕ} (b : Fin m → Ω)
     (g g' : Ω ≃ₐ[k] Ω) (hg : IsTorusAction (K : Set Ω) (insert u (Set.range b)) a g)
     (hg' : IsTorusAction (K : Set Ω) (insert u (Set.range b)) a g') (hu : g u = g' u) (hb : ∀ i, g (b i) = g' (b i)) :

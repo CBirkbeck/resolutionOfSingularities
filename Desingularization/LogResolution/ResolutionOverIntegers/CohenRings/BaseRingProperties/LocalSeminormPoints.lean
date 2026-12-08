@@ -77,6 +77,7 @@ theorem localizationAt_le_point : localizationAt R (RingHom.ker ev) ≤ w.R := f
     by_contra h; exact toFun_ne_zero_of_eval_ne_zero V hξ ev hR hw hb ((w.supp _ (hR b.2)).2 h)
   rw [div_eq_mul_inv]; exact w.R.mul_mem (hR a.2) hu.2.2
 
+omit [FaithfulSMul k K] in
 theorem toFun_mul_untiltRingNorm_eq {x : K} (hx : x ∈ localizationAt R (RingHom.ker ev)) {a b : R} (e : x * b = a) :
     w.v x * untiltRingNorm V ξ (ev b) = untiltRingNorm V ξ (ev a) := by
   rw [← hw, ← hw, ← e, w.mul _ (localizationAt_le_point V hξ ev hR hw hx) _ (hR b.2)]
@@ -123,7 +124,7 @@ theorem exists_ringHom_untiltRing_of_le_localizationAt {B : Subalgebra k K} (hBq
   simp only [RingEquiv.toRingHom_eq_coe, RingHom.comp_apply, RingHom.coe_coe, RingEquiv.apply_symm_apply]
   exact Subtype.ext (hE a _)
 
-omit hR hw in
+omit hR hw [FaithfulSMul k K] in
 theorem extension_eq_of_mem_localizationAt {B B' : Subalgebra k K} (hB : R ≤ B) (hB' : R ≤ B') (η : B →+* UntiltRing V ξ) (η' : B' →+* UntiltRing V ξ)
     (hη : ∀ (a : R) h, η ⟨a, h⟩ = ev a) (hη' : ∀ (a : R) h, η' ⟨a, h⟩ = ev a) {x : K} (h : x ∈ B) (h' : x ∈ B')
     (hx : x ∈ localizationAt R (RingHom.ker ev)) : η ⟨x, h⟩ = η' ⟨x, h'⟩ := by

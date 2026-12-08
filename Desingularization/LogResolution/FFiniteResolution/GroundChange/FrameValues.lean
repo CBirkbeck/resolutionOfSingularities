@@ -463,6 +463,7 @@ lemma evalFrame_frameLinearForms_inl_eq_generators (l : Fin Δ.Fr.m) :
   simp_rw [← Finset.sum_mul, hc]
   simp
 
+omit [Fact (Nat.Prime p)] in
 lemma evalFrame_frameLinearForms_eq_generatorValue (q : Fin Δ.Fr.m ⊕ Fin Δ.Fr.M1) :
     evalFrame T.K'.subtype (fun l => F.x (Fin.cast Δ.em l)) (restrictYZero (frameLinearForms Δ.Fr.M Δ.Fr.a q)) = η (generatorValue F Δ q) := by
   cases q with

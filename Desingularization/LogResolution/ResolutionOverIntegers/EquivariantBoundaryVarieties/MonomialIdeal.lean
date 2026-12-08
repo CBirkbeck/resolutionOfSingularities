@@ -77,6 +77,7 @@ theorem coeff_mem_monomialDegreeIdeal_one_of_sum_mem_succ {n : ℕ} {T : Finset 
   have := hQ n T c (fun a ha => ⟨supportedIn_univ a, hT a ha⟩) (by rw [bot_sup_eq]; exact hs) a ha
   rwa [bot_sup_eq] at this
 
+omit [DecidableEq ι] in
 theorem mem_monomialIdeal_inter_of_mem_monomialDegreeIdeal {E : Set (ι → ℕ)} (hE : IsUpperSet E) : ∀ (n : ℕ) {g : A}, g ∈ monomialIdeal x E → g ∈ monomialDegreeIdeal x Finset.univ n →
     g ∈ monomialIdeal x (E ∩ {a | n ≤ totalDegree a}) := by
   intro n

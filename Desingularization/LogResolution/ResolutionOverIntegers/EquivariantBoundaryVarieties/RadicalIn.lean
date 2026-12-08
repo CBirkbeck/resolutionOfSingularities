@@ -66,6 +66,7 @@ theorem le_of_mem_spec {A R : Subalgebra k K} (h : R ∈ spec A) : A ≤ R := by
   obtain ⟨p, -, rfl⟩ := h
   exact le_localizationAt A p
 
+omit [FaithfulSMul k K] in
 theorem mem_radicalIn_iff {A : Subalgebra k K} {T : Set K} (hT : T ⊆ A) {x : A} :
     (x : K) ∈ radicalIn A T ↔ x ∈ (spanIdeal A T).radical := by
   constructor
@@ -85,6 +86,7 @@ theorem radicalIn_spanIn (A : Subalgebra k K) (T : Set K) : radicalIn A (spanIn 
   unfold radicalIn
   rw [spanIn_spanIn]
 
+omit [FaithfulSMul k K] in
 theorem spanIn_subset_radicalIn {A : Subalgebra k K} {T : Set K} (hT : T ⊆ A) : spanIn A T ⊆ radicalIn A T :=
   fun x hx => ⟨spanIn_subset hT hx, 1, by simpa using hx⟩
 
@@ -100,6 +102,7 @@ theorem spanIn_radicalIn {A : Subalgebra k K} {T : Set K} (hT : T ⊆ A) : spanI
     exact (mem_radicalIn_iff hT).1 hy
   exact (mem_radicalIn_iff hT).2 (h2 this)
 
+omit [FaithfulSMul k K] in
 theorem not_mem_of_isUnitIn_localizationAt {A : Subalgebra k K} {P : Ideal A} (hP : P.IsPrime) {c : A}
     (hc : IsUnitIn (localizationAt A P) c) : c ∉ P := by
   intro hcP
@@ -172,6 +175,7 @@ theorem exists_finite_radicalIn_generators (hB : ChartAxioms k) {A : Subalgebra 
 omit [FaithfulSMul k K] in
 theorem coe_span_eq_spanIn (R : Subalgebra k K) (X : Set K) : (span R X : Set K) = spanIn R X := rfl
 
+omit [FaithfulSMul k K] in
 theorem idealMul_eq_spanIn_mul {R : Subalgebra k K} {I J : IdealSheaf k K} {S₁ S₂ : Set K} (h1 : I R = spanIn R S₁)
     (h2 : J R = spanIn R S₂) : idealMul I J R = spanIn R (S₁ * S₂) := by
   have e : idealMul I J R = (span R (idealMul I J R) : Set K) := by

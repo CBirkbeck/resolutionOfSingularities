@@ -130,6 +130,7 @@ theorem le_localizationAt_faceIdeal (hmemR : ∀ a ∈ Q, unitMonomial e a ∈ R
   by_contra hn
   exact this ((AwayLocalization.isUnitIn_localizationAt_iff hP' _).2 hn)
 
+omit [FaithfulSMul k K] in
 theorem nonUnitsIn_localizationAt_faceIdeal_subset_spanIn (hP : (faceIdeal Q e G R).IsPrime) {τ : K}
     (hgen : ∀ a ∈ Q, a ∉ G → unitMonomial e a ∈ spanIn (localizationAt R (faceIdeal Q e G R)) {τ}) {y : K}
     (hy : y ∈ nonUnitsIn (localizationAt R (faceIdeal Q e G R))) : y ∈ spanIn (localizationAt R (faceIdeal Q e G R)) {τ} := by

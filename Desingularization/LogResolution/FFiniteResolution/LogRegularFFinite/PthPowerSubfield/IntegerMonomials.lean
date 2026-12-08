@@ -234,6 +234,7 @@ theorem isSumOfPowMulMonomials_mul (ht0 : ∀ i, t i ≠ 0) {S : Subring K} {G :
 
 variable {p : ℕ} [hp : Fact p.Prime] [CharP K p]
 
+omit [DecidableEq ι] in
 theorem isSumOfPowMulMonomials_of_mem_closure (ht0 : ∀ i, t i ≠ 0) (S : Subring K) (G : AddSubmonoid (ι → ℤ)) (X : Set K)
     (hX : ∀ x ∈ X, (∃ a ∈ S, x = a ^ p) ∨ ∃ γ ∈ G, x = intMonomial t γ)
     (hgen : ∀ x ∈ S, x ∈ Subring.closure X) (n : ℕ) : ∀ x ∈ S, IsSumOfPowMulMonomials S G t (p ^ n) x := by

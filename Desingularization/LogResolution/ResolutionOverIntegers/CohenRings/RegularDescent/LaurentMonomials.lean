@@ -89,6 +89,7 @@ theorem isLaurentMonomial_variable (c : Desingularization.LogResolution.Existenc
   rw [Finset.prod_eq_single j (fun b _ hb => by rw [Pi.single_eq_of_ne hb, zpow_zero])
     (fun h => absurd (Finset.mem_univ j) h), Pi.single_eq_same, zpow_one]
 
+omit [Algebra k K'] [IsScalarTower k K K'] in
 theorem isLaurentMonomial_div (c : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ZariskiChart p π U) {l : ℕ} (v : Fin l → K') {χ χ' : K'}
     (h : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsLaurentMonomial c v χ) (h' : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsLaurentMonomial c v χ') (h0 : χ ≠ 0) (h0' : χ' ≠ 0) :
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsLaurentMonomial c v (χ / χ') := by

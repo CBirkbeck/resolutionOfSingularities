@@ -57,6 +57,7 @@ lemma isBoundedFamily_mul {x y : ∀ a, H a} (hx : IsBoundedFamily x) (hy : IsBo
 lemma isBoundedFamily_sub {x y : ∀ a, H a} (hx : IsBoundedFamily x) (hy : IsBoundedFamily y) : IsBoundedFamily (x - y) := by
   rw [sub_eq_add_neg]; exact isBoundedFamily_add hx (isBoundedFamily_neg hy)
 
+omit [∀ a, IsUltrametricDist (H a)] in
 lemma ultralimitNorm_mul {x y : ∀ a, H a} (hx : IsBoundedFamily x) (hy : IsBoundedFamily y) : ultralimitNorm U (x * y) = ultralimitNorm U x * ultralimitNorm U y :=
   ultralimitNorm_eq_of_tendsto U (isBoundedFamily_mul hx hy) (((tendsto_norm_ultralimitNorm U hx).mul (tendsto_norm_ultralimitNorm U hy)).congr
     fun a => by simp [norm_mul])
@@ -70,15 +71,19 @@ omit [∀ a, IsUltrametricDist (H a)] in
 lemma ultralimitNorm_nonneg {x : ∀ a, H a} (hx : IsBoundedFamily x) : 0 ≤ ultralimitNorm U x :=
   ge_of_tendsto (tendsto_norm_ultralimitNorm U hx) (Eventually.of_forall fun a => norm_nonneg _)
 
+omit [∀ a, IsUltrametricDist (H a)] in
 lemma ultralimitNorm_one : ultralimitNorm U (1 : ∀ a, H a) = 1 :=
   ultralimitNorm_eq_of_tendsto U isBoundedFamily_one (tendsto_const_nhds.congr fun a => by simp)
 
+omit [∀ a, IsUltrametricDist (H a)] in
 lemma ultralimitNorm_zero : ultralimitNorm U (0 : ∀ a, H a) = 0 :=
   ultralimitNorm_eq_of_tendsto U isBoundedFamily_zero (tendsto_const_nhds.congr fun a => by simp)
 
+omit [∀ a, IsUltrametricDist (H a)] in
 lemma ultralimitNorm_neg {x : ∀ a, H a} (hx : IsBoundedFamily x) : ultralimitNorm U (-x) = ultralimitNorm U x :=
   ultralimitNorm_eq_of_tendsto U (isBoundedFamily_neg hx) ((tendsto_norm_ultralimitNorm U hx).congr fun a => by simp)
 
+omit [∀ a, IsUltrametricDist (H a)] in
 lemma ultralimitNorm_congr_of_eventuallyEq {x y : ∀ a, H a} (hx : IsBoundedFamily x) (hy : IsBoundedFamily y)
     (h : ∀ᶠ a in (U : Filter ι), x a = y a) : ultralimitNorm U x = ultralimitNorm U y :=
   (ultralimitNorm_eq_of_tendsto U hy ((tendsto_norm_ultralimitNorm U hx).congr' (h.mono fun a ha => by simp only [ha]))).symm

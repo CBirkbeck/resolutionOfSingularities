@@ -34,6 +34,7 @@ theorem exists_isUnitIn_div_monomial {π : IdealSheaf k K} {R : Subalgebra k K} 
     field_simp
   rw [this]; exact hu
 
+omit [FaithfulSMul k K] in
 theorem monomial_mem_boundaryMonoid {π : IdealSheaf k K} {R : Subalgebra k K} (hπR : π R ⊆ R) (C : LogCoordinates R (π R)) {a : Fin C.r → ℤ}
     (ha : a ∈ C.Q) : monomial C.e a ∈ boundaryMonoid π R ∧ (monomial C.e a ∈ nonUnitsIn R ↔ a ≠ 0) := by
   obtain ⟨a₀, ha₀, hdom, hrad⟩ := C.bdry

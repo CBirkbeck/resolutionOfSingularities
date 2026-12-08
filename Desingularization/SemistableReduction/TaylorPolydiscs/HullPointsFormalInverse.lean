@@ -210,6 +210,7 @@ lemma vanishesBelowDegree_one_newtonStep (G : σ → MvPowerSeries σ R) (hG : �
   exact vanishesBelowDegree_one_iff.2 (constantCoeff_subst_eq_zero (hasSubst_of_vanishesBelowDegree_one hG)
     (fun i => vanishesBelowDegree_one_iff.1 (hG i)) (constantCoeff_nonlinearPart hE0 hE1 _))
 
+omit [DecidableEq σ] in
 lemma vanishesBelowDegree_one_newtonIterate : ∀ k m, VanishesBelowDegree 1 (newtonIterate E A B k m)
   | 0, m => by simpa [newtonIterate] using vanishesBelowDegree_zero 1
   | k + 1, m => vanishesBelowDegree_one_newtonStep hE0 hE1 _ (vanishesBelowDegree_one_newtonIterate k) m

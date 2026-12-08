@@ -73,8 +73,10 @@ theorem le_wittDigitNorm {z : WittVector p K} {t : ℝ} (h : ∀ a, teichmuller 
     t ≤ wittDigitNorm p V z :=
   le_csInf (nonempty_norm_image_teichmuller_dvd z) (by rintro _ ⟨a, ha, rfl⟩; exact h a ha)
 
+omit [IsDomain K] [CharP K p] [PerfectRing K p] in
 theorem wittDigitNorm_nonneg (z : WittVector p K) : 0 ≤ wittDigitNorm p V z := le_wittDigitNorm fun a _ => V.nonneg a
 
+omit [IsDomain K] [CharP K p] [PerfectRing K p] in
 theorem le_mul_wittDigitNorm {z : WittVector p K} {t c : ℝ} (hc : 0 ≤ c)
     (h : ∀ a, teichmuller p a ∣ z → t ≤ c * V.v a) : t ≤ c * wittDigitNorm p V z := by
   rcases hc.eq_or_lt with h0 | hpos
@@ -107,6 +109,7 @@ theorem teichmuller_dvd_of_eq_teichmuller_add_p_mul {z w : WittVector p K} {a : 
     linear_combination e1 - hz
   exact ⟨w', mul_left_cancel₀ (p_ne_zero p K) hpw⟩
 
+omit [IsDomain K] [CharP K p] [PerfectRing K p] in
 theorem le_max_wittDigitNorm {z : WittVector p K} {t c : ℝ} (h : ∀ a, teichmuller p a ∣ z → t ≤ max (V.v a) c) :
     t ≤ max (wittDigitNorm p V z) c := by
   by_cases htc : t ≤ c
@@ -135,12 +138,14 @@ omit [IsDomain K] [CharP K p] [PerfectRing K p] in
 theorem wittDigitNorm_neg (x : WittVector p K) : wittDigitNorm p V (-x) = wittDigitNorm p V x := by
   simp only [wittDigitNorm, dvd_neg]
 
+omit [IsDomain K] [CharP K p] [PerfectRing K p] in
 theorem wittDigitNorm_teichmuller (b : K) : wittDigitNorm p V (teichmuller p b) = V.v b := by
   apply le_antisymm (wittDigitNorm_le_of_teichmuller_dvd dvd_rfl)
   apply le_wittDigitNorm; intro a ha
   obtain ⟨c, rfl⟩ := dvd_of_teichmuller_dvd_teichmuller ha
   rw [V.mul]; exact mul_le_of_le_one_right (V.nonneg a) (V.le_one c)
 
+omit [IsDomain K] [CharP K p] [PerfectRing K p] in
 theorem norm_coeff_zero_le_wittDigitNorm (z : WittVector p K) : V.v (z.coeff 0) ≤ wittDigitNorm p V z := by
   apply le_wittDigitNorm; intro a ha
   have := map_dvd (constantCoeff (p := p) (R := K)) ha
@@ -148,6 +153,7 @@ theorem norm_coeff_zero_le_wittDigitNorm (z : WittVector p K) : V.v (z.coeff 0) 
   obtain ⟨c, hc⟩ := this
   rw [hc, V.mul]; exact mul_le_of_le_one_right (V.nonneg a) (V.le_one c)
 
+omit [IsDomain K] [CharP K p] [PerfectRing K p] in
 theorem wittDigitNorm_le_one (z : WittVector p K) : wittDigitNorm p V z ≤ 1 :=
   (wittDigitNorm_le_of_teichmuller_dvd (a := 1) (by simp)).trans (V.le_one 1)
 

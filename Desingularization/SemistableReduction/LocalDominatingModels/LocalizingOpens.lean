@@ -24,6 +24,7 @@ theorem modelBoundsTaylorNorm_powIdeal (C : NormCalculus k) {A : LocalizedFrame 
   · rw [powIdeal_zero]; exact o.2.2.2.1.2 (o.2.2.2.2.1 h)
   · exact (o.2.2.1 n hn).2 h
 
+omit [Desingularization.PerfectBaseField k] in
 theorem modelBoundsTaylorNorm_powMulPowUniformizer (C : NormCalculus k) {A : LocalizedFrame k} {s a : Desingularization.LogRegularModels.IdealSheaf k A.K} (hs : A.IsStable s) (ha : A.IsStable a) {w : A.Point}
     (hw : w ∈ A.F.tube A.space) (h : A.ModelBoundsTaylorNorm s a w) (N U : ℕ) : A.ModelBoundsTaylorNorm s (powMulPowUniformizer A.F a N U) w := by
   have st := C.see.st A

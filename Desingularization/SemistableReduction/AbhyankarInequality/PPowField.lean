@@ -43,6 +43,7 @@ lemma mem_adjoin_simple_restrictScalars_of_mem (K : IntermediateField k Ω) (z x
 lemma mem_adjoin_simple_restrictScalars_self (K : IntermediateField k Ω) (z : Ω) : z ∈ (K⟮z⟯).restrictScalars k :=
   mem_adjoin_simple_self K z
 
+omit [CharP k p] in
 lemma adjoin_simple_restrictScalars_le (K l : IntermediateField k Ω) (z : Ω) (hz : z ∉ K) (hzp : z ^ p ∈ K) (hKl : K ≤ l)
     (hzl : z ∈ l) : (K⟮z⟯).restrictScalars k ≤ l := by
   intro x hx
@@ -52,6 +53,7 @@ lemma adjoin_simple_restrictScalars_le (K l : IntermediateField k Ω) (z : Ω) (
   rw [Algebra.smul_def]
   exact mul_mem (hKl (P.coeff i).2) (pow_mem hzl i)
 
+omit [CharP k p] in
 lemma exists_polynomial_natDegree_lt_aeval_eq (K : IntermediateField k Ω) (z : Ω) (hz : z ∉ K) (hzp : z ^ p ∈ K)
     (s : Ω) (hs : s ∈ (K⟮z⟯).restrictScalars k) :
     ∃ P : K[X], P.natDegree < p ∧ aeval z P = s := by

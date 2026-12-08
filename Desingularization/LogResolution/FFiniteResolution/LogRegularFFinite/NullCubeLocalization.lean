@@ -244,6 +244,7 @@ theorem jacobianIdeal_subset_spanIn_jacobianMinors (hJJloc : FittingIdealIndepen
   rintro x ⟨q', θ', hc', hR', hx⟩
   exact hJJloc K e s δ D hG q q' θ θ' hA hc' R hR hR' hx
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem mem_normalizedBlowup_of_mem_spec_normalization (L : CommutativeAlgebraHypotheses k) (hJJloc : FittingIdealIndependentOfPresentation k) {e : ℕ} {s : Fin e → k} {δ : Fin e → Derivation ℤ k k}
     {B C : LocalizedFrame k} {D M N₁ : ℕ} (hG : IsPBasisWithDualDerivations B.K s δ D) {i : B.K →ₐ[k] C.K} {lam : C.K}
     (hcube : IsCubeOneVariable B C i lam N₁) {q : ℕ} {θ : Fin q → B.K}
@@ -405,6 +406,7 @@ theorem jacobianMinors_subset_adjoin {K : Type u} [Field K] [Algebra k K] {e q :
   · exact ⟨_, rfl⟩
   · exact ⟨_, rfl⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem nullChartSubalgebra_fg (L : CommutativeAlgebraHypotheses k) {e q : ℕ} {δ : Fin e → Derivation ℤ k k} {D M N₁ : ℕ} {K K' : Type u} [Field K]
     [Algebra k K] [Field K'] [Algebra k K'] (i : K →ₐ[k] K') {θ : Fin q → K}
     (hA : Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.IsAffineChart (Algebra.adjoin k (Set.range θ))) (j ϖ : K) (lam : K') :
@@ -655,6 +657,7 @@ theorem one_mem_monomials {π : IdealSheaf k L} {R : Subalgebra k L} (hπ : π R
   refine ⟨one_mem R, one_ne_zero, fun f hf => ⟨hπ hf, 1, ?_⟩⟩
   rw [pow_one, ← mul_one f]; exact mul_mem_spanIn (hπ hf) rfl
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem pow_mem_monomials {π : IdealSheaf k L} {R : Subalgebra k L} (hπ : π R ⊆ R) {m : L} (hm : m ∈ monomials π R) :
     ∀ n : ℕ, m ^ n ∈ monomials π R
   | 0 => by rw [pow_zero]; exact one_mem_monomials hπ

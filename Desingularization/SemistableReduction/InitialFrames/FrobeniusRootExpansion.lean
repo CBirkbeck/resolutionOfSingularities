@@ -80,11 +80,13 @@ omit [IsUltrametricDist Q] in
 lemma norm_iterateFrobeniusEquiv_symm_pow (A : ℕ) (y : Q) : ‖(iterateFrobeniusEquiv Q p A).symm y‖ ^ p ^ A = ‖y‖ := by
   rw [← norm_pow, pow_iterateFrobeniusEquiv_symm_eq_self]
 
+omit [IsUltrametricDist Q] in
 lemma norm_iterateFrobeniusEquiv_symm_le (A : ℕ) {y : Q} {c : ℝ} (hc : 0 ≤ c) (h : ‖y‖ ≤ c ^ p ^ A) :
     ‖(iterateFrobeniusEquiv Q p A).symm y‖ ≤ c := by
   have hq : p ^ A ≠ 0 := (pow_pos (Fact.out : p.Prime).pos A).ne'
   rw [← pow_le_pow_iff_left₀ (norm_nonneg _) hc hq, norm_iterateFrobeniusEquiv_symm_pow]; exact h
 
+omit [IsUltrametricDist Q] in
 lemma norm_iterateFrobeniusEquiv_symm_lt_one (A : ℕ) {y : Q} (h : ‖y‖ < 1) : ‖(iterateFrobeniusEquiv Q p A).symm y‖ < 1 := by
   have hq : p ^ A ≠ 0 := (pow_pos (Fact.out : p.Prime).pos A).ne'
   rw [← pow_lt_one_iff_of_nonneg (norm_nonneg _) hq, norm_iterateFrobeniusEquiv_symm_pow]; exact h

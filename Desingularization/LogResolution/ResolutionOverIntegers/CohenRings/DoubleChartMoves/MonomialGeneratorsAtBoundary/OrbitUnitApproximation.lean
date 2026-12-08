@@ -67,6 +67,7 @@ theorem exists_sub_mul_orbitUnit_zpow_mem_span (i : ℤ) (c : OrbitRing D M₀) 
       linear_combination (-(Ideal.Quotient.mk (truncationIdealAway D M₀) x)) * hgvn + v ^ n * hxb'
     rw [e]; exact Ideal.mul_mem_right _ _ hP
 
+omit [Fact (Nat.Prime p)] in
 theorem isZeroSectionUnitAt_of_sub_pow_mem_span (y : D.S₁) (n : ℕ)
     (h : toOrbitRing D M₀ y - toOrbitRing D M₀ D.G.g ^ n ∈ Ideal.span (↑(orbitGenerators D M₀ O) : Set (OrbitRing D M₀))) : IsZeroSectionUnitAt p D y := by
   rw [span_orbitGenerators_eq_map, ← map_pow, ← map_sub] at h

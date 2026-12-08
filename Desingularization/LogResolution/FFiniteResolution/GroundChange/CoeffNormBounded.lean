@@ -137,11 +137,13 @@ lemma totalDegreeLE_X (l : τ) : TotalDegreeLE (X l : MvPowerSeries τ H) 1 := b
   · subst h; simp
   · exact absurd rfl hJ
 
+omit [IsUltrametricDist H] in
 lemma totalDegreeLE_pow {f : MvPowerSeries τ H} {a : ℕ} (hf : TotalDegreeLE f a) (n : ℕ) : TotalDegreeLE (f ^ n) (n * a) := by
   induction n with
   | zero => simpa using totalDegreeLE_one 0
   | succ n ih => rw [pow_succ, Nat.succ_mul]; exact totalDegreeLE_mul ih hf
 
+omit [IsUltrametricDist H] in
 lemma totalDegreeLE_prod {ι : Type*} (s : Finset ι) (f : ι → MvPowerSeries τ H) (a : ι → ℕ)
     (h : ∀ i ∈ s, TotalDegreeLE (f i) (a i)) : TotalDegreeLE (∏ i ∈ s, f i) (∑ i ∈ s, a i) := by
   classical
@@ -507,6 +509,7 @@ lemma coeffNormBounded_frameCoord (l : Fin F.m) : CoeffNormBounded (frameCoord l
   · exact coeffNormBounded_one
   · exact coeffNormBounded_X F l
 
+omit [IsUltrametricDist H] in
 lemma totalDegreeLE_frameCoord (l : Fin F.m) : TotalDegreeLE (frameCoord l : MvPowerSeries (Fin F.m) H) 1 := by
   unfold frameCoord; split_ifs
   · exact totalDegreeLE_one 1
@@ -655,7 +658,7 @@ lemma map_frameLinearForms_inr (r : Fin F.M1) : MvPowerSeries.map T₁ (frameLin
   simp only [frameLinearForms, Sum.elim_inl, Sum.elim_inr, map_add, map_sum, map_mul, MvPowerSeries.map_C,
     MvPowerSeries.map_X, map_frameCoordInl]
 
-omit hz in
+omit hz [CompleteSpace H] in
 lemma weightedCoeffTendstoZero_map_frameLinearForms (j : Fin F.m ⊕ Fin F.M1) : WeightedCoeffTendstoZero w (MvPowerSeries.map T₁ (frameLinearForms F.M F.a j)) := by
   rcases j with l | r
   · rw [map_frameLinearForms_inl]; exact weightedCoeffTendstoZero_sum_C_mul_frameCoordInl F hw _

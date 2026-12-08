@@ -71,6 +71,7 @@ lemma coeffNormLeOne_shear (hτ : ∀ m, CoeffNormLeOne (τ m)) (m : Fin j) : Co
   · exact coeffNormLeOne_X _
   · exact coeffNormLeOne_add (coeffNormLeOne_X _) (CoefficientNormSubstitution.coeffNormLeOne_mul (coeffNormLeOne_X _) (hτ m))
 
+omit [IsUltrametricDist P] in
 lemma subst_setVarZero_subst_shear (G : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :
     subst (setVarZero (P := P) m₀) (subst (shear m₀ τ) G) = subst (setVarZero m₀) G := by
   rw [subst_comp_subst_apply (hasSubst_shear m₀ τ) (hasSubst_setVarZero m₀)]
@@ -83,6 +84,7 @@ lemma subst_setVarZero_subst_shear (G : Desingularization.NonarchimedeanAnalysis
     rw [subst_add (hasSubst_setVarZero m₀), subst_mul (hasSubst_setVarZero m₀), subst_X (hasSubst_setVarZero m₀), subst_X (hasSubst_setVarZero m₀)]
     simp [setVarZero, h]
 
+omit [IsUltrametricDist P] in
 lemma coeff_subst_setVarZero_of_eq_zero (H : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (I : Fin j →₀ ℕ) (hI : I m₀ = 0) :
     coeff I (subst (setVarZero (P := P) m₀) H) = coeff I H := by
   classical

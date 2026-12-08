@@ -104,6 +104,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   have h := T.isCube (i+1)
   exact CubeExtension.generator_mem_of_mem_cube (h ▸ hRc)
 
+omit [IsLocalRing k] [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.LambdaIdeal.torsorMu_mem_of_mem_space [FaithfulSMul k D.K₂] {R₀ : Subalgebra k D.K₂} (hR₀ : R₀ ∈ D.X2.F.X) : cubeVariableImage D ∈ R₀ := by
   obtain ⟨Rc, hRc, hd⟩ := exists_mem_frame_dominates D hR₀
   exact hd.1 (mu_mem_of_mem_frame hRc)
@@ -120,6 +121,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   rw [D.v_cast (Fin.last (i+1)), T.v_last (i+1)] at h
   exact ⟨_, h⟩
 
+omit [IsLocalRing k] [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.LambdaIdeal.lambdaIdeal_eq_spanIn_torsorMu [FaithfulSMul k D.K₂] {R : Subalgebra k D.K₂} (hR : ∃ R₀ ∈ D.X2.F.X, Dominates R R₀) :
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.CubeTorsorLogResolution.cubeVariableIdeal D R = spanIn R {cubeVariableImage D} := by
   obtain ⟨R₀, hR₀, hd⟩ := hR

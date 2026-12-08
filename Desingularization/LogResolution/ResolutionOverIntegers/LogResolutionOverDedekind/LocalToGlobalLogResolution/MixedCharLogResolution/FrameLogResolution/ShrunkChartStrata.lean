@@ -95,6 +95,7 @@ open Desingularization.LogResolution.BirationalAlgebra.LogCharts (laurentMonomia
 universe u
 variable (p : Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.CohenPowerSeriesBase.{u}) [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))]
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] in
 theorem isCoherentBoundaryIdeal : IsCoherentBoundaryIdeal.{u} p := by
   intro K _ _ _ F nD D V h
   exact BoundaryIdealCoherence.isCoherentIdeal_boundaryIdealWithDivisors h

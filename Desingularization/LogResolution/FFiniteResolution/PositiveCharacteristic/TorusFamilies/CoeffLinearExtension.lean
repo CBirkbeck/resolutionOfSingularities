@@ -70,6 +70,7 @@ theorem evalCoeffsHom_X (τ : K →+* MvPowerSeries σ K) (i : σ) : evalCoeffsH
   let : UniformSpace K := ⊥
   simp only [evalCoeffsHom]; rw [coe_eval₂Hom, eval₂_X]
 
+omit [Finite σ] in
 theorem exists_algEquiv_eq_coeffLinearExtension_of_isConstantCoeffSection (τ : PowerSeriesHom k K σ) (hτ : IsConstantCoeffSection (⇑τ)) :
     ∃ θ : MvPowerSeries σ K ≃ₐ[(⊥ : Subfield k)] MvPowerSeries σ K, (∀ F, θ F = coeffLinearExtension (⇑τ) F) ∧ (∀ i, θ (X i) = X i) ∧
       (∀ f, θ (C f) = τ f) ∧ (∀ F, constantCoeff (θ F) = constantCoeff F) ∧

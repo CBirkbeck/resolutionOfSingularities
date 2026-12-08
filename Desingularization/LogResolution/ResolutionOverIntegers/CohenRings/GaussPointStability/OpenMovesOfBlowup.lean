@@ -37,6 +37,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   rw [map_add, h0, add_zero]
   exact (((hw.map ψ).map (Ideal.Quotient.mk _)).map (algebraMap (UntiltRing V Q.ξ) (UntiltField V Q.ξ))).ne_zero
 
+omit [FaithfulSMul k K'] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.OpenMoveBallLocalization.correspondsToBallPoint_localizationAt (hCy : UntiltFieldIsValued V) {n : ℕ} {π₀ : O} {h : MvPowerSeries (Fin n) (WittVector p O)}
     {A : Subalgebra k K'} {𝔭 : Ideal A} (h𝔭 : 𝔭.IsPrime)
     {κA : A →+* (MvPowerSeries (Fin n) (WittVector p O) ⧸ Ideal.span {distinguishedPowerSeries π₀ h})}

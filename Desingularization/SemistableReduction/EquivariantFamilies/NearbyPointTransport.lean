@@ -55,6 +55,7 @@ theorem transportedPoint_adjoinEquivMap (hT : ∀ h ∈ H₀, φ h ∈ T) (Γ : 
   rw [AlgEquiv.symm_apply_apply]
   rfl
 
+omit [IsUltrametricDist Ω] in
 theorem norm_transportedPoint_sub_lt_one (hT : ∀ h ∈ H₀, φ h ∈ T) (Γ : T →ₐ[k] Ω)
     (hΓ : ∀ (f : L) (hf : φ f ∈ T), ‖Γ ⟨φ f, hf⟩ - ϑ f‖ < 1) (b : (Algebra.adjoin k (H₀ : Set L)).map ϑ) :
     ‖transportedPoint φ ϑ H₀ T hT Γ b - b‖ < 1 := by

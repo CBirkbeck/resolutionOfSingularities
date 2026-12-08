@@ -11,6 +11,7 @@ theorem coe_mem_nonUnitsIn_iff (R : Subalgebra k K) [IsLocalRing R] (x : R) :
   simp only [nonUnitsIn, Set.mem_ofPred_eq, NormalAffineChart.isUnitIn_iff_isUnit, SetLike.coe_mem, true_and, mem_maximalIdeal,
     mem_nonunits_iff]
 
+omit [FaithfulSMul k K] in
 theorem nonUnitsIn_eq_image_maximalIdeal (R : Subalgebra k K) [IsLocalRing R] :
     nonUnitsIn R = ((↑) : R → K) '' (maximalIdeal R : Set R) := by
   ext f

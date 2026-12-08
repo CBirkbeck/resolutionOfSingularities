@@ -58,6 +58,7 @@ def ExistsTubeRepresentatives (eqv : PointSpace Λ KV → Prop) (yy : TiltFrame 
       P₀.LiesOver w ∧ P₀'.LiesOver w' ∧ w ∈ Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.boundaryTube yy.FV V ∧ w' ∈ Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.boundaryTube yy.tiltData.T.F yy.tiltData.T.F.X ∧
       untiltIdealNorm V J₀ P₀ = untiltIdealNorm V J₀ P ∧ untiltIdealNorm yy.tiltData.T.F.X J' P₀' = untiltIdealNorm yy.tiltData.T.F.X J' P'
 
+omit [Desingularization.LogResolution.FFiniteCharPos kb] in
 theorem homogeneousIdealDescendsAlongProjection_of_normDescent {eqv : PointSpace Λ KV → Prop} (hD : ∀ {e : ℕ} {s : Fin e → Λ} {φ : Λ →+* Λ} (hW : FrobeniusLiftBase Λ p kb red s t φ), NormDescentAlongLocallyProductMap Vp Λ kb hW)
     (yy : TiltFrame Vp Λ kb red F V Tv r₀ om)
     (hDn : RestrictTubePointMemBoundaryPoints eqv yy) (hFP : HasTiltPartnerOfSameGeometricCenter eqv yy) (hRep : ExistsTubeRepresentatives eqv yy) : HomogeneousIdealDescendsAlongProjection eqv yy := by

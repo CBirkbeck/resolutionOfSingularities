@@ -24,9 +24,11 @@ noncomputable def restrictToBase {V : PerfectCompleteValuation p O} (Ph : Untilt
   bdd c := by
     rw [RingHom.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe, AlgHom.commutes]; exact Ph.bdd c
 
+omit [FaithfulSMul Λ K] [FaithfulSMul Λ Kh] in
 theorem isImageUntiltPoint_restrictToBase {V : PerfectCompleteValuation p O} (Ph : UntiltPoint V Λ Kh tt) : IsImageUntiltPoint (restrictToBase (K := K) Ph) Ph :=
   ⟨rfl, fun _ => Iff.rfl, fun _ _ _ => rfl⟩
 
+omit [FaithfulSMul Λ K] [FaithfulSMul Λ Kh] in
 theorem isCentredAt_of_dominates_comapBase {V : PerfectCompleteValuation p O} {P : UntiltPoint V Λ K tt} {Ph : UntiltPoint V Λ Kh tt} (hq : IsImageUntiltPoint P Ph) {w : LocalSeminorm Λ K}
     {wh : LocalSeminorm Λ Kh} (hPw : P.LiesOver w) (hPhw : Ph.LiesOver wh) {R₁ : Subalgebra Λ K} {R'' : Subalgebra Λ Kh}
     (hc'' : wh.IsCentredAt R'') (hd : Dominates (comapBase R'') R₁) : w.IsCentredAt R₁ := by

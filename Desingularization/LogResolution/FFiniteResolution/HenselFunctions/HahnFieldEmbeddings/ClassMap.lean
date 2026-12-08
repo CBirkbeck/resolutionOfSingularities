@@ -266,6 +266,7 @@ theorem wordPointMap_cons (l : LetterSetup.Letter ι (M * N)) (Λ : List (Letter
     (Q : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ) :
     St.wordPointMap (l :: Λ) x Q = St.pointMove (St.wordPointMap Λ x Q) (constParams (x ∘ l.1) (aeval x l.2)) := rfl
 
+omit [IsScalarTower k g K] in
 theorem sameGraded_wordPointMap (Λ : List (LetterSetup.Letter ι (M * N))) (x : ι → κ) (Q : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ) :
     Desingularization.AbsorbingWords.SameGraded Q (St.wordPointMap Λ x Q) := by
   induction Λ with

@@ -54,6 +54,7 @@ theorem isCoherentIdeal_and_isCosupportedIn_mapIdealSheaf_pullback (hI : IdealSh
   simp only [Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.ReductionToBase.ExtensionFieldEquivalence.mapIdealSheaf_apply_mapToExtensionField] at h ⊢
   exact h
 
+omit [IsLocalRing k] in
 theorem idealNorm_restrictToSubfield (hPt : ValuativePointProperties k) (hMd : ModelProperties k) (F : EquivariantBoundaryVariety k K 0) (b : BaseGermData k p κ t K) (I : IdealSheaf k K)
     (hBI : IsBaseIn F b I) (J : IdealSheaf k K) (hJ : IsCoherentIdeal F.X J) (u : CubeNormSphere b.T 0) :
     idealNorm F.X J (Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.restrictToSubfield (K := K) u.1) =

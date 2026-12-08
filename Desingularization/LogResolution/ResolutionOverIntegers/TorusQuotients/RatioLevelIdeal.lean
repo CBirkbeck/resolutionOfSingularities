@@ -9,6 +9,7 @@ universe u
 namespace RatioLevelIdeal
 variable {k : Type u} [CommRing k] {K : Type u} [Field K] [Algebra k K] [FaithfulSMul k K] {j : ℕ}
 
+omit [FaithfulSMul k K] in
 theorem spanIn_spanIn_of_le {R R' : Subalgebra k K} (h : R ≤ R') (S : Set K) :
     spanIn R' (spanIn R S) = spanIn R' S := by
   apply Set.Subset.antisymm

@@ -80,6 +80,7 @@ noncomputable def quotientPowerSeriesEquiv {ξ : WittVector p O} {a₀ : O} {u :
       MvPowerSeries (Fin n) (WittVector p O ⧸ Ideal.span {ξ}) :=
   (Ideal.quotEquivOfEq (span_distinguishedPowerSeries_eq_ker_reduceCoeffs hξ)).trans (RingHom.quotientKerEquivOfSurjective (reduceCoeffs_surjective ξ))
 
+omit [CharP O p] [PerfectRing O p] in
 theorem quotientPowerSeriesEquiv_mk {ξ : WittVector p O} {a₀ : O} {u : (WittVector p O)ˣ}
     (hξ : ξ = WittVector.teichmuller p a₀ + (p : WittVector p O) * u)
     (g : MvPowerSeries (Fin n) (WittVector p O)) :

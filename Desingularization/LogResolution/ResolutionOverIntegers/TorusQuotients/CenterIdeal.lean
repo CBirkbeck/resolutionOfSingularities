@@ -26,6 +26,7 @@ omit [FaithfulSMul k L] in
 theorem mem_centerIdeal {w : LocalSeminorm k L} {B : Subalgebra k L} {hB : ∀ b ∈ B, b ∈ w.R ∧ w.v b ≤ 1} {b : B} :
     b ∈ centerIdeal w B hB ↔ w.v (b : L) < 1 := Iff.rfl
 
+omit [FaithfulSMul k L] in
 theorem centerIdeal_isPrime (w : LocalSeminorm k L) (B : Subalgebra k L) (hB : ∀ b ∈ B, b ∈ w.R ∧ w.v b ≤ 1) :
     (centerIdeal w B hB).IsPrime := by
   refine ⟨?_, fun {a b} hab => ?_⟩
@@ -42,6 +43,7 @@ theorem centerIdeal_isPrime (w : LocalSeminorm k L) (B : Subalgebra k L) (hB : �
     rw [ha1, hb1, mul_one] at hab
     exact lt_irrefl _ hab
 
+omit [FaithfulSMul k L] in
 theorem localSeminorm_eq_one_of_not_mem_centerIdeal {w : LocalSeminorm k L} {B : Subalgebra k L} {hB : ∀ b ∈ B, b ∈ w.R ∧ w.v b ≤ 1} {b : B}
     (h : b ∉ centerIdeal w B hB) : w.v (b : L) = 1 := by
   rw [mem_centerIdeal] at h

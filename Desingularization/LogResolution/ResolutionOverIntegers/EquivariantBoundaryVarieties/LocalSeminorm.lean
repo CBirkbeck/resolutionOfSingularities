@@ -44,6 +44,7 @@ theorem localSeminorm_sum_le (w : LocalSeminorm k K) {ι : Type*} (s : Finset ι
     have hai := h a (Finset.mem_insert_self a s)
     exact ⟨add_mem hai.1 hs.1, (w.add _ hai.1 _ hs.1).trans (max_le hai.2 hs.2)⟩
 
+omit [FaithfulSMul k K] in
 theorem localSeminorm_le_one_of_isIntegral (w : LocalSeminorm k K) {C : Subalgebra k K} (hC : C ≤ closedUnitBall w) {x : K} (hx : x ∈ w.R)
     (hi : IsIntegral C x) : w.v x ≤ 1 := by
   by_contra hlt'

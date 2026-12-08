@@ -66,6 +66,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   rw [D.c.pi R' hR']
   exact Submodule.mem_span_singleton.2 ⟨⟨_, hU.2.2⟩, by exact inv_mul_cancel₀ hU.2.1⟩
 
+omit [Fact (Nat.Prime p)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses.ChartValuation.prime_mem_of_one_not_mem_pullback (D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartAtPoint p F₀ X' V R) (u : Ideal (D.c.S ⧸ Ideal.span {D.c.C.definingEquation p})) [u.IsPrime]
     (R' : Subalgebra k K') (hR' : R' ∈ spec D.c.A)
     (hcorr : ∀ a : D.c.A, (a : K') ∈ nonUnitsIn R' ↔ D.c.fch.ι a ∈ u)

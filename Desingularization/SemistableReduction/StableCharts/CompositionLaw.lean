@@ -50,6 +50,7 @@ theorem compositionLawAt_of_eq_C (τ : K →ₐ[k] PowerSeries K) (c : K) {z : K
   · intro h
     simp at h
 
+omit [IsUltrametricDist Ω] in
 theorem compositionLawAt_of_coords (τ : K →ₐ[k] PowerSeries K) (hτ0 : ∀ f, PowerSeries.constantCoeff (τ f) = f)
     (tt : Fin D → K) (θ : K) (G : Polynomial (MvPolynomial (Fin D) k))
     (hroot : (mapAevalCoordinates G tt).eval θ = 0) (hder0 : (Polynomial.derivative (mapAevalCoordinates G tt)).eval θ ≠ 0)

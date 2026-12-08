@@ -67,6 +67,7 @@ lemma isOrthonormalPowBasis_boxBasis_pow_one {u : σ → E} (hu : Desingularizat
     exact ⟨a, by simpa [boxBasis, basisMonomial] using ha⟩
   · simpa [boxBasis, basisMonomial] using (hu.2 a J).1
 
+omit [IsUltrametricDist E] in
 lemma isOrthonormalPowBasis_boxBasis_pow_succ {u : σ → E} (hu : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p u) :
     ∀ N : ℕ, IsOrthonormalPowBasis (p ^ (N + 1)) (boxBasis u (p ^ (N + 1))) (⊤ : Subfield E)
   | 0 => isOrthonormalPowBasis_of_equiv (isOrthonormalPowBasis_boxBasis_pow_one hu) (Equiv.arrowCongr (Equiv.refl σ) (finCongr (pow_one p).symm))

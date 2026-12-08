@@ -12,12 +12,14 @@ omit [IsUltrametricDist P] in
 lemma coe_algebraMap_boundedSubalgebra (a : P) : ((algebraMap P G.O a : G.O) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = C a := by
   simp [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.algebraMap_mvPowerSeries_eq_C]
 
+omit [IsUltrametricDist P] in
 lemma norm_constantToField (a : P) : ‖constantToField G a‖ = ‖a‖ := by
   rw [constantToField, G.iso, coe_algebraMap_boundedSubalgebra]
   exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_C a
 
 variable {W : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P}
 
+omit [IsUltrametricDist P] in
 lemma apply_constantToField {σ : G.E →+* G.E}
     (hσ2 : ∀ f f' : G.O, (f' : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = subst W (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) → σ (G.ψ f) = G.ψ f') (a : P) :
     σ (constantToField G a) = constantToField G a :=

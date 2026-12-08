@@ -66,6 +66,7 @@ theorem norm_coeff_taylorShift_le {c : P} (hc : ‖c‖ < 1) {f : PowerSeries P}
   refine h1.trans ((Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_comp_le (isAdmissibleSubst_translateSubst hc) (norm_nonneg c) hc.le hF).trans (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le hB fun I => ?_))
   rw [coeff_powerSeriesAlgEquivMvFinOne]; exact hf _
 
+omit [CompleteSpace P] in
 theorem coeffNormLeOne_taylorShift {c : P} (hc : ‖c‖ < 1) {f : PowerSeries P} (hf : CoeffNormLeOne f) : CoeffNormLeOne (taylorShift c f) :=
   (coeffNormLeOne_powerSeries_iff _).2 (norm_coeff_taylorShift_le hc zero_le_one ((coeffNormLeOne_powerSeries_iff f).1 hf))
 

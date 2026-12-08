@@ -38,6 +38,7 @@ theorem mem_space_hasCenter_iff_isCenterOnModel (h4 : RoundTubeProperties k) (hR
     (z ∈ C.X ∧ u.HasCenterOn z ↔ IsCenterOnBlowup C (fun R => (R : Set B.K)) u z) :=
   (h4 A B i T N s V H a b c M e C c₀ c₁ hR).2.2.2.2.2.2 u hu z
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_center_isPrincipalAt_pullback (L : CommutativeAlgebraHypotheses k) (Fm : FamilyProperties k) (Cc : OrderCalculus k) (h4 : RoundTubeProperties k)
     (hR : IsBallRound A B i T N s V H a b c M e C c₀ c₁) {u : B.Point} (hu : u ∈ C.tube C.X) :
     ∃ z, z ∈ C.X ∧ u.HasCenterOn z ∧ IsCenterOnBlowup B.F (roundIdeal A B i T s a b c M) u z ∧
@@ -77,6 +78,7 @@ theorem dominates_of_isCenterOnModel (L : CommutativeAlgebraHypotheses k) {σ : 
   subst this
   exact d
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isDominatedAt_of_isPrincipalAt (L : CommutativeAlgebraHypotheses k) (Fm : FamilyProperties k) (Cc : OrderCalculus k) (h4 : RoundTubeProperties k)
     (hR : IsBallRound A B i T N s V H a b c M e C c₀ c₁) {σ σ' : IdealSheaf k B.K} (hσ' : B.IsStable σ') {u : B.Point}
     (hu : u ∈ C.tube C.X) (hc : ∀ R, IsCenterOnBlowup C σ u R ↔ IsCenterOnBlowup B.F σ' u R) (hg : IsLogRegularAtCenter B.F σ' u) {z : Subalgebra k B.K}
@@ -89,6 +91,7 @@ theorem isDominatedAt_of_isPrincipalAt (L : CommutativeAlgebraHypotheses k) (Fm 
   have pS := Cc.cn.pr_up hq hσ'.1 hcn.1 hS.1 d hp
   exact Cc.cn.pr_see B.pp hσ'.1 hJ.1 (tube_subset_frame_tube Fm hR hu) ⟨S, hS, hgood⟩ ⟨S, hS, pS⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isEquivalentAt_of_seeEachOther (L : CommutativeAlgebraHypotheses k) (Fm : FamilyProperties k) (Cc : OrderCalculus k) (hR : IsBallRound A B i T N s V H a b c M e C c₀ c₁)
     {σ σ' : IdealSheaf k B.K} (hσ : c₀.IsStableIdeal C.X σ) (hσ' : B.IsStable σ') {u : B.Point} (hu : u ∈ C.tube C.X)
     (hc : ∀ R, IsCenterOnBlowup C σ u R ↔ IsCenterOnBlowup B.F σ' u R) {σ₂ : IdealSheaf k B.K} (h₂ : c₀.IsStableIdeal C.X σ₂) (hpe : SeeEachOther C σ σ₂ u)

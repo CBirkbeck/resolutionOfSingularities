@@ -165,10 +165,12 @@ abbrev MonomialAlgebra := AddMonoidAlgebra S.F (Exponent ι)
 
 noncomputable def eval : S.MonomialAlgebra →+* M' := (AddMonoidAlgebra.lift S.F M' (Exponent ι) S.monomialHom).toRingHom
 
+omit [IsUltrametricDist M'] in
 lemma eval_apply (a : S.MonomialAlgebra) : S.eval a = a.coeff.sum fun s f => (f : M') * S.monomial s := by
   simp only [eval, AlgHom.toRingHom_eq_coe, RingHom.coe_coe, AddMonoidAlgebra.lift_apply]
   rfl
 
+omit [IsUltrametricDist M'] in
 lemma eval_single (s : Exponent ι) (f : S.F) : S.eval (single s f) = (f : M') * S.monomial s := by
   simp only [eval, AlgHom.toRingHom_eq_coe, RingHom.coe_coe, AddMonoidAlgebra.lift_single]
   rfl
@@ -178,8 +180,10 @@ noncomputable def weight (s : Exponent ι) : ℝ := ‖S.monomial s‖
 omit [IsUltrametricDist M'] in
 lemma weight_eq (s : Exponent ι) : S.weight s = ‖zpowMonomial S.x s.1‖ * Real.exp s.2 := by simp [weight, monomial, norm_mul, S.norm_piValue]
 
+omit [IsUltrametricDist M'] in
 lemma weight_pos (s : Exponent ι) : 0 < S.weight s := norm_pos_iff.mpr (S.monomial_ne_zero s)
 
+omit [IsUltrametricDist M'] in
 lemma weight_add (s t : Exponent ι) : S.weight (s + t) = S.weight s * S.weight t := by simp [weight, S.monomial_add, norm_mul]
 
 lemma weight_nsmul (n : ℕ) (s : Exponent ι) : S.weight (n • s) = S.weight s ^ n := by
@@ -928,6 +932,7 @@ omit [IsUltrametricDist M'] in
 lemma coe_piUnits_eq_piValue (a : Multiplicative ℝ) : ((S.π a : M'ˣ) : M') = S.piValue (Multiplicative.toAdd a) := by
   simp [piValue]
 
+omit [IsUltrametricDist M'] in
 lemma closure_le_subringAdjoinPi :
     Subring.closure ((S.M : Set M') ∪ Set.range fun a => ((S.π a : M'ˣ) : M')) ≤ S.subringAdjoinPi := by
   rw [Subring.closure_le]

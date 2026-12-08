@@ -29,6 +29,7 @@ omit [IsUltrametricDist P] in
 lemma extendBasePoint_comp_castLE (hj : j ≤ n) (a : Fin j → P) : extendBasePoint hj a ∘ Fin.castLE hj = a :=
   funext fun m => extendBasePoint_castLE hj a m
 
+omit [IsUltrametricDist P] in
 lemma evalAt_extendBasePoint (hj : j ≤ n) (a : Fin j → P) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P) :
     Desingularization.NonarchimedeanAnalysis.evalTsum (extendBasePoint hj a) f = Desingularization.NonarchimedeanAnalysis.evalTsum a (frameCoeff hj f 0) := by
   rw [Desingularization.PolydiscAutomorphisms.SeriesInTwoVariableSets.evalTsum_eq_evalTsum_comp_of_injective (Fin.castLE_injective hj) _ (extendBasePoint_of_not_mem_range hj a), extendBasePoint_comp_castLE]
@@ -68,6 +69,7 @@ lemma isBdd_sum_smul {σ : Type} {r : ℕ} (c : Fin r → P) (F : Fin r → MvPo
     (hF : ∀ s, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (F s)) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (∑ s, c s • F s) :=
   Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sum _ _ fun s _ => Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_smul _ (hF s)
 
+omit [CompleteSpace P] in
 lemma norm_sum_evalTsum_le_supNorm_restrictFiber {a' : Fin j → P} (hsb : HasSameFiberSupNorms S hj 0 a') {r : ℕ} (c : Fin r → P)
     (h : Fin r → S.M) :
     ‖∑ s, c s * Desingularization.NonarchimedeanAnalysis.evalTsum (extendBasePoint hj a') (S.Φ (h s))‖ ≤ Desingularization.NonarchimedeanAnalysis.supNorm (∑ s, c s • restrictToFrameVariables (j := j) (S.Φ (h s))) := by

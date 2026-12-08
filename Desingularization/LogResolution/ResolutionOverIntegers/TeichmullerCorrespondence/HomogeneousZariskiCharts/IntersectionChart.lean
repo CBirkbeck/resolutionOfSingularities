@@ -26,6 +26,7 @@ theorem exists_sum_mul_pow_eq_one (hb : ChartAxioms Λ) (h : AffineCoverData G A
   rw [← hd]; refine Finset.sum_congr rfl fun j _ => ?_
   rw [Subalgebra.smul_def, smul_eq_mul]
 
+omit [FaithfulSMul Λ K₂] in
 theorem exists_sum_mul_pow_eq_one_intersectionChart (hb : ChartAxioms Λ) (h : AffineCoverData G A₁ π E α B x lam f c) (M : ℕ) :
     ∃ d : Fin m → K₂, (∀ j, d j ∈ intersectionChart A₁ x lam f c) ∧ ∑ j, d j * algebraMap K₁ K₂ (f j) ^ M = 1 := by
   obtain ⟨d, hd, e⟩ := exists_sum_mul_pow_eq_one hb h M

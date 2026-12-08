@@ -16,6 +16,7 @@ theorem liesOver_trans {W W' W'' : PointSpace k K} (h1 : LiesOver W'' W') (h2 : 
   obtain ⟨R0, hR0, d2⟩ := h2 R' hR'
   exact ⟨R0, hR0, dominates_trans d1 d2⟩
 
+omit [FaithfulSMul k K] in
 theorem isModification_trans {W W' W'' : PointSpace k K} (h1 : IsModification W' W) (h2 : IsModification W'' W') : IsModification W'' W := by
   refine ⟨liesOver_trans h2.1 h1.1, fun O hO hR => ?_⟩
   obtain ⟨R', hR', d⟩ := h1.2 O hO hR

@@ -70,6 +70,7 @@ omit [DecidableEq σ] [IsUltrametricDist F] in
 lemma coeff_pBasisCoeffSeries (hu : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p u) (a : MvPowerSeries σ F) (I : Fin j → Fin p) (J : σ → Fin p)
     (K : σ →₀ ℕ) : coeff K (pBasisCoeffSeries hu a I J) = pBasisCoords hu (coeff (addMulIndex J K) a) I := rfl
 
+omit [DecidableEq σ] [IsUltrametricDist F] in
 lemma isRestricted_pBasisCoeffSeries (hu : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p u) {a : MvPowerSeries σ F} (ha : Desingularization.NonarchimedeanAnalysis.IsRestricted a) (I : Fin j → Fin p)
     (J : σ → Fin p) : Desingularization.NonarchimedeanAnalysis.IsRestricted (pBasisCoeffSeries hu a I J) := by
   intro δ hδ

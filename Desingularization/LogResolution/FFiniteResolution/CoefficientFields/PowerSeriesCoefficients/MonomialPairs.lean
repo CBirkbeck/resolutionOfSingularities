@@ -30,6 +30,7 @@ omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem isMonomial_mul (d : RegularLocalChartData p w κ τ) {a b : Ω} (ha : IsMonomial d a) (hb : IsMonomial d b) : IsMonomial d (a * b) :=
   AdicCompletionMembership.isMonomialInCompletion_mul w _ (regularLocalChartData_valuation_le_one d) _ (regularLocalChartData_boundaryCoord_ne_zero d) ha hb
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem isMonomial_pow (d : RegularLocalChartData p w κ τ) {a : Ω} (ha : IsMonomial d a) : ∀ k : ℕ, IsMonomial d (a ^ k)
   | 0 => by simpa using isMonomial_one d
   | k + 1 => by rw [pow_succ]; exact isMonomial_mul d (isMonomial_pow d ha k) ha
@@ -203,6 +204,7 @@ theorem isMonomial_of_isMonomialInStateChart {d : RegularLocalChartData p w κ �
     (hg : IsMonomialInChart p w σ.ch g) : IsMonomial d g :=
   isMonomialInCompletion_of_isMonomialInChart σ.ch _ (regularLocalChartData_valuation_le_one d) _ (regularLocalChartData_boundaryCoord_ne_zero d) (fun f hf => mem_adicCompletion_of_mem_chart_ambientSubring hM hf) hM.2 hg
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem isMonomial_of_isMonomialInChart (d : RegularLocalChartData p w κ τ) {κ' : Subfield Ω} {l : IntermediateField κ' Ω} (C : CoordinateChart p w κ' l)
     (hCR : ∀ f ∈ C.ambientSubring, f ∈ adicCompletion w d.R.toSubring) (hbd : ∀ i, IsMonomial d (C.boundary p w i)) {g : Ω}
     (hg : IsMonomialInChart p w C g) : IsMonomial d g :=

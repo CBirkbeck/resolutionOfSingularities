@@ -680,6 +680,7 @@ lemma norm_coeff_pBasisCoeffSeries_mul_weight_pow_le (hR : 1 ≤ R) (hε : 0 < �
         apply mul_le_mul (mul_le_mul_of_nonneg_right h1 hwp) h2 (by positivity) (by positivity)
     _ = _ := by ring
 
+omit [CharP E p] in
 lemma isWeightedRestricted_pBasisCoeffSeries (hR : 1 ≤ R) (hε : 0 < ε) (hε1 : ε < 1) {G : MvPowerSeries (Fin F.m ⊕ Fin F.M1) E}
     (hG : IsWeightedRestricted R ε G) (S : Fin F.m ⊕ Fin F.M1 → Fin p) (I0 : Fin F.j → Fin p) : IsWeightedRestricted R ε (pBasisCoeffSeries F.opb G I0 S) := by
   rw [isWeightedRestricted_iff] at hG ⊢
@@ -690,6 +691,7 @@ lemma isWeightedRestricted_pBasisCoeffSeries (hR : 1 ≤ R) (hε : 0 < ε) (hε1
   refine le_trans ?_ (norm_coeff_pBasisCoeffSeries_mul_weight_pow_le F hR hε hε1 G S I0 N)
   gcongr
 
+omit [CharP E p] in
 lemma weightedBounded_pBasisCoeffSeries (hR : 1 ≤ R) (hε : 0 < ε) (hε1 : ε < 1) {G : MvPowerSeries (Fin F.m ⊕ Fin F.M1) E}
     (hG : IsWeightedRestricted R ε G) (S : Fin F.m ⊕ Fin F.M1 → Fin p) (I0 : Fin F.j → Fin p) :
     WeightedBounded R ε (((ε ^ (p * Fintype.card (Fin F.m ⊕ Fin F.M1)))⁻¹ * weightedGaussNorm R ε G) ^ ((p : ℝ)⁻¹)) (pBasisCoeffSeries F.opb G I0 S) := by

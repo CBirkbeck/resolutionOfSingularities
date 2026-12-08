@@ -37,6 +37,7 @@ theorem prime_eq_boundaryEquation_add_mul_cofactor (T : ToricAdicChartPair p Q c
   letI := algebraMonoidAlgebra T.toToricFPair; letI := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{w} f
   rw [← map_mul, ← map_add, ToricAdicChartPair.boundaryEquation, sub_add_cancel, map_natCast]
 
+omit [Fact (Nat.Prime p)] in
 theorem primeAndMonomialIdeal_baseChange_eq (T : ToricAdicChartPair p Q c S) (f : Q →+ Q') :
     letI := algebraMonoidAlgebra T.toToricFPair; letI := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{w} f
     primeAndMonomialIdeal p T.toToricFPair f (f T.α) = Ideal.span {((p : ℕ) : ToricCompletedBaseChange.CompletedBaseChange p Q Q' S),

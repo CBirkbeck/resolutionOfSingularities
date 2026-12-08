@@ -57,6 +57,7 @@ section
 variable {k}
 
 set_option maxHeartbeats 1600000 in
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 private theorem relativeEquivalenceWithUnitIdeal_of_extendsModelFromRegionOn (L : CommutativeAlgebraHypotheses k) (Fm : FamilyProperties k) (Cc : OrderCalculus k) (hPS : PrincipalSliceForAll k) (hAl : ExistsNullCubeLocalizationWithTube k) (hNF : NullFamilyOfCover k)
     (hJJ : PowUniformizerLeJacobianIdeal k) (hNS : UnitIdealDominatesOnNullFrame k) (hNB : NearOnWallExtendsToBand k) (hNE : StableIdealExtendsToCube k)
     {e : ℕ} (s : Fin e → k) (δ : Fin e → Derivation ℤ k k) (D : ℕ) (A : LocalizedFrame k) (hG : IsPBasisWithDualDerivations A.K s δ D)

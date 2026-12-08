@@ -60,6 +60,7 @@ lemma coe_eval₂_genAmbient (Q : MvPolynomial (Fin Δ.Fr.m) T.K') :
   coe_eval₂_coeffFieldInclusion T Q _
 
 include hte in
+omit [CharP P p] in
 theorem totalDegree_le_and_eval₂_eq_zero_of_mem_span (G₁ : MvPolynomial (Fin Δ.Fr.m) (extensionHomRange T G G'))
     (hG : G₁ ∈ Submodule.span (extensionHomRange T G G') (MvPolynomial.map (thetaCoeffField T G G' tay' htl) '' Δ.Fr.I)) :
     G₁.totalDegree ≤ F.N ∧ MvPolynomial.eval₂ (extensionHomRange T G G').subtype (thetaGen T F Δ G) G₁ = 0 := by

@@ -5,6 +5,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.Integr
 universe u
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem mem_nonUnitsIn_localizationAt {A : Subalgebra k K} {p : Ideal A} (hp : p.IsPrime) {y : A} (hy : y ∈ p) :
     (y : K) ∈ nonUnitsIn (localizationAt A p) := by
   refine ⟨le_localizationAt A p y.2, fun hU => ?_⟩

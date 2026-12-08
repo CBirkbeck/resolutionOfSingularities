@@ -52,6 +52,7 @@ theorem memIdealSpan_sumElim_of_right {R : Subalgebra k Ω} {d : ℕ} {x : Fin r
     MemIdealSpan R (Sum.elim x z) f :=
   MemIdealSpan.trans le_rfl (fun i => (MemIdealSpan.self (R := R) (z := Sum.elim x z) (Sum.inr i) : _)) h
 
+omit [Fintype κ] in
 theorem memIdealSpan_sumElim_centerSubalgebra_of_lt_one (x : Fin r → Ω) (u : κ → Ω) (hx : ∀ i, w (x i) < 1)
     (hP : ∀ f ∈ Algebra.adjoin k (Set.range (Sum.elim x u)), w f ≤ 1) {d : ℕ} (z : Fin d → Ω)
     (hzI : ∀ f ∈ localizationAtCenterSubalgebra w (Algebra.adjoin k (Set.range u)), w f < 1 → MemIdealSpan (localizationAtCenterSubalgebra w (Algebra.adjoin k (Set.range u))) z f) :

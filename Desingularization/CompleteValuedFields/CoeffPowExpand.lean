@@ -47,6 +47,7 @@ lemma coeff_pow_truncBox (g : Polydisc.PolydiscSeries j P) (K : Fin j →₀ ℕ
     fun J hJ => (hasOrderAtLeast_sub_truncBox N g).pow p J (by nlinarith [hp.one_lt])
   rw [hs K (by omega), add_zero]
 
+omit [IsUltrametricDist P] in
 lemma coeff_pow_smul (g : Polydisc.PolydiscSeries j P) (L : Fin j →₀ ℕ) :
     coeff (p • L) (g ^ p) = coeff L g ^ p := by
   rw [coeff_pow_truncBox g (p • L) (p • L).degree le_rfl, ← MvPolynomial.coe_pow,
@@ -56,6 +57,7 @@ lemma coeff_pow_smul (g : Polydisc.PolydiscSeries j P) (L : Fin j →₀ ℕ) :
   rw [map_nsmul, smul_eq_mul]
   exact Nat.le_mul_of_pos_left _ (Fact.out : p.Prime).pos
 
+omit [IsUltrametricDist P] in
 lemma coeff_pow_of_not_dvd (g : Polydisc.PolydiscSeries j P) (K : Fin j →₀ ℕ) (hK : ∀ L : Fin j →₀ ℕ, K ≠ p • L) :
     coeff K (g ^ p) = 0 := by
   rw [coeff_pow_truncBox g K K.degree le_rfl, ← MvPolynomial.coe_pow, MvPolynomial.coeff_coe,

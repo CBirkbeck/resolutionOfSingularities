@@ -101,6 +101,7 @@ lemma exists_pow_eq_of_mem_constField (hroot : ∀ x : P, ∃ y, y ^ p = x) :
   obtain ⟨y, hy⟩ := hroot c
   exact ⟨constMap T G G' y, constMap_mem_constField T G G' y, by rw [← map_pow, hy]⟩
 
+omit [CharP P p] in
 lemma exists_mem_constField_norm_eq (honto : ∀ r : ℝ, 0 ≤ r → ∃ a : P, ‖a‖ = r) :
     ∀ ρ : ℝ, 0 ≤ ρ → ∃ x ∈ constField T G G', ‖x‖ = ρ := by
   intro ρ hρ
@@ -113,6 +114,7 @@ noncomputable def constFieldEquiv : P ≃+* constField T G G' :=
 omit [CharP P p] in
 lemma coe_constFieldEquiv (c : P) : ((constFieldEquiv T G G' c : constField T G G') : extensionHomRange T G G') = constMap T G G' c := rfl
 
+omit [CharP P p] in
 lemma sphericallyComplete_constField (hsph : Desingularization.AbsorbingWords.SphericallyComplete P) : Desingularization.AbsorbingWords.SphericallyComplete (constField T G G') := by
   refine sphericallyComplete_of_isometry_surjective (constFieldEquiv T G G') ?_ (constFieldEquiv T G G').surjective hsph
   refine AddMonoidHomClass.isometry_of_norm (constFieldEquiv T G G').toRingHom fun c => ?_

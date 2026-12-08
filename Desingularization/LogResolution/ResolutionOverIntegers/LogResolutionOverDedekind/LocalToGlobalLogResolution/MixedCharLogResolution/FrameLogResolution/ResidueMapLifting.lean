@@ -104,9 +104,11 @@ noncomputable def liftAlongResidueMap (hρ : IsResidueMap O ρ) {Rw : Subalgebra
   supp x hx := by
     rw [dite_eq_left hx, w'.supp _ (map_mem_point_of_residueSubalgebra_eq hRO hres hx), ← isUnitIn_residueSubalgebra_iff hρ hRO hl hx, hres]
 
+omit [FaithfulSMul k K] in
 theorem liftAlongResidueMap_point (hρ : IsResidueMap O ρ) {Rw : Subalgebra k K} (hRO : Rw ≤ O) (hl : IsLocalSubalgebra Rw) (w' : LocalSeminorm k KH)
     (hres : residueSubalgebra O ρ Rw = w'.R) : (liftAlongResidueMap hρ hRO hl w' hres).R = Rw := rfl
 
+omit [FaithfulSMul k K] in
 theorem liftAlongResidueMap_apply (hρ : IsResidueMap O ρ) {Rw : Subalgebra k K} (hRO : Rw ≤ O) (hl : IsLocalSubalgebra Rw) (w' : LocalSeminorm k KH)
     (hres : residueSubalgebra O ρ Rw = w'.R) {x : K} (hx : x ∈ Rw) : (liftAlongResidueMap hρ hRO hl w' hres).v x = w'.v (ρ ⟨x, hRO hx⟩) :=
   dite_eq_left hx

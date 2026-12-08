@@ -44,6 +44,7 @@ theorem orthogonalPBasis_thetaCoeffField (hz : Desingularization.NonarchimedeanA
     rw [e]
     exact hasPowComponents_map _ hnorm (hasPowComponents_of_orthonormalPBasis hz (norm_truncMonomial_le_one hu1 J))
 
+omit [CharP P p] in
 lemma constMap_ne_zero {c : P} (hc : c ≠ 0) : constMap T G G' c ≠ 0 := by
   intro h
   have h2 := norm_constMap T G G' c

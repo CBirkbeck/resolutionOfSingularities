@@ -90,6 +90,7 @@ end
 section
 variable [QuasiSeparatedSpace S] {U : S.Opens} (hne : genericPoint S ∈ U)
 
+omit [QuasiSeparatedSpace ↥S] in
 theorem sectionsPreimageIsoFunctionField_fromSpecFunctionField_app (a : Γ(S, U)) : (_root_.Desingularization.SemistableReduction.SchemeModels.Normalization.sectionsPreimageIsoFunctionField hne).hom.hom (((fromSpecFunctionField S).app U).hom a) = (S.presheaf.germ U _ hne).hom a := by
   have h := Scheme.germ_stalkClosedPointTo (fromSpecFunctionField S) U (_root_.Desingularization.SemistableReduction.SchemeModels.Normalization.fromSpecFunctionField_closedPoint_mem hne)
   have h2 := congrArg (fun φ => φ.hom a) h

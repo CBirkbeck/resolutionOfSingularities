@@ -93,6 +93,7 @@ theorem isHomogeneous_apply_of_isCube (hCubeGradingCharacterization : BallFamili
     rw [map_zpow₀, hv]; simp
   unfold BirationalSubalgebras.IsHomogeneous; exact ⟨_, by rw [eq]; exact h⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem framesCorrespond_of_isCube (hL : BallAppending.CommutativeAlgebraHypotheses k) (hCubeGradingCharacterization : BallFamilies.CubeGradingCharacterization k) {A B B' : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {i' : A.K →ₐ[k] B'.K}
     {ι ι' : Type} [Fintype ι] [Fintype ι'] {v : ι → B.K} {v' : ι' → B'.K} {N : ι → ℕ}
     (hcube : IsCube A B i v N) (κ : B.K ≃ₐ[k] B'.K) (e : ι ≃ ι')

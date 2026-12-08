@@ -255,6 +255,7 @@ theorem isRestrictedWeighted_eval₂ {σ τ : Type} {κ : Type u} [CommSemiring 
   | add p q hp hq => rw [MvPolynomial.eval₂_add]; exact isRestrictedWeighted_add hw hp hq
   | mul_X p n hp => rw [MvPolynomial.eval₂_mul, MvPolynomial.eval₂_X]; exact isRestrictedWeighted_mul hw hwm hp (hv n)
 
+omit [IsUltrametricDist E] in
 theorem isRestrictedWeighted_frameCoordInl {m M1 : ℕ} (w : (Fin m ⊕ Fin M1 →₀ ℕ) → ℝ) (l : Fin m) :
     IsRestrictedWeighted w (frameCoordInl l : MvPowerSeries (Fin m ⊕ Fin M1) E) := by
   unfold frameCoordInl; split_ifs

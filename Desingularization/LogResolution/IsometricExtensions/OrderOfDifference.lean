@@ -48,6 +48,7 @@ lemma hasOrderAtLeast_pow_sub_pow (h0 : ∀ m, constantCoeff (ε m) = 0) (h0' : 
     simp only [pow_succ]
     exact hasOrderAtLeast_mul_sub_mul ih.1 ih.2.1 ih.2.2 (hasOrderAtLeast_one_of_constantCoeff_eq_zero (h0 a)) (hasOrderAtLeast_one_of_constantCoeff_eq_zero (h0' a)) (hd a)
 
+omit [IsUltrametricDist K] in
 lemma hasOrderAtLeast_monomialSubst_sub (h0 : ∀ m, constantCoeff (ε m) = 0) (h0' : ∀ m, constantCoeff (ε' m) = 0)
     (hd : ∀ m, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast (N + 1) (ε m - ε' m)) (I : Fin j →₀ ℕ) :
     Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast I.degree (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst ε I) ∧ Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast I.degree (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst ε' I) ∧

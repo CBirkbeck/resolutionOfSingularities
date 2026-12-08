@@ -175,6 +175,7 @@ theorem maxDerivNorm_ballSup_eq_of_boundsMutually (L : LocalAlgebraInputs k) (_D
   · rw [← G₂.1 n, ← G₁.1 n, maxDerivNorm_congr_of_common_center Cf b₂.1 b₁.1 hw c₂ c₁]
   · rw [← G₂.2 x h0 h1, ← G₁.2 x h0 h1, ballSup_congr_of_common_center Cf b₂.1 b₁.1 hw c₂ c₁]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_isLogRefinement_common_center (L : LocalAlgebraInputs k) (_D : TaylorNormNumericalProperties k) (Cf : CenterPrincipalityOpennessProperties k) (Lb : LocalLogBlowupProperties k) :
     ∀ (A : LocalizedFrame k) (n : ℕ) s₀ (s : Fin n → Desingularization.LogRegularModels.IdealSheaf k A.K), A.IsStable s₀ → (∀ l, A.IsStable (s l)) →
     ∃ (s₀' : Desingularization.LogRegularModels.IdealSheaf k A.K) (s' : Fin n → Desingularization.LogRegularModels.IdealSheaf k A.K), A.IsStable s₀' ∧ IsLogRefinement A.F s₀ s₀' ∧ ∀ l, A.IsStable (s' l) ∧ IsLogRefinement A.F (s l) (s' l) ∧

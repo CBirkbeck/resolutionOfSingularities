@@ -21,6 +21,7 @@ include hker
 omit [FaithfulSMul k K] in
 theorem sectionRatio_ne_zero (i0 i : ChartIndex η' Q) : sectionRatio ρ' Q i0 i ≠ 0 := apply_ne_zero_of_isUnitIn ρ' hker (isUnitIn_sections_div Q i i0)
 
+omit [FaithfulSMul k K] in
 theorem sectionRatio_div_sectionRatio (i0 a b : ChartIndex η' Q) :
     sectionRatio ρ' Q i0 a / sectionRatio ρ' Q i0 b = ρ' ⟨Q.s a.1 / Q.s b.1, b.2 a.1⟩ := by
   rw [div_eq_iff (sectionRatio_ne_zero ρ' Q hker i0 b)]

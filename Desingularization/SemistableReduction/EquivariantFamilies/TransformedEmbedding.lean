@@ -58,6 +58,7 @@ theorem isLegal_of_isTransformedEmbedding (hC : IsAttachedSystem T S) {i : I} {b
   rw [defField_index_mkPointClassOver_eq hC]
   exact Desingularization.AbsorbingWords.GaussPointIsometries.algebraicIndependent_of_isGaussPoint (Desingularization.AbsorbingWords.GaussPointIsometries.isGaussPoint_of_isTransformedEmbedding h)
 
+omit [∀ i, IsUltrametricDist (E i)] in
 theorem move_mkPointClassOver_of_isTransformedEmbedding (hC : IsAttachedSystem T S) {i : I} {b : Bool} {A : Fin N → Desingularization.AbsorbingWords.RealHahnSeries κ} {Q Q' : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ}
     (hQ : Q ∈ Desingularization.AbsorbingWords.pointsOver k κ (normAbsoluteValue K)) (h : (T i).IsTransformedEmbedding b A Q Q') :
     S.mv (i, b) (fun j => (A j).coeff 0) (Desingularization.AbsorbingWords.mkPointClassOver Q hQ) = Desingularization.AbsorbingWords.mkPointClassOver Q' (Desingularization.AbsorbingWords.GaussPointIsometries.mem_pointsOver_of_isTransformedEmbedding h) := by

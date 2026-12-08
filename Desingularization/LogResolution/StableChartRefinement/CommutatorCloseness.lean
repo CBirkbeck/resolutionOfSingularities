@@ -26,6 +26,7 @@ theorem zero_pow_add_eval₂_lowerTermsPoly_eq_zero (hq : 0 < p ^ TH.D) {r : Fin
   rw [D.lowerTermsPoly_eq_zero h l]
   simp [zero_pow hq.ne']
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem close_shiftAction_add (hq : 0 < p ^ TH.D) : ∀ Q ∈ D.level 3, ∀ s c, (∀ i, ‖s i‖₊ ≤ D.ρ) → (∀ i, ‖c i‖₊ ≤ D.ρ) →
     D.IsClose (D.thetaAction true c (D.thetaAction true s Q)) (D.thetaAction true (s + c) Q) := by
   intro Q hQ s c hs hc
@@ -100,6 +101,7 @@ theorem isClose_familyAction_thetaAction_commutator : ∀ Q ∈ D.level 5, ∀ t
     rw [((D.letterMaps_apply_tuple_eq_of_mem_level_one _ hC1 i f hf).1 false s' hs'), ((D.letterMaps_apply_tuple_eq_of_mem_level_one _ hB1 i f hf).2.1 false t),
       ((D.letterMaps_apply_tuple_eq_of_mem_level_one _ hA1 i f hf).1 true s hs), ((D.letterMaps_apply_tuple_eq_of_mem_level_one Q hQ1 i f hf).2.1 true t)]
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem close_shiftAction_comm (hq : 0 < p ^ TH.D) : ∀ Q ∈ D.level 3, ∀ l s c, (∀ i, ‖s i‖₊ ≤ D.ρ) → ‖c‖₊ ≤ D.ρ →
     D.IsClose (D.thetaAction true s (D.extraLetterAction l c Q)) (D.extraLetterAction l c (D.thetaAction true s Q)) := by
   intro Q hQ l s c hs hc

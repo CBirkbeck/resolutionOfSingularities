@@ -77,6 +77,7 @@ end TaylorCoeffSpan
 
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem taylorMapComputesDerivNormAndBallSup_of_localAlgebraInputs (L : LocalAlgebraInputs k) (FC : FamilyResults k) : TaylorMapComputesDerivNormAndBallSup k := TaylorCoeffSpan.taylorMapComputesDerivNormAndBallSup_of_familyResults L FC
 
 end Desingularization.SemistableReduction.Cubes

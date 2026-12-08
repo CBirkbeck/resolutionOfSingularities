@@ -166,6 +166,7 @@ universe u
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 variable {K : Type u} [Field K] [Algebra k K] {j : ℕ}
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_principal_chart_of_dominates (hL : CommutativeAlgebraHypotheses k) {F : TorusVarietyWithBoundary k K j} (hpp : CubeVariables.ResolutionPredicates.BoundaryIdealPrincipal F) {t W : IdealSheaf k K} (hW : F.IsAdmissibleIdeal F.X W)
     {w : SeminormPoint k K} (hw : w ∈ F.tube F.X) {x y : Subalgebra k K} (hx : IsCenterOnBlowup F W w x) (hy : IsCenterOnBlowup F t w y)
     (hxy : Dominates x y) :

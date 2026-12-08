@@ -31,6 +31,7 @@ theorem isLocalSubalgebra_of_mem_isNormalVariety {W : PointSpace k K} (hW : IsNo
   obtain ⟨A, -, hA, -⟩ := exists_isNormalAffineChart_of_mem hW hR
   exact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.mem_spec_iff.1 hA).1
 
+omit [IsLocalRing k] in
 theorem pullback_mapToExtensionField_eq_image (hI : IdealSheafProperties k) (F : EquivariantBoundaryVariety k K 0) (b : BaseGermData k p κ t K) (I : IdealSheaf k K) (hBI : IsBaseIn F b I) (J : IdealSheaf k K)
     (J0 : IdealSheaf k (b.T.Kf 0)) (hJ : ∀ R0 ∈ b.B.F.X, J0 (mapToExtensionField R0) = algebraMap K (b.T.Kf 0) '' pullback F.X J R0)
     {R R0 : Subalgebra k K} (hloc : IsLocalSubalgebra R) (hR0 : R0 ∈ b.B.F.X) (hd : Dominates R R0) :

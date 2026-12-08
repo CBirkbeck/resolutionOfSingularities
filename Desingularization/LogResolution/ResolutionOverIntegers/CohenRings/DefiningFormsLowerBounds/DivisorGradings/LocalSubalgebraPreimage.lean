@@ -85,6 +85,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     have hz : φ z = (φ y)⁻¹ := eq_inv_of_mul_eq_one_right h1
     exact ⟨mem_preimageIn.2 ⟨y, hy, rfl⟩, hU.2.1, mem_preimageIn.2 ⟨z, hz ▸ hinv, rfl⟩⟩
 
+omit [FaithfulSMul Λ F] [FaithfulSMul Λ F₂] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.NormalizedClosure.isLocalSubalgebra_preimageIn {P : Subalgebra Λ F} {φ : P →ₐ[Λ] F₂} {Q : Subalgebra Λ F₂}
     (hker : ∀ y : P, φ y = 0 ↔ ¬ IsUnitIn P (y : F)) (hQ : IsLocalSubalgebra Q) : IsLocalSubalgebra (preimageIn P φ Q) := by
   intro x hx
@@ -134,6 +135,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     rw [e]
     exact isUnitIn_of_le hRP (isUnitIn_neg.2 hu)
 
+omit [FaithfulSMul Λ F] [FaithfulSMul Λ F₂] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.NormalizedClosure.dominates_comp {P R : Subalgebra Λ F} {φ : P →ₐ[Λ] F₂} {Q : Subalgebra Λ F₂}
     (hker : ∀ y : P, φ y = 0 ↔ ¬ IsUnitIn P (y : F)) (hRP : R ≤ P) (hR : IsLocalSubalgebra R) (hle : imageInResidueField P φ R ≤ Q)
     (hnon : nonUnitsIn (imageInResidueField P φ R) ⊆ nonUnitsIn Q) : Dominates (preimageIn P φ Q) R := by

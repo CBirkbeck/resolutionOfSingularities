@@ -280,6 +280,7 @@ variable {E : Type u} [NormedField E] [IsUltrametricDist E] [CompleteSpace E] {p
   [CharP E p] {K' : Subfield E} {j m : ℕ} {u : Fin j → K'} {w : Fin m → E}
 open Desingularization.LogResolution.DeckTransformations.TateSubring
 
+omit [IsUltrametricDist E] [CompleteSpace E] [CharP E p] in
 lemma norm_basisVarMonomial_le_one (hO : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p u) (hw : ∀ k, ‖w k‖ ≤ 1) (α : (Fin j → Fin p) × (Fin m → Fin p)) :
     ‖basisVarMonomial u w α‖ ≤ 1 := by
   unfold basisVarMonomial; rw [norm_mul]
@@ -368,6 +369,7 @@ lemma prod_pow_mul_prod_pow_mem_monomialSpan (hu : ∀ i, u i ∈ Fs) (hy : ∀ 
   rw [heq]
   exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨γ, rfl⟩)
 
+omit [IsUltrametricDist E] [CompleteSpace E] in
 lemma mul_mem_monomialSpan (hu : ∀ i, u i ∈ Fs) (hy : ∀ k, y k ∈ Fs) {a b : E} (ha : a ∈ monomialSpan (p := p) Fs u y)
     (hb : b ∈ monomialSpan (p := p) Fs u y) : a * b ∈ monomialSpan (p := p) Fs u y := by
   have h1 := Submodule.mul_mem_mul ha hb
@@ -382,6 +384,7 @@ lemma mul_mem_monomialSpan (hu : ∀ i, u i ∈ Fs) (hy : ∀ k, y k ∈ Fs) {a 
     ring
   rw [SetLike.mem_coe, heq]; exact this
 
+omit [IsUltrametricDist E] [CompleteSpace E] in
 lemma one_mem_monomialSpan (hu : ∀ i, u i ∈ Fs) (hy : ∀ k, y k ∈ Fs) : (1 : E) ∈ monomialSpan (p := p) Fs u y := by
   have := prod_pow_mul_prod_pow_mem_monomialSpan (p := p) hu hy (fun _ => 0) (fun _ => 0)
   simpa using this

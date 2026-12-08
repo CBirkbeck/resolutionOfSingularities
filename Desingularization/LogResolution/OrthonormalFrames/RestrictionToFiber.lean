@@ -112,6 +112,7 @@ lemma restrictToFiber_map (g : Q →+* Q) (f : Desingularization.NonarchimedeanA
   ext I
   rfl
 
+omit [IsUltrametricDist Q] in
 theorem restrictToFiber_subst (hj : j ≤ n) (τ : Fin n → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n Q) (hτ : ∀ m, constantCoeff (τ m) = 0)
     (σ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q) (hσ : ∀ m, constantCoeff (σ m) = 0)
     (hτσ : ∀ m, τ (Fin.castLE hj m) = DeckTransformations.baseToAll hj (σ m)) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n Q) :

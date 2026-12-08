@@ -31,6 +31,7 @@ lemma substScaledTaylor_apply (hΞ : ∀ m, constantCoeff (Ξ m) = 0) (y : H₀)
   rw [substScaledTaylor, RingHom.comp_apply, RingHom.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe,
     coe_substAlgHom]
 
+omit [IsUltrametricDist H] in
 lemma coeff_substScaledTaylor (hΞ : ∀ m, constantCoeff (Ξ m) = 0) (y : H₀) (J : Fin j →₀ ℕ) :
     coeff J (substScaledTaylor H₀ T₀ lam Ξ hΞ y) = ∑ K ∈ (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.finite_setOf_degree_le (σ := Fin j) J.degree).toFinset,
       ((coeff K (T₀ y) : H₀) : H) * coeff J (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst (fun m => C lam⁻¹ * Ξ m) K) := by

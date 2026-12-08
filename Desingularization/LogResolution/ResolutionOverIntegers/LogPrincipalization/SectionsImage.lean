@@ -66,6 +66,7 @@ theorem mem_point {x : S} {y : K} : y ∈ M.point x ↔ ∃ z, stalkToField M x 
     | mul a b _ _ ha hb => obtain ⟨z, rfl⟩ := ha; obtain ⟨w, rfl⟩ := hb; exact ⟨z * w, map_mul _ _ _⟩
   · rintro ⟨z, rfl⟩; exact Algebra.subset_adjoin ⟨z, rfl⟩
 
+omit [FaithfulSMul k K] in
 theorem sectionsToField_mem_point {U : S.Opens} {x : S} (hx : x ∈ U) (a : Γ(S, U)) : sectionsToField M U (genericPoint_mem hx) a ∈ M.point x :=
   (mem_point M).2 ⟨_, stalkToField_germ M x U hx a⟩
 
@@ -89,6 +90,7 @@ omit [IsIntegral S] in
 theorem fromSpec_mem (y : PrimeSpectrum Γ(S, U)) : hU.fromSpec y ∈ U :=
   hU.range_fromSpec.subset ⟨y, rfl⟩
 
+omit [FaithfulSMul k K] in
 theorem exists_not_mem_mul_eq_of_mem_point_fromSpec (y : PrimeSpectrum Γ(S, U)) (hy : hU.fromSpec y ∈ U) {r : K}
     (hr : r ∈ M.point (hU.fromSpec y)) :
     ∃ a b, b ∉ y.asIdeal ∧ r * sectionsToField M U (genericPoint_mem hy) b = sectionsToField M U (genericPoint_mem hy) a := by
@@ -99,6 +101,7 @@ theorem exists_not_mem_mul_eq_of_mem_point_fromSpec (y : PrimeSpectrum Γ(S, U))
   refine ⟨a, b, b.2, ?_⟩
   rw [← stalkToField_germ M _ U hy, ← stalkToField_germ M _ U hy, ← map_mul, e']
 
+omit [FaithfulSMul k K] in
 theorem inv_sectionsToField_mem_point (y : PrimeSpectrum Γ(S, U)) (hy : hU.fromSpec y ∈ U) {b : Γ(S, U)} (hb : b ∉ y.asIdeal) :
     (sectionsToField M U (genericPoint_mem hy) b)⁻¹ ∈ M.point (hU.fromSpec y) := by
   have hL := hU.isLocalization_stalk' y hy

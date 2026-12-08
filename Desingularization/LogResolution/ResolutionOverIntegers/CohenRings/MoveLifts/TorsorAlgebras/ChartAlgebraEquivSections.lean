@@ -38,6 +38,7 @@ theorem coe_chartUniformizer (i : At.ι) : ((uniformizerOnChart (atlasChartPairD
   refine Finset.prod_congr rfl (fun a _ => ?_)
   rw [Y.hγ a, map_pow, map_pow, ← pow_mul, mul_comm]
 
+omit [IsLocalRing Λ] [CharP kb p] in
 theorem chartAlgebraEquiv_uniformizer (i : At.ι) : chartAlgebraEquiv Y At lk i (Y.πA (lk.e i)) = uniformizerOnChart (atlasChartPairData At) i :=
   Subtype.ext (by rw [coe_chartAlgebraEquiv_apply, coe_chartUniformizer])
 

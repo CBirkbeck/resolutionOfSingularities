@@ -124,6 +124,7 @@ theorem hasDifferentialExpansion_pow {g : MvPolynomial (Fin N) Λ} {n : ℕ} (hg
   | zero => simpa using hasDifferentialExpansion_one
   | succ n ih => rw [pow_succ]; exact hasDifferentialExpansion_mul ih hg
 
+omit [IsScalarTower k (PolynomialModP Λ p N) M] in
 theorem hasDifferentialExpansion_C [Fact p.Prime] (hD : IsDualToCoordinates s t D) (a : Λ) (c : (Fin (e + m) → Fin p) → Λ) (x : Λ)
     (ha : a = ∑ α, c α ^ p * NilpotentLifting.monomial (Fin.append s t) α + p * x) : HasDifferentialExpansion p s t D δ (C a) := by
   have hC : C a = ∑ α, C (c α) ^ p * ∏ i, differentialCoordinates s t N (Fin.castAdd N i) ^ (α i : ℕ) +

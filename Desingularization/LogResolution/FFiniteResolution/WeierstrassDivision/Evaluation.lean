@@ -127,6 +127,7 @@ theorem norm_coeff_substPoint_le_one (hF : IsCoefficientField F₁) {k a : ℕ} 
   rw [norm_mul]
   exact mul_le_one₀ (norm_coe_le_one hF _) (norm_nonneg _) (norm_prod_pow_le_one y (fun i => (hy i).le) n)
 
+omit [CompleteSpace Ω] in
 theorem exists_norm_coeff_le_of_memSubstSeries (hF : IsCoefficientField F₁) {a : ℕ} (f : MvPowerSeries (Fin a) Ω) (hf : MemSubstSeries F₁ f) :
     ∃ C : ℝ, ∀ m, ‖MvPowerSeries.coeff m f‖ ≤ C := by
   obtain ⟨c, g, ⟨k, y, G, hy, rfl⟩, rfl⟩ := hf

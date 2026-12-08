@@ -22,6 +22,7 @@ theorem div_mem_normalization_adjoin_of_mem_integralClosureIdeal {R : Subalgebra
   rw [e, mul_div_cancel_right₀ _ ht0]
   exact ho
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isLogBlowupPoint_of_integralClosureIdeal_eq_monomials {j} {F : Desingularization.LogRegularModels.TorusInvariantPair k K j} {s s' : Desingularization.LogRegularModels.IdealSheaf k K} {w : Desingularization.LogRegularModels.SeminormPoint k K} {R S : Subalgebra k K} {T : Set K}
     (hs : F.IsAdmissibleIdeal F.X s) (hs' : F.IsAdmissibleIdeal F.X s') (hw : w ∈ F.tube F.X) (cR : IsCenterOnNormalizedBlowup F s w R) (cS : IsCenterOnNormalizedBlowup F s' w S)
     (hSR : Desingularization.LogRegularModels.Dominates S R) (hT : T ⊆ Desingularization.LogRegularModels.monomials (Desingularization.LogRegularModels.pullback F.X F.π) R)

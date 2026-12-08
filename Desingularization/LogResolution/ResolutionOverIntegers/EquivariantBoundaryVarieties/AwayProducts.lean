@@ -14,6 +14,7 @@ theorem inv_mem_away_mul {A : Subalgebra k K} {a g : K} (ha0 : a ≠ 0) (hg : g 
   rw [e]
   exact mul_mem (le_away A _ hg) (Algebra.subset_adjoin (Or.inr rfl))
 
+omit [FaithfulSMul k K] in
 theorem away_le_away_mul {A : Subalgebra k K} {f₁ f₂ : K} (h1 : f₁ ≠ 0) (h2 : f₂ ∈ A) (h20 : f₂ ≠ 0) :
     away A f₁ ≤ away A (f₁ * f₂) := by
   unfold away
@@ -52,6 +53,7 @@ theorem isHomogeneous_inv {j} {G : TorusGrading k K j} {f : K} (h : IsHomogeneou
   obtain ⟨l, hl⟩ := h
   exact ⟨-l, G.inv l f hl⟩
 
+omit [FaithfulSMul k K] in
 theorem prod_denominators_mem_spanIn_of_away_le {A R : Subalgebra k K} (T : Finset K) (b : K → K) (X : Set K)
     (hb : ∀ t ∈ T, b t ∈ A ∧ IsUnitIn R (b t) ∧ b t * t ∈ spanIn A X) :
     (∏ t ∈ T, b t) ∈ A ∧ IsUnitIn R (∏ t ∈ T, b t) ∧

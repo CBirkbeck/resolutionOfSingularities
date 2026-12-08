@@ -86,6 +86,7 @@ theorem mem_spec_of_isUnitIn [IsNoetherianRing Λ] (A C : Subalgebra Λ KY) {x :
   · have hb0 : b ≠ 0 := hbu.2.1
     field_simp
 
+omit [IsDomain Λ] in
 theorem exists_isRegularLocalRing_of_mem_spec_affineBlowupTower [IsNoetherianRing Λ] (A : Subalgebra Λ KY) [IsNoetherianRing A] (hA : IsRegularRing A) (x : A)
     (g : ℕ → A) (r : ℕ) (hr : IsRegularSequence A x g r) (hq : IsRegularRing (A ⧸ prefixIdeal A x g r)) {R : Subalgebra Λ KY}
     (hR : R ∈ spec (affineBlowupTower A (x : KY) (fun i => (g i : KY)) r)) :

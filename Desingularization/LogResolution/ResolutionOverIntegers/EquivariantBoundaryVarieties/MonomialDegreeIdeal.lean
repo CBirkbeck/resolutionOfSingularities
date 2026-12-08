@@ -114,6 +114,7 @@ theorem monomial_mul_mem_monomialDegreeIdeal {V : Finset ι} {a : ι → ℕ} (h
   | add y z _ _ hy hz => rw [mul_add]; exact add_mem hy hz
   | smul r y _ hy => rw [smul_eq_mul, mul_left_comm]; exact Ideal.mul_mem_left _ _ hy
 
+omit [DecidableEq ι] in
 theorem monomial_mul_mem_sup_monomialDegreeIdeal {J : Ideal A} {V : Finset ι} {a : ι → ℕ} (ha : SupportedIn V a) {m : ℕ} {g : A}
     (hg : g ∈ J ⊔ monomialDegreeIdeal x V m) : monomial x a * g ∈ J ⊔ monomialDegreeIdeal x V (m + totalDegree a) := by
   obtain ⟨j, hj, d, hd, rfl⟩ := Submodule.mem_sup.mp hg

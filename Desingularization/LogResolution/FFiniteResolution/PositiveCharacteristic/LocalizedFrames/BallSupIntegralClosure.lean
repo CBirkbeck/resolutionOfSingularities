@@ -68,6 +68,7 @@ lemma isStable_integralClosureIdeal (L : CommutativeAlgebraHypotheses k) (FC : F
   have hQ := (L.model.qops (L.model.self A.F).1 (isOpenIn_self A.F.var) hW.1 hW.1).2.2.2.1
   exact ⟨⟨hQ, hI.2.2⟩, hS⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 lemma ballSup_integralClosureIdeal (L : CommutativeAlgebraHypotheses k) (C : OrderCalculus k) (FC : FamilyHypotheses k) {A : LocalizedFrame k} {s W : IdealSheaf k A.K} (hs : A.IsStable s) (hW : A.IsStable W) {w : A.Point} (hw : w ∈ A.F.tube A.space)
     (hG : IsLogRegularAtCenter A.F s w) {r : ℝ} (h0 : 0 ≤ r) (h1 : r ≤ 1) : ballSup A.F s (Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.integralClosureIdeal W) r w = ballSup A.F s W r w := by
   obtain ⟨η, hη, -, hJ⟩ := exists_point_idealNorm_eq_ballSup C hs hw hG h0 h1

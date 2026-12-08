@@ -85,6 +85,7 @@ theorem adjoinInitial_eq_sup_adjoin (K₀ : IntermediateField k Ω) {j : ℕ} (T
 
 variable [Desingularization.LogResolution.IsPerfectPrimeField k] [IsAlgClosed Ω]
 
+omit [IsAlgClosed Ω] in
 theorem hasLocalMonomialization_sup_adjoin_of_isGaussVariable (hw : ∀ c : k, c ≠ 0 → w (algebraMap k Ω c) = 1) {K₀ : IntermediateField k Ω}
     (hK₀ : ∃ A, IsAffineModel κg w K₀ A) {j : ℕ} (T : Fin j → Ω)
     (hg : ∀ m (hm : m < j), IsGaussVariable w (adjoinInitial K₀ T m) (T ⟨m, hm⟩)) (hE : HasLocalMonomialization κg w K₀) :

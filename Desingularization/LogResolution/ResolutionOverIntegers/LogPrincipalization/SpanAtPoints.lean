@@ -29,6 +29,7 @@ theorem exists_finite_generators_sectionsImage (J : IdealSheaf k K) (hV : IsNorm
     (fun R hR => by obtain ⟨x, -, e⟩ := exists_point_eq_of_mem_spec M hU hη hR; exact ⟨x, e⟩)
   exact ⟨T, hTf, hTA, hT0, fun x hx => hJEqSpan _ (point_mem_spec_sectionsImage M hU hx)⟩
 
+omit [FaithfulSMul k K] in
 theorem mem_span_preimage_of_mem_span {U : S.Opens} (hη : genericPoint S ∈ U) {T : Set K} (hT : T ⊆ sectionsImage M U hη) {a : Γ(S, U)}
     (h : sectionsToField M U hη a ∈ Submodule.span (sectionsImage M U hη) T) : a ∈ Ideal.span (sectionsToField M U hη ⁻¹' T) := by
   have key : ∀ w ∈ Submodule.span (sectionsImage M U hη) T, ∃ b ∈ Ideal.span (sectionsToField M U hη ⁻¹' T), sectionsToField M U hη b = w := by

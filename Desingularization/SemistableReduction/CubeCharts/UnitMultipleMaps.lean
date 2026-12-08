@@ -46,6 +46,7 @@ theorem mapsToUnitMultiple_inv (hSA : CoeffSpanProperties k) {S : Subalgebra k K
     calc τ m⁻¹ = τ m⁻¹ * (τ m * (C m⁻¹ * u⁻¹)) := by rw [h2, mul_one]
       _ = C m⁻¹ * u⁻¹ := by rw [← mul_assoc, h1, one_mul]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem mapsToUnitMultiple_zpow (hSA : CoeffSpanProperties k) {S : Subalgebra k K} {τ : SeriesAlgHom k K σ} {m : K} (hm : m ≠ 0)
     (h : MapsToUnitMultiple (S : Set K) τ m) : ∀ n : ℤ, MapsToUnitMultiple (S : Set K) τ (m ^ n) := by
   have hnat : ∀ n : ℕ, MapsToUnitMultiple (S : Set K) τ (m ^ n) := by

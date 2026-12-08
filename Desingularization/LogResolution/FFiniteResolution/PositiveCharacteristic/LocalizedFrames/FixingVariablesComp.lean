@@ -98,6 +98,7 @@ variable {k : Type u} [Field k] {A B C : LocalizedFrame k} {i : A.K →ₐ[k] B.
   {ι κ ι' : Type} [Fintype ι] [Fintype κ] [Fintype ι'] {e : ι ⊕ κ ≃ ι'} {v : ι → B.K} {v' : ι' → C.K}
   {N' : ι' → ℕ}
 
+omit [Fintype κ] in
 theorem liftsFamilies_of_isCube (L : CommutativeAlgebraHypotheses k) (hb : IsCube A B i v (fun a => N' (e (Sum.inl a))))
     (hc : IsCube A C (h.comp i) v' N') (hv : ∀ a, h (v a) = v' (e (Sum.inl a))) :
     LiftsFamilies h (fun b => v' (e (Sum.inr b))) B.c.M C.c.M := by

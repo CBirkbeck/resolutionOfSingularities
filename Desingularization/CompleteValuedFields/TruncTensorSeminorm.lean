@@ -33,6 +33,7 @@ lemma hasBoxPresentationLE_X (N : ℕ) (i : Fin n) : HasBoxPresentationLE v Θ p
   rw [map_one] at h2
   exact h1.add h2
 
+omit [IsUltrametricDist P] in
 lemma hasBoxPresentationLE_prod_X_pow (N : ℕ) (I : Fin n →₀ ℕ) : HasBoxPresentationLE v Θ p N 1 (∏ i, X i ^ I i) := by
   classical
   have hone : HasBoxPresentationLE v Θ p N 1 (1 : MvPowerSeries (Fin n) P) := by

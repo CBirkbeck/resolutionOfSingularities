@@ -124,6 +124,7 @@ lemma prod_X_pow_eq_monomial (n : σ → ℕ) :
     ext l; rw [Finsupp.finsetSum_apply]; simp [Finsupp.single_apply]
   rw [prod_finset_X_pow_eq_monomial, h]
 
+omit [IsUltrametricDist P] in
 theorem exists_sum_X_pow_mul_pow_expChar_pow [IsAlgClosed P] (p : ℕ) [ExpChar P p] (N : ℕ) {f : MvPowerSeries σ P}
     (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) : ∃ c : (σ → Fin (p ^ N)) → MvPowerSeries σ P, (∀ I, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (c I)) ∧
       f = ∑ I, (∏ l, X l ^ (I l : ℕ)) * c I ^ p ^ N := by

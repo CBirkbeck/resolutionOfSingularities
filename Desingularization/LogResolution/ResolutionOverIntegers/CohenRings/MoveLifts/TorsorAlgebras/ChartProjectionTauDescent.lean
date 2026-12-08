@@ -40,6 +40,7 @@ theorem isUnit_chartProjectionPoly_denominator (C : Desingularization.LogResolut
 noncomputable def projection (C : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S) (r' : ℕ) : TorsorCoordRing p C r' →+* TorsorAlgebra p C C.xs r' :=
   IsLocalization.Away.lift (torsorDenominator p C r') (isUnit_chartProjectionPoly_denominator p C r')
 
+omit [Fact (Nat.Prime p)] in
 theorem chartProjection_algebraMap (C : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S) (r' : ℕ) (q : MvPolynomial (Fin n ⊕ Fin r') (QuotientPMonomial p C)) :
     projection p C r' (algebraMap _ _ q) = projectionPolyHom p C r' q :=
   IsLocalization.Away.lift_eq _ _ q
@@ -63,6 +64,7 @@ theorem isUnit_chartSectionPoly_denominator (C : Desingularization.LogResolution
 noncomputable def sectionHom (C : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S) (r' : ℕ) : TorsorAlgebra p C C.xs r' →+* TorsorCoordRing p C r' :=
   IsLocalization.Away.lift (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltChartAtlas.torsorDenominator p C C.xs r') (isUnit_chartSectionPoly_denominator p C r')
 
+omit [Fact (Nat.Prime p)] in
 theorem chartSection_algebraMap (C : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S) (r' : ℕ) (q : MvPolynomial (↥C.xs ⊕ Fin r') (QuotientPMonomial p C)) :
     sectionHom p C r' (algebraMap _ _ q) = sectionPolyHom p C r' q :=
   IsLocalization.Away.lift_eq _ _ q

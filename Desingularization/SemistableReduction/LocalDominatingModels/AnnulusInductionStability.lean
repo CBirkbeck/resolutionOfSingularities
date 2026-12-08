@@ -92,8 +92,10 @@ omit [Desingularization.PerfectBaseField k] in
 theorem isStable_levelIdeal (C : NormCalculus k) : D.B.IsStable D.uniformizerPowAddCommonValue := isStable_addIdeal C _ (isStable_powIdeal C _ (isStable_boundaryIdeal C _) _) D.lam_st
 omit [Desingularization.PerfectBaseField k] in
 theorem isStable_commonValueAddUniformizer (C : NormCalculus k) : D.B.IsStable D.commonValueAddUniformizer := isStable_addIdeal C _ D.lam_st (isStable_boundaryIdeal C _)
+omit [Desingularization.PerfectBaseField k] in
 theorem isStable_wallLevelIdeal (Fm : CubeTorusBallProperties k) (C : NormCalculus k) (hW : A.IsStable W) : D.B.IsStable D.wallLevelIdeal := isStable_mulIdeal C _ (D.isStable_pullbackOfW Fm hW) (D.isStable_levelIdeal C)
 theorem isStable_wallLevelCenterIdeal (Fm : CubeTorusBallProperties k) (C : NormCalculus k) (hW : A.IsStable W) : D.B.IsStable D.wallLevelCenterIdeal := isStable_mulIdeal C _ (D.isStable_wallLevelIdeal Fm C hW) D.st_s'
+omit [Desingularization.PerfectBaseField k] in
 theorem isStable_weightedIdeal (Fm : CubeTorusBallProperties k) (C : NormCalculus k) (hW : A.IsStable W) : D.B.IsStable D.weightedIdeal :=
   isStable_mulIdeal C _ (D.isStable_pullbackOfW Fm hW) (isStable_mulIdeal C _ (isStable_powIdeal C _ D.st_s _) (isStable_powIdeal C _ (D.isStable_commonValueAddUniformizer C) _))
 end InductionData

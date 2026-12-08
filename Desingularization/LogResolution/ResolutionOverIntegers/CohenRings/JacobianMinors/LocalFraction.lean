@@ -48,6 +48,7 @@ theorem isLocalFraction_inv (hq : q.IsPrime) {r : K} (h : IsLocalFraction q B r)
   refine ⟨t, s, ht, hs, htq, ?_⟩
   rw [← e]; field_simp
 
+omit [FaithfulSMul Λ K] in
 theorem isLocalFraction_of_mem_adjoin (hq : q.IsPrime) {G : Set K} (hG : ∀ r ∈ G, IsLocalFraction q B r) {r : K}
     (hr : r ∈ Algebra.adjoin Λ G) : IsLocalFraction q B r := by
   induction hr using Algebra.adjoin_induction with

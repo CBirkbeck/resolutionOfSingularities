@@ -89,6 +89,7 @@ lemma mapSubstAlgHom_apply {w : Fin j → Desingularization.NonarchimedeanAnalys
     (T' : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P →ₐ[P] MvPowerSeries (Fin j) (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :
     mapSubstAlgHom hs T' g = MvPowerSeries.map (MvPowerSeries.substAlgHom hs).toRingHom (T' g) := rfl
 
+omit [IsUltrametricDist P] in
 theorem coeff_apply_subst_eq_subst_coeff_of_isTaylorExpansionInCoords {p : ℕ} {w β' : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hq : Desingularization.NonarchimedeanAnalysis.Polydisc.IsQuotientPolydisc p w) (hJ' : Desingularization.NonarchimedeanAnalysis.Polydisc.HasConstantNorm (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian β'))
     {T T' : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P →ₐ[P] MvPowerSeries (Fin j) (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)} (hT : IsTaylorExpansionInCoords (fun m => subst w (β' m)) T)
     (hT' : IsTaylorExpansionInCoords β' T') (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (K : Fin j →₀ ℕ) :

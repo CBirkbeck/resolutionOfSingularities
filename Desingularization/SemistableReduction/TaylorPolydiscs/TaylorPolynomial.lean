@@ -47,6 +47,7 @@ lemma mk_C_add_X_pow_char_pow (N : ℕ) (c : E) (m : σ) :
     Ideal.Quotient.eq_zero_iff_mem.2 (Ideal.subset_span ⟨m, rfl⟩)
   rw [add_pow_char_pow, map_add, h0, add_zero, map_pow C]
 
+omit [IsUltrametricDist E] [DecidableEq σ] in
 lemma mk_shiftedMonomial_eq_mod_div (u : σ → E) (N : ℕ) (e : σ → ℕ) :
     Ideal.Quotient.mk (powIdeal σ E (p ^ N)) (shiftedMonomial u e) =
       Ideal.Quotient.mk (powIdeal σ E (p ^ N)) (shiftedMonomial u (fun m => e m % p ^ N) *

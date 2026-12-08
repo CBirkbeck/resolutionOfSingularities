@@ -54,6 +54,7 @@ theorem isUnitIn_point_stalkToField_iff (hB : Desingularization.LogResolution.Ex
 instance instIsLocalRingPoint (x : S) : IsLocalRing (M.point x) :=
   (stalkEquivPoint M x).isLocalRing
 
+omit [FaithfulSMul k K] in
 theorem chart_le_point (U : S.Opens) (x : S) (hx : x ∈ U) : chart M U (genericPoint_mem_of_mem hx) ≤ M.point x := by
   intro z hz
   obtain ⟨a, rfl⟩ := (mem_chart M).1 hz

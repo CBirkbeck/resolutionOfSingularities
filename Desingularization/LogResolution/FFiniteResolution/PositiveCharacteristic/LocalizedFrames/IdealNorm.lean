@@ -51,6 +51,7 @@ theorem idealNorm_pos_of_isLogRegularAtCenter (C : OrderCalculus k) (B : Localiz
 namespace InductionStepData
 variable {A : LocalizedFrame k} {t W : IdealSheaf k A.K} (D : InductionStepData A t W)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem idealNorm_formulas_of_coordinate_le (L : CommutativeAlgebraHypotheses k) (Fm : FamilyProperties k) (C : OrderCalculus k) (hW : A.IsStable W) {w : D.B.Point} (hw : w ∈ D.B.F.tube D.B.space)
     (hg : IsLogRegularAtCenter D.B.F D.s w) (hl : D.B.idealNorm (principalIdeal D.lam) w ≤ D.B.idealNorm D.B.F.π w ^ (D.M₀ + 1)) :
     D.B.idealNorm D.coordinateAddBoundaryIdeal w = D.B.idealNorm D.B.F.π w ∧ 0 ≤ D.coordinateRatio w ∧ D.coordinateRatio w ≤ 1 ∧ ballSup D.B.F D.s D.pullbackWeightIdeal (D.coordinateRatio w) w = D.B.idealNorm D.pullbackWeightIdeal w ∧

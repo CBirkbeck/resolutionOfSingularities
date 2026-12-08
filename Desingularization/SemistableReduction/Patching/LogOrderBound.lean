@@ -28,6 +28,7 @@ theorem exists_isUnitIn_taylorCoeffSpanStabilizesFrom_on_away (L : LocalAlgebraI
   obtain ⟨n, hn⟩ := exists_taylorCoeffSpanStabilizesFrom_of_isEtaleLogChart L FC F hLC hSJA hSJ
   exact ⟨t, htA, htu, n, hn⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_taylorCoeffSpanStabilizesFrom_on_normalizedBlowup (L : LocalAlgebraInputs k) (FC : FamilyResults k) {j : ℕ} (F : Desingularization.LogRegularModels.TorusInvariantPair k K j) {s J : Desingularization.LogRegularModels.IdealSheaf k K} (hs : F.IsAdmissibleIdeal F.X s)
     (hJ : F.IsAdmissibleIdeal F.X J) : ∃ ν, ∀ R ∈ Desingularization.LogRegularModels.normalizedBlowup F.X s, Desingularization.LogRegularModels.IsLogRegular (Desingularization.LogRegularModels.pullback F.X F.π) R → TaylorCoeffSpanStabilizesFrom F J R ν := by
   have hW : F.IsNormalizedBlowupModel (Desingularization.LogRegularModels.normalizedBlowup F.X s) := ⟨s, hs, rfl⟩

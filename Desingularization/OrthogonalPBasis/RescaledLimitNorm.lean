@@ -39,6 +39,7 @@ lemma tendsto_rescaledNorm_limitNorm (ht : ∀ n, 0 < t n) {x : ∀ n, H n} (hx 
   obtain ⟨a, -, ha⟩ := isCompact_Icc.ultrafilter_le_nhds (U.map (rescaledNorm t x)) hle
   exact ⟨a, by rw [Ultrafilter.coe_map] at ha; exact ha⟩
 
+omit [∀ n, IsUltrametricDist (H n)] in
 lemma limitNorm_eq_of_tendsto (ht : ∀ n, 0 < t n) {x : ∀ n, H n} (hx : IsExponentiallyBounded t x) {a : ℝ}
     (h : Tendsto (rescaledNorm t x) U (𝓝 a)) : limitNorm t U x = a :=
   tendsto_nhds_unique (tendsto_rescaledNorm_limitNorm U ht hx) h
@@ -96,6 +97,7 @@ lemma limitNorm_add_le (ht : ∀ n, 0 < t n) {x y : ∀ n, H n} (hx : IsExponent
   le_of_tendsto_of_tendsto (tendsto_rescaledNorm_limitNorm U ht (isExponentiallyBounded_add ht hx hy))
     ((tendsto_rescaledNorm_limitNorm U ht hx).max (tendsto_rescaledNorm_limitNorm U ht hy)) (Eventually.of_forall fun n => rescaledNorm_add_le ht x y n)
 
+omit [∀ n, IsUltrametricDist (H n)] in
 lemma limitNorm_nonneg (ht : ∀ n, 0 < t n) {x : ∀ n, H n} (hx : IsExponentiallyBounded t x) : 0 ≤ limitNorm t U x :=
   ge_of_tendsto (tendsto_rescaledNorm_limitNorm U ht hx) (Eventually.of_forall fun n => rescaledNorm_nonneg x n)
 

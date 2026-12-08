@@ -36,6 +36,7 @@ omit [IsUltrametricDist E] in
 lemma apply_eq_C_add_C_mul_scaledSystem (κ : E) (hκ : κ ≠ 0) (m : Fin n) : T (bv m) = C (bv m) + C κ * scaledSystem T bv κ m := by
   rw [scaledSystem, ← mul_assoc, ← map_mul, mul_inv_cancel₀ hκ, map_one, one_mul, taylorSystem]; ring
 
+omit [IsUltrametricDist E] in
 theorem exists_subst_inverse_scaledSystem (hT : ∀ x, constantCoeff (T x) = x) (hdet : (linearPartMatrix T bv).det ≠ 0) (κ : E) (hκ : κ ≠ 0) :
     ∃ D : Fin n → MvPowerSeries (Fin n) E, (∀ i, constantCoeff (D i) = 0) ∧
       (∀ i l, coeff (Finsupp.single l 1) (D i) = (κ • (linearPartMatrix T bv)⁻¹) i l) ∧

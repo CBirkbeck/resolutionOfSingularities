@@ -49,6 +49,7 @@ theorem radius_le_one (Y : PushedEmbedding X) : radius Y ≤ 1 := by
   rw [inv_mul_le_iff₀ Y.ru_pos, mul_one]
   exact (nnnorm_fourthNormalizer_lt_parameterNorm Y).le
 
+omit [CompleteSpace Ω] in
 theorem isGaussTuple_scaledRatio (Y : PushedEmbedding X) : IsGaussTuple (normValuation Ω) K.val (scaledRatio Y) (fun _ => radius Y) := by
   have h1 := isGaussTuple_sup_adjoin_of_append (isGaussTuple_parameter_pushVariables Y)
   have hu : Y.u ∈ K ⊔ adjoin k (range ![Y.u]) := mem_sup_adjoin_range_self K ![Y.u] 0

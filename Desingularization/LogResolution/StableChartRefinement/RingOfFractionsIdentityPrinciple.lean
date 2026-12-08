@@ -19,6 +19,7 @@ theorem pSpansWithin_comp_equiv {R : Type u} [CommRing R] {p : ℕ} {ι ι' : Ty
   congr 1
   exact Fintype.prod_equiv e _ _ fun i => by simp
 
+omit [IsUltrametricDist Ω] in
 theorem isNoetherianRing_sup_adjoin {B : Subalgebra k Ω} [IsNoetherianRing B] {M : ℕ} (d : Fin M → Ω) :
     IsNoetherianRing (B ⊔ Algebra.adjoin k (Set.range d) : Subalgebra k Ω) := by
   let φ : MvPolynomial (Fin M) B →+* (B ⊔ Algebra.adjoin k (Set.range d) : Subalgebra k Ω) :=

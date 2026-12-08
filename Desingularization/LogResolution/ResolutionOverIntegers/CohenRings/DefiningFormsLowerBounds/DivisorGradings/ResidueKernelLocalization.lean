@@ -37,6 +37,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   exact eq_localizationAtResidueKernel D.xm.η D.Tp D.xm.ρ (D.XT.T D.j) D.isRadiusTorsorFrame.1 hB hfr D.isRadiusTorsorFrame.2.1 (D.XT.isRadiusTorsorFrame D.j).1 D.xm.ker X.ξ hsp
     (D.isRadiusTorsorFrame.2.2.2.2.2.2.2 A m₁ m₂ hTorsorChart X.ξ hsp) X.ξover X.ξT X.ξgen
 
+omit [IsLocalRing Λ] [Fact (Nat.Prime p)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.SliceResidueIsomorphism.exists_surjective_residueMap_point (D : DivisorConstructionData.{u} Λ p e t) (X : TorsorPointExtension.GenericTorsorPoint D) :
     ∃ σ : X.ξ →ₐ[Λ] D.XT.KT (D.j + 1), Function.Surjective σ ∧
       (∀ x, σ x = 0 ↔ ¬ IsUnitIn X.ξ (x : D.Hp.K)) ∧

@@ -8,6 +8,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem ballAddsIndependentPair_of_taylorBall (hb : BirationalAlgebra.SubalgebraSpectrumProperties k) (hV : BirationalAlgebra.NormalVarietyProperties k) (hI : BirationalAlgebra.CoherentIdealProperties k) (hNormBlowupChartDescription : BirationalAlgebra.NormalizedBlowupChartDescription k)
     (hvt : BirationalAlgebra.ValuativeCriterion k) (hicl : BirationalAlgebra.IntegralClosureProperties k) (hpt : BirationalAlgebra.SeminormPointProperties k) (hM : BirationalAlgebra.NormalizedBlowupModelProperties k) (hlf : Cubes.LocalizationProperties k)
     (hCh : PresentationChainWordProperties k) (hSA : CoeffSpanProperties k) (hDeformationExtension : DeformationExtensionProperties k) (hLogChartBallPresentation : LogChartBallPresentationProperties k) : BallRankConditions.BallAddsIndependentPair k := by

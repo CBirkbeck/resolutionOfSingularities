@@ -122,6 +122,7 @@ omit [CharP P p] in
 theorem TeichmullerLiftHypotheses.inUnitBall_pBasisCoeff {y : P} (hy : InUnitBall A y) (I : Fin s → Fin p) : InUnitBall A (pBasisCoeff p A z y I) :=
   Desingularization.SemistableReduction.AnalyticFrames.TeichmullerLift.inUnitBall_pBasisCoeff H.pb hy I (Fact.out : p.Prime).ne_zero
 
+omit [CharP P p] in
 theorem TeichmullerLiftHypotheses.liftApprox_mem_and_coeffsNormLE_one (n : ℕ) {y : P} (hy : InUnitBall A y) :
     liftApprox p A z zs φ₁ n y ∈ restrictedSeries N ∧ CoeffsNormLE 1 (liftApprox p A z zs φ₁ n y) := by
   induction n generalizing y with

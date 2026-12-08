@@ -131,6 +131,7 @@ theorem homogeneousIdeal_insert (A B : LocalizedFrame k) (i : A.K →ₐ[k] B.K)
     · exact ⟨d, Or.inl rfl, h⟩
     · exact ⟨d', Or.inr hd', h⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isStable_homogeneousIdeal (hFL : CubeTorusBallProperties k) (hC : NormCalculus k) {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {ι κ : Type} [Fintype ι] [Fintype κ]
     {w : κ → B.K} {N : κ → ℕ} (hc : IsCube A B i w N) (v : ι → B.K) (hv : ∀ b, ∃ a, v b = w a)
     (D : Finset (ι → ℕ)) (hD : D.Nonempty) (J : (ι → ℕ) → Desingularization.LogRegularModels.IdealSheaf k A.K) (hJ : ∀ d, A.IsStable (J d)) :

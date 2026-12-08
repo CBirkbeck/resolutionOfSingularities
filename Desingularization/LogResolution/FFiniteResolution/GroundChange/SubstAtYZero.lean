@@ -29,6 +29,7 @@ lemma restrictYZero_frameLinearForms_inl {m M1 : ℕ} (M : Matrix (Fin m) (Fin m
   rw [restrictYZero_eq_setYZeroRingHom]
   simp only [frameLinearForms, Sum.elim_inl, map_sum, map_mul, setYZeroRingHom_C, setYZeroRingHom_frameCoordInl]
 
+omit [IsUltrametricDist E] in
 lemma exists_restrictYZero_frameLinearForms_eq_linear {m M1 : ℕ} (M : Matrix (Fin m) (Fin m) E) (a : Matrix (Fin M1) (Fin m) E) (i : Fin m ⊕ Fin M1) :
     ∃ b : Fin m → E, restrictYZero (frameLinearForms M a i) = ∑ l', C (b l') * frameCoord l' := by
   rcases i with l | r

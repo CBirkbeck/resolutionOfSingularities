@@ -54,6 +54,7 @@ theorem isPolynomialWithCoeffsIn_prod_coord (A : Subalgebra Λ K) (z : Fin r →
   Finset.prod_induction _ (IsPolynomialWithCoeffsIn (A : Set K) z) (fun _ _ ha hb => isPolynomialWithCoeffsIn_mul (isSubmoduleCarrier_self A) ha hb)
     (isPolynomialWithCoeffsIn_one A z) fun j _ => isPolynomialWithCoeffsIn_coord A z j
 
+omit [Algebra Λ K'] [IsScalarTower Λ K K'] in
 theorem isPolynomialWithCoeffsIn_coordProd_pow (A : Subalgebra Λ K) (z : Fin r → K') (n : ℕ) : IsPolynomialWithCoeffsIn (A : Set K) z (coordProd z ^ n) := by
   induction n with
   | zero => rw [pow_zero]; exact isPolynomialWithCoeffsIn_one A z

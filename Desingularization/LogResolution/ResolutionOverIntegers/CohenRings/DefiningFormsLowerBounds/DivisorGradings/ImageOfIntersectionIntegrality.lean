@@ -47,6 +47,7 @@ variable {Λ : Type u} [CommRing Λ] [IsDomain Λ] [IsLocalRing Λ] [IsNoetheria
 variable {L M : Type u} [Field L] [Algebra Λ L] [FaithfulSMul Λ L] [Field M] [Algebra Λ M] [FaithfulSMul Λ M]
   {ξ : Subalgebra Λ L} (ρ : ξ →ₐ[Λ] M)
 
+omit [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ] [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum Λ] [FaithfulSMul Λ L] [FaithfulSMul Λ M] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.normalizedStrictTransformEqBlowup.isIntegral_apply {B : Subalgebra Λ L} (hB : B ≤ ξ) (x : ξ) (hx : IsIntegral B (x : L)) :
     IsIntegral (imageOfInter ρ B) (ρ x) := by
   obtain ⟨p, hm, hp⟩ := hx
@@ -81,6 +82,7 @@ section
 variable {ρ} (hker : ∀ x : ξ, ρ x = 0 ↔ ¬ IsUnitIn ξ (x : L))
 include hker
 
+omit [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ] [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum Λ] [FaithfulSMul Λ M] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.normalizedStrictTransformEqBlowup.imageOfInter_le_of_mem_spec {chart R0 : Subalgebra Λ L} {R : Subalgebra Λ M} (hR0 : R0 ∈ spec chart) (hR0ξ : R0 ≤ ξ)
     (hA0R : imageOfInter ρ chart ≤ R) (hu : ∀ b : ξ, (b : L) ∈ chart → IsUnitIn R0 (b : L) → IsUnitIn R (ρ b)) : imageOfInter ρ R0 ≤ R := by
   have hA0ξ : chart ≤ ξ := (NormalAffineChart.le_of_mem_spec hR0).trans hR0ξ
@@ -93,6 +95,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   rw [hq, apply_div hker ⟨a, hA0ξ ha⟩ ⟨b, hA0ξ hb⟩ hbξ, div_eq_mul_inv]
   exact mul_mem (hA0R (apply_mem_imageOfInter ρ _ ha)) (hu ⟨b, hA0ξ hb⟩ hb hub).2.2
 
+omit [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ] [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum Λ] [FaithfulSMul Λ L] [FaithfulSMul Λ M] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.normalizedStrictTransformEqBlowup.imageOfInter_adjoin_div_le {J : IdealSheaf Λ L} {R0 : Subalgebra Λ L} {C : Subalgebra Λ M} (j0 : ξ) (hu : IsUnitIn ξ (j0 : L))
     (hB0 : Algebra.adjoin Λ ((R0 : Set L) ∪ (fun f => f / (j0 : L)) '' J R0) ≤ ξ)
     (hR0C : imageOfInter ρ R0 ≤ C) (hJC : ∀ x : ξ, (x : L) ∈ J R0 → ρ x / ρ j0 ∈ C) :

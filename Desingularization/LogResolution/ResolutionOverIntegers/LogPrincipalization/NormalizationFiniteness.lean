@@ -30,6 +30,7 @@ theorem exists_eq_div_sectionsToField (hU : IsAffineOpen U) (z : K) :
   · rw [map_div₀]
     rfl
 
+omit [FaithfulSMul k K] in
 theorem isFractionRing_sectionsToField (hU : IsAffineOpen U) : letI := (sectionsToField M hne).toAlgebra; IsFractionRing Γ(S, U) K := by
   letI := (sectionsToField M hne).toAlgebra
   have : FaithfulSMul Γ(S, U) K := (faithfulSMul_iff_algebraMap_injective _ _).2 (sectionsToField_injective M hne)
@@ -103,6 +104,7 @@ noncomputable def sectionsPreimageIso : Γ(Spec S.functionField, fromSpecFunctio
   (Spec S.functionField).presheaf.mapIso
     (eqToIso (Scheme.preimage_eq_top_of_closedPoint_mem (fromSpecFunctionField S) (fromSpecFunctionField_closedPoint_mem hne)).symm).op ≪≫ Scheme.ΓSpecIso _
 
+omit [QuasiSeparatedSpace ↥S] in
 theorem sectionsPreimageIso_app_eq_germ (a : Γ(S, U)) : (sectionsPreimageIso hne).hom.hom (((fromSpecFunctionField S).app U).hom a) = (S.presheaf.germ U _ hne).hom a := by
   have h := Scheme.germ_stalkClosedPointTo (fromSpecFunctionField S) U (fromSpecFunctionField_closedPoint_mem hne)
   have h2 := congrArg (fun φ => φ.hom a) h

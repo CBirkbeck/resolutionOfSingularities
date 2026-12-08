@@ -53,6 +53,7 @@ noncomputable def spanToGeneratedSubfield : tensorSpectrumSubalgebra Ψ →+* im
 omit [IsUltrametricDist P] in
 lemma coe_spanToGeneratedSubfield (t : tensorSpectrumSubalgebra Ψ) : (spanToGeneratedSubfield Ψ G hle t : G.E) = spanToGaussField Ψ G hle t := rfl
 
+omit [IsUltrametricDist P] in
 lemma norm_spanToGeneratedSubfield (t : tensorSpectrumSubalgebra Ψ) : ‖spanToGeneratedSubfield Ψ G hle t‖ = Desingularization.NonarchimedeanAnalysis.supNorm (t : MvPowerSeries (Fin m) P) := norm_spanToGaussField Ψ G hle t
 
 noncomputable instance instAlgebraImageSubfield : Algebra P (imageSubfield Ψ G hle) :=

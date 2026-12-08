@@ -14,6 +14,7 @@ variable {p : ℕ} [Fact p.Prime] {Λ KV : Type u} [CommRing Λ] [Field KV] [Alg
   {u₁ : TorsorAlgebra p c₁.C J₁ r₁ →+* W} {u₂ : TorsorAlgebra p c₂.C J₂ r₂ →+* W}
   (hC : DefineSamePoint c₁ c₂ J₁ J₂ lab₁ lab₂ u₁ u₂)
 
+omit [Fact (Nat.Prime p)] in
 lemma chartElementFraction_mul_localizationMk (s₂ : c₂.A) (s d c : c₁.A) (y : unitImageSubmonoid u₁) (hy : (y : TorsorAlgebra p c₁.C J₁ r₁) = ofChartAlgebra p c₁ J₁ r₁ d)
     (h : chartElement c₂ s₂ * chartElement c₁ s = chartElement c₁ c * chartElement c₁ d) :
     chartElementFraction hC s₂ * IsLocalization.mk' (LocalizationAtUnitImage u₁) (ofChartAlgebra p c₁ J₁ r₁ s) y = algebraMap _ _ (ofChartAlgebra p c₁ J₁ r₁ c) := by

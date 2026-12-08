@@ -41,6 +41,7 @@ omit [Desingularization.PerfectBaseField k] in
 theorem isStable_principalIdeal_pow (Fm : CubeTorusBallProperties k) (C : NormCalculus k) (hcube : IsOneVariableCube A B i T N) (M : ℕ) : B.IsStable (principalIdeal (T ^ M)) := by
   rw [principalIdeal_pow]; exact ((C.see.st B).2.2 _ _ (isStable_principalIdeal_of_isOneVariableCube Fm hcube) (isStable_principalIdeal_of_isOneVariableCube Fm hcube)).2.2 M
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isStable_wallIdeal (Fm : CubeTorusBallProperties k) (C : NormCalculus k) (hcube : IsOneVariableCube A B i T N) {a b : Desingularization.LogRegularModels.IdealSheaf k A.K} (ha : A.IsStable a)
     (hb : A.IsStable b) (M : ℕ) : B.IsStable (wallIdeal i A.space T M a b) := by
   have hops := (C.see.st B).2.2

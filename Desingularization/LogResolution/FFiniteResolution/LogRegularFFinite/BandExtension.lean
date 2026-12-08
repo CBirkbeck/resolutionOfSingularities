@@ -108,6 +108,7 @@ open Desingularization.LogResolution.FFiniteRings.NullAdmissibleCubes.NullBand
 
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem nearOnWallExtendsToBand_of_familyProperties (L : CommutativeAlgebraHypotheses k) (Fm : FamilyProperties k) : NearOnWallExtendsToBand k := by
   intro e s δ D A M M₀ N₁ C i lam sl F' c' c'' hpp hNP cval _hlo hhi a b x' x P ha hb hxx hwall
   have hNE := hNP.1

@@ -53,6 +53,7 @@ theorem mul_pow_mem_away_of_mul_pow_mul_mem {A : Subalgebra Λ K} {s b y : K} (h
   have e : y * b ^ m = ((s * b) ^ m * y) * (s⁻¹) ^ m := by linear_combination (-(y * b ^ m)) * h1
   rw [e]; exact mul_mem (AwayLocalization.le_away A _ hm) (pow_mem (AwayLocalization.inv_mem_away A _) m)
 
+omit [FaithfulSMul Λ K] in
 theorem isLocalization_away_awayQuotientMapOfLe (A : Subalgebra Λ K) {s b e : K} (hs : s ∈ A) (hb : b ∈ A) (h0 : s * b ≠ 0) (he : e ∈ away A s) :
     @IsLocalization.Away _ _ (Ideal.Quotient.mk (Ideal.span {(⟨e, he⟩ : away A s)}) ⟨b, AwayLocalization.le_away A s hb⟩) _ _
       (awayQuotientMapOfLe A (away_le_away_mul hb h0) he).toAlgebra := by

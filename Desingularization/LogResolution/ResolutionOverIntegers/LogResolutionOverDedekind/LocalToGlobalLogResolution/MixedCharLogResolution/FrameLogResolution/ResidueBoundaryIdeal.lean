@@ -25,6 +25,7 @@ variable {p : Desingularization.LogResolution.ExistenceOfResolution.ComponentLog
 
 def residueEquationIdeal (l : Fin d.C.r) : Ideal d.residuePoint := Ideal.span {d.residueRingHom (d.regularParameters (Sum.inl l))}
 
+omit [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) K] [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem comap_residueBoundaryIdeal (l : Fin d.C.r) :
     (d.residueEquationIdeal l).comap d.residueRingHom = Ideal.span ((fun j => d.regularParameters (Sum.inl j)) '' {d.i, l}) := by
   have e : d.residueEquationIdeal l = Ideal.map d.residueRingHom (Ideal.span {d.regularParameters (Sum.inl l)}) := by

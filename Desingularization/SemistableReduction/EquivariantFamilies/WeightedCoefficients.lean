@@ -128,6 +128,7 @@ theorem IsWeightedCoeffBoundedAbove.C_mul (hr : 0 ≤ r) {φ : Polynomial Ω} {a
     rw [weightedCoeff_C_mul]; exact mul_le_of_le_one_left (weightedCoeff_nonneg hr _ _) hc
   exact ⟨fun i => (key i).trans (hφ.1 i), fun i hi => (key i).trans_lt (hφ.2 i hi)⟩
 
+omit [IsUltrametricDist Ω] in
 theorem IsLargestIndexOfWeightOne.C_mul (hr : 0 ≤ r) {φ : Polynomial Ω} {a : ℕ} (hφ : IsLargestIndexOfWeightOne φ r a) {c : Ω} (hc : ‖c‖ = 1) :
     IsLargestIndexOfWeightOne (Polynomial.C c * φ) r a :=
   ⟨hφ.1.C_mul hr hc.le, by rw [weightedCoeff_C_mul, hc, one_mul, hφ.2]⟩

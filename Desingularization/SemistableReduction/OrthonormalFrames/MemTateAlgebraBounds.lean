@@ -21,6 +21,7 @@ lemma memTateAlgebra_of_le {ρ ρ' : ℝ} {y : E} (h : MemTateAlgebra K' w ρ y)
   obtain ⟨c, hr, hc, he⟩ := h
   exact ⟨c, hr, fun I => ⟨(hc I).1, (hc I).2.trans hρ⟩, he⟩
 
+omit [IsUltrametricDist E] [CompleteSpace E] in
 lemma memTateAlgebra_zero_of_nonneg {ρ : ℝ} (hρ : 0 ≤ ρ) : MemTateAlgebra K' w ρ 0 :=
   ⟨0, isRestr_zero, fun I => by simp [K'.zero_mem, hρ], Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_zero _⟩
 

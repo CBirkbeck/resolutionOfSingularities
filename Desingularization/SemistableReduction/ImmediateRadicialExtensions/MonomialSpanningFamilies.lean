@@ -11,6 +11,7 @@ variable {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] {K₀ : Subfield 
 noncomputable def evalAdjoinClosure (K₀ : Subfield Ω) (s : Fin e → Ω) : MvPolynomial (Fin e) K₀ →+* adjoinClosure K₀ s :=
   MvPolynomial.eval₂Hom (Subfield.inclusion le_adjoinClosure) (fun i => ⟨s i, apply_mem_adjoinClosure i⟩)
 
+omit [IsUltrametricDist Ω] in
 theorem coe_evalAdjoinClosure (a : MvPolynomial (Fin e) K₀) : ((evalAdjoinClosure K₀ s a : adjoinClosure K₀ s) : Ω) = MvPolynomial.aeval s a := by
   rw [MvPolynomial.aeval_def]
   change (adjoinClosure K₀ s).subtype (MvPolynomial.eval₂ _ _ a) = _

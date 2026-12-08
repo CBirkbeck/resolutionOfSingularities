@@ -45,6 +45,7 @@ omit [FaithfulSMul k K] in
 theorem unitMonomial_mem_of_mem_spec (T : IsMonomialChart A Q e α β) (hS : S ∈ spec A) {q : Fin r → ℤ} (hq : q ∈ Q) : unitMonomial e q ∈ S :=
   le_of_mem_spec hS (T.emem _ hq)
 
+omit [FaithfulSMul k K] in
 theorem unitMonomial_mem_monomials_of_rad_eq (T : IsMonomialChart A Q e α β) (hS : S ∈ spec A) {π' : IdealSheaf k K}
     (hrad : radicalIn S (π' S) = radicalIn S {unitMonomial e β}) (hπS : π' S ⊆ S) {q : Fin r → ℤ} (hq : q ∈ Q) :
     unitMonomial e q ∈ boundaryMonoid π' S := by

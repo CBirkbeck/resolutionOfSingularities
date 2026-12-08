@@ -17,6 +17,7 @@ lemma hasBoundedCoeffs_seriesMapAlgHom_seriesMap (Y : TaylorData L) (E' : BigIso
   show ‖E'.i (coeff I (Y.S.Φ h))‖ ≤ _
   rw [E'.iso]; exact Y.S.vc.contr h I
 
+omit [IsUltrametricDist P] in
 theorem exists_inOpenUnitPolydisc_eq_expansion_of_agree [Fact p.Prime] [CharP k p] (Y : TaylorData L) (H : PolydiscHull L.η ⊤ (baseSubfield k t j) (n - j))
     (Ψ : (⊤ : IntermediateField k K) →ₐ[k] Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries (n - j) E.Q) (hOv : IsHullOver H Ψ)
     (hPo : IsUniversalPolydisc L.η ⊤ (baseSubfield k t j) Ψ)

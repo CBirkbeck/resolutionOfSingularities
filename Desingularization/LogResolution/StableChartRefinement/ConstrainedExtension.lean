@@ -22,6 +22,7 @@ def ExtendsSatisfyingConstraint (t : Fin n) (Q : centerSubalgebraSupAdjoin D.bas
   ∃ π5 ∈ S.𝒜.centredPoints Ω (D.j 5), ∃ h : S.𝒜.R (D.j 0) ≤ S.𝒜.R (D.j 5), π5.comp (Subring.inclusion h) = ringHomOfAlgHom D.hasSameElements_base Q ∧
     ∀ l, s' l ^ (p ^ TH.D) + eval₂ (Desingularization.HenselianFunctions.evalPoint π5 (Fin.append s 0)) s' (D.Lo' (familyPairIndex n nA t) l) = 0
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem ringHomOfAlgHom_eq_comp_inclusion {C : ValuationChart (normValuation Ω) K} [Fact (C.IsCenterOfFiniteType κg)] (hC : D.Ctop.IsDominatedBy C) (S' : Subalgebra k Ω) (hCS : centerSubalgebraSupAdjoin C a ≤ S')
     (h : centerSubalgebraSupAdjoin D.baseChart a ≤ S') (π : S' →ₐ[k] Ω) {l : ℕ} (hl : l ≤ 31) (h0l : S.𝒜.R (D.j 0) ≤ S.𝒜.R (D.j l)) :
     ringHomOfAlgHom D.hasSameElements_base (π.comp (Subalgebra.inclusion h)) =

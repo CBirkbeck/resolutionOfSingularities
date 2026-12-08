@@ -171,6 +171,7 @@ lemma isCoeffBounded_shiftedMonomialSeries (hz : ∀ m, ‖z m‖ ≤ 1) (I : Fi
 omit [CharP E p] [IsUltrametricDist E] in
 lemma norm_basis_le_one (hu : IsOrthonormalPBasis p z) (m : Fin n) : ‖z m‖ ≤ 1 := (hu.2 (fun _ => 0) zeroIndex).2 m
 
+omit [CharP E p] in
 lemma isCoeffBounded_truncatedTaylorMap (hu : IsOrthonormalPBasis p z) (N : ℕ) (x : E) : IsCoeffBounded ‖x‖ (truncatedTaylorMap hu N x) := by
   induction N generalizing x with
   | zero =>

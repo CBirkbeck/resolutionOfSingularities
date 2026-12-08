@@ -59,6 +59,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   rw [← hb.nonU_add hR]
   exact Submodule.sum_mem _ fun i hi => Submodule.subset_span (hf i hi)
 
+omit [IsDomain Λ] [CharZero Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.DivisorVarietyLocalization.isNormalAffineChart_away_of_isSncAt (hRN : RegularLocalSubalgebraIsNormal Λ) {B : Subalgebra Λ K} (hfg : B.FG) (hfr : IsFractionField B) {g : K}
     {π : IdealSheaf Λ K} (hall : ∀ R ∈ spec (away B g), IsSncAt π R) : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsNormalAffineChart (away B g) := by
   have hb := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.chartAxioms Λ

@@ -33,9 +33,11 @@ lemma norm_coeff_fiberAt_le_supNorm (hj : j ≤ n) {x : Fin j → P} (hx : Desin
   rw [coeff_fiberAt]
   exact (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_evalTsum_le_supNorm (fun m => (hx m).le) _ (hasBoundedCoeffs_fiberCoeff hj hF I)).trans (supNorm_fiberCoeff_le hj hF I)
 
+omit [CompleteSpace P] in
 lemma hasBoundedCoeffs_fiberAt (hj : j ≤ n) {x : Fin j → P} (hx : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc x) {F : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P} (hF : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs F) :
     Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (restrictToFiberAt hj x F) := ⟨_, norm_coeff_fiberAt_le_supNorm hj hx hF⟩
 
+omit [CompleteSpace P] in
 lemma supNorm_fiberAt_le (hj : j ≤ n) {x : Fin j → P} (hx : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc x) {F : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P} (hF : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs F) :
     Desingularization.NonarchimedeanAnalysis.supNorm (restrictToFiberAt hj x F) ≤ Desingularization.NonarchimedeanAnalysis.supNorm F :=
   Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg F) (norm_coeff_fiberAt_le_supNorm hj hx hF)

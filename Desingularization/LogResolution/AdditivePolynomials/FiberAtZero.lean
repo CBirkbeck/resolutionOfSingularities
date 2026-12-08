@@ -14,6 +14,7 @@ lemma coeff_fiberAt_zero (hj : j ≤ n) (F : Desingularization.NonarchimedeanAna
   show Desingularization.NonarchimedeanAnalysis.evalTsum 0 (fiberCoeff hj F I) = _
   rw [evalTsum_zero, ← coeff_zero_eq_constantCoeff_apply, coeff_fiberCoeff, Finsupp.mapDomain_zero, zero_add]
 
+omit [IsUltrametricDist P] in
 lemma fiberAt_zero_sum (hj : j ≤ n) {ι : Type*} (s : Finset ι) (F : ι → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P) :
     restrictToFiberAt hj 0 (∑ i ∈ s, F i) = ∑ i ∈ s, restrictToFiberAt hj 0 (F i) := by
   ext I; rw [map_sum, coeff_fiberAt_zero, map_sum]; simp only [coeff_fiberAt_zero]

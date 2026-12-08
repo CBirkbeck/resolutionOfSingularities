@@ -99,6 +99,7 @@ noncomputable def preimageSectionsIso : Γ(Spec S.functionField, fromSpecFunctio
   (Spec S.functionField).presheaf.mapIso
     (eqToIso (Scheme.preimage_eq_top_of_closedPoint_mem (fromSpecFunctionField S) (fromSpecFunctionField_closedPoint_mem hne)).symm).op ≪≫ Scheme.ΓSpecIso _
 
+omit [QuasiSeparatedSpace ↥S] in
 theorem preimageSectionsIso_app_fromSpecFunctionField (a : Γ(S, U)) : (preimageSectionsIso hne).hom.hom (((fromSpecFunctionField S).app U).hom a) = (S.presheaf.germ U _ hne).hom a := by
   have h := Scheme.germ_stalkClosedPointTo (fromSpecFunctionField S) U (fromSpecFunctionField_closedPoint_mem hne)
   have h2 := congrArg (fun φ => φ.hom a) h
@@ -112,6 +113,7 @@ theorem preimageSectionsIso_app_fromSpecFunctionField (a : Γ(S, U)) : (preimage
 noncomputable def preimageSectionsEquivField : Γ(Spec S.functionField, fromSpecFunctionField S ⁻¹ᵁ U) ≃+* K :=
   (preimageSectionsIso hne).commRingCatIsoToRingEquiv.trans (RingEquiv.ofBijective M.φ M.bij)
 
+omit [QuasiSeparatedSpace ↥S] in
 theorem preimageSectionsEquivField_apply (w : Γ(Spec S.functionField, fromSpecFunctionField S ⁻¹ᵁ U)) : preimageSectionsEquivField M hne w = M.φ ((preimageSectionsIso hne).hom.hom w) := rfl
 
 theorem preimageSectionsEquivField_app_eq_sectionsToField (a : Γ(S, U)) : preimageSectionsEquivField M hne (((fromSpecFunctionField S).app U).hom a) = sectionsToField M hne a := by

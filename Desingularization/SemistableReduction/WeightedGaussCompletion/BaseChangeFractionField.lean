@@ -47,6 +47,7 @@ theorem basisNorm_baseChangeMap (z : M ⊗[κ] A) : Desingularization.PowerSerie
     · rw [Finsupp.notMem_support_iff.mp hi, nnNorm_zero]; exact zero_le
 
 include hR in
+omit [IsDomain (M ⊗[κ] A)] [IsDomain (M ⊗[κ] A')] in
 theorem baseChangeMap_injective : Function.Injective (baseChangeMap (M := M) σ) := by
   rw [injective_iff_map_eq_zero]
   intro z hz

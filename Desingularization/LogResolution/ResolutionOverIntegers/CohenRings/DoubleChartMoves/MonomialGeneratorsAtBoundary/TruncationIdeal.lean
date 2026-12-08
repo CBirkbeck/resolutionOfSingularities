@@ -54,6 +54,7 @@ theorem span_natCast_monomial_pow_le_truncationIdeal (M₀ : ℕ) : Ideal.span {
     rw [pow_succ]
     ring
 
+omit [Fact (Nat.Prime p)] in
 theorem exists_mem_homogeneous_mul_sub_mem_truncationIdeal {w : Fin l → ℤ} {a : D.c.S} {z : D.S₁} {k₀ M₀ : ℕ} (ha : a ∈ D.𝒢.𝒜 w)
     (h : D.G.tS a * D.G.φ (Ideal.Quotient.mk (Ideal.span {D.G.FFn}) D.G.g) ^ k₀ -
       D.G.φ (Ideal.Quotient.mk (Ideal.span {D.G.FFn}) z) ∈ (adicIdeal p D.G.toNaturalPolydiscAlgebra).map D.G.φ ^ M₀) :

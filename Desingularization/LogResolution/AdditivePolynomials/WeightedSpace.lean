@@ -154,6 +154,7 @@ lemma MemWeightedSpace.const {R ε : ℝ} (c : E) : MemWeightedSpace R ε (MvPow
   by_contra h
   exact hI (by rw [MvPowerSeries.coeff_C]; exact ite_eq_right h)
 
+omit [IsUltrametricDist E] in
 lemma MemWeightedSpace.one {R ε : ℝ} : MemWeightedSpace R ε (1 : MvPowerSeries (Fin m ⊕ Fin M1) E) := by
   simpa using (MemWeightedSpace.const (R := R) (ε := ε) (m := m) (M1 := M1) (1 : E))
 

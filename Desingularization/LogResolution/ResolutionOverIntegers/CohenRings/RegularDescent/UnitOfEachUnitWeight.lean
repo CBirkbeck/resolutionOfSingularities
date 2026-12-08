@@ -117,6 +117,7 @@ theorem exists_isHomogeneous_away_hasUnitOfEachUnitWeight (hb : ChartAxioms Λ) 
     exact hmem
   exact hnon.2 hax
 
+omit [FaithfulSMul Λ K] in
 theorem hasUnitOfEachUnitWeight_away {n : ℕ} {G : TorusGrading Λ K n} {B x : Subalgebra Λ K} (hU : HasUnitOfEachUnitWeight G B x) {h : K} (hhB : h ∈ B)
     (hh : IsHomogeneous G h) (hhx : IsUnitIn x h) : HasUnitOfEachUnitWeight G (away B h) x := by
   intro l a ha hal hax

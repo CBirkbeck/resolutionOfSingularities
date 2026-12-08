@@ -8,6 +8,7 @@ namespace Desingularization.SemistableReduction.AlgClosedValuedFields.Difference
 section
 variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] {p : ℕ} (a : Fin j)
 
+omit [IsUltrametricDist P] in
 lemma coeff_scaleExponent_comp_powSubst (hp : 1 ≤ p) (G : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (I : Fin j →₀ ℕ) :
     coeff (Desingularization.NonarchimedeanAnalysis.IntegralPerturbation.expandExponent p a I) (Desingularization.NonarchimedeanAnalysis.Polydisc.comp (Desingularization.NonarchimedeanAnalysis.IntegralPerturbation.expandVar p a) G) = coeff I G := by
   classical
@@ -20,6 +21,7 @@ lemma coeff_scaleExponent_comp_powSubst (hp : 1 ≤ p) (G : Desingularization.No
 lemma scaleExponent_apply_self (I : Fin j →₀ ℕ) (hp : 1 ≤ p) : Desingularization.NonarchimedeanAnalysis.IntegralPerturbation.expandExponent p a I a = p * I a := by
   simp [Desingularization.NonarchimedeanAnalysis.IntegralPerturbation.expandExponent, Desingularization.NonarchimedeanAnalysis.IntegralPerturbation.add_sub_one_mul_self_eq_mul hp]
 
+omit [IsUltrametricDist P] in
 lemma coeff_comp_powSubst_eq_zero_of_not_dvd (hp : 1 ≤ p) (G : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) {J : Fin j →₀ ℕ} (hJ : ¬ p ∣ J a) :
     coeff J (Desingularization.NonarchimedeanAnalysis.Polydisc.comp (Desingularization.NonarchimedeanAnalysis.IntegralPerturbation.expandVar p a) G) = 0 := by
   classical

@@ -71,7 +71,7 @@ lemma jacobian_map (τ : Fin j → Desingularization.NonarchimedeanAnalysis.Poly
   ext a b
   simp [formalPartialDeriv_map]
 
-omit [CompleteSpace P] in
+omit [CompleteSpace P] [IsUltrametricDist P] [IsUltrametricDist Q] in
 lemma isPolydiscAutomorphism_map {τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hτ : Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydiscAutomorphism τ) : Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydiscAutomorphism fun m => map i (τ m) :=
   ⟨fun m => ⟨hasIntegralCoeffs_map i hi (hτ.1 m).1, by rw [constantCoeff_map, hi]; exact (hτ.1 m).2⟩,
     by rw [jacobian_map, constantCoeff_map, hi]; exact hτ.2⟩

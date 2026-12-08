@@ -38,6 +38,7 @@ theorem norm_artinSchreierSolutionCoeff_mul_pow_le_max (K : ℕ → P) (z0 : P) 
   · rw [norm_pow, mul_pow, ← pow_mul, Nat.div_mul_cancel h]
   · simp
 
+omit [CharP P p] in
 theorem coeffTendstoZeroOnClosedDisc_artinSchreierSolution (K : ℕ → P) (z0 : P) {r : ℝ} (hr : 0 ≤ r)
     (hK0 : Tendsto (fun n => ‖K n‖ * r ^ n) atTop (𝓝 0)) (hK1 : ∀ n, 0 < n → ‖K n‖ * r ^ n < 1) :
     CoeffTendstoZeroOnClosedDisc (mk (artinSchreierSolutionCoeff p K z0)) r := by

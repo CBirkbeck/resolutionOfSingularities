@@ -60,6 +60,7 @@ lemma fiberNorm_baseChange {x : Fin j → P} (hx : Desingularization.Nonarchimed
   rw [e, supNorm_map i hi]
 
 include hi hM hΦ in
+omit [CompleteSpace Q] in
 lemma sameFiberNorm_of_sameFiberNorm_baseChange {x y : Fin j → P}
     (h : HasSameFiberSupNorms S' hj (fun m => i (x m)) (fun m => i (y m))) : HasSameFiberSupNorms S hj x y := by
   obtain ⟨⟨hx', hy', hp⟩, hb⟩ := h

@@ -106,6 +106,7 @@ variable {Λ K : Type u} [CommRing Λ] [IsLocalRing Λ] [Field K] [Algebra Λ K]
   (hκs : ∀ v, κ (sec v) = v)
 
 include hA' hP' T hQQ' hker hκs in
+omit [IsLocalRing Λ] [Fact (Nat.Prime p)] in
 theorem unitMonomial_sub_section_mem_localizationAt (g : Submodule.span ℤ (unitFaceOfLocalization A' P' e Q')) :
     unitMonomial e ((g : Fin r → ℤ) - (sec (κ g) : Fin r → ℤ)) ∈ localizationAt A (contractIdeal (le_of_eq_adjoin_union_unitMonomial hA') P') := by
   have h0 : κ (g - sec (κ g)) = 0 := by rw [map_sub, hκs, sub_self]

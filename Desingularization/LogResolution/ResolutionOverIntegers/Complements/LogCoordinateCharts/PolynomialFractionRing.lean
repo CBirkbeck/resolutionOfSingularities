@@ -9,6 +9,7 @@ variable {k K K' L' : Type u} [CommRing k] [Field K] [Algebra k K] [Field K'] [A
 section
 variable {w : LocalSeminorm k K} {T : K'} {ψ : (w.R)[X] →+* L'} {W : Subalgebra k L'}
 
+omit [Algebra k K'] [IsScalarTower k K K'] in
 theorem evalAtT_ne_zero (hT : Transcendental K T) {Q : (w.R)[X]} (h : IsUnitIn W (ψ Q)) : evalAtT w T Q ≠ 0 := by
   intro h0
   have : Q = 0 := eval_injective hT (h0.trans (map_zero _).symm)

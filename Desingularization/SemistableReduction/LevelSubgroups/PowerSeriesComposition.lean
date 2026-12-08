@@ -133,6 +133,7 @@ lemma monomialEval_extendByZero_mapDomain (hj : j ≤ n) (c : Fin j → P) (d : 
   rw [Finsupp.prod_mapDomain_index (fun _ => pow_zero _) (fun _ _ _ => pow_add _ _ _)]
   simp [extendByZero_castLE]
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma eval_extendVars_extendByZero (hj : j ≤ n) (c : Fin j → P) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :
     Desingularization.NonarchimedeanAnalysis.evalTsum (extendByZero (n := n) c) (extendVars hj f) = Desingularization.NonarchimedeanAnalysis.evalTsum c f := by
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_eq, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_eq,

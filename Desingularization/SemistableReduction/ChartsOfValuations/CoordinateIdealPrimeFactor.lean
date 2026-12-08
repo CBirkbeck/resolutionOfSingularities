@@ -54,6 +54,7 @@ omit [Finite σ] in
 theorem coord_mem_centerLocalization (j : σ) : t j ∈ centerLocalization k w t θ :=
   mem_centerLocalization_of_mem k w t θ (by simpa using evalCoords_mem_adjoinThetaCoords k t θ (Polynomial.C (MvPolynomial.X j)))
 
+omit [Finite σ] in
 theorem memIdealSpan_coords_prime_and_not_mem (hind : AlgebraicIndependent k t) {G : (MvPolynomial σ k)[X]} (hGm : G.Monic)
     (hGi : Irreducible G) (hG0 : evalCoords k t θ G = 0) (hG1 : w (evalCoords k t θ (derivative G)) = 1)
     (hR1 : ∀ f ∈ centerLocalization k w t θ, w f ≤ 1) (he : ∀ i, w (t (e i)) < 1) :

@@ -23,6 +23,7 @@ theorem rescalePoint_evalPoint {R R' : Subring K} (h : R ≤ R') {e : ℕ} (r : 
   funext a
   simp [Desingularization.HenselianFunctions.evalPoint]
 
+omit [IsAlgClosed F] in
 theorem isHenselianMap_rescalePoint {R R' : Subring K} (hR' : R' ≤ v.integer) (h : R ≤ R') (hγ : γg.toSubring ≤ R) {e : ℕ} (r : R') :
     IsHenselianMap (F := F) (groundPolynomial γg R' e) (groundPolynomial γg R e) (Desingularization.HenselianFunctions.maximalIdealMvPolynomial v R' e) (Desingularization.HenselianFunctions.maximalIdealMvPolynomial v R e) C C (rescalePoint h r) := by
   have hb := isHenselianMap_restrict v hR' h hγ (isHenselianMap_comp_C (F := F) v R' hR' e)

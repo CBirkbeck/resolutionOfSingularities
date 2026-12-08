@@ -29,6 +29,7 @@ theorem apply_mem_closureAdjoinRange (i : Fin e) : s i ∈ closureAdjoinRange K�
 omit [IsUltrametricDist Ω] in
 theorem isClosed_closureAdjoinRange : IsClosed (closureAdjoinRange K₀ s : Set Ω) := isClosed_closure
 
+omit [IsUltrametricDist Ω] in
 theorem exists_one_lt_norm_mem_closureAdjoinRange (honto : ∀ r : ℝ, 0 ≤ r → ∃ x ∈ K₀, ‖x‖ = r) : ∃ x ∈ closureAdjoinRange K₀ s, 1 < ‖x‖ := by
   obtain ⟨x, hx, h2⟩ := honto 2 (by norm_num)
   exact ⟨x, le_closureAdjoinRange hx, by rw [h2]; norm_num⟩

@@ -42,6 +42,7 @@ omit [FaithfulSMul k K] in
 theorem mem_point_iff {x : S} {z : K} : z ∈ M.point x ↔ ∃ t, stalkToField M x t = z := by
   rw [point_eq_stalkImage]; exact Iff.rfl
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_point_stalkToField_iff (x : S) (t : S.presheaf.stalk x) :
     IsUnitIn (M.point x) (stalkToField M x t) ↔ IsUnit t := by
   have h1 := NormalAffineChart.isUnitIn_coe_iff (R := M.point x) (stalkEquivImage M x t)
@@ -53,6 +54,7 @@ theorem isUnitIn_point_stalkToField_iff (x : S) (t : S.presheaf.stalk x) :
 instance instIsLocalRingPoint (x : S) : IsLocalRing (M.point x) :=
   (stalkEquivImage M x).isLocalRing
 
+omit [FaithfulSMul k K] in
 theorem chartOfOpen_le_point (U : S.Opens) (x : S) (hx : x ∈ U) : chartOfOpen M U (genericPoint_mem hx) ≤ M.point x := by
   intro z hz
   obtain ⟨a, rfl⟩ := (mem_chartOfOpen_iff M).1 hz
@@ -108,6 +110,7 @@ theorem exists_mem_eq_point_of_mem_spec {U : S.Opens} (hU : IsAffineOpen U) (h :
   rw [this, not_not]
   exact Iff.rfl
 
+omit [FaithfulSMul k K] in
 theorem isFractionField_chartOfOpen {U : S.Opens} (hU : IsAffineOpen U) (h : genericPoint S ∈ U) : IsFractionField (chartOfOpen M U h) := by
   have : Nonempty U := ⟨⟨_, h⟩⟩
   have := functionField_isFractionRing_of_isAffineOpen S U hU

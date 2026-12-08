@@ -117,6 +117,7 @@ theorem exists_sub_sum_pow_mul_approx (hσ0 : ∀ x, ‖σ0 x‖₊ = v x) (O : 
       rw [gaussNorm_mul_of_le_radius h O.rpos O.rle (A.pow_mem hWA M) x.2] at h2
       exact (mul_le_mul' le_rfl h4).trans h2
 
+omit [CompleteSpace F] in
 theorem exists_nnnorm_sub_sum_pow_mul_lt (hσ0 : ∀ x, ‖σ0 x‖₊ = v x) (O : IsResidueLift h σ0 ρ' jH) (g : A) {ε : ℝ≥0} (hε : 0 < ε) :
     ∃ (M : ℕ) (ys : ℕ → A ⧸ residueZeroIdeal h), ‖σ0 g - ∑ i ∈ Finset.range M, σ0 W ^ i * jH (ys i)‖₊ < ε := by
   have hN'pos : 0 < Desingularization.LogResolution.AlgClosedValuedFields.gaussNorm v θ ρ' W := lt_of_le_of_lt zero_le O.Wlt

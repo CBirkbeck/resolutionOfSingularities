@@ -122,6 +122,7 @@ theorem charP_mvPowerSeries : CharP (MvPowerSeries τ P) p := by
   have := congrArg (constantCoeff (σ := τ) (R := P)) h
   simpa [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.algebraMap_mvPowerSeries_eq_C] using this
 
+omit [IsUltrametricDist P] in
 theorem eq_C_of_pBasis {E : Type u} [Field E] {j : ℕ} (u : Fin j → E)
     (hpb : ∀ x : E, ∃ a : (Fin j → Fin p) → E, x = ∑ I, (∏ m, u m ^ (I m : ℕ)) * a I ^ p)
     (ι : E →+* P) (Λ : E →+* MvPowerSeries τ P) (hu : ∀ i, Λ (u i) = C (ι (u i)))

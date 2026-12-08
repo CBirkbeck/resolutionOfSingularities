@@ -32,6 +32,7 @@ section
 variable {Λ : Type u} [CommRing Λ] {L L' : Type u} [Field L] [Algebra Λ L] [FaithfulSMul Λ L] [Field L'] [Algebra Λ L'] [FaithfulSMul Λ L']
   (η : Subalgebra Λ L) (ρ : η →ₐ[Λ] L')
 
+omit [FaithfulSMul Λ L] [FaithfulSMul Λ L'] in
 theorem isLocalSubalgebra_composite (hker : ∀ x : η, ρ x = 0 ↔ ¬ IsUnitIn η (x : L)) {O : Subalgebra Λ L'} (hO : IsLocalSubalgebra O) :
     IsLocalSubalgebra (composite η ρ O) := by
   intro z hz

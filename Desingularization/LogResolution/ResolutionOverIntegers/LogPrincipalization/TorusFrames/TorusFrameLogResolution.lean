@@ -35,12 +35,14 @@ theorem spanIn_pow_subset_of_mem {R : Subalgebra Λ K} {x y : K} (h : x ∈ span
   rw [mul_pow]
   exact CoherentIdeal.mul_mem_spanIn (pow_mem a.2 n) (CoherentIdeal.subset_spanIn R _ rfl)
 
+omit [FaithfulSMul Λ K] in
 theorem spanIn_pow_eq_of_spanIn_eq {R : Subalgebra Λ K} {x y : K} (h : spanIn R {x} = spanIn R {y}) (n : ℕ) :
     spanIn R {x ^ n} = spanIn R {y ^ n} := by
   apply Set.Subset.antisymm
   · exact spanIn_pow_subset_of_mem (h ▸ CoherentIdeal.subset_spanIn R _ rfl) n
   · exact spanIn_pow_subset_of_mem (h.symm ▸ CoherentIdeal.subset_spanIn R _ rfl) n
 
+omit [FaithfulSMul Λ K] in
 theorem mem_boundaryMonoid_of_eq_spanIn_pow {π : IdealSheaf Λ K} {R : Subalgebra Λ K} {T : K} {r₀ : ℕ} (hr : 0 < r₀) (hT : T ∈ R) (hT0 : T ≠ 0)
     (e : π R = spanIn R {T ^ r₀}) : T ∈ boundaryMonoid π R ∧ T ^ r₀ ∈ boundaryMonoid π R := by
   have hsub : spanIn R {T ^ r₀} ⊆ (R : Set K) :=

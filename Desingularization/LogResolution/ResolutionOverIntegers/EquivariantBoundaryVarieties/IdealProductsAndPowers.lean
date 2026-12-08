@@ -18,6 +18,7 @@ theorem exists_forall_ge_forall_mem_of_finite {ι : Type*} {s : Set ι} (hs : s.
     · exact h₁ m (le_of_max_le_left hm)
     · exact h₂ m (le_of_max_le_right hm) i hi
 
+omit [FaithfulSMul k K] in
 theorem idealMul_apply_eq_span_mul (I J : IdealSheaf k K) (R : Subalgebra k K) :
     idealMul I J R = ((span R (I R) * span R (J R) : Submodule R K) : Set K) := by
   rw [← span_idealMul le_rfl I J]

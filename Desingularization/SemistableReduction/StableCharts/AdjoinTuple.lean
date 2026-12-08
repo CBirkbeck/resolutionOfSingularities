@@ -32,6 +32,7 @@ theorem adjoinTuple_adjoinTuple (K₀ : IntermediateField k Ω) {j m : ℕ} (T :
   simp only [adjoinTuple]
   rw [sup_assoc, ← IntermediateField.adjoin_union, range_append]
 
+omit [IsUltrametricDist Ω] in
 theorem adjoinTuple_append_adjoinTuple (K₀ : IntermediateField k Ω) {j m s : ℕ} (T : Fin j → Ω) (b : Fin m → Ω) (u : Fin s → Ω) :
     adjoinTuple (adjoinTuple K₀ (Fin.append T b)) u = adjoinTuple (adjoinTuple K₀ T) (Fin.append b u) := by
   rw [← adjoinTuple_adjoinTuple, adjoinTuple_adjoinTuple (adjoinTuple K₀ T)]

@@ -38,6 +38,7 @@ theorem not_isUnitIn_supportImageRing (zz : ym.η) (hy : ym.ρ zz ∈ xm.η) (hb
     ¬ IsUnitIn (ambientLocalRingOverSupport ym xm w') (zz : S.KY) :=
   not_isUnitIn_preimage (x := zz) (mem_supportImageRing zz hy hb) (not_isUnitIn_preimage (x := ⟨_, hy⟩) (mem_preimage_of_mem (x := ⟨_, hy⟩) hb) ((w'.supp _ hb).1 h0))
 
+omit [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ] in
 theorem imageSupport_eq_of_mem_lifts (hag : AgreeOnGenericPoint ym xm) (hw' : w' ∈ XT.lifts j w₀) (hov : Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.PointOverResidue xm.η xm.ρ wH w')
     (hw'R : w'.R ∈ (XT.FX j).X) {RY : Subalgebra Λ S.KY} (hY : RY ∈ S.FY.X) (hle : RY ≤ ym.η)
     (hm : ∀ z : ym.η, (z : S.KY) ∈ RY → ym.ρ z ∈ wH.R ∧ (¬ IsUnitIn RY (z : S.KY) → ¬ IsUnitIn wH.R (ym.ρ z)))

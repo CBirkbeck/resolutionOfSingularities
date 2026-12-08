@@ -44,6 +44,7 @@ end
 section
 variable {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {μ : B.K} {N : ℕ}
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isOnWall_of_isPrincipalAt (L : LocalAlgebraInputs k) (C : NormCalculus k) (Fm : CubeTorusBallProperties k) (hc : IsOneVariableCube A B i μ N) {M : ℕ} {a b : Desingularization.LogRegularModels.IdealSheaf k A.K}
     (ha : A.IsStable a) (hb : A.IsStable b) {X : Desingularization.LogRegularModels.IdealSheaf k B.K} (hX : B.IsStable X) {u : B.Point} {w : A.Point} (hu : u ∈ B.F.tube B.space)
     (hr : IsRestriction i u w) (hwall : u.v μ ^ M * A.idealNorm b w = A.idealNorm a w) {R' : Subalgebra k B.K} (hc' : IsCenterOnNormalizedBlowup B.F X u R')

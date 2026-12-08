@@ -102,6 +102,7 @@ noncomputable def tower (hFN : FiniteNormalization k) (hOC : Desingularization.L
   | 0 => { T := K, X := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.CubeTowerFrames.levelZeroFrameOverBase hFN B }
   | i + 1 => succLevel hOC hsc (tower hFN hOC B hsc i)
 
+omit [IsLocalRing k] [CharZero k] in
 theorem isCubeOf_next (hCO : ToricExtensionDominatesUnique k) (hVa : VarietyProperties k) (hBa : ChartAxioms k) (hOC : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.CubeIsFrameOverBase k t)
     {B : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.SncBase k K} (hsc : BoundaryContainsParameters B.F t) {i : ℕ} (L : TowerLevel B i) :
     letI := ratFuncAlgebraGroundField (k := k) L.T; letI := ratFuncAlgebraFunctionField (K := K) L.T

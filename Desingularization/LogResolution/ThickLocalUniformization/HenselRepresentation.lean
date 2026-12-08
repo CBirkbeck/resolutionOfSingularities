@@ -92,6 +92,7 @@ theorem valuation_le_one_and_mem_preimageClosure_of_mem_adjoin [IsAlgClosed κ] 
       ⟨_, IsPresentedFunction.mul hGx hGy⟩, fun P s h => ?_⟩
     rw [map_mul, hxG P s h, hyG P s h]
 
+omit [Algebra k g] in
 theorem exists_pointOf_eq_mul_one_add_of_mem_adjoin [IsAlgClosed κ] (hv : ∀ f, v f = v' f) (hr : ∃ r : K, r ≠ 0 ∧ v' r < 1)
     (B : LetterSetup.GaussBase k κ v (rename Fin.castSucc (map v'.integer.subtype U₀))) {A : Finset K}
     {p e : ℕ} [Fact p.Prime] [CharP g p] (t : Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.TaylorDatum g p e) (hsA : ∀ b, algebraMap g K (t.s b) ∈ A)

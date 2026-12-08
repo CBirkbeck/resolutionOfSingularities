@@ -6,6 +6,7 @@ open scoped Pointwise
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem weightZeroIdealIsCoherent_of_gradingProperties (hB : SubalgebraSpectrumProperties k) (hV : NormalVarietyProperties k) (hI : CoherentIdealProperties k) (hN : NormalizedBlowupChartDescription k) (hIc : IntegralClosureProperties k) (hGr : GradingProperties k)
     (hNF : NormalizationFinite k) (hNI : NormalizationInvariant k) (hMG : ExistsMuPowerGrading k) (hGL : MuInvariantChartDescends k) (hQU : WallQuotientLiesOverOpen k) : WallValuations.WeightZeroIdealIsCoherent k := by
   intro A B i μ N M a b Ξ hc hM ha hb hΞ

@@ -167,6 +167,7 @@ variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [Field K'] [Alge
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 variable {V : PerfectCompleteValuation p O} {m : ℕ} {t : Fin m → k}
 
+omit [FaithfulSMul k K'] in
 theorem exists_common_isCentredAt_restrict_of_inBall (hB : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ChartAxioms k) (hPF : ValuativePointProperties k) (hCy : UntiltFieldIsValued V) {F₀ : EquivariantBoundaryVariety k K 0}
     {P Q : UntiltPoint V k K' t} {wP wQ : LocalSeminorm k K'} (hPw : P.LiesOver wP) (hQw : Q.LiesOver wQ) {r : NNReal}
     (hb : InBall (p := p) (π := F₀.π) (U := F₀.X) (IsScalarTower.toAlgHom k K K') P Q r false) :

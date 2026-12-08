@@ -279,6 +279,7 @@ theorem gaussSection_of_residueIndependent (p : ℕ) [Fact p.Prime] : GaussSecti
   rw [norm_mul, hπ, toAdd_ofAdd]
   exact le_ciSup (f := fun i => ‖(a i : N)‖ * Real.exp (γ i)) (Finite.bddAbove_range _) i
 
+omit [IsUltrametricDist N] in
 theorem norm_eval_normalized_eq_one_of_isGaussSection (M : Subfield N) (π : Multiplicative ℝ →* Nˣ)
     (F' : Subfield N) {r : ℕ} (x'' : Fin r → N) (hSubfieldLe : F' ≤ M) (hxM : ∀ l, x'' l ∈ M)
     (hF : ∀ f ∈ F', f ≠ 0 → ‖f‖ = 1) (hx0 : ∀ l, x'' l ≠ 0)

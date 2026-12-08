@@ -361,6 +361,7 @@ theorem closure_le_monomialFractions_of_isDenRefinement {κ : Subfield Ω} {l : 
   · rintro _ rfl
     exact mem_monomialFractions_of_mem R hw x hx0 A (Subring.subset_closure (Or.inr rfl))
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem exists_eq_div_of_isDenRefinement_of_eq_div_unit_mul_pow {κ : Subfield Ω} {l : IntermediateField κ Ω} (S0 Sp : CoordinateChart p w κ l)
     (href : S0.IsDenRefinement p w Sp) (R : Subring Ω) (hw : ∀ y : R, w (y : Ω) ≤ 1) {r : ℕ} (x : Fin r → Ω)
     (hx0 : ∀ i, x i ≠ 0) (hSpR : (Sp.ambientSubring : Set Ω) ⊆ R) (hunitR : ∀ e ∈ R, w e = 1 → e⁻¹ ∈ R)

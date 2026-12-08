@@ -73,6 +73,7 @@ theorem eval_eq_sum_range_of_degree_lt {F : K[X]} {d : ℕ} (hd : F.degree < d) 
   · exact eval_eq_sum_range' (by
       rw [degree_eq_natDegree h0] at hd; exact_mod_cast hd) θ
 
+omit [IsUltrametricDist K] in
 theorem exists_eval_eq_of_mem_adjoin_root (H : Subfield K) {μ : K[X]} (hm : μ.Monic) (hμH : CoeffsMem H μ) {θ : K}
     (h0 : μ.eval θ = 0) :
     ∀ z ∈ H ⊔ Subfield.closure {θ}, ∃ F : K[X], CoeffsMem H F ∧ F.degree < μ.natDegree ∧ F.eval θ = z := by

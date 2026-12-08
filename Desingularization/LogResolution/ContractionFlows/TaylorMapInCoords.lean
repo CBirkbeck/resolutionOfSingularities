@@ -42,6 +42,7 @@ noncomputable def taylorInverseCoords : Fin j → MvPowerSeries (Fin j) (Desingu
 
 variable {β}
 
+omit [IsUltrametricDist P] in
 lemma constantCoeff_taylorInverseCoords_and_subst_eq_X (hJ : Desingularization.NonarchimedeanAnalysis.Polydisc.HasConstantNorm (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian β)) :
     (∀ m, constantCoeff (taylorInverseCoords β m) = 0) ∧ ∀ m, subst (taylorInverseCoords β) (taylorDifference β m) = X m :=
   Desingularization.NilpotentDerivations.OrderIdeals.constantCoeff_compInverse_eq_zero_and_subst_eq_X (constantCoeff_taylorDifference β) (coeff_single_taylorDifference β) (jacobianMatrix_mul_jacobianRightInverse hJ)

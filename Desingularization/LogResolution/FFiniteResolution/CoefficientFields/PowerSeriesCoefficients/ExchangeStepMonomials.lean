@@ -608,6 +608,7 @@ theorem mem_adicCompletion_of_tendsto_series {κ' : Subfield Ω} {N : ℕ} {τ :
     exact regularLocalChartData_valuation_prod_lt_one d
   exact AdicCompletionSeries.series_mem_adicCompletion w d.R.toSubring hwS hc hI μS hμI e he F hF
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem tail_div_boundaryProd_pow_mem_adicCompletion {κ' : Subfield Ω} {N : ℕ} {τ : Fin N → Ω} (d : RegularLocalChartData p w κ' τ) (a : ℕ → Ω)
     (ha : ∀ i, a i ∈ adicCompletion w d.R.toSubring) (ε : Ω) (hεμ : ε / d.boundaryProd ∈ adicCompletion w d.R.toSubring) (s : Ω)
     (hs : ValuationHasSum w (fun i => a i * ε ^ i) s) (J : ℕ) :

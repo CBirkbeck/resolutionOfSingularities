@@ -166,6 +166,7 @@ theorem exists_sub_mem_verschiebungIdeal_of_cauchy (f : ℕ → WittVector p R) 
   rw [coeff_mk]
   exact ((sub_mem_verschiebungIdeal_iff.1 (hf i n (by omega))) i (Nat.lt_succ_self i)).symm
 
+omit [CharP R p] in
 theorem sub_mem_verschiebungIdeal_of_le_of_succ (f : ℕ → WittVector p R) (hf : ∀ n, f (n + 1) - f n ∈ verschiebungIdeal p R (n + 1)) :
     ∀ n m, n ≤ m → f m - f n ∈ verschiebungIdeal p R (n + 1) := by
   intro n m hnm

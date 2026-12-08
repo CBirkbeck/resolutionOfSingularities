@@ -66,6 +66,7 @@ theorem valuation_lt_of_not_mem_spanIn {O : Subalgebra k K} (h : IsValuationSuba
   have e : f = (⟨f / x, hO⟩ : O) • x := by rw [smul_eq_coe_mul]; simp [div_mul_cancel₀ _ x0]
   rw [e]; exact (Submodule.span O I).smul_mem _ (subset_span hx)
 
+omit [FaithfulSMul k K] in
 theorem mem_spanIn_of_mem_idealIntegralClosure {R : Subalgebra k K} {I : Set K} {f : K} (hf : f ∈ idealIntegralClosure R I) {O : Subalgebra k K}
     (h : IsValuationSubalgebra O) (hRO : R ≤ O) : f ∈ spanIn O I := by
   by_contra hn

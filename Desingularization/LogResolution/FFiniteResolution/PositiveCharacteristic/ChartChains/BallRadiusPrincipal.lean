@@ -8,6 +8,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem maxDerivNorm_mul_pow_le_iff (hL : BallAppending.CommutativeAlgebraHypotheses k) (hC : BallAppending.OrderCalculus k) (A : LocalizedFrame k) {t W₁ : IdealSheaf k A.K} {D : ℕ → IdealSheaf k A.K} {d : ℕ → ℕ}
     (ht : A.IsStable t) (hW₁ : A.IsStable W₁) (hD : ∀ n, A.IsStable (D n))
     (hDd : ∀ n, ∀ w ∈ A.F.tube A.space, IsLogRegularAtCenter A.F t w → A.idealNorm (D n) w = A.idealNorm t w ^ d n * maxDerivNorm A.F t W₁ n w)

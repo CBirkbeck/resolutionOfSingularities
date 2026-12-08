@@ -70,6 +70,7 @@ lemma IsSecondOrderPerturbation.mul (hπ : ‖π‖ ≤ 1) {x y x' y' : Desingul
   · rw [Derivation.leibniz, smul_eq_mul, smul_eq_mul, map_pow]
     ring
 
+omit [IsUltrametricDist P] in
 lemma IsSecondOrderPerturbation.one : IsSecondOrderPerturbation τ π (1 : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) 1 :=
   ⟨Desingularization.NonarchimedeanAnalysis.IntegralPerturbation.hasIntegralCoeffs_one, by rw [Derivation.map_one_eq_zero]; exact fun I => by simp, 0, fun I => by simp,
     by rw [Derivation.map_one_eq_zero]; ring⟩

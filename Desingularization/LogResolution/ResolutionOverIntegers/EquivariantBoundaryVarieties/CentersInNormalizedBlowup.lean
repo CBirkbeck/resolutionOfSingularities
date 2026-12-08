@@ -18,11 +18,13 @@ theorem exists_finite_generators_of_isCoherentIdeal {W : PointSpace k K} (hW : F
   obtain ⟨p, -, rfl⟩ := b
   exact le_localizationAt A p
 
+omit [FaithfulSMul k K] in
 theorem subset_of_isCoherentIdeal {W : PointSpace k K} (hW : F.G.IsCoveredByHomogeneousCharts W) {J} (hJ : IsCoherentIdeal W J) {R} (hR : R ∈ W) : J R ⊆ R := by
   obtain ⟨T, -, a, -, e⟩ := exists_finite_generators_of_isCoherentIdeal hW hJ hR
   rw [e]
   exact mem_of_mem_span_of_subset a
 
+omit [FaithfulSMul k K] in
 theorem spanIn_eq_of_isCoherentIdeal {W : PointSpace k K} (hW : F.G.IsCoveredByHomogeneousCharts W) {J} (hJ : IsCoherentIdeal W J) {R} (hR : R ∈ W) :
     spanIn R (J R) = J R := by
   obtain ⟨T, -, a, -, e⟩ := exists_finite_generators_of_isCoherentIdeal hW hJ hR

@@ -45,6 +45,7 @@ theorem IsTrueOnHomogeneousBasicOpenNhd.forall_mem {ι : Type*} (s : Finset ι) 
     · exact hR.1
     · exact hR.2 i hi'
 
+omit [FaithfulSMul Λ K] in
 theorem IsTrueOnHomogeneousBasicOpenNhd.forall_of_fintype {ι : Type*} [Fintype ι] {Φ : ι → Subalgebra Λ K → Prop} (h : ∀ i, IsTrueOnHomogeneousBasicOpenNhd G A R (Φ i)) :
     IsTrueOnHomogeneousBasicOpenNhd G A R (fun R' => ∀ i, Φ i R') :=
   (IsTrueOnHomogeneousBasicOpenNhd.forall_mem Finset.univ fun i _ => h i).mono fun _ _ hR i => hR i (Finset.mem_univ i)

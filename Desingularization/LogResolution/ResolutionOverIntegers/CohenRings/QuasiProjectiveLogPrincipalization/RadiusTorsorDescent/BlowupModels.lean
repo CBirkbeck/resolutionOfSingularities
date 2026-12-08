@@ -141,6 +141,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   · rw [Submodule.span_le, Set.singleton_subset_iff]
     exact Submodule.subset_span ⟨R, hR, hd, R.one_mem⟩
 
+omit [IsLocalRing k] [CharZero k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.BlowupCenterLevels.exists_isCenter_mem_normalizedBlowup (hCy : UntiltFieldIsValued Vp) (hW : F.IsBlowupModel W) (hYW : IsOpenSubspace Y W) (hinv : F.G.IsCoveredByHomogeneousCharts Y)
     {I : IdealSheaf k K} (hI : F.IsAdmissibleIdeal Y I) {P : UntiltPoint Vp k K tt} (hP : P ∈ Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.boundaryPoints (Vp := Vp) (t := tt) F Y) :
     ∃ R ∈ normalizedBlowup Y I, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsCenter P R := by

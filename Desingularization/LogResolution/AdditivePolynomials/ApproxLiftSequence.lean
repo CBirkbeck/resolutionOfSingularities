@@ -122,6 +122,7 @@ omit [CharP P p] in
 theorem IsApproxLift.inUnitBall_pBasisCoeff {y : P} (hy : InUnitBall A y) (I : Fin s → Fin p) : InUnitBall A (pBasisCoeff p A z y I) :=
   Desingularization.LogResolution.AnalyticFrames.PBasisDigits.inUnitBall_pBasisCoeff H.pb hy I (Fact.out : p.Prime).ne_zero
 
+omit [CharP P p] in
 theorem IsApproxLift.approxLift_mem_and_coeffNormLe_one (n : ℕ) {y : P} (hy : InUnitBall A y) :
     approxLift p A z zs φ₁ n y ∈ restrictedSubring N ∧ CoeffNormLe 1 (approxLift p A z zs φ₁ n y) := by
   induction n generalizing y with

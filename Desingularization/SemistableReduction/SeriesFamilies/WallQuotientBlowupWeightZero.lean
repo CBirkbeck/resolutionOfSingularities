@@ -5,6 +5,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem wallQuotientMemBlowupWeightZero_of_theories (hB : SubalgebraSpectrumProperties k) (hI : CoherentIdealProperties k) (hV : NormalVarietyProperties k) (hN : NormalizedBlowupChartDescription k) (hGrad : GradingProperties k) (hNF : NormalizationFinite k)
     (hNI : NormalizationInvariant k) (hMu : ExistsMuPowerGrading k) (hGL : MuInvariantChartDescends k) (hWP : WallIdealsPrincipal k) (hQU : WallQuotientLiesOverOpen k) : WallValuations.WallQuotientMemBlowupWeightZero k := by
   intro A B i μ N M a b Ξ hc hM ha hb hΞ R' hR' R₀ hR₀ hdq

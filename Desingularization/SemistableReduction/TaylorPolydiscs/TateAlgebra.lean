@@ -61,6 +61,7 @@ omit [IsUltrametricDist P] in
 lemma isRestricted_X (m : σ) : Desingularization.NonarchimedeanAnalysis.IsRestricted (X m : MvPowerSeries σ P) := by
   have := isRestricted_coe (σ := σ) (P := P) (MvPolynomial.X m); simpa using this
 
+omit [IsUltrametricDist P] in
 lemma isRestricted_one : Desingularization.NonarchimedeanAnalysis.IsRestricted (1 : MvPowerSeries σ P) := by simpa using isRestricted_C (σ := σ) (1 : P)
 
 lemma isRestricted_mul {f g : MvPowerSeries σ P} (hf : Desingularization.NonarchimedeanAnalysis.IsRestricted f) (hg : Desingularization.NonarchimedeanAnalysis.IsRestricted g) : Desingularization.NonarchimedeanAnalysis.IsRestricted (f * g) := by

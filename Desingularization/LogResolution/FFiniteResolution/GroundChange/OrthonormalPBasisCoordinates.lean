@@ -194,6 +194,7 @@ omit [Fact (Nat.Prime p)] in
 private lemma taylorRestriction_sub (T : HullSetting p η n n' j m G) (x y : T.KK) : T.taylorRestriction (x - y) = T.taylorRestriction x - T.taylorRestriction y := by
   simp only [HullSetting.taylorRestriction, map_sub, subst_sub (hasSubst_lift T)]
 
+omit [Fact (Nat.Prime p)] in
 private lemma taylorRestriction_neg (T : HullSetting p η n n' j m G) (x : T.KK) : T.taylorRestriction (-x) = -T.taylorRestriction x := by
   have := taylorRestriction_sub T 0 x
   simp only [zero_sub] at this

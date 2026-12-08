@@ -65,6 +65,7 @@ theorem isCoherentIdeal_integralClosureMulPow (L : CommutativeAlgebraHypotheses 
   have hS := (FC.stability.icl_rad B.c B.F.var B.F.inv hEqv hInv).1
   exact ⟨hS.1, L.iclInv hM.1.1 hM.1.2.1, hS.2⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_pow_mul_monomial_mem_integralClosureMulPow (L : CommutativeAlgebraHypotheses k) (Fm : FamilyProperties k) (hc : IsCube A B i v N) {Ξ : IdealSheaf k B.K} (hΞ : B.IsStable Ξ) (n : ℕ) :
     ∃ K : ℕ, ∀ R ∈ A.space, ∀ p ∈ A.F.π R, ∀ R'' ∈ B.space, R.map i ≤ R'' → ∀ d : ι → ℕ,
       i (p ^ K) * ∏ t, v t ^ d t ∈ integralClosureMulPow B Ξ v n R'' := by

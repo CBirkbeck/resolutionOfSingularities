@@ -7,6 +7,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem codimLEAtNonunitCenter_of_ballProperties (hb : BirationalAlgebra.SubalgebraSpectrumProperties k) (hM : BirationalAlgebra.NormalizedBlowupModelProperties k) (hch : PresentationChainWordProperties k) (htor : HasTorusPresentations k) (hA : CoeffSpanProperties k)
     (hadd : RankInAppendTranscendental k) (h1 : BallRankConditions.RankConditionAtBallPoint k) (h2 : BallRankConditions.RankConditionTransportToCube k) (h3 : BallRankConditions.BallPresentationCoeffSmall k) (h5 : BallRankConditions.BallAddsIndependentPair k) :
     CodimLEAtNonunitCenter k := by

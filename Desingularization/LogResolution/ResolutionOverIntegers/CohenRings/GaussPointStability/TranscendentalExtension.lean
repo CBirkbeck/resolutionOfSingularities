@@ -52,6 +52,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
 
 abbrev _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.CubeExtensionSubalgebra.evalLocalization (P : UntiltPoint V k K' tΛ) [IsDomain (UntiltRing V P.ξ)] (t : UntiltField V P.ξ) := Localization (evalNonvanishingSubmonoid P t)
 
+omit [Algebra k K''] [IsScalarTower k K' K''] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.CubeExtensionSubalgebra.evalAtElement_ne_zero (P : UntiltPoint V k K' tΛ) [IsDomain (UntiltRing V P.ξ)] (T : K'') (hT : Transcendental K' T) (t : UntiltField V P.ξ) (g : evalNonvanishingSubmonoid P t) :
     evalAtElement P T g ≠ 0 := by
   intro h

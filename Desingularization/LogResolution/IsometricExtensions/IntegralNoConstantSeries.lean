@@ -47,6 +47,7 @@ theorem evalTsum_map_subst (hι : IsIsometric ι) {W : Fin j → Desingularizati
   rw [map_subst hW.hasSubst, subst_eq_comp (isIntegralNoConstant_map ι hι hW)]
   exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_comp ((isIntegralNoConstant_map ι hι hW).isAdmissibleSubst h0) h0 h1 hρ (hasBoundedCoeffs_map ι hι hF)
 
+omit [CompleteSpace H] in
 lemma norm_evalTsum_le {W : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j H} (hW : IsIntegralNoConstant W) {ρ : ℝ} (h0 : 0 ≤ ρ) (h1 : ρ ≤ 1)
     {e : Fin j → H} (he : ∀ m, ‖e m‖ ≤ ρ) (m : Fin j) : ‖Desingularization.NonarchimedeanAnalysis.evalTsum e (W m)‖ ≤ ρ :=
   Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_evalTsum_apply_le (hW.isAdmissibleSubst h0) h0 h1 he m
@@ -159,6 +160,7 @@ lemma coeff_rescale_const (c : H) (G : Desingularization.NonarchimedeanAnalysis.
     coeff I (rescale (fun _ => c) G) = c ^ I.degree * coeff I G := by
   rw [coeff_rescale, prod_const_pow]
 
+omit [IsUltrametricDist H] in
 lemma evalTsum_const_mul (c : H) (y : Fin j → H) (G : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j H) :
     Desingularization.NonarchimedeanAnalysis.evalTsum (fun m => c * y m) G = Desingularization.NonarchimedeanAnalysis.evalTsum y (rescale (fun _ => c) G) := by
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_eq, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_eq]

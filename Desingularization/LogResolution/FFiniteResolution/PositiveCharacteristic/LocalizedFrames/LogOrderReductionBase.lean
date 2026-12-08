@@ -21,6 +21,7 @@ theorem isDominatedAt_self (C : OrderCalculus k) {A : LocalizedFrame k} {s a : I
     (hw : w ∈ A.F.tube A.space) (h : A.IsDominatedAt s a w) : A.IsDominatedAt s s w :=
   ((C.see.ops A s a a hs.1 ha.1 ha.1 w hw).2.2.2.2.2 (isLogRegularAtCenter_of_isDominatedAt C hs ha hw h)).1
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem pointwiseLogOrderReductionAt_of_isDominatedAt_self (C : OrderCalculus k) (A : LocalizedFrame k) (ν : ℕ)
     (H : ∀ (a I s : IdealSheaf k A.K), A.IsStable a → A.IsStable I → A.IsStable s → ∀ w ∈ A.F.normalizedTube, A.IsDominatedAt s a w →
       maxDerivNorm A.F s I ν w = ballSup A.F s I 1 w → A.IsDominatedAt s I w) : A.PointwiseLogOrderReduction ν := by

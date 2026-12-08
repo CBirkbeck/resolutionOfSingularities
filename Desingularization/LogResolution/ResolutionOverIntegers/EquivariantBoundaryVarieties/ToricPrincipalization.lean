@@ -20,6 +20,7 @@ theorem isMonomialIdealAt_listProdIdeal {X : PointSpace k K} {π₀ : IdealSheaf
   | J :: Js, h => isMonomialIdealAt_idealMul (h J (List.mem_cons.2 (Or.inl rfl)))
       (isMonomialIdealAt_listProdIdeal hX hπ Js (fun J' hJ' => h J' (List.mem_cons.2 (Or.inr hJ'))))
 
+omit [FaithfulSMul k K] in
 theorem isPrincipalAt_listProdIdeal {R : Subalgebra k K} :
     ∀ Js : List (IdealSheaf k K), (∀ J ∈ Js, IsPrincipalAt J R) → IsPrincipalAt (listProdIdeal Js) R
   | [], _ => ⟨1, (spanIn_singleton_one R).symm⟩

@@ -96,6 +96,7 @@ lemma exists_generator_isUnitMultiple_of_mem_normalizedBlowup (hK : Preservation
   · have h1 := hInvN.2.2 m hm R' hR' p hpm g hgmem
     rwa [hg] at h1
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 lemma preserves_mulIdeal_pullback_torificIdeal (hK : PreservationProperties k) (hS : PowerSeriesMapProperties k) (hB : SubalgebraSpecProperties k) (hV : VarietyProperties k) (hNormalizedBlowupProperties : NormalizedBlowupProperties k) (hIdealSheafProperties : IdealSheafProperties k)
     (hIcl : IntegralClosureProperties k) (hStab : StabilityProperties k) (hTor : TorusPresentationProperties k) (hCF : CubeProperties k) (hChF : ChainProperties k)
     {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {μ : B.K} {N M : ℕ} {a b : IdealSheaf k A.K} {Ξ : IdealSheaf k B.K}

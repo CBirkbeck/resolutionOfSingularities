@@ -12,6 +12,7 @@ variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos 
 variable {K K' : Type u} [Field K] [Algebra k K] [Field K'] [Algebra k K']
 variable (i : K →ₐ[k] K')
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem preserves_adjoin_image_union_of_preserves (hSA : PowerSeriesMapProperties k) (hK : PreservationProperties k) {σ υ : Type} [Finite σ] {R : Subalgebra k K} {q₀ : PowerSeriesHom k K σ}
     (hq0 : Preserves q₀ (R : Set K)) {p : K} (hps : IsUnitMultiple (R : Set K) q₀ p) (v : υ → K') (N : υ → ℕ)
     (hv0 : ∀ a, v a ≠ 0) (q : PowerSeriesHom k K' (σ ⊕ υ)) (hqi : ∀ f, q (i f) = renameInlMap i σ υ (q₀ f))

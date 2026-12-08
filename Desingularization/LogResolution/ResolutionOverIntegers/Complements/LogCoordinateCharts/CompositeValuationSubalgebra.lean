@@ -28,6 +28,7 @@ theorem isUnitIn_composite (hker : ∀ x : η, ρ x = 0 ↔ ¬ IsUnitIn η (x : 
   refine ⟨(mem_composite η ρ).2 ⟨x, h.1, rfl⟩, hxu.2.1, (mem_composite η ρ).2 ⟨y, ?_, rfl⟩⟩
   rw [eq_inv_of_mul_eq_one_right hρ]; exact h.2.2
 
+omit [FaithfulSMul Λ L] [FaithfulSMul Λ L'] in
 theorem isLocalSubalgebra_composite_of_isValuationSubalgebra (hker : ∀ x : η, ρ x = 0 ↔ ¬ IsUnitIn η (x : L)) {O : Subalgebra Λ L'} (hO : IsValuationSubalgebra O) :
     IsLocalSubalgebra (composite η ρ O) := by
   intro z hz

@@ -172,6 +172,7 @@ variable {P E : Type*} [NormedField P] [IsUltrametricDist P] [NormedField E] [Is
   [Algebra P E] (hE : ∀ c : P, ‖algebraMap P E c‖ = ‖c‖)
 include hE
 
+omit [IsUltrametricDist P] in
 theorem exists_isOrthonormal_extension_span (hsph : Desingularization.AbsorbingWords.SphericallyComplete P) (hon : ∀ r : ℝ, 0 ≤ r → ∃ a : P, ‖a‖ = r)
     {a : ℕ} (u : Fin a → E) (hu : IsOrthonormal (P := P) u) :
     ∀ (m : ℕ) (y : Fin m → E), ∃ (b : ℕ) (w : Fin b → E), IsOrthonormal (P := P) (Sum.elim u w) ∧

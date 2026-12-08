@@ -7,6 +7,7 @@ namespace Desingularization.LogResolution.FiberSystems.DerivativeDefect
 section
 variable {p : ℕ} {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] (G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p j P)
 
+omit [IsUltrametricDist P] in
 theorem nonempty_towerLevel (hN : UltrametricInverseFunction.{u}) (β : Fin j → G.O) (Kh : Subfield G.E) (γ : ℝ) (hγ0 : 0 < γ)
     (r : ℕ) (w : Fin j → G.O) (htow : IsArtinSchreierTower p r fun m => (w m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P))
     (σ : G.E →+* G.E) (hsig : IsTowerFieldMap G w σ) (hdeg : Module.finrank σ.fieldRange G.E = p ^ r)

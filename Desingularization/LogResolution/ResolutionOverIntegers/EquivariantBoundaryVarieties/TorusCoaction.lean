@@ -105,6 +105,7 @@ theorem exists_polynomial_coaction_sum_eq (M : ℕ) (s : Finset (Fin j → ℤ))
       simp
 
 open Classical in
+omit [FaithfulSMul k K] in
 theorem exists_polynomial_coaction_eq (r : HomogeneousDirectSum G) (M : ℕ) (hM : ∀ l ∈ r.support, ∀ i, -(M : ℤ) ≤ l i) :
     ∃ p : MvPolynomial (Fin j) K, algebraMap _ (RationalFunctionField K j) p = laurentMonomial (constDegree M) * coaction G r ∧
       (∀ m, p.coeff m = ((r (expToDegree m - constDegree M) : G.pc _) : K)) ∧ eval (fun _ => (1 : K)) p = Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationInvariant.coeRingHom G r := by

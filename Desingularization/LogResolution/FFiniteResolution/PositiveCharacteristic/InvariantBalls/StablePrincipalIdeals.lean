@@ -46,6 +46,7 @@ theorem pullback_pullbackIdeal_eq_spanIn_image (L : CommutativeAlgebraHypotheses
   have := L.var.dom_eq A.F.var h₀' h₀ (isLocalSubalgebra_comap i hz) (dominates_comap i (dominates_trans hd d₀')) (dominates_comap i hd0)
   subst this; rfl
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem boundaryIdeal_eq_spanIn_image_of_isCube (L : CommutativeAlgebraHypotheses k) (hc : IsCube A B i v N) {z : Subalgebra k B.K} (hz : BirationalSubalgebras.IsLocalSubalgebra z) {R₁}
     (h₁ : R₁ ∈ B.space) (hd : Dominates z R₁) {R₀} (h₀ : R₀ ∈ A.space) (hd0 : Dominates z (R₀.map i)) :
     B.boundaryIdeal z = spanIn z (i '' A.F.π R₀) := by
@@ -58,6 +59,7 @@ theorem boundaryIdeal_eq_spanIn_image_of_isCube (L : CommutativeAlgebraHypothese
     · simpa [hc.π_eq R hR] using hf
   rw [e]; exact pullback_pullbackIdeal_eq_spanIn_image L hc hz h₁ hd h₀ hd0 _
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem boundaryIdeal_subset (L : CommutativeAlgebraHypotheses k) {z : Subalgebra k B.K} (hz : BirationalSubalgebras.IsLocalSubalgebra z) {R₁} (h₁ : R₁ ∈ B.space)
     (hd : Dominates z R₁) : B.boundaryIdeal z ⊆ z := by
   rw [show B.boundaryIdeal z = spanIn z (B.F.π R₁) from L.idls.pull_at B.F.var h₁ hz hd]
@@ -108,10 +110,12 @@ theorem isStable_principalIdeal_pow (C : OrderCalculus k) {a : B.K} (ha : B.IsSt
   | zero => rw [pow_zero]; exact isStable_principalIdeal_one C
   | succ n ih => rw [pow_succ]; exact isStable_principalIdeal_mul C ih ha
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStable_principalIdeal_prod_pow_vars (Fm : FamilyProperties k) (C : OrderCalculus k) (hc : IsCube A B i v N) (e : ι → ℕ) : B.IsStable (principalIdeal (∏ t, v t ^ e t)) :=
   Finset.prod_induction _ (fun x => B.IsStable (principalIdeal x)) (fun _ _ => isStable_principalIdeal_mul C) (isStable_principalIdeal_one C)
     (fun t _ => isStable_principalIdeal_pow C ((Fm.cubeProperties A B i ι v N hc).2.2.2.2.2.1 t).1 (e t))
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem mem_monomials_of_pullback_eq_spanIn_singleton (L : CommutativeAlgebraHypotheses k) {J : IdealSheaf k A.K} (hJ : A.F.IsAdmissibleIdeal A.space J) {y : Subalgebra k A.K} (hy : BirationalSubalgebras.IsLocalSubalgebra y)
     {R₀} (h₀ : R₀ ∈ A.space) (hy0 : Dominates y R₀) {b : A.K} (hb : pullback A.space J y = spanIn y {b}) (hb0 : b ≠ 0) :
     b ∈ monomials A.boundaryIdeal y := by

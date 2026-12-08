@@ -56,6 +56,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   rw [← residueMap_inv e hu]
   exact residueMap_mem_of_mem_liftSubalgebra e (x := ⟨_, hi⟩) h.2.2
 
+omit [IsDomain Λ] [IsNoetherianRing Λ] [CharZero Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.StrictTransform.adjoin_div_le_imageSubalgebra (e : Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.ClosedEmbedding F FY) {J : IdealSheaf Λ KY} {R0 R1 : Subalgebra Λ KY} (hR0 : R0 ∈ FY.X)
     (hle0 : R0 ≤ e.η) (hR01 : R0 ≤ R1) (hR1 : R1 ≤ e.η) (j0 : e.η) (hu : IsUnitIn e.η (j0 : KY))
     (hdiv : ∀ f ∈ J R0, f / (j0 : KY) ∈ R1) :
@@ -70,6 +71,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     rw [← residueMap_div e x j0 hu (hR1 hq)]
     exact residueMap_mem_imageSubalgebra e _ hq
 
+omit [IsDomain Λ] [IsNoetherianRing Λ] [CharZero Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.StrictTransform.imageSubalgebra_adjoin_div_le (e : Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.ClosedEmbedding F FY) {J : IdealSheaf Λ KY} (hJ : IsCoherentIdeal FY.X J) {R0 : Subalgebra Λ KY} (hR0 : R0 ∈ FY.X)
     (hle0 : R0 ≤ e.η) (j0 : e.η) (hu : IsUnitIn e.η (j0 : KY))
     (hB0 : Algebra.adjoin Λ ((R0 : Set KY) ∪ (fun f => f / (j0 : KY)) '' J R0) ≤ e.η) :

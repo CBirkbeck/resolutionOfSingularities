@@ -96,6 +96,7 @@ theorem span_maximalIdealGenerators {R : Subalgebra k K} [IsLocalRing R] {πR : 
   have h1 : (z : K) ∈ nonUnitsIn R ↔ ¬ IsUnitIn R z := ⟨fun h => h.2, fun h => ⟨z.2, h⟩⟩
   rw [← h1, C.maxl, spanIn, hG, ← spanIn, coe_mem_spanIn_iff]
 
+omit [FaithfulSMul k K] in
 theorem maximalIdealGenerators_mem_maximalIdeal {R : Subalgebra k K} [IsLocalRing R] {πR : Set K} (C : LogCoordinates R πR) (hS : IsPositiveOrthant C)
     (i : Fin C.r ⊕ Fin C.c) : maximalIdealGenerators C (boundaryEquation_mem C hS) i ∈ maximalIdeal R := by
   rw [← span_maximalIdealGenerators C hS]; exact Ideal.subset_span ⟨i, rfl⟩

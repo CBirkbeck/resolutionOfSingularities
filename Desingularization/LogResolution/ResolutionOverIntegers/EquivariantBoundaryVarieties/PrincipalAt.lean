@@ -24,6 +24,7 @@ theorem span_eq_singleton_of_eq_spanIn {X : IdealSheaf k K} {R : Subalgebra k K}
     span R (X R) = span R {a} := by
   rw [h]; unfold spanIn; rw [span_eq]
 
+omit [FaithfulSMul k K] in
 theorem isPrincipalAt_idealMul {X Y : IdealSheaf k K} {R : Subalgebra k K} (hX : IsPrincipalAt X R) (hY : IsPrincipalAt Y R) :
     IsPrincipalAt (idealMul X Y) R := by
   obtain ⟨a, ha⟩ := hX; obtain ⟨b, hb⟩ := hY

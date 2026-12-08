@@ -158,6 +158,7 @@ variable {p : ℕ} [Fact p.Prime]
 variable {Λ K₃ κ Kb : Type u} [CommRing Λ] [Field K₃] [Algebra Λ K₃] [FaithfulSMul Λ K₃] [Field κ] [Field Kb]
   [Algebra κ Kb] [FaithfulSMul κ Kb] {r : ℕ}
 
+omit [FaithfulSMul Λ K₃] [FaithfulSMul κ Kb] in
 theorem exists_surjective_ringHom_adjoinInverse_ker_eq_span (AA : Subalgebra Λ K₃) (AAb : Subalgebra κ Kb) (α : Fin r → ℕ) (X : Fin r → AA) (Xb : Fin r → AAb)
     (eκ : AA ⧸ Ideal.span {∏ i, X i ^ α i} ≃+* AAb ⧸ Ideal.span {∏ i, Xb i ^ α i}) (g : AA) (hb : AAb)
     (hg0 : (g : K₃) ≠ 0) (hb0 : (hb : Kb) ≠ 0) (hgb : eκ (Ideal.Quotient.mk _ g) = Ideal.Quotient.mk _ hb)

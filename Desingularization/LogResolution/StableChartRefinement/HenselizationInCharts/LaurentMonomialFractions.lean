@@ -80,9 +80,11 @@ theorem evalFraction_eq_of_eq_div {s : Ω} {a b : R} (hb : π b ≠ 0) (hs : s =
 omit [IsUltrametricDist Ω] in
 theorem isFractionDefinedAt_coe (r : R) : IsFractionDefinedAt π r := ⟨r, 1, by rw [map_one]; exact one_ne_zero, by simp⟩
 
+omit [IsUltrametricDist Ω] in
 theorem evalFraction_coe (r : R) : evalFraction π r = π r := by
   rw [evalFraction_eq_of_eq_div (a := r) (b := 1) (by rw [map_one]; exact one_ne_zero) (by simp), map_one, div_one]
 
+omit [IsUltrametricDist Ω] in
 theorem isFractionDefinedAt_add {s t : Ω} (hs : IsFractionDefinedAt π s) (ht : IsFractionDefinedAt π t) : IsFractionDefinedAt π (s + t) ∧ evalFraction π (s + t) = evalFraction π s + evalFraction π t := by
   obtain ⟨a, b, hb, rfl⟩ := hs
   obtain ⟨c, d, hd, rfl⟩ := ht
@@ -93,6 +95,7 @@ theorem isFractionDefinedAt_add {s t : Ω} (hs : IsFractionDefinedAt π s) (ht :
   rw [evalFraction_eq_of_eq_div hbd he, evalFraction_eq_of_eq_div hb rfl, evalFraction_eq_of_eq_div hd rfl]
   simp only [map_add, map_mul]; field_simp
 
+omit [IsUltrametricDist Ω] in
 theorem isFractionDefinedAt_mul {s t : Ω} (hs : IsFractionDefinedAt π s) (ht : IsFractionDefinedAt π t) : IsFractionDefinedAt π (s * t) ∧ evalFraction π (s * t) = evalFraction π s * evalFraction π t := by
   obtain ⟨a, b, hb, rfl⟩ := hs
   obtain ⟨c, d, hd, rfl⟩ := ht
@@ -103,6 +106,7 @@ theorem isFractionDefinedAt_mul {s t : Ω} (hs : IsFractionDefinedAt π s) (ht :
   rw [evalFraction_eq_of_eq_div hbd he, evalFraction_eq_of_eq_div hb rfl, evalFraction_eq_of_eq_div hd rfl]
   simp only [map_mul]; field_simp
 
+omit [IsUltrametricDist Ω] in
 theorem isFractionDefinedAt_div {s t : Ω} (hs : IsFractionDefinedAt π s) (ht : IsFractionDefinedAt π t) (h0 : evalFraction π t ≠ 0) :
     IsFractionDefinedAt π (s / t) ∧ evalFraction π (s / t) = evalFraction π s / evalFraction π t := by
   obtain ⟨a, b, hb, rfl⟩ := hs

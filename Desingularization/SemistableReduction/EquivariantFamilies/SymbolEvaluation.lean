@@ -73,6 +73,7 @@ theorem isHenselianFunctionWithResidue_eval₂Hom_symbols [CompleteSpace F] (I :
     rw [map_mul, h₁, ha, map_mul]
     simp [symbolEval]
 
+omit [IsUltrametricDist F] in
 theorem isHenselianFunctionWithResidue_evalSymbols [CompleteSpace F] (I : Ideal (MvPolynomial (Fin n) R)) (σB : Fin b → Fin n)
     (h : R → (MvPolynomial (Fin n) R →+* F) → F) (hh : ∀ c, Desingularization.HenselianFunctions.IsHenselianFunctionWithResidue I (h c) (C c))
     (b0 : MvPolynomial (Fin b) (MvPolynomial R ℤ)) (a0 : MvPolynomial (Fin n) R)

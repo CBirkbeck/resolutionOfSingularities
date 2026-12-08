@@ -23,6 +23,7 @@ theorem AssociatedIn.pow {R : Subalgebra Λ K} {a b : K} (h : AssociatedIn R a b
   obtain ⟨u, hu, rfl⟩ := h
   exact ⟨u ^ n, AwayLocalization.isUnitIn_pow hu n, by rw [mul_pow]⟩
 
+omit [FaithfulSMul Λ K] in
 theorem associatedIn_prod {ι : Type*} (R : Subalgebra Λ K) (s : Finset ι) (f g : ι → K)
     (h : ∀ i ∈ s, AssociatedIn R (f i) (g i)) : AssociatedIn R (∏ i ∈ s, f i) (∏ i ∈ s, g i) := by
   classical
@@ -127,6 +128,7 @@ omit [FaithfulSMul Λ K] in
 theorem mem_contractSpan {A R : Subalgebra Λ K} {h : A ≤ R} {T : Set K} {a : A} :
     a ∈ contractSpan A R h T ↔ (a : K) ∈ spanIn R T := Iff.rfl
 
+omit [FaithfulSMul Λ K] in
 theorem isPrime_contractSpan {A R : Subalgebra Λ K} (h : A ≤ R) {T : Set K} (hT : IsPrimeIn R (spanIn R T)) :
     (contractSpan A R h T).IsPrime := by
   refine ⟨fun ht => hT.1 ?_, fun {a b} hab => ?_⟩

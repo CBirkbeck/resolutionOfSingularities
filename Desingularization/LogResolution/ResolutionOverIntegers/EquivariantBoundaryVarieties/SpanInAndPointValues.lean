@@ -21,14 +21,17 @@ lemma toFun_ne_zero (w : LocalSeminorm k K) (hw : w.R = ⊤) {x : K} (hx : x ≠
   rw [hw]
   exact ⟨Algebra.mem_top, hx, Algebra.mem_top⟩
 
+omit [FaithfulSMul k K] in
 lemma toFun_pos (w : LocalSeminorm k K) (hw : w.R = ⊤) {x : K} (hx : x ≠ 0) : 0 < w.v x :=
   lt_of_le_of_ne (w.nonneg x) (toFun_ne_zero w hw hx).symm
 
+omit [FaithfulSMul k K] in
 lemma toFun_pow (w : LocalSeminorm k K) (hw : w.R = ⊤) (x : K) (n : ℕ) : w.v (x ^ n) = w.v x ^ n := by
   induction n with
   | zero => simp [w.one]
   | succ n ih => rw [pow_succ, toFun_mul w hw, ih, pow_succ]
 
+omit [FaithfulSMul k K] in
 lemma toFun_div (w : LocalSeminorm k K) (hw : w.R = ⊤) (x : K) {y : K} (hy : y ≠ 0) : w.v (x / y) = w.v x / w.v y := by
   have h := toFun_mul w hw (x / y) y
   rw [div_mul_cancel₀ x hy] at h

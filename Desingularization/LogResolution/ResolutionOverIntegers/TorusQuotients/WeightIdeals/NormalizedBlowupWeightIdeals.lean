@@ -36,6 +36,7 @@ theorem isUnitIn_prod_pow {R : Subalgebra k K''} {T : K''} (hT : IsUnitIn R T) :
       refine Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.IsUnitIn.mul ?_ (isUnitIn_prod_pow hT L)
       exact ⟨pow_mem hT.1 l, pow_ne_zero _ hT.2.1, by rw [← inv_pow]; exact pow_mem hT.2.2 l⟩
 
+omit [Algebra k K'] [IsScalarTower k K' K''] [FaithfulSMul k K''] in
 theorem one_mem_weightIdealProduct {T : K''} {R : Subalgebra k K''} (hT : IsUnitIn R T) :
     ∀ L : List ℕ, (1 : K'') ∈ WeightIdealProduct.weightIdealProduct (K' := K') T L R
   | [] => Submodule.subset_span rfl

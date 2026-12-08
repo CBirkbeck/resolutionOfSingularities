@@ -136,6 +136,7 @@ theorem exists_boundaryTube_untiltIdealNorm_eq {F FV : EquivariantBoundaryVariet
 
 variable {F : EquivariantBoundaryVariety Λ KV j} {V : PointSpace Λ KV} {Tv : IdealSheaf Λ KV} {r₀ : ℕ} {om : UntiltPointRel Vp Λ KV t}
 
+omit [Desingularization.LogResolution.FFiniteCharPos kb] in
 theorem restrictTubePointMemBoundaryPoints_tiltFrame (eqv : PointSpace Λ KV → Prop) (yy : TiltFrame Vp Λ kb red F V Tv r₀ om) : RestrictTubePointMemBoundaryPoints eqv yy := by
   intro hstd
   obtain ⟨⟨e₀, s₀, φ₀, hW⟩, hsc, -, hFp, hF1, -, hAC, ⟨hmod, -⟩, -⟩ := id hstd
@@ -145,6 +146,7 @@ theorem restrictTubePointMemBoundaryPoints_tiltFrame (eqv : PointSpace Λ KV →
   have hPt := FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.valuativePointProperties Λ hW
   exact mem_boundaryPoints_of_liesOver_boundaryTube yy.tiltData yy.FV_X yy.FV_π hmod hB hVa hI hPt
 
+omit [Desingularization.LogResolution.FFiniteCharPos kb] in
 theorem existsTubeRepresentatives_tiltFrame (eqv : PointSpace Λ KV → Prop) (yy : TiltFrame Vp Λ kb red F V Tv r₀ om) : ExistsTubeRepresentatives eqv yy := by
   intro hstd P P' τ J₀ J' hJ₀ hJ' _ hR hC
   obtain ⟨⟨e₀, s₀, φ₀, hW⟩, hsc, -, hFp, hF1, -, hAC, ⟨hmod, -⟩, -⟩ := id hstd

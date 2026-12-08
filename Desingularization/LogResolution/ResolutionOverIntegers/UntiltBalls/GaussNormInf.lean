@@ -35,6 +35,7 @@ lemma rescaleByTeichmuller_algebraMap (ρ : O) (x : WittVector p O) :
   · subst h; simp
   · simp
 
+omit [CharP O p] [PerfectRing O p] in
 lemma rescaleByTeichmuller_distinguishedPowerSeries (π₀ ρ : O) (h : MvPowerSeries (Fin n) (WittVector p O)) :
     rescaleByTeichmuller ρ (distinguishedPowerSeries π₀ h) = pSubTeichmullerMul π₀ (rescaleByTeichmuller ρ h) := by
   rw [distinguishedPowerSeries, pSubTeichmullerMul, map_sub, map_mul, rescaleByTeichmuller_algebraMap, rescaleByTeichmuller_algebraMap]
@@ -70,6 +71,7 @@ lemma isRestricted_rescaleByTeichmuller {ρ : O} (hρ : V.v ρ < 1) (h : MvPower
   rw [he, ← map_pow, hd, map_mul, mul_assoc]
   exact teichmuller_mul_mem_idealPPowTeichmuller ϖ m _
 
+omit [PerfectRing O p] in
 lemma dvd_coeff_zero_coeff_of_eq_teichmuller_mul_add {π₀ c : O} {h' g g' k : MvPowerSeries (Fin n) (WittVector p O)} (hc : c ∣ π₀)
     (hg : g = algebraMap (WittVector p O) _ (WittVector.teichmuller p c) * g' + pSubTeichmullerMul π₀ h' * k)
     (I : Fin n →₀ ℕ) :

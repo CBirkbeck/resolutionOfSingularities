@@ -39,6 +39,7 @@ theorem perfectAdjoinExtensionBasis_le_compositum : perfectAdjoinExtensionBasis 
   · exact le_sup_left (a := mapPerfectSubfield Z) hx
   · exact Z.s_mem i
 
+omit [Fact (Nat.Prime p)] [CompleteSpace KK] [CharP KK p] in
 theorem topologicalClosure_perfectAdjoinExtensionBasis : topologicalClosure (perfectAdjoinExtensionBasis Z) = Z.Kc.map (baseFieldEmbedding Z) := by
   apply SetLike.coe_injective
   change closure ((perfectAdjoinExtensionBasis Z : Subfield KK) : Set KK) = _

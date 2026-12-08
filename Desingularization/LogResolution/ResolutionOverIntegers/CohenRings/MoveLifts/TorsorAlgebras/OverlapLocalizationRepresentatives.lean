@@ -124,6 +124,7 @@ lemma localizationMk_ofChartAlgebra_eq_algebraMap (s d c : c₁.A) (y : unitImag
   exact ofChartAlgebra_eq_of_chartElement_eq c₁ J₁ r₁ (by rw [chartElement_mul, h])
 
 include hC in
+omit [Fact (Nat.Prime p)] in
 lemma chartElementFraction_eq_algebraMap_of_chartElement_eq (s₂ : c₂.A) (s : c₁.A) (h : chartElement c₂ s₂ = chartElement c₁ s) :
     chartElementFraction hC s₂ = algebraMap _ _ (ofChartAlgebra p c₁ J₁ r₁ s) := by
   rw [chartElementFraction_eq_localizationMk hC s₂ s 1 1 (ofChartAlgebra_one c₁ J₁ r₁).symm (by rw [chartElement_one, mul_one, h]), IsLocalization.mk'_one]

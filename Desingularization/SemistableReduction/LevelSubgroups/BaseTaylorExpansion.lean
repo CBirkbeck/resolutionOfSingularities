@@ -27,6 +27,7 @@ lemma norm_coeff_baseTaylor_le (x : Y.KKj) (J : Fin j →₀ ℕ) : ‖coeff J (
   rw [coeff_baseTaylor]
   exact Y.tayj_le x _
 
+omit [Fact (Nat.Prime p)] [CharP P p] in
 lemma isBounded_baseTaylor (x : Y.KKj) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (baseTaylor Y x) := ⟨_, norm_coeff_baseTaylor_le Y x⟩
 
 lemma supNorm_baseTaylor (x : Y.KKj) : Desingularization.NonarchimedeanAnalysis.supNorm (baseTaylor Y x) = ‖(x : P)‖ := by

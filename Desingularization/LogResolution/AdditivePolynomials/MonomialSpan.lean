@@ -94,6 +94,7 @@ lemma isMonomialSpan_eval_mul {R : MvPolynomial (Fin r) P} (hR : IsIntegralPolyO
   refine Finset.sum_congr rfl fun J _ => ?_
   rw [map_mul]; ring
 
+omit [IsUltrametricDist P] in
 lemma isMonomialSpan_monomial (J : Fin M → Fin D) : IsMonomialSpan E D x a₀ (monomial D x J) := by
   classical
   refine ⟨fun J' => if J' = J then 1 else 0, fun J' => ?_, ?_⟩

@@ -103,6 +103,7 @@ theorem exists_dominated_point_of_isPrime (a : Fin Y.m) (P : Ideal (Y.A a)) (hP 
       exact h2
   exact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.LaurentAdjoin.mem_localizationAt_iff hQ).2 ⟨b, a', ha', by rw [inv_div]⟩
 
+omit [IsLocalRing Λ] [CharP kb p] [Desingularization.LogResolution.FFiniteCharPos kb] in
 theorem boundaryIdeal_eq_spanIn_image_pullback : ∀ R' ∈ Y.FY.X, Y.FY.π R' =
     Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.spanIn R' (Y.ib '' pullback TD.T.Fb.X TD.T.Fb.π (R'.comap Y.ib)) := by
   intro R' hR'

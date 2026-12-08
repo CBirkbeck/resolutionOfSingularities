@@ -20,6 +20,7 @@ lemma natCast_char_eq_zero : ((p : ℕ) : G.E) = 0 := by
 
 instance instCharPField : CharP G.E p := (CharP.charP_iff_prime_eq_zero hp.out).2 (natCast_char_eq_zero G)
 
+omit [IsUltrametricDist P] in
 lemma residue_natCast_char_eq_zero : ((p : ℕ) : Desingularization.NonarchimedeanAnalysis.NormResidueField G.E) = 0 := by
   have h : ((p : ℕ) : (NormedField.valuation (K := G.E)).valuationSubring) = 0 :=
     Subtype.ext (by simp)

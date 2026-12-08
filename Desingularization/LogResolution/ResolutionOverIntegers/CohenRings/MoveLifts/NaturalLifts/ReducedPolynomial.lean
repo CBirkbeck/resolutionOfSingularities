@@ -87,6 +87,7 @@ noncomputable def toReducedPoly (G : NaturalPolydiscAlgebra p B N S₁) (_hN : 1
     rw [this]
     exact Ideal.sub_mem _ (Ideal.add_mem _ hz hw) hzw
 
+omit [Fact (Nat.Prime p)] in
 theorem toReducedPoly_eval₂Hom (G : NaturalPolydiscAlgebra p B N S₁) (hN : 1 ≤ N) (y : MvPolynomial (Fin nB) S) :
     toReducedPoly G hN (MvPolynomial.eval₂Hom G.ι₁ G.bv y) = reducePoly (C := C) y := by
   have h0 := Classical.choose_spec (G.c3 1 (MvPolynomial.eval₂Hom G.ι₁ G.bv y))

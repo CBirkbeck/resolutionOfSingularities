@@ -45,6 +45,7 @@ lemma coeff_subst_lineSubst (G : MvPowerSeries (Option σ) P) (e : ℕ) :
       rw [hJ', monomialOfFamily_single]; simp [lineSubst, PowerSeries.coeff_X_pow, hne.symm]
   · intro h; exact absurd (Finset.mem_insert_self _ _) h
 
+omit [IsUltrametricDist P] in
 lemma subst_lineSubst_eq_lineSeries (φ : σ → MvPowerSeries (Option σ) P) (m : σ) :
     subst (lineSubst (σ := σ)) (φ m) = lineSeries φ m := by
   ext e; rw [coeff_subst_lineSubst, coeff_lineSeries]

@@ -24,6 +24,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem monomialValuationLeNorm (hMonomialMemIntegralClosure : MonomialMemIntegralClosure k) (hEU : ExtendStrictlyStableIdeal k) (hCL : ChainLiftsToBlowupOpen k) (hStableIdealSheafProperties : StableIdealSheafProperties k)
     (hLL : LogBlowupLocalProperties k) (hGO : GoodLocusIsOpen k) (hB : BirationalAlgebra.SubalgebraSpectrumProperties k) (hV : BirationalAlgebra.NormalVarietyProperties k) (hI : BirationalAlgebra.CoherentIdealProperties k)
     (hNormalizedBlowupCharts : BirationalAlgebra.NormalizedBlowupChartDescription k) (hM : BirationalAlgebra.NormalizedBlowupModelProperties k) (hPt : BirationalAlgebra.SeminormPointProperties k) (hG : GaussNormProperties k) : MonomialValuationLeNorm k := by

@@ -46,6 +46,7 @@ variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteS
 
 noncomputable def mapPoint (τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (a : Fin j → P) : Fin j → P := fun m => Desingularization.NonarchimedeanAnalysis.evalTsum a (τ m)
 
+omit [CompleteSpace P] in
 lemma inD_mapPoint {τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hτ : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst 0 τ) {a : Fin j → P} (ha : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a) : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc (mapPoint τ a) := by
   obtain ⟨ρ, h0, h1, hr⟩ := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.exists_lt_one_forall_norm_le ha
   exact fun m => (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_evalTsum_apply_le (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.isAdmissibleSubst_of_le hτ h0) h0 h1.le hr m).trans_lt h1
@@ -104,6 +105,7 @@ lemma artinSchreierPoly_ne_zero (c y : P) : artinSchreierPoly p c y ≠ 0 := by
   intro h; have := natDegree_artinSchreierPoly (p := p) c y; rw [h, Polynomial.natDegree_zero] at this
   exact hp.out.ne_zero this.symm
 
+omit [IsUltrametricDist P] in
 lemma mem_roots_artinSchreierPoly {c y x : P} : x ∈ (artinSchreierPoly p c y).roots ↔ x ^ p - c * x = y := by
   rw [Polynomial.mem_roots (artinSchreierPoly_ne_zero c y), Polynomial.IsRoot.def]
   simp [artinSchreierPoly, sub_eq_zero]

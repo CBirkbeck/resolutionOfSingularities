@@ -90,6 +90,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem cubeHasseNormsBallSupremaEq_of_cubeGoodnessPullback (hV : NormalVarietyProperties k) (hN : NormalizedBlowupChartDescription k) (hCubeBlowupLiesOverBlowup : CubeBlowupLiesOverBlowup k) (hQF : CubeRestrictionOfPoints k) (hQP : CubePullbackIdeals k) (hCubeTaylorMapsSubstitution : CubeTaylorMapsSubstitution k)
     (hCubeGoodnessPullback : CubeGoodnessPullback k) (hT : LogCharts.ExistsUniqueTaylorMapAtPoint k) (hLogChartBallPresentation : LogChartBallPresentationProperties k) : CubeHasseNormsBallSupremaEq k := by
   intro A B i ι _ v N hc s hs u hu w hr hGd J hJ

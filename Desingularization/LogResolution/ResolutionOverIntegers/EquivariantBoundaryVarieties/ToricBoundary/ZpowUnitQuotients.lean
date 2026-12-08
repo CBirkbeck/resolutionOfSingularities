@@ -12,6 +12,7 @@ theorem zpow_mem_of_nonneg {ξ : Subalgebra k K} {g : K} (hg : g ∈ ξ) {n : �
   rw [zpow_natCast]
   exact ξ.pow_mem hg m
 
+omit [FaithfulSMul k K] in
 theorem exists_isUnitIn_div_zpow (hA : IsNormalAffineChart A) {ξ : Subalgebra k K} (hξA : ξ ∈ spec A) {g : K} (hg0 : g ≠ 0)
     (hpos : ∀ x ∈ ξ, x ≠ 0 → ∃ n : ℤ, 0 ≤ n ∧ IsUnitIn ξ (x / g ^ n)) {y : K} (hy : y ≠ 0) :
     ∃ n : ℤ, IsUnitIn ξ (y / g ^ n) := by

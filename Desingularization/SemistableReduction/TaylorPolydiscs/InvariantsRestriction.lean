@@ -50,6 +50,7 @@ noncomputable def restrictInvariants (hcomm : ∀ g ∈ Γ', ∀ f n, (γ (g f))
     (AlgHom.ext fun x => Subtype.ext (g.apply_symm_apply (x : A)))
     (AlgHom.ext fun x => Subtype.ext (g.symm_apply_apply (x : A)))
 
+omit [IsDomain A] in
 theorem restrictInvariants_apply (hcomm : ∀ g ∈ Γ', ∀ f n, (γ (g f)).coeff n = g ((γ f).coeff n)) (g : A ≃ₐ[κ] A)
     (hg : g ∈ Γ') (x : invariants γ) : (restrictInvariants Γ' hcomm g hg x : A) = g x := rfl
 
@@ -89,6 +90,7 @@ theorem isUnipotentFiltration_invariants (hcomm : ∀ g ∈ Γ', ∀ f n, (γ (g
     rw [Subalgebra.coe_sub, he]
     exact hlow g hg w x hx
 
+omit [IsDomain A] in
 theorem hasDenseOrbit_invariants (hcomm : ∀ g ∈ Γ', ∀ f n, (γ (g f)).coeff n = g ((γ f).coeff n)) (o : A →ₐ[κ] κ)
     (hd : HasDenseOrbit Γ' o) : HasDenseOrbit (invariantsGroup Γ' γ) (o.comp (invariants γ).val) := by
   intro f hf

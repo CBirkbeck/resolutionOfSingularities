@@ -29,6 +29,7 @@ lemma isRestricted_smul (c : P) {f : MvPowerSeries (Fin m) P} (hf : Desingulariz
   simp only [Set.mem_ofPred_eq, map_smul, smul_eq_mul, norm_mul] at hI ⊢
   rw [div_le_iff₀ hc']; linarith [mul_comm ‖c‖ ‖coeff I f‖]
 
+omit [IsUltrametricDist P] in
 lemma isRestricted_neg {f : MvPowerSeries (Fin m) P} (hf : Desingularization.NonarchimedeanAnalysis.IsRestricted f) : Desingularization.NonarchimedeanAnalysis.IsRestricted (-f) := by
   have := isRestricted_smul (-1 : P) hf; simpa using this
 

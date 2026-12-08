@@ -32,6 +32,7 @@ omit [FaithfulSMul k K] in
 theorem inv_torusVar_mem_laurentExtension (φ : K →ₐ[k] RationalFunctionField K j) (i : Fin j) : (torusVar i)⁻¹ ∈ laurentExtension φ torusVar A :=
   Algebra.subset_adjoin (Or.inr ⟨i, rfl⟩)
 
+omit [FaithfulSMul k K] in
 theorem laurentMonomial_mem_laurentExtension (φ : K →ₐ[k] RationalFunctionField K j) (l : Fin j → ℤ) : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.TorusInvariantNormalization.laurentMonomial l ∈ laurentExtension φ torusVar A :=
   laurentMonomial_mem_of_torusVar_mem (torusVar_mem_laurentExtension φ) (inv_torusVar_mem_laurentExtension φ) l
 

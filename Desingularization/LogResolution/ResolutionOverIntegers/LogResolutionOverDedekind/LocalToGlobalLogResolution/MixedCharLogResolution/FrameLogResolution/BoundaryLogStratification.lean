@@ -33,6 +33,7 @@ def BoundaryIsLogStratified : Prop :=
     (D : Fin nD → Set (Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K)) (V : PointSpace (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K),
   IsGoodChartSpace p F D V → LogStratifiedSpace (Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors (pullback F.X F.π) D) V
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] in
 theorem boundaryIsLogStratified_of_monomialsCospecialize (hC : MonomialsCospecialize.{u} p) (hF : FaceStrataIrreducible.{u} p) : BoundaryIsLogStratified.{u} p := by
   intro K _ _ _ F nD D V h
   exact ⟨h.2.2.1, BoundaryIdealCoherence.isCoherentIdeal_boundaryIdealWithDivisors h, fun R hR => (h.2.2.2.2 R hR).2.1, hC K F D V h,

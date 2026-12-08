@@ -95,9 +95,11 @@ theorem spanIn_mono {R R' : Subalgebra k K} (h : R ≤ R') {S : Set K} : spanIn 
 omit [FaithfulSMul k K] in
 theorem subset_spanIn (R : Subalgebra k K) (S : Set K) : S ⊆ spanIn R S := Submodule.subset_span
 
+omit [FaithfulSMul k K] in
 theorem le_normalizedBlowupChart (A : Subalgebra k K) (S : Set K) (s : K) : A ≤ normalizedBlowupChart A S s := fun x hx =>
   le_normalization _ (Algebra.subset_adjoin (Or.inl hx))
 
+omit [FaithfulSMul k K] in
 theorem div_mem_normalizedBlowupChart (A : Subalgebra k K) {S : Set K} (s : K) {x : K} (hx : x ∈ S) : x / s ∈ normalizedBlowupChart A S s :=
   le_normalization _ (Algebra.subset_adjoin (Or.inr ⟨x, hx, rfl⟩))
 

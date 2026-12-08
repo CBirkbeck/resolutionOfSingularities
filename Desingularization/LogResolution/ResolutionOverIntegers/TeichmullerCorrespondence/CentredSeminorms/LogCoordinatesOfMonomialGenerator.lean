@@ -6,6 +6,7 @@ universe u
 
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem exists_logCoordinates_of_monomial_generator (π : IdealSheaf k K) (R : Subalgebra k K) [IsRegularLocalRing R] (s : ℕ) (x : Fin s → R) (α : Fin s → ℕ)
     (hx : IsPartOfRegularSystemOfParameters x) (hα : ∀ l, 1 ≤ α l) (hπ : π R = spanIn R {((∏ l, x l ^ α l : R) : K)}) :
     ∃ C : LogCoordinates R (π R), (∀ a, a ∈ C.Q ↔ ∀ i, 0 ≤ a i) ∧ ∃ h : C.r = s, ∀ i, ((C.e i : Kˣ) : K) = (x (Fin.cast h i) : K) := by

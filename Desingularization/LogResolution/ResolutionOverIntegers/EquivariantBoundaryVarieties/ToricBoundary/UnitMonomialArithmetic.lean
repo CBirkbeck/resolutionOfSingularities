@@ -64,6 +64,7 @@ theorem isUnitIn_pow {R : Subalgebra k K} {x : K} (h : IsUnitIn R x) (n : ℕ) :
   | zero => rw [pow_zero]; exact isUnitIn_one R
   | succ n ih => rw [pow_succ]; exact isUnitIn_mul ih h
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_zpow {R : Subalgebra k K} {x : K} (h : IsUnitIn R x) (n : ℤ) : IsUnitIn R (x ^ n) := by
   rcases Int.eq_nat_or_neg n with ⟨m, rfl | rfl⟩
   · rw [zpow_natCast]; exact isUnitIn_pow h m

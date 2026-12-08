@@ -64,6 +64,7 @@ theorem coeff_sum_C_mul_X_pow_fin (m : ℕ) (g : Fin m → Ω) (j : ℕ) :
     intro e
     exact h (e ▸ i.2)
 
+omit [IsUltrametricDist Ω] in
 theorem gaussNormPoly_sum_C_mul_X_pow {r : ℝ} (hr : 0 < r) (m : ℕ) (g : Fin m → Ω) :
     gaussNormPoly r (∑ i : Fin m, C (g i) * X ^ (i : ℕ)) = ⨆ i : Fin m, ‖g i‖ * r ^ (i : ℕ) := by
   rw [gaussNormPoly_eq_iSup_coeff hr _ m (fun j hj => by rw [coeff_sum_C_mul_X_pow_fin, dite_eq_right (by omega)])]
@@ -92,6 +93,7 @@ omit [IsUltrametricDist Ω] in
 theorem gaussNormRatFunc_nonneg {r : ℝ} (hr : 0 < r) (f : RatFunc Ω) : 0 ≤ gaussNormRatFunc r f :=
   div_nonneg (gaussNormPoly_nonneg hr _) (gaussNormPoly_nonneg hr _)
 
+omit [IsUltrametricDist Ω] in
 theorem gaussNormRatFunc_eq_zero_iff {r : ℝ} (hr : 0 < r) (f : RatFunc Ω) : gaussNormRatFunc r f = 0 ↔ f = 0 := by
   unfold gaussNormRatFunc
   rw [div_eq_zero_iff]

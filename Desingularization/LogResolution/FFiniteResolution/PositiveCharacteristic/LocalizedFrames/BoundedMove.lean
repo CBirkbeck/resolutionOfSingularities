@@ -78,6 +78,7 @@ theorem isBoundedMove_zero (FC : FamilyHypotheses k) (hu : u.HasCenterOn z) {t :
   simp only [map_zero, this, ciSup_const]
   exact ht
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isBoundedMove_of_mem_spanIn (FC : FamilyHypotheses k) (hN : IsNoetherianRing z) (hu : u.HasCenterOn z) {R₀ : Subalgebra k K}
     (hR₀ : ∀ r ∈ R₀, HasCoeffsIn (z : Set K) (τ r)) {t : ℝ} (ht : 0 ≤ t) {S : Set K} (hS : ∀ x ∈ S, IsBoundedMove z u τ t x) :
     ∀ f ∈ spanIn R₀ S, IsBoundedMove z u τ t f := by
@@ -95,6 +96,7 @@ end
 section
 variable {K K' : Type u} [Field K] [Algebra k K] [Field K'] [Algebra k K']
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem ballTranslationProperties (L : CommutativeAlgebraHypotheses k) (FC : FamilyHypotheses k) : BallFamilies.BallTranslationProperties k :=
   BallFamilies.ballProperties_of_taylorMap_logChart k L.taylorPt L.sepBasis L.monoForm L.chartTaylor L.chartGood L.base FC.keep FC.hSeriesHomExtension
 

@@ -106,6 +106,7 @@ omit [IsUltrametricDist P] in
 lemma artinSchreierSubst_zero_self : artinSchreierSubst p a (0 : P) a = X a ^ p := by
   rw [artinSchreierSubst_self, zero_pow (by have := hp.out.two_le; omega), map_zero, zero_mul, sub_zero]
 
+omit [IsUltrametricDist P] in
 lemma artinSchreierSubst_zero_pow (s : Fin j) (n : ℕ) :
     artinSchreierSubst p a (0 : P) s ^ n = monomial (exponentScaled p a (Finsupp.single s n)) 1 := by
   classical
@@ -132,6 +133,7 @@ lemma prod_artinSchreierSubst_zero_pow (d : Fin j →₀ ℕ) :
       Finsupp.prod_single_index (h := fun s e => artinSchreierSubst p a (0 : P) s ^ e) (pow_zero _), ih,
       artinSchreierSubst_zero_pow, exponentScaled_add, monomial_mul_monomial, mul_one]
 
+omit [IsUltrametricDist P] in
 lemma constantCoeff_artinSchreierSubst_zero : ∀ m, constantCoeff (artinSchreierSubst p a (0 : P) m) = 0 := by
   intro m; by_cases h : m = a
   · subst h; rw [artinSchreierSubst_zero_self, map_pow, constantCoeff_X, zero_pow hp.out.ne_zero]
@@ -231,6 +233,7 @@ lemma supNorm_le_supNorm_assembleComponents_zero {G : Fin p → Desingularizatio
   conv_lhs => rw [← decompositionComponent_assembleComponents (a := a) G m]
   exact supNorm_decompositionComponent_le (isBounded_assembleComponents isAdmissible_artinSchreierSubst_zero hG) m
 
+omit [IsUltrametricDist P] in
 lemma isCoeffClose_artinSchreierSubst_zero {π : P} (m : Fin j) :
     IsCoeffClose (‖π‖ ^ (p - 1)) (artinSchreierSubst p a π m) (artinSchreierSubst p a 0 m) := by
   classical

@@ -25,6 +25,7 @@ omit [IsNoetherianRing k] [FaithfulSMul k K] in
 theorem radicalIn_spanIn_singleton (R : Subalgebra k K) (g : K) : radicalIn R (spanIn R {g}) = radicalIn R {g} := by
   unfold radicalIn; rw [spanIn_spanIn]
 
+omit [IsNoetherianRing k] [FaithfulSMul k K] in
 theorem exists_isInterior_radicalIn_eq_unitMonomial {π : IdealSheaf k K} {R : Subalgebra k K} (C : LogCoordinates R (π R)) (hsub : π R ⊆ R) {p : K}
     (hp : p ∈ π R) (hp0 : p ≠ 0) :
     ∃ α : Fin C.r → ℤ, IsInterior C.Q α ∧ radicalIn R (π R) = radicalIn R {unitMonomial C.e α} ∧

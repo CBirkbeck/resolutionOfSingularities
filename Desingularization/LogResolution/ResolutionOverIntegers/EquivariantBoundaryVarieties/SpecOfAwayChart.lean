@@ -7,6 +7,7 @@ variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 theorem inv_eq_pow_mul {f b : K} (h0 : f ≠ 0) (n : ℕ) : b⁻¹ = f ^ n * (f ^ n * b)⁻¹ := by
   rw [mul_inv, ← mul_assoc, mul_inv_cancel₀ (pow_ne_zero _ h0), one_mul]
 
+omit [FaithfulSMul k K] in
 theorem mem_spec_and_isUnitIn_of_mem_spec_away {A : Subalgebra k K} {f : K} (hf : f ∈ A) (h0 : f ≠ 0) {R : Subalgebra k K}
     (hR : R ∈ spec (away A f)) : R ∈ spec A ∧ IsUnitIn R f := by
   obtain ⟨P, hP, rfl⟩ := hR

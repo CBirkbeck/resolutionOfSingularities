@@ -41,6 +41,7 @@ theorem le_of_mem_support_lawPolynomial_pow (c : Ω) (n : ℕ) {d : Fin 2 →₀
     simp only [Finsupp.coe_add, Pi.add_apply]
     omega
 
+omit [IsUltrametricDist Ω] in
 theorem groupLawCoeff_eq_zero_of_lt (c : Ω) {e e₁ e₂ : ℕ} (h : e₁ + e₂ < e) : groupLawCoeff c e e₁ e₂ = 0 := by
   rw [groupLawCoeff_eq_coeff]
   by_contra hne

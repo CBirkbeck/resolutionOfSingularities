@@ -52,6 +52,7 @@ omit [IsUltrametricDist M] in
 lemma IsIntegralUnitDenominatorFraction.isUnitDenominatorFraction {x : M} (hx : IsIntegralUnitDenominatorFraction K' s x) : IsUnitDenominatorFraction K' s x := by
   obtain ⟨a, h, -, hh, rfl⟩ := hx; exact ⟨a, h, hh, rfl⟩
 
+omit [IsUltrametricDist M] in
 lemma IsGaussNormPoint.isIntegralUnitDenominatorFraction_of_norm_le_one (H : IsGaussNormPoint K' s) {x : M} (hx : IsUnitDenominatorFraction K' s x) (h1 : ‖x‖ ≤ 1) : IsIntegralUnitDenominatorFraction K' s x := by
   obtain ⟨a, h, hh, rfl⟩ := hx
   refine ⟨a, h, H.hasIntegralCoeffs_of_norm_aeval_le_one a ?_, hh, rfl⟩

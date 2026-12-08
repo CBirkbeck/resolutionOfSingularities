@@ -67,6 +67,7 @@ lemma isStable_powIdeal (C : OrderCalculus k) {A : LocalizedFrame k} {a : IdealS
 omit [Desingularization.LogResolution.FFiniteCharPos k] in
 lemma isStable_mulIdeal_powIdeal (C : OrderCalculus k) (S : RadicalHypotheses A s W' g₁ g₂ ν D d) (n : ℕ) : A.IsStable (mulIdeal (D n) (powIdeal s (partialDegreeSum d ν - d n))) :=
   isStable_mulIdeal C (S.hD n) (isStable_powIdeal C S.hs _)
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 lemma isStable_sumTerm (C : OrderCalculus k) (S : RadicalHypotheses A s W' g₁ g₂ ν D d) (n : ℕ) : A.IsStable (sumTerm D (fun n => partialDegreeSum d ν - d n) s g₁ g₂ ν n) :=
   isStable_mulIdeal C (isStable_mulIdeal_powIdeal C S n) (isStable_mulIdeal C (isStable_powIdeal C S.h1 _) (isStable_powIdeal C S.h2 _))
 lemma isStable_radicalSumIdeal (C : OrderCalculus k) (S : RadicalHypotheses A s W' g₁ g₂ ν D d) : A.IsStable (radicalSumIdeal s g₁ g₂ ν D d) := isStable_rangeSum C (isStable_sumTerm C S) ν
@@ -92,6 +93,7 @@ omit [Desingularization.LogResolution.FFiniteCharPos k] in
 lemma idealNorm_nonneg (L : CommutativeAlgebraHypotheses k) {J : IdealSheaf k A.K} (hJ : A.IsStable J) {x : A.Point} (hx : x ∈ A.F.tube A.space) : 0 ≤ A.idealNorm J x :=
   (L.valuation_point.norm_ops A.F.var hJ.1.1 hJ.1.1 hx.2.2).2.2.2.2.1
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 lemma idealNorm_sumTerm (L : CommutativeAlgebraHypotheses k) (C : OrderCalculus k) (S : RadicalHypotheses A s W' g₁ g₂ ν D d) {x : A.Point} (hx : x ∈ A.F.tube A.space)
     (hG : IsLogRegularAtCenter A.F s x) {n : ℕ} (hn : n ≤ ν) :
     A.idealNorm (sumTerm D (fun n => partialDegreeSum d ν - d n) s g₁ g₂ ν n) x =

@@ -50,6 +50,7 @@ theorem idealNorm_eq_of_sSup_image_le_on_tube (H : LocalResolutionHypotheses k) 
     exact (Real.rpow_le_rpow_iff (le_trans (w.nonneg 0) (le_sSup_image_toFun c (hs R hR).2 ((hs R hR).1 z)))
       (le_trans (w.nonneg 0) (le_sSup_image_toFun c haR z)) ht).1 key
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isMonomialIdeal_integralClosureIdeal_of_isStablePrincipal (H : LocalResolutionHypotheses k) (hS : MonomializationCalculus k) (hPt : ValuativePointProperties k) (hI : IdealSheafProperties k) (hMonomialIdealProperties : MonomialIdealProperties k) (hIntegralClosureEqOfNormEq : IntegralClosureEqOfNormEq k)
     (A : LocalizedFrame k) (J σ I I₁ a : IdealSheaf k A.K) (hσ : IsStablePrincipal A σ)
     (hg : ∀ R ∈ A.space, (1 : A.K) ∉ σ R → IsLogRegular A.F.π R ∧ IsPrincipalAt J R)

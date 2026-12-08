@@ -113,6 +113,7 @@ theorem exists_spanIn_comapBase_eq_spanIn_singleton {R' : Subalgebra k K'} (hL :
     · change (Submodule.span (comapBase (K := K) R') ({s} : Set K) : Set K) ⊆ (Submodule.span (comapBase (K := K) R') S : Set K)
       exact Submodule.span_mono (Set.singleton_subset_iff.2 hs)
 
+omit [FaithfulSMul k K] in
 theorem isPrincipalAt_pullback_of_mem_torusQuotient {X' O' : PointSpace k K'} {Jp : IdealSheaf k K'} {V' : PointSpace k K} (hO : O' ⊆ normalizedBlowup X' Jp) (I : IdealSheaf k K)
     (h : ∀ R' ∈ O', IsPrincipalAt (pullToExtension V' I) R') : ∀ R ∈ torusQuotient (K := K) O', IsPrincipalAt (pullback V' I) R := by
   rintro R ⟨R', hR', rfl⟩

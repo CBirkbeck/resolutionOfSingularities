@@ -255,6 +255,7 @@ theorem isStable_mulIdeal (C : NormCalculus k) {a b c : Desingularization.LogReg
     A.IsStable (mulIdeal a (mulIdeal b c)) :=
   ((C.see.st A).2.2 _ _ ha ((C.see.st A).2.2 _ _ hb hc).1).1
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isStable_roundIdeal (Fm : CubeTorusBallProperties k) (C : NormCalculus k) (hc : IsOneVariableCube A B i T N) {s a b c} (hs : A.IsStable s) (ha : A.IsStable a)
     (hb : A.IsStable b) (hc' : A.IsStable c) (M : ℕ) : B.IsStable (roundIdeal A B i T s a b c M) :=
   ((C.see.st B).2.2 _ _ (isStable_pullAlong Fm hc hs)

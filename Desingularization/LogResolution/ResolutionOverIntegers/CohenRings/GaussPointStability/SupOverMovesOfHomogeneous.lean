@@ -42,6 +42,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   rw [hwQ.2]
   exact seminorm_chartElement_eq_untiltNorm hCy hl _ _ (mk_prod_coord_pow_eq_toQuotient_prod_coordinate_pow c)
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.StableNormOnToricChart.toFun_chartElement_le_max_and_untiltNorm_le_max {m : ℕ} {t : Fin m → k} (hCy : UntiltFieldIsValued V) {F₀ : EquivariantBoundaryVariety k K 0} {c : ZariskiChart p F₀.π F₀.X}
     {Q : UntiltPoint V k K' t} {wQ : LocalSeminorm k K'} (hwQ : Q.LiesOver wQ) {j : c.S →+* WittVector p O} {τ : Fin c.n → O}
     (hl : IsChartLift c (IsScalarTower.toAlgHom k K K') Q j τ) (hd : IsDistinguished V (j (c.C.definingEquation p))) {L : ℕ} (s : c.S) (a : c.A)

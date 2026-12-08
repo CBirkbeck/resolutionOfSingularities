@@ -154,6 +154,7 @@ lemma taylor_X_mul (b : Fin j) (f : Desingularization.NonarchimedeanAnalysis.Pol
   rw [coeff_taylor, hasseDeriv_X_mul, add_mul, map_add, coeff_C_mul, coeff_taylor, coeff_X_mul_eq_ite_of_commSemiring]
   split_ifs <;> simp [coeff_taylor]
 
+omit [IsUltrametricDist P] in
 lemma taylor_X (b : Fin j) : taylor (X b : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = C (X b) + X b := by
   simpa [taylor_one] using taylor_X_mul (P := P) b 1
 

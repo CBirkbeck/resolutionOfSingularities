@@ -39,6 +39,7 @@ lemma gaussNorm_le {W : P[X]} {B : ℝ} (h : ∀ n, ‖W.coeff n‖ ≤ B) : gau
 
 variable {ι}
 
+omit [IsUltrametricDist P] in
 lemma norm_eval₂_le_pow_mul_gaussNorm (hι : ∀ x, ‖ι x‖ = ‖x‖) (W : P[X]) {t : Q} {R : ℝ} (hR : 1 ≤ R) (ht : ‖t‖ ≤ R) :
     ‖W.eval₂ ι t‖ ≤ R ^ W.natDegree * gaussNorm W := by
   rw [eval₂_eq_sum_range]
@@ -50,6 +51,7 @@ lemma norm_eval₂_le_pow_mul_gaussNorm (hι : ∀ x, ‖ι x‖ = ‖x‖) (W :
   exact mul_le_mul ((pow_le_pow_left₀ (norm_nonneg _) ht n).trans (pow_le_pow_right₀ hR hn'))
     (norm_coeff_le_gaussNorm W n) (norm_nonneg _) (pow_nonneg (zero_le_one.trans hR) _)
 
+omit [IsUltrametricDist Q] in
 lemma gaussNorm_mul_pow_natDegree_le_norm_eval₂ [IsAlgClosed P] (hι : ∀ x, ‖ι x‖ = ‖x‖) {t : Q} {s : ℝ} (hs : 0 < s)
     (W : P[X]) (hW : ∀ z ∈ W.roots, s * max 1 ‖z‖ ≤ ‖t - ι z‖) :
     gaussNorm W * s ^ W.natDegree ≤ ‖W.eval₂ ι t‖ := by

@@ -23,10 +23,12 @@ theorem exists_finite_generators {W : PointSpace k K} (hW : IsOpenSubspace W W) 
   obtain ⟨p, -, rfl⟩ := b
   exact le_localizationAt A p
 
+omit [FaithfulSMul k K] in
 theorem ideal_subset {W : PointSpace k K} (hW : IsOpenSubspace W W) {J : IdealSheaf k K} (hJ : IsCoherentIdeal W J) {R} (hR : R ∈ W) : J R ⊆ R := by
   obtain ⟨T, -, a, -, e⟩ := exists_finite_generators hW hJ hR
   rw [e]; exact mem_of_mem_span_of_subset a
 
+omit [FaithfulSMul k K] in
 theorem spanIn_eq_self {W : PointSpace k K} (hW : IsOpenSubspace W W) {J : IdealSheaf k K} (hJ : IsCoherentIdeal W J) {R} (hR : R ∈ W) :
     spanIn R (J R) = J R := by
   obtain ⟨T, -, a, -, e⟩ := exists_finite_generators hW hJ hR

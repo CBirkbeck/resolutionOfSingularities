@@ -68,9 +68,11 @@ def monomialSpanSubalgebra (K : Subfield Ω) {j : ℕ} (s : Fin j → Ω) (hs : 
   (Submodule.span K (Set.range (pMonomial (p := p) s))).toSubalgebra (one_mem_span_pMonomial K s)
     (fun _ _ hx hy => mul_mem_span_pMonomial K s hs hx hy)
 
+omit [CharP Ω p] in
 theorem mem_monomialSpanSubalgebra (K : Subfield Ω) {j : ℕ} (s : Fin j → Ω) (hs : ∀ i, s i ^ p ∈ K) {x : Ω} :
     x ∈ monomialSpanSubalgebra K s hs ↔ x ∈ Submodule.span K (Set.range (pMonomial (p := p) s)) := Iff.rfl
 
+omit [CharP Ω p] in
 theorem mem_span_pMonomial_of_mem_adjoin (K : Subfield Ω) {j : ℕ} (s : Fin j → Ω) (hs : ∀ i, s i ^ p ∈ K) (x : Ω)
     (hx : x ∈ IntermediateField.adjoin K (Set.range s)) :
     x ∈ Submodule.span K (Set.range (pMonomial (p := p) s)) := by

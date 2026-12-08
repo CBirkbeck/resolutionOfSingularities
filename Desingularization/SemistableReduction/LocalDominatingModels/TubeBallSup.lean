@@ -9,6 +9,7 @@ variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 variable {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {T : B.K} {N : ℕ} {s : Desingularization.LogRegularModels.IdealSheaf k A.K} {V : Desingularization.LogRegularModels.Model k A.K}
   {H a b c : Desingularization.LogRegularModels.IdealSheaf k A.K} {M e : ℕ} {C : Desingularization.LogRegularModels.TorusInvariantPair k B.K B.j} {c₀ c₁ : PresentationChain C C.X}
 
+omit [Desingularization.PerfectBaseField k] in
 theorem mem_monomials_of_dominates (L : LocalAlgebraInputs k) (Fm : CubeTorusBallProperties k) (hc : IsOneVariableCube A B i T N) {R'' S : Subalgebra k B.K} (h'' : R'' ∈ B.space)
     (hlS : BirationalAlgebra.IsLocalSubalgebra S) (dS : Desingularization.LogRegularModels.Dominates S R'') : T ∈ Desingularization.LogRegularModels.monomials B.uniformizerIdeal S := by
   refine Desingularization.SemistableReduction.BirationalAlgebra.ToricResolution.MonomialIdeals.mono_subset_of_le dS.1 ?_ (mem_monomials_of_mem_space L Fm hc h'')

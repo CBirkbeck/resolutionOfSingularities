@@ -8,6 +8,7 @@ universe u
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
 open Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending.OneVariableSlices Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending.ExistsSliceAtWallPoint in
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem principalSliceForAll_of_existsSimultaneousSlices (L : CommutativeAlgebraHypotheses k) (Fm : FamilyProperties k) (C : OrderCalculus k) (h2 : ExistsSimultaneousSlices k) : PrincipalSliceForAll k := by
   intro A B i ι _ _ v N hc a b J s₁ s₂ M Ξ ha hb hJ hs₁ hs₂ hM hΞ
   obtain ⟨r, hr, hS⟩ := existsSliceAtWallPoint_of_existsSimultaneousSlices L Fm C h2 A B i (v default) (N default) M a b s₁ s₂ Ξ (isCubeOneVariable_of_isCube hc) hM

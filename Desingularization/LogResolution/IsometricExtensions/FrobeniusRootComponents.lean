@@ -174,6 +174,7 @@ lemma coeff_pow_char_pow_eq_zero (g : MvPowerSeries (Fin m) E) (N : ℕ) (J : Fi
 variable (hu : ∀ l, (u l : MvPowerSeries (Fin m) P) = X l)
 include hu
 
+omit [IsUltrametricDist P] in
 theorem coeff_taylor_apply_eq_taylorCoeff (ψ : O →+* E) (tay : E →+* MvPowerSeries (Fin m) E)
     (htc : ∀ x, constantCoeff (tay x) = x) (htu : ∀ l, tay (ψ (u l)) = C (ψ (u l)) + X l)
     (N : ℕ) (f : O) (J : Fin m →₀ ℕ) (hJ : ∀ l, J l < p ^ N) :

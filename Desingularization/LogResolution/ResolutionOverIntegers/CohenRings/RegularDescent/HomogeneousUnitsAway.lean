@@ -61,6 +61,7 @@ theorem exists_mem_minimalPrimes_of_map_eq_monomial {A Rl : Type*} [CommRing A] 
 section
 variable {Λ K : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [FaithfulSMul Λ K]
 
+omit [FaithfulSMul Λ K] in
 theorem isUnitIn_iff_of_away {n : ℕ} {G : TorusGrading Λ K n} {B x y : Subalgebra Λ K}
     (hiso : ∀ (l : Fin n → ℤ) (a : K), a ∈ B → a ∈ G.pc l → (IsUnitIn y a ↔ IsUnitIn x a)) {h : K} (hhB : h ∈ B)
     (hh : IsHomogeneous G h) (hhx : IsUnitIn x h) (hhy : IsUnitIn y h) (hx : away B h ≤ x) (hy : away B h ≤ y) :

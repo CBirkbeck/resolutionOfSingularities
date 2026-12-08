@@ -27,6 +27,7 @@ theorem exists_dvr_dominates_of_ne_top [IsNoetherianRing k] {R : Subalgebra k K}
   exact ⟨toSubalgebra V hk, isValuationSubalgebra_toSubalgebra V hk, isDiscreteValuationRing_toSubalgebra V hk, fun x hx => h2 hx,
     fun x hx => ⟨h2 hx.1, fun hu => inv_not_mem_of_valuation_lt_one hu.2.1 (h3 x hx.1 hx.2) hu.2.2⟩⟩
 
+omit [FaithfulSMul k K] in
 theorem exists_isCentredAt_mem_iff_of_dvr {O : Subalgebra k K} (hO : IsValuationSubalgebra O) (hD : IsDiscreteValuationRing O) :
     ∃ w : LocalSeminorm k K, w.R = ⊤ ∧ w.IsCentredAt O ∧ ∀ x, x ∈ O ↔ w.v x ≤ 1 := by
   obtain ⟨w, hw, hv⟩ := exists_localSeminorm_of_isValuationSubalgebra O hO

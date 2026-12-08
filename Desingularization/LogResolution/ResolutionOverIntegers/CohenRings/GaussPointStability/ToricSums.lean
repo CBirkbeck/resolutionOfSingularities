@@ -42,6 +42,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     algebraMap K K' a ∈ away (toricChart c.A E) f :=
   GradingProperties.le_away _ _ (algebraMap_mem_toricChart ha)
 
+omit [FaithfulSMul k K] [Fact (Nat.Prime p)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.StableNormOnToricChart.pos_and_isUnitIn_logCoords_of_mem_tube (hM : ModelProperties k) {c : ZariskiChart p F₀.π F₀.X} {E : Finset K'} {f : K'}
     (hAX : spec (away (toricChart c.A (E : Set K')) f) ⊆ X'.F.X)
     (hpi : ∀ w ∈ X'.F.tube (spec (away (toricChart c.A (E : Set K')) f)),

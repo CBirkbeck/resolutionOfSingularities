@@ -33,6 +33,7 @@ lemma coeff_mul_pow_pow_eq_of_degree_lt {A B₁ B₂ : Desingularization.Nonarch
     rw [h0, add_zero]
   rw [key B₁, key B₂, hB]
 
+omit [IsUltrametricDist Q] in
 theorem ringHom_ext_of_eq_on_orthoBasis {u : Fin j → E} (hu : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p u) (φ₁ φ₂ : E →+* Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q)
     (hu' : ∀ m, φ₁ (u m) = φ₂ (u m)) (hc : ∀ x, constantCoeff (φ₁ x) = constantCoeff (φ₂ x)) :
     φ₁ = φ₂ := by

@@ -10,6 +10,7 @@ namespace StabilizingChartTheoremCorankSucc
 variable {k Ω : Type u} [Field k] [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 variable {κg : Subfield Ω}
 
+omit [IsUltrametricDist Ω] in
 theorem adjoinTuple_le_adjoinTuple_append (K₀ : IntermediateField k Ω) {j m : ℕ} (T : Fin j → Ω) (u : Fin m → Ω) :
     adjoinTuple K₀ T ≤ adjoinTuple K₀ (Fin.append T u) :=
   le_trans le_sup_left (adjoinTuple_adjoinTuple_eq_append K₀ T u).le

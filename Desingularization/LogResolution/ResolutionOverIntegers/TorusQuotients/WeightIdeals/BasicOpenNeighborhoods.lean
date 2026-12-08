@@ -29,6 +29,7 @@ theorem coe_ne_zero_of_not_mem {mm : Ideal E} {a : E} (ha : a ∉ mm) : (a : K''
   rw [show a = 0 from Subtype.ext h]
   exact mm.zero_mem
 
+omit [FaithfulSMul k K''] in
 theorem hasBasicOpenNeighborhood_and {mm : Ideal E} (hm : IsGradedMaximal (weightSubmodule (K' := K') T E) mm) {Q1 Q2 : Subalgebra k K'' → Prop}
     (h1m : IsUpwardClosed Q1) (h2m : IsUpwardClosed Q2) (h1 : HasBasicOpenNeighborhood (K' := K') (T := T) mm Q1)
     (h2 : HasBasicOpenNeighborhood (K' := K') (T := T) mm Q2) : HasBasicOpenNeighborhood (K' := K') (T := T) mm (fun A => Q1 A ∧ Q2 A) := by

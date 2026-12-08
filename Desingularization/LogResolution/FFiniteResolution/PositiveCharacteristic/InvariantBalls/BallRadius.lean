@@ -10,6 +10,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem hasBallRadius_iff_exists_monomials (hL : CommutativeAlgebraHypotheses k) (hC : OrderCalculus k) : ∀ (A : LocalizedFrame k) (t W : IdealSheaf k A.K) (z : A.Point), A.F.IsAdmissibleIdeal A.space t → A.F.IsAdmissibleIdeal A.space W →
     z ∈ A.F.tube A.space →
     (A.HasBallRadius t W z ↔ ∃ x y, IsCenterOnBlowup A.F W z x ∧ IsCenterOnBlowup A.F t z y ∧ IsLogRegular A.boundaryIdeal x ∧ IsLogRegular A.boundaryIdeal y ∧ Dominates x y ∧
@@ -33,6 +34,7 @@ theorem hasBallRadius_iff_exists_monomials (hL : CommutativeAlgebraHypotheses k)
     have key := forall_coeff_le_idealNorm_iff_ballSup_le hC A ht hW hwX ⟨hy.1, hasCenter_of_dominates hwx hxy⟩ c τ hτ hT hr0 hr1
     exact key.trans ((hB w hw).2 r hr0 hr1)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem hasBallRadius_of_isLogBlowupPoint (hL : CommutativeAlgebraHypotheses k) (hC : OrderCalculus k) : ∀ (A : LocalizedFrame k) (t t' W : IdealSheaf k A.K) (z : A.Point) y y', A.F.IsAdmissibleIdeal A.space t →
     A.F.IsAdmissibleIdeal A.space t' → A.F.IsAdmissibleIdeal A.space W → z ∈ A.F.tube A.space → IsCenterOnBlowup A.F t z y → IsCenterOnBlowup A.F t' z y' → IsLogRegular A.boundaryIdeal y →
     IsLogBlowupPoint A.boundaryIdeal y y' → A.HasBallRadius t' W z → A.HasBallRadius t W z := by

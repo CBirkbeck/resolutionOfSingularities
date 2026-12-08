@@ -9,6 +9,7 @@ variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : 
   {ℓA : Fin nA → ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTower p K a FF ℓA} {Y : PushedValuationWithFamilies X}
 variable [Desingularization.LogResolution.IsPerfectPrimeField k]
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem exists_frobenius_relation_of_additiveSystemEval (hp : 1 < p) (hGK : IsGaussTuple (normValuation Ω) K.val a 1) (t : Fin n) (σ θ : Fin X.e → Ω)
     (h0 : ∀ l, additiveSystemEval p X.D (scaledSourceCoeffTable X Y t) σ l + additiveSystemEval p X.D (scaledTargetCoeffTable X Y t) θ l = 0) (hσ : ∀ j, ‖σ j‖ ≤ 1)
     (hθ : ∀ j, ‖θ j‖ ≤ 1) : ∃ ε : Fin X.e → Ω, (∀ l, ‖ε l‖ < 1) ∧
@@ -36,6 +37,7 @@ theorem isUnit_det_leadingCoeffMatrix (t : Fin n) : IsUnit (leadingCoeffMatrix X
   rw [h0, norm_zero] at this
   exact zero_ne_one this
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem leadingCoeffMatrix_entries_mem_and_norm_le_one (hGK : IsGaussTuple (normValuation Ω) K.val a 1) (Z : GaussExtension Y) (t : Fin n) :
     ∀ i j, leadingCoeffMatrix X t i j ∈ (FamilyEquivariance.adjoinedField Z).toSubfield ∧ ‖leadingCoeffMatrix X t i j‖ ≤ 1 := fun i j =>
   ⟨coeff_additiveSystem_mem_adjoinedField Z t i _ _, norm_coeff_additiveSystem_le_one hGK t i _ _⟩

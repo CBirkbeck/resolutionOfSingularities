@@ -46,6 +46,7 @@ omit [CompleteSpace Q] [IsUltrametricDist H] [CompleteSpace H] in
 lemma norm_tateEval (f : TateAlgebra m Q) : ‖tateEval hO ζ f‖ = Desingularization.NonarchimedeanAnalysis.supNorm (f : MvPowerSeries (Fin m) Q) := hζ _
 
 include hζ in
+omit [CompleteSpace Q] [IsUltrametricDist H] [CompleteSpace H] in
 lemma eq_of_tateEval_eq {f g : TateAlgebra m Q} (h : tateEval hO ζ f = tateEval hO ζ g) : f = g :=
   Subtype.ext (eq_of_evalBounded_eq hO ζ hζ (UniversalPolydiscs.TateAlgebraEvaluation.IsRestricted.isBounded f.2) (UniversalPolydiscs.TateAlgebraEvaluation.IsRestricted.isBounded g.2) h)
 
@@ -57,6 +58,7 @@ lemma tateEval_compRingHom (c : TateAlgebra m Q) : tateEval hO ζ (compRingHom �
   evalBounded_comp hO ζ hζ hτ hτR c.2
 
 include hζ hτ in
+omit [CompleteSpace Q] [IsUltrametricDist H] [CompleteSpace H] in
 lemma isGaussVariables_substSeriesImage (hgE : ∀ (G : MvPolynomial (Fin m) Q) I, ‖G.coeff I‖ ≤ Desingularization.NonarchimedeanAnalysis.supNorm (MvPolynomial.aeval τ G)) :
     IsGaussVariables (constEmbedding hO ζ).fieldRange (substSeriesImage hO ζ hτR) := by
   refine ⟨norm_substSeriesImage_le_one hO ζ hζ hτ hτR, fun G hG I => ?_⟩

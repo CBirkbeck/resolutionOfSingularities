@@ -229,6 +229,7 @@ theorem isCenterOfUntiltPointIn_iff_untiltSide_isCenter (po : (untiltSide hB bx 
   ⟨fun ⟨a, w, hw, c⟩ => ⟨a, w, untiltSide_hasValuesOf_of_liesOver hB bx h hP hw, c⟩, fun c => (exists_over_untiltPoint hB P).elim fun w hw =>
     ⟨c.1, w, hw, po.any j R' w hP.2.1 c (untiltSide_hasValuesOf_of_liesOver hB bx h hP hw)⟩⟩
 
+omit [FaithfulSMul Λ K] in
 theorem isCenterOfTiltPointIn_iff_tiltSide_isCenter (po : (tiltSide hB bx h).HasCenters V) {τP : TiltPoint V κ Kb} {j : D.S →+* WittVector p O} (hj : LiesOnChart V (tiltChart D.C) j)
     (hP : D.IsChartForm V τP ((WittVector.constantCoeff).comp j)) (R' : Subalgebra κ Kb) :
     IsCenterOfTiltPointIn (normalizedBlowup (spec D.Rb) fun R => spanIn R (Tb : Set Kb)) τP R' ↔ (tiltSide hB bx h).IsCenter V j R' :=

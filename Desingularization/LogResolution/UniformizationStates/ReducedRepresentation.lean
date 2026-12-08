@@ -52,6 +52,7 @@ omit [IsUltrametricDist M] in
 lemma IsIntegralUnitFraction.isUnitFraction {x : M} (hx : IsIntegralUnitFraction K' s x) : IsUnitFraction K' s x := by
   obtain ⟨a, h, -, hh, rfl⟩ := hx; exact ⟨a, h, hh, rfl⟩
 
+omit [IsUltrametricDist M] in
 lemma IsGaussGenerators.isIntegralUnitFraction_of_isUnitFraction (H : IsGaussGenerators K' s) {x : M} (hx : IsUnitFraction K' s x) (h1 : ‖x‖ ≤ 1) : IsIntegralUnitFraction K' s x := by
   obtain ⟨a, h, hh, rfl⟩ := hx
   refine ⟨a, h, H.isIntegralCoeffs_of_norm_aeval_le_one a ?_, hh, rfl⟩

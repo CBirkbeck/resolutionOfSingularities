@@ -69,6 +69,7 @@ lemma coeff_taylorRemainderAt {B : Fin j → Desingularization.NonarchimedeanAna
     coeff I (taylorRemainderAt hB0 f) = subst B (hasseDeriv I f) - if I = 0 then subst B f else 0 := by
   rw [taylorRemainderAt, map_sub, coeff_map, coeff_taylor, substHom_apply, coeff_C]
 
+omit [IsUltrametricDist P] in
 lemma constantCoeff_taylorRemainderAt {B : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hB0 : ∀ a, constantCoeff (B a) = 0) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :
     constantCoeff (taylorRemainderAt hB0 f) = 0 := by
   rw [← coeff_zero_eq_constantCoeff_apply, coeff_taylorRemainderAt, hasseDeriv_zero, ite_eq_left rfl, sub_self]
@@ -94,6 +95,7 @@ lemma coeff_taylorSubConst (w : Fin j → Desingularization.NonarchimedeanAnalys
     coeff I (taylorSubConst w m) = hasseDeriv I (w m) - if I = 0 then w m else 0 := by
   rw [taylorSubConst, map_sub, coeff_taylor, coeff_C]
 
+omit [IsUltrametricDist P] in
 lemma taylorSubConst_eq_taylorRemainderAt (v : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (m : Fin j) :
     taylorSubConst v m = taylorRemainderAt (B := fun a => (X a : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) (fun a => by simp) (v m) := by
   ext I : 1

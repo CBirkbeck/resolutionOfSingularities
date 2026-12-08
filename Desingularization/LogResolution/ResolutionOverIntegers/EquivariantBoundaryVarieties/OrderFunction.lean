@@ -57,6 +57,7 @@ theorem mul_mem_radicalIn {R : Subalgebra k K} {m x : K} (r : R) (hx : x ∈ rad
   refine mem_spanIn_singleton.2 ⟨r ^ a * s, ?_⟩
   rw [mul_pow, ← hs]; push_cast; ring
 
+omit [FaithfulSMul k K] in
 theorem spanIn_subset_radicalIn {R : Subalgebra k K} {m : K} (hm : m ∈ R) {S : Set K} (hS : S ⊆ radicalIn R {m}) :
     spanIn R S ⊆ radicalIn R {m} := by
   intro x hx
@@ -125,6 +126,7 @@ theorem mul_mem_boundaryMonoid {π : IdealSheaf k K} {R : Subalgebra k K} {m m' 
   obtain ⟨s, hs⟩ := mem_spanIn_singleton.1 hb
   exact ⟨hfR, a + b, mem_spanIn_singleton.2 ⟨r * s, by rw [pow_add, ← hr, ← hs]; push_cast; ring⟩⟩
 
+omit [FaithfulSMul k K] in
 theorem div_mem_boundaryMonoid {π : IdealSheaf k K} {R : Subalgebra k K} {m m' : K} (hm : m ∈ boundaryMonoid π R) (hm' : m' ∈ boundaryMonoid π R)
     (hd : m / m' ∈ R) : m / m' ∈ boundaryMonoid π R := by
   refine ⟨hd, div_ne_zero hm.2.1 hm'.2.1, fun f hf => ?_⟩

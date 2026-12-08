@@ -43,6 +43,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   rw [← hσ]
   exact mem_imageInResidueField.2 ⟨_, hr.2.2, rfl⟩
 
+omit [FaithfulSMul k L] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.ResidueToTorsorField.isLocalSubalgebra_imageInResidueField {R₀ : Subalgebra k L} (hR₀ : IsLocalSubalgebra R₀) (hle : R₀ ≤ η) : IsLocalSubalgebra (imageInResidueField η ρ R₀) := by
   intro y hy
   obtain ⟨z, hz, rfl⟩ := mem_imageInResidueField.1 hy
@@ -70,6 +71,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     · exact h
   exact ((hker _).1 h0) (isUnitIn_of_le hle hu)
 
+omit [FaithfulSMul k L] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.ResidueToTorsorField.dominates_preimage_imageInResidueField {R₀ : Subalgebra k L} (hR₀ : IsLocalSubalgebra R₀) (hle : R₀ ≤ η) :
     Dominates (preimage η ρ (imageInResidueField η ρ R₀)) R₀ := by
   refine ⟨fun r hr => mem_preimage ⟨r, hle hr⟩ (mem_imageInResidueField.2 ⟨_, hr, rfl⟩), fun r hr => ?_⟩

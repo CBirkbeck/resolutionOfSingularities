@@ -70,6 +70,7 @@ theorem mem_span_piece_of_hasWeight (hB : Desingularization.LogResolution.Existe
     exact G.mul _ _ _ _ (hca e).1 (G.inv _ _ (hcb e₀).1)
   exact Submodule.smul_mem _ (⟨_, hcoef⟩ : R₁) (Submodule.subset_span hgen)
 
+omit [Algebra k K'] [IsScalarTower k K' K''] in
 theorem weightIdeal_eq_weightIdeal_of_isHomogeneous (hB : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ChartAxioms k) (hG : GradingProperties k) {l : ℕ} {G : TorusGrading k K'' (l + 1)} {T : K''}
     (hpc : ∀ d w x, x ∈ G.pc (Fin.snoc d w) → HasWeight (K' := K') T w x)
     (hT : Transcendental K' T) {A R₁ : Subalgebra k K''} (hA : G.IsHomogeneous A) (hR : R₁ ∈ spec A) (w : ℤ) :

@@ -42,6 +42,7 @@ theorem idealNorm_pos_of_isGoodAtCenter (C : NormCalculus k) (B : LocalizedFrame
 namespace InductionData
 variable {A : LocalizedFrame k} {t W : Desingularization.LogRegularModels.IdealSheaf k A.K} (D : InductionData A t W)
 
+omit [Desingularization.PerfectBaseField k] in
 theorem idealNorm_eq_of_commonValue_le (L : LocalAlgebraInputs k) (Fm : CubeTorusBallProperties k) (C : NormCalculus k) (hW : A.IsStable W) {w : D.B.Point} (hw : w ∈ D.B.F.tube D.B.space)
     (hg : IsLogRegularAtCenterOnBlowup D.B.F D.s w) (hl : D.B.idealNorm (principalIdeal D.lam) w ≤ D.B.idealNorm D.B.F.π w ^ (D.M₀ + 1)) :
     D.B.idealNorm D.commonValueAddUniformizer w = D.B.idealNorm D.B.F.π w ∧ 0 ≤ D.normRatio w ∧ D.normRatio w ≤ 1 ∧ ballSup D.B.F D.s D.pullbackOfW (D.normRatio w) w = D.B.idealNorm D.pullbackOfW w ∧

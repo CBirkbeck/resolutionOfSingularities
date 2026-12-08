@@ -30,6 +30,7 @@ theorem le_idealNorm_of_mem_pull (hL : Cubes.LocalAlgebraInputs k) (A : Localize
   show w.v f ≤ Desingularization.LogRegularModels.idealNorm A.F.X J w
   rw [← h2]; exact h1 f hf
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isInvariantUnderUnitBallOfUnitRadius_of_familyResults (hL : Cubes.LocalAlgebraInputs k) (hF : Cubes.FamilyResults k) : IsInvariantUnderUnitBallOfUnitRadius k := by
   intro A s η R hs hη hR hu
   obtain ⟨m, hm, q, hq, hqU⟩ := hu

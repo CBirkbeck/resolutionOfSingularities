@@ -22,7 +22,7 @@ variable [FaithfulSMul k K] [IsNoetherianRing k] (hK : StalkGeneralizationCorres
   (hoff : ∀ w, (1 : K) ∈ pullback M.pointSpace (M.closedSubsetIdeal Z) (M'.point w) → M'.point w ∈ M.pointSpace)
 
 include hdom hoff in
-omit [IsNoetherianRing k] in
+omit [IsNoetherianRing k] [FaithfulSMul k K] in
 theorem point_mem_dvrLocalRingsOffClosed_of_mem_dvrPointsOverSdiff (i : Fin m) (η : S') (h : η ∈ dvrPointsOverSdiff M' ν Z (D i)) : M'.point η ∈ dvrLocalRingsOffClosed M Z D i := by
   have e := point_eq_of_base_not_mem M M' ν Z hdom hoff η h.2.1
   exact ⟨ν.base η, h.1, h.2.1, e ▸ h.2.2, e⟩

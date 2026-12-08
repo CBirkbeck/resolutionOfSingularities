@@ -94,6 +94,7 @@ lemma isPolynomialCombination_eval_mul {R : MvPolynomial (Fin r) P} (hR : IsInte
   refine Finset.sum_congr rfl fun J _ => ?_
   rw [map_mul]; ring
 
+omit [IsUltrametricDist P] in
 lemma isPolynomialCombination_boundedMonomial (J : Fin M → Fin D) : IsPolynomialCombination E D x a₀ (boundedMonomial D x J) := by
   classical
   refine ⟨fun J' => if J' = J then 1 else 0, fun J' => ?_, ?_⟩

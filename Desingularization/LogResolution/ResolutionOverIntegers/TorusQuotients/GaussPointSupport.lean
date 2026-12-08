@@ -48,6 +48,7 @@ theorem eq_zero_of_evalAt_eq_zero (w : LocalSeminorm k K) {T : K'} (hT : Transce
   · rw [← evalAt_eq_aeval]
     exact h
 
+omit [Algebra k K'] [IsScalarTower k K K'] in
 theorem evalAt_ne_zero_of_gaussNorm_ne_zero (w : LocalSeminorm k K) {t : ℝ} (ht : 0 < t) {T : K'} (hT : Transcendental K T) {Q : (w.R)[X]}
     (hQ : gaussNorm w t Q ≠ 0) : evalAt w T Q ≠ 0 := by
   intro h

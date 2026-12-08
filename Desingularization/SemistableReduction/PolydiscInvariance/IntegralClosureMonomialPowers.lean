@@ -67,6 +67,7 @@ theorem isCoherentIdeal_integralClosureMulMonomialPow (L : LocalAlgebraInputs k)
   have hS := (FC.stability.icl_rad B.c B.F.var B.F.inv hEqv hInv).1
   exact ⟨hS.1, L.iclInv hM.1.1 hM.1.2.1, hS.2⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_pow_mul_mem_integralClosureMulMonomialPow (L : LocalAlgebraInputs k) (Fm : CubeTorusBallProperties k) (hc : IsCube A B i v N) {Ξ : Desingularization.LogRegularModels.IdealSheaf k B.K} (hΞ : B.IsStable Ξ) (n : ℕ) :
     ∃ K : ℕ, ∀ R ∈ A.space, ∀ p ∈ A.F.π R, ∀ R'' ∈ B.space, R.map i ≤ R'' → ∀ d : ι → ℕ,
       i (p ^ K) * ∏ t, v t ^ d t ∈ integralClosureMulMonomialPow B Ξ v n R'' := by

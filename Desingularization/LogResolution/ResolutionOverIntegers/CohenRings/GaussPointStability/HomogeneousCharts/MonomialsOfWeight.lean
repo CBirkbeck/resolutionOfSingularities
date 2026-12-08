@@ -58,6 +58,7 @@ theorem le_monomialChart (hinv : IsWeightInvariant (K' := K') T E) (g : Fin r �
     exact Algebra.subset_adjoin (Or.inr ⟨a, mem_torificChartMonoid_of_mem_extendedMonoid H ha, rfl⟩)
   exact Submodule.span_le.2 hsub (hinv x hx)
 
+omit [FaithfulSMul k K''] in
 theorem weightIdeal_eq_spanIn_monomialsOfWeight {R : Subalgebra k K''} (hER : E ≤ R) {l : ℤ}
     (hw : weightIdeal (K' := K') T l R = spanIn R {g | g ∈ E ∧ HasWeight (K' := K') T l g}) :
     weightIdeal (K' := K') T l R = spanIn R (monomialsOfWeight H l) := by

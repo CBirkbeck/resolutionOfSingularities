@@ -58,6 +58,7 @@ theorem localizedRelativeFrobenius_includeLeft (d : Localization.AtPrime z) : lo
 theorem localizedRelativeFrobenius_includeRight (a : A) : localizedRelativeFrobenius (p := p) A C z (frobeniusTwistLocalizationIncludeRight (p := p) A C z a) = algebraMap C _ (algebraMap A C a) := by
   rw [frobeniusTwistLocalizationIncludeRight, RingHom.comp_apply, localizedRelativeFrobenius_algebraMap, relativeFrobenius_frobeniusTwistIncludeRight]
 
+omit [CharP C p] in
 theorem frobeniusTwistLocalizationIncludeLeft_algebraMap_algebraMap (a : A) :
     frobeniusTwistLocalizationIncludeLeft (p := p) A C z (algebraMap C _ (algebraMap A C a)) = frobeniusTwistLocalizationIncludeRight (p := p) A C z (a ^ p) := by
   rw [frobeniusTwistLocalizationIncludeLeft_algebraMap, frobeniusTwistIncludeLeft_algebraMap, frobeniusTwistLocalizationIncludeRight, RingHom.comp_apply]

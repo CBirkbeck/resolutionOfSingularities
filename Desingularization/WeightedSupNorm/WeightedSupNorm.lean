@@ -20,6 +20,7 @@ lemma bddAbove_range_norm_coeff_mul_pow {f : MvPowerSeries (Fin n) E} (hf : HasB
     BddAbove (Set.range fun I : Fin n →₀ ℕ => ‖coeff I f‖ * r ^ I.degree) :=
   ⟨supNorm f, by rintro _ ⟨I, rfl⟩; exact norm_coeff_mul_pow_le_supNorm hf hr0 hr1 I⟩
 
+omit [IsUltrametricDist E] in
 lemma le_weightedSupNorm {f : MvPowerSeries (Fin n) E} (hf : HasBoundedCoeffs f) (hr0 : 0 ≤ r) (hr1 : r ≤ 1)
     (I : Fin n →₀ ℕ) : ‖coeff I f‖ * r ^ I.degree ≤ weightedSupNorm r f :=
   le_ciSup (bddAbove_range_norm_coeff_mul_pow hf hr0 hr1) I

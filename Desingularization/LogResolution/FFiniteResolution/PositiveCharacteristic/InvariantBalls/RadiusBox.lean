@@ -31,6 +31,7 @@ theorem pos_of_mem_radiusBox (hL : BallAppending.CommutativeAlgebraHypotheses k)
     ∀ c ∈ radiusBox η N, ∀ a, 0 < c a :=
   fun c hc a => lt_of_lt_of_le (pow_pos (idealNorm_boundaryIdeal_pos hL A hη) _) (hc a).1
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem continuousOn_idealNorm_radiusBox (hL : BallAppending.CommutativeAlgebraHypotheses k) (hGC : GaussPointsOfCubes k) (A B : LocalizedFrame k) (i : A.K →ₐ[k] B.K) (ι : Type) [Fintype ι]
     (v : ι → B.K) (N : ι → ℕ) (hcube : IsCube A B i v N) (η : A.Point) (hη : η ∈ A.F.tube A.space) (ζ : (ι → ℝ) → B.Point)
     (hG : ∀ c ∈ radiusBox η N, IsGaussExtension i v c η (ζ c)) (J : IdealSheaf k B.K) (hJ : IsCoherentIdeal B.space J) :

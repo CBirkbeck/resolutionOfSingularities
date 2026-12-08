@@ -43,6 +43,7 @@ theorem isStable_pairIdeal (ht : A.IsStable t) (hW₁ : A.IsStable W₁) (hD : �
   exact (h _ _ (h _ _ (isStable_weightedPowIdeal hC A d ht hW₁ L m) (isStable_powDivIdeal hC A hD L n)).1
     (h _ _ (isStable_weightedPowIdeal hC A d ht hW₁ L n) (isStable_powDivIdeal hC A hD L m)).1).2.1
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStable_of_mem_principalizedIdeals (ht : A.IsStable t) (hW₁ : A.IsStable W₁) (hJ : A.IsStable J) (hD : ∀ n, A.IsStable (D n)) (ν : ℕ) :
     ∀ I ∈ principalizedIdeals t W₁ J D d ν, A.IsStable I := by
   intro I hI

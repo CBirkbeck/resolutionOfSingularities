@@ -14,6 +14,7 @@ variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : 
 
 variable {Z : GaussExtension Y}
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem norm_le_one_of_mem_centerSubalgebraAdjoin (f : Ω) (hf : f ∈ centerSubalgebraSupAdjoin Z.R₁ (Fin.append a Y.c)) : ‖f‖ ≤ 1 := by
   obtain ⟨g, hg, h, hh, h1, rfl⟩ := hf
   have h1' : ‖h‖ = 1 := by

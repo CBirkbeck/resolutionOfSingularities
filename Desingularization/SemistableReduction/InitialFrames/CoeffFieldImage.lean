@@ -106,6 +106,7 @@ noncomputable def baseFieldImage : Subfield H := (constEmbedding hO ζ).fieldRan
 noncomputable def baseFieldAdjoinClosure : Subfield H := (adjoinSubfield (baseFieldImage hO ζ) (substSeriesImage hO ζ (isRestricted_substSeries ψ hwA))).topologicalClosure
 
 include hζ hψ in
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma minpoly_coeff_memTateAlgebra (hMT : MinpolyMemTate.{u}) (hsph : Desingularization.AbsorbingWords.SphericallyComplete Q)
     (honto : ∀ r : ℝ, 0 ≤ r → ∃ a : Q, ‖a‖ = r) (hw : ∀ l, ‖w l‖ ≤ 1)
     (hgE : ∀ (G : MvPolynomial (Fin m) Q) I, ‖G.coeff I‖ ≤ Desingularization.NonarchimedeanAnalysis.supNorm (MvPolynomial.aeval (substSeries ψ hwA) G))

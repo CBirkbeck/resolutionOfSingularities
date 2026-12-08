@@ -25,6 +25,7 @@ omit [FaithfulSMul k K'] in
 theorem dominates_trans {A B C : Subalgebra k K'} (h1 : Dominates C B) (h2 : Dominates B A) : Dominates C A :=
   ⟨h2.1.trans h1.1, h2.2.trans h1.2⟩
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem dominates_comapBase {R' R0 : Subalgebra k K'} (h : Dominates R' R0) :
     Dominates (comapBase (K := K) R') (comapBase (K := K) R0) := by
   refine ⟨comapBase_mono h.1, ?_⟩
@@ -41,6 +42,7 @@ theorem isValuationSubalgebra_comapBase {O' : Subalgebra k K'} (h : IsValuationS
     rw [mem_comapBase, map_inv₀]
     exact h1
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem isLocalSubalgebra_comapBase {R' : Subalgebra k K'} (h : IsLocalSubalgebra R') : IsLocalSubalgebra (comapBase (K := K) R') := by
   intro x hx
   rcases h _ hx with h1 | h1

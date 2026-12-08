@@ -49,6 +49,7 @@ theorem isUnit_of_not_mem_maximalIdeal {R : Subalgebra k K} [IsLocalRing R] {a :
     IsUnit a := by
   rw [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff, not_not] at ha; exact ha
 
+omit [FaithfulSMul k K] in
 theorem exists_generator_mem_of_spanIn_eq_singleton {R : Subalgebra k K} {T : Set K} {g : K} (hR : IsLocalSubalgebra R) (h0 : g ≠ 0)
     (h : spanIn R T = spanIn R {g}) : ∃ t ∈ T, t ≠ 0 ∧ spanIn R T = spanIn R {t} := by
   have := isLocalRing_of_isLocalSubalgebra hR
@@ -72,6 +73,7 @@ theorem exists_generator_mem_of_spanIn_eq_singleton {R : Subalgebra k K} {T : Se
   apply hle
   rw [h']; exact mem_span_singleton_self g
 
+omit [FaithfulSMul k K] in
 theorem exists_eq_span_singleton_of_mul_eq_span_singleton {R : Subalgebra k K} {I J : Submodule R K} {g : K} (hR : IsLocalSubalgebra R) (h0 : g ≠ 0)
     (h : I * J = span R {g}) : ∃ a, a ≠ 0 ∧ I = span R {a} := by
   have := isLocalRing_of_isLocalSubalgebra hR

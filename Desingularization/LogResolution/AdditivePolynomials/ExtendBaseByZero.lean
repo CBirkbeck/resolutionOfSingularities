@@ -29,6 +29,7 @@ omit [IsUltrametricDist P] in
 lemma extendBaseByZero_comp_castLE (hj : j ≤ n) (a : Fin j → P) : extendBaseByZero hj a ∘ Fin.castLE hj = a :=
   funext fun m => extendBaseByZero_castLE hj a m
 
+omit [IsUltrametricDist P] in
 lemma evalTsum_extendBaseByZero (hj : j ≤ n) (a : Fin j → P) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P) :
     Desingularization.NonarchimedeanAnalysis.evalTsum (extendBaseByZero hj a) f = Desingularization.NonarchimedeanAnalysis.evalTsum a (fiberCoeff hj f 0) := by
   rw [Desingularization.PolydiscAutomorphisms.SeriesInTwoVariableSets.evalTsum_eq_evalTsum_comp_of_injective (Fin.castLE_injective hj) _ (extendBaseByZero_of_not_mem_range hj a), extendBaseByZero_comp_castLE]
@@ -68,6 +69,7 @@ lemma hasBoundedCoeffs_sum_smul {σ : Type} {r : ℕ} (c : Fin r → P) (F : Fin
     (hF : ∀ s, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (F s)) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (∑ s, c s • F s) :=
   Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sum _ _ fun s _ => Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_smul _ (hF s)
 
+omit [CompleteSpace P] in
 lemma norm_sum_evalTsum_le_supNorm_of_sameBlock {a' : Fin j → P} (hsb : SameBlock S hj 0 a') {r : ℕ} (c : Fin r → P)
     (h : Fin r → S.M) :
     ‖∑ s, c s * Desingularization.NonarchimedeanAnalysis.evalTsum (extendBaseByZero hj a') (S.Φ (h s))‖ ≤ Desingularization.NonarchimedeanAnalysis.supNorm (∑ s, c s • restrictToFiber (j := j) (S.Φ (h s))) := by

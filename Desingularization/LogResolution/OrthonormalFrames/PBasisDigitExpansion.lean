@@ -38,6 +38,7 @@ lemma eq_of_lt_of_dvd_add_mul_sub {a b c : ℕ} (ha : a < p) (hb : b < p) (hle :
   simp only [Nat.add_mul_mod_self_left] at h2
   rwa [Nat.mod_eq_of_lt ha, Nat.mod_eq_of_lt hb, eq_comm] at h2
 
+omit [DecidableEq σ] [IsUltrametricDist N] in
 lemma coeff_monomial_mul_pow_char (J J' : σ → Fin p) (K' : σ →₀ ℕ) (g : MvPowerSeries σ N) :
     coeff (exponentOfDigits J' + p • K') (monomial (exponentOfDigits J) (1 : N) * g ^ p) = if J = J' then coeff K' g ^ p else 0 := by
   classical

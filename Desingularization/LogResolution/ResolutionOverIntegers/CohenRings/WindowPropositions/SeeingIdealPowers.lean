@@ -59,6 +59,7 @@ theorem one_le_idealNorm (H : LocalResolutionHypotheses kb) (A : LocalizedFrame 
   have := (mem_and_toFun_le_of_mem_span C.cen (ideal_subset A.F.inv hJ.1 C.mem) (idealNorm_nonneg A J w) hb (f ^ n) hn).2
   rwa [toFun_pow_of_hasCenter w C.cen hfR, hv1, one_pow] at this
 
+omit [Desingularization.LogResolution.FFiniteCharPos kb] in
 theorem see_iff_good (L : CommutativeAlgebraHypotheses kb) (hS : SeeingProperties kb) (A : LocalizedFrame kb) {s J : Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.IdealSheaf kb A.K}
     (hs : A.F.IsAdmissibleIdeal A.space s) (hJ : A.F.IsAdmissibleIdeal A.space J) {w : A.Point} (hw : w ∈ A.F.tube A.space)
     (h1 : ¬ A.idealNorm A.F.π w < 1) :

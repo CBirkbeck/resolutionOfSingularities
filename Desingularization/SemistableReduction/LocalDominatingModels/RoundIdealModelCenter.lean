@@ -36,6 +36,7 @@ theorem hasCenter_iff_isModelCenter_roundIdeal (h4 : RoundTubeDescription k) (hR
     (z ∈ C.X ∧ u.HasCenter z ↔ IsCenterOnNormalizedBlowup C (fun R => (R : Set B.K)) u z) :=
   (h4 A B i T N s V H a b c M e C c₀ c₁ hR).2.2.2.2.2.2 u hu z
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_hasCenter_isPrincipalAt_pullback (L : LocalAlgebraInputs k) (Fm : CubeTorusBallProperties k) (Cc : NormCalculus k) (h4 : RoundTubeDescription k)
     (hR : IsRoundConstruction A B i T N s V H a b c M e C c₀ c₁) {u : B.Point} (hu : u ∈ C.tube C.X) :
     ∃ z, z ∈ C.X ∧ u.HasCenter z ∧ IsCenterOnNormalizedBlowup B.F (roundIdeal A B i T s a b c M) u z ∧
@@ -70,6 +71,7 @@ theorem dominates_of_isModelCenter_of_hasCenter (L : LocalAlgebraInputs k) {σ :
   have := L.valuation_point.cen_uniq C.var hz' hz (hasCenter_of_dominates h.2 d) hcz
   subst this; exact d
 
+omit [Desingularization.PerfectBaseField k] in
 theorem modelBoundsTaylorNorm_of_isPrincipalAt (L : LocalAlgebraInputs k) (Fm : CubeTorusBallProperties k) (Cc : NormCalculus k) (h4 : RoundTubeDescription k)
     (hR : IsRoundConstruction A B i T N s V H a b c M e C c₀ c₁) {σ σ' : Desingularization.LogRegularModels.IdealSheaf k B.K} (hσ' : B.IsStable σ') {u : B.Point}
     (hu : u ∈ C.tube C.X) (hc : ∀ R, IsCenterOnNormalizedBlowup C σ u R ↔ IsCenterOnNormalizedBlowup B.F σ' u R) (hg : IsLogRegularAtCenterOnBlowup B.F σ' u) {z : Subalgebra k B.K}
@@ -82,6 +84,7 @@ theorem modelBoundsTaylorNorm_of_isPrincipalAt (L : LocalAlgebraInputs k) (Fm : 
   have pS := Cc.cn.pr_up hq hσ'.1 hcn.1 hS.1 d hp
   exact Cc.cn.pr_see B.pp hσ'.1 hJ.1 (tube_subset_frame_tube_space Fm hR hu) ⟨S, hS, hgood⟩ ⟨S, hS, pS⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem boundsMutually_of_boundsMutually (L : LocalAlgebraInputs k) (Fm : CubeTorusBallProperties k) (Cc : NormCalculus k) (hR : IsRoundConstruction A B i T N s V H a b c M e C c₀ c₁)
     {σ σ' : Desingularization.LogRegularModels.IdealSheaf k B.K} (hσ : c₀.IsStable C.X σ) (hσ' : B.IsStable σ') {u : B.Point} (hu : u ∈ C.tube C.X)
     (hc : ∀ R, IsCenterOnNormalizedBlowup C σ u R ↔ IsCenterOnNormalizedBlowup B.F σ' u R) {σ₂ : Desingularization.LogRegularModels.IdealSheaf k B.K} (h₂ : c₀.IsStable C.X σ₂) (hpe : BoundsMutually C σ σ₂ u)

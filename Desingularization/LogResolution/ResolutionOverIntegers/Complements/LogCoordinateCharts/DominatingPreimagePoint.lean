@@ -51,6 +51,7 @@ theorem isUnitIn_preimage_iff (hker : ∀ x : E, σ x = 0 ↔ ¬ IsUnitIn E (x :
     refine ⟨mem_preimage x hx, hx0, ?_⟩
     exact mem_preimage ⟨_, h⟩ (by rw [hσ]; exact hinv)
 
+omit [FaithfulSMul k L] in
 theorem isLocalSubalgebra_preimage (hker : ∀ x : E, σ x = 0 ↔ ¬ IsUnitIn E (x : L)) {R : Subalgebra k M} (hR : IsLocalSubalgebra R) :
     IsLocalSubalgebra (preimage E σ R) := by
   rintro _ ⟨x, hx, rfl⟩

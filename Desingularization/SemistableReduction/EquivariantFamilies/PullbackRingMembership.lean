@@ -14,6 +14,7 @@ theorem norm_eq_one_of_normValuation_eq_one {z : Ω} (h : normValuation Ω z = 1
   have := congrArg NNReal.toReal h
   simpa using this
 
+omit [IsUltrametricDist Ω] in
 theorem evalAt_mem_sup_adjoin_range {B : Subalgebra k Ω} {N : ℕ} (a : Fin N → Ω) (p : MvPolynomial (Fin N) B) :
     evalAt B a p ∈ B ⊔ Algebra.adjoin k (Set.range a) := by
   rw [evalAt_eq_sum]

@@ -16,6 +16,7 @@ variable {Λ : Type u} [CommRing Λ] [IsLocalRing Λ] {p : ℕ} [Fact p.Prime] {
 variable {K KY : Type u} [Field K] [Algebra Λ K] [FaithfulSMul Λ K] [Field KY] [Algebra Λ KY] [FaithfulSMul Λ KY]
   {F : EquivariantBoundaryVariety Λ K 0} {FY : EquivariantBoundaryVariety Λ KY 0}
 
+omit [FaithfulSMul Λ K] in
 theorem cosupportedIn_imageIdeal (hB : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase Λ p κ red s t φ) (e : ClosedEmbedding F FY) {J : IdealSheaf Λ KY} (hJ : IsCoherentIdeal FY.X J)
     (hJc : IsCosupportedIn FY.X J FY.π) : IsCosupportedIn F.X (imageIdeal e J) F.π := by
   intro R hR f hf

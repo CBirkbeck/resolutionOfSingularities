@@ -112,6 +112,7 @@ theorem isCenteredPoint_val_secondChart (hw : ∀ c : k, c ≠ 0 → ‖algebraM
 omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem identityPoint_fst_eq_val (Z : GaussExtension Y) : (ChartDynamics.identityPoint Z).1 = (centerSubalgebraSupAdjoin X.C₁ a).val := rfl
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem extendsToLargerChartRing_identityPoint (hw : ∀ c : k, c ≠ 0 → ‖algebraMap k Ω c‖ = 1) (Z : GaussExtension Y) (ha : ∀ i, ‖a i‖ ≤ 1) :
     ExtendsToLargerChartRing X (ChartDynamics.identityPoint Z).1 := by
   rw [identityPoint_fst_eq_val]

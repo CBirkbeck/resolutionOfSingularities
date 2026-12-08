@@ -45,6 +45,7 @@ theorem mk_teichmuller_one_eq_mk_constantCoeffAlgHom (ξ : WittVector p O) (n₀
       Ideal.Quotient.mk (Ideal.span {ξ}) (constantCoeffAlgHom (n₀ + l) (1 + MvPowerSeries.X (Fin.natAdd n₀ j))) := by
   simp [constantCoeffAlgHom]
 
+omit [FaithfulSMul k K'] in
 theorem isUnit_chartRingToQuotient_of_notMem (hac : MonicPolynomialsHaveRoots V) (hCy : UntiltFieldIsValued V) (S : PolydiscData V F₀ N X' P) (E : K' → LaurentPowerSeries p O S.c.n l)
     (hE : IsLaurentRepresentation S E) (hEv : ExistsEvalAtBallPoint S) (hRaL : S.chartRing ≤ laurentSubalgebra (k := k) S.c X'.v) {𝔭 : Ideal S.chartRing}
     (hc : IsCenter P (localizationAt S.chartRing 𝔭)) (b : S.chartRing) (hb : b ∉ 𝔭) : IsUnit (chartRingToQuotient hac S E hE hEv hRaL b) := by

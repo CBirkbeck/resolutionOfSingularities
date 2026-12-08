@@ -20,6 +20,7 @@ omit [CharP P p] in
 theorem taylorSubstLift_apply (T : HullSetting p η n n' j m) (x : T.KK) : taylorSubstLift T x = subst T.lift (T.taylor x) := by
   simp [taylorSubstLift]
 
+omit [CharP P p] in
 theorem constantCoeff_taylorSubstLift (T : HullSetting p η n n' j m) (x : T.KK) : constantCoeff (taylorSubstLift T x) = x := by
   have e : T.taylor x = (T.taylor x - C (x : P)) + C (x : P) := by ring
   rw [taylorSubstLift_apply, e, subst_add (hasSubst_originLift T), subst_C, map_add,
@@ -37,6 +38,7 @@ theorem taylorSubstLift_coeffField_eq_C (T : HullSetting p η n n' j m) (c : P) 
     rw [taylorSubstLift_apply, ht, subst_add (hasSubst_originLift T), T.lift_st, subst_C, zero_add]
   · intro x; exact constantCoeff_taylorSubstLift T _
 
+omit [CharP P p] in
 theorem norm_coeff_taylorSubstLift_le (T : HullSetting p η n n' j m) (x : T.KK) (I : Fin m →₀ ℕ) :
     ‖coeff I (taylorSubstLift T x)‖ ≤ ‖(x : P)‖ := by
   rw [taylorSubstLift_apply]

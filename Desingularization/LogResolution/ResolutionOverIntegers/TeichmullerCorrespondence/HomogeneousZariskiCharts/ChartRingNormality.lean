@@ -22,6 +22,7 @@ theorem algebraMap_equivChartRing_symm (y : chartRing kb D) :
     algebraMap D (FractionRing D) ((equivChartRing kb D).symm y) = (y : FractionRing D) := by
   rw [← equivChartRing_apply (kb := kb), AlgEquiv.apply_symm_apply]
 
+omit [IsDomain D] in
 theorem isIntegral_of_isIntegral_chartRing {x : FractionRing D} (hx : IsIntegral (chartRing kb D) x) : IsIntegral D x := by
   obtain ⟨p, hpm, hp⟩ := hx
   refine ⟨p.map ((equivChartRing kb D).symm : chartRing kb D →+* D), hpm.map _, ?_⟩

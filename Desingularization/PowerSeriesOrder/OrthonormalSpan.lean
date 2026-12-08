@@ -37,6 +37,7 @@ lemma apply_sum_le (hadd : ∀ x y : V, N (x + y) ≤ max (N x) (N y))
     exact (hadd _ _).trans (max_le (h a (Finset.mem_insert_self _ _))
       (ih fun i hi => h i (Finset.mem_insert_of_mem hi)))
 
+omit [IsUltrametricDist F] in
 lemma exists_best_approximation_span (hadd : ∀ x y : V, N (x + y) ≤ max (N x) (N y))
     (hsmul : ∀ (c : F) (x : V), N (c • x) = ‖c‖ * N x) (hsph : Desingularization.AbsorbingWords.SphericallyComplete F) {k : ℕ}
     (z : Fin k → V) (hz1 : ∀ i, N (z i) ≤ 1) (hon : ∀ (d : Fin k → F) i, ‖d i‖ ≤ N (∑ i, d i • z i))

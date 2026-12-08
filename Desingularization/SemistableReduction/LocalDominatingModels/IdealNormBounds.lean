@@ -73,6 +73,7 @@ theorem pullAlong_mulIdeal (L : LocalAlgebraInputs k) (i : K →ₐ[k] K') {X : 
     rw [this]; simp
 end
 
+omit [Desingularization.PerfectBaseField k] in
 theorem pullback_pullAlong_mulIdeal (L : LocalAlgebraInputs k) (A B : LocalizedFrame k) (i : A.K →ₐ[k] B.K) (I g : Desingularization.LogRegularModels.IdealSheaf k A.K) :
     Desingularization.LogRegularModels.pullback B.space (pullAlong i A.space (mulIdeal I g)) = Desingularization.LogRegularModels.pullback B.space (mulIdeal (pullAlong i A.space I) (pullAlong i A.space g)) := by
   funext R
@@ -145,6 +146,7 @@ theorem idealNorm_mono (L : LocalAlgebraInputs k) {K : Type u} [Field K] [Algebr
   have := (L.valuation_point.norm hW hR hc hT' hTn' hTR' hJT').2 g (hsub R hR (by rw [hJT]; exact Submodule.subset_span hg))
   rw [he]; exact this
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_exp_neg_pow_le_idealNorm (L : LocalAlgebraInputs k) (Cc : NormCalculus k) (A : LocalizedFrame k) {a : Desingularization.LogRegularModels.IdealSheaf k A.K} (ha : A.IsStable a) :
     ∃ M₀ : ℕ, ∀ w ∈ A.F.link, Real.exp (-1) ^ M₀ ≤ A.idealNorm a w := by
   have hπ : A.IsStable A.F.π := (Cc.see.st A).2.1

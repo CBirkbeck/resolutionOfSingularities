@@ -45,6 +45,7 @@ noncomputable def stalkToValuationSubring (x : S) (V : ValuationSubring K) (hV :
     S.presheaf.stalk x →+* V :=
   (stalkToField M x).codRestrict V hV
 
+omit [FaithfulSMul k K] in
 theorem isLocalHom_stalkToValuationSubring (x : S) (O : Subalgebra k K) (h : ∀ z : K, z ∈ O ∨ z⁻¹ ∈ O)
     (hx : Dominates O (M.point x)) (hV : ∀ a, stalkToField M x a ∈ valuationSubringOfSubalgebra O h) :
     IsLocalHom (stalkToValuationSubring M x (valuationSubringOfSubalgebra O h) hV) := by

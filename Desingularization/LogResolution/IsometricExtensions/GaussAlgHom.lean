@@ -53,6 +53,7 @@ noncomputable def gaussRingHomToImage : tensorSubalgebra Ψ →+* imageSubfield 
 omit [IsUltrametricDist P] in
 lemma coe_gaussRingHomToImage (t : tensorSubalgebra Ψ) : (gaussRingHomToImage Ψ G hle t : G.E) = gaussRingHom Ψ G hle t := rfl
 
+omit [IsUltrametricDist P] in
 lemma norm_gaussRingHomToImage (t : tensorSubalgebra Ψ) : ‖gaussRingHomToImage Ψ G hle t‖ = Desingularization.NonarchimedeanAnalysis.supNorm (t : MvPowerSeries (Fin m) P) := norm_gaussRingHom Ψ G hle t
 
 noncomputable instance instAlgebraImageSubfield : Algebra P (imageSubfield Ψ G hle) :=

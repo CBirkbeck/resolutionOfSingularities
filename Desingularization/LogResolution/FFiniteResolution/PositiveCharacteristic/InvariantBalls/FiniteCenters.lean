@@ -97,6 +97,7 @@ theorem exists_eq_mul_prod_zpow_of_isHomogeneous (hCubeGradingCharacterization :
   obtain ⟨f, -, rfl⟩ := h2
   exact ⟨f, e, rfl⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem finite_setOf_isCenterOnModel_radiusBox (hL : BallAppending.CommutativeAlgebraHypotheses k) (hCubeGradingCharacterization : BallFamilies.CubeGradingCharacterization k) (A B : LocalizedFrame k) (i : A.K →ₐ[k] B.K) (ι : Type) [Fintype ι]
     (v : ι → B.K) (N : ι → ℕ) (hcube : IsCube A B i v N) (η : A.Point) (hη : η ∈ A.F.tube A.space) (ζ : (ι → ℝ) → B.Point)
     (hG : ∀ c ∈ radiusBox η N, IsGaussExtension i v c η (ζ c)) (s : IdealSheaf k B.K) (hs : B.F.IsAdmissibleIdeal B.space s) :

@@ -91,6 +91,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem cubeHasseNormBallSupEq_of_taylorMapExistsUniqueAtPoint (hV : VarietyProperties k) (hN : NormalizedBlowupProperties k) (hCubeBlowupLiesOver : CubeBlowupLiesOver k) (hQF : CubePointRestriction k) (hQP : CubePullbackIdeals k) (hCubeTaylorMapsSubstitution : CubeTaylorMapsSubstitution k)
     (hCubeTubeGoodOfGood : CubeTubeGoodOfGood k) (hT : LogCharts.TaylorMapExistsUniqueAtPoint k) (hBallTranslationProperties : BallTranslationProperties k) : CubeHasseNormBallSupEq k := by
   intro A B i ι _ v N hc s hs u hu w hr hGd J hJ

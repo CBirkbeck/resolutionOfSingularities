@@ -23,6 +23,7 @@ omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma partialDeriv_recenter (b : Fin j → P) (c n : Fin j) : Desingularization.NonarchimedeanAnalysis.formalPartialDeriv c (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst b n) = Desingularization.NonarchimedeanAnalysis.formalPartialDeriv c (X n : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := by
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst, add_comm, partialDeriv_add_C]
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma jacobian_recenter (b : Fin j → P) : Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst b) = 1 := by
   rw [← Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.jacobian_X (j := j) (P := P)]
   unfold Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian; congr 1; exact Matrix.ext fun a c => partialDeriv_recenter b c a

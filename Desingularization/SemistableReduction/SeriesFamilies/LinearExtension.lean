@@ -69,6 +69,7 @@ theorem evalCoeffsRingHom_X (τ : K →+* MvPowerSeries σ K) (i : σ) : evalCoe
   let : UniformSpace K := ⊥
   simp only [evalCoeffsRingHom]; rw [coe_eval₂Hom, eval₂_X]
 
+omit [Finite σ] in
 theorem exists_linearExtension_algEquiv (τ : SeriesAlgHom k K σ) (hτ : IsDeformation (⇑τ)) :
     ∃ θ : MvPowerSeries σ K ≃ₐ[k] MvPowerSeries σ K, (∀ F, θ F = linearExtension (⇑τ) F) ∧ (∀ i, θ (X i) = X i) ∧
       (∀ f, θ (C f) = τ f) ∧ (∀ F, constantCoeff (θ F) = constantCoeff F) ∧

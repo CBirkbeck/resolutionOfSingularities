@@ -102,6 +102,7 @@ theorem mul_mem_homogeneousMonomials (hv : ∀ a, v a ≠ 0) {x y : K'} (hx : x 
 omit [DecidableEq ι] in
 theorem one_mem_homogeneousMonomials : (1 : K') ∈ homogeneousMonomials G i v := ⟨0, 0, 1, G.one, by simp [monomial_zero]⟩
 
+omit [DecidableEq ι] in
 theorem coe_adjoin_homogeneousMonomials_eq_span (hv : ∀ a, v a ≠ 0) :
     (Algebra.adjoin k (homogeneousMonomials G i v) : Set K') = Submodule.span k (homogeneousMonomials G i v) := by
   have h := Algebra.adjoin_eq_span_of_subset (R := k) (s := homogeneousMonomials G i v) (by

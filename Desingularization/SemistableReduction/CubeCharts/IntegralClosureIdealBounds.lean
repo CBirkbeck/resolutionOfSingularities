@@ -53,6 +53,7 @@ theorem toFun_le_mul_of_mem_mulIdeal_principalIdeal {ζ : Desingularization.LogR
             (mul_nonneg (ζ.nonneg _) (ζ.nonneg _)) (ζ.nonneg _)
       _ = ζ.v j * ζ.v m := by ring
 
+omit [Desingularization.PerfectBaseField k] in
 theorem toFun_le_mul_of_mem_integralClosureIdeal (hL : LocalAlgebraInputs k) {ζ : Desingularization.LogRegularModels.SeminormPoint k K} {Rc y : Subalgebra k K} {Ξ₁ : Desingularization.LogRegularModels.IdealSheaf k K} {j m : K}
     (hRcn : IsNormal Rc) (hcRc : ζ.HasCenter Rc) (hcy : ζ.HasCenter y) (hj : j ∈ Rc) (hj0 : j ≠ 0) (hm : m ∈ Rc)
     (hΞ : Ξ₁ Rc ⊆ Rc) (hyj : ∀ a ∈ Ξ₁ Rc, a / j ∈ y) :

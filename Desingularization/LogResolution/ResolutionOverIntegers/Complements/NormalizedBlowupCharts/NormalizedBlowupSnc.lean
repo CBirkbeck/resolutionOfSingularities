@@ -64,6 +64,7 @@ theorem eq_zero_of_one_mem_radicalIn {R : Subalgebra k K} {T : Set K} (C : LogCo
   rw [C.gen] at hcl
   exact (AddSubgroup.mem_bot).1 (hcl (AddSubgroup.mem_top a))
 
+omit [FaithfulSMul k K] in
 theorem isSncAt_of_isLogRegular_of_one_mem_radicalIn {π : IdealSheaf k K} {R : Subalgebra k K} (hG : IsLogRegular π R) (h1 : (1 : K) ∈ radicalIn R (π R)) :
     IsSncAt π R := by
   obtain ⟨C⟩ := hG

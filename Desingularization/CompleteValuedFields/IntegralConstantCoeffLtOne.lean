@@ -54,6 +54,7 @@ lemma evalTsum_comp {τ : Fin j → PolydiscSeries j P} (hτ : IsIntegralConstan
   obtain ⟨ρ, h0, h1, hA, hρ⟩ := exists_isAdmissibleSubst_radius_lt_one hτ ha
   exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_comp hA h0 h1 hρ hf
 
+omit [CompleteSpace P] in
 lemma inOpenUnitPolydisc_evalTsum {τ : Fin j → PolydiscSeries j P} (hτ : IsIntegralConstantCoeffLtOne τ) {a : Fin j → P} (ha : InOpenUnitPolydisc a) :
     InOpenUnitPolydisc fun m => evalTsum a (τ m) := by
   obtain ⟨ρ, h0, h1, hA, hρ⟩ := exists_isAdmissibleSubst_radius_lt_one hτ ha

@@ -8,6 +8,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem modelControlsIdealAt_near_of_isLocalization (L : CommutativeAlgebraHypotheses k) (C : OrderCalculus k) (LF : LocalizationProperties k) {A : LocalizedFrame k} {J a b s₂ a' b' : IdealSheaf k A.K}
     (hJ : A.IsStable J) (ha : A.IsStable a) (hb : A.IsStable b) (ha' : A.IsStable a') (hb' : A.IsStable b') (h₂ : A.IsStable s₂)
     (pe : ∀ R ∈ normalizedBlowup A.space s₂, IsPrincipalAt (pullback A.space (addIdeal a' b')) R) {F' : TorusVarietyWithBoundary k A.K A.j} {c' : PresentationChain F' F'.X}

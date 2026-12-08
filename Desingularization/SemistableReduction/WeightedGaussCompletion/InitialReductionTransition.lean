@@ -71,6 +71,7 @@ theorem stabilizesSpan_initialReductions_transition (himm : ∀ x : M, x ≠ 0 �
       exact htr s
     exact hle hQ
 
+omit [IsUltrametricDist M] [IsUltrametricDist KM] [IsUltrametricDist KP] in
 theorem map_limitFieldMap_eq_transition_mul (hcM : IsGrowthUltralimit (fun _ => M) t U KM RM πM) (hcP : IsGrowthUltralimit H t U KP RP πP)
     (ι₁ ι₂ : ∀ n, M →+* H n)
     (hι₁ : ∀ n x, ‖ι₁ n x‖ = ‖x‖) (hι₂ : ∀ n x, ‖ι₂ n x‖ = ‖x‖)

@@ -91,6 +91,7 @@ omit [IsUltrametricDist Ω] in
 theorem taylorOnPolynomials_X (i : Fin m) : taylorOnPolynomials b τ (MvPolynomial.X i) = PowerSeries.C (familyElem b i) := by
   simp [taylorOnPolynomials]
 
+omit [IsUltrametricDist Ω] in
 theorem constantCoeff_taylorOnPolynomials (hτ0 : ∀ f, PowerSeries.constantCoeff (τ f) = f) (p : MvPolynomial (Fin m) L) :
     PowerSeries.constantCoeff (taylorOnPolynomials b τ p) = evalFamily b p := by
   have : (PowerSeries.constantCoeff).comp (taylorOnPolynomials b τ) = evalFamily b := by
@@ -113,6 +114,7 @@ theorem isFractionRing_adjoinFamily (hr : ∀ i, 0 < r i) (hG : IsGaussPoint (no
     (faithfulSMul_iff_algebraMap_injective _ _).2 (evalFamily_injective hr hG)
   exact IsFractionRing.of_field (R := MvPolynomial (Fin m) L) (K := adjoinFamily L b) fun z => let ⟨p, q, _, h⟩ := exists_eq_evalFamily_div z; ⟨p, q, h⟩
 
+omit [IsUltrametricDist Ω] in
 theorem ringHom_ext_adjoinFamily {P : Type*} [CommRing P] {j j' : adjoinFamily L b →+* P}
     (hf : ∀ f : L, j (inclusion b f) = j' (inclusion b f)) (hb : ∀ i, j (familyElem b i) = j' (familyElem b i)) : j = j' := by
   have hev : ∀ p, j (evalFamily b p) = j' (evalFamily b p) := by

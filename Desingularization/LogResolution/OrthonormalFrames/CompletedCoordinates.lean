@@ -81,9 +81,11 @@ noncomputable def evalHom {a : Fin j → E.Q} (ha : ∀ m, ‖a m‖ < 1) : Y.KK
   map_add' x y := by
     simp only [map_add]; exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_add (norm_extendByZero_lt_one E ha) (hasBoundedCoeffs_map_taylorCompleted Y E x) (hasBoundedCoeffs_map_taylorCompleted Y E y)
 
+omit [CharP k p] in
 lemma evalHom_apply {a : Fin j → E.Q} (ha : ∀ m, ‖a m‖ < 1) (x : Y.KKj) :
     evalHom Y E ha x = Desingularization.NonarchimedeanAnalysis.evalTsum (extendByZero n a) (map (E.i : P →+* E.Q) (Y.tayj x)) := rfl
 
+omit [CharP k p] in
 lemma norm_evalHom_sub_le {a : Fin j → E.Q} (ha : ∀ m, ‖a m‖ < 1) {ρ : ℝ} (hρ0 : 0 ≤ ρ) (hρ1 : ρ < 1)
     (hρ : ∀ m, ‖a m‖ ≤ ρ) (x : Y.KKj) : ‖evalHom Y E ha x - E.i x‖ ≤ ρ * ‖x‖ := by
   have h := norm_evalTsum_sub_constantCoeff_le hρ0 hρ1 (norm_extendByZero_le E hρ0 hρ) (norm_nonneg _) (norm_coeff_map_taylorCompleted_le Y E x)

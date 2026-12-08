@@ -39,6 +39,7 @@ noncomputable def substBounded : Desingularization.NonarchimedeanAnalysis.Polydi
       show Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (MvPowerSeries.substAlgHom (hasSubst_toDisc T) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P))
       rw [MvPowerSeries.substAlgHom_apply]; exact Desingularization.PolydiscAutomorphisms.SubstitutionInverse.hasBoundedCoeffs_subst_of_norm_coeff_le_one (norm_coeff_toDisc_le_one T) (constantCoeff_toDisc T) f.2
 
+omit [CharP P p] in
 lemma coe_substBounded (f : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.boundedSeries (Fin j) P) : (substBounded T f : MvPowerSeries (Fin n ⊕ Fin n') P) = subst T.st (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := by
   show MvPowerSeries.substAlgHom (hasSubst_toDisc T) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = _
   rw [MvPowerSeries.substAlgHom_apply]
@@ -95,8 +96,10 @@ lemma coeffFieldTaylorInAmbient_baseCoords (i : Fin j) : coeffFieldTaylorInAmbie
 noncomputable def coeffFieldTaylorBounded : T.K' →+* Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.boundedSeries (Fin j) P :=
   RingHom.codRestrict (coeffFieldTaylorInAmbient T hTay) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.boundedSeries (Fin j) P) fun x => ⟨‖(x : P)‖, norm_coeff_coeffFieldTaylorInAmbient_le T hTay x⟩
 
+omit [Fact (Nat.Prime p)] in
 lemma coe_coeffFieldTaylorBounded (x : T.K') : (coeffFieldTaylorBounded T hTay x : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = coeffFieldTaylorInAmbient T hTay x := rfl
 
+omit [Fact (Nat.Prime p)] [CharP P p] in
 lemma constantCoeff_subst_toDisc (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : constantCoeff (subst T.st f) = constantCoeff f := by
   have h : f = C (constantCoeff f) + (f - C (constantCoeff f)) := by ring
   have hs := hasSubst_toDisc T

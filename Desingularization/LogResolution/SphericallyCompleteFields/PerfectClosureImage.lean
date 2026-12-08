@@ -77,6 +77,7 @@ lemma exists_pow_char_pow_eq_of_mem_perfectClosureImage [IsAlgClosed Ω] (f : N 
   refine ⟨d, ⟨j + e, ?_⟩, hd⟩
   rw [pow_add, pow_mul, hd]; exact he
 
+omit [IsUltrametricDist Ω] in
 lemma algebraMap_primeSubfield_mem_perfectClosureImage (f : N →+* Ω) (K : Subfield N) (x : primeSubfield p Ω) :
     algebraMap (primeSubfield p Ω) Ω x ∈ perfectClosureImage p f K := by
   obtain ⟨y, hy⟩ := RingHom.mem_fieldRange.1 x.2

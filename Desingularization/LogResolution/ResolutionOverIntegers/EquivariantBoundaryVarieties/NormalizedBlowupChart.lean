@@ -4,6 +4,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Submod
 universe u
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem adjoin_div_le_normalizedBlowupChart (A : Subalgebra k K) (S : Set K) (s : K) :
     Algebra.adjoin k ((A : Set K) ∪ (fun f => f / s) '' S) ≤ normalizedBlowupChart A S s := le_normalization _
 

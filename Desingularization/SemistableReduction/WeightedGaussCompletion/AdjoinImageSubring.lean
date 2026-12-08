@@ -86,6 +86,7 @@ theorem norm_le_norm_sum_mul_matrix_thetaGen (hO : T.OrthonormalPreserved) (hbig
     (fun c hc s => norm_le_norm_sum_mul_matrixGenSum T F Δ c hc s) (fun b => (c b : G.E)) (fun b => (c b).2) a
 
 include hte in
+omit [CharP P p] in
 lemma norm_sum_map_matrix_mul_thetaGen_le_one (a : Fin Δ.Fr.m) :
     ‖∑ l, ((Δ.Fr.M.map (thetaCoeffField T G G' tay' htl) a l : extensionHomRange T G G') : G.E) * thetaGen T F Δ G l‖ ≤ 1 := by
   rw [sum_map_matrix_mul_thetaGen_eq T F Δ G G' tay' htl hte, norm_taylorEmbedding]

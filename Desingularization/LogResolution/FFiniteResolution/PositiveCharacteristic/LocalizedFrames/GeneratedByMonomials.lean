@@ -66,6 +66,7 @@ theorem isGeneratedBy_powIdeal (L : CommutativeAlgebraHypotheses k) {X : Biratio
   unfold spanIn
   rw [Submodule.span_eq, Submodule.span_pow, Set.singleton_pow]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isGeneratedByMonomials_mulIdeal (L : CommutativeAlgebraHypotheses k) {X : BirationalSpace k K} (hX : IsNormalSeparatedVariety X) {π : IdealSheaf k K} {S : Subalgebra k K}
     (hS : BirationalSubalgebras.IsLocalSubalgebra S) (hb : ∃ R ∈ X, Dominates S R) {I J : IdealSheaf k K} {T₁ T₂ : Set K} (h₁ : IsGeneratedByMonomials X π I S T₁)
     (h₂ : IsGeneratedByMonomials X π J S T₂) : IsGeneratedByMonomials X π (mulIdeal I J) S (T₁ * T₂) := by
@@ -74,6 +75,7 @@ theorem isGeneratedByMonomials_mulIdeal (L : CommutativeAlgebraHypotheses k) {X 
   obtain ⟨a, ha, b, hb', rfl⟩ := Set.mem_mul.1 hf
   exact mul_mem_monomials (h₁.1 ha) (h₂.1 hb')
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isGeneratedByMonomials_addIdeal (L : CommutativeAlgebraHypotheses k) {X : BirationalSpace k K} (hX : IsNormalSeparatedVariety X) {π : IdealSheaf k K} {S : Subalgebra k K}
     (hS : BirationalSubalgebras.IsLocalSubalgebra S) (hb : ∃ R ∈ X, Dominates S R) {I J : IdealSheaf k K} {T₁ T₂ : Set K} (h₁ : IsGeneratedByMonomials X π I S T₁)
     (h₂ : IsGeneratedByMonomials X π J S T₂) : IsGeneratedByMonomials X π (addIdeal I J) S (T₁ ∪ T₂) :=

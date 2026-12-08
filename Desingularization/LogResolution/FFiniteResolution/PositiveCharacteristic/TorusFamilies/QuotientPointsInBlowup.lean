@@ -6,6 +6,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem quotientPointMemBlowup_of_wallPrincipal (hB : SubalgebraSpecProperties k) (hI : IdealSheafProperties k) (hV : VarietyProperties k) (hN : NormalizedBlowupProperties k) (hGrad : GradedSubalgebraProperties k) (hNF : NormalizationFinite k)
     (hNI : NormalizationInvariant k) (hMu : WeightGradingExists k) (hGL : InvariantChartDescends k) (hWP : WallIdealsPrincipal k) (hQU : QuotientOpenLiesOver k) : DescentIdeals.QuotientPointMemBlowup k := by
   intro A B i μ N M a b Ξ hc hM ha hb hΞ R' hR' R₀ hR₀ hdq

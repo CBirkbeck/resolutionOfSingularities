@@ -41,6 +41,7 @@ theorem isSeenMonomiallyAt_unitIdeal_iff {j : ℕ} (F : EquivariantBoundaryVarie
       subst hm
       exact EmptyNormSphere.toFun_le_idealNorm EmptyNormSphere.coe_subset_self hR0 hc0 R0.one_mem
 
+omit [FaithfulSMul k K] in
 theorem isSeenMonomiallyAt_unitIdeal_of_isSeenMonomiallyAt {j : ℕ} (F : EquivariantBoundaryVariety k K j) (s J : IdealSheaf k K) {w : LocalSeminorm k K} (hw : w ∈ F.normSphere) (h : IsSeenMonomiallyAt F s J w) :
     IsSeenMonomiallyAt F s unitIdeal w := by
   obtain ⟨R, hR, hc, -⟩ := h

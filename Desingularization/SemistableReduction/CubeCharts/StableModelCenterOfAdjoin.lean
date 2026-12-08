@@ -69,6 +69,7 @@ theorem isStable_principalIdeal_prod (A : LocalizedFrame k) {α : Type} (s : Fin
     rw [Finset.prod_insert ha, ← mulIdeal_principalIdeal]
     exact ((C.see.st A).2.2 _ _ (h a) ih).1
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_isStable_isModelCenter_mem_spec_adjoin_div (hL : LocalAlgebraInputs k) (hCC : CentersOnCubesAndBlowups k) (hNormalizeLocalRingTrans : NormalizeLocalRingTrans k) (A : LocalizedFrame k) {w : A.Point}
     (hw : w ∈ A.F.tube A.space) {R₀ y₀ : Subalgebra k A.K} (hR₀ : R₀ ∈ A.space) (hwR₀ : w.HasCenter R₀)
     (bI : Desingularization.LogRegularModels.IdealSheaf k A.K) (g : A.K) (hb : A.IsStable bI)

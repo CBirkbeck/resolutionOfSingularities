@@ -83,6 +83,7 @@ theorem exists_ne_zero_mem_of_isCoherentIdeal {F : EquivariantBoundaryVariety Λ
   obtain ⟨S, -, -, ⟨f, hfS, hf0⟩, hS⟩ := hJ A hA hAX
   exact ⟨f, by rw [hS R hRA]; exact Submodule.subset_span hfS, hf0⟩
 
+omit [FaithfulSMul Λ K] in
 theorem exists_ne_zero_mem_idealProd (F : EquivariantBoundaryVariety Λ K 0) : ∀ (l : ℕ) (I : Fin l → IdealSheaf Λ K), (∀ i, IsCoherentIdeal F.X (I i)) →
     ∀ {R : Subalgebra Λ K}, R ∈ F.X → ∃ f ∈ idealProd l I R, f ≠ 0
   | 0, _, _, R, _ => ⟨1, R.one_mem, one_ne_zero⟩

@@ -33,6 +33,7 @@ lemma spanIn_subset_of_le {R S : Subalgebra k K} (h : R ≤ S) (T : Set K) : spa
   | add x y _ _ hx hy => exact (Submodule.span S T).add_mem hx hy
   | smul r x _ hx => rw [Subalgebra.smul_def]; exact mul_mem_spanIn (h r.2) hx
 
+omit [FaithfulSMul k K] in
 lemma spanIn_spanIn_of_le {R S : Subalgebra k K} (h : R ≤ S) (T : Set K) :
     spanIn S (spanIn R T) = spanIn S T := by
   apply Set.Subset.antisymm
@@ -50,6 +51,7 @@ lemma coe_mem_spanIn_of_mem_span {A : Subalgebra k K} {S : Set A} {z : A} (h : z
   rw [← e1] at h2
   exact h2
 
+omit [FaithfulSMul k K] in
 lemma radicalIn_subset_of_le {R S : Subalgebra k K} (h : R ≤ S) (T : Set K) : radicalIn R T ⊆ radicalIn S T := by
   rintro f ⟨hf, n, hn⟩
   exact ⟨h hf, n, spanIn_subset_of_le h T hn⟩
@@ -75,6 +77,7 @@ lemma mem_radicalIn_iff_mem_radical_span {R : Subalgebra k K} {T : Set K} (hT : 
     have := coe_mem_spanIn_of_mem_span hn
     rw [← hTi] at this; simpa using this
 
+omit [FaithfulSMul k K] in
 lemma spanIn_radicalIn_subset {R : Subalgebra k K} {T : Set K} (hT : T ⊆ R) : spanIn R (radicalIn R T) ⊆ radicalIn R T := by
   suffices H : ∀ x, x ∈ Submodule.span R (radicalIn R T) → x ∈ radicalIn R T from fun x hx => H x hx
   intro x hx
@@ -124,6 +127,7 @@ lemma monomial_nsmul {r : ℕ} (e : Fin r → Kˣ) (a : Fin r → ℤ) (n : ℕ)
   | zero => rw [zero_smul, monomial_zero, pow_zero]
   | succ n ih => rw [succ_nsmul, monomial_add, ih, pow_succ]
 
+omit [FaithfulSMul k K] in
 lemma isUnitIn_div_of_isUnitIn_div_common {R : Subalgebra k K} {y c e : K} (hc : c ≠ 0) (he : e ≠ 0) (h1 : IsUnitIn R (y / c))
     (h2 : IsUnitIn R (e / c)) : IsUnitIn R (y / e) := by
   have h3 := isUnitIn_div h1 h2
@@ -177,6 +181,7 @@ lemma mem_boundaryMonoid_pullback_of_le (hB : ChartAxioms k) (hV : VarietyProper
   intro f hf
   exact spanIn_radicalIn_subset hmη (spanIn_mono (fun g hg => radicalIn_subset_of_le hRη _ (hm.2.2 hg)) hf)
 
+omit [FaithfulSMul k K] in
 lemma ord_eq_zero_of_isUnitIn {π : IdealSheaf k K} {ξ : Subalgebra k K} {x : K} (hx : IsUnitIn ξ x) : ord π ξ x = 0 := by
   unfold ord
   split_ifs with h

@@ -16,6 +16,7 @@ lemma orderGE_pow {d : ℕ} {f : MvPowerSeries S Q} (hf : OrderGE d f) : ∀ k :
     rw [pow_succ, Nat.mul_succ]
     exact (orderGE_pow hf k).mul hf
 
+omit [Fintype S] in
 theorem ringHom_ext_of_isOrthonormalPBasis (u : ι → E) (hu : IsOrthonormalPBasis p u) (φ₁ φ₂ : E →+* MvPowerSeries S Q)
     (hc : ∀ x, constantCoeff (φ₁ x) = constantCoeff (φ₂ x)) (hu' : ∀ i, φ₁ (u i) = φ₂ (u i)) :
     φ₁ = φ₂ := by

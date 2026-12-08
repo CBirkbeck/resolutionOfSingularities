@@ -45,6 +45,7 @@ theorem pullbackBoundaryGenerators_subset (S : Subalgebra (Desingularization.Log
     rintro f ⟨R, hR, hd, hf⟩; exact hd.1 (boundaryIdeal_subset h hR hf)) hx
   exact hρ x hxRY
 
+omit [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) K] [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem boundaryIdealOnClosure_subset (S : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) h.KH) : h.boundaryIdealOnClosure S ⊆ S := spanIn_subset_of_subset (pullbackBoundaryGenerators_subset h S)
 
 theorem pullback_conductor_eq_spanIn {S T : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) h.KH} (hS : S ∈ h.closure) (hT : IsLocalSubalgebra T) (hd : Dominates T S) :

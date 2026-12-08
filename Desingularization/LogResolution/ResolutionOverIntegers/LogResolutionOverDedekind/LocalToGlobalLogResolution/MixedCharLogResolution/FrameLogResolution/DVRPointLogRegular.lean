@@ -60,6 +60,7 @@ theorem exists_nonneg_isUnitIn_div_zpow_of_mem (hM : ChartMonomialExpansionPrope
   rw [hxs, mul_comm, mul_div_assoc]
   exact LocalToricChart.isUnitIn_mul hhu (hU4 q₀)
 
+omit [FaithfulSMul k K] in
 theorem exists_isUnitIn_div_zpow_of_ne_zero {ξ : Subalgebra k K} (hfrac : ∀ y : K, ∃ a ∈ ξ, ∃ b ∈ ξ, b ≠ 0 ∧ y = a / b) {g : K}
     (hg0 : g ≠ 0) (hpos : ∀ x ∈ ξ, x ≠ 0 → ∃ n : ℤ, 0 ≤ n ∧ IsUnitIn ξ (x / g ^ n)) {y : K} (hy : y ≠ 0) :
     ∃ n : ℤ, IsUnitIn ξ (y / g ^ n) := by

@@ -38,6 +38,7 @@ lemma inv_mem_polynomialClosure_of_norm_sub_one_lt {t u : Q} (hu : u ∈ polynom
   inv_mem_of_norm_sub_lt (polynomialClosure ι t) (isClosed_polynomialClosure ι t) (c₀ := 1) (by rw [inv_one]; exact (polynomialClosure ι t).one_mem) hu
     (by rwa [norm_one])
 
+omit [IsUltrametricDist P] [CompleteSpace Q] in
 lemma prod_inv_mem_polynomialClosure (hι : ∀ x, ‖ι x‖ = ‖x‖) {t : Q} (α β : P → P)
     (s : Multiset P) (hs : ∀ z ∈ s, α z ≠ 0 ∧ ‖β z‖ * ‖t‖ < ‖α z‖) :
     (s.map fun z => ι (α z) + ι (β z) * t).prod⁻¹ ∈ polynomialClosure ι t := by

@@ -96,6 +96,7 @@ omit [CharP F p] in
 theorem pow_mem_pPowerSpan {S : Subfield F} {c : F} (hc : c ∈ S) : c ^ p ∈ pPowerSpan p t S := by
   simpa [monomial_zero] using monomial_mul_pow_mem_pPowerSpan (p := p) (t := t) 0 hc
 
+omit [CharP F p] in
 theorem one_mem_pPowerSpan (S : Subfield F) : (1 : F) ∈ pPowerSpan p t S := by
   simpa using pow_mem_pPowerSpan (t := t) S.one_mem
 

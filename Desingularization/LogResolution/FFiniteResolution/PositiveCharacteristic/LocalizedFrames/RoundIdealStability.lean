@@ -43,6 +43,7 @@ theorem isStable_principalIdeal_pow (Fm : FamilyProperties k) (C : OrderCalculus
   rw [principalIdeal_pow]
   exact ((C.see.st B).2.2 _ _ (isStable_principalIdeal_of_isCubeOneVariable Fm hcube) (isStable_principalIdeal_of_isCubeOneVariable Fm hcube)).2.2 M
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStable_wallIdeal (Fm : FamilyProperties k) (C : OrderCalculus k) (hcube : IsCubeOneVariable A B i T N) {a b : IdealSheaf k A.K} (ha : A.IsStable a)
     (hb : A.IsStable b) (M : ℕ) : B.IsStable (wallIdeal i A.space T M a b) := by
   have hops := (C.see.st B).2.2

@@ -49,10 +49,12 @@ lemma norm_coeff_specializeCoord_le_supNorm {f : Desingularization.Nonarchimedea
   · exact norm_tsum_coeff_mul_pow_le_supNorm hf hb _
   · simpa using Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg f
 
+omit [CompleteSpace P] in
 lemma hasBoundedCoeffs_specializeCoord {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (a : Fin j) {b : P} (hb : ‖b‖ ≤ 1) :
     Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (specializeCoord a b f) :=
   ⟨_, norm_coeff_specializeCoord_le_supNorm hf a hb⟩
 
+omit [CompleteSpace P] in
 lemma supNorm_specializeCoord_le {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (a : Fin j) {b : P} (hb : ‖b‖ ≤ 1) :
     Desingularization.NonarchimedeanAnalysis.supNorm (specializeCoord a b f) ≤ Desingularization.NonarchimedeanAnalysis.supNorm f := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg f) (norm_coeff_specializeCoord_le_supNorm hf a hb)
 

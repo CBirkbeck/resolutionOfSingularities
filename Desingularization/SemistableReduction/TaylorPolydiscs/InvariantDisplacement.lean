@@ -15,6 +15,7 @@ noncomputable def invariantDisplacement (Γ : Set (Fin j → Desingularization.N
 noncomputable def twistByRingEquiv (g : P ≃+* P) (δ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P :=
   fun l => map (g : P →+* P) (δ l)
 
+omit [IsUltrametricDist P] in
 lemma mapPoint_twistByRingEquiv_zero (g : P ≃+* P) (δ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :
     mapPoint (twistByRingEquiv g δ) 0 = fun l => g (mapPoint δ 0 l) := by
   rw [mapPoint_zero, mapPoint_zero]

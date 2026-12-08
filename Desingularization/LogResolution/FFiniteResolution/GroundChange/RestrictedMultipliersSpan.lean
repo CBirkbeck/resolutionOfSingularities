@@ -17,6 +17,7 @@ lemma bddAbove_norm_coeff_of_isRestricted {f : MvPowerSeries σ E} (hf : Desingu
   obtain ⟨A, -, hA⟩ := exists_pos_norm_le_of_tendsToZeroCofinite (P := E) (t := fun I => coeff I f) hf
   exact ⟨A, by rintro _ ⟨I, rfl⟩; exact hA I⟩
 
+omit [IsUltrametricDist E] in
 lemma norm_coeff_le_supNorm {f : MvPowerSeries σ E} (hf : Desingularization.NonarchimedeanAnalysis.IsRestricted f) (I : σ →₀ ℕ) : ‖coeff I f‖ ≤ Desingularization.NonarchimedeanAnalysis.supNorm f :=
   le_ciSup (bddAbove_norm_coeff_of_isRestricted hf) I
 
@@ -134,6 +135,7 @@ lemma memSpanRestrictedMultipliers_sum {ι : Type*} (s : Finset ι) (A : ι → 
     rw [Finset.sum_insert ha]
     exact memSpanRestrictedMultipliers_add (h a (Finset.mem_insert_self _ _)) (ih fun i hi => h i (Finset.mem_insert_of_mem hi))
 
+omit [IsUltrametricDist E] in
 lemma memSpanRestrictedMultipliers_generator (i : Fin n) : MemSpanRestrictedMultipliers g (g i) := by
   classical
   refine ⟨fun j => if j = i then 1 else 0, fun j => ?_, ?_⟩

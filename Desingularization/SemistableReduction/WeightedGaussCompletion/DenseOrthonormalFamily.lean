@@ -71,6 +71,7 @@ theorem norm_le_norm_sum_mul_of_mem_topologicalClosure {e r : ℕ} (K'' Kc K1 : 
   rw [max_eq_right (by linarith)] at this
   linarith
 
+omit [IsUltrametricDist Kb] in
 theorem exists_eq_sum_mul_of_mem [CompleteSpace Kb] {e r : ℕ} (K'' Kc K1 : Subfield Kb) (s : Fin e → Kb)
     (β : Fin r → Kb) (hc : IsClosed (Kc : Set Kb)) (hnt : ∃ x ∈ Kc, 1 < ‖x‖)
     (hLKc : (K'' ⊔ Subfield.closure (Set.range s) : Subfield Kb) ≤ Kc)

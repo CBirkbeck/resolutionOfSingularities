@@ -42,6 +42,7 @@ lemma memIntegralSubstSeries_reindexCoeff {a : ℕ} (P : (Fin a →₀ ℕ) → 
   · rfl
   · simp
 
+omit [CompleteSpace Ω] in
 lemma norm_coeff_le_one_of_memIntegralSubstSeries (hF : IsCoefficientField F₁) {a : ℕ} {f : MvPowerSeries (Fin a) Ω} (hf : MemIntegralSubstSeries F₁ f)
     (m : Fin a →₀ ℕ) : ‖coeff m f‖ ≤ 1 := by
   obtain ⟨k, y, G, hy, rfl⟩ := hf
@@ -101,6 +102,7 @@ lemma exists_mul_eq_one_of_norm_constantCoeff_eq_one (hF : IsCoefficientField F�
 noncomputable def constantsRingHom (hC : ContainsConstantsAndVariables F₁) (hS : SubstSeriesIsSubring F₁) (a : ℕ) : Ω →+* substSeries F₁ hS a :=
   (C : Ω →+* MvPowerSeries (Fin a) Ω).codRestrict (substSeries F₁ hS a) (fun c => memSubstSeries_C hC c)
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 lemma coe_constantsRingHom (hC : ContainsConstantsAndVariables F₁) (hS : SubstSeriesIsSubring F₁) (a : ℕ) (c : Ω) :
     ((constantsRingHom hC hS a c : substSeries F₁ hS a) : MvPowerSeries (Fin a) Ω) = C c := rfl
 
@@ -187,6 +189,7 @@ lemma eq_zero_of_hasDimension_of_isMaximal (hC : ContainsConstantsAndVariables F
   have h3 := congrArg constantCoeff h2
   simp at h3
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 lemma exists_ringHom_ker_eq_of_hasDimension_zero [IsAlgClosed Ω] (hC : ContainsConstantsAndVariables F₁) (hS : SubstSeriesIsSubring F₁) {a : ℕ}
     (m : Ideal (substSeries F₁ hS a)) [hm : m.IsMaximal] (hd : HasDimension hS m 0) :
     ∃ ψ : substSeries F₁ hS a →+* Ω, (∀ c, ψ (constantsRingHom hC hS a c) = c) ∧ ∀ f, f ∈ m ↔ ψ f = 0 := by
@@ -559,6 +562,7 @@ lemma memIntegralSubstSeries_reindexCoeffs {a b : ℕ} (P : (Fin b →₀ ℕ) �
   · rfl
   · simp
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 lemma memSubstSeries_reindexCoeffs {a b : ℕ} (P : (Fin b →₀ ℕ) → Prop) (σ : (Fin b →₀ ℕ) → (Fin a →₀ ℕ))
     {f : MvPowerSeries (Fin a) Ω} (hf : MemSubstSeries F₁ f) : MemSubstSeries F₁ (reindexCoeffs P σ f) := by
   classical
@@ -652,6 +656,7 @@ lemma coeff_castSuccRename_mul_X_last_pow {a : ℕ} (g : MvPowerSeries (Fin a) �
     · rw [ite_eq_right (by omega), ite_eq_right h]
   · rw [ite_eq_right (fun h => hj (Finsupp.single_le_iff.mp h)), ite_eq_right (by omega)]
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 lemma eq_sum_castSuccRename_coeffLastPow_mul_X_pow {a D : ℕ} (R : MvPowerSeries (Fin (a + 1)) Ω) (hR : DegreeLtInLastVar R D) :
     R = ∑ j : Fin D, castSuccRename a (coeffLastPow j R) * X (Fin.last a) ^ (j : ℕ) := by
   classical
@@ -1039,6 +1044,7 @@ noncomputable def linearChangeRingEquiv (hS : SubstSeriesIsSubring F₁) (hLin :
       show linearSubst ((A⁻¹).map (↑)) (linearSubst (A.map (↑)) x.1) = x.1
       rw [linearSubst_linearSubst, (map_mul_map_inv_eq_one A hA).1, linearSubst_one]))
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 lemma coe_linearChangeRingEquiv (hS : SubstSeriesIsSubring F₁) (hLin : LinearSubstPreserves F₁) {a : ℕ} (A : Matrix (Fin a) (Fin a) F₁)
     (hA : IsUnit A) (x : substSeries F₁ hS a) :
     ((linearChangeRingEquiv hS hLin A hA x : substSeries F₁ hS a) : MvPowerSeries (Fin a) Ω) = linearSubst (A.map (↑)) x.1 := rfl
@@ -1128,6 +1134,7 @@ lemma prime_of_irreducible [IsAlgClosed Ω] (hF : IsCoefficientField F₁) (hS :
   have hφp : Prime (φ f) := (associated_unit_mul_left (φ f) _ hcu).prime_iff.mp hgp
   exact (MulEquiv.prime_iff φ).mp hφp
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 lemma isUnit_substSeries_zero_of_ne_zero (hC : ContainsConstantsAndVariables F₁) (hS : SubstSeriesIsSubring F₁) (p : substSeries F₁ hS 0) (hp : p ≠ 0) : IsUnit p := by
   have hp' := eq_C_constantCoeff_of_fin_zero (p : MvPowerSeries (Fin 0) Ω)
   have hc : constantCoeff (p : MvPowerSeries (Fin 0) Ω) ≠ 0 := fun h =>

@@ -42,6 +42,7 @@ lemma sum_sub_smul_eq_sum_sub_sum {k : ℕ} (ω : Fin k → Fin j → P) (c c' :
     ∑ i, (c i - c' i) • ω i = ∑ i, c i • ω i - ∑ i, c' i • ω i := by
   rw [← Finset.sum_sub_distrib]; simp only [sub_smul]
 
+omit [IsUltrametricDist P] in
 lemma norm_sub_le_max_of_isOrthonormal (hN : IsUltrametricNorm N) {k : ℕ} {ω : Fin k → Fin j → P} (hω : IsOrthonormal N ω) (v : Fin j → P)
     (c c' : Fin k → P) : ‖c - c'‖ ≤ max (N (v - ∑ i, c i • ω i)) (N (v - ∑ i, c' i • ω i)) := by
   have h := hω (c' - c)

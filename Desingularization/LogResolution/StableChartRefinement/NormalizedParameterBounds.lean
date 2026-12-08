@@ -25,6 +25,7 @@ theorem nnnorm_normalizedParameter_eq (Y : PushedValuation X) (i : Fin X.e) : �
   obtain ⟨hu, hs, -⟩ := nnnorm_gaussVariable_scaledParams_familyParams Y
   simp [normalizedParameter, nnNorm_div, hu, hs i]
 
+omit [CompleteSpace Ω] in
 theorem nnnorm_normalizedParameter_le_radius (Y : PushedValuation X) (i : Fin X.e) : ‖normalizedParameter Y i‖₊ ≤ X.ρ := by
   rw [nnnorm_normalizedParameter_eq]
   have h := Y.ru_gt

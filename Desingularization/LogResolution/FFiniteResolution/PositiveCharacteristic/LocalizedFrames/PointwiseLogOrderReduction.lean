@@ -16,6 +16,7 @@ theorem maxDerivNorm_eq_ballSup_of_le (C : OrderCalculus k) {A : LocalizedFrame 
   obtain ⟨-, -, hmono, hle1, -⟩ := hG hg
   exact le_antisymm (hle1 ν) ((h0 w hw hg).symm.le.trans (hmono hle))
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem pointwiseLogOrderReduction_of_forall_order (L : CommutativeAlgebraHypotheses k) (C : OrderCalculus k) (A : LocalizedFrame k) (hP : ∀ ν, A.PointwiseLogOrderReduction ν) : A.ExistsSeeingIdealFamily := by
   intro n K₀ K a b I s₀ s x' x ha hb hI hs₀ hs hxx hK₀ hK hN₀ hN hKx
   dsimp only

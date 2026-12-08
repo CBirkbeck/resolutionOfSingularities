@@ -59,10 +59,12 @@ theorem toFun_inv (w : Desingularization.LogRegularModels.SeminormPoint k K) {f 
     rw [← toFun_mul w hf (isUnitIn_inv hf), mul_inv_cancel₀ hf.2.1, w.one]
   exact eq_inv_of_mul_eq_one_right h1
 
+omit [Desingularization.PerfectBaseField k] in
 theorem toFun_div (w : Desingularization.LogRegularModels.SeminormPoint k K) {f g : K} (hf : Desingularization.LogRegularModels.IsUnitIn w.R f) (hg : Desingularization.LogRegularModels.IsUnitIn w.R g) :
     w.v (f / g) = w.v f / w.v g := by
   rw [div_eq_mul_inv, toFun_mul w hf (isUnitIn_inv hg), toFun_inv w hg, div_eq_mul_inv]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem toFun_zpow (w : Desingularization.LogRegularModels.SeminormPoint k K) {f : K} (hf : Desingularization.LogRegularModels.IsUnitIn w.R f) (n : ℤ) : w.v (f ^ n) = w.v f ^ n := by
   have hnat : ∀ m : ℕ, w.v (f ^ m) = w.v f ^ m := by
     intro m
@@ -81,6 +83,7 @@ theorem toFun_zpow (w : Desingularization.LogRegularModels.SeminormPoint k K) {f
       rwa [zpow_natCast] at this
     rw [zpow_negSucc, zpow_negSucc, toFun_inv w hm, hnat]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem toFun_prod (w : Desingularization.LogRegularModels.SeminormPoint k K) {β : Type} (s : Finset β) (f : β → K) (hf : ∀ b ∈ s, Desingularization.LogRegularModels.IsUnitIn w.R (f b)) :
     w.v (∏ b ∈ s, f b) = ∏ b ∈ s, w.v (f b) := by
   classical
@@ -118,6 +121,7 @@ theorem exists_mul_le_one_and_minimal_of_pred {L : Type} [Fintype L] (Fz : L →
     have h4 : a l * D⁻¹ ≤ a l * b l := mul_le_mul_of_nonneg_left h2 (ha l).le
     linarith
 
+omit [Desingularization.PerfectBaseField k] in
 theorem mem_of_hasCenter_of_toFun_le_one {w : Desingularization.LogRegularModels.SeminormPoint k K} {x : Subalgebra k K} (hc : w.HasCenter x) {f : K} (hf : Desingularization.LogRegularModels.IsUnitIn w.R f)
     (hle : w.v f ≤ 1) (h : f ∈ x ∨ f⁻¹ ∈ x) : f ∈ x := by
   rcases h with h | h

@@ -19,6 +19,7 @@ theorem zpow_mem_and_inv_mem_and_mem_piece {n : ℕ} {G : TorusGrading Λ K n} {
   · simp only [zpow_neg, zpow_natCast, inv_inv, neg_smul, natCast_zsmul]
     exact ⟨by rw [← inv_pow]; exact C.pow_mem hνi m, C.pow_mem hνC m, G.inv _ _ (pow_mem_piece G hνw m)⟩
 
+omit [FaithfulSMul Λ K] in
 theorem dvd_last_weight_of_away {j : ℕ} {G : TorusGrading Λ K (j + 1)} {C x : Subalgebra Λ K} {d : ℤ}
     (hdiv : ∀ (l : Fin (j + 1) → ℤ) (a : K), a ∈ C → a ∈ G.pc l → IsUnitIn x a → d ∣ l (Fin.last j)) {h : K}
     (hhC : h ∈ C) (hh : IsHomogeneous G h) (hhx : IsUnitIn x h) :

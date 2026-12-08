@@ -63,6 +63,7 @@ lemma isStable_powIdeal (C : NormCalculus k) {A : LocalizedFrame k} {a : Desingu
 omit [Desingularization.PerfectBaseField k] in
 lemma isStable_mulIdeal_powIdeal_cumulativeDegree (C : NormCalculus k) (S : StableIdealData A s W' g₁ g₂ ν D d) (n : ℕ) : A.IsStable (mulIdeal (D n) (powIdeal s (cumulativeDegree d ν - d n))) :=
   isStable_mulIdeal C (S.hD n) (isStable_powIdeal C S.hs _)
+omit [Desingularization.PerfectBaseField k] in
 lemma isStable_mixedTerm (C : NormCalculus k) (S : StableIdealData A s W' g₁ g₂ ν D d) (n : ℕ) : A.IsStable (mixedTerm D (fun n => cumulativeDegree d ν - d n) s g₁ g₂ ν n) :=
   isStable_mulIdeal C (isStable_mulIdeal_powIdeal_cumulativeDegree C S n) (isStable_mulIdeal C (isStable_powIdeal C S.h1 _) (isStable_powIdeal C S.h2 _))
 lemma isStable_termSumIdeal (C : NormCalculus k) (S : StableIdealData A s W' g₁ g₂ ν D d) : A.IsStable (termSumIdeal s g₁ g₂ ν D d) := isStable_partialSumIdeal C (isStable_mixedTerm C S) ν
@@ -88,6 +89,7 @@ omit [Desingularization.PerfectBaseField k] in
 lemma idealNorm_nonneg (L : LocalAlgebraInputs k) {J : Desingularization.LogRegularModels.IdealSheaf k A.K} (hJ : A.IsStable J) {x : A.Point} (hx : x ∈ A.F.tube A.space) : 0 ≤ A.idealNorm J x :=
   (L.valuation_point.norm_ops A.F.var hJ.1.1 hJ.1.1 hx.2.2).2.2.2.2.1
 
+omit [Desingularization.PerfectBaseField k] in
 lemma idealNorm_mixedTerm (L : LocalAlgebraInputs k) (C : NormCalculus k) (S : StableIdealData A s W' g₁ g₂ ν D d) {x : A.Point} (hx : x ∈ A.F.tube A.space)
     (hG : IsLogRegularAtCenterOnBlowup A.F s x) {n : ℕ} (hn : n ≤ ν) :
     A.idealNorm (mixedTerm D (fun n => cumulativeDegree d ν - d n) s g₁ g₂ ν n) x =

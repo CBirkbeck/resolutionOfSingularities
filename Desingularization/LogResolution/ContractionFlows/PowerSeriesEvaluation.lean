@@ -63,10 +63,12 @@ lemma evalPowerSeries_coe (F : Polynomial P) (t : P) : evalPowerSeries t (F : Po
     Polynomial.eval_eq_sum_range]
   simp [Polynomial.coeff_coe]
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma evalPowerSeries_C (c : P) (t : P) : evalPowerSeries t (PowerSeries.C c) = c := by
   have := evalPowerSeries_coe (Polynomial.C c) t
   simpa using this
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma evalPowerSeries_X (t : P) : evalPowerSeries t (PowerSeries.X : PowerSeries P) = t := by
   have := evalPowerSeries_coe (Polynomial.X) t
   simpa using this

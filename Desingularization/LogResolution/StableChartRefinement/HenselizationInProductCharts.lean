@@ -108,6 +108,7 @@ theorem stabilityProperties (_hw : ∀ c : k, c ≠ 0 → normValuation Ω (alge
     ⟨(h f hf).1, (h f hf).2.1, henselizationOver_subset_closure _ _ (h f hf).2.2.1, henselizationOver_subset_closure _ _ (h f hf).2.2.2⟩⟩
 
 variable (k Ω) in
+omit [IsAlgClosed Ω] in
 theorem henselizationInProductCharts : HenselizationInProductCharts k Ω := by
   obtain ⟨p, _, _, hk⟩ := exists_prime_charP_and_algebraMap_mem_bot k Ω
   intro κ K hV

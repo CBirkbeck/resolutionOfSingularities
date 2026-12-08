@@ -38,6 +38,7 @@ theorem ringKrullDim_top : ringKrullDim (⊤ : Subalgebra Λ K) = ((0 : ℕ) : W
   rw [ringKrullDim_eq_of_ringEquiv (Subalgebra.topEquiv (R := Λ) (A := K)).toRingEquiv,
     ringKrullDim_eq_zero_of_field]; rfl
 
+omit [FaithfulSMul Λ K] in
 theorem isStrictNormalCrossingsPrincipal_top {π : IdealSheaf Λ K} {z : K} (hz : z ∈ π ⊤) (h0 : z ≠ 0)
     (hsp : π ⊤ = spanIn (⊤ : Subalgebra Λ K) (π ⊤)) : IsStrictNormalCrossingsPrincipal π ⊤ := by
   have h1 : (1 : K) ∈ π ⊤ := by rw [hsp]; exact one_mem_spanIn_top_of_ne_zero hz h0

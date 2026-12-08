@@ -56,6 +56,7 @@ theorem mem_point_iff {x : S} {y : K} : y ∈ M.point x ↔ ∃ a, stalkToField 
   · rintro ⟨a, rfl⟩
     exact Algebra.subset_adjoin ⟨a, rfl⟩
 
+omit [FaithfulSMul k K] in
 theorem stalkToField_mem_point {x : S} (a : S.presheaf.stalk x) : stalkToField M x a ∈ M.point x := (mem_point_iff M).2 ⟨a, rfl⟩
 
 theorem isUnitIn_stalkToField_iff {x : S} (a : S.presheaf.stalk x) : IsUnitIn (M.point x) (stalkToField M x a) ↔ IsUnit a := by

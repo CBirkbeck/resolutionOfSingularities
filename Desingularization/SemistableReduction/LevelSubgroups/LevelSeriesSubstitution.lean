@@ -32,6 +32,7 @@ lemma hasSubst_extendVars_levelSeries : HasSubst (fun i => extendVars hj (Y.w i)
 omit [Fact (Nat.Prime p)] [CharP P p] in
 lemma hasSubst_coordSeries : HasSubst Y.c := hasSubst_of_constantCoeff_zero fun m => (Y.c_int m).2
 
+omit [Fact (Nat.Prime p)] [CharP P p] in
 lemma extendVars_subst_levelSeries (G : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : extendVars hj (subst Y.w G) = subst (fun i => extendVars hj (Y.w i)) G := by
   unfold extendVars
   rw [subst_comp_subst_apply (hasSubst_levelSeries Y) (hasSubst_X_castLE hj)]

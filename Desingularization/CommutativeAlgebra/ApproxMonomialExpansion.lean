@@ -122,6 +122,7 @@ theorem hasApproxMonomialExpansion_succ_of_mem_pow (hA : S.ExistsApproxConstantL
   · rw [Finset.sum_singleton, smul_eq_mul, hg, ← sub_mul, pow_succ']
     exact Ideal.mul_mem_mul hl hpm
 
+omit [IsNoetherianRing A] in
 theorem hasApproxMonomialExpansion_of_mem_pow (hA : S.ExistsApproxConstantLift) (n0 j : ℕ) : ∀ t, ∀ x ∈ maximalIdeal A ^ j, S.HasApproxMonomialExpansion n0 (j + t) j x := by
   intro t
   induction t with

@@ -42,6 +42,7 @@ def IsSphericallyCompleteOn (ν : V → ℝ) (S : Set V) : Prop :=
   ∀ T : Set (V × ℝ), T.Nonempty → (∀ a ∈ T, a.1 ∈ S) →
     (∀ a ∈ T, ∀ b ∈ T, ν (a.1 - b.1) ≤ max a.2 b.2) → ∃ x ∈ S, ∀ a ∈ T, ν (x - a.1) ≤ a.2
 
+omit [IsUltrametricDist P] in
 theorem exists_mem_forall_le_of_isSphericallyCompleteOn {ν : V → ℝ} (h : IsUltrametricSeminorm (P := P) ν) (W : Submodule P V) (hW : IsSphericallyCompleteOn ν (W : Set V))
     (x : V) : ∃ s₀ ∈ W, ∀ s ∈ W, ν (x - s₀) ≤ ν (x - s) := by
   obtain ⟨s₀, hs₀, hT⟩ := hW ((fun s => (s, ν (x - s))) '' (W : Set V))
@@ -55,6 +56,7 @@ theorem exists_mem_forall_le_of_isSphericallyCompleteOn {ν : V → ℝ} (h : Is
   calc ν (x - s₀) ≤ max (ν (x - s)) (ν (s - s₀)) := h.map_sub_le_max _ _ _
     _ ≤ ν (x - s) := max_le le_rfl (by rw [h.map_sub_comm]; exact h1)
 
+omit [IsUltrametricDist P] in
 lemma apply_add_smul_eq_max_of_forall_le {ν : V → ℝ} (h : IsUltrametricSeminorm (P := P) ν) (W : Submodule P V) (f : V)
     (hmin : ∀ s ∈ W, ν f ≤ ν (f - s)) (w : V) (hw : w ∈ W) (a : P) :
     ν (w + a • f) = max (ν w) (‖a‖ * ν f) := by

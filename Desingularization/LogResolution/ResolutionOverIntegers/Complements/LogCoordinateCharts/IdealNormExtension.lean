@@ -47,6 +47,7 @@ theorem pullToExtension_congr {X : PointSpace k K} {J J' : IdealSheaf k K} (h : 
   · rintro ⟨R, hR, hd, hf⟩
     exact ⟨R, hR, hd, (h R hR).symm ▸ hf⟩
 
+omit [FaithfulSMul k K'] in
 theorem idealNorm_pullToExtension (X₀ : PointSpace k K) (X' : PointSpace k K') (J : IdealSheaf k K) (w' : LocalSeminorm k K') (w : LocalSeminorm k K)
     (hX₀ : IsNormalVariety X₀) (hJ : IsCoherentIdeal X₀ J) (hlies : ∀ R' ∈ X', IsLocalSubalgebra R' ∧ ∃ R ∈ X₀, Dominates (comapBase R') R)
     (hex : ∃ R' ∈ X', w'.IsCentredAt R') (hres : w'.RestrictsTo w) : idealNorm X' (pullToExtension X₀ J) w' = idealNorm X₀ J w := by

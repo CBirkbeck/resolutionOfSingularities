@@ -96,6 +96,7 @@ lemma eq_zero_or_eq_single_of_degree_le_one {J : Fin j →₀ ℕ} (h : J.degree
 
 variable {τ : Fin j → MvPowerSeries (Fin j) E}
 
+omit [IsUltrametricDist E] in
 lemma coeff_subst_eq_tsum (h0 : ∀ m, constantCoeff (τ m) = 0) (f : MvPowerSeries (Fin j) E)
     (J : Fin j →₀ ℕ) : coeff J (subst τ f) = ∑' I, coeff I f * coeff J (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst τ I) := by
   rw [← Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_eq_subst h0, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_comp]

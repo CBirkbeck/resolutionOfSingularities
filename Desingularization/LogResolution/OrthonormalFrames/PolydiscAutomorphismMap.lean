@@ -46,6 +46,7 @@ lemma linearPart_map (h : P →+* Q) (c : Fin m → Desingularization.Nonarchime
     linearPart (fun l => map h (c l)) = h.mapMatrix (linearPart c) := by
   ext a b; simp [linearPart, coeff_map]
 
+omit [IsUltrametricDist P] [IsUltrametricDist Q] in
 lemma isPolydiscAutomorphism_map (h : P →+* Q) (hh : ∀ x, ‖h x‖ = ‖x‖) {c : Fin m → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P} (hc : Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydiscAutomorphism c) :
     Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydiscAutomorphism (fun l => map h (c l)) := by
   refine ⟨fun l => ⟨fun I => by rw [coeff_map, hh]; exact (hc.1 l).1 I, ?_⟩, ?_⟩

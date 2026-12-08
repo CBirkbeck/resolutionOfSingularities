@@ -59,7 +59,7 @@ theorem tensorBaseChangeResidueField_tensorMapLeft (t : C₁ ⊗[C] N') :
       Algebra.smul_def, mul_one]
   exact RingHom.congr_fun e t
 
-omit [IsUltrametricDist C₁] [IsUltrametricDist N'] in
+omit [IsUltrametricDist C₁] [IsUltrametricDist N'] [IsUltrametricDist E] in
 theorem comp_tensorBaseChangeResidueField_mem {z : E ⊗[C₁] FractionRing ((C₁ ⊗[C] N') ⧸ kerIdeal x (isMultiplicativeUltrametricSeminorm_of_mem_tensorSpectrum hx)) → ℝ}
     (hz : z ∈ tensorSpectrum C₁ E (FractionRing ((C₁ ⊗[C] N') ⧸ kerIdeal x (isMultiplicativeUltrametricSeminorm_of_mem_tensorSpectrum hx)))) :
     (fun t => z (tensorBaseChangeResidueField hx t)) ∈ tensorSpectrum C E N' ∧

@@ -185,6 +185,7 @@ theorem exists_mem_modelSpace_center_of_mem_closure {S : Subalgebra (Desingulari
   obtain ⟨c, hc, hdc, hcO, hcs, hcd⟩ := exists_center_compositeValuationRing hb (mem_component_or_inv_mem h) h.res hV hAO hAV
   exact ⟨c, hAW hc, hdc, hcO, eq_of_dominates_of_mem_spec hb hV hSA hcs hAV hd hcd⟩
 
+omit [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) K] [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem eq_of_mem_closure_of_dominates {S1 S2 R' : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) h.KH} (h1 : S1 ∈ h.closure) (h2 : S2 ∈ h.closure) (hR' : IsLocalSubalgebra R')
     (d1 : Dominates R' S1) (d2 : Dominates R' S2) : S1 = S2 := by
   have hb := Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.NormalizedBlowupProperties.specAxioms.{u} p

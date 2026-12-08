@@ -172,6 +172,7 @@ lemma norm_coeff_pow_le_one {f : MvPowerSeries σ P} (hf : ∀ I, ‖coeff I f�
   | zero => simpa using norm_coeff_one_le_one
   | succ k ih => rw [pow_succ]; exact norm_coeff_mul_le_one ih hf
 
+omit [Fintype σ] in
 lemma norm_coeff_finsuppProd_pow_le_one {a : σ → MvPowerSeries σ P} (ha : ∀ s I, ‖coeff I (a s)‖ ≤ 1) (d : σ →₀ ℕ) :
     ∀ I, ‖coeff I (d.prod fun s e => a s ^ e)‖ ≤ 1 := by
   unfold Finsupp.prod

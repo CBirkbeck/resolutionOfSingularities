@@ -148,6 +148,7 @@ lemma eq_sum_monomial_mul_residueClassPthRoot_pow [IsAlgClosed Ω] (f : MvPowerS
   ext K
   rw [coeff_sum_monomial_mul_pow, coeff_residueClassPthRoot, pthRoot_pow (p := p), smul_multiIndexDiv_add_multiIndexMod]
 
+omit [IsUltrametricDist Ω] [CharP Ω p] in
 lemma hasBoundedCoeffs_residueClassPthRoot [IsAlgClosed Ω] {f : MvPowerSeries (Fin n) Ω} (hf : HasBoundedCoeffs f) (R : Fin n → Fin p) :
     HasBoundedCoeffs (residueClassPthRoot f R) := by
   obtain ⟨C, hC⟩ := hf

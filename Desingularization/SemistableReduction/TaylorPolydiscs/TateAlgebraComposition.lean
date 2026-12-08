@@ -112,6 +112,7 @@ omit [IsUltrametricDist P] in
 lemma constantCoeff_translate (b : Fin m → P) : (fun l => constantCoeff (translate b l)) = b := by
   funext l; simp [translate]
 
+omit [IsUltrametricDist P] in
 lemma constantCoeff_comp_translate (b : Fin m → P) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P) :
     constantCoeff (Desingularization.NonarchimedeanAnalysis.Polydisc.comp (translate b) f) = Desingularization.NonarchimedeanAnalysis.evalTsum b f := by
   rw [constantCoeff_comp, constantCoeff_translate]

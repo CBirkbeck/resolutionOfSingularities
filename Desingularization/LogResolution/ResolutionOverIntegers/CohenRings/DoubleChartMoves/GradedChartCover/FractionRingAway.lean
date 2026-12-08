@@ -117,6 +117,7 @@ theorem awayLiftToFractionRing_algebraMap_mk (z : S₁) : awayLiftToFractionRing
     toFractionRingAway G₀ g₀ z :=
   IsLocalization.Away.lift_eq _ _ _
 
+omit [Fact (Nat.Prime p)] in
 theorem awayLiftToFractionRing_injective (hdiv : ∃ f, g = g₀ * f) : Function.Injective (awayLiftToFractionRing G₀ g₀ g hgι) := by
   rw [injective_iff_map_eq_zero]
   intro a ha

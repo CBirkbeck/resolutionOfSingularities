@@ -66,6 +66,7 @@ variable {Λ K : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [FaithfulSMul Λ
 def HomogeneousNonUnitsMemSpan {n : ℕ} (G : TorusGrading Λ K n) (B x : Subalgebra Λ K) {r : ℕ} (x' : Fin r → K) : Prop :=
   ∀ (l : Fin n → ℤ) (a : K), a ∈ B → a ∈ G.pc l → ¬ IsUnitIn x a → a ∈ spanIn B (Set.range x')
 
+omit [FaithfulSMul Λ K] in
 theorem mem_spanIn_away_of_pow_mul_mem {B : Subalgebra Λ K} {s a : K} (hsB : s ∈ B) (hs0 : s ≠ 0) {k : ℕ} {S : Set K}
     (h : s ^ k * a ∈ spanIn B S) : a ∈ spanIn (away B s) S := by
   have hle : B ≤ away B s := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.AwayLocalization.le_away B s

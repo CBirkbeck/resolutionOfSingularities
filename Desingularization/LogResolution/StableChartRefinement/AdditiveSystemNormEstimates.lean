@@ -61,6 +61,7 @@ theorem norm_le_one_of_mem_centerSubalgebraAdjoin (hB : IsLargeHahnField k Ω) (
 theorem norm_le_one_of_mem_localHenselization [IsAlgClosed Ω] (hB : IsLargeHahnField k Ω) (hga : IsGaussTuple (normValuation Ω) K.val a 1) (X : ChartTower p K a FF ℓA) :
     ∀ z ∈ localHenselization κg (normValuation Ω) (centerSubalgebraSupAdjoin X.C₂ a), ‖z‖ ≤ 1 := fun _ hz => (NormValuationCompleteness.norm_le_one_and_exists_close_of_mem_localHenselization (norm_le_one_of_mem_centerSubalgebraAdjoin hB hga X) hz).1
 
+omit [CompleteSpace Ω] in
 theorem norm_normalizedParameter (Y : PushedValuation X) (j : Fin X.e) : ‖normalizedParameter Y j‖ = ((Y.ru⁻¹ : ℝ≥0) : ℝ) := by
   rw [← coe_nnNorm, nnnorm_normalizedParameter_eq]
 

@@ -17,6 +17,7 @@ theorem mem_radicalIn_singleton_iff {R : Subalgebra k K} {m f : K} : f ∈ radic
   · rintro ⟨hf, n, hn⟩; exact ⟨hf, n, by rw [mem_idealOfSpanSingleton_iff]; simpa using hn⟩
   · rintro ⟨hf, n, hn⟩; exact ⟨hf, n, by rw [mem_idealOfSpanSingleton_iff] at hn; simpa using hn⟩
 
+omit [FaithfulSMul k K] in
 theorem spanIn_radicalIn_subset (R : Subalgebra k K) (m : K) : spanIn R (radicalIn R {m}) ⊆ radicalIn R {m} := by
   intro f hf
   change f ∈ Submodule.span R (radicalIn R {m}) at hf
@@ -102,6 +103,7 @@ theorem starIdeal_eq_spanIn_one_of_not_le {V : PointSpace k K} {π : IdealSheaf 
   · exact ⟨one_mem_boundaryMonoid_of_subset h, fun h' => absurd h' hR⟩
   · intro m hm; exact hm.1.1
 
+omit [FaithfulSMul k K] in
 theorem one_mem_starIdeal_of_not_le {V : PointSpace k K} {π : IdealSheaf k K} {η R : Subalgebra k K} {w : components V π η → ℚ} {N : ℕ}
     (hR : ¬ R ≤ η) (h : π R ⊆ R) : (1 : K) ∈ starIdeal V π η w N R := by
   rw [starIdeal_eq_spanIn_one_of_not_le hR h]; exact Submodule.subset_span rfl

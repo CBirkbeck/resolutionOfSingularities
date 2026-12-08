@@ -20,6 +20,7 @@ def BoundaryMonoidSubsetOfDominates : Prop :=
     ∀ R ∈ V, ∀ R' ∈ normalizedBlowup V J, Dominates R' R →
       boundaryMonoid (Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors (pullback F.X F.π) D) R ⊆ boundaryMonoid (Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors (pullback F.X F.π) D) R'
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] in
 theorem starSubdivisionRemovesNonSimplicial_of_monoidSubsetOfDominates (hL : ChartToricBoundaryLocalProperties.{u} p) (hS : StarSubdivisionDictionaryOverZ.{u} p) (hNS : NonSncLiesOverZ.{u} p)
     (hMD : BoundaryMonoidSubsetOfDominates.{u} p) : StarSubdivisionRemovesNonSimplicial.{u} p := by
   intro K _ _ _ F nD D V hG ⟨η, hη⟩

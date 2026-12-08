@@ -54,6 +54,7 @@ omit [IsUltrametricDist P] in
 lemma isIntegral_X (l : Fin j) : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (X l : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := fun I => by
   rw [coeff_X]; split_ifs <;> simp
 
+omit [IsUltrametricDist P] in
 lemma tupleComp_idTuple (τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : tupleComp τ idTuple = τ := by
   funext m; exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_X τ m
 
@@ -110,6 +111,7 @@ lemma tupleComp_assoc {τ σ δ : Fin j → Desingularization.NonarchimedeanAnal
     tupleComp τ (tupleComp σ δ) = tupleComp (tupleComp τ σ) δ := by
   funext m; exact comp_comp hτ hσ (isBounded_of_isIntegral (hδ m).1)
 
+omit [CompleteSpace P] in
 lemma inDisc_pointMap {τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hτ : IsIntegralOpenDiscTuple τ) {a : Fin j → P} (ha : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a) : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc (pointMap τ a) := by
   obtain ⟨ρ, h0, h1, hτ', -, hρ⟩ := exists_admissible_radius_lt_one hτ hτ ha
   exact fun m => lt_of_le_of_lt (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_evalTsum_apply_le hτ' h0 h1.le hρ m) h1

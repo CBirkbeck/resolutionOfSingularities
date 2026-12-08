@@ -58,6 +58,7 @@ theorem norm_le_one_of_mem_productChartRing (hB : LargeField k Ω) (hga : IsGaus
     ∀ z ∈ productChartRing X.C₂ a, ‖z‖ ≤ 1 :=
   Desingularization.SemistableReduction.FormalFlows.ProductChartPushforward.GaussSolutions.norm_le_one_of_mem_productChartRing hB (norm_le_one_of_isGaussTuple hga) X.C₂
 
+omit [CompleteSpace Ω] in
 theorem norm_le_one_of_mem_localHenselization (hB : LargeField k Ω) (hga : IsGaussTuple (normValuation Ω) K.val a 1) (X : ChartTowerData p K a FF ℓA) :
     ∀ z ∈ localHenselization (normValuation Ω) (productChartRing X.C₂ a), ‖z‖ ≤ 1 := by
   have hB1 : ∀ f ∈ productChartRing X.C₂ a, normValuation Ω f ≤ 1 := fun f hf => by
@@ -75,6 +76,7 @@ theorem norm_le_one_of_mem_localHenselization (hB : LargeField k Ω) (hga : IsGa
   rw [sub_add_cancel] at this
   exact this.trans (max_le hlt'.le h1')
 
+omit [CompleteSpace Ω] in
 theorem norm_normalizedParameter (Y : PushedEmbedding X) (j : Fin X.e) : ‖normalizedParameter Y j‖ = ((Y.ru⁻¹ : ℝ≥0) : ℝ) := by
   rw [← coe_nnNorm, nnnorm_normalizedParameter_eq_inv_parameterNorm]
 

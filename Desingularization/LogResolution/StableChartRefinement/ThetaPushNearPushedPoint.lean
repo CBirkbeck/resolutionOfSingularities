@@ -63,6 +63,7 @@ theorem norm_familyParams (Y : PushedValuation X) (i : Fin X.e) : ‖Y.c i‖ = 
   have := (nnnorm_gaussVariable_scaledParams_familyParams Y).2.2 i
   rw [← coe_nnNorm, this]; rfl
 
+omit [CompleteSpace Ω] in
 theorem exists_thetaPush_near_pushedPoint (Y : PushedValuation X) (hF : PushedHasSmallerCorank Y) (hM : PushedTransportsPoints Y) (hN1 : ThetaPushNearPoint Y) :
     ∃ (Y2 : PushedValuation X) (ϑ : K →ₐ[k] Ω) (θ : ℝ), θ < 1 ∧ Y2.u = Y.u ∧ Y2.ru = Y.ru ∧ Y2.c = Y.c ∧
       (∀ f, ‖pushedPoint Y2 f‖ = ‖pushedPoint Y f‖) ∧ (∀ b : centerSubring X.C₁, ϑ b = thetaPush X true (pushedPoint Y) Y.u Y.c b) ∧

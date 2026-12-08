@@ -95,6 +95,7 @@ lemma exists_generator_mapsToUnitMultiple (hK : CoeffPreservationProperties k) (
   · have h1 := hInvN.2.2 m hm R' hR' p hpm g hgmem
     rwa [hg] at h1
 
+omit [Desingularization.PerfectBaseField k] in
 lemma preservesCoeffs_mulIdeal_pull_torificIdeal (hK : CoeffPreservationProperties k) (hS : CoeffSpanProperties k) (hB : SubalgebraSpectrumProperties k) (hV : NormalVarietyProperties k) (hNormalizedBlowupChartDescription : NormalizedBlowupChartDescription k) (hCoherentIdealProperties : CoherentIdealProperties k)
     (hIcl : IntegralClosureProperties k) (hStab : StableIdealSheafProperties k) (hTor : HasTorusPresentations k) (hCF : CubeProperties k) (hChF : PresentationChainWordProperties k)
     {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {μ : B.K} {N M : ℕ} {a b : Desingularization.LogRegularModels.IdealSheaf k A.K} {Ξ : Desingularization.LogRegularModels.IdealSheaf k B.K}

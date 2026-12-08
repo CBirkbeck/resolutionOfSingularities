@@ -75,6 +75,7 @@ theorem exists_spanIn_eq_singleton_of_isValuationSubalgebra {O : Subalgebra k K}
   · rw [span_le]; exact hgF
   · rw [span_le, Set.singleton_subset_iff]; exact subset_span hg
 
+omit [FaithfulSMul k K] in
 theorem exists_isValuationSubalgebra_dominates {R : Subalgebra k K} (hR : IsLocalSubalgebra R) : ∃ O, IsValuationSubalgebra O ∧ Dominates O R := by
   have := isLocalRing_of_isLocalSubalgebra hR
   let L : LocalSubring K := ⟨R.toSubring⟩

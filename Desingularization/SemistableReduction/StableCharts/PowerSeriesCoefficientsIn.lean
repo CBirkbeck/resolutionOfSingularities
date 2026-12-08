@@ -48,6 +48,7 @@ theorem eval_mem_powerSeriesCoeffsIn (U : Subalgebra k Ω) (P : Polynomial (Powe
   rw [Polynomial.eval_eq_sum_range]
   exact sum_mem fun i _ => mul_mem (hP i) (pow_mem hx i)
 
+omit [IsUltrametricDist Ω] in
 theorem apply_root_mem_powerSeriesCoeffsIn (U : Subalgebra k Ω) (τ : K →ₐ[k] PowerSeries K)
     (hτ0 : ∀ f, PowerSeries.constantCoeff (τ f) = f) (tt : Fin D → K) (θ : K)
     (G : Polynomial (MvPolynomial (Fin D) k)) (hτt : ∀ i, τ (tt i) ∈ powerSeriesCoeffsIn U) (hθU : (θ : Ω) ∈ U)

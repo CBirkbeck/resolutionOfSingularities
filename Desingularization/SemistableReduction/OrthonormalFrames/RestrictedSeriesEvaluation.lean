@@ -121,12 +121,14 @@ lemma norm_eval₂_le_sum_norm_coeff (Q : MvPolynomial σ F) :
   refine (norm_sum_le _ _).trans (Finset.sum_le_sum fun d _ => ?_)
   exact norm_mul_monomialValue_le hφ h1 hw (Q.coeff d) d
 
+omit [IsUltrametricDist F] in
 lemma evalSeries_add [CompleteSpace R] {a b : MvPowerSeries σ F} (ha : Desingularization.NonarchimedeanAnalysis.IsRestricted a) (hb : Desingularization.NonarchimedeanAnalysis.IsRestricted b) :
     evalSeries φ w (a + b) = evalSeries φ w a + evalSeries φ w b := by
   have := (hasSum_evalSeries hφ h1 hw ha).add (hasSum_evalSeries hφ h1 hw hb)
   rw [← this.tsum_eq]; unfold evalSeries
   congr 1; ext I; simp [add_mul]
 
+omit [IsUltrametricDist F] in
 lemma evalSeries_neg [CompleteSpace R] {a : MvPowerSeries σ F} (ha : Desingularization.NonarchimedeanAnalysis.IsRestricted a) :
     evalSeries φ w (-a) = - evalSeries φ w a := by
   have := (hasSum_evalSeries hφ h1 hw ha).neg
@@ -148,6 +150,7 @@ lemma evalSeries_sum [CompleteSpace R] {ι : Type*} (s : Finset ι) (a : ι → 
         (isRestr_sum s a fun i hi => ha i (Finset.mem_insert_of_mem hi)),
       ih fun i hi => ha i (Finset.mem_insert_of_mem hi)]
 
+omit [IsUltrametricDist F] in
 lemma evalSeries_mul [CompleteSpace R] {a b : MvPowerSeries σ F} (ha : Desingularization.NonarchimedeanAnalysis.IsRestricted a) (hb : Desingularization.NonarchimedeanAnalysis.IsRestricted b) :
     evalSeries φ w (a * b) = evalSeries φ w a * evalSeries φ w b := by
   classical

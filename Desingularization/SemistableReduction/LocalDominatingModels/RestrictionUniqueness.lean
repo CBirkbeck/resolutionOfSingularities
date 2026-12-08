@@ -40,6 +40,7 @@ theorem mem_monomials_of_mem_space (L : LocalAlgebraInputs k) (Fm : CubeTorusBal
   have h := ((Fm.cubeProperties A B i Unit (fun _ => T) (fun _ => N) hc).2.2.2.2.2.1 ()).2 R'' h''
   rw [monomials_congr (L.idls.pull_self B.F.var B.F.idl h'')]; exact h
 
+omit [Desingularization.PerfectBaseField k] in
 theorem idealNorm_eq_of_hasCenter_eq (Fm : CubeTorusBallProperties k) (Cc : NormCalculus k) (hR : IsRoundConstruction A B i T N s V H a b c M e C c₀ c₁)
     {z S : Subalgebra k B.K} (hcnz : z ∈ Desingularization.LogRegularModels.normalizedBlowup B.space (roundIdeal A B i T s a b c M)) (hZS : Desingularization.LogRegularModels.monomials B.uniformizerIdeal z ⊆ Desingularization.LogRegularModels.monomials B.uniformizerIdeal S)
     {u η : B.Point} (hu : u ∈ B.F.tube B.space) (hη : η ∈ B.F.tube B.space) (hcu : u.HasCenter z) (hcη : η.HasCenter z)

@@ -22,6 +22,7 @@ theorem div_mem_normalization_adjoin_of_mem_integralClosureIdeal {R : Subalgebra
   obtain ⟨o, ho, e⟩ := mem_spanIn_singleton_iff.1 (h2 h1)
   rw [e, mul_div_cancel_right₀ _ ht0]; exact ho
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isLogBlowupPoint_of_integralClosureIdeal_eq_monomial {j} {F : TorusVarietyWithBoundary k K j} {s s' : IdealSheaf k K} {w : SeminormPoint k K} {R S : Subalgebra k K} {T : Set K}
     (hs : F.IsAdmissibleIdeal F.X s) (hs' : F.IsAdmissibleIdeal F.X s') (hw : w ∈ F.tube F.X) (cR : IsCenterOnBlowup F s w R) (cS : IsCenterOnBlowup F s' w S)
     (hSR : Dominates S R) (hT : T ⊆ monomials (pullback F.X F.π) R)

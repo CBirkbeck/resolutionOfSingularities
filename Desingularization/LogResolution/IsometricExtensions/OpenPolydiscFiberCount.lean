@@ -92,6 +92,7 @@ lemma fiberInOpenPolydisc_subset_singleton (hι : IsIsometric ι) {v v' : Fin j 
   rintro e ⟨he, hz⟩
   rw [Set.mem_singleton_iff, ← hz, evalMapped_evalMapped_of_subst_eq_X hι hv hv' h1 he]
 
+omit [IsUltrametricDist E] [CompleteSpace E] in
 lemma fiberInOpenPolydisc_eq_singleton_of_inverse (hι : IsIsometric ι) {v v' : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j E} (hv : IsIntegralNoConstant v) (hv' : IsIntegralNoConstant v')
     (h1 : ∀ m, subst v (v' m) = X m) (h2 : ∀ m, subst v' (v m) = X m) {z : Fin j → H}
     (hz : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc z) : fiberInOpenPolydisc ι v z = {evalMapped ι v' z} := by

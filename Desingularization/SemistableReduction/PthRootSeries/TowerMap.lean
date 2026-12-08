@@ -36,6 +36,7 @@ lemma constantCoeff_towerStepMap (hp : 0 < p) (T : ArtinSchreierTower j P) (l : 
 lemma coeffsNormLeOne_towerStepMap (hp : 0 < p) (T : ArtinSchreierTower j P) (l : ℕ) (m : Fin j) : CoeffsNormLeOne (towerStepMap p T l m) :=
   coeffsNormLeOne_artinSchreierLevelMap hp (coeffsNormLeOne_levelMap T (l + 1)) _ (norm_artinSchreierParameter_le_one T l) m
 
+omit [IsUltrametricDist P] in
 lemma constantCoeff_levelCoords (hp : 0 < p) (T : ArtinSchreierTower j P) : ∀ (l : ℕ) (m : Fin j), constantCoeff (T.levelCoords p l m) = 0
   | 0, m => constantCoeff_levelMap T 0 m
   | l + 1, m => by rw [levelCoords_succ]; exact constantCoeff_subst_eq_zero (constantCoeff_levelCoords hp T l) (constantCoeff_towerStepMap hp T l m)
@@ -44,6 +45,7 @@ lemma coeffsNormLeOne_levelCoords (hp : 0 < p) (T : ArtinSchreierTower j P) : �
   | 0, m => coeffsNormLeOne_levelMap T 0 m
   | l + 1, m => by rw [levelCoords_succ]; exact coeffsNormLeOne_subst (constantCoeff_levelCoords hp T l) (coeffsNormLeOne_levelCoords hp T l) (coeffsNormLeOne_towerStepMap hp T l m)
 
+omit [IsUltrametricDist P] in
 lemma constantCoeff_towerMap (hp : 0 < p) (T : ArtinSchreierTower j P) :
     ∀ (n l : ℕ) (m : Fin j), constantCoeff (towerMap p T l n m) = 0
   | 0, l, m => by simp [towerMap]

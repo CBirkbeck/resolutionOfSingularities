@@ -12,6 +12,7 @@ variable (V : PerfectCompleteValuation p O) {Λ kb : Type u} [CommRing Λ] [IsLo
   {K Kb : Type u} [Field K] [Algebra Λ K] [FaithfulSMul Λ K] [Field Kb] [Algebra kb Kb] [FaithfulSMul kb Kb]
   {m : ℕ} {t : Fin m → Λ} {jj : ℕ} (T : TiltPairWithChartBasis V Λ K kb Kb t jj)
 
+omit [IsLocalRing Λ] [CharP kb p] [FaithfulSMul Λ K] in
 theorem one_notMem_pullback_of_isCenterOfTiltPointIn (hIk : IdealSheafProperties kb) (hPk : ValuativePointProperties kb) {Ob : PointSpace kb Kb} {Jb : IdealSheaf kb Kb} (hOb : IsOpenSubspace Ob T.Fb.X)
     {P : UntiltPoint V Λ K t} {τP : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltPoint V kb Kb} {Rb : Subalgebra kb Kb} (hc : T.Corresponds P τP)
     (ht : IsCenterOfTiltPointIn (normalizedBlowup Ob Jb) τP Rb) : (1 : Kb) ∉ pullback T.Fb.X T.Fb.π Rb := by

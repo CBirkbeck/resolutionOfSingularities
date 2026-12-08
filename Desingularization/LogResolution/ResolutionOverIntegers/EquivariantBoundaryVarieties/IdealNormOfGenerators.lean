@@ -34,6 +34,7 @@ theorem exists_finite_generators {W : PointSpace k K} {J : IdealSheaf k K} {R : 
   obtain ⟨p, hp, rfl⟩ := hRA
   exact ⟨S, hS, hSA.trans (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.le_localizationAt A p), hne, hJS _ ⟨p, hp, rfl⟩⟩
 
+omit [FaithfulSMul k K] in
 theorem exists_mem_forall_toFun_le_of_finite {w : LocalSeminorm k K} {R : Subalgebra k K} (c : w.IsCentredAt R) {S : Set K} (hS : S.Finite) (hne : S.Nonempty)
     (hSR : S ⊆ R) : ∃ g ∈ S, ∀ f ∈ spanIn R S, f ∈ R ∧ w.v f ≤ w.v g := by
   obtain ⟨g, hg, hmax⟩ := Set.exists_max_image S w.v hS hne

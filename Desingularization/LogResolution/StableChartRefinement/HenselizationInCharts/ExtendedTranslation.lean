@@ -54,6 +54,7 @@ theorem norm_expansionCoeff_evalFamily_mul_pow_lt {t : ℝ≥0} (hfix : A.IsNorm
     _ < ‖((p.coeff d : L) : Ω)‖ * ((∏ i, r i ^ d i : ℝ≥0) : ℝ) := mul_lt_mul_of_pos_right hlt hrp
     _ ≤ _ := norm_coeff_mul_le_norm_evalFamily hG p d
 
+omit [Fact (Nat.Prime (ringExpChar Ω))] in
 theorem norm_expansionCoeff_mul_pow_le_of_isNormNonincreasingOnDisc {t : ℝ≥0} (hfix : A.IsNormNonincreasingOnDisc t) (x : adjoinFamily L b) (e : ℕ) :
     ‖expansionCoeff (extendedTaylorAlgHom A.τ hr hG A.τ0) e x‖ * (t : ℝ) ^ e ≤ ‖(x : Ω)‖ := by
   obtain ⟨p, q, hq, rfl⟩ := exists_eq_evalFamily_div x
@@ -63,6 +64,7 @@ theorem norm_expansionCoeff_mul_pow_le_of_isNormNonincreasingOnDisc {t : ℝ≥0
   refine h.trans (le_of_eq ?_)
   push_cast; rw [norm_mul, norm_inv]
 
+omit [Fact (Nat.Prime (ringExpChar Ω))] in
 theorem norm_expansionCoeff_mul_pow_lt_of_not_isTightAt {t : ℝ≥0} (hfix : A.IsNormNonincreasingOnDisc t) (hnt : ¬ A.IsTightAt t) (x : adjoinFamily L b) (hx : x ≠ 0) (e : ℕ) (he : 0 < e) :
     ‖expansionCoeff (extendedTaylorAlgHom A.τ hr hG A.τ0) e x‖ * (t : ℝ) ^ e < ‖(x : Ω)‖ := by
   obtain ⟨p, q, hq, rfl⟩ := exists_eq_evalFamily_div x

@@ -26,6 +26,7 @@ noncomputable def sectionsPreimageIso : Γ(Spec S.functionField, fromSpecFunctio
 noncomputable def sectionsPreimageRingEquiv : Γ(Spec S.functionField, fromSpecFunctionField S ⁻¹ᵁ U) ≃+* K :=
   (sectionsPreimageIso hne).commRingCatIsoToRingEquiv.trans (RingEquiv.ofBijective M.φ M.bij)
 
+omit [QuasiSeparatedSpace ↥S] in
 theorem sectionsPreimageRingEquiv_apply (w : Γ(Spec S.functionField, fromSpecFunctionField S ⁻¹ᵁ U)) : sectionsPreimageRingEquiv M hne w = M.φ ((sectionsPreimageIso hne).hom.hom w) := rfl
 
 end

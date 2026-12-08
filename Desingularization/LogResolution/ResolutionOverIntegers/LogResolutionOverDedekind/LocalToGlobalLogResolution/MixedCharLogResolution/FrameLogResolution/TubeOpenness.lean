@@ -57,6 +57,7 @@ theorem localizationAt_le_of_forall_mem_nonUnitsIn {B O : Subalgebra k K} {q : I
   · exact hBO hx
   · exact (isUnitIn_of_not_mem_nonUnitsIn (hBO b.2) fun hn => hb (h b hn)).2.2
 
+omit [FaithfulSMul k K] in
 theorem le_of_mem_spec_of_forall_not_isUnitIn {B O R : Subalgebra k K} (hR : R ∈ spec B) (hBO : B ≤ O)
     (h : ∀ s ∈ B, s ∈ nonUnitsIn O → ¬ IsUnitIn R s) : R ≤ O := by
   obtain ⟨q, hq, rfl⟩ := hR

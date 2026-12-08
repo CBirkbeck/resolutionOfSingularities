@@ -7,6 +7,7 @@ import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.PowerSeriesMaps
 universe u
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem powerSeriesMapProperties : PowerSeriesMapProperties k := Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.powerSeriesMapProperties k
 theorem powerSeriesHomExtensionLaws : PowerSeriesHomExtensionLaws k := powerSeriesHomExtensionLaws_of_powerSeriesMapProperties k (powerSeriesMapProperties k)
 end Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.PowerSeriesMaps

@@ -102,6 +102,7 @@ theorem zeroVarsRingHom_prodOneAddXZPow_of_forall_eq_zero (p : σ → ℤ) (hp :
   rw [Units.coe_map] at h2
   exact h2
 
+omit [DecidableEq σ] in
 theorem constantCoeff_prodOneAddXZPow (p : σ → ℤ) :
     constantCoeff ((prodOneAddXZPow p : (MvPowerSeries σ k)ˣ) : MvPowerSeries σ k) = 1 := by
   have : Units.map (constantCoeff : MvPowerSeries σ k →+* k).toMonoidHom (prodOneAddXZPow p) = 1 := by

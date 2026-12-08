@@ -179,6 +179,7 @@ theorem maxDerivNorm_ballSup_eq_of_isEquivalentAt (L : CommutativeAlgebraHypothe
   · rw [← G₂.1 n, ← G₁.1 n, maxDerivNorm_eq_of_isCenterOnModel Cf b₂.1 b₁.1 hw c₂ c₁]
   · rw [← G₂.2 x h0 h1, ← G₁.2 x h0 h1, ballSup_eq_of_isCenterOnModel Cf b₂.1 b₁.1 hw c₂ c₁]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_isLogRefinement_common_center (L : CommutativeAlgebraHypotheses k) (_D : LogOrderNumericalProperties k) (Cf : CenterAndPrincipalityProperties k) (Lb : LogBlowupProperties k) :
     ∀ (A : LocalizedFrame k) (n : ℕ) s₀ (s : Fin n → IdealSheaf k A.K), A.IsStable s₀ → (∀ l, A.IsStable (s l)) →
     ∃ (s₀' : IdealSheaf k A.K) (s' : Fin n → IdealSheaf k A.K), A.IsStable s₀' ∧ IsLogRefinement A.F s₀ s₀' ∧ ∀ l, A.IsStable (s' l) ∧ IsLogRefinement A.F (s l) (s' l) ∧

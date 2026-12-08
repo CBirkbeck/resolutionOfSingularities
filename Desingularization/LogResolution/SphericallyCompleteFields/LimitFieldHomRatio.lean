@@ -71,6 +71,7 @@ theorem memUnitriangularStabilizer_frameReduction_ratio (himm : ∀ x : M, x ≠
       exact htr s
     exact hle hQ
 
+omit [IsUltrametricDist M] [IsUltrametricDist KM] [IsUltrametricDist KP] in
 theorem map_limitFieldHom_eq_ratio_mul (hcM : ScaledUltralimitData (fun _ => M) t U KM RM πM) (hcP : ScaledUltralimitData H t U KP RP πP)
     (ι₁ ι₂ : ∀ n, M →+* H n)
     (hι₁ : ∀ n x, ‖ι₁ n x‖ = ‖x‖) (hι₂ : ∀ n x, ‖ι₂ n x‖ = ‖x‖)

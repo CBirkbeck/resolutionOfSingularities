@@ -9,6 +9,7 @@ namespace DominatingMorphisms
 section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] {S : Scheme.{u}} [IsIntegral S] (M : FunctionFieldModel S k K)
 
+omit [FaithfulSMul k K] in
 theorem mem_point_iff {x : S} {z : K} : z ∈ M.point x ↔ ∃ a, StalkImages.stalkToField M x a = z := by
   rw [StalkImages.point_eq_stalkImage]; exact RingHom.mem_range
 

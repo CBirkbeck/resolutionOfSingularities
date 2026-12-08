@@ -44,6 +44,7 @@ theorem mem_monomials_of_mem_space (L : CommutativeAlgebraHypotheses k) (Fm : Fa
   rw [monomials_congr (L.idls.pull_self B.F.var B.F.idl h'')]
   exact h
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem idealNorm_eq_of_isPrincipalAt (Fm : FamilyProperties k) (Cc : OrderCalculus k) (hR : IsBallRound A B i T N s V H a b c M e C c₀ c₁)
     {z S : Subalgebra k B.K} (hcnz : z ∈ normalizedBlowup B.space (roundIdeal A B i T s a b c M)) (hZS : monomials B.boundaryIdeal z ⊆ monomials B.boundaryIdeal S)
     {u η : B.Point} (hu : u ∈ B.F.tube B.space) (hη : η ∈ B.F.tube B.space) (hcu : u.HasCenterOn z) (hcη : η.HasCenterOn z)

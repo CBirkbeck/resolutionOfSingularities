@@ -37,6 +37,7 @@ theorem exists_eq_algebraMap_of_mem_piece_zero {F₀ : EquivariantBoundaryVariet
   obtain ⟨h, rfl⟩ := GradedPieceMonomials.exists_eq_algebraMap_mul_prod_var_of_mem_piece X'' hx
   exact ⟨h, by simp⟩
 
+omit [IsScalarTower k K' K''] in
 theorem isWeightInvariant_of_isHomogeneous {F₀ : EquivariantBoundaryVariety k K 0} {l : ℕ} {X' : FrameOverBase F₀ l K'} (X'' : FrameOverBase F₀ (l + 1) K'') {T : K''}
     (hv : X''.v = Fin.snoc (fun i => algebraMap K' K'' (X'.v i)) T) {A : Subalgebra k K''}
     (hA : X''.F.G.IsHomogeneous A) : IsWeightInvariant (K' := K') T A := by

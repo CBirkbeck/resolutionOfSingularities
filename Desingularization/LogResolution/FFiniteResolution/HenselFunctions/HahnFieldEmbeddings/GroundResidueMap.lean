@@ -181,6 +181,7 @@ theorem exists_mem_adjoin_norm_sub_lt : ∀ x ∈ RelativeHenselization.sharpClo
 variable [Algebra κg K] (hgK : ∀ c : κg, ((algebraMap κg K c : K) : Desingularization.AbsorbingWords.RealHahnSeries κ) = c)
 include hgK
 
+omit [CompleteSpace (Desingularization.AbsorbingWords.RealHahnSeries κ)] in
 theorem exists_lt_one_norm_aut_sub_le (hG : IsGaussTuple (normValuation (Desingularization.AbsorbingWords.RealHahnSeries κ)) K.val a 1) (Φ : AutomorphismFamily κg K a) :
     ∃ θ : ℝ, θ < 1 ∧ ∀ c : κg,
       ‖(familyOnHenselization (RelativeHenselization.sharpClosureIntermediateField κg (adjoinTuple K a)) coe_henselianField_eq RelativeHenselization.le_sharpClosureIntermediateField exists_mem_adjoin_norm_sub_lt hG Φ).Φ

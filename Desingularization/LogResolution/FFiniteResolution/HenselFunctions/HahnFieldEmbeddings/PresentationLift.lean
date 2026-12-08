@@ -93,6 +93,7 @@ omit [IsUltrametricDist F] in
 theorem evalPointInvDenominator_X_none_mul_sub_one (hu : eval₂ Q₀ c U ≠ 0) : evalPointInvDenominator v' Q₀ c U (X none * rename some U - 1) = 0 := by
   rw [map_sub, map_mul, evalPointInvDenominator_X_none, evalPointInvDenominator_rename_some, inv_mul_cancel₀ hu, map_one, sub_self]
 
+omit [IsUltrametricDist F] in
 theorem evalPointInvDenominator_eq_zero_of_dvd (hu : eval₂ Q₀ c U ≠ 0) {p : MvPolynomial (Option (Fin N)) v'.integer}
     (hp : X none * rename some U - 1 ∣ p) : evalPointInvDenominator v' Q₀ c U p = 0 := by
   obtain ⟨t, rfl⟩ := hp

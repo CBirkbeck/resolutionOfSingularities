@@ -36,6 +36,7 @@ theorem exists_mul_aeval_eq_aeval {e : ℕ} (K : Subfield Kb) (s : Fin e → Kb)
     simp only [AlgHom.toRingHom_eq_coe, RingHom.coe_coe] at hQ ⊢
     field_simp
 
+omit [IsUltrametricDist Kb] in
 theorem exists_common_denominator {e r : ℕ} (K : Subfield Kb) (s : Fin e → Kb) (c : Fin r → Kb)
     (hc : ∀ i, c i ∈ (K ⊔ Subfield.closure (Set.range s) : Subfield Kb)) :
     ∃ (Q : MvPolynomial (Fin e) K) (A : Fin r → MvPolynomial (Fin e) K),

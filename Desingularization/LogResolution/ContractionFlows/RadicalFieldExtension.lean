@@ -44,6 +44,7 @@ lemma exists_aeval_eq_of_pow_eq {ι : M →ₐ[k] M'} {z : M'} {f : M} (hz : z ^
     Algebra.adjoin_singleton_eq_range_aeval] at this
   obtain ⟨q, hq⟩ := this; exact ⟨q, hq⟩
 
+omit [CharP M' p] in
 lemma ringHom_ext_of_pow_eq {ι : M →ₐ[k] M'} {z : M'} {f : M} (hz : z ^ p = ι f)
     (htop : ι.fieldRange ⊔ IntermediateField.adjoin k {z} = ⊤) {T : Type u} [CommRing T]
     (h1 h2 : M' →+* T) (hι : ∀ h, h1 (ι h) = h2 (ι h)) (hzz : h1 z = h2 z) : h1 = h2 := by

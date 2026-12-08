@@ -37,6 +37,7 @@ theorem supportIdeal_isPrime (w : LocalSeminorm k K) (A : Subalgebra k K) (hA : 
     · exact Or.inl h
     · exact Or.inr h
 
+omit [FaithfulSMul k K] in
 theorem localizationAt_supportIdeal_le_point (w : LocalSeminorm k K) (A : Subalgebra k K) (hA : A ≤ w.R) : localizationAt A (supportIdeal w A hA) ≤ w.R := by
   intro x hx
   obtain ⟨a, b, hb, rfl⟩ := (NormalizedBlowupLocalization.mem_localizationAt_iff (supportIdeal_isPrime w A hA)).1 hx

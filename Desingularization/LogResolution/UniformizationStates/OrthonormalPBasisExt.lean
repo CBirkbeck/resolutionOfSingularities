@@ -33,6 +33,7 @@ lemma coeff_mul_pow_prime_pow_eq {A B₁ B₂ : Desingularization.Nonarchimedean
     rw [h0, add_zero]
   rw [key B₁, key B₂, hB]
 
+omit [IsUltrametricDist Q] in
 theorem ringHom_ext_of_isOrthonormalPBasis {u : Fin j → E} (hu : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p u) (φ₁ φ₂ : E →+* Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q)
     (hu' : ∀ m, φ₁ (u m) = φ₂ (u m)) (hc : ∀ x, constantCoeff (φ₁ x) = constantCoeff (φ₂ x)) :
     φ₁ = φ₂ := by

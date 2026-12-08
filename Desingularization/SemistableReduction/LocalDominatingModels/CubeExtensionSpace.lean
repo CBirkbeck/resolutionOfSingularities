@@ -77,6 +77,7 @@ theorem mem_variety_of_mem_cubeExtensionSpace (L : LocalAlgebraInputs k) (hb : I
   rw [← Subalgebra.map_map]
   exact dominates_trans hd'' (dominates_map h hd')
 
+omit [Fintype κ] in
 theorem variety_eq_cubeExtensionSpace_of_isCube_comp (L : LocalAlgebraInputs k) (hb : IsCube A B i v (fun a => N' (e (Sum.inl a))))
     (hc : IsCube A C (h.comp i) v' N') (hv : ∀ a, h (v a) = v' (e (Sum.inl a))) :
     C.F.X = cubeExtensionSpace h B.F.X B.F.π (fun b => v' (e (Sum.inr b))) (fun b => N' (e (Sum.inr b))) := by
@@ -85,6 +86,7 @@ theorem variety_eq_cubeExtensionSpace_of_isCube_comp (L : LocalAlgebraInputs k) 
   obtain ⟨_, _, R', hR', -, hd, hs⟩ := exists_dominates_mem_spec_cubeChart L hb hc hv hR
   exact ⟨R', hR', hd, hs⟩
 
+omit [Fintype κ] in
 theorem boundaryIdeal_eq_pullAlong_of_isCube_comp (L : LocalAlgebraInputs k) (hb : IsCube A B i v (fun a => N' (e (Sum.inl a))))
     (hc : IsCube A C (h.comp i) v' N') (hv : ∀ a, h (v a) = v' (e (Sum.inl a))) :
     ∀ R'' ∈ C.F.X, C.F.π R'' = pullAlong h B.F.X B.F.π R'' := by

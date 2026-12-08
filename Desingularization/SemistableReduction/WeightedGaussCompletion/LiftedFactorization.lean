@@ -30,6 +30,7 @@ noncomputable def liftedClosureRootFactor : S.compositumClosure[X] := Classical.
 noncomputable def liftedClosureCofactor : S.compositumClosure[X] :=
   Classical.choose (exists_map_subtype_eq_of_coeffsMem S.compositumClosure (fun i => S.baseClosure_le_compositumClosure (S.isUnramifiedFactorization_baseClosure.2.2.2.2.2.2.1 i)))
 
+omit [IsUltrametricDist K] [CompleteSpace K] in
 theorem map_liftedDefiningPoly : S.liftedDefiningPoly.map S.compositumClosure.subtype = S.g := Classical.choose_spec (exists_map_subtype_eq_of_coeffsMem S.compositumClosure S.coeffsMem_compositumClosure_definingPoly)
 theorem map_liftedRootFactor : S.liftedRootFactor.map S.compositumClosure.subtype = S.rootFactor := Classical.choose_spec (exists_map_subtype_eq_of_coeffsMem S.compositumClosure S.isUnramifiedFactorization_compositumClosure.2.2.1)
 theorem map_liftedCofactor : S.liftedCofactor.map S.compositumClosure.subtype = S.cofactor :=

@@ -47,6 +47,7 @@ theorem nonzeroMonomialIdeal_unitMonomialHom {R : Subalgebra Λ K} {πR : Set K}
   · rintro ⟨a, ha, ha0, hx⟩
     exact ⟨⟨a, ha⟩, fun h => ha0 (congrArg Subtype.val h), Subtype.ext hx⟩
 
+omit [FaithfulSMul Λ K] in
 theorem exists_away_containing_logCoordinates {A R : Subalgebra Λ K} (hloc : IsLocalizationOf A R) {πR : Set K} (C : LogCoordinates R πR) (e : K) {ι : Type} [Fintype ι]
     (g : ι → K) (hg : ∀ i, g i ∈ spanIn R {e}) : ∃ s ∈ A, IsUnitIn R s ∧ (∀ q ∈ C.Q, unitMonomial C.e q ∈ away A s) ∧
       (∀ i, C.y i ∈ away A s) ∧ ∀ i, ∃ c ∈ away A s, g i = c * e := by

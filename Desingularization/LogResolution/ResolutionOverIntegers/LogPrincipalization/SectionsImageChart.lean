@@ -11,6 +11,7 @@ noncomputable def sectionsEquivImage (U : S.Opens) (hη : genericPoint S ∈ U) 
   RingEquiv.ofBijective ((sectionsToField M U hη).codRestrict (sectionsImage M U hη) (fun a => ⟨a, rfl⟩))
     ⟨fun a b h => sectionsToField_injective M U hη (congrArg Subtype.val h), fun ⟨_, a, ha⟩ => ⟨a, Subtype.ext ha⟩⟩
 
+omit [FaithfulSMul k K] in
 theorem coe_sectionsEquivImage (U : S.Opens) (hη : genericPoint S ∈ U) (a : Γ(S, U)) :
     ((sectionsEquivImage M U hη a : sectionsImage M U hη) : K) = sectionsToField M U hη a := rfl
 
@@ -71,6 +72,7 @@ end SectionsIdeal
 namespace SectionsIdeal
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] {S : Scheme.{u}} [IsIntegral S] (M : FunctionFieldModel S k K)
 
+omit [FaithfulSMul k K] in
 theorem functionFieldHom_mem_point_genericPoint (w : S.functionField) : M.φ w ∈ M.point (genericPoint S) := by
   have h : stalkToFunctionField (genericPoint S) = 𝟙 _ := TopCat.Presheaf.stalkSpecializes_refl _ _
   refine (mem_point M).2 ⟨w, ?_⟩

@@ -20,6 +20,7 @@ variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 def HasDualMonomialsAt (π : IdealSheaf k K) (V : PointSpace k K) (R R' : Subalgebra k K) : Prop :=
   ∀ ξ ∈ components V π R', ∃ m ∈ boundaryMonoid π R, ∀ ξ' ∈ components V π R', (ξ' = ξ → ord π ξ' m = 1) ∧ (ξ' ≠ ξ → ord π ξ' m = 0)
 
+omit [FaithfulSMul k K] in
 theorem mul_mem_boundaryMonoid {π : IdealSheaf k K} {R : Subalgebra k K} {a b : K} (ha : a ∈ boundaryMonoid π R) (hb : b ∈ boundaryMonoid π R) :
     a * b ∈ boundaryMonoid π R := by
   refine ⟨R.mul_mem ha.1 hb.1, mul_ne_zero ha.2.1 hb.2.1, fun f hf => ?_⟩
@@ -30,6 +31,7 @@ theorem mul_mem_boundaryMonoid {π : IdealSheaf k K} {R : Subalgebra k K} {a b :
   refine ⟨hfR, n + m, mem_spanIn_singleton.2 ⟨r * s, R.mul_mem hr hs, ?_⟩⟩
   rw [pow_add, hr', hs']; ring
 
+omit [FaithfulSMul k K] in
 theorem one_mem_boundaryMonoid {π : IdealSheaf k K} {R : Subalgebra k K} (hπ : π R ⊆ R) : (1 : K) ∈ boundaryMonoid π R :=
   ⟨R.one_mem, one_ne_zero, fun f hf => ⟨hπ hf, 1, mem_spanIn_singleton.2 ⟨f, hπ hf, by rw [pow_one, mul_one]⟩⟩⟩
 

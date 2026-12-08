@@ -54,6 +54,7 @@ end
 section
 variable [Desingularization.LogResolution.FFiniteCharPos k] {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {T : B.K} {N : ℕ}
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isPrincipalAt_pullback_pullbackIdeal (L : CommutativeAlgebraHypotheses k) (hc : IsCubeOneVariable A B i T N) {y : Subalgebra k A.K} {y' : Subalgebra k B.K}
     (hly : BirationalSubalgebras.IsLocalSubalgebra y) (hy : ∃ R ∈ A.space, Dominates y R) (hly' : BirationalSubalgebras.IsLocalSubalgebra y') (hy' : ∃ R'' ∈ B.space, Dominates y' R'')
     (hd : Dominates y' (y.map i)) {J : IdealSheaf k A.K} (hp : IsPrincipalAt (pullback A.space J) y) :

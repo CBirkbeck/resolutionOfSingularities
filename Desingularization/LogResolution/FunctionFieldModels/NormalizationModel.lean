@@ -15,6 +15,7 @@ theorem imageOfClosedPoint_mem_preimage (hne : genericPoint S ∈ U) : imageOfCl
   show normalizationMap S (imageOfClosedPoint S) ∈ U
   rw [normalizationMap_imageOfClosedPoint]; exact hne
 
+omit [QuasiSeparatedSpace ↥S] in
 theorem stalkClosedPointToFunctionField_germ (b : Γ(normalization S, normalizationMap S ⁻¹ᵁ U)) :
     letI := ((fromSpecFunctionField S).app U).hom.toAlgebra
     (stalkClosedPointToFunctionField S).hom (((normalization S).presheaf.germ _ (imageOfClosedPoint S) (imageOfClosedPoint_mem_preimage hne)).hom b) =

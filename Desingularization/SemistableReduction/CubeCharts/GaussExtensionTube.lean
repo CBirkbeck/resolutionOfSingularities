@@ -31,6 +31,7 @@ theorem isGaussExtension_mem_tube_and_isGaussPoint (hGC : CubeGaussPoints k) (hi
     (hGC A₀ Ac ic ι μ (fun _ => 1) hin.cube).2 η ζ _ hin.mem.1 hbounds hζ
   exact ⟨htube, hGauss hin.isG⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem not_isUnitIn_T_of_isCube (hL : LocalAlgebraInputs k) (hQ : CubePointLiesOverUniquePoint k) (hC : NormCalculus k) (hUM : IsInvariantUnderUnitBallOfUnitRadius k) (hGC : CubeGaussPoints k)
     (hin : CubeHypotheses A₀ Ac ic μ η Ξ J₀ Q) (hns : ∀ r ∈ Q, ∀ ζ, IsGaussExtension ic μ r η ζ → ¬ IsInvariantUnderUnitBall Ac Ξ ζ)
     {r : ι → ℝ} (hr : r ∈ Q) {ζ : Ac.Point} (hζ : IsGaussExtension ic μ r η ζ)

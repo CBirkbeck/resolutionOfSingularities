@@ -47,6 +47,7 @@ theorem logNorm_pullbackRationalIdeal {S T : Finset Variable} (h : S ⊆ T) (a :
   rw [idealNorm_pullbackIdeal_eq_restrictPoint Fm Y h a.1.1 (isAdmissibleIdeal_stableRationalIdeal a).1 w]
   rfl
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem logNorm_variableRationalIdeal_eq_restrictPoint {S T : Finset Variable} (h : S ⊆ T) (v : Variable) (hv : v ∈ S) (w : NormalizedTube (Y.A T)) :
     logNorm (variableRationalIdeal L Fm C Y v (h hv)) w = logNorm (variableRationalIdeal L Fm C Y v hv) (restrictPoint Fm Y h w) := by
   rw [logNorm_variableRationalIdeal L Fm C, logNorm_variableRationalIdeal L Fm C, ← Y.i_μ h v hv, (isRestriction_restrictPoint Fm Y h w).2]
@@ -63,6 +64,7 @@ theorem dominatedLocus_one_subset_variable {S : Finset Variable} (s : StableIdea
   unfold spanIn
   rw [span_span_of_le (X.le_of_isCenterInBlowup c)]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem preimage_dominatedLocus_subset_pullback {S T : Finset Variable} (h : S ⊆ T) (s : StableIdeal (Y.A S)) (J : StableRationalIdeal (Y.A S)) :
     restrictPoint Fm Y h ⁻¹' dominatedLocus s J ⊆ dominatedLocus (pullbackStableIdeal Fm Y h s) (pullbackRationalIdeal Fm Y h J) := fun u hu =>
   (C.see.up _ _ _ _ _ _ (Y.cube h) s.1 J.1.1 (isAdmissibleIdeal_stableIdeal s) (isAdmissibleIdeal_stableRationalIdeal J) u.1 u.2.1 (restrictPoint Fm Y h u).1

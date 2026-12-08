@@ -260,6 +260,7 @@ lemma evalMap_basis_setYZero_generatorSeries_inl (l : Fin Δ.Fr.m) :
   simp_rw [← Finset.sum_mul, hc]
   simp
 
+omit [Fact (Nat.Prime p)] in
 lemma evalMap_basis_setYZero_generatorSeries (q : Fin Δ.Fr.m ⊕ Fin Δ.Fr.M1) :
     evalMap T.K'.subtype (fun l => F.x (Fin.cast Δ.em l)) (setYZero (generatorSeries Δ.Fr.M Δ.Fr.a q)) = η (generatorValue F Δ q) := by
   cases q with

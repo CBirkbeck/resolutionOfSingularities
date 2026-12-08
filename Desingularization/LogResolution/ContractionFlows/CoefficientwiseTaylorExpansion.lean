@@ -65,11 +65,13 @@ lemma coeff_optionElim_coeffwiseTaylor (tay' : K' →+* MvPowerSeries (Fin n) P)
     coeff (I.optionElim m) (coeffwiseTaylor tay' f) = coeff I (tay' (PowerSeries.coeff m f)) := by
   rw [← coeff_coeff_optionEquivLeft, optionEquivLeft_coeffwiseTaylor, PowerSeries.coeff_map]
 
+omit [IsUltrametricDist P] in
 lemma constantCoeff_coeffwiseTaylor (tay' : K' →+* MvPowerSeries (Fin n) P) (f : PowerSeries K') :
     constantCoeff (coeffwiseTaylor tay' f) = constantCoeff (tay' (PowerSeries.coeff 0 f)) := by
   rw [← coeff_zero_eq_constantCoeff_apply, zero_eq_optionElim_zero, coeff_optionElim_coeffwiseTaylor,
     coeff_zero_eq_constantCoeff_apply]
 
+omit [IsUltrametricDist P] in
 lemma coeff_optionElim_flowInCoords (tay' : K' →+* MvPowerSeries (Fin n) P) (ψ : K' →+* PowerSeries K')
     (u : Fin n → K') (i : Fin n) (m : ℕ) (I : Fin n →₀ ℕ) :
     coeff (I.optionElim m) (flowInCoords tay' ψ u i) = coeff I (tay' (PowerSeries.coeff m (ψ (u i)))) -

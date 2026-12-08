@@ -58,6 +58,7 @@ theorem extendDiv_div (hv : IsBoundedNonarchAbsValue v) (a b : A) (hb : v b ≠ 
   rw [div_eq_div_iff hb' hb]
   linarith
 
+omit [FaithfulSMul k K] in
 theorem extendDiv_coe (hv : IsBoundedNonarchAbsValue v) (a : A) : extendDiv v a = v a := by
   have := extendDiv_div hv a 1 (by rw [hv.one]; exact one_ne_zero)
   simpa [hv.one] using this
@@ -66,6 +67,7 @@ theorem extendDiv_one (hv : IsBoundedNonarchAbsValue v) : extendDiv v 1 = 1 := b
   have := extendDiv_coe hv 1
   simpa [hv.one] using this
 
+omit [FaithfulSMul k K] in
 theorem mem_localizationAt_ker_iff (hv : IsBoundedNonarchAbsValue v) {x : K} : x ∈ localizationAt A (ker hv) ↔ ∃ a b : A, v b ≠ 0 ∧ x = a / b :=
   SeparatedLocalization.mem_localizationAt_iff (ker_isPrime hv)
 

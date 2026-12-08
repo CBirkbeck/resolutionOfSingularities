@@ -36,6 +36,7 @@ lemma expansion_eq_sum_smul_of_eq_sum_mul {d : ℕ} (h' : Fin d → Y.S.M) (A : 
   simp only [neg_smul, neg_neg, Finset.sum_smul, Finset.smul_sum, smul_smul]
   rw [Finset.sum_comm]
 
+omit [CompleteSpace P] in
 theorem exists_frame_of_coeffField_norm_surjective (honto : ∀ r : ℝ, 0 ≤ r → ∃ x ∈ Y.Kj, ‖x‖ = r) :
     ∃ (d : ℕ) (h' : Fin d → Y.S.M) (A : Matrix (Fin d) (Fin d) Y.Kj)
       (γ : Fin (n - j) → Fin d → P), (∀ m b, ‖γ m b‖ ≤ 1) ∧

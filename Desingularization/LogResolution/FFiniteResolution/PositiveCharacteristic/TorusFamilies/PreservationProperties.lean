@@ -7,6 +7,7 @@ namespace Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies
 universe u
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem preservationProperties (hB : BirationalSubalgebras.SubalgebraSpecProperties k) (hK : BirationalSubalgebras.KrullProperty k) (hIc : BirationalSubalgebras.IntegralClosureProperties k) (hN : BirationalSubalgebras.NormalizationFinite k)
     (hA : PowerSeriesMapProperties k) (hS : PowerSeriesHomExtensionLaws k) : PreservationProperties k where
   kalg := CoefficientLifting.preserves_and_radius_mem k

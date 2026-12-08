@@ -23,6 +23,7 @@ omit [FaithfulSMul k K] in
 theorem spanIn_subset_spanIn_of_subset {R : Subalgebra k K} {A B : Set K} (h : A ⊆ spanIn R B) : spanIn R A ⊆ spanIn R B :=
   fun _ hx => Submodule.span_le.2 h hx
 
+omit [FaithfulSMul k K] in
 theorem spanIn_subset_of_le {R S : Subalgebra k K} (h : R ≤ S) (A : Set K) : spanIn R A ⊆ spanIn S A := by
   intro x hx
   rw [← spanIn_spanIn h]
@@ -173,12 +174,14 @@ theorem mem_and_exists_pow_mem_of_mem_span (R' : Subalgebra k K) (N : Submodule 
     rw [mul_pow]
     simpa using this
 
+omit [FaithfulSMul k K] in
 theorem idealMul_eq (X Y : IdealSheaf k K) (S : Subalgebra k K) :
     idealMul X Y S = ((Submodule.span S (X S) * Submodule.span S (Y S) : Submodule S K) : Set K) := by
   rw [← span_idealMul (le_refl S) X Y]
   unfold idealMul spanIn
   rw [Submodule.span_eq]
 
+omit [FaithfulSMul k K] in
 theorem idealAdd_eq (X Y : IdealSheaf k K) (S : Subalgebra k K) :
     idealAdd X Y S = ((Submodule.span S (X S) ⊔ Submodule.span S (Y S) : Submodule S K) : Set K) := by
   rw [← span_idealAdd (le_refl S) X Y]

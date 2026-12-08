@@ -48,6 +48,7 @@ theorem adjoin_range_evalToField (D : Desingularization.LogResolution.ExistenceO
       exact Algebra.subset_adjoin ⟨MvPolynomial.C ⟨b, hb⟩, evalToField_C D _⟩
     · exact Algebra.subset_adjoin ⟨MvPolynomial.X a, evalToField_X D a⟩
 
+omit [Fact (Nat.Prime p)] in
 theorem isIntegrallyClosedIn_adjoin_range_evalToField (D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartAtPoint p F₀ X' V R) : Desingularization.LogResolution.ExistenceOfResolution.Denominators.NormalizedBlowupDenominators.IsIntegrallyClosedIn k (Algebra.adjoin k (Set.range (evalToField D))) := by
   rw [adjoin_range_evalToField]
   exact Desingularization.LogResolution.ExistenceOfResolution.Denominators.NormalizedBlowupDenominators.integrallyClosedAdjoinIndependent k K K' D.cB.A X'.v X'.indep X'.gen D.cB.chart.2.2

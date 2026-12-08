@@ -37,6 +37,7 @@ theorem CoeffsInClosure.one {e : ℕ} : CoeffsInClosure K (1 : MvPolynomial (Fin
   rw [← C_1]
   exact CoeffsInClosure.constant (one_mem _)
 
+omit [IsUltrametricDist Ω] in
 theorem CoeffsInClosure.pow {e : ℕ} {Φ : MvPolynomial (Fin e) Ω} (h : CoeffsInClosure K Φ) (n : ℕ) : CoeffsInClosure K (Φ ^ n) := by
   induction n with
   | zero => rw [pow_zero]; exact CoeffsInClosure.one

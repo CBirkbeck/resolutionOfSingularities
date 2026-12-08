@@ -61,6 +61,7 @@ lemma degree_eq_sum_apply (I : Fin j →₀ ℕ) : I.degree = ∑ m, I m := by
   rw [Finsupp.degree]
   exact Finset.sum_subset (Finset.subset_univ _) (fun m _ hm => by simpa using hm)
 
+omit [IsUltrametricDist P] in
 lemma supp_monoS_sub_monoS_X {D : ℕ} {ρ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (h0 : ∀ m, constantCoeff (ρ m) = 0)
     (he : ∀ m, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast (D + 1) (ρ m - X m)) (I : Fin j →₀ ℕ) :
     Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast (D + I.degree) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst ρ I - Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst (fun m => X m) I) := by

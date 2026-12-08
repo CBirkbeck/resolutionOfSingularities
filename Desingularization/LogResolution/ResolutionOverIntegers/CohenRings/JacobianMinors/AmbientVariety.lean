@@ -19,6 +19,7 @@ theorem algebraMap_mem_projectiveChart_zero (p : AffinePolynomialRing Λ N) : al
   (Algebra.adjoin_le (by rintro _ ⟨i, rfl⟩; exact div_mem_projectiveChart _ 0 _) :
     Algebra.adjoin Λ (Set.range (chartZeroCoordinates (Λ := Λ) (N := N))) ≤ projectiveChart (k := Λ) (homogeneousCoordinates Λ N) 0) (algebraMap_mem_adjoin_chartZeroCoordinates p)
 
+omit [FaithfulSMul Λ K] in
 theorem localizationAtKernel_mem_spec_projectiveChart_zero (hs : ∀ a, s a ≠ 0) : localizationAtKernel s ∈ spec (projectiveChart (k := Λ) (homogeneousCoordinates Λ N) 0) := by
   have hB := chartAxioms_of_isNoetherianRing Λ
   refine (hB.spec_iff).2 ⟨fun x hx => ?_, (mapsOntoByResidue_projectiveChart hs 0).1, fun x hx => ?_⟩

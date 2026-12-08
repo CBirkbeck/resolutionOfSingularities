@@ -24,6 +24,7 @@ omit [z.IsPrime] in
 theorem mk_eq_zero_of_mem {x : IntMvPolynomial N} (hx : x ∈ z) : Ideal.Quotient.mk z x = 0 :=
   Ideal.Quotient.eq_zero_iff_mem.mpr hx
 
+omit [z.IsPrime] in
 theorem deltaDifferential_add (hpz : (p : IntMvPolynomial N) ∈ z) {x y : IntMvPolynomial N} (hx : x ∈ z) (hy : y ∈ z) :
     pDerivationRow p z (x + y) = pDerivationRow p z x + pDerivationRow p z y := by
   funext k
@@ -65,6 +66,7 @@ theorem mk_delta_eq_zero_of_mem_sq (hpz : (p : IntMvPolynomial N) ∈ z) {q : In
       simp only [hr, map_sub, map_add, map_mul, hx', hy', mk_eq_zero_of_mem hx]; ring
   exact key.2
 
+omit [z.IsPrime] in
 theorem deltaDifferential_eq_zero_of_mem_sq (hpz : (p : IntMvPolynomial N) ∈ z) {q : IntMvPolynomial N} (hq : q ∈ z ^ 2) : pDerivationRow p z q = 0 := by
   funext k
   cases k using Fin.cases with

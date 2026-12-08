@@ -42,6 +42,7 @@ theorem mem_evaluationNonvanishingSubmonoid {P : UntiltPoint V k K'} [IsDomain (
 
 abbrev localizationAtEvaluation (P : UntiltPoint V k K') [IsDomain (UntiltRing V P.ξ)] (t : UntiltField V P.ξ) := Localization (evaluationNonvanishingSubmonoid P t)
 
+omit [Algebra k K''] [IsScalarTower k K' K''] in
 theorem evalAtTranscendental_ne_zero (P : UntiltPoint V k K') [IsDomain (UntiltRing V P.ξ)] (T : K'') (hT : Transcendental K' T) (t : UntiltField V P.ξ)
     (g : evaluationNonvanishingSubmonoid P t) : evalAtTranscendental P T g ≠ 0 := by
   intro h

@@ -68,6 +68,7 @@ private theorem pullbackIdeal_oneIdeal_of_isCubeOneVariable {A C : LocalizedFram
     apply Submodule.span_mono
     exact Set.singleton_subset_iff.2 ⟨R₀, hR₀, hd, 1, R₀.one_mem, (map_one i).symm⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 private theorem modelControlsIdealAt_pullback_of_isDominatedAt (L : CommutativeAlgebraHypotheses k) (Fm : FamilyProperties k) (Cc : OrderCalculus k) {A C : LocalizedFrame k} {i : A.K →ₐ[k] C.K} {lam : C.K}
     {N₁ : ℕ} (hcube : IsCubeOneVariable A C i lam N₁) {sl : IdealSheaf k C.K} {F' : TorusVarietyWithBoundary k C.K C.j} {c' : PresentationChain F' F'.X}
     (hsl : C.IsStable sl) (hloc : Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending.IsLocalization C.F F' C.c c' sl) (hlb : IsLogRefinement C.F (LocalizedFrame.oneIdeal C) sl)

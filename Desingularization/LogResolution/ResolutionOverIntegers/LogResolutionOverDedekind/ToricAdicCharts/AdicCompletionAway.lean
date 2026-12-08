@@ -71,6 +71,7 @@ theorem map_completionIdealAway_eq_span : (completionIdealAway T h).map (algebra
   exact span_pair_eq_of_eq_sub_mul _ _ _ T''.g rfl
 
 include hα hχ in
+omit [Fact (Nat.Prime p)] in
 theorem exists_mul_pow_sub_mem_span (m : ℕ) (s' : AdicCompletion (completionIdealAway T h) (Localization.Away h)) :
     ∃ (s : S) (k : ℕ), s' * toAdicCompletionAway T h h ^ k - toAdicCompletionAway T h s ∈ Ideal.span {T''.boundaryEquation, T''.uniformizerCharacter ^ m} := by
   obtain ⟨ℓ, hℓ⟩ := exists_sub_algebraMap_mem_map_pow (completionIdealAway T h) (completionIdealAway_fg T h) m s'
@@ -88,6 +89,7 @@ theorem exists_mul_pow_sub_mem_span (m : ℕ) (s' : AdicCompletion (completionId
   exact Ideal.mul_mem_right _ _ (hle hℓ)
 
 include hα hg hχ in
+omit [Fact (Nat.Prime p)] in
 theorem exists_pow_mul_mem_span_of_mem_span (m : ℕ) (s : S) (hs : toAdicCompletionAway T h s ∈ Ideal.span {T''.boundaryEquation, T''.uniformizerCharacter ^ m}) :
     ∃ N : ℕ, h ^ N * s ∈ Ideal.span {T.boundaryEquation, T.uniformizerCharacter ^ m} := by
   set I : Ideal (Localization.Away h) := (Ideal.span {T.boundaryEquation, T.uniformizerCharacter ^ m}).map (algebraMap S _) with hIdef

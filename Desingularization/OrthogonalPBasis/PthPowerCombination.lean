@@ -112,6 +112,7 @@ lemma add_pow_char_pow_eq_sum (a b : E) (k : ℕ) (hk : k < p) :
     simp only [Finset.mem_range, not_lt] at hnot
     rw [Nat.choose_eq_zero_of_lt (by omega)]; simp [zero_pow hp.out.ne_zero]
 
+omit [IsUltrametricDist E] in
 lemma basisMonomial_add_pow_eq_sum (e y : Fin n → E) (I : Fin n → Fin p) :
     basisMonomial (fun m => e m + y m ^ p) I = ∑ T, basisMonomial e T * (binomialChangeOfBasisCoeff y I T) ^ p := by
   unfold basisMonomial binomialChangeOfBasisCoeff

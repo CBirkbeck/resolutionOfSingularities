@@ -307,6 +307,7 @@ noncomputable def differentialDefectSubalgebra (T : K →ₐ[k] MvPowerSeries (F
     (hx : ∀ j, taylorDerivative T j x ∈ C) : Ω[C⁄ℤ] :=
   KaehlerDifferential.D ℤ C x - ∑ j, (⟨taylorDerivative T j x, hx j⟩ : C) • KaehlerDifferential.D ℤ C ⟨τ j, hτC j⟩
 
+omit [Fact (Nat.Prime p)] in
 theorem kaehlerMap_differentialDefectSubalgebra_eq_zero (hTc : ∀ g, MvPowerSeries.constantCoeff (T g) = g)
     (hτ : ∀ i, T (τ i) = MvPowerSeries.C (τ i) + MvPowerSeries.X i)
     (hdec : ∀ g, ∃ a : (Fin n → Fin p) → K, g = ∑ I, evalMonomial τ I * a I ^ p)

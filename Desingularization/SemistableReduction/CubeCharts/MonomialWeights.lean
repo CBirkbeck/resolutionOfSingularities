@@ -108,6 +108,7 @@ theorem mul_mem_monomialSet (hv : ∀ a, v a ≠ 0) {x y : K'} (hx : x ∈ monom
 omit [DecidableEq ι] in
 theorem one_mem_monomialSet : (1 : K') ∈ monomialSet G i v := ⟨0, 0, 1, G.one, by simp [monomial_zero]⟩
 
+omit [DecidableEq ι] in
 theorem adjoin_monomialSet_eq_span (hv : ∀ a, v a ≠ 0) :
     (Algebra.adjoin k (monomialSet G i v) : Set K') = Submodule.span k (monomialSet G i v) := by
   have h := Algebra.adjoin_eq_span_of_subset (R := k) (s := monomialSet G i v) (by

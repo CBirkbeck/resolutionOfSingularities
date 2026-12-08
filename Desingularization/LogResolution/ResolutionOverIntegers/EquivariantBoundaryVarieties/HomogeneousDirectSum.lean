@@ -65,6 +65,7 @@ theorem twist_comp_twist_inv (t : Fin j → kˣ) : (twist G t).comp (twist G t�
   intro l y
   rw [RingHom.comp_apply, twist_of, twist_of, RingHom.id_apply, smul_smul, character_mul_character_inv, one_smul]
 
+omit [FaithfulSMul k K] in
 theorem twist_injective (t : Fin j → kˣ) : Function.Injective (twist G t) := by
   have h := twist_comp_twist_inv G t⁻¹
   rw [inv_inv] at h

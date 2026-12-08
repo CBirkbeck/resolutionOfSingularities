@@ -91,6 +91,7 @@ omit [IsUltrametricDist Ω] in
 theorem mvPolynomialToPowerSeries_X (i : Fin m) : mvPolynomialToPowerSeries b τ (MvPolynomial.X i) = PowerSeries.C (adjoinedElement b i) := by
   simp [mvPolynomialToPowerSeries]
 
+omit [IsUltrametricDist Ω] in
 theorem constantCoeff_mvPolynomialToPowerSeries (hτ0 : ∀ f, PowerSeries.constantCoeff (τ f) = f) (p : MvPolynomial (Fin m) L) :
     PowerSeries.constantCoeff (mvPolynomialToPowerSeries b τ p) = evalAdjoined b p := by
   have : (PowerSeries.constantCoeff).comp (mvPolynomialToPowerSeries b τ) = evalAdjoined b := by
@@ -113,6 +114,7 @@ theorem isFractionRing_adjoinTuple (hr : ∀ i, 0 < r i) (hG : IsGaussTuple (nor
     (faithfulSMul_iff_algebraMap_injective _ _).2 (evalAdjoined_injective hr hG)
   exact IsFractionRing.of_field (R := MvPolynomial (Fin m) L) (K := adjoinTuple L b) fun z => let ⟨p, q, _, h⟩ := exists_eq_evalAdjoined_div z; ⟨p, q, h⟩
 
+omit [IsUltrametricDist Ω] in
 theorem adjoinTuple_ringHom_ext {P : Type*} [CommRing P] {j j' : adjoinTuple L b →+* P}
     (hf : ∀ f : L, j (baseInclusion b f) = j' (baseInclusion b f)) (hb : ∀ i, j (adjoinedElement b i) = j' (adjoinedElement b i)) : j = j' := by
   have hev : ∀ p, j (evalAdjoined b p) = j' (evalAdjoined b p) := by

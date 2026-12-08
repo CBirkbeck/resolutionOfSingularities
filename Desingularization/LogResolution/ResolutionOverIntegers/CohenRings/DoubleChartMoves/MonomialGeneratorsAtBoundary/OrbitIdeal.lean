@@ -97,6 +97,7 @@ theorem mem_of_toQuotient_mem_orbitIdealQuotient (hxs : c.C.xs ⊆ Io) {r : c.A}
   have h2 : r - r' ∈ orbitIdeal c Io := (Ideal.span_le.2 (Set.singleton_subset_iff.2 (prod_pow_exponent_mem_span_image c hxs c.xA))) h1
   simpa using Ideal.add_mem _ h2 hr'
 
+omit [Fact (Nat.Prime p)] in
 theorem exists_not_mem_sub_toQuotient_eq_of_sub_unit_pow_mem (hxs : c.C.xs ⊆ Io) {q : Ideal c.A} (hq : q.IsPrime) (hI : orbitIdeal c Io ≤ q)
     {u y : c.S ⧸ Ideal.span {c.C.definingEquation p}} (hu : IsUnit u) (n : ℕ) (h : y - u ^ n ∈ orbitIdealQuotient c Io) :
     ∃ a : c.A, a ∉ q ∧ ∃ z : c.S, y - c.fch.ι a = Ideal.Quotient.mk _ (c.C.monomial * z) := by

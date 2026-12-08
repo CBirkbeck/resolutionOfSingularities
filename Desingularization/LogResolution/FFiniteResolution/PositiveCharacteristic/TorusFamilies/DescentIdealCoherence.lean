@@ -7,6 +7,7 @@ open scoped Pointwise
 universe u
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem descentIdealIsCoherent (hB : SubalgebraSpecProperties k) (hV : VarietyProperties k) (hI : IdealSheafProperties k) (hN : NormalizedBlowupProperties k) (hIc : IntegralClosureProperties k) (hGr : GradedSubalgebraProperties k)
     (hNF : NormalizationFinite k) (hNI : NormalizationInvariant k) (hMG : WeightGradingExists k) (hGL : InvariantChartDescends k) (hQU : QuotientOpenLiesOver k) : DescentIdeals.DescentIdealIsCoherent k := by
   intro A B i μ N M a b Ξ hc hM ha hb hΞ

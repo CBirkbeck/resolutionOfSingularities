@@ -28,6 +28,7 @@ lemma jacobian_map {j : ℕ} (β : Fin j → MvPowerSeries (Fin j) P) :
   ext a b
   simp [formalPartialDeriv_map]
 
+omit [IsUltrametricDist P] [IsUltrametricDist Q] in
 lemma hasConstantNorm_jacobian_map (hι : ∀ x, ‖ι x‖ = ‖x‖) {j : ℕ} {β : Fin j → MvPowerSeries (Fin j) P}
     (h : Desingularization.NonarchimedeanAnalysis.Polydisc.HasConstantNorm (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian β)) : Desingularization.NonarchimedeanAnalysis.Polydisc.HasConstantNorm (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian fun m => map ι (β m)) := by
   rw [jacobian_map]

@@ -133,6 +133,7 @@ lemma spansBounded_X {M : Type u} [Field M] [Algebra k M] (Ψ : M →ₐ[k] Desi
   ⟨1, fun _ => g, fun _ => 1, fun _ => hg, by
     rw [subst_self]; simp⟩
 
+omit [IsUltrametricDist P] in
 theorem spansBounded_comp {M₁ M₂ : Type u} [Field M₁] [Field M₂] [Algebra k M₁] [Algebra k M₂]
     {c₁ c₂ : Fin m → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P} (G1 : IsIntegralNoConstant c₁) (G2 : IsIntegralNoConstant c₂) (ι₂ : M₁ →ₐ[k] M₂)
     {Ψ₁ : M₁ →ₐ[k] Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P} {Ψ₂ : M₂ →ₐ[k] Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P} (hΨ : ∀ h, Ψ₂ (ι₂ h) = subst c₂ (Ψ₁ h))

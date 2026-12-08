@@ -58,6 +58,7 @@ theorem residueIntermediateField_subset_defField_index [IsScalarTower k g K] (hC
   obtain ⟨f, hf, rfl⟩ := Desingularization.AbsorbingWords.GaussPointIsometries.mem_residueIntermediateField_iff.1 hc
   exact ⟨f, hf, rfl⟩
 
+omit [∀ i, IsUltrametricDist (E i)] in
 theorem isLegal_of_isGaussPoint [IsScalarTower k g K] (hC : IsAttachedSystem T S) {Q : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ} (hQ : Q ∈ Desingularization.AbsorbingWords.pointsOver k κ (normAbsoluteValue K))
     (gQ : HasResidueMap ι₀ Q) {A : Fin N → Desingularization.AbsorbingWords.RealHahnSeries κ} (h : Desingularization.AbsorbingWords.IsGaussPoint Q A) :
     S.IsLegal (pointClass (normAbsoluteValue K) Q hQ gQ) (fun j => (A j).coeff 0) :=

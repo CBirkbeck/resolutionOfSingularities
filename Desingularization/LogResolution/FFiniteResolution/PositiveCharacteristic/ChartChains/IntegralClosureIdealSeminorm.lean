@@ -54,6 +54,7 @@ theorem toFun_le_mul_of_mem_mulIdeal_principalIdeal {ζ : GlobalPresentations.Se
             (mul_nonneg (ζ.nonneg _) (ζ.nonneg _)) (ζ.nonneg _)
       _ = ζ.v j * ζ.v m := by ring
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem toFun_le_mul_of_mem_integralClosureIdeal (hL : CommutativeAlgebraHypotheses k) {ζ : GlobalPresentations.SeminormPoint k K} {Rc y : Subalgebra k K} {Ξ₁ : IdealSheaf k K} {j m : K}
     (hRcn : IsNormal Rc) (hcRc : ζ.HasCenterOn Rc) (hcy : ζ.HasCenterOn y) (hj : j ∈ Rc) (hj0 : j ≠ 0) (hm : m ∈ Rc)
     (hΞ : Ξ₁ Rc ⊆ Rc) (hyj : ∀ a ∈ Ξ₁ Rc, a / j ∈ y) :

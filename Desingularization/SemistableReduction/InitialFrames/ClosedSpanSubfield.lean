@@ -41,6 +41,7 @@ lemma sum_mem_spanSet {ι : Type} (s : Finset ι) (f : ι → Q) (h : ∀ i ∈ 
     rw [Finset.sum_insert ha]
     exact add_mem_spanSet (h a (Finset.mem_insert_self a s)) (ih fun i hi => h i (Finset.mem_insert_of_mem hi))
 
+omit [IsUltrametricDist Q] in
 lemma mul_mem_spanSet (hmul : ∀ i j, b i * b j ∈ spanSet N b) {x y : Q} (hx : x ∈ spanSet N b) (hy : y ∈ spanSet N b) :
     x * y ∈ spanSet N b := by
   obtain ⟨c, hc, rfl⟩ := hx

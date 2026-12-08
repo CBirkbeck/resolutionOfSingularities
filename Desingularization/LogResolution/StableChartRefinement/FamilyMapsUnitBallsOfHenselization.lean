@@ -22,6 +22,7 @@ theorem pointsNearExtend : PointsNearExtend (X := X) (Y := Y) := by
   haveI := hAk
   exact ChartDynamics.CompatibleAutomorphisms.exists_isPoint_extension_near hB E σ₀ h₀ h₀' π hs t ht
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem familyMapsUnitBalls_of_existsPointOfHenselization (hQP : ExistsPointOfHenselization (X := X) (Y := Y)) : FamilyMapsUnitBalls (X := X) (Y := Y) :=
   familyMapsUnitBalls_of_pointsNearExtend hQP pointsNearExtend
 

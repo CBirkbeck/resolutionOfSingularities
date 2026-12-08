@@ -24,6 +24,7 @@ def valuationSubalgebra (w : LocalSeminorm k K) (hw : w.R = ⊤) : Subalgebra k 
   zero_mem' := by show w.v 0 ≤ 1; rw [apply_zero hw]; exact zero_le_one
   algebraMap_mem' c := w.triv c
 
+omit [FaithfulSMul k K] in
 theorem mem_valuationSubalgebra {w : LocalSeminorm k K} (hw : w.R = ⊤) {x : K} : x ∈ valuationSubalgebra w hw ↔ w.v x ≤ 1 := Iff.rfl
 
 omit [FaithfulSMul k K] in
@@ -55,6 +56,7 @@ theorem center_unique (hB : ChartAxioms k) (hV : VarietyProperties k) {X : Point
     (hc' : w.IsCentredAt R') : R = R' :=
   hV.dom_eq hX hR hR' (hB.val (isValuationSubalgebra_valuationSubalgebra w hw)).1 (dominates_valuationSubalgebra hw hc) (dominates_valuationSubalgebra hw hc')
 
+omit [FaithfulSMul k K] in
 theorem apply_le_of_mem_spanIn {w : LocalSeminorm k K} (hw : w.R = ⊤) {R : Subalgebra k K} (hc : w.IsCentredAt R) {S : Set K}
     {M : ℝ} (hM0 : 0 ≤ M) (hS : ∀ g ∈ S, w.v g ≤ M) {f : K} (hf : f ∈ spanIn R S) : w.v f ≤ M := by
   rw [spanIn, SetLike.mem_coe] at hf

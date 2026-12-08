@@ -24,6 +24,7 @@ theorem mapToExtensionField_mem_space_zero_iff (b : BaseGermData k p κ t K) {R 
     mapToExtensionField (K' := b.T.Kf 0) R ∈ (b.T.X' 0).F.X ↔ R ∈ b.B.F.X := by
   rw [mem_space_zero_iff_comapBase_mem, comapBase_mapToExtensionField]
 
+omit [IsLocalRing k] in
 theorem boundaryIdeal_zero_mapToExtensionField [FaithfulSMul k K] (hI : IdealSheafProperties k) (b : BaseGermData k p κ t K) {R : Subalgebra k K} (hR : R ∈ b.B.F.X) :
     (b.T.X' 0).F.π (mapToExtensionField R) = algebraMap K (b.T.Kf 0) '' b.B.F.π R := by
   rw [(b.T.X' 0).piEq _ ((mapToExtensionField_mem_space_zero_iff b).2 hR), pullToExtension_mapToExtensionField, hI.pull_self b.B.F.var b.B.F.idl hR]

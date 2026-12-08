@@ -15,6 +15,7 @@ variable {k Ω : Type u} [Field k] [NormedField Ω] [IsUltrametricDist Ω] [Alge
 variable [Desingularization.PerfectBaseField k] [CompleteSpace Ω] [IsAlgClosed Ω]
 variable {S : ProductChartAtlas K a} {TH : ThetaPushAxioms k Ω p K a FF Θ Θi} {Lt : ExtendedLetters K a FF ℓA Θ Θi}
 
+omit [Desingularization.PerfectBaseField k] in
 theorem letterAction_eq_extension_of_ratios_mem (D : ChartTowerData S TH Lt) (c : Fin (numLetters n nA)) {e' : ℕ} (idx : Fin e' → Fin e)
     (ℓ : HenselianPointAction k (Desingularization.restrict (normValuation Ω) K) Ω e')
     (hag : ∀ s₀ : Fin e → Ω, (∀ l, ‖s₀ l‖ ≤ 1) → ∀ f : K,

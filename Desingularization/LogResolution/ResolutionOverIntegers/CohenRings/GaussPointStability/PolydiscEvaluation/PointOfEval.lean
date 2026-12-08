@@ -83,6 +83,7 @@ theorem pointOfEval_eval_toExtensionField {q : PolydiscPoint p O S.c.n l} (he : 
   rw [pointOfEval_eval_of_mem_laurentSubalgebra S hRL ξ hξ e hadm hbdd h (toExtensionField_mem_laurentSubalgebra S.c X'.v a), he.1 a s hs]
   rfl
 
+omit [FaithfulSMul k K] in
 theorem isChartLift_pointOfEval (hCy : UntiltFieldIsValued V) {q : PolydiscPoint p O S.c.n l} (he : IsEvalAt V S.c S.J S.vb X'.v q ξ e)
     (hlψ : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.IsLift V S.c.C (q.2.1.toRingHom.comp S.J) S.τ) :
     IsChartLift S.c (IsScalarTower.toAlgHom k K K') (pointOfEval S hRL ξ hξ e hadm hbdd) (q.2.1.toRingHom.comp S.J) S.τ := by

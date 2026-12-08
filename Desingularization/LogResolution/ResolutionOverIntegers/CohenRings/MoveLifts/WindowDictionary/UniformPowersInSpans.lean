@@ -28,6 +28,7 @@ theorem coe_mem_spanIn_of_mem_span {A : Subalgebra k K} (S : Set K) {y : A}
       rw [e]
       exact Submodule.smul_mem _ _ hy
 
+omit [FaithfulSMul k K] in
 theorem exists_uniform_pow_mem_spanIn {A : Subalgebra k K} (S : Set K) (hSA : S ⊆ A) {x : K} (hxA : x ∈ A)
     (h : ∀ R ∈ spec A, ∃ n : ℕ, x ^ n ∈ spanIn R S) : ∃ M : ℕ, ∀ R ∈ spec A, x ^ M ∈ spanIn R S := by
   classical

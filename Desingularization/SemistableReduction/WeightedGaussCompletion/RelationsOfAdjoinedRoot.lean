@@ -73,6 +73,7 @@ theorem span_map_relations_eq (Z : ReductionSetup p KK) (θ : Z.K') (K1 : Subfie
     · rw [MvPolynomial.eval₂_map] at he
       exact he
 
+omit [Fact (Nat.Prime p)] [CompleteSpace KK] in
 theorem isWound_reductions_adjoin_root (hWoundInvariance : IsWoundInvariance.{u} p) (hPB : OrthonormalPBasisTransfer.{u} p) (Z : ReductionSetup p KK) (hW : IsWound (initialReductions Z.F.M Z.F.I))
     (θ : Z.K') (K1 : Subfield Z.K') (hK1 : K1 = Z.Kc ⊔ Subfield.closure {θ}) (hθ₀ : Z.θ₀ ∈ K1)
     (hsep : IsSeparable Z.Kc θ) (M' : Matrix (Fin Z.F.m) (Fin Z.F.m) Z.K')

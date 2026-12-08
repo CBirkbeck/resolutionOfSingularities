@@ -46,6 +46,7 @@ lemma specialization_eq_evalAt_of_memTateAlgebra {i : P →+* Q} {K' : Subfield 
   rw [show (⟨y, h⟩ : A) = ⟨Desingularization.NonarchimedeanAnalysis.evalTsum w (Classical.choose hy), h'⟩ from Subtype.ext he.symm]
   exact specialization_evalAt_eq_evalAt_map hAc hw hχ hc (fun I => (hcK I).1) h'
 
+omit [IsUltrametricDist Q] [CompleteSpace Q] in
 lemma isNormBoundedSpecialization_ext {i : P →+* Q} {K' : Subfield P} {A : Subring P} (hAc : IsClosed (A : Set P))
     {hKA : ∀ x ∈ K', x ∈ A} {w : Fin m → P} {hwA : ∀ l, w l ∈ A} (hw : ∀ l, ‖w l‖ ≤ 1)
     {ω : Fin m → Q} {s : ℕ} {b : Fin s → P} (hbA : ∀ j, b j ∈ A)

@@ -26,6 +26,7 @@ theorem algebraicIndependent_cons_of_algebraicIndependent {S : A} (htr : ∀ P :
     exact (Polynomial.map_eq_zero_iff (f := (Subalgebra.inclusion hle).toRingHom) hinj).1 h1
   exact ((hx'.option_iff_transcendental S).2 htrans).comp _ (finSuccEquiv m).injective
 
+omit [IsDomain A] in
 theorem adjoin_cons_eq_top_of_adjoin_eq_top (h0 : ∀ f, (γ f).coeff 0 = f)
     (hH : ∀ f l n, (γ ((γ f).coeff n)).coeff l = ((l + n).choose l : A) * (γ f).coeff (l + n))
     {S : A} {q : ℕ} (hq : 0 < q) (hS : (γ S).Monic) (hSd : (γ S).natDegree = q)

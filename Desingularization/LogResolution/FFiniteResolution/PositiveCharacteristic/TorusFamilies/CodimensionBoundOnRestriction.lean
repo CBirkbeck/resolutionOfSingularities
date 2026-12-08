@@ -7,6 +7,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem codimLEOnRestriction_of_codimLEOfRankCodim (hB : BirationalSubalgebras.SubalgebraSpecProperties k) (hV : BirationalSubalgebras.VarietyProperties k) (hM : BirationalSubalgebras.ModelProperties k) (hC : BallFamilies.ChainProperties k) (hSA : BallFamilies.PowerSeriesMapProperties k)
     (hSnc : GaussPointCharts.RegularParameterProperties k) (hRB : GaussPointCharts.ClosureNormalizationProperties k) (hCB : GaussPointCharts.TransverseCutProperties k) (hCA : BallFamilies.CodimLEIffRankEverywhere k)
     (hRC : BallFamilies.CodimLEOfRankCodim k) (hWR : BallFamilies.RestrictionWordsExist k) : BallFamilies.CodimLEOnRestriction k := by

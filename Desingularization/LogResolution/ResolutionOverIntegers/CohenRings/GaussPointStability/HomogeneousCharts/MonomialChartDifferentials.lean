@@ -55,6 +55,7 @@ theorem monomialChart_fg (hE0 : (weightZeroPart (K' := K') E).FG) (hQfg : Q''.FG
       exact Algebra.adjoin_mono Set.subset_union_left this
     · exact Algebra.adjoin_mono Set.subset_union_right (hQt y hy)
 
+omit [FaithfulSMul k K''] in
 theorem isFractionField_monomialChart {c : K'} (hT : InvariantChartSetting p T E r c f) : IsFractionField (monomialChart H g) := by
   intro x
   obtain ⟨a, ha, b, hb, hb0, rfl⟩ := hT.chart.2.1 x
@@ -81,6 +82,7 @@ def differentialMemSubring {A : Type u} [CommRing A] (I : Ideal A) (N : Submodul
   zero_mem' := by simp
   neg_mem' {a} ha := by simp only [Set.mem_ofPred_eq, map_neg] at *; exact N.neg_mem ha
 
+omit [FaithfulSMul k K''] in
 theorem kaehlerDifferential_quotient_mem_span_D_generators {c : K'} (hT : InvariantChartSetting p T E r c f) (hmem : TorificMonoidEqProdNat H ψ Q'' g) (x : K'') (hxA : x ∈ monomialChart H g)
     (hfx : algebraMap K' K'' f / x ∈ monomialChart H g) (hx0 : x ≠ 0)
     (hQA : ∀ q ∈ Q'', unitMonomial (chartUnit H ψ) q ∈ monomialChart H g)

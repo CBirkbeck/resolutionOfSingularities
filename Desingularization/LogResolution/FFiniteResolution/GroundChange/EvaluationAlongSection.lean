@@ -301,6 +301,7 @@ omit [IsUltrametricDist F] in
 lemma evalAlongSection_eq_sum_support (g : ℝ →₀ L) : evalAlongSection π L g = ∑ a ∈ g.support, (g a : F) * sectionValue π a := by
   rw [evalAlongSection_apply]; rfl
 
+omit [IsUltrametricDist F] in
 lemma norm_coeff_mul_exp_le_norm_evalAlongSection (hG : IsGaussSection L π) (g : ℝ →₀ L) (γ : ℝ) : ‖(g γ : F)‖ * Real.exp γ ≤ ‖evalAlongSection π L g‖ := by
   by_cases hγ : γ ∈ g.support
   · classical
@@ -346,6 +347,7 @@ lemma exists_evalAlongSection_eq_of_mem_closure (x : F) (hx : x ∈ Subring.clos
   show φ y = _
   rw [AddMonoidAlgebra.lift_apply, evalAlongSection_apply]; rfl
 
+omit [IsUltrametricDist F] in
 lemma exists_eq_evalAlongSection_div_of_mem_sup (x : F) (hx : x ∈ L ⊔ Subfield.closure (Set.range fun a => ((π a : Fˣ) : F))) :
     ∃ g h : ℝ →₀ L, x = evalAlongSection π L g / evalAlongSection π L h := by
   have hle : L ⊔ Subfield.closure (Set.range fun a => ((π a : Fˣ) : F)) ≤

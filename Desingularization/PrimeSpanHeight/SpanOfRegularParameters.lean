@@ -13,6 +13,7 @@ theorem span_image_le_maximalIdeal (hspan : Ideal.span (Set.range z) = maximalId
   rintro _ ⟨l, -, rfl⟩
   exact apply_mem_maximalIdeal hspan l
 
+omit [IsNoetherianRing R] in
 theorem span_image_ne_top (hspan : Ideal.span (Set.range z) = maximalIdeal R) (S : Finset (Fin n)) :
     Ideal.span (z '' (S : Set (Fin n))) ≠ ⊤ := fun h =>
   (maximalIdeal.isMaximal R).ne_top (top_le_iff.1 (h ▸ span_image_le_maximalIdeal hspan S))

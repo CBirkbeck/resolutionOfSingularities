@@ -90,12 +90,14 @@ def scaledParameter (E : InvariantHenselization Z g) (i : Fin X.e) : E.S := ⟨s
 
 def evalPointHom (E : InvariantHenselization Z g) : MvPolynomial (Fin X.e) (centerSubring X.C₂) →+* E.S := eval₂Hom (pointCodRestrict E) (scaledParameter E)
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem val_comp_evalPointHom_eq_evalPoint (E : InvariantHenselization Z g) : (E.S.val : E.S →+* Ω).comp (evalPointHom E) =
     Desingularization.HenselianFunctions.evalPoint (secondChartRingHom Y) (fun i => secondChartRingHom Y X.ν₂ * (Y.c i / Y.u)) := by
   apply MvPolynomial.ringHom_ext
   · intro r; simp [evalPointHom, Desingularization.HenselianFunctions.evalPoint, pointCodRestrict]
   · intro i; simp [evalPointHom, Desingularization.HenselianFunctions.evalPoint, scaledParameter]
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem comp_evalPointHom_eq_evalPoint (E : InvariantHenselization Z g) (σ : E.S →ₐ[k] Ω) : (σ : E.S →+* Ω).comp (evalPointHom E) =
     Desingularization.HenselianFunctions.evalPoint ((σ : E.S →+* Ω).comp (pointCodRestrict E)) (fun i => σ (scaledParameter E i)) := by
   apply MvPolynomial.ringHom_ext

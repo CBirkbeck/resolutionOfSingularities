@@ -90,6 +90,7 @@ theorem exists_isChartForm_of_isChartForm_of_isCentredAt (hP : ValuativePointPro
   · rw [← hw.2, heq, hw.2, hpi]; exact_mod_cast (pos_iff_ne_zero.2 (fun h0 => htp.1 (V.eq_zero _ h0)))
   · rw [← hw.2, heq, hw.2, hpi]; exact_mod_cast htp.2
 
+omit [FaithfulSMul kb Kb] in
 theorem corresponds_of_isCentredAt_untilt {red₀ : Λ →+* kb} {e : ℕ} {s₀ : Fin e → Λ} {φ : Λ →+* Λ} (hB : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase Λ p kb red₀ s₀ t φ)
     (hCoh : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.JacobianPolydiscComparison.IsCoherentTiltPair T) (hAC : MonicPolynomialsHaveRoots V) (hP : ValuativePointProperties Λ) {D D'' : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.DoubleChart p Λ K kb Kb}
     (hD : D ∈ T.ch) (hD'' : D'' ∈ T.ch) {P : UntiltPoint V Λ K t} {τP : TiltPoint V kb Kb} (hcor : D''.Corresponds V P τP)
@@ -99,6 +100,7 @@ theorem corresponds_of_isCentredAt_untilt {red₀ : Λ →+* kb} {e : ℕ} {s₀
   have hj := exists_isChartLift_of_isCentredAt V T hB hAC hP hD hD'' hj'' hw hR₀ hc
   exact T.indep D'' hD'' D hD P τP hcor hj ((hCoh.1 D hD D'' hD'' P τP hcor).1 hj)
 
+omit [IsLocalRing Λ] [CharP kb p] [FaithfulSMul Λ K] in
 theorem corresponds_of_isCentredAt_tilt (hCoh : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.JacobianPolydiscComparison.IsCoherentTiltPair T) (hP : ValuativePointProperties kb) {D D'' : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.DoubleChart p Λ K kb Kb}
     (hD : D ∈ T.ch) (hD'' : D'' ∈ T.ch) {P : UntiltPoint V Λ K t} {τP : TiltPoint V kb Kb} (hcor : D''.Corresponds V P τP)
     {w : LocalSeminorm kb Kb} (hw : τP.LiesOver w) {R₀ : Subalgebra kb Kb} (hR₀ : R₀ ∈ spec D.Rb) (hc : w.IsCentredAt R₀) :

@@ -71,6 +71,7 @@ theorem stalkMap_comp_stalkSpecializes_comp_eq (x' : _root_.Desingularization.Se
   simp only [stalkToFunctionField]
   erw [TopCat.Presheaf.stalkSpecializes_comp]
 
+omit [QuasiSeparatedSpace ↥S] in
 theorem stalkMap_comp_stalkSpecializes_comp_apply (x' : _root_.Desingularization.SemistableReduction.SchemeModels.Normalization.normalization S) (h : _root_.Desingularization.SemistableReduction.SchemeModels.Normalization.imageOfClosedPoint S ⤳ x') (a : S.presheaf.stalk (_root_.Desingularization.SemistableReduction.SchemeModels.Normalization.fromNormalization S x')) :
     (_root_.Desingularization.SemistableReduction.SchemeModels.Normalization.stalkNormalizationToFunctionField S).hom (((_root_.Desingularization.SemistableReduction.SchemeModels.Normalization.normalization S).presheaf.stalkSpecializes h).hom ((_root_.Desingularization.SemistableReduction.SchemeModels.Normalization.fromNormalization S).stalkMap x' a)) = (stalkToFunctionField (_root_.Desingularization.SemistableReduction.SchemeModels.Normalization.fromNormalization S x')).hom a := by
   rw [← stalkMap_comp_stalkSpecializes_comp_eq S x' h]; rfl

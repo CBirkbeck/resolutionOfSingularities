@@ -52,6 +52,7 @@ theorem exists_tiltMaxNorm_eq_idealNorm (hB : ChartAxioms kb) (hVa : VarietyProp
   exact (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.NormFunctionTransfer.seminorm_tiltAffineRing_eq_of_isChartForm V D τP τ h ⟨f, hSD f hf⟩ s hs).trans
     (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.NormFunctionTransfer.seminorm_tiltAffineRing_eq_of_isChartForm V D τP' τ h' ⟨f, hSD f hf⟩ s hs).symm
 
+omit [IsLocalRing Λ] [CharP kb p] in
 theorem isMatchedWithPolyCondition_of_generators (hBΛ : ChartAxioms Λ) (hVΛ : VarietyProperties Λ) (hIΛ : IdealSheafProperties Λ) (hPΛ : ValuativePointProperties Λ) (hBk : ChartAxioms kb) (hVk : VarietyProperties kb)
     (hIk : IdealSheafProperties kb) (hPk : ValuativePointProperties kb) {O' : PointSpace Λ K} {Ob : PointSpace kb Kb} {J : IdealSheaf Λ K} {Jb : IdealSheaf kb Kb}
     (hM : T.IsMatchedIdealPair O' Ob J Jb) (hPo : T.IsConstantOnPolydiscs O' Ob J Jb) {D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.DoubleChart p Λ K kb Kb} (hD : D ∈ T.ch)

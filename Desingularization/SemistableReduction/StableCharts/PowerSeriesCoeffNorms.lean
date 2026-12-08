@@ -31,6 +31,7 @@ omit [IsUltrametricDist Ω] in
 theorem powerSeriesCoeff_zero (hτ0 : ∀ f, PowerSeries.constantCoeff (τ f) = f) (f : E) : powerSeriesCoeff τ 0 f = f := by
   simp [powerSeriesCoeff, PowerSeries.coeff_zero_eq_constantCoeff_apply, hτ0]
 
+omit [IsUltrametricDist Ω] in
 theorem mul_powerSeriesCoeff_inv_succ (hτ0 : ∀ f, PowerSeries.constantCoeff (τ f) = f) {f : E} (hf : f ≠ 0) (n : ℕ) :
     (f : Ω) * powerSeriesCoeff τ (n + 1) f⁻¹ = - ∑ i ∈ Finset.range (n + 1), powerSeriesCoeff τ (i + 1) f * powerSeriesCoeff τ (n - i) f⁻¹ := by
   have h := powerSeriesCoeff_mul_eq_sum_range τ (n + 1) f f⁻¹

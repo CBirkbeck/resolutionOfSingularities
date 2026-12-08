@@ -57,6 +57,7 @@ omit [Desingularization.PerfectBaseField k] in
 theorem isStable_principalIdeal_pow_of_isOneVariableCube (C : NormCalculus k) (Fm : CubeTorusBallProperties k) (hc : IsOneVariableCube A B i μ N) (M : ℕ) : B.IsStable (principalIdeal (μ ^ M)) := by
   rw [principalIdeal_pow]; exact isStable_powIdeal C (isStable_principalIdeal_of_isOneVariableCube Fm hc) M
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isStable_wallIdeal (C : NormCalculus k) (Fm : CubeTorusBallProperties k) (hc : IsOneVariableCube A B i μ N) (M : ℕ) {a b : Desingularization.LogRegularModels.IdealSheaf k A.K} (ha : A.IsStable a)
     (hb : A.IsStable b) : B.IsStable (wallIdeal i A.space μ M a b) :=
   isStable_addIdeal C (isStable_mulIdeal C (isStable_principalIdeal_pow_of_isOneVariableCube C Fm hc M) (isStable_pullAlong Fm hc hb)) (isStable_pullAlong Fm hc ha)
@@ -74,6 +75,7 @@ theorem isPrincipalAtCenter_principalIdeal {F : LocalizedFrame k} {s : Desingula
   obtain ⟨R₀, h0, hd⟩ := exists_dominates_of_mem_normalizedBlowup h.1
   exact ⟨R, h, f, pullback_principalIdeal h0 hd f⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem modelBoundsTaylorNorm_principalIdeal (C : NormCalculus k) {F : LocalizedFrame k} {s : Desingularization.LogRegularModels.IdealSheaf k F.K} (hs : F.IsStable s) {f : F.K} (hf : F.IsStable (principalIdeal f)) {u : F.Point}
     (hu : u ∈ F.F.tube F.space) (hg : IsLogRegularAtCenterOnBlowup F.F s u) : F.ModelBoundsTaylorNorm s (principalIdeal f) u := by
   obtain ⟨R, hR, -⟩ := id hg

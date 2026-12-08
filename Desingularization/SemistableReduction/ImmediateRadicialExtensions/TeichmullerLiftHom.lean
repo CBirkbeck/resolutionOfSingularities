@@ -62,6 +62,7 @@ theorem TeichmullerLimitData.teichmullerLift_one (J : TeichmullerLimitData ℓ p
   simp only [J.teichmullerApprox_one, map_one] at this
   exact tendsto_nhds_unique this tendsto_const_nhds
 
+omit [CharP F p] in
 theorem TeichmullerLimitData.teichmullerLift_basisMonomial (J : TeichmullerLimitData ℓ p u e π ν Nn vH ϑ c σ) (E : Fin n → Fin p) :
     teichmullerLift ℓ p u e σ (basisMonomial u E) = σ (monomialProd p (ℓ ∘ u) E) := by
   have := J.teichmullerLift_basisMonomial_mul_pow E 1

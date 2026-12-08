@@ -60,6 +60,7 @@ lemma blockNorm_map {x : Fin j → P} (hx : Desingularization.NonarchimedeanAnal
   rw [e, supNorm_map i hi]
 
 include hi hM hΦ in
+omit [CompleteSpace Q] in
 lemma sameBlock_of_sameBlock_map {x y : Fin j → P}
     (h : SameBlock S' hj (fun m => i (x m)) (fun m => i (y m))) : SameBlock S hj x y := by
   obtain ⟨⟨hx', hy', hp⟩, hb⟩ := h

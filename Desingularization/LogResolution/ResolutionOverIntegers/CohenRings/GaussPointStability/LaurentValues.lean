@@ -51,6 +51,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     exact this
   · exact mem_laurentValues_of_isLaurentMonomial hB c (hE z hz)
 
+omit [FaithfulSMul k K'] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ToricChartBoundaryGenerator.exists_eq_chartElement_mul_of_mem_toricChart_of_mem_piece (hB : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ChartAxioms k) (c : ZariskiChart p F₀.π F₀.X) {E : Set K'}
     (hE : ∀ χ ∈ E, IsLaurentMonomial c X'.v χ) {h : K'} (hh : h ∈ toricChart c.A E) {d : Fin l → ℤ}
     (hd : h ∈ X'.F.G.pc d) : ∃ (s : c.A) (χ : K'), IsLaurentMonomial c X'.v χ ∧ h = chartElement (K' := K') c s * χ := by

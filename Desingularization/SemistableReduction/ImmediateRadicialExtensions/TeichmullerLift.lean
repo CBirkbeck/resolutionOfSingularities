@@ -74,6 +74,7 @@ theorem TeichmullerLimitData.cauchySeq_teichmullerApprox (J : TeichmullerLimitDa
       ≤ ((ϑ * c * (c * (ϑ * c) ^ (p - 1)) ^ N * vH y : ℝ≥0) : ℝ) := by exact_mod_cast this
     _ = _ := by push_cast; ring
 
+omit [IsUltrametricDist F] [CharP H p] in
 theorem TeichmullerLimitData.tendsto_teichmullerApprox (J : TeichmullerLimitData ℓ p u e π ν Nn vH ϑ c σ) (y : H) :
     Tendsto (fun N => σ (teichmullerApprox ℓ p u e N y)) atTop (𝓝 (teichmullerLift ℓ p u e σ y)) :=
   (J.cauchySeq_teichmullerApprox y).tendsto_limUnder

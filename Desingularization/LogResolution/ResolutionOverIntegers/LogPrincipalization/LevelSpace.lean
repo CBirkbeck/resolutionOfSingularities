@@ -137,6 +137,7 @@ theorem seenLocus_pow : ∀ {i} (s : LevelModel F i) a q, levelSeenSet s (levelI
   | 0, s, a, q => seenLocus_rationalIdealPow hM h s a q
   | _+1, _, _, _ => rfl
 include h in
+omit [FaithfulSMul Λ K] in
 theorem mem_seenLocus_of_eqOn_logIdealNorm : ∀ {i} (s : LevelModel F i) (a b J J' : LevelIdeal F i) (x y : ℝ) w, w ∈ levelSeenSet s a → w ∈ levelSeenSet s b →
     x < levelLogNorm a w - levelLogNorm b w → levelLogNorm a w - levelLogNorm b w < y →
     (∀ w', x < levelLogNorm a w' - levelLogNorm b w' → levelLogNorm a w' - levelLogNorm b w' < y → levelLogNorm J w' = levelLogNorm J' w') → w ∈ levelSeenSet s J →

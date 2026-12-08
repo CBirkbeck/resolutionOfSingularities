@@ -29,6 +29,7 @@ lemma supNorm_basisCoeffs_one_le (i : Fin d) : Desingularization.NonarchimedeanA
   have := hB.orth _ (hB.isBounded_basisCoeffs 1) i
   rwa [← hB.one_eq_sum_basisCoeffs, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_one] at this
 
+omit [CompleteSpace P] in
 lemma exists_basisCoeffs_one_hasConstantNorm : ∃ l, Desingularization.NonarchimedeanAnalysis.Polydisc.HasConstantNorm (basisCoeffs hB 1 l) ∧ ‖constantCoeff (basisCoeffs hB 1 l)‖ = 1 := by
   have hne : (Finset.univ : Finset (Fin d)).Nonempty := ⟨⟨0, hB.card_pos⟩, Finset.mem_univ _⟩
   have h1 := congrArg constantCoeff hB.one_eq_sum_basisCoeffs

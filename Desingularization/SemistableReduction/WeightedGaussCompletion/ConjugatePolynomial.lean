@@ -48,6 +48,7 @@ omit [IsUltrametricDist K] in
 theorem derivative_conjPoly (P : S.compositumClosure[X]) : derivative (hγ.conjPoly P) = hγ.conjPoly (derivative P) := by
   simp only [conjPoly, derivative_map]
 
+omit [IsUltrametricDist K] in
 theorem coeffsMem_baseClosure_conjPoly {P : S.compositumClosure[X]} (hc : ∀ i, (P.coeff i : K) ∈ S.baseClosure) : CoeffsMem S.baseClosure (hγ.conjPoly P) := fun i => by
   rw [coeff_conjPoly]
   exact hγ.extension_mem_baseClosure _ (hc i)

@@ -25,6 +25,7 @@ omit [FaithfulSMul k K] in
 theorem unitMonomial_mem_of_mem_spec (T : Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.ToricAdicChart p A Q e α β) (hS : S ∈ spec A) {q : Fin r → ℤ} (hq : q ∈ Q) : unitMonomial e q ∈ S :=
   le_of_mem_spec hS (unitMonomial_mem_chart T hq)
 
+omit [FaithfulSMul k K] in
 theorem unitMonomial_mem_boundaryMonoid (T : Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.ToricAdicChart p A Q e α β) (hS : S ∈ spec A) {π' : IdealSheaf k K}
     (hrad : radicalIn S (π' S) = radicalIn S {unitMonomial e β}) (hπS : π' S ⊆ S) {q : Fin r → ℤ} (hq : q ∈ Q) :
     unitMonomial e q ∈ boundaryMonoid π' S := by

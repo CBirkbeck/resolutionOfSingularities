@@ -24,6 +24,7 @@ include hw
 omit [IsUltrametricDist P] in
 lemma isAdmissibleSubst_zero : IsAdmissibleSubst 0 w := fun m => ⟨(hw m).1, by rw [(hw m).2, norm_zero]⟩
 
+omit [IsUltrametricDist P] in
 lemma subst_eq_comp (g : PolydiscSeries j P) : subst w g = comp w g :=
   (comp_eq_subst (fun m => (hw m).2) g).symm
 

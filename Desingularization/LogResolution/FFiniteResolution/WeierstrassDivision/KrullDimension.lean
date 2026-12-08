@@ -410,6 +410,7 @@ theorem isField_substSeries_zero : IsField (substSeries F₁ hS 0) := by
     show (x : MvPowerSeries (Fin 0) Ω) * C c⁻¹ = 1
     rw [hC x, ← map_mul, mul_inv_cancel₀ hc, map_one]
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem primeChainLengthLE_substSeries_zero : PrimeChainLengthLE (substSeries F₁ hS 0) 0 := primeChainLengthLE_zero_of_isField (isField_substSeries_zero hS hLin)
 
 omit [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω] in
@@ -443,6 +444,7 @@ theorem exists_finite_generators_mod_of_ne_zero (hC : ContainsConstantsAndVariab
   rw [Finset.sum_range]
   simp only [smul_mul_assoc, mul_smul_comm, smul_smul, mul_comm c cr]
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem exists_ringHom_finite_quotient_span_singleton (hC : ContainsConstantsAndVariables F₁) (hDiv : WeierstrassDivisionExists F₁) (hPrep : WeierstrassPreparation F₁) {a : ℕ} (f : substSeries F₁ hS (a + 1))
     (hf : f ≠ 0) :
     ∃ ψ : substSeries F₁ hS a →+* substSeries F₁ hS (a + 1), ((Ideal.Quotient.mk (Ideal.span {f})).comp ψ).Finite := by
@@ -555,6 +557,7 @@ theorem exists_injective_finite_of_hasDimension {a d : ℕ} {q : Ideal (substSer
     rw [map_mul]
     exact Submodule.smul_mem _ (b x) (Submodule.subset_span (Finset.mem_coe.mpr (Finset.mem_image_of_mem _ hx)))
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem isMaximal_of_hasDimension_zero {a : ℕ} (q : Ideal (substSeries F₁ hS a)) (hq : q.IsPrime) (hd : HasDimension hS q 0) : q.IsMaximal := by
   obtain ⟨φ, -, hfin⟩ := exists_injective_finite_of_hasDimension hS hLin hd
   letI := φ.toAlgebra
@@ -617,6 +620,7 @@ theorem primeKerZeroLastVars_succ_lt (hC : ContainsConstantsAndVariables F₁) {
     have := congrArg (coeff (Finsupp.single (⟨i, Nat.lt_succ_self i⟩ : Fin (i + 1)) 1)) h
     simp [coeff_X] at this
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem exists_ltSeries_substSeries_length_eq (hC : ContainsConstantsAndVariables F₁) (d : ℕ) :
     ∃ p : LTSeries (PrimeSpectrum (substSeries F₁ hS d)), p.length = d := by
   refine ⟨LTSeries.mk d (fun j => primeKerZeroLastVars hS d (d - j) (Nat.sub_le _ _)) ?_, rfl⟩
@@ -648,6 +652,7 @@ theorem hasDimension_unique (hC : ContainsConstantsAndVariables F₁) (hDiv : We
     omega
   exact le_antisymm (key2 _ _ h2 h1) (key2 _ _ h1 h2)
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem eq_bot_of_isPrime_substSeries_zero (q : Ideal (substSeries F₁ hS 0)) (hq : q.IsPrime) : q = ⊥ := by
   by_contra hq0
   obtain ⟨x, hx, hx0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hq0

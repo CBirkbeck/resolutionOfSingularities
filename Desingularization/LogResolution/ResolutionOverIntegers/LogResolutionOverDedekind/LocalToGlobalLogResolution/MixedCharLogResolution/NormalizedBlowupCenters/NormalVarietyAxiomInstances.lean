@@ -27,6 +27,7 @@ theorem specAxioms : SpecAxioms Λ := specAxioms_of_isNoetherianRing Λ
 omit [IsLocalRing Λ] [IsDomain Λ] in
 theorem torusGradingAxioms : TorusGradingAxioms Λ := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.torusGradingAxioms Λ (specAxioms Λ)
 
+omit [IsLocalRing Λ] [IsDomain Λ] in
 theorem normalVarietyAxioms : NormalVarietyAxioms Λ := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.normalVarietyAxioms Λ (specAxioms Λ) (torusGradingAxioms Λ)
 
 omit [IsLocalRing Λ] [IsNoetherianRing Λ] [IsDomain Λ] in
@@ -48,11 +49,13 @@ theorem normalizedBlowupProperties (hFN : Desingularization.LogResolution.Existe
 theorem integralClosureIdealIsHomogeneous (hFN : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FiniteNormalization Λ) : IntegralClosureIdealIsHomogeneous Λ :=
   integralClosureIdealIsHomogeneous_of_axioms Λ (specAxioms Λ) (torusGradingAxioms Λ) (idealSheafAxioms Λ) (normalizedBlowupProperties Λ hFN)
 
+omit [IsLocalRing Λ] [IsDomain Λ] in
 theorem valuativeCriterion : ValuativeCriterion Λ := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.valuativeCriterion Λ (specAxioms Λ) (integralClosureAxioms Λ)
 
 omit [IsLocalRing Λ] [IsDomain Λ] in
 theorem krullDomainProperties : KrullDomainProperties Λ := krullDomainProperties_of_specAxioms Λ (specAxioms Λ)
 
+omit [IsLocalRing Λ] [IsDomain Λ] in
 theorem localSeminormProperties : LocalSeminormProperties Λ := localSeminormProperties_of_integralClosureAxioms Λ (integralClosureAxioms Λ)
 
 theorem normalizedBlowupUniversalProperties (hFN : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FiniteNormalization Λ) : NormalizedBlowupUniversalProperties Λ :=

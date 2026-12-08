@@ -46,6 +46,7 @@ theorem leibniz_monomialEval_add_single (x : Fin j → K) (J : Fin j →₀ ℕ)
 noncomputable def monomialLinearTerm (a t : Fin j → K) (J : Fin j →₀ ℕ) : K :=
   ∑ m, (J m : K) * monomialEval a (J - Finsupp.single m 1) * t m
 
+omit [IsUltrametricDist K] in
 theorem monomialLinearTerm_add_single (a t : Fin j → K) (J : Fin j →₀ ℕ) (n : Fin j) :
     monomialLinearTerm a t (J + Finsupp.single n 1) = a n * monomialLinearTerm a t J + monomialEval a J * t n := by
   unfold monomialLinearTerm

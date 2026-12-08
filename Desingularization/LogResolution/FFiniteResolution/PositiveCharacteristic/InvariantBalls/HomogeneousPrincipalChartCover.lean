@@ -17,6 +17,7 @@ theorem le_normalization {k : Type u} [Field k] {K : Type u} [Field K] [Algebra 
 section
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_finset_homogeneousPrincipalChart_cover (L : CommutativeAlgebraHypotheses k) (A : LocalizedFrame k) : ∃ s : Finset (Subalgebra k A.K × A.K),
     (∀ c ∈ s, HomogeneousPrincipalChart A c.1 c.2) ∧ ∀ R ∈ A.space, ∃ c ∈ s, R ∈ spec c.1 := by
   classical

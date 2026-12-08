@@ -10,6 +10,7 @@ variable {ξ : Subalgebra k K} {g : K} (hgξ : g ∈ ξ) (hg0 : g ≠ 0) (hgu : 
   (hall : ∀ y : K, y ≠ 0 → ∃ n : ℤ, IsUnitIn ξ (y / g ^ n))
 
 include hgξ hgu in
+omit [FaithfulSMul k K] in
 theorem nonneg_of_isUnitIn_div_zpow {x : K} (hx : x ∈ ξ) {n : ℤ} (h : IsUnitIn ξ (x / g ^ n)) : 0 ≤ n := by
   by_contra hn
   push Not at hn

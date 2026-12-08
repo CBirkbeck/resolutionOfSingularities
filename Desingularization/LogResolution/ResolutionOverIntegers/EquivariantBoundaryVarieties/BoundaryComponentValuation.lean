@@ -26,6 +26,7 @@ theorem isUnitIn_pow {R : Subalgebra k K} {a : K} (ha : IsUnitIn R a) (n : ℕ) 
   | zero => rw [pow_zero]; exact isUnitIn_one R
   | succ n ih => rw [pow_succ]; exact isUnitIn_mul ih ha
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_zpow {R : Subalgebra k K} {a : K} (ha : IsUnitIn R a) (n : ℤ) : IsUnitIn R (a ^ n) := by
   cases n with
   | ofNat n => rw [Int.ofNat_eq_natCast, zpow_natCast]; exact isUnitIn_pow ha n
@@ -80,6 +81,7 @@ theorem ne_zero_of_mem_boundaryMonoid {π : IdealSheaf k K} {ξ : Subalgebra k K
 omit [FaithfulSMul k K] in
 theorem ne_zero_of_isMonomialGenerator {π : IdealSheaf k K} {ξ : Subalgebra k K} {g : K} (hg : IsMonomialGenerator π ξ g) : g ≠ 0 := hg.1.2.1
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_div_of_isMonomialGenerator {π : IdealSheaf k K} {ξ : Subalgebra k K} {g g' : K} (hg : IsMonomialGenerator π ξ g) (hg' : IsMonomialGenerator π ξ g') :
     IsUnitIn ξ (g' / g) := by
   obtain ⟨a, ha⟩ := hg.2.2 g' hg'.1
@@ -199,6 +201,7 @@ theorem mem_radicalIn_iff {R : Subalgebra k K} {T : Set K} {f : K} :
   · rintro ⟨x, ⟨n, hn⟩, rfl⟩
     exact ⟨x.2, n, by rw [mem_spanIn_iff_mem_span]; simpa [Submodule.mem_comap] using hn⟩
 
+omit [FaithfulSMul k K] in
 theorem spanIn_subset_radicalIn {R : Subalgebra k K} {S T : Set K} (h : S ⊆ radicalIn R T) : spanIn R S ⊆ radicalIn R T := by
   have hN : S ⊆ (Submodule.map (Algebra.linearMap R K) (radicalSpanComap R T) : Set K) := by
     intro f hf
@@ -209,6 +212,7 @@ theorem spanIn_subset_radicalIn {R : Subalgebra k K} {S T : Set K} (h : S ⊆ ra
   obtain ⟨x, hx, rfl⟩ := this
   exact mem_radicalIn_iff.2 ⟨x, hx, rfl⟩
 
+omit [FaithfulSMul k K] in
 theorem radicalIn_le_of_le {R S : Subalgebra k K} (h : R ≤ S) (T : Set K) : radicalIn R T ⊆ radicalIn S T := by
   rintro f ⟨hf, n, hn⟩; exact ⟨h hf, n, spanIn_subset_of_le h T hn⟩
 
@@ -220,6 +224,7 @@ omit [FaithfulSMul k K] in
 theorem subset_radicalIn {R : Subalgebra k K} {T : Set K} (hT : T ⊆ R) : T ⊆ radicalIn R T :=
   fun f hf => ⟨hT hf, 1, by rw [pow_one]; exact subset_spanIn R T hf⟩
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_of_mem_radicalIn {R : Subalgebra k K} {m f : K} (hm : m ∈ R) (hf : f ∈ radicalIn R {m}) (hu : IsUnitIn R f) : IsUnitIn R m := by
   obtain ⟨_, n, hn⟩ := hf
   obtain ⟨r, hr, hr'⟩ := mem_spanIn_singleton.1 hn
@@ -256,6 +261,7 @@ theorem subset_nonUnitsIn_of_isBoundaryComponent {π : IdealSheaf k K} {ξ : Sub
   obtain ⟨g, hg⟩ := exists_isMonomialGenerator hc
   exact fun f hf => radicalIn_singleton_subset_nonUnitsIn (mem_nonUnitsIn_of_isMonomialGenerator hg) (hg.1.2.2 hf)
 
+omit [FaithfulSMul k K] in
 theorem not_isUnitIn_of_le_of_not_isUnitIn {π : IdealSheaf k K} {ξ ξ' : Subalgebra k K} {g m : K} (hg : IsMonomialGenerator π ξ g) (hm : m ∈ boundaryMonoid π ξ)
     (hmu : ¬ IsUnitIn ξ m) (hle : ξ ≤ ξ') (hg' : ¬ IsUnitIn ξ' g) : ¬ IsUnitIn ξ' m := by
   intro hu
@@ -304,6 +310,7 @@ theorem exists_uniformizer {ξ : Subalgebra k K} [IsDiscreteValuationRing ξ] :
     rw [h2]; field_simp
   rw [this]; exact (isUnitIn_coe_iff ξ _).2 u.isUnit
 
+omit [FaithfulSMul k K] in
 theorem isBoundaryComponent_of_isDiscreteValuationRing {π : IdealSheaf k K} {ξ : Subalgebra k K} [IsDiscreteValuationRing ξ] (hgood : IsLogRegular π ξ)
     (hπ : π ξ ⊆ nonUnitsIn ξ) : IsBoundaryComponent π ξ := by
   obtain ⟨w, hw, hw0, hwu, hall⟩ := exists_uniformizer (ξ := ξ)
@@ -336,6 +343,7 @@ theorem isCoherentIdeal_pullback (hI : IdealSheafProperties k) (hVr : VarietyPro
 theorem isChartPoint_of_mem (hVr : VarietyProperties k) {V : PointSpace k K} (hV : IsNormalVariety V) {R : Subalgebra k K} (hR : R ∈ V) : IsChartPoint R := by
   obtain ⟨A, hA, hRA, _⟩ := hVr.pt hV hR; exact ⟨A, hA, hRA⟩
 
+omit [FaithfulSMul k K] in
 theorem nonneg_of_isUnitIn_div_zpow {π : IdealSheaf k K} {ξ : Subalgebra k K} {g x : K} {j : ℤ} (hg : IsMonomialGenerator π ξ g) (hx : x ∈ ξ)
     (h : IsUnitIn ξ (x / g ^ j)) : 0 ≤ j := by
   by_contra hj

@@ -35,6 +35,7 @@ theorem subset_radicalIn_of_eq_spanIn {S : Subalgebra k K} {P : Set K} {p m : K}
   rw [mul_pow, e]
   ring
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem mem_monomials_of_mem_radicalIn {X : BirationalSpace k K} {π : IdealSheaf k K} {S : Subalgebra k K} {p m : K}
     (hP : pullback X π S = spanIn S {p}) (hm : m ∈ S) (h0 : m ≠ 0) (hp : p ∈ radicalIn S {m}) : m ∈ monomials (pullback X π) S :=
   ⟨hm, h0, subset_radicalIn_of_eq_spanIn hP hp⟩
@@ -49,6 +50,7 @@ theorem mul_mem_monomials {π : IdealSheaf k K} {R : Subalgebra k K} {a b : K} (
   obtain ⟨r', hr', e'⟩ := mem_spanIn_singleton_iff.1 hn'
   exact ⟨hfR, n + n', mem_spanIn_singleton_iff.2 ⟨r * r', mul_mem hr hr', by rw [pow_add, e, e']; ring⟩⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem pow_mem_monomials {π : IdealSheaf k K} {R : Subalgebra k K} {a : K} (ha : a ∈ monomials π R) :
     ∀ n : ℕ, 0 < n → a ^ n ∈ monomials π R
   | 0, h => absurd h (lt_irrefl 0)

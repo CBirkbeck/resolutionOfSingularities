@@ -89,6 +89,7 @@ theorem maxDerivNorm_eq_ballSup_one_iff (ν : ℕ) : maxDerivNorm A.F s J ν w =
         exact mul_lt_of_lt_one_right (mul_pos hB (pow_pos hr0 ν)) hr1
       nlinarith [mul_le_mul_of_nonneg_left h2 hB.le]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem coeffGaussNorm_eq_ballSup_div_ballSup_one (r : ℝ) (h0 : 0 ≤ r) (h1 : r ≤ 1) :
     GermFamilies.GaussNormRadius.coeffGaussNorm (fun n => maxDerivNorm A.F s J n w / ballSup A.F s J 1 w) r = ballSup A.F s J r w / ballSup A.F s J 1 w := by
   have hB := ballSup_one_pos C A hs hJ hw hg
@@ -132,6 +133,7 @@ theorem gammaRadius_spec {J : Desingularization.LogRegularModels.IdealSheaf k A.
   · intro r hr0 hr1
     rw [← h6 r hr0 hr1, coeffGaussNorm_eq_ballSup_div_ballSup_one C A hs hJ hw hg r hr0.le hr1, div_le_iff₀ hB, mul_comm (r ^ ν)]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem maxDerivNorm_eq_ballSup_one_congr {J J' : Desingularization.LogRegularModels.IdealSheaf k A.K} (hJ : A.F.IsAdmissibleIdeal A.space J) (hJ' : A.F.IsAdmissibleIdeal A.space J')
     (hB : ∀ r : ℝ, 0 ≤ r → r ≤ 1 → ballSup A.F s J r w = ballSup A.F s J' r w) (ν : ℕ) :
     maxDerivNorm A.F s J ν w = ballSup A.F s J 1 w ↔ maxDerivNorm A.F s J' ν w = ballSup A.F s J' 1 w := by

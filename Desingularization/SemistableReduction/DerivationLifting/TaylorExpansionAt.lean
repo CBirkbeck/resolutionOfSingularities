@@ -66,6 +66,7 @@ theorem norm_coeff_taylorExpansionAt_le {c : P} (hc : ‖c‖ < 1) {f : PowerSer
   refine h1.trans ((Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_comp_le (admissible_translate_of_norm_lt_one hc) (norm_nonneg c) hc.le hF).trans (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le hB fun I => ?_))
   rw [coeff_powerSeriesEquivMvPowerSeriesFinOne]; exact hf _
 
+omit [CompleteSpace P] in
 theorem coeffsNormLeOne_taylorExpansionAt {c : P} (hc : ‖c‖ < 1) {f : PowerSeries P} (hf : CoeffsNormLeOne f) : CoeffsNormLeOne (taylorExpansionAt c f) :=
   (coeffsNormLeOne_powerSeries_iff _).2 (norm_coeff_taylorExpansionAt_le hc zero_le_one ((coeffsNormLeOne_powerSeries_iff f).1 hf))
 

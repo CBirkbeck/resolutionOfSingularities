@@ -36,6 +36,7 @@ omit [IsDomain (UntiltRing V ξ)] in
 theorem untiltFieldAbsoluteValue_wittClass (x : WittVector p O) : untiltFieldAbsoluteValue V hC hξ (wittClass V x) = (untiltNorm V ξ x : ℝ) := by
   rw [untiltFieldAbsoluteValue_apply, (hC ξ hξ).2.2.2.2.2.1, (hC ξ hξ).1]
 
+omit [IsDomain (UntiltRing V ξ)] in
 theorem exists_untiltFieldAbsoluteValue_eq (hN : UntiltNormIsValuation V) : ∀ r : ℝ, 0 < r → r < 1 → ∃ y : UntiltField V ξ, untiltFieldAbsoluteValue V hC hξ y = r := by
   intro r hr0 hr1
   obtain ⟨c, hc⟩ := V.exists_val ⟨r, hr0.le⟩ (by exact_mod_cast hr0) (by exact_mod_cast hr1.le)

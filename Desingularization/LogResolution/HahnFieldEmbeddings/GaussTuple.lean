@@ -183,6 +183,7 @@ theorem coe_evalTupleHom {L M : IntermediateField k F} (hM1 : L ≤ M) {b : Fin 
   rw [e] at this
   exact this
 
+omit [IsUltrametricDist F] in
 theorem exists_eq_evalTupleHom_div {L M : IntermediateField k F} (hM1 : L ≤ M) {b : Fin N → F}
     (hM2 : ∀ i, b i ∈ M) (hM3 : M ≤ L ⊔ adjoin k (range b)) (x : M) :
     ∃ p q, x = evalTupleHom hM1 hM2 p / evalTupleHom hM1 hM2 q := by

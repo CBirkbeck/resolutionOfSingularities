@@ -30,6 +30,7 @@ lemma mem_ambientField_of_mem_generatedClosedSubring {y : P} (hy : y ∈ generat
 noncomputable def substBaseSeriesToSubring : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.boundedSeries (Fin j) P →+* bddSeriesSubring T :=
   RingHom.codRestrict (substBaseSeries T) (bddSeriesSubring T) fun c => Desingularization.PolydiscAutomorphisms.SubstitutionInverse.imagesSubring_le_imagesClosure _ _ (Desingularization.PolydiscAutomorphisms.SubstitutionInverse.mem_imagesSubring_left _ _ c)
 
+omit [CharP P p] in
 lemma coe_substBaseSeriesToSubring (c : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.boundedSeries (Fin j) P) : (substBaseSeriesToSubring T c : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.boundedSeries (Fin n ⊕ Fin n') P) = substBaseSeries T c := rfl
 
 section
@@ -101,6 +102,7 @@ def bigIsometricExtensionSelf (hBig : Desingularization.NonarchimedeanAnalysis.I
   i := AlgHom.id k P
   iso := fun _ => rfl
 
+omit [Fact (Nat.Prime p)] [CharP P p] in
 lemma subst_map_subst_baseSeries {τ : Fin n ⊕ Fin n' → MvPowerSeries (Fin n ⊕ Fin n') P}
     (hτ0 : ∀ m, constantCoeff (τ m) = 0) (g : P →+* P) {σ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P}
     (hσ0 : ∀ i, constantCoeff (σ i) = 0)

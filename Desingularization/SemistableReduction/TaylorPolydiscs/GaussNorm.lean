@@ -79,6 +79,7 @@ lemma mem_support_of_gaussWeight_pos {F : MvPolynomial (Fin j) S} {I : Fin j →
   intro h0
   simp [gaussWeight, h0] at h
 
+omit [IsUltrametricDist S] in
 lemma exists_lex_max_gaussWeight_eq_gaussNorm (hl : 0 < l) {F : MvPolynomial (Fin j) S} (hF : F ≠ 0) :
     ∃ I₀, gaussWeight l F I₀ = gaussNorm l F ∧ ∀ I, gaussWeight l F I = gaussNorm l F →
       (MonomialOrder.lex : MonomialOrder (Fin j)).toSyn I ≤

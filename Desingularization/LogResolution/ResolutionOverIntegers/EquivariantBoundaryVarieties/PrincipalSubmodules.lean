@@ -100,6 +100,7 @@ theorem span_singleton_eq_of_toFun_le {w : LocalSeminorm k K} {S} (h : w.IsCentr
 omit [FaithfulSMul k K] in
 theorem le_localizationAt (A : Subalgebra k K) (p) : A ≤ localizationAt A p := fun _ hx => Algebra.subset_adjoin (Or.inl hx)
 
+omit [FaithfulSMul k K] in
 theorem le_of_mem_normalizedBlowup_of_isCentredAt {w : LocalSeminorm k K} {W : PointSpace k K} {J : IdealSheaf k K} {R R' S : Subalgebra k K}
     (hu : ∀ R₁ ∈ W, w.IsCentredAt R₁ → R₁ = R) (hR' : R' ∈ normalizedBlowup W J) (c' : w.IsCentredAt R') (cS : w.IsCentredAt S) (hRS : R ≤ S)
     (hn : ∀ x : K, IsIntegral S x → x ∈ S) (hJ : J R ⊆ R) {f : K} (hf : f ∈ J R) (hp : 0 < w.v f)

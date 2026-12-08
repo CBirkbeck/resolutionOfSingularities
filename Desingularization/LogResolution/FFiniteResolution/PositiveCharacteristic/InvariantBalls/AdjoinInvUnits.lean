@@ -47,6 +47,7 @@ theorem isUnitIn_map_of_isUnitIn (hAC : baseAlgebra.map i ≤ C) {Q : Subalgebra
   refine ⟨hQ (Algebra.subset_adjoin (Or.inl (hAC ⟨s, hs, rfl⟩))), by simpa using hU.2.1, ?_⟩
   exact hQ (Algebra.subset_adjoin (Or.inr ⟨s, hs, hU, rfl⟩))
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem mem_spec_of_mem_spec_adjoinInvUnits (hB : BirationalSubalgebras.SubalgebraSpecProperties k) (hR1 : R1 ∈ spec baseAlgebra) (hAC : baseAlgebra.map i ≤ C) {Q : Subalgebra k K'}
     (hQ : Q ∈ spec (adjoinInvUnits i C baseAlgebra R1)) : Q ∈ spec C ∧ R1.map i ≤ Q := by
   obtain ⟨hQl, hCQ, hfrac⟩ := hB.spec_iff.1 hQ
@@ -73,6 +74,7 @@ theorem mem_spec_of_mem_spec_adjoinInvUnits (hB : BirationalSubalgebras.Subalgeb
     exact hCQ (Subalgebra.mul_mem _ (Algebra.subset_adjoin (Or.inl (hAC ⟨a, ha, rfl⟩)))
       (Algebra.subset_adjoin (Or.inr ⟨b, hb, hbU, rfl⟩)))
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_unit_mul_mem_spanIn_of_mem_adjoinInvUnits (hAC : baseAlgebra.map i ≤ C) {S : Set K'} {x : K'} (hx : x ∈ spanIn (adjoinInvUnits i C baseAlgebra R1) S) :
     ∃ s ∈ baseAlgebra, IsUnitIn R1 s ∧ i s * x ∈ spanIn C S := by
   unfold spanIn at hx

@@ -15,6 +15,7 @@ theorem maxDerivNorm_eq_ballSup_of_le (C : NormCalculus k) {A : LocalizedFrame k
   obtain ⟨-, -, hmono, hle1, -⟩ := hG hg
   exact le_antisymm (hle1 ν) ((h0 w hw hg).symm.le.trans (hmono hle))
 
+omit [Desingularization.PerfectBaseField k] in
 theorem existsPatchingFamily_of_forall_pointwiseOrderReduction (L : LocalAlgebraInputs k) (C : NormCalculus k) (A : LocalizedFrame k) (hP : ∀ ν, A.PointwiseOrderReduction ν) : A.ExistsPatchingFamily := by
   intro n K₀ K a b I s₀ s x' x ha hb hI hs₀ hs hxx hK₀ hK hN₀ hN hKx
   dsimp only

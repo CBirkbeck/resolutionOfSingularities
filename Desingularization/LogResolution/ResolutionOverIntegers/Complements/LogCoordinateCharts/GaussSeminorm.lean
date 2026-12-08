@@ -40,6 +40,7 @@ variable [IsLocalRing w.R] {ρ : ℝ}
 theorem ne_zero_of_gaussNorm_ne_zero {Q : (w.R)[X]} (hQ : gaussNormResidue w ρ Q ≠ 0) : Q ≠ 0 := by
   rintro rfl; apply hQ; simp [gaussNormResidue]
 
+omit [Algebra k K'] [IsScalarTower k K K'] in
 theorem eval_ne_zero_of_gaussNorm_ne_zero (hT : Transcendental K T) {Q : (w.R)[X]} (hQ : gaussNormResidue w ρ Q ≠ 0) : evalAtT w T Q ≠ 0 := by
   intro h; exact ne_zero_of_gaussNorm_ne_zero hQ ((eval_injective hT) (h.trans (map_zero _).symm))
 

@@ -66,6 +66,7 @@ lemma isStable_and_isStrictlyStable_integralClosureIdeal (L : LocalAlgebraInputs
   have hQ := (L.model.qops (L.model.self A.F).1 (isOpenSubspace_self A.F.var) hW.1 hW.1).2.2.2.1
   exact ⟨⟨hQ, hI.2.2⟩, hS⟩
 
+omit [Desingularization.PerfectBaseField k] in
 lemma ballSup_integralClosureIdeal (L : LocalAlgebraInputs k) (C : NormCalculus k) (FC : FamilyResults k) {A : LocalizedFrame k} {s W : Desingularization.LogRegularModels.IdealSheaf k A.K} (hs : A.IsStable s) (hW : A.IsStable W) {w : A.Point} (hw : w ∈ A.F.tube A.space)
     (hG : IsLogRegularAtCenterOnBlowup A.F s w) {r : ℝ} (h0 : 0 ≤ r) (h1 : r ≤ 1) : ballSup A.F s (Desingularization.SemistableReduction.BirationalAlgebra.integralClosureIdeal W) r w = ballSup A.F s W r w := by
   obtain ⟨η, hη, -, hJ⟩ := exists_point_idealNorm_eq_ballSup C hs hw hG h0 h1

@@ -45,6 +45,7 @@ theorem span_spanIn (R : Subalgebra k K) (S : Set K) :
   unfold spanIn
   rw [Submodule.span_eq]
 
+omit [FaithfulSMul k K] in
 theorem isMonomialIdealAt_idealMul {π I J : IdealSheaf k K} {R : Subalgebra k K} (hI : IsMonomialIdealAt π I R) (hJ : IsMonomialIdealAt π J R) :
     IsMonomialIdealAt π (idealMul I J) R := by
   unfold IsMonomialIdealAt

@@ -80,6 +80,7 @@ omit [LinearOrder (Fin n ⊕ Fin n')] in
 lemma residue_eq_zero_iff {x : T.KK} (hx : ‖(x : P)‖ ≤ 1) : residue T E x = 0 ↔ ‖(x : P)‖ < 1 := by
   rw [residue_eq_reduction_taylorMap T E hx, reduction_eq_zero_iff]; show Desingularization.NonarchimedeanAnalysis.supNorm (taylorMap T E x) < 1 ↔ _; rw [supN_taylorMap]
 
+omit [LinearOrder (Fin n ⊕ Fin n')] in
 lemma residue_eq_of_norm_sub_lt_one {x y : T.KK} (hx : ‖(x : P)‖ ≤ 1) (hy : ‖(y : P)‖ ≤ 1)
     (hxy : ‖(x : P) - y‖ < 1) : residue T E x = residue T E y := by
   have hny : ‖((-y : T.KK) : P)‖ ≤ 1 := by rw [Subfield.coe_neg, norm_neg]; exact hy
