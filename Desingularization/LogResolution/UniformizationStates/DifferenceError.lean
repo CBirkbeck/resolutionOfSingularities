@@ -20,7 +20,7 @@ lemma monomialSubst_X_eq_monomial (I : Fin j →₀ ℕ) :
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_X_self, MvPolynomial.aeval_monomial, (algebraMap P (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)).map_one, one_mul] at this
   rw [this]; rfl
 
-omit [CompleteSpace P] in
+omit [CompleteSpace P] [IsUltrametricDist P] in
 lemma comp_monomialSubst_X (I : Fin j →₀ ℕ) :
     Desingularization.NonarchimedeanAnalysis.Polydisc.comp τ (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst (fun m => (X m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) I) = Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst τ I := by
   rw [monomialSubst_X_eq_monomial, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_coe, MvPolynomial.aeval_monomial, (algebraMap P (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)).map_one, one_mul]

@@ -167,6 +167,7 @@ theorem charP_quotient_openUnitBallIdeal [CharP Ω p] (A : Subring Ω) (hA : ∀
   rw [mem_openUnitBallIdeal] at hn
   simp [this] at hn
 
+omit hp in
 theorem isPBasis_comp_of_bijective {R S : Type*} [CommRing R] [CommRing S] {ι : Type} [Fintype ι] [DecidableEq ι] (t : ι → R)
     (ht : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.IsPBasis p t) (e : R →+* S) (he : Function.Bijective e) : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.IsPBasis p (e ∘ t) := by
   intro f

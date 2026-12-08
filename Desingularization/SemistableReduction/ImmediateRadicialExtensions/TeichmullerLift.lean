@@ -103,6 +103,7 @@ theorem TeichmullerLimitData.teichmullerApprox_zero (J : TeichmullerLimitData �
     rw [teichmullerApprox_succ, pBasisCoeff_zero J.T.he J.huniq]
     simp [ih, zero_pow (Fact.out : p.Prime).ne_zero]
 
+omit [CharP H p] in
 theorem TeichmullerLimitData.teichmullerLift_zero (J : TeichmullerLimitData ℓ p u e π ν Nn vH ϑ c σ) : teichmullerLift ℓ p u e σ 0 = 0 := by
   have := J.tendsto_teichmullerApprox 0
   simp only [J.teichmullerApprox_zero, map_zero] at this

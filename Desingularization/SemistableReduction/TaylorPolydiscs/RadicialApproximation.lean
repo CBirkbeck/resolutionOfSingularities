@@ -12,14 +12,14 @@ omit [IsUltrametricDist P] hp in
 lemma coe_algebraMap_eq_C (a : P) : ((algebraMap P G.O a : G.O) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = C a := by
   simp [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.algebraMap_mvPowerSeries_eq_C]
 
-omit [IsUltrametricDist P] in
+omit [IsUltrametricDist P] hp in
 lemma norm_gaussFieldConst (a : P) : ‖gaussFieldConst G a‖ = ‖a‖ := by
   rw [gaussFieldConst, G.iso, coe_algebraMap_eq_C]
   exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_C a
 
 variable {W : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P}
 
-omit [IsUltrametricDist P] in
+omit [IsUltrametricDist P] hp in
 lemma apply_gaussFieldConst_of_subst {σ : G.E →+* G.E}
     (hσ2 : ∀ f f' : G.O, (f' : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = subst W (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) → σ (G.ψ f) = G.ψ f') (a : P) :
     σ (gaussFieldConst G a) = gaussFieldConst G a :=

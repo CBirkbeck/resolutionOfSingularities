@@ -76,7 +76,7 @@ lemma firstOrderRemainder_mul (hX : ConstantCoeffsZero X) (hY : ConstantCoeffsZe
   simp only [firstOrderRemainder, linearTerm_mul hX, subst_mul hX.hasSubst, subst_mul (hX.add hY).hasSubst]
   ring
 
-omit [IsUltrametricDist P] in
+omit [IsUltrametricDist P] [DecidableEq σ] in
 lemma linearTerm_one (hX : ConstantCoeffsZero X) : linearTerm X Y (1 : MvPowerSeries σ P) = 0 := by
   simp [linearTerm, partialDeriv_one, subst_zero_of_constantCoeffsZero hX]
 
@@ -114,7 +114,7 @@ lemma firstOrderRemainder_smul (hX : ConstantCoeffsZero X) (hY : ConstantCoeffsZ
     firstOrderRemainder X Y (c • G) = c • firstOrderRemainder X Y G := by
   simp only [firstOrderRemainder, linearTerm_smul hX, subst_smul hX.hasSubst, subst_smul (hX.add hY).hasSubst, smul_sub]
 
-omit [IsUltrametricDist P] in
+omit [IsUltrametricDist P] [DecidableEq σ] in
 lemma firstOrderRemainder_sum (hX : ConstantCoeffsZero X) (hY : ConstantCoeffsZero Y) {ι : Type*} (S : Finset ι) (G : ι → MvPowerSeries σ P) :
     firstOrderRemainder X Y (∑ i ∈ S, G i) = ∑ i ∈ S, firstOrderRemainder X Y (G i) := by
   classical

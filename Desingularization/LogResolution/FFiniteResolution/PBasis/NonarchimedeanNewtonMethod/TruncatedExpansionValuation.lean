@@ -15,6 +15,7 @@ variable {γ J : Type*} [Fintype γ] [DecidableEq γ] [Fintype J]
 variable {P : γ ⊕ β → J → MvPolynomial γ kst} {T : J → K0}
 variable (w : Valuation E ℝ≥0)
 
+omit [DecidableEq α] [DecidableEq β] in
 theorem valuation_sub_aeval_truncatedExpansion_le [hp : Fact p.Prime] [CharP E p] (s : α ⊕ β → kst) (χ : kst →+* E)
     (hex : ∀ c, c = ∑ I, (∏ i, s i ^ eI I i) * ex c I ^ p) {ρ0 : ℝ≥0} (hρ : ρ0 ≤ 1)
     (hcl : ∀ c, w (χ c - alK c) ≤ ρ0) (hc0 : ∀ i, (c0 i : E) = χ (s (Sum.inl i))) (hs1 : ∀ i, w (χ (s i)) ≤ 1)

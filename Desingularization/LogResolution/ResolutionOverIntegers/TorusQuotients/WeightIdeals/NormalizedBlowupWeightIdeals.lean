@@ -12,7 +12,7 @@ omit [Algebra k K'] [IsScalarTower k K' K''] [FaithfulSMul k K''] in
 theorem weightIdeal_subset {T : K''} {R : Subalgebra k K''} (l : ℤ) : weightIdeal (K' := K') T l R ⊆ R :=
   WeightIdealProduct.spanIn_subset_of_le le_rfl (fun _ hf => hf.1)
 
-omit [Algebra k K'] [IsScalarTower k K' K''] in
+omit [Algebra k K'] [IsScalarTower k K' K''] [FaithfulSMul k K''] in
 theorem weightIdealProduct_subset {T : K''} {R : Subalgebra k K''} : ∀ L : List ℕ, WeightIdealProduct.weightIdealProduct (K' := K') T L R ⊆ R
   | [] => WeightIdealProduct.spanIn_subset_of_le le_rfl (Set.singleton_subset_iff.2 R.one_mem)
   | l :: L => by

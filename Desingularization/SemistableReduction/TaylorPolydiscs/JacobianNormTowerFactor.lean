@@ -111,7 +111,7 @@ lemma charP_of_algebra (K : Type u) [Field K] [Algebra K P] [CharP K p] : CharP 
 omit [IsUltrametricDist P] hp in
 lemma coe_coordinate_eq_X : (fun m => (G.u m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) = fun m => X m := funext G.u_eq
 
-omit [Desingularization.PerfectBaseField k] in
+omit [Desingularization.PerfectBaseField k] hp in
 theorem exists_tower_factor_norm_jacobianAtOrigin_le (hBD : Desingularization.NonarchimedeanAnalysis.Polydisc.FirstBreakFiniteDeckGroup k p) (hQuotientIsTower : ExistsTowerQuotient k p) (hQuotientHomogeneous : QuotientHomogeneous k p) (hFE : FiberThroughOriginOverExtensions k p)
     (hTL : TowerProperties.{u} p) (b : Fin j → G.O) (hb : Desingularization.NonarchimedeanAnalysis.Polydisc.IsHomogeneousPolydisc k p G b) :
     ∃ (r' : ℕ) (w' b' : Fin j → G.O), IsArtinSchreierTower p r' (fun m => (w' m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) ∧ Desingularization.NonarchimedeanAnalysis.Polydisc.IsHomogeneousPolydisc k p G b' ∧

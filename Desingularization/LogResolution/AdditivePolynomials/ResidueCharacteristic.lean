@@ -13,7 +13,7 @@ omit [IsUltrametricDist P] hp in
 lemma polydiscSeries_natCast_char_eq_zero : ((p : ℕ) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = 0 := by
   rw [← map_natCast (C (σ := Fin j) (R := P)), CharP.cast_eq_zero, map_zero]
 
-omit [IsUltrametricDist P] in
+omit [IsUltrametricDist P] hp in
 lemma field_natCast_char_eq_zero : ((p : ℕ) : G.E) = 0 := by
   have h0 : ((p : ℕ) : G.O) = 0 := Subtype.ext (by simp [polydiscSeries_natCast_char_eq_zero])
   rw [← map_natCast G.ψ, h0, map_zero]
@@ -37,7 +37,7 @@ omit [CharP P p] [IsUltrametricDist P] hp in
 lemma norm_embedding_algebraMap (c : P) : ‖G.ψ (algebraMap P G.O c)‖ = ‖c‖ := by
   rw [G.iso, Subalgebra.coe_algebraMap, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.algebraMap_mvPowerSeries_eq_C, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_C]
 
-omit [CharP P p] in
+omit [CharP P p] [IsUltrametricDist P] hp in
 lemma exists_residue_eq_mul_inv (hbig : ∀ r : ℝ, 0 ≤ r → ∃ a : P, ‖a‖ = r) (y : Desingularization.NonarchimedeanAnalysis.NormResidueField G.E) :
     ∃ a b : G.O, ‖G.ψ a‖ ≤ 1 ∧ ‖G.ψ b‖ = 1 ∧ y = residue (G.ψ a) * (residue (G.ψ b))⁻¹ := by
   obtain ⟨z, hz, rfl⟩ := exists_residue_eq y

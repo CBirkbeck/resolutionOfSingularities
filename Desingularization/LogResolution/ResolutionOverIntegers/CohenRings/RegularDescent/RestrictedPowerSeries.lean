@@ -44,6 +44,7 @@ variable {S : Type*} [CommRing S] {d N : ℕ}
 abbrev RestrictedPowerSeries (p N : ℕ) (S : Type*) [CommRing S] : Type _ :=
   AdicCompletion (Ideal.span {((p : ℕ) : MvPolynomial (Fin N) S)}) (MvPolynomial (Fin N) S)
 
+omit hp in
 theorem natCast_mvPolynomial_quotient_eq_zero : ((p : ℕ) : MvPolynomial (Fin N) (S ⧸ Ideal.span {(p : S)})) = 0 := by
   rw [← map_natCast (C (σ := Fin N)), natCast_quotient_span_self_eq_zero, map_zero]
 

@@ -80,7 +80,7 @@ section
 variable {k : Type u} [CommRing k] [IsDomain k] [IsLocalRing k] [IsNoetherianRing k] [CharZero k]
   {K : Type u} [Field K] [Algebra k K] [FaithfulSMul k K] {m : ℕ} {t : Fin m → k}
 
-omit [IsLocalRing k] [CharZero k] in
+omit [IsLocalRing k] [CharZero k] [IsDomain k] in
 theorem exists_next (hOC : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.CubeIsFrameOverBase k t) {B : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.SncBase k K} (hsc : BoundaryContainsParameters B.F t) {i : ℕ} (L : TowerLevel B i) :
     let _ := ratFuncAlgebraGroundField (k := k) L.T; let _ := ratFuncAlgebraFunctionField (K := K) L.T
     have := isScalarTower_groundField_functionField_ratFunc (k := k) (K := K) L.T; have := isScalarTower_groundField_ratFunc (k := k) L.T; have := isScalarTower_functionField_ratFunc (K := K) L.T

@@ -48,6 +48,7 @@ lemma isAdmissible_map_of_isometry {i : P →+* P} (hi : ∀ x, ‖i x‖ = ‖x
     AdmissibleSeriesGroup.IsAdmissible fun m => map i (τ m) := fun m =>
   ⟨QuotientPolydiscHomogeneity.hasIntegralCoeffs_map i hi (hτ m).1, by rw [constantCoeff_map, hi]; exact (hτ m).2⟩
 
+omit [CompleteSpace P] in
 lemma hasBoundedCoeffs_pullback {g : P ≃+* P} (hg : ∀ x, ‖g x‖ = ‖x‖) {τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hτ : AdmissibleSeriesGroup.IsAdmissible τ)
     {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (pullback g τ f) :=
   QuotientPolydiscHomogeneity.hasBoundedCoeffs_map _ (norm_symm_apply_of_isometry hg) (AdmissibleSeriesGroup.hasBoundedCoeffs_comp hτ hf)

@@ -6,6 +6,7 @@ universe u
 
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] {j : ℕ}
 
+omit [FaithfulSMul k K] in
 theorem exists_nonUnitsIn_eq_spanIn_of_gaussPoint (R : Subalgebra k K) [IsLocalRing R] (hN : IsNoetherianRing R)
     (T : Set K) (T' : Set (RationalFunctionField K j)) (c : ℕ) (y : Fin c → RationalFunctionField K j) (hT : T ⊆ R) (hT' : T' ⊆ gaussPoint (j := j) R)
     (hspan : spanIn (gaussPoint (j := j) R) T' = spanIn (gaussPoint (j := j) R) (algebraMap K (RationalFunctionField K j) '' T))

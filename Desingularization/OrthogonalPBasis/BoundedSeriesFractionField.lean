@@ -91,7 +91,7 @@ noncomputable def boundedSeriesX (m : Fin n) : boundedSeriesSubring n Ω := ⟨X
 
 noncomputable def boundedSeriesMonomial (R : Fin n → Fin p) : boundedSeriesSubring n Ω := ⟨monomial (finsuppOfResidues R) 1, hasBoundedCoeffs_monomial _⟩
 
-omit [CharP Ω p] in
+omit [CharP Ω p] hp in
 lemma prod_boundedSeriesX_pow (R : Fin n → Fin p) : ∏ m, boundedSeriesX (Ω := Ω) m ^ (R m : ℕ) = boundedSeriesMonomial R := by
   apply Subtype.ext
   show _ = (monomial (finsuppOfResidues R) 1 : MvPowerSeries (Fin n) Ω)

@@ -16,7 +16,7 @@ theorem hasSubst_liftSeries (T : SettingWithHull p η n n' j m) : HasSubst T.lif
 noncomputable def substLiftTaylor (T : SettingWithHull p η n n' j m) : T.KK →+* Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P :=
   ((MvPowerSeries.substAlgHom (R := P) (hasSubst_liftSeries T)).toRingHom).comp T.taylor
 
-omit [CharP P p] in
+omit [CharP P p] hp in
 theorem substLiftTaylor_apply (T : SettingWithHull p η n n' j m) (x : T.KK) : substLiftTaylor T x = subst T.lift (T.taylor x) := by
   simp [substLiftTaylor]
 

@@ -210,11 +210,11 @@ lemma assembleComponents_decompositionComponent (f : Desingularization.Nonarchim
   rw [e] at this
   rw [this, coeff_decompositionComponent, e]
 
-omit [IsUltrametricDist P] in
+omit [IsUltrametricDist P] hp in
 lemma isBounded_decompositionComponent {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (m : Fin p) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (decompositionComponent p a f m) :=
   ⟨Desingularization.NonarchimedeanAnalysis.supNorm f, fun J => by rw [coeff_decompositionComponent]; exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm hf _⟩
 
-omit [IsUltrametricDist P] in
+omit [IsUltrametricDist P] hp in
 lemma supNorm_decompositionComponent_le {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (m : Fin p) : Desingularization.NonarchimedeanAnalysis.supNorm (decompositionComponent p a f m) ≤ Desingularization.NonarchimedeanAnalysis.supNorm f :=
   Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg f) fun J => by rw [coeff_decompositionComponent]; exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm hf _
 

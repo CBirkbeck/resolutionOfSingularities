@@ -8,7 +8,7 @@ open Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition
 section
 variable {p : ℕ} [Fact p.Prime] {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P]
 
-omit [Fact (Nat.Prime p)] in
+omit [Fact (Nat.Prime p)] [IsUltrametricDist P] in
 theorem exists_evalAt_map_eq_of_isAlgClosed (G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p j P) {l : P} (hl0 : l ≠ 0) (hl1 : ‖l‖ < 1)
     {H : Type u} [NormedField H] [IsUltrametricDist H] (T₁ : G.E →+* H) (hS : ∀ x, ‖T₁ x‖ = ‖x‖)
     {Q : Type u} [NormedField Q] [IsUltrametricDist Q] [IsAlgClosed Q] (ξ : G.E →+* Q)

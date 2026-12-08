@@ -84,7 +84,7 @@ theorem exists_norm_sum_eq_valueMonomial (S : Finset (Fin D.d ⊕ Fin D.r →₀
     exact (le_ciSup (f := fun i => ‖∏ l, D.x l ^ mm i (Sum.inr l)‖) (Set.finite_range _).bddAbove _).trans
       (le_of_eq hi0.symm)
 
-omit [IsUltrametricDist E] in
+omit [IsUltrametricDist E] hp in
 theorem exists_norm_evalGenerators_eq_valueMonomial (P : MvPolynomial (Fin D.d ⊕ Fin D.r) D.κ) (hP : P ≠ 0) :
     ∃ m ∈ P.support, ‖D.evalGenerators P‖ = ‖D.valueMonomial m‖ ∧ ∀ m' ∈ P.support, ‖D.valueMonomial m'‖ ≤ ‖D.valueMonomial m‖ := by
   rw [evalGenerators_eq_sum]
@@ -343,10 +343,10 @@ theorem norm_eq_one_of_mem_relativeAlgebraicClosure {y : E} (hy : y ∈ D.relati
   have : 1 ≤ ‖y‖ := by rwa [inv_le_one₀ hp0] at h2
   linarith
 
-omit [IsUltrametricDist E] in
+omit [IsUltrametricDist E] hp in
 theorem groundField_le_relativeAlgebraicClosure : D.groundField ≤ D.relativeAlgebraicClosure := fun y hy => D.mem_relativeAlgebraicClosure_iff.2 (isIntegral_algebraMap (x := (⟨y, hy⟩ : D.groundField)))
 
-omit [IsUltrametricDist E] in
+omit [IsUltrametricDist E] hp in
 theorem mem_relativeAlgebraicClosure_of_pow_mem {y : E} {N : ℕ} (hN : 0 < N) (h : y ^ N ∈ D.relativeAlgebraicClosure) : y ∈ D.relativeAlgebraicClosure :=
   D.mem_relativeAlgebraicClosure_iff.2 (IsIntegral.of_pow hN (D.mem_relativeAlgebraicClosure_iff.1 h))
 

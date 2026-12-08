@@ -172,6 +172,7 @@ theorem adjoinInverse_adjoinInverse {k L : Type u} [CommRing k] [Field L] [Algeb
 variable {r : ℕ} (AA : Subalgebra Λ K) (AAb : Subalgebra κ Kb) (α : Fin r → ℕ) (X : Fin r → AA) (Xb : Fin r → AAb)
   (eκ : AA ⧸ Ideal.span {∏ i, X i ^ α i} ≃+* AAb ⧸ Ideal.span {∏ i, Xb i ^ α i})
 
+omit hp in
 theorem IsDoubleChartLocalization.isDoubleChartOfTilt {D D' : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.DoubleChart p Λ K κ Kb} {θ : D.S →+* D'.S} {h : D.S} {g : D.R} {gb : D.Rb}
     (L : IsDoubleChartLocalization D D' θ h g gb) (hT : IsDoubleChartOfTilt AA AAb α X Xb eκ D) (a : AA) (b : AAb) (ha : (g : K) = a) (hb : (gb : Kb) = b)
     (ha0 : (a : K) ≠ 0) (hb0 : (b : Kb) ≠ 0) (hab : eκ (Ideal.Quotient.mk _ a) = Ideal.Quotient.mk _ b) :

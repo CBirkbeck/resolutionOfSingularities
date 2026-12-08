@@ -11,6 +11,7 @@ namespace TensorWindowData
 variable {E Kb : Type u} [NormedField E] [IsUltrametricDist E] [CharP E p] [NormedField Kb]
   [IsUltrametricDist Kb] {Kc : Subfield Kb} {n : ℕ} (S : TensorWindowData p E Kb Kc n)
 
+omit hp in
 theorem transitionEntry_id (a l : Fin S.F.m) :
     transitionEntry S.taylor (RingHom.id Kb) (RingHom.id Kb) S.mappedMatrix a l = S.taylor ((1 : Matrix (Fin S.F.m) (Fin S.F.m) Kb) a l) := by
   rw [← Matrix.mul_nonsing_inv S.mappedMatrix S.isUnit_det_mappedMatrix, Matrix.mul_apply, map_sum]
@@ -40,6 +41,7 @@ theorem tensorTransitionCoeffSwap_zero (a l : Fin S.F.m) : tensorTransitionCoeff
   unfold tensorTransitionCoeffSwap
   simp [coeff_zero_eq_constantCoeff_apply, S.htay0]
 
+omit hp in
 theorem matrixDistLe_of_mem_unitRegion {Ω : Type u} [NormedField Ω] (ι₁ ι₂ : Kb →+* Ω) (h : ∀ y ∈ Kc, ι₁ y = ι₂ y)
     (hU : (fun t => ‖tensorProductLift Kc ι₁ ι₂ h t‖) ∈ S.unitRegion) : MatrixDistLe (S.mappedMatrix.map ι₁) (S.mappedMatrix.map ι₂) 1 := by
   intro a l

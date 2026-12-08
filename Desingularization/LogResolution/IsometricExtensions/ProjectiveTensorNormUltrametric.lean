@@ -59,6 +59,7 @@ theorem projectiveTensorNorm_tmul (x : E) (n : N) : projectiveTensorNorm P (x �
   · have := norm_coeff_le_projectiveTensorNorm hE hN hsph hon _ hor _ heq 0
     rwa [norm_smul_eq_mul_norm hN, hl] at this
 
+omit [IsUltrametricDist P] in
 theorem projectiveTensorNorm_add_le_max (z z' : E ⊗[P] N) : projectiveTensorNorm P (z + z') ≤ max (projectiveTensorNorm P z) (projectiveTensorNorm P z') := by
   obtain ⟨d, v, mm, hv, rfl⟩ := exists_isOrthonormal_eq_sum_tmul hE hN hsph hon z
   obtain ⟨d', v', mm', hv', rfl⟩ := exists_isOrthonormal_eq_sum_tmul hE hN hsph hon z'
@@ -75,12 +76,14 @@ theorem projectiveTensorNorm_add_le_max (z z' : E ⊗[P] N) : projectiveTensorNo
       exact (mul_le_of_le_one_left (norm_nonneg _) (hv'.1 r)).trans
         ((norm_coeff_le_projectiveTensorNorm hE hN hsph hon v' hv' mm' rfl r).trans (le_max_right _ _))
 
+omit [IsUltrametricDist P] in
 theorem eq_zero_of_projectiveTensorNorm_eq_zero {z : E ⊗[P] N} (h : projectiveTensorNorm P z = 0) : z = 0 := by
   obtain ⟨d, v, mm, hv, rfl⟩ := exists_isOrthonormal_eq_sum_tmul hE hN hsph hon z
   have hm : ∀ r, mm r = 0 := fun r =>
     norm_le_zero_iff.1 ((norm_coeff_le_projectiveTensorNorm hE hN hsph hon v hv mm rfl r).trans h.le)
   simp [hm]
 
+omit [IsUltrametricDist P] in
 theorem projectiveTensorNorm_mul_le (z z' : E ⊗[P] N) : projectiveTensorNorm P (z * z') ≤ projectiveTensorNorm P z * projectiveTensorNorm P z' := by
   obtain ⟨d, v, mm, hv, rfl⟩ := exists_isOrthonormal_eq_sum_tmul hE hN hsph hon z
   obtain ⟨d', v', mm', hv', rfl⟩ := exists_isOrthonormal_eq_sum_tmul hE hN hsph hon z'

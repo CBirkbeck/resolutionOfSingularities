@@ -41,6 +41,7 @@ theorem toPointwiseCalculus_interpolationAlongAdjoinedVariable (h4 : SliceCondit
   refine ⟨fun hz hα => R.1 ⟨_, hz, rfl⟩ (el ▸ hα), fun hz hα => R.2.1 hz (el ▸ hα),
     fun hz hα hα₁ => R.2.2 ⟨_, hz, rfl⟩ (el ▸ hα) (el ▸ hα₁)⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isOverClosure_of_base_mem_closure {S : Finset Variable} (w : NormalizedTube (Y.A ∅)) (z : NormalizedTube (Y.A S))
     (hz : CubeVariables.PointwiseTower.base (G := toPointwiseCalculus L Fm C Y) z ∈ CubeVariables.PointwiseTower.sameValueSet (G := toPointwiseCalculus L Fm C Y) w) : Y.LiesOverClass w.1 z.1 := by
   refine ⟨z.2, (restrictPoint Fm Y (Finset.empty_subset S) z).1, ⟨(restrictPoint Fm Y (Finset.empty_subset S) z).2, fun J hJ => ?_⟩,
@@ -51,6 +52,7 @@ theorem isOverClosure_of_base_mem_closure {S : Finset Variable} (w : NormalizedT
   simp only [Nat.cast_one, div_one] at e
   exact idealNorm_eq_of_log_eq L hJ.1 hJ.1 (restrictPoint Fm Y (Finset.empty_subset S) z).2.1 w.2.1 e
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem base_mem_closure_of_isOverClosure {S : Finset Variable} (w : NormalizedTube (Y.A ∅)) (z : (Y.A S).Point) (hz : Y.LiesOverClass w.1 z) :
     CubeVariables.PointwiseTower.base (G := toPointwiseCalculus L Fm C Y) (NormalizedTube.mk z hz.1) ∈ CubeVariables.PointwiseTower.sameValueSet (G := toPointwiseCalculus L Fm C Y) w := by
   obtain ⟨hzL, w', ⟨hw'L, hw'⟩, hr⟩ := hz

@@ -31,7 +31,7 @@ lemma coe_binomialBasis_eq_prod (S : Desingularization.NonarchimedeanAnalysis.Di
   show (h : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) - ((k : BoundedSeries j P) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) * ((S.π : BoundedSeries j P) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = _
   rw [hπS, show ((k : BoundedSeries j P) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = C (k : P) from by rw [map_natCast]; rfl, ← map_mul]
 
-omit [CharP P p] in
+omit [CharP P p] hp in
 lemma IsSmallPeriodicSubstitution.coe_uniformizer_eq_C (H : IsSmallPeriodicSubstitution p τ a₀) : ((H.differenceOperator.π : BoundedSeries j P) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = C (constantCoeff (τ a₀)) := by
   show ((algebraMap P (BoundedSeries j P) (constantCoeff (τ a₀)) : BoundedSeries j P) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = _
   rw [Subalgebra.coe_algebraMap, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.algebraMap_mvPowerSeries_eq_C]

@@ -92,6 +92,7 @@ lemma isSeparable_of_pow_sub_mul_sub_eq_zero {N : IntermediateField F K} {x c b 
     simp [hq]; rw [← hx]
   exact hsep.of_dvd (minpoly.dvd N x hq0)
 
+omit hp in
 theorem subset_adjoin_finiteDimensional_isSeparable_of_root_tower {r : ℕ} (S : ℕ → Set K) (x : ℕ → K)
     (hr : S r ⊆ Set.range (algebraMap F K))
     (hstep : ∀ l < r, S l ⊆ Subring.closure (S (l + 1) ∪ {x l}))

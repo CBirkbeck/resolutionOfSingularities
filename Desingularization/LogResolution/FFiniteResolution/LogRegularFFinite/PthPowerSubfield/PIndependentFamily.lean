@@ -137,7 +137,7 @@ omit [CharP A p] hp in
 theorem pMonomial_mem_subring (S : Subring A) (ht : ∀ i, t i ∈ S) (I : ι → Fin p) : pMonomial p t I ∈ S :=
   Subring.prod_mem _ fun i _ => Subring.pow_mem _ (ht i) _
 
-omit [CharP A p] in
+omit [CharP A p] hp in
 theorem mem_subring_of_mem_pMonomialSumSet (S : Subring A) (ht : ∀ i, t i ∈ S) (hS : ∀ c : A, c ^ p ∈ S) {x : A}
     (hx : x ∈ pMonomialSumSet p t) : x ∈ S := by
   obtain ⟨a, rfl⟩ := hx

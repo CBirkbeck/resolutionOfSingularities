@@ -49,6 +49,7 @@ lemma pointEval_of_mem_coeffField (x : P) (hx : x ∈ K') : pointEval hO ζ ψ �
   rw [pointEval, RingHom.comp_apply, hψK x hx, tateEval_apply]
   exact evalBounded_congr hO ζ _ (coe_algebraMap (i x))
 
+omit [CompleteSpace Q] [IsUltrametricDist H] [CompleteSpace H] in
 include hψK hζ hψ in
 lemma pointEval_evalAt (hAc : IsClosed (A : Set P)) (hw : ∀ l, ‖w l‖ ≤ 1) {c : MvPowerSeries (Fin m) P}
     (hc : Desingularization.NonarchimedeanAnalysis.IsRestricted c) (hcK : ∀ I, coeff I c ∈ K') :

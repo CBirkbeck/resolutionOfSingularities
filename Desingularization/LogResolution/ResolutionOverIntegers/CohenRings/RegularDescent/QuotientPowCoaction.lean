@@ -17,7 +17,7 @@ variable {p : ℕ} [hp : Fact p.Prime] {n : ℕ} {S : Type u} [CommRing S] {C : 
 variable (C) in
 def quotientPowMap {M M' : ℕ} (h : M ≤ M') : QuotientPow C M' →+* QuotientPow C M := Ideal.Quotient.factor (Ideal.pow_le_pow_right h)
 
-omit [DecidableEq G] in
+omit [DecidableEq G] hp in
 theorem mapRingHom_quotientPowMap_mem_definingIdealGroupAlgebra {M M' : ℕ} (h : M ≤ M') {x : QuotientPowGroupAlgebra C G M'} (hx : x ∈ definingIdealGroupAlgebra C G M') : mapRingHom G (quotientPowMap C h) x ∈ definingIdealGroupAlgebra C G M := by
   have hJ : Ideal.Quotient.mk (C.completionIdeal ^ M) (C.definingEquation p) ∈ definingIdeal C M := by simpa using mk_definingEquation_mul_mem_definingIdeal C M 1
   have h1 : definingIdealGroupAlgebra C G M' ≤ (definingIdealGroupAlgebra C G M).comap (mapRingHom G (quotientPowMap C h)) := by
@@ -29,6 +29,7 @@ theorem mapRingHom_quotientPowMap_mem_definingIdealGroupAlgebra {M M' : ℕ} (h 
     rw [this]; exact algebraMap_mem_definingIdealGroupAlgebra C G hJ
   exact h1 hx
 
+omit hp in
 theorem prod_coord_pow_pow_mem_and_toQuotient_monomial_pow (M : ℕ) : (∏ i, H.tR i ^ C.α i) ^ M ∈ 𝒜 (M • ∑ i, C.α i • H.wt i) ∧
     Ideal.Quotient.mk _ (C.monomial ^ M) = E.ι ((∏ i, H.tR i ^ C.α i) ^ M) := by
   obtain ⟨h1, h2⟩ := prod_coord_pow_mem_and_toQuotient_monomial H

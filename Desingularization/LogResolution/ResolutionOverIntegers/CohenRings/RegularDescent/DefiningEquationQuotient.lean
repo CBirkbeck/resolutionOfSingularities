@@ -66,6 +66,7 @@ theorem quotientMk_natCast_eq_toQuotient_mul_cofactor : (Ideal.Quotient.mk (Idea
   rw [hxι, ← map_mul, Ideal.Quotient.mk_eq_mk_iff_sub_mem]
   exact Ideal.mem_span_singleton_self _
 
+omit hp in
 theorem isAdicComplete_quotient_definingEquation : IsAdicComplete (Ideal.span {fch.ι x}) (S ⧸ Ideal.span {StrictLogChart.definingEquation p C}) := by
   have := C.noeth
   have h := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusIdealRefinement.isAdicComplete_map_quotient _ C.complete (Ideal.span {StrictLogChart.definingEquation p C})
@@ -82,6 +83,7 @@ theorem isAdicComplete_quotient_definingEquation : IsAdicComplete (Ideal.span {f
   rw [e] at h
   exact h
 
+omit hp in
 theorem natCast_mem_span_singleton : (p : A) ∈ Ideal.span {x} := by
   have := mem_span_pow_of_toQuotient_eq_pow_mul fch hxι 1 (p : A) ⟨Ideal.Quotient.mk _ C.g, by rw [map_natCast, pow_one, ← quotientMk_natCast_eq_toQuotient_mul_cofactor fch hxι]; rfl⟩
   rwa [pow_one] at this

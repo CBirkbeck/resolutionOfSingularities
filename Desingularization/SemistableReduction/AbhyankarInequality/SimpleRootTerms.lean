@@ -39,6 +39,7 @@ theorem exists_valuation_pow_eq_of_not_dvd [IsAlgClosed Ω] {E : IntermediateFie
   obtain ⟨s, hs⟩ := IsAlgClosed.exists_pow_nat_eq t (Nat.pos_of_ne_zero hn0)
   exact ⟨s, hRootsSubE (mem_primeToPRootTerms_of_pow_eq_of_not_dvd hpf.out hn ht hs), by rw [← map_pow, hs, hwt]⟩
 
+omit hpf in
 theorem exists_mem_separableClosureField_valuation_sub_lt_one (hκ₀ : ∀ c ∈ κ₀, c ≠ 0 → w c = 1) (hx : Desingularization.MultiplicativelyIndependentValues w x) {E : IntermediateField k Ω}
     (hLeadE : ∀ a ∈ E, a ≠ 0 → ∃ t ∈ primeToPRootTerms κ₀ p x, w (a - t) < w a) {b : Ω} (hb : b ∈ E)
     (hb1 : w b ≤ 1) : ∃ c ∈ separableClosureField κ₀, w (b - c) < 1 := by

@@ -30,6 +30,7 @@ omit hp in
 theorem monomial_mem_completionIdeal : C.monomial ∈ C.completionIdeal := Ideal.subset_span (by simp)
 omit hp in
 theorem natCast_mem_completionIdeal : (p : S) ∈ C.completionIdeal := Ideal.subset_span (by simp)
+omit hp in
 theorem definingEquation_mem_completionIdeal : C.definingEquation p ∈ C.completionIdeal := by
   unfold StrictLogChart.definingEquation
   exact sub_mem (natCast_mem_completionIdeal C) (Ideal.mul_mem_right _ _ (monomial_mem_completionIdeal C))
@@ -46,6 +47,7 @@ theorem chartIdeal_pow_eq_bot (M : ℕ) : chartIdeal C M ^ M = ⊥ := by
 theorem definingIdeal_le_chartIdeal (M : ℕ) : definingIdeal C M ≤ chartIdeal C M :=
   Ideal.map_mono ((Ideal.span_singleton_le_iff_mem _).2 (definingEquation_mem_completionIdeal C))
 
+omit hp in
 theorem natCast_mem_chartIdeal (M : ℕ) : (p : QuotientPow C M) ∈ chartIdeal C M := by
   have := Ideal.mem_map_of_mem (Ideal.Quotient.mk (C.completionIdeal ^ M)) (natCast_mem_completionIdeal C)
   rw [chartIdeal]
@@ -58,6 +60,7 @@ theorem formalEtaleTarget_chartIdealGroupAlgebra (M : ℕ) : FormalEtaleTarget p
 omit [DecidableEq G] in
 theorem definingIdealGroupAlgebra_le_chartIdealGroupAlgebra (M : ℕ) : definingIdealGroupAlgebra C G M ≤ chartIdealGroupAlgebra C G M := Ideal.map_mono (definingIdeal_le_chartIdeal C M)
 
+omit hp in
 theorem mk_monomial_pow_eq_zero (M : ℕ) : Ideal.Quotient.mk (C.completionIdeal ^ M) (C.monomial ^ M) = 0 :=
   Ideal.Quotient.eq_zero_iff_mem.2 (Ideal.pow_mem_pow (monomial_mem_completionIdeal C) M)
 

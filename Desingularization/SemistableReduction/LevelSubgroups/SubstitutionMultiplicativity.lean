@@ -93,7 +93,7 @@ variable {σ : Type} {P : Type u} [NormedField P] [IsUltrametricDist P] [Complet
 variable {a : σ → P} (ha : ∀ ν, ‖a ν‖ ≤ 1)
 include ha
 
-omit [CompleteSpace P] in
+omit [CompleteSpace P] [IsUltrametricDist P] in
 lemma evalAt_eq_substPowerSeriesCoeff (G : MvPowerSeries σ P) :
     Desingularization.NonarchimedeanAnalysis.evalTsum a G = substPowerSeriesCoeff (fun ν => Polynomial.C (a ν)) G 0 := by
   rw [substPowerSeriesCoeff_zero_eq_evalAt (fun ν => coeffNormLeOne_C (ha ν))]; simp

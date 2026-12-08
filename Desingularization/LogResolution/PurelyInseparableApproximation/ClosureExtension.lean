@@ -20,10 +20,10 @@ lemma coe_adjoinRange_mem (z : adjoinRange P w) : (z : H) ∈ Pc := by
 
 def toClosure (z : adjoinRange P w) : Pc := ⟨z, coe_adjoinRange_mem Pc hPc z⟩
 
-omit [CompleteSpace H] in
+omit [CompleteSpace H] [IsUltrametricDist H] in
 lemma isometry_toClosure : Isometry (toClosure Pc hPc) := Isometry.of_dist_eq fun _ _ => rfl
 
-omit [CompleteSpace H] in
+omit [CompleteSpace H] [IsUltrametricDist H] in
 lemma denseRange_toClosure : DenseRange (toClosure Pc hPc) := by
   rw [DenseRange, Subtype.dense_iff]
   intro x hx
@@ -41,13 +41,13 @@ lemma completeSpace_topologicalClosure : CompleteSpace Pc := by
     exact isClosed_closure
   exact hcl.completeSpace_coe
 
-omit [CompleteSpace H] in
+omit [CompleteSpace H] [IsUltrametricDist H] in
 lemma toClosure_mul (a b : adjoinRange P w) : toClosure Pc hPc (a * b) = toClosure Pc hPc a * toClosure Pc hPc b := rfl
-omit [CompleteSpace H] in
+omit [CompleteSpace H] [IsUltrametricDist H] in
 lemma toClosure_add (a b : adjoinRange P w) : toClosure Pc hPc (a + b) = toClosure Pc hPc a + toClosure Pc hPc b := rfl
-omit [CompleteSpace H] in
+omit [CompleteSpace H] [IsUltrametricDist H] in
 lemma toClosure_one : toClosure Pc hPc (1 : adjoinRange P w) = 1 := rfl
-omit [CompleteSpace H] in
+omit [CompleteSpace H] [IsUltrametricDist H] in
 lemma toClosure_zero : toClosure Pc hPc (0 : adjoinRange P w) = 0 := rfl
 
 variable (g : P ≃+* P) (hg : ∀ c : P, ‖((g c : P) : H)‖ = ‖(c : H)‖)

@@ -16,7 +16,7 @@ theorem hasSubst_originLift (T : HullSetting p η n n' j m) : HasSubst T.lift :=
 noncomputable def taylorSubstLift (T : HullSetting p η n n' j m) : T.KK →+* Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P :=
   ((MvPowerSeries.substAlgHom (R := P) (hasSubst_originLift T)).toRingHom).comp T.taylor
 
-omit [CharP P p] in
+omit [CharP P p] hp in
 theorem taylorSubstLift_apply (T : HullSetting p η n n' j m) (x : T.KK) : taylorSubstLift T x = subst T.lift (T.taylor x) := by
   simp [taylorSubstLift]
 

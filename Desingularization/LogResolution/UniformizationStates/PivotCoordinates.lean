@@ -49,7 +49,7 @@ lemma IsPeriodicContraction.constantCoeff_coordinates (H : IsPeriodicContraction
   · exact H.constantCoeff_pivotCoordinate
   · rw [map_sub, constantCoeff_C, sub_self]
 
-omit [CharP P p] in
+omit [CharP P p] hp in
 lemma IsPeriodicContraction.coe_endo (H : IsPeriodicContraction p τ a₀) (f : BoundedSeries j P) : ((H.ordP.T f : BoundedSeries j P) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = Desingularization.NonarchimedeanAnalysis.Polydisc.comp τ f := rfl
 
 lemma IsPeriodicContraction.comp_coordinates (H : IsPeriodicContraction p τ a₀) (m : Fin j) :

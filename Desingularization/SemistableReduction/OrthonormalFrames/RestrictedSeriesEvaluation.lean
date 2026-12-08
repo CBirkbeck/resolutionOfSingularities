@@ -114,7 +114,7 @@ lemma norm_evalSeries_le {c : MvPowerSeries σ F} {C : ℝ} (hC : 0 ≤ C) (h : 
     ‖evalSeries φ w c‖ ≤ C :=
   norm_tsum_le_of_norm_le hC fun I => (norm_mul_monomialValue_le hφ h1 hw _ _).trans (h I)
 
-omit [IsUltrametricDist F] in
+omit [IsUltrametricDist F] [IsUltrametricDist R] in
 lemma norm_eval₂_le_sum_norm_coeff (Q : MvPolynomial σ F) :
     ‖MvPolynomial.eval₂ φ w Q‖ ≤ ∑ d ∈ Q.support, ‖Q.coeff d‖ := by
   rw [MvPolynomial.eval₂_eq]

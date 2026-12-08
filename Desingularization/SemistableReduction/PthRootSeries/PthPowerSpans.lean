@@ -164,6 +164,7 @@ omit hp in
 lemma IsPthRootFunctional.apply_zero {B : Type u} [Field B] {μ : B → B} (h : IsPthRootFunctional p μ) : μ 0 = 0 := by
   have := h.add 0 0; simp at this; exact this
 
+omit hp in
 lemma IsPthRootFunctional.apply_sum_pow_mul {B : Type u} [Field B] {μ : B → B} (h : IsPthRootFunctional p μ) {r : ℕ} (β b : Fin r → B) :
     μ (∑ i, β i ^ p * b i) = ∑ i, β i * μ (b i) := by
   induction r with

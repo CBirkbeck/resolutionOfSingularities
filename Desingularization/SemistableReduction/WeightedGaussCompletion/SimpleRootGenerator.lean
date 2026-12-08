@@ -23,6 +23,7 @@ theorem exists_norm_eq_with_pPowRoots {E Kb : Type u} [NormedField E] [NormedFie
   obtain ⟨y, hy, hye⟩ := this
   exact ⟨T y, hP y hy, by rw [← map_pow, hye]⟩
 
+omit hp in
 theorem exists_simpleRoot_generator_and_close_lowerTriangular_matrix (hDistanceBoundOfWound : DistanceBoundOfWound.{u} p) (hTens : TensorNormFromSeparable.{u} p) (hUn : SeparableSubextensionUnramified.{u} p) (hPB : OrthonormalPBasisTransfer.{u} p)
     (E Kb : Type u) [NormedField E] [IsUltrametricDist E] [CharP E p] [NormedField Kb]
     [IsUltrametricDist Kb] [CompleteSpace Kb] (F : TriangularFrame p E) (T : E →+* Kb) (K'' Kc : Subfield Kb)

@@ -54,6 +54,7 @@ lemma frobeniusRootHom_mem_spanSet (N : Subfield Q) (hξN : ∀ f, ξ f ∈ N) {
   obtain ⟨a, ha⟩ := exists_frobeniusRootHom_eq_sum_mul hO hc e hroot ξ bas hdec f
   exact ⟨fun i => ξ (a i), fun i => hξN _, ha⟩
 
+omit [IsUltrametricDist Q] in
 include hc in
 theorem exists_spanSet_eq_sum_monomialEval_mul_pow (N : Subfield Q) (hξN : ∀ f, ξ f ∈ N) (zN : Fin n → N) (hz : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p zN)
     (hzX : ∀ m, (zN m : Q) = ξ (boundedCoeffsX hO m)) {d : ℕ} (bas : Fin d → O)

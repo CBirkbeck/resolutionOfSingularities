@@ -53,7 +53,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   have h2 : e.ρ.toRingHom (p.eval₂ ψ x) = 0 := by rw [h0, map_zero]
   exact this.symm.trans h2
 
-omit [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ] [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum Λ] in
+omit [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ] [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum Λ] [FaithfulSMul Λ K] [FaithfulSMul Λ KY] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.StrictTransform.imageSubalgebra_normalization_le (e : Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.ClosedEmbedding F FY) {B : Subalgebra Λ KY} (hB : B ≤ e.η) :
     imageSubalgebra e (normalization B) ≤ normalization (imageSubalgebra e B) := by
   intro y hy

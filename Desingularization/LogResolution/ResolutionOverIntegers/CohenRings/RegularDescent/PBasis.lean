@@ -110,6 +110,7 @@ theorem isPBasis_iff_isPBasisOfRing {κ : Type u} [Field κ] [CharP κ p] {e : �
   rw [isPBasisOfRing_iff_isPBasis, PBasisUniqueLifting.isPBasis_iff, isFreePBasis_iff_isPBasis]
   exact ⟨fun h => ⟨(frobenius κ p).injective, h⟩, fun h => h.2⟩
 
+omit hp in
 theorem isPBasisOfRing_of_ringEquiv {A B : Type*} [CommRing A] [CommRing B] (e : A ≃+* B) {d : ℕ} (t : Fin d → A)
     (t' : Fin d → B) (ht : ∀ i, e (t i) = t' i) (h : IsPBasisOfRing p t') : IsPBasisOfRing p t :=
   PowerSeriesStrictLogChart.isPBasis_of_ringEquiv e t t' ht h

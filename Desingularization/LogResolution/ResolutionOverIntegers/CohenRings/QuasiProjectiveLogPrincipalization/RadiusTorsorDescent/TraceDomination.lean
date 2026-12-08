@@ -88,7 +88,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   obtain ⟨R₀, ⟨hR₀A, hd₀⟩, -⟩ := (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.ToricExtension.chartAxioms k).centre (isLocalSubalgebra_comapBase hloc) hle
   exact ⟨R₀, hAX hR₀A, hd₀⟩
 
-omit [IsLocalRing k] [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] in
+omit [IsLocalRing k] [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] [IsDomain k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.PullUpTrace.principal_of_mem_over_sncBase {B : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.SncBase k K} {l : ℕ} (X : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.FrameOverBase B.F l K') :
     ∀ R₁ ∈ X.F.X, IsPrincipalAt X.F.π R₁ := by
   intro R₁ hR₁

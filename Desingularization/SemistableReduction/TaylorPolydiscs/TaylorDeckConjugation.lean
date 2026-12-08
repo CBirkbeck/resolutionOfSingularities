@@ -12,7 +12,7 @@ variable {k : Type u} [Field k] {p : ℕ} [Fact p.Prime] {j : ℕ} {P : Type u} 
 noncomputable def baseRingHomVia (G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p j P) {Q : Type u} [NormedField Q] (ξ : G.E →+* Q) : P →+* Q :=
   (ξ.comp G.ψ).comp (algebraMap P G.O)
 
-omit [Fact (Nat.Prime p)] in
+omit [Fact (Nat.Prime p)] [IsUltrametricDist P] in
 lemma norm_baseRingHomVia (G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p j P) {Q : Type u} [NormedField Q] (ξ : G.E →+* Q)
     (hξ : ∀ x, ‖ξ x‖ = ‖x‖) (c : P) : ‖baseRingHomVia G ξ c‖ = ‖c‖ := by
   show ‖ξ (G.ψ (algebraMap P G.O c))‖ = ‖c‖

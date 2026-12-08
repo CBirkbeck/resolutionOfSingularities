@@ -23,6 +23,7 @@ theorem pMonomial_mul {S : Type*} [CommRing S] (u : ι → S) (I J : ι → Fin 
   simp only [Pi.add_apply, Fin.val_add, exponentCarry]
   exact (Nat.mod_add_div' _ _).symm
 
+omit hp in
 theorem sum_pMonomial_mul_sum_pMonomial {S : Type*} [CommRing S] (u : ι → S) (x y : (ι → Fin p) → S) :
     (∑ I, pMonomial p u I * x I) * (∑ J, pMonomial p u J * y J) =
       ∑ K, pMonomial p u K * ∑ IJ ∈ univ.filter (fun IJ : (ι → Fin p) × (ι → Fin p) => IJ.1 + IJ.2 = K),

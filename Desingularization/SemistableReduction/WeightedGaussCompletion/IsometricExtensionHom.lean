@@ -137,6 +137,7 @@ lemma norm_coeff_toDisc_le_one (T : AffinoidFrames.TangentSetting p η n 0 j) (i
   · rw [norm_neg, coeff_C]
     split_ifs <;> simp [norm_baseCoords_le_one T i]
 
+omit hp in
 lemma hasSubst_toDisc (T : AffinoidFrames.TangentSetting p η n 0 j) : HasSubst T.st :=
   hasSubst_of_constantCoeff_zero (constantCoeff_toDisc T)
 

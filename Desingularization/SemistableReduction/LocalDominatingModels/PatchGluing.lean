@@ -9,6 +9,7 @@ variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 variable (L : LocalAlgebraInputs k) (Fm : CubeTorusBallProperties k) (C : NormCalculus k) (Y : CubeSystem k)
 include L Fm C
 
+omit [Desingularization.PerfectBaseField k] in
 theorem existsPatchGluing : (pointwiseCalculus L Fm C Y).GluingProperty := by
   intro S Cs a b x y s t hxy h1 h2 h3
   have hM : (0 : ℝ) < ((a.1.2 * b.1.2 : ℕ) : ℝ) := Nat.cast_pos.2 (Nat.mul_pos a.2.2 b.2.2)
@@ -37,6 +38,7 @@ theorem modelBoundsTaylorNorm_pullAlong_powIdeal {S T : Finset Desingularization
   rw [idealNorm_pullAlong_eq_restrictPoint Fm Y h a.1.1 (isAdmissibleIdeal_stableQIdeal a).1 z,
     idealNorm_pullAlong_eq_restrictPoint Fm Y h _ (isStable_powIdeal C a.2.1 n).1.1 z, idealNorm_powIdeal L (isAdmissibleIdeal_stableQIdeal a).1 (restrictPoint Fm Y h z).2.1]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem existsPatchOnSlice (h2 : ExistsPatchOnSliceForAllFrames k) : (pointwiseCalculus L Fm C Y).SliceGluingProperty := by
   intro S T h v hv hvS hT a b J Ξ s₁ s₂
   let := uniqueSdiff hv hvS hT
@@ -65,6 +67,7 @@ theorem existsPatchOnSlice (h2 : ExistsPatchOnSliceForAllFrames k) : (pointwiseC
   obtain ⟨p, q⟩ := ov u hu hr e
   exact hsE (LocusPoint.mk u hu) p q
 
+omit [Desingularization.PerfectBaseField k] in
 theorem abhyankarInequality (h1 : AbhyankarInequalityForAllFrames k) : (pointwiseCalculus L Fm C Y).RationalRankLE ((Y.A ∅).effectiveDim + (Y.A ∅).rank) := by
   intro w r f hli
   refine h1 (Y.A ∅) w.1 w.2 r (fun l => powIdeal (f l).1.1.1 (f l).2.1.2) (fun l => powIdeal (f l).2.1.1 (f l).1.1.2)

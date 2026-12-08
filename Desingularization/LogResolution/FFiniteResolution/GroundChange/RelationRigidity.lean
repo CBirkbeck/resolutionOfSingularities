@@ -371,6 +371,7 @@ theorem relationCoeffBound_pos : 0 < S.relationCoeffBound := by
     Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => norm_nonneg _
   linarith
 
+omit hp in
 theorem apply_relationDefect_le_relationCoeffBound {x : Kb ⊗[Kc] Kb → ℝ} (hx : x ∈ tensorSpectrum Kc Kb Kb) (r l I) : x (S.relationDefect r l I) ≤ S.relationCoeffBound := by
   unfold relationDefect
   rw [sub_eq_add_neg]
@@ -445,6 +446,7 @@ namespace FrameTensorHypotheses
 variable {E Kb κ : Type u} [NormedField E] [IsUltrametricDist E] [CharP E p] [NormedField Kb]
   [IsUltrametricDist Kb] [Field κ] {Kc : Subfield Kb} {n : ℕ} (S : FrameTensorHypotheses p E Kb κ Kc n)
 
+omit hp in
 theorem relationDefect_eq_zero_of_weighted_le (hOm : ExistsGaussNormFieldBoundedSeries.{u} p) (hAmb : Desingularization.NonarchimedeanAnalysis.ExistsIsometricCompleteAlgClosed.{u}) (x : Kb ⊗[Kc] Kb → ℝ) (hx : x ∈ tensorSpectrum Kc Kb Kb)
     (μ₁ : ℝ) (hμ₁ : 0 < μ₁) (hg : WeightedTensorCoeffBounded Kc S.taylor S.frameMatrix x μ₁ (Real.exp S.t₀))
     (hsm : ∀ r l (I : Fin n →₀ ℕ), x (S.relationDefect r l I) * Real.exp (-μ₁) ^ I.degree ≤ S.ε₁) :
@@ -655,6 +657,7 @@ theorem isClopen_preimage_admissibleSet (hOm : ExistsGaussNormFieldBoundedSeries
     exact heq x hx
   exact ⟨hUc.preimage continuous_subtype_val, hpre ▸ hVo.preimage continuous_subtype_val⟩
 
+omit hp in
 theorem taylorMatrixQuotientEntry_id (a l : Fin S.F.m) :
     taylorMatrixQuotientEntry S.taylor (RingHom.id Kb) (RingHom.id Kb) S.frameMatrix a l = S.taylor ((1 : Matrix (Fin S.F.m) (Fin S.F.m) Kb) a l) := by
   rw [← Matrix.mul_nonsing_inv S.frameMatrix S.isUnit_det_frameMatrix, Matrix.mul_apply, map_sum]
@@ -686,6 +689,7 @@ theorem tensorEntryCoeffSwap_zero (a l : Fin S.F.m) : tensorEntryCoeffSwap Kc S.
   unfold tensorEntryCoeffSwap
   simp [coeff_zero_eq_constantCoeff_apply, S.htay0]
 
+omit hp in
 theorem isFrameDistLE_map_of_mem_admissibleSet {Ω : Type u} [NormedField Ω] (ι₁ ι₂ : Kb →+* Ω) (h : ∀ y ∈ Kc, ι₁ y = ι₂ y)
     (hU : (fun t => ‖tensorProductMap Kc ι₁ ι₂ h t‖) ∈ S.admissibleSet) : IsFrameDistLE (S.frameMatrix.map ι₁) (S.frameMatrix.map ι₂) 1 := by
   intro a l
@@ -696,6 +700,7 @@ theorem isFrameDistLE_map_of_mem_admissibleSet {Ω : Type u} [NormedField Ω] (�
   convert h0.2 using 2
   exact Finset.sum_congr rfl fun c _ => mul_comm _ _
 
+omit hp in
 theorem apply_dependentCoeffs_eq_of_mem_admissibleSet {Ω : Type u} [NormedField Ω] (ι₁ ι₂ : Kb →+* Ω) (h : ∀ y ∈ Kc, ι₁ y = ι₂ y)
     (hU : (fun t => ‖tensorProductMap Kc ι₁ ι₂ h t‖) ∈ S.admissibleSet) (r l) : ι₁ (S.T (S.F.a r l)) = ι₂ (S.T (S.F.a r l)) := by
   have h0 : ‖tensorProductMap Kc ι₁ ι₂ h (S.relationDefect r l 0)‖ = 0 := hU.1 r l 0
@@ -1156,6 +1161,7 @@ theorem relationCoeffBound_pos : 0 < S.relationCoeffBound := by
     Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => norm_nonneg _
   linarith
 
+omit hp in
 theorem apply_taylorCoeffTensorDiff_le_relationCoeffBound {x : N ⊗[EP] N → ℝ} (hx : x ∈ tensorSpectrum EP N N) (r l I) : x (S.taylorCoeffTensorDiff r l I) ≤ S.relationCoeffBound := by
   unfold taylorCoeffTensorDiff
   rw [sub_eq_add_neg]
@@ -1219,6 +1225,7 @@ theorem taylorConjTensor_le_one_of_taylorCoeffTensorDiff_eq_zero (hOm : ExistsGa
   intro a l I
   exact ⟨le_one_of_forall_mul_exp_pow_le_exp hq0.le hq1 _ fun k => (it k a l I).1, le_one_of_forall_mul_exp_pow_le_exp hq0.le hq1 _ fun k => (it k a l I).2⟩
 
+omit hp in
 theorem taylorCoeffTensorDiff_eq_zero_of_weighted_le (hOm : ExistsGaussNormFieldBoundedSeries.{u} p) (hAmb : Desingularization.NonarchimedeanAnalysis.ExistsIsometricCompleteAlgClosed.{u}) (x : N ⊗[EP] N → ℝ) (hx : x ∈ tensorSpectrum EP N N)
     (μ₁ : ℝ) (hμ₁ : 0 < μ₁) (hg : WeightedValuesLE EP S.emb S.taylor S.frameMatrix x μ₁ (Real.exp S.t₀))
     (hsm : ∀ r l (I : Fin n →₀ ℕ), x (S.taylorCoeffTensorDiff r l I) * Real.exp (-μ₁) ^ I.degree ≤ S.ε₁) :
@@ -1436,6 +1443,7 @@ theorem isClopen_preimage_admissibleSet (hOm : ExistsGaussNormFieldBoundedSeries
     exact heq x hx
   exact ⟨hUc.preimage continuous_subtype_val, hpre ▸ hVo.preimage continuous_subtype_val⟩
 
+omit hp in
 theorem taylorMatrixQuotientEntry_embedding (a l : Fin S.F.m) :
     taylorMatrixQuotientEntry S.taylor ((RingHom.id N).comp S.emb) ((RingHom.id N).comp S.emb) S.frameMatrix a l =
       MvPowerSeries.map S.emb (S.taylor ((1 : Matrix (Fin S.F.m) (Fin S.F.m) Kt) a l)) := by
@@ -1470,6 +1478,7 @@ theorem taylorConjTensorSwap_zero (a l : Fin S.F.m) :
   unfold taylorConjTensorSwap
   simp [coeff_zero_eq_constantCoeff_apply, S.htay0]
 
+omit hp in
 theorem isFrameDistLE_map_of_mem_admissibleSet {Ω : Type u} [NormedField Ω] (i₁ i₂ : N →+* Ω) (h : ∀ y ∈ EP, i₁ y = i₂ y)
     (hU : (fun t => ‖tensorProductMap EP i₁ i₂ h t‖) ∈ S.admissibleSet) :
     IsFrameDistLE (S.frameMatrix.map (i₁.comp S.emb)) (S.frameMatrix.map (i₂.comp S.emb)) 1 := by
@@ -1482,6 +1491,7 @@ theorem isFrameDistLE_map_of_mem_admissibleSet {Ω : Type u} [NormedField Ω] (i
   convert h0.2 using 2
   exact Finset.sum_congr rfl fun c _ => mul_comm _ _
 
+omit hp in
 theorem apply_embedding_dependentCoeffs_eq_of_mem_admissibleSet {Ω : Type u} [NormedField Ω] (i₁ i₂ : N →+* Ω) (h : ∀ y ∈ EP, i₁ y = i₂ y)
     (hU : (fun t => ‖tensorProductMap EP i₁ i₂ h t‖) ∈ S.admissibleSet) (r l) :
     i₁ (S.emb (S.T (S.F.a r l))) = i₂ (S.emb (S.T (S.F.a r l))) := by

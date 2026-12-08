@@ -9,6 +9,7 @@ variable {p : ℕ} [hp : Fact p.Prime] {Ω : Type u} [NormedField Ω] [IsUltrame
   {n : ℕ} {r : ℝ} {O : Subring (MvPowerSeries (Fin n) Ω)}
   {H : Type u} [NormedField H] [IsUltrametricDist H] [CharP H p] (ψ : O →+* H)
 
+omit hp in
 lemma degree_reducedExponent_le (K : Fin n → Fin p) : (Desingularization.PowerSeriesHomomorphisms.WeightedSupNorm.reducedExponent K).degree ≤ n * p := by
   rw [Finsupp.degree_eq_sum]
   simp only [Desingularization.PowerSeriesHomomorphisms.WeightedSupNorm.reducedExponent_apply]

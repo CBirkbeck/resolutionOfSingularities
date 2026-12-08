@@ -56,6 +56,7 @@ noncomputable def genericTaylorMap (hac : IsAlgClosed P) : L →ₐ[k] MvPowerSe
       show rename (baseEmbedding hj) (map ξ (G.taylor (G.ψ ⟨(C (algebraMap k P c) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P), hC⟩))) = _
       rw [h3, taylor_embedding_algebraMap hac, map_C, hξk, rename_C, MvPowerSeries.algebraMap_apply] }
 
+omit [IsUltrametricDist P] in
 lemma genericTaylorMap_apply (hac : IsAlgClosed P) (h : L) :
     genericTaylorMap hj G η Φ hctr ξ hξk hac h = flattenRingHom hj (coeffTaylorMap G ξ) ⟨Φ h, mem_fiberCoeffSubring hj G η Φ hctr h⟩ := rfl
 

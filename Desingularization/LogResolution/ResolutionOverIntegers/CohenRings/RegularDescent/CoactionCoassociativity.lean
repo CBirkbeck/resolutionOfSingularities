@@ -28,6 +28,7 @@ theorem comultiplication_single (M : ℕ) (l : G) (b : QuotientPow C M) :
     comultiplication C G M (single l b) = single l (single l b) := by
   simp [comultiplication, AddMonoidAlgebra.coe_algebraMap, single_mul_single]
 
+omit hp in
 theorem coeff_comultiplication (M : ℕ) (f : QuotientPowGroupAlgebra C G M) (l : G) : (comultiplication C G M f).coeff l = single l (f.coeff l) := by
   induction f using AddMonoidAlgebra.induction_linear with
   | zero => simp
@@ -46,7 +47,7 @@ theorem algebraMap_iteratedGroupAlgebra_comp (M : ℕ) : (algebraMap (QuotientPo
     algebraMap (QuotientPow C M) (IteratedGroupAlgebra C G M) := by
   ext b; simp [AddMonoidAlgebra.coe_algebraMap]
 
-omit [DecidableEq G] in
+omit [DecidableEq G] hp in
 theorem map_definingIdealGroupAlgebra_eq_definingIdealIterated (M : ℕ) : (definingIdealGroupAlgebra C G M).map (algebraMap (QuotientPowGroupAlgebra C G M) (IteratedGroupAlgebra C G M)) = definingIdealIterated C G M := by
   rw [definingIdealGroupAlgebra, Ideal.map_map, algebraMap_iteratedGroupAlgebra_comp]; rfl
 

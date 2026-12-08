@@ -58,7 +58,7 @@ def BoundedMultipliers (p : ℕ) (v : Valuation K ℝ≥0) (t : Fin D → K) (l 
 
 variable {v : Valuation K ℝ≥0} {t : Fin D → K}
 
-omit [CharP K p] in
+omit [CharP K p] hp in
 theorem BoundedMultipliers.const (c : K) : BoundedMultipliers p v t fun _ => c :=
   ⟨v c ^ p, fun a => by rw [ofComponents_const_mul, map_mul, map_pow]⟩
 

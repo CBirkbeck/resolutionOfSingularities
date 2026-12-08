@@ -142,6 +142,7 @@ theorem mem_span_natCast_of_forall_sub_mem_completionIdeal_pow (z : D.S) (h : �
   rw [e]
   exact Ideal.mem_map_of_mem _ hu
 
+omit hp in
 theorem exists_mem_homogeneous_mk_eq_tiltToChartQuotient (hl : ∀ (M : ℕ) (l : Fin j → ℤ) (r : D.Rb), (r : Kb) ∈ Gb.pc l → r ∈ homogeneousModPowSubgroup D 𝒢 Gb M l)
     (l : Fin j → ℤ) (a : D.Rb) (ha : (a : Kb) ∈ Gb.pc l) : ∃ s ∈ 𝒢.𝒜 l, Ideal.Quotient.mk _ s = D.ιb a := by
   have hc : IsAdicComplete D.C.completionIdeal D.S := D.C.complete
@@ -161,6 +162,7 @@ theorem exists_mem_homogeneous_mk_eq_tiltToChartQuotient (hl : ∀ (M : ℕ) (l 
   have : c - s - (p : D.S) * (v - u) = (c - s' - (p : D.S) * v) - (s - s' - (p : D.S) * u) := by ring
   rw [this]; exact Ideal.sub_mem _ hv e1
 
+omit hp in
 theorem exists_tiltToChartQuotient_sub_mem_monomial_pow (hInv : Gb.IsHomogeneous D.Rb)
     (c1 : ∀ (l : Fin j → ℤ) (a : D.Rb), (a : Kb) ∈ Gb.pc l → ∃ s ∈ 𝒢.𝒜 l, Ideal.Quotient.mk _ s = D.ιb a)
     (l : Fin j → ℤ) (s : D.S) (hs : s ∈ 𝒢.𝒜 l) (M : ℕ) : ∃ a : D.Rb, (a : Kb) ∈ Gb.pc l ∧

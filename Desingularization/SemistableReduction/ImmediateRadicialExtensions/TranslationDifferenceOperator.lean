@@ -70,6 +70,7 @@ lemma translationDifferenceOperator_T_eq (hπ0 : π ≠ 0) (hπ : ‖π‖ < 1) 
 
 noncomputable def boundedX : BoundedSeries j P := ⟨X a, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X a⟩
 
+omit hp in
 lemma translationDifferenceOperator_D_boundedX (hπ0 : π ≠ 0) (hπ : ‖π‖ < 1) : (translationDifferenceOperator (p := p) a π hπ0 hπ).D (boundedX a) = 1 := by
   rw [translationDifferenceOperator_D_eq]
   apply Subtype.ext

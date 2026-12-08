@@ -41,6 +41,7 @@ theorem stalkClosedPointTo_stalkMap_eq_stalkToField (x : S) (L : Subalgebra k K)
   rw [stalkToSubalgebra_val]
   simp only [StalkImages.stalkToField, RingHom.comp_apply, StalkImages.stalkToFunctionField_germ]
 
+omit [FaithfulSMul k K] in
 set_option backward.isDefEq.respectTransparency false in
 theorem stalkClosedPointTo_eq_stalkToField (x : S) (L : Subalgebra k K) [IsLocalRing L] (hd : Dominates L (M.point x))
     (h : Spec (CommRingCat.of L) ⟶ S') (hh : h ≫ f = fromSpecDominating M x L hd)

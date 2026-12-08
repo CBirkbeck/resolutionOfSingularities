@@ -120,6 +120,7 @@ end UntiltRestriction
 section
 variable (Λ : Type u) [CommRing Λ] [IsDomain Λ] [IsNoetherianRing Λ] [CharZero Λ] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite Λ)]
 
+omit [CharZero Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.pullUpAlongRadiusTorsor : Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.TorsorLogResolution.PullToExtensionInvertibleOfTorsor Λ := by
   intro K K₂ _ _ _ _ _ _ _ _ j F F₂ T r₀ J hTo _ hr hJ hJi hJp
   have hV := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.ToricExtension.varietyProperties Λ

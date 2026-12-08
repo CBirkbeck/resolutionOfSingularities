@@ -37,7 +37,7 @@ variable (T : AffinoidFrames.TangentSetting p η n 0 j) (G : Desingularization.N
   (hte : ∀ x : T.K', T.taylor ⟨x, T.le₂ x.2⟩ = subst T.st (tay' x))
   (htc : ∀ x, constantCoeff (tay' x) = x) (z : Fin j → T.K')
 
-omit [CharP P p] in
+omit [CharP P p] [IsUltrametricDist P] hp in
 lemma psi_algebraMap_ne_zero {m : ℕ} (G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p m P) {c : P} (hc : c ≠ 0) : G.ψ (algebraMap P G.O c) ≠ 0 := by
   intro h
   have := norm_psi_algebraMap G c

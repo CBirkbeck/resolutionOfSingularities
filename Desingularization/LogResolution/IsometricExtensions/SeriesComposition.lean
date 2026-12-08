@@ -102,6 +102,7 @@ lemma supNorm_comp_le {τ : Fin j → Desingularization.NonarchimedeanAnalysis.P
   obtain ⟨ρ, h0, h1, hτ', -, -⟩ := exists_isAdmissibleSubst_of_isIntegralConstantCoeffLtOne hτ hτ (inOpenUnitPolydisc_zero (P := P))
   exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_comp_le hτ' h0 h1.le hf
 
+omit [CompleteSpace P] in
 lemma hasIntegralCoeffs_comp {τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hτ : IsIntegralConstantCoeffLtOne τ) {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs f) : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (Desingularization.NonarchimedeanAnalysis.Polydisc.comp τ f) :=
   hasIntegralCoeffs_of_supNorm_le_one (hasBoundedCoeffs_comp hτ (hasBoundedCoeffs_of_hasIntegralCoeffs hf))
     ((supNorm_comp_le hτ (hasBoundedCoeffs_of_hasIntegralCoeffs hf)).trans (supNorm_le_one hf))

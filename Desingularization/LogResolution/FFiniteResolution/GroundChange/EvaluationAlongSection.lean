@@ -500,7 +500,7 @@ lemma norm_monomial_eq_exp_logNormMonomial (ht0 : ∀ a, (t a : NT) ≠ 0) (I : 
   refine Finset.prod_congr rfl fun a _ => ?_
   rw [norm_pow, Real.exp_nat_mul, logNormGenerator, Real.exp_log (norm_pos_iff.mpr (ht0 a))]
 
-omit [Fact (Nat.Prime p)] [CharP NT p] in
+omit [Fact (Nat.Prime p)] [CharP NT p] [IsUltrametricDist NT] in
 lemma norm_monomial_normalizedCoord (hπ : ∀ a, ‖((π a : NTˣ) : NT)‖ = Real.exp (Multiplicative.toAdd a)) (ht0 : ∀ a, (t a : NT) ≠ 0)
     (I : Fin n → Fin p) : ‖monomial p (normalizedCoord π t) I‖ = 1 := by
   rw [monomial_normalizedCoord, norm_mul, norm_monomial_eq_exp_logNormMonomial p t ht0, norm_sectionValue π hπ, ← Real.exp_add, add_neg_cancel, Real.exp_zero]

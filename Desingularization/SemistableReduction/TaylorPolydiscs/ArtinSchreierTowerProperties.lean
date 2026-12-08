@@ -50,7 +50,7 @@ theorem towerProperties_of_isArtinSchreierTower {r : ℕ} {w : Fin j → Desingu
     · obtain ⟨e, c, hr⟩ := ih.rad
       exact ⟨_, _, isRadicial_comp ih.adm hu hr (isRadicial_comp hA hV (isRadicial_artinSchreierSubst hπ1) (isRadicial_of_isAutFixingOrigin hv))⟩
 
-omit [CharP P p] [CompleteSpace P] hp in
+omit [CharP P p] [CompleteSpace P] hp [IsUltrametricDist P] in
 theorem isQuotient_of_towerProperties {w : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (h : TowerProperties p w) : Desingularization.NonarchimedeanAnalysis.Polydisc.IsQuotientPolydisc p w := by
   have hs : ∀ g, subst w g = Desingularization.NonarchimedeanAnalysis.Polydisc.comp w g := subst_eq_comp h.adm
   refine ⟨fun m => admissible_zero_iff.1 h.adm m, h.jac, ?_, ?_⟩

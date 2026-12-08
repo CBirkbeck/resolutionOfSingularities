@@ -121,6 +121,7 @@ noncomputable def substIteratedHom {D : Fin j → IteratedSeries j P} (hD : HasS
 omit [IsUltrametricDist P] in
 lemma substIteratedHom_apply {D : Fin j → IteratedSeries j P} (hD : HasSubst D) (F : IteratedSeries j P) : substIteratedHom hD F = subst D F := rfl
 
+omit [IsUltrametricDist P] in
 theorem taylor_subst {B : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hB0 : ∀ a, constantCoeff (B a) = 0) (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :
     taylor (subst B g) = subst (taylorSubConst B) (map (substHom hB0) (taylor g)) := by
   have hD := hasSubst_of_constantCoeff_zero (constantCoeff_taylorSubConst B)

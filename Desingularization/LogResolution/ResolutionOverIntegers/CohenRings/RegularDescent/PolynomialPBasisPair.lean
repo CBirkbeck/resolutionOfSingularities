@@ -75,6 +75,7 @@ theorem bijective_fin_append :
   · intro γ
     exact ⟨(fun i => γ (Fin.castAdd N i), fun i => γ (Fin.natAdd d i)), Fin.append_castAdd_natAdd⟩
 
+omit hp in
 theorem isPBasis_append_of_isPBasisPair {t : Fin d → A} {y : Fin N → A} (h : IsPBasisPair p t y) :
     NilpotentLifting.IsPBasis p (Fin.append t y) := by
   have hs : ∀ c : (Fin (d + N) → Fin p) → A, ∑ γ, c γ ^ p * NilpotentLifting.monomial (Fin.append t y) γ =
@@ -273,6 +274,7 @@ theorem isPBasis_of_subsingleton {A : Type*} [CommRing A] [Subsingleton A] {n : 
     NilpotentLifting.IsPBasis p t :=
   fun _ => ⟨fun _ => 0, Subsingleton.elim _ _, fun _ _ => funext fun _ => Subsingleton.elim _ _⟩
 
+omit hp in
 theorem isPBasis_mk_of_ker_eq_span {A B : Type*} [CommRing A] [CommRing B] (f : A →+* B) (hf : Function.Surjective f)
     (hker : RingHom.ker f = Ideal.span {(p : A)}) {n : ℕ} (t : Fin n → A)
     (h : NilpotentLifting.IsPBasis p (fun i => f (t i))) :
@@ -314,6 +316,7 @@ theorem mem_span_natCast_pow_iff_dvd_coeff (n : ℕ) (f : MvPowerSeries (Fin N) 
   rw [Ideal.span_singleton_pow, Ideal.mem_span_singleton, ← map_natCast (C (σ := Fin N) (R := S)) p, ← map_pow,
     C_dvd_iff_dvd_coeff]
 
+omit hp in
 theorem isAdicComplete_mvPowerSeries (hS : IsAdicComplete (Ideal.span {(p : S)}) S) :
     IsAdicComplete (Ideal.span {((p : ℕ) : MvPowerSeries (Fin N) S)}) (MvPowerSeries (Fin N) S) := by
   have hsm : ∀ (n : ℕ) (f g : MvPowerSeries (Fin N) S),
@@ -364,6 +367,7 @@ theorem powerSeriesModP_surjective : Function.Surjective (powerSeriesModP (p := 
   choose q hq using fun e => Ideal.Quotient.mk_surjective (I := Ideal.span {(p : S)}) (coeff e g)
   exact ⟨mkPowerSeries q, by ext e; simp [hq]⟩
 
+omit hp in
 theorem ker_powerSeriesModP : RingHom.ker (powerSeriesModP (p := p) N S) = Ideal.span {((p : ℕ) : MvPowerSeries (Fin N) S)} := by
   ext f
   rw [RingHom.mem_ker, ← pow_one (Ideal.span {((p : ℕ) : MvPowerSeries (Fin N) S)}), mem_span_natCast_pow_iff_dvd_coeff,

@@ -35,19 +35,19 @@ lemma coe_matrixGenSum_eq_basis (a : Fin Δ.Fr.m) : (matrixGenSum T F Δ a : P) 
   change ((Δ.Fr.M a l : T.K') : P) * _ = _
   rw [Δ.M_eq]
 
-omit [CharP P p] in
+omit [CharP P p] hp in
 lemma matrixGenSum_mem_adjoinImageSubring (a : Fin Δ.Fr.m) : (matrixGenSum T F Δ a : P) ∈ adjoinImageSubring T := by
   rw [matrixGenSum]
   push_cast
   exact (adjoinImageSubring T).sum_mem fun l _ => (adjoinImageSubring T).mul_mem (mem_adjoinImageSubring_of_mem_coeffField T (Δ.Fr.M a l).2) (eta_mem_adjoinImageSubring T _)
 
-omit [CharP P p] in
+omit [CharP P p] hp in
 lemma norm_matrixGenSum_le_one (a : Fin Δ.Fr.m) : ‖matrixGenSum T F Δ a‖ ≤ 1 := by
   change ‖(matrixGenSum T F Δ a : P)‖ ≤ 1
   rw [coe_matrixGenSum_eq_basis]
   exact F.x_le _
 
-omit [CharP P p] in
+omit [CharP P p] hp in
 lemma norm_le_norm_sum_mul_matrixGenSum (c : Fin Δ.Fr.m → P) (hc : ∀ a, c a ∈ T.K') (a : Fin Δ.Fr.m) :
     ‖c a‖ ≤ ‖∑ b, c b * (matrixGenSum T F Δ b : P)‖ := by
   have := F.orth (fun a' => c (Fin.cast Δ.em.symm a')) (fun a' => hc _) (Fin.cast Δ.em a)

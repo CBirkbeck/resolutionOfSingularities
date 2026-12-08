@@ -58,6 +58,7 @@ lemma extendIndex_inl_inr (I : σ ⊕ Fin 1 → Fin p) : extendIndex (fun i => I
   · rfl
   · simp [extendIndex, Fin.fin_one_eq_zero a]
 
+omit hp in
 lemma sum_extendIndex {M : Type*} [AddCommMonoid M] (g : (σ ⊕ Fin 1 → Fin p) → M) :
     ∑ I, g I = ∑ I₁ : σ → Fin p, ∑ e : Fin p, g (extendIndex I₁ e) := by
   rw [← Finset.sum_product', Finset.univ_product_univ]
@@ -102,7 +103,7 @@ omit [CharP A p] [DecidableEq σ] hp in
 lemma isBounded_seriesMonomial (z : σ → A) (I : σ ⊕ Fin 1 → Fin p) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (seriesMonomial z I) :=
   Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_mul (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_C _) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_pow (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X _) _)
 
-omit [CharP A p] in
+omit [CharP A p] hp in
 lemma isBounded_sum_seriesMonomial_mul_pow (z : σ → A) (c : (σ ⊕ Fin 1 → Fin p) → PowerSeries A) (hc : ∀ I, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (c I)) :
     Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (∑ I, seriesMonomial z I * c I ^ p) :=
   Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sum _ _ fun I _ => Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_mul (isBounded_seriesMonomial z I) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_pow (hc I) p)

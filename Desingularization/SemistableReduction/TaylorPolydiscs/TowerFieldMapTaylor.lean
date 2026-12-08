@@ -23,7 +23,7 @@ omit [IsUltrametricDist P] hp in
 lemma isClosed_range_of_isIsometric (σ : G.E →+* G.E) (h : IsIsometric σ) : IsClosed (Set.range σ) :=
   (AddMonoidHomClass.isometry_of_norm σ h).isClosedEmbedding.isClosed_range
 
-omit [Desingularization.PerfectBaseField k] [CharP k p] in
+omit [Desingularization.PerfectBaseField k] [CharP k p] hp in
 theorem isClosed_iInf_fieldRange_and_invariants (hFE : FiberThroughOriginOverExtensions k p) {β : Fin j → G.O} (sq : ℕ → TowerSubstDecomposition k p G β)
     (hw0 : ∀ n m, constantCoeff ((sq n).w m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = 0) (σ : ℕ → G.E →+* G.E)
     (hσ : ∀ n, IsTowerFieldMap G (sq n).w (σ n))

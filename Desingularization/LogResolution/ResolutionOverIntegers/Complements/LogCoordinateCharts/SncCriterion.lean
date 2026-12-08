@@ -13,6 +13,7 @@ universe u
 section
 variable {k K : Type u} [CommRing k] [IsNoetherianRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.LogRegularLocus in
 omit [IsNoetherianRing k] in
 theorem isSncAt_of_span_eq_nonUnitsIn {π : IdealSheaf k K} {R : Subalgebra k K} [IsLocalRing R] [IsNoetherianRing R] {t c : ℕ}

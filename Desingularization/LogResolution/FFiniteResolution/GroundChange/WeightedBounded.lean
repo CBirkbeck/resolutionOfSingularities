@@ -557,7 +557,7 @@ variable {σ : Type} [Fintype σ] [DecidableEq σ] {p : ℕ} [hp : Fact p.Prime]
 
 noncomputable def finToFinsupp (S : σ → Fin p) : σ →₀ ℕ := Finsupp.equivFunOnFinite.symm (fun v => (S v : ℕ))
 
-omit [DecidableEq σ] in
+omit [DecidableEq σ] hp in
 lemma digitAddPMul_eq (S : σ → Fin p) (N : σ →₀ ℕ) : digitAddPMul S N = finToFinsupp S + p • N := by
   ext v; simp [digitAddPMul_apply, finToFinsupp]
 

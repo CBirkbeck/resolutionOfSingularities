@@ -86,6 +86,7 @@ theorem coe_sum_pMonomial_mul_pow {ι : Type} [Fintype ι] [DecidableEq ι] (U :
   simp only [map_mul, map_pow, map_pMonomial] at this
   exact this
 
+omit hp in
 theorem valuation_lt_one_of_sum_pMonomial_lt_one {ι : Type} [Fintype ι] [DecidableEq ι] (U : ι → v.valuationSubring)
     (h : IsPIndependent p (fun i => residue v.valuationSubring (U i))) :
     ∀ a : (ι → Fin p) → K, (∀ I, v (a I) ≤ 1) →
@@ -99,6 +100,7 @@ theorem valuation_lt_one_of_sum_pMonomial_lt_one {ι : Type} [Fintype ι] [Decid
   have := h (fun I => residue _ (A I)) h0 I
   rwa [residue_eq_zero_iff] at this
 
+omit hp in
 theorem exists_valuation_sub_sum_pMonomial_lt_one_of_span {ι : Type} [Fintype ι] [DecidableEq ι] (U : ι → v.valuationSubring)
     (h : ∀ f : ResidueField v.valuationSubring, ∃ c : (ι → Fin p) → ResidueField v.valuationSubring,
       f = ∑ I, pMonomial p (fun i => residue v.valuationSubring (U i)) I * c I ^ p) :

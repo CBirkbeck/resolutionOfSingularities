@@ -8,10 +8,12 @@ noncomputable section
 
 variable {p n : ℕ} [hp : Fact p.Prime] {S : Type w} [CommRing S]
 
+omit hp in
 theorem coordinateMap_X_castAdd (C : StrictLogChart p n S) (γ : Fin n → ℕ) (i : Fin n) :
     completionChartMap C γ (MvPolynomial.X (Fin.castAdd n i)) = baseToCompletion C γ (C.coord i) := by
   rw [coordinateMap_X]; simp only [chartCoordinates, Fin.append_left]; rfl
 
+omit hp in
 theorem coordinateMap_X_natAdd (C : StrictLogChart p n S) (γ : Fin n → ℕ) (i : Fin n) :
     completionChartMap C γ (MvPolynomial.X (Fin.natAdd n i)) = ballCoordinate C γ i := by
   rw [coordinateMap_X]; simp only [chartCoordinates, Fin.append_right]; rfl

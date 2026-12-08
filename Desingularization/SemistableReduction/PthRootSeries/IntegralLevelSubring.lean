@@ -72,6 +72,7 @@ lemma normalizedIterDeriv_iterate (M : ℕ) (κ : P) (_ : IsTaylorExpansionInCoo
     rw [Function.iterate_succ_apply', ih, Function.iterate_succ_apply', normalizedIterDeriv_apply, hasseDerivAlong_smul,
       smul_smul, pow_succ, mul_comm]
 
+omit [IsUltrametricDist P] in
 lemma normalizedIterDeriv_iterate_p_eq_zero (M : ℕ) (κ : P) (hT : IsTaylorExpansionInCoords β T) (hu : ∀ T', IsTaylorExpansionInCoords β T' → T' = T)
     (x : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :
     (normalizedIterDeriv T i p M κ)^[p] x = 0 := by

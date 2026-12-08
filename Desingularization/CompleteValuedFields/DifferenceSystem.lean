@@ -71,7 +71,7 @@ lemma formalPartialDeriv_differenceSystem (π : G.E) (i m : Fin j) :
   rw [formalPartialDeriv_eq_pderiv, differenceSystem, pderiv_rescale, map_sub, pderiv_C, sub_zero,
     pderiv_taylor_eq_taylor_firstHasseDeriv G.constantCoeff_taylor (u := fun m => G.ψ (G.u m)) G.taylor_coordinate G.opb]
 
-omit [IsUltrametricDist Q] [CompleteSpace Q] in
+omit [IsUltrametricDist Q] [CompleteSpace Q] [IsUltrametricDist P] [PerfectRing P p] in
 lemma evalTsum_map_formalPartialDeriv_differenceSystem (π : G.E) {z : Fin j → Q} (i m : Fin j) :
     evalTsum z (map S (formalPartialDeriv m (differenceSystem G β π i))) =
       S π * evalTsum (fun m => S π * z m) (map S (G.taylor (firstHasseDeriv G.taylor m (G.ψ (β i))))) := by

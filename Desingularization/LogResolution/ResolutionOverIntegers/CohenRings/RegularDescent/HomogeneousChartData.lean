@@ -86,6 +86,7 @@ def quotientCoaction (M : ℕ) : QuotientPow C M →+* QuotientPowGroupAlgebra C
 theorem quotientCoaction_mk (M : ℕ) (s : S) : quotientCoaction H M (Ideal.Quotient.mk _ s) = liftCoaction H M s := rfl
 
 variable (E 𝒜) in
+omit hp in
 theorem ringHom_ext_of_definingEquation_of_monomial_pow (M : ℕ) {X : Type*} [CommRing X] (F1 F2 : S →+* X) (h1 : F1 (C.definingEquation p) = 0) (h2 : F2 (C.definingEquation p) = 0)
     (h1' : F1 (C.monomial ^ M) = 0) (h2' : F2 (C.monomial ^ M) = 0)
     (hh : ∀ (l : G) (a : R) (s : S), a ∈ 𝒜 l → Ideal.Quotient.mk _ s = E.ι a → F1 s = F2 s) : F1 = F2 := by

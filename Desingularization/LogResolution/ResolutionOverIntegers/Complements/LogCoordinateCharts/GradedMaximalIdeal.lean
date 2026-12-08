@@ -58,6 +58,7 @@ theorem maximalIdeal_eq_span_singleton {R : Subalgebra k K} [IsLocalRing R] {f :
   · rintro ⟨a, ha⟩; exact ⟨a, a.2, by rw [← ha, Subalgebra.smul_def, smul_eq_mul]⟩
   · rintro ⟨c, hc, e⟩; exact ⟨⟨c, hc⟩, by rw [Subalgebra.smul_def, smul_eq_mul]; exact e.symm⟩
 
+omit [FaithfulSMul k K] in
 theorem comapMaximalIdeal_le_of_ne_zero_mem {A R : Subalgebra k K} (hRpt : IsChartPoint R) (hloc : IsLocalSubalgebra R) (hAR : IsLocalizationOf A R) {f : K}
     (hfN : f ∈ nonUnitsIn R) (hmax : nonUnitsIn R = spanIn R {f}) {P' : Ideal A} (hP' : P'.IsPrime)
     (hle : P' ≤ NormalAffineChart.comapMaximalIdeal hAR.1 hloc) {g : A} (hg : g ∈ P') (hg0 : (g : K) ≠ 0) : NormalAffineChart.comapMaximalIdeal hAR.1 hloc ≤ P' := by

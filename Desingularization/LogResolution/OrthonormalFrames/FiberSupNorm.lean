@@ -35,6 +35,7 @@ theorem exists_lt_norm_evalTsum_of_lt_supNorm (hQ : Desingularization.Nonarchime
     simp only [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval, Finsupp.prod_equivMapDomain, Equiv.symm_apply_apply]
   rwa [← heval]
 
+omit [LinearOrder σ] in
 theorem supNorm_le_of_forall_exists_norm_evalTsum_le (hQ : Desingularization.NonarchimedeanAnalysis.IsLargeValuedField k Q) {F1 F2 : MvPowerSeries σ Q} (h1 : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs F1) (h2 : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs F2)
     (h : ∀ b : σ → Q, (∀ m, ‖b m‖ < 1) →
       ∃ b' : σ → Q, (∀ m, ‖b' m‖ < 1) ∧ ‖Desingularization.NonarchimedeanAnalysis.evalTsum b F1‖ ≤ ‖Desingularization.NonarchimedeanAnalysis.evalTsum b' F2‖) :

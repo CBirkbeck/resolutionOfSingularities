@@ -49,6 +49,7 @@ lemma evalMapRestrictTaylorHom_of_mem_coeffField (x : P) (hx : x ∈ K') : evalM
   rw [evalMapRestrictTaylorHom, RingHom.comp_apply, hψK x hx, tateAlgebraHom_apply]
   exact boundedSeriesHom_congr hO ζ _ (coe_algebraMap (i x))
 
+omit [CompleteSpace Q] [IsUltrametricDist H] [CompleteSpace H] in
 include hψK hζ hψ in
 lemma evalMapRestrictTaylorHom_evalTsum (hAc : IsClosed (A : Set P)) (hw : ∀ l, ‖w l‖ ≤ 1) {c : MvPowerSeries (Fin m) P}
     (hc : Desingularization.NonarchimedeanAnalysis.IsRestricted c) (hcK : ∀ I, coeff I c ∈ K') :

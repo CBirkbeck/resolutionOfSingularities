@@ -53,6 +53,7 @@ theorem isPBasis_comp_equiv_symm {R : Type u} [CommRing R] {ι κ : Type} [Finty
     funext J
     rw [← this]; simp
 
+omit hp in
 theorem hasPDegreeOfUniqueComponents : HasPDegreeOfUniqueComponents.{u} p := by
   intro k Ω _ _ _ _ K ι _ _ t htK hu
   let tK : ι → K := fun j => ⟨t j, htK j⟩

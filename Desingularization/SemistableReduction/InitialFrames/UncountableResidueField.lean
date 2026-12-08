@@ -84,6 +84,7 @@ theorem exists_minpoly_coeff_eq_evalAt {p : ℕ} [CharP Q p] (hMT : MinpolyMemTa
       ext I; rw [coeff_map, ← hcoeff]
     rw [this, hce j]
 
+omit [CompleteSpace Q] [IsUltrametricDist H] [CompleteSpace H] in
 include hζ hψ in
 omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma eq_of_pointEval_eq {x y : A} (h : pointEval hO ζ ψ x = pointEval hO ζ ψ y) : x = y := by

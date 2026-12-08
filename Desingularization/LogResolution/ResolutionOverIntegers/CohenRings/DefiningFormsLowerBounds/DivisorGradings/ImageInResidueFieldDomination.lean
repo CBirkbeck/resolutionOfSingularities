@@ -34,7 +34,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     have := isUnitIn_neg (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.IsUnitIn.mono hR h)
     simpa using this
 
-omit [FaithfulSMul Λ L'] in
+omit [FaithfulSMul Λ L'] [FaithfulSMul Λ L] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.DivisorVariety.dominates_composite_of_dominates_imageInResidueField (hker : ∀ x : η, ρ x = 0 ↔ ¬ IsUnitIn η (x : L)) {O : Subalgebra Λ L'} {R : Subalgebra Λ L}
     (hR : R ≤ η) (hL : IsLocalSubalgebra R) (hd : Dominates O (imageInResidueField η ρ R)) : Dominates (composite η ρ O) R := by
   refine ⟨fun r hr => (mem_composite η ρ).2 ⟨⟨r, hR hr⟩, hd.1 (residue_mem_imageInResidueField η ρ hr), rfl⟩, fun r hr => ?_⟩

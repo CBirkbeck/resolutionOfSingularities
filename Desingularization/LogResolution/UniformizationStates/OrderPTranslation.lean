@@ -70,6 +70,7 @@ lemma ordPTranslation_endo (hπ0 : π ≠ 0) (hπ : ‖π‖ < 1) (f : BoundedSe
 
 noncomputable def boundedXDistinguished : BoundedSeries j P := ⟨X a, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X a⟩
 
+omit hp in
 lemma ordPTranslation_divDiff_boundedXDistinguished (hπ0 : π ≠ 0) (hπ : ‖π‖ < 1) : (ordPTranslation (p := p) a π hπ0 hπ).D (boundedXDistinguished a) = 1 := by
   rw [ordPTranslation_divDiff]
   apply Subtype.ext

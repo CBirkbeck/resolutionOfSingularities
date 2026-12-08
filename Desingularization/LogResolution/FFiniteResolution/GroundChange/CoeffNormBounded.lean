@@ -285,6 +285,7 @@ lemma norm_coeff_mul_coeff_monomialPow_le (hz : ∀ i, CoeffNormBounded (z i) (w
     ‖coeff I A * coeff J (monomialPow z I)‖ ≤ ‖coeff I A‖ * monomialWeight w I := by
   rw [norm_mul]; exact mul_le_mul_of_nonneg_left (coeffNormBounded_monomialPow hz I J) (norm_nonneg _)
 
+omit [DecidableEq σ] in
 lemma summable_coeff_mul_coeff_monomialPow (hz : ∀ i, CoeffNormBounded (z i) (w i)) {A : MvPowerSeries σ H} (hA : WeightedCoeffTendstoZero w A) (J : τ →₀ ℕ) :
     Summable (fun I => coeff I A * coeff J (monomialPow z I)) :=
   summable_of_finite_setOf_le_norm fun δ hδ => (hA δ hδ).subset fun I hI => le_trans hI (norm_coeff_mul_coeff_monomialPow_le hz A J I)
@@ -294,7 +295,7 @@ lemma summable_of_norm_le_weighted_coeff_mul (hw : ∀ i, 0 ≤ w i) {A B : MvPo
     (hP : ∀ xy, ‖P xy‖ ≤ (‖coeff xy.1 A‖ * monomialWeight w xy.1) * (‖coeff xy.2 B‖ * monomialWeight w xy.2)) : Summable P :=
   summable_of_finite_setOf_le_norm fun δ hδ => (finite_setOf_le_mul_weighted_norm_coeff hw hA hB δ hδ).subset fun xy h => le_trans h (hP xy)
 
-omit [CompleteSpace H] in
+omit [CompleteSpace H] [DecidableEq σ] in
 lemma coeffNormBounded_evalSubst (hz : ∀ i, CoeffNormBounded (z i) (w i)) {A : MvPowerSeries σ H} {r : ℝ} (hr : 0 ≤ r)
     (h : ∀ I, ‖coeff I A‖ * monomialWeight w I ≤ r) : CoeffNormBounded (evalSubst A z) r := fun J => by
   rw [coeff_evalSubst]
@@ -381,7 +382,7 @@ noncomputable def evalRingHom (hw : ∀ i, 0 ≤ w i) (hz : ∀ i, CoeffNormBoun
 lemma evalRingHom_apply (hw : ∀ i, 0 ≤ w i) (hz : ∀ i, CoeffNormBounded (z i) (w i)) (A : weightedNullSubring (H := H) hw) :
     evalRingHom hw hz A = evalSubst A.1 z := rfl
 
-omit [CompleteSpace H] in
+omit [CompleteSpace H] [DecidableEq σ] in
 lemma isRestricted_evalSubst [Finite τ] (hz : ∀ i, CoeffNormBounded (z i) (w i)) (hzd : ∀ i, TotalDegreeLE (z i) 1)
     {A : MvPowerSeries σ H} (hA : WeightedCoeffTendstoZero w A) : Desingularization.NonarchimedeanAnalysis.IsRestricted (evalSubst A z) := by
   intro δ hδ
@@ -671,6 +672,7 @@ omit [IsUltrametricDist H] [CompleteSpace H] in
 lemma evalSubst_one_frameChangePoint : evalSubst (1 : MvPowerSeries (Fin F.m ⊕ Fin F.M1) H) (frameChangePoint F T₁ T₂) = 1 := by
   simpa using evalSubst_C (z := frameChangePoint F T₁ T₂) (σ := Fin F.m ⊕ Fin F.M1) (1 : H)
 
+omit [IsUltrametricDist H] [CompleteSpace H] in
 lemma evalSubst_frameCoordInl_frameChangePoint (l : Fin F.m) : evalSubst (frameCoordInl l : MvPowerSeries (Fin F.m ⊕ Fin F.M1) H) (frameChangePoint F T₁ T₂) =
     frameChangeX F T₁ T₂ l := by
   by_cases h : l = zeroIndex F

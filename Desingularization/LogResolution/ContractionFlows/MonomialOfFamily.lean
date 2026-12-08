@@ -191,6 +191,7 @@ lemma monomialOfFamily_eq_prod_prod_range (X : σ → PowerSeries P) (I : σ →
     monomialOfFamily X I = ∏ s ∈ I.support, ∏ _j ∈ Finset.range (I s), X s := by
   rw [monomialOfFamily_eq_prod_pow]; simp [Finset.prod_const]
 
+omit [Fintype σ] [DecidableEq σ] in
 lemma weightedCoeffBounded_monomialOfFamily_sub {r δ : ℝ} (hr : 0 < r) (hδ : 0 ≤ δ) {X Y : σ → PowerSeries P} (hX : ∀ s, WeightedCoeffBounded r (X s) 1)
     (hY : ∀ s, WeightedCoeffBounded r (Y s) 1) (hXY : ∀ s, WeightedCoeffBounded r (X s - Y s) δ) (I : σ →₀ ℕ) :
     WeightedCoeffBounded r (monomialOfFamily X I - monomialOfFamily Y I) δ := by
@@ -202,7 +203,7 @@ lemma weightedCoeffBounded_monomialOfFamily_sub {r δ : ℝ} (hr : 0 < r) (hδ :
   exact weightedCoeffBounded_prod_sub _ hr hδ _ _ (fun s _ => hp X hX s) (fun s _ => hp Y hY s) fun s _ =>
     weightedCoeffBounded_prod_sub _ hr hδ _ _ (fun _ _ => hX s) (fun _ _ => hY s) fun _ _ => hXY s
 
-omit [IsUltrametricDist P] in
+omit [IsUltrametricDist P] [Fintype σ] [DecidableEq σ] in
 lemma coeffVanishBelow_monomialOfFamily_sub {k : ℕ} {X Y : σ → PowerSeries P} (hXY : ∀ s, CoeffVanishBelow k (X s - Y s)) (I : σ →₀ ℕ) :
     CoeffVanishBelow k (monomialOfFamily X I - monomialOfFamily Y I) := by
   rw [monomialOfFamily_eq_prod_prod_range, monomialOfFamily_eq_prod_prod_range]
@@ -296,6 +297,7 @@ end
 section
 variable {σ : Type} [Fintype σ] [DecidableEq σ] {P : Type u} [NormedField P] [IsUltrametricDist P]
 
+omit [Fintype σ] [DecidableEq σ] in
 lemma coeffTendstoZero_monomialOfFamily {X : σ → PowerSeries P} (hX : ∀ s, CoeffTendstoZero (X s)) (I : σ →₀ ℕ) : CoeffTendstoZero (monomialOfFamily X I) := by
   rw [monomialOfFamily_eq_prod_prod_range]; exact coeffTendstoZero_prod _ _ fun s _ => coeffTendstoZero_prod _ _ fun _ _ => hX s
 

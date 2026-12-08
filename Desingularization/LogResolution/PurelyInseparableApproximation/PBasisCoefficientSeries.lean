@@ -41,7 +41,7 @@ lemma digitAddPMul_modMultiIndex_divMultiIndex (K : σ →₀ ℕ) : digitAddPMu
   simp only [digitAddPMul_apply, modMultiIndex, divMultiIndex]
   simp [Nat.mod_add_div]
 
-omit [DecidableEq σ] in
+omit [DecidableEq σ] hp in
 lemma monomialValue_digitAddPMul {R : Type u} [NormedCommRing R] (w : σ → R) (J : σ → Fin p) (K : σ →₀ ℕ) :
     monomialValue w (digitAddPMul J K) = (∏ x, w x ^ (J x : ℕ)) * monomialValue w K ^ p := by
   rw [monomialValue, monomialValue, Finsupp.prod_fintype _ _ (fun _ => pow_zero _),
@@ -56,7 +56,7 @@ omit [IsUltrametricDist F] hp in
 lemma eq_sum_mul_pBasisCoords_pow (hu : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p u) (c : F) : c = ∑ I, evalMonomial u I * pBasisCoords hu c I ^ p :=
   Classical.choose_spec (hu.1 c)
 
-omit [IsUltrametricDist F] in
+omit [IsUltrametricDist F] hp in
 lemma norm_pBasisCoords_pow_le (hu : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p u) (c : F) (I : Fin j → Fin p) : ‖pBasisCoords hu c I‖ ^ p ≤ ‖c‖ := by
   have h := (hu.2 (pBasisCoords hu c) I).1
   have e := eq_sum_mul_pBasisCoords_pow hu c

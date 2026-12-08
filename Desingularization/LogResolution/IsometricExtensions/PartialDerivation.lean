@@ -138,11 +138,11 @@ noncomputable def partialDeriv (a : Fin j) : G.E →+ G.E where
 omit [IsUltrametricDist P] [CharP P p] hp in
 lemma partialDeriv_apply (a : Fin j) (x : G.E) : partialDeriv G a x = coeff (Finsupp.single a 1) (G.taylor x) := rfl
 
-omit [IsUltrametricDist P] [CharP P p] in
+omit [IsUltrametricDist P] [CharP P p] hp in
 lemma partialDeriv_mul (a : Fin j) (x y : G.E) : partialDeriv G a (x * y) = x * partialDeriv G a y + y * partialDeriv G a x := by
   simp only [partialDeriv_apply, map_mul, coeff_single_one_mul, constantCoeff_taylor]; ring
 
-omit [IsUltrametricDist P] [CharP P p] in
+omit [IsUltrametricDist P] [CharP P p] hp in
 lemma partialDeriv_embedding_coordinate (a : Fin j) : partialDeriv G a (G.ψ (G.u a)) = 1 := by
   rw [partialDeriv_apply, G.taylor_coordinate, map_add, coeff_C, ite_eq_right (Finsupp.single_ne_zero.2 one_ne_zero), zero_add,
     coeff_X, ite_eq_left rfl]

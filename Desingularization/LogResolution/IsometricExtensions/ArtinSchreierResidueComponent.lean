@@ -210,11 +210,11 @@ lemma sumCompMulXPow_artinSchreierSubst_zero_residueComponent (f : Desingulariza
   rw [e] at this
   rw [this, coeff_residueComponent, e]
 
-omit [IsUltrametricDist P] in
+omit [IsUltrametricDist P] hp in
 lemma hasBoundedCoeffs_residueComponent {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (m : Fin p) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (residueComponent p a f m) :=
   ⟨Desingularization.NonarchimedeanAnalysis.supNorm f, fun J => by rw [coeff_residueComponent]; exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm hf _⟩
 
-omit [IsUltrametricDist P] in
+omit [IsUltrametricDist P] hp in
 lemma supNorm_residueComponent_le {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (m : Fin p) : Desingularization.NonarchimedeanAnalysis.supNorm (residueComponent p a f m) ≤ Desingularization.NonarchimedeanAnalysis.supNorm f :=
   Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg f) fun J => by rw [coeff_residueComponent]; exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm hf _
 

@@ -34,7 +34,7 @@ section
 variable {C M N' : Type u} [NormedField C] [IsUltrametricDist C] [NormedField M] [IsUltrametricDist M]
   [NormedField N'] [IsUltrametricDist N'] [NormedAlgebra C M] [NormedAlgebra C N']
 
-omit [IsUltrametricDist M] in
+omit [IsUltrametricDist M] [IsUltrametricDist C] in
 theorem exists_sum_tmul_isNormOrthonormal (hsph : Desingularization.AbsorbingWords.SphericallyComplete C) (hon : ∀ r : ℝ, 0 ≤ r → ∃ a : C, ‖a‖ = r)
     (z : M ⊗[C] N') : ∃ (d : ℕ) (m : Fin d → M) (c : Fin d → N'),
       Desingularization.SemistableReduction.UniversalPolydiscs.ProjectiveTensorNorm.IsNormOrthonormal (P := C) c ∧ z = ∑ r, m r ⊗ₜ[C] c r := by

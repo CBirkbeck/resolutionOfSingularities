@@ -118,6 +118,7 @@ lemma truncTensorSeminorm_congr {N : ℕ} {f g : MvPowerSeries (Fin n) P} (h : C
   unfold truncTensorSeminorm; congr 1; ext c
   exact ⟨fun ⟨h0, h1⟩ => ⟨h0, h1.congr h.symm⟩, fun ⟨h0, h1⟩ => ⟨h0, h1.congr h⟩⟩
 
+omit [IsUltrametricDist P] in
 lemma truncTensorSeminorm_smul_le (N : ℕ) (b : P) (f : MvPowerSeries (Fin n) P) :
     truncTensorSeminorm v Θ p N (b • f) ≤ ‖b‖ * truncTensorSeminorm v Θ p N f := by
   refine truncTensorSeminorm_le_of_forall_lt hX (by have := truncTensorSeminorm_nonneg (p := p) hX N f; positivity) fun c hc => ?_

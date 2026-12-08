@@ -36,6 +36,7 @@ lemma norm_coeff_coeffTaylorEmbeddedCoordsSubConst_le (l : Fin (j + 1)) (I : Fin
   rw [Z.ue_eq.1 l, Z.E.iso] at h
   exact h.trans (norm_baseCoords_le_one l)
 
+omit hp in
 lemma constantCoeff_embeddedTaylorCoeffCoordsWithLast (s : Fin (j + 1) ⊕ Fin 1) : constantCoeff (embeddedTaylorCoeffCoordsWithLast Z hT s) = 0 := by
   rcases s with s | s
   · exact constantCoeff_embeddedTaylorCoeffCoordsSubConst Z hT s

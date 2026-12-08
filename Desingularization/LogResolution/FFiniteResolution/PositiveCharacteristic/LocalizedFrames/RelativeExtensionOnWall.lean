@@ -6,6 +6,7 @@ universe u
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 variable (L : CommutativeAlgebraHypotheses k) (Fm : FamilyProperties k) (C : OrderCalculus k) (h0 : HasCodimLEEffectiveDimAddRank k) (n : ℕ)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem hasRelativeResolutionOnWall_of_hasRelativeExtensionOnWall (Y : (boundedDimSystems L Fm C h0 n).Fr) (H : (boundedDimSystems L Fm C h0 n).HasRelativeExtensionOnIrrationalWall Y) : (Y.1.A ∅).HasRelativeResolutionOnWall := by
   intro a₀ b₀ x₀ ha₀ hb₀ hx₀ J a b I₀ x' x hJ ha hb hI hx' hxx hnear
   let qa₀ : StableRationalIdeal (Y.1.A ∅) := ⟨(a₀, 1), ha₀, one_pos⟩

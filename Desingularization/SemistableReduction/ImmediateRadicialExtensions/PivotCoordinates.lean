@@ -49,7 +49,7 @@ lemma IsSmallPeriodicSubstitution.constantCoeff_coordinates (H : IsSmallPeriodic
   · exact H.constantCoeff_pivotCoordinate
   · rw [map_sub, constantCoeff_C, sub_self]
 
-omit [CharP P p] in
+omit [CharP P p] hp in
 lemma IsSmallPeriodicSubstitution.coe_shiftOperator_eq_comp (H : IsSmallPeriodicSubstitution p τ a₀) (f : BoundedSeries j P) : ((H.differenceOperator.T f : BoundedSeries j P) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = Desingularization.NonarchimedeanAnalysis.Polydisc.comp τ f := rfl
 
 lemma IsSmallPeriodicSubstitution.comp_coordinates_eq_add (H : IsSmallPeriodicSubstitution p τ a₀) (m : Fin j) :

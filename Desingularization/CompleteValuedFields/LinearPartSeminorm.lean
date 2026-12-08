@@ -40,8 +40,10 @@ omit hX hp [IsUltrametricDist P] in
 lemma linearPartSeminorm_le {y : Fin n → P} {c : ℝ} (h : c ∈ linearPartCosts v Θ p y) : linearPartSeminorm v Θ p y ≤ c :=
   csInf_le (bddBelow_linearPartCosts y) h
 
+omit [IsUltrametricDist P] in
 lemma linearPartSeminorm_nonneg (y : Fin n → P) : 0 ≤ linearPartSeminorm v Θ p y := le_csInf (linearPartCosts_nonempty hX hp y) fun _ hc => hc.1
 
+omit [IsUltrametricDist P] in
 lemma mem_linearPartCosts_of_linearPartSeminorm_lt {y : Fin n → P} {c : ℝ} (h : linearPartSeminorm v Θ p y < c) : c ∈ linearPartCosts v Θ p y := by
   obtain ⟨c', ⟨h0, f, hf, hf0, hf1⟩, hlt⟩ := exists_lt_of_csInf_lt (linearPartCosts_nonempty hX hp y) h
   exact ⟨h0.trans hlt.le, f, hf.mono hlt.le, hf0, hf1⟩

@@ -11,7 +11,7 @@ variable {p : ℕ} [hp : Fact p.Prime] {A S : Type u} [CommRing A] [CommRing S] 
   (q : Ideal A) [q.IsPrime] (hxq : x ∈ q)
 include hxι hxq
 
-omit [q.IsPrime] in
+omit [q.IsPrime] hp in
 theorem surjective_mk_map_comp_toQuotient : Function.Surjective ((Ideal.Quotient.mk (q.map fch.ι)).comp fch.ι) := by
   intro z
   obtain ⟨b, rfl⟩ := Ideal.Quotient.mk_surjective z
@@ -20,7 +20,7 @@ theorem surjective_mk_map_comp_toQuotient : Function.Surjective ((Ideal.Quotient
   rw [RingHom.comp_apply, Ideal.Quotient.eq, ← neg_sub, h]
   exact neg_mem (Ideal.mul_mem_right _ _ (by rw [pow_one]; exact Ideal.mem_map_of_mem _ hxq))
 
-omit [q.IsPrime] in
+omit [q.IsPrime] hp in
 theorem ker_mk_map_comp_toQuotient : RingHom.ker ((Ideal.Quotient.mk (q.map fch.ι)).comp fch.ι) = q := by
   ext r
   rw [RingHom.mem_ker, RingHom.comp_apply, Ideal.Quotient.eq_zero_iff_mem]

@@ -72,6 +72,7 @@ lemma iterate_normalizedHasseDerivPrimePow (M : ℕ) (κ : P) (_ : IsTaylorExpan
     rw [Function.iterate_succ_apply', ih, Function.iterate_succ_apply', normalizedHasseDerivPrimePow_apply, hasseDerivAlong_smul,
       smul_smul, pow_succ, mul_comm]
 
+omit [IsUltrametricDist P] in
 lemma iterate_char_normalizedHasseDerivPrimePow_eq_zero (M : ℕ) (κ : P) (hT : IsTaylorExpansionInCoords β T) (hu : ∀ T', IsTaylorExpansionInCoords β T' → T' = T)
     (x : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :
     (normalizedHasseDerivPrimePow T i p M κ)^[p] x = 0 := by

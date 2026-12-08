@@ -598,7 +598,7 @@ private theorem coe_linearSubstOfFirstVar (hS : SubstSeriesIsSubring F₁) (hLin
     ((linearSubstEmbedFirstVarsRingHom hS hLin h1 A hA r : substSeries F₁ hS a) : MvPowerSeries (Fin a) Ω) =
       linearSubst (A.map (↑)) (embedFirstVars h1 (r : MvPowerSeries (Fin 1) Ω)) := rfl
 
-omit [IsAlgClosed Ω] in
+omit [IsAlgClosed Ω] [IsUltrametricDist Ω] [CompleteSpace Ω] in
 private theorem eval_linearSubstOfFirstVar (hS : SubstSeriesIsSubring F₁) (hLin : LinearSubstPreserves F₁) {a : ℕ} (h1 : 1 ≤ a)
     (A : Matrix (Fin a) (Fin a) F₁) (hA : IsUnit A) (r : substSeries F₁ hS 1) (z : Fin a → Ω) (hz : z ∈ OpenUnitPolydisc a) :
     eval ((linearSubstEmbedFirstVarsRingHom hS hLin h1 A hA r : substSeries F₁ hS a) : MvPowerSeries (Fin a) Ω) z =

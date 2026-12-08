@@ -59,7 +59,7 @@ def truncationMap (m : ℕ) : completedBallRing C γ →+* O ⧸ (Ideal.span {ϖ
   (Ideal.quotientMap ((Ideal.span {ϖ}) ^ m) (localizationEval τ β) (adicIdeal_pow_le_comap_span_pow C γ τ β ϖ h m)).comp
     (AdicCompletion.evalₐ (completionIdeal C γ) m).toRingHom
 
-omit [CharP O p] [PerfectRing O p] in
+omit [CharP O p] [PerfectRing O p] hp in
 theorem factorPow_comp_compatibleFamily {m k : ℕ} (hle : m ≤ k) :
     (Ideal.Quotient.factorPow (Ideal.span {ϖ}) hle).comp (truncationMap C γ τ β ϖ h k) = truncationMap C γ τ β ϖ h m := by
   ext x
@@ -69,7 +69,7 @@ theorem factorPow_comp_compatibleFamily {m k : ℕ} (hle : m ≤ k) :
   rw [← hy, Ideal.quotientMap_mk, Ideal.Quotient.factorPow, Ideal.Quotient.factor_mk,
     Ideal.Quotient.factorPow, Ideal.Quotient.factor_mk, Ideal.quotientMap_mk]
 
-omit [CharP O p] [PerfectRing O p] in
+omit [CharP O p] [PerfectRing O p] hp in
 theorem compatibleFamily_algebraMap (m : ℕ) (y : localizedPolynomialRing n S) :
     truncationMap C γ τ β ϖ h m (algebraMap (localizedPolynomialRing n S) (completedBallRing C γ) y) = Ideal.Quotient.mk _ (localizationEval τ β y) := by
   simp only [truncationMap, RingHom.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe]

@@ -47,6 +47,7 @@ theorem map_pMonomial {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) {�
     (t : ι → R) (I : ι → Fin p) : f (pMonomial p t I) = pMonomial p (fun i => f (t i)) I := by
   simp [pMonomial, map_prod, map_pow]
 
+omit hp in
 theorem map_sum_pMonomial_mul_pow {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) {ι : Type} [Fintype ι] [DecidableEq ι]
     (t : ι → R) (a : (ι → Fin p) → R) :
     f (∑ I, pMonomial p t I * a I ^ p) = ∑ I, pMonomial p (fun i => f (t i)) I * f (a I) ^ p := by

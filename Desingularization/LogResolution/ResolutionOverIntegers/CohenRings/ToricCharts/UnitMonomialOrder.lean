@@ -66,7 +66,7 @@ theorem unitMonomial_mem_monomials_of_radical_eq (T : SubalgebraToricChart p A Q
   refine ⟨hfS, n * m, LocalToricChart.mem_spanIn_singleton.2 ⟨g ^ m * unitMonomial e (m • α - q), S.mul_mem (S.pow_mem hg m) hb, ?_⟩⟩
   rw [pow_mul, hgf, mul_pow, ← unitMonomial_nsmul, mul_assoc, ← unitMonomial_add, sub_add_cancel]
 
-omit [IsLocalRing Λ] [Fact (Nat.Prime p)] in
+omit [IsLocalRing Λ] [Fact (Nat.Prime p)] [FaithfulSMul Λ K] in
 theorem isUnitIn_unitMonomial_div_pow_ord (T : SubalgebraToricChart p A Q e α) {π : IdealSheaf Λ K} {ξ : Subalgebra Λ K} (hξA : ξ ∈ spec A)
     (hradξ : radicalIn ξ (π ξ) = radicalIn ξ {unitMonomial e α}) {g : K} (hg : LocalToricChart.IsMonomialGenerator π ξ g) (a : Fin r → ℤ) :
     IsUnitIn ξ (unitMonomial e a / g ^ (ord π ξ (unitMonomial e a))) := by

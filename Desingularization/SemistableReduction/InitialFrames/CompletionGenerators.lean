@@ -63,7 +63,7 @@ variable (σ N p) in
 noncomputable def sumMonomialPowCompletion (u : τ → N) (a : (τ ⊕ σ → Fin p) → CompletedField σ N) : CompletedField σ N :=
   ∑ I, (∏ m, generatorFamily σ N u m ^ (I m : ℕ)) * a I ^ p
 
-omit [DecidableEq τ] [CharP N p] in
+omit [DecidableEq τ] [CharP N p] hp in
 lemma prod_generatorFamily_pow (u : τ → N) (I : τ → Fin p) (J : σ → Fin p) :
     ∏ m, generatorFamily σ N u m ^ ((Sum.elim I J m : Fin p) : ℕ) =
       toCompletion σ N ⟨C (constMonomial u I) * monomial (exponentOfFin J) (1 : N), mem_boundedSeriesSubring_iff.2 (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_mul (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_C _) (isBdd_monomial _))⟩ := by
@@ -80,6 +80,7 @@ lemma prod_generatorFamily_pow (u : τ → N) (I : τ → Fin p) (J : σ → Fin
     rw [map_prod]; simp only [map_pow]; exact hx
   rw [h1, h2, ← map_mul]; rfl
 
+omit [CharP N p] in
 lemma sumMonomialPowCompletion_toCompletion (u : τ → N) (a : (τ ⊕ σ → Fin p) → boundedSeriesSubring σ N) :
     sumMonomialPowCompletion σ N p u (fun I => toCompletion σ N (a I)) =
       toCompletion σ N ⟨sumMonomialPow u (fun I J => (a (Sum.elim I J) : MvPowerSeries σ N)),

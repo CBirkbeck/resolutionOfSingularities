@@ -58,6 +58,7 @@ lemma assembleComponents_add {τ : Fin j → Desingularization.NonarchimedeanAna
   simp only [assembleComponents, Pi.add_apply, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_add hτ le_rfl zero_lt_one (hG _) (hH _), add_mul,
     Finset.sum_add_distrib]
 
+omit hp in
 lemma assembleComponents_neg {τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hτ : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst 0 τ) {G : Fin p → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hG : ∀ m, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (G m)) :
     assembleComponents p a τ (-G) = -assembleComponents p a τ G := by
   have h0 : assembleComponents p a τ (G + -G) = 0 := by

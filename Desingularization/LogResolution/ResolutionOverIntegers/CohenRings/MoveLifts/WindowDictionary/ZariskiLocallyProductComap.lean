@@ -37,6 +37,7 @@ section
 variable {Λ K Kh : Type u} [CommRing Λ] [Field K] [Field Kh] [Algebra Λ K] [Algebra Λ Kh] [Algebra K Kh]
   [IsScalarTower Λ K Kh] [FaithfulSMul Λ K] [FaithfulSMul Λ Kh]
 
+omit [FaithfulSMul Λ K] in
 open Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.IdealNormDescentAlongLocalProduct in
 omit [FaithfulSMul Λ Kh] in
 theorem comapBase_mem_of_isZariskiLocallyProduct {X : PointSpace Λ K} {X' : PointSpace Λ Kh} (hLocallyProduct : IsZariskiLocallyProduct X X') :

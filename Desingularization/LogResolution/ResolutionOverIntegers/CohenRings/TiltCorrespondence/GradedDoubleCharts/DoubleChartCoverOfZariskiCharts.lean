@@ -8,6 +8,7 @@ universe u
 
 variable {p : ℕ} [hp : Fact p.Prime]
 
+omit hp in
 theorem IsDoubleChartLocalization.isFromZariskiChart {Λ K κ Kb : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [FaithfulSMul Λ K] [Field κ] [Field Kb]
     [Algebra κ Kb] {D D' : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.DoubleChart p Λ K κ Kb} {θ : D.S →+* D'.S} {h : D.S} {g : D.R} {gb : D.Rb}
     (L : IsDoubleChartLocalization D D' θ h g gb) (hg : (g : K) ≠ 0) {π : IdealSheaf Λ K} {U : PointSpace Λ K} {zh : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ZariskiChart p π U}

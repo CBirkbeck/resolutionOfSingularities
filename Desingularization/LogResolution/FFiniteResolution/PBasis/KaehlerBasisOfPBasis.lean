@@ -27,7 +27,7 @@ omit [CharP R p] hp in
 lemma eq_sum_pMonomial_components (hB : IsPBasis p t) (f : R) : f = ∑ I, pMonomial p t I * components hB f I ^ p :=
   (hB f).exists.choose_spec
 
-omit [CharP R p] in
+omit [CharP R p] hp in
 lemma components_eq_of_eq_sum (hB : IsPBasis p t) {f : R} {a : (ι → Fin p) → R} (h : f = ∑ I, pMonomial p t I * a I ^ p) :
     components hB f = a :=
   (hB f).unique (eq_sum_pMonomial_components hB f) h

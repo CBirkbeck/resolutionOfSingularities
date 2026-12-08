@@ -6,6 +6,7 @@ namespace Desingularization.SemistableReduction.AdditivePolynomials.SubfieldImag
 
 variable {p : ℕ} [hp : Fact p.Prime]
 
+omit hp in
 theorem isWound_initialReductions_mapPolynomials (hAmalgOrthoBasis : AmalgamationPreservesOrthoPBasis.{u} p) (hWoundInvariance : IsWoundInvariance.{u} p)
     {E Kb M1 : Type u} [NormedField E] [IsUltrametricDist E] [CharP E p] [NormedField Kb]
     [IsUltrametricDist Kb] [CharP Kb p] [NormedField M1] [IsUltrametricDist M1] [CharP M1 p]

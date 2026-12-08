@@ -8,6 +8,7 @@ namespace Desingularization.SemistableReduction.UniversalPolydiscs.PartialDeriva
 variable {p : ℕ} [hp : Fact p.Prime] {j : ℕ} {P : Type u} [NormedField P]
   [IsUltrametricDist P] [CharP P p] {G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p j P}
 
+omit hp in
 lemma exists_isIsometricSubstitution_of_isArtinSchreierTower (hT : TowerProperties.{u} p) (hM : IsMaximalValuedField P) {r : ℕ} {W : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P}
     (hW : IsArtinSchreierTower p r W) : ∃ σ : G.E →+* G.E, IsIsometricSubstitution G W σ :=
   exists_isometric_ringHom_of_subst (fun m => ((hT j P hM r W hW).1.1 m).2) (hT j P hM r W hW).2.1

@@ -10,6 +10,7 @@ variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos 
 variable (L : CommutativeAlgebraHypotheses k) (Fm : FamilyProperties k) (C : OrderCalculus k) (Y : CubeSystem k)
 include L Fm C
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem principalGlue_gluedPoints : (toPointwiseCalculus L Fm C Y).GluingProperty := by
   intro S Cs a b x y s t hxy h1 h2 h3
   have hM : (0 : ℝ) < ((a.1.2 * b.1.2 : ℕ) : ℝ) := Nat.cast_pos.2 (Nat.mul_pos a.2.2 b.2.2)
@@ -38,6 +39,7 @@ theorem isDominatedAt_pullbackIdeal_powIdeal {S T : Finset Variable} (h : S ⊆ 
   rw [idealNorm_pullbackIdeal_eq_restrictPoint Fm Y h a.1.1 (isAdmissibleIdeal_stableRationalIdeal a).1 z,
     idealNorm_pullbackIdeal_eq_restrictPoint Fm Y h _ (isStable_powIdeal C a.2.1 n).1.1 z, idealNorm_powIdeal L (isAdmissibleIdeal_stableRationalIdeal a).1 (restrictPoint Fm Y h z).2.1]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem principalSlice_gluedPoints (h2 : PrincipalSliceForAll k) : (toPointwiseCalculus L Fm C Y).SliceGluing := by
   intro S T h v hv hvS hT a b J Ξ s₁ s₂
   let := uniqueSdiffOfSingleVar hv hvS hT
@@ -66,6 +68,7 @@ theorem principalSlice_gluedPoints (h2 : PrincipalSliceForAll k) : (toPointwiseC
   obtain ⟨p, q⟩ := ov u hu hr e
   exact hsE (NormalizedTube.mk u hu) p q
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem rankLE_gluedPoints (h1 : RankLEForAll k) : (toPointwiseCalculus L Fm C Y).RationalRankLe ((Y.A ∅).effectiveDim + (Y.A ∅).rank) := by
   intro w r f hli
   refine h1 (Y.A ∅) w.1 w.2 r (fun l => powIdeal (f l).1.1.1 (f l).2.1.2) (fun l => powIdeal (f l).2.1.1 (f l).1.1.2)

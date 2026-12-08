@@ -25,6 +25,7 @@ theorem image_genericPoint_eq_top (e : ClosedEmbedding F FY) : imageSubalgebra e
   obtain ⟨x, rfl⟩ := e.surj y
   exact residueMap_mem_imageSubalgebra e x x.2
 
+omit [FaithfulSMul Λ KY] in
 theorem image_injOn (hB : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase Λ p κ red s t φ) (hFN : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FiniteNormalization Λ) (e : ClosedEmbedding F FY)
     {RY1 RY2 : Subalgebra Λ KY} (hRY1 : RY1 ∈ FY.X) (hRY2 : RY2 ∈ FY.X)
     (h1 : RY1 ≤ e.η) (h2 : RY2 ≤ e.η) (h : imageSubalgebra e RY1 = imageSubalgebra e RY2) : RY1 = RY2 := by
@@ -58,7 +59,7 @@ theorem pointOver_unique (hB : Desingularization.LogResolution.ExistenceOfResolu
   · have hx2 : x ∉ wY2.R := hR ▸ hx
     rw [wY1.junk x hx, wY2.junk x hx2]
 
-omit [IsLocalRing Λ] in
+omit [IsLocalRing Λ] [FaithfulSMul Λ K] [FaithfulSMul Λ KY] in
 theorem center_iff_center_image (e : ClosedEmbedding F FY) {wY : LocalSeminorm Λ KY} {w : LocalSeminorm Λ K} (hov : e.PointOver wY w) (hX : wY.R ∈ FY.X)
     {RY' : Subalgebra Λ KY} (h' : RY' ≤ wY.R) (hl' : IsLocalSubalgebra RY') : wY.IsCentredAt RY' ↔ w.IsCentredAt (imageSubalgebra e RY') := by
   have := liftSeminorm_isCentredAt_iff e hov.1 (isLocalSubalgebra_of_mem FY.var hX) hov.2.1.symm h' hl'

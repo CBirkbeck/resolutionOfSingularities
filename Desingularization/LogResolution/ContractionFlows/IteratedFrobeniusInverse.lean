@@ -104,6 +104,7 @@ theorem pointDeriv_C (l : Fin m) (c : P) : pointDeriv T l (C c) = 0 := by
     rw [e1, T.commutes, MvPowerSeries.algebraMap_apply, ← e1]
   simp [pointDeriv, h, coeff_C]
 
+omit hp [CharP P p] [PerfectRing P p] in
 theorem pointDeriv_pow (hT0 : ∀ f, constantCoeff (T f) = f) (l : Fin m) (h : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P) (k : ℕ) :
     pointDeriv T l (h ^ k) = (k : P) * constantCoeff h ^ (k - 1) * pointDeriv T l h := by
   induction k with

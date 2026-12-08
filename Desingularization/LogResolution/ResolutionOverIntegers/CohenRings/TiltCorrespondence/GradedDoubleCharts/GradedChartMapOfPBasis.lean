@@ -7,6 +7,7 @@ universe u
 variable {p : ℕ} [hp : Fact p.Prime]
 variable {Λ K κ Kb : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [Field κ] [Field Kb] [Algebra κ Kb] {j : ℕ}
 
+omit hp in
 theorem IsDoubleChartLocalization.exists_isGradedChartMap {D D' : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.DoubleChart p Λ K κ Kb} {θ : D.S →+* D'.S} {h : D.S} {g : D.R} {gb : D.Rb}
     (L : IsDoubleChartLocalization D D' θ h g gb) (G : TorusGrading Λ K j) (𝒢 : GradedChart (p := p) D.C j)
     (hσ : IsGradedChartMap 𝒢 G D.R (D.C.definingEquation p) D.ι) {d : Fin j → ℤ} (hh : h ∈ 𝒢.𝒜 d) (hf : (g : K) ∈ G.pc d)

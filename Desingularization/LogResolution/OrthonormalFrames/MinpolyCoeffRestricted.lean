@@ -84,6 +84,7 @@ theorem exists_minpoly_coeff_eq_evalTsum_restricted {p : ℕ} [CharP Q p] (hMT :
       ext I; rw [coeff_map, ← hcoeff]
     rw [this, hce j]
 
+omit [CompleteSpace Q] [IsUltrametricDist H] [CompleteSpace H] in
 include hζ hψ in
 omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma eq_of_evalMapRestrictTaylorHom_eq {x y : A} (h : evalMapRestrictTaylorHom hO ζ ψ x = evalMapRestrictTaylorHom hO ζ ψ y) : x = y := by

@@ -55,6 +55,7 @@ theorem ringKrullDim_quotient_span_eq {R : Subalgebra k K} [IsLocalRing R] [IsNo
     gcongr
     exact_mod_cast (Finset.card_image_le.trans (by simp))
 
+omit [FaithfulSMul k K] in
 theorem isSncAt_of_regularSystemOfParameters {π : IdealSheaf k K} {R : Subalgebra k K} (hpt : IsChartPoint R) {t c : ℕ} (x : Fin t → K) (y : Fin c → K)
     (hxR : ∀ i, x i ∈ R) (hyR : ∀ j, y j ∈ R) (hx0 : ∀ i, x i ≠ 0)
     (hmax : nonUnitsIn R = spanIn R (Set.range x ∪ Set.range y))
