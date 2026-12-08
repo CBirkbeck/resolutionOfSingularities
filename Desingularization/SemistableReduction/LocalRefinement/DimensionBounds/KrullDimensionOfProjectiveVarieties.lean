@@ -21,7 +21,7 @@ theorem topologicalKrullDim_le_of_forall_exists_isOpen {X : Type*} [TopologicalS
   let g : Fin (p.length + 1) → TopologicalSpace.IrreducibleCloseds U := fun i =>
     ⟨Subtype.val ⁻¹' (p i : Set X),
       (p i).isIrreducible.preimage hU.isOpenEmbedding_subtypeVal ⟨x, hmem i, by simpa using hxU⟩,
-      (p i).isClosed.preimage continuous_subtype_val⟩
+      (p i).isClosed.preimage continuous_subtypeVal⟩
   have hg : ∀ i : Fin p.length, g i.castSucc < g i.succ := by
     intro i
     have hlt : p i.castSucc < p i.succ := p.step i

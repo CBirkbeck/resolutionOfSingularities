@@ -14,8 +14,8 @@ private theorem topologicalKrullDim_eq_iSup {Z : Type*} [TopologicalSpace Z] :
 
 private def pushIrr {X : Type u} [TopologicalSpace X] {Y : Set X} (hY : IsClosed Y)
     (a : IrreducibleCloseds ↥Y) : IrreducibleCloseds X :=
-  ⟨Subtype.val '' a.1, a.2.image _ continuous_subtype_val.continuousOn,
-    hY.isClosedMap_subtype_val _ a.3⟩
+  ⟨Subtype.val '' a.1, a.2.image _ continuous_subtypeVal.continuousOn,
+    hY.isClosedMap_subtypeVal _ a.3⟩
 
 private theorem pushIrr_coe {X : Type u} [TopologicalSpace X] {Y : Set X} (hY : IsClosed Y)
     (a : IrreducibleCloseds ↥Y) :

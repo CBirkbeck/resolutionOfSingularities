@@ -93,7 +93,7 @@ theorem localPrincipalizationOrCube_of_existsStableChart {k : Type u} [Field k] 
   obtain ⟨s, N, c, hN0, hc, hK⟩ := hStableChart _ χ η O R (List.ofFn t ++ (A.c.tor :: l')) hsetup htr hfb p hp0 hvp
   refine Or.inr ⟨s, N, c, hN0, fun a => ⟨?_, (hc a).2⟩, ?_⟩
   · have h1 : Real.exp (-(N : ℝ)) = η.v p ^ N := by
-      rw [hvp1, ← Real.exp_nat_mul]; congr 1; ring
+      rw [hvp1, ← Real.exp_natCast_mul]; congr 1; ring
     rw [h1]; exact (hc a).1
   · intro B i ι _ v e hcube
     exact exists_isStable_of_isCube hB hI hN hPt hM hVr hChF hG hGC hCC hRho hGaussPointExistsUnique hGaussPointSeparation hFL hTC hKM A w hw η hη hηR hηt J hJ

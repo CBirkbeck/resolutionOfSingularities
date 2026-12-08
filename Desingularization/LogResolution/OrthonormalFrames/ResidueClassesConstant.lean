@@ -272,7 +272,7 @@ theorem isAlgebraic_ballResidue_of_existsReductionRelation [CharP k p] (hExistsR
   have : CharP K p := (RingHom.charP_iff_charP (η : K →+* P) p).2 inferInstance
   have hK'c : IsClosed ((T.K'.comap T.KK.subtype : Subfield T.KK) : Set T.KK) := by
     have : CompleteSpace T.K' := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete T.sph
-    exact (completeSpace_coe_iff_isComplete.1 inferInstance).isClosed.preimage continuous_subtype_val
+    exact (completeSpace_coe_iff_isComplete.1 inferInstance).isClosed.preimage continuous_subtypeVal
   obtain ⟨z, hz⟩ := T.ysep
   set e := finSuccEquiv m with he
   set a : Fin (m + 1) → T.KK := fun i => WK (e i) with ha

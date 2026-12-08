@@ -66,7 +66,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   rw [e]
   have := faithfulSMul_field T (i+1)
   let : TopologicalSpace (LocalSeminorm k (T.Kf (i+1))) := (T.X' (i+1)).F.topology
-  exact (continuous_idealNorm (T.X' (i+1)).F (isCoherentIdeal_pullToExtension hT J.2.1) (isCosupportedIn_pullToExtension hT J.2.2)).comp continuous_subtype_val
+  exact (continuous_idealNorm (T.X' (i+1)).F (isCoherentIdeal_pullToExtension hT J.2.1) (isCosupportedIn_pullToExtension hT J.2.2)).comp continuous_subtypeVal
 end
 
 end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.BaseGermAxioms

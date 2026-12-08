@@ -52,7 +52,7 @@ theorem exists_continuous_extension_topologicalClosure (S : Subfield K) (f : S �
     IsDenseInducing.extend_eq (ue.isDenseInducing dr) uc.continuous a
   refine ⟨IsDenseInducing.extendRingHom ue dr uc, hc, fun x => ?_, fun a => ?_⟩
   · refine DenseRange.induction_on dr x (isClosed_eq (continuous_norm.comp
-      (continuous_subtype_val.comp hc)) (continuous_norm.comp continuous_subtype_val)) fun a => ?_
+      (continuous_subtypeVal.comp hc)) (continuous_norm.comp continuous_subtypeVal)) fun a => ?_
     rw [key a]
     exact hf a
   · rw [key a]

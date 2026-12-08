@@ -29,7 +29,7 @@ theorem hausdorffSpace_subtype_of_subset (hv : NormalVarietyProperties k) (hi : 
     (hS : S ⊆ F.link) : @T2Space S (@instTopologicalSpaceSubtype _ _ F.normTopology) := by
   let := F.normTopology
   exact T2Space.of_injective_continuous (f := fun x : S => normFamily F x.1)
-    (fun x y h => Subtype.ext (eq_of_normFamily_eq hv hi hm hs (hS x.2) (hS y.2) h)) ((continuous_normFamily F).comp continuous_subtype_val)
+    (fun x y h => Subtype.ext (eq_of_normFamily_eq hv hi hm hs (hS x.2) (hS y.2) h)) ((continuous_normFamily F).comp continuous_subtypeVal)
 
 theorem continuousOn_range_of_continuous_comp (hv : NormalVarietyProperties k) (hi : CoherentIdealProperties k) (hm : NormalizedBlowupModelProperties k) (hs : TubePointsSeparatedByIdealNorms k) {j} {F : Desingularization.LogRegularModels.TorusInvariantPair k K j} {M : Type*}
     [TopologicalSpace M] [CompactSpace M] {Φ : M → Desingularization.LogRegularModels.SeminormPoint k K} (hΦ : @Continuous _ _ _ F.normTopology Φ) {P : Set (Desingularization.LogRegularModels.SeminormPoint k K)}
@@ -59,7 +59,7 @@ theorem continuousOn_of_finite_compact_cover (hv : NormalVarietyProperties k) (h
     exact Set.mem_iUnion.2 ⟨i, hx⟩
   · refine IsCompact.isClosed (Subtype.isCompact_iff.2 ?_)
     rw [Subtype.image_preimage_coe, Set.inter_eq_right.2 (hP i)]; exact hc i
-  · exact (hg i).comp continuous_subtype_val.continuousOn (fun x hx => hx)
+  · exact (hg i).comp continuous_subtypeVal.continuousOn (fun x hx => hx)
 
 theorem continuousOn_apply_of_mem_chart (hv : NormalVarietyProperties k) (hi : CoherentIdealProperties k) (hp : SeminormPointProperties k) (hm : NormalizedBlowupModelProperties k) (hs : TubePointsSeparatedByIdealNorms k) {j} {F : Desingularization.LogRegularModels.TorusInvariantPair k K j}
     {W : Desingularization.LogRegularModels.Model k K} {A : Subalgebra k K} {f : K} (hM : F.IsNormalizedBlowupModel W) (hA : Desingularization.LogRegularModels.IsAffineChart A) (hAW : Desingularization.LogRegularModels.spec A ⊆ W)
@@ -69,6 +69,6 @@ theorem continuousOn_apply_of_mem_chart (hv : NormalVarietyProperties k) (hi : C
   refine continuousOn_range_of_continuous_comp hv hi hm hs hc hr Set.inter_subset_left ?_
   have e : ((fun w : Desingularization.LogRegularModels.SeminormPoint k K => w.v f) ∘ fun v : normalizedSeminorms A S => toPoint v.2.1) = fun v => evalOrZero v.1 f :=
     funext fun v => toPoint_v_eq_evalOrZero v.2.1 hf
-  rw [e]; exact (continuous_evalOrZero f).comp continuous_subtype_val
+  rw [e]; exact (continuous_evalOrZero f).comp continuous_subtypeVal
 
 end Desingularization.SemistableReduction.BirationalAlgebra.TubeTopology

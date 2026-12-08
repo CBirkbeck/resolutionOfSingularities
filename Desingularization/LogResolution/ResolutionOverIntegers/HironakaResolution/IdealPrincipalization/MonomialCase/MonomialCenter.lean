@@ -782,8 +782,8 @@ theorem exists_isIrreducibleComponentOf_mem {Y : Scheme.{u}} (S : Set ↥Y) (x :
       rw [Set.mem_preimage, hq'eq]
       exact hqv
     obtain ⟨r, hrt, hru, hrv⟩ :=
-      ht (Subtype.val ⁻¹' u) (Subtype.val ⁻¹' v) (hu.preimage continuous_subtype_val)
-        (hv.preimage continuous_subtype_val) ⟨p', hp't, hp'u⟩ ⟨q', hq't, hq'v⟩
+      ht (Subtype.val ⁻¹' u) (Subtype.val ⁻¹' v) (hu.preimage continuous_subtypeVal)
+        (hv.preimage continuous_subtypeVal) ⟨p', hp't, hp'u⟩ ⟨q', hq't, hq'v⟩
     exact ⟨(r : ↥Y), ⟨r, hrt, rfl⟩, hru, hrv⟩
   have hirr : IsIrreducible (Subtype.val '' t) := ⟨⟨x, hxim⟩, hpre⟩
   have hmaxi : ∀ C' : Set ↥Y, IsIrreducible C' → Subtype.val '' t ⊆ C' → C' ⊆ S →

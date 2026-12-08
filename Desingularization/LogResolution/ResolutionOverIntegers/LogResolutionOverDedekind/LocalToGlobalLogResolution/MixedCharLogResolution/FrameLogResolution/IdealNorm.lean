@@ -58,7 +58,7 @@ theorem idealNorm_le_exp_mul_of_pullback_add_eq {X : PointSpace k K} {π a b : I
     obtain rfl := huniq R hR (TorsorLogResolution.TorusFrameDescent.isCentredAt_of_dominates hcT hd)
     exact hprod y hy
   have hEr : (E * B) ^ r = B ^ r * Real.exp (-1) ^ n := by
-    rw [mul_pow, ← Real.exp_nat_mul, ← Real.exp_nat_mul, mul_comm]
+    rw [mul_pow, ← Real.exp_natCast_mul, ← Real.exp_natCast_mul, mul_comm]
     congr 2
     have : (r : ℝ) ≠ 0 := by exact_mod_cast hr.ne'
     field_simp

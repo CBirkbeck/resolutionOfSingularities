@@ -265,7 +265,7 @@ theorem existsUniformWitnessGap_of_graphPointsFiniteSeparated {k : Type u} [Fiel
   have hdl' : Desingularization.NonarchimedeanAnalysis.Polydisc.MatrixDistanceLE G M T₁' T₂' c₂ := matrixDistanceLE_of_comp_isometry Hf.subtype hsub T₁' T₂' (by rw [hc1, hc2]; exact hdl)
   have hν : 0 < Real.exp (-δ) := Real.exp_pos _
   have hexp : (Real.exp (-δ))⁻¹ ^ (j * p ^ a) = Real.exp μ := by
-    rw [← Real.exp_neg, neg_neg, ← Real.exp_nat_mul]
+    rw [← Real.exp_neg, neg_neg, ← Real.exp_natCast_mul]
   have hbW : ∀ T ∈ ({T₁', T₂'} : Set (G.E →+* Hf)), ∀ x : Hf, ∃! zz : (Fin j → Fin (p ^ a)) → Hf,
       x = ∑ I, (∏ m, T (G.ψ (G.u m)) ^ (I m : ℕ)) * zz I ^ p ^ a ∧
         ∀ I, ‖zz I‖ ^ p ^ a ≤ Real.exp μ * ‖x‖ := by
@@ -557,7 +557,7 @@ theorem witnessSetIsClopenOfGapOfRigid_of_existsUltralimit {k : Type u} [Field k
     intro z U hUz hAU
     obtain ⟨D⟩ := nonempty_ultralimit hU hA (fun α : X => (Rz α).H) U
     have hz : Tendsto (fun α : X => α.1) (U : Filter X) (𝓝 z.1) :=
-      (continuous_subtype_val.tendsto z).mono_left hUz
+      (continuous_subtypeVal.tendsto z).mono_left hUz
     obtain ⟨α₀, hα₀⟩ := U.nonempty_of_mem hAU
     obtain ⟨e₀, -, T₀, -, hp₀, -⟩ := (hAiff α₀).1 hα₀
     have hN : (N : ℕ∞) ≠ 0 := by
@@ -578,7 +578,7 @@ theorem witnessSetIsClopenOfGapOfRigid_of_existsUltralimit {k : Type u} [Field k
     intro z hzA U hUz
     obtain ⟨D⟩ := nonempty_ultralimit hU hA (fun α : X => (Rz α).H) U
     have hz : Tendsto (fun α : X => α.1) (U : Filter X) (𝓝 z.1) :=
-      (continuous_subtype_val.tendsto z).mono_left hUz
+      (continuous_subtypeVal.tendsto z).mono_left hUz
     obtain ⟨R', hR'⟩ := hzA
     set Rl := limitRealization D hC hl0.le hz with hRl
     have hw := (hWI z.1 z.2).2 m₀ r M b c₁ R' Rl hR'

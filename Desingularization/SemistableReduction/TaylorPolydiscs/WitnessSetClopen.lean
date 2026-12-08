@@ -33,7 +33,7 @@ theorem witnessSetClopenOfGap_of_graphPointsFiniteSeparated {k : Type u} [Field 
     intro z U hUz hAU
     obtain ⟨D⟩ := nonempty_ultralimit hU hA (fun α : X => (Rz α).H) U
     have hz : Tendsto (fun α : X => α.1) (U : Filter X) (𝓝 z.1) :=
-      (continuous_subtype_val.tendsto z).mono_left hUz
+      (continuous_subtypeVal.tendsto z).mono_left hUz
     obtain ⟨α₀, hα₀⟩ := U.nonempty_of_mem hAU
     obtain ⟨e₀, -, T₀, -, hp₀, -⟩ := (hAiff α₀).1 hα₀
     have hN : (N : ℕ∞) ≠ 0 := by
@@ -54,7 +54,7 @@ theorem witnessSetClopenOfGap_of_graphPointsFiniteSeparated {k : Type u} [Field 
     intro z hzA U hUz
     obtain ⟨D⟩ := nonempty_ultralimit hU hA (fun α : X => (Rz α).H) U
     have hz : Tendsto (fun α : X => α.1) (U : Filter X) (𝓝 z.1) :=
-      (continuous_subtype_val.tendsto z).mono_left hUz
+      (continuous_subtypeVal.tendsto z).mono_left hUz
     obtain ⟨R', hR'⟩ := hzA
     have hw := (hWI z.1 z.2).2 m₀ r M b c₁ R' (D.limitRealization hC hl0.le hz) hR'
     choose f _ hfc hfb hfs using hFr.2.2

@@ -23,7 +23,7 @@ theorem idealNorm_commonValue_le_of_log_le (L : LocalAlgebraInputs k) (_ : NormC
   obtain ⟨R₀, hR₀, hc⟩ := hu.1.2.2
   rw [show D.B.idealNorm (principalIdeal D.lam) u = u.v D.lam from idealNorm_principalIdeal_eq_toFun L D.B.F.var hR₀ hc (D.lam_mono R₀ hR₀).1]
   have h1 : D.B.idealNorm D.B.F.π u = Real.exp (-1) := hu.2
-  rw [h1, ← Real.exp_nat_mul]
+  rw [h1, ← Real.exp_natCast_mul]
   have := (Real.log_le_iff_le_exp (D.commonValue_pos L hu.1)).1 hle
   refine this.trans (le_of_eq ?_)
   congr 1; push_cast; ring

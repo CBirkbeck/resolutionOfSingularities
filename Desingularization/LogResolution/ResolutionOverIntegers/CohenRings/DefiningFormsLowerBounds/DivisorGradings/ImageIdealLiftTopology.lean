@@ -54,7 +54,7 @@ theorem liftTopologyInduced_of_imageIdeal (hB : Desingularization.LogResolution.
     have heq : idealNorm FY.X J.1 ∘ g = idealNorm F.X (imageIdeal e J.1) ∘ Subtype.val := funext fun w0 =>
       idealNorm_image_eq hB hFN e J.2.1 (hg w0).2 (hg w0).1.1.1 (hg w0).1.1.2.2
     rw [heq]
-    refine Continuous.comp ?_ continuous_subtype_val
+    refine Continuous.comp ?_ continuous_subtypeVal
     exact continuous_iInf_dom (i := ⟨imageIdeal e J.1, hI K KY F FY e J.1 J.2.1 J.2.2, cosupportedIn_imageIdeal hB e J.2.1 J.2.2⟩)
       continuous_induced_dom
   have hO : IsOpen (g ⁻¹' UY) := hUY.preimage hgc

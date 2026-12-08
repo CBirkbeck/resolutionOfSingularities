@@ -47,7 +47,7 @@ theorem exists_isValuationSubalgebra_not_mem_spanIn (hB : ChartAxioms k) {R : Su
     have hxC : x / f ∈ adjoinQuotients R I f := Algebra.subset_adjoin (Or.inr ⟨x, hx, rfl⟩)
     have := valuation_lt_one_of_mem_nonUnitsIn hO (hgen ⟨x / f, hxC⟩ (Or.inl ⟨x, hx, rfl⟩))
     rw [map_div₀] at this
-    exact (div_lt_one₀ (zero_lt_iff.2 ((Valuation.ne_zero_iff _).2 f0))).1 this
+    exact (div_lt_one₀ (pos_iff_ne_zero.2 ((Valuation.ne_zero_iff _).2 f0))).1 this
   have := valuation_lt_pow_of_mem_span_pow hO le_rfl f0 hI 1 le_rfl f (by rw [pow_one]; exact hfO)
   rw [pow_one] at this
   exact lt_irrefl _ this

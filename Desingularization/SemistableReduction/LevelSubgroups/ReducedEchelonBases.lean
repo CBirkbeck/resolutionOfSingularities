@@ -26,7 +26,7 @@ theorem exists_reducedEchelonFamily_of_finset {κ : Type u} [Field κ] (S : Fins
     have hP'β : ∀ j, P'.coeff (β j) = 0 := by
       intro j
       simp only [hP', AddMonoidAlgebra.coeff_sub_apply, coeff_sum, AddMonoidAlgebra.coeff_smul_apply, hpiv, smul_eq_mul, mul_ite, mul_one,
-        mul_zero, Finset.sum_ite_eq', Finset.mem_univ, if_true, sub_self]
+        mul_zero, Finset.sum_ite_eq', Finset.mem_univ, ite_true, sub_self]
     have hP'mem : P' ∈ Submodule.span κ ((insert P S : Finset _) : Set (MvPolynomial (Fin m) κ)) :=
       Submodule.sub_mem _ hPmem
         (Submodule.sum_mem _ fun i _ => Submodule.smul_mem _ _ (hsub (hmem i)))

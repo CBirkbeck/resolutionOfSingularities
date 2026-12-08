@@ -110,7 +110,7 @@ theorem exists_specializes_of_mem_closure_image {Z X : Type*} [TopologicalSpace 
       b ∈ ((k : TopologicalSpace.Closeds B) : Set B) → z ⤳ (b : Z) := by
     rintro ⟨k, hk⟩
     have hirr : IsIrreducible (((↑) : B → Z) '' (k : Set B)) :=
-      (hS ⟨k, hk⟩).image _ continuous_subtype_val.continuousOn
+      (hS ⟨k, hk⟩).image _ continuous_subtypeVal.continuousOn
     obtain ⟨z, hz⟩ := QuasiSober.sober hirr.closure isClosed_closure
     have hzP : z ∈ P := by
       rw [hz.mem_open_set_iff hP]

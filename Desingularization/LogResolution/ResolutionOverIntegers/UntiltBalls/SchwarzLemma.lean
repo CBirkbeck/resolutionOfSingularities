@@ -200,7 +200,7 @@ theorem schwarzLemma_of_windowLemmaOpenBall (V : PerfectCompleteValuation p O) (
   rcases (zero_le (a := min s 1)).eq_or_lt with hs0 | hs0
   · have := hball' ε ψ hψ hrad
     rw [← hs0] at this
-    rw [le_zero_iff.mp this, zero_mul]; exact zero_le
+    rw [nonpos_iff_eq_zero.mp this, zero_mul]; exact zero_le
   obtain ⟨a, ha⟩ := V.exists_val (min s 1) hs0 (min_le_right _ _)
   have ha0 : a ≠ 0 := by rintro rfl; rw [map_zero] at ha; exact hs0.ne ha
   have hmem := hR π₀ ρ h f a hπ ha0 hρ0
@@ -217,8 +217,8 @@ theorem schwarzLemma_of_windowLemmaOpenBall (V : PerfectCompleteValuation p O) (
   have hβ₀r : ballRadius V β₀ ≤ 0 := by
     have := mul_ballRadius_le_ballRadius V ρ (hρ ▸ hr0) 0 β₀ hβ₀
     rw [hrad0, hρ] at this
-    exact le_zero_iff.mpr ((mul_eq_zero.mp (le_zero_iff.mp this)).resolve_left hr0.ne')
-  have hP0 := le_zero_iff.mp ((untiltNorm_le_ballRadius_of_constantCoeff_eq_zero V hN hE hU _ dP β₀ ψ₀' hψ₀' _ hG).trans hβ₀r)
+    exact nonpos_iff_eq_zero.mpr ((mul_eq_zero.mp (nonpos_iff_eq_zero.mp this)).resolve_left hr0.ne')
+  have hP0 := nonpos_iff_eq_zero.mp ((untiltNorm_le_ballRadius_of_constantCoeff_eq_zero V hN hE hU _ dP β₀ ψ₀' hψ₀' _ hG).trans hβ₀r)
   have hPg : untiltNorm V (ψ₀ (distinguishedPowerSeries π₀ h)) (ψ₀' g) = untiltNorm V (ψ₀ (distinguishedPowerSeries π₀ h)) (constantCoeff g) :=
     hcongP _ _ (by rw [hsplit ψ₀', add_sub_cancel_left]; exact hzeroP _ |>.mp hP0)
   have hQg : untiltNorm V (ψ (distinguishedPowerSeries π₀ h)) (ψ' g) ≤

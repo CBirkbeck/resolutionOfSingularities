@@ -135,7 +135,7 @@ theorem separatedOfSeparatedAtOne_of_finiteSeparableCommonZeros {k : Type u} [Fi
   have hs1 : 1 < s := by
     rw [hs_def, ← Real.exp_zero]; exact Real.exp_lt_exp.mpr (by positivity)
   have hsm : s ^ m₀ < Real.exp t₀ := by
-    rw [hs_def, ← Real.exp_nat_mul]
+    rw [hs_def, ← Real.exp_natCast_mul]
     apply Real.exp_lt_exp.mpr
     rw [mul_div_assoc', div_lt_iff₀ (by positivity)]
     nlinarith

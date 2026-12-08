@@ -141,7 +141,7 @@ theorem exists_isLastDominantIndex_powerSeries {r : ℝ≥0} (hr : 0 < r) (hr1 :
     push Not at h
     exact hF (PowerSeries.ext (by simpa using h))
   have hc : 0 < w (PowerSeries.coeff i0 F) * r ^ i0 :=
-    mul_pos (by simpa [zero_lt_iff] using hi0) (pow_pos hr _)
+    mul_pos (by simpa [pos_iff_ne_zero] using hi0) (pow_pos hr _)
   obtain ⟨N, hN⟩ := exists_pow_lt_of_lt_one hc hr1
   obtain ⟨n, h0, h2, h3⟩ := exists_last_index_of_max (fun i => w (PowerSeries.coeff i F) * r ^ i) i0 N hc
     (fun i hi => by

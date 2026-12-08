@@ -232,7 +232,7 @@ theorem nearOnWallExtendsToBand_of_familyProperties (L : CommutativeAlgebraHypot
     have hπw : A.idealNorm A.F.π w = Real.exp (-1) := hπ.symm.trans hu.2
     have e1 : C.idealNorm (pullbackIdeal i A.space (powIdeal A.F.π (2 * M₀ + M))) u =
         Real.exp (-(2 * M₀ + M : ℝ)) := by
-      rw [hn _ hidl, TubeGluing.idealNorm_powIdeal L A.F.idl hw, hπw, ← Real.exp_nat_mul]
+      rw [hn _ hidl, TubeGluing.idealNorm_powIdeal L A.F.idl hw, hπw, ← Real.exp_natCast_mul]
       congr 1
       push_cast
       ring

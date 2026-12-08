@@ -472,8 +472,8 @@ theorem gaussExtensionIsometricEmbedding : GaussExtensionIsometricEmbedding.{u} 
   let i : L →+* L.topologicalClosure := Subfield.inclusion (Subfield.le_topologicalClosure L)
   have ue : IsUniformInducing i := by
     have h : IsUniformInducing ((Subtype.val : L.topologicalClosure → A) ∘ i) :=
-      isUniformEmbedding_subtype_val.isUniformInducing
-    exact (isUniformEmbedding_subtype_val.isUniformInducing).of_comp_iff.1 h
+      isUniformEmbedding_subtypeVal.isUniformInducing
+    exact (isUniformEmbedding_subtypeVal.isUniformInducing).of_comp_iff.1 h
   have dr : DenseRange i := by
     intro y
     rw [Topology.IsInducing.subtypeVal.closure_eq_preimage_closure_image]
@@ -487,7 +487,7 @@ theorem gaussExtensionIsometricEmbedding : GaussExtensionIsometricEmbedding.{u} 
     (ue.isDenseInducing dr).extend_eq hf.continuous z
   refine ⟨IsDenseInducing.extendRingHom ue dr hf, fun y => ⟨?_, fun x hx => ?_, fun a ha => ?_⟩⟩
   · refine DenseRange.induction_on dr y (isClosed_eq (continuous_norm.comp hcont)
-      (continuous_norm.comp continuous_subtype_val)) fun z => ?_
+      (continuous_norm.comp continuous_subtypeVal)) fun z => ?_
     rw [hext]; exact hψn z
   · have hxL : (x : A) ∈ L := (le_sup_left : K ≤ L) x.2
     have hy : y = i ⟨x, hxL⟩ := Subtype.ext hx
@@ -822,7 +822,7 @@ theorem existsTriangularApproxInClosureSup_of_existsGaussGenerators (hCh : CharP
     LinearSubstitutionUnitNorm.isWoundLinearSubstDiagonalIff gaussExtensionIsometricEmbedding K₂ hcl π' hπ'n hG tK2 htK2B htO hTransferBound hTOr A hAd hAt hZC' F' r x'' hF'K hx'' hF'1 hmax
     hinj hdens I₂ hI₂ hWd
   refine ⟨A''.map Y.T.K'.subtype, fun a l => ?_, fun a l h => ?_, fun a => ?_, ?_⟩
-  · have h1 := image_closure_subset_closure_image continuous_subtype_val ⟨A'' a l, hmem a l, rfl⟩
+  · have h1 := image_closure_subset_closure_image continuous_subtypeVal ⟨A'' a l, hmem a l, rfl⟩
     refine closure_mono ?_ h1
     rintro _ ⟨x, hx, rfl⟩
     have hx' : Y.T.K'.subtype x ∈ (K₂ ⊔ Subfield.closure (Set.range fun a => ((π' a : Y.T.K'ˣ) : Y.T.K'))).map

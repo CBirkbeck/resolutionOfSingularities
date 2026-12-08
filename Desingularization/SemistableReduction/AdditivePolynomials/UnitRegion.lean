@@ -49,7 +49,7 @@ theorem isClopen_unitRegion (hOm : ExistsWeightedGaussCompletion.{u} p) (hAmb : 
     have h1 : Real.exp (-μ₁) ^ I.degree ≤ Real.exp (-μ₁) ^ N :=
       pow_le_pow_of_le_one (Real.exp_pos _).le (Real.exp_le_one_iff.mpr (by linarith)) hI.le
     have h2 : Real.exp (-μ₁) ^ N ≤ B⁻¹ := by
-      rw [← Real.exp_nat_mul, ← Real.exp_log (by linarith : (0:ℝ) < B), ← Real.exp_neg,
+      rw [← Real.exp_natCast_mul, ← Real.exp_log (by linarith : (0:ℝ) < B), ← Real.exp_neg,
         Real.exp_le_exp, ← hL]
       have : L / μ₁ ≤ N := Nat.le_ceil _
       rw [div_le_iff₀ hμ₁] at this
@@ -98,7 +98,7 @@ theorem isClopen_unitRegion (hOm : ExistsWeightedGaussCompletion.{u} p) (hAmb : 
   have hpre : ((↑) ⁻¹' S.unitRegion : Set (tensorSpectrum Kc Kb Kb)) = (↑) ⁻¹' V := by
     ext ⟨x, hx⟩
     exact heq x hx
-  exact ⟨hUc.preimage continuous_subtype_val, hpre ▸ hVo.preimage continuous_subtype_val⟩
+  exact ⟨hUc.preimage continuous_subtypeVal, hpre ▸ hVo.preimage continuous_subtypeVal⟩
 
 end TensorWindowData
 

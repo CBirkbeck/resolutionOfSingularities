@@ -44,7 +44,7 @@ theorem apply_mem_of_isClosed_of_isAdmissible {κ : Type u} [Field κ] {A : Type
     have hs : Summable fun d : Fin (P.n l) →₀ ℕ =>
         π' (algebraMap κ A (P.φ l d)) * ∏ i, y' (P.arg l i) ^ d i :=
       Desingularization.LogResolution.ThickLocalUniformization.CoefficientNormBounds.summable_mul_prod_pow_of_norm_le θn.2 (by exact_mod_cast hθ1) _ (fun d => hπ'.1 _) _ hθi
-    have key := (hs.hasSum.map E.subtype continuous_subtype_val).tsum_eq
+    have key := (hs.hasSum.map E.subtype continuous_subtypeVal).tsum_eq
     unfold Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.HenselianFunctions.ImplicitPresentation.seriesValue
     refine Eq.trans ?_ key
     congr 1

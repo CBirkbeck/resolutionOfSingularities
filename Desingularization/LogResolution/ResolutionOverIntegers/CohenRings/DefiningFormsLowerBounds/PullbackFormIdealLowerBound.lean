@@ -153,7 +153,7 @@ theorem pullbackFormIdealLowerBound_of_lowerBoundAtUntiltPoint (hCF : FormIdealN
       have he0 : 0 ≤ Real.exp (-1) := (Real.exp_pos _).le
       have h2 : Real.exp (-1) ^ (A + 1) ≤ Real.exp (-1) ^ (a' b + 1) := pow_le_pow_of_le_one he0 he1 (by omega)
       have h3 : Real.exp (-1) ^ m₀ ≤ δ₀ := by
-        rw [← Real.exp_nat_mul]; refine le_of_lt (lt_of_eq_of_lt ?_ hm₀); ring_nf
+        rw [← Real.exp_natCast_mul]; refine le_of_lt (lt_of_eq_of_lt ?_ hm₀); ring_nf
       rw [pow_add]
       calc Real.exp (-1) ^ (A + 1) * Real.exp (-1) ^ m₀ ≤ Real.exp (-1) ^ (a' b + 1) * δ₀ :=
             mul_le_mul h2 h3 (pow_nonneg he0 _) (pow_nonneg he0 _)

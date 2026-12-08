@@ -97,7 +97,7 @@ theorem exists_forall_div_mem_of_isValuationSubalgebra {N : ℕ} (s : Fin (N + 1
   have : s i / s c ∈ V := by
     rw [← ValuationSubring.valuation_le_one_iff, map_div₀]
     have hne : V.valuation (s c) ≠ 0 := by simp [hs c]
-    exact (div_le_one₀ (zero_lt_iff.2 hne)).2 (hc i (Finset.mem_univ _))
+    exact (div_le_one₀ (pos_iff_ne_zero.2 hne)).2 (hc i (Finset.mem_univ _))
   exact this
 
 theorem eq_of_dominates_of_mem_projectiveClosure (hB : ChartAxioms k) {N : ℕ} {s : Fin (N + 1) → K} (hs : ∀ a, s a ≠ 0) {R R' O : Subalgebra k K}

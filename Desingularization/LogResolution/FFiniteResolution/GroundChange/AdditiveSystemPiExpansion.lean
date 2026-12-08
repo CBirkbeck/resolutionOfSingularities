@@ -718,7 +718,7 @@ theorem false_of_one_lt_norm_piSum_sub_eval (hlead : S.HasLeadingMonomial) {N c 
       set ω : ι → ℤ := P • t.1 - (sk k').1 with hωdef
       have hwt : S.weight t ^ P = S.weight (sk k') := by rw [(hP k').2.1 l t ht, hwk k']
       have hzω : ‖zpowMonomial S.x ω‖ = Real.exp ((sk k').2 - (p : ℝ) ^ d l * t.2) := by
-        rw [S.weight_eq, S.weight_eq, mul_pow, ← Real.exp_nat_mul] at hwt
+        rw [S.weight_eq, S.weight_eq, mul_pow, ← Real.exp_natCast_mul] at hwt
         rw [hωdef, zpowMonomial_sub _ S.hx0, zpowMonomial_nsmul _ S.hx0, norm_div, norm_pow, Real.exp_sub]
         have hz0 : ‖zpowMonomial S.x (sk k').1‖ ≠ 0 := norm_ne_zero_iff.mpr (zpowMonomial_ne_zero _ S.hx0 _)
         rw [div_eq_div_iff hz0 (Real.exp_pos _).ne']

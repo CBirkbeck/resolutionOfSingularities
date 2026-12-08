@@ -57,7 +57,7 @@ theorem minpoly_coeff_memTateAlgebra_of_isometry {P H : Type u} [NormedField P] 
     have : CompleteSpace KK := hKK.completeSpace_coe
     have hcl : IsClosed {z : KK | (z : P) ∈ Kc} := by
       have : IsClosed (Kc : Set P) := by rw [hKc]; exact isClosed_closure
-      exact this.preimage continuous_subtype_val
+      exact this.preimage continuous_subtypeVal
     exact ((hiso.isUniformInducing.isComplete_iff).2 hcl.isComplete).isClosed
   have hsurj : ∀ z ∈ KcH, ∃ x : KK, (x : P) ∈ Kc ∧ φ x = z := fun z hz => by
     rw [← SetLike.mem_coe, hKcH] at hz

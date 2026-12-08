@@ -87,7 +87,7 @@ theorem exists_not_linearIndependent_of_residueFieldFiniteOverGauss [Fact p.Prim
   have : CharP K p := (RingHom.charP_iff_charP (η : K →+* P) p).2 inferInstance
   have hK'c : IsClosed ((T.K'.comap T.KK.subtype : Subfield T.KK) : Set T.KK) := by
     have : CompleteSpace T.K' := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete T.sph
-    exact (completeSpace_coe_iff_isComplete.1 inferInstance).isClosed.preimage continuous_subtype_val
+    exact (completeSpace_coe_iff_isComplete.1 inferInstance).isClosed.preimage continuous_subtypeVal
   have hGE : IsGaussVariables (T.K'.comap T.KK.subtype) wK := by
     refine ⟨hw1, fun Q hQ I => ?_⟩
     have h1 := hG.2 (MvPolynomial.map T.KK.subtype Q) (fun J => by rw [MvPolynomial.coeff_map]; exact hQ J) I

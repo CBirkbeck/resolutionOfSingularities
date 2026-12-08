@@ -98,7 +98,7 @@ theorem existsWitnessGap_of_graphPointsFiniteSeparated {k : Type u} [Field k] {p
   have hdl' : Desingularization.NonarchimedeanAnalysis.Polydisc.MatrixDistanceLE G M T₁' T₂' c₂ := distLe_of_distLe_comp_isometry Hf.subtype hsub T₁' T₂' (by rw [hc1, hc2]; exact hdl)
   have hν : 0 < Real.exp (-δ) := Real.exp_pos _
   have hexp : (Real.exp (-δ))⁻¹ ^ (j * p ^ a) = Real.exp μ := by
-    rw [← Real.exp_neg, neg_neg, ← Real.exp_nat_mul]
+    rw [← Real.exp_neg, neg_neg, ← Real.exp_natCast_mul]
   have hbW : ∀ T ∈ ({T₁', T₂'} : Set (G.E →+* Hf)), ∀ x : Hf, ∃! zz : (Fin j → Fin (p ^ a)) → Hf,
       x = ∑ I, (∏ m, T (G.ψ (G.u m)) ^ (I m : ℕ)) * zz I ^ p ^ a ∧
         ∀ I, ‖zz I‖ ^ p ^ a ≤ Real.exp μ * ‖x‖ := by

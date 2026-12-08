@@ -11,7 +11,7 @@ theorem groundField_le_chartRing (j : 𝒜.ι) : 𝒜.gr.toSubring ≤ 𝒜.R j 
 theorem valuation_eq_one_of_forall_le_one {γ : Subfield K} (h : ∀ c ∈ γ, v c ≤ 1) : ∀ c ∈ γ, c ≠ 0 → v c = 1 := fun c hc h0 => by
   refine le_antisymm (h c hc) ?_
   have h1 := h _ (γ.inv_mem hc)
-  have hv : 0 < v c := zero_lt_iff.2 ((map_ne_zero v).2 h0)
+  have hv : 0 < v c := pos_iff_ne_zero.2 ((map_ne_zero v).2 h0)
   rwa [map_inv₀, inv_le_one₀ hv] at h1
 
 theorem valuation_eq_one_of_mem_groundField (j : 𝒜.ι) : ∀ c ∈ 𝒜.gr, c ≠ 0 → v c = 1 := valuation_eq_one_of_forall_le_one fun c hc => 𝒜.R_le j (𝒜.gr_mem j c hc)

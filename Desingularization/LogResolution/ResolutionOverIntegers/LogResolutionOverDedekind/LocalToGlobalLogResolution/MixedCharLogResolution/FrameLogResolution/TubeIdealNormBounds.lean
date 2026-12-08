@@ -84,7 +84,7 @@ theorem exists_forall_le_exp_not_mem_of_isCompact {α : Type*} [TopologicalSpace
     exact ⟨⟨x, hxS⟩, hanti hν' ((hmt _ _).2 ⟨hxC, hxf⟩)⟩
   have hcl : ∀ ν, IsClosed (t ν) := by
     intro ν
-    refine (hC.preimage continuous_subtype_val).inter (isClosed_biInter fun i hi => ?_)
+    refine (hC.preimage continuous_subtypeVal).inter (isClosed_biInter fun i hi => ?_)
     exact isClosed_le (continuousOn_iff_continuous_domRestrict.1 (hf i hi)) continuous_const
   obtain ⟨x, hx⟩ := IsCompact.nonempty_iInter_of_directed_nonempty_isCompact_isClosed t
     hanti.directed_ge hne (fun ν => (hcl ν).isCompact) hcl

@@ -55,7 +55,7 @@ theorem reductionConstant_of_existsFrameOverEtaleExtension {p : ℕ} [Fact p.Pri
           ((le_sup_left : Z.F.P.map Z.K'.subtype ≤ Z.F.P.map Z.K'.subtype ⊔ Z.L)
             (Subfield.mem_map.2 ⟨w, hw, rfl⟩))
       · rintro _ ⟨i, rfl⟩; exact Subfield.mem_comap.2 (Z.s_mem i)
-    exact map_mem_closure continuous_subtype_val hz' fun w hw => Subfield.mem_comap.1 (hle hw)
+    exact map_mem_closure continuous_subtypeVal hz' fun w hw => Subfield.mem_comap.1 (hle hw)
   let φ : Z.Kc →+* Z.compositum.topologicalClosure :=
     { toFun := fun z => ⟨((z : Z.K') : KK), hKc z z.2⟩, map_one' := rfl, map_mul' := fun _ _ => rfl,
       map_zero' := rfl, map_add' := fun _ _ => rfl }

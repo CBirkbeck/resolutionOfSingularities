@@ -655,7 +655,7 @@ theorem existsClosedSeparableSimpleExtensionPairs_of_pairAgreement (hCh : CharPB
     rw [e]
     have hc2 : IsClosed ((((Ep ⊔ Subfield.closure {θ}) ⊓ Y.T.K' : Subfield P)) : Set P) := by
       rw [Subfield.coe_inf]; exact hcl.inter hKcl
-    exact hc2.preimage continuous_subtype_val
+    exact hc2.preimage continuous_subtypeVal
   refine ⟨θ₁, hsep₁, hcl₁, ?_⟩
   intro Ω _ _ ι₁ ι₂ hiso hag
   let kK : k →+* Y.T.K' := (algebraMap k P).codRestrict Y.T.K' fun c => Y.T.le₁ (Y.T.P₀_k c)
@@ -876,7 +876,7 @@ theorem existsSeparablePairsOfTrivialNorm_of_separablePairAgreement (hCh : CharP
   have hK1Ncl : IsClosed (K1N : Set Nc) := by
     have e : (K1N : Set Nc) = Subtype.val ⁻¹' (((Eplus ⊔ Subfield.closure {θ}) ⊓ Nc : Subfield P) : Set P) := by
       ext x; exact hK1Nmem x
-    rw [e]; exact hK1Pcl.preimage continuous_subtype_val
+    rw [e]; exact hK1Pcl.preimage continuous_subtypeVal
   obtain ⟨es, tB, hpbB, hopbB⟩ := hPB K P v G η n t s e' j hj hη hF hsj Y he hjs B hB hBt
   let fK : Y.T.K' →+* K'N := (Y.T.K'.subtype.codRestrict Nc fun x => hKNc x.2).codRestrict K'N fun x => x.2
   have hfKs : Function.Surjective fK := fun y => ⟨⟨((y : Nc) : P), y.2⟩, rfl⟩
@@ -914,7 +914,7 @@ theorem existsSeparablePairsOfTrivialNorm_of_separablePairAgreement (hCh : CharP
     obtain ⟨w, hw, rfl⟩ := hw'
     exact ⟨w, hw, by rw [← dist_eq_norm]; exact hd⟩
   obtain ⟨C1, hC1K, hC1fd, hC1sep, hC1eq⟩ := LaurentLeadingTerm.separableExtOfLaurentClosureIsLaurentOfNormSurjective p Nc K'N CN TN es (fun i => RingEquiv.ofBijective fB hfBb (tB i))
-    (fun i => fK (tB i)) (hKcl.preimage continuous_subtype_val) hval (fun x hx => hEpK hx) hCtriv hpbN
+    (fun i => fK (tB i)) (hKcl.preimage continuous_subtypeVal) hval (fun x hx => hEpK hx) hCtriv hpbN
     (fun i => rfl) hopbN hT0 hT1 hGN hD EN rfl K1N hK1Ncl hfd hsepK
   obtain ⟨α, hα⟩ := Field.exists_primitive_element CN C1
   have hαC1 : IntermediateField.adjoin CN {(α : Nc)} = C1 := by
@@ -973,7 +973,7 @@ theorem existsSeparablePairsOfTrivialNorm_of_separablePairAgreement (hCh : CharP
         exact hagK θ₁ ((le_sup_right : Subfield.closure {θ₁} ≤ _) (Subfield.subset_closure rfl))
     exact this hx'
   have hφc : ∀ φ : P →+* Q, (∀ x, ‖φ x‖ = ‖x‖) → Continuous (φ.comp Nc.subtype) := fun φ h =>
-    (AddMonoidHomClass.isometry_of_norm φ h).continuous.comp continuous_subtype_val
+    (AddMonoidHomClass.isometry_of_norm φ h).continuous.comp continuous_subtypeVal
   have heqLcl : IsClosed (eqL : Set Nc) :=
     isClosed_eq (hφc φ₁ fun x => (hφ x).1) (hφc φ₂ fun x => (hφ x).2)
   have hK1L : ∀ x : Nc, x ∈ K1N → φ₁ x = φ₂ x := by

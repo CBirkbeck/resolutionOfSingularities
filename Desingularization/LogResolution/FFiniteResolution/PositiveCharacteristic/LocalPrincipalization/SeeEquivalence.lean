@@ -16,10 +16,10 @@ theorem exists_pow_mul_exp_neg_one_pow_between {x y : ℝ} (hx : 0 < x) (hxy : x
   have e : ((m.toNat : ℕ) : ℝ) - ((-m).toNat : ℕ) = m := by exact_mod_cast Int.toNat_sub_toNat_neg m
   refine ⟨N, m.toNat, (-m).toNat, ?_, ?_⟩
   · rw [← Real.exp_log hx]
-    simp only [← Real.exp_nat_mul, ← Real.exp_add, Real.exp_le_exp]
+    simp only [← Real.exp_natCast_mul, ← Real.exp_add, Real.exp_le_exp]
     nlinarith
   · rw [← Real.exp_log (hx.trans hxy)]
-    simp only [← Real.exp_nat_mul, ← Real.exp_add, Real.exp_le_exp]
+    simp only [← Real.exp_natCast_mul, ← Real.exp_add, Real.exp_le_exp]
     nlinarith
 
 def BoundsSameAdmissibleIdeals (F : TorusVarietyWithBoundary k K j) (I I' : IdealSheaf k K) (w : SeminormPoint k K) : Prop := ∀ J, F.IsAdmissibleIdeal F.X J → (ModelControlsIdealAt F I J w ↔ ModelControlsIdealAt F I' J w)

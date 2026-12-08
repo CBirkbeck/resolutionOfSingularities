@@ -40,7 +40,7 @@ theorem extension_mapsTo_closure (S T : Subfield K) (hTS : T ≤ S) (E : topolog
     refine closure_mono ?_ hz
     intro y hy
     exact ⟨⟨y, le_topologicalClosure S (hTS hy)⟩, hy, rfl⟩
-  have hc : Continuous fun w : topologicalClosure S => (E w : K) := continuous_subtype_val.comp hE
+  have hc : Continuous fun w : topologicalClosure S => (E w : K) := continuous_subtypeVal.comp hE
   have hmem := (hc.continuousWithinAt (s := A)).mem_closure_image hzA
   refine closure_mono ?_ hmem
   rintro _ ⟨w, hw, rfl⟩

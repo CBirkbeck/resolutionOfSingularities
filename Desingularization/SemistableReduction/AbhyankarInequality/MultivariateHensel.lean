@@ -49,7 +49,7 @@ theorem eq_of_isRoot_of_sub_lt_det_jacobian (G : Fin n → MvPolynomial (Fin n) 
     exact absurd hsup (not_le.2 this)
   funext j
   have := hδd j
-  rw [hd0, le_zero_iff, Valuation.zero_iff, hδ, Pi.sub_apply, sub_eq_zero] at this
+  rw [hd0, nonpos_iff_eq_zero, Valuation.zero_iff, hδ, Pi.sub_apply, sub_eq_zero] at this
   exact this
 
 end Desingularization.SemistableReduction.ImmediateExtensions.MultivariateHensel

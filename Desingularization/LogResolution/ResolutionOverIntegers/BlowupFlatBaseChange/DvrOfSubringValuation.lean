@@ -100,7 +100,7 @@ theorem succ_le_length_quotient_span_of_lt_valuation_chain (hdim : ∀ q : Ideal
     intro i hi
     simp only [c, dite_eq_left hi, ← he i hi, map_mul]
   have hvd : 0 < v (d : K) := by
-    rw [zero_lt_iff, Valuation.ne_zero_iff]
+    rw [pos_iff_ne_zero, Valuation.ne_zero_iff]
     exact fun h => hd (Subtype.ext h)
   refine succ_le_length_quotient_span_of_mul_lt_valuation_chain hdim hv x hx r c ?_ ?_
   · intro i hi
@@ -134,10 +134,10 @@ theorem isDiscreteValuationRing_of_subring_le (hdim : ∀ q : Ideal C, q.IsPrime
     obtain ⟨L, hL⟩ := ENat.ne_top_iff_exists.mp (length_quotient_ne_top_of_ne_bot hdim hne)
     exact ⟨L, hL.symm⟩
   obtain ⟨y, hy0, hy1⟩ := hy
-  have hvy0 : 0 < v y := by rw [zero_lt_iff, Valuation.ne_zero_iff]; exact hy0
+  have hvy0 : 0 < v y := by rw [pos_iff_ne_zero, Valuation.ne_zero_iff]; exact hy0
   obtain ⟨a0, ha0, hva0⟩ := hnum y hy0
   have hva0pos : 0 < v (a0 : K) := by
-    rw [zero_lt_iff, Valuation.ne_zero_iff]; exact fun h => ha0 (Subtype.ext h)
+    rw [pos_iff_ne_zero, Valuation.ne_zero_iff]; exact fun h => ha0 (Subtype.ext h)
   have hx0 : a0 * a0 ≠ 0 := mul_ne_zero ha0 ha0
   have hvx0 : v ((a0 * a0 : C) : K) < v y := by
     calc v ((a0 * a0 : C) : K) = v (a0 : K) * v (a0 : K) := by rw [Subring.coe_mul, map_mul]

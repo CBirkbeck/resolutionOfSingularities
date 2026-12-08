@@ -73,7 +73,7 @@ theorem existsOpenNormPowLtIdealNorm : Desingularization.LogResolution.Existence
     exact ⟨rfl, rfl⟩
   have hL : ∀ w' ∈ FY.normSphere, idealNorm FY.X FY.π w' ^ M = Real.exp (-(M : ℝ)) := by
     intro w' hw'
-    rw [hw'.2, ← Real.exp_nat_mul]; congr 1; ring
+    rw [hw'.2, ← Real.exp_natCast_mul]; congr 1; ring
   refine ⟨M, hMpos, idealNorm FY.X (idealAdd (idealPow FY.π M) FN.π) ⁻¹' Set.Ioi (Real.exp (-(M : ℝ))),
     hcont.isOpen_preimage _ isOpen_Ioi, ?_, ?_⟩
   · change Real.exp (-(M : ℝ)) < idealNorm FY.X (idealAdd (idealPow FY.π M) FN.π) w

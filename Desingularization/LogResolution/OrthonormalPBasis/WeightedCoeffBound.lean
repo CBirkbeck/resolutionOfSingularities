@@ -42,7 +42,7 @@ theorem weightedCoeffBounded_of_windowEstimate {E Kb Ω : Type u} [NormedField E
     refine iSup_weighted_coeff_norm_eq_of_le_constantCoeff _ _ ?_ (fun I => by rw [coeff_map, hι]; exact htay y I) hr0.le hr1
     rw [coeff_map, hι, coeff_zero_eq_constantCoeff_apply, htay0]
   have hfac : r⁻¹ ^ (n * p) = Real.exp (n * p * μ) := by
-    rw [hr, Real.exp_neg, inv_inv, ← Real.exp_nat_mul]
+    rw [hr, Real.exp_neg, inv_inv, ← Real.exp_natCast_mul]
     push_cast; ring_nf
   have hapb : ∀ (ι : Kb →+* Ω) (hι : ∀ x, ‖ι x‖ = ‖x‖),
       IsAlmostOrthonormalPBasis p (Sum.elim (fun s => ((ψ.comp (boundedTaylorMap tay htay ι hι)).comp T) (F.u s))

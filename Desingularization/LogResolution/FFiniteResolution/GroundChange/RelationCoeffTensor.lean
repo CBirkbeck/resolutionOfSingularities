@@ -609,7 +609,7 @@ theorem exists_isometric_pair_areLinkedOnGround (hOm : ExistsGaussNormFieldBound
   have iso₂ : ∀ y, ‖(ψ.comp Φ₂) y‖ = ‖y‖ := S.norm_comp_apply_eq_of_norm_coeff_eq_taylor ψ r hψ hr0.le hr1.le Φ₂
     (fun y => by rw [hΦ₂, coeff_zero_rescaledBoundedTaylorEmbedding, h₂, S.hj]) (fun y I => S.norm_coeff_rescaledBoundedTaylorEmbedding ι₁ ι₂ h₁ h₂ y I)
   have hfac : r⁻¹ ^ (S.F.j * p) = Real.exp (S.F.j * p * μ) := by
-    rw [hr, Real.exp_neg, inv_inv, ← Real.exp_nat_mul]
+    rw [hr, Real.exp_neg, inv_inv, ← Real.exp_natCast_mul]
     push_cast; ring_nf
   have hfe : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p (fun s => S.F.u (Equiv.sumEmpty (Fin S.F.j) (Fin 0) s)) := isOrthonormalPBasis_comp_equiv _ _ S.F.opb
   have hse : ∀ (T : E →+* H), Sum.elim (fun s => T (S.F.u s)) (Fin.elim0 : Fin 0 → H) =
@@ -892,7 +892,7 @@ theorem isClopen_preimage_normalizedTensorSet (hOm : ExistsGaussNormFieldBounded
     have h1 : Real.exp (-μ₁) ^ I.degree ≤ Real.exp (-μ₁) ^ Nd :=
       pow_le_pow_of_le_one (Real.exp_pos _).le (Real.exp_le_one_iff.mpr (by linarith)) hI.le
     have h2 : Real.exp (-μ₁) ^ Nd ≤ B'⁻¹ := by
-      rw [← Real.exp_nat_mul, ← Real.exp_log (by linarith : (0:ℝ) < B'), ← Real.exp_neg,
+      rw [← Real.exp_natCast_mul, ← Real.exp_log (by linarith : (0:ℝ) < B'), ← Real.exp_neg,
         Real.exp_le_exp, ← hL']
       have : L' / μ₁ ≤ Nd := Nat.le_ceil _
       rw [div_le_iff₀ hμ₁] at this
@@ -972,7 +972,7 @@ theorem isClopen_preimage_normalizedTensorSet (hOm : ExistsGaussNormFieldBounded
   have hpre : ((↑) ⁻¹' S.normalizedTensorSet : Set (tensorSpectrum Kc N N)) = (↑) ⁻¹' (V1 ∩ V2) := by
     ext ⟨x, hx⟩
     exact heq x hx
-  exact ⟨hUc.preimage continuous_subtype_val, hpre ▸ hVo.preimage continuous_subtype_val⟩
+  exact ⟨hUc.preimage continuous_subtypeVal, hpre ▸ hVo.preimage continuous_subtypeVal⟩
 
 end FrameTaylorData
 

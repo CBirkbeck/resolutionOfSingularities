@@ -13,7 +13,7 @@ variable {Λ : Type u} [CommRing Λ] {p e m : ℕ} {t : Fin m → Λ}
 
 theorem idealNorm_pow_of_mem_normSphere (S : EmbeddedPointData Λ p e t) {w₀ : LocalSeminorm Λ S.K} (h : w₀ ∈ S.F.normSphere) (n : ℕ) :
     idealNorm S.F.X S.F.π w₀ ^ n = Real.exp (-(n : ℝ)) := by
-  rw [h.2, ← Real.exp_nat_mul]
+  rw [h.2, ← Real.exp_natCast_mul]
   ring_nf
 
 theorem coordinates_ne_zero (S : EmbeddedPointData Λ p e t) (a : Fin (S.N + 1)) : S.s a ≠ 0 := S.isOpenInProjectiveSpace.1 a

@@ -1125,7 +1125,7 @@ theorem hasPairApproximation_of_isPBasis (p : ℕ) [Fact p.Prime] (hGaussSection
   have hclK : IsClosed (K₂ι : Set NT) := by
     rw [hK₂ι, Subfield.coe_map]
     exact (hιiso.isUniformInducing.isComplete_iff.2 hcl.isComplete).isClosed
-  have hcl' : IsClosed (K₂' : Set closureSubfield) := hclK.preimage continuous_subtype_val
+  have hcl' : IsClosed (K₂' : Set closureSubfield) := hclK.preimage continuous_subtypeVal
   let π' : Multiplicative ℝ →* closureSubfieldˣ :=
     { toFun := fun a => Units.mk0 (⟨((π a : NTˣ) : NT), hπKT a⟩ : closureSubfield)
         (fun h => (π a).ne_zero (congrArg Subtype.val h))

@@ -30,7 +30,7 @@ theorem hausdorff_of_subset_normSphere (hv : VarietyProperties k) (hi : IdealShe
     (hS : S ⊆ F.normSphere) : @T2Space S (@instTopologicalSpaceSubtype _ _ F.topology) := by
   let := F.topology
   exact T2Space.of_injective_continuous (f := fun x : S => normFamily F x.1)
-    (fun x y h => Subtype.ext (eq_of_normFamily_eq hv hi hm hs (hS x.2) (hS y.2) h)) ((continuous_normFamily F).comp continuous_subtype_val)
+    (fun x y h => Subtype.ext (eq_of_normFamily_eq hv hi hm hs (hS x.2) (hS y.2) h)) ((continuous_normFamily F).comp continuous_subtypeVal)
 
 theorem continuousOn_range_of_continuous_comp (hv : VarietyProperties k) (hi : IdealSheafProperties k) (hm : ModelProperties k) (hs : IdealNormsSeparatePoints k) {j} {F : EquivariantBoundaryVariety k K j} {M : Type*}
     [TopologicalSpace M] [CompactSpace M] {Φ : M → LocalSeminorm k K} (hΦ : @Continuous _ _ _ F.topology Φ) {P : Set (LocalSeminorm k K)}
@@ -60,7 +60,7 @@ theorem continuousOn_of_finite_compact_cover (hv : VarietyProperties k) (hi : Id
     exact Set.mem_iUnion.2 ⟨i, hx⟩
   · refine IsCompact.isClosed (Subtype.isCompact_iff.2 ?_)
     rw [Subtype.image_preimage_coe, Set.inter_eq_right.2 (hP i)]; exact hc i
-  · exact (hg i).comp continuous_subtype_val.continuousOn (fun x hx => hx)
+  · exact (hg i).comp continuous_subtypeVal.continuousOn (fun x hx => hx)
 
 theorem continuousOn_toFun_normSphere_inter_tube (hv : VarietyProperties k) (hi : IdealSheafProperties k) (hp : ValuativePointProperties k) (hm : ModelProperties k) (hs : IdealNormsSeparatePoints k) {j} {F : EquivariantBoundaryVariety k K j}
     {W : PointSpace k K} {A : Subalgebra k K} {f : K} (hM : F.IsBlowupModel W) (hA : IsNormalAffineChart A) (hAW : spec A ⊆ W)
@@ -70,6 +70,6 @@ theorem continuousOn_toFun_normSphere_inter_tube (hv : VarietyProperties k) (hi 
   refine continuousOn_range_of_continuous_comp hv hi hm hs hc hr Set.inter_subset_left ?_
   have e : ((fun w : LocalSeminorm k K => w.v f) ∘ fun v : NormalizedSeminorms A S => toPoint v.2.1) = fun v => evalOrZero v.1 f :=
     funext fun v => toPoint_toFun_eq_evalOrZero v.2.1 hf
-  rw [e]; exact (continuous_evalOrZero f).comp continuous_subtype_val
+  rw [e]; exact (continuous_evalOrZero f).comp continuous_subtypeVal
 
 end Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.TubeTopologyContinuity

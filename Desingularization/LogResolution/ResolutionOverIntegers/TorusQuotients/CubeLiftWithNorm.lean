@@ -105,7 +105,7 @@ theorem existsCubeLiftWithNorm_of_toricExtensionIsVariety (hB : ChartAxioms k) (
     intro s hs
     have h := (toFun_prod_le_pow_card w Finset.univ s (Real.exp_pos _).le
       (fun i _ => ⟨hAR (hSA (hs i)), hs1 _ (hs i)⟩)).2
-    rw [Finset.card_univ, Fintype.card_fin, ← Real.exp_nat_mul] at h
+    rw [Finset.card_univ, Fintype.card_fin, ← Real.exp_natCast_mul] at h
     refine h.trans (le_trans (le_of_eq ?_) ht1)
     congr 1; ring
   set G := gaussPoint w t ht μ htr with hG
@@ -172,7 +172,7 @@ theorem existsCubeLiftWithNorm_of_toricExtensionIsVariety (hB : ChartAxioms k) (
     rw [hspec] at h
     exact h.1
   have hpow : idealNorm F.X (idealPow F.π c₀) w = Real.exp (-(c₀ : ℝ)) := by
-    rw [(hP.norm_ops F.var F.idl F.idl ⟨Rc, hRc, hc⟩).2.2.1 c₀, hnorm, ← Real.exp_nat_mul]
+    rw [(hP.norm_ops F.var F.idl F.idl ⟨Rc, hRc, hc⟩).2.2.1 c₀, hnorm, ← Real.exp_natCast_mul]
     congr 1; ring
   obtain ⟨hTiff, hLiff⟩ := hToricExtensionTubeEq K j F c₀ hc0 K' μ htr hadj F' hX' hπ'
   have hw'T : w' ∈ F'.tube F'.X :=

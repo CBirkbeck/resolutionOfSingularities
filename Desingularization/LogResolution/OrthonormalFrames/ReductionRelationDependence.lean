@@ -26,7 +26,7 @@ theorem not_algebraicIndependent_succ_of_existsReductionRelation [Fact p.Prime] 
   have : CharP K p := (RingHom.charP_iff_charP (η : K →+* P) p).2 inferInstance
   have hK'c : IsClosed ((T.K'.comap T.KK.subtype : Subfield T.KK) : Set T.KK) := by
     have : CompleteSpace T.K' := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete T.sph
-    exact (completeSpace_coe_iff_isComplete.1 inferInstance).isClosed.preimage continuous_subtype_val
+    exact (completeSpace_coe_iff_isComplete.1 inferInstance).isClosed.preimage continuous_subtypeVal
   obtain ⟨y, hy⟩ := T.ysep
   have hle : generatedSubring T.toUltrametricSetting ≤ (T.K' ⊔ η.fieldRange.toSubfield).toSubring := by
     rw [generatedSubring, Subring.closure_le]

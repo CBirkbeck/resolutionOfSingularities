@@ -524,7 +524,7 @@ theorem exists_lowerTriangular_isFrameDistLE_diagonal_mul (hUnitriangularApprox 
   have : CompleteSpace K1T := hK1Tc.isComplete.completeSpace_coe
   have : CharP K1T p := charP_of_ringHom p K1T.subtype
   set N1 : Subfield K1T := K2T.comap K1T.subtype with hN1_def
-  have hN1c : IsClosed (N1 : Set K1T) := hK2Tc.preimage continuous_subtype_val
+  have hN1c : IsClosed (N1 : Set K1T) := hK2Tc.preimage continuous_subtypeVal
   let ψK : K₂ →+* K1T := ψ.codRestrict K1T hψK1
   have hψK : ∀ x, ‖ψK x‖ = ‖x‖ := fun x => hψ x
   let ψN : K₂ →+* N1 := ψK.codRestrict N1 (fun x => Subfield.mem_comap.2 ⟨x, rfl⟩)

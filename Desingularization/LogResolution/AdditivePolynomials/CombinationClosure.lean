@@ -60,7 +60,7 @@ lemma continuousExtension_mem (y : combinationClosure K' L) : continuousExtensio
 include hd in
 lemma norm_continuousExtension (y : combinationClosure K' L) : ‖continuousExtension L d y‖ = ‖(y : P)‖ := by
   refine isClosed_property (p := fun y : combinationClosure K' L => ‖continuousExtension L d y‖ = ‖(y : P)‖) denseRange_toCombinationClosure ?_ (fun a => ?_) y
-  · exact isClosed_eq (continuous_norm.comp (continuous_continuousExtension hd)) (continuous_norm.comp continuous_subtype_val)
+  · exact isClosed_eq (continuous_norm.comp (continuous_continuousExtension hd)) (continuous_norm.comp continuous_subtypeVal)
   · rw [continuousExtension_toCombinationClosure hd]; exact norm_mapCoeffsOnCombination hd a.2
 
 include hd in

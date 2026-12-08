@@ -209,13 +209,13 @@ theorem memSpanOfNormLeAtPoints_of_completeSeminormIsUntiltNorm {p : ℕ} [Fact 
   have hf0' : ι f ≠ 0 := fun h => hf0 (Subtype.ext (by rw [hψ, h]; rfl))
   have hqW : ι g / ι f ∈ W := by
     rw [← ValuationSubring.valuation_le_one_iff, map_div₀]
-    exact (div_le_one₀ (by rw [zero_lt_iff]; exact (Valuation.ne_zero_iff _).mpr hf0')).mpr hlt.le
+    exact (div_le_one₀ (by rw [pos_iff_ne_zero]; exact (Valuation.ne_zero_iff _).mpr hf0')).mpr hlt.le
   let q : W := ⟨ι g / ι f, hqW⟩
   have hq1 : q ∈ maximalIdeal W := by
     rw [ValuationSubring.valuation_lt_one_iff]
     show W.valuation (ι g / ι f) < 1
     rw [map_div₀]
-    exact (div_lt_one₀ (by rw [zero_lt_iff]; exact (Valuation.ne_zero_iff _).mpr hf0')).mpr hlt
+    exact (div_lt_one₀ (by rw [pos_iff_ne_zero]; exact (Valuation.ne_zero_iff _).mpr hf0')).mpr hlt
   have hgq : ψ g = ψ f * q := Subtype.ext (by
     show ι g = ι f * (ι g / ι f)
     rw [mul_div_cancel₀ _ hf0'])

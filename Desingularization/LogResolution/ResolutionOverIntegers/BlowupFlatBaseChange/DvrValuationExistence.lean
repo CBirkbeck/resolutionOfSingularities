@@ -72,7 +72,7 @@ theorem exists_dvr_valuation_lt_one_of_ne_bot_ne_top (S : Subring K) [IsNoetheri
     rw [hg, map_zero] at h2
     have h3 : W.valuation (a : K) = 0 := le_antisymm h2 zero_le
     exact Subtype.ext (by simpa using h3)
-  have hvg : 0 < W.valuation (g : K) := by rw [zero_lt_iff, Valuation.ne_zero_iff]; exact hg0
+  have hvg : 0 < W.valuation (g : K) := by rw [pos_iff_ne_zero, Valuation.ne_zero_iff]; exact hg0
   let S' : Subalgebra S K := Algebra.adjoin S (↑(G.image fun a : S => (a : K) / g) : Set K)
   have hft : Algebra.FiniteType S S' :=
     (Subalgebra.fg_iff_finiteType _).mp (Subalgebra.fg_adjoin_finset _)

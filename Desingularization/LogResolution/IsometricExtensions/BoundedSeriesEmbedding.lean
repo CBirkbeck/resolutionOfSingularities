@@ -45,7 +45,7 @@ theorem exists_ringHom_norm_eq_extends (s : G.O →+* G.O) (hs : ∀ f, Desingul
     rw [hσ, hαβ]
     rfl
   have hu : UniformContinuous σ := (AddMonoidHomClass.isometry_of_norm σ hσn).uniformContinuous
-  have hi : IsUniformInducing α.fieldRange.subtype := isUniformEmbedding_subtype_val.isUniformInducing
+  have hi : IsUniformInducing α.fieldRange.subtype := isUniformEmbedding_subtypeVal.isUniformInducing
   have hd : DenseRange α.fieldRange.subtype := by
     rw [Metric.denseRange_iff]
     intro x r hr

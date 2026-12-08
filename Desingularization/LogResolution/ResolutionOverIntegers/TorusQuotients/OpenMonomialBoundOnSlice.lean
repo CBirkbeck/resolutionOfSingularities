@@ -17,10 +17,10 @@ theorem exp_log_div_sub_pow_mul_pow_eq (na nb : ℝ) (Da Db : ℕ) (hna : 0 < na
     Real.exp (Real.log na / Da - Real.log nb / Db) ^ (Da * Db) * nb ^ Da = na ^ Db := by
   have hDa' : (Da : ℝ) ≠ 0 := by positivity
   have hDb' : (Db : ℝ) ≠ 0 := by positivity
-  rw [← Real.exp_nat_mul]
+  rw [← Real.exp_natCast_mul]
   have : ((Da * Db : ℕ) : ℝ) * (Real.log na / Da - Real.log nb / Db) = Db * Real.log na - Da * Real.log nb := by
     push_cast; field_simp
-  rw [this, Real.exp_sub, Real.exp_nat_mul, Real.exp_nat_mul, Real.exp_log hna, Real.exp_log hnb]
+  rw [this, Real.exp_sub, Real.exp_natCast_mul, Real.exp_natCast_mul, Real.exp_log hna, Real.exp_log hnb]
   exact div_mul_cancel₀ _ (pow_ne_zero _ hnb.ne')
 
 end Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.SliceLifting

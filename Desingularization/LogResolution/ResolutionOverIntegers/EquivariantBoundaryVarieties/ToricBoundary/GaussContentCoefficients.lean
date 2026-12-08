@@ -26,7 +26,7 @@ theorem exists_coeff_ne_zero_forall_coeff_div_mem (V : ValuationSubring K) (A : 
   refine ⟨α0, ha0, fun α => ?_⟩
   rw [← V.valuation_le_one_iff, map_div₀]
   have hv0 : 0 < V.valuation (A.coeff α0) := by
-    rw [zero_lt_iff]; exact (map_ne_zero _).2 ha0
+    rw [pos_iff_ne_zero]; exact (map_ne_zero _).2 ha0
   rw [div_le_one₀ hv0]
   by_cases hα : α ∈ A.support
   · exact hmax α hα

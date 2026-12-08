@@ -52,8 +52,8 @@ theorem exists_extend_ringHom_mvPowerSeries_of_isSeparable {H : Type u} [NormedF
       constructor
       apply Topology.IsInducing.subtypeVal.continuous_iff.mpr
       show Continuous fun p : K × F => ((p.1 : H) * (p.2 : H))
-      exact ((continuous_subtype_val.comp continuous_fst).mul
-        (continuous_subtype_val.comp continuous_snd))
+      exact ((continuous_subtypeVal.comp continuous_fst).mul
+        (continuous_subtypeVal.comp continuous_snd))
     have hcont : ∀ i, Continuous fun y : F => pb.basis.repr y i := fun i =>
       LinearMap.continuous_of_finiteDimensional (pb.basis.coord i)
     have key : ∀ y : F, φA y = ∑ i, φ₀ (pb.basis.repr y i) * Y ^ (i : ℕ) := by

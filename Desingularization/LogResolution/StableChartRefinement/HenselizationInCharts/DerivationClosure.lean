@@ -28,8 +28,8 @@ theorem exists_derivation_topologicalClosure_extends [CompleteSpace Ω] (L : Int
   set ι : L → topologicalClosure L := fun f => ⟨f, le_topologicalClosure L f.2⟩ with hι
   have hval : ∀ f : L, ((ι f : topologicalClosure L) : Ω) = f := fun _ => rfl
   have hui : IsUniformInducing ι := by
-    refine IsUniformInducing.of_comp (g := ((↑) : topologicalClosure L → Ω)) ?_ uniformContinuous_subtype_val ?_
-    · exact uniformContinuous_subtype_val.subtype_mk _
+    refine IsUniformInducing.of_comp (g := ((↑) : topologicalClosure L → Ω)) ?_ uniformContinuous_subtypeVal ?_
+    · exact uniformContinuous_subtypeVal.subtype_mk _
     · exact isUniformInducing_val (L : Set Ω)
   have hdr : DenseRange ι := by
     intro g
@@ -52,7 +52,7 @@ theorem exists_derivation_topologicalClosure_extends [CompleteSpace Ω] (L : Int
   set E := (hui.isDenseInducing hdr).extend (fun f : L => D f) with hEdef
   have hEι : ∀ f, E (ι f) = D f := uniformly_extend_of_ind hui hdr huc
   have hEc : Continuous E := (uniformContinuous_uniformly_extend hui hdr huc).continuous
-  have hcv : Continuous ((↑) : topologicalClosure L → Ω) := continuous_subtype_val
+  have hcv : Continuous ((↑) : topologicalClosure L → Ω) := continuous_subtypeVal
   have hadd : ∀ a b, E (a + b) = E a + E b := by
     intro a b
     refine DenseRange.induction_on₂ hdr (p := fun a b => E (a + b) = E a + E b)

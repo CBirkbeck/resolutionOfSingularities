@@ -140,7 +140,7 @@ theorem exists_isTopDominantIndex_of_coeff_le_one {r : ℝ≥0} (hr : 0 < r) (hr
     push Not at h
     exact hF (PowerSeries.ext (by simpa using h))
   have hc : 0 < w (PowerSeries.coeff i0 F) * r ^ i0 :=
-    mul_pos (by simpa [zero_lt_iff] using hi0) (pow_pos hr _)
+    mul_pos (by simpa [pos_iff_ne_zero] using hi0) (pow_pos hr _)
   obtain ⟨N, hN⟩ := exists_pow_lt_of_lt_one hc hr1
   obtain ⟨n, h0, h2, h3⟩ := exists_last_max_index (fun i => w (PowerSeries.coeff i F) * r ^ i) i0 N hc
     (fun i hi => by
@@ -154,7 +154,7 @@ theorem exists_isTopDominantIndex_polynomial {r : ℝ≥0} (hr : 0 < r) {P : Pol
     ∃ n γ, 0 < γ ∧ IsTopDominantIndex w r (P : PowerSeries Ω) n γ := by
   have hl : P.coeff P.natDegree ≠ 0 := by simpa using hP
   have hc : 0 < w (P.coeff P.natDegree) * r ^ P.natDegree :=
-    mul_pos (by simpa [zero_lt_iff] using hl) (pow_pos hr _)
+    mul_pos (by simpa [pos_iff_ne_zero] using hl) (pow_pos hr _)
   obtain ⟨n, h0, h2, h3⟩ := exists_last_max_index (fun i => w (P.coeff i) * r ^ i) P.natDegree
     (P.natDegree + 1) hc (fun i hi => by
       have : P.coeff i = 0 := coeff_eq_zero_of_natDegree_lt (by omega)

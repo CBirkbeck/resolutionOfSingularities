@@ -81,14 +81,14 @@ theorem rangeClosure_induction {p : rangeClosure j₀ → Prop} (hp : IsClosed {
 theorem norm_extendToClosure_le (h : ∀ r, ‖j₁ r‖ ≤ ‖j₀ r‖) (x : rangeClosure j₀) : ‖extendToClosure j₀ j₁ h x‖ ≤ ‖(x : F)‖ :=
   rangeClosure_induction (p := fun x => ‖extendToClosure j₀ j₁ h x‖ ≤ ‖(x : F)‖)
     (isClosed_le (continuous_norm.comp (continuous_extendToClosure h))
-      (continuous_norm.comp continuous_subtype_val)) (fun r => by rw [extendToClosure_apply]; exact h r) x
+      (continuous_norm.comp continuous_subtypeVal)) (fun r => by rw [extendToClosure_apply]; exact h r) x
 
 theorem norm_extendToClosure_sub_le {j₂ : R →+* F} (h₁ : ∀ r, ‖j₁ r‖ ≤ ‖j₀ r‖) (h₂ : ∀ r, ‖j₂ r‖ ≤ ‖j₀ r‖)
     {θ : ℝ} (hθ : ∀ r, ‖j₁ r - j₂ r‖ ≤ θ * ‖j₀ r‖) (x : rangeClosure j₀) :
     ‖extendToClosure j₀ j₁ h₁ x - extendToClosure j₀ j₂ h₂ x‖ ≤ θ * ‖(x : F)‖ :=
   rangeClosure_induction (p := fun x => ‖extendToClosure j₀ j₁ h₁ x - extendToClosure j₀ j₂ h₂ x‖ ≤ θ * ‖(x : F)‖)
     (isClosed_le (continuous_norm.comp ((continuous_extendToClosure h₁).sub (continuous_extendToClosure h₂)))
-      (continuous_const.mul (continuous_norm.comp continuous_subtype_val)))
+      (continuous_const.mul (continuous_norm.comp continuous_subtypeVal)))
     (fun r => by rw [extendToClosure_apply, extendToClosure_apply]; exact hθ r) x
 
 theorem map_extendToClosure_eq (g : F →+* F) (hg : Continuous g)
@@ -100,7 +100,7 @@ theorem map_extendToClosure_eq (g : F →+* F) (hg : Continuous g)
 
 theorem extendToClosure_self (h : ∀ r, ‖j₀ r‖ ≤ ‖j₀ r‖) (x : rangeClosure j₀) : extendToClosure j₀ j₀ h x = x :=
   rangeClosure_induction (p := fun x => extendToClosure j₀ j₀ h x = x)
-    (isClosed_eq (continuous_extendToClosure h) continuous_subtype_val)
+    (isClosed_eq (continuous_extendToClosure h) continuous_subtypeVal)
     (fun r => by rw [extendToClosure_apply]) x
 
 theorem extendToClosure_mem {T : Set F} (hT : IsClosed T) (h : ∀ r, ‖j₁ r‖ ≤ ‖j₀ r‖) (hr : ∀ r, j₁ r ∈ T)

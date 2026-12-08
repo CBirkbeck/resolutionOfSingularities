@@ -152,7 +152,7 @@ theorem exists_scalar_valuation_coeff_le_one {l : IntermediateField k Ω} {φ : 
   rw [coeff_C_mul, map_mul, map_inv₀]
   by_cases hi : i ∈ φ.support
   · have hw0 : 0 < w (φ.coeff m) := by
-      rw [zero_lt_iff]; exact (Valuation.ne_zero_iff w).2 hm0
+      rw [pos_iff_ne_zero]; exact (Valuation.ne_zero_iff w).2 hm0
     rw [inv_mul_le_iff₀ hw0, mul_one]
     exact hmax i hi
   · rw [notMem_support_iff.1 hi]

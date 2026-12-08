@@ -82,7 +82,7 @@ theorem mul_exp_neg_pow_le_exp_interpolate {y B μ q K : ℝ} (hy0 : 0 ≤ y) (h
   set E := Real.exp (-μ) ^ d with hE
   have hE0 : 0 ≤ E := by positivity
   have e1 : Real.exp (-(q * μ)) ^ d = E ^ q := by
-    rw [hE, ← Real.exp_nat_mul, ← Real.exp_nat_mul, ← Real.exp_mul]; ring_nf
+    rw [hE, ← Real.exp_natCast_mul, ← Real.exp_natCast_mul, ← Real.exp_mul]; ring_nf
   have e2 : y = y ^ q * y ^ (1 - q) := by
     rw [← Real.rpow_add' hy0 (by norm_num : q + (1 - q) ≠ 0)]; simp
   have hB0 : 0 < B := by linarith

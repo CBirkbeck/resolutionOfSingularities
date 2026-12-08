@@ -86,7 +86,7 @@ theorem exists_isometric_extension {R E F : Type u} [CommRing R] [IsDomain R] [N
     rfl
   have hu : UniformContinuous σ := (AddMonoidHomClass.isometry_of_norm σ hσn).uniformContinuous
   have hi : IsUniformInducing A.fieldRange.subtype :=
-    isUniformEmbedding_subtype_val.isUniformInducing
+    isUniformEmbedding_subtypeVal.isUniformInducing
   have hd' : DenseRange A.fieldRange.subtype := by
     rw [Metric.denseRange_iff]
     intro x ε hε

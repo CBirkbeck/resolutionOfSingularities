@@ -149,7 +149,7 @@ theorem ResiduallyIndependent.linearIndependent {K0 : IntermediateField k L} {n 
   have h1 := h.2 c j
   have : ∑ i, (c i : L) * u i = 0 := by
     rw [← hc]; refine Finset.sum_congr rfl fun i _ => ?_; rw [Algebra.smul_def]; rfl
-  rw [this, map_zero, le_zero_iff, map_eq_zero] at h1
+  rw [this, map_zero, nonpos_iff_eq_zero, map_eq_zero] at h1
   exact Subtype.ext h1
 
 theorem exists_maximal_residuallyIndependent {K0 : IntermediateField k L} [FiniteDimensional K0 L] :

@@ -388,7 +388,7 @@ theorem existsSeparableSubfieldPairCondition_of_restrictedPairs (hK1 : ExistsClo
   have hLh : ∀ y : Y.T.K', y ∈ Lh ↔ ∀ ε > 0, ∃ h, ‖Subfield.inclusion Y.T.le₂ y - ηX h‖ < ε := fun y =>
     hLmem y
   have hLcl : IsClosed (Lh : Set Y.T.K') :=
-    (Subfield.isClosed_topologicalClosure _).preimage continuous_subtype_val
+    (Subfield.isClosed_topologicalClosure _).preimage continuous_subtypeVal
   let S : Set Y.T.K' := {y : Y.T.K' | ∃ x ∈ G.kap, (y : P) = η x} ∪
     {y : Y.T.K' | ∃ i : Fin j, G.e ≤ (i : ℕ) ∧ (i : ℕ) < s ∧ (y : P) = η (t (Fin.castLE hj i))}
   have hSB : ∀ y ∈ S, y ∈ B := fun y hy => by

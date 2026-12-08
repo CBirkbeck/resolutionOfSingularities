@@ -125,7 +125,7 @@ lemma variableImage_mem_compositumSubfield : (Z.b₀ : Z.E.Q) ∈ compositumSubf
 
 lemma coe_mem_compositumClosure_of_mem_coeffFieldAdjoinClosure : ∀ z ∈ coeffFieldAdjoinClosure Z, ((z : Z.Kb) : Z.E.Q) ∈ compositumClosure Z := by
   have hcl : IsClosed (((compositumClosure Z).comap Z.Kb.subtype : Subfield Z.Kb) : Set Z.Kb) :=
-    (Subfield.isClosed_topologicalClosure _).preimage continuous_subtype_val
+    (Subfield.isClosed_topologicalClosure _).preimage continuous_subtypeVal
   have hle : coeffFieldImage Z ⊔ Subfield.closure (Set.range fun _ : Fin 1 => startCoordinate Z) ≤ (compositumClosure Z).comap Z.Kb.subtype := by
     refine sup_le ?_ (Subfield.closure_le.2 ?_)
     · rintro _ ⟨x, rfl⟩

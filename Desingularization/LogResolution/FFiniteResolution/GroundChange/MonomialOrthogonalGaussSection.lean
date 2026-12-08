@@ -170,7 +170,7 @@ private lemma exists_norm_sum_div_lt_of_norm_sum_lt (K₂ K' : Subfield P) (hle 
     have h2 : (‖B i0 I0‖ * Real.exp (γ i0 / p)) ^ p ≤ M0 ^ p :=
       pow_le_pow_left₀ (mul_nonneg (norm_nonneg _) (Real.exp_pos _).le) h1 p
     have h3 : (‖B i0 I0‖ * Real.exp (γ i0 / p)) ^ p = ‖B i0 I0‖ ^ p * Real.exp (γ i0) := by
-      rw [mul_pow, ← Real.exp_nat_mul]
+      rw [mul_pow, ← Real.exp_natCast_mul]
       congr 2
       field_simp
     calc f i0 = ‖a i0‖ * Real.exp (γ i0) := rfl

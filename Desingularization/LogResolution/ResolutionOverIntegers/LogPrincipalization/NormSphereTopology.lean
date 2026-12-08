@@ -42,7 +42,7 @@ theorem normSphere_isHausdorff (hL : SeminormSpaceCompactTubesClosed Λ) [Faithf
   have h2 : R1Space (NormSphere F) := R1Space.induced _
   have h3 : T0Space (NormSphere F) := by
     refine ⟨fun x y hxy => Subtype.ext ?_⟩
-    exact (hL K 0 F).2.1 x.1 x.2 y.1 y.2 (hxy.map continuous_subtype_val)
+    exact (hL K 0 F).2.1 x.1 x.2 y.1 y.2 (hxy.map continuous_subtypeVal)
   infer_instance
 
 theorem continuous_logNorm (hM : ModelProperties Λ) [FaithfulSMul Λ K] (F : EquivariantBoundaryVariety Λ K 0) (a : RationalIdeal F) :
@@ -50,7 +50,7 @@ theorem continuous_logNorm (hM : ModelProperties Λ) [FaithfulSMul Λ K] (F : Eq
   let := F.topology
   let : TopologicalSpace (NormSphere F) := NormSphere.topology F
   have hc : Continuous (fun w : NormSphere F => idealNorm F.X a.J w.1) :=
-    (continuous_idealNorm F a.hJ.1 (isCosupportedIn_boundaryIdeal_of_pullback F a.hJ.2.2)).comp continuous_subtype_val
+    (continuous_idealNorm F a.hJ.1 (isCosupportedIn_boundaryIdeal_of_pullback F a.hJ.2.2)).comp continuous_subtypeVal
   unfold logNorm
   exact (hc.log (fun w => (idealNorm_pos hM F a.hJ w).ne')).div_const _
 

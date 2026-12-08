@@ -97,7 +97,7 @@ lemma denseRange_denseSubring_subtype : DenseRange (denseSubring U).subtype := b
   obtain ⟨s, c, g, h⟩ := U.dense x r hr
   exact ⟨⟨_, s, c, fun i => ⟨η (g i), U.hL _⟩, rfl⟩, by rw [dist_eq_norm]; exact h⟩
 
-lemma isUniformInducing_denseSubring_subtype : IsUniformInducing (denseSubring U).subtype := isUniformEmbedding_subtype_val.isUniformInducing
+lemma isUniformInducing_denseSubring_subtype : IsUniformInducing (denseSubring U).subtype := isUniformEmbedding_subtypeVal.isUniformInducing
 
 lemma uniformContinuous_denseSubringHom : UniformContinuous (denseSubringHom hδ hδ') :=
   (AddMonoidHomClass.isometry_of_norm (denseSubringHom hδ hδ') fun r => norm_denseSubringHom hδ hδ' r).uniformContinuous

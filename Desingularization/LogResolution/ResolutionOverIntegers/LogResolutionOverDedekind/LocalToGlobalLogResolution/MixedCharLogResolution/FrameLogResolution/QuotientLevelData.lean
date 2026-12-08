@@ -291,7 +291,7 @@ theorem existsQuotientLevelData (hV4 : NormalizedBlowupProperties.ExistsLogBlowu
           ≤ (Real.exp (-((c.n' : ℝ) / c.r)) * idealNorm c.F.X c.b w) * Real.exp (-((c.n₃ : ℝ) / c.r)) :=
             mul_le_mul_of_nonneg_right hw hx₃.le
         _ = _ := by ring
-    · rw [← Real.exp_sub, ← Real.exp_nat_mul, Real.exp_le_exp]
+    · rw [← Real.exp_sub, ← Real.exp_natCast_mul, Real.exp_le_exp]
       have hr : (c.r : ℝ) ≠ 0 := by have := c.hr; positivity
       have hn : (c.n₃ : ℝ) + 1 ≤ c.n' := by exact_mod_cast c.hn.2.2.2
       have e : (c.r : ℝ) * (-((c.n' : ℝ) / c.r) - -((c.n₃ : ℝ) / c.r)) = (c.n₃ : ℝ) - c.n' := by
@@ -305,7 +305,7 @@ theorem existsQuotientLevelData (hV4 : NormalizedBlowupProperties.ExistsLogBlowu
       rw [hcIn w hwL, idealNorm_divisorIdeal_eq_zero Wa hO hwR]; exact max_eq_right (by positivity)
     refine min_pow_mul_le_exp_neg_one_mul (u := Real.exp (-1)) c.r (div_nonneg (hnn _ _ _) (mul_pos hx₃ (hbpos w hwL)).le)
       (div_nonneg (hnn _ _ _) (Real.exp_pos _).le) (Or.inr ?_) ?_ _ hb'pos.le
-    · rw [hcw, div_le_iff₀ (Real.exp_pos _), ← Real.exp_nat_mul, ← Real.exp_add]
+    · rw [hcw, div_le_iff₀ (Real.exp_pos _), ← Real.exp_natCast_mul, ← Real.exp_add]
       apply le_of_eq; congr 1; push_cast; ring
     · exact pow_le_of_le_one (Real.exp_pos _).le (Real.exp_le_one_iff.2 (by norm_num))
         (Nat.pos_iff_ne_zero.1 c.hr)

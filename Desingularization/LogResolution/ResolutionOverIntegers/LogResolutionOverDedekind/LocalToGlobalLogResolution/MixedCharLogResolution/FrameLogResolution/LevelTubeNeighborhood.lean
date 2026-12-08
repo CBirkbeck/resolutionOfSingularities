@@ -94,7 +94,7 @@ theorem idealNorm_idealAdd_idealPow_mul (hP : ValuativePointProperties k) (hM : 
 theorem exp_neg_div_mul_pow (r n : ℕ) (hr : 0 < r) (y : ℝ) :
     (Real.exp (-((n : ℝ) / r)) * y) ^ r = y ^ r * Real.exp (-1) ^ n := by
   have hr' : (r : ℝ) ≠ 0 := by exact_mod_cast hr.ne'
-  rw [mul_pow, ← Real.exp_nat_mul, ← Real.exp_nat_mul, mul_comm]
+  rw [mul_pow, ← Real.exp_natCast_mul, ← Real.exp_natCast_mul, mul_comm]
   congr 2
   field_simp
 

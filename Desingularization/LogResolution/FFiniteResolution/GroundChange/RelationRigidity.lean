@@ -195,7 +195,7 @@ theorem weightedCoeffBounded_of_frameDistLinearBound {E Kb Ω κ : Type u} [Norm
     refine iSup_weighted_coeff_norm_eq_of_le_constantCoeff _ _ ?_ (fun I => by rw [coeff_map, hι]; exact htay y I) hr0.le hr1
     rw [coeff_map, hι, coeff_zero_eq_constantCoeff_apply, htay0]
   have hfac : r⁻¹ ^ (n * p) = Real.exp (n * p * μ) := by
-    rw [hr, Real.exp_neg, inv_inv, ← Real.exp_nat_mul]
+    rw [hr, Real.exp_neg, inv_inv, ← Real.exp_natCast_mul]
     push_cast; ring_nf
   have hapb : ∀ (ι : Kb →+* Ω) (hι : ∀ x, ‖ι x‖ = ‖x‖),
       IsAlmostOrthonormalPBasis p (Sum.elim (fun s => ((ψ.comp (boundedTaylorMap tay htay ι hι)).comp T) (F.u s))
@@ -655,7 +655,7 @@ theorem isClopen_preimage_admissibleSet (hOm : ExistsGaussNormFieldBoundedSeries
   have hpre : ((↑) ⁻¹' S.admissibleSet : Set (tensorSpectrum Kc Kb Kb)) = (↑) ⁻¹' (V₁ ∩ V₂) := by
     ext ⟨x, hx⟩
     exact heq x hx
-  exact ⟨hUc.preimage continuous_subtype_val, hpre ▸ hVo.preimage continuous_subtype_val⟩
+  exact ⟨hUc.preimage continuous_subtypeVal, hpre ▸ hVo.preimage continuous_subtypeVal⟩
 
 omit hp in
 theorem taylorMatrixQuotientEntry_id (a l : Fin S.F.m) :
@@ -1031,7 +1031,7 @@ theorem weightedCoeffBounded_exp_of_frameDistLinearBound {E Kb Ω κ : Type u} [
     refine iSup_weighted_coeff_norm_eq_of_le_constantCoeff _ _ ?_ (fun I => by rw [coeff_map, hι]; exact htay y I) hr0.le hr1
     rw [coeff_map, hι, coeff_zero_eq_constantCoeff_apply, htay0]
   have hfac : r⁻¹ ^ (n * p) = Real.exp (n * p * μ) := by
-    rw [hr, Real.exp_neg, inv_inv, ← Real.exp_nat_mul]
+    rw [hr, Real.exp_neg, inv_inv, ← Real.exp_natCast_mul]
     push_cast; ring_nf
   have hapb : ∀ (ι : Kb →+* Ω) (hι : ∀ x, ‖ι x‖ = ‖x‖),
       IsAlmostOrthonormalPBasis p (Sum.elim (fun s => ((ψ.comp (boundedTaylorMap tay htay ι hι)).comp T) (F.u s))
@@ -1442,7 +1442,7 @@ theorem isClopen_preimage_admissibleSet (hOm : ExistsGaussNormFieldBoundedSeries
   have hpre : ((↑) ⁻¹' S.admissibleSet : Set (tensorSpectrum EP N N)) = (↑) ⁻¹' (V₁ ∩ V₂) := by
     ext ⟨x, hx⟩
     exact heq x hx
-  exact ⟨hUc.preimage continuous_subtype_val, hpre ▸ hVo.preimage continuous_subtype_val⟩
+  exact ⟨hUc.preimage continuous_subtypeVal, hpre ▸ hVo.preimage continuous_subtypeVal⟩
 
 omit hp in
 theorem taylorMatrixQuotientEntry_embedding (a l : Fin S.F.m) :

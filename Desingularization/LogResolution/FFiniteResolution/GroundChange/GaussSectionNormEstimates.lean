@@ -293,7 +293,7 @@ theorem norm_eval_normalized_eq_one_of_isGaussSection (M : Subfield N) (π : Mul
     intro d
     rw [norm_prod, Real.exp_sum]
     refine Finset.prod_congr rfl fun l _ => ?_
-    rw [norm_pow, Real.exp_nat_mul, hw, Real.exp_log (norm_pos_iff.2 (hx0 l))]
+    rw [norm_pow, Real.exp_natCast_mul, hw, Real.exp_log (norm_pos_iff.2 (hx0 l))]
   have hzx : ∀ l, x'' l / ((π (Multiplicative.ofAdd (w l)) : Nˣ) : N) =
       x'' l * ((π (Multiplicative.ofAdd (-w l)) : Nˣ) : N) := by
     intro l

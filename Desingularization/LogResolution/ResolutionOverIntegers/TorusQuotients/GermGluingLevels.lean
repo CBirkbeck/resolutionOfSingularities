@@ -91,7 +91,7 @@ theorem idealNorm_level_lt_of_lt_sub_one (a b : RationalIdeal F) (w : NormSphere
       idealNorm F.X (idealMul (levelIdeal F b.J (N * a.D) (U * (a.D * b.D))) F.π) w.1 := by
   rw [idealNorm_idealMul hP (idealCondition_level hM b.hJ _ _) (isAdmissibleIdeal_boundaryIdeal hM), idealNorm_level hP hM a.hJ, idealNorm_level hP hM b.hJ, w.2.2,
     idealNorm_eq_exp_mul hM a, idealNorm_eq_exp_mul hM b]
-  simp only [← Real.exp_nat_mul, ← Real.exp_add]
+  simp only [← Real.exp_natCast_mul, ← Real.exp_add]
   rw [Real.exp_lt_exp]
   have hk' : (U' : ℝ) = U + k := by exact_mod_cast hk
   have hD := one_le_mul_degree a b
@@ -107,7 +107,7 @@ theorem idealNorm_level_lt_of_add_one_lt (a b : RationalIdeal F) (w : NormSphere
       idealNorm F.X (idealMul (levelIdeal F a.J (N * b.D) (U' * (a.D * b.D))) F.π) w.1 := by
   rw [idealNorm_idealMul hP (idealCondition_level hM a.hJ _ _) (isAdmissibleIdeal_boundaryIdeal hM), idealNorm_level hP hM a.hJ, idealNorm_level hP hM b.hJ, w.2.2,
     idealNorm_eq_exp_mul hM a, idealNorm_eq_exp_mul hM b]
-  simp only [← Real.exp_nat_mul, ← Real.exp_add]
+  simp only [← Real.exp_natCast_mul, ← Real.exp_add]
   rw [Real.exp_lt_exp]
   have hk' : (U' : ℝ) = U + k := by exact_mod_cast hk
   have hD := one_le_mul_degree a b

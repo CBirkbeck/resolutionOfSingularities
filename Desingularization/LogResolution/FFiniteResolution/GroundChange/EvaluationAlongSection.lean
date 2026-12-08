@@ -498,7 +498,7 @@ lemma norm_monomial_eq_exp_logNormMonomial (ht0 : ∀ a, (t a : NT) ≠ 0) (I : 
   unfold monomial
   rw [norm_prod, logNormMonomial, Real.exp_sum]
   refine Finset.prod_congr rfl fun a _ => ?_
-  rw [norm_pow, Real.exp_nat_mul, logNormGenerator, Real.exp_log (norm_pos_iff.mpr (ht0 a))]
+  rw [norm_pow, Real.exp_natCast_mul, logNormGenerator, Real.exp_log (norm_pos_iff.mpr (ht0 a))]
 
 omit [Fact (Nat.Prime p)] [CharP NT p] [IsUltrametricDist NT] in
 lemma norm_monomial_normalizedCoord (hπ : ∀ a, ‖((π a : NTˣ) : NT)‖ = Real.exp (Multiplicative.toAdd a)) (ht0 : ∀ a, (t a : NT) ≠ 0)
@@ -560,7 +560,7 @@ lemma pow_orthogonal_normalizedCoord_evalAlongSection (hπ : ∀ a, ‖((π a : 
   calc ‖evalAlongSection π N (f J)‖ ^ p ≤ (‖((f J γ : N) : NT)‖ * Real.exp γ) ^ p :=
         pow_le_pow_left₀ (norm_nonneg _) hγ p
     _ = ‖monomial p (fun a => (t a : NT)) J‖ * ‖((f J γ : N) : NT)‖ ^ p * Real.exp δ := by
-        rw [norm_monomial_eq_exp_logNormMonomial p t ht0, mul_pow, ← Real.exp_nat_mul, hδ]
+        rw [norm_monomial_eq_exp_logNormMonomial p t ht0, mul_pow, ← Real.exp_natCast_mul, hδ]
         rw [show ((p : ℕ) : ℝ) * γ = logNormMonomial p t J + ((p : ℝ) * γ - logNormMonomial p t J) by ring, Real.exp_add]; ring
     _ ≤ ‖((Fs δ : N) : NT)‖ * Real.exp δ := mul_le_mul_of_nonneg_right h1 (Real.exp_pos _).le
     _ ≤ _ := h2

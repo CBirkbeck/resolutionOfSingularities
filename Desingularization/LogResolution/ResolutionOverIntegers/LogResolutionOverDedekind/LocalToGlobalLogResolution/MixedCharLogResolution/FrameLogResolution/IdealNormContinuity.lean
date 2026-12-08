@@ -67,7 +67,7 @@ theorem isTubeNeighborhood_componentPart (hN : ResidueImageIntegrallyClosedOffBo
     have e : (idealNorm F.X J) ∘ g = (idealNorm FH.X (pullbackAlong W O ρ (pullback F.X J))) ∘ Subtype.val :=
       funext fun w' => hΦn w'.1 w'.2 J hJQ
     rw [e]
-    exact (continuous_idealNorm FH hJ'i hJ'c).comp continuous_subtype_val
+    exact (continuous_idealNorm FH hJ'i hJ'c).comp continuous_subtypeVal
   have hpre := @Continuous.isOpen_preimage _ _ _ F.topology g hg U hU
   obtain ⟨U'', hU'', hpe⟩ := isOpen_induced_iff.1 hpre
   refine ⟨fun w' hw' => hw'.1, U'', hU'', ?_, ?_⟩

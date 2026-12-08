@@ -26,7 +26,7 @@ theorem spansFractionField_ring_of_mem_tube (A : LocalizedFrame k) (η : A.Point
   exact ⟨a, Algebra.subset_adjoin (Or.inl ha), b, Algebra.subset_adjoin (Or.inl hb), hb0, rfl⟩
 
 theorem exp_neg_one_pow_le_of_exp_neg_lt (x : ℝ) (n : ℕ) (hx : x = Real.exp (-1)) (c : ℝ) (h : Real.exp (-(n : ℝ)) < c) : x ^ n ≤ c := by
-  rw [hx, ← Real.exp_nat_mul, show (n : ℝ) * -1 = -(n : ℝ) by ring]
+  rw [hx, ← Real.exp_natCast_mul, show (n : ℝ) * -1 = -(n : ℝ) by ring]
   exact h.le
 
 end TubePoints

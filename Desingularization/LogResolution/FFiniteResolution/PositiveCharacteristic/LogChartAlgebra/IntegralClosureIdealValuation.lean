@@ -22,7 +22,7 @@ theorem valuation_lt_pow_of_mem_span_pow {O R : Subalgebra k K} (h : IsValuation
     { carrier := {c | v c < v f ^ j}
       add_mem' := fun ha hb => v.map_add_lt ha hb
       zero_mem' := by
-        simp only [Set.mem_ofPred_eq, map_zero]; exact zero_lt_iff.2 (pow_ne_zero _ vf)
+        simp only [Set.mem_ofPred_eq, map_zero]; exact pos_iff_ne_zero.2 (pow_ne_zero _ vf)
       smul_mem' := fun r c hc => by
         simp only [Set.mem_ofPred_eq, smul_eq_mul, map_mul] at hc ⊢
         exact lt_of_le_of_lt (mul_le_of_le_one_left' ((valuation_le_one_iff h).2 (hRO r.2))) hc }
@@ -35,7 +35,7 @@ theorem valuation_lt_pow_of_mem_span_pow {O R : Subalgebra k K} (h : IsValuation
     have hy' : v y < v f ^ b := hy
     rw [map_mul, pow_add]
     calc v x * v y ≤ v x * v f ^ b := by gcongr
-      _ < v f ^ a * v f ^ b := mul_lt_mul_of_pos_right hx' (zero_lt_iff.2 (pow_ne_zero _ vf))
+      _ < v f ^ a * v f ^ b := mul_lt_mul_of_pos_right hx' (pos_iff_ne_zero.2 (pow_ne_zero _ vf))
   intro j hj
   induction j, hj using Nat.le_induction with
   | base => intro c hc; rw [pow_one] at hc; exact hB1 hc
@@ -57,7 +57,7 @@ theorem ne_zero_and_valuation_lt_of_not_mem_spanIn {O : Subalgebra k K} (h : IsV
     rw [map_zero] at hle
     exact vf (le_antisymm hle zero_le)
   have vx : v x ≠ 0 := (Valuation.ne_zero_iff v).2 x0
-  have hO : f / x ∈ O := (valuation_le_one_iff h).1 (by rw [map_div₀]; exact (div_le_one₀ (zero_lt_iff.2 vx)).2 hle)
+  have hO : f / x ∈ O := (valuation_le_one_iff h).1 (by rw [map_div₀]; exact (div_le_one₀ (pos_iff_ne_zero.2 vx)).2 hle)
   apply hn
   have e : f = (⟨f / x, hO⟩ : O) • x := by rw [smul_eq_mul]; simp [div_mul_cancel₀ _ x0]
   rw [e]; exact (Submodule.span O I).smul_mem _ (subset_span hx)
@@ -77,7 +77,7 @@ theorem mem_spanIn_of_mem_integralClosureIdeal {R : Subalgebra k K} {I : Set K} 
     have hb := valuation_lt_pow_of_mem_span_pow h hRO f0 hI (n - i) (by omega) (c (n - i)) (hc (n - i))
     rw [map_mul, map_pow]
     calc v (c (n - i)) * v f ^ i < v f ^ (n - i) * v f ^ i :=
-          mul_lt_mul_of_pos_right hb (zero_lt_iff.2 (pow_ne_zero _ vf))
+          mul_lt_mul_of_pos_right hb (pos_iff_ne_zero.2 (pow_ne_zero _ vf))
       _ = v f ^ n := by rw [← pow_add, Nat.sub_add_cancel hi'.le]
   rw [map_pow] at hlt
   exact lt_irrefl _ hlt

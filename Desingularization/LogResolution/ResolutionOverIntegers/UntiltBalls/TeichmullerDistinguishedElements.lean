@@ -20,7 +20,7 @@ theorem sub_teichmuller_constantCoeff_mem_span_p (V : PerfectCompleteValuation p
     x - WittVector.teichmuller p (WittVector.constantCoeff x) ∈
       Ideal.span {(p : WittVector p O)} := by
   have hpp : untiltNorm V (p : WittVector p O) (p : WittVector p O) ≤ V.v 0 := by
-    rw [map_zero, le_zero_iff, ((hN _ (isDistinguished_natCast V)).2.2.2.2.1 _)]
+    rw [map_zero, nonpos_iff_eq_zero, ((hN _ (isDistinguished_natCast V)).2.2.2.2.1 _)]
     exact Ideal.mem_span_singleton_self _
   obtain ⟨e, he⟩ := quotSpanEquivUntiltQuot_of_untiltNormIsValuation V hN (p : WittVector p O) 0 (isDistinguished_natCast V) hpp
   have hI : Ideal.span ({WittVector.teichmuller p 0, (p : WittVector p O)} :

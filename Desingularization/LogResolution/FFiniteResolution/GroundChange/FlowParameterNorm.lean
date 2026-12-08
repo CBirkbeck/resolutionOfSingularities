@@ -91,7 +91,7 @@ theorem norm_coeff_lt_of_isContractingPolydisc {K P : Type u} [Field K] [Algebra
     ∀ (N : ℕ) (g : K), g ≠ 0 → ∀ I : σ →₀ ℕ, (∃ m, ¬ p ^ N ∣ I m) → ‖MvPowerSeries.coeff I (Ψ g)‖ < ‖η g‖ := by
   have hp0 : p ≠ 0 := hp.out.ne_zero
   have hpos : ∀ g : K, g ≠ 0 → 0 < ‖η g‖ := fun g hg => by
-    rw [hη]; exact_mod_cast (zero_lt_iff.2 ((Valuation.ne_zero_iff v).2 hg))
+    rw [hη]; exact_mod_cast (pos_iff_ne_zero.2 ((Valuation.ne_zero_iff v).2 hg))
   intro N
   induction N with
   | zero => intro g _ I ⟨m, hm⟩; exact absurd (by rw [pow_zero]; exact one_dvd _) hm

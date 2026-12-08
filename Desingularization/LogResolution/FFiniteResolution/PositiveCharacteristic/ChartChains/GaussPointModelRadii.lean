@@ -58,7 +58,7 @@ theorem exists_radii_gaussPointModel_of_isCube (hL : CommutativeAlgebraHypothese
   have hη't : η' ∈ AU.F.tube AU.space := by
     refine ((hGC A₀ AU iU _ u NU hcU).2 η η' cU hIn.mem.1 (fun a => ⟨?_, ?_⟩) hgU).1
     · have hnm : A₀.idealNorm A₀.F.π η = Real.exp (-1) := hIn.mem.2
-      rw [hnm, ← Real.exp_nat_mul]
+      rw [hnm, ← Real.exp_natCast_mul]
       rcases a with a | b
       · show Real.exp (((1 : ℕ) : ℝ) * -1) ≤ X.r a.1 a.2
         simpa using (hr a).1.le

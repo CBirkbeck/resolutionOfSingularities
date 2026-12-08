@@ -199,7 +199,7 @@ private theorem relativeEquivalenceWithUnitIdeal_of_extendsModelFromRegionOn (L 
     have h2 : A.idealNorm A.oneIdeal w = 1 := Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending.TubeGluing.idealNorm_oneIdeal L hw.1 hone.1.1
     have h3 : A.idealNorm A.F.π w = Real.exp (-1) := hw.2
     show (Real.log (A.idealNorm (powIdeal A.F.π q₁) w) - Real.log (A.idealNorm A.oneIdeal w)) / (q₂ : ℝ) = t
-    rw [h1, h2, h3, ← Real.exp_nat_mul, Real.log_exp, Real.log_one, ht]
+    rw [h1, h2, h3, ← Real.exp_natCast_mul, Real.log_exp, Real.log_one, ht]
     ring
   obtain ⟨r, hr, hrw⟩ := hPS A C i Unit (fun _ => lam) (fun _ => N₁) hcube (powIdeal A.F.π q₁) A.oneIdeal J A.oneIdeal A.oneIdeal q₂ Ξ
     hπq hone hJ hone hone hq₂pos hΞ

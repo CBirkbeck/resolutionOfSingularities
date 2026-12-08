@@ -12,7 +12,7 @@ noncomputable abbrev subfieldNontriviallyNormedField (Kc : Subfield Kb) (h : ∃
   non_trivial := by obtain ⟨x, hx, h1⟩ := h; exact ⟨⟨x, hx⟩, h1⟩
 
 instance instContinuousSMulSubfield (Kc : Subfield Kb) : ContinuousSMul Kc Kb :=
-  ⟨(continuous_subtype_val.comp continuous_fst).mul continuous_snd⟩
+  ⟨(continuous_subtypeVal.comp continuous_fst).mul continuous_snd⟩
 
 theorem isClosed_of_finiteDimensional [CompleteSpace Kb] (Kc : Subfield Kb) (hc : IsClosed (Kc : Set Kb))
     (h : ∃ x ∈ Kc, 1 < ‖x‖) (W : Submodule Kc Kb) [FiniteDimensional Kc W] :

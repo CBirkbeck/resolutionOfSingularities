@@ -51,7 +51,7 @@ theorem existsUniquePointOfCoords_of_chartCoordsSpanPBasis [PerfectField k] (p :
       rw [e]; exact (v.map_sub _ _).trans (max_le_max (hU f) (h2 f))⟩
     ext f
     have := valuation_sub_le_of_coordInRing_sub_le v hS hσ1 hU' 0 (fun i => by rw [hQ i _ rfl, h1 i]; simp) f
-    exact sub_eq_zero.1 ((Valuation.zero_iff v).1 (le_zero_iff.1 this))
+    exact sub_eq_zero.1 ((Valuation.zero_iff v).1 (nonpos_iff_eq_zero.1 this))
 
 theorem uniformlyClose_of_groundClose : UniformlyCloseOfGroundClose k Ω w := by
   classical
