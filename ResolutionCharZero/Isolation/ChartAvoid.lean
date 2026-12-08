@@ -10,7 +10,7 @@ import ResolutionCharZero.Descent.EmbeddedAlgorithm
 import Foliation.Compat.Blowups.IdealSheafData
 import ResolutionCharZero.ForMathlib.IrreducibleComponentsToolbox
 import ResolutionCharZero.ForMathlib.KerFlatBaseChange
-import ResolutionCharZero.ForMathlib.Topology
+import Desingularization.SchemeTopology
 import ResolutionCharZero.Isolation.ChartInputs
 import ResolutionCharZero.Isolation.ChartIsolationStep
 import ResolutionCharZero.Isolation.SmoothCenter
@@ -476,7 +476,7 @@ private theorem agreeNear_of_clear
     have : AlgebraicGeometry.IsOpenImmersion (U.ι ≫ (D.toChartSetup A).blowdown i) :=
       ChartSetup.isOpenImmersion_ι_comp_blowdown (D.toChartSetup A) i hi' U hUsub
     have hexc : ((chartPrincSeq k Y pY D A).exceptional i).comap U.ι = ⊤ := by
-      refine Hironaka.comap_ι_eq_top_of_disjoint _ _ ?_
+      refine Desingularization.comap_ι_eq_top_of_disjoint _ _ ?_
       rw [Set.disjoint_left]
       intro z hz hmem
       rw [(chartPrincSeq k Y pY D A).exceptional_eq i] at hmem
@@ -657,7 +657,7 @@ private theorem notMem_support_ambientCenter_of_notMem_frozenComponents
   have hgen : IsGenericPoint
       (((D.toChartSetup (kollarPrincipalizationOf hres hrad)).aliveι t).base η)
       (⇑((D.toChartSetup (kollarPrincipalizationOf hres hrad)).aliveι t).base '' C) :=
-    Hironaka.isGenericPoint_image_of_isClosedEmbedding hemb hη
+    hη.image_of_isClosed hemb.continuous (hemb.isClosedMap _ hη.isClosed)
   have hirr : IsIrreducible
       (⇑((D.toChartSetup (kollarPrincipalizationOf hres hrad)).aliveι t).base '' C) :=
     hC.1.image _ hemb.continuous.continuousOn

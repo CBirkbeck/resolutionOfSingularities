@@ -7,7 +7,7 @@ import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution
 import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.DerivativeIdeal.IdealSheafOrder
 import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.ResolutionDescent.EmbeddedResolutionRule
 import Desingularization.HironakaResolution.Schemes.IdealSheafData
-import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.AlgebraicPreliminaries.GenericPointImage
+import Desingularization.SchemeTopology
 import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.StrictTransformIsolation.ChartIsolation
 import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.StrictTransformIsolation.RestrictionToOpens
 import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.MaximalContactHypersurfaces.TunedSheaf
@@ -156,11 +156,14 @@ private theorem mem_image_strictTransformι_succ_of_mem_image [AlgebraicGeometry
     (hx : (S.blowdown i).base x ∉ ((S.ambientCenter i).support : Set ↥(S.schemeAt i)))
     (hmem : (S.blowdown i).base x ∈ ⇑(S.strictTransformι i).base '' C') :
     x ∈ ⇑(S.strictTransformι (i + 1)).base '' C := by
-  have hgenericImage : IsGenericPoint ((S.strictTransformι (i + 1)).base η) (⇑(S.strictTransformι (i + 1)).base '' C) :=
-    Desingularization.LogResolution.CharZeroEmbeddedResolution.isGenericPoint_image_of_isClosedEmbedding (S.isClosedEmbedding_strictTransformι (i + 1)) hη
+  have hgenericImage : IsGenericPoint ((S.strictTransformι (i + 1)).base η)
+      (⇑(S.strictTransformι (i + 1)).base '' C) := by
+    have hemb := S.isClosedEmbedding_strictTransformι (i + 1)
+    exact hη.image_of_isClosed hemb.continuous (hemb.isClosedMap _ hη.isClosed)
   have hgenericImagePrev : IsGenericPoint ((S.strictTransformι i).base ((S.strictTransformMap i).base η))
-      (⇑(S.strictTransformι i).base '' C') :=
-    Desingularization.LogResolution.CharZeroEmbeddedResolution.isGenericPoint_image_of_isClosedEmbedding (S.isClosedEmbedding_strictTransformι i) hη'
+      (⇑(S.strictTransformι i).base '' C') := by
+    have hemb := S.isClosedEmbedding_strictTransformι i
+    exact hη'.image_of_isClosed hemb.continuous (hemb.isClosedMap _ hη'.isClosed)
   have hclA : closure ({(S.strictTransformι (i + 1)).base η} : Set ↥(S.schemeAt (i + 1)))
       = ⇑(S.strictTransformι (i + 1)).base '' C := hgenericImage
   have hclB : closure ({(S.strictTransformι i).base ((S.strictTransformMap i).base η)} : Set ↥(S.schemeAt i))
@@ -219,7 +222,7 @@ namespace OpenImmersionRestriction
 theorem mem_support_of_mem_support_comap {X Z : Scheme.{u}} (f : X ⟶ Z) (I : Z.IdealSheafData)
     (x : ↥X) (hx : x ∈ ((I.comap f).support : Set ↥X)) :
     f.base x ∈ (I.support : Set ↥Z) := by
-  rw [Desingularization.LogResolution.CharZeroEmbeddedResolution.support_comap_eq] at hx
+  rw [Desingularization.support_comap_eq] at hx
   exact hx
 
 def reducedVanishingAssignment : VanishingAssignment.{u} :=
@@ -588,7 +591,7 @@ private theorem agreesWithComponentsOrderOne_zero {k : Type u} [Field k] [CharZe
       exact ⟨⟨z, rfl⟩, hy⟩
   have hgen : IsGenericPoint (((D.toEmbeddedBlowupSequence A).strictTransformι 0).base ξ)
       (⇑((D.toEmbeddedBlowupSequence A).strictTransformι 0).base '' C) :=
-    Desingularization.LogResolution.CharZeroEmbeddedResolution.isGenericPoint_image_of_isClosedEmbedding hemb hξ
+    hξ.image_of_isClosed hemb.continuous (hemb.isClosedMap _ hξ.isClosed)
   have hmax : Maximal (fun s => IsIrreducible s ∧
       s ⊆ (Set.range ⇑((D.toEmbeddedBlowupSequence A).strictTransformι 0).base))
       (⇑((D.toEmbeddedBlowupSequence A).strictTransformι 0).base '' C) := by
@@ -596,7 +599,7 @@ private theorem agreesWithComponentsOrderOne_zero {k : Type u} [Field k] [CharZe
     · exact ⟨hC.1.image _ hemb.continuous.continuousOn, Set.image_subset_range _ _⟩
     · rintro b ⟨hbirr, hbr⟩ hsub y hy
       have hpre : IsIrreducible (⇑((D.toEmbeddedBlowupSequence A).strictTransformι 0).base ⁻¹' b) :=
-        Desingularization.LogResolution.CharZeroEmbeddedResolution.isIrreducible_preimage_of_isEmbedding hemb.isEmbedding hbirr hbr
+        Desingularization.isIrreducible_preimage_of_isInducing hemb.isEmbedding.isInducing hbirr hbr
       have hCsub : C ⊆ ⇑((D.toEmbeddedBlowupSequence A).strictTransformι 0).base ⁻¹' b :=
         fun z hz => hsub ⟨z, hz, rfl⟩
       have hle := hC.2 hpre hCsub
@@ -672,7 +675,7 @@ private theorem agreesWithComponentsOrderOne_succ {k : Type u} [Field k] [CharZe
   have : AlgebraicGeometry.IsOpenImmersion (U.ι ≫ (D.toEmbeddedBlowupSequence A).blowdown i) :=
     EmbeddedBlowupSequence.isOpenImmersion_ι_comp_blowdown (D.toEmbeddedBlowupSequence A) i hi' U hUsub
   have hexc : ((principalizationOfEmbedding k Y pY D A).exceptionalIdeal i).comap U.ι = ⊤ := by
-    refine Desingularization.LogResolution.CharZeroEmbeddedResolution.comap_ι_eq_top_of_disjoint _ _ ?_
+    refine Desingularization.comap_ι_eq_top_of_disjoint _ _ ?_
     rw [Set.disjoint_left]
     intro y hy hmem
     rw [(principalizationOfEmbedding k Y pY D A).exceptionalIdeal_eq i] at hmem

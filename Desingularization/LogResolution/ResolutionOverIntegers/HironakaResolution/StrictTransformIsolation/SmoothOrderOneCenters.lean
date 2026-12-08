@@ -1,7 +1,7 @@
 import Mathlib
 import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.EtaleCoordinates.StrictNormalCrossings
 import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.DerivativeIdeal.IdealSheafOrder
-import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.AlgebraicPreliminaries.GenericPointImage
+import Desingularization.SchemeTopology
 import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.StrictTransformIsolation.RestrictionToOpens
 import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.IdealPrincipalization.PrincipalizationCertificate
 universe u
@@ -86,12 +86,13 @@ private theorem irreducibleComponents_opens_not_subset_preimage {V : VanishingAs
     exact hAZ (subset_closure ⟨y, hy, rfl⟩)
   have hZU : (Zc ∩ (U : Set ↥W)).Nonempty := ⟨U.ι.base y0, hEZ hy0, hmemU y0⟩
   have hZUirr : IsIrreducible (Zc ∩ (U : Set ↥W)) :=
-    Desingularization.LogResolution.CharZeroEmbeddedResolution.isIrreducible_inter_open hZirr (hV.isOpen_opens W U) hZU
+    Desingularization.isIrreducible_inter_open hZirr.isPreirreducible (hV.isOpen_opens W U) hZU
   have hsubr : (Zc ∩ (U : Set ↥W)) ⊆ Set.range ⇑U.ι.base := by
     rw [hrange]
     exact Set.inter_subset_right
   have hPirr : IsIrreducible (U.ι.base ⁻¹' (Zc ∩ (U : Set ↥W))) :=
-    Desingularization.LogResolution.CharZeroEmbeddedResolution.isIrreducible_preimage_of_isEmbedding (hV.isEmbedding_ι W U) hZUirr hsubr
+    Desingularization.isIrreducible_preimage_of_isInducing
+      (hV.isEmbedding_ι W U).isInducing hZUirr hsubr
   have hPeq : U.ι.base ⁻¹' (Zc ∩ (U : Set ↥W)) = U.ι.base ⁻¹' Zc := by
     ext y
     constructor
@@ -108,7 +109,8 @@ private theorem irreducibleComponents_opens_not_subset_preimage {V : VanishingAs
     exact hsub (hpreimageSub hxZ)
   have hZcl : IsClosed Zc := isClosed_of_mem_irreducibleComponents Zc hZmem
   refine hcomp Zc hZmem ?_
-  rw [← Desingularization.LogResolution.CharZeroEmbeddedResolution.closure_inter_open_eq hZcl hZirr (hV.isOpen_opens W U) hZU]
+  rw [← Desingularization.closure_inter_open_eq hZcl hZirr.isPreirreducible
+    (hV.isOpen_opens W U) hZU]
   exact closure_minimal hZT hT
 
 private theorem orderAt_eq_one_of_agreeNear {V : VanishingAssignment.{u}} (hV : IdealSheafGeometryHypotheses V)
@@ -149,7 +151,7 @@ theorem false_of_smoothOrderOneCentersIsolated_opens {V : VanishingAssignment.{u
   obtain ⟨y1, hy1⟩ := hptR
   have hS'closed : IsClosed (U.ι.base ⁻¹' C.S) := C.closedS.preimage hcont
   have hgen' : IsGenericPoint y0 (U.ι.base ⁻¹' C.S) :=
-    Desingularization.LogResolution.CharZeroEmbeddedResolution.isGenericPoint_preimage_of_isInducing (hV.isEmbedding_ι W U).toIsInducing
+    Desingularization.isGenericPoint_preimage_of_isInducing (hV.isEmbedding_ι W U).toIsInducing
       C.genericXi hy0
   have hirr' : IsIrreducible (U.ι.base ⁻¹' C.S) := by
     rw [← hgen']
@@ -224,7 +226,7 @@ private theorem false_of_isSmoothDivisor_of_smoothOrderOneCentersIsolated {V : V
     have hsubH : (U.ι.base ⁻¹' C.S) ⊆ (H.support : Set ↥(U.toScheme)) := by
       intro y hy
       apply hNsubH
-      rw [Desingularization.LogResolution.CharZeroEmbeddedResolution.support_comap_eq]
+      rw [Desingularization.support_comap_eq]
       exact hCsubN hy
     obtain ⟨y0, hy0⟩ := exists_subschemeι_comp_ι_apply_eq_of_mem hV W U H C.S hsubH C.xi hxiU hxiS
     obtain ⟨y1, hy1⟩ := exists_subschemeι_comp_ι_apply_eq_of_mem hV W U H C.S hsubH C.pt hptU C.memPt
@@ -265,19 +267,19 @@ private theorem false_of_isSmoothDivisor_of_smoothOrderOneCentersIsolated {V : V
       constructor
       · intro hx
         have h1 : (H.subschemeι.base x) ∈ ((Z.comap U.ι).support : Set ↥(U.toScheme)) := by
-          rw [Desingularization.LogResolution.CharZeroEmbeddedResolution.support_comap_eq] at hx
+          rw [Desingularization.support_comap_eq] at hx
           exact hx
         have h2 : (U.ι.base (H.subschemeι.base x)) ∈ (Z.support : Set ↥W) := by
-          rw [Desingularization.LogResolution.CharZeroEmbeddedResolution.support_comap_eq] at h1
+          rw [Desingularization.support_comap_eq] at h1
           exact h1
         rw [hV.base_comp]
         exact h2
       · intro hx
         rw [hV.base_comp] at hx
         have h1 : (H.subschemeι.base x) ∈ ((Z.comap U.ι).support : Set ↥(U.toScheme)) := by
-          rw [Desingularization.LogResolution.CharZeroEmbeddedResolution.support_comap_eq]
+          rw [Desingularization.support_comap_eq]
           exact hx
-        rw [Desingularization.LogResolution.CharZeroEmbeddedResolution.support_comap_eq]
+        rw [Desingularization.support_comap_eq]
         exact h1
     have hxi' : y0 ∉ ((((Z.comap U.ι).comap H.subschemeι)).support : Set ↥(H.subscheme)) := by
       intro hmem
@@ -327,7 +329,7 @@ theorem smoothOrderOneCentersIsolated_of_principalizationCertificate {V : Vanish
         ⟨⟨(M.support : Set ↥W)ᶜ, (hV.isClosed_support W M).isOpen_compl⟩, hxM,
           disjoint_compl_left⟩
       refine ⟨Uc, hUcx, ?_⟩
-      have hMtop : M.comap Uc.ι = ⊤ := Desingularization.LogResolution.CharZeroEmbeddedResolution.comap_ι_eq_top_of_disjoint M Uc hUcdisj
+      have hMtop : M.comap Uc.ι = ⊤ := Desingularization.comap_ι_eq_top_of_disjoint M Uc hUcdisj
       rw [hI, hV.comap_mul W Uc.toScheme Uc.ι M N, hMtop, hV.top_mul]
     have hagreeN : ∀ x ∈ C.S, AgreeNear N (V W ⟨C.S, C.closedS⟩) x := fun x hx =>
       hV.agreeNear_trans W N I (V W ⟨C.S, C.closedS⟩) x (agreeNear_symm (hIN x hx)) (hagree x hx)

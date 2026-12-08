@@ -9,7 +9,7 @@ import ResolutionCharZero.Coordinates.CoordSubscheme
 import ResolutionCharZero.Coordinates.SNC
 import ResolutionCharZero.Derivations.DivisorLocal
 import ResolutionCharZero.Derivations.IdealSheafOrder
-import ResolutionCharZero.ForMathlib.Topology
+import Desingularization.SchemeTopology
 import ResolutionCharZero.Principalization.AlgorithmSpec
 import ResolutionCharZero.Principalization.Monomial.Monomial
 import ResolutionCharZero.Principalization.Monomial.MonomialChartFacts

@@ -9,7 +9,7 @@ import ResolutionCharZero.Derivations.IdealSheafOrder
 import ResolutionCharZero.Descent.AffineRule
 import Foliation.Compat.Blowups.IdealSheafData
 import ResolutionCharZero.ForMathlib.IrreducibleComponentsToolbox
-import ResolutionCharZero.ForMathlib.Topology
+import Desingularization.SchemeTopology
 import ResolutionCharZero.Isolation.ChartInputs
 import ResolutionCharZero.MaximalContact.Tuning
 import ResolutionCharZero.Principalization.AlgorithmSpec
@@ -29,6 +29,9 @@ open CategoryTheory AlgebraicGeometry TopologicalSpace
 noncomputable section
 
 namespace Hironaka
+
+open Desingularization (isIrreducible_preimage_of_isInducing
+  isOpen_sUnion_of_irreducibleComponents support_comap_eq)
 
 theorem range_base_subschemeι {X : Scheme.{u}} (I : X.IdealSheafData) :
     Set.range ⇑I.subschemeι.base = ((I.support : TopologicalSpace.Closeds ↥X) : Set ↥X) := by
@@ -390,8 +393,8 @@ private theorem frozen_clopen_of_facts {k : Type u} [Field k] [CharZero k] {Y : 
         ⊆ Set.range ⇑((S.ambientCenter i).subschemeι).base := by
       rw [hrangeC]
       exact hCsub
-    refine ⟨isIrreducible_preimage_of_isEmbedding
-      ((S.ambientCenter i).subschemeι.isEmbedding) himg hsubrC, ?_⟩
+    refine ⟨isIrreducible_preimage_of_isInducing
+      ((S.ambientCenter i).subschemeι.isEmbedding.isInducing) himg hsubrC, ?_⟩
     intro s hs hKs
     have hcimg : ⇑((S.ambientCenter i).subschemeι).base ''
         (⇑((S.ambientCenter i).subschemeι).base ⁻¹' (⇑(S.aliveι i).base '' C))
@@ -430,7 +433,7 @@ private theorem frozen_clopen_of_facts {k : Type u} [Field k] [CharZero k] {Y : 
         (Set.Finite.isClosed_biUnion (S.boundary i).finite_toSet (fun E _ => (E.support).2))
         hFsub with hcase | hcase
     · have hG := hCcomp.2
-        (isIrreducible_preimage_of_isEmbedding ((S.aliveι i).isEmbedding) hFirr hcase)
+        (isIrreducible_preimage_of_isInducing (S.aliveι i).isEmbedding.isInducing hFirr hcase)
         (fun z hz => hCsubF (Set.mem_image_of_mem _ hz))
       have hFC : closure (⇑((S.ambientCenter i).subschemeι).base '' s)
           ⊆ ⇑(S.aliveι i).base '' C := by
@@ -464,7 +467,8 @@ private theorem frozen_clopen_of_facts {k : Type u} [Field k] [CharZero k] {Y : 
   have hopenU : _root_.IsOpen (⇑((S.ambientCenter i).subschemeι).base ⁻¹'
       (⇑(S.aliveι i).base '' S.frozenLocus i)) := by
     rw [hfrozU]
-    refine isOpen_sUnion_of_irreducibleComponents _ ?_
+    refine isOpen_sUnion_of_irreducibleComponents
+      TopologicalSpace.NoetherianSpace.finite_irreducibleComponents _ ?_
     · intro Zs hZs W hW hWnot
       obtain ⟨C, hC, rfl⟩ := hZs
       rw [Set.disjoint_left]

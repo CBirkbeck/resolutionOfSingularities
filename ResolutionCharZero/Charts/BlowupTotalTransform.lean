@@ -12,7 +12,7 @@ import ResolutionCharZero.Coordinates.ChartGeom
 import ResolutionCharZero.Coordinates.CoordSubscheme
 import ResolutionCharZero.Coordinates.SNC
 import ResolutionCharZero.Derivations.IdealSheafOrder
-import ResolutionCharZero.ForMathlib.Topology
+import Desingularization.SchemeTopology
 import ResolutionCharZero.Principalization.AlgorithmSpec
 import ResolutionCharZero.Principalization.ClosedEmbedding.CoverEmbedding
 import ResolutionCharZero.Principalization.Monomial.MonomialGeom
@@ -30,6 +30,8 @@ open CategoryTheory AlgebraicGeometry TopologicalSpace
 noncomputable section
 
 namespace Hironaka
+
+open Desingularization (support_comap_eq)
 
 theorem mem_support_restrictIdeal_iff {Y : Scheme.{u}} (K : Y.IdealSheafData) (V : Y.Opens)
     (v : ↥V.toScheme) :

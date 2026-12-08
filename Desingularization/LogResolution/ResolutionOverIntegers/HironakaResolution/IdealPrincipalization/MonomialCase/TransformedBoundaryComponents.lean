@@ -11,7 +11,7 @@ import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution
 import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.EtaleCoordinates.StrictNormalCrossings
 import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.DerivativeIdeal.IdealSheafOrder
 import Desingularization.HironakaResolution.Schemes.AffineOpens
-import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.AlgebraicPreliminaries.GenericPointImage
+import Desingularization.SchemeTopology
 import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.MaximalContactHypersurfaces.TunedSheaf
 import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.IdealPrincipalization.OrderReductionProperties
 import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.IdealPrincipalization.MonomialCase.MonomialPrincipalization
@@ -151,7 +151,7 @@ private theorem genericPoint_notMem_support_exceptionalIdeal
   intro hmem
   have hπξ : π ξ' ∈ Z.support := by
     have h0 : ξ' ∈ (↑(Z.comap π).support : Set ↥X') := hmem
-    rw [support_comap_eq π Z] at h0
+    rw [Desingularization.support_comap_eq π Z] at h0
     exact h0
   have hξ'A' : ξ' ∈ (intersectionIdeal (transformedBoundary π Z T.boundary)
       (J.image (strictTransformIndex π Z T.boundary))).support := hC'sub hξ'.mem
@@ -300,7 +300,7 @@ theorem intersectionComponents_transformedBoundary_of_isBlowupAlongIdealSheaf :
     intro hcon
     apply hξ'E
     have h0 : ξ' ∈ (↑((componentUnionIdeal T.boundary J₀ 𝒞 hop).comap π).support : Set ↥X') := by
-      rw [support_comap_eq]
+      rw [Desingularization.support_comap_eq]
       exact hcon
     exact h0
   have hξ'A' : ξ' ∈ (intersectionIdeal
@@ -395,7 +395,7 @@ theorem intersectionComponents_transformedBoundary_of_isBlowupAlongIdealSheaf :
           apply hx2
           have h0 : x ∈ (↑((componentUnionIdeal T.boundary J₀ 𝒞 hop).comap π).support
               : Set ↥X') := by
-            rw [support_comap_eq]
+            rw [Desingularization.support_comap_eq]
             exact hcon
           exact h0
         obtain ⟨x₀, hx₀, hxx₀⟩ := exists_lift_of_specializes_of_isBlowupAlongIdealSheaf π

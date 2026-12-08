@@ -10,7 +10,7 @@ import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution
 import Desingularization.HironakaResolution.Schemes.IdealSheafData
 import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.AlgebraicPreliminaries.IrreducibleComponents
 import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.AlgebraicPreliminaries.KernelFlatBaseChange
-import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.AlgebraicPreliminaries.GenericPointImage
+import Desingularization.SchemeTopology
 import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.StrictTransformIsolation.StrictTransformSmoothness
 import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.StrictTransformIsolation.StrictTransformAvoidance
 import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.StrictTransformIsolation.ChartIsolation
@@ -488,7 +488,7 @@ private theorem agreeNear_vanishingIdeal_image_of_forall_avoidsCenters_of_disjoi
     have : AlgebraicGeometry.IsOpenImmersion (U.ι ≫ (D.toEmbeddedBlowupSequence A).blowdown i) :=
       EmbeddedBlowupSequence.isOpenImmersion_ι_comp_blowdown (D.toEmbeddedBlowupSequence A) i hi' U hUsub
     have hexc : ((principalizationOfEmbedding k Y pY D A).exceptionalIdeal i).comap U.ι = ⊤ := by
-      refine Desingularization.LogResolution.CharZeroEmbeddedResolution.comap_ι_eq_top_of_disjoint _ _ ?_
+      refine Desingularization.comap_ι_eq_top_of_disjoint _ _ ?_
       rw [Set.disjoint_left]
       intro z hz hmem
       rw [(principalizationOfEmbedding k Y pY D A).exceptionalIdeal_eq i] at hmem
@@ -621,7 +621,7 @@ theorem mem_detachedLocus_of_mem_support_ambientCenter
       (((D.toEmbeddedBlowupSequence (canonicalPrincipalization hres hrad)).strictTransformι t).base ξ)
       (⇑((D.toEmbeddedBlowupSequence (canonicalPrincipalization hres hrad)).strictTransformι t).base ''
         irreducibleComponent y) :=
-    Desingularization.LogResolution.CharZeroEmbeddedResolution.isGenericPoint_image_of_isClosedEmbedding hemb hξ
+    hξ.image_of_isClosed hemb.continuous (hemb.isClosedMap _ hξ.isClosed)
   have hxi : ((D.toEmbeddedBlowupSequence (canonicalPrincipalization hres hrad)).strictTransformι t).base ξ ∉
       ((((D.toEmbeddedBlowupSequence (canonicalPrincipalization hres hrad)).ambientCenter t).support) :
         Set ↥((D.toEmbeddedBlowupSequence (canonicalPrincipalization hres hrad)).schemeAt t)) :=

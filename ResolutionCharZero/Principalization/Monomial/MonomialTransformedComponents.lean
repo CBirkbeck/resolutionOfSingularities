@@ -11,7 +11,7 @@ import ResolutionCharZero.Charts.SNCBlowup
 import ResolutionCharZero.Coordinates.SNC
 import ResolutionCharZero.Derivations.IdealSheafOrder
 import Foliation.Compat.Blowups.AffineOpens
-import ResolutionCharZero.ForMathlib.Topology
+import Desingularization.SchemeTopology
 import ResolutionCharZero.MaximalContact.Tuning
 import ResolutionCharZero.Principalization.AlgorithmSpec
 import ResolutionCharZero.Principalization.Monomial.Monomial
@@ -33,6 +33,8 @@ open CategoryTheory AlgebraicGeometry TopologicalSpace
 noncomputable section
 
 namespace Hironaka
+
+open Desingularization (support_comap_eq)
 
 private theorem map_append_getElem_lt {X' X : Scheme.{u}} (π : X' ⟶ X) (Z : X.IdealSheafData)
     (L : List X.IdealSheafData) (i : ℕ) (hi : i < L.length)

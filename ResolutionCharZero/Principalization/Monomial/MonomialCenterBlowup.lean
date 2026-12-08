@@ -12,7 +12,7 @@ import ResolutionCharZero.Derivations.OrderArithmetic
 import ResolutionCharZero.Derivations.OrderComap
 import ResolutionCharZero.Derivations.SheafOrderDrop
 import Foliation.Compat.Blowups.IdealSheafData
-import ResolutionCharZero.ForMathlib.Topology
+import Desingularization.SchemeTopology
 import ResolutionCharZero.Principalization.AlgorithmSpec
 import ResolutionCharZero.Principalization.Monomial.Monomial
 import ResolutionCharZero.Principalization.Monomial.MonomialCenter
@@ -115,7 +115,7 @@ theorem orderAlong_transform_off_exceptional (hGeom : MonomialGeomInputs.{u})
     (irreducible_of_mem_components hC').image _ π.continuous.continuousOn
   have hclim : closure (⇑π '' C')
       = closure ({π (irreducible_of_mem_components hC').genericPoint} : Set ↥T.scheme) :=
-    closure_image_genericPoint (f := ⇑π) π.continuous hgen
+    (hgen.image π.continuous).def.symm
   have h2 : orderAlong T.ideal (⇑π '' C')
       = orderAt T.ideal (π (irreducible_of_mem_components hC').genericPoint) := by
     rw [orderAlong_of_irreducible T.ideal hSirr]
@@ -777,7 +777,7 @@ theorem maxCandidatePairs_ncard_lt_of_blowup (hGeom : MonomialGeomInputs.{u})
     have hπgp : π (irreducible_of_mem_components hC'img).genericPoint = hCirr.genericPoint :=
       hlast _ hgpC
     have hclim : closure (⇑π '' p.2) = C := by
-      rw [closure_image_genericPoint (f := ⇑π) π.continuous hgen, hπgp, hgpC]
+      rw [← (hgen.image π.continuous).def, hπgp, hgpC]
     have hSirr : IsIrreducible (⇑π '' p.2) :=
       (irreducible_of_mem_components hC'img).image _ π.continuous.continuousOn
     have hcl2 : closure (⇑π '' p.2) = closure C := by

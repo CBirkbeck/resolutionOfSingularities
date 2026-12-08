@@ -6,7 +6,7 @@ import ResolutionCharZero.Coordinates.SNC
 import ResolutionCharZero.Coordinates.SNCEmpty
 import ResolutionCharZero.Derivations.DivisorLocal
 import ResolutionCharZero.Derivations.IdealSheafOrder
-import ResolutionCharZero.ForMathlib.Topology
+import Desingularization.SchemeTopology
 import ResolutionCharZero.MaximalContact.Tuning
 import ResolutionCharZero.Principalization.AlgorithmSpec
 import ResolutionCharZero.Principalization.ClosedEmbedding.ClosedEmbeddingBasic
@@ -24,6 +24,8 @@ open CategoryTheory Limits AlgebraicGeometry
 noncomputable section
 
 namespace Hironaka
+
+open Desingularization (support_comap_eq)
 
 private def topChart {Y : Scheme.{u}} {k : Type u} [Field k] {q : Y ⟶ Spec (CommRingCat.of k)}
     {V : Y.Opens} {m : ℕ} (c : EtaleChart q V m)

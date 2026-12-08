@@ -1,7 +1,7 @@
 import Mathlib
 import ResolutionCharZero.Coordinates.SNC
 import ResolutionCharZero.Derivations.IdealSheafOrder
-import ResolutionCharZero.ForMathlib.Topology
+import Desingularization.SchemeTopology
 import ResolutionCharZero.Principalization.Certificates
 
 universe u
@@ -9,6 +9,9 @@ universe u
 open CategoryTheory AlgebraicGeometry TopologicalSpace
 
 namespace Hironaka.Isolation
+
+open Desingularization (comap_ι_eq_top_of_disjoint isGenericPoint_preimage_of_isInducing
+  support_comap_eq)
 
 abbrev VanishingAssignment := ∀ X : Scheme.{u}, Closeds ↥X → X.IdealSheafData
 

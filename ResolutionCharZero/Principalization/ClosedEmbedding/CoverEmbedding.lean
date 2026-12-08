@@ -1,4 +1,5 @@
 import Mathlib
+import Desingularization.SchemeTopology
 import Foliation.Compat.Blowups.BlowupExistence
 import Foliation.Compat.Blowups.BlowupProperties
 import ResolutionCharZero.Blowup.BlowupPropertiesExtra
@@ -28,6 +29,8 @@ open CategoryTheory Limits AlgebraicGeometry
 noncomputable section
 
 namespace Hironaka
+
+open Desingularization (support_comap_eq)
 
 abbrev rawTriple (k : Type u) [Field k] (Y : Scheme.{u})
     (q : Y ⟶ Spec (CommRingCat.of k)) (J : Y.IdealSheafData) : MarkedTriple.{u} :=

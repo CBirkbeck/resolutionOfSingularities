@@ -1,7 +1,7 @@
 import Mathlib
 import ResolutionCharZero.Coordinates.SNC
 import ResolutionCharZero.Derivations.IdealSheafOrder
-import ResolutionCharZero.ForMathlib.Topology
+import Desingularization.SchemeTopology
 import ResolutionCharZero.Isolation.Step
 import ResolutionCharZero.Principalization.Certificates
 
@@ -87,12 +87,13 @@ private theorem components_not_subset_preimage {V : VanishingAssignment.{u}} (hV
     exact hAZ (subset_closure ⟨y, hy, rfl⟩)
   have hZU : (Zc ∩ (U : Set ↥W)).Nonempty := ⟨U.ι.base y0, hEZ hy0, hmemU y0⟩
   have hZUirr : IsIrreducible (Zc ∩ (U : Set ↥W)) :=
-    Hironaka.isIrreducible_inter_open hZirr (hV.isOpen_opens W U) hZU
+    Desingularization.isIrreducible_inter_open hZirr.isPreirreducible (hV.isOpen_opens W U) hZU
   have hsubr : (Zc ∩ (U : Set ↥W)) ⊆ Set.range ⇑U.ι.base := by
     rw [hrange]
     exact Set.inter_subset_right
   have hPirr : IsIrreducible (U.ι.base ⁻¹' (Zc ∩ (U : Set ↥W))) :=
-    Hironaka.isIrreducible_preimage_of_isEmbedding (hV.isEmbedding_ι W U) hZUirr hsubr
+    Desingularization.isIrreducible_preimage_of_isInducing
+      (hV.isEmbedding_ι W U).isInducing hZUirr hsubr
   have hPeq : U.ι.base ⁻¹' (Zc ∩ (U : Set ↥W)) = U.ι.base ⁻¹' Zc := by
     ext y
     constructor
@@ -109,7 +110,8 @@ private theorem components_not_subset_preimage {V : VanishingAssignment.{u}} (hV
     exact hsub (hPE hxZ)
   have hZcl : IsClosed Zc := isClosed_of_mem_irreducibleComponents Zc hZmem
   refine hcomp Zc hZmem ?_
-  rw [← Hironaka.closure_inter_open_eq hZcl hZirr (hV.isOpen_opens W U) hZU]
+  rw [← Desingularization.closure_inter_open_eq hZcl hZirr.isPreirreducible
+    (hV.isOpen_opens W U) hZU]
   exact closure_minimal hZT hT
 
 private theorem orderAt_eq_one_of_agree {V : VanishingAssignment.{u}} (hV : GeomInput V)
@@ -150,7 +152,7 @@ theorem false_of_smoothIsolated_opens {V : VanishingAssignment.{u}} (hV : GeomIn
   obtain ⟨y1, hy1⟩ := hptR
   have hS'closed : IsClosed (U.ι.base ⁻¹' C.S) := C.closedS.preimage hcont
   have hgen' : IsGenericPoint y0 (U.ι.base ⁻¹' C.S) :=
-    Hironaka.isGenericPoint_preimage_of_isInducing (hV.isEmbedding_ι W U).toIsInducing
+    Desingularization.isGenericPoint_preimage_of_isInducing (hV.isEmbedding_ι W U).toIsInducing
       C.genericXi hy0
   have hirr' : IsIrreducible (U.ι.base ⁻¹' C.S) := by
     rw [← hgen']
@@ -225,7 +227,7 @@ private theorem descend_step {V : VanishingAssignment.{u}} (hV : GeomInput V)
     have hsubH : (U.ι.base ⁻¹' C.S) ⊆ (H.support : Set ↥(U.toScheme)) := by
       intro y hy
       apply hNH
-      rw [Hironaka.support_comap_eq]
+      rw [Desingularization.support_comap_eq]
       exact hSN hy
     obtain ⟨y0, hy0⟩ := exists_lift_of_mem hV W U H C.S hsubH C.xi hxiU hxiS
     obtain ⟨y1, hy1⟩ := exists_lift_of_mem hV W U H C.S hsubH C.pt hptU C.memPt
@@ -266,19 +268,19 @@ private theorem descend_step {V : VanishingAssignment.{u}} (hV : GeomInput V)
       constructor
       · intro hx
         have h1 : (H.subschemeι.base x) ∈ ((Z.comap U.ι).support : Set ↥(U.toScheme)) := by
-          rw [Hironaka.support_comap_eq] at hx
+          rw [Desingularization.support_comap_eq] at hx
           exact hx
         have h2 : (U.ι.base (H.subschemeι.base x)) ∈ (Z.support : Set ↥W) := by
-          rw [Hironaka.support_comap_eq] at h1
+          rw [Desingularization.support_comap_eq] at h1
           exact h1
         rw [hV.base_comp]
         exact h2
       · intro hx
         rw [hV.base_comp] at hx
         have h1 : (H.subschemeι.base x) ∈ ((Z.comap U.ι).support : Set ↥(U.toScheme)) := by
-          rw [Hironaka.support_comap_eq]
+          rw [Desingularization.support_comap_eq]
           exact hx
-        rw [Hironaka.support_comap_eq]
+        rw [Desingularization.support_comap_eq]
         exact h1
     have hxi' : y0 ∉ ((((Z.comap U.ι).comap H.subschemeι)).support : Set ↥(H.subscheme)) := by
       intro hmem
@@ -328,7 +330,7 @@ theorem smoothIsolated_of_princCert {V : VanishingAssignment.{u}} (hV : GeomInpu
         ⟨⟨(M.support : Set ↥W)ᶜ, (hV.isClosed_support W M).isOpen_compl⟩, hxM,
           disjoint_compl_left⟩
       refine ⟨Uc, hUcx, ?_⟩
-      have hMtop : M.comap Uc.ι = ⊤ := Hironaka.comap_ι_eq_top_of_disjoint M Uc hUcdisj
+      have hMtop : M.comap Uc.ι = ⊤ := Desingularization.comap_ι_eq_top_of_disjoint M Uc hUcdisj
       rw [hI, hV.comap_mul W Uc.toScheme Uc.ι M N, hMtop, hV.top_mul]
     have hagreeN : ∀ x ∈ C.S, AgreeNear N (V W ⟨C.S, C.closedS⟩) x := fun x hx =>
       hV.agreeNear_trans W N I (V W ⟨C.S, C.closedS⟩) x (agreeNear_symm (hIN x hx)) (hagree x hx)
