@@ -49,7 +49,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
   have hm0 : m = 0 := by
     ext i
     exact hcon i (Set.mem_univ i)
-  rw [hm0, MvPolynomial.mem_support_iff, coeff_sub, coeff_C, if_pos rfl, ← constantCoeff_eq, sub_self] at hm
+  rw [hm0, MvPolynomial.mem_support_iff, AddMonoidAlgebra.coeff_sub_apply, coeff_C, if_pos rfl, ← constantCoeff_eq, sub_self] at hm
   exact hm rfl
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TiltGeometry.ReductionRings.map_span_X_eq_variablesIdeal {R : Type u} [CommRing R] (f : MvPolynomial (Fin nB) R) :

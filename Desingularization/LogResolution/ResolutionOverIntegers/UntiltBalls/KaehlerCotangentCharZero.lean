@@ -8,7 +8,7 @@ theorem exists_det_submatrix_ne_zero_of_linearIndependent {K : Type*} [Field K] 
   have hr : M.rank = c := by
     rw [Matrix.rank_eq_finrank_span_row, finrank_span_eq_card h, Fintype.card_fin]
   have htop : Submodule.span K (Set.range M.col) = ⊤ :=
-    Submodule.eq_top_of_finrank_eq (by rw [← Matrix.rank_eq_finrank_span_cols, hr, Module.finrank_fin_fun])
+    Submodule.eq_top_of_finrank_eq (by rw [Matrix.finrank_span_range_col, hr, Module.finrank_fin_fun])
   obtain ⟨κ, a, ha, hsp, hli⟩ := exists_linearIndependent' K M.col
   have : Finite κ := Finite.of_injective a ha
   have : Fintype κ := Fintype.ofFinite κ

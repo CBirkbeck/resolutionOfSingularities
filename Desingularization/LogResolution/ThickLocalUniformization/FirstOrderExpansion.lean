@@ -41,7 +41,7 @@ theorem CoeffNormLe.add {c : ℝ} {P Q : MvPolynomial σ Ω} (h : CoeffNormLe c 
   rw [MvPolynomial.coeff_add_apply]; exact norm_add_le_of_norm_le (h d) (h' d)
 
 theorem CoeffNormLe.neg {c : ℝ} {P : MvPolynomial σ Ω} (h : CoeffNormLe c P) : CoeffNormLe c (-P) := fun d => by
-  rw [coeff_neg, norm_neg]; exact h d
+  rw [MvPolynomial.coeff_neg, norm_neg]; exact h d
 
 theorem CoeffNormLe.mul {c c' : ℝ} {P Q : MvPolynomial σ Ω} (h : CoeffNormLe c P) (h' : CoeffNormLe c' Q) :
     CoeffNormLe (c * c') (P * Q) := fun d => by

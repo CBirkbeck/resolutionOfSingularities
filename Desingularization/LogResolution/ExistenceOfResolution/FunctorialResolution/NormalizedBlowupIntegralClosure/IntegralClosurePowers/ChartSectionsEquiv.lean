@@ -71,7 +71,8 @@ def _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResol
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.NormalizedBlowupIntegralClosure.IntegralClosurePowers.chartSectionsIso_chartSectionsEquiv (c : ↥I) (t) :
     (_root_.Desingularization.Blowup.chartSectionsIso I c).hom (_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.NormalizedBlowupIntegralClosure.IntegralClosurePowers.chartSectionsEquiv ιY c t) = (ιY.appIso (_root_.Desingularization.Blowup.affineBlowupChart I c ''ᵁ ⊤)).hom t := by
-  simp only [_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.NormalizedBlowupIntegralClosure.IntegralClosurePowers.chartSectionsEquiv, RingEquiv.trans_apply]
+  delta _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.NormalizedBlowupIntegralClosure.IntegralClosurePowers.chartSectionsEquiv
+  rw [RingEquiv.trans_apply]
   exact (_root_.Desingularization.Blowup.chartSectionsIso I c).commRingCatIsoToRingEquiv.apply_symm_apply _
 
 variable {ιY}

@@ -35,7 +35,7 @@ theorem coeff_eq_mul_coeff_of_aevalOverSubalgebra_eq_mul {L : IntermediateField 
     intro c hc
     have h1 := hG.2 (pg.map ι - C (⟨c, hc⟩ : L) * ph.map ι) d
     simp only [Pi.one_apply, one_pow, Finset.prod_const_one, mul_one] at h1
-    rw [eval₂_sub, eval₂_mul, eval₂_C, hev, hev, h, coeff_sub, coeff_C_mul, coeff_map, coeff_map, ← sub_mul] at h1
+    rw [eval₂_sub, eval₂_mul, eval₂_C, hev, hev, h, AddMonoidAlgebra.coeff_sub_apply, coeff_C_mul, coeff_map, coeff_map, ← sub_mul] at h1
     rw [← norm_mul]
     exact NNReal.coe_le_coe.2 h1
   have hcl : IsClosed {c : Ω | ‖((pg.coeff d : B) : Ω) - c * ((ph.coeff d : B) : Ω)‖ ≤ ‖z - c‖ * ‖aevalOverSubalgebra B a ph‖} :=

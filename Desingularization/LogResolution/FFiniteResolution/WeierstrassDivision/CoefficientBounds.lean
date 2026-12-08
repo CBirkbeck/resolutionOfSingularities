@@ -704,7 +704,7 @@ lemma CoeffBoundedPoly.mono {p : MvPolynomial (Fin e) Ω} (h : CoeffBoundedPoly 
 lemma CoeffBoundedPoly.add {p q : MvPolynomial (Fin e) Ω} (hp : CoeffBoundedPoly r p) (hq : CoeffBoundedPoly r q) : CoeffBoundedPoly r (p + q) := fun m => by
   rw [MvPolynomial.coeff_add_apply]; exact (norm_add_le_max _ _).trans (max_le (hp m) (hq m))
 lemma CoeffBoundedPoly.neg {p : MvPolynomial (Fin e) Ω} (hp : CoeffBoundedPoly r p) : CoeffBoundedPoly r (-p) := fun m => by
-  rw [coeff_neg, norm_neg]; exact hp m
+  rw [MvPolynomial.coeff_neg, norm_neg]; exact hp m
 lemma CoeffBoundedPoly.sub {p q : MvPolynomial (Fin e) Ω} (hp : CoeffBoundedPoly r p) (hq : CoeffBoundedPoly r q) : CoeffBoundedPoly r (p - q) := by
   rw [sub_eq_add_neg]; exact hp.add hq.neg
 lemma CoeffBoundedPoly.sum {ι : Type*} (t : Finset ι) (hr : 0 ≤ r) {f : ι → MvPolynomial (Fin e) Ω}
@@ -715,7 +715,7 @@ lemma CoeffBoundedPoly.mul (hr : 0 ≤ r) (hs : 0 ≤ s) {p q : MvPolynomial (Fi
   rw [coeffBoundedPoly_iff_coeffBoundedSeries, MvPolynomial.coe_mul]; exact (coeffBoundedPoly_iff_coeffBoundedSeries.mp hp).mul hr hs (coeffBoundedPoly_iff_coeffBoundedSeries.mp hq)
 lemma CoeffBoundedPoly.smul (hr : 0 ≤ r) {c : Ω} (hc : ‖c‖ ≤ s) {p : MvPolynomial (Fin e) Ω} (hp : CoeffBoundedPoly r p) :
     CoeffBoundedPoly (s * r) (c • p) := fun m => by
-  rw [coeff_smul, smul_eq_mul, norm_mul]; exact mul_le_mul hc (hp m) (norm_nonneg _) ((norm_nonneg _).trans hc)
+  rw [AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul, norm_mul]; exact mul_le_mul hc (hp m) (norm_nonneg _) ((norm_nonneg _).trans hc)
 lemma CoeffBoundedPoly.zero (hr : 0 ≤ r) : CoeffBoundedPoly r (0 : MvPolynomial (Fin e) Ω) := fun m => by simpa using hr
 
 lemma CoeffBoundedProd.mono {x : PolyVecProd Ω e N} (h : CoeffBoundedProd r x) (hrs : r ≤ s) : CoeffBoundedProd s x :=
@@ -1128,7 +1128,7 @@ lemma hasSum_sub_succ_of_tendsto_zero {d : ℕ → Ω} (hd : Tendsto d atTop (�
 
 lemma mvPolynomial_coe_smul (c : Ω) (p : MvPolynomial (Fin e) Ω) :
     ((c • p : MvPolynomial (Fin e) Ω) : MvPowerSeries (Fin e) Ω) = c • (p : MvPowerSeries (Fin e) Ω) := by
-  ext m; simp [MvPolynomial.coeff_coe, coeff_smul]
+  ext m; simp [MvPolynomial.coeff_coe, AddMonoidAlgebra.coeff_smul_apply]
 
 lemma mvPolynomial_coe_sum {ι : Type*} (t : Finset ι) (f : ι → MvPolynomial (Fin e) Ω) :
     ((∑ k ∈ t, f k : MvPolynomial (Fin e) Ω) : MvPowerSeries (Fin e) Ω) = ∑ k ∈ t, (f k : MvPowerSeries (Fin e) Ω) :=

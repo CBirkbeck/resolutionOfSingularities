@@ -31,7 +31,7 @@ theorem mem_centerRing_of_mem_field (C : ValuationChart (normValuation Ω) L) {N
     simp only [Pi.one_apply, one_pow, Finset.prod_const_one, mul_one, nonpos_iff_eq_zero,
       map_eq_zero] at h2
     have h3 : ((Q'.coeff d : L) : Ω) = 0 := by rw [h2]; rfl
-    simp only [Q', coeff_sub, coeff_C_mul, coeff_map] at h3
+    simp only [Q', AddMonoidAlgebra.coeff_sub_apply, coeff_C_mul, coeff_map] at h3
     have h4 : (f : Ω) * ((Qh.coeff d : C.R) : Ω) - ((Qg.coeff d : C.R) : Ω) = 0 := h3
     exact sub_eq_zero.1 h4
   have hex : ∃ d, ‖((Qh.coeff d : C.R) : Ω)‖₊ = 1 := by

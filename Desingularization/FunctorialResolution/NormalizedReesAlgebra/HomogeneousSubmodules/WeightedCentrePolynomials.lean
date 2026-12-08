@@ -21,7 +21,7 @@ lemma _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.Homoge
   classical
   intro g hg a
   refine (Submodule.mem_span_singleton.mp hg).elim fun t ht => ?_
-  rw [← ht, coeff_smul, coeff_monomial]
+  rw [← ht, AddMonoidAlgebra.coeff_smul_apply, coeff_monomial]
   split_ifs with h
   · subst h
     rw [(monomial b).map_smul]

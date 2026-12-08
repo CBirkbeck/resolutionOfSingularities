@@ -57,7 +57,7 @@ theorem isHomogeneousInVars_sub {T : Finset (Fin n)} {N : ℕ} {F G : MvPolynomi
     by_contra hc
     push Not at hc
     apply h
-    rw [coeff_sub, hc.1, hc.2, sub_zero]
+    rw [AddMonoidAlgebra.coeff_sub_apply, hc.1, hc.2, sub_zero]
   refine ⟨fun β h => ?_, fun β h => ?_⟩
   · rcases key β h with h' | h'
     · exact hF.1 β h'
@@ -234,7 +234,7 @@ theorem mem_pow_of_coordinate_mul_mem (T : Finset (Fin n)) (t : Fin n) (hP : (co
     have hFP : ∀ β, F.coeff β ∈ coordinateIdeal z T := by
       intro β
       have h1 := hcoef β
-      rw [coeff_sub, coeff_C_mul] at h1
+      rw [AddMonoidAlgebra.coeff_sub_apply, coeff_C_mul] at h1
       have h2 : z t * F.coeff β ∈ coordinateIdeal z T := by
         have := (coordinateIdeal z T).add_mem h1 (hGP β)
         rwa [sub_add_cancel] at this
@@ -342,7 +342,7 @@ theorem coeff_mem_of_eval_eq_zero_of_prime (hP : ∀ S : Finset (Fin n), (coordi
         have hdiff := ihd _ (isHomogeneousInVars_sub hH hH') (by rw [map_sub, hH'ev, sub_self])
         intro γ
         have h1 := (coordinateIdeal z (insert t T)).add_mem (hdiff γ) (hH'P γ)
-        rwa [coeff_sub, sub_add_cancel] at h1
+        rwa [AddMonoidAlgebra.coeff_sub_apply, sub_add_cancel] at h1
       have hGcoef : ∀ γ, (F.modMonomial (Finsupp.single t 1)).coeff γ ∈ coordinateIdeal z (insert t T) := by
         obtain ⟨K, hK, -, hKev⟩ := isFormValue_of_mem_pow z (d + 1) _ hHmem
         have hsum := ih (d + 1) _ (isHomogeneousInVars_add hG (isHomogeneousInVars_C_mul (z t) hK))

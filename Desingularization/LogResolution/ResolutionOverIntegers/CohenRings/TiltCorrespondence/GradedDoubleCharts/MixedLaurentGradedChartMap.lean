@@ -268,7 +268,7 @@ theorem isGradedChartMap_awayMixedLaurentExtension (G : TorusGrading Λ K j) (G'
     · have hyy' : ∀ μ, ι (ya.coeff μ) =
           Ideal.Quotient.mk _ ((y - MvPolynomial.C (C.monomial ^ M) * Yy).coeff μ) := by
         intro μ
-        rw [coeff_sub, coeff_C_mul, hya, hYy]
+        rw [AddMonoidAlgebra.coeff_sub_apply, coeff_C_mul, hya, hYy]
         split_ifs with hμ
         · rw [map_sub, ← hyy μ]; ring
         · rw [MvPolynomial.notMem_support_iff.mp hμ, map_zero, mul_zero, sub_zero, map_zero]

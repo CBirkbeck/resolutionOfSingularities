@@ -151,7 +151,7 @@ theorem frame_eval_constants : S.FrameEvalConstants TA g Jm := by
   exact S.frameChartPolyEval_C_eq_canonical TA g Jm
 
 private theorem frameChartPolyEval_X_none_eq_canonical : S.frameChartPolyEval TA g Jm (MvPolynomial.X none) = S.canonicalScalar TA g Jm := by
-  rw [frameChartPolyEval, MvPolynomial.eval₂Hom_X']
+  rw [frameChartPolyEval.eq_def, MvPolynomial.eval₂Hom_X']
 
 def FrameEvalScalar : Prop := S.frameChartPolyEval TA g Jm (MvPolynomial.X none) = S.canonicalScalar TA g Jm
 theorem frame_eval_scalar : S.FrameEvalScalar TA g Jm := by
@@ -317,9 +317,9 @@ def framePolyToField : S.FrameVariablePolyRing →+* S.FrameChartField TA g Jm :
 
 private theorem framePolyToField_comp : (S.framePolyToField TA g Jm).comp S.framePolyToVariables = S.frameChartPolyEval TA g Jm := by
   refine MvPolynomial.ringHom_ext (fun c => ?_) (fun o => ?_)
-  · simp only [RingHom.comp_apply, framePolyToVariables, framePolyToField, frameChartPolyEval, MvPolynomial.eval₂Hom_C]
+  · simp only [RingHom.comp_apply, framePolyToVariables.eq_def, framePolyToField.eq_def, frameChartPolyEval.eq_def, MvPolynomial.eval₂Hom_C]
   · rcases o with _ | ⟨a, b⟩ <;>
-      simp only [RingHom.comp_apply, framePolyToVariables, framePolyToField, frameChartPolyEval, MvPolynomial.eval₂Hom_X']
+      simp only [RingHom.comp_apply, framePolyToVariables.eq_def, framePolyToField.eq_def, frameChartPolyEval.eq_def, MvPolynomial.eval₂Hom_X']
 
 private theorem framePolyToField_isUnit (hu : S.FrameDenominatorIsUnit TA g Jm) : IsUnit (S.framePolyToField TA g Jm S.frameDenominatorInPoly) := by
   have h := RingHom.congr_fun (S.framePolyToField_comp TA g Jm) S.frameDenominatorPoly

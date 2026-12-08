@@ -56,7 +56,7 @@ theorem coeff_eq_mul_of_evalAt_eq_mul {L : IntermediateField k Ω} (hBL : ∀ f 
     rw [map_sub, map_mul, aeval_C, hev, hev, h]; exact sub_eq_zero.2 rfl
   have h0 := hind (show aeval a (pg.map ιF - C zF * ph.map ιF) = aeval a 0 by rw [hq, map_zero])
   have hd := congrArg (fun q => ((q.coeff d : F) : Ω)) h0
-  simp only [coeff_sub, coeff_C_mul, coeff_map, MvPolynomial.coeff_zero_apply] at hd
+  simp only [AddMonoidAlgebra.coeff_sub_apply, coeff_C_mul, coeff_map, MvPolynomial.coeff_zero_apply] at hd
   rw [AddSubgroupClass.coe_sub, MulMemClass.coe_mul, ZeroMemClass.coe_zero, sub_eq_zero] at hd
   exact hd
 

@@ -1,5 +1,6 @@
 import Desingularization.SemistableReduction.EquivariantFamilies.GenericClassMap
 open Set MvPolynomial
+attribute [local simp] MvPolynomial.bind₁_X_right
 
 namespace Desingularization.SemistableReduction.EquivariantActions.SeriesEvaluationOnClosure
 

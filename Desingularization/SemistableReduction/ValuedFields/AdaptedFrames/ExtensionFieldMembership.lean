@@ -48,7 +48,7 @@ lemma eval_bind₁ (H : Fin m → MvPolynomial (Fin m) κ) (u : Fin m → κ) (q
   induction q using MvPolynomial.induction_on with
   | C a => simp
   | add p q hp hq => simp [hp, hq]
-  | mul_X p i hp => simp [hp]
+  | mul_X p i hp => simp [hp, MvPolynomial.bind₁_X_right]
 
 lemma IsGenerator.map {F : Subfield κ} {t : Fin m → κ} (ht : IsGenerator F t) (σ : κ ≃+* κ)
     (hσ : ∀ x ∈ F, σ x ∈ F) : IsGenerator F (fun i => σ.symm (t i)) := by

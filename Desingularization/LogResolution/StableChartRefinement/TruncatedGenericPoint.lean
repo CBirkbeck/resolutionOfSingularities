@@ -41,9 +41,9 @@ theorem coeff_eval₂_eq_of_coeff_eq {R K ι : Type*} [CommRing R] [CommRing K] 
     (h : ∀ i, ∀ a ∈ N, coeff a (y' i) = coeff a (y i)) (Q : MvPolynomial ι R) (a : Fin e →₀ ℕ) (ha : a ∈ N) :
     coeff a (eval₂ φ y' Q) = coeff a (eval₂ φ y Q) := by
   have hmem := eval₂_sub_eval₂_mem (coeffVanishingIdeal K N hN) φ y y'
-    (fun i => mem_coeffVanishingIdeal.2 fun b hb => by rw [coeff_sub, h i b hb, sub_self]) Q
+    (fun i => mem_coeffVanishingIdeal.2 fun b hb => by rw [AddMonoidAlgebra.coeff_sub_apply, h i b hb, sub_self]) Q
   have h2 := mem_coeffVanishingIdeal.1 hmem a ha
-  rwa [coeff_sub, sub_eq_zero] at h2
+  rwa [AddMonoidAlgebra.coeff_sub_apply, sub_eq_zero] at h2
 
 variable {A : Type u} [CommRing A]
 

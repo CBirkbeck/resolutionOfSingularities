@@ -55,7 +55,7 @@ theorem congr_monomial {ι : Type*} [Fintype ι] (e : ι → (Fin U.M →₀ ℕ
       fun i _ => by rw [coeff_monomial]; split_ifs; exacts [hc1 i, by simp]
     have hm : ‖(MvPolynomial.monomial β (1 : U.K')).coeff γ‖ ≤ 1 := by rw [coeff_monomial]; split_ifs <;> simp
     have hsum := norm_sum_le_one _ _ hs
-    simp only [Gp, Gb, coeff_sub, coeff_sum] at hsum ⊢
+    simp only [Gp, Gb, AddMonoidAlgebra.coeff_sub_apply, coeff_sum] at hsum ⊢
     refine ⟨?_, ?_⟩
     · rw [sub_eq_add_neg]
       exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le hm (by rw [norm_neg]; exact hsum))
@@ -72,7 +72,7 @@ theorem congr_monomial {ι : Type*} [Fintype ι] (e : ι → (Fin U.M →₀ ℕ
     rw [MvPolynomial.coeff_coe] at ha1 hb1
     have hab : IsLocalRing.residue _ (a - b) = 0 := by rw [_root_.map_sub, ha2, hb2, sub_self]
     rw [residue_eq_zero_iff_norm_lt_one] at hab
-    rw [coeff_sub, ← ha1, ← hb1]
+    rw [AddMonoidAlgebra.coeff_sub_apply, ← ha1, ← hb1]
     exact hab
   have hsub : evalAtField U.K' U.x (Gp - G₁) = evalAtField U.K' U.x Gp - evalAtField U.K' U.x G₁ := by
     simp only [evalAtField]; exact _root_.map_sub (eval₂Hom U.K'.subtype U.x) Gp G₁

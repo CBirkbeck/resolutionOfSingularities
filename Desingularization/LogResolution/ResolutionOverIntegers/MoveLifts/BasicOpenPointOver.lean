@@ -33,7 +33,7 @@ theorem isUnit_eval₂Hom_of_constantCoeff_eq_one (V : PerfectCompleteValuation 
     rw [show Set.range (X : Fin nB → MvPolynomial (Fin nB) B) = X '' Set.univ from Set.image_univ.symm,
       MvPolynomial.mem_ideal_span_X_image]
     intro m hm
-    rw [mem_support_iff, coeff_sub, coeff_C] at hm
+    rw [mem_support_iff, AddMonoidAlgebra.coeff_sub_apply, coeff_C] at hm
     by_cases h0 : m = 0
     · subst h0; exfalso; apply hm; rw [if_pos rfl, show coeff 0 f = 1 from (constantCoeff_eq f).symm.trans hf, sub_self]
     · obtain ⟨i, hi⟩ := Finsupp.ne_iff.mp h0

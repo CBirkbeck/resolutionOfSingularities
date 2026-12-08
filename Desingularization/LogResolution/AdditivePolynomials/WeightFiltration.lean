@@ -30,7 +30,7 @@ theorem weightLt_sub_C_coeff_mul (N a : ℕ) (G R : MvPolynomial (Fin M) κ) (β
   · refine (totalDegree_C_mul_le _ _).trans ((totalDegree_add _ _).trans (max_le ?_ hR.1))
     exact (totalDegree_monomial_le β 1).trans hβd
   · intro γ hγ
-    rw [mem_support_iff, coeff_sub, coeff_C_mul, MvPolynomial.coeff_add_apply, coeff_monomial] at hγ
+    rw [mem_support_iff, AddMonoidAlgebra.coeff_sub_apply, coeff_C_mul, MvPolynomial.coeff_add_apply, coeff_monomial] at hγ
     by_cases hγβ : β = γ
     · subst hγβ
       by_cases hRβ : R.coeff β = 0

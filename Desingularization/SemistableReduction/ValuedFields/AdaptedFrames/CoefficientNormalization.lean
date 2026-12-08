@@ -85,10 +85,10 @@ lemma mem_span_of_coeffNormalization (V : Submodule κ (MvPolynomial σ κ)) (Q 
   have hQe : Q = ∑ i, f i • map PowerSeries.C ((b i : W) : MvPolynomial σ κ) := by
     ext β n
     have h1 := congrArg (fun w : W => ((w : MvPolynomial σ κ).coeff β)) (b.sum_repr ⟨coefficientNorm n Q, hW n⟩)
-    simp only [Submodule.coe_sum, Submodule.coe_smul, coeff_sum, coeff_smul, smul_eq_mul] at h1
+    simp only [Submodule.coe_sum, Submodule.coe_smul, coeff_sum, AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul] at h1
     rw [← coeffNormalization_coeff, ← h1, coeff_sum, map_sum]
     refine Finset.sum_congr rfl fun i _ => ?_
-    rw [coeff_smul, coeff_map, smul_eq_mul, PowerSeries.coeff_mul_C, PowerSeries.coeff_mk]
+    rw [AddMonoidAlgebra.coeff_smul_apply, coeff_map, smul_eq_mul, PowerSeries.coeff_mul_C, PowerSeries.coeff_mk]
   rw [hQe]
   refine Submodule.sum_mem _ fun i _ => Submodule.smul_mem _ _ (Submodule.subset_span ?_)
   exact ⟨_, (b i).2.1, rfl⟩

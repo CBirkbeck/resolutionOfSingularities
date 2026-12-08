@@ -11,7 +11,7 @@ theorem exists_det_submatrix_ne_zero_of_linearIndependent {K : Type*} [Field K] 
     rw [Matrix.rank_eq_finrank_span_row, finrank_span_eq_card h, Fintype.card_fin]
   have hspan : Submodule.span K (Set.range A.col) = ⊤ := by
     apply Submodule.eq_top_of_finrank_eq
-    rw [← Matrix.rank_eq_finrank_span_cols, hrank, finrank_fin_fun]
+    rw [Matrix.finrank_span_range_col, hrank, finrank_fin_fun]
   obtain ⟨κ, a, ha, hsp, hli⟩ := exists_linearIndependent' K A.col
   have : Finite κ := Finite.of_injective a ha
   have : Fintype κ := Fintype.ofFinite κ

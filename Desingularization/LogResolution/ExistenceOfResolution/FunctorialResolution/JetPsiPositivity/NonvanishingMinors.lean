@@ -9,7 +9,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
   classical
   have hspan : Submodule.span K (Set.range M.col) = ⊤ := by
     apply Submodule.eq_top_of_finrank_eq
-    rw [← Matrix.rank_eq_finrank_span_cols, hM.rank_matrix]
+    rw [Matrix.finrank_span_range_col, hM.rank_matrix]
     simp
   obtain ⟨b, -, -, hsub, hli⟩ := exists_linearIndepOn_extension (K := K) (v := M.col) (s := ∅)
     (t := Set.univ) (linearIndepOn_empty K M.col) (Set.empty_subset _)

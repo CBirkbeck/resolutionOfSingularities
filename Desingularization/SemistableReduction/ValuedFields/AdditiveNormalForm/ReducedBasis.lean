@@ -51,10 +51,10 @@ theorem exists_reduced_basis {σ : Type*} : ∀ (n : ℕ) (V : Submodule E (MvPo
     set c := coeff β v with hc
     let v₀ := c⁻¹ • v
     have hv₀V : v₀ ∈ V := V.smul_mem _ hvV
-    have hv₀β : coeff β v₀ = 1 := by simp [v₀, coeff_smul, ← hc, inv_mul_cancel₀ hc0]
+    have hv₀β : coeff β v₀ = 1 := by simp [v₀, AddMonoidAlgebra.coeff_smul_apply, ← hc, inv_mul_cancel₀ hc0]
     have hv₀le : ∀ α, ‖coeff α v₀‖ ≤ 1 := by
       intro α
-      simp only [v₀, coeff_smul, smul_eq_mul, norm_mul, norm_inv]
+      simp only [v₀, AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul, norm_mul, norm_inv]
       by_cases hα : α ∈ v.support
       · have hpos : 0 < ‖c‖ := norm_pos_iff.2 hc0
         rw [inv_mul_le_iff₀ hpos, mul_one]
@@ -79,7 +79,7 @@ theorem exists_reduced_basis {σ : Type*} : ∀ (n : ℕ) (V : Submodule E (MvPo
       V.smul_mem _ (Submodule.mem_inf.1 (hGV s)).1)
     have hcoef : ∀ α, coeff α v₁ = coeff α v₀ - ∑ s, coeff (β' s) v₀ * coeff α (G s) := by
       intro α
-      simp [v₁, coeff_sum, coeff_smul]
+      simp [v₁, coeff_sum, AddMonoidAlgebra.coeff_smul_apply]
     have hv₁β : coeff β v₁ = 1 := by
       rw [hcoef]
       simp [hGβ, hv₀β]
@@ -116,11 +116,11 @@ theorem exists_reduced_basis {σ : Type*} : ∀ (n : ℕ) (V : Submodule E (MvPo
       set q := coeff β Q
       have hQ' : Q - q • v₁ ∈ V' := by
         refine Submodule.mem_inf.2 ⟨V.sub_mem hQ (V.smul_mem _ hv₁V), ?_⟩
-        rw [LinearMap.mem_ker, MvPolynomial.lcoeff_apply, coeff_sub, coeff_smul, hv₁β]
+        rw [LinearMap.mem_ker, MvPolynomial.lcoeff_apply, AddMonoidAlgebra.coeff_sub_apply, AddMonoidAlgebra.coeff_smul_apply, hv₁β]
         simp [q]
       have hsp := hGsp _ hQ'
       have e2 : ∀ s, coeff (β' s) (Q - q • v₁) = coeff (β' s) Q := fun s => by
-        simp [coeff_sub, coeff_smul, hv₁β']
+        simp [AddMonoidAlgebra.coeff_sub_apply, AddMonoidAlgebra.coeff_smul_apply, hv₁β']
       simp only [e2] at hsp
       rw [← hsp]
       abel

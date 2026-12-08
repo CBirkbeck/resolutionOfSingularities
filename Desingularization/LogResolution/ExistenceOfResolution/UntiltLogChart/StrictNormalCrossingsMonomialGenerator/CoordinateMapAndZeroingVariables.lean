@@ -119,7 +119,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.UntiltLogCh
   have h1 : g - map (Int.castRingHom Λ) f ∈ Ideal.span {(C (p : Λ))} := by
     rw [_root_.Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.StrictNormalCrossingsMonomialGenerator.span_C_natCast_eq_map, MvPolynomial.mem_map_C_iff]
     intro s
-    rw [coeff_sub, coeff_map, hcoeff]
+    rw [AddMonoidAlgebra.coeff_sub_apply, coeff_map, hcoeff]
     simpa using hN' (coeff s g)
   have hCp : Ideal.span {(C (p : Λ) : MvPolynomial (Fin d) Λ)} ≤ q.comap (aeval w).toRingHom := by
     rw [Ideal.span_le, Set.singleton_subset_iff]

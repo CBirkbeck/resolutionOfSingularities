@@ -13,7 +13,7 @@ theorem exists_det_submatrix_ne_zero_of_linearIndependent {K : Type*} [Field K] 
     (hN : LinearIndependent K N.row) :
     ∃ i : Fin h → Fin n, (Matrix.of fun k j => N j (i k)).det ≠ 0 := by
   have hr : N.rank = h := by simpa using hN.rank_matrix
-  rw [Matrix.rank_eq_finrank_span_cols] at hr
+  rw [← Matrix.finrank_span_range_col] at hr
   have htop : Submodule.span K (Set.range N.col) = ⊤ :=
     Submodule.eq_top_of_finrank_eq (by simpa using hr)
   obtain ⟨ι, a, ha, hsp, hli⟩ := exists_linearIndependent' K N.col

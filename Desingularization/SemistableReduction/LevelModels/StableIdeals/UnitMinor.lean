@@ -164,9 +164,7 @@ theorem exists_det_ne_zero_of_linear_relation {F : Type*} [Field F] {N σ ι : T
     rw [← Matrix.range_mulVecLin]
     apply Submodule.eq_top_of_finrank_eq
     rw [Module.finrank_fintype_fun_eq_card]
-    have := Matrix.rank_eq_finrank_span_row (Matrix.of M')
-    unfold Matrix.rank at this
-    rw [this]
+    rw [Matrix.finrank_range_mulVecLin, Matrix.rank_eq_finrank_span_row]
     exact finrank_span_eq_card hM'i
   obtain ⟨b, hb⟩ := exists_det_submatrix_ne_zero_of_span_col_eq_top (Matrix.of M') hsp
   exact ⟨b, by simpa [Matrix.submatrix, M'] using hb⟩

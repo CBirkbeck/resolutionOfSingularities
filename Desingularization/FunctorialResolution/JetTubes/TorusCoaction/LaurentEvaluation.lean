@@ -73,7 +73,7 @@ theorem shiftByOne_injective (Λ : Type*) [CommRing Λ] (n : ℕ) : Function.Inj
       MvPolynomial (Fin n) Λ →ₐ[Λ] MvPolynomial (Fin n) Λ) p =
       MvPolynomial.aeval (fun a : Fin n => 1 + MvPolynomial.X a) q := by
     apply MvPolynomial.coe_injective
-    simpa [shiftByOne] using h
+    exact h
   have h3 := congrArg (MvPolynomial.aeval fun a : Fin n => MvPolynomial.X a - 1 :
       MvPolynomial (Fin n) Λ →ₐ[Λ] MvPolynomial (Fin n) Λ) h2
   rw [← AlgHom.comp_apply, ← AlgHom.comp_apply, hcomp] at h3

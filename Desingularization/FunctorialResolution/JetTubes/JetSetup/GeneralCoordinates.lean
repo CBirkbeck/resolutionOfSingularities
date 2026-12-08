@@ -63,7 +63,7 @@ lemma canonical_general_coordinates (hu : S.FrameDenominatorIsUnit TA g Jm) (hin
   · refine (coordinateFieldMap_algebraMap_X S TA g Jm hu hinj _).trans ((psiCoordinate_inl S TA g Jm hu l').trans ?_)
     simp only [AlgHom.id_apply]
   · refine (coordinateFieldMap_algebraMap_X S TA g Jm hu hinj _).trans ?_
-    simp only [coordinateImage, Sum.elim_inr, Sum.elim_inl, AlgHom.id_apply]
+    simp only [coordinateImage.eq_def, Sum.elim_inr, Sum.elim_inl, AlgHom.id_apply]
     rfl
   · refine (coordinateFieldMap_algebraMap_X S TA g Jm hu hinj _).trans
       ((coordinate_image_on_coordinates S TA g Jm hu b).trans ?_)

@@ -23,7 +23,7 @@ def weightedHomogeneousSubmodule (G : TorusGrading k Kb j) (w : Fin N → Fin j 
   carrier := {P | ∀ d, P.coeff d ∈ G.pc (l - monomialWeight w d)}
   zero_mem' := fun d => by simp
   add_mem' := fun hP hQ d => by rw [MvPolynomial.coeff_add_apply]; exact add_mem (hP d) (hQ d)
-  smul_mem' := fun c P hP d => by rw [coeff_smul]; exact Submodule.smul_mem _ c (hP d)
+  smul_mem' := fun c P hP d => by rw [AddMonoidAlgebra.coeff_smul_apply]; exact Submodule.smul_mem _ c (hP d)
 
 theorem mul_mem_weightedHomogeneousSubmodule {G : TorusGrading k Kb j} {w : Fin N → Fin j → ℤ} {l l' : Fin j → ℤ} {P Q : MvPolynomial (Fin N) Kb}
     (hP : P ∈ weightedHomogeneousSubmodule G w l) (hQ : Q ∈ weightedHomogeneousSubmodule G w l') : P * Q ∈ weightedHomogeneousSubmodule G w (l + l') := by

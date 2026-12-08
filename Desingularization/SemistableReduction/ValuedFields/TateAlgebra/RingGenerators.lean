@@ -15,7 +15,7 @@ lemma bind_shift_inv {R : Type u} [CommRing R] (c : Fin m → R) (G : MvPolynomi
     bind₁ (fun l => X l - C (c l)) (bind₁ (fun l => X l + C (c l)) G) = G := by
   rw [bind₁_bind₁]
   have : (fun l => bind₁ (fun l => X l - C (c l)) (X l + C (c l) : MvPolynomial (Fin m) R)) = X := by
-    funext l; simp
+    funext l; simp [bind₁_X_right]
   rw [this, bind₁_X_left]; rfl
 
 lemma eval_bind {R : Type u} [CommRing R] (w : Fin m → R) (f : Fin m → MvPolynomial (Fin m) R)

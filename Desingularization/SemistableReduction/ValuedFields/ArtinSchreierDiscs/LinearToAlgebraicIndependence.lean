@@ -60,7 +60,7 @@ theorem algebraicIndependent_of_linearIndependent {B : IntermediateField k L} (�
       have hX : (fun i => MvPolynomial.bind₁ (fun b => MvPolynomial.X b - MvPolynomial.C (c b))
           (MvPolynomial.C (c i) + MvPolynomial.X i)) =
           (MvPolynomial.X : Fin n → MvPolynomial (Fin n) P) := by
-        funext b; simp
+        funext b; simp [MvPolynomial.bind₁_X_right]
       rw [hX, MvPolynomial.bind₁_X_left]; rfl
     rw [← this, h4, map_zero]
   exact MvPolynomial.map_injective ηB ηB.injective (by rw [← hR, h5, map_zero])

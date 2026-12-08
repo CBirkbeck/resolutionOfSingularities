@@ -27,7 +27,7 @@ lemma coeff_subLeadingCoboundary_eq_zero_of_le (hN : ∀ l, p ^ d l * (f l).tota
     (l : Fin r) (n : Fin 2 →₀ ℕ) (hn : N ≤ p ^ d l * n.degree) : coeff n (subLeadingCoboundary p d f e N l) = 0 := by
   have hpos : 0 < p ^ d l := pow_pos hp.out.pos _
   unfold subLeadingCoboundary
-  rw [coeff_sub, coeff_C_mul]
+  rw [AddMonoidAlgebra.coeff_sub_apply, coeff_C_mul]
   rcases lt_or_eq_of_le hn with hlt | heqn
   · have h1 : coeff n (f l) = 0 := by
       apply coeff_eq_zero_of_totalDegree_lt

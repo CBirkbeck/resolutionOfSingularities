@@ -107,27 +107,27 @@ private lemma localizedChart_frame (z : MatrixCoordinateLocalization (powerSubal
   rw [S.generic_frame_lift_eq (S.awayToFractionField TA g Jm hs) _ _ _ _ (S.frameChartPolyEval TA g Jm) hu ?_ ?_ ?_ z]
   · rfl
   · intro c
-    simp only [localizedChartSigma, RingHom.comp_apply, S.awayToFractionField_algebraMap, frameChartPolyEval,
+    simp only [localizedChartSigma.eq_def, RingHom.comp_apply, S.awayToFractionField_algebraMap, frameChartPolyEval.eq_def,
       MvPolynomial.eval₂Hom_C]
-  · simp only [localizedChartScalar, localizedChartMap, RingHom.comp_apply, S.awayToFractionField_algebraMap,
-      frameChartPolyEval, MvPolynomial.eval₂Hom_X']
+  · simp only [localizedChartScalar.eq_def, localizedChartMap.eq_def, RingHom.comp_apply, S.awayToFractionField_algebraMap,
+      frameChartPolyEval.eq_def, MvPolynomial.eval₂Hom_X']
   · intro a b
-    simp only [localizedChartMatrix, localizedChartMap, Matrix.of_apply, RingHom.comp_apply,
-      S.awayToFractionField_algebraMap, frameChartPolyEval, MvPolynomial.eval₂Hom_X']
+    simp only [localizedChartMatrix.eq_def, localizedChartMap.eq_def, Matrix.of_apply, RingHom.comp_apply,
+      S.awayToFractionField_algebraMap, frameChartPolyEval.eq_def, MvPolynomial.eval₂Hom_X']
 
 private lemma localizedChart_general_coordinates : S.MatchesGenericCoordinates (S.awayToFractionField TA g Jm hs) (S.coordinateFieldMap TA g Jm hu hinj) (S.localizedChartSigma TA g Jm s) (S.localizedChartMatrix TA g Jm s)
     (S.localizedChartScalar TA g Jm s) (S.localizedChart_isUnit TA g Jm hf) (algebraMap _ _ (S.tubeParameter TA g Jm))
     (fun l => algebraMap _ _ (S.frameVariable TA g Jm (Sum.inr (Sum.inr l)))) (fun l => algebraMap _ _ (S.tubeCoordinate TA g Jm l)) := by
   refine ⟨fun l' => ?_, ?_, fun b => ?_⟩
   · refine (S.coordinateFieldMap_coordinate TA g Jm hu hinj _).trans ?_
-    simp only [coordinateImage, Sum.elim_inl, RingHom.toFun_eq_coe, map_add, map_mul, map_pow,
+    simp only [coordinateImage.eq_def, Sum.elim_inl, RingHom.toFun_eq_coe, map_add, map_mul, map_pow,
       S.awayToFractionField_algebraMap, S.localizedChart_frame TA g Jm hs hu hf]
     rfl
   · refine (S.coordinateFieldMap_coordinate TA g Jm hu hinj _).trans ?_
-    simp only [coordinateImage, Sum.elim_inr, Sum.elim_inl, RingHom.toFun_eq_coe,
+    simp only [coordinateImage.eq_def, Sum.elim_inr, Sum.elim_inl, RingHom.toFun_eq_coe,
       S.awayToFractionField_algebraMap]
   · refine (S.coordinateFieldMap_coordinate TA g Jm hu hinj (Sum.inr (Sum.inr b))).trans ?_
-    simp only [coordinateImage, Sum.elim_inr, RingHom.toFun_eq_coe]
+    simp only [coordinateImage.eq_def, Sum.elim_inr, RingHom.toFun_eq_coe]
     exact algebraMap_sum_eq_vecMul (S.awayToFractionField TA g Jm hs).toRingHom
       (fun x => S.awayToFractionField_algebraMap TA g Jm hs x) (fun l => S.tubeCoordinate TA g Jm l)
       (fun l c => S.frameVariable TA g Jm (Sum.inl (l, c))) b

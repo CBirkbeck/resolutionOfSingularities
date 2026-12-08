@@ -99,7 +99,7 @@ theorem det_jacobian_substTruncatedGenericPoint_sub_one_mem (I : Ideal A) (N : F
   simp only [RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.of_apply, Matrix.one_apply]
   rw [aeval_pderiv_coeff_substTruncatedGenericPoint N hN y₀ (G' i) d1 d1.2 l d2]
   have hc := (mem_map_C_iff.1 (hjac i l)) ((d1 : Fin e →₀ ℕ) - d2)
-  rw [coeff_sub] at hc
+  rw [AddMonoidAlgebra.coeff_sub_apply] at hc
   by_cases hd : (d2 : Fin e →₀ ℕ) ≤ d1
   · rw [if_pos hd, Ideal.Quotient.eq.2 hc]
     by_cases hil : i = l

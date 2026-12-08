@@ -30,7 +30,7 @@ theorem coeff_mem_of_coeff_mul_mem_of_coeff_notMem {N : ℕ} (m I : Ideal R) (hm
     refine Ideal.map_mono hI ?_
     rw [Ideal.map_pow]
     refine Ideal.pow_mem_pow (mem_map_C_iff.2 fun c => ?_) n
-    rw [coeff_sub, hu]
+    rw [AddMonoidAlgebra.coeff_sub_apply, hu]
     by_cases h1 : H.coeff c ∈ m
     · simpa [h1] using h1
     · simp [h1]
@@ -172,7 +172,7 @@ theorem dvd_coeff_of_forall_approximation [IsNoetherianRing A] [IsLocalRing A] {
     have h2 : (C b * (B * rename e Q)).coeff c ∈ I := by
       rw [coeff_C_mul]; exact Ideal.mem_sup_left (Ideal.mem_span_singleton.2 (dvd_mul_right _ _))
     have := I.add_mem h1 h2
-    rwa [coeff_sub, sub_add_cancel] at this
+    rwa [AddMonoidAlgebra.coeff_sub_apply, sub_add_cancel] at this
   have hU := MvPowerSeries.mul_invOfUnit (Q : MvPowerSeries σ A) 1 (by
     rw [← MvPowerSeries.coeff_zero_eq_constantCoeff_apply, MvPolynomial.coeff_coe, hQ]; rfl)
   have hFe : F = MvPowerSeries.invOfUnit (Q : MvPowerSeries σ A) 1 *

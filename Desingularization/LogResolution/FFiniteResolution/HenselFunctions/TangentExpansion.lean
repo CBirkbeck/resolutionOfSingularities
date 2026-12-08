@@ -777,7 +777,7 @@ theorem hasRestrictedPowerSeriesExpansion (κ : Type u) [Field κ] : HenselianFu
     have hz := hyQ (truncatedSystemEquation d I₀ P z d)
     refine HenselianFunctions.RingOperations.isPresentedFunctionWithResidue_congr (HenselianFunctions.RingOperations.isPresentedFunctionWithResidue_of_sub_mem hz ?_) (fun π hπ => ?_)
     · rw [show (Sum.elim (fun q => (P.y₀ q.1).coeff q.2) fun l => algebraMap κ A (truncatedSeries d I₀ P l 0)) = truncatedResiduePoint d I₀ P from rfl,
-        aeval_truncatedResiduePoint_truncatedSystemEquation d I₀ P z d hd, ← coeff_sub]
+        aeval_truncatedResiduePoint_truncatedSystemEquation d I₀ P z d hd, ← AddMonoidAlgebra.coeff_sub_apply]
       exact mem_map_C_iff.1 hres d
     · simp only [c, dif_pos (hadm π hπ)]
       obtain ⟨-, -, huniq⟩ := hy π hπ

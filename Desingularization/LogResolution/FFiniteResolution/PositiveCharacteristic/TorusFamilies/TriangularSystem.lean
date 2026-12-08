@@ -13,11 +13,14 @@ noncomputable def triangularSolution (G : MvPowerSeries σ K) : MvPowerSeries σ
 
 theorem coeff_triangularSolution (G : MvPowerSeries σ K) (d : σ →₀ ℕ) :
     coeff d (triangularSolution t g φ hg G) = coeff d G - ∑ i ∈ t d, φ d i (coeff (g d i) (triangularSolution t g φ hg G)) := by
-  show WellFounded.fix (measure (Finsupp.degree : (σ →₀ ℕ) → ℕ)).wf _ d = _
-  rw [WellFounded.fix_eq]
-  congr 1
-  rw [← Finset.sum_attach (t d)]
-  rfl
+  have h : ∀ e, coeff e (triangularSolution t g φ hg G) =
+      WellFounded.fix (measure (Finsupp.degree : (σ →₀ ℕ) → ℕ)).wf (C := fun _ => K)
+        (fun d rec => coeff d G - ∑ i ∈ (t d).attach, φ d i (rec (g d i) (hg d i i.2))) e := by
+    intro e
+    rw [coeff_apply]
+    rfl
+  rw [h, WellFounded.fix_eq, ← Finset.sum_attach (t d)]
+  simp only [h]
 
 variable (T : MvPowerSeries σ K →+ MvPowerSeries σ K)
   (hT : ∀ F d, coeff d (T F) = coeff d F + ∑ i ∈ t d, φ d i (coeff (g d i) F))

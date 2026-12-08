@@ -181,7 +181,7 @@ theorem low_coeff_eq_zero_of_aeval_mem_pow {x : Fin n → R} (hspan : Ideal.span
       have hrest : aeval x (P - homogeneousComponent d P) ∈ maximalIdeal R ^ (d + 1) := by
         apply aeval_mem_pow_of_low_coeff_eq_zero hxm
         intro β hβ
-        rw [coeff_sub, coeff_homogeneousComponent]
+        rw [AddMonoidAlgebra.coeff_sub_apply, coeff_homogeneousComponent]
         rcases Nat.lt_succ_iff_lt_or_eq.1 hβ with h' | h'
         · rw [if_neg h'.ne, ih' β h', sub_zero]
         · rw [if_pos h', sub_self]

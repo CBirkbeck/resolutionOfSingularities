@@ -67,7 +67,7 @@ theorem sub_mem_supportedLT_of_coeff_eq {δ : mo.syn} {x y : MvPolynomial (Fin m
     rcases Finset.mem_of_subset (support_sub (Fin m) x y) hα |> Finset.mem_union.1 with h | h
     · exact mem_supportedLE_iff.1 hx α h
     · exact mem_supportedLE_iff.1 hy α h
-  · rw [mem_support_iff, coeff_sub, hc α he, sub_self] at hα; exact hα rfl
+  · rw [mem_support_iff, AddMonoidAlgebra.coeff_sub_apply, hc α he, sub_self] at hα; exact hα rfl
 
 def IsTriangularAt (mo : MonomialOrder (Fin m)) (g : Matrix (Fin m) (Fin m) R) (δ : mo.syn) (x : MvPolynomial (Fin m) R) : Prop :=
   x ∈ supportedLE mo R δ ∧ linearSubst g x - x ∈ supportedLT mo R δ
@@ -131,7 +131,7 @@ theorem coeff_linearSubst_of_mem_supportedLE {g : Matrix (Fin m) (Fin m) R} (hg 
     {β : Fin m →₀ ℕ} {x : MvPolynomial (Fin m) R} (hx : x ∈ supportedLE mo R (mo.toSyn β)) :
     (linearSubst g x).coeff β = x.coeff β := by
   have := coeff_eq_zero_of_mem_supportedLT (linearSubst_sub_self_mem_supportedLT hg hmo hx) (le_refl (mo.toSyn β))
-  rwa [coeff_sub, sub_eq_zero] at this
+  rwa [AddMonoidAlgebra.coeff_sub_apply, sub_eq_zero] at this
 
 theorem linearSubst_mul (g g' : Matrix (Fin m) (Fin m) R) :
     linearSubst (g * g') = (linearSubst g').comp (linearSubst g) := by

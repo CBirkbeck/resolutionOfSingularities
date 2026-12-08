@@ -46,7 +46,7 @@ theorem isWeightGe_sub_weightedHomogeneousComponent {a : ℕ} {φ : MvPolynomial
     IsWeightGe w (a + 1) (φ - weightedHomogeneousComponent w a φ) := by
   classical
   intro s hs
-  rw [mem_support_iff, coeff_sub, coeff_weightedHomogeneousComponent] at hs
+  rw [mem_support_iff, AddMonoidAlgebra.coeff_sub_apply, coeff_weightedHomogeneousComponent] at hs
   by_cases hsa : Finsupp.weight w s = a
   · simp [hsa] at hs
   · rw [if_neg hsa, sub_zero] at hs
