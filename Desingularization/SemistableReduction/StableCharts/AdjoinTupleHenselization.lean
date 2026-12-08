@@ -53,7 +53,7 @@ theorem map_mem_henselization_adjoinTuple [Desingularization.PerfectBaseField k]
     have hsep := isSeparable_mono hF0 (Desingularization.SemistableReduction.FormalFlows.DominatingCharts.isSeparable_map g _ (A.sepAlg f))
     rw [hgL, translateAlgHom_of_mem_localSubalgebra A hG z' j hz hf] at hsep ⊢
     have := mem_henselization_of_hasSum hsep (sum_range_coeff_mul_pow_mem_adjoinTuple A f _ (mul_mem_adjoinTuple z' j))
-      (hasSum_axisSeries A (coeffBounded_of_mem_localSubalgebra A hf) (nnnorm_mul_le_one_mul A hG z' j hz) (nnnorm_lt_one A z' hz))
+      (hasSum_axisSeries A (coeffBounded_of_mem_localSubalgebra A hf) (nnnorm_mul_le_one_mul hG z' j) (nnnorm_lt_one A z' hz))
     rw [← hE] at this; exact this
   have hL : ∀ f : L, g f ∈ E := by
     intro f

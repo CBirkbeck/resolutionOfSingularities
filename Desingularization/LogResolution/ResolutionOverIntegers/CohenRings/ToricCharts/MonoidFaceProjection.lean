@@ -179,10 +179,12 @@ variable {Q : AddSubmonoid (Fin r → ℤ)} (hQ : IsToric Q) {Fc : AddSubmonoid 
   (hker : ∀ x, pb x = 0 ↔ x ∈ Submodule.span ℤ (Fc : Set (Fin r → ℤ)))
 include hQ hFQ hface hpσ hker
 
+omit hQ hpσ σ in
 theorem projection_eq_zero_iff_mem_face (q : Fin r → ℤ) (hq : q ∈ Q) : pb q = 0 ↔ q ∈ Fc :=
   ⟨fun h => mem_face_of_mem_span_face hFQ hface q hq ((hker q).1 h),
     fun h => (hker q).2 (Submodule.subset_span h)⟩
 
+omit hface in
 theorem isToric_map_projection : IsToric (Q.map pb) := by
   refine ⟨hQ.1.map pb, ?_, ?_⟩
   · intro a n hn ha
@@ -206,15 +208,17 @@ theorem isToric_map_projection : IsToric (Q.map pb) := by
       (AddSubgroup.subset_closure (AddSubmonoid.mem_map_of_mem pb hq1))
       (AddSubgroup.subset_closure (AddSubmonoid.mem_map_of_mem pb hq2))
 
+omit hQ σ hpσ in
 theorem isSharp_map_projection : IsSharp (Q.map pb) := by
   intro a ha hna
   obtain ⟨q, hq, rfl⟩ := AddSubmonoid.mem_map.1 ha
   obtain ⟨q', hq', hq'a⟩ := AddSubmonoid.mem_map.1 hna
   have h0 : pb (q + q') = 0 := by rw [map_add, hq'a, add_neg_cancel]
   have hF : q + q' ∈ Fc :=
-    (projection_eq_zero_iff_mem_face hQ hFQ hface pb σ hpσ hker _ (Q.add_mem hq hq')).1 h0
-  exact (projection_eq_zero_iff_mem_face hQ hFQ hface pb σ hpσ hker q hq).2 (hface q hq q' hq' hF)
+    (projection_eq_zero_iff_mem_face hFQ hface pb hker _ (Q.add_mem hq hq')).1 h0
+  exact (projection_eq_zero_iff_mem_face hFQ hface pb hker q hq).2 (hface q hq q' hq' hF)
 
+omit hQ hFQ hface hpσ hker Fc σ in
 theorem isInterior_map_projection (α : Fin r → ℤ) (hα : IsInterior Q α) :
     IsInterior (Q.map pb) (pb α) := by
   refine ⟨AddSubmonoid.mem_map_of_mem pb hα.1, fun a ha => ?_⟩

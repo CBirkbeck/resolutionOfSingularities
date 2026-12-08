@@ -247,7 +247,7 @@ variable {E : Subalgebra k K'} (hb : LocalizationAxioms k) (ht : Transcendental 
   (Gs : Finset (ExponentLattice C.r C.c))
   (hGensNonunitMonomial : ∀ x ∈ Gs, x ∈ extendedMonoid C.Q C.c ∧ characterMonomial C.e C.y ν x ∈ R' ∧ ¬ Desingularization.LogRegularModels.IsUnitIn R' (characterMonomial C.e C.y ν x))
 
-include hν hy0 hνw in
+include hν hy0 in
 theorem generatorPowerSpan_le_characterSpan_sup_succ (hstep : ∀ l f, f ∈ weightSpace i μ R' l → f ∈ characterSpan (i := i) R' C.Q (characterMonomial C.e C.y ν) (linearWeight we wy lam) l ⊔
       Submodule.span (weightZeroSubalgebra i R') {z | ∃ x ∈ Gs, ∃ b ∈ weightSpace i μ R' (l - linearWeight we wy lam x), z = characterMonomial C.e C.y ν x * b})
     (hGQ : ∀ x ∈ Gs, x ∈ extendedMonoid C.Q C.c) (n : ℕ) (l : ℤ) :
@@ -308,7 +308,7 @@ theorem weightSpace_le_characterSpan_sup_generatorPowerSpan (n : ℕ) (l : ℤ) 
     apply Submodule.subset_span
     exact ⟨0, Nat.zero_le _, f, by simpa [generatorProdWeight_zero] using hf, by rw [generatorProd_zero, one_mul]⟩
   | succ n ih =>
-    exact ih.trans (sup_le le_sup_left (generatorPowerSpan_le_characterSpan_sup_succ ht C hν hy0 hνw Gs hstep (fun x hx => (hGensNonunitMonomial x hx).1) n l))
+    exact ih.trans (sup_le le_sup_left (generatorPowerSpan_le_characterSpan_sup_succ ht C hν hy0 Gs hstep (fun x hx => (hGensNonunitMonomial x hx).1) n l))
 
 include hb hloc hle hM hu ht hwe hwy hνw hGensNonunitMonomial in
 theorem generatorPowerSpan_le_nonunitsIdeal_smul_weightSpace (l : ℤ) : generatorPowerSpan i μ R' C.e C.y ν (linearWeight we wy lam) Gs (Gs.card * M + 1) l ≤

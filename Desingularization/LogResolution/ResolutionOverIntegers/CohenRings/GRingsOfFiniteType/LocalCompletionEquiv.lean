@@ -95,7 +95,7 @@ theorem mem_maximalIdeal_pow_of_algebraMap_mem_map [(maximalIdealMap R D).IsPrim
   have h3 := Ideal.mul_mem_left _ ((u⁻¹ : Rˣ) : R) (hF2 n _ hmem)
   rwa [← mul_assoc, Units.inv_mul, one_mul] at h3
 
-include hF1 hF2 in
+include hF1 in
 theorem exists_sub_algebraMap_mem_map [(maximalIdealMap R D).IsPrime] (n : ℕ) (z : Localization.AtPrime (maximalIdealMap R D)) :
     ∃ r : R, z - algebraMap D (Localization.AtPrime (maximalIdealMap R D)) (algebraMap R D r) ∈
       (maximalIdealPowMap R D n).map (algebraMap D (Localization.AtPrime (maximalIdealMap R D))) := by
@@ -139,7 +139,7 @@ theorem exists_ringEquiv_localCompletion : ∃ (Q' : Ideal D) (_ : Q'.IsPrime), 
     · have hx' : f x ∈ maximalIdeal (Localization.AtPrime (maximalIdealMap R D)) ^ n := hx
       rwa [maximalIdeal_localization_pow_eq_map] at hx'
     · obtain ⟨z, rfl⟩ := Ideal.Quotient.mk_surjective y
-      obtain ⟨r, hr⟩ := exists_sub_algebraMap_mem_map hF1 hF2 n z
+      obtain ⟨r, hr⟩ := exists_sub_algebraMap_mem_map hF1 n z
       refine ⟨Ideal.Quotient.mk _ r, ?_⟩
       rw [Ideal.quotientMap_mk, Ideal.Quotient.eq, maximalIdeal_localization_pow_eq_map, ← neg_sub]
       exact neg_mem hr

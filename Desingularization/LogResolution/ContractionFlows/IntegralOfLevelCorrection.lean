@@ -63,7 +63,7 @@ theorem exists_add_coord_mul_mem_integralOfLevelSubring (W : Desingularization.N
     | succ l ih => rw [hstep, ih]; simp only [TT, Finset.sum_range_succ]; ring
   have httmem : ∀ l, tt l ∈ integralOfLevelSubring T i p N₀ := fun l =>
     (integralOfLevelSubring T i p N₀).neg_mem ((integralOfLevelSubring T i p N₀).mul_mem ((integralOfLevelSubring T i p N₀).pow_mem hHmem _)
-      (mem_integralOfLevelSubring_of_le_level H i N₀ L hst (l + 1) _ (hrF (l + 1) (w l) (hwmem l))))
+      (mem_integralOfLevelSubring_of_le_level i N₀ (l + 1) _ (hrF (l + 1) (w l) (hwmem l))))
   have hTTmem : ∀ l, TT l ∈ integralOfLevelSubring T i p N₀ := fun l =>
     (integralOfLevelSubring T i p N₀).sum_mem (fun k _ => httmem k)
   have httord : ∀ l, ∀ I : Fin j →₀ ℕ, I.degree < l → coeff I (tt l) = 0 := by

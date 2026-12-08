@@ -138,7 +138,7 @@ theorem nnnorm_coeff_le_nnnorm_eval₂_specializationAlgHom (p : MvPolynomial (F
     simp only [eval₂_truncPolynomialMap, eval₂_specializationAlgHom_eq_sum]
     refine tendsto_finsetSum _ fun m _ => (Filter.Tendsto.const_mul _ ?_)
     rw [specializationAlgHom_of_mem_axisRing A hG z' j hz (hp m)]
-    exact (hasSum_evalSeries A (coeffBounded_of_mem_axisRing A (hp m)) (nnnorm_mul_coord_le_one_mul A hG z' j hz) (nnnorm_param_lt_one A z' hz)).tendsto_sum_nat
+    exact (hasSum_evalSeries A (coeffBounded_of_mem_axisRing A (hp m)) (nnnorm_mul_coord_le_one_mul hG z' j) (nnnorm_param_lt_one A z' hz)).tendsto_sum_nat
   have hM2 : M ≤ ‖eval₂ (specializationAlgHom A hG z' j hz : L →+* Ω) a p‖₊ := by
     refine ge_of_tendsto ((continuous_nnNorm.tendsto _).comp hlim) ?_
     filter_upwards [Filter.eventually_ge_atTop 1] with E hE

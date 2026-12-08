@@ -37,11 +37,11 @@ theorem tailsMem_etaleGen [Desingularization.PerfectBaseField k] [CompleteSpace 
     rw [norm_mul]; exact lt_of_le_of_lt (mul_le_of_le_one_right (norm_nonneg _) haj1) hz1
   have main : ∀ E, 0 < E → (g A.θ - jet A z aj A.θ E) / z ^ E ∈ S := by
     intro E hE
-    have hJetMem : jet A z aj A.θ E ∈ C'.R := jet_mem R hRC hz hz0 haj (A := A) A.θ hθ E
+    have hJetMem : jet A z aj A.θ E ∈ C'.R := jet_mem R hRC hz haj (A := A) A.θ hθ E
     have hnear : ‖g A.θ - jet A z aj A.θ E‖ < 1 := by
       rw [jet_eq_sum]; exact norm_sub_sum_range_lt_one _ _ _ hsθ (fun e => hRle _ (hθ e)) hxz E hE
     let xA : Fin A.D → C'.R := fun i =>
-      ⟨g (A.tt i), by rw [hgtt]; exact jet_mem R hRC hz hz0 haj (A := A) _ (htt i) M⟩
+      ⟨g (A.tt i), by rw [hgtt]; exact jet_mem R hRC hz haj (A := A) _ (htt i) M⟩
     let GR : C'.R[X] := A.G.map (MvPolynomial.aeval xA).toRingHom
     let t₀ : C'.R := ⟨jet A z aj A.θ E, hJetMem⟩
     let π : C'.R →+* Ω := (C'.R.val : C'.R →ₐ[k] Ω).toRingHom
@@ -106,7 +106,7 @@ theorem tailsMem_etaleGen [Desingularization.PerfectBaseField k] [CompleteSpace 
   intro E
   rcases Nat.eq_zero_or_pos E with rfl | hE
   · have h1 := main 1 one_pos
-    have hj1 := jet_mem R hRS hz hz0 hajS (A := A) A.θ hθ 1
+    have hj1 := jet_mem R hRS hz hajS (A := A) A.θ hθ 1
     have hj0 : jet A z aj A.θ 0 = 0 := by rw [jet_eq_sum, Finset.sum_range_zero]
     have : (g A.θ - jet A z aj A.θ 0) / z ^ 0 =
         jet A z aj A.θ 1 + z ^ 1 * ((g A.θ - jet A z aj A.θ 1) / z ^ 1) := by

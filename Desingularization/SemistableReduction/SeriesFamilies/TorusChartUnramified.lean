@@ -55,7 +55,7 @@ theorem quotientUnramifiedOverMonomials_of_existsLogChartNearPoint (hB : Subalge
       rw [← _root_.Desingularization.SemistableReduction.BallFamilies.QuotientUnramifiedOverMonomials.inj i he]
       exact hr'
     · rw [Set.mem_singleton_iff.mp hr]
-      exact Desingularization.SemistableReduction.BallFamilies.QuotientUnramifiedOverMonomials.weightZeroCharacter_mem_comap D ψ Q'' hmem' a haQ
+      exact Desingularization.SemistableReduction.BallFamilies.QuotientUnramifiedOverMonomials.weightZeroCharacter_mem_comap D a haQ
   obtain ⟨s', hs'E, hs'U, hTs'⟩ := hB.spread hR0
     ((hC.preimage (_root_.Desingularization.SemistableReduction.BallFamilies.QuotientUnramifiedOverMonomials.inj i).injOn).union (Set.finite_singleton _)) hTR
   obtain ⟨hAch, hAspec⟩ := hB.away_chart hE0 hs'E hs'U.2.1

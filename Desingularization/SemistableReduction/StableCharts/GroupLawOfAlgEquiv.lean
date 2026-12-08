@@ -17,7 +17,7 @@ theorem hasSum_map_toAlgEquiv_axisSeries (Φ : IsometricFamily L a) (hΦ : ∀ f
     (J : Ω ≃ₐ[k] Ω) (hJ : ∀ x, ‖J x‖ = ‖x‖) (P : L →ₐ[k] Ω) (hP : ∀ f : L, J f = P f)
     (hPz : P z' = z') {f : L} (hf : (f : Ω) ∈ A.Sg) :
     HasSum (fun e => P (axisCoeff A e f) * ((z' : Ω) * J (a j)) ^ e) (J (Φ.g f)) := by
-  have hs := hasSum_axisSeries A (coeffBounded_of_mem_localSubalgebra A hf) (nnnorm_mul_le_one_mul A hG z' j hz) (nnnorm_lt_one A z' hz)
+  have hs := hasSum_axisSeries A (coeffBounded_of_mem_localSubalgebra A hf) (nnnorm_mul_le_one_mul hG z' j) (nnnorm_lt_one A z' hz)
   have hc : Continuous J := (AddMonoidHomClass.isometry_of_norm J hJ).continuous
   have hm := hs.map J hc
   rw [hΦ, translateAlgHom_of_mem_localSubalgebra A hG z' j hz hf]

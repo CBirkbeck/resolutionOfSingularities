@@ -27,7 +27,7 @@ variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k] (p : ℕ)
 include k p n hE
 
 theorem inductionTheorem (hStableChartAdaptedToAxes : Desingularization.SemistableReduction.CubeTranslations.ExistsStableChartAdaptedToAxesInAllAmbients.{u}) : Desingularization.SemistableReduction.CubeTranslations.VisibleCoordinateChartsOnGaussExtension k n :=
-  Desingularization.SemistableReduction.CubeTranslations.visibleCoordinateChartsOnGaussExtension_of_charP k n p (Desingularization.SemistableReduction.LocalRefinement.LogChartPropositions.existsHahnEmbedding k p) (Desingularization.SemistableReduction.LocalRefinement.LogChartPropositions.largeAndComplete k p) hStableChartAdaptedToAxes hE
+  Desingularization.SemistableReduction.CubeTranslations.visibleCoordinateChartsOnGaussExtension_of_charP k n p (Desingularization.SemistableReduction.LocalRefinement.LogChartPropositions.existsHahnEmbedding p) (Desingularization.SemistableReduction.LocalRefinement.LogChartPropositions.largeAndComplete p) hStableChartAdaptedToAxes hE
     (Desingularization.SemistableReduction.LocalRefinement.LogChartPropositions.weightedBoundProperties k) (Desingularization.SemistableReduction.LocalRefinement.LogChartPropositions.gaussExtensionProperties k p n hE) (Desingularization.SemistableReduction.LocalRefinement.LogChartPropositions.regularChartLogCoordCorrespondence k p n hE)
     (Desingularization.SemistableReduction.LocalRefinement.LogChartPropositions.carriedDeformationsSeparablyAlgebraic k) (hVariableTorusIsFamily := (Desingularization.SemistableReduction.LocalRefinement.LogChartPropositions.variableTorusIsFamily k p n hE))
 

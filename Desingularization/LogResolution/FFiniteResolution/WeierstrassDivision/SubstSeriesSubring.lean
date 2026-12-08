@@ -668,7 +668,7 @@ theorem norm_aeval_sub_aeval_le {x x' : Ω} (hx : ‖x‖ ≤ 1) (hx' : ‖x'‖
         mul_le_mul (norm_coe_coeff_le_one F hF r i) (norm_pow_sub_pow_le_norm_sub_of_norm_le_one hx hx' i) (norm_nonneg _) zero_le_one
     _ = _ := one_mul _
 
-omit [IsUltrametricDist Ω] in
+omit [IsUltrametricDist Ω] hF F in
 theorem one_le_norm_prod_sub (y : Ω) (s : Multiset Ω) (h : ∀ α ∈ s, 1 ≤ ‖y - α‖) :
     1 ≤ ‖(s.map (fun a => y - a)).prod‖ := by
   induction s using Multiset.induction_on with
@@ -754,7 +754,7 @@ theorem triviallyValuedLeCoefficientField_of_isAlgClosed {Ω : Type u} [Nontrivi
           have hfun : (Polynomial.eval y ∘ fun x : Ω => X - C x) = fun a => y - a := by
             funext a; simp
           rw [hfun]
-          exact one_le_norm_prod_sub F hF y _ hall
+          exact one_le_norm_prod_sub y _ hall
         rw [← hev] at this
         exact absurd hPy (not_lt.mpr this)
       obtain ⟨α, hαP, hαy⟩ := hroot

@@ -351,6 +351,7 @@ variable (h : IsPresentationLift P w J ψ lift θ) [CompleteSpace Ω] {E F' : Ty
   (ΦE : Fin P.r → E) (hΦE : ∀ l, e (ΦE l) = P.seriesValue B.subtype y l)
 include h he hψ hj hy hyE hΦE
 
+omit h he hj hy hyE hΦE J w lift θ j y yE ΦE P in
 theorem apply_eval₂_eq_eval₂_subtype_of_map_eq {σ : Type*} {G' : MvPolynomial σ A} {G : MvPolynomial σ B} (hG : map ψ G' = map B.subtype G)
     (vE : σ → E) (v : σ → Ω) (hv : ∀ s, e (vE s) = v s) :
     e (eval₂ ψE vE G') = eval₂ B.subtype v G := by
@@ -377,7 +378,7 @@ theorem liftPresentation_isSolutionAt : (liftPresentation h).IsSolutionAt (j.com
       (sumElim_liftPresentation_seriesValue_eq_comp h e he ψE hψ j hj hy yE hyE ΦE hΦE)).trans ?_
     rw [← eval₂_comp_left]
     have h0 : e (eval₂ ψE (Sum.elim yE ΦE) (liftCoeffs lift (P.G jj))) = 0 := by
-      rw [apply_eval₂_eq_eval₂_subtype_of_map_eq h e he ψE hψ j hj hy yE hyE ΦE hΦE (h.map_liftCoeffs_equations jj) _ _ hv]; exact hy.1 jj
+      rw [apply_eval₂_eq_eval₂_subtype_of_map_eq e ψE hψ (h.map_liftCoeffs_equations jj) _ _ hv]; exact hy.1 jj
     have : eval₂ ψE (Sum.elim yE ΦE) (liftCoeffs lift (P.G jj)) = 0 := by
       have := he (eval₂ ψE (Sum.elim yE ΦE) (liftCoeffs lift (P.G jj)))
       rw [h0, norm_zero] at this
@@ -399,7 +400,7 @@ theorem evalAtSolution_liftPresentation_eq (hadm : IsAdmissible J (j.comp ψE)) 
       (sumElim_liftPresentation_seriesValue_eq_comp h e he ψE hψ j hj hy yE hyE ΦE hΦE)).trans ?_
   rw [← eval₂_comp_left]
   congr 1
-  have h1 := apply_eval₂_eq_eval₂_subtype_of_map_eq h e he ψE hψ j hj hy yE hyE ΦE hΦE h.map_liftCoeffs_polynomial _ _ hv
+  have h1 := apply_eval₂_eq_eval₂_subtype_of_map_eq e ψE hψ h.map_liftCoeffs_polynomial _ _ hv
   rw [← hxE] at h1
   have := he (eval₂ ψE (Sum.elim yE ΦE) (liftCoeffs lift w) - xE)
   rw [map_sub, h1, sub_self, norm_zero] at this

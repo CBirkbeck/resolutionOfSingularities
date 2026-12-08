@@ -99,6 +99,7 @@ lemma minpoly_mem_minpolyOrbit : minpoly Pc y ∈ minpolyOrbit hG hPc hle y (K' 
     congr 2
   rwa [e] at h
 
+omit hK'P hKc hfc fc in
 lemma orbitProd_dvd_minpolyMap : orbitProd hG hPc hle y (K' := K') ∣ minpolyMap hle y := by
   unfold orbitProd minpolyOrbit
   refine (Finset.prod_dvd_prod_of_subset _ _ _ (Finset.filter_subset _ _)).trans ?_

@@ -13,7 +13,7 @@ variable {k : Type u} [Field k] {p : ℕ} [Fact p.Prime] {K P : Type u} [Field K
   (hT3 : ∀ x : Y.KKj, (x : P) ∈ Y.Kj → Desingularization.NonarchimedeanAnalysis.VarsSubset {m : Fin n | (m : ℕ) < j} (Y.tayj x))
 include hT1 hT2 hT3
 
-omit [Fact (Nat.Prime p)] [CompleteSpace P] [CharP P p] in
+omit [Fact (Nat.Prime p)] [CompleteSpace P] [CharP P p] hT1 hT2 hT3 Y η t in
 lemma map_extendBasePoint (g : P ≃+* P) (a : Fin j → P) :
     (fun i => g (extendBasePoint hj a i)) = extendBasePoint hj fun m => g (a m) := by
   funext i; unfold extendBasePoint; split_ifs <;> simp
@@ -105,7 +105,7 @@ theorem exists_isClosed_intermediateField_of_sameFiberNorm (hFB : Desingularizat
       rw [hmapΦ] at this
       refine this.symm.trans ?_
       congr 1
-      exact map_extendBasePoint Y hT1 hT2 hT3 g' a'
+      exact map_extendBasePoint g' a'
     have hclose : ∀ b, ‖zz a'' b - zz a' b‖ < 1 := fun b => by
       rw [← hzz'' b]
       have := hgz (Fin.castAdd j b)

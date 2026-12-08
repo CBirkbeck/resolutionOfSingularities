@@ -26,7 +26,7 @@ theorem formalFlowRadiusProperties (hE1 : ExistsChartExpNegEpsOneOfNotPosCorank 
     fun hnt f hfL hf0 => ?_⟩
   · show HasSum _ (g f)
     rw [hgL, translateAlgHom_of_mem_localSubalgebra A hG z' j hz hf]
-    exact hasSum_axisSeries A (coeffBounded_of_mem_localSubalgebra A hf) (nnnorm_mul_le_one_mul A hG z' j hz) (nnnorm_lt_one A z' hz)
+    exact hasSum_axisSeries A (coeffBounded_of_mem_localSubalgebra A hf) (nnnorm_mul_le_one_mul hG z' j) (nnnorm_lt_one A z' hz)
   · have hfz : f = z' := Subtype.ext hf
     subst hfz
     refine ⟨hzfix, ?_⟩

@@ -62,10 +62,10 @@ theorem exists_sharp_quotient_and_krullDim_eq (p : ℕ) [Fact p.Prime] (hbb : De
   have hFQ : unitFace R e Q ≤ Q := unitFace_le (R := R) e Q
   have hface := mem_unitFace_of_add_mem_unitFace (R := R) e hQR
   obtain ⟨rb, f, pb, σ, γ, g, hr, hpσ, hdec, hg, hker, hbij⟩ := exists_splitting_span_face hQ hFQ hface
-  have hkerQ : ∀ q ∈ Q, pb q = 0 ↔ q ∈ unitFace R e Q := projection_eq_zero_iff_mem_face hQ hFQ hface pb σ hpσ hker
-  have hQbT := isToric_map_projection hQ hFQ hface pb σ hpσ hker
-  have hQbS := isSharp_map_projection hQ hFQ hface pb σ hpσ hker
-  have hαb := isInterior_map_projection hQ hFQ hface pb σ hpσ hker α hα
+  have hkerQ : ∀ q ∈ Q, pb q = 0 ↔ q ∈ unitFace R e Q := projection_eq_zero_iff_mem_face hFQ hface pb hker
+  have hQbT := isToric_map_projection hQ hFQ pb σ hpσ hker
+  have hQbS := isSharp_map_projection hFQ hface pb hker
+  have hαb := isInterior_map_projection pb α hα
   have hgU : ∀ i, IsUnitIn R (unitMonomial e (g i)) := fun i => isUnitIn_unitMonomial_of_mem_span e Q (g i) (hg i)
   have huU : ∀ x, IsUnitIn R (unitMonomial e (∑ i, γ x i • g i)) :=
     fun x => isUnitIn_unitMonomial_of_mem_span e Q _ (sum_smul_mem_span _ g hg (γ x))

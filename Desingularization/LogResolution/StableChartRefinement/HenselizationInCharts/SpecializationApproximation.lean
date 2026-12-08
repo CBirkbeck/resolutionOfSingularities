@@ -32,7 +32,7 @@ theorem nnnorm_evalSeries_sub_lt_of_mem_axisRing {f : L} (hf : (f : Ω) ∈ A.Sg
     ‖evalSeries A ((z' : Ω) * a j) f - f‖₊ < ‖(f : Ω)‖₊ := by
   have hr := nnnorm_param_lt_one A z' hz
   have hfpos : 0 < ‖(f : Ω)‖₊ := nnNorm_pos.mpr hf0
-  have hs := hasSum_evalSeries A (coeffBounded_of_mem_axisRing A hf) (nnnorm_mul_coord_le_one_mul A hG z' j hz) hr
+  have hs := hasSum_evalSeries A (coeffBounded_of_mem_axisRing A hf) (nnnorm_mul_coord_le_one_mul hG z' j) hr
   have h1 : HasSum (fun e => A.coeff (e + 1) f * ((z' : Ω) * a j) ^ (e + 1)) (evalSeries A ((z' : Ω) * a j) f - f) := by
     have := (hasSum_nat_add_iff' 1).mpr hs
     simpa [coeff_zero_apply] using this

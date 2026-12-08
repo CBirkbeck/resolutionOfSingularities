@@ -57,6 +57,7 @@ theorem coeff_trunc_toPowerSeries_mem (f : L) (hf : ∀ e, A.coeff e f ∈ R) (E
   · exact hf m
   · rw [IntermediateField.coe_zero]; exact zero_mem _
 
+omit hz0 in
 theorem jet_mem (f : L) (hf : ∀ e, A.coeff e f ∈ R) (E : ℕ) : jet A z aj f E ∈ S := by
   rw [jet_eq_sum]
   exact sum_mem fun e _ => mul_mem (hRS _ (hf e)) (pow_mem (mul_mem (hRS _ hz) haj) _)

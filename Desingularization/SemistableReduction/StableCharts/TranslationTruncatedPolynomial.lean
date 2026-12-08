@@ -138,7 +138,7 @@ theorem nnnorm_coeff_le_eval₂_translateAlgHom (p : MvPolynomial (Fin N) L) (hp
     simp only [eval₂_truncatedSeriesPoly, eval₂_translateAlgHom]
     refine tendsto_finsetSum _ fun m _ => (Filter.Tendsto.const_mul _ ?_)
     rw [translateAlgHom_of_mem_localSubalgebra A hG z' j hz (hp m)]
-    exact (hasSum_axisSeries A (coeffBounded_of_mem_localSubalgebra A (hp m)) (nnnorm_mul_le_one_mul A hG z' j hz) (nnnorm_lt_one A z' hz)).tendsto_sum_nat
+    exact (hasSum_axisSeries A (coeffBounded_of_mem_localSubalgebra A (hp m)) (nnnorm_mul_le_one_mul hG z' j) (nnnorm_lt_one A z' hz)).tendsto_sum_nat
   have hM2 : M ≤ ‖eval₂ (translateAlgHom A hG z' j hz : L →+* Ω) a p‖₊ := by
     refine ge_of_tendsto ((continuous_nnNorm.tendsto _).comp hlim) ?_
     filter_upwards [Filter.eventually_ge_atTop 1] with E hE

@@ -32,7 +32,7 @@ theorem nnnorm_axisSeries_sub_lt_of_not_isTight {f : L} (hf : (f : Ω) ∈ A.Sg)
     ‖axisSeries A ((z' : Ω) * a j) f - f‖₊ < ‖(f : Ω)‖₊ := by
   have hr := nnnorm_lt_one A z' hz
   have hfpos : 0 < ‖(f : Ω)‖₊ := nnNorm_pos.mpr hf0
-  have hs := hasSum_axisSeries A (coeffBounded_of_mem_localSubalgebra A hf) (nnnorm_mul_le_one_mul A hG z' j hz) hr
+  have hs := hasSum_axisSeries A (coeffBounded_of_mem_localSubalgebra A hf) (nnnorm_mul_le_one_mul hG z' j) hr
   have h1 : HasSum (fun e => A.coeff (e + 1) f * ((z' : Ω) * a j) ^ (e + 1)) (axisSeries A ((z' : Ω) * a j) f - f) := by
     have := (hasSum_nat_add_iff' 1).mpr hs
     simpa [coeff_zero_eq_self] using this

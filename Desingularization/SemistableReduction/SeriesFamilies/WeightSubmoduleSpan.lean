@@ -27,7 +27,7 @@ theorem weightSubmodule_le_characterSpan_sup_generatorPowerSpan (n : ℕ) (l : �
     apply Submodule.subset_span
     exact ⟨0, Nat.zero_le _, f, by simpa [generatorProductWeight_zero] using hf, by rw [generatorProduct_zero, one_mul]⟩
   | succ n ih =>
-    exact ih.trans (sup_le le_sup_left (generatorPowerSpan_le_characterSpan_sup_succ ht C hν hy0 hνw Gs hstep (fun x hx => (hGensNonUnit x hx).1) n l))
+    exact ih.trans (sup_le le_sup_left (generatorPowerSpan_le_characterSpan_sup_succ ht C hν hy0 Gs hstep (fun x hx => (hGensNonUnit x hx).1) n l))
 
 include hb hloc hle hM hu ht hwe hwy hνw hGensNonUnit in
 theorem generatorPowerSpan_le_nonUnitsIdeal_smul (l : ℤ) : generatorPowerSpan i μ R' C.e C.y ν (weightHomOfWeights we wy lam) Gs (Gs.card * M + 1) l ≤

@@ -142,16 +142,18 @@ theorem symm_inr_single_mem_extendedMonoid (j : Fin f) : ((ψ.symm (0, Pi.single
   · subst h; simp
   · simp [h]
 
+omit hmem ψ Q'' r₀ f in
 theorem character_mem_comap (x : D.wt.ker) (hx : (x : ExponentLattice D.r D.c) ∈ extendedMonoid D.Q D.c) : character D x ∈ R'.comap i := by
   rw [Subalgebra.mem_comap, map_character]
   exact D.mem _ hx
 
 theorem laurentMonomial_basisCoordUnit_mem_comap (a : Fin r₀ → ℤ) (ha : a ∈ Q'') : LogCharts.laurentMonomial (basisCoordUnit D ψ) a ∈ R'.comap i := by
-  rw [← character_symm_inl]; exact character_mem_comap D ψ Q'' hmem _ (symm_inl_mem_extendedMonoid D ψ Q'' hmem a ha)
+  rw [← character_symm_inl]; exact character_mem_comap D _ (symm_inl_mem_extendedMonoid D ψ Q'' hmem a ha)
 
 theorem basisCoordY_mem_comap (j : Fin f) : basisCoordY D ψ j ∈ R'.comap i :=
-  character_mem_comap D ψ Q'' hmem _ (symm_inr_single_mem_extendedMonoid D ψ Q'' hmem j)
+  character_mem_comap D _ (symm_inr_single_mem_extendedMonoid D ψ Q'' hmem j)
 
+omit hmem ψ Q'' r₀ f in
 theorem not_isUnitIn_character_of_ne_zero (x : D.wt.ker) (hx : (x : ExponentLattice D.r D.c) ∈ extendedMonoid D.Q D.c) (h0 : x ≠ 0) :
     ¬ Desingularization.LogRegularModels.IsUnitIn (R'.comap i) (character D x) := by
   intro ⟨h1, h2, h3⟩
@@ -198,11 +200,11 @@ noncomputable def maximalIdealGenerators : Set K :=
 theorem maximalIdealGenerators_subset_nonUnits : maximalIdealGenerators D ψ Q'' ⊆ Desingularization.LogRegularModels.nonUnits (R'.comap i) := by
   rintro t (⟨a, ha, h0, rfl⟩ | ⟨j, rfl⟩)
   · refine ⟨laurentMonomial_basisCoordUnit_mem_comap D ψ Q'' hmem a ha, ?_⟩
-    have := not_isUnitIn_character_of_ne_zero D ψ Q'' hmem _ (symm_inl_mem_extendedMonoid D ψ Q'' hmem a ha)
+    have := not_isUnitIn_character_of_ne_zero D _ (symm_inl_mem_extendedMonoid D ψ Q'' hmem a ha)
       (fun h => h0 (by simpa using congrArg (fun z => (ψ z).1) h))
     rwa [character_symm_inl] at this
   · refine ⟨basisCoordY_mem_comap D ψ Q'' hmem j, ?_⟩
-    refine not_isUnitIn_character_of_ne_zero D ψ Q'' hmem _ (symm_inr_single_mem_extendedMonoid D ψ Q'' hmem j) (fun h => ?_)
+    refine not_isUnitIn_character_of_ne_zero D _ (symm_inr_single_mem_extendedMonoid D ψ Q'' hmem j) (fun h => ?_)
     have := congrArg (fun z => (ψ z).2 j) h
     simp at this
 

@@ -69,7 +69,7 @@ lemma normalizedHasseDerivPrimePow_eq_zero_of_mem_succ (l : ℕ) (x : Desingular
   rw [normalizedHasseDerivPrimePow_apply, ← add_assoc] at *
   rw [(isKilledByHasseDerivatives_and_hasseDerivAlong_eq_zero i _ x hx.2).2, smul_zero]
 
-omit [CharP P p] [Infinite P] in
+omit [CharP P p] [Infinite P] H hst β L in
 lemma mem_integralOfLevelSubring_of_le_level (l : ℕ) (x : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (hx : x ∈ integralOfLevelSubring T i p (N₀ + l)) : x ∈ integralOfLevelSubring T i p N₀ := by
   refine ⟨hx.1, isKilledByHasseDerivatives_of_le i ?_ hx.2⟩
   exact Nat.pow_le_pow_right (Fact.out : p.Prime).pos (by omega)

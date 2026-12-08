@@ -71,27 +71,27 @@ include hz in
 omit [CompleteSpace Ω] in
 theorem nnnorm_lt_one : ‖(z' : Ω)‖₊ < 1 := hz.trans_lt ((radius_le_radiusBound A).trans_lt A.cap_lt)
 
-include hG hz in
-omit [CompleteSpace Ω] in
+include hG in
+omit [CompleteSpace Ω] A in
 theorem nnnorm_mul_le_one_mul : ‖(z' : Ω) * a j‖₊ ≤ 1 * ‖(z' : Ω)‖₊ := by rw [nnnorm_mul_gaussTuple_eq hG, one_mul]
 
 include hG hz in
 theorem axisSeries_mul_of_mem_localSubalgebra {f g : L} (hf : (f : Ω) ∈ A.Sg) (hg : (g : Ω) ∈ A.Sg) :
     axisSeries A ((z' : Ω) * a j) (f * g) = axisSeries A ((z' : Ω) * a j) f * axisSeries A ((z' : Ω) * a j) g :=
-  axisSeries_mul A (coeffBounded_of_mem_localSubalgebra A hf) (coeffBounded_of_mem_localSubalgebra A hg) (nnnorm_mul_le_one_mul A hG z' j hz) (nnnorm_lt_one A z' hz)
+  axisSeries_mul A (coeffBounded_of_mem_localSubalgebra A hf) (coeffBounded_of_mem_localSubalgebra A hg) (nnnorm_mul_le_one_mul hG z' j) (nnnorm_lt_one A z' hz)
 
 include hG hz in
 theorem axisSeries_add_of_mem_localSubalgebra {f g : L} (hf : (f : Ω) ∈ A.Sg) (hg : (g : Ω) ∈ A.Sg) :
     axisSeries A ((z' : Ω) * a j) (f + g) = axisSeries A ((z' : Ω) * a j) f + axisSeries A ((z' : Ω) * a j) g :=
-  axisSeries_add A (coeffBounded_of_mem_localSubalgebra A hf) (coeffBounded_of_mem_localSubalgebra A hg) (nnnorm_mul_le_one_mul A hG z' j hz) (nnnorm_lt_one A z' hz)
+  axisSeries_add A (coeffBounded_of_mem_localSubalgebra A hf) (coeffBounded_of_mem_localSubalgebra A hg) (nnnorm_mul_le_one_mul hG z' j) (nnnorm_lt_one A z' hz)
 
 include hG hz in
 theorem nnnorm_axisSeries_of_mem_localSubalgebra {f : L} (hf : (f : Ω) ∈ A.Sg) : ‖axisSeries A ((z' : Ω) * a j) f‖₊ = ‖(f : Ω)‖₊ := by
   refine le_antisymm ?_ ?_
-  · refine nnnorm_le_of_hasSum (hasSum_axisSeries A (coeffBounded_of_mem_localSubalgebra A hf) (nnnorm_mul_le_one_mul A hG z' j hz) (nnnorm_lt_one A z' hz)) _ fun e => ?_
+  · refine nnnorm_le_of_hasSum (hasSum_axisSeries A (coeffBounded_of_mem_localSubalgebra A hf) (nnnorm_mul_le_one_mul hG z' j) (nnnorm_lt_one A z' hz)) _ fun e => ?_
     rw [nnNorm_mul, nnNorm_pow, nnnorm_mul_gaussTuple_eq hG]
     exact isNormNonincreasingOnDisc_mono A (isNormNonincreasingOnDisc_radius A) hz f e
-  · simpa [coeff_zero_eq_self] using nnnorm_coeff_mul_pow_le_of_isGaussTuple_mul A hG z' j (nnnorm_lt_one A z' hz) (nnnorm_mul_le_one_mul A hG z' j hz) (coeffBounded_of_mem_localSubalgebra A hf) 0
+  · simpa [coeff_zero_eq_self] using nnnorm_coeff_mul_pow_le_of_isGaussTuple_mul A hG z' j (nnnorm_lt_one A z' hz) (nnnorm_mul_le_one_mul hG z' j) (coeffBounded_of_mem_localSubalgebra A hf) 0
 
 omit [CompleteSpace Ω] in
 theorem exists_mul_eq_of_mem_localSubalgebra (f : L) : ∃ n d : L, (n : Ω) ∈ A.Sg ∧ (d : Ω) ∈ A.Sg ∧ (d : Ω) ≠ 0 ∧ f * d = n := by

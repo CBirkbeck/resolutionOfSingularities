@@ -14,7 +14,7 @@ variable {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P] {n
   (a'H : Fin j → H) (ha : ∀ m, ‖a'H m‖ < 1)
 include hι hle ha
 
-omit [IsUltrametricDist P] [CompleteSpace P] [IsUltrametricDist H] [CompleteSpace H] in
+omit [IsUltrametricDist P] [CompleteSpace P] [IsUltrametricDist H] [CompleteSpace H] hι hle ι T in
 lemma norm_extendedPoint_lt_one (i : Fin n) : ‖extendedPoint (n := n) a'H i‖ < 1 := by
   unfold extendedPoint
   split_ifs
@@ -25,7 +25,7 @@ omit [CompleteSpace P] in
 lemma evalAt_extendedPoint_taylor (y : H) : ι (Desingularization.NonarchimedeanAnalysis.evalTsum (extendedPoint (n := n) a'H) (T y)) =
     Desingularization.NonarchimedeanAnalysis.evalTsum (extendBasePoint hj fun m => ι (a'H m)) (map ι (T y)) := by
   have key := PointwiseOrthonormalFrame.eval_map ι hι (x := extendedPoint (n := n) a'H)
-    (norm_extendedPoint_lt_one ι hι T hle a'H ha) (f := T y) ⟨‖y‖, hle y⟩
+    (norm_extendedPoint_lt_one a'H ha) (f := T y) ⟨‖y‖, hle y⟩
   rw [← key]
   congr 1
   funext i
@@ -36,7 +36,7 @@ include hc hiter in
 lemma evalAt_map_taylor_evalAt_extendedPoint {a₀ : Fin j → P} (ha₀ : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a₀) (x : H) :
     Desingularization.NonarchimedeanAnalysis.evalTsum (extendBasePoint hj a₀) (map ι (T (Desingularization.NonarchimedeanAnalysis.evalTsum (extendedPoint (n := n) a'H) (T x)))) =
       Desingularization.NonarchimedeanAnalysis.evalTsum (extendBasePoint hj fun m => Desingularization.NonarchimedeanAnalysis.evalTsum a₀ (deck hj ι T a'H m)) (map ι (T x)) := by
-  rw [Desingularization.PolydiscAutomorphisms.SeriesInTwoVariableSets.evalTsum_map_evalTsum_eq_evalTsum_add ι hι T hle hc hiter (norm_extendBasePoint_lt_one hj ha₀) (norm_extendedPoint_lt_one ι hι T hle a'H ha) x]
+  rw [Desingularization.PolydiscAutomorphisms.SeriesInTwoVariableSets.evalTsum_map_evalTsum_eq_evalTsum_add ι hι T hle hc hiter (norm_extendBasePoint_lt_one hj ha₀) (norm_extendedPoint_lt_one a'H ha) x]
   congr 1
   funext i
   unfold extendedPoint extendBasePoint

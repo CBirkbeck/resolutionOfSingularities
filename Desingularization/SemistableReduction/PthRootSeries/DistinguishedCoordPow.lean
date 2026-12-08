@@ -69,7 +69,7 @@ lemma normalizedIterDeriv_eq_zero_of_mem_succ (l : ℕ) (x : Desingularization.N
   rw [normalizedIterDeriv_apply, ← add_assoc] at *
   rw [(isKilledByHasseDerivs_of_char_pow_succ i _ x hx.2).2, smul_zero]
 
-omit [CharP P p] [Infinite P] in
+omit [CharP P p] [Infinite P] H hst β L in
 lemma mem_integralLevelSubring_base_of_mem_add (l : ℕ) (x : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (hx : x ∈ integralLevelSubring T i p (N₀ + l)) : x ∈ integralLevelSubring T i p N₀ := by
   refine ⟨hx.1, isKilledByHasseDerivs_mono i ?_ hx.2⟩
   exact Nat.pow_le_pow_right (Fact.out : p.Prime).pos (by omega)

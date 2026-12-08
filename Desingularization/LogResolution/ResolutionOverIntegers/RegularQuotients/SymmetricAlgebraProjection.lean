@@ -48,7 +48,7 @@ theorem isUnitIn_iff_forall_away_mem (h : AA₀) (hh0 : (h : K₂) ≠ 0) {R : S
     · rw [← hmap]; exact (map_ne_zero _).2 hh0
     · rw [← hmap, ← map_inv₀]; exact hall _ (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.AwayLocalization.inv_mem_away _ _)
 
-omit [FaithfulSMul Λ K₂] [FaithfulSMul Λ K₃] in
+omit [FaithfulSMul Λ K₂] [FaithfulSMul Λ K₃] hmap φ AA₀ AA in
 theorem pullToExtension_eq_spanIn (X : PointSpace Λ K₂) (J : IdealSheaf Λ K₂) (g : K₂) (hJ : ∀ R ∈ X, J R = spanIn R {g})
     (R' : Subalgebra Λ K₃) (hex : ∃ R ∈ X, Dominates (comapBase R') R) :
     pullToExtension X J R' = spanIn R' {algebraMap K₂ K₃ g} := by
@@ -164,6 +164,6 @@ theorem symmetricAlgebraProjectionIsLocallyTrivial (Λ : Type u) [CommRing Λ] [
       ext R''
       exact ⟨fun hR => ⟨hR.1, (isUnitIn_iff_forall_away_mem φ hmap h hh0 hR.1).1 hR.2⟩,
         fun hR => ⟨hR.1, (isUnitIn_iff_forall_away_mem φ hmap h hh0 hR.1).2 hR.2⟩⟩
-  · rw [hπ₃ R' hR', pullToExtension_eq_spanIn φ hmap F₂.X (pullback F₂.X F₂.π) _ hπ₂ R' (hup R' hR'), hmap]
+  · rw [hπ₃ R' hR', pullToExtension_eq_spanIn F₂.X (pullback F₂.X F₂.π) _ hπ₂ R' (hup R' hR'), hmap]
 
 end Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.RegularQuotientsAndSymmetricAlgebras

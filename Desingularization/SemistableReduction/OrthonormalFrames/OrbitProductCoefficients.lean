@@ -37,7 +37,7 @@ lemma exists_orbitProd_coeff_pow_mem (i : ℕ) :
   let _ : Algebra Kc Pc := (Subfield.inclusion hle).toAlgebra
   have hint : IsIntegral Kc z :=
     isIntegral_coeff_of_dvd (minpoly Kc y) _ (minpoly.monic hy) (orbitProd_monic hG hPc hle y)
-      (orbitProd_dvd_minpolyMap hG hK'P hKc hPc hle y hy fc hfc) i
+      (orbitProd_dvd_minpolyMap hG hPc hle y hy) i
   let f : Pc →ₐ[Kc] H := { Pc.subtype with commutes' := fun _ => rfl }
   have hintH : IsIntegral Kc (z : H) := hint.map f
   have hcl : IsClosed (Kc : Set H) := by rw [hKc]; exact isClosed_closure

@@ -65,7 +65,7 @@ def generatorPowerSpan {r c : ℕ} (R' : Subalgebra k K') (e : Fin r → K'ˣ) (
   Submodule.span (weightZeroSubalgebra i R') {z | ∃ α : Gs → ℕ, n ≤ ∑ x, α x ∧
     ∃ b ∈ weightSubmodule i μ R' (l - generatorProductWeight Gs wt α), z = generatorProduct e y ν Gs α * b}
 
-include hν hy0 hνw in
+include hν hy0 in
 theorem generatorPowerSpan_le_characterSpan_sup_succ (hstep : ∀ l f, f ∈ weightSubmodule i μ R' l → f ∈ characterSpan (i := i) R' C.Q (logMonomial C.e C.y ν) (weightHomOfWeights we wy lam) l ⊔
       Submodule.span (weightZeroSubalgebra i R') {z | ∃ x ∈ Gs, ∃ b ∈ weightSubmodule i μ R' (l - weightHomOfWeights we wy lam x), z = logMonomial C.e C.y ν x * b})
     (hGQ : ∀ x ∈ Gs, x ∈ augmentedMonoid C.Q C.c) (n : ℕ) (l : ℤ) :
