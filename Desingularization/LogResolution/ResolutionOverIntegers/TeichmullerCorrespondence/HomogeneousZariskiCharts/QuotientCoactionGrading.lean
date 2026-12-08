@@ -105,6 +105,7 @@ theorem isInternal_coactionComponent (hC : ∀ c, ψ (algebraMap kb S c) = singl
     simp only [DirectSum.coeAddMonoidHom_of]
     exact hε x
 
+@[instance_reducible]
 noncomputable def gradedAlgebraCoaction (hC : ∀ c, ψ (algebraMap kb S c) = single 0 (algebraMap kb S c))
     (hε : ∀ x, (ψ x).coeff.sum (fun _ a => a) = x)
     (hΔ : ∀ x m, ψ ((ψ x).coeff m) = single m ((ψ x).coeff m)) : GradedAlgebra (coactionComponent ψ hC) :=

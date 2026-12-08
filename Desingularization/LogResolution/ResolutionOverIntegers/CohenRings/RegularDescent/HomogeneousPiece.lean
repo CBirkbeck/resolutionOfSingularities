@@ -43,6 +43,7 @@ theorem map_homogeneousPiece_eq_weightPiece (M : ℕ) (l : G) :
     obtain ⟨s, hs, rfl⟩ := exists_homogeneousPiece_mk_eq_of_mem_weightPiece H M hb
     exact ⟨s, hs, rfl⟩
 
+@[instance_reducible]
 def gradedRingQuotientPowMap (M : ℕ) : GradedRing (fun l => (homogeneousPiece H l).map (Ideal.Quotient.mk (C.completionIdeal ^ M)).toAddMonoidHom) :=
   (funext (map_homogeneousPiece_eq_weightPiece H M)).symm ▸ gradedRingQuotientPow H M
 

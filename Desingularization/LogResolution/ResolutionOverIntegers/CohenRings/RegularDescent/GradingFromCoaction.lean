@@ -99,6 +99,7 @@ theorem isInternal_weightPiece (hε : IsCounital ρ) (hco : IsCoassociative ρ) 
     conv_rhs => rw [← sum_coeff_eq_of_isCounital hε b]
     rfl
 
+@[instance_reducible]
 noncomputable def gradedRingOfCoaction (hε : IsCounital ρ) (hco : IsCoassociative ρ) : GradedRing (fun l => weightPiece ρ l) :=
   { (isInternal_weightPiece hε hco).chooseDecomposition with
     one_mem := one_mem_weightPiece ρ

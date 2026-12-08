@@ -78,6 +78,7 @@ section
 variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsUltrametricDist P]
   [Algebra k P] {p : ℕ} {η : K →ₐ[k] P} {n n' j m : ℕ}
 
+@[instance_reducible]
 def linearOrderSum (n n' : ℕ) : LinearOrder (Fin n ⊕ Fin n') :=
   LinearOrder.lift' finSumFinEquiv finSumFinEquiv.injective
 

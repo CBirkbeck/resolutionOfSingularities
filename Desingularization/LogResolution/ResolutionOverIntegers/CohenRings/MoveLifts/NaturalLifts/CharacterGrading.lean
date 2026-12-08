@@ -49,6 +49,7 @@ theorem isInternal_gradingPiece (hA : G.IsHomogeneous A) : DirectSum.IsInternal 
     obtain ⟨_, hm⟩ := key
     exact hm
 
+@[instance_reducible]
 noncomputable def gradedRing (hA : G.IsHomogeneous A) : GradedRing (gradingPiece G A) :=
   { toDecomposition := (isInternal_gradingPiece G A hA).chooseDecomposition
     one_mem := show ((1 : A) : K') ∈ G.pc 0 from G.one

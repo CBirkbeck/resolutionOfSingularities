@@ -31,6 +31,7 @@ theorem trdeg_eq_one_of_adjoin_transcendental_eq_top {F E : Type u} [Field F] [F
 
 variable {Λ : Type u} [CommRing Λ] {S : EmbeddedPointData Λ}
 
+@[instance_reducible]
 noncomputable def algebraBaseLevel (XT : RadiusTorsorTower S) (i : ℕ) : Algebra (XT.KT 0) (XT.KT i) :=
   ((XT.toLevelField i).toRingHom.comp XT.base.symm.toRingEquiv.toRingHom).toAlgebra
 

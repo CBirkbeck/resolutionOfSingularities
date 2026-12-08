@@ -44,6 +44,7 @@ theorem mem_away_iff {A : Subalgebra Λ K} {f x : K} (hf : f ∈ A) (h0 : f ≠ 
     rw [e]
     exact mul_mem (pow_mem (inv_mem_away A f) _) (le_away A f hn)
 
+@[instance_reducible]
 noncomputable def awayAlgebra (A : Subalgebra Λ K) (f : K) : Algebra A (away A f) :=
   (Subalgebra.inclusion (le_away A f)).toRingHom.toAlgebra
 

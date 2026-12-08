@@ -53,6 +53,7 @@ theorem gradedMonoid_of_gradedRing_quotient_pow {ι : Type} [DecidableEq ι] [Ad
       (show _ ∈ quotientGrading 𝒜 (I ^ M) _ from ⟨y, hy, rfl⟩)
     exact ⟨s, hs, Ideal.Quotient.eq.1 (Eq.symm e)⟩
 
+@[instance_reducible]
 def gradedRingCast {ι : Type} [DecidableEq ι] [AddCommGroup ι] {A : Type u} [CommRing A] (𝒜 : ι → AddSubgroup A) {I J : Ideal A}
     (h : I = J) (g : GradedRing (quotientGrading 𝒜 I)) : GradedRing (quotientGrading 𝒜 J) := by subst h; exact g
 

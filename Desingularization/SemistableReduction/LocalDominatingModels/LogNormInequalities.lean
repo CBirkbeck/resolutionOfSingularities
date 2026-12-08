@@ -100,6 +100,7 @@ theorem linearIndependent_natCast_mul {r : ℕ} (c : Fin r → ℕ) (hc : ∀ l,
   funext l
   simp [Units.smul_def, Rat.smul_def]
 
+@[instance_reducible]
 def uniqueSdiff {S T : Finset Desingularization.Patching.Variable} {v : Desingularization.Patching.Variable} (hv : v ∈ T) (hvS : v ∉ S) (hT : ∀ x ∈ T, x ∈ S ∨ x = v) :
     Unique ↥(T \ S) where
   default := ⟨v, Finset.mem_sdiff.2 ⟨hv, hvS⟩⟩

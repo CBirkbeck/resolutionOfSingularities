@@ -7,6 +7,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension
 
 variable {p r r' c : ℕ} {Q : AddSubmonoid (Fin r → ℤ)} {Q' : AddSubmonoid (Fin r' → ℤ)} {S : Type w} [CommRing S]
 
+@[instance_reducible]
 noncomputable def monoidAlgebraAlgebraOfHom (f : Q →+ Q') : Algebra (AddMonoidAlgebra ULiftInt.{w} Q) (AddMonoidAlgebra ULiftInt.{w} Q') :=
   (AddMonoidAlgebra.mapDomainRingHom ULiftInt.{w} f).toAlgebra
 

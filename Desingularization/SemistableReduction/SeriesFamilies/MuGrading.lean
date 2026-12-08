@@ -82,6 +82,7 @@ theorem isInternal_weightComponent (ht : Transcendental i.fieldRange μ) (hinv :
     DirectSum.IsInternal (weightComponent i μ E) :=
   (DirectSum.isInternal_submodule_iff_iSupIndep_and_iSup_eq_top _).2 ⟨iSupIndep_weightComponent i μ E ht, iSup_weightComponent_eq_top i μ E hinv⟩
 
+@[instance_reducible]
 noncomputable def gradedRing (ht : Transcendental i.fieldRange μ) (hinv : IsMuInvariant i μ E) : GradedRing (weightComponent i μ E) :=
   { (isInternal_weightComponent i μ E ht hinv).chooseDecomposition with
     one_mem := (mem_weightComponent_iff i μ E).2 (hasMuWeight_one i)

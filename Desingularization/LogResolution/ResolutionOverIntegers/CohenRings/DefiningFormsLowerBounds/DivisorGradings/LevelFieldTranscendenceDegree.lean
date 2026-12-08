@@ -19,6 +19,7 @@ universe u
 
 variable {Λ : Type u} [CommRing Λ] {p e m : ℕ} {t : Fin m → Λ} {S : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.EmbeddedPointData Λ p e t}
 
+@[instance_reducible]
 noncomputable def _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.ResidueDescent.algebraBaseLevel (XT : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.BlowupTorsorTower S) (i : ℕ) : Algebra (XT.KT 0) (XT.KT i) :=
   ((XT.toLevelField i).toRingHom.comp XT.base.symm.toRingEquiv.toRingHom).toAlgebra
 

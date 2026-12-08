@@ -131,6 +131,7 @@ end
 section
 variable {F : Type u} [Field F] (R : Subring F) (L : Subfield F) (hRL : ∀ x ∈ R, x ∈ L)
 
+@[instance_reducible]
 noncomputable def subringAlgebra : Algebra R L := (R.subtype.codRestrict L fun r => hRL r.1 r.2).toAlgebra
 
 lemma coe_algebraMap_subringAlgebra (r : R) : ((@algebraMap R L _ _ (subringAlgebra R L hRL) r : L) : F) = r := rfl

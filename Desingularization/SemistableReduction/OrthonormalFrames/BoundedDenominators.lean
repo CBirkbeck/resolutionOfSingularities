@@ -9,6 +9,7 @@ open Desingularization.SemistableReduction.AlgClosedValuedFields Desingularizati
 variable {H : Type u} [NormedField H] [IsUltrametricDist H] [CompleteSpace H] {m : ℕ}
   {P : Subfield H} {w : Fin m → H}
 
+@[instance_reducible]
 noncomputable def normedAlgebraSubfield (P : Subfield H) : NormedAlgebra P H :=
   { (inferInstance : Algebra P H) with
     norm_smul_le := fun c x => by rw [Algebra.smul_def, norm_mul]; rfl }

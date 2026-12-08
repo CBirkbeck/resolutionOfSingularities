@@ -162,6 +162,7 @@ lemma exists_tupleComp_eq_idTuple (hΔ : IsFreeAutGroup Δ ρ) {δ : Fin j → D
   obtain ⟨y, hy⟩ := (Finite.injective_iff_surjective.1 hinj) ⟨idTuple, idTuple_mem hΔ⟩
   exact ⟨y.1, y.2, congrArg Subtype.val hy⟩
 
+@[instance_reducible]
 noncomputable def compGroup (hΔ : IsFreeAutGroup Δ ρ) : Group Δ :=
   letI : Mul Δ := ⟨fun x y => ⟨tupleComp x.1 y.1, tupleComp_mem hΔ x.2 y.2⟩⟩
   letI : One Δ := ⟨⟨idTuple, idTuple_mem hΔ⟩⟩

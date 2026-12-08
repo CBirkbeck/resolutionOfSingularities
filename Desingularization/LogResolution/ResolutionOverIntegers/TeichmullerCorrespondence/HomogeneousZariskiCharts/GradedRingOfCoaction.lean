@@ -61,6 +61,7 @@ theorem isInternal_coactionComponent (ψ : S →+* AddMonoidAlgebra S M)
     simp only [DirectSum.coeAddMonoidHom_of]
     exact hε x
 
+@[instance_reducible]
 noncomputable def gradedRingOfCoaction (ψ : S →+* AddMonoidAlgebra S M)
     (hε : ∀ x, (ψ x).coeff.sum (fun _ a => a) = x)
     (hΔ : ∀ x m, ψ ((ψ x).coeff m) = single m ((ψ x).coeff m)) : GradedRing (coactionComponent ψ) :=

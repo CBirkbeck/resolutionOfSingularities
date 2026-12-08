@@ -135,6 +135,7 @@ theorem isCoassociative_quotientCoaction (M : ℕ) : IsCoassociative (quotientCo
   · subst h; simp
   · rw [ite_eq_right h, ite_eq_right (Ne.symm h)]
 
+@[instance_reducible]
 def gradedRingQuotientPow (M : ℕ) : GradedRing (fun l => weightPiece (quotientCoaction H M) l) := gradedRingOfCoaction (isCounital_quotientCoaction H M) (isCoassociative_quotientCoaction H M)
 
 end

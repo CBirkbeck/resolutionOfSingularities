@@ -208,6 +208,7 @@ lemma hullMap_congr (f f' : L₁ →+* L₂) (hf : ∀ a, ‖f a‖ = ‖a‖) (
 lemma charP_nonstandardHull (p : ℕ) [CharP L p] : CharP (NonstandardHull L) p :=
   charP_of_injective_ringHom (diagonalEmbedding L).injective p
 
+@[instance_reducible]
 noncomputable def hullNormedAlgebra (K M : Type u) [NormedField K] [IsUltrametricDist K] [NormedField M]
     [IsUltrametricDist M] [NormedAlgebra K M] : NormedAlgebra (NonstandardHull K) (NonstandardHull M) :=
   { (hullMap (algebraMap K M) (fun a => norm_algebraMap' M a)).toAlgebra with

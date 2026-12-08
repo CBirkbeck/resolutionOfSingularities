@@ -162,6 +162,7 @@ lemma exists_left_inverse_mem (hΔ : IsFreeAutGroup Δ ρ) {δ : Fin j → Desin
   obtain ⟨y, hy⟩ := (Finite.injective_iff_surjective.1 hinj) ⟨idTuple, idTuple_mem hΔ⟩
   exact ⟨y.1, y.2, congrArg Subtype.val hy⟩
 
+@[instance_reducible]
 noncomputable def group (hΔ : IsFreeAutGroup Δ ρ) : Group Δ :=
   letI : Mul Δ := ⟨fun x y => ⟨comp x.1 y.1, comp_mem hΔ x.2 y.2⟩⟩
   letI : One Δ := ⟨⟨idTuple, idTuple_mem hΔ⟩⟩

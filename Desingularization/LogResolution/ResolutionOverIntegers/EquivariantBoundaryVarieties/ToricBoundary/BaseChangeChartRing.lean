@@ -27,12 +27,14 @@ attribute [local simp] appendUnits
 def baseChangeChartRing : Type u :=
   @TensorProduct (ToricPolynomialRing k Q T.c) _ (ToricPolynomialRing k Q' T.c) T.S _ _ (appendZeroPolyHom k hQ T.c).toAlgebra.toModule _
 
+@[instance_reducible]
 noncomputable def baseChangeChartRingCommRing : CommRing (baseChangeChartRing T hQ) :=
   letI := (appendZeroPolyHom k hQ T.c).toAlgebra
   Algebra.TensorProduct.instCommRing
 
 noncomputable instance instCommRingBaseChangeChartRing : CommRing (baseChangeChartRing T hQ) := baseChangeChartRingCommRing T hQ
 
+@[instance_reducible]
 noncomputable def baseChangeChartRingAlgebra : Algebra (ToricPolynomialRing k Q' T.c) (baseChangeChartRing T hQ) :=
   letI := (appendZeroPolyHom k hQ T.c).toAlgebra
   Algebra.TensorProduct.leftAlgebra

@@ -12,6 +12,7 @@ universe u w
 
 abbrev ULiftInt : Type w := ULift.{w} ℤ
 
+@[instance_reducible]
 noncomputable def algebraMonoidAlgebra {p r c : ℕ} {Q : AddSubmonoid (Fin r → ℤ)} {S : Type w} [CommRing S] (T : ToricFPair p Q c S) :
     Algebra (AddMonoidAlgebra (ULiftInt.{w}) Q) S :=
   letI : Algebra ULiftInt.{w} S := ((Int.castRingHom S).comp (ULift.ringEquiv.{0, w}).toRingHom).toAlgebra
