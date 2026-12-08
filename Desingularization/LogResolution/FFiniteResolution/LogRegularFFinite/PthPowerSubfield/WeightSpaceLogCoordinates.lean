@@ -298,7 +298,7 @@ variable {E : Subalgebra k K'} (hb : LocalizationAxioms k) (ht : Transcendental 
   (hstep : ∀ l f, f ∈ weightSpace i μ R' l → f ∈ characterSpan (i := i) R' C.Q (characterMonomial C.e C.y ν) (linearWeight we wy lam) l ⊔
       Submodule.span (weightZeroSubalgebra i R') {z | ∃ x ∈ Gs, ∃ b ∈ weightSpace i μ R' (l - linearWeight we wy lam x), z = characterMonomial C.e C.y ν x * b})
 
-include hν hy0 hνw hGensNonunitMonomial hstep in
+include hν hy0 hGensNonunitMonomial hstep in
 theorem weightSpace_le_characterSpan_sup_generatorPowerSpan (n : ℕ) (l : ℤ) : weightSpace i μ R' l ≤ characterSpan (i := i) R' C.Q (characterMonomial C.e C.y ν) (linearWeight we wy lam) l ⊔
     generatorPowerSpan i μ R' C.e C.y ν (linearWeight we wy lam) Gs n l := by
   induction n with
@@ -347,7 +347,7 @@ theorem generatorPowerSpan_le_nonunitsIdeal_smul_weightSpace (l : ℤ) : generat
 include hb hloc hle hM hu ht hν hy0 hwe hwy hνw hGensNonunitMonomial hstep in
 theorem weightSpace_le_characterSpan (hfg : ∀ l, (weightSpace i μ R' l).FG) (l : ℤ) :
     weightSpace i μ R' l ≤ characterSpan (i := i) R' C.Q (characterMonomial C.e C.y ν) (linearWeight we wy lam) l := by
-  have h1 := weightSpace_le_characterSpan_sup_generatorPowerSpan ht C hν hy0 hνw Gs hGensNonunitMonomial hstep (Gs.card * M + 1) l
+  have h1 := weightSpace_le_characterSpan_sup_generatorPowerSpan ht C hν hy0 Gs hGensNonunitMonomial hstep (Gs.card * M + 1) l
   have h2 : weightSpace i μ R' l ≤ characterSpan (i := i) R' C.Q (characterMonomial C.e C.y ν) (linearWeight we wy lam) l ⊔
       nonunitsIdeal (i := i) hb hloc • weightSpace i μ R' l :=
     h1.trans (sup_le_sup_left (generatorPowerSpan_le_nonunitsIdeal_smul_weightSpace hb ht hloc hle hM hu C hwe hwy hνw Gs hGensNonunitMonomial l) _)

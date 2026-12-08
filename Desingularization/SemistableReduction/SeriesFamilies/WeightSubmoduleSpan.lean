@@ -17,7 +17,7 @@ variable {E : Subalgebra k K'} (hb : SubalgebraSpectrumProperties k) (ht : Trans
   (hstep : ∀ l f, f ∈ weightSubmodule i μ R' l → f ∈ characterSpan (i := i) R' C.Q (logMonomial C.e C.y ν) (weightHomOfWeights we wy lam) l ⊔
       Submodule.span (weightZeroSubalgebra i R') {z | ∃ x ∈ Gs, ∃ b ∈ weightSubmodule i μ R' (l - weightHomOfWeights we wy lam x), z = logMonomial C.e C.y ν x * b})
 
-include hν hy0 hνw hGensNonUnit hstep in
+include hν hy0 hGensNonUnit hstep in
 theorem weightSubmodule_le_characterSpan_sup_generatorPowerSpan (n : ℕ) (l : ℤ) : weightSubmodule i μ R' l ≤ characterSpan (i := i) R' C.Q (logMonomial C.e C.y ν) (weightHomOfWeights we wy lam) l ⊔
     generatorPowerSpan i μ R' C.e C.y ν (weightHomOfWeights we wy lam) Gs n l := by
   induction n with
@@ -66,7 +66,7 @@ theorem generatorPowerSpan_le_nonUnitsIdeal_smul (l : ℤ) : generatorPowerSpan 
 include hb hloc hle hM hu ht hν hy0 hwe hwy hνw hGensNonUnit hstep in
 theorem weightSubmodule_le_characterSpan (hfg : ∀ l, (weightSubmodule i μ R' l).FG) (l : ℤ) :
     weightSubmodule i μ R' l ≤ characterSpan (i := i) R' C.Q (logMonomial C.e C.y ν) (weightHomOfWeights we wy lam) l := by
-  have h1 := weightSubmodule_le_characterSpan_sup_generatorPowerSpan ht C hν hy0 hνw Gs hGensNonUnit hstep (Gs.card * M + 1) l
+  have h1 := weightSubmodule_le_characterSpan_sup_generatorPowerSpan ht C hν hy0 Gs hGensNonUnit hstep (Gs.card * M + 1) l
   have h2 : weightSubmodule i μ R' l ≤ characterSpan (i := i) R' C.Q (logMonomial C.e C.y ν) (weightHomOfWeights we wy lam) l ⊔
       nonUnitsIdeal (i := i) hb hloc • weightSubmodule i μ R' l :=
     h1.trans (sup_le_sup_left (generatorPowerSpan_le_nonUnitsIdeal_smul hb ht hloc hle hM hu C hwe hwy hνw Gs hGensNonUnit l) _)
