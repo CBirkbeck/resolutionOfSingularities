@@ -6,6 +6,7 @@ universe u
 section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem toFun_pow (w : LocalSeminorm k K) {x : K} (hx : x ∈ w.R) (n : ℕ) : w.v (x ^ n) = w.v x ^ n := by
   induction n with
   | zero => simpa using w.one

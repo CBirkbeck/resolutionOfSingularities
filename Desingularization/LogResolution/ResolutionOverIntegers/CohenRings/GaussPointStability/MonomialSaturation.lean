@@ -12,6 +12,7 @@ section
 variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [Field K'] [Algebra k K'] [Algebra K K']
   [IsScalarTower k K K']
 
+omit [Algebra k K'] [IsScalarTower k K K'] in
 theorem coordinateMonomial_zero {p : ℕ} {π : IdealSheaf k K} {U : PointSpace k K} (c : ZariskiChart p π U) : coordinateMonomial (K' := K') c 0 = 1 := by
   unfold coordinateMonomial
   simp

@@ -33,6 +33,7 @@ theorem letterOfIndex_groundField (c : Fin (numLetters n nA)) : (letters Lt c).g
     | right t => simp only [Fin.append_left, Fin.append_right]; exact Lt.gr.2.1 _ _
   | right l => simp only [Fin.append_right]; exact Lt.gr.2.2 _
 
+omit [IsUltrametricDist Ω] in
 theorem sum_selectionMatrix_mul {M : ℕ} (f : Fin e → Fin M) (z : Fin M → Ω) (i : Fin e) :
     ∑ m, ((paramForm e M f i m : ℤ) : Ω) * z m = z (f i) := by
   simp [paramForm]
@@ -74,6 +75,7 @@ theorem mem_points_iff_isPoint_of_range_eq (i : S.𝒜.ι) {B : Subalgebra k Ω}
 
 end ProductChartAtlas
 
+omit [IsUltrametricDist Ω] in
 theorem ringHomOfAlgHom_comp_inclusion {L : IntermediateField k Ω} {R₀ R : Subring L} {B₀ B : Subalgebra k Ω} (h₀ : HasSameElements R₀ B₀)
     (hS : HasSameElements R B) (h : B₀ ≤ B) (hR : R₀ ≤ R) (π : B →ₐ[k] Ω) :
     ringHomOfAlgHom h₀ (π.comp (Subalgebra.inclusion h)) = (ringHomOfAlgHom hS π).comp (Subring.inclusion hR) := by

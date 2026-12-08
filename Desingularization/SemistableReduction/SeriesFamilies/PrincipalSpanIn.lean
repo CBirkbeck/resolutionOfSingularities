@@ -8,6 +8,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem forall_subset_of_spanIn_subset (hB : SubalgebraSpectrumProperties k) (hS : DeformationExtensionProperties k) : ∀ {K : Type u} [Field K] [Algebra k K] {σ : Type} [Finite σ] (τ : SeriesAlgHom k K σ)
     {z ξ : Subalgebra k K} {I I' : Set K}, IsDeformation τ → IsPoint z →
     PreservesCoeffs τ z → IsGenericTranslate τ z ξ → I ⊆ z → I' ⊆ z → Desingularization.LogRegularModels.spanIn z I = I → Desingularization.LogRegularModels.spanIn z I' = I' → PreservesCoeffs τ I → PreservesCoeffs τ I' →
@@ -32,6 +33,7 @@ theorem forall_subset_of_spanIn_subset (hB : SubalgebraSpectrumProperties k) (hS
   rw [hfe, ← hIs]
   exact mul_mem_spanIn huinv (by rw [hIs]; exact h3)
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_eq_spanIn_singleton_of_subset (hB : SubalgebraSpectrumProperties k) (hS : DeformationExtensionProperties k) {K : Type u} [Field K] [Algebra k K] {σ : Type} [Finite σ]
     (τ : SeriesAlgHom k K σ) {z ξ : Subalgebra k K} {I : Set K} {g : K} (hm : IsDeformation τ) (hz : IsPoint z) (hzk : PreservesCoeffs τ z)
     (hg : IsGenericTranslate τ z ξ) (hIz : I ⊆ z) (hIs : Desingularization.LogRegularModels.spanIn z I = I) (hIk : PreservesCoeffs τ I) (hgI : g ∈ I) (hg0 : g ≠ 0)

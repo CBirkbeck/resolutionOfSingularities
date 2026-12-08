@@ -60,6 +60,7 @@ theorem norm_mul_prod_zpow_sub_lt_of_norm_sub_lt {r : ℕ} {e e₀ : Ω} {x x₀
       exact norm_mul_sub_mul_lt_of_norm_sub_lt (norm_zpow_sub_zpow_lt_of_norm_sub_lt (hx j) (m j)) ih
   exact norm_mul_sub_mul_lt_of_norm_sub_lt he (key Finset.univ)
 
+omit [IsUltrametricDist Ω] in
 theorem zpow_eq_pow_toNat_div_pow_toNat_neg {z : Ω} (hz : z ≠ 0) (m : ℤ) : z ^ m = z ^ m.toNat / z ^ (-m).toNat := by
   rw [← zpow_natCast, ← zpow_natCast, ← zpow_sub₀ hz]; congr 1; omega
 
@@ -67,6 +68,7 @@ theorem prod_zpow_eq_div_prod_pow_toNat {r : ℕ} {z : Fin r → Ω} (hz : ∀ i
     ∏ i, z i ^ m i = (∏ i, z i ^ (m i).toNat) / ∏ i, z i ^ (-m i).toNat := by
   rw [← Finset.prod_div_distrib]; exact Finset.prod_congr rfl fun i _ => zpow_eq_pow_toNat_div_pow_toNat_neg (hz i) (m i)
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem map_eq_mul_prod_zpow_of_eq {B : Subalgebra k Ω} (φ : B →ₐ[k] Ω) {r : ℕ} (y e : B) (x : Fin r → B)
     (hx : ∀ i, (x i : Ω) ≠ 0) (hφx : ∀ i, φ (x i) ≠ 0) (m : Fin r → ℤ)
     (h : (y : Ω) = e * ∏ i, (x i : Ω) ^ m i) : φ y = φ e * ∏ i, φ (x i) ^ m i := by

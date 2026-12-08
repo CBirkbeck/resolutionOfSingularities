@@ -679,10 +679,12 @@ section
 
 variable {r s : ℝ}
 
+omit [IsUltrametricDist Ω] in
 lemma CoeffBoundedSeries.mono {f : MvPowerSeries (Fin e) Ω} (h : CoeffBoundedSeries r f) (hrs : r ≤ s) : CoeffBoundedSeries s f :=
   fun m => (h m).trans hrs
 lemma CoeffBoundedSeries.add {f g : MvPowerSeries (Fin e) Ω} (hf : CoeffBoundedSeries r f) (hg : CoeffBoundedSeries r g) : CoeffBoundedSeries r (f + g) := fun m => by
   rw [map_add]; exact (norm_add_le_max _ _).trans (max_le (hf m) (hg m))
+omit [IsUltrametricDist Ω] in
 lemma CoeffBoundedSeries.neg {f : MvPowerSeries (Fin e) Ω} (hf : CoeffBoundedSeries r f) : CoeffBoundedSeries r (-f) := fun m => by
   rw [map_neg, norm_neg]; exact hf m
 lemma CoeffBoundedSeries.sub {f g : MvPowerSeries (Fin e) Ω} (hf : CoeffBoundedSeries r f) (hg : CoeffBoundedSeries r g) : CoeffBoundedSeries r (f - g) := by
@@ -697,12 +699,15 @@ lemma CoeffBoundedSeries.mul (hr : 0 ≤ r) (hs : 0 ≤ s) {f g : MvPowerSeries 
   exact norm_sum_le_of_forall_le_of_nonneg (mul_nonneg hr hs) fun p _ => by
     rw [norm_mul]; exact mul_le_mul (hf _) (hg _) (norm_nonneg _) hr
 
+omit [IsUltrametricDist Ω] in
 lemma coeffBoundedPoly_iff_coeffBoundedSeries {p : MvPolynomial (Fin e) Ω} : CoeffBoundedPoly r p ↔ CoeffBoundedSeries r (p : MvPowerSeries (Fin e) Ω) := by
   simp only [CoeffBoundedPoly, CoeffBoundedSeries, MvPolynomial.coeff_coe]
 
+omit [IsUltrametricDist Ω] in
 lemma CoeffBoundedPoly.mono {p : MvPolynomial (Fin e) Ω} (h : CoeffBoundedPoly r p) (hrs : r ≤ s) : CoeffBoundedPoly s p := fun m => (h m).trans hrs
 lemma CoeffBoundedPoly.add {p q : MvPolynomial (Fin e) Ω} (hp : CoeffBoundedPoly r p) (hq : CoeffBoundedPoly r q) : CoeffBoundedPoly r (p + q) := fun m => by
   rw [MvPolynomial.coeff_add_apply]; exact (norm_add_le_max _ _).trans (max_le (hp m) (hq m))
+omit [IsUltrametricDist Ω] in
 lemma CoeffBoundedPoly.neg {p : MvPolynomial (Fin e) Ω} (hp : CoeffBoundedPoly r p) : CoeffBoundedPoly r (-p) := fun m => by
   rw [MvPolynomial.coeff_neg, norm_neg]; exact hp m
 lemma CoeffBoundedPoly.sub {p q : MvPolynomial (Fin e) Ω} (hp : CoeffBoundedPoly r p) (hq : CoeffBoundedPoly r q) : CoeffBoundedPoly r (p - q) := by
@@ -713,6 +718,7 @@ lemma CoeffBoundedPoly.sum {ι : Type*} (t : Finset ι) (hr : 0 ≤ r) {f : ι �
 lemma CoeffBoundedPoly.mul (hr : 0 ≤ r) (hs : 0 ≤ s) {p q : MvPolynomial (Fin e) Ω} (hp : CoeffBoundedPoly r p) (hq : CoeffBoundedPoly s q) :
     CoeffBoundedPoly (r * s) (p * q) := by
   rw [coeffBoundedPoly_iff_coeffBoundedSeries, MvPolynomial.coe_mul]; exact (coeffBoundedPoly_iff_coeffBoundedSeries.mp hp).mul hr hs (coeffBoundedPoly_iff_coeffBoundedSeries.mp hq)
+omit [IsUltrametricDist Ω] in
 lemma CoeffBoundedPoly.smul (hr : 0 ≤ r) {c : Ω} (hc : ‖c‖ ≤ s) {p : MvPolynomial (Fin e) Ω} (hp : CoeffBoundedPoly r p) :
     CoeffBoundedPoly (s * r) (c • p) := fun m => by
   rw [AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul, norm_mul]; exact mul_le_mul hc (hp m) (norm_nonneg _) ((norm_nonneg _).trans hc)
@@ -772,13 +778,16 @@ def mapSubfieldMatrix (a : PolyMatrix F₁ e) : PolyMatrix Ω e := fun i j => ma
 
 variable {F₁}
 
+omit [IsUltrametricDist Ω] in
 lemma coeffBoundedPoly_mapSubfieldPoly (hF : ∀ x ∈ F₁, ‖x‖ ≤ 1) (p : MvPolynomial (Fin e) F₁) : CoeffBoundedPoly 1 (mapSubfieldPoly F₁ p) := fun m => by
   rw [mapSubfieldPoly, coeff_map]; exact hF _ (coeff m p).2
 lemma coeffBoundedProd_mapSubfieldProd (hF : ∀ x ∈ F₁, ‖x‖ ≤ 1) (x : PolyVecProd F₁ e N) : CoeffBoundedProd 1 (mapSubfieldProd F₁ x) :=
   ⟨fun i => coeffBoundedPoly_mapSubfieldPoly hF _, fun j => hF _ (x.2 j).2⟩
 lemma coeffBoundedMatrix_mapSubfieldMatrix (hF : ∀ x ∈ F₁, ‖x‖ ≤ 1) (a : PolyMatrix F₁ e) : CoeffBoundedMatrix 1 (mapSubfieldMatrix F₁ a) := fun i j => coeffBoundedPoly_mapSubfieldPoly hF _
 
+omit [IsUltrametricDist Ω] in
 lemma mapSubfieldPoly_add (p q : MvPolynomial (Fin e) F₁) : mapSubfieldPoly F₁ (p + q) = mapSubfieldPoly F₁ p + mapSubfieldPoly F₁ q := map_add _ _ _
+omit [IsUltrametricDist Ω] in
 lemma mapSubfieldPoly_smul (c : F₁) (p : MvPolynomial (Fin e) F₁) : mapSubfieldPoly F₁ (c • p) = (c : Ω) • mapSubfieldPoly F₁ p := by
   simp [mapSubfieldPoly, smul_eq_C_mul, map_mul, map_C]
 lemma mapSubfieldProd_add (x y : PolyVecProd F₁ e N) : mapSubfieldProd F₁ (x + y) = mapSubfieldProd F₁ x + mapSubfieldProd F₁ y := by
@@ -786,11 +795,13 @@ lemma mapSubfieldProd_add (x y : PolyVecProd F₁ e N) : mapSubfieldProd F₁ (x
 lemma mapSubfieldProd_smul (c : F₁) (x : PolyVecProd F₁ e N) : mapSubfieldProd F₁ (c • x) = (c : Ω) • mapSubfieldProd F₁ x := by
   refine Prod.ext (funext fun i => ?_) (funext fun j => ?_) <;> simp [mapSubfieldProd, mapSubfieldPoly_smul]
 
+omit [IsUltrametricDist Ω] in
 lemma linearCombinationMap_mapSubfield (F : Fin e → MvPolynomial (Fin e) F₁) (w : Fin N → MvPolynomial (Fin e) F₁) (x : PolyVecProd F₁ e N) :
     linearCombinationMap (fun i => mapSubfieldPoly F₁ (F i)) (fun j => mapSubfieldPoly F₁ (w j)) (mapSubfieldProd F₁ x) = mapSubfieldPoly F₁ (linearCombinationMap F w x) := by
   simp only [linearCombinationMap_apply, mapSubfieldProd, mapSubfieldPoly, map_add, map_sum, map_mul, smul_eq_C_mul, map_C]
   rfl
 
+omit [IsUltrametricDist Ω] in
 lemma koszulMap_mapSubfield (F : Fin e → MvPolynomial (Fin e) F₁) (a : PolyMatrix F₁ e) :
     koszulMap (N := N) (fun i => mapSubfieldPoly F₁ (F i)) (mapSubfieldMatrix F₁ a) = mapSubfieldProd F₁ (koszulMap F a) := by
   rw [koszulMap_apply, koszulMap_apply]
@@ -816,6 +827,7 @@ section
 
 variable {Ω : Type*} [NontriviallyNormedField Ω] [IsUltrametricDist Ω] {e N : ℕ} {F₁ : Subfield Ω}
 
+omit [IsUltrametricDist Ω] in
 lemma linearMap_apply_eq_sum_monomial {V : Type*} [AddCommGroup V] [Module Ω V] (f : MvPolynomial (Fin e) Ω →ₗ[Ω] V)
     (p : MvPolynomial (Fin e) Ω) : f p = ∑ v ∈ p.support, coeff v p • f (monomial v 1) := by
   conv_lhs => rw [p.as_sum]
@@ -833,6 +845,7 @@ def baseChangeLinearMapProd (s1 : PolyVecProd F₁ e N →ₗ[F₁] PolyMatrix F
       (fun m => mapSubfieldMatrix F₁ (s1 (Pi.single i (monomial m 1), 0)))) ∘ₗ LinearMap.proj i).coprod
     ((Pi.basisFun Ω (Fin N)).constr Ω (fun j => mapSubfieldMatrix F₁ (s1 (0, Pi.single j 1))))
 
+omit [IsUltrametricDist Ω] in
 lemma basisMonomials_constr_monomial {V : Type*} [AddCommGroup V] [Module Ω V] (g : (Fin e →₀ ℕ) → V) (m : Fin e →₀ ℕ) :
     (basisMonomials (Fin e) Ω).constr Ω g (monomial m 1) = g m := by
   have := (basisMonomials (Fin e) Ω).constr_basis Ω g m
@@ -882,6 +895,7 @@ lemma coeffBoundedMatrix_baseChangeLinearMapProd (hF : ∀ x ∈ F₁, ‖x‖ �
   · simpa using (coeffBoundedMatrix_mapSubfieldMatrix hF _).smul zero_le_one (hx.1 i v)
   · simpa using (coeffBoundedMatrix_mapSubfieldMatrix hF _).smul zero_le_one (hx.2 j)
 
+omit [IsUltrametricDist Ω] in
 lemma mapSubfieldProd_inl_monomial (i : Fin e) (m : Fin e →₀ ℕ) :
     mapSubfieldProd F₁ ((Pi.single i (monomial m 1), 0) : PolyVecProd F₁ e N) = (Pi.single i (monomial m 1), 0) := by
   refine Prod.ext (funext fun k => ?_) (funext fun j => ?_)
@@ -890,6 +904,7 @@ lemma mapSubfieldProd_inl_monomial (i : Fin e) (m : Fin e →₀ ℕ) :
     · simp [mapSubfieldProd, mapSubfieldPoly, Pi.single_apply, hk]
   · simp [mapSubfieldProd]
 
+omit [IsUltrametricDist Ω] in
 lemma mapSubfieldProd_inr_single (j : Fin N) :
     mapSubfieldProd F₁ ((0, Pi.single j 1) : PolyVecProd F₁ e N) = (0, Pi.single j 1) := by
   refine Prod.ext (funext fun k => ?_) (funext fun l => ?_)
@@ -908,6 +923,7 @@ lemma baseChangeLinearMapProd_inl_monomial (s1 : PolyVecProd F₁ e N →ₗ[F�
     rw [LinearMap.comp_apply, LinearMap.proj_apply, Pi.single_eq_of_ne hk, map_zero]
   · simp
 
+omit [IsUltrametricDist Ω] in
 lemma baseChangeLinearMapProd_inr_single (s1 : PolyVecProd F₁ e N →ₗ[F₁] PolyMatrix F₁ e) (j : Fin N) :
     baseChangeLinearMapProd F₁ s1 (0, Pi.single j 1) = mapSubfieldMatrix F₁ (s1 (0, Pi.single j 1)) := by
   rw [baseChangeLinearMapProd, LinearMap.coprod_apply, LinearMap.sum_apply]
@@ -1035,6 +1051,7 @@ variable {Ω : Type*} [NontriviallyNormedField Ω] [IsUltrametricDist Ω] {e N :
 def CoeffTendsToZero {e : ℕ} (f : MvPowerSeries (Fin e) Ω) : Prop :=
   Tendsto (fun m => ‖MvPowerSeries.coeff m f‖) cofinite (𝓝 0)
 
+omit [IsUltrametricDist Ω] in
 lemma coeffTendsToZero_iff_mvPowerSeries_isRestricted (f : MvPowerSeries (Fin e) Ω) : CoeffTendsToZero f ↔ MvPowerSeries.IsRestricted (fun _ => (1 : ℝ)) f := by
   simp [CoeffTendsToZero, MvPowerSeries.IsRestricted, Finsupp.prod]
 
@@ -1046,9 +1063,11 @@ lemma CoeffTendsToZero.sub {f g : MvPowerSeries (Fin e) Ω} (hf : CoeffTendsToZe
   rw [sub_eq_add_neg]; exact hf.add hg.neg
 lemma CoeffTendsToZero.mul {f g : MvPowerSeries (Fin e) Ω} (hf : CoeffTendsToZero f) (hg : CoeffTendsToZero g) : CoeffTendsToZero (f * g) := by
   rw [coeffTendsToZero_iff_mvPowerSeries_isRestricted] at *; exact MvPowerSeries.isRestricted.mul _ hf hg
+omit [IsUltrametricDist Ω] in
 lemma CoeffTendsToZero.smul (c : Ω) {f : MvPowerSeries (Fin e) Ω} (hf : CoeffTendsToZero f) : CoeffTendsToZero (c • f) := by
   have := hf.const_mul ‖c‖
   simpa [CoeffTendsToZero, map_smul, norm_mul] using this
+omit [IsUltrametricDist Ω] in
 lemma CoeffTendsToZero.coe (p : MvPolynomial (Fin e) Ω) : CoeffTendsToZero (p : MvPowerSeries (Fin e) Ω) := by
   refine tendsto_const_nhds.congr' ?_
   refine eventually_cofinite.mpr ((p.support.finite_toSet).subset fun m hm => ?_)
@@ -1064,6 +1083,7 @@ lemma CoeffTendsToZero.sum {ι : Type*} (t : Finset ι) {f : ι → MvPowerSerie
     rw [Finset.sum_insert ha]
     exact (h a (Finset.mem_insert_self _ _)).add (ih fun k hk => h k (Finset.mem_insert_of_mem hk))
 
+omit [IsUltrametricDist Ω] in
 lemma exists_pos_coeffBoundedSeries_of_coeffTendsToZero {f : MvPowerSeries (Fin e) Ω} (hf : CoeffTendsToZero f) : ∃ b, 0 < b ∧ CoeffBoundedSeries b f := by
   classical
   have hev : ∀ᶠ m in cofinite, ‖MvPowerSeries.coeff m f‖ < 1 := hf.eventually (eventually_lt_nhds one_pos)
@@ -1076,6 +1096,7 @@ lemma exists_pos_coeffBoundedSeries_of_coeffTendsToZero {f : MvPowerSeries (Fin 
     have : 0 ≤ ∑ m ∈ hS.toFinset, ‖MvPowerSeries.coeff m f‖ := Finset.sum_nonneg fun _ _ => norm_nonneg _
     linarith
 
+omit [IsUltrametricDist Ω] in
 lemma exists_mvPolynomial_coeffBoundedSeries_sub {f : MvPowerSeries (Fin e) Ω} (hf : CoeffTendsToZero f) {δ : ℝ} (hδ : 0 < δ) :
     ∃ p : MvPolynomial (Fin e) Ω, CoeffBoundedSeries δ (f - (p : MvPowerSeries (Fin e) Ω)) ∧ ∀ m, ‖coeff m p‖ ≤ ‖MvPowerSeries.coeff m f‖ := by
   classical
@@ -1093,6 +1114,7 @@ lemma exists_mvPolynomial_coeffBoundedSeries_sub {f : MvPowerSeries (Fin e) Ω} 
     simp only [coeff_monomial, Finset.sum_ite_eq', Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
     split_ifs <;> simp
 
+omit [IsUltrametricDist Ω] in
 lemma exists_lt_one_coeffBoundedSeries_of_norm_coeff_lt_one {f : MvPowerSeries (Fin e) Ω} (hf : CoeffTendsToZero f) (h1 : ∀ m, ‖MvPowerSeries.coeff m f‖ < 1) :
     ∃ ε, 0 < ε ∧ ε < 1 ∧ CoeffBoundedSeries ε f := by
   classical
@@ -1119,6 +1141,7 @@ lemma summable_of_norm_le_geometric {f : ℕ → Ω} {ε b : ℝ} (hε0 : 0 ≤ 
   rw [Nat.cofinite_eq_atTop]
   exact squeeze_zero_norm h (by simpa using (tendsto_pow_atTop_nhds_zero_of_lt_one hε0 hε1).mul_const b)
 
+omit [CompleteSpace Ω] in
 lemma hasSum_sub_succ_of_tendsto_zero {d : ℕ → Ω} (hd : Tendsto d atTop (𝓝 0)) (hs : Summable fun n => d n - d (n + 1)) :
     HasSum (fun n => d n - d (n + 1)) (d 0) := by
   have h1 := hs.hasSum
@@ -1126,10 +1149,12 @@ lemma hasSum_sub_succ_of_tendsto_zero {d : ℕ → Ω} (hd : Tendsto d atTop (�
     simp_rw [Finset.sum_range_sub']; simpa using (tendsto_const_nhds (x := d 0)).sub hd
   rw [← tendsto_nhds_unique h1.tendsto_sum_nat h2]; exact h1
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 lemma mvPolynomial_coe_smul (c : Ω) (p : MvPolynomial (Fin e) Ω) :
     ((c • p : MvPolynomial (Fin e) Ω) : MvPowerSeries (Fin e) Ω) = c • (p : MvPowerSeries (Fin e) Ω) := by
   ext m; simp [MvPolynomial.coeff_coe, AddMonoidAlgebra.coeff_smul_apply]
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 lemma mvPolynomial_coe_sum {ι : Type*} (t : Finset ι) (f : ι → MvPolynomial (Fin e) Ω) :
     ((∑ k ∈ t, f k : MvPolynomial (Fin e) Ω) : MvPowerSeries (Fin e) Ω) = ∑ k ∈ t, (f k : MvPowerSeries (Fin e) Ω) :=
   map_sum (MvPolynomial.coeToMvPowerSeries.ringHom) f t
@@ -1238,10 +1263,12 @@ open Filter Topology IsUltrametricDist
 
 variable {Ω : Type*} [NontriviallyNormedField Ω] [IsUltrametricDist Ω] [CompleteSpace Ω]
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 lemma mvPolynomial_coe_sub {e : ℕ} (p q : MvPolynomial (Fin e) Ω) :
     ((p - q : MvPolynomial (Fin e) Ω) : MvPowerSeries (Fin e) Ω) = p - q :=
   map_sub MvPolynomial.coeToMvPowerSeries.ringHom p q
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 lemma mvPolynomial_coe_one {e : ℕ} : ((1 : MvPolynomial (Fin e) Ω) : MvPowerSeries (Fin e) Ω) = 1 :=
   map_one MvPolynomial.coeToMvPowerSeries.ringHom
 
@@ -1406,11 +1433,13 @@ theorem norm_tsum_le_of_forall_norm_le {ι : Type*} {f : ι → Ω} {C : ℝ} (h
     exact IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg hC (fun i _ => h i)
   · simp [tsum_eq_zero_of_not_summable hs, hC]
 
+omit [IsUltrametricDist Ω] in
 theorem coeffTendsToZero_iff_isRestricted {e : ℕ} (f : MvPowerSeries (Fin e) Ω) : CoeffTendsToZero f ↔ IsRestricted (fun _ => (1 : ℝ)) f := by
   simp [CoeffTendsToZero, IsRestricted, Finsupp.prod]
 
 variable {e : ℕ}
 
+omit [IsUltrametricDist Ω] in
 theorem coeffTendsToZero_of_finite_support {f : MvPowerSeries (Fin e) Ω} (h : {m | MvPowerSeries.coeff m f ≠ 0}.Finite) : CoeffTendsToZero f := by
   unfold CoeffTendsToZero
   apply tendsto_nhds_of_eventually_eq
@@ -1488,6 +1517,7 @@ theorem exists_inv_one_sub_of_norm_coeff_lt_one {g : MvPowerSeries (Fin e) Ω} (
     rw [sub_mul, one_mul, map_sub, h2, hu, (hsum n).tsum_eq_zero_add, pow_zero]
     ring
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 theorem norm_prod_pow_le_one {Y : Fin e → Ω} (hY : ∀ i, ‖Y i‖ ≤ 1) (m : Fin e →₀ ℕ) : ‖∏ i, Y i ^ m i‖ ≤ 1 := by
   rw [norm_prod]
   exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun i _ => by
@@ -1533,6 +1563,7 @@ theorem evalRestricted_mul {f g : MvPowerSeries (Fin e) Ω} (hf : CoeffTendsToZe
   simp only [Finsupp.add_apply, pow_add, Finset.prod_mul_distrib]
   ring
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 theorem evalRestricted_C (c : Ω) (Y : Fin e → Ω) : evalRestricted (MvPowerSeries.C c : MvPowerSeries (Fin e) Ω) Y = c := by
   classical
   unfold evalRestricted
@@ -1540,6 +1571,7 @@ theorem evalRestricted_C (c : Ω) (Y : Fin e → Ω) : evalRestricted (MvPowerSe
   · simp [MvPowerSeries.coeff_C]
   · intro m hm; simp [MvPowerSeries.coeff_C, hm]
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 theorem evalRestricted_X (b : Fin e) (Y : Fin e → Ω) : evalRestricted (MvPowerSeries.X b : MvPowerSeries (Fin e) Ω) Y = Y b := by
   classical
   unfold evalRestricted
@@ -1551,8 +1583,10 @@ theorem evalRestricted_X (b : Fin e) (Y : Fin e → Ω) : evalRestricted (MvPowe
     · simp
   · intro m hm; simp [MvPowerSeries.coeff_X, hm]
 
+omit [CompleteSpace Ω] in
 theorem coeffTendsToZero_C (c : Ω) : CoeffTendsToZero (MvPowerSeries.C c : MvPowerSeries (Fin e) Ω) := (coeffTendsToZero_iff_isRestricted _).2 (isRestricted_C _ _)
 
+omit [CompleteSpace Ω] in
 theorem coeffTendsToZero_X (b : Fin e) : CoeffTendsToZero (MvPowerSeries.X b : MvPowerSeries (Fin e) Ω) := by
   classical
   refine coeffTendsToZero_of_finite_support ((Set.finite_singleton (Finsupp.single b 1)).subset ?_)

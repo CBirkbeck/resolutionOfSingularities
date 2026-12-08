@@ -25,6 +25,7 @@ lemma coeffNormLeOne_bind₁ {σ τ' : Type} (f : σ → MvPolynomial τ' Q) (hf
   rw [e]
   exact coeffNormLeOne_sum _ _ fun α _ => coeffNormLeOne_mul (coeffNormLeOne_C (hG α)) (coeffNormLeOne_prod _ _ fun b _ => coeffNormLeOne_pow (hf b) _)
 
+omit [IsUltrametricDist Q] in
 lemma aeval_map_map {P : Type u} [NormedField P] {σ τ' : Type} (i : P →+* Q)
     (g : σ → MvPowerSeries τ' P) (G : MvPolynomial σ P) :
     MvPolynomial.aeval (fun b => MvPowerSeries.map i (g b)) (G.map i) =

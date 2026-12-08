@@ -19,6 +19,7 @@ theorem spanIn_subset_nonUnitsIn (hB : ChartAxioms k) {R : Subalgebra k K} (hR :
   have h : x ∈ spanIn R (nonUnitsIn R) := Submodule.span_mono (fun s hs => hS s hs) hx
   rwa [hB.nonU_add hR] at h
 
+omit [FaithfulSMul k K] in
 theorem spanIn_subset {R : Subalgebra k K} {S : Set K} (h : S ⊆ R) : spanIn R S ⊆ R := by
   intro x hx
   have hx' : x ∈ Submodule.span R S := hx

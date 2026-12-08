@@ -17,6 +17,7 @@ variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] 
   {P' : Ideal A'} (hP' : P'.IsPrime) (hAQ : ∀ q ∈ Q, unitMonomial e q ∈ A) (hQQ' : Q ≤ Q')
 
 include hA' hP' hAQ hQQ' in
+omit [FaithfulSMul k K] in
 theorem isUnitIn_unitMonomial_contractIdeal_iff {q : Fin r → ℤ} (hq : q ∈ Q) :
     IsUnitIn (localizationAt A (contractIdeal (le_of_eq_adjoin_union_unitMonomial hA') P')) (unitMonomial e q) ↔ q ∈ unitFaceOfLocalization A' P' e Q' := by
   have := isUnitIn_localizationAt_contractIdeal_iff hA' hP' (a := ⟨unitMonomial e q, hAQ q hq⟩)

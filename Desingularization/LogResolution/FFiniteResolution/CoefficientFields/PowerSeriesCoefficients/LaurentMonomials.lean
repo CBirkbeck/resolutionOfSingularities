@@ -54,6 +54,7 @@ theorem aeval_eq_sum_laurentMonomial {n : ℕ} (x : Fin n → K) (P : MvPolynomi
   rw [map_sum]
   exact Finset.sum_congr rfl fun γ _ => aeval_monomial_eq_laurentMonomial x γ _
 
+omit [Algebra k K] in
 theorem exists_mem_support_valuation_laurentMonomial_lt {n : ℕ} {x : Fin n → K} (hx : Desingularization.MultiplicativelyIndependentValues v x) {P : MvPolynomial (Fin n) k} (hP : P ≠ 0) :
     ∃ α ∈ P.support, ∀ γ ∈ P.support, γ ≠ α → v (laurentMonomial x (toIntExponents γ)) < v (laurentMonomial x (toIntExponents α)) := by
   obtain ⟨α, hα, hmax⟩ := P.support.exists_max_image (fun γ => v (laurentMonomial x (toIntExponents γ)))

@@ -33,6 +33,7 @@ lemma isAut_X : Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydiscAuto
 
 variable [CompleteSpace P]
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma isIntegralMapToOpenPolydisc_of_constantCoeff_eq_zero {w : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hw : ∀ m, Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (w m) ∧ constantCoeff (w m) = 0) : IsIntegralMapToOpenPolydisc w :=
   fun m => ⟨(hw m).1, by rw [(hw m).2, norm_zero]; exact one_pos⟩
 

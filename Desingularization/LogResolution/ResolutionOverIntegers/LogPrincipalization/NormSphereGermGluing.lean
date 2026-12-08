@@ -12,6 +12,7 @@ namespace IdealProducts
 section
 variable {Λ : Type u} [CommRing Λ] {K : Type u} [Field K] [Algebra Λ K] [FaithfulSMul Λ K]
 
+omit [FaithfulSMul Λ K] in
 theorem mem_grading_piece_zero (F : EquivariantBoundaryVariety Λ K 0) (x : K) : x ∈ F.G.pc 0 := by
   have e : (⨆ l, F.G.pc l) = F.G.pc 0 :=
     le_antisymm (iSup_le fun l => by rw [Subsingleton.elim l 0]) (le_iSup _ 0)
@@ -28,6 +29,7 @@ theorem isAdmissibleIdeal_of_isCosupportedIn (F : EquivariantBoundaryVariety Λ 
     exact ⟨S, hSA, fun f _ => ⟨0, mem_grading_piece_zero F f⟩, hS⟩
   · rw [StrictNormalCrossingsStructure.pullback_space_eq F F.idl hR]; exact hc R hR
 
+omit [FaithfulSMul Λ K] in
 theorem eq_of_idealNorm_eq {F : EquivariantBoundaryVariety Λ K 0} (h : NormSphereGermAxioms F) {w w' : NormSphere F}
     (H : ∀ J, IsCoherentIdeal F.X J → IsCosupportedIn F.X J F.π → idealNorm F.X J w.1 = idealNorm F.X J w'.1) : w = w' := by
   letI : TopologicalSpace (NormSphere F) := NormSphere.topology F

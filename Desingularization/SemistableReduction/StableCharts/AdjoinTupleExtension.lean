@@ -7,6 +7,7 @@ open Desingularization.SemistableReduction.LocalMonomialization Desingularizatio
 namespace PushedEmbedding
 variable {k : Type u} {F : Type u} [Field k] [NormedField F] [IsUltrametricDist F] [Algebra k F]
 
+omit [IsUltrametricDist F] in
 theorem mem_adjoinTuple (L : IntermediateField k F) {m : ℕ} (b : Fin m → F) (i : Fin m) : b i ∈ adjoinTuple L b :=
   (le_sup_right : adjoin k (range b) ≤ adjoinTuple L b) (subset_adjoin _ _ ⟨i, rfl⟩)
 

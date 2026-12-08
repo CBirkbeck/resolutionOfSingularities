@@ -22,6 +22,7 @@ end
 
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 lemma exists_invariant_isAffineChart_subset_wall (hB : SubalgebraSpecProperties k) (hV : BirationalSubalgebras.VarietyProperties k) (hG : GradedSubalgebraProperties k) (hI : IdealSheafProperties k) (hN : NormalizedBlowupProperties k)
     {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {μ : B.K} {N M : ℕ} {a b : IdealSheaf k A.K} {Ξ : IdealSheaf k B.K}
     (hc : IsCubeOneVariable A B i μ N) (ha : A.IsStable a) (hb : A.IsStable b) (hΞ : B.IsStable Ξ)

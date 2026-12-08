@@ -10,6 +10,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem seminormPoint_ext {K : Type u} [Field K] [Algebra k K] {w w' : SeminormPoint k K} (hR : w.R = w'.R) (hv : ∀ f, w.v f = w'.v f) :
     w = w' := by
   obtain ⟨R, v, _, _, _, _, _, _, _⟩ := w
@@ -26,10 +27,12 @@ theorem isRestriction_unique {K K' : Type u} [Field K] [Algebra k K] [Field K'] 
 
 variable {K : Type u} [Field K] [Algebra k K]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem mul_mem_monomials {π : IdealSheaf k K} {R : Subalgebra k K} {m m' : K} (hm : m ∈ monomials π R) (hm' : m' ∈ monomials π R) :
     m * m' ∈ monomials π R :=
   ⟨R.mul_mem hm.1 hm'.1, mul_ne_zero hm.2.1 hm'.2.1, fun f hf => mem_radicalIn_mul (hm.2.2 hf) (hm'.2.2 hf)⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem one_mem_monomials {π : IdealSheaf k K} {R : Subalgebra k K} (hπ : π R ⊆ R) : (1 : K) ∈ monomials π R :=
   ⟨R.one_mem, one_ne_zero, fun f hf => ⟨hπ hf, 1, by rw [pow_one, mem_spanIn_singleton]; exact ⟨f, hπ hf, by ring⟩⟩⟩
 
@@ -43,6 +46,7 @@ theorem prod_mem_monomials {π : IdealSheaf k K} {R : Subalgebra k K} (hπ : π 
     (hm : ∀ a ∈ s, m a ∈ monomials π R) : (∏ a ∈ s, m a) ∈ monomials π R :=
   Finset.prod_induction _ (fun x => x ∈ monomials π R) (fun _ _ h h' => mul_mem_monomials h h') (one_mem_monomials hπ) hm
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem div_mem_monomials {π : IdealSheaf k K} {R : Subalgebra k K} {m m' : K} (hm : m ∈ monomials π R) (hm' : m' ∈ monomials π R)
     (hR : m / m' ∈ R) : m / m' ∈ monomials π R := by
   refine ⟨hR, div_ne_zero hm.2.1 hm'.2.1, fun f hf => ?_⟩
@@ -57,6 +61,7 @@ theorem pullback_boundaryIdeal_subset (hL : CommutativeAlgebraHypotheses k) {j :
   rintro f ⟨R, hR, hd, hf⟩
   exact hd.1 ((hL.idls.at_pt (isOpenIn_self hL F.var) F.idl hR).1 hf)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isCenterOnModel_unique (hC : OrderCalculus k) {j : ℕ} {F : TorusVarietyWithBoundary k K j} {s : IdealSheaf k K} {w : SeminormPoint k K} (hs : F.IsAdmissibleIdeal F.X s)
     (hw : w ∈ F.tube F.X) {R R' : Subalgebra k K} (h : IsCenterOnBlowup F s w R) (h' : IsCenterOnBlowup F s w R') : R = R' :=
   (hC.cn.ex hs hw).unique h h'
@@ -67,6 +72,7 @@ theorem isLogRegular_pullback_of_isLogRegularAtCenter (hC : OrderCalculus k) {j 
   rw [isCenterOnModel_unique hC hs hw h h']
   exact hg'
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isUnitIn_iff_toFun_eq_one_of_hasCenter {w : SeminormPoint k K} {R : Subalgebra k K} (hc : w.HasCenterOn R) {f : K} (hf : f ∈ R) :
     IsUnitIn R f ↔ w.v f = 1 := by
   constructor
@@ -79,6 +85,7 @@ theorem isUnitIn_iff_toFun_eq_one_of_hasCenter {w : SeminormPoint k K} {R : Suba
     have := (hc.2 f hf).2.2 hn
     linarith
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_dominates_of_mem_normalizedBlowup {W : BirationalSpace k K} {J : IdealSheaf k K} {R' : Subalgebra k K} (h : R' ∈ normalizedBlowup W J) :
     ∃ R ∈ W, Dominates R' R := by
   obtain ⟨R, hR, -, -, -, -, -, -, hd⟩ := h
@@ -91,10 +98,12 @@ theorem prod_zpow_eq_div_prod_pow_toNat {β : Type} (s : Finset β) (w : β → 
   conv_lhs => rw [← Int.toNat_sub_toNat_neg (e b)]
   rw [zpow_sub₀ (hw b), zpow_natCast, zpow_natCast]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem integralClosureIdeal_spanIn (R : Subalgebra k K) (I : Set K) : Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.integralClosureIdeal R (spanIn R I) = Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.integralClosureIdeal R I := by
   unfold Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.integralClosureIdeal spanIn
   simp only [Submodule.span_coe_eq_restrictScalars, Submodule.restrictScalars_self]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem spanIn_pullback (W : BirationalSpace k K) (J : IdealSheaf k K) (S : Subalgebra k K) : spanIn S (pullback W J S) = pullback W J S := by
   unfold pullback
   exact spanIn_spanIn _ _

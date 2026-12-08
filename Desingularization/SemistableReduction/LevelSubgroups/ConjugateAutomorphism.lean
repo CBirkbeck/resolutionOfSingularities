@@ -9,6 +9,7 @@ variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteS
 noncomputable def conjugate (σ τu δ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P :=
   fun m => Desingularization.NonarchimedeanAnalysis.Polydisc.comp (fun i => Desingularization.NonarchimedeanAnalysis.Polydisc.comp σ (δ i)) (τu m)
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma isBdd_of_isAut {A : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hA : Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydiscAutomorphism A) (m : Fin j) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (A m) := ⟨1, (hA.1 m).1⟩
 
 variable {σ τu δ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P}
@@ -50,8 +51,10 @@ lemma eq_cmp_cmp_conjugate (hσ : Desingularization.NonarchimedeanAnalysis.Polyd
   simp_rw [h1]
   exact (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_X_self _).symm
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma displacementNorm_nonneg (δ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : 0 ≤ displacementNorm δ := Real.iSup_nonneg fun _ => Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg _
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma supN_sub_X_le_displacementNorm {δ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (i : Fin j) : Desingularization.NonarchimedeanAnalysis.supNorm (δ i - X i) ≤ displacementNorm δ := by
   unfold displacementNorm
   exact le_ciSup (f := fun m => Desingularization.NonarchimedeanAnalysis.supNorm (δ m - X m)) (Set.finite_range _).bddAbove i

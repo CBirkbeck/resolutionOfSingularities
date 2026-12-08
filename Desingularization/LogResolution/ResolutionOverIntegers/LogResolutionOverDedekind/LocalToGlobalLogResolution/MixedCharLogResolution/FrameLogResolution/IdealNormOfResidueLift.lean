@@ -12,6 +12,7 @@ section
 variable {k K KH : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] [Field KH] [Algebra k KH]
   {O : Subalgebra k K} {ρ : O →ₐ[k] KH}
 
+omit [FaithfulSMul k K] in
 theorem isOpenSubspace_self {W : PointSpace k K} (hW : IsNormalVariety W) : IsOpenSubspace W W := by
   obtain ⟨⟨s, -, -, hs, hWs⟩, -⟩ := hW
   refine ⟨subset_rfl, fun R hR => ?_⟩

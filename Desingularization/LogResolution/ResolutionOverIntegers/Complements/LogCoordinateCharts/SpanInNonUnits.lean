@@ -8,6 +8,7 @@ variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 theorem le_of_mem_spec_of_chartAxioms (hB : ChartAxioms k) {A R : Subalgebra k K} (h : R ∈ spec A) : A ≤ R :=
   (hB.spec_iff.1 h).2.1
 
+omit [FaithfulSMul k K] in
 theorem mem_spanIn_of_le_of_mem {R R' : Subalgebra k K} (hle : R ≤ R') {S : Set K} {x : K} (hx : x ∈ spanIn R S) :
     x ∈ spanIn R' S := by
   have hx' : x ∈ Submodule.span R S := hx
@@ -22,6 +23,7 @@ theorem mem_spanIn_of_le_of_mem {R R' : Subalgebra k K} (hle : R ≤ R') {S : Se
     rw [e]
     exact Submodule.smul_mem _ _ hy
 
+omit [FaithfulSMul k K] in
 theorem spanIn_subset {R : Subalgebra k K} {S : Set K} (hS : S ⊆ (R : Set K)) : spanIn R S ⊆ (R : Set K) := by
   intro x hx
   have hx' : x ∈ Submodule.span R S := hx
@@ -34,18 +36,22 @@ theorem spanIn_subset {R : Subalgebra k K} {S : Set K} (hS : S ⊆ (R : Set K)) 
     rw [Subalgebra.smul_def]
     exact R.mul_mem a.2 hy
 
+omit [FaithfulSMul k K] in
 theorem mem_spanIn_of_mem {R : Subalgebra k K} {S : Set K} {x : K} (hx : x ∈ S) : x ∈ spanIn R S :=
   Submodule.subset_span hx
 
+omit [FaithfulSMul k K] in
 theorem mul_mem_spanIn {R : Subalgebra k K} {S : Set K} {r x : K} (hr : r ∈ R) (hx : x ∈ spanIn R S) :
     r * x ∈ spanIn R S := by
   have e : r * x = (⟨r, hr⟩ : R) • x := rfl
   rw [e]
   exact Submodule.smul_mem _ _ hx
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_of_le {R R' : Subalgebra k K} (h : R ≤ R') {x : K} (hx : IsUnitIn R x) : IsUnitIn R' x :=
   ⟨h hx.1, hx.2.1, h hx.2.2⟩
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_of_not_mem_nonUnitsIn {R : Subalgebra k K} {x : K} (hx : x ∈ R) (h : x ∉ nonUnitsIn R) : IsUnitIn R x := by
   by_contra h'
   exact h ⟨hx, h'⟩
@@ -58,6 +64,7 @@ theorem mem_nonUnitsIn_of_mem_spanIn (hB : ChartAxioms k) {R : Subalgebra k K} (
   rw [← hB.nonU_add hR]
   exact h1 hx
 
+omit [FaithfulSMul k K] in
 theorem one_not_mem_nonUnitsIn (R : Subalgebra k K) : (1 : K) ∉ nonUnitsIn R := fun h =>
   h.2 ⟨R.one_mem, one_ne_zero, by simp⟩
 

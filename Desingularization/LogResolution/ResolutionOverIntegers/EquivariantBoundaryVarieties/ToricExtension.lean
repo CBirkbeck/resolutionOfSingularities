@@ -53,6 +53,7 @@ universe u
 
 variable (k : Type u) [CommRing k] [IsDomain k] [IsDiscreteValuationRing k] [CharZero k]
 
+omit [CharZero k] in
 theorem chartAxioms : ChartAxioms k := chartAxioms_of_isNoetherianRing (k := k)
 
 theorem gradingProperties : GradingProperties k := gradingProperties_of_chartAxioms (k := k) (chartAxioms k)

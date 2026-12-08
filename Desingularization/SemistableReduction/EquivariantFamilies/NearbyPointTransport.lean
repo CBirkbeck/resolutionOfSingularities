@@ -31,6 +31,7 @@ theorem norm_eq_one_of_norm_sub_lt_one {a b : Ω} (hb : ‖b‖ = 1) (h : ‖a -
 section
 variable {L : IntermediateField k Ω} (φ ϑ : L →ₐ[k] Ω) (H₀ : Finset L) (T : Subalgebra k Ω)
 
+omit [IsUltrametricDist Ω] in
 theorem adjoin_le_comap (hT : ∀ h ∈ H₀, φ h ∈ T) : Algebra.adjoin k (H₀ : Set L) ≤ T.comap φ :=
   Algebra.adjoin_le fun h hh => hT h hh
 
@@ -40,6 +41,7 @@ noncomputable def restrictAdjoin (hT : ∀ h ∈ H₀, φ h ∈ T) : Algebra.adj
 noncomputable def adjoinEquivMap : Algebra.adjoin k (H₀ : Set L) ≃ₐ[k] (Algebra.adjoin k (H₀ : Set L)).map ϑ :=
   Subalgebra.equivMapOfInjective _ ϑ ϑ.toRingHom.injective
 
+omit [IsUltrametricDist Ω] in
 theorem adjoinEquivMap_apply (x : Algebra.adjoin k (H₀ : Set L)) : ((adjoinEquivMap ϑ H₀ x : Ω)) = ϑ x := rfl
 
 noncomputable def transportedPoint (hT : ∀ h ∈ H₀, φ h ∈ T) (Γ : T →ₐ[k] Ω) :
@@ -64,6 +66,7 @@ end
 section
 variable {L : IntermediateField k Ω} (φ ϑ : L →ₐ[k] Ω) (H₀ : Finset L) (T : Subalgebra k Ω)
 
+omit [IsUltrametricDist Ω] in
 theorem adjoin_map_eq_adjoin_image : (Algebra.adjoin k (H₀ : Set L)).map ϑ = Algebra.adjoin k ((fun f => ϑ f) '' (H₀ : Set L)) :=
   AlgHom.map_adjoin ϑ _
 

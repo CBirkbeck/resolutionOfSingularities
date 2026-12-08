@@ -364,6 +364,7 @@ def RestrictedPairsOfAmbientFieldSatisfyCondition : Prop := ForallDescentLevel k
 def KappaImageSubsetCoeffField : Prop := ForallDescentLevel k p .top fun {K P _ _ _ _ _ _ G η _ t j hj} s e' Y => e' = 0 → j = s →
   ∀ x ∈ G.kap, η x ∈ Y.T.K'
 
+omit [Fact (Nat.Prime p)] in
 theorem existsSeparableSubfieldPairCondition_of_restrictedPairs (hK1 : ExistsClosedSeparableSimpleExtensionPairs k p) (hNu : RestrictedPairsOfAmbientFieldSatisfyCondition k p) (hKap : KappaImageSubsetCoeffField k p) (hGaloisExtendsIsometric : GaloisAutomorphismExtendsIsometrically.{u}) :
     ExistsSeparableSubfieldPairCondition k p := by
   intro K P _ _ _ _ _ v G η n t s e' j hj hη hF hsj Y he hjs hDk F Δ hO hW B tK aK mmK htK haK hmmK hB

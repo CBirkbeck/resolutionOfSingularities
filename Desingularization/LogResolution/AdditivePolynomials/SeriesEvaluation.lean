@@ -28,6 +28,7 @@ noncomputable def evalSeries (f : PowerSeries P) (t : P) : P := ∑' m : ℕ, Po
 
 def CoeffTendstoZero (f : PowerSeries P) : Prop := Tendsto (fun m => ‖PowerSeries.coeff m f‖) atTop (𝓝 0)
 
+omit [IsUltrametricDist P] in
 lemma norm_coeff_mul_pow_le {f : PowerSeries P} {t : P} (ht : ‖t‖ ≤ 1) (m : ℕ) :
     ‖PowerSeries.coeff m f * t ^ m‖ ≤ ‖PowerSeries.coeff m f‖ := by
   rw [norm_mul, norm_pow]
@@ -49,6 +50,7 @@ lemma coeffTendstoZero_add {f g : PowerSeries P} (hf : CoeffTendstoZero f) (hg :
   simp only [map_add]
   exact IsUltrametricDist.norm_add_le_max _ _
 
+omit [IsUltrametricDist P] in
 lemma coeffTendstoZero_neg {f : PowerSeries P} (hf : CoeffTendstoZero f) : CoeffTendstoZero (-f) := by
   unfold CoeffTendstoZero at *
   simpa using hf
@@ -72,6 +74,7 @@ lemma evalSeries_sub [CompleteSpace P] {f g : PowerSeries P} (hf : CoeffTendstoZ
     evalSeries (f - g) t = evalSeries f t - evalSeries g t := by
   rw [sub_eq_add_neg, evalSeries_add hf (coeffTendstoZero_neg hg) ht, evalSeries_neg, sub_eq_add_neg]
 
+omit [IsUltrametricDist P] in
 lemma evalSeries_C (c : P) (t : P) : evalSeries (PowerSeries.C c) t = c := by
   unfold evalSeries
   rw [tsum_eq_single 0 (fun m hm => by simp [PowerSeries.coeff_C, hm])]

@@ -50,11 +50,13 @@ def DeeperStrataConditions (A : LocalizedFrame k) (φ : Desingularization.LogReg
   ∀ ξ' ∈ l, ξ' ∈ A.space ∧ (1 : A.K) ∈ φ ξ' ∧ A.IsStable (closureIdeal ξ') ∧
     (∀ R ∈ A.space, Desingularization.LogRegularModels.IsRegularWithNormalCrossings A.F.π R → Desingularization.LogRegularModels.IsMonomialIdeal A.F.π (closureIdeal ξ') R) ∧ ∀ R ∈ A.space, R ≤ ξ' → Desingularization.LogRegularModels.IsRegularWithNormalCrossings A.F.π R
 
+omit [Desingularization.PerfectBaseField k] in
 lemma isRegularWithNormalCrossings_of_isSncOffLocus {A : LocalizedFrame k} {φ : Desingularization.LogRegularModels.IdealSheaf k A.K} {N : ℕ} {E : Fin N → Desingularization.LogRegularModels.IdealSheaf k A.K} (h : IsSncOffLocus A φ E)
     {R : Subalgebra k A.K} (hR : R ∈ A.space) (h1 : (1 : A.K) ∈ φ R) : Desingularization.LogRegularModels.IsRegularWithNormalCrossings A.F.π R := by
   obtain ⟨C, -, hC, -⟩ := h.loc R hR h1
   exact ⟨C, hC⟩
 
+omit [Desingularization.PerfectBaseField k] in
 lemma uniformizerIdeal_eq_boundaryIdeal (hI : CoherentIdealProperties k) (A : LocalizedFrame k) {R : Subalgebra k A.K} (hR : R ∈ A.space) : A.uniformizerIdeal R = A.F.π R :=
   hI.pull_self A.F.var A.F.idl hR
 

@@ -30,6 +30,7 @@ def invertedCoordIndices (P : ProductDoubleChartOverData F FGh ι X D zc) : Set 
 def localizationGenerators (P : ProductDoubleChartOverData F FGh ι X D zc) : Set Kh :=
   (ι '' (zc.A : Set K)) ∪ Set.range (coords P) ∪ (fun i => (coords P i)⁻¹) '' invertedCoordIndices P
 
+omit [Fact (Nat.Prime p)] in
 theorem embedding_union_subset_generators (P : ProductDoubleChartOverData F FGh ι X D zc) :
     ((fun a : zc.A => ι (a : K)) '' Set.univ ∪
         {x | ∃ i ∈ P.I, x = (P.lam i : Kh) ∨ x = (P.lam i : Kh)⁻¹} ∪ {x | ∃ i ∉ P.I, x = X i ∨ x = (X i)⁻¹} ∪
@@ -46,6 +47,7 @@ theorem baseSubalgebra_le_adjoin_generators (P : ProductDoubleChartOverData F FG
   rw [P.hB₀]
   exact Algebra.adjoin_mono (embedding_union_subset_generators P)
 
+omit [Fact (Nat.Prime p)] in
 theorem baseSubalgebra_le_affineRing (P : ProductDoubleChartOverData F FGh ι X D zc) : P.B₀ ≤ D.R := by
   rw [P.hR]
   exact fun x hx => Algebra.subset_adjoin (Or.inl hx)
@@ -137,12 +139,14 @@ variable {p : ℕ} [Fact p.Prime] {Λ K Kh kb Kb : Type u} [CommRing Λ] [Field 
   {ι : K →ₐ[Λ] Kh} {X : Fin r → Kh} {D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.DoubleChart p Λ Kh kb Kb}
   {zc : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ZariskiChart p (pullback F.X F.π) F.X}
 
+omit [Fact (Nat.Prime p)] in
 theorem componentEquation_of_mem_matchedSet (P : ProductDoubleChartOverData F FGh ι X D zc) {k : Fin r} (hk : k ∈ P.I) :
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltChartAtlas.ChartGluingConditions.componentEquation zc P.J P.componentLabel k = (zc.xA (P.μ ⟨k, hk⟩).1 : K) := by
   unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltChartAtlas.ChartGluingConditions.componentEquation ProductDoubleChartOverData.componentLabel
   rw [Equiv.trans_apply, Equiv.sumCompl_symm_apply_of_pos hk]
   rfl
 
+omit [Fact (Nat.Prime p)] in
 theorem componentEquation_of_not_mem_matchedSet (P : ProductDoubleChartOverData F FGh ι X D zc) {k : Fin r} (hk : k ∉ P.I) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltChartAtlas.ChartGluingConditions.componentEquation zc P.J P.componentLabel k = 1 := by
   unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltChartAtlas.ChartGluingConditions.componentEquation ProductDoubleChartOverData.componentLabel
   rw [Equiv.trans_apply, Equiv.sumCompl_symm_apply_of_neg hk]

@@ -18,6 +18,7 @@ variable {C : Type u} [NormedField C] {Ω : Type u} [NormedField Ω] [IsUltramet
 def IsImmediate (K : IntermediateField C Ω) : Prop :=
   ∀ z ∈ K, z ≠ 0 → ∃ c : C, ‖z - algebraMap C Ω c‖ < ‖z‖
 
+omit [IsUltrametricDist Ω] [IsAlgClosed Ω] in
 lemma aeval_mem (K : IntermediateField C Ω) (g : Polynomial K) {m : Ω} (hm : m ∈ K) :
     aeval m g ∈ K := by
   have : m = algebraMap K Ω ⟨m, hm⟩ := rfl

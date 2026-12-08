@@ -18,6 +18,7 @@ noncomputable def chartCoord (a : Fin (N + 1)) : Fin N → KY :=
 
 variable {s}
 
+omit [IsDomain Λ] [FaithfulSMul Λ KY] in
 theorem div_mem_adjoin_chartCoord (hs : ∀ a, s a ≠ 0) (a i : Fin (N + 1)) :
     s i / s a ∈ Algebra.adjoin Λ (Set.range (chartCoord s a)) := by
   by_cases h : i = a
@@ -30,6 +31,7 @@ theorem div_mem_adjoin_chartCoord (hs : ∀ a, s a ≠ 0) (a i : Fin (N + 1)) :
     refine Algebra.subset_adjoin ⟨(Equiv.swap 0 a i).pred h', ?_⟩
     simp [chartCoord, Fin.succ_pred, Equiv.swap_apply_self]
 
+omit [IsDomain Λ] in
 theorem isAlgebraic_of_mul_eq {A : Type*} [CommRing A] [Algebra Λ A] (B : Subalgebra Λ A) {b c z : A} (hb : b ∈ B) (hc : c ∈ B)
     (hb0 : b ≠ 0) (h : b * z = c) : IsAlgebraic B z := by
   refine ⟨Polynomial.C (⟨b, hb⟩ : B) * Polynomial.X - Polynomial.C ⟨c, hc⟩, ?_, ?_⟩
@@ -40,6 +42,7 @@ theorem isAlgebraic_of_mul_eq {A : Type*} [CommRing A] [Algebra Λ A] (B : Subal
     exact hb0 (congrArg Subtype.val this)
   · simp [Polynomial.aeval_def, h]
 
+omit [IsDomain Λ] [FaithfulSMul Λ KY] in
 theorem mem_adjoin_preimage_of_mem_adjoin (C : Subalgebra Λ KY) {T : Set KY} (hT : T ⊆ (C : Set KY)) (y : C)
     (hy : (y : KY) ∈ Algebra.adjoin Λ T) : y ∈ Algebra.adjoin Λ (((↑) : C → KY) ⁻¹' T) := by
   have hm := AlgHom.map_adjoin C.val (((↑) : C → KY) ⁻¹' T)
@@ -68,9 +71,11 @@ variable {Λ : Type u} [CommRing Λ] [IsDomain Λ] {KY : Type u} [Field KY] [Alg
 noncomputable def twoChartSubalgebra (s : Fin (N + 1) → KY) (a : Fin (N + 1)) : Subalgebra Λ KY :=
   Algebra.adjoin Λ (Set.range (chartZeroCoord s) ∪ Set.range (chartCoord s a))
 
+omit [IsDomain Λ] [FaithfulSMul Λ KY] in
 theorem chartZeroCoord_mem_twoChartSubalgebra (a : Fin (N + 1)) (i : Fin N) : chartZeroCoord s i ∈ twoChartSubalgebra (Λ := Λ) s a :=
   Algebra.subset_adjoin (Or.inl ⟨i, rfl⟩)
 
+omit [IsDomain Λ] [FaithfulSMul Λ KY] in
 theorem chartCoord_mem_twoChartSubalgebra (a : Fin (N + 1)) (i : Fin N) : chartCoord s a i ∈ twoChartSubalgebra (Λ := Λ) s a :=
   Algebra.subset_adjoin (Or.inr ⟨i, rfl⟩)
 
@@ -84,6 +89,7 @@ theorem range_chartCoordInSubalgebra (a : Fin (N + 1)) :
   · rintro ⟨i, rfl⟩; exact ⟨i, rfl⟩
   · rintro ⟨i, hi⟩; exact ⟨i, Subtype.ext hi⟩
 
+omit [IsDomain Λ] in
 theorem faithfulSMul_twoChartSubalgebra (a : Fin (N + 1)) : FaithfulSMul Λ (twoChartSubalgebra (Λ := Λ) s a) := by
   rw [faithfulSMul_iff_algebraMap_injective]
   intro x y h

@@ -12,6 +12,7 @@ universe u
 namespace GoodIdealOnSquareExists
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k] {K : Type u} [Field K] [Algebra k K]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isUnitIn_det_jacobian_of_isTranslationBall {σ : Type} [Fintype σ] [DecidableEq σ] {q : PowerSeriesHom k K σ} {s : σ → K} {ε : σ → Bool}
     (hb : IsTranslationBall k q s ε) (R : Subalgebra k K) :
     IsUnitIn R (Matrix.det (Matrix.of fun i l => coeff (Finsupp.single (id l) 1)
@@ -38,6 +39,7 @@ theorem isUnitIn_det_jacobian_of_isTranslationBall {σ : Type} [Fintype σ] [Dec
   rw [hm, Matrix.det_one]
   exact ⟨R.one_mem, one_ne_zero, by rw [inv_one]; exact R.one_mem⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem hasCoeffsIn_radicalIn_rescaleComp (hSA : PowerSeriesMapProperties k) {A : LocalizedFrame k} {x y : Subalgebra k A.K} {p v : A.K} {σ : Type} (τ : PowerSeriesHom k A.K σ)
     (hkx : Preserves (rescaleComp v τ) (x : Set A.K)) (hyx : y ≤ x) (hv : v ∈ x) (hpx : p ∈ x)
     (hπx : A.boundaryIdeal x = spanIn x {p}) (hτp : HasCoeffsIn (spanIn y {p}) (τ p)) :

@@ -51,6 +51,7 @@ theorem exists_mul_eq_one_of_norm_eq_one (C : MonomialChart (normValuation Ω) K
   have hm : (b : Ω)⁻¹ ∈ C.R := hm' _ b.2 hb
   exact ⟨⟨_, hm⟩, Subtype.ext (inv_mul_cancel₀ h0)⟩
 
+omit [IsUltrametricDist Ω] in
 theorem exists_aeval_eq_of_mem_sup_adjoin (R : Subalgebra k Ω) (θ : Ω) {x : Ω} (hx : x ∈ R ⊔ Algebra.adjoin k {θ}) :
     ∃ P : R[X], aeval θ P = x := by
   have e : Set.range (fun _ : Fin 1 => θ) = {θ} := Set.range_const
@@ -59,6 +60,7 @@ theorem exists_aeval_eq_of_mem_sup_adjoin (R : Subalgebra k Ω) (θ : Ω) {x : �
   obtain ⟨P, hP⟩ := h1
   exact ⟨P, hP⟩
 
+omit [IsUltrametricDist Ω] in
 theorem apply_aeval_eq_eval₂_restrict {R S : Subalgebra k Ω} (h : R ≤ S) (π : S →ₐ[k] Ω) (θ : S)
     (hmem : ∀ P : R[X], aeval (θ : Ω) P ∈ S) (P : R[X]) :
     π ⟨aeval (θ : Ω) P, hmem P⟩ = P.eval₂ ((π.comp (Subalgebra.inclusion h) : R →ₐ[k] Ω) : R →+* Ω) (π θ) := by

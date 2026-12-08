@@ -36,6 +36,7 @@ theorem normLEIdeal_pow_le (S : Subring F) (hS : ∀ x ∈ S, ‖x‖ ≤ 1) (t 
     rw [Subring.coe_mul, norm_mul, pow_succ]
     exact mul_le_mul (mem_normLEIdeal.1 h1) h2 (norm_nonneg _) (pow_nonneg ht n)
 
+omit [IsUltrametricDist F] in
 theorem coe_aeval_eq_eval₂ {A : Type*} [CommRing A] (S : Subring F) [Algebra A S] (π : A →+* F)
     (h : ∀ a, ((algebraMap A S a : S) : F) = π a) {m : ℕ} (y : Fin m → S)
     (P : MvPolynomial (Fin m) A) : ((aeval y P : S) : F) = eval₂ π (fun i => (y i : F)) P := by
@@ -140,12 +141,14 @@ end
 section
 variable {F : Type u} [NormedField F] [IsUltrametricDist F] [CompleteSpace F]
 
+omit [IsUltrametricDist F] [CompleteSpace F] in
 theorem tsum_mem_of_isClosed {ι : Type*} {S : Subring F} (hS : IsClosed (S : Set F)) {f : ι → F}
     (hf : ∀ i, f i ∈ S) : ∑' i, f i ∈ S := by
   by_cases h : Summable f
   · exact hS.mem_of_tendsto h.hasSum (Filter.Eventually.of_forall fun s => S.sum_mem fun i _ => hf i)
   · rw [tsum_eq_zero_of_not_summable h]; exact S.zero_mem
 
+omit [IsUltrametricDist F] [CompleteSpace F] in
 theorem eval₂_mem {σ A : Type*} [CommRing A] {S : Subring F} (π : A →+* F) (hπ : ∀ a, π a ∈ S) (w : σ → F)
     (hw : ∀ i, w i ∈ S) (p : MvPolynomial σ A) : eval₂ π w p ∈ S := by
   induction p using MvPolynomial.induction_on with
@@ -153,6 +156,7 @@ theorem eval₂_mem {σ A : Type*} [CommRing A] {S : Subring F} (π : A →+* F)
   | add p q hp hq => rw [eval₂_add]; exact S.add_mem hp hq
   | mul_X p i hp => rw [eval₂_mul, eval₂_X]; exact S.mul_mem hp (hw i)
 
+omit [CompleteSpace F] in
 theorem map_tsum_of_norm_le {ι : Type*} {S : Subring F} (E : S →+* F) (hE : ∀ x, ‖E x‖ ≤ ‖(x : F)‖) (f : ι → S)
     (hf : Summable fun i => (f i : F)) (hm : ∑' i, (f i : F) ∈ S) :
     E ⟨∑' i, (f i : F), hm⟩ = ∑' i, E (f i) := by

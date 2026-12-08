@@ -9,6 +9,7 @@ open Finset
 
 variable {Ω : Type*} [NormedField Ω] [IsUltrametricDist Ω] {ι : Type*} [Fintype ι] [DecidableEq ι]
 
+omit [Fintype ι] [DecidableEq ι] in
 theorem prod_lt_pow_card_of_lt {s : Finset ι} (hs : s.Nonempty) {f : ι → ℝ} {δ : ℝ}
     (hf : ∀ i ∈ s, 0 ≤ f i ∧ f i < δ) : ∏ i ∈ s, f i < δ ^ s.card := by
   induction hs using Finset.Nonempty.cons_induction with
@@ -21,6 +22,7 @@ theorem prod_lt_pow_card_of_lt {s : Finset ι} (hs : s.Nonempty) {f : ι → ℝ
     calc f a * ∏ i ∈ t, f i ≤ f a * δ ^ t.card := mul_le_mul_of_nonneg_left hrest.le ha'.1
       _ < δ * δ ^ t.card := mul_lt_mul_of_pos_right ha'.2 (pow_pos hδ _)
 
+omit [IsUltrametricDist Ω] [DecidableEq ι] in
 theorem coeff_prod_X_add_C_eq_sum_powersetCard (s : ι → Ω) {k : ℕ} (hk : k ≤ Fintype.card ι) :
     (∏ i, (X + Polynomial.C (s i))).coeff k =
       ∑ t ∈ (univ : Finset ι).powersetCard (Fintype.card ι - k), ∏ i ∈ t, s i := by
@@ -47,6 +49,7 @@ theorem norm_coeff_mul_pow_le_norm_coeff_zero_of_le_norm (s : ι → Ω) {δ : �
           (prod_nonneg fun i _ => norm_nonneg _)
     _ = ∏ i, ‖s i‖ := prod_mul_prod_compl t _
 
+omit [IsUltrametricDist Ω] in
 theorem prod_norm_lt_of_card_eq_of_ne (s : ι → Ω) {δ : ℝ} (hδ : 0 < δ) {T₀ t : Finset ι}
     (hT : ∀ i, i ∈ T₀ ↔ δ ≤ ‖s i‖) (hc : t.card = T₀.card) (hne : t ≠ T₀) :
     ∏ i ∈ t, ‖s i‖ < ∏ i ∈ T₀, ‖s i‖ := by

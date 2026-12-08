@@ -7,6 +7,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem carrierBaseChange_of_carrierOfBirationalCharts (h2 : CarrierOfBirationalCharts k) : CarrierBaseChange k := by
   intro K K' _ _ _ _ ι A A' φ p p' v hAlg hChart hφ hInd hv htop hKeep
   obtain ⟨N, τ, id0, T, ε, fixT⟩ := p

@@ -13,6 +13,7 @@ variable {κg : Subfield Ω} [Desingularization.LogResolution.IsPerfectPrimeFiel
 variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : Fin n → AutomorphismFamily κg K a}
   {ℓA : Fin nA → ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTower p K a FF ℓA} {Y : PushedValuationWithFamilies X}
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem zpow_mem_subalgebra_of_norm_eq_one {Z : GaussExtension Y} {g : Ω ≃ₐ[k] Ω} (E : InvariantHenselization Z g) {w : Ω} (hw : w ∈ E.S) (hw1 : ‖w‖ = 1) (m : ℤ) :
     w ^ m ∈ E.S := by
   rcases m with n | n

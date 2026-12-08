@@ -8,6 +8,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_mem_hasCenter_of_mem_tube {K : Type u} [Field K] [Algebra k K] {j : ℕ} {F : TorusVarietyWithBoundary k K j} {w : GlobalPresentations.SeminormPoint k K}
     (hw : w ∈ F.tube F.X) : ∃ R ∈ F.X, w.HasCenterOn R := hw.2.2
 
@@ -23,6 +24,7 @@ def prodIdeal {K : Type u} [Field K] [Algebra k K] : List (IdealSheaf k K) → I
   | [] => fun R => (R : Set K)
   | I :: l => mulIdeal I (prodIdeal l)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStable_prodIdeal (hC : BallAppending.OrderCalculus k) (A : LocalizedFrame k) (l : List (IdealSheaf k A.K)) (h : ∀ I ∈ l, A.IsStable I) :
     A.IsStable (prodIdeal l) := by
   induction l with
@@ -43,6 +45,7 @@ theorem isPrincipalAt_of_isPrincipalAt_prodIdeal (hC : BallAppending.OrderCalcul
     · exact this.1
     · exact ih hl this.2 J hJ
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem ballSup_le_idealNorm_iff (hC : BallAppending.OrderCalculus k) (A : LocalizedFrame k) {s J : IdealSheaf k A.K} (hs : A.F.IsAdmissibleIdeal A.space s) (hJ : A.F.IsAdmissibleIdeal A.space J)
     {w : A.Point} (hw : w ∈ A.F.tube A.space) (hg : IsLogRegularAtCenter A.F s w) {ν : ℕ} (hν : maxDerivNorm A.F s J ν w = ballSup A.F s J 1 w)
     {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r ≤ 1) :

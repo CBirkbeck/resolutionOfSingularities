@@ -11,13 +11,16 @@ variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 section
 variable {K : Type u} [Field K] [Algebra k K]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem hasLogTaylorExpansion_congr {π π' : Desingularization.LogRegularModels.IdealSheaf k K} {R : Subalgebra k K} (h : π R = π' R)
     (P : ∀ σ : Type, (K → MvPowerSeries σ K) → Prop) : HasLogTaylorExpansion π R P ↔ HasLogTaylorExpansion π' R P := by
   unfold HasLogTaylorExpansion; rw [h]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isLogRegular_congr {π π' : Desingularization.LogRegularModels.IdealSheaf k K} {R : Subalgebra k K} (h : π R = π' R) : Desingularization.LogRegularModels.IsLogRegular π R ↔ Desingularization.LogRegularModels.IsLogRegular π' R := by
   unfold Desingularization.LogRegularModels.IsLogRegular; rw [h]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem monomials_congr {π π' : Desingularization.LogRegularModels.IdealSheaf k K} {R : Subalgebra k K} (h : π R = π' R) : Desingularization.LogRegularModels.monomials π R = Desingularization.LogRegularModels.monomials π' R := by
   unfold Desingularization.LogRegularModels.monomials; rw [h]
 
@@ -47,6 +50,7 @@ theorem isGoodAtCenter_congr {F : Desingularization.LogRegularModels.TorusInvari
   · rintro ⟨R, h, g⟩; exact ⟨R, (hc R).1 h, (isLogRegular_congr (hp R h)).1 g⟩
   · rintro ⟨R, h, g⟩; have h' := (hc R).2 h; exact ⟨R, h', (isLogRegular_congr (hp R h')).2 g⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_dominates_of_mem_normalizedBlowup {W : Desingularization.LogRegularModels.Model k K} {J : Desingularization.LogRegularModels.IdealSheaf k K} {R : Subalgebra k K} (h : R ∈ Desingularization.LogRegularModels.normalizedBlowup W J) : ∃ z ∈ W, Desingularization.LogRegularModels.Dominates R z := by
   obtain ⟨z, hz, -, -, -, -, -, -, hd⟩ := h
   exact ⟨z, hz, hd⟩
@@ -57,6 +61,7 @@ section
 variable {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {T : B.K} {N : ℕ} {s : Desingularization.LogRegularModels.IdealSheaf k A.K} {V : Desingularization.LogRegularModels.Model k A.K}
   {H a b c : Desingularization.LogRegularModels.IdealSheaf k A.K} {M e : ℕ} {C : Desingularization.LogRegularModels.TorusInvariantPair k B.K B.j} {c₀ c₁ : PresentationChain C C.X}
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isStable_of_appendsBallFamily (h : AppendsBallFamily (A := A) i T V c₀ c₁) {σ : Desingularization.LogRegularModels.IdealSheaf k B.K} (hσ : c₁.IsStable C.X σ) : c₀.IsStable C.X σ := by
   obtain ⟨m, hm, -⟩ := h
   exact ⟨hσ.1, fun m' hm' => hσ.2 m' (by rw [hm]; exact List.mem_append_left _ hm')⟩
@@ -64,21 +69,26 @@ theorem isStable_of_appendsBallFamily (h : AppendsBallFamily (A := A) i T V c₀
 def frameWithChain (C : Desingularization.LogRegularModels.TorusInvariantPair k B.K B.j) (c₀ : PresentationChain C C.X) (pp : IsPrincipalUniformizer C) : LocalizedFrame k :=
   { K := B.K, j := B.j, F := C, c := c₀, pp := pp }
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_isStable_isModelCenter_iff_of_isStable (Fm : CubeTorusBallProperties k) (hR : IsRoundConstruction A B i T N s V H a b c M e C c₀ c₁) {σ : Desingularization.LogRegularModels.IdealSheaf k B.K} (hσ : c₀.IsStable C.X σ) :
     ∃ σ', B.IsStable σ' ∧ ∀ u ∈ C.tube C.X, ∀ R, IsCenterOnNormalizedBlowup C σ u R ↔ IsCenterOnNormalizedBlowup B.F σ' u R := by
   obtain ⟨I, d, hI, h⟩ := (Fm.localizationProperties B _ C c₀ hR.set.loc).2.2.2.2.2.2 σ hσ
   exact ⟨I, hI, fun u hu R => (h u hu).2 R⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem tube_subset_frame_tube_space (Fm : CubeTorusBallProperties k) (hR : IsRoundConstruction A B i T N s V H a b c M e C c₀ c₁) : C.tube C.X ⊆ B.F.tube B.space :=
   (Fm.localizationProperties B _ C c₀ hR.set.loc).2.1
 
+omit [Desingularization.PerfectBaseField k] in
 theorem tube_eq_frame_tube (Fm : CubeTorusBallProperties k) (hR : IsRoundConstruction A B i T N s V H a b c M e C c₀ c₁) : C.tube C.X = B.F.tube C.X :=
   (Fm.localizationProperties B _ C c₀ hR.set.loc).1
 
+omit [Desingularization.PerfectBaseField k] in
 theorem pullback_boundaryIdeal_eq_of_dominates (Fm : CubeTorusBallProperties k) (hR : IsRoundConstruction A B i T N s V H a b c M e C c₀ c₁) {R : Subalgebra k B.K} (hl : BirationalAlgebra.IsLocalSubalgebra R)
     (hd : ∃ z ∈ C.X, Desingularization.LogRegularModels.Dominates R z) : Desingularization.LogRegularModels.pullback C.X C.π R = B.uniformizerIdeal R :=
   ((Fm.localizationProperties B _ C c₀ hR.set.loc).2.2.2.1 R hl hd).1
 
+omit [Desingularization.PerfectBaseField k] in
 theorem pullback_pullback_eq_of_dominates (Fm : CubeTorusBallProperties k) (hR : IsRoundConstruction A B i T N s V H a b c M e C c₀ c₁) {R : Subalgebra k B.K} (hl : BirationalAlgebra.IsLocalSubalgebra R)
     (hd : ∃ z ∈ C.X, Desingularization.LogRegularModels.Dominates R z) (J : Desingularization.LogRegularModels.IdealSheaf k B.K) : Desingularization.LogRegularModels.pullback C.X (Desingularization.LogRegularModels.pullback B.space J) R = Desingularization.LogRegularModels.pullback B.space J R :=
   ((Fm.localizationProperties B _ C c₀ hR.set.loc).2.2.2.1 R hl hd).2 J

@@ -26,6 +26,7 @@ def trivialDecomposition (β : Fin j → G.O) (hβ : Desingularization.Nonarchim
   hpd := hβ
   eq := fun m => by rw [coe_coordinate_eq_X, subst_X]
 
+omit [Desingularization.PerfectBaseField k] [CharP k p] in
 lemma jacobianAtOrigin_trivialDecomposition_towerMap (β : Fin j → G.O) (hβ : Desingularization.NonarchimedeanAnalysis.Polydisc.IsHomogeneousPolydisc k p G β) :
     jacobianAtOrigin (fun m => ((trivialDecomposition G β hβ).w m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) = 1 := by
   show jacobianAtOrigin (fun m => (G.u m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) = 1
@@ -66,6 +67,7 @@ theorem exists_subst_towerMap_norm_jacobianAtOrigin_le (hBD : Desingularization.
       eq := heqN }
   exact ⟨S', w', r', htw, fun m => rfl, hlin⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_jacobianAtOrigin_lower_bound_and_fiber_norm_gt (hTL : TowerProperties.{u} p) {β : Fin j → G.O} (hβ : Desingularization.NonarchimedeanAnalysis.Polydisc.IsHomogeneousPolydisc k p G β)
     (sq : ℕ → TowerSubstDecomposition k p G β) (w' : ℕ → Fin j → G.O)
     (hw : ∀ n m, ((sq (n + 1)).w m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = subst (fun a => ((sq n).w a : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) (w' n m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P))

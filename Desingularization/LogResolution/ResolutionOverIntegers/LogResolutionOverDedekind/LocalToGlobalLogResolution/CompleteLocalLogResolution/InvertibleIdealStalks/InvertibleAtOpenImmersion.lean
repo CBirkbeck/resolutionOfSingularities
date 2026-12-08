@@ -20,6 +20,7 @@ theorem isInvertibleIdeal_of_map_ringEquiv {R R' : Type u} [CommRing R] [CommRin
 
 variable {V Y : Scheme.{u}} (j : V ⟶ Y) [IsOpenImmersion j] [QuasiCompact j] (a : V.IdealSheafData)
 
+omit [IsOpenImmersion j] in
 theorem mem_map_ideal_iff_app_eq_zero (U : Y.affineOpens) (s : Γ(Y, U.1)) :
     s ∈ (a.map j).ideal U ↔ ((a.subschemeι ≫ j).app U.1).hom s = 0 := by
   change s ∈ (a.subschemeι ≫ j).ker.ideal U ↔ _
@@ -33,6 +34,7 @@ theorem ker_subschemeι_stalkMap (z : a.subscheme) :
   exact (Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.StalkMapKernel.ker_subschemeι_stalkMap_eq_map_germ a z ⟨U, hU⟩ hzU).trans
     (stalkIdeal_eq_map_germ a _ ⟨U, hU⟩ hzU).symm
 
+omit [IsOpenImmersion j] [QuasiCompact j] in
 theorem germ_app_comp_subschemeι (U : Y.Opens) (s : Γ(Y, U)) (z : a.subscheme) (hz : z ∈ (a.subschemeι ≫ j) ⁻¹ᵁ U) :
     (a.subscheme.presheaf.germ _ z hz).hom (((a.subschemeι ≫ j).app U).hom s) =
       (a.subschemeι.stalkMap z).hom ((j.stalkMap (a.subschemeι.base z)).hom ((Y.presheaf.germ U _ hz).hom s)) := by

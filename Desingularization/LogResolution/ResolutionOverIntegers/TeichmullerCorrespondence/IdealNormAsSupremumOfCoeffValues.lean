@@ -9,6 +9,7 @@ variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [Perfect
 variable {Λ K Kh : Type u} [CommRing Λ] [Field K] [Field Kh] [Algebra Λ K] [Algebra Λ Kh] [Algebra K Kh]
   [IsScalarTower Λ K Kh] [FaithfulSMul Λ Kh] [Algebra Λ (WittVector p O)]
 
+omit [FaithfulSMul Λ Kh] in
 theorem toFun_pow_mul_eq_of_isUnitIn {w : LocalSeminorm Λ Kh} {R' : Subalgebra Λ Kh} (hc : w.IsCentredAt R') {D s : Kh} (hDu : IsUnitIn R' D)
     (hs : s ∈ R') (k : ℕ) : w.v (D ^ k * s) = w.v s := by
   have hDw : D ∈ w.R := hc.1 hDu.1

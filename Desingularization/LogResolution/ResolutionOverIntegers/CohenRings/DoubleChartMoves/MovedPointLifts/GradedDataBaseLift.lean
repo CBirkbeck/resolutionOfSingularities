@@ -51,6 +51,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   rw [map_mul, map_mul, v_eq_one_of_isUnit Vp (hw.map _), v_eq_one_of_isUnit Vp (hw'.map _), mul_one, mul_one] at h3
   exact h3
 
+omit [CharP O p] [PerfectRing O p] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.BaseChartTransition.TeichmullerUnitValuation.exists_isUnit_prod_eq_teichmuller_prod_mul {ι : Type*} (s : Finset ι) (f : ι → WittVector p O) (g : ι → O)
     (h : ∀ l ∈ s, ∃ w, IsUnit w ∧ f l = WittVector.teichmuller p (g l) * w) :
     ∃ w, IsUnit w ∧ ∏ l ∈ s, f l = WittVector.teichmuller p (∏ l ∈ s, g l) * w := by

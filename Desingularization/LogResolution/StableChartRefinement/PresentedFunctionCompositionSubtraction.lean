@@ -11,6 +11,7 @@ section
 variable {A B : Type u} [CommRing A] {gA : Subring A} [CommRing B] {gB : Subring B} {F : Type u} [NormedField F]
   [IsUltrametricDist F] [CompleteSpace F] [IsAlgClosed F]
 
+omit [IsUltrametricDist F] [CompleteSpace F] [IsAlgClosed F] in
 theorem isPresentedFunctionWithResidue_comp {I : Ideal A} {J : Ideal B} (φ : A →+* B) (hφ : ∀ x ∈ I, φ x ∈ J)
     (hg : IsGround gA → IsGround gB ∧ ∀ c ∈ gA, φ c ∈ gB)
     {f : (A →+* F) → F} {a₀ : A} (hf : IsPresentedFunctionWithResidue gA I f a₀) : IsPresentedFunctionWithResidue gB J (fun π => f (π.comp φ)) (φ a₀) :=

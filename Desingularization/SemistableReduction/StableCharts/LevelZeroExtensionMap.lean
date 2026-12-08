@@ -17,6 +17,7 @@ noncomputable def levelZeroExtensionMap {j0 j1 : 𝒜.ι} (h01 : 𝒜.R j0 ≤ �
   fun s Q => if h : ∃ π ∈ 𝒜.centredPoints F j1, π.comp (Subring.inclusion h01) = Q then
     T0 (Desingularization.HenselianFunctions.evalPoint h.choose fun a => h.choose ν0 * s a) else Q
 
+omit [IsUltrametricDist F] [CompleteSpace F] [IsAlgClosed F] in
 theorem levelZeroExtensionMap_comp_inclusion {j0 j1 : 𝒜.ι} (h01 : 𝒜.le j0 j1) {e : ℕ} (ν0 : 𝒜.R j1)
     (T0 : (MvPolynomial (Fin e) (𝒜.R j1) →+* F) → (𝒜.R j0 →+* F)) {π : 𝒜.R j1 →+* F}
     (hπ : π ∈ 𝒜.centredPoints F j1) (s : Fin e → F) :
@@ -29,6 +30,7 @@ theorem levelZeroExtensionMap_comp_inclusion {j0 j1 : 𝒜.ι} (h01 : 𝒜.le j0
   have := HenselianExtensionMap.eq_of_mem_centredPoints_of_comp_inclusion_eq 𝒜 h01 hex.choose_spec.1 hex.choose_spec.2
   rw [this]
 
+omit [IsUltrametricDist F] [CompleteSpace F] [IsAlgClosed F] in
 theorem isHenselianMap_of_isActionExtension {e : ℕ} {ℓ : HenselianPointAction k v F e} {i j : 𝒜.ι} {ν : 𝒜.R j}
     {T : (MvPolynomial (Fin e) (𝒜.R j) →+* F) → (𝒜.R i →+* F)} (hT : IsActionExtension 𝒜 ℓ i j ν T) :
     IsHenselianMap (Desingularization.HenselianFunctions.maximalIdealMvPolynomial v (𝒜.R j) e) (HenselianExtensionMap.idealValuationLtOne v (𝒜.R i) (𝒜.R_le i)) C (RingHom.id _) T := by

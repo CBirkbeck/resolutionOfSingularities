@@ -21,6 +21,7 @@ lemma norm_le_one_of_isBoundedPolynomialCombination (hb : ∀ i, ‖b i‖ ≤ 1
   refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one fun i _ => ?_
   rw [norm_mul]; exact mul_le_one₀ (hg i).2 (norm_nonneg _) (hb i)
 
+omit [IsUltrametricDist H] in
 lemma isBoundedPolynomialCombination_zero : IsBoundedPolynomialCombination P w b 0 := ⟨0, fun _ => ⟨(polynomialValues P w).zero_mem, by simp⟩, by simp⟩
 
 lemma isBoundedPolynomialCombination_add {l l' : H} (hl : IsBoundedPolynomialCombination P w b l) (hl' : IsBoundedPolynomialCombination P w b l') : IsBoundedPolynomialCombination P w b (l + l') := by
@@ -30,12 +31,14 @@ lemma isBoundedPolynomialCombination_add {l l' : H} (hl : IsBoundedPolynomialCom
   · exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le (hg i).2 (hg' i).2)
   · simp only [Pi.add_apply, add_mul, Finset.sum_add_distrib]
 
+omit [IsUltrametricDist H] in
 lemma isBoundedPolynomialCombination_mul_left {c l : H} (hc : c ∈ polynomialValues P w) (hc1 : ‖c‖ ≤ 1) (hl : IsBoundedPolynomialCombination P w b l) : IsBoundedPolynomialCombination P w b (c * l) := by
   obtain ⟨g, hg, rfl⟩ := hl
   refine ⟨fun i => c * g i, fun i => ⟨(polynomialValues P w).mul_mem hc (hg i).1, ?_⟩, ?_⟩
   · rw [norm_mul]; exact mul_le_one₀ hc1 (norm_nonneg _) (hg i).2
   · rw [Finset.mul_sum]; simp only [mul_assoc]
 
+omit [IsUltrametricDist H] in
 lemma isNearBoundedCombination_of_isBoundedPolynomialCombination (hδ : 0 ≤ δ) {l : H} (hl : IsBoundedPolynomialCombination P w b l) : IsNearBoundedCombination P w b δ l := ⟨l, hl, by simpa using hδ⟩
 
 lemma isNearBoundedCombination_add {z z' : H} (h : IsNearBoundedCombination P w b δ z) (h' : IsNearBoundedCombination P w b δ z') : IsNearBoundedCombination P w b δ (z + z') := by

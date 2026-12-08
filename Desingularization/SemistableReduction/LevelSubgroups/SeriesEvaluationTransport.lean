@@ -10,23 +10,27 @@ variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsU
   [Algebra k P] {p : ℕ} [Fact p.Prime] [CharP P p] {η : K →ₐ[k] P} {n j : ℕ} {t : Fin n → K}
   {hj : j ≤ n} (Y : LevelData p η t j hj .top) (U : FrameSetting k p η j)
 
+omit [Fact (Nat.Prime p)] [CharP P p] in
 lemma seriesEvaluation_mem_levelField (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Y.P₀) (f : Y.O) (hf : (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n Y.P₀) = extendVars hj g) : Y.ξ f ∈ Y.Kj := by
   rw [Y.Kj_eq]
   exact (le_sup_right : _ ≤ Y.T.K' ⊔ _) (Subfield.subset_closure ⟨f, g, hf, rfl⟩)
 
 lemma mem_affinoidRing_of_mem_coeffField {x : P} (hx : x ∈ U.K') : x ∈ U.AA := U.aff.2.2.1 hx
 
+omit [Fact (Nat.Prime p)] [CharP P p] in
 lemma isBounded_of_coe_eq_extendVars {g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Y.P₀} {f : Y.O} (hf : (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n Y.P₀) = extendVars hj g) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g := by
   obtain ⟨C, hC⟩ := (Y.O_eq f).1 f.2
   exact ⟨C, fun d => by rw [← coeff_mapDomain_castLE_extendVars hj g d, ← hf]; exact hC _⟩
 
 noncomputable def ofBoundedBaseSeries {g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Y.P₀} (hg : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g) : Y.O := ⟨extendVars hj g, (Y.O_eq _).2 (isBdd_extendVars hj hg)⟩
 
+omit [Fact (Nat.Prime p)] [CharP P p] in
 lemma coe_ofBoundedBaseSeries {g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Y.P₀} (hg : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g) : (ofBoundedBaseSeries Y hg : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n Y.P₀) = extendVars hj g := rfl
 
+omit [Fact (Nat.Prime p)] [CharP P p] in
 lemma eq_of_seriesEvaluation_eq {f f' : Y.O} (h : Y.ξ f = Y.ξ f') : f = f' := by
   have h1 := Y.ξ_iso (f - f')
-  rw [map_sub, h, sub_self, norm_zero] at h1
+  rw [RingHom.map_sub, h, sub_self, norm_zero] at h1
   have hb : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs ((f - f' : Y.O) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n Y.P₀) := (Y.O_eq _).1 (f - f').2
   exact sub_eq_zero.1 (Subtype.ext (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.eq_zero_of_supNorm_eq_zero hb h1.symm))
 

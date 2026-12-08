@@ -19,6 +19,7 @@ def HasBoundedCoeffs (ρ : ℝ) (N : ℕ) (F : MvPowerSeries (Option σ) P) : Pr
   ∀ e : Option σ →₀ ℕ, ‖MvPowerSeries.coeff e F‖ ≤ 1 ∧
     (0 < e none → e none ≤ N → ‖MvPowerSeries.coeff e F‖ ≤ ρ)
 
+omit [IsUltrametricDist P] in
 lemma hasBoundedCoeffs_one {ρ : ℝ} {N : ℕ} (hρ : 0 ≤ ρ) : HasBoundedCoeffs ρ N (1 : MvPowerSeries (Option σ) P) := by
   classical
   intro e
@@ -71,6 +72,7 @@ end
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] {j : ℕ}
 
+omit [IsUltrametricDist P] in
 lemma coeff_powerSeriesOptionEquiv_symm (F : PowerSeries (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) (e : Option (Fin j) →₀ ℕ) :
     MvPowerSeries.coeff e ((MvPowerSeries.optionEquivLeft (Fin j) P).symm F) =
       MvPowerSeries.coeff e.some (PowerSeries.coeff (e none) F) := by

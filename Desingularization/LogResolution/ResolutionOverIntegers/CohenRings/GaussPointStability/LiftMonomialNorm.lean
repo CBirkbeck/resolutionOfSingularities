@@ -71,6 +71,7 @@ variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [Field K'] [Alge
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 variable {V : PerfectCompleteValuation p O} {m : ℕ} {t : Fin m → k}
 
+omit [Fact (Nat.Prime p)] in
 theorem toQuotient_prod_coordinate_pow_exponent {π : IdealSheaf k K} {U : PointSpace k K} (c : ZariskiChart p π U) :
     c.fch.ι (∏ i, c.xA i ^ c.C.α i) = Ideal.Quotient.mk _ (∏ i, c.C.coord i ^ c.C.α i) := by
   rw [map_prod, map_prod]

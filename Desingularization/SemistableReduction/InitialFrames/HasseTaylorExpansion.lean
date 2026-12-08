@@ -130,9 +130,11 @@ lemma coeff_X_mul_eq_ite_of_commSemiring {R : Type*} [CommSemiring R] (b : Fin j
     coeff K (X b * F) = if Finsupp.single b 1 ≤ K then coeff (K - Finsupp.single b 1) F else 0 := by
   rw [X_def, coeff_monomial_mul]; split_ifs <;> simp
 
+omit [IsUltrametricDist P] in
 lemma taylor_add (f g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : taylor (f + g) = taylor f + taylor g := by
   ext I; simp only [coeff_taylor, map_add, hasseDeriv_add]
 
+omit [IsUltrametricDist P] in
 lemma taylor_C (c : P) : taylor (C c : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = C (C c) := by
   ext I; rw [coeff_taylor, hasseDeriv_C, coeff_C]
 
@@ -140,9 +142,11 @@ lemma taylor_zero : taylor (0 : Desingularization.NonarchimedeanAnalysis.Polydis
 
 lemma taylor_one : taylor (1 : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = 1 := by simpa using taylor_C (j := j) (1 : P)
 
+omit [IsUltrametricDist P] in
 lemma taylor_C_mul (c : P) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : taylor (C c * f) = C (C c) * taylor f := by
   refine MvPowerSeries.ext fun I => ?_; rw [coeff_taylor, hasseDeriv_C_mul, coeff_C_mul, coeff_taylor]
 
+omit [IsUltrametricDist P] in
 lemma taylor_X_mul (b : Fin j) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : taylor (X b * f) = (C (X b) + X b) * taylor f := by
   refine MvPowerSeries.ext fun K => ?_
   rw [coeff_taylor, hasseDeriv_X_mul, add_mul, map_add, coeff_C_mul, coeff_taylor, coeff_X_mul_eq_ite_of_commSemiring]
@@ -163,9 +167,11 @@ lemma taylor_coe_mul (p : MvPolynomial (Fin j) P) :
 def VanishesToTotalDegree (n : ℕ) (F : IteratedPowerSeries j P) : Prop :=
   ∀ I J : Fin j →₀ ℕ, I.degree + J.degree ≤ n → coeff J (coeff I F) = 0
 
+omit [IsUltrametricDist P] in
 lemma VanishesToTotalDegree.sub {n : ℕ} {F G : IteratedPowerSeries j P} (hF : VanishesToTotalDegree n F) (hG : VanishesToTotalDegree n G) : VanishesToTotalDegree n (F - G) := fun I J h => by
   rw [map_sub, map_sub, hF I J h, hG I J h, sub_zero]
 
+omit [IsUltrametricDist P] in
 lemma VanishesToTotalDegree.mul_left {n : ℕ} {G : IteratedPowerSeries j P} (hG : VanishesToTotalDegree n G) (F : IteratedPowerSeries j P) : VanishesToTotalDegree n (F * G) := by
   intro I J hNe
   rw [coeff_mul, map_sum]
@@ -182,10 +188,12 @@ lemma VanishesToTotalDegree.mul_left {n : ℕ} {G : IteratedPowerSeries j P} (hG
 lemma VanishesToTotalDegree.mul_right {n : ℕ} {F : IteratedPowerSeries j P} (hF : VanishesToTotalDegree n F) (G : IteratedPowerSeries j P) : VanishesToTotalDegree n (F * G) := by
   rw [mul_comm]; exact hF.mul_left G
 
+omit [IsUltrametricDist P] in
 lemma vanishesToTotalDegree_taylor_of_hasOrderGe {n : ℕ} {r : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hr : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast (n + 1) r) : VanishesToTotalDegree n (taylor r) := by
   intro I J h
   rw [coeff_taylor, coeff_hasseDeriv, hr _ (by rw [map_add]; omega), mul_zero]
 
+omit [IsUltrametricDist P] in
 lemma eq_of_forall_vanishesToTotalDegree_sub {F G : IteratedPowerSeries j P} (h : ∀ n, VanishesToTotalDegree n (F - G)) : F = G := by
   refine MvPowerSeries.ext fun I => MvPowerSeries.ext fun J => ?_
   have := h (I.degree + J.degree) I J le_rfl

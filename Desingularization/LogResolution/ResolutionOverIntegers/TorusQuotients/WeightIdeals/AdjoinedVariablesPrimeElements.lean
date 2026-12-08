@@ -139,6 +139,7 @@ noncomputable def mvPolyEval (D : Subalgebra k K) {l : ℕ} (v : Fin l → K') :
 theorem mem_mapToExtensionField {D : Subalgebra k K} {x : K'} : x ∈ mapToExtensionField (K' := K') D ↔ ∃ d ∈ D, algebraMap K K' d = x := by
   simp [mapToExtensionField, Subalgebra.mem_map, IsScalarTower.toAlgHom_apply]
 
+omit [Algebra k K'] [IsScalarTower k K K'] in
 theorem mvPolyEval_injective (D : Subalgebra k K) {l : ℕ} (v : Fin l → K') (hv : AlgebraicIndependent K v) :
     Function.Injective (mvPolyEval D v) := by
   have e : mvPolyEval D v = (MvPolynomial.aeval v : MvPolynomial (Fin l) K →ₐ[K] K').toRingHom.comp

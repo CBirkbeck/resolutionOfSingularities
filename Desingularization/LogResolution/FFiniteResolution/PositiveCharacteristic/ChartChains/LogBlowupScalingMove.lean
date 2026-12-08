@@ -9,6 +9,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem logBlowupPreservedByScalingMove (hBa : BirationalSubalgebras.SubalgebraSpecProperties k) (hN : BirationalSubalgebras.NormalizedBlowupProperties k) (hI : BirationalSubalgebras.IdealSheafProperties k) (hK : BallFamilies.PreservationProperties k) (hA : BallFamilies.PowerSeriesMapProperties k)
     (hCF : BallAppending.CubeProperties k) (hKN : KeepsNormalizationOfKeeps k) (hCC : CentersOnCubesAndBlowups k) : GoodIdealOnSquareExists.LogBlowupPreservedByScalingMove k := by
   intro A B i ι _ v N hc I W w ζ z y₀ x σ _ τ hIst hWst hw hζ hres hz hy hx hLogBlowupPoint hτ hKz hMz hVz

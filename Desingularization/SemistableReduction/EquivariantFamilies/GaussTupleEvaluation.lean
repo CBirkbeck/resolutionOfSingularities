@@ -52,6 +52,7 @@ variable {k : Type u} {F : Type u} [Field k] [NormedField F] [IsUltrametricDist 
 
 theorem normValuation_apply (x : F) : normValuation F x = ‖x‖₊ := rfl
 
+omit [IsUltrametricDist F] in
 theorem eval₂_eq_sum_support {K : Type*} [Field K] [Algebra k K] (Q : K →ₐ[k] F) (b : Fin N → F)
     (p : MvPolynomial (Fin N) K) :
     eval₂ (Q : K →+* F) b p = ∑ d ∈ p.support, Q (p.coeff d) * ∏ i, b i ^ d i :=
@@ -88,6 +89,7 @@ section
 variable {k : Type u} {F : Type u} [Field k] [NormedField F] [IsUltrametricDist F] [Algebra k F]
   {N : ℕ}
 
+omit [IsUltrametricDist F] in
 theorem norm_sub_le_of_sameGraded {K : Type*} [Field K] [Algebra k K] {P Q : K →ₐ[k] F} (h : Desingularization.AbsorbingWords.SameGraded P Q) (c : K) :
     ‖Q c - P c‖ ≤ ‖P c‖ := by
   by_cases hc : c = 0
@@ -157,6 +159,7 @@ noncomputable def evalTupleInto {L M : IntermediateField k F} (hM1 : L ≤ M) {b
     (hM2 : ∀ i, b i ∈ M) : MvPolynomial (Fin N) L →+* M :=
   eval₂Hom ((IntermediateField.inclusion hM1 : L →ₐ[k] M) : L →+* M) fun i => ⟨b i, hM2 i⟩
 
+omit [IsUltrametricDist F] in
 theorem apply_evalTupleInto {L M : IntermediateField k F} (hM1 : L ≤ M) {b : Fin N → F}
     (hM2 : ∀ i, b i ∈ M) (χ : M →ₐ[k] F) (p : MvPolynomial (Fin N) L) :
     χ (evalTupleInto hM1 hM2 p) =

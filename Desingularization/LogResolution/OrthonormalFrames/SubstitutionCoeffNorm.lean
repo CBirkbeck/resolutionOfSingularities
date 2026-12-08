@@ -55,6 +55,7 @@ lemma norm_coeff_subst_le [Finite σ] {a : σ → MvPowerSeries τ E} (h0 : ∀ 
         mul_le_mul (hf d) (norm_coeff_prod_pow_le_one a ha d e) (norm_nonneg _) hC
     _ = C := mul_one C
 
+omit [IsUltrametricDist E] in
 lemma constantCoeff_subst_of_constantCoeff_eq_zero [Finite σ] {a : σ → MvPowerSeries τ E}
     (h0 : ∀ s, constantCoeff (a s) = 0) (f : MvPowerSeries σ E) :
     constantCoeff (subst a f) = constantCoeff f := by

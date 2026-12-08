@@ -23,6 +23,7 @@ theorem lift_definingEquation_mem_span_untiltGenerator {π : IdealSheaf k K} {U 
   rw [← Ideal.Quotient.eq_zero_iff_mem]
   exact IsFractionRing.injective (UntiltRing V P.ξ) (UntiltField V P.ξ) (by rw [hη, map_zero])
 
+omit [Fact (Nat.Prime p)] in
 theorem toQuotient_prod_coordinate_pow {π : IdealSheaf k K} {U : PointSpace k K} (c : ZariskiChart p π U) (a : Fin c.n → ℕ) (ha : ∀ i, i ∉ c.C.xs → a i = 0) :
     c.fch.ι (∏ i, c.xA i ^ a i) = Ideal.Quotient.mk _ (∏ i, c.C.coord i ^ a i) := by
   rw [map_prod, map_prod]

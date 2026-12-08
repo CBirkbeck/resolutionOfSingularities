@@ -47,6 +47,7 @@ section
 variable {k K K' : Type u} [CommRing k] [Field K] [Field K'] [Algebra k K] [Algebra K K'] [Algebra k K']
   [IsScalarTower k K K'] [FaithfulSMul k K] [FaithfulSMul k K']
 
+omit [FaithfulSMul k K'] in
 theorem spanIn_image_subset_radicalIn_pullToExtension (hv : VarietyProperties k) {X : PointSpace k K} (hX : IsNormalVariety X) {π J : IdealSheaf k K}
     (hcos : ∀ R ∈ X, π R ⊆ radicalIn R (J R)) {R' : Subalgebra k K'} (hl : IsLocalSubalgebra R') {Rx : Subalgebra k K}
     (hRx : Rx ∈ X) (hdx : Dominates (comapBase (K := K) R') Rx) :

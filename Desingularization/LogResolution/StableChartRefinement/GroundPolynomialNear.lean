@@ -21,6 +21,7 @@ theorem exists_mem_map_presentedFunction_eq [CompleteSpace Ω] [IsAlgClosed Ω] 
     ∃ h : F ((S.val : S →+* Ω).comp ψ) ∈ S, σ ⟨_, h⟩ = F ((σ : S →+* Ω).comp ψ) :=
   presentedFunction_mem_and_point_apply_eq C hG hT S hS σ hσ.1 hF ψ hψ.2 hl
 
+omit [IsUltrametricDist Ω] in
 theorem exists_surjective_groundPolynomial_near {L : Type u} [Field L] {γ : Subfield L} {R : Subring L} {e : ℕ} {κ' : Subfield Ω}
     (χ : MvPolynomial (Fin e) R →+* Ω) (h1 : ∀ r : R, (r : L) ∈ γ → χ (MvPolynomial.C r) ∈ κ')
     (h2 : ∀ z ∈ κ', ∃ r : R, (r : L) ∈ γ ∧ χ (MvPolynomial.C r) = z) :

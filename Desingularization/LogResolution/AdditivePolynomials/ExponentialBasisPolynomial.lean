@@ -10,6 +10,7 @@ section
 variable {p : ℕ} [Fact p.Prime] {κ A : Type u} [Field κ] [CharP κ p] [CommRing A] [Algebra κ A]
   [FiniteDimensional κ A] {L : ℕ → Submodule κ A} {K : ℕ}
 
+omit [Fact (Nat.Prime p)] [CharP κ p] in
 lemma exists_mvPolynomial_prodExpBasis_eq_eval : ∃ P : MvPolynomial (GradedBasisIndex L K) A, ∀ t, prodExpBasis p L K t = eval (fun i => algebraMap κ A (t i)) P := by
   refine ⟨∏ i, ∑ n ∈ Finset.range p, C ((((n.factorial : κ))⁻¹) • gradedBasisElem L K i ^ n) * X i ^ n, fun t => ?_⟩
   simp only [prodExpBasis, truncatedExp, map_prod, map_sum, map_mul, eval_C, map_pow, eval_X]

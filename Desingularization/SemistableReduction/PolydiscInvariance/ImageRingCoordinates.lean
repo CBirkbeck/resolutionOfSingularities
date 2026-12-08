@@ -34,6 +34,7 @@ theorem multiplicativelyIndependentValues_monomialCoord (hP : IsIsometricEmbeddi
   have := congrArg (fun t : ℝ≥0 => (t : ℝ)) ha
   simpa [NNReal.coe_prod, NNReal.coe_zpow, PullbackChart.normValuation_apply, hP.2] using this
 
+omit [IsUltrametricDist Ω] in
 theorem map_aeval {ι : Type} (t : ι → K) (p : MvPolynomial ι k) :
     aeval (fun i => P (t i)) p = P (aeval t p) := (MvPolynomial.comp_aeval_apply _ _ _).symm
 

@@ -33,6 +33,7 @@ variable {F : Type u} [NormedField F] [IsUltrametricDist F] [CompleteSpace F] [I
   [Algebra k F]
 variable (𝒜 : Atlas k K v)
 
+omit [IsUltrametricDist F] [CompleteSpace F] [IsAlgClosed F] in
 theorem exists_act_eq_mul_of_letterUnitDescends {e : ℕ} {ℓ : HenselianPointAction k v F e} {R : Subring K} {x ν : K}
     (h : LetterUnitDescends ℓ R x ν) :
     ∃ (c : R) (f' : (MvPolynomial (Fin e) R →+* F) → F), Desingularization.HenselianFunctions.IsHenselianFunctionWithResidue (Desingularization.HenselianFunctions.maximalIdealMvPolynomial v R e) f' 0 ∧

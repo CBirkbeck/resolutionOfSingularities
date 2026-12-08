@@ -9,6 +9,7 @@ variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos 
 section
 variable {K : Type u} [Field K] [Algebra k K]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem mulIdeal_eq_spanIn_mul {R : Subalgebra k K} {I J : IdealSheaf k K} {x y : K} (hI : I R = spanIn R {x}) (hJ : J R = spanIn R {y}) :
     mulIdeal I J R = spanIn R {x * y} := by
   have e := span_mulIdeal (le_refl R) I J
@@ -20,6 +21,7 @@ theorem mulIdeal_eq_spanIn_mul {R : Subalgebra k K} {I J : IdealSheaf k K} {x y 
   unfold spanIn
   rw [span_span, span_span, span_mul_span, Set.singleton_mul_singleton]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem powIdeal_eq_spanIn_pow {R : Subalgebra k K} {I : IdealSheaf k K} {g : K} (hI : I R = spanIn R {g}) (n : ℕ) :
     powIdeal I n R = spanIn R {g ^ n} := by
   unfold powIdeal
@@ -27,6 +29,7 @@ theorem powIdeal_eq_spanIn_pow {R : Subalgebra k K} {I : IdealSheaf k K} {g : K}
   unfold spanIn
   rw [span_span, span_pow, Set.singleton_pow]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isUnitIn_div_of_spanIn_eq {R : Subalgebra k K} {f p : K} (e : spanIn R {f} = spanIn R {p}) (hf : f ≠ 0) (hp : p ≠ 0) :
     IsUnitIn R (p / f) := by
   have h1 : p ∈ spanIn R {f} := by
@@ -43,6 +46,7 @@ theorem isUnitIn_div_of_spanIn_eq {R : Subalgebra k K} {f p : K} (e : spanIn R {
   · rw [inv_div, es, mul_div_assoc, div_self hp, mul_one]
     exact hs
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem idealNorm_principalIdeal (L : CommutativeAlgebraHypotheses k) {W : BirationalSpace k K} (hW : IsNormalSeparatedVariety W) {R₀ : Subalgebra k K} (h0 : R₀ ∈ W) {w : SeminormPoint k K}
     (hc : w.HasCenterOn R₀) {x : K} (hx : x ∈ R₀) : idealNorm W (principalIdeal x) w = w.v x := by
   obtain ⟨⟨g, hg, e⟩, -⟩ := L.valuation_point.norm (J := principalIdeal x) hW h0 hc (Set.finite_singleton x) (Set.singleton_nonempty x)
@@ -96,6 +100,7 @@ theorem isOnWall_of_isPrincipalAt (L : CommutativeAlgebraHypotheses k) (C : Orde
   · rw [← (pullback_pullbackIdeal_of_isCube L hc h0 hl' hd0 a).1, ef]
   · rw [← (pullback_pullbackIdeal_of_isCube L hc h0 hl' hd0 b).1, eg]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isOnWall_of_dominates (L : CommutativeAlgebraHypotheses k) (hc : IsCubeOneVariable A B i μ N) {M : ℕ} {a b : IdealSheaf k A.K} {R₀ R' R'' : Subalgebra k B.K}
     (h0 : R₀ ∈ B.space) (hl' : BirationalSubalgebras.IsLocalSubalgebra R') (hl'' : BirationalSubalgebras.IsLocalSubalgebra R'') (hd0 : Dominates R' R₀) (hd : Dominates R'' R')
     (ow : IsOnWall i A.space μ M a b R') : IsOnWall i A.space μ M a b R'' := by

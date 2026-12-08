@@ -17,6 +17,7 @@ variable (k : Type u) [Field k] (p : ℕ) [Fact p.Prime]
 
 variable {k p}
 
+omit [Fact (Nat.Prime p)] in
 theorem exists_pow_pow_mem_subground {K P : Type u} [Field K] [Algebra k K] [NormedField P] [IsUltrametricDist P] [Algebra k P]
     {η : K →ₐ[k] P} {n : ℕ} {t : Fin n → K} {j : ℕ} {hj : j + 1 ≤ n} (Y : DescentLevel p η t (j + 1) hj .flat) :
     ∀ m : Fin n, max j Y.sF ≤ (m : ℕ) → (m : ℕ) < Y.sF + Y.eF → (m : ℕ) ≠ j →
@@ -67,6 +68,7 @@ theorem fiberCloseToConstantOfRelativePBasis_of_fiberSystemEqSubstRestrictToFibe
   have h0 := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg (Ψ x - C (η x))
   exact (pow_le_of_le_one h0 (key.trans hρ.le) (pow_pos hp _).ne').trans (key.trans (le_max_left _ _))
 
+omit [Fact (Nat.Prime p)] in
 theorem anchorFlowCoeff_of_anchorStart_of_movingCoordMem (hA : FlowMovesApproxHomBounded k p) (hLay : LastCoordMemExactBasis k p) : NormSlopeLtOneOfRemovedCoord k p := by
   intro K P _ _ _ _ _ v G η n t s e' j hj hη hFr hsj Y hs he hkap F Δ hO hW W hmax hlt
   have hsj' : Y.sF ≤ j := le_of_max_le_right hmax
@@ -91,6 +93,7 @@ variable {K P : Type u} [Field K] [Algebra k K] [NormedField P] [IsUltrametricDi
   {Y : DescentLevel p η t (j + 1) hj .flat} {W : Desingularization.LogResolution.ArtinSchreierFlows.LineFlow Y}
 
 open Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition in
+omit [Fact (Nat.Prime p)] in
 theorem startEmbedding_eq_of_flow_eq_C (Z : Desingularization.LogResolution.ArtinSchreierFlows.FlowStartData W) (x : Y.T.K') (hx : W.ψ x = PowerSeries.C x) :
     Z.κ x = Z.E.i x := by
   have hmem : Z.E.i (x : P) ∈ Z.N₀ := by
@@ -105,6 +108,7 @@ theorem startEmbedding_eq_of_flow_eq_C (Z : Desingularization.LogResolution.Arti
   rw [h1]; exact Z.Z.cst c f rfl
 
 open Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition in
+omit [Fact (Nat.Prime p)] in
 theorem norm_startEmbedding_sub_le (Z : Desingularization.LogResolution.ArtinSchreierFlows.FlowStartData W) (x : Y.T.K') {ρ : ℝ} (hρ : 0 ≤ ρ)
     (hx : ∀ m, 0 < m → ‖PowerSeries.coeff m (W.ψ x)‖ ≤ ρ) :
     ‖Z.κ x - Z.E.i x‖ ≤ ρ := by
@@ -230,6 +234,7 @@ theorem leafAnchor_of_anchorStart_of_orthonormalFlat (hA : FlowMovesApproxHomBou
   exact ⟨Desingularization.LogResolution.DeckTransformations.GroundFieldApproximation.mk A.kap A.e A.s A.pb A.fg hkt A.a A.kst _ _ s0' ss' hpb A.fin htr al' hle' has0 ρ' ρ'
     hρ'lt hρ'lt (fun b => hlnk _) hlnk A.kapq_le A.kst_le_kap, rfl, fun c hc hc' => rfl, hnotj⟩
 
+omit [Fact (Nat.Prime p)] in
 theorem orthonormalFlat_of_orthonormality (hO : Desingularization.LogResolution.DeckTransformations.ForallOrthonormal k p) : FlatLevelOrthonormalOverUnitBall k p := by
   intro K P _ _ _ _ _ v G η n t s e' j hj hη hFr hsj Y hs he hkap
   exact hO K P η n 0 (j + 1) (n - (j + 1)) Y.T

@@ -10,6 +10,7 @@ variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 section
 variable {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {T : B.K} {N : ℕ}
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_dominates_map_of_isOneVariableCube (hcube : IsOneVariableCube A B i T N) : ∀ R' ∈ B.space, ∃ R₀ ∈ A.space, Desingularization.LogRegularModels.Dominates R' (R₀.map i) := by
   intro R' hR'
   have h := hcube.X_eq
@@ -22,12 +23,15 @@ theorem isDeterminedBelow_pullAlong_of_isOneVariableCube (L : LocalAlgebraInputs
     (g : Desingularization.LogRegularModels.IdealSheaf k A.K) : IsDeterminedBelow B.space (pullAlong i A.space g) z :=
   isDeterminedBelow_pullAlong L.var A.F.var (exists_dominates_map_of_isOneVariableCube hcube) (fun _ hR' => isLocalSubalgebra_of_mem_of_isNormalVariety L.base L.var B.F.var hR') hz g
 
+omit [Desingularization.PerfectBaseField k] in
 theorem mem_monomials_boundaryIdeal_of_isOneVariableCube (Fm : CubeTorusBallProperties k) (hcube : IsOneVariableCube A B i T N) : ∀ R' ∈ B.space, T ∈ Desingularization.LogRegularModels.monomials B.F.π R' :=
   ((Fm.cubeProperties _ _ _ _ _ _ hcube).2.2.2.2.2.1 ()).2
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isStable_principalIdeal_of_isOneVariableCube (Fm : CubeTorusBallProperties k) (hcube : IsOneVariableCube A B i T N) : B.IsStable (principalIdeal T) :=
   ((Fm.cubeProperties _ _ _ _ _ _ hcube).2.2.2.2.2.1 ()).1
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isStable_pullAlong_of_isOneVariableCube (Fm : CubeTorusBallProperties k) (hcube : IsOneVariableCube A B i T N) {g : Desingularization.LogRegularModels.IdealSheaf k A.K} (hg : A.IsStable g) :
     B.IsStable (pullAlong i A.space g) :=
   (Fm.cubeProperties _ _ _ _ _ _ hcube).2.2.2.1 g hg
@@ -84,9 +88,11 @@ theorem isPrincipalAt_of_mem_normalizedBlowup_roundIdeal (L : LocalAlgebraInputs
   refine ⟨(hpull _ (hE _)).1 hps, (hpull _ (hE _)).1 hpa, (hpull _ (hE _)).1 hpb, (hpull _ (hE _)).1 hpc,
     (hpull _ (isDeterminedBelow_addIdeal (isDeterminedBelow_mulIdeal (isDeterminedBelow_principalIdeal _ _ _) (hE _)) (hE _))).1 hwall⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem spanIn_subset_spanIn_of_subset {R : Subalgebra k B.K} {S S' : Set B.K} (h : S ⊆ Desingularization.LogRegularModels.spanIn R S') : Desingularization.LogRegularModels.spanIn R S ⊆ Desingularization.LogRegularModels.spanIn R S' :=
   spanIn_subset (S := Submodule.span R S') h
 
+omit [Desingularization.PerfectBaseField k] in
 theorem ne_zero_of_pullAlong_eq_spanIn_singleton (L : LocalAlgebraInputs k) (hcube : IsOneVariableCube A B i T N) {g : Desingularization.LogRegularModels.IdealSheaf k A.K} (hg : Desingularization.LogRegularModels.IsCoherentIdeal A.space g)
     {z R₀} (hR₀ : R₀ ∈ A.space) (hzl : BirationalAlgebra.IsLocalSubalgebra z) (h₀ : Desingularization.LogRegularModels.Dominates z (R₀.map i)) {f : B.K}
     (hf : pullAlong i A.space g z = Desingularization.LogRegularModels.spanIn z {f}) : f ≠ 0 := by
@@ -99,6 +105,7 @@ theorem ne_zero_of_pullAlong_eq_spanIn_singleton (L : LocalAlgebraInputs k) (hcu
   rw [mul_zero, map_eq_zero_iff i (RingHom.injective i.toRingHom)] at h
   exact hx0 h
 
+omit [Desingularization.PerfectBaseField k] in
 theorem mulIdeal_principalIdeal_pow_pullAlong_eq {z : Subalgebra k B.K} {b : Desingularization.LogRegularModels.IdealSheaf k A.K} {g : B.K} (M : ℕ) (hg : pullAlong i A.space b z = Desingularization.LogRegularModels.spanIn z {g}) :
     mulIdeal (principalIdeal (T ^ M)) (pullAlong i A.space b) z = Desingularization.LogRegularModels.spanIn z {T ^ M * g} := by
   unfold mulIdeal principalIdeal; rw [hg, spanIn_mul_spanIn, Set.singleton_mul_singleton]
@@ -143,6 +150,7 @@ theorem isOnWall_iff (L : LocalAlgebraInputs k) (Fm : CubeTorusBallProperties k)
         ((spanIn_mono Set.subset_union_left).trans h1)
     exact isUnitIn_div_of_spanIn_singleton_eq hf0 (mul_ne_zero (pow_ne_zero _ hT0) hg0) e
 
+omit [Desingularization.PerfectBaseField k] in
 theorem dominates_top_map_top {K K' : Type u} [Field K] [Algebra k K] [Field K'] [Algebra k K'] (j : K →ₐ[k] K') :
     Desingularization.LogRegularModels.Dominates (⊤ : Subalgebra k K') ((⊤ : Subalgebra k K).map j) := by
   refine ⟨le_top, fun x hx => ⟨trivial, ?_⟩⟩

@@ -7,6 +7,7 @@ namespace Desingularization.LogResolution.ArtinSchreierFlows.HasseDerivativeAlon
 section
 variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P]
 
+omit [IsUltrametricDist P] in
 lemma coeffNormLeOne_X_and_constantCoeff_X (s : Fin j ≃ Fin j) (m : Fin j) :
     CoeffNormLeOne (X (s m) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) ∧ constantCoeff (X (s m) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = 0 := by
   refine ⟨fun I => ?_, by simp⟩
@@ -20,6 +21,7 @@ lemma isCoeffwiseInjectiveSubst_X_swap (a b : Fin j) :
     (coeffNormLeOne_X_and_constantCoeff_X (Equiv.swap a b)) (coeffNormLeOne_X_and_constantCoeff_X (Equiv.swap a b)) fun m => ?_
   rw [subst_X (hasSubst_of_coeffNormLeOne _ (coeffNormLeOne_X_and_constantCoeff_X (Equiv.swap a b))), Equiv.swap_apply_self]
 
+omit [IsUltrametricDist P] in
 lemma exists_smul_coeffNormLeOne (onto : ∀ r : ℝ, 0 ≤ r → ∃ a : P, ‖a‖ = r) {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) :
     ∃ a : P, a ≠ 0 ∧ CoeffNormLeOne (a • f) := by
   obtain ⟨C, hC⟩ := hf

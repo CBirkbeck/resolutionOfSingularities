@@ -32,8 +32,10 @@ def integralSubring : Subring U.O where
     change ‖MvPowerSeries.coeff I (-(a : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P))‖ ≤ 1
     rw [map_neg, norm_neg]; exact ha I
 
+omit [IsUltrametricDist P] in
 lemma isBounded_of_isIntegral {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (h : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs f) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f := ⟨1, h⟩
 
+omit [IsUltrametricDist P] in
 lemma supNorm_le_one_of_isIntegral {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (h : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs f) : Desingularization.NonarchimedeanAnalysis.supNorm f ≤ 1 := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le zero_le_one h
 
 noncomputable def constantCoeffResidue : integralSubring U →+* Desingularization.NonarchimedeanAnalysis.NormResidueField P where

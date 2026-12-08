@@ -61,6 +61,7 @@ namespace Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRe
 namespace NearestRoot
 variable {Ω : Type u} [Field Ω] [IsAlgClosed Ω]
 
+omit [IsAlgClosed Ω] in
 theorem rationalRank_residueTrdeg_eq_of_isIntegral {κ : Subfield Ω} {w : Valuation Ω ℝ≥0} (A B : IntermediateField κ Ω) (hAB : A ≤ B)
     (hint : ∀ x ∈ B, IsIntegral A x) (htriv : IsTriviallyValued w κ) :
     Desingularization.rationalRank (Desingularization.restrict w B) = Desingularization.rationalRank (Desingularization.restrict w A) ∧ Desingularization.residueTrdeg κ (Desingularization.restrict w B) = Desingularization.residueTrdeg κ (Desingularization.restrict w A) := by

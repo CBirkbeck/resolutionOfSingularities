@@ -17,6 +17,7 @@ lemma pow_ne_of_not_mem_fieldRange {ι : M →ₐ[k] M'} {z : M'} {f : M} (hz : 
     exact this h1
   exact hzE (h2 ▸ b.2)
 
+omit [CharP M' p] in
 lemma isIntegral_of_pow_eq {ι : M →ₐ[k] M'} {z : M'} {f : M} (hz : z ^ p = ι f) :
     IsIntegral ι.fieldRange z := by
   have hp0 : 0 < p := (Fact.out : p.Prime).pos

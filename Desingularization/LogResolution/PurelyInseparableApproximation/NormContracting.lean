@@ -6,6 +6,7 @@ variable {E : Type u} [NormedField E] [IsUltrametricDist E] (K' : Subfield E)
 
 def IsNormContracting (f : E →ₗ.[K'] K') : Prop := ∀ x : f.domain, ‖(f x : E)‖ ≤ ‖(x : E)‖
 
+omit [IsUltrametricDist E] in
 theorem exists_upperBound_isNormContracting (c : Set (E →ₗ.[K'] K')) (hcs : c ⊆ {f | IsNormContracting K' f}) (hch : IsChain (· ≤ ·) c)
     (y : E →ₗ.[K'] K') (hy : y ∈ c) : ∃ ub ∈ {f | IsNormContracting K' f}, ∀ z ∈ c, z ≤ ub := by
   have cne : c.Nonempty := ⟨y, hy⟩
@@ -50,6 +51,7 @@ theorem exists_norm_sub_le_of_sphericallyComplete (hK : Desingularization.Absorb
   rw [Metric.mem_closedBall, Subtype.dist_eq, dist_eq_norm] at this
   exact this
 
+omit [IsUltrametricDist E] in
 theorem isNormContracting_supSpanSingleton (f : E →ₗ.[K'] K') (hf : IsNormContracting K' f) (x : E) (hx : x ∉ f.domain) (t : K')
     (ht : ∀ u : f.domain, ‖(t : E) - (f u : E)‖ ≤ ‖x - u‖) :
     IsNormContracting K' (f.supSpanSingleton x t hx) := by

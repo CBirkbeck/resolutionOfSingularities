@@ -47,6 +47,7 @@ variable {p : ℕ} [Fact p.Prime] {T : K''} {E : Subalgebra k K''} {r : ℕ} {f 
 
 def weightZeroCharacterProducts : Set K'' := {z | ∃ e ∈ weightZeroPart (K' := K') E, ∃ a ∈ torificChartMonoid (positiveOrthant H.s) H.wt g, z = e * H.χ a}
 
+omit [FaithfulSMul k K''] in
 theorem mem_span_weightZeroCharacterProducts_of_mem : ∀ x ∈ monomialChart H g, x ∈ Submodule.span k (weightZeroCharacterProducts H g) := by
   set M := Submodule.span k (weightZeroCharacterProducts H g) with hM
   have hmul : ∀ a b, a ∈ M → b ∈ M → a * b ∈ M := by
@@ -128,10 +129,12 @@ variable {r₀ f₀ : ℕ} (ψ : H.wt.ker ≃+ (Fin r₀ → ℤ) × (Fin f₀ �
 
 def KernelChartMonoidSplits : Prop := ∀ x : H.wt.ker, (x : ExponentLattice H.s H.cc) ∈ torificChartMonoid (positiveOrthant H.s) H.wt g ↔ (ψ x).1 ∈ Q₀ ∧ ∀ j, 0 ≤ (ψ x).2 j
 
+omit [FaithfulSMul k K''] in
 theorem coe_symm_fst_mem_torificChartMonoid (hmem : KernelChartMonoidSplits H g ψ Q₀) {q : Fin r₀ → ℤ} (hq : q ∈ Q₀) :
     ((ψ.symm (q, 0) : H.wt.ker) : ExponentLattice H.s H.cc) ∈ torificChartMonoid (positiveOrthant H.s) H.wt g := by
   rw [hmem]; simp [hq]
 
+omit [FaithfulSMul k K''] in
 theorem coe_symm_single_mem_torificChartMonoid (hmem : KernelChartMonoidSplits H g ψ Q₀) (j : Fin f₀) :
     ((ψ.symm (0, Pi.single j 1) : H.wt.ker) : ExponentLattice H.s H.cc) ∈ torificChartMonoid (positiveOrthant H.s) H.wt g := by
   rw [hmem]; simp only [AddEquiv.apply_symm_apply]
@@ -140,6 +143,7 @@ theorem coe_symm_single_mem_torificChartMonoid (hmem : KernelChartMonoidSplits H
   · subst h; simp
   · simp [h]
 
+omit [FaithfulSMul k K''] in
 theorem weightZeroCharacter_symm_fst_mem_adjoin {F : Set K'} (G : Set (Fin r₀ → ℤ)) (hG : AddSubmonoid.closure G = Q₀)
     (hF : ∀ q ∈ G, weightZeroCharacter H (ψ.symm (q, 0)) ∈ F) {q : Fin r₀ → ℤ} (hq : q ∈ Q₀) :
     weightZeroCharacter H (ψ.symm (q, 0)) ∈ Algebra.adjoin k F := by

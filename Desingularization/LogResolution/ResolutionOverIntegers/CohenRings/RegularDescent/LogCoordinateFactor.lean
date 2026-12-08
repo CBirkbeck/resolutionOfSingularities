@@ -51,6 +51,7 @@ noncomputable def logCoordFactor (C : StrictLogChart p n S) (C' : StrictLogChart
     (J' : S' →+* MvPowerSeries (Fin n') (WittVector p O)) (i : Fin n) : MvPowerSeries (Fin n') (WittVector p O) :=
   (∏ l, (1 + X l) ^ L.a i l) * (algebraMap (WittVector p O) _ (Ring.inverse (j' (L.u i))) * J' (L.u i))
 
+omit [CharP O p] [PerfectRing O p] in
 theorem constantCoeff_logCoordFactor (C : StrictLogChart p n S) (C' : StrictLogChart p n' S') (L : LogLift p C C')
     (j' : S' →+* WittVector p O) (J' : S' →+* MvPowerSeries (Fin n') (WittVector p O))
     (hJ' : IsFormalExpansionMap C' j' J') (i : Fin n) : constantCoeff (logCoordFactor C C' L j' J' i) = 1 := by
@@ -61,6 +62,7 @@ theorem constantCoeff_logCoordFactor (C : StrictLogChart p n S) (C' : StrictLogC
     RingHom.id_apply, constantCoeff_C]
   exact Ring.inverse_mul_cancel _ hu
 
+omit [CharP O p] [PerfectRing O p] in
 theorem formalExpansion_prod_coord_pow (C' : StrictLogChart p n' S') (j' : S' →+* WittVector p O)
     (J' : S' →+* MvPowerSeries (Fin n') (WittVector p O)) (hJ' : IsFormalExpansionMap C' j' J') (a : Fin n' → ℕ)
     (ha : ∀ l, l ∉ C'.xs → a l = 0) :

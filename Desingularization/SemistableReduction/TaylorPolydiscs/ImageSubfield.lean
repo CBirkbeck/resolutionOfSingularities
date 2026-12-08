@@ -10,6 +10,7 @@ variable {k L P : Type u} [Field k] [Field L] [Algebra k L] [NormedField P] [IsU
 section
 variable (Ψ : L →ₐ[k] MvPowerSeries (Fin m) P)
 
+omit [IsUltrametricDist P] in
 lemma mul_mem_tensorSpan {x y : MvPowerSeries (Fin m) P} (hx : x ∈ tensorSpan Ψ) (hy : y ∈ tensorSpan Ψ) : x * y ∈ tensorSpan Ψ := by
   have := Submodule.mul_mem_mul hx hy
   rw [tensorSpan, Submodule.span_mul_span] at this
@@ -17,8 +18,10 @@ lemma mul_mem_tensorSpan {x y : MvPowerSeries (Fin m) P} (hx : x ∈ tensorSpan 
   rintro _ ⟨_, ⟨a, rfl⟩, _, ⟨b, rfl⟩, rfl⟩
   exact ⟨a * b, map_mul Ψ a b⟩
 
+omit [IsUltrametricDist P] in
 lemma one_mem_tensorSpan : (1 : MvPowerSeries (Fin m) P) ∈ tensorSpan Ψ := Submodule.subset_span ⟨1, map_one Ψ⟩
 
+omit [IsUltrametricDist P] in
 lemma apply_mem_tensorSpan (h : L) : Ψ h ∈ tensorSpan Ψ := Submodule.subset_span ⟨h, rfl⟩
 
 noncomputable def tensorSpectrumSubalgebra : Subalgebra P (MvPowerSeries (Fin m) P) :=

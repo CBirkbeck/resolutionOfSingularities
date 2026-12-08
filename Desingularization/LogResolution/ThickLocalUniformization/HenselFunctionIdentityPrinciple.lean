@@ -13,6 +13,7 @@ section
 variable {p : ℕ} [hp : Fact p.Prime] {K : Type u} [Field K] [CharP K p] {v : Valuation K ℝ≥0} {R : Subring K} {D : ℕ}
   {t : Fin D → K}
 
+omit [CharP K p] in
 theorem exists_pos_mul_valuation_pow_le_sum_pMonomial (h : IsThickPBasisRing p v R t) : ∃ c : ℝ≥0, 0 < c ∧ ∀ (a : (Fin D → Fin p) → K) I,
     c * v (a I) ^ p ≤ v (∑ J, pMonomial p t J * a J ^ p) := by
   classical
@@ -143,6 +144,7 @@ theorem completionExtensionInjective : CompletionExtensionInjective.{u} := by
 namespace AdmissibleGaussIdeals
 variable {K F : Type u} [Field K] [NormedField F] [IsUltrametricDist F] {v : Valuation K ℝ≥0} {R : Subring K}
 
+omit [IsUltrametricDist F] in
 theorem isAdmissible_comp_subtype (hR : R ≤ v.integer) (P : K →+* F) (hP : ∀ f, ‖P f‖₊ = v f) (m : Ideal R) (hm : ∀ r, r ∈ m ↔ v (r : K) < 1) :
     IsAdmissible m (P.comp R.subtype) := by
   refine ⟨fun a => ?_, fun a ha => ?_⟩

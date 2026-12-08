@@ -28,10 +28,12 @@ def componentwiseSeqHom (hc : ScaledUltralimitData H t U K Rg π) (hc' : ScaledU
       show ‖ι n (evalRingHom Rg n x)‖ ≤ _
       rw [hι]; exact hC n⟩
 
+omit [∀ n, IsUltrametricDist (H n)] [∀ n, IsUltrametricDist (H' n)] [IsUltrametricDist K] [IsUltrametricDist K'] in
 lemma evalRingHom_componentwiseSeqHom (hc : ScaledUltralimitData H t U K Rg π) (hc' : ScaledUltralimitData H' t U K' Rg' π') (ι : ∀ n, H n →+* H' n)
     (hι : ∀ n x, ‖ι n x‖ = ‖x‖) (x : Rg) (n : ℕ) :
     evalRingHom Rg' n (componentwiseSeqHom hc hc' ι hι x) = ι n (evalRingHom Rg n x) := rfl
 
+omit [∀ n, IsUltrametricDist (H n)] [∀ n, IsUltrametricDist (H' n)] [IsUltrametricDist K] [IsUltrametricDist K'] in
 lemma norm_proj_componentwiseSeqHom (hc : ScaledUltralimitData H t U K Rg π) (hc' : ScaledUltralimitData H' t U K' Rg' π') (ι : ∀ n, H n →+* H' n)
     (hι : ∀ n x, ‖ι n x‖ = ‖x‖) (x : Rg) : ‖π' (componentwiseSeqHom hc hc' ι hι x)‖ = ‖π x‖ := by
   refine tendsto_nhds_unique (hc'.lim (componentwiseSeqHom hc hc' ι hι x)) ?_
@@ -133,6 +135,7 @@ noncomputable def evalLiftedCoeffsSeq (hc : ScaledUltralimitData H t U K Rg π) 
     (hT : ∀ n x, ‖T n x‖ = ‖x‖) (f : MvPolynomial σ (Desingularization.NonarchimedeanAnalysis.NormResidueField M)) (y : σ → Rg) : Rg :=
   ∑ d ∈ f.support, valuationSubringHom hc T hT (residueLift K1 himm (f.coeff d)) * ∏ i ∈ d.support, y i ^ d i
 
+omit [∀ n, IsUltrametricDist (H n)] [IsUltrametricDist K] in
 lemma evalRingHom_evalLiftedCoeffsSeq (hc : ScaledUltralimitData H t U K Rg π) (T : ∀ n, M →+* H n)
     (hT : ∀ n x, ‖T n x‖ = ‖x‖) (f : MvPolynomial σ (Desingularization.NonarchimedeanAnalysis.NormResidueField M)) (y : σ → Rg) (n : ℕ) :
     evalRingHom Rg n (evalLiftedCoeffsSeq K1 himm hc T hT f y) = evalLiftedCoeffs K1 himm (T n) f (fun i => evalRingHom Rg n (y i)) := by

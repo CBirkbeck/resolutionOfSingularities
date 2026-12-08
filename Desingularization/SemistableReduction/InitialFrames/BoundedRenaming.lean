@@ -14,6 +14,7 @@ noncomputable def rename (f : MvPowerSeries σ P) : MvPowerSeries τ P := subst 
 lemma hasSubst_X_comp : HasSubst (fun s => (X (e s) : MvPowerSeries τ P)) :=
   hasSubst_of_constantCoeff_zero (fun s => constantCoeff_X _)
 
+omit [Finite σ] in
 lemma prod_X_pow_eq_monomial_mapDomain (d : σ →₀ ℕ) :
     (d.prod fun s k => (X (e s) : MvPowerSeries τ P) ^ k) = monomial (Finsupp.mapDomain e d) 1 := by
   classical
@@ -88,6 +89,7 @@ end
 section
 variable {n : ℕ} {F : Type u} [NormedField F] [IsUltrametricDist F] [CompleteSpace F]
 
+omit [IsUltrametricDist F] [CompleteSpace F] in
 lemma evalAt_zero (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n F) : Desingularization.NonarchimedeanAnalysis.evalTsum (0 : Fin n → F) f = constantCoeff f := by
   classical
   unfold Desingularization.NonarchimedeanAnalysis.evalTsum

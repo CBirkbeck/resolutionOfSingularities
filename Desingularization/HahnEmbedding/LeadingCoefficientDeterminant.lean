@@ -7,6 +7,7 @@ namespace AdditivePolynomialParametrization
 variable {κ : Type*} [Field κ] [IsAlgClosed κ] {p : ℕ} [hp : Fact p.Prime] [CharP κ p]
   {G : Type*} [Group G] {e : ℕ}
 
+omit [IsAlgClosed κ] in
 lemma characterDegree_C (c : Fin e → κ) : characterDegree (fun l => C (c l)) = 0 :=
   Nat.eq_zero_of_le_zero (Finset.sup_le fun l _ => by simp)
 

@@ -8,6 +8,7 @@ open Desingularization.SemistableReduction.AlgClosedValuedFields Desingularizati
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] {j : ℕ}
 
+omit [IsUltrametricDist P] in
 lemma eval_zero_eq_constantCoeff (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : Desingularization.NonarchimedeanAnalysis.evalTsum (0 : Fin j → P) f = constantCoeff f := by
   classical
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_eq, tsum_eq_single 0]
@@ -20,6 +21,7 @@ lemma eval_zero_eq_constantCoeff (f : Desingularization.NonarchimedeanAnalysis.P
       exact Finset.prod_eq_zero (Finsupp.mem_support_iff.2 hm) (by simp [hm])
     rw [this, mul_zero]
 
+omit [IsUltrametricDist P] in
 lemma det_ne_zero_of_constantCoeff_jacobian_ne_zero {β : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (h : constantCoeff (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian β) ≠ 0) :
     (Matrix.of fun a b => coeff (Finsupp.single b 1) (β a)).det ≠ 0 := by
   have e : constantCoeff (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian β) = (Matrix.of fun a b => coeff (Finsupp.single b 1) (β a)).det := by

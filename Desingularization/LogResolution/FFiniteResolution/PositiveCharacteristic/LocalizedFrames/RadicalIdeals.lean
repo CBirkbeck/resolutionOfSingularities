@@ -40,6 +40,7 @@ def radicalDenomIdeal {A : LocalizedFrame k} (s g₁ g₂ : IdealSheaf k A.K) (�
   rangeSum (denomTerm D (fun n => partialDegreeSum d ν - d n) s g₂ (radicalSumIdeal s g₁ g₂ ν D d) ν ν.factorial) ν
 end
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 lemma isStable_rangeSum (C : OrderCalculus k) {A : LocalizedFrame k} {t : ℕ → IdealSheaf k A.K} (ht : ∀ n, A.IsStable (t n)) : ∀ N, A.IsStable (rangeSum t N)
   | 0 => ht 0
   | N + 1 => ((C.see.st A).2.2 _ _ (isStable_rangeSum C ht N) (ht (N + 1))).2.1
@@ -55,8 +56,10 @@ lemma isMaxOfRange_idealNorm_rangeSum (L : CommutativeAlgebraHypotheses k) (C : 
 section
 variable {A : LocalizedFrame k} {s W' g₁ g₂ : IdealSheaf k A.K} {ν : ℕ} {D : ℕ → IdealSheaf k A.K} {d : ℕ → ℕ}
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 lemma isStable_mulIdeal (C : OrderCalculus k) {A : LocalizedFrame k} {a b : IdealSheaf k A.K} (ha : A.IsStable a) (hb : A.IsStable b) : A.IsStable (mulIdeal a b) :=
   ((C.see.st A).2.2 _ _ ha hb).1
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 lemma isStable_powIdeal (C : OrderCalculus k) {A : LocalizedFrame k} {a : IdealSheaf k A.K} (ha : A.IsStable a) (n : ℕ) : A.IsStable (powIdeal a n) :=
   ((C.see.st A).2.2 _ _ ha ha).2.2 n
 
@@ -82,6 +85,7 @@ lemma idealNorm_mulIdeal_powIdeal_eq_maxDerivNorm (L : CommutativeAlgebraHypothe
   conv_rhs => rw [this, pow_add]
   ring
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 lemma idealNorm_nonneg (L : CommutativeAlgebraHypotheses k) {J : IdealSheaf k A.K} (hJ : A.IsStable J) {x : A.Point} (hx : x ∈ A.F.tube A.space) : 0 ≤ A.idealNorm J x :=
   (L.valuation_point.norm_ops A.F.var hJ.1.1 hJ.1.1 hx.2.2).2.2.2.2.1
 
@@ -93,6 +97,7 @@ lemma idealNorm_sumTerm (L : CommutativeAlgebraHypotheses k) (C : OrderCalculus 
   rw [(idealNorm_mulIdeal_addIdeal_powIdeal_integralClosureIdeal L (isStable_mulIdeal_powIdeal C S n) (isStable_mulIdeal C (isStable_powIdeal C S.h1 n) (isStable_powIdeal C S.h2 _)) hx).1, idealNorm_mulIdeal_powIdeal_eq_maxDerivNorm L C S hx hG hn,
     (idealNorm_mulIdeal_addIdeal_powIdeal_integralClosureIdeal L (isStable_powIdeal C S.h1 n) (isStable_powIdeal C S.h2 _) hx).1, (idealNorm_mulIdeal_addIdeal_powIdeal_integralClosureIdeal L S.h1 S.h1 hx).2.2.1, (idealNorm_mulIdeal_addIdeal_powIdeal_integralClosureIdeal L S.h2 S.h2 hx).2.2.1]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 lemma maxDerivNorm_nonneg_and_ballSup_eq_sup (C : OrderCalculus k) (S : RadicalHypotheses A s W' g₁ g₂ ν D d) {x : A.Point} (hx : x ∈ A.F.tube A.space) (hG : IsLogRegularAtCenter A.F s x) :
     (∀ n, 0 ≤ maxDerivNorm A.F s W' n x) ∧ (∀ n, maxDerivNorm A.F s W' n x ≤ maxDerivNorm A.F s W' ν x) ∧ 0 < maxDerivNorm A.F s W' 0 x ∧
     ∀ r, 0 ≤ r → r ≤ 1 → (∀ n, maxDerivNorm A.F s W' n x * r ^ n ≤ ballSup A.F s W' r x) ∧

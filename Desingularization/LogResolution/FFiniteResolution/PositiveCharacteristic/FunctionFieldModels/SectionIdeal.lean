@@ -16,6 +16,7 @@ theorem mem_stalkSubalgebra_of_isIntegral (hV : IsNormalSeparatedVariety M.space
   rw [e] at hz ⊢
   exact Desingularization.LogResolution.FFiniteRings.PDegree.CubeVariables.ResolutionPredicates.mem_localizationAt_of_isIntegral hP (hs B hB).2.2 z hz
 
+omit [IsIntegral S] in
 theorem exists_isAffineOpen_mem (x : S) : ∃ U : S.Opens, IsAffineOpen U ∧ x ∈ U := by
   obtain ⟨_, ⟨V, hV, rfl⟩, hxV, -⟩ :=
     S.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ x) isOpen_univ

@@ -14,9 +14,11 @@ namespace Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModifi
 variable (p : Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.CohenPowerSeriesBase.{u}) [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))]
 variable {K : Type u} [Field K] [Algebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K] [FaithfulSMul (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K]
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) K] in
 theorem dominates_trans {R1 R2 R3 : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K} (h12 : Dominates R1 R2) (h23 : Dominates R2 R3) :
     Dominates R1 R3 := ⟨h23.1.trans h12.1, h23.2.trans h12.2⟩
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] in
 theorem pullback_eq_spanIn_of_dominates {X : PointSpace (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K} (hX : IsNormalVariety X) (π : IdealSheaf (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K)
     {R' R₀ : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K} (hloc : IsLocalSubalgebra R') (hR₀ : R₀ ∈ X) (hd : Dominates R' R₀) :
     pullback X π R' = spanIn R' (π R₀) := by
@@ -30,6 +32,7 @@ theorem pullback_eq_spanIn_of_dominates {X : PointSpace (Desingularization.LogRe
   · intro hf
     exact ⟨R₀, hR₀, hd, hf⟩
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) K] in
 theorem exists_pow_mem_spanIn_of_singleton_subset_radicalIn {R' : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K} {P I : Set K} {g : K} (hP : P = spanIn R' {g})
     (hrad : P ⊆ radicalIn R' I) : ∃ n : ℕ, ∀ h ∈ P, h ^ n ∈ spanIn R' I := by
   have hg : g ∈ P := by

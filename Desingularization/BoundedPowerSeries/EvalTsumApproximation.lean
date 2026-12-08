@@ -8,6 +8,7 @@ section
 variable {k M P : Type u} [Field k] [Field M] [Algebra k M] [NormedField P] [IsUltrametricDist P]
   [CompleteSpace P] [Algebra k P] {m : ℕ}
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma eq_of_forall_norm_sub_le {x y : P} (h : ∀ ε : ℝ, 0 < ε → ‖x - y‖ ≤ ε) : x = y := by
   by_contra hne
   have hpos : 0 < ‖x - y‖ := norm_pos_iff.2 (sub_ne_zero.2 hne)

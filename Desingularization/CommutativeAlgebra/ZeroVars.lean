@@ -11,6 +11,7 @@ variable {R : Type v} [CommRing R] {σ : Type} [Fintype σ] [DecidableEq σ] (P 
 noncomputable def zeroVars (F : MvPowerSeries σ R) : MvPowerSeries σ R :=
   fun N => if (∀ i, P i → N i = 0) then coeff N F else 0
 
+omit [DecidableEq σ] in
 theorem coeff_zeroVars (F : MvPowerSeries σ R) (N : σ →₀ ℕ) :
     coeff N (zeroVars P F) = if (∀ i, P i → N i = 0) then coeff N F else 0 := rfl
 

@@ -39,6 +39,7 @@ theorem isOpenSubspace_jacobianGoodLocus (hV : NormalVarietyProperties k) (hI : 
 
 variable [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isStrictlyStable_extendByClosure_badLocusIdeal (hV : NormalVarietyProperties k) (hI : CoherentIdealProperties k) (hS : SncLogCoordProperties k) (hJS : JacobianFailureLocusIsStable k) (hSt : StrictlyStableProperties k) (hM : MonomialIdealProperties k)
     (A : LocalizedFrame k) {ξ : Subalgebra k A.K} (hξX : ξ ∈ A.space) (hξt : ξ ≠ ⊤) (hcl : IsStrictlyStable A.c (closureIdeal ξ)) (c : ℕ) :
     IsStrictlyStable A.c (Desingularization.LogRegularModels.extendByClosure (boundaryFreeLocus A) (badLocusIdeal A ξ c)) := by

@@ -14,6 +14,7 @@ namespace Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModifi
 section
 variable {k K : Type u} [CommRing k] [IsNoetherianRing k] [Field K] [Algebra k K]
 
+omit [IsNoetherianRing k] in
 theorem exists_isNormalAffineChart_of_mem {X : PointSpace k K} (hX : IsNormalVariety X) {R0 : Subalgebra k K} (h : R0 ∈ X) :
     ∃ A, Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsNormalAffineChart A ∧ R0 ∈ spec A ∧ spec A ⊆ X := by
   obtain ⟨⟨s, -, -, hch, hXe⟩, -⟩ := hX
@@ -28,6 +29,7 @@ theorem isLocalSubalgebra_of_mem {X : PointSpace k K} (hX : IsNormalVariety X) {
   obtain ⟨A, -, hRA, -⟩ := exists_isNormalAffineChart_of_mem hX h
   exact ((Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.specAxioms_of_isNoetherianRing k).spec_iff.1 hRA).1
 
+omit [IsNoetherianRing k] in
 theorem spanIn_boundaryIdealWithDivisors_subset_nonUnitsIn {m : ℕ} {π : IdealSheaf k K} {D : Fin m → Set (Subalgebra k K)} {R O : Subalgebra k K} (hRO : R ≤ O)
     (hval : IsValuationSubalgebra O) {i : Fin m} (hO : O ∈ D i) (hπR : π R ⊆ R) :
     spanIn R (Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors π D R) ⊆ nonUnitsIn O := by

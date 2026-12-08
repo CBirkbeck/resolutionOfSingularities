@@ -29,6 +29,7 @@ variable [IsUltrametricDist P] {ρ : ℝ} {τ : Fin j → Polydisc.PolydiscSerie
 lemma isCoeffBoundedPow_one (ρ : ℝ) : IsCoeffBoundedPow ρ 1 0 (1 : Polydisc.PolydiscSeries j P) :=
   isCoeffBoundedPow_exponent_zero_of_norm_coeff_le fun J => by rw [coeff_one]; split_ifs <;> simp
 
+omit [IsUltrametricDist P] in
 lemma isCoeffBoundedPow_of_isAdmissibleSubst (hτ : IsAdmissibleSubst ρ τ) (m : Fin j) : IsCoeffBoundedPow ρ 1 1 (τ m) := by
   intro J
   by_cases hJ : J = 0
@@ -112,6 +113,7 @@ lemma comp_C_mul (a : P) (f : Polydisc.PolydiscSeries j P) : Polydisc.comp τ (C
   ext I
   rw [coeff_C_mul, mul_assoc]
 
+omit [IsUltrametricDist P] in
 lemma comp_coe (τ : Fin j → Polydisc.PolydiscSeries j P) (p : MvPolynomial (Fin j) P) :
     Polydisc.comp τ (p : Polydisc.PolydiscSeries j P) = MvPolynomial.aeval τ p := by
   ext J

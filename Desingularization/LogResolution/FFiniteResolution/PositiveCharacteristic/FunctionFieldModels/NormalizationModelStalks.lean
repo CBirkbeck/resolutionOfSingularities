@@ -19,6 +19,7 @@ theorem dominates_normalizationModel_stalkSubalgebra (x' : normalization S) : Do
     rw [isUnitIn_stalkToField_iff] at h ⊢
     exact isUnit_of_map_unit ((normalizationMap S).stalkMap x').hom a h
 
+omit [QuasiSeparatedSpace ↥S] in
 theorem isIntegral_stalkSubalgebra_of_isIntegral_sections {x : S} {U : S.Opens} (hx : x ∈ U) (w : K)
     (hw : letI := (sectionsToField M (genericPoint_mem_of_mem hx)).toAlgebra; IsIntegral Γ(S, U) w) : IsIntegral (M.stalkSubalgebra x) w := by
   letI := (sectionsToField M (genericPoint_mem_of_mem hx)).toAlgebra

@@ -78,6 +78,7 @@ variable {Q : Type u} [NormedField Q] [IsUltrametricDist Q] {n j : ℕ}
 
 def verticalEmbedding (n j : ℕ) : Desingularization.NonarchimedeanAnalysis.FrameIndex n j ↪ Fin n := Function.Embedding.subtype _
 
+omit [IsUltrametricDist Q] in
 lemma restrictFiber_eq_killOutsideRange (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n Q) : restrictToFrameVariables (j := j) f = killCompl (verticalEmbedding n j) f := by
   ext I
   rw [coeff_killCompl, Finsupp.embDomain_eq_mapDomain]
@@ -105,6 +106,7 @@ lemma restrictFiber_extendVars (hj : j ≤ n) (f : Desingularization.Nonarchimed
       rw [← hy] at this
       exact absurd y.2 (not_lt.2 this)
 
+omit [IsUltrametricDist Q] in
 lemma restrictFiber_map (g : Q →+* Q) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n Q) : restrictToFrameVariables (j := j) (map g f) = map g (restrictToFrameVariables (j := j) f) := by
   ext I
   rfl

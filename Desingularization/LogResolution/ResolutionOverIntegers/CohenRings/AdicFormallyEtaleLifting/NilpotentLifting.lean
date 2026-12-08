@@ -74,6 +74,7 @@ theorem exists_lift_of_forall_ker_pow_eq_zero [CharP C p] (ht : IsPBasis R p t) 
     obtain ⟨x, rfl⟩ := hπ b; rw [frobeniusLift_apply, map_pow]
   exact ⟨lift ht _ ψ ts hFt, comp_lift ht π _ ψ ts hFt hπF hts, lift_apply_pBasis ht _ ψ ts hFt⟩
 
+omit [CharP R p] in
 theorem ringHom_ext_of_isNilpotent_ker [CharP C p]
     (hspan : ∀ r : R, ∃ c : (Fin d → Fin p) → R, r = ∑ α, c α ^ p * monomial t (toExponents α))
     (π : C →+* B) (hnil : IsNilpotent (RingHom.ker π)) (φ₁ φ₂ : R →+* C)

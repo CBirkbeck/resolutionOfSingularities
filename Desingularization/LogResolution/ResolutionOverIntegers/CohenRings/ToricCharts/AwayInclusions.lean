@@ -23,6 +23,7 @@ theorem exists_prime_eq_localizationAt_of_mem_spec {A R : Subalgebra Λ K} (hA :
   obtain ⟨⟨x, s⟩, hxs⟩ := IsLocalization.surj P.primeCompl z
   exact ⟨x, s, IsLocalization.map_units R s, hxs⟩
 
+omit [IsNoetherianRing Λ] [FaithfulSMul Λ K] in
 theorem le_away (A : Subalgebra Λ K) (f : K) : A ≤ away A f := fun _ hx => Algebra.subset_adjoin (Or.inl hx)
 
 theorem exists_isUnit_mul_eq_inclusion_away {A : Subalgebra Λ K} {f : K} (hf : f ∈ A) (hf0 : f ≠ 0) :

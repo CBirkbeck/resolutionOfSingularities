@@ -38,10 +38,13 @@ variable {A : Type*} [CommRing A] {H : Type*} [Field H] {ℓ : H → A} {p : ℕ
   {F : Type*} [NormedField F] [CompleteSpace F] [IsUltrametricDist F] {σ : A →+* F}
   [CharP A p] [Fact p.Prime] [CharP H p] [CharP F p]
 
+omit [CharP H p] in
 theorem evalMonomial_zeroExponent : evalMonomial u (zeroExponent (p := p)) = 1 := by simp [evalMonomial, zeroExponent]
 
+omit [CharP A p] in
 theorem ringMonomial_zeroExponent (ut : Fin n → A) : ringMonomial p ut zeroExponent = 1 := by simp [ringMonomial, zeroExponent]
 
+omit [CharP F p] in
 theorem TeichmullerLimitData.teichmullerApprox_one (J : TeichmullerLimitData ℓ p u e π ν Nn vH ϑ c σ) (N : ℕ) : teichmullerApprox ℓ p u e N 1 = 1 := by
   have he1 : e 1 = Pi.single zeroExponent 1 := by
     have := apply_evalMonomial_mul_pow_of_unique_expansion J.T.he J.huniq (zeroExponent (p := p)) (1 : H)
@@ -70,9 +73,11 @@ theorem TeichmullerLimitData.teichmullerLift_sum (J : TeichmullerLimitData ℓ p
   | empty => rw [Finset.sum_empty, Finset.sum_empty, J.teichmullerLift_zero]
   | insert a s ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, J.teichmullerLift_add, ih]
 
+omit [CharP H p] in
 theorem evalMonomial_mul_evalMonomial (I J : Fin n → Fin p) :
     evalMonomial u I * evalMonomial u J = evalMonomial u (addDigit I J) * evalMonomial u (addCarry I J) ^ p := prod_pow_mul_prod_pow_addDigit_addCarry u I J
 
+omit [CharP A p] in
 theorem ringMonomial_mul_ringMonomial (ut : Fin n → A) (I J : Fin n → Fin p) :
     ringMonomial p ut I * ringMonomial p ut J = ringMonomial p ut (addDigit I J) * ringMonomial p ut (addCarry I J) ^ p := prod_pow_mul_prod_pow_addDigit_addCarry ut I J
 

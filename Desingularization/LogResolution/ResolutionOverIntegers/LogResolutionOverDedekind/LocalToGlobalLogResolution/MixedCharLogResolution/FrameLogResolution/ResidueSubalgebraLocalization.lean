@@ -14,6 +14,7 @@ section
 variable {k K KH : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] [Field KH] [Algebra k KH]
   {O : Subalgebra k K} {ρ : O →ₐ[k] KH}
 
+omit [FaithfulSMul k K] in
 theorem residueSubalgebra_fg {A : Subalgebra k K} (hA : A.FG) (hAO : A ≤ O) : (residueSubalgebra O ρ A).FG := by
   apply Subalgebra.FG.map
   apply Subalgebra.fg_of_fg_map _ O.val Subtype.val_injective

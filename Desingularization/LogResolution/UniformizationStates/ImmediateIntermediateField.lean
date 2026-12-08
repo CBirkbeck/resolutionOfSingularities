@@ -30,7 +30,7 @@ theorem tensorSpectrumConnected_of_hereditary_singleton {p : ℕ} (hAm : Desingu
 def IsImmediate (C : Type u) [NormedField C] [NormedAlgebra C M] : Prop :=
   ∀ x : M, x ≠ 0 → ∃ c : C, ‖x - algebraMap C M c‖ < ‖x‖
 
-omit [CompleteSpace M] [IsAlgClosed M] in
+omit [CompleteSpace M] [IsAlgClosed M] [IsUltrametricDist M] in
 theorem isImmediate_intermediateField {C : Type u} [NormedField C] [NormedAlgebra C M] (C₁ : IntermediateField C M)
     (h : IsImmediate (M := M) C) : @IsImmediate M _ C₁ _ (normedAlgebraIntermediateField C₁) := by
   intro x hx

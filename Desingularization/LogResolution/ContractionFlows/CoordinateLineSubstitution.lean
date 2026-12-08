@@ -40,6 +40,7 @@ end
 section
 variable {E : Type u} [NormedField E] [IsUltrametricDist E]
 
+omit [IsUltrametricDist E] in
 lemma eq_C_of_forall_exists_pow_pow_eq {σ : Type*} {p : ℕ} [hp : Fact p.Prime] [CharP E p] (T : E →+* MvPowerSeries σ E)
     (hT : ∀ x, constantCoeff (T x) = x) (x : E) (hx : ∀ N, ∃ y, y ^ p ^ N = x) : T x = C x := by
   have := Desingularization.NilpotentDerivations.TaylorFlow.charP_mvPowerSeries (τ := σ) (R := E) p
@@ -56,6 +57,7 @@ lemma eq_C_of_forall_exists_pow_pow_eq {σ : Type*} {p : ℕ} [hp : Fact p.Prime
 noncomputable def axisLine {n : ℕ} (i₀ : Fin n) (c : E) : Fin n → PowerSeries E :=
   fun m => if m = i₀ then PowerSeries.C c * PowerSeries.X else 0
 
+omit [IsUltrametricDist E] in
 lemma constantCoeff_axisLine {n : ℕ} (i₀ : Fin n) (c : E) (m : Fin n) : constantCoeff (axisLine i₀ c m) = 0 := by
   unfold axisLine; split_ifs
   · rw [map_mul]; exact mul_eq_zero_of_right _ (PowerSeries.constantCoeff_X (R := E))

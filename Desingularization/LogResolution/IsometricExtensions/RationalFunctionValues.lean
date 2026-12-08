@@ -13,12 +13,14 @@ noncomputable def finsuppOfFin {p : ℕ} (I : Fin j → Fin p) : Fin j →₀ �
 
 lemma finsuppOfFin_apply {p : ℕ} (I : Fin j → Fin p) (m : Fin j) : finsuppOfFin I m = I m := rfl
 
+omit [IsUltrametricDist H] in
 lemma norm_prod_pow_eq_pow_degree (hx : ∀ m, ‖x m‖ = l) (K : Fin j →₀ ℕ) :
     ‖K.prod fun m e => x m ^ e‖ = l ^ K.degree := by
   rw [Finsupp.prod, norm_prod, Finsupp.degree]
   simp_rw [norm_pow, hx]
   exact Finset.prod_pow_eq_pow_sum _ _ _
 
+omit [IsUltrametricDist H] in
 lemma aeval_eq_sum_support (P : MvPolynomial (Fin j) Om) :
     aeval x P = ∑ K ∈ P.support, ((P.coeff K : Om) : H) * K.prod fun m e => x m ^ e := by
   rw [aeval_def, eval₂_eq]; rfl
@@ -32,6 +34,7 @@ lemma exists_norm_aeval_le_norm_coeff_mul_pow (hx : ∀ m, ‖x m‖ = l) (P : M
     (fun K => ((P.coeff K : Om) : H) * K.prod fun m e => x m ^ e)
   exact ⟨K, hK, by rw [norm_mul, norm_prod_pow_eq_pow_degree hx] at h; exact h⟩
 
+omit [IsUltrametricDist H] in
 lemma norm_coeff_mul_pow_le_norm_aeval (hg : IsGaussPoint Om l x) (P : MvPolynomial (Fin j) Om) (I : Fin j →₀ ℕ) :
     ‖((P.coeff I : Om) : H)‖ * l ^ I.degree ≤ ‖aeval x P‖ := by
   have h := hg.2 (P.map Om.subtype) (fun I => by rw [coeff_map]; exact (P.coeff I).2) I
@@ -39,6 +42,7 @@ lemma norm_coeff_mul_pow_le_norm_aeval (hg : IsGaussPoint Om l x) (P : MvPolynom
 
 variable {p : ℕ} [Fact p.Prime] [CharP Om p]
 
+omit [IsUltrametricDist H] in
 lemma dvd_of_coeff_pow_ne_zero (G : MvPolynomial (Fin j) Om) {K : Fin j →₀ ℕ} (h : (G ^ p).coeff K ≠ 0)
     (m : Fin j) : p ∣ K m := by
   classical

@@ -12,6 +12,7 @@ section
 variable {k : Type u} [CommRing k] {K K' : Type u} [Field K] [Algebra k K] [FaithfulSMul k K] [Field K']
   [Algebra k K'] [FaithfulSMul k K'] [Algebra K K'] [IsScalarTower k K K']
 
+omit [FaithfulSMul k K] in
 theorem spanIn_empty (S : Subalgebra k K) : spanIn S (∅ : Set K) = spanIn S {0} := by
   unfold spanIn
   rw [Submodule.span_empty, Submodule.span_zero_singleton]

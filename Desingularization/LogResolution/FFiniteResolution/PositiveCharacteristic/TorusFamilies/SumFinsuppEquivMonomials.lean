@@ -8,6 +8,7 @@ variable {σ : Type} [DecidableEq σ]
 
 noncomputable abbrev sumFinsuppEquiv (σ : Type) : (σ ⊕ σ →₀ ℕ) ≃ (σ →₀ ℕ) × (σ →₀ ℕ) := Finsupp.sumFinsuppEquivProdFinsupp
 
+omit [DecidableEq σ] in
 theorem sumFinsuppEquiv_symm_zero_zero : (sumFinsuppEquiv σ).symm (0, 0) = 0 := by
   ext j; rcases j with j | j <;> simp
 

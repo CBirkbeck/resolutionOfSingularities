@@ -38,11 +38,13 @@ theorem fontaineThetaMap_teichmuller (σ : PerfectClosure κ p →+* PreTilt Ω 
     fontaineThetaMap σ rts (WittVector.teichmuller p b) = PreTilt.untilt (toTilt σ rts b) := by
   rw [fontaineThetaMap, RingHom.comp_apply, WittVector.map_teichmuller, WittVector.fontaineTheta_teichmuller]
 
+omit [IsAdicComplete (Ideal.span {(p : Ω)}) Ω] in
 theorem toTilt_X (σ : PerfectClosure κ p →+* PreTilt Ω p) (rts : Fin n → PreTilt Ω p) (i : Fin n) :
     toTilt σ rts (ofMvPolynomialX i) = rts i := by
   show MvPolynomial.eval₂Hom σ rts (MvPolynomial.X i) = rts i
   simp
 
+omit [IsAdicComplete (Ideal.span {(p : Ω)}) Ω] in
 theorem toTilt_ofBaseField (σ : PerfectClosure κ p →+* PreTilt Ω p) (rts : Fin n → PreTilt Ω p) (a : κ) :
     toTilt σ rts (ofBaseField a) = σ (PerfectClosure.of κ p a) := by
   show MvPolynomial.eval₂Hom σ rts (MvPolynomial.C (PerfectClosure.of κ p a)) = _

@@ -49,6 +49,7 @@ variable {k : Type u} [Field k] {L P : Type u} [Field L] [Algebra k L] [NormedFi
   [IsUltrametricDist P] [Algebra k P] {p : ℕ} [hp : Fact p.Prime] {n : ℕ}
   {η : L →ₐ[k] P} {Φ : L →ₐ[k] MvPowerSeries (Fin n) P}
 
+omit [IsUltrametricDist P] in
 lemma exists_hasOrderAtLeast_X_sub_sum (hVC : Desingularization.NonarchimedeanAnalysis.IsVirtualCoordinates p η Φ) (m : Fin n) (d : ℕ) (c : ℝ) (hc : 1 < c) :
     ∃ (r : ℕ) (h : Fin r → L) (a : Fin r → P), (∀ s, ‖a s‖ * ‖η (h s)‖ ≤ c) ∧
       HasOrderAtLeast d (X m - ∑ s, a s • Φ (h s)) := by

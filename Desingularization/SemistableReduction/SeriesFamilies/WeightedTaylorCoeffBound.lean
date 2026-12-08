@@ -8,6 +8,7 @@ universe u
 
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_centers_of_isCube (hV : NormalVarietyProperties k) (hN : NormalizedBlowupChartDescription k) (hCubeBlowupLiesOverBlowup : CubeBlowupLiesOverBlowup k) (hQF : CubeRestrictionOfPoints k) (hQP : CubePullbackIdeals k)
     {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {ι : Type} [Fintype ι] {v : ι → B.K} {N : ι → ℕ} (hc : IsCube A B i v N)
     {s : Desingularization.LogRegularModels.IdealSheaf k A.K} (hs : A.F.IsAdmissibleIdeal A.space s) {u : Desingularization.LogRegularModels.SeminormPoint k B.K} (hu : u ∈ B.F.tube B.space) {w : Desingularization.LogRegularModels.SeminormPoint k A.K}

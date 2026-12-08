@@ -18,6 +18,7 @@ theorem laurentMonomial_neg {r : ℕ} (e : Fin r → Kˣ) (a : Fin r → ℤ) : 
 
 theorem laurentMonomial_ne_zero {r : ℕ} (e : Fin r → Kˣ) (a : Fin r → ℤ) : laurentMonomial e a ≠ 0 := Units.ne_zero _
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_of_one_mem_spanIn {R : Subalgebra k K} {m : K} (hm : m ∈ R) (h : (1 : K) ∈ spanIn R {m}) :
     IsUnitIn R m := by
   unfold spanIn at h
@@ -70,6 +71,7 @@ theorem isSncAt_of_isLogRegular_of_one_mem_radicalIn {π : IdealSheaf k K} {R : 
   subst ha
   simp [C.Q.zero_mem]
 
+omit [FaithfulSMul k K] in
 theorem mem_spanIn_of_mem {R : Subalgebra k K} {S : Set K} {x : K} (h : x ∈ S) : x ∈ spanIn R S :=
   Submodule.subset_span h
 
@@ -78,6 +80,7 @@ theorem isStrictNormalCrossingsPrincipal_of_one_mem {π : IdealSheaf k K} {R : S
   ⟨isSncAt_of_isLogRegular_of_one_mem_radicalIn (LogRegularFrames.isLogRegular_of_one_mem π R h1)
     ⟨one_mem R, 1, by rw [pow_one]; exact mem_spanIn_of_mem h1⟩, hP⟩
 
+omit [FaithfulSMul k K] in
 theorem one_mem_spanIn_of_isUnitIn {R : Subalgebra k K} {x : K} (hu : IsUnitIn R x) : (1 : K) ∈ spanIn R {x} := by
   refine Submodule.mem_span_singleton.2 ⟨⟨x⁻¹, hu.2.2⟩, ?_⟩
   show (x⁻¹ : K) * x = 1

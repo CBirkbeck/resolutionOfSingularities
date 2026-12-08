@@ -67,6 +67,7 @@ theorem faithfulSMul_cubeTowerField (T : Desingularization.LogResolution.Existen
   rw [faithfulSMul_iff_algebraMap_injective, IsScalarTower.algebraMap_eq k K (T.Kf i)]
   exact (algebraMap K (T.Kf i)).injective.comp (FaithfulSMul.algebraMap_injective k K)
 
+omit [FaithfulSMul k K] in
 theorem isAdmissibleIdeal_of_isStableOnCube {J : IdealSheaf k (T.Kf 0)} (hJ : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.IsStableOnCube V tt B T 0 J) : (T.X' 0).F.IsAdmissibleIdeal (T.X' 0).F.X J :=
   ⟨hJ.1, hJ.2.1, hJ.2.2.1⟩
 

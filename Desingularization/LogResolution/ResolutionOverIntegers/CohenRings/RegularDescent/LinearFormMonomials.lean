@@ -76,6 +76,7 @@ variable [IsDomain k]
 
 noncomputable abbrev lexOrder : MonomialOrder (Fin n) := MonomialOrder.lex
 
+omit [IsDomain k] in
 theorem linearForm_ne_zero {e : Fin m → Fin n} {a b : Fin m → k} (hb : ∀ i, b i ≠ 0) (i : Fin m) : linearForm e a b i ≠ 0 := by
   intro h
   have := congrArg (coeff (Finsupp.single (e i) 1)) h
@@ -84,6 +85,7 @@ theorem linearForm_ne_zero {e : Fin m → Fin n} {a b : Fin m → k} (hb : ∀ i
   rw [ite_eq_right (fun h => by simpa using h.symm), zero_add] at this
   exact hb i this
 
+omit [IsDomain k] in
 theorem degree_linearForm {e : Fin m → Fin n} {a b : Fin m → k} (hb : ∀ i, b i ≠ 0) (i : Fin m) :
     (lexOrder (n := n)).degree (linearForm e a b i) = Finsupp.single (e i) 1 := by
   classical

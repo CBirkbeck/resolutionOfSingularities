@@ -58,6 +58,7 @@ theorem exists_continuous_extension_topologicalClosure (S : Subfield K) (f : S �
   · rw [key a]
     rfl
 
+omit [CompleteSpace K] in
 theorem topologicalClosure_ext_of_continuous (S : Subfield K) {φ ψ : topologicalClosure S → topologicalClosure S} (hφ : Continuous φ) (hψ : Continuous ψ)
     (h : ∀ a : S, φ (Subfield.inclusion (le_topologicalClosure S) a) = ψ (Subfield.inclusion (le_topologicalClosure S) a)) :
     φ = ψ :=

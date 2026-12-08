@@ -43,6 +43,7 @@ theorem coeffBounded_of_mem_localizationAtCenter_of_adjoin (A : FormalFlow L) (h
   have : f = ⟨g, hgL⟩ * (⟨h, hhL⟩ : L)⁻¹ := by ext; simp [hfe, div_eq_mul_inv]
   rw [this]; simpa using coeffBounded_mul A (hCoeffBoundedOnAdjoin g hg hgL) hinv
 
+omit [NormedField Ω] [IsUltrametricDist Ω] in
 theorem exists_common_gt_of_antitone (s : Finset Ω) (P : ℝ≥0 → Ω → Prop) (mono : ∀ t t' x, t' ≤ t → P t x → P t' x)
     (a b : ℝ≥0) (hab : a < b) (h : ∀ x ∈ s, ∃ t, a < t ∧ P t x) : ∃ t, a < t ∧ ∀ x ∈ s, P t x := by
   classical

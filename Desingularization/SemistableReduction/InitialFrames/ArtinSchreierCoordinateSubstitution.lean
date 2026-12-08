@@ -8,6 +8,7 @@ namespace Desingularization.SemistableReduction.AffinoidFrames.TranslationInvari
 variable {k : Type u} [Field k] {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] [Algebra k P]
   [CompleteSpace P]
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma hasSubst_artinSchreierSubst (p : ℕ) [hp : Fact p.Prime] (a : Fin j) (π : P) : HasSubst (UniversalPolydiscs.artinSchreierSubst p a π) := by
   apply hasSubst_of_constantCoeff_zero
   intro m
@@ -46,6 +47,7 @@ lemma subst_artinSchreierSubst_X (p : ℕ) [Fact p.Prime] (a : Fin j) (π : P) :
   rw [subst_X (hasSubst_artinSchreierSubst p a π)]
   simp [UniversalPolydiscs.artinSchreierSubst, artinSchreierCoord]
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma coeff_mul_X_pow_of_independentOfVar {a : Fin j} {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hF : IndependentOfVar a f) (n : ℕ) (I : Fin j →₀ ℕ) :
     coeff I (f * X a ^ n) = if I a = n then coeff (I.erase a) f else 0 := by
   classical
@@ -75,6 +77,7 @@ lemma coeff_mul_X_pow_of_independentOfVar {a : Fin j} {f : Desingularization.Non
     · simp [hn]
     · simp [Ne.symm h]
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma artinSchreierCoord_eq_X_mul (p : ℕ) [hp : Fact p.Prime] (a : Fin j) (π : P) :
     artinSchreierCoord p a π = X a * ((X a : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) ^ (p - 1) - C (π ^ (p - 1))) := by
   have hp1 : p = (p - 1) + 1 := (Nat.sub_add_cancel hp.out.one_lt.le).symm

@@ -25,11 +25,14 @@ def InUnitBall (A : Subring P) (y : P) : Prop := y ∈ A ∧ ‖y‖ ≤ 1
 theorem InUnitBall.add {A : Subring P} {y y' : P} (h : InUnitBall A y) (h' : InUnitBall A y') : InUnitBall A (y + y') :=
   ⟨A.add_mem h.1 h'.1, (IsUltrametricDist.norm_add_le_max _ _).trans (max_le h.2 h'.2)⟩
 
+omit [IsUltrametricDist P] in
 theorem InUnitBall.mul {A : Subring P} {y y' : P} (h : InUnitBall A y) (h' : InUnitBall A y') : InUnitBall A (y * y') :=
   ⟨A.mul_mem h.1 h'.1, by rw [norm_mul]; exact mul_le_one₀ h.2 (norm_nonneg _) h'.2⟩
 
+omit [IsUltrametricDist P] in
 theorem InUnitBall.one {A : Subring P} : InUnitBall A 1 := ⟨A.one_mem, by simp⟩
 
+omit [IsUltrametricDist P] in
 theorem InUnitBall.zero {A : Subring P} : InUnitBall A 0 := ⟨A.zero_mem, by simp⟩
 
 theorem InUnitBall.pow {A : Subring P} {y : P} (h : InUnitBall A y) (n : ℕ) : InUnitBall A (y ^ n) := by
@@ -63,6 +66,7 @@ section
 variable {A : Subring P} {s : ℕ} {z : Fin s → P} (hR : IsOrthonormalPBasisOfRing p A z)
 include hR
 
+omit [IsUltrametricDist P] in
 theorem pBasisCoeff_mem_and_eq_sum {y : P} (hy : y ∈ A) : (∀ I, pBasisCoeff p A z y I ∈ A) ∧ y = ∑ I, evalMonomial z I * pBasisCoeff p A z y I ^ p := by
   have h : ∃ c : (Fin s → Fin p) → P, (∀ I, c I ∈ A) ∧ y = ∑ I, evalMonomial z I * c I ^ p := hR.2.1 y hy
   unfold pBasisCoeff; rw [dite_eq_left h]; exact h.choose_spec

@@ -19,7 +19,7 @@ omit [IsUltrametricDist F] [CompleteSpace F] [IsAlgClosed F] in
 theorem not_isAdmissible_top {π : B →+* F} : ¬ Desingularization.HenselianFunctions.IsAdmissible (⊤ : Ideal B) π := fun h => by
   simpa using h.2 1 trivial
 
-omit [IsAlgClosed F] in
+omit [IsAlgClosed F] [IsUltrametricDist F] [CompleteSpace F] in
 theorem isPresentedFunctionWithResidue_top (f : (B →+* F) → F) (a : B) : IsPresentedFunctionWithResidue g ⊤ f a :=
   Desingularization.LogResolution.PushedBall.IsPresentedFunction.congr (const a) fun _ h => (not_isAdmissible_top h).elim
 
@@ -35,6 +35,7 @@ theorem isPresentedFunctionWithResidue_comp_of_isGroundLinked {J : Ideal B} {J' 
 variable {J : Ideal B} {J' : Ideal B'} {J'' : Ideal B''} {κ : B₀ →+* B} {κ' : B₀' →+* B'} {κ'' : B₀'' →+* B''}
   {Ξ : (B →+* F) → (B' →+* F)} {Ξ' : (B' →+* F) → (B'' →+* F)}
 
+omit [IsAlgClosed F] in
 theorem isPresentedFunction_comp_of_isHenselianMap (hΞ : IsHenselianMap g g' J J' κ κ' Ξ) {f : (B' →+* F) → F} (hf : IsPresentedFunction g' J' f) :
     IsPresentedFunction g J (fun π => f (Ξ π)) := by
   obtain ⟨τ, h1, h2, -, h4⟩ := hΞ
@@ -42,17 +43,20 @@ theorem isPresentedFunction_comp_of_isHenselianMap (hΞ : IsHenselianMap g g' J 
   obtain ⟨a, ha⟩ := Ideal.Quotient.mk_surjective (τ b)
   exact ⟨a, isPresentedFunctionWithResidue_comp_of_isGroundLinked h1 h2 h4 f b a hb ha⟩
 
+omit [IsUltrametricDist F] [CompleteSpace F] [IsAlgClosed F] in
 theorem isPresentedFunction_apply_of_isHenselianMap (hΞ : IsHenselianMap g g' J J' κ κ' Ξ) (b : B') : IsPresentedFunction g J (fun π => Ξ π b) := by
   obtain ⟨τ, h1, -, -⟩ := hΞ
   obtain ⟨a, ha⟩ := Ideal.Quotient.mk_surjective (τ b)
   exact ⟨a, h1 b a ha⟩
 
+omit [IsUltrametricDist F] [CompleteSpace F] [IsAlgClosed F] in
 theorem exists_isPresentedFunctionWithResidue_apply_const (hΞ : IsHenselianMap g g' J J' κ κ' Ξ) (c : B₀') :
     ∃ c', IsPresentedFunctionWithResidue g J (fun π => Ξ π (κ' c)) (κ c') := by
   obtain ⟨τ, h1, -, h3, -⟩ := hΞ
   obtain ⟨c', hc'⟩ := h3 c
   exact ⟨c', h1 _ _ hc'.symm⟩
 
+omit [IsUltrametricDist F] [CompleteSpace F] [IsAlgClosed F] in
 theorem isGround_and_exists_near_of_isHenselianMap (hΞ : IsHenselianMap g g' J J' κ κ' Ξ) (hg : IsGround g') {π : B →+* F} (hπ : Desingularization.HenselianFunctions.IsAdmissible J π) :
     IsGround g ∧ ∃ ι : g' →+* g, ∃ θ : ℝ, θ < 1 ∧ ∀ c : g', ‖Ξ π c - π (ι c)‖ ≤ θ := by
   obtain ⟨τ, -, -, -, rfl | h4⟩ := hΞ
@@ -60,6 +64,7 @@ theorem isGround_and_exists_near_of_isHenselianMap (hΞ : IsHenselianMap g g' J 
   obtain ⟨h, ι, -, -, hl⟩ := h4 hg
   exact ⟨h, ι, hl π hπ⟩
 
+omit [IsAlgClosed F] in
 theorem isHenselianMap_comp (h : IsHenselianMap g g' J J' κ κ' Ξ) (h' : IsHenselianMap g' g'' J' J'' κ' κ'' Ξ') :
     IsHenselianMap g g'' J J'' κ κ'' (fun π => Ξ' (Ξ π)) := by
   obtain ⟨τ, h1, h2, h3, h4⟩ := h
@@ -99,6 +104,7 @@ theorem isGround_map [Nontrivial B] (φ : B' →+* B) (hg : IsGround g') : IsGro
   rintro ⟨_, x, hx, rfl⟩
   exact ⟨⟨x, hx⟩, rfl⟩
 
+omit [IsUltrametricDist F] [CompleteSpace F] [IsAlgClosed F] in
 theorem isHenselianMap_comp_ringHom (φ : B' →+* B) (hJ : ∀ b ∈ J', φ b ∈ J) (hκ : ∀ c, ∃ c', φ (κ' c) = κ c')
     (hg : g'.map φ = g) : IsHenselianMap g g' J J' κ κ' (fun π : B →+* F => π.comp φ) := by
   subst hg

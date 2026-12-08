@@ -27,6 +27,7 @@ variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k 
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 variable {V : PerfectCompleteValuation p O}
 
+omit [FaithfulSMul k K] [Fact (Nat.Prime p)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.StableNormOnToricChart.mk_prod_coord_pow_eq_toQuotient_prod_coordinate_pow {π : IdealSheaf k K} {U : PointSpace k K} (c : ZariskiChart p π U) :
     Ideal.Quotient.mk _ (∏ i, c.C.coord i ^ c.C.α i) = c.fch.ι (∏ i, c.xA i ^ c.C.α i) := by
   rw [map_prod, map_prod]

@@ -5,6 +5,7 @@ namespace Desingularization.LogResolution.FiberSystems.ReductionSpanFiltration
 section
 variable {κ A : Type*} [Field κ] [CommRing A] [IsDomain A] [Algebra κ A]
 
+omit [IsDomain A] in
 lemma apply_mem_span_Iio_of_mem (Γ : Subgroup (A ≃ₐ[κ] A)) (a : ℕ → A)
     (htri : ∀ g ∈ Γ, ∀ s, g (a s) - a s ∈ Submodule.span κ (a '' Set.Iio s)) (N : ℕ) (g)
     (hg : g ∈ Γ) {w : A} (hw : w ∈ Submodule.span κ (a '' Set.Iio N)) :

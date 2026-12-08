@@ -12,6 +12,7 @@ variable {k K K' : Type u} [CommRing k] [IsNoetherianRing k] [Field K] [Algebra 
 
 def composite (η : Subalgebra k K) (ρ : η →ₐ[k] K') (O' : Subalgebra k K') : Subalgebra k K := (O'.comap ρ).map η.val
 
+omit [IsNoetherianRing k] [FaithfulSMul k K] [FaithfulSMul k K'] in
 lemma mem_composite {η : Subalgebra k K} {ρ : η →ₐ[k] K'} {O' : Subalgebra k K'} {z : K} :
     z ∈ composite η ρ O' ↔ ∃ h : z ∈ η, ρ ⟨z, h⟩ ∈ O' := by
   simp only [composite, Subalgebra.mem_map, Subalgebra.mem_comap, Subalgebra.coe_val]
@@ -21,6 +22,7 @@ lemma mem_composite {η : Subalgebra k K} {ρ : η →ₐ[k] K'} {O' : Subalgebr
   · rintro ⟨h, hz⟩
     exact ⟨⟨z, h⟩, hz, rfl⟩
 
+omit [IsNoetherianRing k] [FaithfulSMul k K] [FaithfulSMul k K'] in
 lemma apply_inv_of_isUnitIn {η : Subalgebra k K} (ρ : η →ₐ[k] K') {z : K} (hz : IsUnitIn η z) :
     ρ ⟨z⁻¹, hz.2.2⟩ = (ρ ⟨z, hz.1⟩)⁻¹ := by
   have h : (⟨z, hz.1⟩ : η) * ⟨z⁻¹, hz.2.2⟩ = 1 :=

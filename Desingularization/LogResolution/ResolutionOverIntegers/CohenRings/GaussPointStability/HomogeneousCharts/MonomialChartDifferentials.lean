@@ -12,6 +12,7 @@ variable {p : ℕ} [Fact p.Prime] {T : K''} {E : Subalgebra k K''} {r : ℕ} {f 
 variable {r' f' : ℕ} (ψ : ExponentLattice H.s H.cc ≃+ (Fin r' → ℤ) × (Fin f' → ℤ)) (Q'' : AddSubmonoid (Fin r' → ℤ))
   (g : Fin r → ExponentLattice H.s H.cc)
 
+omit [FaithfulSMul k K''] in
 theorem character_symm_mem_adjoin {F : Set K''} (G : Set (Fin r' → ℤ)) (hG : AddSubmonoid.closure G = Q'')
     (hF : ∀ q ∈ G, H.χ (ψ.symm (q, 0)) ∈ F) {q : Fin r' → ℤ} (hq : q ∈ Q'') :
     H.χ (ψ.symm (q, 0)) ∈ Algebra.adjoin k F := by

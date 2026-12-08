@@ -42,6 +42,7 @@ lemma jacobian_translateSubst (e : Fin j → P) : Desingularization.Nonarchimede
     simp only [Matrix.of_apply, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.formalPartialDeriv_add, formalPartialDeriv_C, zero_add]
   rw [h, h1]
 
+omit [IsUltrametricDist P] in
 lemma exists_nonneg_lt_forall_norm_le {y : Fin j → P} {c : ℝ} (hc : 0 < c) (hy : ∀ m, ‖y m‖ < c) :
     ∃ δ : ℝ, 0 ≤ δ ∧ δ < c ∧ ∀ m, ‖y m‖ ≤ δ := by
   rcases isEmpty_or_nonempty (Fin j) with h | h

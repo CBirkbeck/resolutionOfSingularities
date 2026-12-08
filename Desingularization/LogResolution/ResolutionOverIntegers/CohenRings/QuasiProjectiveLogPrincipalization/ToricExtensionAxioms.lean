@@ -3,6 +3,7 @@ namespace Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.
 universe u
 variable (k : Type u) [CommRing k] [IsDomain k] [IsNoetherianRing k]
 
+omit [IsDomain k] in
 theorem chartAxioms : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ChartAxioms k :=
   Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.chartAxioms_of_isNoetherianRing (k := k)
 
@@ -12,6 +13,7 @@ theorem gradingProperties : Desingularization.LogResolution.ExistenceOfResolutio
 theorem varietyProperties : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.VarietyProperties k :=
   Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.varietyProperties_of_gradingProperties (k := k) (chartAxioms k) (gradingProperties k)
 
+omit [IsDomain k] [IsNoetherianRing k] in
 theorem normalizationFinite [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k :=
   @Fact.out (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k) _
 
@@ -81,9 +83,11 @@ theorem pullbackIsQIdeal [Fact (Desingularization.LogResolution.ExistenceOfResol
 theorem baseIsModel [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.BaseIsModel k :=
   Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.baseIsModel_of_normalizedBlowupIsVariety (k := k) (normalizedBlowupIsVariety k)
 
+omit [IsDomain k] in
 theorem monomialIdealIntersectColonPrime : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.MonomialIdealIntersectColonPrime k :=
   Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.monomialIdealIntersectColonPrime_of_isNoetherianRing k
 
+omit [IsDomain k] in
 theorem monomialExpansionMinimalExponents : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.MonomialExpansionMinimalExponents k :=
   Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.monomialExpansionMinimalExponents_of_isNoetherianRing k
 
@@ -100,6 +104,7 @@ theorem frameOfHomogeneousOpen [Fact (Desingularization.LogResolution.ExistenceO
 theorem frameOfOpenTrivialGrading [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.FrameOfOpenTrivialGrading k :=
   Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.frameOfOpenTrivialGrading_of_modelProperties (k := k) (varietyProperties k) (idealSheafProperties k) (modelProperties k)
 
+omit [IsDomain k] [IsNoetherianRing k] in
 theorem toricExtensionGradingExists : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricExtensionGradingExists k :=
   Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.toricExtensionGradingExists k
 

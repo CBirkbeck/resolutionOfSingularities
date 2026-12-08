@@ -15,8 +15,10 @@ noncomputable abbrev substTaylorSubring : Subring (Desingularization.Nonarchimed
 noncomputable def generatedClosedSubring : Subring P :=
   (Subring.closure ((T.K' : Set P) ∪ Set.range η)).topologicalClosure
 
+omit [Fact (Nat.Prime p)] [CharP P p] in
 lemma coe_generatedClosedSubring : (generatedClosedSubring T : Set P) = T.adjoinClosure := rfl
 
+omit [Fact (Nat.Prime p)] [CharP P p] in
 lemma mem_ambientField_of_mem_generatedClosedSubring {y : P} (hy : y ∈ generatedClosedSubring T) : y ∈ T.KK := by
   have h1 : Subring.closure ((T.K' : Set P) ∪ Set.range η) ≤ T.KK.toSubring :=
     Subring.closure_le.2 (by

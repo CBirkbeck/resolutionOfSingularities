@@ -23,6 +23,7 @@ lemma isAdditive_coordinateChangeInv (d : Fin s → ℕ) (x : Fin s → κ) (l�
   · exact isAdditive_C_mul (isAdditive_X _) _
   · exact isAdditive_sub (isAdditive_X _) (isAdditive_C_mul (isAdditive_X_pow_prime_pow (p := p) _ _) _)
 
+omit [CharP κ p] in
 lemma aeval_coordinateChange_coordinateChangeInv (d : Fin s → ℕ) (x : Fin s → κ) (l₀ : Fin s) (h0 : x l₀ ≠ 0) (i : Fin s) :
     aeval (coordinateChange p d x l₀) (coordinateChangeInv p d x l₀ i) = X i := by
   have hinv : ∀ q : ℕ, (C (x l₀)⁻¹ : MvPolynomial (Fin s) κ) ^ q * C (x l₀) ^ q = 1 := by
@@ -37,6 +38,7 @@ lemma aeval_coordinateChange_coordinateChangeInv (d : Fin s → ℕ) (x : Fin s 
     simp only [coordinateChange, ite_eq_right hi, zero_add]
     linear_combination (-(C (x i) * X l₀ ^ p ^ (d l₀ - d i))) * hinv (p ^ (d l₀ - d i))
 
+omit [CharP κ p] in
 lemma aeval_coordinateChangeInv_coordinateChange (d : Fin s → ℕ) (x : Fin s → κ) (l₀ : Fin s) (h0 : x l₀ ≠ 0) (i : Fin s) :
     aeval (coordinateChangeInv p d x l₀) (coordinateChange p d x l₀ i) = X i := by
   have hc : coordinateChangeInv p d x l₀ l₀ = C (x l₀)⁻¹ * X l₀ := by simp [coordinateChangeInv]
@@ -58,6 +60,7 @@ noncomputable def additiveComponent (p : ℕ) (d : Fin s → ℕ) (α : Fin s �
     (t : MvPolynomial (Fin s) κ) : MvPolynomial (Fin s) κ :=
   ∑ i ∈ Finset.range (d l + 1), C (α l i) * t ^ p ^ i
 
+omit [CharP κ p] in
 lemma evalAdditivePolynomial_eq_sum_additiveComponent (d : Fin s → ℕ) (α : Fin s → ℕ → κ) (y : Fin s → MvPolynomial (Fin s) κ) :
     evalAdditivePolynomial p d α y = ∑ l, additiveComponent p d α l (y l) := by
   simp [evalAdditivePolynomial, additiveComponent, algebraMap_eq]
@@ -68,6 +71,7 @@ lemma additiveComponent_add (d : Fin s → ℕ) (α : Fin s → ℕ → κ) (l :
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [add_pow_char_pow, mul_add]
 
+omit [CharP κ p] in
 lemma additiveComponent_zero (d : Fin s → ℕ) (α : Fin s → ℕ → κ) (l : Fin s) : additiveComponent p d α l 0 = 0 := by
   simp [additiveComponent, zero_pow (pow_ne_zero _ hp.out.ne_zero)]
 
@@ -77,6 +81,7 @@ lemma sum_range_eq_sum_range_add_of_eq_zero {M : Type*} [AddCommMonoid M] (e n :
   rw [Finset.sum_range_add, Finset.sum_eq_zero (fun k hk => hg0 k (Finset.mem_range.1 hk)), zero_add]
   exact Finset.sum_congr rfl fun i _ => (hg i).symm
 
+omit [CharP κ p] in
 lemma additiveComponent_C_mul_X_pow (d : Fin s → ℕ) (α : Fin s → ℕ → κ) (x : Fin s → κ) (l₀ l : Fin s)
     (hmax : x l ≠ 0 → d l ≤ d l₀) :
     additiveComponent p d α l (C (x l) * X l₀ ^ p ^ (d l₀ - d l)) = ∑ k ∈ Finset.range (d l₀ + 1),
@@ -95,6 +100,7 @@ lemma additiveComponent_C_mul_X_pow (d : Fin s → ℕ) (α : Fin s → ℕ → 
       rw [ite_eq_left (by omega), Nat.add_sub_cancel_left, mul_pow, ← pow_mul, ← pow_add, C_mul, C_pow]
       ring
 
+omit [CharP κ p] in
 lemma pivotCoeff_eq_zero_of_sum_eq_zero (d : Fin s → ℕ) (α : Fin s → ℕ → κ) (x : Fin s → κ) (l₀ : Fin s)
     (hmax : ∀ l, x l ≠ 0 → d l ≤ d l₀) (hiso : ∑ l, α l (d l) * x l ^ p ^ d l = 0) :
     pivotCoeff p d α x l₀ (d l₀) = 0 := by

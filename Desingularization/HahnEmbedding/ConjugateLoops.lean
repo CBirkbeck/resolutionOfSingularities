@@ -19,6 +19,7 @@ lemma isRkFinite_blockCoordinateRange {J : Type*} [Finite J] (α : J → Fin N �
 def conjugatingWord (ℓ : Fin r → I × Bool) (a : Fin r → Fin N → κ) : List (Letter I κ N) :=
   List.ofFn fun j => .inl (ℓ j, a j)
 
+omit [Field κ] in
 lemma conjugatingWord_succ (ℓ : Fin (r + 1) → I × Bool) (a : Fin (r + 1) → Fin N → κ) :
     conjugatingWord ℓ a = .inl (ℓ 0, a 0) :: conjugatingWord (fun j => ℓ j.succ) fun j => a j.succ := by
   simp [conjugatingWord, List.ofFn_succ]

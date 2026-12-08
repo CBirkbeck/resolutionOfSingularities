@@ -6,6 +6,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem muInvariantChartDescends (hb : SubalgebraSpectrumProperties k) : MuInvariantChartDescends k := by
   intro K K' _ _ _ _ i μ E M c ht _ hM hE hinv hu
   have hμ : μ ≠ 0 := by

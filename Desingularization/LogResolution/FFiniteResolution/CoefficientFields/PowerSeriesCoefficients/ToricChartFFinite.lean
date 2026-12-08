@@ -28,12 +28,14 @@ noncomputable def localizationEquivAmbientSubring {κ : Subfield Ω} {l : Interm
       obtain ⟨y, hy, hyf⟩ := Subalgebra.mem_map.1 f.2
       exact ⟨⟨y, hy⟩, Subtype.ext hyf⟩⟩
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem isRegularLocalRing_ambientSubring {κ : Subfield Ω} {l : IntermediateField κ Ω} (S : CoordinateChart p w κ l) :
     IsRegularLocalRing S.ambientSubring := by
   obtain ⟨hreg, -, -, -, -, -, -⟩ := S.regm
   have := hreg
   exact IsRegularLocalRing.of_ringEquiv (localizationEquivAmbientSubring w S)
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem valuation_le_one_and_mem_maximalIdeal_iff_lt_one {κ : Subfield Ω} {l : IntermediateField κ Ω} (S : CoordinateChart p w κ l) [IsLocalRing S.ambientSubring] :
     ∀ f : S.ambientSubring, w (f : Ω) ≤ 1 ∧ (f ∈ IsLocalRing.maximalIdeal S.ambientSubring ↔ w (f : Ω) < 1) := by
   obtain ⟨hreg, -, -, hle, hmax, -, -⟩ := S.regm
@@ -55,6 +57,7 @@ open Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegular
 
 variable {p : ℕ} [Fact p.Prime] {Ω : Type u} [Field Ω] [CharP Ω p] (w : Valuation Ω ℝ≥0)
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem valuation_coe_eq_one_of_ne_zero {κ₀ : Subfield Ω} {N : ℕ} {τ : Fin N → Ω} (d0 : RegularLocalChartData p w κ₀ τ) :
     ∀ c : κ₀, (c : Ω) ≠ 0 → w (c : Ω) = 1 := by
   have hle : ∀ c : κ₀, w (c : Ω) ≤ 1 := fun c => by
@@ -70,6 +73,7 @@ theorem valuation_coe_eq_one_of_ne_zero {κ₀ : Subfield Ω} {N : ℕ} {τ : Fi
     rw [← map_mul, Subfield.coe_inv, mul_inv_cancel₀ hc0, map_one]
   exact Desingularization.LogResolution.LocalUniformizationCharts.CenterLocalization.eq_one_of_mul_eq_one_of_le_one (hle c) (hle c⁻¹) hm
 
+omit [Fact (Nat.Prime p)] in
 theorem isRankOneFunctionFieldValuation_chartField {κ₀ : Subfield Ω} {N : ℕ} {τ : Fin N → Ω} (d0 : RegularLocalChartData p w κ₀ τ) :
     Desingularization.IsRankOneFunctionFieldValuation d0.κ'' (Desingularization.restrict w (chartField d0)) := by
   classical

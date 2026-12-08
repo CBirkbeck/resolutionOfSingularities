@@ -54,6 +54,7 @@ theorem laurentExponent_of_ne (Z : LaterGaussExtension Y) (j : Fin Z.m) (d : Fin
     (h0 : l ≠ 0) (hj : l ≠ j.succ) : laurentExponent Z j d n w l = d l := by
   simp [laurentExponent, h0, hj]
 
+omit [IsUltrametricDist Ω] in
 theorem laurentMonomial_single {M : ℕ} (x : Fin M → Ω) (l₀ : Fin M) (z : ℤ) :
     Desingularization.SemistableReduction.OneParameterFlows.GaussSeries.laurentMonomial x (fun l => if l = l₀ then z else 0) = x l₀ ^ z := by
   rw [Desingularization.SemistableReduction.OneParameterFlows.GaussSeries.laurentMonomial, Finset.prod_eq_single l₀]
@@ -74,6 +75,7 @@ theorem pow_mul_laurentMonomial_laurentExponent (Z : LaterGaussExtension Y) (j :
   field_simp
   ring
 
+omit [IsUltrametricDist Ω] in
 theorem prod_fin_two_pow (t ω : Ω) (g : Fin 2 →₀ ℕ) : ∏ i, ![t, ω] i ^ g i = t ^ g 0 * ω ^ g 1 := by
   rw [Fin.prod_univ_two]; rfl
 

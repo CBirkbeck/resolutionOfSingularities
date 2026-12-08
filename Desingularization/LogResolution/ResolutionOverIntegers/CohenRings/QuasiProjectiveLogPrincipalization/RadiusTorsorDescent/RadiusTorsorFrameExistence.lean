@@ -155,6 +155,7 @@ variable {mm : ℕ} {tt : Fin mm → k}
 variable {B : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.SncBase k K} (T : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.CubeTower B.F) (i : ℕ)
 variable [Fact (BoundaryContainsParameters B.F tt)]
 
+omit [IsLocalRing k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.exists_radiusTorsorFrame [FaithfulSMul k K] (hRadiusTorsorOpen : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.RadiusTorsorOpenInMonomialBlowup k) (hExistsRadiusTorsor : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogRegularToricCharts.ExistsRadiusTorsorFrame k tt) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.CubeTorsorLogResolution.RadiusTorsorExists T i := by
   intro r₀ hr₀
   have hr : 0 < r₀ := hr₀

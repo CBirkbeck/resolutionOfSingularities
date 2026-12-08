@@ -12,11 +12,13 @@ universe u
 section
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_dominates_of_mem_normalizedBlowup {K : Type u} [Field K] [Algebra k K] {W : BirationalSpace k K} {J : IdealSheaf k K} {S : Subalgebra k K}
     (hS : S ∈ normalizedBlowup W J) : ∃ R ∈ W, Dominates S R := by
   obtain ⟨R, hR, -, -, -, -, -, -, hd⟩ := hS
   exact ⟨R, hR, hd⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem le_of_mem_spec {K : Type u} [Field K] [Algebra k K] {A R : Subalgebra k K} (h : R ∈ spec A) : A ≤ R := by
   obtain ⟨p, -, rfl⟩ := h
   intro x hx

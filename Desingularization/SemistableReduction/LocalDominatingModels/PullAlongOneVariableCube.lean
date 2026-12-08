@@ -73,6 +73,7 @@ end
 section
 variable [Desingularization.PerfectBaseField k] {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {T : B.K} {N : ℕ}
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_dominates_map_of_mem_space (hc : IsOneVariableCube A B i T N) {R'' : Subalgebra k B.K} (h : R'' ∈ B.space) :
     ∃ R₀ ∈ A.space, Desingularization.LogRegularModels.Dominates R'' (R₀.map i) := by
   have h' := h

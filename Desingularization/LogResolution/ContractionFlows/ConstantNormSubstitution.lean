@@ -8,6 +8,7 @@ namespace Desingularization.LogResolution.ArtinSchreierFlows.BaseChangeConjugati
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] {p j : ℕ}
 
+omit [IsUltrametricDist P] in
 lemma evalTsum_zero (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : Desingularization.NonarchimedeanAnalysis.evalTsum (fun _ => (0 : P)) f = constantCoeff f := by
   unfold Desingularization.NonarchimedeanAnalysis.evalTsum
   rw [tsum_eq_single 0]

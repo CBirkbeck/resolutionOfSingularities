@@ -12,6 +12,7 @@ noncomputable def rescaleHomogenize {n : ℕ} (ρ : O) (D : ℕ) (G : MvPolynomi
   ∑ I ∈ G.support,
     MvPolynomial.monomial I (WittVector.teichmuller p ρ ^ (D - totalDegree I) * G.coeff I)
 
+omit [CharP O p] [PerfectRing O p] in
 theorem coeff_rescaleHomogenize {n : ℕ} (ρ : O) (D : ℕ) (G : MvPolynomial (Fin n) (WittVector p O))
     (I : Fin n →₀ ℕ) :
     (rescaleHomogenize ρ D G).coeff I =
@@ -31,6 +32,7 @@ theorem rescaleByTeichmuller_rescaleHomogenize {n : ℕ} (ρ : O) (D : ℕ) (G :
   · rw [MvPolynomial.mem_support_iff, not_not] at hI
     rw [hI, mul_zero, mul_zero]
 
+omit [CharP O p] [PerfectRing O p] in
 theorem prod_mul_pow_eq_pow_totalDegree_mul {n : ℕ} (c : WittVector p O) (x : Fin n → WittVector p O)
     (I : Fin n →₀ ℕ) :
     (I.prod fun j k => (c * x j) ^ k) = c ^ totalDegree I * I.prod fun j k => x j ^ k := by

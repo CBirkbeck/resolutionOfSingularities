@@ -11,6 +11,7 @@ variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsU
   {hj : j + 1 ≤ n} {Y : LevelData p η t (j + 1) hj .flat} {W : LineFlow Y} {Z : FlowStartData W} [CharP Z.E.Q p]
   {T : TangentSetting p (Z.E.i.comp η) n 1 (j + 1)}
 
+omit [CharP k p] in
 lemma toPowerSeries_injective {F : OrthonormalFlagFrame T} {U : AnalyticFrames.FrameSetting k p (Z.E.i.comp η) (j + 1)} (hU : U.DerivedFrom T F) (a b : U.OO)
     (h : hU.e a = hU.e b) : a = b := by
   have h1 := (hU.e_iso (a - b)).2

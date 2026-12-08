@@ -17,6 +17,7 @@ theorem exists_surjective_near_of_isGround {A : Type u} [CommRing A] {g : Subrin
 
 variable {K : IntermediateField k Ω}
 
+omit [IsUltrametricDist Ω] in
 theorem exists_surjective_near_evalPoint {R : Subring K} (hR : (groundComapSubfield κg K).toSubring ≤ R) {e : ℕ} (P : R →+* Ω) (σ : Fin e → Ω) (κ' : Subfield Ω)
     (h1 : ∀ c : R, ((c : K) : Ω) ∈ κg → P c ∈ κ') (h2 : ∀ z ∈ κ', ∃ c : R, ((c : K) : Ω) ∈ κg ∧ P c = z) :
     IsGround (groundPolynomial (groundComapSubfield κg K) R e) → ∃ ι : groundPolynomial (groundComapSubfield κg K) R e →+* κ', Function.Surjective ι ∧

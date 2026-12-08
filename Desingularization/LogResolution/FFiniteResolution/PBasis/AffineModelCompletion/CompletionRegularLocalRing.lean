@@ -17,9 +17,11 @@ section
 variable {Ω : Type u} [Field Ω] {w : Valuation Ω ℝ≥0} {R S : Type u} [CommRing R] [IsLocalRing R] [CommRing S]
   {i : R →+* Ω} {j : S →+* Ω} {ι : R →+* S} {m : ℕ} {z : Fin m → R}
 
+omit [IsLocalRing R] in
 theorem map_span_eq_parameterIdeal : Ideal.map ι (Ideal.span (Set.range z)) = parameterIdeal ι z := by
   rw [Ideal.map_span, ← Set.range_comp]; rfl
 
+omit [IsLocalRing R] in
 theorem spanFinrank_parameterIdeal_le : (parameterIdeal ι z).spanFinrank ≤ m := by
   refine le_trans (Submodule.spanFinrank_span_le_ncard_of_finite (Set.finite_range (ι ∘ z))) ?_
   rw [← Set.image_univ]

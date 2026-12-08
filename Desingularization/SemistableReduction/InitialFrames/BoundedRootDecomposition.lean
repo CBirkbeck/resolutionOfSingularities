@@ -20,9 +20,11 @@ lemma isBdd_hasseDeriv (K : σ →₀ ℕ) {f : MvPowerSeries σ P} (hf : Desing
   calc _ ≤ 1 * ‖coeff (L + K) f‖ := mul_le_mul_of_nonneg_right h1 (norm_nonneg _)
     _ ≤ C0 := by rw [one_mul]; exact hC _
 
+omit [Fintype σ] [IsUltrametricDist P] in
 lemma isBdd_monomial_one (J : σ →₀ ℕ) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (monomial J (1 : P)) :=
   ⟨1, fun L => by rw [coeff_monomial]; split_ifs <;> simp⟩
 
+omit [IsUltrametricDist P] in
 lemma isBdd_rootDecompositionComponent (rt : P → P) (q : ℕ) (hq : 0 < q) (hrt : ∀ x, rt x ^ q = x) {f : MvPowerSeries σ P}
     (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (I : σ → Fin q) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (rootDecompositionComponent rt q f I) := by
   obtain ⟨C0, hC⟩ := hf
@@ -38,6 +40,7 @@ lemma isBdd_rootDecompositionComponent (rt : P → P) (q : ℕ) (hq : 0 < q) (hr
     rw [← norm_pow, hrt] at this
     exact this.trans ((hC _).trans (le_max_right _ _))
 
+omit [DecidableEq σ] in
 lemma monomial_one_eq_prod_X_pow {R : Type u} [CommRing R] (J : σ →₀ ℕ) :
     monomial J (1 : R) = ∏ m, (X m : MvPowerSeries σ R) ^ J m := by
   simp_rw [X_pow_eq]
@@ -103,6 +106,7 @@ variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsU
   [Algebra k P] {p n j : ℕ} {ι : K →ₐ[k] P} {t : Fin n → K} {S₀ : PowerSeriesModel p ι t j} {hj : j ≤ n}
   {w₀ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} {E : BigIsometricExtension k P} {L : FieldTower S₀ hj w₀ E}
 
+omit [IsUltrametricDist P] in
 lemma isBdd_embedding (S : PowerSeriesModel p ι t j) (h : S.M) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (S.Φ h) := ⟨_, S.vc.contr h⟩
 
 lemma point_mem_subtowerCompletedField (h : S₀.M) : L.η h ∈ L.KKj := by

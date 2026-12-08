@@ -22,6 +22,7 @@ noncomputable def quotientInclusionOfLe {S S' : Subalgebra Λ K} (hle : S ≤ S'
     rw [Ideal.span_le, Set.singleton_subset_iff]
     exact Ideal.mem_comap.mpr (Ideal.subset_span rfl))
 
+omit [FaithfulSMul Λ K] in
 theorem quotientInclusionOfLe_mk {S S' : Subalgebra Λ K} (hle : S ≤ S') {e : K} (he : e ∈ S) (x : S) :
     quotientInclusionOfLe hle he (Ideal.Quotient.mk _ x) = Ideal.Quotient.mk _ (Subalgebra.inclusion hle x) :=
   Ideal.quotientMap_mk

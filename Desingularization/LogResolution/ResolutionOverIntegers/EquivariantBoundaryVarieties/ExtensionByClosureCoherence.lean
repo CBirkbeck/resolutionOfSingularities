@@ -4,6 +4,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Submod
 universe u
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem spanIn_spanIn (R : Subalgebra k K) (S : Set K) : spanIn R (spanIn R S) = spanIn R S := by
   unfold spanIn; rw [span_eq]
 

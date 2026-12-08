@@ -59,11 +59,13 @@ variable {C N N₂ N' : Type u} [NormedField C] [NormedField N] [NormedField N�
 noncomputable def tensorMapLeft (f : N →ₐ[C] N₂) : N ⊗[C] N' →ₐ[C] N₂ ⊗[C] N' :=
   Algebra.TensorProduct.map f (AlgHom.id C N')
 
+omit [IsUltrametricDist N] [IsUltrametricDist N₂] [IsUltrametricDist N'] in
 theorem comp_tensorMapLeft_mem_tensorSpectrum (f : N →ₐ[C] N₂) (hf : ∀ a, ‖f a‖ = ‖a‖) {y : N₂ ⊗[C] N' → ℝ}
     (hy : y ∈ tensorSpectrum C N₂ N') : (fun t => y (tensorMapLeft f t)) ∈ tensorSpectrum C N N' :=
   ⟨fun a b => by simp [apply_mul_of_mem_tensorSpectrum hy], fun a b => by simp only [map_add]; exact apply_add_le_max_of_mem_tensorSpectrum hy _ _,
     fun a b => by simp [tensorMapLeft, apply_tmul_of_mem_tensorSpectrum hy, hf]⟩
 
+omit [IsUltrametricDist N] [IsUltrametricDist N'] in
 theorem exists_comp_tensorMapLeft_eq_of_mem (hAm : Desingularization.NonarchimedeanAnalysis.AmalgamationProperty.{u}) (f : N →ₐ[C] N₂) (hf : ∀ a, ‖f a‖ = ‖a‖) {x : N ⊗[C] N' → ℝ}
     (hx : x ∈ tensorSpectrum C N N') : ∃ y ∈ tensorSpectrum C N₂ N', (fun t => y (tensorMapLeft f t)) = x := by
   have hx' := isMultiplicativeUltrametricSeminorm_of_mem_tensorSpectrum hx

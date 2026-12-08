@@ -22,6 +22,7 @@ theorem rename_mem_maximalIdealMvPolynomial {a n : ℕ} (σ : Fin a → Fin n) (
     exact Ideal.subset_span ⟨r, hr, rfl⟩
   exact this hq
 
+omit [IsUltrametricDist F] in
 theorem evalPoint_comp_rename {R : Type u} [CommRing R] {a n : ℕ} (Q : R →+* F) (s : Fin n → F)
     (σ : Fin a → Fin n) :
     (Desingularization.HenselianFunctions.evalPoint Q s).comp (rename σ : MvPolynomial (Fin a) R →ₐ[R] _).toRingHom = Desingularization.HenselianFunctions.evalPoint Q (fun i => s (σ i)) := by
@@ -42,11 +43,13 @@ theorem isHenselianFunctionWithResidue_comp_rename [CompleteSpace F] {a n : ℕ}
   · intro b hb
     exact Ideal.Quotient.eq_zero_iff_mem.2 (rename_mem_maximalIdealMvPolynomial σ b hb)
 
+omit [IsUltrametricDist F] in
 theorem isHenselianFunctionWithResidue_one [CompleteSpace F] {n : ℕ} :
     Desingularization.HenselianFunctions.IsHenselianFunctionWithResidue (Desingularization.HenselianFunctions.maximalIdealMvPolynomial v v.integer n) (fun _ : MvPolynomial (Fin n) v.integer →+* F => (1 : F)) (C 1) := by
   rw [C_1]
   exact Desingularization.HenselianFunctions.IsHenselianFunction.isHenselianFunctionWithResidue_congr (Desingularization.HenselianFunctions.IsHenselianFunction.isHenselianFunctionWithResidue_apply (1 : MvPolynomial (Fin n) v.integer)) fun π _ => (map_one π).symm
 
+omit [IsUltrametricDist F] in
 theorem isHenselianFunctionWithResidue_zero [CompleteSpace F] {n : ℕ} :
     Desingularization.HenselianFunctions.IsHenselianFunctionWithResidue (Desingularization.HenselianFunctions.maximalIdealMvPolynomial v v.integer n) (fun _ : MvPolynomial (Fin n) v.integer →+* F => (0 : F)) (C 0) := by
   rw [C_0]

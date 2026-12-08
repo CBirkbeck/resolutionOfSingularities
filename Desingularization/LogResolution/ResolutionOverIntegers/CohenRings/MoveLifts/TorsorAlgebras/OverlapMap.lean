@@ -18,11 +18,14 @@ noncomputable def coordNumerator (k : Fin r) : c₁.A := (hC.zx k).choose
 
 noncomputable def coordDenominator (k : Fin r) : c₁.A := (hC.zx k).choose_spec.choose
 
+omit [Fact (Nat.Prime p)] in
 lemma isUnit_coordDenominator (k : Fin r) : IsUnit (u₁ (ofChartAlgebra p c₁ J₁ r₁ (coordDenominator hC k))) := (hC.zx k).choose_spec.choose_spec.1
 
+omit [Fact (Nat.Prime p)] in
 lemma isUnit_coordNumerator (k : Fin r) : IsUnit (u₁ (ofChartAlgebra p c₁ J₁ r₁ (coordNumerator hC k))) :=
   (hC.zx k).choose_spec.choose_spec.2.1
 
+omit [Fact (Nat.Prime p)] in
 lemma chartElement_coordNumerator_mul_componentEquation (k : Fin r) : chartElement c₁ (coordNumerator hC k) * componentEquation c₂ J₂ lab₂ k = componentEquation c₁ J₁ lab₁ k * chartElement c₁ (coordDenominator hC k) :=
   (hC.zx k).choose_spec.choose_spec.2.2
 
@@ -69,9 +72,11 @@ lemma overlapMap_torsorVar (k : Fin r) (v : ↥J₂ ⊕ Fin r₂) (h : lab₂ k 
 
 noncomputable def localizationLift (u₁ : TorsorAlgebra p c₁.C J₁ r₁ →+* W) : LocalizationAtUnitImage u₁ →+* W := IsLocalization.lift (M := unitImageSubmonoid u₁) (g := u₁) (fun y => y.2)
 
+omit [Fact (Nat.Prime p)] in
 lemma localizationLift_localizationMk_mul (x : TorsorAlgebra p c₁.C J₁ r₁) (y : unitImageSubmonoid u₁) : localizationLift u₁ (IsLocalization.mk' _ x y) * u₁ y = u₁ x := by
   rw [mul_comm]; exact ((IsLocalization.lift_mk'_spec _ _ _ _).mp rfl).symm
 
+omit [Fact (Nat.Prime p)] in
 lemma localizationLift_algebraMap (x : TorsorAlgebra p c₁.C J₁ r₁) : localizationLift u₁ (algebraMap _ _ x) = u₁ x := IsLocalization.lift_eq _ _
 
 lemma localizationLift_chartElementFraction (s₂ : c₂.A) : localizationLift u₁ (chartElementFraction hC s₂) = u₂ (ofChartAlgebra p c₂ J₂ r₂ s₂) := by

@@ -7,6 +7,7 @@ namespace Desingularization.SemistableReduction.AdditivePolynomials.NearlyInvari
 
 variable {K : Type u} [NormedField K] [IsUltrametricDist K]
 
+omit [IsUltrametricDist K] in
 theorem eval_mem_sup_closure_singleton (H : Subfield K) {F : K[X]} (hF : CoeffsMem H F) (t : K) :
     F.eval t ∈ H ⊔ Subfield.closure {t} := by
   have hH : H ≤ H ⊔ Subfield.closure {t} := le_sup_left

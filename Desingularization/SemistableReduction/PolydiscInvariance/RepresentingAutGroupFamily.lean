@@ -7,6 +7,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem representingAutIsGroupFamily_of_isometricEvaluationExists (hEv : IsometricEvaluationExists k) : RepresentingAutIsGroupFamily k := by
   intro K _ _ Ω _ _ _ _ N η P L a R₀ S p e Φ hEmb hBig hP hL hfin hG _ _ _ hF hRep
   classical

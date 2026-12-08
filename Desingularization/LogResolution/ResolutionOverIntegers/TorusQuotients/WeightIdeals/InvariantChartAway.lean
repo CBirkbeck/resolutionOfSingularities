@@ -37,6 +37,7 @@ theorem algebraMap_mem_weightZeroPart {E : Subalgebra k K''} {s : K'} (hs : alge
     algebraMap K' K'' s ∈ weightZeroPart (K' := K') E :=
   ⟨s, by simpa [comapBase] using hs, by simp⟩
 
+omit [Algebra k K'] [IsScalarTower k K' K''] in
 theorem isWeightInvariant_away [FaithfulSMul k K''] (hB : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ChartAxioms k) {T : K''} {E : Subalgebra k K''} {s : K'}
     (hs : algebraMap K' K'' s ∈ E) (hs0 : algebraMap K' K'' s ≠ 0) (hI : IsWeightInvariant (K' := K') T E) :
     IsWeightInvariant (K' := K') T (away E (algebraMap K' K'' s)) := by

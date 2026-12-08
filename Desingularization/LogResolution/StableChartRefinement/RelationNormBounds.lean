@@ -17,6 +17,7 @@ variable {M M' : ℕ} {j0 jt : 𝒜.ι} {μ : K} {hμ : μ ∈ 𝒜.R jt} {rm : 
     {U₁ U₂ : K → (MvPolynomial (Fin (M + M')) (𝒜.R jt) →+* F) → F}
     {Mk₁ Mk₂ : (Fin (M + M') → F) → (𝒜.R j0 →+* F) → (𝒜.R j0 →+* F)}
 
+omit [CompleteSpace F] [IsAlgClosed F] in
 theorem nnnorm_le_one_of_relation (P₀ : K →ₐ[k] F) (hP₀ : IsIsometricPoint v P₀) {R : Subring K} (hR : R ≤ v.integer) {q : ℕ}
     (Lo : Fin M' → MvPolynomial (Fin M') (MvPolynomial (Fin M) R)) (hdeg : ∀ l, ∀ d ∈ (Lo l).support, d.degree < q)
     (z₀ : Fin M → F) (hz₀ : ∀ l, ‖z₀ l‖ ≤ 1) (z' : Fin M' → F)

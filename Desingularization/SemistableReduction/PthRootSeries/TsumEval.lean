@@ -11,6 +11,7 @@ variable {P : Type u} [NormedField P] [IsUltrametricDist P]
 
 noncomputable def tsumEval (t : P) (f : PowerSeries P) : P := ∑' n, PowerSeries.coeff n f * t ^ n
 
+omit [IsUltrametricDist P] in
 lemma finite_setOf_le_norm_coeff {f : PowerSeries P} (hf : CoeffTendstoZero f) {ε : ℝ} (hε : 0 < ε) :
     {n | ε ≤ ‖PowerSeries.coeff n f‖}.Finite := by
   obtain ⟨N, hN⟩ := (hf.eventually (gt_mem_nhds hε)).exists_forall_of_atTop
@@ -29,6 +30,7 @@ lemma summable_coeff_mul_pow {f : PowerSeries P} (hf : CoeffTendstoZero f) {t : 
     Summable fun n => PowerSeries.coeff n f * t ^ n :=
   Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.summable_of_finite_setOf_le_norm fun _ hε => finite_setOf_le_norm_coeff_mul_pow hf ht hε
 
+omit [CompleteSpace P] in
 lemma norm_tsumEval_le {f : PowerSeries P} {B : ℝ} (hB : 0 ≤ B) (hf : ∀ n, ‖PowerSeries.coeff n f‖ ≤ B)
     {t : P} (ht : ‖t‖ ≤ 1) : ‖tsumEval t f‖ ≤ B :=
   Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_tsum_le_of_forall_norm_le hB fun n => by
@@ -39,6 +41,7 @@ lemma tsumEval_add {f g : PowerSeries P} (hf : CoeffTendstoZero f) (hg : CoeffTe
     tsumEval t (f + g) = tsumEval t f + tsumEval t g := by
   simp only [tsumEval, map_add, add_mul]; exact (summable_coeff_mul_pow hf ht).tsum_add (summable_coeff_mul_pow hg ht)
 
+omit [CompleteSpace P] in
 lemma tsumEval_neg {f : PowerSeries P} {t : P} : tsumEval t (-f) = -tsumEval t f := by
   simp only [tsumEval, map_neg, neg_mul, tsum_neg]
 
@@ -46,6 +49,7 @@ lemma tsumEval_sub {f g : PowerSeries P} (hf : CoeffTendstoZero f) (hg : CoeffTe
     tsumEval t (f - g) = tsumEval t f - tsumEval t g := by
   rw [sub_eq_add_neg, tsumEval_add hf (coeffTendstoZero_neg hg) ht, tsumEval_neg, sub_eq_add_neg]
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma tsumEval_eq_sum_range_of_coeff_eq_zero {f : PowerSeries P} {N : ℕ} (hf : ∀ n, N < n → PowerSeries.coeff n f = 0) (t : P) :
     tsumEval t f = ∑ n ∈ Finset.range (N + 1), PowerSeries.coeff n f * t ^ n :=
   tsum_eq_sum fun n hn => by
@@ -65,6 +69,7 @@ lemma tsumEval_X (t : P) : tsumEval t (PowerSeries.X : PowerSeries P) = t := by
   have := tsumEval_coe (Polynomial.X) t
   simpa using this
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma tsumEval_zero_eq_coeff_zero (f : PowerSeries P) : tsumEval 0 f = PowerSeries.coeff 0 f := by
   rw [tsumEval, tsum_eq_single 0 (fun n hn => by simp [zero_pow hn])]; simp
 
@@ -87,6 +92,7 @@ lemma tsumEval_mul {f g : PowerSeries P} (hf : CoeffTendstoZero f) (hg : CoeffTe
 
 lemma tsumEval_one (t : P) : tsumEval t (1 : PowerSeries P) = 1 := by simpa using tsumEval_C (1 : P) t
 
+omit [CompleteSpace P] in
 lemma coeffTendstoZero_pow {f : PowerSeries P} (hf : CoeffTendstoZero f) (k : ℕ) : CoeffTendstoZero (f ^ k) := by
   induction k with
   | zero => simpa using coeffTendstoZero_one

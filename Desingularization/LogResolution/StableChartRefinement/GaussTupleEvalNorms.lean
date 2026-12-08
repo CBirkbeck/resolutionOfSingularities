@@ -14,6 +14,7 @@ variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : 
   {ℓA : Fin nA → ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTower p K a FF ℓA} {Y : PushedValuationWithFamilies X}
 variable [Desingularization.LogResolution.IsPerfectPrimeField k]
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem isGaussTuple_append_of_gaussExtension (Z : GaussExtension Y) : IsGaussTuple (normValuation Ω) Z.Qb.fieldRange.val (Fin.append a Y.c) 1 := by
   have hle : adjoinTuple Y.Q.fieldRange (Fin.append a Y.c) ≤
       adjoinTuple (adjoinTuple K a) (Fin.append ![Y.u] (Fin.append Y.s' Y.c)) ⊔ Y.Q.fieldRange := by
@@ -83,6 +84,7 @@ theorem norm_eval₂_sub_eval₂_lt_one {R : Type*} [CommRing R] {M : ℕ} (P P�
     exact lt_of_le_of_lt (mul_le_of_le_one_left (norm_nonneg _) (hP₀ _))
       (norm_prod_pow_sub_prod_pow_lt_one _ v v₀ hv hv₀ hvv d)
 
+omit [IsUltrametricDist Ω] [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem algHom_sup_adjoin_apply_eq_eval₂ {R : Subalgebra k Ω} {M : ℕ} {x : Fin M → Ω}
     (ψ : (R ⊔ Algebra.adjoin k (Set.range x) : Subalgebra k Ω) →ₐ[k] Ω)
     (h : (R ⊔ Algebra.adjoin k (Set.range x) : Subalgebra k Ω)) (Q : MvPolynomial (Fin M) R)

@@ -13,6 +13,7 @@ variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [Perfect
 variable {Vp : PerfectCompleteValuation p O} {mt : ℕ} {tt : Fin mt → k}
 variable {j n : ℕ} {F : EquivariantBoundaryVariety k K j} {W V : PointSpace k K} {C : Fin n → PointSpace k K} {om : UntiltPointRel Vp k K tt} {T : IdealSheaf k K}
 
+omit [FaithfulSMul k K] in
 theorem untiltIdealNorm_nonneg (hC : UntiltFieldIsValued Vp) (W' : PointSpace k K) (J : IdealSheaf k K) (P : UntiltPoint Vp k K tt) : 0 ≤ untiltIdealNorm W' J P :=
   Real.sSup_nonneg (by rintro t ⟨R, -, -, f, -, rfl⟩; exact (UntiltPointSubalgebra.toLocalSeminorm hC P).nonneg f)
 

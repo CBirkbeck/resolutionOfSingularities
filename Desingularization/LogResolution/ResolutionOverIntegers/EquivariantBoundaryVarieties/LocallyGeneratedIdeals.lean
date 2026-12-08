@@ -11,11 +11,14 @@ theorem spanIn_spanIn {R S : Subalgebra k K} (h : R ≤ S) (A : Set K) :
     spanIn S (spanIn R A) = spanIn S A :=
   congrArg (fun N : Submodule S K => (N : Set K)) (span_span_of_le h A)
 
+omit [FaithfulSMul k K] in
 theorem subset_spanIn (R : Subalgebra k K) (A : Set K) : A ⊆ spanIn R A := Submodule.subset_span
 
+omit [FaithfulSMul k K] in
 theorem spanIn_mono {R : Subalgebra k K} {A B : Set K} (h : A ⊆ B) : spanIn R A ⊆ spanIn R B :=
   Submodule.span_mono h
 
+omit [FaithfulSMul k K] in
 theorem spanIn_subset_spanIn_of_subset {R : Subalgebra k K} {A B : Set K} (h : A ⊆ spanIn R B) : spanIn R A ⊆ spanIn R B :=
   fun _ hx => Submodule.span_le.2 h hx
 
@@ -24,6 +27,7 @@ theorem spanIn_subset_of_le {R S : Subalgebra k K} (h : R ≤ S) (A : Set K) : s
   rw [← spanIn_spanIn h]
   exact subset_spanIn S _ hx
 
+omit [FaithfulSMul k K] in
 theorem mul_mem_spanIn {R : Subalgebra k K} {A : Set K} {r x : K} (hr : r ∈ R) (hx : x ∈ spanIn R A) :
     r * x ∈ spanIn R A := by
   have := Submodule.smul_mem (Submodule.span R A) (⟨r, hr⟩ : R) (show x ∈ Submodule.span R A from hx)
@@ -133,9 +137,11 @@ theorem eq_spanIn_sections_of_isLocallyGeneratedAway (hB : ChartAxioms k) {chart
     rw [← hS0 R hR0]
     exact hx.2 R hR
 
+omit [FaithfulSMul k K] in
 theorem dominates_trans {S R' R : Subalgebra k K} (h1 : Dominates S R') (h2 : Dominates R' R) : Dominates S R :=
   ⟨h2.1.trans h1.1, h2.2.trans h1.2⟩
 
+omit [FaithfulSMul k K] in
 theorem mem_and_exists_pow_mem_of_mem_span (R' : Subalgebra k K) (N : Submodule R' K) {X : Set K}
     (hX : ∀ x ∈ X, x ∈ R' ∧ ∃ n : ℕ, x ^ n ∈ N) :
     ∀ x ∈ Submodule.span R' X, x ∈ R' ∧ ∃ n : ℕ, x ^ n ∈ N := by

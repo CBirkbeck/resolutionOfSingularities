@@ -62,11 +62,13 @@ variable (A : FormalFlow L) {N : ℕ} {a : Fin N → Ω} (hG : IsGaussTuple (nor
   (hz : ‖(z' : Ω)‖₊ ≤ A.radius)
 
 include hG in
+omit [CompleteSpace Ω] in
 theorem nnnorm_mul_gaussTuple_eq : ‖(z' : Ω) * a j‖₊ = ‖(z' : Ω)‖₊ := by
   have : ‖a j‖₊ = 1 := hG.1 j
   rw [nnNorm_mul, this, mul_one]
 
 include hz in
+omit [CompleteSpace Ω] in
 theorem nnnorm_lt_one : ‖(z' : Ω)‖₊ < 1 := hz.trans_lt ((radius_le_radiusBound A).trans_lt A.cap_lt)
 
 include hG hz in
@@ -90,6 +92,7 @@ theorem nnnorm_axisSeries_of_mem_localSubalgebra {f : L} (hf : (f : Ω) ∈ A.Sg
     exact isNormNonincreasingOnDisc_mono A (isNormNonincreasingOnDisc_radius A) hz f e
   · simpa [coeff_zero_eq_self] using nnnorm_coeff_mul_pow_le_of_isGaussTuple_mul A hG z' j (nnnorm_lt_one A z' hz) (nnnorm_mul_le_one_mul A hG z' j hz) (coeffBounded_of_mem_localSubalgebra A hf) 0
 
+omit [CompleteSpace Ω] in
 theorem exists_mul_eq_of_mem_localSubalgebra (f : L) : ∃ n d : L, (n : Ω) ∈ A.Sg ∧ (d : Ω) ∈ A.Sg ∧ (d : Ω) ≠ 0 ∧ f * d = n := by
   obtain ⟨B, hB, hS⟩ := A.Sg_aff
   have hBS : ∀ x ∈ B, x ∈ A.Sg := fun x hx => by

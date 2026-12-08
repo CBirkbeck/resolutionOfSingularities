@@ -47,6 +47,7 @@ theorem exists_isBdd_eq_subst_of_isAutFixingOrigin [CompleteSpace P] {w : Fin j 
   have e : (fun m => Desingularization.NonarchimedeanAnalysis.Polydisc.comp w (σ' m)) = fun m => (X m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := funext hwσ
   rw [e, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_X_self]
 
+omit [IsUltrametricDist P] in
 theorem isBdd_of_isBdd_extendVars {n : ℕ} (hj : j ≤ n) {g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hg : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (extendVars hj g)) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g := by
   obtain ⟨C, hC⟩ := hg
   exact ⟨C, fun d => by rw [← FiberBlockHomogeneity.coeff_mapDomain_castLE_extendVars hj g d]; exact hC _⟩

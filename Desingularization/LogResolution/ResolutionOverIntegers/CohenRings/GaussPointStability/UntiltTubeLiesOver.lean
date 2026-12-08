@@ -25,6 +25,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     untiltIdealNorm W J P ≤ 1 :=
   Real.sSup_le (fun _ ⟨R, hR, hc, f, hf, ht⟩ => ht ▸ (hc.2 f (apply_subset_of_isCoherentIdeal hW hJ hR hf)).1) zero_le_one
 
+omit [FaithfulSMul k K'] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ClosedOpenMoves.mem_untiltTube_of_liesOver {j : ℕ} {F : EquivariantBoundaryVariety k K' j} {A : PointSpace k K'} {P : UntiltPoint V k K' t} {w : LocalSeminorm k K'} (h : P.LiesOver w)
     (hw : w ∈ Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.boundaryTube F A) : P ∈ untiltTube F A := by
   obtain ⟨⟨h1, h2, R, hR, c⟩, hlt⟩ := hw

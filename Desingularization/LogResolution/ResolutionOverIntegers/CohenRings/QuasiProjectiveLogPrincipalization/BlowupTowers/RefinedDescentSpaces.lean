@@ -45,6 +45,7 @@ def _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis
       ∀ w ∈ U l, logRatioNorm (T.X' i).F ψn ψd Dn Dd w ≤ a' → ∃ O' : PointSpace k D.K₂, IsOpenSubspace O' Z0 ∧ O' ⊆ Z l ∧
         D.X2.F.G.IsCoveredByHomogeneousCharts O' ∧ ∃ R ∈ O', (lift w).IsCentredAt R
 
+omit [IsLocalRing k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.TowerLeafDescent.isNormalVariety_of_isSncDomain (hV : VarietyProperties k) (hMo : ModelProperties k) {Y : PointSpace k D.K₂} {eqv : PointSpace k D.K₂ → Prop}
     (hY : IsSncDomain D.X2.F eqv Y) : IsNormalVariety Y := by
   haveI : FaithfulSMul k (T.Kf i) := Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.TorsorLogResolution.RadiusTorsorEquivariance.faithfulSMul_of_isScalarTower (K := K)
@@ -52,6 +53,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   obtain ⟨⟨Wm, hWm, hVW⟩, hne, -⟩ := hY
   exact (isNormalVariety_of_isOpenSubspace hV hMo hWm hVW hne).1
 
+omit [IsLocalRing k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.TowerLeafDescent.exists_stableIdeal_descent_forall_principal (hB : ChartAxioms k) (hV : VarietyProperties k) (hMo : ModelProperties k) (hUU : TorusFrameHypotheses.RadiusQuotientIsUnitOverTorsor k)
     (hDescentAtRadiusVariable : RadiusVariableDescent.DescentAtRadiusVariable V (T.X' i).F D.X2.F (fun W J => Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsStableOn V tb (some B.N) (T.X' i) W W J)
       (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsEquivariant V tb (some B.N) (T.X' i)) (RadiusTorsorTower.IsTorsorEquivariant D V tb) κ tb D.Tt r₀)

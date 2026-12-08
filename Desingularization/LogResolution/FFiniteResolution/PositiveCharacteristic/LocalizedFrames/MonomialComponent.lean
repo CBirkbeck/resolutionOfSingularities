@@ -51,10 +51,13 @@ theorem mem_monomialComponent {m : Fin j' → ℤ} {y : K'} : y ∈ monomialComp
   · rintro ⟨f, hf, rfl⟩; exact ⟨f, hf, by simp⟩
   · rintro ⟨f, hf, rfl⟩; exact ⟨f, hf, by simp⟩
 
+omit [Fintype ι] in
 theorem fst_split_sumElim_comp (l : Fin j → ℤ) (e : ι → ℤ) : baseExponents σ (fun b => Sum.elim l e (σ b)) = l := by
   funext x; simp [baseExponents]
+omit [Fintype ι] in
 theorem snd_split_sumElim_comp (l : Fin j → ℤ) (e : ι → ℤ) : cubeExponents σ (fun b => Sum.elim l e (σ b)) = e := by
   funext x; simp [cubeExponents]
+omit [Fintype ι] in
 theorem sumElim_split_comp_eq (m : Fin j' → ℤ) : (fun b => Sum.elim (baseExponents σ m) (cubeExponents σ m) (σ b)) = m := by
   funext b
   rcases hb : σ b with x | a

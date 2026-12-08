@@ -5,9 +5,11 @@ namespace Desingularization.LogResolution.JacobianResolution.ParameterIdealCompl
 
 variable (p : ℕ) [Fact p.Prime] {κ : Type u} [Field κ] [CharP κ p] {m N : ℕ}
 
+omit [Fact (Nat.Prime p)] in
 theorem charP_polynomialRingOverPowerSeries : CharP (PolynomialRingOverPowerSeries κ m N) p :=
   charP_of_injective_algebraMap (algebraMap κ (PolynomialRingOverPowerSeries κ m N)).injective p
 
+omit [Fact (Nat.Prime p)] in
 theorem charP_polynomialRingOverPolynomial : CharP (PolynomialRingOverPolynomial κ m N) p :=
   charP_of_injective_algebraMap (algebraMap κ (PolynomialRingOverPolynomial κ m N)).injective p
 

@@ -53,6 +53,7 @@ theorem toFun_eq_of_gaussValue_eq_of_le (w u : LocalSeminorm k K) {t : ℝ} (ht 
   exact ((pow_left_inj₀ (mul_nonneg (u.nonneg _) (zpow_nonneg ht.le _))
     (mul_nonneg (w.nonneg _) (zpow_nonneg ht.le _)) hr0.ne').1 eu.symm)
 
+omit [IsScalarTower k K K'] [FaithfulSMul k K'] in
 theorem pow_mul_div_zpow_mem_boundaryMonoid {π₀ : IdealSheaf k K} {π' : IdealSheaf k K'} {Rc : Subalgebra k K} {Rw : Subalgebra k K'} {T : K'} (hT0 : T ≠ 0)
     {m₁ m₂ : K} (h₁ : m₁ ≠ 0) (h₂ : m₂ ≠ 0) {r : ℕ}
     (hdown : ∀ f : K, algebraMap K K' f ∈ Rw ↔ f ∈ Rc) (hπ : ∀ x ∈ π₀ Rc, algebraMap K K' x ∈ π' Rw)

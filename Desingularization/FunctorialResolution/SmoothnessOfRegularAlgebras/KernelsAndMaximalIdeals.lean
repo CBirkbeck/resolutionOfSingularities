@@ -12,6 +12,7 @@ variable {P S : Type u} [CommRing P] [IsLocalRing P] [IsNoetherianRing P] [CommR
   [IsRegularLocalRing S] (φ : P →+* S) (hφ : Function.Surjective φ)
 include hφ
 
+omit [IsNoetherianRing P] in
 theorem comap_maximalIdeal_eq : (maximalIdeal S).comap φ = maximalIdeal P := by
   have hmax : ((maximalIdeal S).comap φ).IsMaximal := Ideal.comap_isMaximal_of_surjective φ hφ
   exact IsLocalRing.eq_maximalIdeal hmax

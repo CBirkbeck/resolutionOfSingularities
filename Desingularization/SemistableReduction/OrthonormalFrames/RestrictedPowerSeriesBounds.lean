@@ -8,6 +8,7 @@ namespace Desingularization.SemistableReduction.AffinoidFrames.RestrictedSeries
 section
 variable {σ τ : Type} {P : Type u} [NormedField P] [IsUltrametricDist P]
 
+omit [IsUltrametricDist P] in
 lemma coeffsNormLeOne_one : CoeffsNormLeOne (1 : MvPowerSeries σ P) := by
   classical
   intro I
@@ -65,10 +66,12 @@ lemma IsRestricted.add {f g : MvPowerSeries σ P} (hf : Desingularization.Nonarc
   have h3 : max ‖coeff I f‖ ‖coeff I g‖ < ε := max_lt h.1 h.2
   linarith
 
+omit [IsUltrametricDist P] in
 lemma IsRestricted.neg {f : MvPowerSeries σ P} (hf : Desingularization.NonarchimedeanAnalysis.IsRestricted f) : Desingularization.NonarchimedeanAnalysis.IsRestricted (-f) := by
   intro ε hε
   simpa using hf ε hε
 
+omit [IsUltrametricDist P] in
 lemma isRestr_C (c : P) : Desingularization.NonarchimedeanAnalysis.IsRestricted (C c : MvPowerSeries σ P) := by
   classical
   intro ε hε
@@ -79,6 +82,7 @@ lemma isRestr_C (c : P) : Desingularization.NonarchimedeanAnalysis.IsRestricted 
   · exact h
   · simp at hI; linarith
 
+omit [IsUltrametricDist P] in
 lemma IsRestricted.exists_norm_coeff_le {f : MvPowerSeries σ P} (hf : Desingularization.NonarchimedeanAnalysis.IsRestricted f) : ∃ A : ℝ, 0 < A ∧ ∀ I, ‖coeff I f‖ ≤ A := by
   obtain hfin := hf 1 one_pos
   refine ⟨1 + ∑ I ∈ hfin.toFinset, ‖coeff I f‖, by positivity, fun I => ?_⟩

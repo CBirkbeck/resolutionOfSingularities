@@ -10,6 +10,7 @@ open Desingularization.SemistableReduction.AlgClosedValuedFields Desingularizati
 section
 variable {σ : Type} [LinearOrder σ] [Finite σ] {Q : Type u} [NormedField Q] [IsUltrametricDist Q]
 
+omit [LinearOrder σ] [Finite σ] [IsUltrametricDist Q] in
 lemma mono_const_mul (t : Q) (u : σ → Q) (I : σ →₀ ℕ) :
     Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval (fun m => t * u m) I = t ^ I.degree * Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval u I := by
   classical
@@ -127,6 +128,7 @@ variable {σ : Type} {Q : Type u} [NormedField Q] [IsUltrametricDist Q] {j : ℕ
 
 def HasCoeffNormLeOne (f : MvPowerSeries σ Q) : Prop := ∀ I, ‖coeff I f‖ ≤ 1
 
+omit [IsUltrametricDist Q] in
 lemma hasCoeffNormLeOne_one : HasCoeffNormLeOne (1 : MvPowerSeries σ Q) := fun I => by
   classical
   rw [coeff_one]; split_ifs <;> simp
@@ -153,6 +155,7 @@ lemma hasCoeffNormLeOne_finsuppProd_pow (ha1 : ∀ i, HasCoeffNormLeOne (a i)) (
     HasCoeffNormLeOne (d.prod fun s e => a s ^ e) :=
   hasCoeffNormLeOne_prod _ _ fun i => hasCoeffNormLeOne_pow (ha1 i) _
 
+omit [IsUltrametricDist Q] in
 lemma coeff_prod_pow_eq_zero_of_degree_lt (ha0 : ∀ i, constantCoeff (a i) = 0) {d : Fin j →₀ ℕ} {e : σ →₀ ℕ}
     (h : e.degree < d.degree) : coeff e (d.prod fun s e => a s ^ e) = 0 := by
   apply coeff_of_lt_order

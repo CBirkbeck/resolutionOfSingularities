@@ -46,6 +46,7 @@ section
 
 variable {p : ℕ} [hp : Fact p.Prime] {κ : Type u} [Field κ] [CharP κ p] {e : ℕ} {sb : Fin e → κ}
 
+omit [CharP κ p] in
 theorem monomial_pow_eq {B : Type u} [CommRing B] (g : κ →+* B) (r : Fin e → B) (hr : ∀ i, r i ^ p = g (sb i))
     (α : Fin e → Fin p) : NilpotentLifting.monomial r α ^ p = g (NilpotentLifting.monomial sb α) := by
   simp only [NilpotentLifting.monomial, map_prod, map_pow, ← Finset.prod_pow]

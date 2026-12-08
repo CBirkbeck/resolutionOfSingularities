@@ -9,6 +9,7 @@ universe u
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 variable {K K' : Type u} [Field K] [Algebra k K] [Field K'] [Algebra k K']
 
+omit [Desingularization.PerfectBaseField k] in
 theorem hasCoeffsIn_C_of_mem {σ : Type} {S : Subalgebra k K} {c : K} (hc : c ∈ S) : HasCoeffsIn (S : Set K) (C c : MvPowerSeries σ K) := by
   classical
   intro d
@@ -17,6 +18,7 @@ theorem hasCoeffsIn_C_of_mem {σ : Type} {S : Subalgebra k K} {c : K} (hc : c �
   · exact hc
   · exact S.zero_mem
 
+omit [Desingularization.PerfectBaseField k] in
 theorem hasCoeffsIn_one {σ : Type} (S : Subalgebra k K) : HasCoeffsIn (S : Set K) (1 : MvPowerSeries σ K) := by
   classical
   intro d
@@ -48,6 +50,7 @@ def fractionsUnitDenom (A B : Subalgebra k K) : Subalgebra k K where
 
 variable (i : K →ₐ[k] K')
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isLocalizationOf_map_sup_adjoin {R A₂ : Subalgebra k K} (hloc : IsLocalizationOf A₂ R) (T : Set K') :
     IsLocalizationOf (A₂.map i ⊔ Algebra.adjoin k T) (Algebra.adjoin k (i '' (R : Set K) ∪ T)) := by
   set B' := Algebra.adjoin k (i '' (R : Set K) ∪ T)
@@ -69,6 +72,7 @@ theorem isLocalizationOf_map_sup_adjoin {R A₂ : Subalgebra k K} (hloc : IsLoca
           BallGaussPointProperties.isUnitIn_one B', (div_one _).symm⟩
     exact hle hx
 
+omit [Desingularization.PerfectBaseField k] in
 theorem spansFractionField_map_sup_adjoin (R : Subalgebra k K) (hR : SpansFractionField R) {ι : Type} (v : ι → K')
     (htop : IntermediateField.adjoin k (Set.range i ∪ Set.range v) = ⊤) (T : Set K') (hT : Set.range v ⊆ T) :
     SpansFractionField (R.map i ⊔ Algebra.adjoin k T) := by
@@ -93,6 +97,7 @@ theorem spansFractionField_map_sup_adjoin (R : Subalgebra k K) (hR : SpansFracti
   · exact ⟨0, zero_mem _, 1, one_mem _, one_ne_zero, by rw [hw0, div_zero, zero_div]⟩
   · exact ⟨y, hcl hy, w, hcl hw, hw0, rfl⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem fg_map_sup_adjoin {A₂ : Subalgebra k K} (hA : A₂.FG) {T : Set K'} (hT : T.Finite) :
     (A₂.map i ⊔ Algebra.adjoin k T).FG :=
   (hA.map i).sup (Subalgebra.fg_def.2 ⟨T, hT, rfl⟩)

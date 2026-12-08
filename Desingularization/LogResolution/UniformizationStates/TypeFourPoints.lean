@@ -37,6 +37,7 @@ theorem isTypeFour_of_forall_exists_lt {T : S} {δ : ℝ} (hδ : 0 < δ) (hTδ :
     hc'
   exact absurd h1 (not_le.mpr h2)
 
+omit [IsUltrametricDist S] in
 theorem mem_rangeIntermediateField_sup_adjoin_of_mem_adjoin {T : S} {y : S} (hy : y ∈ IntermediateField.adjoin C {T}) :
     y ∈ (rangeIntermediateField p C S ⊔ IntermediateField.adjoin (algebraicClosure (ZMod p) S) {T}) := by
   set L := rangeIntermediateField p C S ⊔ IntermediateField.adjoin (algebraicClosure (ZMod p) S) {T}

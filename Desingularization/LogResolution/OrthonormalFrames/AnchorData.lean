@@ -76,6 +76,7 @@ variable {P : Type u} [NormedField P] [IsUltrametricDist P] {n j : ℕ}
 noncomputable def baseToAllSubst (hj : j ≤ n) {w : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hs : HasSubst w) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P →+* Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P :=
   (AnalyticFrames.BlockHomogeneity.includeBaseAlgHom hj).toRingHom.comp (MvPowerSeries.substAlgHom (R := P) hs).toRingHom
 
+omit [IsUltrametricDist P] in
 lemma baseToAllSubst_apply (hj : j ≤ n) {w : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hs : HasSubst w) (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :
     baseToAllSubst hj hs g = baseToAll hj (subst w g) := by
   show AnalyticFrames.BlockHomogeneity.includeBaseAlgHom hj (MvPowerSeries.substAlgHom hs g) = _
@@ -89,9 +90,11 @@ lemma hasIntegralCoeffs_subst {w : Fin j → Desingularization.NonarchimedeanAna
   exact fun I => (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_comp hA le_rfl zero_le_one ⟨1, hg⟩) I).trans
     ((Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_comp_le hA le_rfl zero_le_one ⟨1, hg⟩).trans (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le zero_le_one hg))
 
+omit [IsUltrametricDist P] in
 lemma hasIntegralCoeffs_baseToAll {hj : j ≤ n} {g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hg : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs g) : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (baseToAll hj g) := fun I =>
   AnalyticFrames.BlockHomogeneity.norm_coeff_baseToAll_le hj g I 1 zero_le_one hg
 
+omit [IsUltrametricDist P] in
 lemma coeff_hasseDeriv {σ : Type} [Fintype σ] (I J : σ →₀ ℕ) (f : MvPowerSeries σ P) :
     coeff J (hasseDeriv I f) = (∏ s, ((J s + I s).choose (I s) : P)) * coeff (J + I) f := rfl
 

@@ -43,6 +43,7 @@ theorem below (hP : ValuativePointProperties k) {X : PointSpace k K} (hX : IsNor
   obtain rfl := hP.cen_uniq hX h1 h0 (isCentredAt_of_dominates c d) c0
   exact d
 
+omit [FaithfulSMul k K] in
 theorem isSeenMonomiallyAt_congr {j : ℕ} {F : EquivariantBoundaryVariety k K j} {I J J' : IdealSheaf k K} {w : LocalSeminorm k K} (h : Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.IsSeenMonomiallyAt F I J w)
     (e : ∀ R ∈ Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.blowupLogRegularLocus F I, w.IsCentredAt R → pullback F.X J R = pullback F.X J' R)
     (n : idealNorm F.X J w = idealNorm F.X J' w) : Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.IsSeenMonomiallyAt F I J' w := by

@@ -11,6 +11,7 @@ variable {F : Type u} [NormedField F] [IsUltrametricDist F] [CompleteSpace F]
   {ι : F →+* P} {M : ℕ} {x' : Fin M → P}
 
 set_option maxHeartbeats 1600000 in
+omit [CompleteSpace F] [IsUltrametricDist P] [CompleteSpace P] in
 lemma exists_polynomial_near_of_mem_span_polynomialRelations (j : TateAlgebra (Fin M) F) (hj : j ∈ Ideal.span (polynomialRelations ι x')) {δ : ℝ} (hδ : 0 < δ) :
     ∃ A : MvPolynomial (Fin M) F, MvPolynomial.eval₂ ι x' A = 0 ∧ ‖j - ofPolynomial A‖ < δ := by
   induction hj using Submodule.span_induction generalizing δ with

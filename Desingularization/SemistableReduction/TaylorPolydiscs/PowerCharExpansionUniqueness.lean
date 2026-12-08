@@ -10,6 +10,7 @@ variable {j : ℕ} {H : Type u} [NormedField H] [IsUltrametricDist H] (p : ℕ) 
   (hφ0 : ∀ x, constantCoeff (φ x) = x) (hφf : ∀ m, φ (f m) = C (f m) + X m)
 include hφ0
 
+omit [IsUltrametricDist H] in
 lemma coeff_phi_sum_mul_pow_char_pow (a : ℕ) (z : (Fin j → Fin (p ^ a)) → H) (J : Fin j → Fin (p ^ a)) :
     coeff (boxIndexToFinsupp J) (φ (∑ I, (∏ m, f m ^ (I m : ℕ)) * z I ^ p ^ a)) =
       ∑ I, coeff (boxIndexToFinsupp J) (φ (∏ m, f m ^ (I m : ℕ))) * z I ^ p ^ a := by

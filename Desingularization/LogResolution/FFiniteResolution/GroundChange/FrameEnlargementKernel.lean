@@ -36,6 +36,7 @@ variable {F : FrobeniusFiniteFrame p E κ} {ι : E →+* Pf} {x : Fin F.m → Pf
   {e : Fin F.m ↪ Fin F'.m} {e1 : Fin F.M1 ↪ Fin F'.M1}
   {ψ : Fin F'.m ⊕ Fin F'.M1 → MvPolynomial (Fin F.m ⊕ Fin F.M1) κ}
 
+omit [CompleteSpace E] in
 lemma memSpanRestrictedMultipliers_sum_sub_rename_sum (h : FrameEnlargement F ι x F' x' e e1 ψ) {ι' : Type} [Fintype ι'] (c : ι' → E) (j : ι' → Fin F'.m ⊕ Fin F'.M1) :
     MemSpanRestrictedMultipliers (idealGenerators F') (∑ i, C (c i) * restrictYZero (frameLinearForms F'.M F'.a (j i)) - rename e (∑ i, C (c i) * substAtYZero F (ψ (j i)))) := by
   rw [map_sum, ← Finset.sum_sub_distrib]

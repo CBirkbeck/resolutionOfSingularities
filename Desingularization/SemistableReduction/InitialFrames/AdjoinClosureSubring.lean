@@ -12,14 +12,18 @@ variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [Alg
 def adjoinClosureSubring (T : TangentSetting p η n n' j) : Subring P :=
   (Subring.closure ((T.K' : Set P) ∪ Set.range η)).topologicalClosure
 
+omit [Fact (Nat.Prime p)] in
 lemma coe_adjoinClosureSubring (T : TangentSetting p η n n' j) : (adjoinClosureSubring T : Set P) = T.adjoinClosure := rfl
 
+omit [Fact (Nat.Prime p)] in
 lemma isClosed_adjoinClosureSubring (T : TangentSetting p η n n' j) : IsClosed (adjoinClosureSubring T : Set P) :=
   Subring.isClosed_topologicalClosure _
 
+omit [Fact (Nat.Prime p)] in
 lemma mem_adjoinClosureSubring_of_mem_coeffField (T : TangentSetting p η n n' j) : ∀ c ∈ T.K', c ∈ adjoinClosureSubring T := fun c hc =>
   Subring.le_topologicalClosure _ (Subring.subset_closure (Or.inl hc))
 
+omit [Fact (Nat.Prime p)] in
 lemma evalSeries_eq_evalAt_map (T : TangentSetting p η n n' j) {M : ℕ} (x : Fin M → P) (c : MvPowerSeries (Fin M) T.K') :
     evalSeries T.K'.subtype x c = Desingularization.NonarchimedeanAnalysis.evalTsum x (MvPowerSeries.map T.K'.subtype c) := by
   simp only [evalSeries, Desingularization.NonarchimedeanAnalysis.evalTsum, monomialValue, MvPowerSeries.coeff_map]

@@ -47,6 +47,7 @@ variable {κg : Subfield Ω} [Desingularization.LogResolution.IsPerfectPrimeFiel
 variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : Fin n → AutomorphismFamily κg K a}
   {ℓA : Fin nA → ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTower p K a FF ℓA} {Y : PushedValuationWithFamilies X}
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem apply_extendedPoint_eq_of_eq_on_generators (Z : GaussExtension Y) (ϑ : adjoinTuple (adjoinTuple K ![Y.u]) Z.b →ₐ[k] Ω) (Hs : Set Ω) (hHsR : Hs ⊆ Z.R₁.R)
     (Γ₀ : Algebra.adjoin k Hs →ₐ[k] Ω) (G₁ : Set Ω) (hG₁ : Z.A₁ = Algebra.adjoin k G₁)
     (hG₁L : G₁ ⊆ adjoinTuple (adjoinTuple K ![Y.u]) Z.b)

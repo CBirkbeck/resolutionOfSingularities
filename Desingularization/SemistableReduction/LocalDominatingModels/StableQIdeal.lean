@@ -10,14 +10,20 @@ abbrev StableModel (A : LocalizedFrame k) : Type u := {J : Desingularization.Log
 noncomputable def logNorm (J : StableQIdeal A) (w : LocusPoint A) : ℝ := Real.log (A.idealNorm J.1.1 w.1) / J.1.2
 def dominatedLocus (s : StableModel A) (J : StableQIdeal A) : Set (LocusPoint A) := {w | A.ModelBoundsTaylorNorm s.1 J.1.1 w.1}
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isAdmissibleIdeal_stableQIdeal (J : StableQIdeal A) : A.F.IsAdmissibleIdeal A.space J.1.1 := J.2.1.1
+omit [Desingularization.PerfectBaseField k] in
 theorem isAdmissibleIdeal_stableModel (s : StableModel A) : A.F.IsAdmissibleIdeal A.space s.1 := s.2.1
+omit [Desingularization.PerfectBaseField k] in
 theorem stableQIdeal_denom_pos (J : StableQIdeal A) : (0 : ℝ) < J.1.2 := Nat.cast_pos.2 J.2.2
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isStable_powIdeal (C : NormCalculus k) {a : Desingularization.LogRegularModels.IdealSheaf k A.K} (h : A.IsStable a) (n : ℕ) : A.IsStable (powIdeal a n) :=
   ((C.see.st A).2.2 a a h h).2.2 n
+omit [Desingularization.PerfectBaseField k] in
 theorem isStable_mulIdeal (C : NormCalculus k) {a b : Desingularization.LogRegularModels.IdealSheaf k A.K} (ha : A.IsStable a) (hb : A.IsStable b) : A.IsStable (mulIdeal a b) :=
   ((C.see.st A).2.2 a b ha hb).1
+omit [Desingularization.PerfectBaseField k] in
 theorem isStable_addIdeal (C : NormCalculus k) {a b : Desingularization.LogRegularModels.IdealSheaf k A.K} (ha : A.IsStable a) (hb : A.IsStable b) : A.IsStable (addIdeal a b) :=
   ((C.see.st A).2.2 a b ha hb).2.1
 
@@ -46,6 +52,7 @@ theorem logNorm_oneQIdeal (w : LocusPoint A) : logNorm (oneQIdeal C) w = 0 := by
   show Real.log (A.idealNorm A.unitIdeal w.1) / ((1 : ℕ) : ℝ) = 0
   rw [idealNorm_unitIdeal L w.2.1 (isAdmissibleIdeal_stableQIdeal (oneQIdeal C)).1]; simp
 
+omit [Desingularization.PerfectBaseField k] in
 theorem logNorm_uniformizerQIdeal (w : LocusPoint A) : logNorm (uniformizerQIdeal C) w = -1 := by
   show Real.log (A.idealNorm A.F.π w.1) / ((1 : ℕ) : ℝ) = -1
   rw [show A.idealNorm A.F.π w.1 = Real.exp (-1) from w.2.2, Real.log_exp]; simp
@@ -112,6 +119,7 @@ theorem dominatedLocus_oneQIdeal_subset_qIdealOfModel (s : StableModel A) : domi
 theorem dominatedLocus_oneQIdeal_subset_uniformizerQIdeal (s : StableModel A) : dominatedLocus s (oneQIdeal C) ⊆ dominatedLocus s (uniformizerQIdeal C) := fun w h =>
   ((C.see.ops A s.1 A.unitIdeal A.unitIdeal (isAdmissibleIdeal_stableModel s) (isAdmissibleIdeal_stableQIdeal (oneQIdeal C)) (isAdmissibleIdeal_stableQIdeal (oneQIdeal C)) w.1 w.2.1).2.2.2.2.2 (isGoodAtCenter_of_mem_dominatedLocus_oneQIdeal L C h)).2
 
+omit [Desingularization.PerfectBaseField k] in
 theorem dominatedLocus_trans (t s : StableModel A) (J : StableQIdeal A) : dominatedLocus t (qIdealOfModel s) ∩ dominatedLocus s J ⊆ dominatedLocus t J := fun w h =>
   C.see.trans A t.1 s.1 J.1.1 t.2 s.2 J.2.1 w.1 w.2.1 h.1 h.2
 

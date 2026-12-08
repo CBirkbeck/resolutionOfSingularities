@@ -10,12 +10,14 @@ variable {F : Type*} [NormedField F] [IsUltrametricDist F]
 
 def IsLeadingTermGraph (G : Subring (F × F)) : Prop := ∀ z ∈ G, SameLeadingTerm z.1 z.2
 
+omit [IsUltrametricDist F] in
 lemma exists_maximal_isLeadingTermGraph_ge (G₀ : Subring (F × F)) (h : IsLeadingTermGraph G₀) : ∃ G, G₀ ≤ G ∧ Maximal IsLeadingTermGraph G := by
   refine zorn_le_nonempty₀ {G | IsLeadingTermGraph G} (fun c hc hch G hG => ⟨sSup c, fun z hz => ?_,
     fun G hG => le_sSup hG⟩) G₀ h
   obtain ⟨H, hH, hz⟩ := (Subring.mem_sSup_of_directedOn ⟨G, hG⟩ hch.directedOn).mp hz
   exact hc hH z hz
 
+omit [IsUltrametricDist F] in
 lemma mem_of_maximal_of_forall_sameLeadingTerm_eval₂ {G : Subring (F × F)} (hG : Maximal IsLeadingTermGraph G) (b y : F)
     (h : ∀ p : G[X], SameLeadingTerm (p.eval₂ ((RingHom.fst F F).comp G.subtype) b)
       (p.eval₂ ((RingHom.snd F F).comp G.subtype) y)) : (b, y) ∈ G := by

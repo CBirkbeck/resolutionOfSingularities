@@ -10,6 +10,7 @@ variable {k K : Type u} [Field k] [Field K] [Algebra k K] {v : Valuation K ℝ�
 variable {F : Type u} [NormedField F] [IsUltrametricDist F] [CompleteSpace F] [IsAlgClosed F] [Algebra k F]
 variable (𝒜 : Atlas k K v)
 
+omit [IsUltrametricDist F] [CompleteSpace F] [IsAlgClosed F] [Algebra k F] in
 theorem norm_mul_le_one_of_mul_valuation_le_one {j : 𝒜.ι} {μ : K} (hμ : μ ∈ 𝒜.R j) {π : 𝒜.R j →+* F} (hμn : ‖π ⟨μ, hμ⟩‖₊ = v μ)
     {ρ : ℝ≥0} (hρ : ρ * v μ ≤ 1) {m : ℕ} {s : Fin m → F} (hs : ∀ l, ‖s l‖₊ ≤ ρ) :
     ∀ l, ‖π ⟨μ, hμ⟩ * s l‖ ≤ 1 := fun l => by

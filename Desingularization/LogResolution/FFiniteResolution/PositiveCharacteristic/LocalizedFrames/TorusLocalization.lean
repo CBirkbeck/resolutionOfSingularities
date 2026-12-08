@@ -15,6 +15,7 @@ def TorusLocalization : Prop := ∀ (A B : LocalizedFrame k) (i : A.K →ₐ[k] 
 
 variable {k}
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem pullback_boundaryIdeal_subset (L : CommutativeAlgebraHypotheses k) {K : Type u} [Field K] [Algebra k K] {j : ℕ} (F : TorusVarietyWithBoundary k K j) (R' : Subalgebra k K) :
     pullback F.X F.π R' ⊆ R' := by
   have hX : IsOpenIn F.X F.X := by

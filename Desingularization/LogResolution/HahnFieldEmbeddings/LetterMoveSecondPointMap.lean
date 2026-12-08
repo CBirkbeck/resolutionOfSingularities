@@ -12,12 +12,14 @@ variable {κg : Subfield Ω} [Desingularization.LogResolution.IsPerfectPrimeFiel
 variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : Fin n → AutomorphismFamily κg K a}
   {ℓA : Fin nA → ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTower p K a FF ℓA} {Y : PushedValuationWithFamilies X}
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem secondChartRingHom_mem_chart (Z : GaussExtension Y) (r : centerSubring X.C₂) : secondChartRingHom Y r ∈ Z.R₁.R := by
   rw [secondChartRingHom_eq_extendedPoint Z r]
   exact extendedPoint_mem_centerRing_chart Z (centerRing_secondChart_le_thirdChart X r.2)
 
 theorem secondChartRingHom_mem_centerSubalgebraAdjoin (Z : GaussExtension Y) (r : centerSubring X.C₂) : secondChartRingHom Y r ∈ centerSubalgebraSupAdjoin Z.R₁ a := centerRing_chart_le_centerSubalgebraAdjoin Z (secondChartRingHom_mem_chart Z r)
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem letterMove_apply_eq_secondPointMap [CompleteSpace Ω] (hB : IsLargeHahnField k Ω) (Z : GaussExtension Y)
     (hGaussAdjoin : IsGaussTuple (normValuation Ω) (adjoinTuple (adjoinTuple K ![Y.u]) Z.b).val a 1) (hGQ : IsGaussTuple (normValuation Ω) Z.Qb.fieldRange.val a 1)
     (π : centerSubalgebraSupAdjoin Z.R₁ a →ₐ[k] Ω) (hπ : IsCentredPoint (centerSubalgebraSupAdjoin Z.R₁ a) Z.R₁.x π) (Q₀ : centerSubalgebraSupAdjoin X.C₁ a →ₐ[k] Ω) (hU : Z.LiesUnder π Q₀)

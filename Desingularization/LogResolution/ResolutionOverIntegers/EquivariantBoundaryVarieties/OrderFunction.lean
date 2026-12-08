@@ -7,6 +7,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Desing
 universe u
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem spanIn_mono_subalgebra {R ξ : Subalgebra k K} (h : R ≤ ξ) {S : Set K} : spanIn R S ⊆ spanIn ξ S := by
   intro x hx
   unfold spanIn at *
@@ -22,6 +23,7 @@ theorem radicalIn_mono_subalgebra {R ξ : Subalgebra k K} (h : R ≤ ξ) {S : Se
   rintro f ⟨hf, n, hn⟩
   exact ⟨h hf, n, spanIn_mono_subalgebra h hn⟩
 
+omit [FaithfulSMul k K] in
 theorem mem_spanIn_singleton {R : Subalgebra k K} {m z : K} : z ∈ spanIn R {m} ↔ ∃ r : R, (r : K) * m = z := by
   unfold spanIn
   simp only [SetLike.mem_coe, Submodule.mem_span_singleton]
@@ -67,6 +69,7 @@ theorem mem_radicalIn_of_mem_radicalIn_mul {R : Subalgebra k K} {m f : K} (r : K
   obtain ⟨s, hs⟩ := mem_spanIn_singleton.1 hn
   exact ⟨hf, n, mem_spanIn_singleton.2 ⟨s * ⟨r, hr⟩, by rw [← hs]; push_cast; ring⟩⟩
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_mono {R ξ : Subalgebra k K} (h : R ≤ ξ) {f : K} (hf : IsUnitIn R f) : IsUnitIn ξ f :=
   ⟨h hf.1, hf.2.1, h hf.2.2⟩
 

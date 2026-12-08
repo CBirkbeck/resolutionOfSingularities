@@ -8,6 +8,7 @@ namespace IntegralOverIdealValuation
 
 variable {R : Type*} [CommRing R] [IsDomain R] [IsNoetherianRing R]
 
+omit [IsDomain R] [IsNoetherianRing R] in
 theorem zero_isIntegralOverIdeal (I : Ideal R) : IsIntegralOverIdeal I 0 :=
   ⟨1, fun _ => 0, fun _ _ => Ideal.zero_mem _, by simp⟩
 

@@ -20,6 +20,7 @@ def paddedPoint : Fin n → H := fun i => if h : (i : ℕ) < j then a'H ⟨i, h�
 
 include hι hle
 
+omit [IsUltrametricDist P] [CompleteSpace P] [IsUltrametricDist H] [CompleteSpace H] in
 lemma hasBoundedCoeffs_fiberCoeff_zero (x : H) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (fiberCoeff hj (map ι (T x)) 0) :=
   ⟨‖x‖, fun J => by
     show ‖coeff (Finsupp.mapDomain (Fin.castLE hj) J + Finsupp.mapDomain Subtype.val 0) (map ι (T x))‖ ≤ _
@@ -30,12 +31,14 @@ lemma evalTsum_deck {a₀ : Fin j → P} (ha : Desingularization.NonarchimedeanA
   rw [deck, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_add ha (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X m) (hasBoundedCoeffs_fiberCoeff_zero hj ι hι T hle (a'H m)), Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_X, evalTsum_extendBaseByZero]
 
 include hc in
+omit [IsUltrametricDist P] [CompleteSpace P] [IsUltrametricDist H] [CompleteSpace H] in
 lemma constantCoeff_deck (m : Fin j) : constantCoeff (deck hj ι T a'H m) = ι (a'H m) := by
   rw [deck, map_add, constantCoeff_X, zero_add, ← coeff_zero_eq_constantCoeff_apply]
   show coeff (Finsupp.mapDomain (Fin.castLE hj) 0 + Finsupp.mapDomain Subtype.val 0) (map ι (T (a'H m))) = _
   simp only [Finsupp.mapDomain_zero, add_zero]
   rw [coeff_map, coeff_zero_eq_constantCoeff_apply, hc]
 
+omit [IsUltrametricDist P] [CompleteSpace P] [IsUltrametricDist H] [CompleteSpace H] in
 lemma supNorm_deck_sub_X_le (m : Fin j) : Desingularization.NonarchimedeanAnalysis.supNorm (deck hj ι T a'H m - X m) ≤ ‖a'H m‖ := by
   rw [deck, add_sub_cancel_left]
   refine Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le (norm_nonneg _) fun J => ?_

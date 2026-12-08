@@ -65,6 +65,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   have hξA : ξ ∈ spec A := hv.chart_mem hX hAX hξX hAξ
   ⟨(hnf (imageInResidueField_fg hAξ hA.1) (isFractionField_imageInResidueField hb hker hsurj hAξ hξA)).1, isFractionField_imageInResidueField hb hker hsurj hAξ hξA, imageInResidueField_fg hAξ hA.1⟩
 
+omit [FaithfulSMul Λ M] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.ImageInResidueField.isHomogeneous_imageInResidueField (hgr : GradingProperties Λ) {j : ℕ} {G : TorusGrading Λ L j} {G' : TorusGrading Λ M j}
     (heq : ∀ l (x : ξ), (x : L) ∈ G.pc l → ρ x ∈ G'.pc l) {A : Subalgebra Λ L} (hAξ : A ≤ ξ) (hAi : G.IsHomogeneous A) :
     G'.IsHomogeneous (imageInResidueField ξ ρ A) := by

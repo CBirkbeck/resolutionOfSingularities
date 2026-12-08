@@ -89,6 +89,7 @@ theorem untiltNorm_sum_le (V : PerfectCompleteValuation p O) (hN : UntiltNormIsV
     refine (hadd _ _).trans (max_le (hf a (Finset.mem_insert_self a s)) ?_)
     exact ih fun i hi => hf i (Finset.mem_insert_of_mem hi)
 
+omit [CharP O p] [PerfectRing O p] in
 theorem sub_eq_sum_range_truncVarsBelow {n : ℕ} (h : MvPowerSeries (Fin n) (WittVector p O))
     (ψ ψ₀ : MvPowerSeries (Fin n) (WittVector p O) →ₐ[WittVector p O] WittVector p O) :
     ψ h - ψ₀ h = ∑ i ∈ Finset.range n,

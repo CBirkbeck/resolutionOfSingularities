@@ -6,6 +6,7 @@ namespace GaussNormInequalities
 
 variable {F : Type u} [NormedField F] [IsUltrametricDist F]
 
+omit [IsUltrametricDist F] in
 theorem norm_prod_pow_le_pow_degree {e : ℕ} (σ : Fin e → F) (r : ℝ) (hr : 0 ≤ r) (hσ : ∀ i, ‖σ i‖ ≤ r) (d : Fin e →₀ ℕ) :
     ‖∏ i, σ i ^ d i‖ ≤ r ^ d.degree := by
   rw [norm_prod, Finsupp.degree_eq_sum, ← Finset.prod_pow_eq_pow_sum]

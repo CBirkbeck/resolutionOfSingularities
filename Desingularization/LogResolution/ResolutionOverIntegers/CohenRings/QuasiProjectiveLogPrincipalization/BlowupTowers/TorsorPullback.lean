@@ -143,6 +143,7 @@ variable {Λ K K₂ : Type u} [CommRing Λ] [Desingularization.LogResolution.Exi
   [Algebra Λ K] [FaithfulSMul Λ K] [Field K₂] [Algebra Λ K₂] [Algebra K K₂] [IsScalarTower Λ K K₂]
   {j : ℕ} {F : EquivariantBoundaryVariety Λ K j} {F₂ : EquivariantBoundaryVariety Λ K₂ (j + 1)} {T : K₂} {r₀ : ℕ}
 
+omit [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.LogGeometryFoundations Λ] [FaithfulSMul Λ K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.RadiusTorsorAtLevel.RegularLogResolutionOfTorsor.radiusTorsor_empty : radiusTorsor F (∅ : PointSpace Λ K) r₀ T = ∅ := by
   refine Set.eq_empty_iff_forall_notMem.2 (fun R hR => ?_)
   obtain ⟨A, m₁, m₂, hD, -⟩ := hR

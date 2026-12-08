@@ -22,8 +22,10 @@ noncomputable def untiltFieldAbsoluteValue : AbsoluteValue (UntiltField V ξ) �
     have : (untiltFieldNorm V ξ (x + y) : ℝ) ≤ max (untiltFieldNorm V ξ x : ℝ) (untiltFieldNorm V ξ y) := by exact_mod_cast h
     exact this.trans (max_le_add_of_nonneg (NNReal.coe_nonneg _) (NNReal.coe_nonneg _))
 
+omit [IsDomain (UntiltRing V ξ)] in
 theorem untiltFieldAbsoluteValue_apply (z : UntiltField V ξ) : untiltFieldAbsoluteValue V hC hξ z = (untiltFieldNorm V ξ z : ℝ) := rfl
 
+omit [IsDomain (UntiltRing V ξ)] in
 theorem isNonarchimedean_untiltFieldAbsoluteValue : IsNonarchimedean (untiltFieldAbsoluteValue V hC hξ) := fun x y => by
   simp only [untiltFieldAbsoluteValue_apply]
   exact_mod_cast (hC ξ hξ).2.2.2.1 x y

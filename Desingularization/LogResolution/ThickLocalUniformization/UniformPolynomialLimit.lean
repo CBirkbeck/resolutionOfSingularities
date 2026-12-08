@@ -13,6 +13,7 @@ variable {K : Type u} [Field K] {v : Valuation K ℝ≥0} {F : Type u} [NormedFi
 theorem norm_sub_le_of_norm_le {x y : F} {r : ℝ} (hx : ‖x‖ ≤ r) (hy : ‖y‖ ≤ r) : ‖x - y‖ ≤ r := by
   rw [sub_eq_add_neg]; exact norm_add_le_of_norm_le hx (by rwa [norm_neg])
 
+omit [IsUltrametricDist F] in
 theorem exists_norm_act_sub_le_mul_of_isUniformlyGradedTrivial {f : K} (h : IsUniformlyGradedTrivial v act f) : ∃ θ : ℝ, 0 ≤ θ ∧ θ < 1 ∧ ∀ P s, IsIsometricPolydiscPoint v P s → ‖act P s f - P f‖ ≤ θ * v f := by
   obtain ⟨θ, h1, h2⟩ := h
   exact ⟨max θ 0, le_max_right _ _, max_lt h1 one_pos, fun P s g =>

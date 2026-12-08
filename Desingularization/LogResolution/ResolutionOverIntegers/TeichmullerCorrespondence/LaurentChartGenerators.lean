@@ -7,6 +7,7 @@ universe u
 variable {Λ K Kh : Type u} [CommRing Λ] [Field K] [Field Kh] [Algebra Λ K] [Algebra Λ Kh] [Algebra K Kh]
   [IsScalarTower Λ K Kh] [FaithfulSMul Λ K] [FaithfulSMul Λ Kh]
 
+omit [FaithfulSMul Λ K] [FaithfulSMul Λ Kh] in
 theorem mem_comapBase {R' : Subalgebra Λ Kh} {x : K} : x ∈ comapBase (K := K) R' ↔ algebraMap K Kh x ∈ R' := Iff.rfl
 
 theorem isLocalSubalgebra_comapBase {R' : Subalgebra Λ Kh} (hR' : IsLocalSubalgebra R') : IsLocalSubalgebra (comapBase (K := K) R') := by
@@ -21,6 +22,7 @@ theorem isLocalSubalgebra_comapBase {R' : Subalgebra Λ Kh} (hR' : IsLocalSubalg
   · refine Or.inr (toU _ ?_)
     rwa [map_sub, map_one]
 
+omit [FaithfulSMul Λ K] in
 theorem adjoinCoords_fg {A : Subalgebra Λ K} (hA : A.FG) {n : ℕ} (z : Fin n → Kh) : (adjoinCoords A z).FG :=
   fg_adjoin_union (hA.map _) (Set.finite_range z)
 
@@ -29,9 +31,11 @@ noncomputable def unitCoordsProd {e₁ e₂ : ℕ} (z : Fin (e₁ + e₂) → Kh
 def laurentChartGenerators (A : Subalgebra Λ K) {e₁ e₂ : ℕ} (z : Fin (e₁ + e₂) → Kh) : Set Kh :=
   (mapToExtensionField (K' := Kh) A : Set Kh) ∪ Set.range z ∪ {x | ∃ i : Fin e₁, x = (z (Fin.castAdd e₂ i))⁻¹}
 
+omit [FaithfulSMul Λ K] [FaithfulSMul Λ Kh] in
 theorem unitCoordsProd_mem_adjoinCoords (A : Subalgebra Λ K) {e₁ e₂ : ℕ} (z : Fin (e₁ + e₂) → Kh) : unitCoordsProd z ∈ adjoinCoords A z :=
   Subalgebra.prod_mem _ fun i _ => coord_mem_adjoinCoords A z _
 
+omit [FaithfulSMul Λ K] [FaithfulSMul Λ Kh] in
 theorem unitCoordsProd_mul_inv_mem_adjoinCoords (A : Subalgebra Λ K) {e₁ e₂ : ℕ} (z : Fin (e₁ + e₂) → Kh) (hz0 : ∀ i, z i ≠ 0) (i : Fin e₁) :
     unitCoordsProd z * (z (Fin.castAdd e₂ i))⁻¹ ∈ adjoinCoords A z := by
   unfold unitCoordsProd

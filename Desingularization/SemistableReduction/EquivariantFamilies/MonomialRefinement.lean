@@ -9,6 +9,7 @@ universe u
 
 variable {k Ω : Type u} [Field k] [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 
+omit [IsUltrametricDist Ω] in
 theorem fg_adjoin_union_finite (A : Subalgebra k Ω) (hA : A.FG) (t₁ t₂ t₃ : Set Ω) (h₁ : t₁.Finite)
     (h₂ : t₂.Finite) (h₃ : t₃.Finite) : (Algebra.adjoin k ((A : Set Ω) ∪ t₁ ∪ t₂ ∪ t₃)).FG := by
   rw [union_assoc, union_assoc, Algebra.adjoin_union, Algebra.adjoin_eq]

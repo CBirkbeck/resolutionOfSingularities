@@ -24,6 +24,7 @@ def boundedSeriesSubring (B : Subfield Q) : Subring (MvPowerSeries σ Q) where
   zero_mem' := ⟨hasBoundedCoeffs_zero, fun I => by simp⟩
   neg_mem' {S} hS := ⟨hasBoundedCoeffs_neg hS.1, fun I => by rw [map_neg]; exact B.neg_mem (hS.2 I)⟩
 
+omit [Fintype σ] in
 lemma C_mem_boundedSeriesSubring (B : Subfield Q) {c : Q} (hc : c ∈ B) : (C c : MvPowerSeries σ Q) ∈ boundedSeriesSubring B := by
   classical
   refine ⟨hasBoundedCoeffs_C c, fun I => ?_⟩
@@ -52,6 +53,7 @@ noncomputable def evalRingHom (B : Subfield Q) (t : σ → Q) (ht : ∀ s, ‖t 
   map_zero' := evalTsum_zero t
   map_add' S T := evalTsum_add ht S.2.1 T.2.1
 
+omit [Fintype σ] [CompleteSpace Q] in
 lemma norm_evalTsum_le {t : σ → Q} {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r ≤ 1) (ht : ∀ s, ‖t s‖ ≤ r)
     {S : MvPowerSeries σ Q} (h0 : constantCoeff S = 0) (h1 : ∀ I, ‖coeff I S‖ ≤ 1) :
     ‖evalTsum t S‖ ≤ r := by

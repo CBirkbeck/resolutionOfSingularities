@@ -13,6 +13,7 @@ lemma factorial_ne_zero_of_lt {n : ℕ} (hn : n < p) : ((n.factorial : κ)) ≠ 
   rw [Ne, CharP.cast_eq_zero_iff κ p]
   exact fun h => by have := (Nat.Prime.dvd_factorial (Fact.out)).mp h; omega
 
+omit [CharP κ p] in
 lemma truncatedExp_zero : truncatedExp p (κ := κ) (0 : A) = 1 := by
   unfold truncatedExp
   have hp : 0 < p := (Fact.out : p.Prime).pos

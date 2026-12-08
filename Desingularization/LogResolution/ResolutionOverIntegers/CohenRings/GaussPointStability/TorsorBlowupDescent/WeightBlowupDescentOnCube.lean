@@ -8,6 +8,7 @@ variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 variable {m : ℕ}
 
+omit [FaithfulSMul k K] in
 theorem DescentUnitLocus.descent_eq_empty_of_unitLocus_eq_empty {V : PerfectCompleteValuation p O} {t : Fin m → k} {B : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.SncBase k K} {T : CubeTower B.F} {i : ℕ} {a b : StableRationalIdeal V t B T i}
     {W0 : PointSpace k (T.Kf (i+1))} (h0 : levelUnitLocus T i a b W0 = ∅) : descent T i a b W0 = ∅ := by
   have hn : normalizedBlowup (∅ : PointSpace k (T.Kf (i+1))) (Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.weightIdealProduct (T.X' (i+1)).F.G (a.D * b.D)) = ∅ := by

@@ -11,6 +11,7 @@ variable {E₁ E₂ : Type*} [NormedField E₁] [NormedField E₂] [IsUltrametri
 def graphSwap (G : Subring (E₁ × E₂)) : Subring (E₂ × E₁) :=
   G.map (RingEquiv.prodComm : E₁ × E₂ ≃+* E₂ × E₁).toRingHom
 
+omit [IsUltrametricDist E₁] [IsUltrametricDist E₂] in
 lemma mem_graphSwap {G : Subring (E₁ × E₂)} {z : E₂ × E₁} : z ∈ graphSwap G ↔ z.swap ∈ G := by
   constructor
   · rintro ⟨w, hw, rfl⟩

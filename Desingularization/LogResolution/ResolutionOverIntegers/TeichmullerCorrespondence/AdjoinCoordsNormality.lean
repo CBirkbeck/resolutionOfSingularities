@@ -13,6 +13,7 @@ section
 variable {Λ K K₁ : Type u} [CommRing Λ] [Field K] [Field K₁] [Algebra Λ K] [Algebra K K₁] [Algebra Λ K₁]
   [IsScalarTower Λ K K₁] [FaithfulSMul Λ K] [FaithfulSMul Λ K₁] {M : ℕ}
 
+omit [FaithfulSMul Λ K₁] in
 theorem isNormalAffineChart_adjoinCoords (hB : ChartAxioms Λ) {A : Subalgebra Λ K} (hAc : IsNormalAffineChart A) (w : Fin M → K₁)
     (hw : AlgebraicIndependent K w) (hwadj : IntermediateField.adjoin K (Set.range w) = ⊤) :
     IsNormalAffineChart (adjoinCoords A w) := by

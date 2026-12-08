@@ -9,6 +9,7 @@ variable {e : ℕ} (s : Fin e → R)
 variable (p) in
 noncomputable def liftingSubring : Subring (WittVector p R) := ⨅ n, subringAddIdeal (frobeniusTeichmullerSubring p s n) (verschiebungIdeal p R (n + 1))
 
+omit [CharP R p] in
 theorem mem_liftingSubring_iff {x : WittVector p R} : x ∈ liftingSubring p s ↔ ∀ n, ∃ b ∈ frobeniusTeichmullerSubring p s n, x - b ∈ verschiebungIdeal p R (n + 1) := by
   rw [liftingSubring, Subring.mem_iInf]; rfl
 

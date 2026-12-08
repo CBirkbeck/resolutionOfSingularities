@@ -9,6 +9,7 @@ variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos 
 
 namespace SpaceOpenInSelf
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isOpenIn_self {K : Type u} [Field K] [Algebra k K] {X : BirationalSpace k K} (hX : IsNormalSeparatedVariety X) : IsOpenIn X X := by
   obtain ⟨⟨s, -, -, hch, hXs⟩, -⟩ := hX
   refine ⟨le_rfl, fun R hR => ?_⟩

@@ -13,14 +13,17 @@ variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsU
   [Algebra k P] {p n j : ℕ} {ι : K →ₐ[k] P} {t : Fin n → K} {S₀ : PowerSeriesModel p ι t j} {hj : j ≤ n}
   {w₀ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} {E : BigIsometricExtension k P}
 
+omit [IsUltrametricDist P] in
 lemma charP_subfield [CharP k p] (F : Subfield E.Q) : CharP F p :=
   have : CharP E.Q p := charP_of_injective_algebraMap (algebraMap k E.Q).injective p
   RingHom.charP F.subtype F.subtype_injective p
 
+omit [IsUltrametricDist P] in
 lemma norm_isometry_comp_embedding (g : E.Q ≃ₐ[k] E.Q) (hg : UniversalPolydiscs.IsIsometric g) (x : P) : ‖(g.toAlgHom.comp E.i) x‖ = ‖x‖ := by
   show ‖g (E.i x)‖ = ‖x‖
   rw [hg, E.iso]
 
+omit [IsUltrametricDist P] in
 lemma point_mem_completedField (L : FieldTower S₀ hj w₀ E) (h : K) : L.η h ∈ L.KK := by
   rw [L.KK_eq]; exact (le_sup_right : L.η.fieldRange.toSubfield ≤ _) ⟨h, rfl⟩
 

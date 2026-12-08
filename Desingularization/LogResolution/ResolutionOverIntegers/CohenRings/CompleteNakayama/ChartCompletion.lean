@@ -62,6 +62,7 @@ variable {O O' A A' : Type u} [CommRing O] [IsLocalRing O] [CommRing O'] [IsLoca
   [Algebra O O'] [Algebra O A] [Algebra O' A'] [Algebra A A'] [Algebra O A']
   [IsScalarTower O O' A'] [IsScalarTower O A A']
 
+omit [IsLocalRing O] [IsLocalRing O'] [IsLocalRing A'] in
 theorem flat_of_flat_of_faithfullyFlat [Module.FaithfullyFlat O' A'] [Module.Flat O A'] : Module.Flat O O' := by
   rw [Module.Flat.iff_lTensor_preserves_injective_linearMap]
   intro N P _ _ _ _ f hf
@@ -120,6 +121,7 @@ theorem bijective_residueFieldMap_of_bijective_completion (hA : Function.Bijecti
     RingHom.coe_comp]
   exact (bijective_residueFieldMap_of_bijective _ hbij).comp hA
 
+omit [IsLocalHom (algebraMap O O')] [IsLocalHom (algebraMap O A)] [IsLocalHom (algebraMap O' A')] [IsLocalHom (algebraMap A A')] in
 theorem exists_maximalIdeal_pow_le_map_completion (hA : (maximalIdeal O).map (algebraMap O A) = maximalIdeal A)
     (hA' : (maximalIdeal O').map (algebraMap O' A') = maximalIdeal A')
     (hf : ∃ k : ℕ, maximalIdeal O' ^ k ≤ (maximalIdeal O).map (algebraMap O O')) :

@@ -39,6 +39,7 @@ end CubeCancellation
 
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem cubeCancellation_of_familyHypotheses (L : CommutativeAlgebraHypotheses k) (_FC : FamilyHypotheses k) : CubeCancellation k := by
   intro A B C i h ι κ ι' _ _ _ e v v' N' hb hc hv
   exact ⟨fun a => hc.pos _, algebraicIndependent_of_algebraicIndependent_comp hv hb.gen hc.indep, adjoin_eq_top_of_adjoin_comp_eq_top hv hc.gen, space_eq_monomialCube L hb hc hv,

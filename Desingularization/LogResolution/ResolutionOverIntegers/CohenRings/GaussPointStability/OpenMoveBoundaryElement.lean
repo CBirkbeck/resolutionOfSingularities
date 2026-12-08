@@ -121,6 +121,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.IsNear V C j j :=
   Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltNormEstimates.isNear_of_sub_mem_span 0 (by rw [map_zero]; exact zero_lt_one) fun s => by rw [sub_self]; exact Ideal.zero_mem _
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ClosedUnitBallRing.le_closedUnitBallRing_of_isNear {π : IdealSheaf k K} {U : PointSpace k K} {c : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ZariskiChart p π U} {P Q : UntiltPoint V k K' t}
     {R : Subalgebra k K'} (hc : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsCenter P R) {R1 : Subalgebra k K} (hR1c : R1 ∈ spec c.A)
     (hdR : Dominates (comapBase (K := K) R) R1)
@@ -158,6 +159,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   have hbB : (b : K) ∈ Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ClosedUnitBallRing.closedUnitBallRing (K := K) Q hQc := hA b b.2
   exact (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ClosedUnitBallRing.isUnitIn_of_seminorm_eq_one hQc hbB hQb).2.2
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ClosedUnitBallRing.seminorm_algebraMap_eq_one_of_mul_eq_one {X : UntiltPoint V k K' t} {RX : Subalgebra k K'} (hX : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsCenter X RX) {R1 : Subalgebra k K}
     (hle : R1 ≤ Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ClosedUnitBallRing.closedUnitBallRing X hX) {u u' : K} (hu : u ∈ R1) (hu' : u' ∈ R1) (h : u * u' = 1) :
     X.seminorm (algebraMap K K' u) = 1 := by

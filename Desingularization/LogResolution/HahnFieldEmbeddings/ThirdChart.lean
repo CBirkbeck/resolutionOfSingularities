@@ -16,9 +16,11 @@ variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : 
 open Classical in
 def extendedPointFun (Z : GaussExtension Y) (γ : Ω) : Ω := if h : γ ∈ adjoinTuple (adjoinTuple K ![Y.u]) Z.b then Z.Qb ⟨γ, h⟩ else 0
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem extendedPointFun_eq_extendedPoint (Z : GaussExtension Y) (f : adjoinTuple (adjoinTuple K ![Y.u]) Z.b) : extendedPointFun Z f = Z.Qb f := by
   rw [extendedPointFun, dite_eq_left f.2]
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem variables_mem_centerRing (Z : GaussExtension Y) (hIF : ∀ i, Z.R₁.IsMultipleOfFullMonomial (allGaussVars Z i)) (i : Fin (Z.m + 1)) : allGaussVars Z i ∈ Z.R₁.R :=
   PushedChart.PushedChartHenselizationContains.isMultipleOfFullMonomial_mem_centerRing Z.R₁ (hIF i)
 
@@ -35,10 +37,12 @@ theorem extendedPoint_mem_of_mem_adjoin (Z : GaussExtension Y) (G : Set Ω) (hG 
   subst this
   exact hf'
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem mem_adjoinTuple_of_isAffineModel (Z : GaussExtension Y) {A₂ : Subalgebra k Ω} (hA₂ : IsAffineModel κg (normValuation Ω) K A₂) :
     ∀ γ ∈ A₂, γ ∈ adjoinTuple (adjoinTuple K ![Y.u]) Z.b := fun γ hγ =>
   LocalHenselizationCharts.le_adjoinTuple_gaussVars Z ((hA₂.2.2 γ).2 ⟨γ, hγ, 1, one_mem _, by simp⟩)
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem mem_thirdChart_of_mem_of_centerRing_eq {A₂ : Subalgebra k Ω} (hA₂R : (X.C₂.R : Set Ω) = centerLocalization (normValuation Ω) A₂) :
     ∀ γ ∈ A₂, γ ∈ X.C₃.R := fun γ hγ => by
   have h2 : γ ∈ (X.C₂.R : Set Ω) := by

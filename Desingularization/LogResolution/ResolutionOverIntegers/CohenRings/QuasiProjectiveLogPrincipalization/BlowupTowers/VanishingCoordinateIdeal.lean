@@ -75,6 +75,7 @@ theorem prod_coordinate_pow_mem_vanishingCoordinateIdeal (c : Desingularization.
     (dvd_pow_self (c.xA i) hα).trans (Finset.dvd_prod_of_mem _ (Finset.mem_univ i))
   exact Ideal.mem_of_dvd _ hd (Ideal.subset_span ⟨i, Finset.mem_coe.2 hi, rfl⟩)
 
+omit [Fact (Nat.Prime p)] in
 theorem mk_monomial_eq_toQuotient_prod (c : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ZariskiChart p π U) :
     Ideal.Quotient.mk (Ideal.span {c.C.definingEquation p}) c.C.monomial = c.fch.ι (∏ i, c.xA i ^ c.C.α i) := by
   unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart.monomial

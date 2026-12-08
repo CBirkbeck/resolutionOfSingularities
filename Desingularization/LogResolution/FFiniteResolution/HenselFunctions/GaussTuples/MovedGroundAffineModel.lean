@@ -10,11 +10,13 @@ variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDis
 
 namespace SubalgebraMapComap
 
+omit [IsUltrametricDist Ω] in
 theorem map_val_comap_val_of_le {L : IntermediateField k Ω} {B : Subalgebra k Ω} (h : B ≤ L.toSubalgebra) :
     (B.comap L.val).map L.val = B := by
   ext x
   exact ⟨by rintro ⟨y, hy, rfl⟩; exact hy, fun hx => ⟨⟨x, h hx⟩, hx, rfl⟩⟩
 
+omit [IsUltrametricDist Ω] in
 theorem map_sup_of_algHom {L : IntermediateField k Ω} (f : L →ₐ[k] Ω) (S T : Subalgebra k L) :
     (S ⊔ T).map f = S.map f ⊔ T.map f := (Subalgebra.gc_map_comap f).l_sup
 

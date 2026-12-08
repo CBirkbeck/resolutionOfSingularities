@@ -5,9 +5,11 @@ namespace Domination
 open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.PrincipalIdealNorm
 variable {k : Type u} [CommRing k] {K : Type u} [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 lemma dominates_trans {R2 R1 R0 : Subalgebra k K} (h21 : Dominates R2 R1) (h10 : Dominates R1 R0) :
     Dominates R2 R0 := ⟨h10.1.trans h21.1, h10.2.trans h21.2⟩
 
+omit [FaithfulSMul k K] in
 lemma isUnitIn_of_le {R R' : Subalgebra k K} (h : R ≤ R') {f : K} (hf : IsUnitIn R f) : IsUnitIn R' f :=
   ⟨h hf.1, hf.2.1, h hf.2.2⟩
 

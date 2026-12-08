@@ -197,11 +197,13 @@ open MvPolynomial
 
 variable {B : Type*} [CommRing B] [CharP B p] {d N : ℕ}
 
+omit [CharP B p] in
 theorem monomial_X_mvPolynomial (δ : Fin N → Fin p) :
     NilpotentLifting.monomial (fun j => (X j : MvPolynomial (Fin N) B)) δ = monomial (reducedExponent δ) 1 := by
   rw [monomial_eq, C_1, one_mul, Finsupp.prod_fintype _ _ (by simp)]
   rfl
 
+omit [CharP B p] in
 theorem monomial_C_mvPolynomial (t : Fin d → B) (α : Fin d → Fin p) :
     NilpotentLifting.monomial (fun i => (C (t i) : MvPolynomial (Fin N) B)) α = C (NilpotentLifting.monomial t α) := by
   simp [NilpotentLifting.monomial, map_prod, map_pow]

@@ -6,11 +6,13 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension
 universe u
 variable {k K : Type u} [CommRing k] [IsNoetherianRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [IsNoetherianRing k] [FaithfulSMul k K] in
 theorem mem_spanIn_singleton_iff {R : Subalgebra k K} {m z : K} : z ∈ spanIn R {m} ↔ ∃ r : R, (r : K) * m = z := by
   unfold spanIn
   simp only [SetLike.mem_coe, Submodule.mem_span_singleton]
   rfl
 
+omit [IsNoetherianRing k] [FaithfulSMul k K] in
 theorem spanIn_mono_subalgebra {R ξ : Subalgebra k K} (h : R ≤ ξ) {S : Set K} : spanIn R S ⊆ spanIn ξ S := by
   intro x hx
   unfold spanIn at *
@@ -57,9 +59,11 @@ theorem spanIn_subset_radicalIn {R : Subalgebra k K} {m : K} (hm : m ∈ R) {S :
   | add a b _ _ ha hb => exact add_mem_radicalIn hm ha hb
   | smul r a _ ha => exact mul_mem_radicalIn r ha
 
+omit [IsNoetherianRing k] [FaithfulSMul k K] in
 theorem spanIn_spanIn (R : Subalgebra k K) (S : Set K) : spanIn R (spanIn R S) = spanIn R S := by
   unfold spanIn; simp
 
+omit [IsNoetherianRing k] [FaithfulSMul k K] in
 theorem spanIn_subset {R : Subalgebra k K} {S : Set K} (hS : S ⊆ R) : spanIn R S ⊆ R := by
   intro x hx
   unfold spanIn at hx
@@ -69,6 +73,7 @@ theorem spanIn_subset {R : Subalgebra k K} {S : Set K} (hS : S ⊆ R) : spanIn R
   | add a b _ _ ha hb => exact R.add_mem ha hb
   | smul r a _ ha => exact R.mul_mem r.2 ha
 
+omit [IsNoetherianRing k] [FaithfulSMul k K] in
 theorem mem_radicalIn_of_pow_mem {R : Subalgebra k K} {m f : K} {n : ℕ} (hf : f ∈ R) (h : f ^ n ∈ radicalIn R {m}) : f ∈ radicalIn R {m} := by
   obtain ⟨-, l, hl⟩ := h
   exact ⟨hf, n * l, by rw [pow_mul]; exact hl⟩

@@ -48,6 +48,7 @@ noncomputable def scaleVarsHom {R R' : Subring K} (h : R ≤ R') (r : R') (e : �
     MvPolynomial (Fin e) R →+* MvPolynomial (Fin e) R' :=
   eval₂Hom ((C : R' →+* MvPolynomial (Fin e) R').comp (Subring.inclusion h)) fun i => C r * X i
 
+omit [IsUltrametricDist Ω] in
 theorem evalPoint_comp_scaleVarsHom {R R' : Subring K} (h : R ≤ R') (r : R') {e : ℕ} (π : R' →+* Ω) (σ : Fin e → Ω) :
     (Desingularization.HenselianFunctions.evalPoint π σ).comp (scaleVarsHom h r e) = Desingularization.HenselianFunctions.evalPoint (π.comp (Subring.inclusion h)) fun i => π r * σ i := by
   apply MvPolynomial.ringHom_ext

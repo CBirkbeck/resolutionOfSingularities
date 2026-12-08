@@ -38,6 +38,7 @@ theorem exists_vecMul_eq_sub_and_norm_le_of_orthonormal {P : Type u} [NormedFiel
 variable {k : Type u} [Field k] {p : ℕ} [Fact p.Prime] {K P : Type u} [Field K] [Algebra k K] [NormedField P]
   [IsUltrametricDist P] [Algebra k P] {η : K →ₐ[k] P} {n n' j : ℕ}
 
+omit [Fact (Nat.Prime p)] in
 theorem exists_norm_le_groundRadius_vecMul_frameMatrix_eq (T : Desingularization.LogResolution.DeckTransformations.UltrametricSetting p η n n' j) (F : Desingularization.LogResolution.DeckTransformations.OrthonormalFlagFrame T) (Δ : Desingularization.LogResolution.DeckTransformations.FrobeniusFiniteFrameDatum F) :
     ∃ ze : Fin Δ.Fr.e'' → Fin Δ.Fr.m → T.K',
       (∀ b l, ‖ze b l‖ ≤ Δ.Fr.ρ) ∧

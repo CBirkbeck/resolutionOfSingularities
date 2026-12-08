@@ -79,6 +79,7 @@ lemma residue_sum {ι : Type*} (s : Finset ι) (f : ι → Q) (h : ∀ i ∈ s, 
       residue_add (h a (Finset.mem_insert_self a s)) (norm_sum_le_one s f fun i hi => h i (Finset.mem_insert_of_mem hi)),
       ih fun i hi => h i (Finset.mem_insert_of_mem hi)]
 
+omit [IsUltrametricDist Q] in
 lemma monomialEval_mul_pow {σ : Type} [Fintype σ] (a u : Q) (w : σ → ℕ) (I : σ →₀ ℕ) :
     monomialEval (fun s => a * u ^ w s) I = a ^ I.degree * u ^ weightedDegree w I := by
   rw [monomialEval, Finsupp.prod_pow]

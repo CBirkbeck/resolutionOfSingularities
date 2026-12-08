@@ -31,6 +31,7 @@ theorem spanIn_subset_nonUnitsIn (hB : ChartAxioms k) (M : FunctionFieldModel S 
   rw [← hB.nonU_add (hB.loc_iff.2 (StrictNormalCrossings.isLocalRing_point M x))]
   exact Submodule.span_mono hT
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_one (R : Subalgebra k K) : IsUnitIn R 1 := ⟨one_mem _, one_ne_zero, by rw [inv_one]; exact one_mem _⟩
 
 theorem exists_specializes_isDVRSubalgebra_of_prime [IsNoetherianRing k] (hB : ChartAxioms k) (M : FunctionFieldModel S k K) (hvar : IsNormalVariety M.pointSpace) (x : S)
@@ -104,9 +105,11 @@ variable (M : FunctionFieldModel S k K) (M' : FunctionFieldModel S' k K) (ν : S
   (hoff : ∀ w, (1 : K) ∈ pullback M.pointSpace (M.closedSubsetIdeal Z) (M'.point w) → M'.point w ∈ M.pointSpace)
 include hdom
 
+omit [FaithfulSMul k K] in
 theorem one_mem_pullback_of_base_not_mem (w : S') (h : ν.base w ∉ Z) : (1 : K) ∈ pullback M.pointSpace (M.closedSubsetIdeal Z) (M'.point w) :=
   Submodule.subset_span ⟨_, ⟨ν.base w, rfl⟩, hdom w, one_mem_closedSubsetIdeal_of_not_mem M Z _ h⟩
 
+omit [FaithfulSMul k K] in
 theorem eq_base_of_point_eq (w : S') (y : S) (hy : M.point y = M'.point w) : y = ν.base w :=
   dominatesUniquePoint_of_valuationRingDominatesUniquePoint k (valuationRingDominatesUniquePoint k) K S M (M'.point w) y (ν.base w) (pointIsLocal k K S' M' w)
     (by rw [hy]; exact ⟨le_rfl, subset_rfl⟩) (hdom w)

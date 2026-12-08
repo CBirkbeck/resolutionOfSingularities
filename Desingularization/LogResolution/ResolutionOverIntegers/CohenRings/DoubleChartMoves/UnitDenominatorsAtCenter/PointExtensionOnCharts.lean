@@ -9,6 +9,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart (Perfe
 
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 
+omit [CharP O p] [PerfectRing O p] in
 theorem isPoint_comp_of_comp_eq {n r' nB : ℕ} {S : Type u} [CommRing S] {C : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S} (τL : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.LocalTranslation p C r' nB) {E : Type u}
     [CommRing E] (g : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TorsorCoordRing p C r' →+* E) (τ : Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.ZeroSectionNeighborhood.ZeroSectionNbhdMap E nB) (prh : Localization.Away τL.h →+* Localization.Away τ.h)
     (hprh : prh.comp (algebraMap (MvPolynomial (Fin nB) (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TorsorCoordRing p C r')) (Localization.Away τL.h)) =

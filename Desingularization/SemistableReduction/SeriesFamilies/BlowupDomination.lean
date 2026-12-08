@@ -27,6 +27,7 @@ end
 
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 lemma exists_mem_space_dominated_of_mem_blowup {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {μ : B.K} {N : ℕ} (hc : IsOneVariableCube A B i μ N)
     {Ξ : Desingularization.LogRegularModels.IdealSheaf k B.K} {R' : Subalgebra k B.K} (hR' : R' ∈ Desingularization.LogRegularModels.normalizedBlowup B.space Ξ) :
     ∃ R ∈ A.space, Desingularization.LogRegularModels.Dominates R' (R.map i) ∧ μ ∈ R' ∧ (∀ p ∈ powIdeal A.F.π N R, i p / μ ∈ R') ∧

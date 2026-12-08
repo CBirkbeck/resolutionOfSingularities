@@ -11,11 +11,14 @@ variable {F : Type u} [NormedField F] [IsUltrametricDist F]
 
 noncomputable def monomialValue {e : ℕ} (σ : Fin e → F) (n : Fin e →₀ ℕ) : F := ∏ b, σ b ^ n b
 
+omit [IsUltrametricDist F] in
 lemma monomialValue_add {e : ℕ} (σ : Fin e → F) (i j : Fin e →₀ ℕ) : monomialValue σ (i + j) = monomialValue σ i * monomialValue σ j := by
   simp [monomialValue, pow_add, Finset.prod_mul_distrib]
 
+omit [IsUltrametricDist F] in
 lemma monomialValue_zero {e : ℕ} (σ : Fin e → F) : monomialValue σ 0 = 1 := by simp [monomialValue]
 
+omit [IsUltrametricDist F] in
 lemma monomialValue_single {e : ℕ} (σ : Fin e → F) (b : Fin e) : monomialValue σ (Finsupp.single b 1) = σ b := by
   unfold monomialValue
   rw [Finset.prod_eq_single b]
@@ -23,6 +26,7 @@ lemma monomialValue_single {e : ℕ} (σ : Fin e → F) (b : Fin e) : monomialVa
   · intro c _ hc; simp [Ne.symm hc]
   · simp
 
+omit [IsUltrametricDist F] in
 lemma norm_monomialValue_le {e : ℕ} (σ : Fin e → F) (r : ℝ) (hr : ∀ b, ‖σ b‖ ≤ r)
     (n : Fin e →₀ ℕ) : ‖monomialValue σ n‖ ≤ r ^ (∑ b, n b) := by
   unfold monomialValue

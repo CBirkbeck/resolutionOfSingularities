@@ -38,10 +38,13 @@ variable {A : Type*} [CommRing A] {H : Type*} [Field H] {ℓ : H → A} {p : ℕ
   {F : Type*} [NormedField F] [CompleteSpace F] [IsUltrametricDist F] {σ : A →+* F}
   [CharP A p] [Fact p.Prime] [CharP H p] [CharP F p]
 
+omit [CharP H p] in
 theorem basisMonomial_zeroExponent : basisMonomial u (zeroExponent (p := p)) = 1 := by simp [basisMonomial, zeroExponent]
 
+omit [CharP A p] in
 theorem monomialProd_zeroExponent (ut : Fin n → A) : monomialProd p ut zeroExponent = 1 := by simp [monomialProd, zeroExponent]
 
+omit [CharP F p] in
 theorem TeichmullerLimitData.teichmullerApprox_one (J : TeichmullerLimitData ℓ p u e π ν Nn vH ϑ c σ) (N : ℕ) : teichmullerApprox ℓ p u e N 1 = 1 := by
   have he1 : e 1 = Pi.single zeroExponent 1 := by
     have := pBasisCoeff_basisMonomial_mul_pow J.T.he J.huniq (zeroExponent (p := p)) (1 : H)
@@ -70,9 +73,11 @@ theorem TeichmullerLimitData.teichmullerLift_sum (J : TeichmullerLimitData ℓ p
   | empty => rw [Finset.sum_empty, Finset.sum_empty, J.teichmullerLift_zero]
   | insert a s ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, J.teichmullerLift_add, ih]
 
+omit [CharP H p] in
 theorem basisMonomial_mul_basisMonomial (I J : Fin n → Fin p) :
     basisMonomial u I * basisMonomial u J = basisMonomial u (sumDigit I J) * basisMonomial u (sumCarry I J) ^ p := prod_pow_mul_prod_pow_eq_sumDigit_sumCarry u I J
 
+omit [CharP A p] in
 theorem monomialProd_mul_monomialProd (ut : Fin n → A) (I J : Fin n → Fin p) :
     monomialProd p ut I * monomialProd p ut J = monomialProd p ut (sumDigit I J) * monomialProd p ut (sumCarry I J) ^ p := prod_pow_mul_prod_pow_eq_sumDigit_sumCarry ut I J
 

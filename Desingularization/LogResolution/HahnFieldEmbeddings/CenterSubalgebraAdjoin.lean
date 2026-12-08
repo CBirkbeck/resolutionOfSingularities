@@ -13,6 +13,7 @@ variable {κg : Subfield Ω}
 variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : Fin n → AutomorphismFamily κg K a}
   {ℓA : Fin nA → ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTower p K a FF ℓA} {Y : PushedValuationWithFamilies X}
 
+omit [IsUltrametricDist Ω] in
 theorem eval₂_mem_adjoin_union_range (R : Subalgebra k Ω) {M : ℕ} (x : Fin M → Ω) (P : MvPolynomial (Fin M) R)
     (T : Set Ω) (hT : ∀ m ∈ P.support, ((P.coeff m : R) : Ω) ∈ T) :
     eval₂ (R.val : R →+* Ω) x P ∈ Algebra.adjoin k (T ∪ Set.range x) := by
@@ -36,6 +37,7 @@ theorem chart_centerRing_le_centerSubalgebraAdjoin (Z : GaussExtension Y) : Z.R�
   ⟨x, (le_sup_left : Z.R₁.R ≤ Z.R₁.R ⊔ Algebra.adjoin k (Set.range (Fin.append a Y.c))) hx, 1, one_mem _,
     by simp, by simp⟩
 
+omit [IsUltrametricDist Ω] in
 theorem inv_mem_of_norm_eq_one_of_subset {A : Subalgebra k Ω} (ψ : A →ₐ[k] Ω) {U V : Finset Ω} (hVU : V ⊆ U) (hUA : (U : Set Ω) ⊆ A)
     (hψU : ∀ f : A, (f : Ω) ∈ U → ‖(f : Ω)‖ = 1 → ‖ψ f‖ = 1) (hinv : ∀ f : A, ‖ψ f‖ = 1 → (f : Ω)⁻¹ ∈ A) :
     ∀ f ∈ V, ‖f‖ = 1 → f⁻¹ ∈ A := fun f hf h1 =>

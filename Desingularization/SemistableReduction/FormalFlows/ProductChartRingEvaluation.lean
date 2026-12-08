@@ -64,6 +64,7 @@ theorem exists_finset_norm_lt_one_of_norm_eq (hk : ∀ c : k, ‖algebraMap k Ω
       rw [smul_eq_mul, Subalgebra.coe_mul, map_mul, norm_mul]
       exact lt_of_le_of_lt (mul_le_of_le_one_left (norm_nonneg _) (hϑB _ c.2)) hx
 
+omit [IsUltrametricDist Ω] in
 theorem ne_zero_of_norm_eq_one {z : Ω} (h : ‖z‖ = 1) : z ≠ 0 := fun h0 => by rw [h0, norm_zero] at h; exact zero_ne_one h
 
 theorem exists_eq_evalAt_div_of_mem_productChartRing {B₀ : Subalgebra k Ω} {L : IntermediateField k Ω} (R : MonomialChart (normValuation Ω) L)

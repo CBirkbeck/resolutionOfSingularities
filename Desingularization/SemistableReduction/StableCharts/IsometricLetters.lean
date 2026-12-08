@@ -12,8 +12,10 @@ variable {K : IntermediateField k Ω} {N : ℕ} {a : Fin N → Ω} {n : ℕ} {FF
 
 def IsIsometric (P : adjoinTuple K a →ₐ[k] Ω) : Prop := ∀ x, ‖P x‖ = ‖(x : Ω)‖
 
+omit [IsUltrametricDist Ω] in
 theorem isIsometric_val : IsIsometric ((adjoinTuple K a).val) := fun _ => rfl
 
+omit [IsUltrametricDist Ω] in
 theorem IsIsometric.norm_comp_inclusionAdjoin {P : adjoinTuple K a →ₐ[k] Ω} (hP : IsIsometric P) : ∀ x : K, ‖(P.comp (inclusionAdjoin K a)) x‖ = ‖(x : Ω)‖ :=
   fun x => hP _
 

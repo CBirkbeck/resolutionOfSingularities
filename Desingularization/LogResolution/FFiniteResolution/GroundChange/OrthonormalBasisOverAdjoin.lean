@@ -329,6 +329,7 @@ noncomputable abbrev monomialSpan : Submodule (pthPowers p Fs) E := Submodule.sp
 
 variable {Fs u y}
 
+omit [IsUltrametricDist E] [CompleteSpace E] in
 lemma pthPowers_le : pthPowers p Fs ≤ Fs := fun x hx => by
   obtain ⟨l, hl, rfl⟩ := (mem_pthPowers (p := p)).1 hx; exact Fs.pow_mem hl p
 
@@ -343,6 +344,7 @@ lemma mem_of_mem_monomialSpan (hu : ∀ i, u i ∈ Fs) (hy : ∀ k, y k ∈ Fs) 
   | add x y' _ _ hx hy' => exact Fs.add_mem hx hy'
   | smul c x _ hx => rw [Subfield.smul_def]; exact Fs.mul_mem (pthPowers_le c.2) hx
 
+omit [IsUltrametricDist E] [CompleteSpace E] [CharP E p] in
 lemma pow_eq_pow_mod_mul_pow_div_pow (a : E) (n : ℕ) : a ^ n = a ^ (n % p) * (a ^ (n / p)) ^ p := by
   rw [← pow_mul, ← pow_add, mul_comm (n / p) p, Nat.mod_add_div]
 
@@ -424,6 +426,7 @@ variable {E : Type u} [NormedField E] [IsUltrametricDist E] [CompleteSpace E] {p
   [CharP E p]
 open Desingularization.LogResolution.DeckTransformations.PthPowers
 
+omit [IsUltrametricDist E] [CompleteSpace E] in
 lemma mem_of_isSeparable_of_pow_mem (A k : Subfield E) (hkA : k ≤ A) {g : E} (hg : IsSeparable k g) (hgp : g ^ p ∈ A) :
     g ∈ A := by
   have : CharP k p := (algebraMap k E).charP (algebraMap k E).injective p
@@ -495,6 +498,7 @@ variable {E : Type u} [NormedField E] [IsUltrametricDist E] [CompleteSpace E] {p
   [CharP E p]
 open Desingularization.LogResolution.DeckTransformations.PthPowers
 
+omit [IsUltrametricDist E] [CompleteSpace E] in
 lemma eq_zero_of_sum_mul_pow_eq_zero_of_finite {α : Type} [Fintype α] [DecidableEq α] (A L0 : Subfield E) (hL0A : L0 ≤ A)
     (Mf My : α → E) (hMfL : ∀ a, Mf a ∈ L0)
     (hMi : ∀ ρ : α → E, (∀ a, ρ a ∈ L0) → ∑ a, Mf a * ρ a ^ p = 0 → ∀ a, ρ a = 0)
@@ -552,6 +556,7 @@ variable {E : Type u} [NormedField E] [IsUltrametricDist E] [CompleteSpace E] {p
   [CharP E p]
 open Desingularization.LogResolution.DeckTransformations.PthPowers Desingularization.LogResolution.DeckTransformations.TateSubring
 
+omit [IsUltrametricDist E] [CompleteSpace E] [CharP E p] in
 lemma basisVarMonomial_mem_adjoinVariables {K' : Subfield E} {j m : ℕ} (u : Fin j → K') (w : Fin m → E)
     (α : (Fin j → Fin p) × (Fin m → Fin p)) : basisVarMonomial u w α ∈ adjoinVariables K' w := by
   unfold basisVarMonomial basisMonomial
@@ -832,6 +837,7 @@ open Desingularization.LogResolution.DeckTransformations.DigitMonomials MvPolyno
 
 noncomputable def iterateFrobeniusSubfield (a : ℕ) (S : Subfield E) : Subfield E := S.map (iterateFrobenius E p a)
 
+omit [IsUltrametricDist E] in
 lemma mem_iterateFrobeniusSubfield {a : ℕ} {S : Subfield E} {x : E} : x ∈ iterateFrobeniusSubfield (p := p) a S ↔ ∃ c ∈ S, c ^ (p ^ a) = x := by
   simp [iterateFrobeniusSubfield, Subfield.mem_map, iterateFrobenius_def]
 
@@ -941,6 +947,7 @@ section
 variable {E : Type u} [NormedField E] [IsUltrametricDist E] [CompleteSpace E] {p : ℕ} [hp : Fact p.Prime]
   [CharP E p]
 
+omit [CompleteSpace E] in
 theorem exists_finite_dense_model_of_isGaussVariables (Fs : Subfield E) (K' : Subfield E) (hKF : K' ≤ Fs) {m M e : ℕ} (y : Fin m → E)
     (h' : Fin M → E) (z' : Fin e → E)
     (hhs : ∀ i, IsSeparable (adjoinSubfield K' y) (h' i)) (hzs : ∀ i, IsSeparable (adjoinSubfield K' y) (z' i))

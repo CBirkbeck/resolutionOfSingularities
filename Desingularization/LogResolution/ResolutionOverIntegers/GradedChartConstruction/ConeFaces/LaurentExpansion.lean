@@ -32,12 +32,14 @@ def HasBoundedLaurentExpansion (A : Subalgebra k K) (g : K) {l : ℕ} (T : Fin l
   ∃ (D : Finset (Fin l → ℤ)) (c : (Fin l → ℤ) → K) (N : ℕ), (∀ b, g ^ N * c b ∈ A) ∧
     x = ∑ b ∈ D, algebraMap K K' (c b) * laurentMonomial T b
 
+omit [Algebra k K'] [IsScalarTower k K K'] in
 theorem hasBoundedLaurentExpansion_sum (A : Subalgebra k K) (g : K) {l : ℕ} (T : Fin l → K') {ι : Type*} (S : Finset ι)
     (c : ι → K) (β : ι → Fin l → ℤ) (N : ℕ) (hc : ∀ i, g ^ N * c i ∈ A) :
     HasBoundedLaurentExpansion A g T (∑ i ∈ S, algebraMap K K' (c i) * laurentMonomial T (β i)) :=
   ⟨S.image β, fun b => ∑ i ∈ S with β i = b, c i, N,
     fun b => by rw [Finset.mul_sum]; exact Subalgebra.sum_mem _ fun i _ => hc i, sum_laurentMonomial_eq_sum_image S c β T⟩
 
+omit [Algebra k K'] [IsScalarTower k K K'] in
 theorem hasBoundedLaurentExpansion_single (A : Subalgebra k K) (g : K) {l : ℕ} (T : Fin l → K') (a : K) (b : Fin l → ℤ) (N : ℕ)
     (ha : g ^ N * a ∈ A) : HasBoundedLaurentExpansion A g T (algebraMap K K' a * laurentMonomial T b) := by
   classical

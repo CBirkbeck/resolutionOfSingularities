@@ -124,6 +124,7 @@ lemma norm_det_mul_norm_le_of_norm_sum_mul_le {Q : Type u} [NormedField Q] [IsUl
 section
 variable {E : Type u} [NormedField E] [IsUltrametricDist E] {σ : Type} [Fintype σ]
 
+omit [IsUltrametricDist E] in
 lemma coeff_hasseDeriv (I J : σ →₀ ℕ) (f : MvPowerSeries σ E) :
     coeff J (hasseDeriv I f) = (∏ s, ((J s + I s).choose (I s) : E)) * coeff (J + I) f := rfl
 

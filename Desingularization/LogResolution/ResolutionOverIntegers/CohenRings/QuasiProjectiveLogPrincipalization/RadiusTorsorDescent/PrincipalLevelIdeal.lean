@@ -64,6 +64,7 @@ universe u
 section
 variable {k K : Type u} [CommRing k] [IsLocalRing k] [Field K] [Algebra k K]
 
+omit [IsLocalRing k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.IdealNormEquality.idealPow_eq_spanIn_pow {J : IdealSheaf k K} {R : Subalgebra k K} {g : K} (h : J R = spanIn R {g}) (n : ℕ) :
     idealPow J n R = spanIn R {g ^ n} := by
   show (((Submodule.span R (J R)) ^ n : Submodule R K) : Set K) = _
@@ -71,6 +72,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   show ((Submodule.span R (Submodule.span R {g} : Set K) ^ n : Submodule R K) : Set K) = _
   rw [Submodule.span_span, Submodule.span_pow, Set.singleton_pow]; rfl
 
+omit [IsLocalRing k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.IdealNormEquality.unitIdeal_eq_spanIn_one (R : Subalgebra k K) : (unitIdeal : IdealSheaf k K) R = spanIn R {1} := by
   ext x
   rw [Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.InterpolatingIdeals.RadiusTorsorConstruction.PullbackComapBase.mem_spanIn_singleton_iff]
@@ -120,6 +122,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     obtain ⟨c₂, hc₂, e⟩ := hmv
     exact ⟨c₂ * c₁, mul_mem hc₂ hc₁, by rw [e]; ring⟩
 
+omit [IsLocalRing k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.IdealNormEquality.toFun_pow (w : LocalSeminorm k K) {x : K} (hx : x ∈ w.R) (n : ℕ) : w.v (x ^ n) = w.v x ^ n := by
   induction n with
   | zero => simp [w.one]

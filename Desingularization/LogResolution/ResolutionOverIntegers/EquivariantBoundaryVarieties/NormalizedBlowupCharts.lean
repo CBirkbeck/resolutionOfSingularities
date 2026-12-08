@@ -30,6 +30,7 @@ theorem isNormal_of_mem_spec {B R : Subalgebra k K} (hB : IsNormal B) (h : R ∈
   obtain ⟨p, hp, rfl⟩ := h
   exact mem_localizationAt_of_isIntegral hp hB
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_of_dominates {R'' R' : Subalgebra k K} (hd : Dominates R' R'') {x : K} (hx : x ∈ R'')
     (hu : IsUnitIn R' x) : IsUnitIn R'' x := by
   by_contra h
@@ -47,6 +48,7 @@ theorem eq_of_mem_spec_of_dominates (hb : ChartAxioms k) {B R'' R' : Subalgebra 
     (hd : Dominates R' R'') : R' = R'' :=
   le_antisymm (le_of_isLocalizationOf_of_dominates (hb.spec_iff.1 h).2 hB le_rfl hd) hd.1
 
+omit [FaithfulSMul k K] in
 theorem mul_mem_of_mem_spanIn {R B : Subalgebra k K} (h : R ≤ B) {S : Set K} {c : K}
     (hS : ∀ x ∈ S, x * c ∈ B) {f : K} (hf : f ∈ spanIn R S) : f * c ∈ B := by
   unfold spanIn at hf
@@ -60,6 +62,7 @@ theorem mul_mem_of_mem_spanIn {R B : Subalgebra k K} (h : R ≤ B) {S : Set K} {
     rw [mul_assoc]
     exact mul_mem (h r.2) a
 
+omit [FaithfulSMul k K] in
 theorem div_mem_of_spanIn_eq_singleton {R : Subalgebra k K} {S : Set K} {s : K} (hs : s ≠ 0)
     (h : spanIn R S = spanIn R {s}) {x : K} (hx : x ∈ S) : x / s ∈ R := by
   have hmem : x ∈ spanIn R {s} := by
@@ -71,10 +74,12 @@ theorem div_mem_of_spanIn_eq_singleton {R : Subalgebra k K} {S : Set K} {s : K} 
   rw [mul_div_cancel_right₀ _ hs]
   exact r.2
 
+omit [FaithfulSMul k K] in
 theorem dominates_trans {R1 R2 R3 : Subalgebra k K} (h1 : Dominates R2 R1) (h2 : Dominates R3 R2) :
     Dominates R3 R1 :=
   ⟨h1.1.trans h2.1, h1.2.trans h2.2⟩
 
+omit [FaithfulSMul k K] in
 theorem dominates_refl (R : Subalgebra k K) : Dominates R R := ⟨le_rfl, le_rfl⟩
 
 theorem spanIn_mono {R R' : Subalgebra k K} (h : R ≤ R') {S : Set K} : spanIn R S ⊆ spanIn R' S := by
@@ -83,6 +88,7 @@ theorem spanIn_mono {R R' : Subalgebra k K} (h : R ≤ R') {S : Set K} : spanIn 
     Submodule.subset_span hx
   rwa [span_span_of_le h] at hx'
 
+omit [FaithfulSMul k K] in
 theorem subset_spanIn (R : Subalgebra k K) (S : Set K) : S ⊆ spanIn R S := Submodule.subset_span
 
 theorem le_normalizedBlowupChart (A : Subalgebra k K) (S : Set K) (s : K) : A ≤ normalizedBlowupChart A S s := fun x hx =>
@@ -91,6 +97,7 @@ theorem le_normalizedBlowupChart (A : Subalgebra k K) (S : Set K) (s : K) : A �
 theorem div_mem_normalizedBlowupChart (A : Subalgebra k K) {S : Set K} (s : K) {x : K} (hx : x ∈ S) : x / s ∈ normalizedBlowupChart A S s :=
   le_normalization _ (Algebra.subset_adjoin (Or.inr ⟨x, hx, rfl⟩))
 
+omit [FaithfulSMul k K] in
 theorem adjoin_union_le {B C : Subalgebra k K} {T : Set K} (h : B ≤ C) (hT : T ⊆ C) :
     Algebra.adjoin k ((B : Set K) ∪ T) ≤ C :=
   Algebra.adjoin_le (Set.union_subset h hT)

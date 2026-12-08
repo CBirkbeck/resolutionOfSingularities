@@ -46,12 +46,14 @@ section
 variable {P E N : Type*} [NormedField P] [IsUltrametricDist P] [NormedField E] [IsUltrametricDist E]
   [NormedField N] [IsUltrametricDist N] [Algebra P E] [Algebra P N]
 
+omit [IsUltrametricDist P] [IsUltrametricDist E] in
 theorem isNormOrthonormal_of_sum_elim_right {a b : ℕ} {u : Fin a → E} {w : Fin b → E} (h : IsNormOrthonormal (P := P) (Sum.elim u w)) :
     IsNormOrthonormal (P := P) w := by
   refine ⟨fun i => h.1 (Sum.inr i), fun c i => ?_⟩
   have := h.2 (Sum.elim 0 c) (Sum.inr i)
   simpa [Fintype.sum_sum_type] using this
 
+omit [IsUltrametricDist P] [IsUltrametricDist E] in
 theorem norm_coordinate_apply_le_norm {ι : Type*} [Fintype ι] {U : ι → E}
     (hU : ∀ (c : ι → P) i, ‖c i‖ ≤ ‖∑ j, c j • U j‖) {φ : E →ₗ[P] P} {r : ι}
     [DecidableEq ι] (hφ : ∀ q, φ (U q) = if q = r then 1 else 0) {y : E}
@@ -65,6 +67,7 @@ noncomputable def projectiveTensorNorm (z : E ⊗[P] N) : ℝ :=
   sInf {C : ℝ | 0 ≤ C ∧ ∃ (m : ℕ) (y : Fin m → E) (n : Fin m → N),
     z = ∑ t, y t ⊗ₜ[P] n t ∧ ∀ t, ‖y t‖ * ‖n t‖ ≤ C}
 
+omit [IsUltrametricDist P] [IsUltrametricDist E] [IsUltrametricDist N] in
 theorem projectiveTensorNorm_boundSet_nonempty (z : E ⊗[P] N) : {C : ℝ | 0 ≤ C ∧ ∃ (m : ℕ) (y : Fin m → E)
     (n : Fin m → N), z = ∑ t, y t ⊗ₜ[P] n t ∧ ∀ t, ‖y t‖ * ‖n t‖ ≤ C}.Nonempty := by
   obtain ⟨m, y, n, h⟩ := exists_fin_tmul_sum_eq z
@@ -73,6 +76,7 @@ theorem projectiveTensorNorm_boundSet_nonempty (z : E ⊗[P] N) : {C : ℝ | 0 �
   exact Finset.single_le_sum (f := fun t => ‖y t‖ * ‖n t‖) (fun t _ => by positivity)
     (Finset.mem_univ t)
 
+omit [IsUltrametricDist P] [IsUltrametricDist E] [IsUltrametricDist N] in
 theorem projectiveTensorNorm_le_of_tmul_sum_eq {z : E ⊗[P] N} {m : ℕ} {y : Fin m → E} {n : Fin m → N}
     (h : z = ∑ t, y t ⊗ₜ[P] n t) {C : ℝ} (hC : 0 ≤ C) (hb : ∀ t, ‖y t‖ * ‖n t‖ ≤ C) :
     projectiveTensorNorm P z ≤ C :=
@@ -109,6 +113,7 @@ theorem norm_coeff_le_projectiveTensorNorm {a : ℕ} (v : Fin a → E) (hv : IsN
   le_csInf (projectiveTensorNorm_boundSet_nonempty z) fun _ ⟨hC, _, y, n, h', hb⟩ =>
     norm_coeff_le_of_tmul_sum_eq hE hN hsph hon v hv mm y n (h.symm.trans h') hC hb r
 
+omit [IsUltrametricDist N] in
 theorem exists_isNormOrthonormal_tmul_sum_eq (z : E ⊗[P] N) : ∃ (d : ℕ) (v : Fin d → E) (mm : Fin d → N),
     IsNormOrthonormal (P := P) v ∧ z = ∑ r, v r ⊗ₜ[P] mm r := by
   obtain ⟨m, y, n, rfl⟩ := exists_fin_tmul_sum_eq z

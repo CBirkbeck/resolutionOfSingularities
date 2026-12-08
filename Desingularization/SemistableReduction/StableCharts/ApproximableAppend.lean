@@ -10,6 +10,7 @@ namespace ApproximableElements
 variable {k : Type u} [Field k] {Ω : Type u} [Field Ω] [Algebra k Ω] {w : Valuation Ω ℝ≥0}
   {K : IntermediateField k Ω}
 
+omit [Field Ω] in
 theorem range_append {N M : ℕ} (a : Fin N → Ω) (c : Fin M → Ω) :
     Set.range (Fin.append a c) = Set.range a ∪ Set.range c := by
   ext x
@@ -22,6 +23,7 @@ theorem range_append {N M : ℕ} (a : Fin N → Ω) (c : Fin M → Ω) :
     · exact ⟨Fin.castAdd M j, Fin.append_left a c j⟩
     · exact ⟨Fin.natAdd N j, Fin.append_right a c j⟩
 
+omit [Field Ω] in
 theorem range_snoc {n : ℕ} (v : Fin n → Ω) (l : Ω) :
     Set.range (Fin.snoc v l : Fin (n + 1) → Ω) = insert l (Set.range v) := by
   rw [Fin.snoc_eq_cons_rotate]
@@ -70,6 +72,7 @@ theorem isApproximable_mono {S S' : Set Ω} (h : S ⊆ S') {z : Ω} (hz : IsAppr
 
 variable [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem mem_localHenselization_of_mem_sup_adjoin_snoc (hP : PrimitiveHenselRootExists k Ω w)
     (hProd : ExistsGaussProductChart k Ω w) (C : MonomialChart w K) {n : ℕ} (v : Fin n → Ω) (l : Ω) {ω : Ω}
     (hω : ∀ g : Polynomial k, g ≠ 0 → w (aeval ω g) = 1) (hωv : ω ∈ Set.range v)

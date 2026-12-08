@@ -18,6 +18,7 @@ theorem isUnit_natCast_formalPowerSeriesRing (m : ℕ) : ∀ n : ℕ, n ≠ 0 �
   have h2 := h1.map (MvPowerSeries.C (σ := Fin m) (R := κ))
   rwa [map_natCast] at h2
 
+omit [CharZero κ] in
 theorem weakJacobianCondition_mvPowerSeriesPDeriv_zero : WeakJacobianCondition (fun i : Fin 0 => mvPowerSeriesPDeriv κ i) := by
   rw [weakJacobianCondition_iff_forall_weakJacobianConditionAt]
   intro q hq x hx _

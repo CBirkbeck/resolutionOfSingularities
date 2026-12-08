@@ -5,6 +5,7 @@ namespace Desingularization.LogResolution.FiberSystems.MaximalIsometricGraph
 
 variable {S : Type*} [NormedField S] [IsUltrametricDist S]
 
+omit [IsUltrametricDist S] in
 lemma exists_norm_sub_lt_of_norm_eval₂_lt_pow {K : Type*} [Field K] (φ : K →+* S)
     (hroot : ∀ p : K[X], 0 < p.natDegree → ∃ c : K, p.IsRoot c) (x : S) {ε : ℝ} (hε : 0 < ε) :
     ∀ n, ∀ f : K[X], f.Monic → f.natDegree = n → ‖f.eval₂ φ x‖ < ε ^ n →

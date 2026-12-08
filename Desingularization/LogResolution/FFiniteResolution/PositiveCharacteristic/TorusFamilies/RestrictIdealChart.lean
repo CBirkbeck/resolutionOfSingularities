@@ -28,6 +28,7 @@ def logCoordOfRadEq {K : Type u} [Field K] [Algebra k K] {R : Subalgebra k K} {�
 
 variable [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_isAffineChart_isGeneratedOn_restrictIdeal (hB : SubalgebraSpecProperties k) (hG : GradedSubalgebraProperties k) (hI : IdealSheafProperties k) (hNI : NormalizationInvariant k) (hRB : ClosureNormalizationProperties k)
     (A : LocalizedFrame k) {ξ : Subalgebra k A.K} {ρ : ξ →ₐ[k] K'} {φ : IdealSheaf k A.K} (hξX : ξ ∈ A.space) (hρ : IsResidueMap ξ ρ)
     (hφ : A.IsStable φ) (h1 : (1 : A.K) ∈ φ ξ) {hind : iSupIndep (imageGradingPiece A.F.G ξ ρ)}

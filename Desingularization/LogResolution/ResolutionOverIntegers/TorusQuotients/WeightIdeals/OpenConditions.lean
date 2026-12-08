@@ -19,8 +19,10 @@ variable {k K' K'' : Type u} [CommRing k] [Field K'] [Algebra k K'] [Field K''] 
   [IsScalarTower k K' K''] [FaithfulSMul k K''] {T : K''} {E : Subalgebra k K''}
   [GradedRing (weightSubmodule (K' := K') T E)]
 
+omit [FaithfulSMul k K''] in
 theorem isUpwardClosed_mem (g : K'') : IsUpwardClosed (fun A : Subalgebra k K'' => g ∈ A) := fun _ _ h hA => h hA
 
+omit [FaithfulSMul k K''] in
 theorem isUpwardClosed_isUnitIn (g : K'') : IsUpwardClosed (fun A : Subalgebra k K'' => IsUnitIn A g) := fun _ _ h hA => IsUpwardClosed.mono h hA
 
 theorem isUpwardClosed_mem_spanIn (G : Set K'') (g : K'') : IsUpwardClosed (fun A : Subalgebra k K'' => g ∈ spanIn A G) :=

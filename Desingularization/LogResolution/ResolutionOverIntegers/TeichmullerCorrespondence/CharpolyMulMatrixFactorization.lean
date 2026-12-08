@@ -30,6 +30,7 @@ theorem exists_eq_prod_X_sub_C_of_monic (hB : ∀ f : B[X], f.Monic → 0 < f.na
     simp_rw [Fin.cons_succ]
     rw [← hl, hfac]
 
+omit [IsDomain B] in
 theorem exists_eq_of_eval_map_prod_eq_zero {K : Type u} [CommRing K] [IsDomain K] (ι : B →+* K) {d : ℕ} (l : Fin d → B) (z : K)
     (hz : ((∏ k, (Polynomial.X - Polynomial.C (l k))).map ι).eval z = 0) : ∃ k, z = ι (l k) := by
   rw [Polynomial.map_prod, Polynomial.eval_prod, Finset.prod_eq_zero_iff] at hz

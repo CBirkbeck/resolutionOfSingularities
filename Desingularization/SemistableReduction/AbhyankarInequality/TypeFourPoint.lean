@@ -12,11 +12,13 @@ variable {k : Type u} [Field k] {Ω : Type u} [Field Ω] [Algebra k Ω] {w : Val
 section
 variable (Cf : IntermediateField k Ω) [IsAlgClosed Cf] {T : Ω}
 
+omit [IsAlgClosed ↥Cf] in
 theorem not_mem_of_isTypeFourPoint (hT : IsTypeFourPoint w Cf T) : T ∉ Cf := fun h => by
   have h1 := HenselizationClosureDistance.infDist_le_valuation_sub w T Cf h
   rw [sub_self, map_zero] at h1
   exact absurd (lt_of_lt_of_le hT.1 h1) (lt_irrefl 0)
 
+omit [IsAlgClosed ↥Cf] in
 theorem infDist_lt_valuation_sub_of_isTypeFourPoint (hT : IsTypeFourPoint w Cf T) {τ : Ω} (hτ : τ ∈ Cf) : LocalMonomialization.infDist w T Cf < w (T - τ) :=
   lt_of_le_of_ne (HenselizationClosureDistance.infDist_le_valuation_sub w T Cf hτ) (hT.2 τ hτ).symm
 
@@ -53,6 +55,7 @@ theorem exists_radius_valuation_eval_sub_lt (hT : IsTypeFourPoint w Cf T) (G : P
     _ < w (algebraMap Cf Ω G₀.leadingCoeff) * w (m.map fun τ => T - τ).prod := by
         gcongr; exact mul_lt_of_lt_one_left hPT hδ
 
+omit [IsAlgClosed ↥Cf] in
 theorem exists_polynomial_approx_inv_sub {T τ c : Ω} (hτ : τ ∈ Cf) (hc : c ∈ Cf) (hcτ : w (T - c) < w (T - τ))
     {δ : ℝ≥0} (hδ : 0 < δ) : ∃ G₀ : Cf[X], w ((T - τ)⁻¹ - aeval T G₀) ≤ δ * w (T - τ)⁻¹ := by
   have hTτ : T - τ ≠ 0 := by

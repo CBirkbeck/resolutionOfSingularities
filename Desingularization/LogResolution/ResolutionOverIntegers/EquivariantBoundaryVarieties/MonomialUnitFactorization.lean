@@ -5,11 +5,14 @@ variable {B : Type*} [CommRing B] [IsDomain B]
 
 def monomial {t : ℕ} (x : Fin t → B) (b : Fin t → ℕ) : B := ∏ i, x i ^ b i
 
+omit [IsDomain B] in
 theorem monomial_add {t : ℕ} (x : Fin t → B) (a b : Fin t → ℕ) : monomial x (a + b) = monomial x a * monomial x b := by
   simp only [monomial, Pi.add_apply, pow_add, Finset.prod_mul_distrib]
 
+omit [IsDomain B] in
 theorem monomial_zero {t : ℕ} (x : Fin t → B) : monomial x 0 = 1 := by simp [monomial]
 
+omit [IsDomain B] in
 theorem monomial_single {t : ℕ} (x : Fin t → B) (i : Fin t) : monomial x (Pi.single i 1) = x i := by
   classical
   unfold monomial

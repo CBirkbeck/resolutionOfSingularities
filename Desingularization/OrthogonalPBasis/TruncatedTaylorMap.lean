@@ -13,10 +13,13 @@ def zeroIndex : Fin n → Fin p := fun _ => ⟨0, hp.out.pos⟩
 
 def singleIndex (m : Fin n) : Fin n → Fin p := fun m' => if m' = m then ⟨1, hp.out.one_lt⟩ else ⟨0, hp.out.pos⟩
 
+omit [CharP E p] in
 lemma basisMonomial_zeroIndex : basisMonomial z (zeroIndex (p := p)) = 1 := by simp [basisMonomial, zeroIndex]
 
+omit [CharP E p] in
 lemma shiftedMonomialSeries_zeroIndex : shiftedMonomialSeries z (zeroIndex (p := p)) = 1 := by simp [shiftedMonomialSeries, zeroIndex]
 
+omit [CharP E p] in
 lemma basisMonomial_singleIndex (m : Fin n) : basisMonomial z (singleIndex (p := p) m) = z m := by
   unfold basisMonomial singleIndex
   rw [Finset.prod_eq_single m]
@@ -24,6 +27,7 @@ lemma basisMonomial_singleIndex (m : Fin n) : basisMonomial z (singleIndex (p :=
   · intro b _ hb; simp [hb]
   · intro h; exact absurd (Finset.mem_univ m) h
 
+omit [CharP E p] in
 lemma shiftedMonomialSeries_singleIndex (m : Fin n) : shiftedMonomialSeries z (singleIndex (p := p) m) = C (z m) + X m := by
   unfold shiftedMonomialSeries singleIndex
   rw [Finset.prod_eq_single m]
@@ -135,6 +139,7 @@ lemma IsCoeffBounded.sum {c : ℝ} (hc : 0 ≤ c) {ι : Type*} (s : Finset ι) {
     (h : ∀ i ∈ s, IsCoeffBounded c (f i)) : IsCoeffBounded c (∑ i ∈ s, f i) := fun I => by
   rw [map_sum]; exact IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg hc fun i hi => h i hi I
 
+omit [IsUltrametricDist E] in
 lemma isCoeffBounded_one : IsCoeffBounded 1 (1 : MvPowerSeries (Fin n) E) := fun I => by
   classical
   rw [coeff_one]; split_ifs <;> simp
@@ -150,6 +155,7 @@ lemma isCoeffBounded_C_add_X {m : Fin n} (hz : ‖z m‖ ≤ 1) : IsCoeffBounded
   rw [map_add, coeff_C, coeff_X]
   refine (IsUltrametricDist.norm_add_le_max _ _).trans (max_le ?_ ?_) <;> split_ifs <;> simp [hz]
 
+omit [CharP E p] in
 lemma isCoeffBounded_shiftedMonomialSeries (hz : ∀ m, ‖z m‖ ≤ 1) (I : Fin n → Fin p) : IsCoeffBounded 1 (shiftedMonomialSeries z I) := by
   unfold shiftedMonomialSeries
   classical
@@ -162,6 +168,7 @@ lemma isCoeffBounded_shiftedMonomialSeries (hz : ∀ m, ‖z m‖ ≤ 1) (I : Fi
       simpa using ((isCoeffBounded_C_add_X (hz a)).pow zero_le_one (I a : ℕ)).mul (by simp) zero_le_one ih
   exact this _
 
+omit [CharP E p] [IsUltrametricDist E] in
 lemma norm_basis_le_one (hu : IsOrthonormalPBasis p z) (m : Fin n) : ‖z m‖ ≤ 1 := (hu.2 (fun _ => 0) zeroIndex).2 m
 
 lemma isCoeffBounded_truncatedTaylorMap (hu : IsOrthonormalPBasis p z) (N : ℕ) (x : E) : IsCoeffBounded ‖x‖ (truncatedTaylorMap hu N x) := by

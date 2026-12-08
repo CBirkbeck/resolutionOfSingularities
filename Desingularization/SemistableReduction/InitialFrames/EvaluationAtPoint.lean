@@ -34,12 +34,14 @@ theorem evalAt_extendVars {b : Fin n → Q} (hb : ∀ m, ‖b m‖ < 1) {f : Des
   · simp only [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_X]
   · rw [coeff_X]; split_ifs <;> simp
 
+omit [IsUltrametricDist Q] [CompleteSpace Q] in
 theorem map_extendVars {R : Type u} [NormedField R] (i : Q →+* R) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q) :
     map i (extendVars hj f) = extendVars hj (map i f) := by
   unfold extendVars
   rw [map_subst (hasSubst_of_constantCoeff_zero fun m => constantCoeff_X _)]
   congr 1; funext m; exact map_X _ _
 
+omit [IsUltrametricDist Q] [CompleteSpace Q] in
 theorem eq_extendVars_fiberCoeff {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n Q} (hf : Desingularization.NonarchimedeanAnalysis.VarsSubset {m : Fin n | (m : ℕ) < j} f) :
     f = extendVars hj (frameCoeff hj f 0) := by
   ext K

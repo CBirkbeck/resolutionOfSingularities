@@ -9,6 +9,7 @@ namespace Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition
 section
 variable (σ : Type) (P : Type u) [NormedField P] [IsUltrametricDist P]
 
+omit [IsUltrametricDist P] in
 lemma algebraMap_mvPowerSeries_eq_C (a : P) : algebraMap P (MvPowerSeries σ P) a = C a := by
   rw [MvPowerSeries.algebraMap_apply, Algebra.algebraMap_self, RingHom.id_apply]
 
@@ -32,6 +33,7 @@ variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P]
 lemma comp_zero (τ : Fin j → Polydisc.PolydiscSeries j P) : Polydisc.comp τ 0 = 0 := by
   simpa using comp_C τ (0 : P)
 
+omit [IsUltrametricDist P] in
 lemma isAdmissibleSubst_of_isCoeffBoundedPow (hρ0 : 0 ≤ ρ) (hρ1 : ρ ≤ 1) (h : ∀ m, IsCoeffBoundedPow ρ 1 1 (τ m)) : IsAdmissibleSubst ρ τ := fun m =>
   ⟨fun J => (h m J).trans (by rw [one_mul]; exact pow_le_one₀ hρ0 hρ1), by
     have := h m 0
@@ -41,6 +43,7 @@ lemma isAdmissibleSubst_comp {σ' : Fin j → Polydisc.PolydiscSeries j P} (hτ 
     (hρ1 : ρ ≤ 1) : IsAdmissibleSubst ρ fun m => Polydisc.comp τ (σ' m) :=
   isAdmissibleSubst_of_isCoeffBoundedPow hρ0 hρ1 fun m => isCoeffBoundedPow_comp hτ hρ0 hρ1 zero_le_one (isCoeffBoundedPow_of_isAdmissibleSubst hσ m)
 
+omit [IsUltrametricDist P] in
 lemma IsAdmissibleSubst.hasBoundedCoeffs (hτ : IsAdmissibleSubst ρ τ) (m : Fin j) : HasBoundedCoeffs (τ m) := ⟨1, (hτ m).1⟩
 
 variable [CompleteSpace P]
@@ -101,6 +104,7 @@ end
 section
 variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P]
 
+omit [IsUltrametricDist P] in
 lemma hasOrderAtLeast_monomialSubst {τ : Fin j → Polydisc.PolydiscSeries j P} (h0 : ∀ m, constantCoeff (τ m) = 0) (I : Fin j →₀ ℕ) :
     HasOrderAtLeast I.degree (monomialSubst τ I) := by
   have h1 : ∀ m, HasOrderAtLeast 1 (τ m) := fun m J hJ => by

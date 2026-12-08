@@ -80,6 +80,7 @@ lemma charP_boundedSeries : CharP U.O p := charP_of_injective_algebraMap (algebr
 lemma charP_powerSeries_boundedSeries : CharP (PowerSeries U.O) p :=
   charP_of_injective_algebraMap (algebraMap P (PowerSeries U.O)).injective p
 
+omit [IsUltrametricDist P] [Fact (Nat.Prime p)] in
 lemma charP_powerSeries : CharP (PowerSeries P) p :=
   charP_of_injective_algebraMap (algebraMap P (PowerSeries P)).injective p
 

@@ -39,6 +39,7 @@ variable [Desingularization.LogResolution.IsPerfectPrimeField k]
 noncomputable def leadingCoeffMatrix (X : ChartTower p K a FF ℓA) (t : Fin n) : Matrix (Fin X.e) (Fin X.e) Ω :=
   Matrix.of fun l j => (X.ψ t l (Sum.inl j)).coeff X.D
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem norm_coeff_additiveSystem_le_one (hGK : IsGaussTuple (normValuation Ω) K.val a 1) (t : Fin n) (l : Fin X.e) (j : Fin X.e ⊕ Fin X.e) (i : ℕ) :
     ‖(X.ψ t l j).coeff i‖ ≤ 1 := Desingularization.LogResolution.PushedBall.StableToricRefinement.FamilyEquivariance.CenterNormBounds.norm_le_one_of_mem_centerSubalgebraAdjoin X.C₂ hGK _ (X.ψ_mem t l j i).1
 
@@ -67,12 +68,15 @@ theorem norm_scaledTargetCoeffTable_le_one (hGK : IsGaussTuple (normValuation Ω
   exact mul_le_one₀ (norm_coeff_additiveSystem_le_one hGK t l _ i) (pow_nonneg (norm_nonneg _) _)
     (pow_le_one₀ (norm_nonneg _) norm_gaussVariable_lt_one.le)
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem scaledSourceCoeffTable_leading (t : Fin n) : (Matrix.of fun l j => scaledSourceCoeffTable X Y t l j X.D) = leadingCoeffMatrix X t := by
   ext l j; simp [scaledSourceCoeffTable, sourceCoeffTable, leadingCoeffMatrix]
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem scaledTargetCoeffTable_leading (t : Fin n) : (Matrix.of fun l j => scaledTargetCoeffTable X Y t l j X.D) = 1 := by
   ext l j; simp [scaledTargetCoeffTable, targetCoeffTable, (X.ψ_lead t).1 l j, Matrix.one_apply]
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem norm_det_leadingCoeffMatrix (t : Fin n) : ‖(leadingCoeffMatrix X t).det‖ = 1 := (X.ψ_lead t).2
 
 theorem additiveSystemEval_scaled_eq_zero (hp : 0 < p) (t : Fin n) (s τ : Fin X.e → Ω) (hsys : ∀ l, additiveSystemValue p (X.ψ t l) id s τ = 0) :

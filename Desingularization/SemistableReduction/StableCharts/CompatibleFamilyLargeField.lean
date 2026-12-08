@@ -10,6 +10,7 @@ variable {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [CompleteSpace Ω
 variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : Fin n → IsometricFamily K a}
   {ℓA : Fin nA → HenselianPointAction k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTowerData p K a FF ℓA}
 
+omit [CompleteSpace Ω] in
 theorem mem_localHenselization_of_mem_firstChart (X : ChartTowerData p K a FF ℓA) (S : Subalgebra k Ω) (hS : (S : Set Ω) = localHenselization (normValuation Ω) (productChartRing X.C₂ a))
     {f : Ω} (hf : f ∈ X.C₁.R) : f ∈ S := by
   rw [← SetLike.mem_coe, hS]

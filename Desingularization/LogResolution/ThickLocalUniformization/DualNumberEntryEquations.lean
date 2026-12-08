@@ -85,6 +85,7 @@ noncomputable def originalValues {B : Type u} [CommRing B] (χ : E →+* B) (v :
 noncomputable def substGenericPoint (P : MvPolynomial (Fin p.m ⊕ Fin p.r) E) : MvPolynomial (RestrictedUnknowns p n ⊕ SeriesEntryIndex p n) E :=
   eval₂ C (originalValues b p C X) P
 
+omit [Algebra κ A] [IsScalarTower κ A E] in
 theorem eval₂_substGenericPoint {B : Type u} [CommRing B] (χ : E →+* B) (v : RestrictedUnknowns p n ⊕ SeriesEntryIndex p n → B)
     (P : MvPolynomial (Fin p.m ⊕ Fin p.r) E) : eval₂ χ v (substGenericPoint b p P) = eval₂ χ (originalValues b p χ v) P := by
   have h := eval₂_comp_left (eval₂Hom χ v) C (originalValues b p C X) P
@@ -117,6 +118,7 @@ noncomputable def entryLinearForm {B : Type u} [CommRing B] (π : A →+* B) (v 
 noncomputable def entryEquation (l : Fin p.r) (q : Fin (numEntries p n l)) : MvPolynomial (RestrictedUnknowns p n ⊕ SeriesEntryIndex p n) A :=
   X (Sum.inl (Sum.inr ⟨l, q⟩)) - entryLinearForm b p C (fun x => X (Sum.inl (Sum.inl x))) l q
 
+omit [Algebra κ A] [IsScalarTower κ A E] in
 theorem eval₂_entryEquation {B : Type u} [CommRing B] (π : A →+* B) (v : RestrictedUnknowns p n ⊕ SeriesEntryIndex p n → B) (l : Fin p.r)
     (q : Fin (numEntries p n l)) : eval₂ π v (entryEquation b p l q) =
       v (Sum.inl (Sum.inr ⟨l, q⟩)) - entryLinearForm b p π (fun x => v (Sum.inl (Sum.inl x))) l q := by

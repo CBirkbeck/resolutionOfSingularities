@@ -13,6 +13,7 @@ variable (Z : ReductionSetup p KK) (θ : Z.K') (g : Polynomial Z.Kc) (hm : g.Mon
   (hg0 : aeval θ g = 0) (hgd : ‖aeval θ (derivative g)‖ = 1) (K1 : Subfield Z.K')
   (hK1 : K1 = Z.Kc ⊔ Subfield.closure {θ})
 
+omit [Fact (Nat.Prime p)] [CompleteSpace KK] [CharP KK p] in
 theorem subfieldEmbedding_injective : Function.Injective (subfieldEmbedding Z K1) :=
   Subtype.val_injective.comp Subtype.val_injective
 

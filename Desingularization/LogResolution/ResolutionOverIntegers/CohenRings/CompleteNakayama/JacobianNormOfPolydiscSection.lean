@@ -22,6 +22,7 @@ theorem untiltNorm_congr_span (V : PerfectCompleteValuation p O) {ξ ξ' : WittV
     rw [Ideal.span_insert, h, ← Ideal.span_insert]
   simp only [e]
 
+omit [CharP O p] [PerfectRing O p] in
 theorem rescaleByPolyradius_X {n : ℕ} (ρ : Fin n → O) (i : Fin n) :
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.rescaleByPolyradius ρ (X i : MvPowerSeries (Fin n) (WittVector p O)) =
       algebraMap (WittVector p O) _ (WittVector.teichmuller p (ρ i)) * X i := by

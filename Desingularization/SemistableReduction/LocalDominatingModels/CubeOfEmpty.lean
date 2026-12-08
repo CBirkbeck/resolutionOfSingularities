@@ -6,6 +6,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem cubeOfEmpty (L : LocalAlgebraInputs k) (_hFamilyResults : FamilyResults k) : CubeOfEmpty k := by
   intro A ι _ _ v N
   have hB := L.base

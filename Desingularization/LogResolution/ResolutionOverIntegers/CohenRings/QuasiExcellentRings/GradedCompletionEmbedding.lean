@@ -106,6 +106,7 @@ noncomputable def toGradedCompletion : S →+* GradedCompletion A N (RingHom.ker
     show mvPolynomialToGradedCompletion φ _ = 0 from Ideal.Quotient.eq_zero_iff_mem.2 (Ideal.mem_map_of_mem _ ha)).comp
     (RingHom.quotientKerEquivOfSurjective (f := φ.toRingHom) hφ).symm.toRingHom
 
+omit [IsNoetherianRing A] [IsDomain S] in
 theorem toGradedCompletion_apply (q : MvPolynomial (Fin N) A) :
     toGradedCompletion φ hφ (φ q) = Ideal.Quotient.mk _ (q : MvPowerSeries (Fin N) A) := by
   have e := RingHom.quotientKerEquivOfSurjective_symm_apply (f := φ.toRingHom) hφ q

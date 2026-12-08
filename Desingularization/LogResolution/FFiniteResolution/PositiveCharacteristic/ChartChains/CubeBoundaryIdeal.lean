@@ -68,6 +68,7 @@ end
 section
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isCubeVariables_of_isCube {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {ι : Type} [Fintype ι] {v : ι → B.K} {N : ι → ℕ}
     (hc : IsCube A B i v N) : IsCubeVariables i v N := ⟨hc.pos, hc.indep, hc.gen⟩
 
@@ -95,6 +96,7 @@ theorem pullback_pullbackIdeal_of_isCube (hL : CommutativeAlgebraHypotheses k) (
   refine ⟨?_, fun x hx => hSR'.1 (hd.1 ⟨x, hx, rfl⟩)⟩
   rw [hL.idls.pull_at B.F.var hR' hS hSR', hpull, spanIn_spanIn_of_le hSR'.1]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_homogeneous_generator_boundaryIdeal (hL : CommutativeAlgebraHypotheses k) (A : LocalizedFrame k) {w : A.Point} (hw : w ∈ A.F.tube A.space) :
     ∃ RX px, RX ∈ A.space ∧ w.HasCenterOn RX ∧ Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.IsHomogeneous A.F.G px ∧ px ≠ 0 ∧ A.F.π RX = spanIn RX {px} := by
   obtain ⟨RX, hRX, hc⟩ := hw.2.2

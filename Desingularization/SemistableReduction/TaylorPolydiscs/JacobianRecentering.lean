@@ -42,6 +42,7 @@ lemma jacobian_recenter (e : Fin j → P) : Desingularization.NonarchimedeanAnal
     simp only [Matrix.of_apply, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.formalPartialDeriv_add, partialDeriv_C, zero_add]
   rw [h, h1]
 
+omit [IsUltrametricDist P] in
 lemma exists_uniform_bound_lt {y : Fin j → P} {c : ℝ} (hc : 0 < c) (hy : ∀ m, ‖y m‖ < c) :
     ∃ δ : ℝ, 0 ≤ δ ∧ δ < c ∧ ∀ m, ‖y m‖ ≤ δ := by
   rcases isEmpty_or_nonempty (Fin j) with h | h

@@ -11,11 +11,14 @@ variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 section
 variable {K K' : Type u} [Field K] [Algebra k K] [Field K'] [Algebra k K']
 
+omit [Desingularization.PerfectBaseField k] in
 theorem dominates_trans {a b c : Subalgebra k K} (h1 : Desingularization.LogRegularModels.Dominates a b) (h2 : Desingularization.LogRegularModels.Dominates b c) : Desingularization.LogRegularModels.Dominates a c :=
   ⟨h2.1.trans h1.1, h2.2.trans h1.2⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem dominates_refl (a : Subalgebra k K) : Desingularization.LogRegularModels.Dominates a a := ⟨le_rfl, le_rfl⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isUnitIn_map_iff (i : K →ₐ[k] K') (R : Subalgebra k K) (f : K) : Desingularization.LogRegularModels.IsUnitIn (R.map i) (i f) ↔ Desingularization.LogRegularModels.IsUnitIn R f := by
   have inj : Function.Injective i := i.toRingHom.injective
   have mem : ∀ g, i g ∈ R.map i ↔ g ∈ R := fun g =>
@@ -25,6 +28,7 @@ theorem isUnitIn_map_iff (i : K →ₐ[k] K') (R : Subalgebra k K) (f : K) : Des
   rw [mem, ← map_inv₀, mem]
   simp only [ne_eq, map_eq_zero_iff i inj]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isUnitIn_comap_iff (i : K →ₐ[k] K') (R : Subalgebra k K') {f : K} (hf : f ∈ R.comap i) :
     Desingularization.LogRegularModels.IsUnitIn (R.comap i) f ↔ Desingularization.LogRegularModels.IsUnitIn R (i f) := by
   have inj : Function.Injective i := i.toRingHom.injective

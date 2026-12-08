@@ -9,6 +9,7 @@ universe u
 namespace ExistsModelOnAnnulusOfLowerCodim
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isRestriction_unique {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {u : B.Point} {z w : A.Point} (hz : IsRestriction i u z) (hw : IsRestriction i u w) :
     z = w := by
   obtain ⟨R, v, _, _, _, _, _, _, _⟩ := z
@@ -28,14 +29,17 @@ theorem mem_tube_of_isRestriction (Fm : CubeTorusBallProperties k) {A B : Locali
   rw [isRestriction_unique hz hr]
   exact hw
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isGoodAtCenter_of_modelBoundsTaylorNorm_unitIdeal (C : NormCalculus k) {A : LocalizedFrame k} {s : Desingularization.LogRegularModels.IdealSheaf k A.K} (hs : A.IsStable s) {w : A.Point} (hw : w ∈ A.F.tube A.space)
     (h : A.ModelBoundsTaylorNorm s A.unitIdeal w) : IsLogRegularAtCenterOnBlowup A.F s w :=
   (C.see.ops A s A.unitIdeal A.unitIdeal hs.1 (C.see.st A).1.1 (C.see.st A).1.1 w hw).2.2.2.1.1 h
 
+omit [Desingularization.PerfectBaseField k] in
 theorem modelBoundsTaylorNorm_self_of_isGoodAtCenter (C : NormCalculus k) {A : LocalizedFrame k} {s : Desingularization.LogRegularModels.IdealSheaf k A.K} (hs : A.IsStable s) {w : A.Point} (hw : w ∈ A.F.tube A.space)
     (h : IsLogRegularAtCenterOnBlowup A.F s w) : A.ModelBoundsTaylorNorm s s w :=
   ((C.see.ops A s A.unitIdeal A.unitIdeal hs.1 (C.see.st A).1.1 (C.see.st A).1.1 w hw).2.2.2.2.2 h).1
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isGoodAtCenter_of_hasTaylorRadiusFormula {A : LocalizedFrame k} {t W : Desingularization.LogRegularModels.IdealSheaf k A.K} {z : A.Point} (h : A.HasTaylorRadiusFormula t W z) : IsLogRegularAtCenterOnBlowup A.F W z := by
   obtain ⟨x, hx, hc, hg, -⟩ := h
   exact ⟨x, ⟨hx, hc⟩, hg⟩

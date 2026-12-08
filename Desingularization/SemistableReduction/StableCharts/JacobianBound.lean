@@ -15,6 +15,7 @@ namespace JacobianBound
 
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 
+omit [IsUltrametricDist Ω] in
 theorem nnnorm_div_le_inv_of_mul_le {x y n : Ω} {δ : ℝ≥0} (hδ : 0 < δ) (h : ‖x‖₊ * δ ≤ ‖y‖₊) (hy : ‖y‖₊ ≤ ‖n‖₊) :
     ‖x / n‖₊ ≤ δ⁻¹ := by
   rcases eq_or_ne n 0 with rfl | hn

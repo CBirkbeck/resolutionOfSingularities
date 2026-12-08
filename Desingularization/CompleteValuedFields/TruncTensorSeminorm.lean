@@ -61,7 +61,7 @@ lemma hasBoxPresentationLE_truncCostBound (N : ℕ) (f : MvPowerSeries (Fin n) P
   refine HasBoxPresentationLE.sum _ fun I hI => (hasBoxPresentationLE_monomial hX N I _).mono ?_
   exact Finset.single_le_sum (f := fun I => ‖coeff I f‖) (fun _ _ => norm_nonneg _) hI
 
-omit hX in
+omit hX [IsUltrametricDist P] in
 lemma truncCostBound_nonneg (N : ℕ) (f : MvPowerSeries (Fin n) P) : 0 ≤ truncCostBound p N f :=
   Finset.sum_nonneg fun _ _ => norm_nonneg _
 
@@ -83,7 +83,7 @@ noncomputable def truncTensorSeminorm (N : ℕ) (f : MvPowerSeries (Fin n) P) : 
 lemma presentationCosts_nonempty (N : ℕ) (f : MvPowerSeries (Fin n) P) : {c | 0 ≤ c ∧ HasBoxPresentationLE v Θ p N c f}.Nonempty :=
   ⟨_, truncCostBound_nonneg N f, hasBoxPresentationLE_truncCostBound hX N f⟩
 
-omit hX in
+omit hX [IsUltrametricDist P] in
 lemma bddBelow_presentationCosts (N : ℕ) (f : MvPowerSeries (Fin n) P) : BddBelow {c | 0 ≤ c ∧ HasBoxPresentationLE v Θ p N c f} :=
   ⟨0, fun _ hc => hc.1⟩
 

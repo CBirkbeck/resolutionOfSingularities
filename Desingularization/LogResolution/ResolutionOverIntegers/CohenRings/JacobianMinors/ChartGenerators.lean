@@ -34,6 +34,7 @@ section
 variable {Λ : Type u} [CommRing Λ] [IsLocalRing Λ] {p : ℕ} [Fact p.Prime] {κ : Type u} [Field κ] [CharP κ p]
   {red : Λ →+* κ} {e m : ℕ} {s : Fin e → Λ} {t : Fin m → Λ} {φ : Λ →+* Λ} {N : ℕ}
 
+omit [IsLocalRing Λ] in
 theorem span_insert_X_image_C (j : Fin N) (S : Set Λ) :
     Ideal.span (insert (X j : MvPolynomial (Fin N) Λ) (C '' S)) = (Ideal.span S).map C ⊔ Ideal.span {X j} := by
   rw [Ideal.span_insert, Ideal.map_span, sup_comm]
@@ -43,6 +44,7 @@ noncomputable def variableChartGenerators (p : ℕ) (t : Fin m → Λ) (N : ℕ)
 
 def indicesBelow (m n : ℕ) : Finset (Fin (m + 1)) := Finset.univ.filter (fun k => k.val < n)
 
+omit [IsLocalRing Λ] [Fact (Nat.Prime p)] in
 theorem variableChartGenerators_image_Iio {n : ℕ} (hn : n ≤ m + 1) :
     variableChartGenerators p t N '' Set.Iio n = C '' (primeAndParameters p t '' (indicesBelow m n : Set (Fin (m + 1)))) := by
   ext z
@@ -100,6 +102,7 @@ noncomputable def parameterChartGenerators (p : ℕ) (t : Fin m → Λ) (j : Fin
 def insertSuccAboveIndicesBelow (i : Fin (m + 1)) (n : ℕ) : Finset (Fin (m + 1)) :=
   insert i ((Finset.univ.filter (fun l : Fin m => l.val < n)).image i.succAbove)
 
+omit [IsLocalRing Λ] [Fact (Nat.Prime p)] in
 theorem insert_parameterChartGenerators_image_Iio (j : Fin N) (i : Fin (m + 1)) {n : ℕ} (hn : n ≤ m) :
     insert (C (primeAndParameters p t i)) (parameterChartGenerators p t j i '' Set.Iio n) = C '' (primeAndParameters p t '' (insertSuccAboveIndicesBelow i n : Set (Fin (m + 1)))) := by
   ext z

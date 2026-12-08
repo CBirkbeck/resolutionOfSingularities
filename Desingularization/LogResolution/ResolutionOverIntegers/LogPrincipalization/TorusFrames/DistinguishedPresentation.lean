@@ -25,6 +25,7 @@ variable {Λ K : Type u} [CommRing Λ] [Field K] [Algebra Λ K]
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p] [Algebra Λ (WittVector p O)]
 variable {Vp : PerfectCompleteValuation p O}
 
+omit [CharP O p] [PerfectRing O p] in
 theorem constantCoeff_eq_coeff_zero (x : WittVector p O) : WittVector.constantCoeff x = x.coeff 0 := rfl
 
 theorem v_coeff_zero_lt_one_of_isDistinguished {ξ : WittVector p O} (hξ : IsDistinguished Vp ξ) : Vp.v (ξ.coeff 0) < 1 := by

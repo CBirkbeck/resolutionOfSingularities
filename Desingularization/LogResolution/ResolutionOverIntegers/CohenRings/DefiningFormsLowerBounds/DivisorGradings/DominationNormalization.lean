@@ -21,6 +21,7 @@ section
 variable {Λ : Type u} [CommRing Λ] {p e m : ℕ} {t : Fin m → Λ} {F F₂ : Type u} [Field F] [Algebra Λ F] [FaithfulSMul Λ F]
   [Field F₂] [Algebra Λ F₂] [FaithfulSMul Λ F₂]
 
+omit [FaithfulSMul Λ F] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.NormalizedClosure.le_normalization (A : Subalgebra Λ F) : A ≤ Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.normalization A := fun x hx =>
   Algebra.subset_adjoin (isIntegral_algebraMap (R := A) (x := ⟨x, hx⟩))
 

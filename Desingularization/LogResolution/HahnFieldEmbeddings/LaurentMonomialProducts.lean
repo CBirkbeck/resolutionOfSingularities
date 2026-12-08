@@ -11,6 +11,7 @@ universe u
 
 variable {k Ω : Type u} [Field k] [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 
+omit [IsUltrametricDist Ω] in
 theorem prod_zpow_eq_zpow_sum {ι : Type*} (s : Finset ι) {Z : Ω} (hZ : Z ≠ 0) (f : ι → ℤ) :
     ∏ i ∈ s, Z ^ f i = Z ^ (∑ i ∈ s, f i) := by
   classical

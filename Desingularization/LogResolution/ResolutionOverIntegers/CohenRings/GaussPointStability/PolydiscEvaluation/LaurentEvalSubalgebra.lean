@@ -31,6 +31,7 @@ noncomputable def _root_.Desingularization.LogResolution.ExistenceOfResolution.C
     (hB : ∀ β : B, algebraMap K K' (β : K) ∈ R) (hvR : ∀ i, v i ∈ R) (hviR : ∀ i, (v i)⁻¹ ∈ R) : LaurentRing B l →+* R :=
   laurentLift (baseToSubalgebraHom B R hB) (varUnit hv R hvR hviR)
 
+omit [IsScalarTower k K K'] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.PolydiscEvaluation.DistinguishedQuotient.coe_laurentEvalSubalgebra (B : Subalgebra k K) {v : Fin l → K'} (hv : ∀ i, v i ≠ 0) (R : Subalgebra k K')
     (hB : ∀ β : B, algebraMap K K' (β : K) ∈ R) (hvR : ∀ i, v i ∈ R) (hviR : ∀ i, (v i)⁻¹ ∈ R) (f : LaurentRing B l) :
     ((laurentEvalSubalgebra B hv R hB hvR hviR f : R) : K') = laurentEval B v hv f := by
@@ -42,6 +43,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   rw [e1, e2] at h
   exact congrArg (fun g : LaurentRing B l →+* K' => g f) h
 
+omit [IsScalarTower k K K'] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.PolydiscEvaluation.DistinguishedQuotient.map_laurentEvalSubalgebra {F : Type u} [CommRing F] (B : Subalgebra k K) {v : Fin l → K'} (hv : ∀ i, v i ≠ 0)
     (R : Subalgebra k K') (hB : ∀ β : B, algebraMap K K' (β : K) ∈ R) (hvR : ∀ i, v i ∈ R)
     (hviR : ∀ i, (v i)⁻¹ ∈ R) (η : R →+* F) (f : LaurentRing B l) :

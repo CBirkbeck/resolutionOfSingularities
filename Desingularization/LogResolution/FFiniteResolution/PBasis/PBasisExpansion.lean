@@ -46,9 +46,11 @@ variable {R : Type u} [CommRing R] [CharP R p] {ι : Type} [Fintype ι] [Decidab
 
 noncomputable def components (ht : IsPBasis p t) (f : R) : (ι → Fin p) → R := (ht f).choose
 
+omit [CharP R p] in
 theorem eq_sum_pMonomial_mul_components_pow (ht : IsPBasis p t) (f : R) : f = ∑ I, pMonomial p t I * components ht f I ^ p :=
   (ht f).choose_spec.1
 
+omit [CharP R p] in
 theorem components_eq_of_eq_sum (ht : IsPBasis p t) {f : R} {a : (ι → Fin p) → R} (h : f = ∑ I, pMonomial p t I * a I ^ p) :
     components ht f = a := ((ht f).choose_spec.2 a h).symm
 

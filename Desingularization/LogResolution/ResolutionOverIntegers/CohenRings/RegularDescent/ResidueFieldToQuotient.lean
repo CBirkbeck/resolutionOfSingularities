@@ -15,6 +15,7 @@ noncomputable def residueFieldToQuotient (I : Ideal A) (hI : ∀ c ∈ maximalId
   Ideal.Quotient.lift (maximalIdeal Λ) ((Ideal.Quotient.mk I).comp (algebraMap Λ A)) (fun c hc => by
     rw [RingHom.comp_apply, Ideal.Quotient.eq_zero_iff_mem]; exact hI c hc)
 
+omit [Algebra.FiniteType Λ A] in
 theorem residueFieldToQuotient_comp_residue (I : Ideal A) (hI : ∀ c ∈ maximalIdeal Λ, algebraMap Λ A c ∈ I) :
     (residueFieldToQuotient I hI).comp (residue Λ) = (Ideal.Quotient.mk I).comp (algebraMap Λ A) := by
   ext c; rfl
@@ -58,6 +59,7 @@ end
 section
 variable {Λ K : Type u} [CommRing Λ] [IsLocalRing Λ] [Field K] [Algebra Λ K] [FaithfulSMul Λ K]
 
+omit [IsLocalRing Λ] in
 theorem aeval_eq_pow_add_sum_of_monic {R : Type*} [CommRing R] [Algebra Λ R] (P : Λ[X]) (hP : P.Monic) (a : R) :
     aeval a P = a ^ P.natDegree + ∑ i ∈ Finset.range P.natDegree, algebraMap Λ R (P.coeff i) * a ^ i := by
   conv_lhs => rw [hP.as_sum]

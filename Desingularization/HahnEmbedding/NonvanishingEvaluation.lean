@@ -10,6 +10,7 @@ variable {L : Type u} {κ : Type v} [Field L] [Field κ] [Algebra L κ] [IsAlgCl
 variable {G : Type w} [Group G] [MulDistribMulAction (κ ≃ₐ[L] κ) G] {N : ℕ}
 variable {h : (Fin N → κ) → κ → G} {u : MvPolynomial (Fin N) L}
 
+omit [IsAlgClosed κ] in
 lemma isRkFinite_empty : (AlgebraicIndependent.matroid L κ).IsRkFinite (∅ : Set κ) :=
   (AlgebraicIndependent.matroid L κ).isRkFinite_of_finite finite_empty
 

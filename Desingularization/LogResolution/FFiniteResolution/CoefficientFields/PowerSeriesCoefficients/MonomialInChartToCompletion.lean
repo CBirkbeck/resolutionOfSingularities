@@ -150,15 +150,18 @@ open Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegular
 
 variable {p : ℕ} [Fact p.Prime] {Ω : Type u} [Field Ω] [CharP Ω p] {w : Valuation Ω ℝ≥0}
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem boundary_mem_ambientSubring {κ : Subfield Ω} {l : IntermediateField κ Ω} (C : CoordinateChart p w κ l) (i) : C.boundary p w i ∈ C.ambientSubring :=
   Subalgebra.mem_map.mpr ⟨((C.x i : C.S) : l), (C.x i).2, rfl⟩
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem boundary_ne_zero {κ : Subfield Ω} {l : IntermediateField κ Ω} (C : CoordinateChart p w κ l) (i) : C.boundary p w i ≠ 0 := by
   intro h
   apply C.chart.2.1.1 i
   show ((C.x i : C.S) : l) = 0
   exact Subtype.ext h
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem adicCompletion_subset_monomialFractionClosure {κ : Subfield Ω} {l : IntermediateField κ Ω} (C : CoordinateChart p w κ l)
     {κ' : Subfield Ω} {N : ℕ} {τ : Fin N → Ω} (d : RegularLocalChartData p w κ' τ) (A : Set Ω)
     (hCD : (C.ambientSubring : Set Ω) ⊆ monomialFractionClosure w A d.R.toSubring (fun i => ((d.x i : d.R) : Ω)))
@@ -250,6 +253,7 @@ open Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegular
 
 variable {p : ℕ} [Fact p.Prime] {Ω : Type u} [Field Ω] [CharP Ω p] {w : Valuation Ω ℝ≥0}
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem coe_units_inv_mul {κ : Subfield Ω} {l : IntermediateField κ Ω} (C : CoordinateChart p w κ l) (e : C.Sˣ) :
     ((((e⁻¹ : C.Sˣ) : C.S) : l) : Ω) * (((e : C.S) : l) : Ω) = 1 := by
   have h : ((e⁻¹ : C.Sˣ) : C.S) * (e : C.S) = 1 := e.inv_mul
@@ -257,6 +261,7 @@ theorem coe_units_inv_mul {κ : Subfield Ω} {l : IntermediateField κ Ω} (C : 
       = (((((e⁻¹ : C.Sˣ) : C.S) * (e : C.S) : C.S) : l) : Ω) := by push_cast; rfl
     _ = 1 := by rw [h]; simp
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem localization_coe_mem_ambientSubring {κ : Subfield Ω} {l : IntermediateField κ Ω} (C : CoordinateChart p w κ l) (z : C.S) :
     (((z : C.S) : l) : Ω) ∈ C.ambientSubring :=
   Subalgebra.mem_map.mpr ⟨(z : l), z.2, rfl⟩
@@ -499,6 +504,7 @@ namespace HasseDerivationMonomialClosure.BoundaryCoordinates
 
 variable {p : ℕ} [Fact p.Prime] {Ω : Type u} [Field Ω] [CharP Ω p] {w : Valuation Ω ℝ≥0}
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem boundary_ne_param  {κ : Subfield Ω} {l : IntermediateField κ Ω} (C : CoordinateChart p w κ l) (i) (k) :
     C.boundary p w i ≠ ((C.y k : C.S) : Ω) := by
   classical
@@ -536,6 +542,7 @@ theorem boundary_ne_param  {κ : Subfield Ω} {l : IntermediateField κ Ω} (C :
   have h2 : Desingularization.rationalRank (Desingularization.restrict w l) + C.c ≤ (Finset.univ.image z).card := by exact_mod_cast h1
   omega
 
+omit [CharP Ω p] in
 theorem boundary_ne_residueCoord {κ : Subfield Ω} {l : IntermediateField κ Ω} (C : CoordinateChart p w κ l) (i : Fin (Desingularization.rationalRank (Desingularization.restrict w l))) (j : Fin C.s) :
     C.boundary p w i ≠ (((C.W j : C.S) : l) : Ω) := by
   classical
@@ -585,6 +592,7 @@ theorem zpow_eq_pow_toNat_div_pow_neg_toNat {x : Ω} (hx : x ≠ 0) (b : ℤ) : 
   rw [eq_div_iff (pow_ne_zero _ hx), ← zpow_natCast, ← zpow_natCast, ← zpow_add₀ hx]
   congr 1; omega
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem mem_of_isDenRefinement {κ : Subfield Ω} {l : IntermediateField κ Ω} (C C' : CoordinateChart p w κ l)
     (href : C.IsDenRefinement p w C') (R : Subring Ω) {r : ℕ} (x : Fin r → Ω) (hw : ∀ y : R, w (y : Ω) ≤ 1)
     (hx0 : ∀ i, x i ≠ 0) (Ds : Subring Ω)
@@ -620,6 +628,7 @@ theorem mem_of_isDenRefinement {κ : Subfield Ω} {l : IntermediateField κ Ω} 
   obtain ⟨g, hg, rfl⟩ := Subalgebra.mem_map.mp hf
   exact mem_of_mem_localization_of_div_mem w R x C'.S _ hloc (Ds : Set Ω) hSph hBn hQs g hg
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem mem_of_baseLeMonomialFractionRing {κ : Subfield Ω} {l : IntermediateField κ Ω} (C' : CoordinateChart p w κ l) (A : Set Ω)
     (R : Subring Ω) {r : ℕ} (x : Fin r → Ω) (hw : ∀ y : R, w (y : Ω) ≤ 1) (hx0 : ∀ i, x i ≠ 0) (Ds : Subring Ω)
     (hQs : ∀ f g : Ω, f ∈ (Ds : Set Ω) → g ∈ (Ds : Set Ω) → IsMonomialInCompletion w R x g → f / g ∈ adicCompletion w R →

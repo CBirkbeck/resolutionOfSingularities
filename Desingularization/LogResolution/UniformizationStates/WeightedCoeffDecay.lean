@@ -38,6 +38,7 @@ theorem weightedCoeffTendstoZero_mul {Λ : ℝ} (hΛ : 0 < Λ) {f g : PowerSerie
     calc _ ≤ M * (ε / M) := mul_le_mul ((hf _).trans hAM') (hN2 _ h2) (by positivity) hM.le
       _ = ε := mul_div_cancel₀ ε hM.ne'
 
+omit [IsUltrametricDist P] in
 theorem weightedCoeffTendstoZero_one {Λ : ℝ} : WeightedCoeffTendstoZero Λ (1 : PowerSeries P) := by
   intro ε hε
   refine ⟨1, fun m hm => ?_⟩

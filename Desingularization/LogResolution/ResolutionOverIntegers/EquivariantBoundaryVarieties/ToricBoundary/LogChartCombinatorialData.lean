@@ -8,6 +8,7 @@ section
 variable {k : Type u} [CommRing k] {K : Type u} [Field K] [Algebra k K] [FaithfulSMul k K]
 
 open Classical in
+omit [FaithfulSMul k K] in
 theorem weightedOrderSum_eq_sum_fin {V : PointSpace k K} {π : IdealSheaf k K} {η : Subalgebra k K} (w : components V π η → ℚ) (x : K)
     {S : Set (Subalgebra k K)} (hsub : components V π η ⊆ S) {n : ℕ} (f : Fin n → Subalgebra k K)
     (hinj : Function.Injective f) (hsurj : ∀ ξ ∈ S, ∃ i, f i = ξ) :

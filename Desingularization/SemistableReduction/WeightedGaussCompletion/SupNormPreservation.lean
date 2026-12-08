@@ -20,6 +20,7 @@ section
 variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [Algebra k P]
   [IsUltrametricDist P] {p : ℕ} [Fact p.Prime] [CharP P p] {η : K →ₐ[k] P} {n j : ℕ}
 
+omit [Fact (Nat.Prime p)] [CharP P p] in
 lemma supNorm_le_supNorm_sum_subst_toDisc_mul_taylor (T : TangentSetting p η n 0 j) (hO : T.OrthonormalPreserved) (hb : Desingularization.NonarchimedeanAnalysis.IsLargeValuedField k P) {r : ℕ} (y : Fin r → T.KK)
     (hy : ∀ s, (y s : P) ∈ T.adjoinClosure ∧ ‖y s‖ ≤ 1)
     (hyo : ∀ c : Fin r → P, (∀ s, c s ∈ T.K') → ∀ s, ‖c s‖ ≤ ‖∑ b, c b * y b‖)
@@ -37,6 +38,7 @@ lemma supNorm_le_supNorm_sum_subst_toDisc_mul_taylor (T : TangentSetting p η n 
   simp only [e1] at h0
   exact h0
 
+omit [CharP P p] in
 lemma norm_baseCoords_le_one (T : TangentSetting p η n 0 j) (i : Fin j) : ‖T.u i‖ ≤ 1 :=
   (T.opb.2 (fun _ => 0) (fun _ => ⟨0, (Fact.out : p.Prime).pos⟩)).2 i
 

@@ -9,16 +9,19 @@ universe u
 
 variable {Λ : Type u} [CommRing Λ] [IsDomain Λ] {KY : Type u} [Field KY] [Algebra Λ KY] [FaithfulSMul Λ KY]
 
+omit [IsDomain Λ] [FaithfulSMul Λ KY] in
 theorem isUnitIn_mul {R : Subalgebra Λ KY} {a b : KY} (ha : IsUnitIn R a) (hb : IsUnitIn R b) : IsUnitIn R (a * b) := by
   refine ⟨R.mul_mem ha.1 hb.1, mul_ne_zero ha.2.1 hb.2.1, ?_⟩
   rw [mul_inv]
   exact R.mul_mem ha.2.2 hb.2.2
 
+omit [IsDomain Λ] [FaithfulSMul Λ KY] in
 theorem isUnitIn_pow {R : Subalgebra Λ KY} {a : KY} (ha : IsUnitIn R a) (n : ℕ) : IsUnitIn R (a ^ n) := by
   refine ⟨R.pow_mem ha.1 n, pow_ne_zero n ha.2.1, ?_⟩
   rw [← inv_pow]
   exact R.pow_mem ha.2.2 n
 
+omit [IsDomain Λ] in
 theorem isRegularLocalRing_of_mem_spec [IsNoetherianRing Λ] {B R : Subalgebra Λ KY} (hr : IsRegularRing B) (hR : R ∈ spec B) :
     IsRegularLocalRing R := by
   have hB := chartAxioms_of_isNoetherianRing Λ

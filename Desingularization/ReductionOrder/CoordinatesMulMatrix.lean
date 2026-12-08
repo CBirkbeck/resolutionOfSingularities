@@ -11,13 +11,14 @@ variable {P : Type u} [NormedField P] [IsUltrametricDist P] {j d : ℕ}
 variable {w : Fin j → PolydiscSeries j P} {bas : Fin d → PolydiscSeries j P} (hQ : IsQuotientBasis w bas)
 include hQ
 
+omit [IsUltrametricDist P] in
 lemma hasSubst : HasSubst w := hasSubst_of_constantCoeff_eq_zero fun m => (hQ.hw m).2
 
-omit hQ in
+omit hQ [IsUltrametricDist P] in
 lemma subst_one : subst w (1 : PolydiscSeries j P) = 1 := by
   rw [show (1 : PolydiscSeries j P) = C 1 from (map_one C).symm, MvPowerSeries.subst_C, map_one]
 
-omit hQ in
+omit hQ [IsUltrametricDist P] in
 lemma subst_zero : subst w (0 : PolydiscSeries j P) = 0 := by
   rw [show (0 : PolydiscSeries j P) = C 0 from (map_zero C).symm, MvPowerSeries.subst_C, map_zero]
 

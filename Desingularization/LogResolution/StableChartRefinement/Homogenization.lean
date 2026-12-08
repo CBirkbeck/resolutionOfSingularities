@@ -52,6 +52,7 @@ end
 section
 variable {B : Type u} [CommRing B] {F : Type u} [NormedField F] [IsUltrametricDist F] {e : ℕ}
 
+omit [IsUltrametricDist F] in
 theorem nnnorm_prod_pow_le_pow_degree (s : Fin e → F) (M : ℝ≥0) (hM : ∀ l, ‖s l‖₊ ≤ M) (d : Fin e →₀ ℕ) :
     ‖d.prod fun n k => s n ^ k‖₊ ≤ M ^ d.degree := by
   rw [Finsupp.prod_fintype _ _ (by simp), Finsupp.degree_eq_sum, nnNorm_prod,

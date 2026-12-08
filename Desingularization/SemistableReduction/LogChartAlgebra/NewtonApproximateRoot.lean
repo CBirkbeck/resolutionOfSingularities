@@ -23,6 +23,7 @@ theorem isUnit_add_of_mem_maximalIdeal {A : Type*} [CommRing A] [IsLocalRing A] 
 namespace TaylorChartData
 variable {k K : Type u} [Field k] [Field K] [Algebra k K] (Q : TaylorChartData k K) [IsLocalRing Q.R]
 
+omit [IsLocalRing ↥Q.R] in
 theorem residueCoord_mem_subalgebra (j : Fin Q.L.d) : Q.L.W j ∈ Q.R := by
   have := Q.L.res.1 (MvPolynomial.X j) (MvPolynomial.X_ne_zero j)
   simpa using this.1

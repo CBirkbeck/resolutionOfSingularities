@@ -30,6 +30,7 @@ end
 section
 variable {T : Type*} [DecidableEq T] {r : ℕ} {I : Finset (Fin r)} {J : Finset T} (μ : {i // i ∈ I} ≃ {l // l ∈ J})
 
+omit [DecidableEq T] in
 theorem chartCoordValue_mem_of_mul_mem {S : Type*} [CommRing S] {j : ℕ} (𝒜 : (Fin j → ℤ) → AddSubgroup S)
     (hmul : ∀ {l l' : Fin j → ℤ} {s s' : S}, s ∈ 𝒜 l → s' ∈ 𝒜 l' → s * s' ∈ 𝒜 (l + l'))
     (t : T → S) (z : Fin r → S) (wt : T → Fin j → ℤ) (wz : Fin r → Fin j → ℤ) (ht : ∀ l, t l ∈ 𝒜 (wt l))

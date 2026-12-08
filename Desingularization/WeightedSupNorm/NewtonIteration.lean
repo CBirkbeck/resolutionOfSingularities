@@ -72,11 +72,13 @@ theorem newtonSeq_norm_bounds (f : K[X]) (hf : ∀ i, ‖f.coeff i‖ ≤ 1) (a 
       rw [e3]
       exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le hx4 hδe)
 
+omit [IsUltrametricDist K] in
 theorem eval_mem_subfield (S : Subfield K) (f : K[X]) (hfS : ∀ i, f.coeff i ∈ S) {x : K} (hx : x ∈ S) :
     f.eval x ∈ S := by
   rw [Polynomial.eval_eq_sum_range]
   exact S.sum_mem fun i _ => S.mul_mem (hfS i) (S.pow_mem hx i)
 
+omit [IsUltrametricDist K] in
 theorem coeff_derivative_mem_subfield (S : Subfield K) (f : K[X]) (hfS : ∀ i, f.coeff i ∈ S) (i : ℕ) :
     f.derivative.coeff i ∈ S := by
   rw [Polynomial.coeff_derivative]

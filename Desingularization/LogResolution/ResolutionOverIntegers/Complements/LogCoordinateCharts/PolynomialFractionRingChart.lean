@@ -8,6 +8,7 @@ section
 variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] [Field K'] [Algebra k K']
   [FaithfulSMul k K'] [Algebra K K'] [IsScalarTower k K K']
 
+omit [FaithfulSMul k K] in
 theorem isChartPoint_of_mem_of_isNormalVariety {W : PointSpace k K} (hW : IsNormalVariety W) {R : Subalgebra k K} (hR : R ∈ W) : IsChartPoint R := by
   obtain ⟨⟨s, -, -, hs, hWs⟩, -⟩ := hW
   rw [hWs] at hR
@@ -51,6 +52,7 @@ variable {k K K' L' : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul
   [Algebra k K'] [IsScalarTower k K K'] [Field L'] [Algebra k L']
 variable {w : LocalSeminorm k K} {T : K'} {ψ : (w.R)[X] →+* L'} {W : Subalgebra k L'}
 
+omit [FaithfulSMul k K] in
 theorem radiusTorsorChart_le_polynomialFractionRing (hb : ChartAxioms k) {hT : Transcendental K T} [IsLocalRing w.R] [IsIntegrallyClosed w.R]
     [IsFractionRing w.R K] (hTK : IntermediateField.adjoin K {T} = ⊤) (hTX : IsUnitIn W (ψ X)) {A : Subalgebra k K}
     {m₁ m₂ : K} {r : ℕ} (hAw : A ≤ w.R) (h12 : m₁ / m₂ ∈ w.R) (h21 : m₂ / m₁ ∈ w.R) :

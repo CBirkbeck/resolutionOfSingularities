@@ -11,6 +11,7 @@ variable {E : Type u} [Field E] (p : ℕ) [Fact p.Prime] [CharP E p]
 
 attribute [local instance] charP_powerSeries
 
+omit [Fact (Nat.Prime p)] [CharP E p] in
 theorem mem_xPowPPowSubalgebra_of_isAdditiveSeries {M : ℕ} {a : E⟦X⟧} (ha : IsAdditiveSeries p a) (h0 : ∀ e < M, coeff (p ^ e) a = 0) :
     a ∈ xPowPPowSubalgebra (E := E) p M := by
   intro k hk

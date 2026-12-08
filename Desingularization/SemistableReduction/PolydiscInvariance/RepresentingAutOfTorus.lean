@@ -10,6 +10,7 @@ universe u
 
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem representingAutOfTorusIsTorus_of_isometricEvaluationExists (hEv : IsometricEvaluationExists k) : RepresentingAutOfTorusIsTorus k := by
   intro K _ _ Ω _ _ _ _ N j η P L a K₀ χ i₀ p e Φ hEmb hBig hP hL hfin hg hT hRep
   have hR : η.R = ⊤ := hP.1

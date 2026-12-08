@@ -76,6 +76,7 @@ lemma isRestricted_zero : IsRestricted V (0 : MvPowerSeries (Fin n) (WittVector 
 noncomputable def idealPPowTeichmuller (ϖ : O) (m : ℕ) : Ideal (WittVector p O) :=
   Ideal.span {(p : WittVector p O) ^ m, WittVector.teichmuller p ϖ}
 
+omit [CharP O p] [PerfectRing O p] in
 lemma span_pow_le_idealPPowTeichmuller (ϖ : O) (m : ℕ) :
     (Ideal.span ({(p : WittVector p O), WittVector.teichmuller p ϖ} : Set (WittVector p O))) ^ m
       ≤ idealPPowTeichmuller ϖ m := by
@@ -100,6 +101,7 @@ lemma span_pow_le_idealPPowTeichmuller (ϖ : O) (m : ℕ) :
     · exact Ideal.mul_mem_right _ _ hT
     · exact Ideal.mul_mem_right _ _ hT
 
+omit [CharP O p] [PerfectRing O p] in
 lemma idealPPowTeichmuller_pow_le_span_pow (ϖ : O) (m : ℕ) :
     idealPPowTeichmuller (ϖ ^ m) m ≤
       (Ideal.span ({(p : WittVector p O), WittVector.teichmuller p ϖ} :

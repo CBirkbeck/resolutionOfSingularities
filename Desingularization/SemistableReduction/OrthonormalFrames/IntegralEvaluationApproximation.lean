@@ -17,6 +17,7 @@ lemma evalIntegral_mul (G G' : MvPolynomial (Fin m) (Desingularization.Nonarchim
 lemma evalIntegral_pow (G : MvPolynomial (Fin m) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers P)) (n : ℕ) : evalIntegral P w (G ^ n) = evalIntegral P w G ^ n :=
   MvPolynomial.eval₂_pow _ _
 
+omit [IsUltrametricDist H] in
 lemma subfield_subset_closure_adjoinSubfield {Pc : Subfield H} (hPc : (Pc : Set H) = closure (adjoinSubfield P w : Set H)) :
     (P : Set H) ⊆ Pc := by
   rw [hPc]
@@ -24,6 +25,7 @@ lemma subfield_subset_closure_adjoinSubfield {Pc : Subfield H} (hPc : (Pc : Set 
 
 variable [CompleteSpace H]
 
+omit [CompleteSpace H] in
 theorem exists_norm_sub_evalIntegral_lt_one_of_mul_pow_mem (hG : IsGaussVariables P w) (hnorm : ∀ r : ℝ, 0 ≤ r → ∃ x ∈ P, ‖x‖ = r) {Pc : Subfield H}
     (hPc : (Pc : Set H) = closure (adjoinSubfield P w : Set H)) {z c : H} (hz : z ∈ Pc) (hz1 : ‖z‖ = 1)
     (hc : c ∈ tateClosure P w) (hc1 : ‖c‖ = 1) (hcz : ∀ n : ℕ, c * z ^ n ∈ tateClosure P w) :

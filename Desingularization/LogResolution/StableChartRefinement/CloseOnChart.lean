@@ -21,6 +21,7 @@ theorem coeff_coeff_mem_of_forall_mem_support {R : Subring K} {M M' : ℕ} (p : 
     · rw [MvPolynomial.notMem_support_iff.1 ha]; exact R.zero_mem
   · rw [MvPolynomial.notMem_support_iff.1 hd]; simp only [MvPolynomial.coeff_zero_apply]; exact R.zero_mem
 
+omit [IsUltrametricDist F] [CompleteSpace F] [IsAlgClosed F] [Algebra k F] in
 theorem isCloseOnChart_self (i : 𝒜.ι) (tt : Finset (𝒜.R i)) (θ' : ℝ≥0) (Q : 𝒜.R i →+* F) : IsCloseOnChart 𝒜 i tt θ' Q Q :=
   ⟨⟨0, zero_lt_one, fun f => by simp⟩, fun t _ => by simp, fun x hx => by simp⟩
 

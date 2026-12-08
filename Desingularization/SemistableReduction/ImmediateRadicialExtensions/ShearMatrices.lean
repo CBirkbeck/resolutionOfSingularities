@@ -44,6 +44,7 @@ lemma norm_det_sub_det_le {n : ℕ} (M N : Matrix (Fin n) (Fin n) P) {ε : ℝ} 
 def shearMatrix {n : ℕ} (a₀ : Fin n) (lam : Fin n → P) : Matrix (Fin n) (Fin n) P :=
   Matrix.of fun m c => (if m = c then 1 else 0) - (if m = a₀ then 0 else lam m) * (if c = a₀ then 1 else 0)
 
+omit [IsUltrametricDist P] in
 lemma det_shearMatrix {n : ℕ} (a₀ : Fin n) (lam : Fin n → P) : (shearMatrix a₀ lam).det = 1 := by
   have : shearMatrix a₀ lam = 1 + Matrix.replicateCol Unit (fun m => -(if m = a₀ then 0 else lam m)) *
       Matrix.replicateRow Unit (fun c => if c = a₀ then (1 : P) else 0) := by

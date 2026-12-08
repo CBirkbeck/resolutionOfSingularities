@@ -7,6 +7,7 @@ open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.Non
 section
 variable {k P : Type u} [Field k] [NormedField P] [IsUltrametricDist P] [Algebra k P]
 
+omit [IsUltrametricDist P] in
 theorem coeff_C_mem (M' : IntermediateField k P) {c : P} (hc : c ∈ M') (I : ℕ →₀ ℕ) :
     (MvPolynomial.C c : MvPolynomial ℕ P).coeff I ∈ M' := by
   classical

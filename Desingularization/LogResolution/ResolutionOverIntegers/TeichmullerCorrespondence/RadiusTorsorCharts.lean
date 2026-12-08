@@ -113,6 +113,7 @@ theorem isHomogeneous_pow {j : ℕ} {G : TorusGrading k K' j} {x : K'} (hx : IsH
 theorem isHomogeneous_inv {j : ℕ} {G : TorusGrading k K' j} {x : K'} (hx : IsHomogeneous G x) : IsHomogeneous G x⁻¹ := by
   obtain ⟨l, hl⟩ := hx; exact ⟨-l, G.inv _ _ hl⟩
 
+omit [IsScalarTower k K K'] in
 theorem isHomogeneous_algebraMap {j : ℕ} {G : TorusGrading k K j} {G' : TorusGrading k K' (j + 1)}
     (hup : ∀ l f, f ∈ G.pc l → algebraMap K K' f ∈ G'.pc (Fin.snoc l 0)) {f : K} (hf : IsHomogeneous G f) :
     IsHomogeneous G' (algebraMap K K' f) := by

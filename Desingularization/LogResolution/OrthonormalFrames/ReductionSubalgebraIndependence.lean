@@ -76,6 +76,7 @@ variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsU
   [Algebra k P] {p : ℕ} {η : K →ₐ[k] P} {n n' j m : ℕ}
 variable {T : SettingWithHull p η n n' j m}
 
+omit [IsUltrametricDist P] in
 lemma charP_of_charP_baseField [CharP k p] : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
 
 lemma charP_residueField [hp : Fact p.Prime] [CharP P p] : CharP (Desingularization.NilpotentDerivations.Reduction.residueField P) p := by

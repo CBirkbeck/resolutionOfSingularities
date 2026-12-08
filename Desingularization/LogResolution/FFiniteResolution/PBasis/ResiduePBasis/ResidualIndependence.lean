@@ -75,6 +75,7 @@ open Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.C
 
 variable (p : ℕ) [Fact p.Prime]
 
+omit [Fact (Nat.Prime p)] in
 theorem resTrdegEqOfResiduallyIndep : ResTrdegEqOfResiduallyIndep.{u} p := by
   intro Ω _ _ w A hA κ' ι₀ hsurj hmove hκ' S L' hcl b W h1 h2
   have hκle : ∀ c : κ', w (c : Ω) ≤ 1 := fun c => by

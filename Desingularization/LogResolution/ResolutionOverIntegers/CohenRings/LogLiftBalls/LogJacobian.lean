@@ -17,6 +17,7 @@ theorem isDomain (V : PerfectCompleteValuation p O) : IsDomain O := by
     · exact Or.inr (V.eq_zero _ h)⟩
   exact NoZeroDivisors.to_isDomain O
 
+omit [CharP O p] [PerfectRing O p] in
 theorem teichmuller_ne_zero {a : O} (ha : a ≠ 0) : (WittVector.teichmuller p a) ≠ 0 := by
   intro h
   apply ha

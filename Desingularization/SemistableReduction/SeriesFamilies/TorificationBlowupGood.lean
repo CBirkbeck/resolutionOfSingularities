@@ -6,6 +6,7 @@ universe u
 
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem torificationBlowupPreservesGood (hB : SubalgebraSpectrumProperties k) (hMG : UnramifiedOverMonoidAlgebraGood k) (hGL : MuInvariantChartDescends k) (hTC : TorificationLatticeSplits) (hExistsTorificationData : ExistsTorificationData k)
     (hTCh : QuotientUnramifiedOverMonomials k) : TorificationBlowupPreservesGood k := by
   intro K K' _ _ _ _ i μ E M c g hT R' hR' hG R'' hR''

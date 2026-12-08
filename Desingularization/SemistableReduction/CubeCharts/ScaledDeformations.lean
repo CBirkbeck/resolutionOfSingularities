@@ -9,10 +9,12 @@ universe u
 section
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem dominates_trans {K : Type u} [Field K] [Algebra k K] {R S T : Subalgebra k K} (h1 : Desingularization.LogRegularModels.Dominates S R)
     (h2 : Desingularization.LogRegularModels.Dominates T S) : Desingularization.LogRegularModels.Dominates T R :=
   ⟨h1.1.trans h2.1, h1.2.trans h2.2⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_hasCenter_under_of_isCube (hL : LocalAlgebraInputs k) (hQ : CubePointLiesOverUniquePoint k) {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {ι : Type} [Fintype ι]
     {v : ι → B.K} {N : ι → ℕ} (hc : IsCube A B i v N) {w : A.Point} {w' : B.Point} (hr : IsRestriction i w' w)
     {R' : Subalgebra k B.K} (hR' : R' ∈ B.space) (hc' : w'.HasCenter R') :
@@ -56,6 +58,7 @@ theorem principal_pullback_of_principal_pullback (hL : LocalAlgebraInputs k) (hQ
     rw [Set.image_image]; exact Set.image_congr (fun x _ => (hi x).symm)
   rw [e3, ← spanIn_image_spanIn i hRz, ← e1, hg, spanIn_image_spanIn i hRz, Set.image_singleton]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isDeformation_scale {K : Type u} [Field K] [Algebra k K] {σ : Type} (w : σ → K) {τ : K → MvPowerSeries σ K}
     (h : IsDeformation τ) : IsDeformation (rescaleSeries w τ) := by
   intro f

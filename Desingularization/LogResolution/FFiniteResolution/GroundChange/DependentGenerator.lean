@@ -11,8 +11,10 @@ variable {E : Type u} [NormedField E] {m M1 : ℕ}
 noncomputable def relCoeffAddRow (a : Matrix (Fin M1) (Fin m) E) (w : Fin m → E) : Matrix (Fin (M1 + 1)) (Fin m) E :=
   fun r l => Fin.lastCases (w l) (fun r0 => a r0 l) r
 
+omit [NormedField E] in
 @[simp] lemma relCoeffAddRow_castSucc (a : Matrix (Fin M1) (Fin m) E) (w : Fin m → E) (r : Fin M1) (l : Fin m) :
     relCoeffAddRow a w (Fin.castSucc r) l = a r l := by simp [relCoeffAddRow]
+omit [NormedField E] in
 @[simp] lemma relCoeffAddRow_last (a : Matrix (Fin M1) (Fin m) E) (w : Fin m → E) (l : Fin m) :
     relCoeffAddRow a w (Fin.last M1) l = w l := by simp [relCoeffAddRow]
 

@@ -103,9 +103,11 @@ variable {Λ : Type u} [CommRing Λ] {K K' : Type u} [Field K] [Algebra Λ K] [F
   (hFL : FormallyEtaleOfFormallyEtaleModNilpotent.{u, u, u})
 
 include hα' in
+omit [Fact (Nat.Prime p)] in
 theorem isInterior_appendZeroSubmonoidHom_interiorPoint : IsInterior Q' ((appendZeroSubmonoidHom hQ T.T.α : Q') : Fin (r + l) → ℤ) := by
   rw [coe_appendZeroSubmonoidHom_apply, T.hα]; exact hα'
 
+omit [Fact (Nat.Prime p)] in
 theorem appendZeroSubmonoidHom_interiorPoint : (appendZeroSubmonoidHom hQ T.T.α : Q') = ⟨Fin.append α 0, hα'.1⟩ := Subtype.ext (by rw [coe_appendZeroSubmonoidHom_apply, T.hα])
 
 noncomputable def adjoinCompletedChart :

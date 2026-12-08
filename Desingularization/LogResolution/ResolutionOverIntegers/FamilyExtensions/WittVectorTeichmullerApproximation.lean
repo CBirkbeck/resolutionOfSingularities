@@ -56,9 +56,11 @@ noncomputable def wittDigitNorm (z : WittVector p K) : ℝ :=
 
 variable {p V}
 
+omit [IsDomain K] [CharP K p] [PerfectRing K p] in
 theorem nonempty_norm_image_teichmuller_dvd (z : WittVector p K) : (V.v '' {a | teichmuller p a ∣ z}).Nonempty :=
   ⟨V.v 1, 1, by simp, rfl⟩
 
+omit [IsDomain K] [CharP K p] [PerfectRing K p] in
 theorem bddBelow_norm_image_teichmuller_dvd (z : WittVector p K) : BddBelow (V.v '' {a | teichmuller p a ∣ z}) :=
   ⟨0, by rintro _ ⟨a, _, rfl⟩; exact V.nonneg a⟩
 
@@ -79,10 +81,12 @@ theorem le_mul_wittDigitNorm {z : WittVector p K} {t c : ℝ} (hc : 0 ≤ c)
       rw [div_le_iff₀ hpos, mul_comm]; exact h a ha
     rwa [div_le_iff₀ hpos, mul_comm] at this
 
+omit [IsDomain K] [CharP K p] [PerfectRing K p] in
 theorem teichmuller_dvd_teichmuller_of_norm_le {x y : K} (h : V.v y ≤ V.v x) : teichmuller p x ∣ teichmuller p y := by
   obtain ⟨c, rfl⟩ := V.dvd x y h
   exact ⟨teichmuller p c, map_mul _ _ _⟩
 
+omit [IsDomain K] [CharP K p] [PerfectRing K p] in
 theorem dvd_of_teichmuller_dvd_teichmuller {a b : K} (h : teichmuller p a ∣ teichmuller p b) : a ∣ b := by
   have := map_dvd (constantCoeff (p := p) (R := K)) h
   simpa [teichmuller_coeff_zero] using this
@@ -125,6 +129,7 @@ theorem wittDigitNorm_mul_le (x y : WittVector p K) : wittDigitNorm p V (x * y) 
   have : teichmuller p (a * b) ∣ x * y := by rw [map_mul]; exact mul_dvd_mul ha hb
   exact (wittDigitNorm_le_of_teichmuller_dvd this).trans (by rw [V.mul, mul_comm])
 
+omit [IsDomain K] [CharP K p] [PerfectRing K p] in
 theorem wittDigitNorm_neg (x : WittVector p K) : wittDigitNorm p V (-x) = wittDigitNorm p V x := by
   simp only [wittDigitNorm, dvd_neg]
 

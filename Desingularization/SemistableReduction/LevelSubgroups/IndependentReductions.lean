@@ -10,6 +10,7 @@ variable {k : Type u} [Field k] {K : Type u} [Field K] [Algebra k K] {P : Type u
   {S : RestrictedExpansionData k P η M m} [CompleteSpace P] {A : Subfield P} (hA : S.IsSmallSubfield A)
 include hA
 
+omit [CompleteSpace P] in
 lemma single_mem_baseField {d : ℕ} (i j : Fin d) : (Pi.single i (1 : P) : Fin d → P) j ∈ S.K' := by
   classical
   by_cases h : j = i

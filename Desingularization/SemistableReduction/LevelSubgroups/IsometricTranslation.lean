@@ -11,6 +11,7 @@ variable {k : Type u} [Field k] {P : Type u} [NormedField P] [IsUltrametricDist 
   [CompleteSpace P] {K' N : Subfield P} {CC : Subring P} {D : ℕ → CC → CC} {φ₀ : CC →+* PowerSeries P}
   {r : ℕ} {a : Fin r → P}
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma norm_symm_apply (g : P ≃ₐ[k] P) (hg : ∀ z, ‖g z‖ = ‖z‖) (z : P) : ‖g.symm z‖ = ‖z‖ := by
   rw [← hg, AlgEquiv.apply_symm_apply]
 

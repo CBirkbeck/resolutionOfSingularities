@@ -45,10 +45,12 @@ section
 variable {k L Q : Type u} [Field k] [Field L] [Algebra k L] [NormedField Q] [IsUltrametricDist Q]
   [Algebra k Q] {m : ℕ}
 
+omit [IsUltrametricDist Q] in
 lemma supNorm_map_of_isometry (g : Q →+* Q) (hg : ∀ x, ‖g x‖ = ‖x‖) {σ : Type} (f : MvPowerSeries σ Q) :
     Desingularization.NonarchimedeanAnalysis.supNorm (map g f) = Desingularization.NonarchimedeanAnalysis.supNorm f := by
   simp only [Desingularization.NonarchimedeanAnalysis.supNorm, coeff_map, hg]
 
+omit [IsUltrametricDist Q] in
 lemma isBounded_map_of_isometry (g : Q →+* Q) (hg : ∀ x, ‖g x‖ = ‖x‖) {σ : Type} {f : MvPowerSeries σ Q}
     (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (map g f) := by
   obtain ⟨C', hC⟩ := hf; exact ⟨C', fun I => by rw [coeff_map, hg]; exact hC I⟩
@@ -58,6 +60,7 @@ lemma isBounded_sum_smul {Ψ : L →ₐ[k] MvPowerSeries (Fin m) Q} {η : L →�
     Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (∑ s, c s • Ψ (h s)) :=
   Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sum _ _ fun s _ => Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_smul _ ⟨_, hc (h s)⟩
 
+omit [IsUltrametricDist Q] in
 lemma subst_sum_smul {τ : Fin m → MvPowerSeries (Fin m) Q} (hτ : ∀ a, IsOrderAtLeast 1 (τ a)) {r : ℕ}
     (c : Fin r → Q) (F : Fin r → MvPowerSeries (Fin m) Q) :
     subst τ (∑ s, c s • F s) = ∑ s, c s • subst τ (F s) := by
@@ -65,6 +68,7 @@ lemma subst_sum_smul {τ : Fin m → MvPowerSeries (Fin m) Q} (hτ : ∀ a, IsOr
   rw [← substAlgHom_apply hs, map_sum]
   simp only [_root_.map_smul, substAlgHom_apply]
 
+omit [IsUltrametricDist Q] in
 lemma map_sum_smul (g : Q →+* Q) {r : ℕ} (c : Fin r → Q) (F : Fin r → MvPowerSeries (Fin m) Q) :
     map g (∑ s, c s • F s) = ∑ s, g (c s) • map g (F s) := by
   rw [map_sum]; simp only [map_smul]

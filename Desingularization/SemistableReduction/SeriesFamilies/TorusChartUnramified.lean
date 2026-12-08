@@ -37,6 +37,7 @@ end QuotientUnramifiedOverMonomials
 
 open Desingularization.SemistableReduction.BallFamilies.QuotientUnramifiedOverMonomials in
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k] in
+omit [Desingularization.PerfectBaseField k] in
 theorem quotientUnramifiedOverMonomials_of_existsLogChartNearPoint (hB : SubalgebraSpectrumProperties k) (hGr : MuInvariantChartDescends k) (hT : TorificationLatticeSplits) (hGC : LogCharts.ExistsLogChartNearPoint k) : QuotientUnramifiedOverMonomials k := by
   intro K K' _ _ _ _ i μ E M c g hS R' hR' D
   obtain ⟨⟨a, r₀, f, ψ, Q'', hfg, hsat, hgen, hmem, ha2, ha1, hun⟩, -, -⟩ :=

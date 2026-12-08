@@ -38,6 +38,7 @@ lemma exists_coeffsNormLeOne_eq_subst_map_embedding (S : PowerSeriesModel p η t
   · rintro x -
     exact ⟨x.1, rfl⟩
 
+omit [IsUltrametricDist P] in
 lemma subst_map_eq_subst_castLE_of_varsSubset (hj : j' ≤ n) {σ : Type} {Q : Type u} [NormedField Q] (i : P →+* Q)
     {τ : Fin n → MvPowerSeries σ Q} (hτ : ∀ m, constantCoeff (τ m) = 0)
     (F : MvPowerSeries (Fin n) P) (hF : Desingularization.NonarchimedeanAnalysis.VarsSubset {m' : Fin n | (m' : ℕ) < j'} F) :

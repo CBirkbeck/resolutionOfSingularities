@@ -12,6 +12,7 @@ variable {σ : Type} {Q : Type u} [NormedField Q] [IsUltrametricDist Q] {j : ℕ
 
 def IsIntegralSeries (f : MvPowerSeries σ Q) : Prop := ∀ I, ‖coeff I f‖ ≤ 1
 
+omit [IsUltrametricDist Q] in
 lemma isIntegralSeries_one : IsIntegralSeries (1 : MvPowerSeries σ Q) := fun I => by
   classical
   rw [coeff_one]; split_ifs <;> simp
@@ -38,6 +39,7 @@ lemma isIntegralSeries_finsuppProd_pow (ha1 : ∀ i, IsIntegralSeries (a i)) (d 
     IsIntegralSeries (d.prod fun s e => a s ^ e) :=
   isIntegralSeries_prod _ _ fun i => isIntegralSeries_pow (ha1 i) _
 
+omit [IsUltrametricDist Q] in
 lemma coeff_finsuppProd_pow_eq_zero_of_degree_lt (ha0 : ∀ i, constantCoeff (a i) = 0) {d : Fin j →₀ ℕ} {e : σ →₀ ℕ}
     (h : e.degree < d.degree) : coeff e (d.prod fun s e => a s ^ e) = 0 := by
   apply coeff_of_lt_order
@@ -94,6 +96,7 @@ section
 variable {σ : Type} [LinearOrder σ] [Finite σ] {Q : Type u} [NormedField Q] [IsUltrametricDist Q]
   [CompleteSpace Q] {j : ℕ}
 
+omit [LinearOrder σ] [Finite σ] [IsUltrametricDist Q] [CompleteSpace Q] in
 lemma hasBoundedCoeffs_of_isIntegralSeries {f : MvPowerSeries σ Q} (hf : IsIntegralSeries f) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f := ⟨1, hf⟩
 
 lemma hasBoundedCoeffs_aeval_and_evalTsum_aeval {b : σ → Q} (hb : ∀ m, ‖b m‖ < 1) {a : Fin j → MvPowerSeries σ Q}
@@ -128,6 +131,7 @@ lemma coeff_sub_truncTotalDegree (N : ℕ) (c : Desingularization.Nonarchimedean
   rw [map_sub, MvPolynomial.coeff_coe, coeff_truncTotalDegree]
   split_ifs <;> simp
 
+omit [LinearOrder σ] [Finite σ] [CompleteSpace Q] in
 lemma norm_evalTsum_le_of_constantCoeff_eq_zero {a : MvPowerSeries σ Q} (ha0 : constantCoeff a = 0) (ha1 : IsIntegralSeries a)
     {b : σ → Q} {ρ : ℝ} (hρ0 : 0 ≤ ρ) (hρ1 : ρ ≤ 1) (hb : ∀ m, ‖b m‖ ≤ ρ) : ‖Desingularization.NonarchimedeanAnalysis.evalTsum b a‖ ≤ ρ := by
   have := norm_evalTsum_le_of_coeff_eq_zero_of_degree_lt hρ0 hρ1 hb zero_le_one ha1 (N := 1) fun I hI => by

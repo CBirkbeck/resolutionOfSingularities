@@ -12,6 +12,7 @@ namespace NormalizedBlowupPullback
 
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 private theorem seminormPoint_ext {K : Type u} [Field K] [Algebra k K] {w w' : SeminormPoint k K} (hR : w.R = w'.R)
     (hv : ∀ f, w.v f = w'.v f) : w = w' := by
   cases w; cases w'
@@ -24,6 +25,7 @@ private theorem eq_of_isRestriction {K K' : Type u} [Field K] [Algebra k K] [Fie
     {u : SeminormPoint k K'} {w w' : SeminormPoint k K} (h : IsRestriction i u w) (h' : IsRestriction i u w') : w = w' :=
   seminormPoint_ext (h.1.trans h'.1.symm) fun f => (h.2 f).trans (h'.2 f).symm
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 private theorem normalizedBlowup_subset {K : Type u} [Field K] [Algebra k K] {W : BirationalSpace k K} {J J' : IdealSheaf k K}
     (h : ∀ R ∈ W, J R = J' R) : normalizedBlowup W J ⊆ normalizedBlowup W J' := by
   rintro R' ⟨R, hR, j, hj, hj0, A, hA, h1, h2⟩
@@ -34,6 +36,7 @@ private theorem normalizedBlowup_congr {K : Type u} [Field K] [Algebra k K] {W :
     (h : ∀ R ∈ W, J R = J' R) : normalizedBlowup W J = normalizedBlowup W J' :=
   Set.Subset.antisymm (normalizedBlowup_subset h) (normalizedBlowup_subset fun R hR => (h R hR).symm)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 private theorem spanIn_singleton_one {K : Type u} [Field K] [Algebra k K] (R : Subalgebra k K) :
     spanIn R {(1 : K)} = (R : Set K) := by
   ext x

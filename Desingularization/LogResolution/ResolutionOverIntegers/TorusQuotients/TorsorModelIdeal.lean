@@ -31,6 +31,7 @@ theorem isCosupportedIn_boundaryIdeal_of_isAdmissibleIdeal (hI : IdealSheafPrope
   have := hJ.2.2 R hR
   rwa [hI.pull_self F.var F.idl hR] at this
 
+omit [FaithfulSMul k K] in
 theorem radicalIn_spanIn_singleton {R : Subalgebra k K} {a : K} : radicalIn R (spanIn R {a}) = radicalIn R {a} := by
   unfold radicalIn; rw [spanIn_spanIn_of_le le_rfl]
 

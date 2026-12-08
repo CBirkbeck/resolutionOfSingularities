@@ -57,6 +57,7 @@ theorem exists_finset_centerSubalgebra_le_of_norm_eq {L : IntermediateField k Ω
       normValuation_eq_one_iff.2 h2, ?_⟩
     rw [eq_div_iff h20, ← map_mul, hsd s hs]
 
+omit [IsUltrametricDist Ω] in
 theorem map_eval_map_aeval {L : Type*} [CommRing L] [Algebra k L] (φ : L →ₐ[k] Ω) {ι : Type*} (ft : ι → L) (a : L)
     (Q : (MvPolynomial ι k)[X]) :
     φ ((Q.map (MvPolynomial.aeval ft).toRingHom).eval a) =

@@ -69,6 +69,7 @@ theorem exists_best_approximation_of_sphericallyComplete {K₀ : Subfield Ω} (h
     rw [this, pi_norm_const]
   rw [← key, ← key]; exact hc c'
 
+omit [IsUltrametricDist Ω] in
 theorem subfield_smul_eq_mul {K₀ : Subfield Ω} (c : K₀) (x : Ω) : c • x = (c : Ω) * x := rfl
 
 end ClosureOfAdjoinRange

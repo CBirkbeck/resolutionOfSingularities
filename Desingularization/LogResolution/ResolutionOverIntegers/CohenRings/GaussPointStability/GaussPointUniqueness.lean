@@ -82,6 +82,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
       (hP'.1.symm.trans hQw.1) (fun x => (hP'.2 x).symm.trans (hQw.2 x)) R hR ((Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.GaussPoint.isCenter_iff_isCenteredAt hP').2 hc) f hf]
     exact (hgX Q hQ R hR ((Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.GaussPoint.isCenter_iff_isCenteredAt hQw).2 hc) f hf).symm
 
+omit [FaithfulSMul k K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.GaussPoint.isGaussPoint_unique [IsLocalRing k] (H : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.GaussPoint.GaussPointAssumptions k) {w g g' : LocalSeminorm k K'} (hw : w ∈ Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.boundaryTube X'.F X'.F.X)
     (h : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsGaussPoint V t N X' w g) (h' : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsGaussPoint V t N X' w g') : g = g' := by
   obtain ⟨⟨-, -, R, hR, hc⟩, -⟩ := hw

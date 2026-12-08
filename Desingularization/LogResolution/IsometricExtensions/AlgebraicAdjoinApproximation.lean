@@ -63,6 +63,7 @@ lemma norm_eq_of_norm_sub_lt {b b' : E} (h : ‖b - b'‖ < ‖b‖) : ‖b'‖ 
   · exact le_antisymm (e1.trans (max_le le_rfl h.le)) h2
   · linarith
 
+omit [IsUltrametricDist P] in
 lemma exists_mem_adjoin_norm_sub_lt_of_eq_div (R : Subalgebra P E) (z : Fin m → E)
     (hR : ∀ x ∈ R, x ≠ 0 → ∃ G : MvPolynomial (Fin m) P, ‖x - MvPolynomial.aeval z G‖ < ‖x‖)
     (hq : ∀ x : E, ∃ a ∈ R, ∃ b ∈ R, x = a / b) (x : E) (hx : x ≠ 0) :

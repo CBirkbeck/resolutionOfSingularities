@@ -280,6 +280,7 @@ noncomputable def monomialEval (x : Fin j → P) (I : Fin j →₀ ℕ) : P := I
 
 noncomputable def supSupportMonomialNorm (x : Fin j → P) (Q : MvPolynomial (Fin j) κ) : ℝ≥0 := Q.support.sup fun I => ‖monomialEval x I‖₊
 
+omit [IsUltrametricDist P] in
 lemma eval₂_eq_sum_monomialEval (f : κ →+* P) (x : Fin j → P) (Q : MvPolynomial (Fin j) κ) :
     MvPolynomial.eval₂ f x Q = ∑ I ∈ Q.support, f (Q.coeff I) * monomialEval x I := rfl
 
@@ -505,6 +506,7 @@ theorem exists_norm_sub_lt_of_mem_topologicalClosure (K' : Subfield P) (S : Set 
   rw [e]
   exact lt_of_le_of_lt (IsUltrametricDist.norm_add_le_max _ _) (max_lt hbf (hfn ▸ hff'))
 
+omit [IsUltrametricDist P] in
 theorem exists_norm_lt_one_avoiding_monomialEval_ratios {j : ℕ} (K' : Subfield P) (honto : ∀ r : ℝ, 0 ≤ r → ∃ w ∈ K', ‖w‖ = r) (x : Fin j → P) :
     ∃ vp ∈ K', vp ≠ 0 ∧ ‖vp‖ < 1 ∧ ∀ d : ℕ, 0 < d → ∀ I I', ‖vp‖₊ ^ d * ‖monomialEval x I‖₊ = ‖monomialEval x I'‖₊ →
       ‖monomialEval x I'‖₊ = 0 := by

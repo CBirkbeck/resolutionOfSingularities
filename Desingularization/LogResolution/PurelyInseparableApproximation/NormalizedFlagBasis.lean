@@ -112,6 +112,7 @@ lemma NormalizedFlagBasis.normalized_isFiniteCombination_and_mem (i : Fin M) : I
   · rw [inv_mul_cancel₀ h0]
 
 include hr in
+omit [IsUltrametricDist Q] in
 lemma NormalizedFlagBasis.supNorm_normalized_eq_one {i : Fin M} (h0 : Fb.F i ≠ 0) : Desingularization.NonarchimedeanAnalysis.supNorm (Fb.normalizedElem i) = 1 := by
   rw [NormalizedFlagBasis.normalizedElem, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_smul _ (Fb.bdd i), Fb.lam_norm, inv_mul_cancel₀ ((Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_pos (Fb.bdd i) h0).ne')]
 

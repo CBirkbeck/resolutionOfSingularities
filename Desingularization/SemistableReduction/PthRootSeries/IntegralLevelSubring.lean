@@ -12,6 +12,7 @@ lemma coeffsNormLeOne_add {f g : Desingularization.NonarchimedeanAnalysis.Polydi
   rw [map_add]
   exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le (hf I) (hg I))
 
+omit [IsUltrametricDist P] in
 lemma coeffsNormLeOne_neg {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : CoeffsNormLeOne f) : CoeffsNormLeOne (-f) := fun I => by
   rw [map_neg, norm_neg]
   exact hf I
@@ -20,6 +21,7 @@ lemma coeffsNormLeOne_sub {f g : Desingularization.NonarchimedeanAnalysis.Polydi
   rw [sub_eq_add_neg]
   exact coeffsNormLeOne_add hf (coeffsNormLeOne_neg hg)
 
+omit [IsUltrametricDist P] in
 lemma coeffsNormLeOne_zero : CoeffsNormLeOne (0 : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := fun I => by simp
 
 variable (T : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P →ₐ[P] MvPowerSeries (Fin j) (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) (i : Fin j) (p : ℕ)
@@ -37,6 +39,7 @@ noncomputable def normalizedIterDeriv (M : ℕ) (κ : P) : Desingularization.Non
   map_zero' := by simp [hasseDerivAlong_map_zero]
   map_add' x y := by simp [hasseDerivAlong_add, smul_add]
 
+omit [IsUltrametricDist P] in
 lemma normalizedIterDeriv_apply (M : ℕ) (κ : P) (x : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : normalizedIterDeriv T i p M κ x = κ⁻¹ • hasseDerivAlong T i (p ^ M) x := rfl
 
 variable {T i p}
@@ -52,6 +55,7 @@ lemma normalizedIterDeriv_mem_integralLevelSubring (M : ℕ) (κ : P) (hT : IsTa
     exact zero_le_one
   · exact inv_mul_le_one_of_le₀ (hbd x hx I) (norm_nonneg _)
 
+omit [CharP P p] [Infinite P] in
 lemma normalizedIterDeriv_mul (M : ℕ) (κ : P) (hT : IsTaylorExpansionInCoords β T) (x y : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (hx : x ∈ integralLevelSubring T i p M)
     (hy : y ∈ integralLevelSubring T i p M) :
     normalizedIterDeriv T i p M κ (x * y) = normalizedIterDeriv T i p M κ x * y + x * normalizedIterDeriv T i p M κ y := by
@@ -59,6 +63,7 @@ lemma normalizedIterDeriv_mul (M : ℕ) (κ : P) (hT : IsTaylorExpansionInCoords
   rw [normalizedIterDeriv_apply, normalizedIterDeriv_apply, normalizedIterDeriv_apply, hasseDerivAlong_mul_of_isKilledByHasseDerivs hT.1 i _ (pow_pos hp.pos M) hx.2 hy.2, smul_add,
     smul_mul_assoc, mul_smul_comm]
 
+omit [Fact (Nat.Prime p)] [CharP P p] [Infinite P] in
 lemma normalizedIterDeriv_iterate (M : ℕ) (κ : P) (hT : IsTaylorExpansionInCoords β T) (hu : ∀ T', IsTaylorExpansionInCoords β T' → T' = T) (k : ℕ)
     (x : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : (normalizedIterDeriv T i p M κ)^[k] x = κ⁻¹ ^ k • (hasseDerivAlong T i (p ^ M))^[k] x := by
   induction k generalizing x with

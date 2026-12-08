@@ -271,6 +271,7 @@ namespace Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRe
 
 variable (p : ℕ) [Fact p.Prime]
 
+omit [Fact (Nat.Prime p)] in
 theorem isPBasis_map_ringEquiv {R S : Type u} [CommRing R] [CommRing S] (e : R ≃+* S) {N : ℕ} {t : Fin N → R}
     (ht : ThickLocalUniformization.IsPBasis p t) : ThickLocalUniformization.IsPBasis p (fun j => e (t j)) := by
   intro f

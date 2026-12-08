@@ -30,11 +30,13 @@ noncomputable def subfieldEquivMap (S : Subfield Q) : S ≃+* S.map j :=
       obtain ⟨x, hx, hxy⟩ := Subfield.mem_map.1 y.2
       exact ⟨⟨x, hx⟩, Subtype.ext hxy⟩⟩
 
+omit [IsUltrametricDist Q] [IsUltrametricDist Q'] in
 @[simp] lemma coe_subfieldEquivMap (S : Subfield Q) (x : S) : ((subfieldEquivMap j S x : S.map j) : Q') = j x := rfl
 
 lemma apply_subfieldEquivMap_symm (S : Subfield Q) (y : S.map j) : j ((subfieldEquivMap j S).symm y : Q) = y := by
   rw [← coe_subfieldEquivMap, RingEquiv.apply_symm_apply]
 
+omit [IsUltrametricDist Q] [IsUltrametricDist Q'] in
 lemma apply_mem_map (S : Subfield Q) {x : Q} (hx : x ∈ S) : j x ∈ S.map j :=
   Subfield.mem_map.2 ⟨x, hx, rfl⟩
 
@@ -71,12 +73,14 @@ lemma isOrthonormalPBasis_map_of_isometry (p : ℕ) {σ : Type} [Fintype σ] [De
 variable {j} (hj : ∀ x, ‖j x‖ = ‖x‖)
 include hj
 
+omit [IsUltrametricDist Q] [IsUltrametricDist Q'] in
 lemma isClosed_subfieldMap_of_isClosed [CompleteSpace Q] (S : Subfield Q) (hS : IsClosed (S : Set Q)) :
     IsClosed ((S.map j : Subfield Q') : Set Q') := by
   have hiso : Isometry j := AddMonoidHomClass.isometry_of_norm j hj
   rw [Subfield.coe_map]
   exact ((hiso.isUniformInducing.isComplete_iff).2 hS.isComplete).isClosed
 
+omit [IsUltrametricDist Q] [IsUltrametricDist Q'] in
 lemma norm_subfieldEquivMap_symm (S : Subfield Q) (y : S.map j) : ‖(subfieldEquivMap j S).symm y‖ = ‖y‖ := by
   have : ‖subfieldEquivMap j S ((subfieldEquivMap j S).symm y)‖ = ‖(subfieldEquivMap j S).symm y‖ := hj _
   rw [RingEquiv.apply_symm_apply] at this; exact this.symm

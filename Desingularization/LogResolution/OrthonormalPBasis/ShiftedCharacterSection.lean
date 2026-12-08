@@ -53,6 +53,7 @@ theorem isCharacter_shiftedSubTowerCoordinates (l : Fin r) : T.IsCharacter (shif
 noncomputable def shiftedCharOnSection : Polynomial κ :=
   charOnSection T c + ∑ l, ∑ i ∈ Finset.range (d l + 1), Polynomial.C (α l i) * (e l) ^ p ^ i
 
+omit [CharP κ p] in
 theorem aeval_shiftedCharOnSection {R : Type u} [CommRing R] [Algebra κ R] (t : R) :
     Polynomial.aeval t (shiftedCharOnSection T c d α (p := p) e) =
       Polynomial.aeval t (charOnSection T c) + evalAdditivePolynomial p d α (fun l => Polynomial.aeval t (e l)) := by

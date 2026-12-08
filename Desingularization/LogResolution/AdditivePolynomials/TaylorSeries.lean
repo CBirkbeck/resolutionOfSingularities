@@ -59,6 +59,7 @@ noncomputable def taylorSeries (x : Y.Kj) : Desingularization.NonarchimedeanAnal
 lemma baseToAll_taylorSeries (hT : TaylorExpansionProperties Y) (x : Y.Kj) : baseToAll hj (taylorSeries Y x) = Y.tayj (Subfield.inclusion Y.Kj_le x) :=
   (eq_baseToAll_fiberCoeff_zero_of_varsSubset hj (hT.only _ x.2)).symm
 
+omit [IsUltrametricDist P] in
 lemma baseToAll_mul {n : ℕ} (hj : j ≤ n) (f g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : baseToAll hj (f * g) = baseToAll hj f * baseToAll hj g := by
   rw [← baseInclusionAlgHom_apply, ← baseInclusionAlgHom_apply, ← baseInclusionAlgHom_apply, map_mul]
 

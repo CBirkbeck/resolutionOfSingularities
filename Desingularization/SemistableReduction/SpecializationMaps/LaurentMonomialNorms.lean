@@ -59,6 +59,7 @@ theorem norm_mul_prod_zpow_sub_lt_of_norm_sub_lt {r : ℕ} {e e₀ : Ω} {x x₀
       exact norm_mul_sub_mul_lt_of_norm_sub_lt (norm_zpow_sub_zpow_lt_of_norm_sub_lt (hx j) (m j)) ih
   exact norm_mul_sub_mul_lt_of_norm_sub_lt he (key Finset.univ)
 
+omit [IsUltrametricDist Ω] in
 theorem zpow_eq_pow_toNat_div_pow_toNat {z : Ω} (hz : z ≠ 0) (m : ℤ) : z ^ m = z ^ m.toNat / z ^ (-m).toNat := by
   rw [← zpow_natCast, ← zpow_natCast, ← zpow_sub₀ hz]; congr 1; omega
 

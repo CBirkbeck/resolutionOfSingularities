@@ -9,28 +9,34 @@ variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 namespace MonomialPrincipalization
 variable {K : Type u} [Field K] [Algebra k K] {j : ℕ} {F : Desingularization.LogRegularModels.TorusInvariantPair k K j}
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isPrincipalAt_of_mem_normalizedBlowup (H : Hypotheses k) {s R} (hs : F.IsAdmissibleIdeal F.X s) (h : R ∈ Desingularization.LogRegularModels.normalizedBlowup F.X s) : IsPrincipalAt (Desingularization.LogRegularModels.pullback F.X s) R :=
   (H.nv K j F F.X s F.var F.inv hs.1 hs.2.1).2.2.1 R h
 
+omit [Desingularization.PerfectBaseField k] in
 theorem dominates_trans {R S T : Subalgebra k K} (h : Desingularization.LogRegularModels.Dominates S R) (h' : Desingularization.LogRegularModels.Dominates T S) : Desingularization.LogRegularModels.Dominates T R :=
   ⟨h.1.trans h'.1, h.2.trans h'.2⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem eq_of_isPrincipalAt_pullback (Cf : CenterPrincipalityOpennessProperties k) {s s' : Desingularization.LogRegularModels.IdealSheaf k K} {w R S} (hs : F.IsAdmissibleIdeal F.X s) (hs' : F.IsAdmissibleIdeal F.X s')
     (hw : w ∈ F.tube F.X) (h : IsCenterOnNormalizedBlowup F s w R) (h' : IsCenterOnNormalizedBlowup F s' w S) (p : IsPrincipalAt (Desingularization.LogRegularModels.pullback F.X s) S)
     (p' : IsPrincipalAt (Desingularization.LogRegularModels.pullback F.X s') R) : R = S :=
   le_antisymm ((Cf.dom hs hs' hw h h').2 p).1 ((Cf.dom hs' hs hw h' h).2 p').1
 
 variable {w : Desingularization.LogRegularModels.SeminormPoint k K} {R₀ : Subalgebra k K}
+omit [Desingularization.PerfectBaseField k] in
 theorem isPrincipalSubmodule_of_isPrincipalAt (C : IsUniqueCenterInTube F w R₀) {S} (c : w.HasCenter S) (h : R₀ ≤ S) {J} (p : IsPrincipalAt (Desingularization.LogRegularModels.pullback F.X J) S) :
     IsPrincipalSubmodule S (span S (J R₀)) := by
   obtain ⟨g, e⟩ := p
   rw [C.pullback_eq_span c h] at e
   exact ⟨g, SetLike.coe_injective e⟩
+omit [Desingularization.PerfectBaseField k] in
 theorem isPrincipalAt_of_isPrincipalSubmodule (C : IsUniqueCenterInTube F w R₀) {S} (c : w.HasCenter S) (h : R₀ ≤ S) {J} (p : IsPrincipalSubmodule S (span S (J R₀))) :
     IsPrincipalAt (Desingularization.LogRegularModels.pullback F.X J) S := by
   obtain ⟨g, e⟩ := p
   exact ⟨g, by rw [C.pullback_eq_span c h, e]; rfl⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isLogBlowupPoint_of_isMonomialSubmodule (Lb : LocalLogBlowupProperties k) (C : IsUniqueCenterInTube F w R₀) {s s' R S} (hs : F.IsAdmissibleIdeal F.X s) (hs' : F.IsAdmissibleIdeal F.X s')
     (h : IsCenterOnNormalizedBlowup F s w R) (h' : IsCenterOnNormalizedBlowup F s' w S) (d : Desingularization.LogRegularModels.Dominates S R)
     (m : IsMonomialSubmodule (Desingularization.LogRegularModels.pullback F.X F.π) R (span R (s' R₀))) : IsLogBlowupPoint (Desingularization.LogRegularModels.pullback F.X F.π) R S := by
@@ -40,6 +46,7 @@ theorem isLogBlowupPoint_of_isMonomialSubmodule (Lb : LocalLogBlowupProperties k
   show Desingularization.LogRegularModels.integralClosureIdeal R ((span R T : Submodule R K) : Set K) = Desingularization.LogRegularModels.integralClosureIdeal R T
   simp only [Desingularization.LogRegularModels.integralClosureIdeal, Submodule.span_eq]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem maxDerivNorm_congr_of_common_center (Cf : CenterPrincipalityOpennessProperties k) {s s' : Desingularization.LogRegularModels.IdealSheaf k K} {S} (hs : F.IsAdmissibleIdeal F.X s) (hs' : F.IsAdmissibleIdeal F.X s')
     (hw : w ∈ F.tube F.X) (h : IsCenterOnNormalizedBlowup F s w S) (h' : IsCenterOnNormalizedBlowup F s' w S) (J : Desingularization.LogRegularModels.IdealSheaf k K) (n : ℕ) :
     maxDerivNorm F s J n w = maxDerivNorm F s' J n w := by
@@ -47,6 +54,7 @@ theorem maxDerivNorm_congr_of_common_center (Cf : CenterPrincipalityOpennessProp
   constructor
   · rintro ⟨R, hR, p⟩; obtain rfl := (Cf.ex hs hw).unique hR h; exact ⟨R, h', p⟩
   · rintro ⟨R, hR, p⟩; obtain rfl := (Cf.ex hs' hw).unique hR h'; exact ⟨R, h, p⟩
+omit [Desingularization.PerfectBaseField k] in
 theorem ballSup_congr_of_common_center (Cf : CenterPrincipalityOpennessProperties k) {s s' : Desingularization.LogRegularModels.IdealSheaf k K} {S} (hs : F.IsAdmissibleIdeal F.X s) (hs' : F.IsAdmissibleIdeal F.X s')
     (hw : w ∈ F.tube F.X) (h : IsCenterOnNormalizedBlowup F s w S) (h' : IsCenterOnNormalizedBlowup F s' w S) (J : Desingularization.LogRegularModels.IdealSheaf k K) (r : ℝ) :
     ballSup F s J r w = ballSup F s' J r w := by
@@ -55,6 +63,7 @@ theorem ballSup_congr_of_common_center (Cf : CenterPrincipalityOpennessPropertie
   · rintro ⟨R, hR, p⟩; obtain rfl := (Cf.ex hs hw).unique hR h; exact ⟨R, h', p⟩
   · rintro ⟨R, hR, p⟩; obtain rfl := (Cf.ex hs' hw).unique hR h'; exact ⟨R, h, p⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isMonomialSubmodule_span_self (H : Hypotheses k) (hπ : IsPrincipalUniformizer F) (C : IsUniqueCenterInTube F w R₀) {s R} (hs : F.IsAdmissibleIdeal F.X s) (h : IsCenterOnNormalizedBlowup F s w R) :
     IsMonomialSubmodule (Desingularization.LogRegularModels.pullback F.X F.π) R (span R (s R₀)) :=
   C.isMonomialSubmodule_of_isPrincipalSubmodule hπ hs h.2 (C.le_of_isCenterInBlowup h) (C.isPrincipalSubmodule_of_isCenterInBlowup H hs h)
@@ -65,6 +74,7 @@ def mulListProd (s₀ : Desingularization.LogRegularModels.IdealSheaf k K) : Lis
   | [] => s₀
   | b :: l => mulIdeal (mulListProd s₀ l) b
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isStable_mulListProd (H : Hypotheses k) (c : PresentationChain F F.X) {s₀} (h₀ : c.IsStable F.X s₀) :
     ∀ l : List (Desingularization.LogRegularModels.IdealSheaf k K), (∀ b ∈ l, c.IsStable F.X b) → c.IsStable F.X (mulListProd s₀ l)
   | [], _ => h₀
@@ -85,6 +95,7 @@ theorem isPrincipalAt_of_isPrincipalAt_mulListProd (H : Hypotheses k) (Cf : Cent
     · exact q.2
     · exact ih.2 b' hb'
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isMonomialSubmodule_span_mulListProd {R₀ R : Subalgebra k K} (hR : R₀ ≤ R) {s₀}
     (m₀ : IsMonomialSubmodule (Desingularization.LogRegularModels.pullback F.X F.π) R (span R (s₀ R₀))) :
     ∀ l : List (Desingularization.LogRegularModels.IdealSheaf k K), (∀ b ∈ l, IsMonomialSubmodule (Desingularization.LogRegularModels.pullback F.X F.π) R (span R (b R₀))) →
@@ -121,6 +132,7 @@ theorem exists_isLogRefinement_isPrincipalAtCenter (L : LocalAlgebraInputs k) (_
     have le : S₁ ≤ S := ((Cf.dom hI'.1 hs'.1 hw c₁ c).2 p.2).1
     exact ⟨S, c, isPrincipalAt_of_isPrincipalSubmodule C c.2 (C.le_of_isCenterInBlowup c) ((st.isPrincipalSubmodule_of_modelBoundsTaylorNorm H C hs.1 hJ.1 r c₁ see).span_of_le le)⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem modelBoundsTaylorNorm_trans (L : LocalAlgebraInputs k) (_D : TaylorNormNumericalProperties k) (_Cf : CenterPrincipalityOpennessProperties k) (_Lb : LocalLogBlowupProperties k) :
     ∀ (A : LocalizedFrame k) t s J, A.IsStable t → A.IsStable s → A.IsStable J → ∀ w ∈ A.F.tube A.space, A.ModelBoundsTaylorNorm t s w → A.ModelBoundsTaylorNorm s J w →
       A.ModelBoundsTaylorNorm t J w := by

@@ -12,6 +12,7 @@ section
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 variable (V : PerfectCompleteValuation p O)
 
+omit [CharP O p] [PerfectRing O p] in
 theorem exists_isUnit_map_monomial_eq_teichmuller_mul {n : ℕ} {S : Type w} [CommRing S] (C : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S) (j : S →+* WittVector p O) (τ : Fin n → O)
     (hx : ∀ i ∈ C.xs, ∃ w : WittVector p O, IsUnit w ∧ j (C.coord i) = WittVector.teichmuller p (τ i) * w)
     (e : Fin n → ℕ) (he : ∀ l ∉ C.xs, e l = 0) :

@@ -57,6 +57,7 @@ lemma exists_lt_pow_and_geomSum_le (I : Fin n →₀ ℕ) : ∃ N, (∀ i, I i <
 
 variable (v : Valuation K ℝ≥0) (τ : Fin n → K)
 
+omit [CharP K p] in
 lemma monomial_add_smul_mul_pow_eq (N : ℕ) (J : Fin n → ℕ) (I : Fin n → Fin p) (a : K) :
     monomial τ (J + p ^ N • fun i => (I i : ℕ)) * a ^ p ^ (N + 1) =
       monomial τ J * (basisMonomial τ I * a ^ p) ^ p ^ N := by

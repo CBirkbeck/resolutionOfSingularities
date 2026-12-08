@@ -37,6 +37,7 @@ variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] 
   [IsNoetherianRing R] {πR : Set K} (C : LogCoordinates R πR) (hS : IsPositiveOrthant C)
 include hS
 
+omit [FaithfulSMul k K] [IsLocalRing ↥R] [IsNoetherianRing ↥R] in
 theorem boundaryStratumIdeal_singleton_subset (i : Fin C.r) : boundaryStratumIdeal R C.boundaryEquation {i} ⊆ Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.monomialIdeal R C.boundaryEquation {a | 1 ≤ a i} := by
   unfold boundaryStratumIdeal Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.monomialIdeal spanIn
   intro f hf
@@ -77,6 +78,7 @@ theorem mem_monomialIdeal_forall_of_forall {f : K} (hf : f ∈ R) (hi : ∀ i, f
       · intro a ha b hab i hi'; exact le_trans (ha i hi') (hab i)
   simpa using key Finset.univ
 
+omit [FaithfulSMul k K] [IsLocalRing ↥R] [IsNoetherianRing ↥R] in
 theorem monomialIdeal_subset_spanIn_prod : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.monomialIdeal R C.boundaryEquation {a | ∀ i, 1 ≤ a i} ⊆ spanIn R {∏ i, C.boundaryEquation i} := by
   have hx := boundaryEquation_mem C hS
   unfold Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.monomialIdeal

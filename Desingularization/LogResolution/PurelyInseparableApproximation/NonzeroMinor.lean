@@ -21,6 +21,7 @@ lemma not_hasNonzeroMinor_of_lt {D N : ℕ} (B : Matrix (Fin D) (Fin N) 𝕜) {n
   obtain ⟨a, b, hab, hne⟩ := Function.not_injective_iff.1 this
   exact h (Matrix.det_zero_of_row_eq hne (by ext c; simp [hab]))
 
+omit [NormedField 𝕜] in
 lemma updateCol_submatrix_eq {D N d : ℕ} (B : Matrix (Fin D) (Fin N) 𝕜) (ρ : Fin d → Fin D)
     (σ : Fin d → Fin N) (i : Fin d) (k : Fin N) :
     (B.submatrix ρ σ).updateCol i (fun j => B (ρ j) k) = B.submatrix ρ (Function.update σ i k) := by

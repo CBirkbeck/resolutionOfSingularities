@@ -62,6 +62,7 @@ theorem digit_lt (hinj : Function.Injective ex) (k : Fin r → Fin p) (e : ℕ) 
     rw [Finset.sum_eq_zero (fun j _ => ite_eq_right (h j))]
     exact (Fact.out : p.Prime).pos
 
+omit [Fact (Nat.Prime p)] in
 theorem weight_eq_sum_digit {M : ℕ} (hexM : ∀ j, ex j < M) (k : Fin r → Fin p) :
     weight p ex k = ∑ e ∈ Finset.range M, digit p ex k e * p ^ e := by
   classical

@@ -198,6 +198,7 @@ theorem tendsTo_mul {a b : ℕ → Ω} {y z : Ω} (hy : TendsTo w a y) (hz : Ten
 variable (R : Subring Ω) [IsLocalRing R] [IsNoetherianRing R] (hw : ∀ x : R, w (x : Ω) ≤ 1)
   (hdom : ∀ f : R, f ∈ maximalIdeal R ↔ w (f : Ω) < 1)
 
+omit [IsNoetherianRing ↥R] in
 theorem sub_mem_maximalIdeal_pow (f : AdicCauchySequence (maximalIdeal R) R) {m n : ℕ} (h : m ≤ n) :
     f n - f m ∈ maximalIdeal R ^ m := by
   have h1 := (SModEq.sub_mem).mp (f.property h)
@@ -206,6 +207,7 @@ theorem sub_mem_maximalIdeal_pow (f : AdicCauchySequence (maximalIdeal R) R) {m 
   rw [e]; exact neg_mem h1
 
 include hdom in
+omit [IsNoetherianRing ↥R] in
 theorem span_valuation_lt_one_eq_maximalIdeal : Ideal.span {x : R | w (x : Ω) < 1} = maximalIdeal R := by
   have : {x : R | w (x : Ω) < 1} = (maximalIdeal R : Set R) := by
     ext x; exact (hdom x).symm
@@ -411,6 +413,7 @@ open Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegular
 
 variable (p : ℕ) [Fact p.Prime] (Ω : Type u) [Field Ω] [CharP Ω p] (w : Valuation Ω ℝ≥0)
 
+omit [Fact (Nat.Prime p)] in
 theorem charP_ring {κ : Subfield Ω} {n : ℕ} {τ : Fin n → Ω} (d : RegularLocalChartData p w κ τ) : CharP d.R p := ⟨fun n => by
   rw [← CharP.cast_eq_zero_iff Ω p n]
   constructor
@@ -472,6 +475,7 @@ def ClosureThick : Prop :=
       (∀ f ∈ d.R, f ∈ monomialFractionClosure w ((A₀.map K.val : Subalgebra κ Ω) : Set Ω) d.R.toSubring (fun i => ((d.x i : d.R) : Ω))) →
       ThickLocalUniformization.IsThick p (w.comap (closureSubfield w (K : Set Ω)).subtype)
 
+omit [Fact (Nat.Prime p)] in
 theorem charP_subfield (F : Subfield Ω) : CharP F p := ⟨fun n => by
   rw [← CharP.cast_eq_zero_iff Ω p n]
   constructor
@@ -667,6 +671,7 @@ theorem valuation_le_one_of_isTriviallyValued {κ'' : Subfield Ω} (ht : IsTrivi
   · rw [h, map_zero]; exact zero_le
   · exact (ht b h).le
 
+omit [CharP Ω p] in
 theorem nonempty_ringEquiv_ground {κ : Subfield Ω} {n : ℕ} {τ : Fin n → Ω} (d : RegularLocalChartData p w κ τ)
     (hκ1 : ∀ c : κ, (c : Ω) ≠ 0 → w (c : Ω) = 1) : Nonempty (κ ≃+* d.κ'') := by
   have hle1 : ∀ c : κ, w (c : Ω) ≤ 1 := fun c => by

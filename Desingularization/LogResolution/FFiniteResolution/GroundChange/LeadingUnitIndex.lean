@@ -41,6 +41,7 @@ lemma norm_coeff_pow_le_one {f : MvPowerSeries σ Q} (hf : ∀ I, ‖coeff I f�
     split_ifs <;> simp
   | succ n ih => intro I; rw [pow_succ]; exact norm_coeff_mul_le_one ih hf I
 
+omit [IsUltrametricDist Q] in
 lemma coeff_pow_eq_zero_of_degree_lt {A : MvPowerSeries σ Q} (hA : constantCoeff A = 0) :
     ∀ (n : ℕ) (I : σ →₀ ℕ), I.degree < n → coeff I (A ^ n) = 0 := by
   classical
@@ -73,6 +74,7 @@ lemma add_lt_add_of_lt_of_le {a b c d : mo.syn} (h1 : c < a) (h2 : d ≤ b) : c 
 def IsLeadingUnitIndex (f : MvPowerSeries σ Q) (K : σ →₀ ℕ) : Prop :=
   (∀ I, ‖coeff I f‖ ≤ 1) ∧ ‖coeff K f‖ = 1 ∧ ∀ I, mo.toSyn I < mo.toSyn K → ‖coeff I f‖ < 1
 
+omit [IsUltrametricDist Q] in
 lemma isLeadingUnitIndex_one : IsLeadingUnitIndex mo (1 : MvPowerSeries σ Q) 0 := by
   classical
   refine ⟨fun I => ?_, by rw [coeff_one, ite_eq_left rfl, norm_one], fun I hI => ?_⟩
@@ -134,6 +136,7 @@ lemma isLeadingUnitIndex_pow {A : MvPowerSeries σ Q} {K : σ →₀ ℕ} (hA : 
   | zero => rw [pow_zero, zero_smul]; exact isLeadingUnitIndex_one mo
   | succ n ih => rw [pow_succ, succ_nsmul]; exact isLeadingUnitIndex_mul mo ih hA
 
+omit [IsUltrametricDist Q] in
 lemma constantCoeff_subst_of_constantCoeff_eq_zero {τ : Type} {A : MvPowerSeries τ Q} (hA : constantCoeff A = 0) (g : PowerSeries Q) :
     constantCoeff (PowerSeries.subst A g) = PowerSeries.constantCoeff g := by
   rw [PowerSeries.constantCoeff_subst (PowerSeries.HasSubst.of_constantCoeff_zero hA),

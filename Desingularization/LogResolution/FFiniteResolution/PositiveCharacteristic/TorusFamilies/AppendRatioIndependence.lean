@@ -8,6 +8,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem ratiosAlgIndependent_append_ratio : RatiosAlgIndependentAppendRatio k := by
   intro K _ _ σ β z hz ρ F G F₀ G₀ hR hF₀ hG₀ hbG hbt
   have hloc : IsLocalRing z := isLocalRing_of_isLocalSubalgebra hz

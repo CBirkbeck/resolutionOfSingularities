@@ -8,6 +8,7 @@ namespace Desingularization.SemistableReduction.AdditivePolynomials.GaussPointIs
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] {m : ℕ}
 
+omit [IsUltrametricDist P] in
 lemma isRestricted_coe (q : MvPolynomial (Fin m) P) : Desingularization.NonarchimedeanAnalysis.IsRestricted (q : MvPowerSeries (Fin m) P) := by
   intro ε hε
   refine q.support.finite_toSet.subset fun J hJ => ?_

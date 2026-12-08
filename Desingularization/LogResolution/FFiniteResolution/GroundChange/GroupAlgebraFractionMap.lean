@@ -128,20 +128,24 @@ noncomputable def groupAlgebraHomSource : AddMonoidAlgebra K ℝ →+* A :=
 noncomputable def groupAlgebraHomTarget : AddMonoidAlgebra K ℝ →+* B :=
   AddMonoidAlgebra.liftNCRingHom σ ((Units.coeHom B).comp πB) (fun _ _ => Commute.all _ _)
 
+omit [IsUltrametricDist A] in
 lemma groupAlgebraHomSource_apply (x : AddMonoidAlgebra K ℝ) :
     groupAlgebraHomSource K πA x = ∑ γ ∈ x.coeff.support, ((x.coeff γ : K) : A) * ((πA (Multiplicative.ofAdd γ) : Aˣ) : A) := by
   rfl
 
+omit [IsUltrametricDist A] in
 lemma groupAlgebraHomTarget_apply (x : AddMonoidAlgebra K ℝ) :
     groupAlgebraHomTarget K πB σ x = ∑ γ ∈ x.coeff.support, σ (x.coeff γ) * ((πB (Multiplicative.ofAdd γ) : Bˣ) : B) := by
   rfl
 
+omit [IsUltrametricDist A] in
 lemma groupAlgebraHomSource_single (γ : ℝ) (c : K) :
     groupAlgebraHomSource K πA (AddMonoidAlgebra.single γ c) = (c : A) * ((πA (Multiplicative.ofAdd γ) : Aˣ) : A) := by
   show AddMonoidAlgebra.liftNC _ _ _ = _
   rw [AddMonoidAlgebra.liftNC_single]
   rfl
 
+omit [IsUltrametricDist A] in
 lemma groupAlgebraHomTarget_single (γ : ℝ) (c : K) :
     groupAlgebraHomTarget K πB σ (AddMonoidAlgebra.single γ c) = σ c * ((πB (Multiplicative.ofAdd γ) : Bˣ) : B) := by
   show AddMonoidAlgebra.liftNC _ _ _ = _
@@ -305,6 +309,7 @@ private noncomputable def coeffwiseBasisCoord (i : ι) : MvPolynomial (Fin m) (P
     rw [MvPolynomial.coeff_add_apply, coeff_sum_monomial_coeff (fun c => e.repr c i) (by simp), coeff_sum_monomial_coeff (fun c => e.repr c i) (by simp),
       coeff_sum_monomial_coeff (fun c => e.repr c i) (by simp), MvPolynomial.coeff_add_apply, map_add, Finsupp.add_apply]
 
+omit [DecidableEq ι] in
 private lemma coeff_basisComponent (i : ι) (H : MvPolynomial (Fin m) (Polynomial (SeparableClosure κ))) (μ : Fin m →₀ ℕ) :
     coeff μ (coeffwiseBasisCoord e i H) = e.repr (coeff μ H) i := by
   exact coeff_sum_monomial_coeff (fun c => e.repr c i) (by simp) H μ
@@ -516,6 +521,7 @@ def ExistsGaussGeneratorsOfSeparableExtension : Prop := ForallDescentLevel k p .
       ∀ y ∈ K₂, ∀ ε > 0, ∃ z ∈ Subfield.closure ((F' : Set Y.T.K') ∪ Set.range x''), ‖y - z‖ < ε
 
 set_option maxHeartbeats 1000000 in
+omit [Fact (Nat.Prime p)] in
 theorem existsGaussGeneratorsOfSeparableExtension_of_residueValueBasis [CharP k p] (hResidueValueBasis : ExistsResidueValueBasisOfOrthogonalMonomials.{u} p) (hXL : ExistsGaussLayoutIndependentValues k p) : ExistsGaussGeneratorsOfSeparableExtension k p := by
   intro K P _ _ _ _ _ v G η n t s e' j hj hη hF hsj Y he hjs hjn B K₂ θ hB hcl hsep hK₂ hkap h5
   haveI : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p

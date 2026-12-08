@@ -15,6 +15,7 @@ variable {Q : Type u} [NormedField Q] [IsUltrametricDist Q] [CompleteSpace Q]
 def liftToSubfieldCoeffs (B : Subfield Q) (S : MvPowerSeries σ Q) (h : ∀ I, coeff I S ∈ B) : MvPowerSeries σ B :=
   fun I => ⟨coeff I S, h I⟩
 
+omit [IsUltrametricDist Q] [CompleteSpace Q] [Fintype σ] [LinearOrder σ] in
 lemma coeff_liftToSubfieldCoeffs (B : Subfield Q) (S : MvPowerSeries σ Q) (h : ∀ I, coeff I S ∈ B) (I : σ →₀ ℕ) :
     coeff I (liftToSubfieldCoeffs B S h) = ⟨coeff I S, h I⟩ := rfl
 
@@ -30,11 +31,13 @@ lemma hasBoundedCoeffs_liftToSubfieldCoeffs (B : Subfield Q) {S : MvPowerSeries 
   obtain ⟨C, hC⟩ := hS
   exact ⟨C, fun I => by rw [coeff_liftToSubfieldCoeffs]; exact hC I⟩
 
+omit [IsUltrametricDist Q] [CompleteSpace Q] [Fintype σ] [LinearOrder σ] in
 lemma supNorm_liftToSubfieldCoeffs (B : Subfield Q) {S : MvPowerSeries σ Q} (h : ∀ I, coeff I S ∈ B) :
     Desingularization.NonarchimedeanAnalysis.supNorm (liftToSubfieldCoeffs B S h) = Desingularization.NonarchimedeanAnalysis.supNorm S := by
   unfold Desingularization.NonarchimedeanAnalysis.supNorm
   congr 1
 
+omit [CompleteSpace Q] [Fintype σ] in
 lemma map_subtype_mem_boundedSeriesSubring (B : Subfield Q) (f : {f : MvPowerSeries σ B // HasBoundedCoeffs f}) :
     map B.subtype f.1 ∈ boundedSeriesSubring B := by
   obtain ⟨C, hC⟩ := f.2

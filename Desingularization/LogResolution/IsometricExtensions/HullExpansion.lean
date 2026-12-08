@@ -17,6 +17,7 @@ lemma constantCoeff_subst_of_constantCoeff_eq_zero {σ' : Type} {R : Type u} [Co
   rw [e, subst_add hs, subst_C, map_add, constantCoeff_subst_eq_zero hs h0 (by simp)]
   simp
 
+omit [IsUltrametricDist P] in
 lemma norm_coeff_map_of_isIsometric {Q : Type u} [NormedField Q] {i : P →+* Q} (hi : IsIsometric i) {σ : Type}
     (f : MvPowerSeries σ P) (I : σ →₀ ℕ) : ‖coeff I (map i f)‖ = ‖coeff I f‖ := by
   rw [coeff_map, hi]
@@ -61,6 +62,7 @@ theorem isFiberSystem_expansion (H : Hull η Ψ) (hF : IsFiberSystem B y η Ψ) 
         subst_comp_subst_apply (hasSubst_of_constantCoeff_zero hm0)
           (hasSubst_of_constantCoeff_zero fun s => (hτ0 s).2)]
 
+omit [IsUltrametricDist P] in
 lemma subst_coords_sum_smul_expansion (H : Hull η Ψ) {r : ℕ} (c : Fin r → P) (h : Fin r → L) :
     subst H.hv (∑ s, c s • H.ex (h s)) = ∑ s, c s • Ψ (h s) := by
   have hs := hasSubst_of_constantCoeff_zero H.zero
@@ -92,9 +94,11 @@ noncomputable def mapCoeffs {Q : Type u} [NormedField Q] [Algebra k Q] (i : P �
         MonoidHom.coe_ofClass, RingHom.coe_comp, Function.comp_apply, AlgHom.toRingHom_eq_coe,
         RingHom.coe_coe, AlgHom.commutes, MvPowerSeries.algebraMap_apply, map_C] }
 
+omit [IsUltrametricDist P] in
 lemma mapCoeffs_apply {Q : Type u} [NormedField Q] [Algebra k Q] (i : P →ₐ[k] Q) {σ : Type}
     (ex : L →ₐ[k] MvPowerSeries σ P) (h : L) : mapCoeffs i ex h = map (i : P →+* Q) (ex h) := rfl
 
+omit [IsUltrametricDist P] in
 lemma map_smul {Q : Type u} [NormedField Q] (i : P →+* Q) {σ : Type} (a : P)
     (f : MvPowerSeries σ P) : map i (a • f) = i a • map i f := by
   ext I; simp [coeff_smul]

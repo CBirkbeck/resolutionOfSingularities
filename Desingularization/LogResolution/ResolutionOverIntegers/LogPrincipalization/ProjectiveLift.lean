@@ -15,15 +15,18 @@ noncomputable def liftedBoundaryIdeal (π : IdealSheaf Λ K) : IdealSheaf Λ (Po
   classical
   exact if R ≤ localizationAtKernel s then {x | x ∈ R ∧ x ∈ localizationAtKernel s ∧ residue s x ∈ π (residueImage s R)} else (R : Set (PolynomialFractionField Λ N))
 
+omit [FaithfulSMul Λ K] in
 theorem liftedBoundaryIdeal_of_le {π : IdealSheaf Λ K} {R : Subalgebra Λ (PolynomialFractionField Λ N)} (h : R ≤ localizationAtKernel s) :
     liftedBoundaryIdeal s π R = {x | x ∈ R ∧ x ∈ localizationAtKernel s ∧ residue s x ∈ π (residueImage s R)} := by
   unfold liftedBoundaryIdeal
   rw [ite_eq_left h]
 
+omit [FaithfulSMul Λ K] in
 theorem liftedBoundaryIdeal_of_not_le {π : IdealSheaf Λ K} {R : Subalgebra Λ (PolynomialFractionField Λ N)} (h : ¬ R ≤ localizationAtKernel s) : liftedBoundaryIdeal s π R = (R : Set (PolynomialFractionField Λ N)) := by
   unfold liftedBoundaryIdeal
   rw [ite_eq_right h]
 
+omit [IsDomain Λ] in
 theorem spanIn_eq_of_isUnitIn {L : Type u} [Field L] [Algebra Λ L] {R : Subalgebra Λ L} {S : Set L} (hS : S ⊆ R)
     {g : L} (hg : g ∈ S) (hgU : IsUnitIn R g) : spanIn R S = (R : Set L) := by
   ext x
@@ -41,6 +44,7 @@ theorem spanIn_eq_of_isUnitIn {L : Type u} [Field L] [Algebra Λ L] {R : Subalge
     rw [e]
     exact Submodule.smul_mem _ _ (Submodule.subset_span hg)
 
+omit [FaithfulSMul Λ K] in
 theorem exists_residue_eq_zero_isUnitIn (hB : ChartAxioms Λ) {A R : Subalgebra Λ (PolynomialFractionField Λ N)} (hA : A ≤ localizationAtKernel s) (hR : R ∈ spec A)
     (hRη : ¬ R ≤ localizationAtKernel s) : ∃ g ∈ A, residue s g = 0 ∧ IsUnitIn R g := by
   by_contra hn

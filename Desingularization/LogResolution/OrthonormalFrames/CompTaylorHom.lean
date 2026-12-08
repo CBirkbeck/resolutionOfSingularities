@@ -55,6 +55,7 @@ lemma compTaylorHom_eq_embedding_of_eq_map_generator (h6 : ∀ m (x : Y.T.K'), (
   rw [hβ]
   exact h6 m x hx
 
+omit [IsUltrametricDist P] in
 lemma charP_gaussField [CharP k p] [Fact p.Prime] : CharP G.E p := by
   have : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
   rw [CharP.charP_iff_prime_eq_zero (Fact.out : p.Prime)]

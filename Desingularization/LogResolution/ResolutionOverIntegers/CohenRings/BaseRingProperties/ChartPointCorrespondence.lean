@@ -100,7 +100,9 @@ end
 
 variable {b : Bool} {Co Cs : StrictLogChart p n S}
 
+omit [Fact (Nat.Prime p)] in
 theorem IsTiltRelated.monomial_eq (h : IsTiltRelated b Co Cs) : Co.monomial = Cs.monomial := by cases b <;> (obtain rfl : _ = _ := h; rfl)
+omit [Fact (Nat.Prime p)] in
 theorem IsTiltRelated.symm (h : IsTiltRelated b Co Cs) : IsTiltRelated (!b) Cs Co := by cases b <;> exact h
 theorem AreCorrespondingPoints.symm {jo js : S →+* WittVector p O} (h : AreCorrespondingPoints V b Co Cs jo js) : AreCorrespondingPoints V (!b) Cs Co js jo := by
   cases b <;> exact ⟨h.2.1, h.1, h.2.2⟩

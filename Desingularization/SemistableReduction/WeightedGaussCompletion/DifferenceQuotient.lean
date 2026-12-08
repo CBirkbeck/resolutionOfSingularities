@@ -24,6 +24,7 @@ lemma norm_truncMonomial_le_one {E : Type u} [NormedField E] {σ : Type} [Fintyp
   exact pow_le_one₀ (norm_nonneg _) (hw m)
 
 include hte in
+omit [CharP P p] in
 lemma truncMonomial_map_thetaCoeffField (I : Fin j → Fin p) :
     truncMonomial p (fun m => thetaCoeffField T G G' tay' htl (z m)) I = thetaCoeffField T G G' tay' htl (truncMonomial p z I) := by
   simp [truncMonomial, map_prod, map_pow]

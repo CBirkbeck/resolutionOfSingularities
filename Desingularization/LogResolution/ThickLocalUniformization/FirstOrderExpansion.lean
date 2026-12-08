@@ -15,24 +15,30 @@ theorem norm_add_le_of_norm_le {x y : Ω} {r : ℝ} (hx : ‖x‖ ≤ r) (hy : �
 theorem norm_sum_le_of_forall_norm_le {ι : Type*} (s : Finset ι) (f : ι → Ω) {r : ℝ} (hr : 0 ≤ r) (h : ∀ i ∈ s, ‖f i‖ ≤ r) :
     ‖∑ i ∈ s, f i‖ ≤ r := IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg hr h
 
+omit [IsUltrametricDist Ω] in
 theorem norm_mul_le_mul_of_norm_le {x y : Ω} {r s : ℝ} (hx : ‖x‖ ≤ r) (hy : ‖y‖ ≤ s) : ‖x * y‖ ≤ r * s := by
   rw [norm_mul]; exact mul_le_mul hx hy (norm_nonneg _) ((norm_nonneg _).trans hx)
 
 def CoeffNormLe (c : ℝ) (P : MvPolynomial σ Ω) : Prop := ∀ d, ‖coeff d P‖ ≤ c
 
+omit [IsUltrametricDist Ω] in
 theorem CoeffNormLe.nonneg {c : ℝ} {P : MvPolynomial σ Ω} (h : CoeffNormLe c P) : 0 ≤ c := (norm_nonneg _).trans (h 0)
 
+omit [IsUltrametricDist Ω] in
 theorem CoeffNormLe.mono {c c' : ℝ} {P : MvPolynomial σ Ω} (h : CoeffNormLe c P) (hc : c ≤ c') : CoeffNormLe c' P :=
   fun d => (h d).trans hc
 
+omit [IsUltrametricDist Ω] in
 theorem coeffNormLe_C {c : ℝ} {x : Ω} (h : ‖x‖ ≤ c) : CoeffNormLe c (C x : MvPolynomial σ Ω) := fun d => by
   classical
   rw [coeff_C]; split_ifs
   · exact h
   · rw [norm_zero]; exact (norm_nonneg _).trans h
 
+omit [IsUltrametricDist Ω] in
 theorem coeffNormLe_zero {c : ℝ} (h : 0 ≤ c) : CoeffNormLe c (0 : MvPolynomial σ Ω) := fun d => by simpa using h
 
+omit [IsUltrametricDist Ω] in
 theorem coeffNormLe_X (i : σ) : CoeffNormLe 1 (X i : MvPolynomial σ Ω) := fun d => by
   classical
   rw [coeff_X]; split_ifs <;> simp
@@ -40,6 +46,7 @@ theorem coeffNormLe_X (i : σ) : CoeffNormLe 1 (X i : MvPolynomial σ Ω) := fun
 theorem CoeffNormLe.add {c : ℝ} {P Q : MvPolynomial σ Ω} (h : CoeffNormLe c P) (h' : CoeffNormLe c Q) : CoeffNormLe c (P + Q) := fun d => by
   rw [MvPolynomial.coeff_add_apply]; exact norm_add_le_of_norm_le (h d) (h' d)
 
+omit [IsUltrametricDist Ω] in
 theorem CoeffNormLe.neg {c : ℝ} {P : MvPolynomial σ Ω} (h : CoeffNormLe c P) : CoeffNormLe c (-P) := fun d => by
   rw [MvPolynomial.coeff_neg, norm_neg]; exact h d
 

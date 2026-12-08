@@ -7,6 +7,7 @@ universe u
 
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 
+omit [CharP O p] [PerfectRing O p] in
 theorem rescaleByTeichmuller_C {n : ℕ} (ρ : O) (c : WittVector p O) :
     rescaleByTeichmuller (n := n) ρ (C c) = C c := by
   ext m
@@ -16,10 +17,12 @@ theorem rescaleByTeichmuller_C {n : ℕ} (ρ : O) (c : WittVector p O) :
   · subst hm; simp
   · simp
 
+omit [CharP O p] [PerfectRing O p] in
 theorem apply_C {n : ℕ} (ψ : MvPowerSeries (Fin n) (WittVector p O) →ₐ[WittVector p O] WittVector p O)
     (c : WittVector p O) : ψ (C c) = c := by
   rw [MvPowerSeries.c_eq_algebraMap, AlgHom.commutes]; rfl
 
+omit [CharP O p] [PerfectRing O p] in
 theorem rescaleByTeichmuller_X {n : ℕ} (ρ : O) (i : Fin n) :
     rescaleByTeichmuller ρ (X i : MvPowerSeries (Fin n) (WittVector p O)) = C (WittVector.teichmuller p ρ) * X i := by
   ext m
@@ -52,6 +55,7 @@ noncomputable def divTeichmullerScale {n : ℕ} (t : O) (G : MvPowerSeries (Fin 
     MvPowerSeries (Fin n) (WittVector p O) :=
   fun m => if m = 0 then 0 else (WittVector.teichmuller p t) ^ ((m.sum fun _ k => k) - 1) * coeff m G
 
+omit [CharP O p] [PerfectRing O p] in
 theorem coeff_divTeichmullerScale {n : ℕ} (t : O) (G : MvPowerSeries (Fin n) (WittVector p O)) (m : Fin n →₀ ℕ) :
     coeff m (divTeichmullerScale t G) =
       if m = 0 then 0 else (WittVector.teichmuller p t) ^ ((m.sum fun _ k => k) - 1) * coeff m G :=
@@ -76,6 +80,7 @@ theorem exists_rescaleByTeichmuller_eq_C_mul {n : ℕ} (t : O) (G : MvPowerSerie
       exact h1.trans (Finset.single_le_sum (f := fun j => m j) (fun _ _ => Nat.zero_le _) hi)
     rw [hprod, ← mul_assoc, ← pow_succ', Nat.sub_add_cancel hpos]
 
+omit [CharP O p] [PerfectRing O p] in
 theorem apply_distinguishedPowerSeries {n : ℕ} (ψ : MvPowerSeries (Fin n) (WittVector p O) →ₐ[WittVector p O] WittVector p O)
     (π₀ : O) (h : MvPowerSeries (Fin n) (WittVector p O)) :
     ψ (distinguishedPowerSeries π₀ h) = (p : WittVector p O) - WittVector.teichmuller p π₀ * ψ h := by

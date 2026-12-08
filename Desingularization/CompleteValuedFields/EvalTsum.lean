@@ -34,6 +34,7 @@ end
 section
 variable {σ : Type} [LinearOrder σ] [Finite σ] {P : Type u} [NormedField P] [IsUltrametricDist P]
 
+omit [IsUltrametricDist P] in
 lemma finite_setOf_le_norm_of_norm_le_geometric {t : (σ →₀ ℕ) → P} {C ρ : ℝ} (hρ0 : 0 ≤ ρ) (hρ : ρ < 1)
     (h : ∀ I, ‖t I‖ ≤ C * ρ ^ I.degree) (ε : ℝ) (hε : 0 < ε) : {I | ε ≤ ‖t I‖}.Finite := by
   set C' := max C 0 + 1
@@ -91,6 +92,7 @@ lemma evalTsum_eq (a : σ → P) (f : MvPowerSeries σ P) :
 
 variable [LinearOrder σ] [Finite σ] [IsUltrametricDist P]
 
+omit [LinearOrder σ] [Finite σ] [IsUltrametricDist P] in
 lemma norm_coeff_mul_monomialEval_le {a : σ → P} {ρ : ℝ} (hρ : 0 ≤ ρ) (ha : ∀ m, ‖a m‖ ≤ ρ)
     {f : MvPowerSeries σ P} (hf : HasBoundedCoeffs f) (I : σ →₀ ℕ) :
     ‖coeff I f * monomialEval a I‖ ≤ supNorm f * ρ ^ I.degree := by
@@ -104,6 +106,7 @@ lemma summable_coeff_mul_monomialEval {a : σ → P} (ha : ∀ m, ‖a m‖ < 1)
   obtain ⟨ρ, hρ0, hρ1, hρ⟩ := exists_lt_one_forall_norm_le ha
   exact summable_of_norm_le_geometric hρ0 hρ1 (norm_coeff_mul_monomialEval_le hρ0 hρ hf)
 
+omit [CompleteSpace P] in
 lemma norm_evalTsum_le_supNorm {a : σ → P} (ha : ∀ m, ‖a m‖ ≤ 1) (f : MvPowerSeries σ P) (hf : HasBoundedCoeffs f) :
     ‖evalTsum a f‖ ≤ supNorm f :=
   norm_tsum_le_of_forall_norm_le (supNorm_nonneg _) fun I => by
@@ -115,6 +118,7 @@ lemma evalTsum_add {a : σ → P} (ha : ∀ m, ‖a m‖ < 1) {f g : MvPowerSeri
   simp only [evalTsum_eq, map_add, add_mul]
   exact (summable_coeff_mul_monomialEval ha hf).tsum_add (summable_coeff_mul_monomialEval ha hg)
 
+omit [Finite σ] [IsUltrametricDist P] [CompleteSpace P] in
 lemma evalTsum_C (a : σ → P) (c : P) : evalTsum a (C c) = c := by
   classical
   rw [evalTsum_eq, tsum_eq_single 0 (fun I hI => by simp [coeff_C, hI])]
@@ -126,6 +130,7 @@ lemma evalTsum_one (a : σ → P) : evalTsum a (1 : MvPowerSeries σ P) = 1 := b
 lemma evalTsum_zero (a : σ → P) : evalTsum a (0 : MvPowerSeries σ P) = 0 := by
   simpa using evalTsum_C a (0 : P)
 
+omit [Finite σ] [IsUltrametricDist P] [CompleteSpace P] in
 lemma evalTsum_X (a : σ → P) (m : σ) : evalTsum a (X m : MvPowerSeries σ P) = a m := by
   classical
   rw [evalTsum_eq, tsum_eq_single (Finsupp.single m 1) (fun I hI => by simp [coeff_X, hI])]

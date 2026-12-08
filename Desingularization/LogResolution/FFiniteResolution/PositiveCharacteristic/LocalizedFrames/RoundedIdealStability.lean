@@ -9,6 +9,7 @@ universe u
 namespace SliceConditionOfLowerCodim
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem principalIdeal_pow {K : Type u} [Field K] [Algebra k K] (T : K) (M : ℕ) : (principalIdeal (T ^ M) : IdealSheaf k K) = powIdeal (principalIdeal T) M := by
   funext R
   unfold principalIdeal powIdeal spanIn
@@ -32,6 +33,7 @@ theorem isPrincipalAt_pullbackIdeal_mulIdeal_iff (L : CommutativeAlgebraHypothes
 namespace InductionStepData
 variable {A : LocalizedFrame k} {t W : IdealSheaf k A.K} (D : InductionStepData A t W)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStable_pullbackIdeal (Fm : FamilyProperties k) {J : IdealSheaf k D.B.K} (h : D.B.IsStable J) : D.B'.IsStable (pullbackIdeal D.i' D.B.space J) :=
   (Fm.cubeProperties D.B D.B' D.i' Unit (fun _ => D.T) (fun _ => D.N') D.cube').2.2.2.1 J h
 

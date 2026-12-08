@@ -106,8 +106,10 @@ variable {P : Type u} [NormedField P] [IsUltrametricDist P] {σ : Type} [Fintype
 noncomputable def expVectorOfFin {q : ℕ} (I : σ → Fin q) : σ →₀ ℕ :=
   Finsupp.equivFunOnFinite.symm fun l => (I l : ℕ)
 
+omit [DecidableEq σ] in
 lemma expVectorOfFin_apply {q : ℕ} (I : σ → Fin q) (l : σ) : expVectorOfFin I l = I l := rfl
 
+omit [IsUltrametricDist P] [Fintype σ] in
 lemma prod_finset_X_pow_eq_monomial (n : σ → ℕ) (s : Finset σ) :
     (∏ l ∈ s, (X l : MvPowerSeries σ P) ^ n l) = monomial (∑ l ∈ s, Finsupp.single l (n l)) 1 := by
   induction s using Finset.induction_on with

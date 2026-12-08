@@ -84,6 +84,7 @@ theorem normalizationModel_point_eq_of_isIntegrallyClosed (x' : normalization S)
   rw [hn] at this
   exact eq_of_mem_spec_of_dominates (isLocalSubalgebra_point M _) this (dominates_normalizationModel_point M hNF x')
 
+omit [QuasiSeparatedSpace ↥S] in
 theorem isIntegrallyClosed_sections_of_isIntegrallyClosed_point {U : S.Opens} (hU : IsAffineOpen U) (hne : genericPoint S ∈ U)
     (hV : ∀ x ∈ U, IsIntegrallyClosed (M.point x)) : IsIntegrallyClosed Γ(S, U) := by
   have : Nonempty U := ⟨⟨_, hne⟩⟩

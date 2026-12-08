@@ -10,11 +10,13 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem hasTaylorFamily_congr {K : Type u} [Field K] [Algebra k K] {π π' : IdealSheaf k K} {R : Subalgebra k K}
     (h : π R = π' R) (P : ∀ σ : Type, (K → MvPowerSeries σ K) → Prop) : HasTaylorFamily π R P ↔ HasTaylorFamily π' R P := by
   unfold HasTaylorFamily
   rw [h]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem powIdeal_zero {K : Type u} [Field K] [Algebra k K] (I : IdealSheaf k K) : powIdeal I 0 = fun (R : Subalgebra k K) => (R : Set K) := by
   funext R
   ext x
@@ -45,12 +47,14 @@ theorem modelControlsIdealAt_iff_isDominatedAt_of_isLocalization (L : Commutativ
     have hR := (hc R).2 ⟨h1, h2⟩
     exact ⟨R, hR.1, h2, (key R hR).2 h3⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isCenterOnModel_congr_of_isCenterOnModel (C : OrderCalculus k) {K : Type u} [Field K] [Algebra k K] {j j' : ℕ} {F₁ : TorusVarietyWithBoundary k K j} {F₂ : TorusVarietyWithBoundary k K j'}
     {s₁ s₂ : IdealSheaf k K} {w : SeminormPoint k K} {R : Subalgebra k K} (h₁ : F₁.IsAdmissibleIdeal F₁.X s₁) (hw₁ : w ∈ F₁.tube F₁.X)
     (h₂ : F₂.IsAdmissibleIdeal F₂.X s₂) (hw₂ : w ∈ F₂.tube F₂.X) (c₁ : IsCenterOnBlowup F₁ s₁ w R) (c₂ : IsCenterOnBlowup F₂ s₂ w R) :
     ∀ R', IsCenterOnBlowup F₁ s₁ w R' ↔ IsCenterOnBlowup F₂ s₂ w R' := fun R' =>
   ⟨fun h => (C.cn.ex h₁ hw₁).unique c₁ h ▸ c₂, fun h => (C.cn.ex h₂ hw₂).unique c₂ h ▸ c₁⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isPrincipalAt_pullback_of_mem_normalizedBlowup (L : CommutativeAlgebraHypotheses k) {A : LocalizedFrame k} {s : IdealSheaf k A.K} (hs : A.F.IsAdmissibleIdeal A.space s) {R} (hR : R ∈ normalizedBlowup A.space s) :
     IsPrincipalAt (pullback A.space s) R :=
   (L.normalizedBlowup.var A.F.var hs.1).2.2.1 R hR
@@ -79,6 +83,7 @@ theorem exists_isLogRegular_isPrincipalAt_of_isDominatedAt (L : CommutativeAlgeb
   obtain ⟨g₁, eq, -⟩ := C.lb.good A.pp h₀.1 h₁.1 hw c₀ c₁ g₀ lb
   exact ⟨R₁, c₂, c₁, g₁, pE, pe, eq⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem idealNorm_powMulBoundaryPow (L : CommutativeAlgebraHypotheses k) {A : LocalizedFrame k} {a : IdealSheaf k A.K} (ha : IsCoherentIdeal A.space a) {w : A.Point} (hw : w ∈ A.F.normalizedTube) (N U : ℕ) :
     A.idealNorm (powMulBoundaryPow A.F a N U) w = A.idealNorm a w ^ N * Real.exp (-1) ^ U := by
   have ce := hw.1.2.2

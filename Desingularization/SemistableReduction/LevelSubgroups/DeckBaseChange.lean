@@ -13,6 +13,7 @@ lemma evalAt_zero_map [CompleteSpace P] [CompleteSpace Q] (f : Desingularization
     Desingularization.NonarchimedeanAnalysis.evalTsum (0 : Fin j → Q) (map i f) = i (Desingularization.NonarchimedeanAnalysis.evalTsum 0 f) := by
   rw [eval_zero_eq_constantCoeff, eval_zero_eq_constantCoeff, constantCoeff_map]
 
+omit [IsUltrametricDist P] [IsUltrametricDist Q] in
 lemma norm_pi_map_eq (hi : ∀ x, ‖i x‖ = ‖x‖) (y : Fin j → P) : ‖fun m => i (y m)‖ = ‖y‖ := by
   apply le_antisymm
   · exact (pi_norm_le_iff_of_nonneg (norm_nonneg _)).2 fun m => by
@@ -54,6 +55,7 @@ theorem isDeckTransformation_map (hA : HasAnalyticFrames S hj) {δ : Fin j → D
           congr 1; exact funext e
       _ ≤ _ := tensorSupNorm_comp_map_le hi hM hΦ honto hsph hontoQ hA hσ _ (fun l => isBounded_comp hDA (hc l)) _
 
+omit [Infinite (IsLocalRing.ResidueField ↥(PolydiscSeriesComposition.ringOfIntegers P))] [Infinite (IsLocalRing.ResidueField ↥(PolydiscSeriesComposition.ringOfIntegers Q))] in
 lemma exists_sameFiberNorm_zero_of_baseChange (hac : IsAlgClosed P) (hFZ : Desingularization.NonarchimedeanAnalysis.FiniteSeparableCommonZeros.{u}) (hJ : Desingularization.NonarchimedeanAnalysis.Polydisc.HasConstantNorm (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian (baseMap S hj)))
     {z : Fin j → Q} (hz : HasSameFiberSupNorms S' hj 0 z) :
     ∃ y : Fin j → P, z = (fun m => i (y m)) ∧ HasSameFiberSupNorms S hj 0 y := by

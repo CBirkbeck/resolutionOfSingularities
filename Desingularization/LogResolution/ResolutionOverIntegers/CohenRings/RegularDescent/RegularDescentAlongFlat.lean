@@ -152,6 +152,7 @@ theorem getElem_not_mem_take_of_nodup {α : Type*} {l : List α} (hl : l.Nodup) 
   have := (List.Nodup.getElem_inj_iff hl).1 hkj
   omega
 
+omit [Fact (Nat.Prime p)] in
 theorem ofList_cons_map_coord_eq_primeCoordinateIdeal (C : StrictLogChart p n S) (l : List (Fin n)) :
     Ideal.ofList ((p : S) :: l.map C.coord) = primeCoordinateIdeal C l.toFinset := by
   classical

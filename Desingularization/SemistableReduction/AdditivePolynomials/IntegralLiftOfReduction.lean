@@ -87,6 +87,7 @@ lemma mvPolynomial_ext_of_map_evalRingHom_eq {P Q : MvPolynomial (Fin m) Rg} (h 
   have := congrArg (coeff α) (h n)
   simpa [coeff_map] using this
 
+omit [∀ n, IsUltrametricDist (H n)] [IsUltrametricDist K] in
 lemma map_evalRingHom_map_valuationRingToSubring (hc : IsGrowthUltralimit H t U K Rg π) (T : ∀ n, E →+* H n) (hT : ∀ n x, ‖T n x‖ = ‖x‖)
     (n : ℕ) (P : MvPolynomial (Fin m) (normValuationSubring E)) :
     map (evalRingHom Rg n) (map (valuationRingToSubring hc T hT) P) = map (T n) (map (normValuationSubring E).subtype P) := by

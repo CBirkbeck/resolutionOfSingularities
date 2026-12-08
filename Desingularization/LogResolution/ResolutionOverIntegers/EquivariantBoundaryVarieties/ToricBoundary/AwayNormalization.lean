@@ -8,6 +8,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Desing
 universe u
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem le_normalization (A : Subalgebra k K) : A ≤ normalization A := fun x hx =>
   Algebra.subset_adjoin (show IsIntegral A x from (isIntegral_algebraMap : IsIntegral A (algebraMap A K ⟨x, hx⟩)))
 

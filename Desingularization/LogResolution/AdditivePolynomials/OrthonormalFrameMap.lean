@@ -57,7 +57,7 @@ lemma supNorm_sum_comp_mul_le_one {r r' : ℕ} {h : Fin r → S.M} {A : Matrix (
       · rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_zero]; exact zero_le_one
   rw [h2, h3] at h1; linarith
 
-omit [CompleteSpace Q] [IsUltrametricDist Q] [Algebra k Q] in
+omit [CompleteSpace Q] [IsUltrametricDist Q] [Algebra k Q] [Infinite (IsLocalRing.ResidueField ↥(PolydiscSeriesComposition.ringOfIntegers P))] in
 lemma liftCombination_single_sub_sum_mul_eq_zero {r r' : ℕ} {h : Fin r → S.M} {A : Matrix (Fin r') (Fin r) (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)}
     {B : Matrix (Fin r) (Fin r') (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)} (hid : ∀ l, S.Φ (h l) = ∑ a, baseToAll hj (B l a) * ∑ l', baseToAll hj (A a l') * S.Φ (h l'))
     (k0 : Fin r) :
@@ -68,6 +68,7 @@ lemma liftCombination_single_sub_sum_mul_eq_zero {r r' : ℕ} {h : Fin r → S.M
   have e2 := liftCombination_sum_mul (S := S) (hj := hj) (fun a => B k0 a) (fun a l => A a l) h
   rw [e1, e2, hid k0]; rfl
 
+omit [CompleteSpace Q] in
 lemma supNorm_sum_le {σ : Type} {ι : Type*} (s : Finset ι) {F : ι → MvPowerSeries σ Q} (hF : ∀ a, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (F a))
     {C' : ℝ} (hC : 0 ≤ C') (h : ∀ a, Desingularization.NonarchimedeanAnalysis.supNorm (F a) ≤ C') : Desingularization.NonarchimedeanAnalysis.supNorm (∑ a ∈ s, F a) ≤ C' := by
   apply Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le hC; intro I; rw [map_sum]

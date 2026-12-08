@@ -9,20 +9,25 @@ namespace AffineCharts
 section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem mem_spanIn_of_mem {R : Subalgebra k K} {X : Set K} {z : K} (hz : z ∈ X) : z ∈ spanIn R X :=
   Submodule.subset_span hz
 
+omit [FaithfulSMul k K] in
 theorem mul_mem_spanIn {R : Subalgebra k K} {X : Set K} {r z : K} (hr : r ∈ R) (hz : z ∈ spanIn R X) :
     r * z ∈ spanIn R X :=
   Submodule.smul_mem (Submodule.span R X) (⟨r, hr⟩ : R) hz
 
+omit [FaithfulSMul k K] in
 theorem add_mem_spanIn {R : Subalgebra k K} {X : Set K} {y z : K} (hy : y ∈ spanIn R X)
     (hz : z ∈ spanIn R X) : y + z ∈ spanIn R X :=
   Submodule.add_mem (Submodule.span R X) hy hz
 
+omit [FaithfulSMul k K] in
 theorem zero_mem_spanIn {R : Subalgebra k K} {X : Set K} : (0 : K) ∈ spanIn R X :=
   Submodule.zero_mem (Submodule.span R X)
 
+omit [FaithfulSMul k K] in
 theorem spanIn_subset_of_subset {R : Subalgebra k K} {X Y : Set K} (h : X ⊆ spanIn R Y) : spanIn R X ⊆ spanIn R Y :=
   Submodule.span_le.2 h
 
@@ -37,6 +42,7 @@ end
 
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] {S : Scheme.{u}} [IsIntegral S] (M : FunctionFieldModel S k K)
 
+omit [IsIntegral S] in
 theorem exists_affineOpen_mem_le {U : S.Opens} {x : S} (hx : x ∈ U) : ∃ W : S.affineOpens, x ∈ (W : S.Opens) ∧ (W : S.Opens) ≤ U := by
   obtain ⟨_, ⟨W, hW, rfl⟩, hxW, hWU⟩ :=
     S.isBasis_affineOpens.exists_subset_of_mem_open hx U.isOpen

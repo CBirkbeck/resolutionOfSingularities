@@ -12,6 +12,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem unitMemOfCodimZero_of_ballProperties (hGaussPointExistsUnique : GlobalPresentations.GaussPointExistsUnique k) (hGO : GlobalPresentations.GoodLocusIsOpen k) (hCR : Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.RankCodimOfCodimLE k)
     (hR0 : Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.MaximalIdealMonomialOfCodimZero k) (hGD : BallFamilies.GoodnessDescendsFromGenericTranslate k) (hGam : BallFamilies.GaussPointProperties k) (hChF : BallFamilies.ChainProperties k)
     (hSer : BallFamilies.PowerSeriesMapProperties k) (hKeep : BallFamilies.PreservationProperties k) (hBall : BallFamilies.BallTranslationProperties k) (hBase : BirationalSubalgebras.SubalgebraSpecProperties k)

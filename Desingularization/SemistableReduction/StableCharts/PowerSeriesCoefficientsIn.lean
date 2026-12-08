@@ -41,6 +41,7 @@ theorem apply_aeval_mem_powerSeriesCoeffsIn (U : Subalgebra k Ω) (τ : K →ₐ
   | add p q hp hq => rw [map_add, map_add]; exact add_mem hp hq
   | mul_X p i hp => rw [map_mul, map_mul, MvPolynomial.aeval_X]; exact mul_mem hp (hτt i)
 
+omit [IsUltrametricDist Ω] in
 theorem eval_mem_powerSeriesCoeffsIn (U : Subalgebra k Ω) (P : Polynomial (PowerSeries K)) (hP : ∀ i, P.coeff i ∈ powerSeriesCoeffsIn U)
     (x : PowerSeries K) (hx : x ∈ powerSeriesCoeffsIn U) : P.eval x ∈ powerSeriesCoeffsIn U := by
   rw [Polynomial.eval_eq_sum_range]

@@ -53,6 +53,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   exact Ideal.add_mem _ (Ideal.subset_span (Set.mem_insert_of_mem _ rfl))
     (Ideal.mul_mem_right _ _ (monomial_mem_span_of_corresponds V hc))
 
+omit [CharP O p] [PerfectRing O p] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.PolynomialCorrespondence.coord_ne_zero_of_boundaryMonomialAt_ne_zero {C : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S} {τ : S →+* O} (h : boundaryMonomialAt C τ ≠ 0) {i : Fin n}
     (hi : i ∈ C.xs) : τ (C.coord i) ≠ 0 := fun h0 => h (by
   unfold boundaryMonomialAt

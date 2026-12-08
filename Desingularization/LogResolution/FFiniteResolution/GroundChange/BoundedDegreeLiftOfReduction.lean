@@ -157,6 +157,7 @@ theorem isReduction_rename_finCast {m m' : ℕ} (h : m = m') (Q : MvPolynomial (
   rw [hc, MvPolynomial.rename_id, MvPolynomial.rename_id]
   exact hR
 
+omit [IsUltrametricDist E] in
 lemma isRestricted_coe (Q : MvPolynomial σ E) : Desingularization.NonarchimedeanAnalysis.IsRestricted (Q : MvPowerSeries σ E) := by
   classical
   intro δ hδ

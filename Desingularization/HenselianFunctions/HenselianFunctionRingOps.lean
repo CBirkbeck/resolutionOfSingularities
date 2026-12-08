@@ -103,6 +103,7 @@ theorem norm_eval₂_le_one_and_sub_lt_one {σ : Type*} (π : A →+* F) (hπ : 
     · rw [norm_mul]
       exact lt_of_le_of_lt (mul_le_of_le_one_left (norm_nonneg _) hp.1) (h i)
 
+omit [IsUltrametricDist F] in
 theorem eval₂_map_eq_aeval {σ : Type*} (π : A →+* F) (y₀ : σ → A) (z : MvPolynomial σ A) :
     eval₂ π (fun i => π (y₀ i)) z = π (aeval y₀ z) := by
   rw [aeval_def, eval₂_comp_left π (algebraMap A A) y₀ z]
@@ -129,6 +130,7 @@ theorem henselianFunctionRingOps_of_completeSpace [CompleteSpace F] : HenselianF
   ⟨isHenselianFunctionWithResidue_apply, fun _ _ _ _ hf hg => ⟨isHenselianFunctionWithResidue_add hf hg, isHenselianFunctionWithResidue_mul hf hg, isHenselianFunctionWithResidue_neg hf⟩, fun _ _ _ hf h => isHenselianFunctionWithResidue_of_sub_mem hf h,
     fun _ _ _ hf h => isHenselianFunctionWithResidue_congr hf h, fun _ _ hf π hπ => norm_sub_lt_one_and_norm_le_one hf π hπ, fun _ _ _ hf hu => isHenselianFunctionWithResidue_inv hf hu⟩
 
+omit [IsUltrametricDist F] in
 theorem isHenselianFunctionWithResidue_eval₂ {B : Type u} [CommRing B] (T : (A →+* F) → (B →+* F)) (τ : B →+* A ⧸ I)
     (hT : ∀ b a, Ideal.Quotient.mk I a = τ b → IsHenselianFunctionWithResidue I (fun π => T π b) a)
     {σ : Type*} (y : (A →+* F) → σ → F) (y₀ : σ → A) (hy : ∀ l, IsHenselianFunctionWithResidue I (fun π => y π l) (y₀ l))

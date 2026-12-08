@@ -7,6 +7,7 @@ namespace Desingularization.SemistableReduction.FormalFlows.CoefficientChartSeri
 
 variable {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω]
 
+omit [IsUltrametricDist Ω] in
 theorem summable_norm_mul_pow {a : ℕ → Ω} {ζ : Ω} (ha : ∀ e, ‖a e‖ ≤ 1) (hζ : ‖ζ‖ < 1) :
     Summable fun e => ‖a e * ζ ^ e‖ := by
   refine Summable.of_nonneg_of_le (fun _ => norm_nonneg _) (fun e => ?_)

@@ -23,9 +23,11 @@ noncomputable def reductionOfSpanOfFirst (h : ℕ → L) (l : ℕ) : Submodule (
     have hc : ‖(c0 : P)‖ ≤ 1 := mem_normValuationSubring_iff.1 c0.2
     exact ⟨(c0 : P) • x, Submodule.smul_mem _ _ hx, coeffsNormLeOne_smul hc hxi, reduction_smul hc hxi⟩
 
+omit [IsUltrametricDist P] in
 lemma spanOfFirst_le_tensorSpan (h : ℕ → L) (l : ℕ) : spanOfFirst Ψ h l ≤ tensorSpan Ψ :=
   Submodule.span_mono (by rintro _ ⟨i, _, rfl⟩; exact ⟨h i, rfl⟩)
 
+omit [IsUltrametricDist P] in
 lemma spanOfFirst_mono (h : ℕ → L) {l l' : ℕ} (hl : l ≤ l') : spanOfFirst Ψ h l ≤ spanOfFirst Ψ h l' :=
   Submodule.span_mono (Set.image_mono (Set.Iio_subset_Iio hl))
 
@@ -48,6 +50,7 @@ lemma reductionOfSpanOfFirst_zero (h : ℕ → L) : reductionOfSpanOfFirst Ψ h 
   rw [this, reduction_zero]
   exact Submodule.zero_mem _
 
+omit [IsUltrametricDist P] in
 lemma exists_smul_add_of_mem_spanOfFirst_succ (h : ℕ → L) (l : ℕ) {x : MvPowerSeries (Fin m) P} (hx : x ∈ spanOfFirst Ψ h (l + 1)) :
     ∃ β : P, ∃ x' ∈ spanOfFirst Ψ h l, x = β • Ψ (h l) + x' := by
   have e : (fun i => Ψ (h i)) '' Set.Iio (l + 1) =

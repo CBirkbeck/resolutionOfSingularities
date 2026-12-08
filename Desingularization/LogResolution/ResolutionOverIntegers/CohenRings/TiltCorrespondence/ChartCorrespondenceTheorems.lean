@@ -131,6 +131,7 @@ theorem existsUntiltPointOfLiftOfBoundaryParameters : Desingularization.LogResol
 theorem existsChartLiftOfUntiltPoint : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.ExistsChartLiftOfUntiltPoint V Λ K κ Kb hB :=
   Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.existsChartLiftOfUntiltPoint_of_frobeniusLiftBase V Λ K κ Kb hB
 
+omit [IsLocalRing Λ] [CharP κ p] in
 theorem existsTiltPointOfChartPoint : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.ExistsTiltPointOfChartPoint V Λ K κ Kb := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.existsTiltPointOfChartPoint V Λ K κ Kb
 
 end

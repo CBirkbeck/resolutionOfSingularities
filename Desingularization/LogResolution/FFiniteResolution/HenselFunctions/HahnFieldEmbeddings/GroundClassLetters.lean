@@ -16,6 +16,7 @@ variable {k K : Type u} [Field k] [Field K] [Algebra k K] {v : Valuation K ℝ�
 def PreservesGroundClass {e : ℕ} (ℓ : ParametrizedPointMap k v F e) : Prop :=
   ∀ P s, IsIsometricPoint v P → (∀ i, ‖s i‖ ≤ 1) → Desingularization.AbsorbingWords.SameGraded P (ℓ.act P s)
 
+omit [IsUltrametricDist F] in
 theorem norm_restrictPoint_le_one {P : K →ₐ[k] F} (hP : IsIsometricPoint v P) (r : v.integer) : ‖restrictPoint P v.integer r‖ ≤ 1 := by
   have : ‖P (r : K)‖₊ ≤ 1 := (hP r).trans_le r.2
   exact this
@@ -24,6 +25,7 @@ theorem isAdmissible_evalPoint_restrictPoint {e : ℕ} {P : K →ₐ[k] F} (hP :
     Desingularization.HenselianFunctions.IsAdmissible (Desingularization.HenselianFunctions.maximalIdealMvPolynomial v v.integer e) (Desingularization.HenselianFunctions.evalPoint (restrictPoint P v.integer) s) :=
   Desingularization.HenselianFunctions.Overconvergence.isAdmissible_evalPoint v v.integer le_rfl (restrictPoint P v.integer) (fun r => hP r) s hs
 
+omit [IsUltrametricDist F] in
 theorem isIsometricPoint_of_norm_eq {P Q : K →ₐ[k] F} (hP : IsIsometricPoint v P) (h : ∀ f, ‖Q f‖ = ‖P f‖) : IsIsometricPoint v Q :=
   fun f => by rw [← hP f]; exact NNReal.eq (by simpa using h f)
 
@@ -40,14 +42,17 @@ theorem rename_mem_maximalIdealMvPolynomial {a n : ℕ} (σ : Fin a → Fin n) (
     exact Ideal.subset_span ⟨r, hr, rfl⟩
   exact this hq
 
+omit [IsUltrametricDist F] in
 theorem evalPoint_comp_rename {R : Type u} [CommRing R] {a n : ℕ} (Q : R →+* F) (s : Fin n → F)
     (σ : Fin a → Fin n) :
     (Desingularization.HenselianFunctions.evalPoint Q s).comp (rename σ : MvPolynomial (Fin a) R →ₐ[R] _).toRingHom = Desingularization.HenselianFunctions.evalPoint Q (fun i => s (σ i)) := by
   ext <;> simp [Desingularization.HenselianFunctions.evalPoint]
 
+omit [IsUltrametricDist F] in
 theorem groundField_toSubring_le_integer {e : ℕ} (ℓ : ParametrizedPointMap k v F e) : ℓ.gr.toSubring ≤ v.integer :=
   fun c hc => (Valuation.mem_integer_iff _ _).2 (ℓ.gr_ok.2 c hc)
 
+omit [IsUltrametricDist F] in
 theorem isPresentedFunctionWithResidue_rename {γ : Subfield K} (hle : γ.toSubring ≤ v.integer) {a n : ℕ} (σ : Fin a → Fin n)
     {g : (MvPolynomial (Fin a) v.integer →+* F) → F} {c : MvPolynomial (Fin a) v.integer}
     (hg : IsPresentedFunctionWithResidue (groundPolynomial γ v.integer a) (Desingularization.HenselianFunctions.maximalIdealMvPolynomial v v.integer a) g c) :

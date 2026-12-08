@@ -43,6 +43,7 @@ theorem norm_eq_one_of_norm_sub_lt_one {x y : Ω} (hx : ‖x‖ = 1) (h : ‖y -
 
 abbrev normLtOneIdeal (R : Subalgebra k Ω) : Ideal R := Ideal.span {f : R | ‖(f : Ω)‖ < 1}
 
+omit [IsUltrametricDist Ω] in
 theorem mem_normLtOneIdeal {R : Subalgebra k Ω} {a : R} (ha : ‖(a : Ω)‖ < 1) : a ∈ normLtOneIdeal R := Ideal.subset_span ha
 
 theorem norm_lt_one_of_mem_normLtOneIdeal {R : Subalgebra k Ω} (π : R →+* Ω) (h1 : ∀ f, ‖π f‖ ≤ 1)

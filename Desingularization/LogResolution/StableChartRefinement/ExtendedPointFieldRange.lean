@@ -8,6 +8,7 @@ namespace MonomialElements
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 variable {κg : Subfield Ω}
 
+omit [IsUltrametricDist Ω] in
 theorem mem_adjoinTuple_iff {L : IntermediateField k Ω} {m : ℕ} {b : Fin m → Ω} {x : Ω} :
     x ∈ adjoinTuple L b ↔ x ∈ adjoin L (Set.range b) := by
   rw [adjoinTuple, ← restrictScalars_adjoin_eq_sup]; rfl

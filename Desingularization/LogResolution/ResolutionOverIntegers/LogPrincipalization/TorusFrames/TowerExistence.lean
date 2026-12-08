@@ -27,6 +27,7 @@ theorem isLocalSubalgebra_of_isOpenSubspace {V W : PointSpace Λ K} (h : IsOpenS
   obtain ⟨A, -, hRA, -⟩ := h.2 R hR
   exact (NormalAffineChart.mem_spec_iff.1 hRA).1
 
+omit [FaithfulSMul Λ K] in
 theorem exists_dominates_of_mem_normalizedBlowup {W : PointSpace Λ K} {J : IdealSheaf Λ K} {S : Subalgebra Λ K} (h : S ∈ normalizedBlowup W J) :
     ∃ R ∈ W, Dominates S R := by
   obtain ⟨R, hR, _, _, _, _, _, _, hd⟩ := h

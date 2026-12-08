@@ -4,6 +4,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Submod
 universe u
 variable {k : Type u} [CommRing k] {K : Type u} [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem subset_idealIntegralClosure (R : Subalgebra k K) (I : Set K) : I ⊆ idealIntegralClosure R I := fun f hf =>
   ⟨1, fun i => if i = 1 then -f else 0, one_pos, fun i => by
     by_cases h : i = 1

@@ -72,6 +72,7 @@ theorem isAffineModel_of_fg {K : IntermediateField k Ω} {B : Subalgebra k Ω} (
   ⟨hfg, fun f hf => normValuation_le_one_iff.2 (hle f hf), fun f => ⟨fun h => hK h, by
     rintro ⟨g, hg, h, hh, rfl⟩; exact div_mem (hBK hg) (hBK hh)⟩⟩
 
+omit [IsUltrametricDist Ω] in
 theorem isSeparable_of_le {F F' : IntermediateField k Ω} (h : F ≤ F') {x : Ω} (hx : IsSeparable F x) : IsSeparable F' x := by
   let i : F →+* F' := (IntermediateField.inclusion h).toRingHom
   have hq : ((minpoly F x).map i).Separable := Polynomial.Separable.map (show (minpoly F x).Separable from hx)
@@ -81,6 +82,7 @@ theorem isSeparable_of_le {F F' : IntermediateField k Ω} (h : F ≤ F') {x : Ω
     rw [hc, ← Polynomial.aeval_def, minpoly.aeval]
   exact hq.of_dvd (minpoly.dvd _ _ h0)
 
+omit [IsUltrametricDist Ω] in
 theorem isSeparable_of_mem {F : IntermediateField k Ω} {x : Ω} (hx : x ∈ F) : IsSeparable F x := by
   have := isSeparable_algebraMap (F := F) (K := Ω) ⟨x, hx⟩
   exact this

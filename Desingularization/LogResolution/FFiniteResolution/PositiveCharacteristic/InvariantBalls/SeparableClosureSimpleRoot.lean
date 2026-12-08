@@ -8,6 +8,7 @@ universe u
 section
 variable {k A : Type u} [Field k] [CommRing A] [IsDomain A] [Algebra k A] (B : Subalgebra k A)
 
+omit [IsDomain A] in
 theorem algebraMap_fractionRing_injective : Function.Injective (algebraMap B (FractionRing A)) := by
   have : (algebraMap B (FractionRing A)) = (algebraMap A (FractionRing A)).comp (algebraMap B A) := by
     ext b; exact IsScalarTower.algebraMap_apply B A (FractionRing A) b

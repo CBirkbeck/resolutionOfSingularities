@@ -50,6 +50,7 @@ noncomputable def mulPthPowersField : IntermediateField k N :=
     rw [e]
     exact mul_mem_span_pthPowers p B (pow_mem_span_pthPowers p B hx _) (Submodule.subset_span ⟨x⁻¹, rfl⟩)
 
+omit [CharP N p] in
 lemma mem_mulPthPowersField_iff_mem_span {x : N} : x ∈ mulPthPowersField p B ↔ x ∈ Submodule.span B (pthPowers (N := N) p) := Iff.rfl
 
 lemma le_mulPthPowersField : B ≤ mulPthPowersField p B := fun b hb => by
@@ -58,6 +59,7 @@ lemma le_mulPthPowersField : B ≤ mulPthPowersField p B := fun b hb => by
     Submodule.smul_mem _ _ (one_mem_span_pthPowers p B)
   rwa [Algebra.smul_def, mul_one] at this
 
+omit [CharP N p] in
 lemma pow_mem_mulPthPowersField (x : N) : x ^ p ∈ mulPthPowersField p B := Submodule.subset_span ⟨x, rfl⟩
 
 lemma exists_sum_mul_pow_of_mem_mulPthPowersField {f : N} (hf : f ∈ mulPthPowersField p B) :

@@ -70,6 +70,7 @@ lemma sub_succ_mem_pow (s : AdicCauchySequence I A) (n : ℕ) : s n - s (n + 1) 
   rw [SModEq.sub_mem] at this
   simpa using this
 
+omit [CompleteSpace F] in
 lemma cauchySeq_comp_of_isAdmissible (π : A →+* F) (hπ : IsAdmissible I π) (hfg : I.FG) (s : AdicCauchySequence I A) :
     CauchySeq (fun n => π (s n)) := by
   obtain ⟨θ, _, h1, hb⟩ := exists_norm_le_pow_of_mem_pow I hfg π hπ

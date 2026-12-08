@@ -70,6 +70,7 @@ end
 section
 variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P]
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma evalTsum_zero (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : Desingularization.NonarchimedeanAnalysis.evalTsum (fun _ => (0 : P)) f = constantCoeff f := by
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_eq, tsum_eq_single 0]
   · rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval_zero, mul_one, coeff_zero_eq_constantCoeff_apply]
@@ -137,6 +138,7 @@ theorem jacobian_comp {ρ : ℝ} {τ : Fin j → Desingularization.Nonarchimedea
   rw [AlgHom.map_det]
   rfl
 
+omit [CompleteSpace P] in
 lemma hasBoundedCoeffs_jacobian {σ' : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hσ : ∀ a, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (σ' a)) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian σ') := by
   unfold Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian
   rw [Matrix.det_apply]
@@ -147,6 +149,7 @@ lemma hasBoundedCoeffs_jacobian {σ' : Fin j → Desingularization.Nonarchimedea
     · rw [Units.neg_smul, one_smul]
       exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_neg (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_prod _ _ fun a _ => Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_formalPartialDeriv (hσ _) _)
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma supNorm_of_hasConstantNorm {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.Polydisc.HasConstantNorm f) : Desingularization.NonarchimedeanAnalysis.supNorm f = ‖constantCoeff f‖ :=
   le_antisymm (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le (norm_nonneg _) hf.2) (by
     rw [← coeff_zero_eq_constantCoeff_apply]

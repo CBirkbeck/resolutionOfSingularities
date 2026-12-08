@@ -10,6 +10,7 @@ variable {Λ K : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [FaithfulSMul Λ
   {Q : AddSubmonoid (Fin r → ℤ)} {e : Fin r → Kˣ} {α : Fin r → ℤ} (T : SubalgebraToricChart p A Q e α) (P : Ideal A) [P.IsPrime]
   (z : Ideal T.S) [z.IsPrime]
 
+omit [P.IsPrime] in
 theorem exists_sub_mem_maximalIdeal_sq (hBoundaryPrime : IsBoundaryPrime T.T z) [IsLocalRing (LocalizationQuotient z T.T.definingElement)] (φ : localizationAt A P →+* LocalizationQuotient z T.T.definingElement) [IsLocalHom φ]
     (hcomp : ∀ (a : A) (ha : (a : K) ∈ localizationAt A P) (s : T.S), T.O.ι a = Ideal.Quotient.mk _ s →
       φ ⟨a, ha⟩ = Ideal.Quotient.mk _ (algebraMap T.S (LocalizationAt z) s))

@@ -33,6 +33,7 @@ theorem summable_of_norm_le_mul_pow_degree {θ C : ℝ} (h0 : 0 ≤ θ) (h1 : θ
   rw [mul_zero] at h
   exact squeeze_zero_norm hf h
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 theorem norm_prod_pow_le_pow_sum {θ : ℝ} (z : Fin n → Ω) (hz : ∀ i, ‖z i‖ ≤ θ) (d : Fin n →₀ ℕ) :
     ‖∏ i, z i ^ d i‖ ≤ θ ^ (∑ i, d i) := by
   rw [norm_prod, ← Finset.prod_pow_eq_pow_sum]

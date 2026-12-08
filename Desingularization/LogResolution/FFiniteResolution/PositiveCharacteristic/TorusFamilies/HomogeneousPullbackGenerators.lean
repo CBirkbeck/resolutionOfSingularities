@@ -36,6 +36,7 @@ end
 
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_finite_homogeneous_isGeneratedOn_pullback (hI : IdealSheafProperties k) {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {μ : B.K} {Ξ : IdealSheaf k B.K}
     {G : TorusGrading k B.K 1} (hG : ∀ l, (G.pc l : Set B.K) = {x | HasWeight i μ (l 0) x})
     (hG2 : ∀ L (x : B.K), x ∈ B.F.G.pc L → ∃ e : ℤ, HasWeight i μ e x) (hΞ : B.IsStable Ξ)
@@ -60,6 +61,7 @@ theorem exists_finite_homogeneous_isGeneratedOn_pullback (hI : IdealSheafPropert
   obtain ⟨h1, -, h3⟩ := hI.pull_idl (W := B.space) (W' := spec E) (J := Ξ) B.F.var (isOpenIn_spec_of_isAffineChart hE) hover hΞ.1.1
   exact hI.inv_fin h1 (h3 G hsp hsE hiX) hE hEi subset_rfl
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem powIdeal_pullback_eq_spanIn_pow_of_isValuationSubalgebra (hB : SubalgebraSpecProperties k) (hI : IdealSheafProperties k) {B : LocalizedFrame k} {Ξ : IdealSheaf k B.K} {E : Subalgebra k B.K}
     (hover : ∀ R' ∈ spec E, ∃ Rc ∈ B.space, Dominates R' Rc) {S : Set B.K} (hS : IsGeneratedOn E (pullback B.space Ξ) S)
     (M : ℕ) {O : Subalgebra k B.K} (hO : IsValuationSubalgebra O) (hEO : E ≤ O) :

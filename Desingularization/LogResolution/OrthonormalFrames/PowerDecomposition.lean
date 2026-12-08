@@ -39,11 +39,13 @@ variable {σ : Type} [Fintype σ] [DecidableEq σ]
 
 noncomputable def exponentOfFin {q : ℕ} (I : σ → Fin q) : σ →₀ ℕ := Finsupp.equivFunOnFinite.symm fun m => (I m : ℕ)
 
+omit [DecidableEq σ] in
 @[simp] lemma exponentOfFin_apply {q : ℕ} (I : σ → Fin q) (m : σ) : exponentOfFin I m = I m := rfl
 
 noncomputable def powerDecompComponent {P : Type u} [CommRing P] (rt : P → P) (q : ℕ) (f : MvPowerSeries σ P) (I : σ → Fin q) :
     MvPowerSeries σ P := fun J => rt (coeff (exponentOfFin I + q • J) f)
 
+omit [DecidableEq σ] in
 lemma coeff_powerDecompComponent {P : Type u} [CommRing P] (rt : P → P) (q : ℕ) (f : MvPowerSeries σ P) (I : σ → Fin q)
     (J : σ →₀ ℕ) : coeff J (powerDecompComponent rt q f I) = rt (coeff (exponentOfFin I + q • J) f) := rfl
 
@@ -61,6 +63,7 @@ lemma coeff_powerDecompComponent_pow (rt : P → P) (N : ℕ) (hrt : ∀ x, rt x
     coeff (p ^ N • J) (powerDecompComponent rt (p ^ N) f I ^ p ^ N) = coeff (exponentOfFin I + p ^ N • J) f := by
   rw [Desingularization.LogResolution.ArtinSchreierFlows.FiberSystem.coeff_pow_char_pow p, coeff_powerDecompComponent, hrt]
 
+omit [DecidableEq σ] in
 lemma coeff_powerDecompComponent_pow_eq_zero_of_not_dvd (rt : P → P) (N : ℕ) (f : MvPowerSeries σ P) (I : σ → Fin (p ^ N))
     {L : σ →₀ ℕ} {m : σ} (h : ¬ p ^ N ∣ L m) : coeff L (powerDecompComponent rt (p ^ N) f I ^ p ^ N) = 0 := by
   have : ExpChar P p := ExpChar.prime hp.out
@@ -98,6 +101,7 @@ section
 variable {σ : Type} [Fintype σ] [DecidableEq σ] {P : Type u} [NormedField P] {p : ℕ} [hp : Fact p.Prime]
   [CharP P p]
 
+omit [DecidableEq σ] in
 lemma coeff_hasseDeriv_eq_prod_choose_mul (K L : σ →₀ ℕ) (f : MvPowerSeries σ P) :
     coeff L (hasseDeriv K f) = (∏ s, ((L s + K s).choose (K s) : P)) * coeff (L + K) f := rfl
 
@@ -165,6 +169,7 @@ end
 section
 variable {σ : Type} [Fintype σ] [DecidableEq σ] {R : Type u} [CommRing R]
 
+omit [Fintype σ] in
 lemma C_add_X_pow (a : R) (m : σ) (e : ℕ) : (C a + X m : MvPowerSeries σ R) ^ e =
     ∑ k ∈ Finset.range (e + 1), monomial (Finsupp.single m k) (((e.choose k : ℕ) : R) * a ^ (e - k)) := by
   rw [add_comm, add_pow]

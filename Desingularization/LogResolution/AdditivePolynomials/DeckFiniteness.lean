@@ -9,6 +9,7 @@ variable {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P] {j
 
 noncomputable def rescale (lam : P) (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P := fun I => coeff I g * lam ^ I.degree
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma coeff_rescale (lam : P) (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (I : Fin j →₀ ℕ) : coeff I (rescale lam g) = coeff I g * lam ^ I.degree := rfl
 
 lemma evalTsum_rescale (lam : P) (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (a : Fin j → P) :
@@ -25,6 +26,7 @@ lemma formalPartialDeriv_rescale (lam : P) (g : Desingularization.Nonarchimedean
     Finsupp.degree_single, pow_succ]
   ring
 
+omit [CompleteSpace P] in
 lemma evalTsum_C_mul (a : Fin j → P) (c : P) (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : Desingularization.NonarchimedeanAnalysis.evalTsum a (C c * g) = c * Desingularization.NonarchimedeanAnalysis.evalTsum a g := by
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_eq, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_eq, ← tsum_mul_left]
   congr 1
@@ -32,6 +34,7 @@ lemma evalTsum_C_mul (a : Fin j → P) (c : P) (g : Desingularization.Nonarchime
   rw [coeff_C_mul]
   ring
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma formalPartialDeriv_sub_C (m : Fin j) (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (c : P) : Desingularization.NonarchimedeanAnalysis.formalPartialDeriv m (g - C c) = Desingularization.NonarchimedeanAnalysis.formalPartialDeriv m g := by
   ext K
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_formalPartialDeriv, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_formalPartialDeriv, map_sub, coeff_C, ite_eq_right, sub_zero]
@@ -60,6 +63,7 @@ lemma det_formalPartialDeriv_eq_evalTsum_jacobian {β : Fin j → Desingularizat
     rw [RingHom.map_det]; rfl
   rw [← e4, ← e3]; rfl
 
+omit [Infinite (IsLocalRing.ResidueField ↥(PolydiscSeriesComposition.ringOfIntegers P))] in
 theorem finite_isDeckTransformation_of_displacement_le (hFZ : Desingularization.NonarchimedeanAnalysis.FiniteSeparableCommonZeros.{u}) (hA : HasAnalyticFrames S hj) (hE : ExistsDeckAtOrigin S hj) (hJ : Desingularization.NonarchimedeanAnalysis.Polydisc.HasConstantNorm (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian (baseMap S hj)))
     {ρ : ℝ} (hρ : ρ < 1) : {δ | IsDeckTransformation S hj δ ∧ displacement δ ≤ ρ}.Finite := by
   set β := baseMap S hj with hβdef

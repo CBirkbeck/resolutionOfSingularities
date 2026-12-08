@@ -118,6 +118,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   · rw [hmul, hE, mul_comm]
     exact mul_le_mul' (hT.trans (le_max_right _ _)) le_rfl
 
+omit [CharP O p] [PerfectRing O p] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.BaseChartTransition.ChartDistanceEstimates.constantCoeff_teichmuller (b : O) : WittVector.constantCoeff (WittVector.teichmuller p b) = b := by
   rw [WittVector.constantCoeff_apply, WittVector.teichmuller_coeff_zero]
 

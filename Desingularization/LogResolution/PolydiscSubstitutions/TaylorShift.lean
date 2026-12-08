@@ -8,10 +8,12 @@ open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.Non
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P]
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 theorem constantCoeff_powerSeriesAlgEquivMvFinOne (f : PowerSeries P) :
     MvPowerSeries.constantCoeff (powerSeriesAlgEquivMvFinOne f) = PowerSeries.constantCoeff f := by
   rw [← MvPowerSeries.coeff_zero_eq_constantCoeff_apply, coeff_powerSeriesAlgEquivMvFinOne]; simp
 
+omit [CompleteSpace P] in
 theorem isAdmissibleSubst_translateSubst {c : P} (hc : ‖c‖ < 1) : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst ‖c‖ (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst fun _ : Fin 1 => c) :=
   Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.isAdmissibleSubst_translateSubst hc.le fun _ => le_rfl
 
@@ -27,10 +29,12 @@ theorem taylorShift_mul {c : P} (hc : ‖c‖ < 1) {f g : PowerSeries P} (hf : D
   rw [map_mul, powerSeriesAlgEquivMvFinOne_taylorShift, powerSeriesAlgEquivMvFinOne_taylorShift, powerSeriesAlgEquivMvFinOne_taylorShift, map_mul,
     Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_mul (isAdmissibleSubst_translateSubst hc) (norm_nonneg c) hc ((hasBoundedCoeffs_powerSeriesAlgEquivMvFinOne_iff f).2 hf) ((hasBoundedCoeffs_powerSeriesAlgEquivMvFinOne_iff g).2 hg)]
 
+omit [CompleteSpace P] in
 theorem taylorShift_C (c a : P) : taylorShift c (PowerSeries.C a) = PowerSeries.C a := by
   apply powerSeriesAlgEquivMvFinOne.injective
   rw [powerSeriesAlgEquivMvFinOne_taylorShift, powerSeriesAlgEquivMvFinOne_C, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_C]
 
+omit [CompleteSpace P] in
 theorem taylorShift_X (c : P) : taylorShift c (PowerSeries.X : PowerSeries P) = PowerSeries.C c + PowerSeries.X := by
   apply powerSeriesAlgEquivMvFinOne.injective
   rw [powerSeriesAlgEquivMvFinOne_taylorShift, powerSeriesAlgEquivMvFinOne_X, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_X, map_add, powerSeriesAlgEquivMvFinOne_C, powerSeriesAlgEquivMvFinOne_X, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst]
@@ -64,8 +68,10 @@ theorem norm_coeff_taylorShift_le {c : P} (hc : ‖c‖ < 1) {f : PowerSeries P}
 theorem coeffNormLeOne_taylorShift {c : P} (hc : ‖c‖ < 1) {f : PowerSeries P} (hf : CoeffNormLeOne f) : CoeffNormLeOne (taylorShift c f) :=
   (coeffNormLeOne_powerSeries_iff _).2 (norm_coeff_taylorShift_le hc zero_le_one ((coeffNormLeOne_powerSeries_iff f).1 hf))
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 theorem hasBoundedCoeffs_of_coeffNormLeOne {σ : Type} {f : MvPowerSeries σ P} (hf : CoeffNormLeOne f) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f := ⟨1, hf⟩
 
+omit [CompleteSpace P] in
 theorem norm_constantCoeff_taylorShift_le {e : PowerSeries P} (he : CoeffNormLeOne e) (he0 : PowerSeries.constantCoeff e = 0)
     (S₀ : P) (hS : ‖S₀‖ ≤ 1) : ‖PowerSeries.constantCoeff (taylorShift S₀ e)‖ ≤ ‖S₀‖ := by
   rw [← PowerSeries.coeff_zero_eq_constantCoeff_apply, taylorShift, PowerSeries.coeff_mk]
@@ -90,6 +96,7 @@ theorem coeffNormLeOne_taylorShift_sub_constantCoeff {e : PowerSeries P} (he : C
   have := h1 0
   rwa [MvPowerSeries.coeff_zero_eq_constantCoeff_apply] at this
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 theorem constantCoeff_taylorShift_sub_C_constantCoeff (S₀ : P) (e : PowerSeries P) :
     PowerSeries.constantCoeff (taylorShift S₀ e - PowerSeries.C (PowerSeries.constantCoeff (taylorShift S₀ e))) = 0 := by
   simp

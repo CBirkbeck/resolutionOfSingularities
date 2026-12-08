@@ -93,6 +93,7 @@ variable {k : Type u} [Field k] {p j : ℕ} {P : Type u} [NormedField P] [Algebr
   {β : Fin j → G.O} {Kh : Subfield G.E} {γ : ℝ} (L : TowerLevel p G β Kh γ)
   {H : Type u} [NormedField H] [IsUltrametricDist H] [CompleteSpace H] [IsAlgClosed H]
 
+omit [IsUltrametricDist H] [CompleteSpace H] [IsAlgClosed H] in
 private lemma det_map_ne_zero_of_isFramed {m₀ : ℕ} {M : Matrix (Fin m₀) (Fin m₀) G.E} (hF : IsFramed G M) (T : G.E →+* H) :
     (M.map T).det ≠ 0 := by
   have hdet : (M.map T).det = T M.det := (RingHom.map_det T M).symm

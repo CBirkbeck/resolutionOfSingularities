@@ -8,6 +8,7 @@ universe u
 
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isOpenIn_self (hV : BirationalSubalgebras.VarietyProperties k) {K : Type u} [Field K] [Algebra k K] {W : BirationalSpace k K} (hW : IsNormalSeparatedVariety W) :
     IsOpenIn W W := ⟨subset_rfl, fun _ hR => hV.pt hW hR⟩
 
@@ -41,6 +42,7 @@ theorem sncAboveRank_of_sncAboveRank_withFrame (hK : LocalizationPreservesProper
     have h := hSnc ξ r hsr ((hstr ξ r).2 ⟨hξX, hξ⟩) R hR hle
     exact (isSimpleNormalCrossingsAt_congr (hk.2.2.2.2.1 I' R hR hI'.1.1)).1 h
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isSimpleNormalCrossingsAt_of_isBoundaryComponentIdeals (A : LocalizedFrame k) {N : ℕ} {φ : IdealSheaf k A.K} {E : Fin N → IdealSheaf k A.K} (hP : IsBoundaryComponentIdeals A φ E) :
     ∀ R ∈ A.space, (1 : A.K) ∈ φ R → GlobalPresentations.IsSimpleNormalCrossingsAt A.F.π R := by
   intro R hR h1
@@ -55,6 +57,7 @@ universe u
 
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStable_foldr_mulIdeal (hO : StableUnderIdealOps k) (A : LocalizedFrame k) {b : IdealSheaf k A.K} :
     ∀ {L : List (IdealSheaf k A.K)}, (∀ J ∈ b :: L, A.IsStable J) → A.IsStable (L.foldr mulIdeal b)
   | [], h => h b (by simp)

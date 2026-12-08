@@ -11,11 +11,13 @@ variable {σ : Type} [Fintype σ] [DecidableEq σ] {P : Type u} [NormedField P] 
 
 noncomputable def lineSubstitution : Option σ → PowerSeries P := fun o => o.elim PowerSeries.X fun _ => 0
 
+omit [Fintype σ] [DecidableEq σ] [IsUltrametricDist P] in
 lemma constantCoeffsZero_lineSubstitution : ConstantCoeffsZero (lineSubstitution (σ := σ) (P := P)) := fun o => by cases o <;> simp [lineSubstitution]
 
 noncomputable def lineSeries (φ : σ → MvPowerSeries (Option σ) P) (m : σ) : PowerSeries P :=
   PowerSeries.mk fun e => coeff (Finsupp.single none e) (φ m)
 
+omit [Fintype σ] [DecidableEq σ] [IsUltrametricDist P] in
 lemma coeff_lineSeries (φ : σ → MvPowerSeries (Option σ) P) (m : σ) (e : ℕ) :
     PowerSeries.coeff e (lineSeries φ m) = coeff (Finsupp.single none e) (φ m) := PowerSeries.coeff_mk _ _
 
@@ -46,6 +48,7 @@ lemma subst_lineSubstitution_eq_lineSeries (φ : σ → MvPowerSeries (Option σ
     subst (lineSubstitution (σ := σ)) (φ m) = lineSeries φ m := by
   ext e; rw [coeff_subst_lineSubstitution, coeff_lineSeries]
 
+omit [IsUltrametricDist P] in
 lemma subst_zero_eq_C_constantCoeff (G : MvPowerSeries σ P) :
     subst (fun _ : σ => (0 : PowerSeries P)) G = PowerSeries.C (constantCoeff G) := by
   classical

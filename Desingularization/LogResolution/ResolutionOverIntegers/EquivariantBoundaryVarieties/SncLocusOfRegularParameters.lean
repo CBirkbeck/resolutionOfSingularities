@@ -7,9 +7,11 @@ universe u
 namespace LogRegularLocus
 variable {k K : Type u} [CommRing k] [IsNoetherianRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [IsNoetherianRing k] [FaithfulSMul k K] in
 theorem spanIn_spanIn (R : Subalgebra k K) (X : Set K) : spanIn R (spanIn R X) = spanIn R X := by
   unfold spanIn; rw [Submodule.span_eq]
 
+omit [IsNoetherianRing k] [FaithfulSMul k K] in
 theorem mem_radicalIn_of_pow_mem {R : Subalgebra k K} {g f : K} {n : ℕ} (hf : f ∈ R) (h : f ^ n ∈ radicalIn R {g}) :
     f ∈ radicalIn R {g} := by
   obtain ⟨-, m, hm⟩ := h

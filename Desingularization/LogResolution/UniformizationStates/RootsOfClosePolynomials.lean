@@ -8,6 +8,7 @@ namespace ClosureOfAdjoinRange
 section
 variable {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [IsAlgClosed Ω]
 
+omit [IsUltrametricDist Ω] in
 theorem exists_root_norm_sub_pow_le : ∀ (n : ℕ) (P : Polynomial Ω), P.Monic → P.natDegree = n + 1 → ∀ z : Ω,
     ∃ r, P.eval r = 0 ∧ ‖z - r‖ ^ (n + 1) ≤ ‖P.eval z‖ := by
   intro n
@@ -64,6 +65,7 @@ section
 variable {K : Type*} [NontriviallyNormedField K] [CompleteSpace K] [IsUltrametricDist K]
   {Ω : Type u} [NormedField Ω] [NormedAlgebra K Ω] [IsUltrametricDist Ω] [IsAlgClosed Ω]
 
+omit [IsAlgClosed Ω] in
 theorem norm_eval_le_of_norm_coeff_le {θ : Ω} {n : ℕ} (P : Polynomial Ω) (hP : P.natDegree ≤ n) {δ : ℝ} (hδ : 0 ≤ δ)
     (hc : ∀ i, ‖P.coeff i‖ ≤ δ) : ‖P.eval θ‖ ≤ δ * (max 1 ‖θ‖) ^ n := by
   rw [eval_eq_sum_range' (Nat.lt_succ_of_le hP)]
@@ -151,6 +153,7 @@ theorem exists_root_mem_adjoin_of_coeff_close {θ : Ω} (hsep : IsSeparable K θ
   rw [IntermediateField.adjoin_map, Set.image_singleton] at hm2
   exact hm2
 
+omit [CompleteSpace K] [IsUltrametricDist K] [IsUltrametricDist Ω] [IsAlgClosed Ω] in
 theorem adjoin_simple_eq_of_mem {θ t : Ω} (hθ : IsIntegral K θ) (P : K[X]) (hP : P.Monic)
     (hdeg : P.natDegree ≤ (minpoly K θ).natDegree) (ht : aeval t P = 0) (hmem : θ ∈ K⟮t⟯) :
     K⟮t⟯ = K⟮θ⟯ ∧ (minpoly K t).natDegree = (minpoly K θ).natDegree := by

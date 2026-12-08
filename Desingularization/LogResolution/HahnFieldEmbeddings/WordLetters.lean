@@ -19,9 +19,11 @@ variable {k K κ I : Type*} [Field k] [Field K] [Field κ] [Algebra k K] [Algebr
 
 namespace WordSetup
 
+omit [IsAlgClosed κ] in
 theorem classComposite_append {ι : Type} (A B : List (Letter ι (M * N))) (x : ι → κ) (y : Desingularization.AbsorbingWords.PointClassOver k κ v) :
     St.classComposite hc (A ++ B) x y = St.classComposite hc A x (St.classComposite hc B x y) := List.foldr_append ..
 
+omit [IsAlgClosed κ] in
 theorem classComposite_replicate {ι : Type} (k' : ℕ) (l : Letter ι (M * N)) (x : ι → κ) (y : Desingularization.AbsorbingWords.PointClassOver k κ v) :
     St.classComposite hc (List.replicate k' l) x y = (St.classMap hc (x ∘ l.1) (aeval x l.2))^[k'] y := by
   induction k' with

@@ -61,6 +61,7 @@ open Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegular
 
 variable {p : ℕ} [Fact p.Prime] {Ω : Type u} [Field Ω] [CharP Ω p] {w : Valuation Ω ℝ≥0}
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem coe_mem_ambientSubring {κ : Subfield Ω} {l : IntermediateField κ Ω} (C : CoordinateChart p w κ l) (s : C.S) :
     ((s : l) : Ω) ∈ C.ambientSubring :=
   Subalgebra.mem_map.mpr ⟨_, s.2, rfl⟩
@@ -285,6 +286,7 @@ theorem isMonomialInCompletion_pow {f : Ω} (hf : IsMonomialInCompletion w R x f
 
 end
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem val_mem_ambientSubring {κ : Subfield Ω} {l : IntermediateField κ Ω} (C : CoordinateChart p w κ l) (s : C.S) :
     ((s : l) : Ω) ∈ C.ambientSubring :=
   Subalgebra.mem_map.mpr ⟨_, s.2, rfl⟩
@@ -376,12 +378,14 @@ theorem exists_eq_div_of_isDenRefinement_of_eq_div_unit_mul_pow {κ : Subfield �
     exact Subring.mul_mem _ (hle ha) (inv_mem_monomialFractions R hw x hx0 _ (hle hm) hmm)
   exact hT
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem boundary_ne_zero {κ : Subfield Ω} {l : IntermediateField κ Ω} (C : CoordinateChart p w κ l) (i) :
     C.boundary p w i ≠ 0 := by
   have h := C.chart.2.1.1 i
   intro h0; apply h
   exact Subtype.ext h0
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem valuation_ambientSubring_le_one {κ : Subfield Ω} {l : IntermediateField κ Ω} (C : CoordinateChart p w κ l) :
     ∀ y : C.ambientSubring, w (y : Ω) ≤ 1 := by
   rintro ⟨y, hy⟩
@@ -555,6 +559,7 @@ theorem valuation_series_eq_one {T su : Ω} {uu : ℕ → Ω} (hT : w T ≤ 1) (
   have e : su = (su - (S + uu 0 * T ^ 0)) + (S + uu 0 * T ^ 0) := by ring
   rw [e, Valuation.map_add_eq_of_lt_right w (h1.trans_le htot.symm.le), htot]
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem isMonomialInCompletion_of_boundary_eq {κ : Subfield Ω} {l L : IntermediateField κ Ω} (Sp : CoordinateChart p w κ l) (C : CoordinateChart p w κ L)
     (hr : Desingularization.rationalRank (Desingularization.restrict w L) = Desingularization.rationalRank (Desingularization.restrict w l)) (hSpC : (Sp.ambientSubring : Set Ω) ⊆ C.ambientSubring)
     (hbdC : ∀ i, C.boundary p w i = Sp.boundary p w (Fin.cast hr i)) {f : Ω} (h : IsMonomialInCompletion w Sp.ambientSubring (Sp.boundary p w) f) :

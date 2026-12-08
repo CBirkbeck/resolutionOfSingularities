@@ -12,6 +12,7 @@ variable {U : S.Opens} (hne : genericPoint S ∈ U)
 
 noncomputable def sectionsToField : Γ(S, U) →+* K := M.φ.comp (S.presheaf.germ U _ hne).hom
 
+omit [FaithfulSMul k K] in
 theorem sectionsToField_injective : Function.Injective (sectionsToField M hne) :=
   M.bij.1.comp (germ_injective_of_isIntegral S _ hne)
 
@@ -35,6 +36,7 @@ theorem isFractionRing_sectionsToField (hU : IsAffineOpen U) : letI := (sections
   obtain ⟨a, b, -, rfl⟩ := exists_eq_div_sectionsToField M hne hU z
   exact ⟨a, b, rfl⟩
 
+omit [FaithfulSMul k K] in
 theorem exists_fg_subalgebra_range_sectionsToField (hU : IsAffineOpen U) : ∃ A : Subalgebra k K, (∀ y, y ∈ A ↔ ∃ a, sectionsToField M hne a = y) ∧ A.FG := by
   have hft := HasRingHomProperty.appLE (P := @LocallyOfFiniteType) M.s M.ft ⟨⊤, isAffineOpen_top _⟩ ⟨U, hU⟩
     (by simp)
@@ -87,6 +89,7 @@ end
 section
 variable [QuasiSeparatedSpace S] {U : S.Opens} (hne : genericPoint S ∈ U)
 
+omit [QuasiSeparatedSpace ↥S] in
 theorem fromSpecFunctionField_closedPoint : fromSpecFunctionField S (IsLocalRing.closedPoint S.functionField) = genericPoint S :=
   Scheme.fromSpecStalk_closedPoint
 
@@ -111,6 +114,7 @@ theorem sectionsPreimageIso_app_eq_germ (a : Γ(S, U)) : (sectionsPreimageIso hn
 noncomputable def sectionsPreimageEquivField : Γ(Spec S.functionField, fromSpecFunctionField S ⁻¹ᵁ U) ≃+* K :=
   (sectionsPreimageIso hne).commRingCatIsoToRingEquiv.trans (RingEquiv.ofBijective M.φ M.bij)
 
+omit [FaithfulSMul k K] in
 theorem sectionsPreimageEquivField_apply (w : Γ(Spec S.functionField, fromSpecFunctionField S ⁻¹ᵁ U)) : sectionsPreimageEquivField M hne w = M.φ ((sectionsPreimageIso hne).hom.hom w) := rfl
 
 theorem sectionsPreimageEquivField_app_eq_sectionsToField (a : Γ(S, U)) : sectionsPreimageEquivField M hne (((fromSpecFunctionField S).app U).hom a) = sectionsToField M hne a := by

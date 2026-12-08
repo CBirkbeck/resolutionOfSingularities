@@ -17,6 +17,7 @@ lemma norm_digitMonomial_le_one (hu : Desingularization.NonarchimedeanAnalysis.I
   rw [norm_pow]
   exact pow_le_one₀ (norm_nonneg _) (norm_le_one_of_isOrthonormalPBasis hu i)
 
+omit [IsUltrametricDist E] [Fact (Nat.Prime p)] [CharP E p] in
 lemma norm_wMonomial_le_one (hw : ∀ i, ‖w i‖ ≤ 1) {a : ℕ} (J : Fin m → Fin (p ^ a)) : ‖wMonomial w J‖ ≤ 1 := by
   rw [wMonomial, norm_prod]
   refine Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun i _ => ?_

@@ -10,6 +10,7 @@ section
 variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] {p : ℕ} [hp : Fact p.Prime]
   [CharP P p]
 
+omit [IsUltrametricDist P] in
 lemma mvPolynomial_pow_char_eq_sum_monomial (T : MvPolynomial (Fin j) P) :
     T ^ p = ∑ I ∈ T.support, MvPolynomial.monomial (p • I) (MvPolynomial.coeff I T ^ p) := by
   conv_lhs => rw [T.as_sum]

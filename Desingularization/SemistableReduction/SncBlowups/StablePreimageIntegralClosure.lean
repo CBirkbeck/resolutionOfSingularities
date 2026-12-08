@@ -9,6 +9,7 @@ universe u
 namespace StableIdealsRestrictAndPullBack
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isStable_preimageIdeal_integralClosureIdeal (hR : NormalizedClosureProperties k) (hT : StrictlyStableProperties k) (hB : SubalgebraSpectrumProperties k) (hV : NormalVarietyProperties k) (hI : CoherentIdealProperties k) (hIc : IntegralClosureProperties k)
     (hTor : HasTorusPresentations k) (hK : CoeffPreservationProperties k) (A : LocalizedFrame k) {K' : Type u} [Field K'] [Algebra k K'] (F' : Desingularization.LogRegularModels.TorusInvariantPair k K' A.j)
     (c' : PresentationChain F' F'.X) (ξ : Subalgebra k A.K) (ρ : ξ →ₐ[k] K') (φ : Desingularization.LogRegularModels.IdealSheaf k A.K) (hres : IsRestrictionToClosure A.F F' A.c c' ρ φ)

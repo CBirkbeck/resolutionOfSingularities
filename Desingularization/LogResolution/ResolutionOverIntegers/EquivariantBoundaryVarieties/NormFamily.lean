@@ -8,6 +8,7 @@ abbrev NormIndex {j} (F : EquivariantBoundaryVariety k K j) := {J : IdealSheaf k
 
 noncomputable def normFamily {j} (F : EquivariantBoundaryVariety k K j) (w : LocalSeminorm k K) : NormIndex F → ℝ := fun J => idealNorm F.X J.1 w
 
+omit [FaithfulSMul k K] in
 theorem continuous_normFamily {j} (F : EquivariantBoundaryVariety k K j) : @Continuous _ _ F.topology _ (normFamily F) := by
   letI := F.topology
   refine continuous_pi fun J => ?_

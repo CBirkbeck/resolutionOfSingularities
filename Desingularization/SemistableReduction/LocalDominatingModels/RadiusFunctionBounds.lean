@@ -8,6 +8,7 @@ universe u
 namespace PointwiseOrderReductionInduction
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isStable_pullback_pair_of_isRound (Fm : CubeTorusBallProperties k) (Cc : NormCalculus k) (h4 : RoundTubeDescription k) {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {T : B.K} {N : ℕ}
     {s V H aG bG cG M e C c₀ c₁} (hcube : IsOneVariableCube A B i T N)
     (round : IsRoundConstruction A B i T N s V H aG bG cG M e C c₀ c₁) (hs : A.IsStable s) {a b : Desingularization.LogRegularModels.IdealSheaf k A.K} (ha : A.IsStable a)

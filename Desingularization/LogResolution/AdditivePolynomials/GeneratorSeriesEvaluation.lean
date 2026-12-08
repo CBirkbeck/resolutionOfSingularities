@@ -11,6 +11,7 @@ section
 variable {p : ℕ} {E Pf κ : Type u} [NormedField E] [IsUltrametricDist E] [NormedField Pf] [IsUltrametricDist Pf]
   [CompleteSpace Pf] [Field κ]
 
+omit [IsUltrametricDist E] [IsUltrametricDist Pf] [CompleteSpace Pf] in
 lemma isRestricted_map (ι : E →+* Pf) (hι : ∀ y, ‖ι y‖ = ‖y‖) {σ : Type} {G : MvPowerSeries σ E} (hG : Desingularization.NonarchimedeanAnalysis.IsRestricted G) :
     Desingularization.NonarchimedeanAnalysis.IsRestricted (MvPowerSeries.map ι G) := by
   intro δ hδ
@@ -36,7 +37,7 @@ lemma evalMap_sub {G H : MvPowerSeries (Fin m) E} (hG : Desingularization.Nonarc
   unfold evalMap; rw [map_sub]
   exact Desingularization.LogResolution.AnalyticFrames.CoefficientLiftOfAction.evalTsum_sub hx (isRestricted_map ι hι hG) (isRestricted_map ι hι hH)
 
-omit hι hx in
+omit hι hx [IsUltrametricDist E] in
 lemma evalMap_C (c : E) : evalMap ι x (C c) = ι c := by
   unfold evalMap; rw [map_C]; exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_C x (ι c)
 
@@ -51,6 +52,7 @@ lemma evalMap_sum {β : Type*} (s : Finset β) (f : β → MvPowerSeries (Fin m)
         (Desingularization.LogResolution.AnalyticFrames.CoefficientLiftOfAction.isRestricted_sum _ _ fun i hi => hf i (Finset.mem_insert_of_mem hi)),
       ih fun i hi => hf i (Finset.mem_insert_of_mem hi)]
 
+omit [IsUltrametricDist E] [CompleteSpace Pf] in
 lemma norm_evalMap_le {G : MvPowerSeries (Fin m) E} {B : ℝ} (hB : 0 ≤ B) (h : ∀ I, ‖coeff I G‖ ≤ B) : ‖evalMap ι x G‖ ≤ B := by
   unfold evalMap
   exact Desingularization.LogResolution.AnalyticFrames.AffinoidGeneration.norm_evalTsum_le hx hB fun I => by rw [coeff_map, hι]; exact h I
@@ -202,10 +204,13 @@ variable {k : Type u} [Field k] {p : ℕ} [Fact p.Prime] {K P : Type u} [Field K
   [Algebra k P] [IsUltrametricDist P] {η : K →ₐ[k] P} {n n' j : ℕ}
   {T : UltrametricSetting p η n n' j} (F : OrthonormalFlagFrame T) (Δ : FrobeniusFiniteFrameDatum F)
 
+omit [Fact (Nat.Prime p)] in
 lemma norm_coeffField_subtype (y : T.K') : ‖T.K'.subtype y‖ = ‖y‖ := rfl
 
+omit [Fact (Nat.Prime p)] in
 lemma norm_basis_le_one (l : Fin Δ.Fr.m) : ‖F.x (Fin.cast Δ.em l)‖ ≤ 1 := F.x_le _
 
+omit [Fact (Nat.Prime p)] in
 lemma basis_zero_eq_one : F.x (Fin.cast Δ.em ⟨0, Δ.Fr.m_pos⟩) = 1 := by
   obtain ⟨a0, ha0, hh0⟩ := F.one
   have hl0 : Fin.cast Δ.em ⟨0, Δ.Fr.m_pos⟩ = a0 := Fin.ext (by simp [ha0])
@@ -216,6 +221,7 @@ lemma basis_zero_eq_one : F.x (Fin.cast Δ.em ⟨0, Δ.Fr.m_pos⟩) = 1 := by
       rw [Fin.lt_def, ha0]; exact Nat.pos_of_ne_zero fun h => hl (Fin.ext (by rw [h, ha0]))), zero_mul]
   · intro h; exact absurd (Finset.mem_univ _) h
 
+omit [Fact (Nat.Prime p)] in
 lemma basis_eq_sum_frameMatrix_mul_generators (l : Fin Δ.Fr.m) : F.x (Fin.cast Δ.em l) =
     ∑ l'' : Fin Δ.Fr.m, ((Δ.Fr.M l l'' : T.K') : P) * η (F.h (Fin.cast Δ.em l'')) := by
   rw [F.x_eq]
@@ -223,6 +229,7 @@ lemma basis_eq_sum_frameMatrix_mul_generators (l : Fin Δ.Fr.m) : F.x (Fin.cast 
   have h1 : Fin.cast Δ.em ((finCongr Δ.em.symm) a) = a := Fin.ext rfl
   rw [Δ.M_eq, h1]
 
+omit [Fact (Nat.Prime p)] in
 lemma isUnit_det_frameMatrix : IsUnit Δ.Fr.M.det := by
   rw [Matrix.det_of_isLowerTriangular Δ.Fr.M (fun i j h => Δ.Fr.tri i j h)]
   exact isUnit_iff_ne_zero.2 (Finset.prod_ne_zero_iff.2 fun a _ => (Δ.Fr.diag a).2)
@@ -351,10 +358,11 @@ variable {k : Type u} [Field k] {p : ℕ} [Fact p.Prime] {K P : Type u} [Field K
   [Algebra k P] [IsUltrametricDist P] [CompleteSpace P] {η : K →ₐ[k] P} {n n' j : ℕ}
   {T : UltrametricSetting p η n n' j} (F : OrthonormalFlagFrame T) (Δ : FrobeniusFiniteFrameDatum F)
 
+omit [Fact (Nat.Prime p)] [CompleteSpace P] in
 lemma isRestricted_relationSeriesAtYZero (i : Fin Δ.Fr.nf) : Desingularization.NonarchimedeanAnalysis.IsRestricted (Δ.Fr.relationSeriesAtYZero i) :=
   isRestricted_setYZero Δ.Fr (memWeightedSpace_eval₂_generatorSeries Δ.Fr (Δ.Fr.f i))
 
-omit [CompleteSpace P] in
+omit [CompleteSpace P] [Fact (Nat.Prime p)] in
 lemma eval₂_generatorValue_relations (i : Fin Δ.Fr.nf) : MvPolynomial.eval₂ T.an.kst.subtype (generatorValue F Δ) (Δ.Fr.f i) = 0 := by
   rw [Δ.f_eq, MvPolynomial.eval₂_rename]
   have h3 : generatorValue F Δ ∘ Sum.map (Fin.cast Δ.em.symm) (Fin.cast Δ.M1_eq.symm) = Sum.elim F.h F.h1 := by
@@ -381,6 +389,7 @@ lemma evalMap_relationSeriesAtYZero_eq_zero [CharP K p] [CharP P p] (i : Fin Δ.
     (setYZero (MvPolynomial.eval₂ Δ.Fr.alT (generatorSeries Δ.Fr.M Δ.Fr.a) (Δ.Fr.f i))) = 0
   rw [evalMap_basis_setYZero_eval₂_generatorSeries F Δ, eval₂_generatorValue_relations F Δ, map_zero]
 
+omit [Fact (Nat.Prime p)] in
 lemma evalMap_X (l : Fin Δ.Fr.m) :
     evalMap T.K'.subtype (fun l => F.x (Fin.cast Δ.em l)) (X l) = F.x (Fin.cast Δ.em l) := by
   unfold evalMap; rw [map_X]; exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_X _ l

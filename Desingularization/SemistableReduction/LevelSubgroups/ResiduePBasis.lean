@@ -9,6 +9,7 @@ section
 variable {F : Type u} [NormedField F] [IsUltrametricDist F] {p : ℕ} [hp : Fact p.Prime] [CharP F p]
   {j : ℕ}
 
+omit [CharP F p] in
 lemma norm_prod_pow_le_one {u : Fin j → F} (hu : ∀ m, ‖u m‖ ≤ 1) (I : Fin j → Fin p) :
     ‖∏ m, u m ^ (I m : ℕ)‖ ≤ 1 :=
   norm_prod_le_one _ _ fun m _ => by rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hu m)

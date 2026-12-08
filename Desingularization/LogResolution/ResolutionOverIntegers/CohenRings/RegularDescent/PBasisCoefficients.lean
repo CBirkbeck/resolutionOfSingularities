@@ -83,6 +83,7 @@ theorem monomial_eq_pow_mul_prod_compl (t : ι → B) (j : ι) (α : ι → Fin 
     monomial t α = t j ^ (α j : ℕ) * ∏ i ∈ ({j}ᶜ : Finset ι), t i ^ (α i : ℕ) :=
   Fintype.prod_eq_mul_prod_compl j _
 
+omit [Fintype ι] in
 theorem rotateExponent_self (j : ι) (α : ι → Fin (q+1)) : rotateExponent j α j = finRotate (q+1) (α j) := by
   simp [rotateExponent]
 
@@ -140,17 +141,21 @@ def extendByZero {p : ℕ} [NeZero p] (J : Finset ι) (γ : {i // i ∉ J} → F
 
 variable {p : ℕ} [NeZero p] (J : Finset ι)
 
+omit [Fintype ι] in
 theorem extendByZero_injective : Function.Injective (extendByZero (p := p) J) := by
   intro γ γ' h; funext i
   have := congrFun h i.1
   simpa [extendByZero, i.2] using this
 
+omit [Fintype ι] in
 theorem extendByZero_apply_of_mem {γ : {i // i ∉ J} → Fin p} {j : ι} (hj : j ∈ J) : extendByZero J γ j = 0 := by
   simp [extendByZero, hj]
 
+omit [Fintype ι] in
 theorem extendByZero_val (γ : {i // i ∉ J} → Fin p) (i : {i // i ∉ J}) : extendByZero J γ i.1 = γ i := by
   simp [extendByZero, i.2]
 
+omit [Fintype ι] in
 theorem eq_extendByZero_of_eq_zero_on {α : ι → Fin p} (hα : ∀ j ∈ J, α j = 0) : α = extendByZero J (fun i => α i.1) := by
   funext i; by_cases hi : i ∈ J
   · simp [extendByZero, hi, hα i hi]
@@ -164,6 +169,7 @@ theorem monomial_extendByZero (t : ι → B) (γ : {i // i ∉ J} → Fin p) :
   refine Finset.prod_congr rfl (fun i _ => ?_)
   rw [extendByZero_val]
 
+omit [DecidableEq ι] in
 theorem monomial_mem_span_of_ne_zero {t : ι → B} {α : ι → Fin p} {j : ι} (hj : j ∈ J) (hα : α j ≠ 0) :
     monomial t α ∈ Ideal.span (t '' (J : Set ι)) := by
   have hn : (α j : ℕ) ≠ 0 := by
@@ -311,6 +317,7 @@ theorem isRegularLocalRing_localization_quotient_primeCoordinateIdeal (hK : Kunz
     exact Ideal.Quotient.eq_zero_iff_mem.2 (Ideal.mem_sup_left (Ideal.mem_span_singleton_self _)))
   exact hK _ _ _ (isPBasisOfRing_quotient_primeCoordinateIdeal C I (Fintype.equivFin {i // i ∉ I}).symm) P
 
+omit [Fact (Nat.Prime p)] in
 theorem monomial_mem_span_coord (C : StrictLogChart p n S) (I : Finset (Fin n)) (hI : ∃ i ∈ I, 1 ≤ C.α i) :
     C.monomial ∈ Ideal.span (C.coord '' (I : Set (Fin n))) := by
   obtain ⟨i, hi, hα⟩ := hI

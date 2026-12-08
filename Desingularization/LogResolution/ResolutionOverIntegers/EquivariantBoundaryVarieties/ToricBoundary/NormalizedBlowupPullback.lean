@@ -8,14 +8,17 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension
 universe u
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem le_of_mem_spec {A R : Subalgebra k K} (h : R ∈ spec A) : A ≤ R := by
   obtain ⟨P, -, rfl⟩ := h
   intro x hx
   exact Algebra.subset_adjoin (Or.inl hx)
 
+omit [FaithfulSMul k K] in
 theorem le_away (A : Subalgebra k K) (f : K) : A ≤ away A f :=
   fun _ hx => Algebra.subset_adjoin (Or.inl hx)
 
+omit [FaithfulSMul k K] in
 theorem away_le_away_mul {A : Subalgebra k K} {b c : K} (hc : c ∈ A) (h0 : b * c ≠ 0) :
     away A b ≤ away A (b * c) := by
   rw [away, Algebra.adjoin_le_iff]
@@ -26,6 +29,7 @@ theorem away_le_away_mul {A : Subalgebra k K} {b c : K} (hc : c ∈ A) (h0 : b *
     rw [hbc]
     exact Subalgebra.mul_mem _ (Algebra.subset_adjoin (Or.inl hc)) (Algebra.subset_adjoin (Or.inr rfl))
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_mul {R : Subalgebra k K} {a b : K} (ha : IsUnitIn R a) (hb : IsUnitIn R b) : IsUnitIn R (a * b) :=
   ⟨mul_mem ha.1 hb.1, mul_ne_zero ha.2.1 hb.2.1, by rw [mul_inv]; exact mul_mem ha.2.2 hb.2.2⟩
 
@@ -48,6 +52,7 @@ theorem exists_isUnitIn_forall_away_of_finset {A R : Subalgebra k K} {ι : Type*
       exact away_le_away_mul hu h0
     · exact hmono _ _ _ (away_le_away_mul hb h0) (hP i hi)
 
+omit [FaithfulSMul k K] in
 theorem spanIn_mono_subalgebra {R ξ : Subalgebra k K} (h : R ≤ ξ) {S : Set K} : spanIn R S ⊆ spanIn ξ S := by
   intro x hx
   unfold spanIn at hx ⊢
@@ -66,10 +71,12 @@ theorem exists_isUnitIn_mem_spanIn_away (hB : ChartAxioms k) {A R : Subalgebra k
   obtain ⟨b, hb, hbR, hbx⟩ := (hB.span_loc hL).1 hx
   exact ⟨b, hb, hbR, (hB.span_away hb hbR.2.1).2 ⟨1, by rw [pow_one]; exact hbx⟩⟩
 
+omit [FaithfulSMul k K] in
 theorem spanIn_subset_spanIn_of_subset {R : Subalgebra k K} {S T : Set K} (h : S ⊆ spanIn R T) : spanIn R S ⊆ spanIn R T := by
   unfold spanIn at *
   exact Submodule.span_le.2 h
 
+omit [FaithfulSMul k K] in
 theorem mem_radicalIn_singleton_trans {R : Subalgebra k K} {x y z : K} (hx : x ∈ radicalIn R {y}) (hy : y ∈ radicalIn R {z}) : x ∈ radicalIn R {z} := by
   obtain ⟨hxR, n, hn⟩ := hx
   obtain ⟨-, m, hm⟩ := hy

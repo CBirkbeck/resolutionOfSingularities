@@ -35,6 +35,7 @@ end
 
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isInvariantUnderUnitPolydisc_of_gaussNorm_eq (hL : BallAppending.CommutativeAlgebraHypotheses k) (hFc : BallAppending.FamilyHypotheses k) (hGaussBoundRules : GaussBoundRules k) (A : LocalizedFrame k) (η : A.Point) (R : Subalgebra k A.K)
     (hR : R ∈ A.space) (hηc : η.HasCenterOn R) (hηX : η.R ∈ A.space) (l : List (LocalPresentation k A.K)) (hl : A.c.IsPresentationWordAt R l)
     (hg : ∀ f ∈ R, η.v f = Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.gaussNorm η ((wordExpansion l).τ f)) (τh : PowerSeriesHom k A.K (wordExpansion l).σ) (hτ : ∀ f, τh f = (wordExpansion l).τ f)

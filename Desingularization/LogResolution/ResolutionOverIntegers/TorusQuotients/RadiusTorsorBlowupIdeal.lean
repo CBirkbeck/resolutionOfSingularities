@@ -8,6 +8,7 @@ variable {k K K' K'' : Type u} [CommRing k] [Field K] [Algebra k K] [Field K'] [
   [IsScalarTower k K K'] [Field K''] [Algebra k K''] [Algebra K K''] [Algebra K' K'']
   [IsScalarTower k K K''] [IsScalarTower k K' K''] [IsScalarTower K K' K'']
 
+omit [Algebra K K''] [IsScalarTower k K K''] [IsScalarTower K K' K''] in
 theorem pullToExtension_prodAffineSpace_eq_spanIn (hB : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ChartAxioms k) (hV : VarietyProperties k) [FaithfulSMul k K] {X : PointSpace k K} (hX : IsNormalVariety X)
     {l : ℕ} {v : Fin l → K'} {J : IdealSheaf k K'} {Cl : Subalgebra k K'} (hCl : spec Cl ⊆ prodAffineSpace X v) {S : Set K'}
     (hS : ∀ R ∈ spec Cl, J R = spanIn R S) {R' : Subalgebra k K''} (hloc : IsLocalSubalgebra R')

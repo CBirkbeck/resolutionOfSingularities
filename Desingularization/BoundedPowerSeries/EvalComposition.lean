@@ -29,6 +29,7 @@ lemma evalCompRingHom_apply (ι : E →+* P) (T : E →+* MvPowerSeries (Fin n) 
     (ha : ∀ i, ‖a i‖ < 1) (hb : ∀ y, HasBoundedCoeffs (map ι (T y))) (y : E) :
     evalCompRingHom ι T ha hb y = evalTsum a (map ι (T y)) := rfl
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma coeff_comp_translateSubst_map (ι : E →+* P) (T : E →+* MvPowerSeries (Fin n) E)
     (hiter : ∀ x J K, coeff K (T (coeff J (T x))) =
       (∏ s, ((J s + K s).choose (K s) : E)) * coeff (J + K) (T x))

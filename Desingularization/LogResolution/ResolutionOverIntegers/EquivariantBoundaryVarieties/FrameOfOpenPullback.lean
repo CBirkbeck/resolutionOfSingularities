@@ -4,13 +4,16 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension
 universe u
 variable {k : Type u} [CommRing k] {K : Type u} [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem isCoherentIdeal_mono {V W : PointSpace k K} {J : IdealSheaf k K} (h : IsCoherentIdeal W J) (hVW : V ⊆ W) : IsCoherentIdeal V J :=
   fun A hA hAV => h A hA (hAV.trans hVW)
 
+omit [FaithfulSMul k K] in
 theorem isHomogeneousIdeal_mono {j} {G : TorusGrading k K j} {V W : PointSpace k K} {J : IdealSheaf k K} (h : G.IsHomogeneousIdeal W J) (hVW : V ⊆ W) :
     G.IsHomogeneousIdeal V J :=
   fun A hA hAi hAV => h A hA hAi (hAV.trans hVW)
 
+omit [FaithfulSMul k K] in
 theorem spanIn_spanIn_of_le {R R' : Subalgebra k K} (hle : R ≤ R') (S : Set K) :
     spanIn R' (spanIn R S) = spanIn R' S := by
   unfold spanIn
@@ -35,6 +38,7 @@ theorem isLogRegular_pullback_of_one_mem {j} (F : EquivariantBoundaryVariety k K
   rw [hi.pull_self F.var F.idl hR]
   exact F.reg R hR h1
 
+omit [FaithfulSMul k K] in
 theorem residueChar_mem_pullback {j} (F : EquivariantBoundaryVariety k K j) {W : PointSpace k K} (hov : LiesOver W F.X) {R} (hR : R ∈ W) :
     ((F.p : ℕ) : K) ∈ pullback F.X F.π R := by
   obtain ⟨R0, hR0, hdom⟩ := hov R hR

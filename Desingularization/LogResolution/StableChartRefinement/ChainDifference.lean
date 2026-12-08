@@ -29,6 +29,7 @@ theorem isPresentedFunction_chainDifference (hS₁ : ChainState (F := F) 𝒜 j0
   obtain ⟨a₂, h₂⟩ := isPresentedFunction_apply_of_isHenselianMap hS₂.hmap (Subring.inclusion hS₂.h0c b)
   exact ⟨_, Desingularization.LogResolution.PushedBall.IsPresentedFunction.congr (add h₁ (neg h₂)) fun _ _ => by simp only [chainDifference]; ring⟩
 
+omit [IsUltrametricDist F] [CompleteSpace F] [IsAlgClosed F] in
 theorem chainDifference_evalPoint_restrictPoint (hS₁ : ChainState (F := F) 𝒜 j0 jt m μ hμ rm Y₁ jc₁ Pt₁ Pk₁ U₁ Mk₁)
     (hS₂ : ChainState (F := F) 𝒜 j0 jt m μ hμ rm Y₂ jc₂ Pt₂ Pk₂ U₂ Mk₂) (b : 𝒜.R j0)
     (P : K →ₐ[k] F) (hP : IsIsometricPoint v P) (s : Fin m → F) (hs : ∀ l, ‖s l‖ ≤ 1) :
@@ -37,6 +38,7 @@ theorem chainDifference_evalPoint_restrictPoint (hS₁ : ChainState (F := F) �
   rw [(hS₁.iso P s hP hs).2, (hS₂.iso P s hP hs).2]
   rfl
 
+omit [IsUltrametricDist F] [CompleteSpace F] [IsAlgClosed F] in
 theorem sub_eq_chainDifference_evalPoint (hS₁ : ChainState (F := F) 𝒜 j0 jt m μ hμ rm Y₁ jc₁ Pt₁ Pk₁ U₁ Mk₁)
     (hS₂ : ChainState (F := F) 𝒜 j0 jt m μ hμ rm Y₂ jc₂ Pt₂ Pk₂ U₂ Mk₂) (b : 𝒜.R j0)
     (ρ : ℝ≥0) (hρ : ρ * rm ≤ 1) (π : 𝒜.R jt →+* F) (hπ : π ∈ 𝒜.centredPoints F jt) (s : Fin m → F)

@@ -19,10 +19,12 @@ theorem prod_eq_prod_fiber_mul_prod_compl {Γ ι : Type} [Fintype Γ] [Fintype �
         right_inv := fun b => rfl } _ _ (fun x => by obtain ⟨⟨g, b⟩, h⟩ := x; simp only at h; subst h; rfl)
   · exact Fintype.prod_equiv e _ _ (fun x => by simp)
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isUnitIn_map {K K' : Type u} [Field K] [Algebra k K] [Field K'] [Algebra k K'] (κ : K →ₐ[k] K')
     {R : Subalgebra k K} {S : Subalgebra k K'} (hRS : ∀ f ∈ R, κ f ∈ S) {u : K} (hu : Desingularization.LogRegularModels.IsUnitIn R u) : Desingularization.LogRegularModels.IsUnitIn S (κ u) :=
   ⟨hRS _ hu.1, by simpa using hu.2.1, by rw [← map_inv₀]; exact hRS _ hu.2.2⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isUnitIn_of_hasCenter {K : Type u} [Field K] [Algebra k K] {w : Desingularization.LogRegularModels.SeminormPoint k K} {R S : Subalgebra k K}
     (hR : w.HasCenter R) (hS : w.HasCenter S) {b : K} (hbR : b ∈ R) (hb : Desingularization.LogRegularModels.IsUnitIn S b) : Desingularization.LogRegularModels.IsUnitIn R b := by
   have h1 := (hS.2 b hb.1)
@@ -30,6 +32,7 @@ theorem isUnitIn_of_hasCenter {K : Type u} [Field K] [Algebra k K] {w : Desingul
   by_contra hn
   exact h2 ((hR.2 b hbR).2.2 hn)
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isMonomial_prod (hRS : RegularChartLogCoordCorrespondence k) {K : Type u} [Field K] [Algebra k K] {w : Desingularization.LogRegularModels.SeminormPoint k K} (C : LogCoordinateSystem w) {β : Type}
     (s : Finset β) (f : β → K) (h : ∀ b ∈ s, C.IsMonomial (f b)) : C.IsMonomial (∏ b ∈ s, f b) := by
   classical

@@ -81,6 +81,7 @@ def changeSpace {π₁ : IdealSheaf Λ K} {U₁ : PointSpace Λ K} (π : IdealSh
     (hU : ∀ R ∈ spec zc.A, R ∈ V) (hpi : ∀ R ∈ spec zc.A, π R = π₁ R) : ZariskiChart p π V :=
   { zc with sub := fun R hR => hU R hR, pi := fun R hR => (hpi R hR).trans (zc.pi R hR) }
 
+omit [Fact (Nat.Prime p)] in
 theorem nonempty_productIndexData_of_card_logCoords_eq {jj r : ℕ} {F : EquivariantBoundaryVariety Λ K jj} {FGh : TorusGrading Λ Kh (jj + r)} {ι : K →ₐ[Λ] Kh} {X : Fin r → Kh}
     {D : DoubleChart p Λ Kh kb Kb} {zc : ZariskiChart p (pullback F.X F.π) F.X} (H : ProductDoubleChartOverData F FGh ι X D zc)
     (hcard : D.C.xs.card = r) : Nonempty (ProductIndexData zc ι D) := by
@@ -152,6 +153,7 @@ variable {Λ kb : Type u} [CommRing Λ] [IsLocalRing Λ] [Field kb] [CharP kb p]
   {F : EquivariantBoundaryVariety Λ KV j} {eqv : PointSpace Λ KV → Prop} {V : PointSpace Λ KV} {Tv : IdealSheaf Λ KV} {r₀ : ℕ}
   {om omD : UntiltPointRel Vp Λ KV t}
 
+omit [IsLocalRing Λ] [CharP kb p] [Desingularization.LogResolution.FFiniteCharPos kb] [FaithfulSMul Λ KV] in
 theorem exists_isCenter_of_isChartLift (hC : UntiltFieldIsValued Vp) (yy : TiltFrame Vp Λ kb red F V Tv r₀ omD)
     {D : DoubleChart p Λ yy.tiltData.Kh kb yy.tiltData.Kb}
     (hD : D ∈ yy.tiltData.T.ch) {P : UntiltPoint Vp Λ yy.tiltData.Kh t} {jl : D.S →+* WittVector p O} (hP : D.IsChartLift Vp P jl) :
@@ -160,6 +162,7 @@ theorem exists_isCenter_of_isChartLift (hC : UntiltFieldIsValued Vp) (yy : TiltF
     fun a ha => ⟨hP.1 ⟨a, ha⟩, seminorm_le_one_of_isChartLift hC hP ⟨a, ha⟩⟩
   exact ⟨R', (yy.tiltData.T.chR D hD).2.1 hR'D, hc'⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos kb] in
 theorem exists_boundaryPoints_isNear_of_isChartLift (hstd : TiltStandingHypotheses Vp red F eqv V Tv r₀ om omD) (yy : TiltFrame Vp Λ kb red F V Tv r₀ omD)
     {Dc : DoubleChart p Λ yy.tiltData.Kh kb yy.tiltData.Kb} (hDc : Dc ∈ yy.tiltData.T.ch) {P Q : UntiltPoint Vp Λ yy.tiltData.Kh t}
     {jP jQ : Dc.S →+* WittVector p O} (hP : Dc.IsChartLift Vp P jP) (hQ : Dc.IsChartLift Vp Q jQ)
@@ -194,6 +197,7 @@ theorem exists_boundaryPoints_isNear_of_isChartLift (hstd : TiltStandingHypothes
   obtain ⟨Q₀, hQ₀, hm₀, hq₀⟩ := exists_mem_boundaryPoints_untiltIdealNorm_eq hC F hVar hJ0 hVW.1 _ _ jz' τ' (can h2)
   exact ⟨P₀, hP₀, Q₀, hQ₀, ⟨_, jz, jz', τ, τ', hl₀, hm₀, h3, hd⟩, fun J hJ => ⟨hn₀ J hJ, hq₀ J hJ⟩⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos kb] in
 theorem two_le_of_tiltStandingHypotheses (hstd : TiltStandingHypotheses Vp red F eqv V Tv r₀ om omD) : 2 ≤ r₀ := by
   obtain ⟨⟨e, s, φ, hB⟩, hsc, -, hp, -, -, -, hW, ⟨⟨R, hR, h1⟩, -⟩, -⟩ := hstd
   obtain ⟨c, hRc, hδ⟩ := InvertibleBoundaryChart.exists_zariskiChart_of_windowHypotheses hB (ConsOneMulXNormalization.finiteNormalization_of_frobeniusLiftBase p kb Λ red e mt s t φ hB)

@@ -13,9 +13,11 @@ variable {Vp : PerfectCompleteValuation p O} {mt : ℕ} {t : Fin mt → Λ} {π 
 
 abbrev IsChartRepresentative (c : ZariskiChart p π U) (s : c.S) (a : c.A) : Prop := Ideal.Quotient.mk (Ideal.span {c.C.definingEquation p}) s = c.fch.ι a
 
+omit [Fact (Nat.Prime p)] in
 theorem IsChartRepresentative.mul {c : ZariskiChart p π U} {s s' : c.S} {a a' : c.A} (h : IsChartRepresentative c s a) (h' : IsChartRepresentative c s' a') : IsChartRepresentative c (s * s') (a * a') := by
   unfold IsChartRepresentative at *; rw [map_mul, map_mul, h, h']
 
+omit [Fact (Nat.Prime p)] in
 theorem IsChartRepresentative.add {c : ZariskiChart p π U} {s s' : c.S} {a a' : c.A} (h : IsChartRepresentative c s a) (h' : IsChartRepresentative c s' a') : IsChartRepresentative c (s + s') (a + a') := by
   unfold IsChartRepresentative at *; rw [map_add, map_add, h, h']
 

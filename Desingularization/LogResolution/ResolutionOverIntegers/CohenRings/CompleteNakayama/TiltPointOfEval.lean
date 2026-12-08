@@ -14,10 +14,12 @@ noncomputable def tiltPointOfEval (J : S →+* MvPowerSeries (Fin n) (WittVector
     (ψ : MvPowerSeries (Fin n) (WittVector p O) →ₐ[WittVector p O] WittVector p O) : S →+* O :=
   (WittVector.constantCoeff : WittVector p O →+* O).comp (ψ.toRingHom.comp J)
 
+omit [CharP O p] [PerfectRing O p] in
 theorem tiltPointOfEval_apply (J : S →+* MvPowerSeries (Fin n) (WittVector p O))
     (ψ : MvPowerSeries (Fin n) (WittVector p O) →ₐ[WittVector p O] WittVector p O) (s : S) :
     tiltPointOfEval J ψ s = (WittVector.constantCoeff : WittVector p O →+* O) (ψ (J s)) := rfl
 
+omit [CharP O p] [PerfectRing O p] in
 theorem constantCoeff_apply_of_isTeichmullerLift {τ : S →+* O} {j : S →+* WittVector p O} (hj : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.IsTeichmullerLift C τ j) (s : S) :
     (WittVector.constantCoeff : WittVector p O →+* O) (j s) = τ s :=
   RingHom.congr_fun hj.1 s

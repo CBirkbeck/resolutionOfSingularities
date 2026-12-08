@@ -59,6 +59,7 @@ section
 variable {k K : Type u} [CommRing k] [IsNoetherianRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 variable {R : Subalgebra k K} {πR : Set K}
 
+omit [IsNoetherianRing k] [FaithfulSMul k K] in
 theorem spanIn_boundaryEquation_eq (C : LogCoordinates R πR) (hS : IsPositiveOrthant C) (i : Fin C.r) :
     spanIn R {C.boundaryEquation i} = spanIn R (Subtype.val '' ({MonomialDegreeIdeal.maximalIdealGenerators C (MonomialDegreeIdeal.boundaryEquation_mem C hS) (Sum.inl i)} : Set R)) := by
   rw [Set.image_singleton]; rfl
@@ -154,6 +155,7 @@ theorem mem_spanIn_singleton_of_mem_nonUnitsIn {O : Subalgebra k K} (hRO : R ≤
     exact (mul_mem_nonUnitsIn (hRO hr) hxO).2 hsU
   · exact mem_spanIn_singleton_of_pow_mem hpr hxnu hz n h
 
+omit [FaithfulSMul k K] in
 theorem le_of_forall_mem_nonUnitsIn {O O' : Subalgebra k K} (hRO' : R ≤ O') (hcen : ∀ t ∈ O, ∃ s ∈ R, IsUnitIn O s ∧ s * t ∈ R)
     (hP : ∀ z ∈ R, z ∈ nonUnitsIn O' → z ∈ nonUnitsIn O) : O ≤ O' := by
   intro t ht

@@ -7,6 +7,7 @@ universe u
 
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 
+omit [CharP O p] [PerfectRing O p] in
 theorem jacobianDet_rfl {n : ℕ} (E : Fin n → MvPowerSeries (Fin n) (WittVector p O)) :
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.StablePrincipalization.jacobianDet rfl E = jacobianDet E := by
   unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.StablePrincipalization.jacobianDet jacobianDet

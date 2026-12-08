@@ -11,6 +11,7 @@ theorem monomial_mul {r : ℕ} (x : Fin r → K) (a b : Fin r → ℕ) : monomia
   rw [← Finset.prod_mul_distrib]
   exact Finset.prod_congr rfl fun i _ => by rw [Pi.add_apply, pow_add]
 
+omit [FaithfulSMul k K] in
 theorem monomial_mem {R : Subalgebra k K} {r : ℕ} {x : Fin r → K} (hx : ∀ i, x i ∈ R) (a : Fin r → ℕ) :
     monomial x a ∈ R :=
   Subalgebra.prod_mem _ fun i _ => Subalgebra.pow_mem _ (hx i) _

@@ -109,10 +109,12 @@ variable {F : FrobeniusFiniteFrame p E κ} {ι : E →+* Pf} {x : Fin F.m → Pf
   {e : Fin F.m ↪ Fin F'.m} {e1 : Fin F.M1 ↪ Fin F'.M1}
   {ψ : Fin F'.m ⊕ Fin F'.M1 → MvPolynomial (Fin F.m ⊕ Fin F.M1) κ}
 
+omit [CompleteSpace Pf] in
 lemma coeffValue_eq_of_frameEnlargement (h : FrameEnlargement F ι x F' x' e e1 ψ) (c : κ) : coeffValue F' ι x' c = coeffValue F ι x c := by
   unfold coeffValue
   rw [h.ealT, restrictYZero_rename, evalFrame_rename ι e x x' h.xe]
 
+omit [IsUltrametricDist Pf] [CompleteSpace Pf] in
 lemma aeval_rename_of_frameEnlargement (h : FrameEnlargement F ι x F' x' e e1 ψ) (Q : MvPolynomial (Fin F.m ⊕ Fin F.M1) κ) :
     MvPolynomial.aeval ψ (MvPolynomial.rename (Sum.map e e1) Q) = Q := by
   rw [MvPolynomial.aeval_rename]

@@ -76,6 +76,7 @@ end
 
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 
+omit [IsUltrametricDist Ω] in
 theorem exists_mvPolynomial_eval₂_eq_of_mem_sup_adjoin (R : Subalgebra k Ω) {N : ℕ} (a : Fin N → Ω) {y : Ω} (hy : y ∈ R ⊔ Algebra.adjoin k (Set.range a)) :
     ∃ B : MvPolynomial (Fin N) R.toSubring, MvPolynomial.eval₂ R.toSubring.subtype a B = y := by
   let T : Subalgebra k Ω :=
@@ -134,6 +135,7 @@ theorem scaled_coeff_div_mem_centerRing_of_isFormalFlowAutomorphism [CompleteSpa
   have : z ^ e * A.coeff e n = μ * (q : Ω) := congrArg Subtype.val hq
   rw [this, mul_div_cancel_left₀ _ hμ.ne_zero]; exact q.2
 
+omit [IsUltrametricDist Ω] in
 theorem mem_of_antidiagonal_sum_mem_of_zero_eq_one (R : Subalgebra k Ω) (F β ν : ℕ → Ω) (hβ0 : β 0 = 1) (hβ : ∀ e, β e ∈ R)
     (hν : ∀ e, ν e ∈ R) (h : ∀ e, ν e = ∑ p ∈ Finset.HasAntidiagonal.antidiagonal e, F p.1 * β p.2) : ∀ e, F e ∈ R := by
   intro e
@@ -154,6 +156,7 @@ theorem scaled_coeff_mul_div_mul_eq_sum_antidiagonal {L : IntermediateField k Ω
   rw [Finset.HasAntidiagonal.mem_antidiagonal] at hp
   rw [← hp, pow_add]; ring
 
+omit [IsUltrametricDist Ω] in
 theorem zpow_mem_of_inv_mem (S : Subalgebra k Ω) {t : Ω} (ht : t ∈ S) (hti : t⁻¹ ∈ S) (m : ℤ) : t ^ m ∈ S := by
   cases m with
   | ofNat n => rw [Int.ofNat_eq_natCast, zpow_natCast]; exact pow_mem ht n

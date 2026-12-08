@@ -11,6 +11,7 @@ def WeightedCoeffBound (γ C : ℝ) (g : MvPowerSeries τ K) : Prop := ∀ J, �
 
 variable {γ C D : ℝ} {g h : MvPowerSeries τ K}
 
+omit [IsUltrametricDist K] in
 lemma weightedCoeffBound_zero (hC : 0 ≤ C) : WeightedCoeffBound γ C (0 : MvPowerSeries τ K) := fun J => by simp [hC]
 
 lemma WeightedCoeffBound.add (hγ : 0 ≤ γ) (hg : WeightedCoeffBound γ C g) (hh : WeightedCoeffBound γ C h) : WeightedCoeffBound γ C (g + h) := fun J => by
@@ -22,13 +23,16 @@ lemma WeightedCoeffBound.add (hγ : 0 ≤ γ) (hg : WeightedCoeffBound γ C g) (
         max_mul_of_nonneg _ _ (pow_nonneg hγ _)
     _ ≤ C := max_le (hg J) (hh J)
 
+omit [IsUltrametricDist K] in
 lemma WeightedCoeffBound.neg (hg : WeightedCoeffBound γ C g) : WeightedCoeffBound γ C (-g) := fun J => by rw [map_neg, norm_neg]; exact hg J
 
 lemma WeightedCoeffBound.sub (hγ : 0 ≤ γ) (hg : WeightedCoeffBound γ C g) (hh : WeightedCoeffBound γ C h) : WeightedCoeffBound γ C (g - h) := by
   rw [sub_eq_add_neg]; exact hg.add hγ hh.neg
 
+omit [IsUltrametricDist K] in
 lemma WeightedCoeffBound.mono (hg : WeightedCoeffBound γ C g) (hCD : C ≤ D) : WeightedCoeffBound γ D g := fun J => (hg J).trans hCD
 
+omit [IsUltrametricDist K] in
 lemma WeightedCoeffBound.smul (a : K) (hg : WeightedCoeffBound γ C g) : WeightedCoeffBound γ (‖a‖ * C) (a • g) := fun J => by
   rw [coeff_smul, norm_mul, mul_assoc]
   exact mul_le_mul_of_nonneg_left (hg J) (norm_nonneg _)
@@ -64,6 +68,7 @@ lemma WeightedCoeffBound.mul (hγ : 0 ≤ γ) (hg : WeightedCoeffBound γ C g) (
         · rw [← h0]; simp [mul_nonneg hC hD]
         rw [div_mul_cancel₀ _ hpos.ne']
 
+omit [IsUltrametricDist K] in
 lemma weightedCoeffBound_one : WeightedCoeffBound γ 1 (1 : MvPowerSeries τ K) := fun J => by
   classical
   rw [coeff_one]
@@ -71,6 +76,7 @@ lemma weightedCoeffBound_one : WeightedCoeffBound γ 1 (1 : MvPowerSeries τ K) 
   · subst h; simp
   · simp
 
+omit [IsUltrametricDist K] in
 lemma weightedCoeffBound_X (hγ : 0 ≤ γ) (l : τ) : WeightedCoeffBound γ (γ ^ 2) (X l : MvPowerSeries τ K) := fun J => by
   classical
   rw [coeff_X]

@@ -39,6 +39,7 @@ variable {R : Subalgebra k K} {t c : ℕ} (x : Fin t → K) (y : Fin c → K) (h
 
 def generatorFamily : Fin t ⊕ Fin c → R := Sum.elim (fun i => ⟨x i, hxR i⟩) (fun j => ⟨y j, hyR j⟩)
 
+omit [IsNoetherianRing k] in
 theorem span_generatorFamily_eq_maximalIdeal [IsLocalRing R] (hmax : nonUnitsIn R = spanIn R (Set.range x ∪ Set.range y)) :
     Ideal.span (Set.range (generatorFamily x y hxR hyR)) = maximalIdeal R := by
   ext z
@@ -55,6 +56,7 @@ theorem span_generatorFamily_eq_maximalIdeal [IsLocalRing R] (hmax : nonUnitsIn 
   rw [← h1, hmax, ← e, Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.MonomialPowerIdeal.coe_mem_spanIn_iff]
 
 include hxR in
+omit [IsNoetherianRing k] in
 theorem spanIn_monomials_union_eq_spanIn (hx0 : ∀ i, x i ≠ 0) :
     spanIn R ({f | ∃ a ∈ nonnegOrthant t, a ≠ 0 ∧ f = ((∏ i, unitsOfNeZero x hx0 i ^ a i : Kˣ) : K)} ∪ Set.range y) =
       spanIn R (Set.range x ∪ Set.range y) := by
@@ -72,6 +74,7 @@ theorem spanIn_monomials_union_eq_spanIn (hx0 : ∀ i, x i ≠ 0) :
     · exact Submodule.subset_span (Or.inl ⟨_, single_mem_nonnegOrthant i, single_one_ne_zero i, eq_prod_units_pow_single x hx0 i⟩)
     · exact Submodule.subset_span (Or.inr ⟨j, rfl⟩)
 
+omit [IsNoetherianRing k] in
 theorem nonUnitMonomialIdeal_eq_span (hx0 : ∀ i, x i ≠ 0) :
     nonUnitMonomialIdeal R (unitsOfNeZero x hx0) (nonnegOrthant t) = Ideal.span (Set.range fun i => (⟨x i, hxR i⟩ : R)) := by
   unfold nonUnitMonomialIdeal; apply le_antisymm

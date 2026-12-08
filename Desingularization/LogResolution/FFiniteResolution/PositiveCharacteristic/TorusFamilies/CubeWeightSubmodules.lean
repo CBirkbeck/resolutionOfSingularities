@@ -61,12 +61,14 @@ def combineWeight (l : Fin j → ℤ) (e : ι → ℤ) : Fin j' → ℤ := fun b
 def splitWeight (w : Fin j' → ℤ) : (Fin j → ℤ) × (ι → ℤ) :=
   (fun b => w (σ.symm (Sum.inl b)), fun a => w (σ.symm (Sum.inr a)))
 
+omit [Fintype ι] in
 theorem combineWeight_splitWeight (w : Fin j' → ℤ) : combineWeight σ (splitWeight σ w).1 (splitWeight σ w).2 = w := by
   funext b
   simp only [combineWeight, splitWeight]
   rcases h : σ b with c | c <;> simp only [Sum.elim_inl, Sum.elim_inr] <;>
     rw [← h, Equiv.symm_apply_apply]
 
+omit [Fintype ι] in
 theorem splitWeight_combineWeight (l : Fin j → ℤ) (e : ι → ℤ) : splitWeight σ (combineWeight σ l e) = (l, e) := by
   simp only [splitWeight, combineWeight, Equiv.apply_symm_apply, Sum.elim_inl, Sum.elim_inr]
 

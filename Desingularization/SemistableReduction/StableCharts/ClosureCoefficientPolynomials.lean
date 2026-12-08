@@ -10,17 +10,21 @@ variable {K : IntermediateField k Ω}
 
 noncomputable def topologicalClosure (K : IntermediateField k Ω) : Subfield Ω := K.toSubfield.topologicalClosure
 
+omit [IsUltrametricDist Ω] in
 theorem mem_topologicalClosure_iff {x : Ω} : x ∈ topologicalClosure K ↔ x ∈ closure (K : Set Ω) := Iff.rfl
 
+omit [IsUltrametricDist Ω] in
 theorem mem_topologicalClosure_of_mem {x : Ω} (hx : x ∈ K) : x ∈ topologicalClosure K := Subfield.le_topologicalClosure _ hx
 
 def CoeffsInClosure (K : IntermediateField k Ω) {e : ℕ} (Φ : MvPolynomial (Fin e) Ω) : Prop := ∀ d, Φ.coeff d ∈ topologicalClosure K
 
+omit [IsUltrametricDist Ω] in
 theorem CoeffsInClosure.mul {e : ℕ} {Φ Ψ : MvPolynomial (Fin e) Ω} (h1 : CoeffsInClosure K Φ) (h2 : CoeffsInClosure K Ψ) : CoeffsInClosure K (Φ * Ψ) := by
   intro d
   rw [coeff_mul]
   exact sum_mem fun x _ => mul_mem (h1 _) (h2 _)
 
+omit [IsUltrametricDist Ω] in
 theorem CoeffsInClosure.constant {e : ℕ} {c : Ω} (hc : c ∈ topologicalClosure K) : CoeffsInClosure K (MvPolynomial.C c : MvPolynomial (Fin e) Ω) := by
   intro d
   rw [coeff_C]
@@ -37,12 +41,14 @@ theorem CoeffsInClosure.pow {e : ℕ} {Φ : MvPolynomial (Fin e) Ω} (h : Coeffs
   | zero => rw [pow_zero]; exact CoeffsInClosure.one
   | succ n ih => rw [pow_succ]; exact ih.mul h
 
+omit [IsUltrametricDist Ω] in
 theorem CoeffsInClosure.sum {e : ℕ} {ι : Type*} (s : Finset ι) {Φ : ι → MvPolynomial (Fin e) Ω} (h : ∀ i ∈ s, CoeffsInClosure K (Φ i)) :
     CoeffsInClosure K (∑ i ∈ s, Φ i) := by
   intro d
   rw [coeff_sum]
   exact sum_mem fun i hi => h i hi d
 
+omit [IsUltrametricDist Ω] in
 theorem CoeffsInClosure.monomial {e : ℕ} {c : Ω} (hc : c ∈ topologicalClosure K) (d₀ : Fin e →₀ ℕ) : CoeffsInClosure K (MvPolynomial.monomial d₀ c) := by
   intro d
   rw [coeff_monomial]

@@ -10,6 +10,7 @@ open Desingularization.SemistableReduction.AlgClosedValuedFields Desingularizati
 section
 variable {k Q : Type u} [Field k] [NormedField Q] [IsUltrametricDist Q] [Algebra k Q] {p : ℕ}
 
+omit [IsUltrametricDist Q] in
 lemma norm_symm_apply_of_isIsometric (g : Q ≃ₐ[k] Q) (hg : Desingularization.SemistableReduction.UniversalPolydiscs.IsIsometric g) (x : Q) : ‖g.symm x‖ = ‖x‖ := by
   have h := hg (g.symm x)
   rw [AlgEquiv.apply_symm_apply] at h

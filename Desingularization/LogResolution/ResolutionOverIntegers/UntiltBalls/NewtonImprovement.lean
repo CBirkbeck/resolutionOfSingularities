@@ -11,6 +11,7 @@ noncomputable def linearPartMatrix {n : ℕ} (E : Fin n → MvPowerSeries (Fin n
     Matrix (Fin n) (Fin n) (WittVector p O) :=
   Matrix.of fun i k => coeff (Finsupp.single k 1) (E i)
 
+omit [CharP O p] [PerfectRing O p] in
 theorem jacobianDet_eq_det_linearPartMatrix {n : ℕ} (E : Fin n → MvPowerSeries (Fin n) (WittVector p O)) :
     jacobianDet E = (linearPartMatrix E).det := rfl
 

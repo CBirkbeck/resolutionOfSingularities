@@ -34,6 +34,7 @@ lemma norm_le_one_of_eval_eq_zero {Q : Polynomial P} (hlead : ‖Q.leadingCoeff�
     rw [ht, norm_zero, max_eq_right hlt.le, htop] at this
     exact absurd this.symm (by positivity)
 
+omit [IsUltrametricDist P] in
 lemma one_le_norm_prod_map_sub (s : P) (m : Multiset P) (h : ∀ α ∈ m, 1 ≤ ‖s - α‖) :
     1 ≤ ‖(m.map (s - ·)).prod‖ := by
   induction m using Multiset.induction_on with
@@ -149,6 +150,7 @@ end
 section
 variable {P : Type u} [Field P] [IsAlgClosed P] [DecidableEq P]
 
+omit [IsAlgClosed P] in
 lemma nodup_roots_sub_C {F : Polynomial P} (hF : 0 < F.natDegree) (hF' : derivative F ≠ 0) {b : P}
     (hb : b ∉ (derivative F).roots.map F.eval) : (F - Polynomial.C b).roots.Nodup := by
   classical

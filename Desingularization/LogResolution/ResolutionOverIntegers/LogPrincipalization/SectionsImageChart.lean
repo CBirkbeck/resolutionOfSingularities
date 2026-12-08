@@ -76,6 +76,7 @@ theorem functionFieldHom_mem_point_genericPoint (w : S.functionField) : M.φ w �
   refine (mem_point M).2 ⟨w, ?_⟩
   simp only [stalkToField, RingHom.comp_apply, h]; rfl
 
+omit [FaithfulSMul k K] in
 theorem le_preimage_top (U : S.Opens) : U ≤ M.s ⁻¹ᵁ ⊤ := fun _ _ => trivial
 
 theorem sectionsToField_algebraMap (U : S.Opens) (hη : genericPoint S ∈ U) (c : k) :
@@ -84,6 +85,7 @@ theorem sectionsToField_algebraMap (U : S.Opens) (hη : genericPoint S ∈ U) (c
   rw [← M.kcomp c, Scheme.Hom.appLE, CommRingCat.hom_comp, RingHom.comp_apply, sectionsToField_map]
   rfl
 
+omit [FaithfulSMul k K] in
 theorem isIntegral_mono {A B : Subalgebra k K} (h : A ≤ B) {z : K} (hz : IsIntegral A z) : IsIntegral B z := by
   letI : Algebra A B := (Subalgebra.inclusion h).toRingHom.toAlgebra
   haveI : IsScalarTower A B K := IsScalarTower.of_algebraMap_eq fun _ => rfl

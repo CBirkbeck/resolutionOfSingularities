@@ -98,6 +98,7 @@ theorem le_of_forall_le_max_pow {x a t : ℝ≥0} (ht : t < 1) (h : ∀ K : ℕ,
   · exact absurd h1 (not_le.2 hlt)
   · exact absurd (h1.trans (pow_le_pow_of_le_one zero_le ht.le (Nat.le_succ K))) (not_le.2 hK)
 
+omit [CharP O p] [PerfectRing O p] in
 theorem map_C {n : ℕ} (ψ : MvPowerSeries (Fin n) (WittVector p O) →ₐ[WittVector p O] WittVector p O)
     (c : WittVector p O) : ψ (C c) = c := by
   rw [MvPowerSeries.c_eq_algebraMap, AlgHom.commutes]; rfl
@@ -147,6 +148,7 @@ theorem exists_eq_sum_X_pow_mul_of_coeff_eq_zero {R : Type*} [CommRing R] {n : �
     · intro h
       exact absurd (Finset.mem_univ i0) h
 
+omit [CharP O p] [PerfectRing O p] in
 theorem exists_eq_mvPolynomial_add_sum_X_pow_mul {n : ℕ} (f : MvPowerSeries (Fin n) (WittVector p O)) (N : ℕ) :
     ∃ (P : MvPolynomial (Fin n) (WittVector p O))
       (q : Fin n → MvPowerSeries (Fin n) (WittVector p O)),

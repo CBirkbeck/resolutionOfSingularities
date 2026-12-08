@@ -17,6 +17,7 @@ structure IsPointwiseOrthonormalFrame (S : PowerSeriesModel p ι t j) (hj : j �
   on : ∀ a₀, Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a₀ → ∀ (c : Fin r' → P) (ρ : ℝ), 0 ≤ ρ →
     (fiberCombinationSupNorm S hj a₀ (fun l => ∑ a, c a * Desingularization.NonarchimedeanAnalysis.evalTsum a₀ (A a l)) h ≤ ρ ↔ ∀ a, ‖c a‖ ≤ ρ)
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma exists_isPointwiseOrthonormalFrame (hA : HasAnalyticFrames S hj) {r : ℕ} (h : Fin r → S.M) :
     ∃ (r' : ℕ) (A : Matrix (Fin r') (Fin r) (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) (B : Matrix (Fin r) (Fin r') (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)),
       IsPointwiseOrthonormalFrame S hj h A B := by
@@ -32,19 +33,23 @@ lemma hasPointwiseOrthonormalFrames_of_hasAnalyticFrames (hA : HasAnalyticFrames
 noncomputable def frameTuple {r r' : ℕ} (g : Fin r' → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (A : Matrix (Fin r') (Fin r) (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) : Fin r → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P :=
   fun l => ∑ a, g a * A a l
 
+omit [CompleteSpace P] in
 lemma isBounded_frameTuple {r r' : ℕ} {g : Fin r' → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} {A : Matrix (Fin r') (Fin r) (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)}
     (hg : ∀ a, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (g a)) (hA : ∀ a l, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (A a l)) (l : Fin r) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (frameTuple g A l) :=
   Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sum _ _ fun a _ => Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_mul (hg a) (hA a l)
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma extendedCombination_sub {r : ℕ} (f g : Fin r → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (h : Fin r → S.M) :
     extendedCombination S hj (fun l => f l - g l) h = extendedCombination S hj f h - extendedCombination S hj g h := by
   simp only [extendedCombination, extendVars_sub, sub_mul, Finset.sum_sub_distrib]
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma extendedCombination_linearCombination {q r : ℕ} (u : Fin q → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (R : Fin q → Fin r → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (h : Fin r → S.M) :
     extendedCombination S hj (fun l => ∑ a, u a * R a l) h = ∑ a, extendVars hj (u a) * extendedCombination S hj (R a) h := by
   simp only [extendedCombination, extendVars_sum, extendVars_mul, Finset.sum_mul, Finset.mul_sum, mul_assoc]
   exact Finset.sum_comm
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma sum_mul_frameTuple {q r r' : ℕ} (u : Fin q → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (T : Fin q → Fin r' → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)
     (A : Matrix (Fin r') (Fin r) (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) :
     (fun l => ∑ a, u a * frameTuple (T a) A l) = frameTuple (fun b => ∑ a, u a * T a b) A := by

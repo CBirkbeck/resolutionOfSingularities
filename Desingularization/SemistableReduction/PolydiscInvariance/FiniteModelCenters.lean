@@ -75,6 +75,7 @@ end
 
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_eq_mul_prod_zpow_of_isHomogeneous (hCubeGradingDetermined : BallFamilies.CubeGradingDetermined k) {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {ι : Type} [Fintype ι] {v : ι → B.K}
     {N : ι → ℕ} (hcube : IsCube A B i v N) {t : B.K} (ht : Desingularization.SemistableReduction.BirationalAlgebra.IsHomogeneous B.F.G t) :
     ∃ (g : A.K) (e : ι → ℤ), t = i g * ∏ a, v a ^ e a := by

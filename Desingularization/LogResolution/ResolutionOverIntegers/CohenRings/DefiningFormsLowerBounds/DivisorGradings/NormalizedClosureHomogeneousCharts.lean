@@ -79,6 +79,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     QuasiProjectiveNormalizedBlowup.exists_isUnitIn_mul_mem_normalization hB hfrac hy
   exact hB.spec_iff.2 ⟨hSl, QuasiProjectiveNormalizedBlowup.isLocalizationOf_normalization hB hCS hSn hSN hnorm⟩
 
+omit [FaithfulSMul Λ L] [FaithfulSMul Λ M] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.TowerResidueMap.isHomogeneous_map_comap {j : ℕ} (G : TorusGrading Λ L j) (G' : TorusGrading Λ M j)
     (hw : ∀ l (x : ξ), (x : L) ∈ G.pc l → φ x ∈ G'.pc l) {A : Subalgebra Λ L} (hAξ : A ≤ ξ) (hA : G.IsHomogeneous A) :
     G'.IsHomogeneous ((A.comap ξ.val).map φ) := by

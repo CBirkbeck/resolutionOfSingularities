@@ -7,6 +7,7 @@ variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
 namespace NonUnits
 
+omit [FaithfulSMul k K] in
 theorem mem_spanIn_singleton_iff {L : Subalgebra k K} {x g : K} : x ∈ spanIn L {g} ↔ ∃ c ∈ L, x = c * g := by
   change x ∈ Submodule.span L {g} ↔ _
   rw [Submodule.mem_span_singleton]
@@ -28,6 +29,7 @@ theorem mul_mem_nonUnitsIn {L : Subalgebra k K} (hL : Desingularization.LogResol
   change _ ∈ Submodule.span L (nonUnitsIn L)
   exact Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.mul_mem_span hr (Submodule.subset_span hx)
 
+omit [FaithfulSMul k K] in
 theorem zero_mem_nonUnitsIn (L : Subalgebra k K) : (0 : K) ∈ nonUnitsIn L := ⟨zero_mem _, fun h => h.2.1 rfl⟩
 
 end NonUnits

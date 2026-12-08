@@ -7,6 +7,7 @@ universe u
 
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem cubeGaussExtension_of_gaussNormProperties (hB : SubalgebraSpectrumProperties k) (hV : NormalVarietyProperties k) (hI : CoherentIdealProperties k) (hP : SeminormPointProperties k) (hM : NormalizedBlowupModelProperties k) (hG : GaussNormProperties k) :
     CubeGaussExtension k := by
   intro A B i ι _ v N hC w hw r hrq

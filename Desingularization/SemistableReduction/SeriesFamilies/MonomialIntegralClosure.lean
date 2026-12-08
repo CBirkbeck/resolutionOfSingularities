@@ -9,6 +9,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem monomialMemIntegralClosure (hOneMemOfMonomialPart : OneMemOfOneMemMonomialPart k) (hLE : Cubes.ExistsLocalization k) (hLF : Cubes.LocalizationProperties k) (hSt : StableIdealSheafProperties k)
     (hCh : PresentationChainWordProperties k) (hB : BirationalAlgebra.SubalgebraSpectrumProperties k) (hId : BirationalAlgebra.CoherentIdealProperties k) (hIcl : BirationalAlgebra.IntegralClosureProperties k) (hNV : BallPresentations.NormalizedBlowupIsVariety k)
     (hIsModelSelf : GermFamilies.ResolutionHypotheses.IsModelSelf k) (hTP : BirationalAlgebra.LogCharts.ExistsUniqueTaylorMapAtPoint k) (hMonomialDivisorUnitMul : BirationalAlgebra.LogCharts.MonomialDivisorUnitTimesMonomial k) : MonomialMemIntegralClosure k := by

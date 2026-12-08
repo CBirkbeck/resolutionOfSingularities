@@ -26,6 +26,7 @@ end
 namespace JetApproximation
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 
+omit [IsUltrametricDist Ω] in
 theorem coeff_mem_of_convolution_mem_of_constantCoeff_one (R : Subalgebra k Ω) (F β ν : ℕ → Ω) (hβ0 : β 0 = 1) (hβ : ∀ e, β e ∈ R)
     (hν : ∀ e, ν e ∈ R) (h : ∀ e, ν e = ∑ p ∈ Finset.HasAntidiagonal.antidiagonal e, F p.1 * β p.2) : ∀ e, F e ∈ R := by
   intro e
@@ -46,6 +47,7 @@ theorem scaledCoeff_mul_div_mul_eq_sum_antidiagonal {L : IntermediateField k Ω}
   rw [Finset.HasAntidiagonal.mem_antidiagonal] at hp
   rw [← hp, pow_add]; ring
 
+omit [IsUltrametricDist Ω] in
 theorem zpow_mem_of_inv_mem (S : Subalgebra k Ω) {t : Ω} (ht : t ∈ S) (hti : t⁻¹ ∈ S) (m : ℤ) : t ^ m ∈ S := by
   cases m with
   | ofNat n => rw [Int.ofNat_eq_natCast, zpow_natCast]; exact pow_mem ht n

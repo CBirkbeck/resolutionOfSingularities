@@ -10,6 +10,7 @@ section
 variable {E : Type u} [NormedField E] [IsUltrametricDist E] [CompleteSpace E] {K' : Subfield E}
   {m : ℕ} {w : Fin m → E}
 
+omit [IsUltrametricDist E] [CompleteSpace E] in
 lemma norm_monomial_le_one (hw : ∀ i, ‖w i‖ ≤ 1) (I : Fin m →₀ ℕ) : ‖Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval w I‖ ≤ 1 := by
   simpa using Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_monomialEval_le_pow_degree zero_le_one hw I
 
@@ -68,6 +69,7 @@ lemma norm_sum_lt_of_forall_lt {ι : Type*} (s : Finset ι) (t : ι → P) {δ :
     exact (IsUltrametricDist.norm_add_le_max _ _).trans_lt (max_lt (h b (Finset.mem_insert_self _ _))
       (ih fun i hi => h i (Finset.mem_insert_of_mem hi)))
 
+omit [IsUltrametricDist P] in
 lemma tendsToZeroCofinite_of_norm_le_geometric {t : ℕ → P} {C ρ : ℝ} (hρ0 : 0 ≤ ρ) (hρ : ρ < 1) (h : ∀ n, ‖t n‖ ≤ C * ρ ^ n) :
     TendsToZeroCofinite t := by
   intro δ hδ

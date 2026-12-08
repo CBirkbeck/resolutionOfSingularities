@@ -12,6 +12,7 @@ lemma norm_coeff_mul_le_one {σ : Type} {f g : MvPowerSeries σ P} (hf : ∀ I, 
   classical
   simpa using Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_mul_le zero_le_one zero_le_one hf hg I
 
+omit [IsUltrametricDist P] in
 lemma norm_coeff_one_le_one {σ : Type} (I : σ →₀ ℕ) : ‖coeff I (1 : MvPowerSeries σ P)‖ ≤ 1 := by
   classical
   rw [coeff_one]
@@ -163,6 +164,7 @@ lemma norm_substHom (T : AffinoidFrames.TangentSetting p η n 0 j) (G : Desingul
   have hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := (G'.O_eq f).1 f.2
   rw [substHom_apply, G.iso, G'.iso, supNorm_renameSumEmpty (isBounded_subst (constantCoeff_toDisc T) (norm_coeff_toDisc_le_one T) hf), T.st_iso _ hf]
 
+omit [IsUltrametricDist P] in
 lemma psi_injective {m : ℕ} (G' : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p m P) : Function.Injective G'.ψ := by
   rw [injective_iff_map_eq_zero]
   intro f hf

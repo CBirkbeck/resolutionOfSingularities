@@ -5,6 +5,7 @@ namespace Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.M
 
 variable {B : Type*} [CommRing B] [IsLocalRing B] [IsNoetherianRing B]
 
+omit [IsLocalRing B] [IsNoetherianRing B] in
 theorem prod_pow_mem_pow_sum {ι : Type*} {I : Ideal B} {x : ι → B} (hx : ∀ i, x i ∈ I) (a : ι → ℕ) (s : Finset ι) :
     ∏ i ∈ s, x i ^ a i ∈ I ^ (∑ i ∈ s, a i) := by
   classical

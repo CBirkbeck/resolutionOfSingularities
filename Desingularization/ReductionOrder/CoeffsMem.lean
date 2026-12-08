@@ -121,6 +121,7 @@ lemma norm_coeff_inv_le {f : PolydiscSeries j P} (hf : HasConstantNorm f) (K : F
 
 lemma hasBoundedCoeffs_inv {f : PolydiscSeries j P} (hf : HasConstantNorm f) : HasBoundedCoeffs f⁻¹ := ⟨_, norm_coeff_inv_le hf⟩
 
+omit [IsUltrametricDist P] in
 lemma isUnit_of_hasConstantNorm {f : PolydiscSeries j P} (hf : HasConstantNorm f) : IsUnit f :=
   MvPowerSeries.isUnit_iff_constantCoeff.2 (isUnit_iff_ne_zero.2 hf.1)
 

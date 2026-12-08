@@ -100,6 +100,7 @@ theorem exists_isHomogeneous_unit_subset_away (hg : GradingProperties Λ) {n : �
   rw [pow_one, hH, ← Finset.prod_erase_mul _ _ hfT, mul_assoc]
   exact B.mul_mem (B.prod_mem fun g hg => hfB g (Finset.mem_of_mem_erase hg)) (hff f hfT)
 
+omit [FaithfulSMul Λ K] in
 theorem algebraMap_mem_piece_zero {n : ℕ} (G : TorusGrading Λ K n) (c : Λ) : algebraMap Λ K c ∈ G.pc 0 := by
   have := Submodule.smul_mem (G.pc 0) c G.one
   rwa [Algebra.smul_def, mul_one] at this

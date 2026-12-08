@@ -28,11 +28,13 @@ theorem ne_zero_of_isDistinguished (V : PerfectCompleteValuation p O) {ξ : Witt
   rw [WittVector.teichmuller_zero, zero_add] at h0
   exact WittVector.p_ne_zero p O ((IsUnit.mul_left_eq_zero hw).1 h0)
 
+omit [CharP O p] [PerfectRing O p] in
 theorem map_distinguishedPowerSeries {n : ℕ} (ψ : MvPowerSeries (Fin n) (WittVector p O) →ₐ[WittVector p O] WittVector p O)
     (π₀ : O) (h : MvPowerSeries (Fin n) (WittVector p O)) :
     ψ (distinguishedPowerSeries π₀ h) = (p : WittVector p O) - WittVector.teichmuller p π₀ * ψ h := by
   simp [distinguishedPowerSeries, map_sub, map_mul, AlgHom.commutes]
 
+omit [CharP O p] [PerfectRing O p] in
 theorem constantCoeff_algebraMap {n : ℕ} (x : WittVector p O) :
     constantCoeff (algebraMap (WittVector p O) (MvPowerSeries (Fin n) (WittVector p O)) x) = x := by
   rw [← MvPowerSeries.c_eq_algebraMap, constantCoeff_C]
@@ -50,6 +52,7 @@ theorem isOpenUnitBallPoint_constantCoeffAlgHom (V : PerfectCompleteValuation p 
   · simp only [Pi.zero_apply, map_zero]; exact zero_lt_one
   · rw [constantCoeffAlgHom_apply, constantCoeff_X, Pi.zero_apply, WittVector.teichmuller_zero]
 
+omit [CharP O p] [PerfectRing O p] in
 theorem coeff_single_one_mul {n : ℕ} (i : Fin n) (F K : MvPowerSeries (Fin n) (WittVector p O)) :
     coeff (Finsupp.single i 1) (F * K) =
       constantCoeff F * coeff (Finsupp.single i 1) K +

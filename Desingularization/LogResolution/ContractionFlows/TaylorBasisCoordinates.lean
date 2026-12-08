@@ -50,6 +50,7 @@ section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] {j d : ℕ}
 variable {w : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} {bas : Fin d → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P}
 
+omit [IsUltrametricDist P] in
 lemma eq_zero_of_sum_subst_mul_eq_zero (hQ : Desingularization.NilpotentDerivations.OrderIdeals.IsQuotientBasis w bas) {c : Fin d → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hc : ∀ i, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (c i))
     (h : ∑ i, subst w (c i) * bas i = 0) : c = 0 := by
   funext i
@@ -71,6 +72,7 @@ lemma eq_of_sum_subst_mul_eq (hQ : Desingularization.NilpotentDerivations.OrderI
 noncomputable def substRingHom (w : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (hw : ∀ m, constantCoeff (w m) = 0) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P →+* Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P :=
   (MvPowerSeries.substAlgHom (Desingularization.NilpotentDerivations.OrderIdeals.hasSubst_of_constantCoeff_eq_zero hw)).toRingHom
 
+omit [IsUltrametricDist P] in
 lemma substRingHom_apply (hw : ∀ m, constantCoeff (w m) = 0) (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : substRingHom w hw g = subst w g := by
   simp [substRingHom, MvPowerSeries.substAlgHom_apply]
 
@@ -84,6 +86,7 @@ lemma coeffIsBounded_mul {φ ψ : PowerSeries (Desingularization.NonarchimedeanA
     rw [PowerSeries.coeff_mul]
     exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sum _ _ fun x _ => Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_mul (h1 _) (h2 _)
 
+omit [IsUltrametricDist P] in
 lemma coeffIsBounded_C {a : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (ha : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs a) : CoeffIsBounded (PowerSeries.C a) :=
   fun n => by rw [PowerSeries.coeff_C]; split_ifs; exacts [ha, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_zero]
 

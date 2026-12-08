@@ -13,13 +13,16 @@ variable {Q : Type u} [NormedField Q] {n j : ℕ}
 def gluePoint (a : Fin j → Q) (b : Desingularization.NonarchimedeanAnalysis.FrameIndex n j → Q) : Fin n → Q :=
   fun m => if h : (m : ℕ) < j then a ⟨m, h⟩ else b ⟨m, not_lt.1 h⟩
 
+omit [NormedField Q] in
 lemma gluePoint_castLE (hj : j ≤ n) (a : Fin j → Q) (b : Desingularization.NonarchimedeanAnalysis.FrameIndex n j → Q) (m : Fin j) :
     gluePoint a b (Fin.castLE hj m) = a m := by
   simp only [gluePoint, Fin.val_castLE, m.2, dite_eq_left]
 
+omit [NormedField Q] in
 lemma gluePoint_apply_val (a : Fin j → Q) (b : Desingularization.NonarchimedeanAnalysis.FrameIndex n j → Q) (l : Desingularization.NonarchimedeanAnalysis.FrameIndex n j) : gluePoint a b l.1 = b l := by
   simp only [gluePoint, dite_eq_right (not_lt.2 l.2)]
 
+omit [NormedField Q] in
 lemma eq_gluePoint_castLE (hj : j ≤ n) (x : Fin n → Q) :
     x = gluePoint (fun m => x (Fin.castLE hj m)) (fun l : Desingularization.NonarchimedeanAnalysis.FrameIndex n j => x l.1) := by
   funext m
@@ -68,6 +71,7 @@ theorem evalTsum_fiberAt (hj : j ≤ n) {a : Fin j → Q} {b : Desingularization
   rw [show coeff J (DeckTransformations.fiberCoeff hj f I) = coeff (combineExponents hj J I) f from rfl]
   ring
 
+omit [IsUltrametricDist Q] [CompleteSpace Q] in
 lemma monomialEval_map {σ : Type} (i : Q →+* Q) (a : σ → Q) (I : σ →₀ ℕ) :
     Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval (fun m => i (a m)) I = i (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval a I) := by
   simp [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval, Finsupp.prod, map_prod, map_pow]
@@ -87,6 +91,7 @@ end
 section
 variable {Q : Type u} [NormedField Q] [IsUltrametricDist Q] [CompleteSpace Q] {n j : ℕ}
 
+omit [IsUltrametricDist Q] [CompleteSpace Q] in
 lemma hasBoundedCoeffs_fiberCoeff (hj : j ≤ n) {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n Q} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (I : Desingularization.NonarchimedeanAnalysis.FrameIndex n j →₀ ℕ) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (DeckTransformations.fiberCoeff hj f I) := by
   obtain ⟨C, hC⟩ := hf; exact ⟨C, fun J => hC _⟩
 

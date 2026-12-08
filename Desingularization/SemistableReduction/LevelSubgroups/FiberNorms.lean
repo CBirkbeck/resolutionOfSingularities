@@ -12,8 +12,10 @@ variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [Alg
 noncomputable def extendedCombination {r : ℕ} (c : Fin r → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (h : Fin r → S.M) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P :=
   ∑ s, extendVars hj (c s) * S.Φ (h s)
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma tensorSupNorm_eq_supNorm {r : ℕ} (c : Fin r → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (h : Fin r → S.M) : tensorSupNorm S hj c h = Desingularization.NonarchimedeanAnalysis.supNorm (extendedCombination S hj c h) := rfl
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma isBounded_embedding (h : S.M) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (S.Φ h) := ⟨_, S.vc.contr h⟩
 
 variable {S hj}
@@ -35,6 +37,7 @@ lemma fiberNorm_eval_le_tensorSupNorm {x : Fin j → P} (hx : Desingularization.
     (h : Fin r → S.M) : fiberCombinationSupNorm S hj x (fun s => Desingularization.NonarchimedeanAnalysis.evalTsum x (c s)) h ≤ tensorSupNorm S hj c h := by
   rw [fiberNorm_eval_eq_supNorm_fiberAt hx hc, tensorSupNorm_eq_supNorm]; exact supNorm_fiberAt_le_supNorm hj hx (isBounded_extendedCombination hc h)
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma fiberNorm_nonneg (x : Fin j → P) {r : ℕ} (c : Fin r → P) (h : Fin r → S.M) : 0 ≤ fiberCombinationSupNorm S hj x c h :=
   Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg _
 

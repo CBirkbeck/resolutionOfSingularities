@@ -14,6 +14,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization D
 variable {Λ : Type u} [CommRing Λ] [IsDomain Λ] [IsRegularLocalRing Λ] {N : ℕ} {K : Type u} [Field K]
   [Algebra Λ K] [FaithfulSMul Λ K] {s : Fin (N + 1) → K}
 
+omit [IsRegularLocalRing Λ] in
 theorem algebraMap_mem_projectiveChart_zero (p : AffinePolynomialRing Λ N) : algebraMap (AffinePolynomialRing Λ N) (PolynomialFractionField Λ N) p ∈ projectiveChart (k := Λ) (homogeneousCoordinates Λ N) 0 :=
   (Algebra.adjoin_le (by rintro _ ⟨i, rfl⟩; exact div_mem_projectiveChart _ 0 _) :
     Algebra.adjoin Λ (Set.range (chartZeroCoordinates (Λ := Λ) (N := N))) ≤ projectiveChart (k := Λ) (homogeneousCoordinates Λ N) 0) (algebraMap_mem_adjoin_chartZeroCoordinates p)
@@ -34,6 +35,7 @@ theorem localizationAtKernel_mem_spec_projectiveChart_zero (hs : ∀ a, s a ≠ 
 
 variable (F : EquivariantBoundaryVariety Λ K 0)
 
+omit [IsDomain Λ] in
 theorem top_mem_space : (⊤ : Subalgebra Λ K) ∈ F.X :=
   (varietyProperties_of_gradingProperties (k := Λ) (chartAxioms_of_isNoetherianRing Λ) (gradingProperties_of_chartAxioms (k := Λ) (chartAxioms_of_isNoetherianRing Λ))).top F.var
 
@@ -83,6 +85,7 @@ theorem isCoherentIdeal_liftedBoundaryIdeal (hs : ∀ a, s a ≠ 0) (hXo : IsOpe
   obtain ⟨A, S, hA, hRA, -, hgen, hf⟩ := exists_isNormalAffineChart_isGeneratedOn_liftedBoundaryIdeal hB hs hXo F.idl hR
   exact ⟨A, S, hA, hRA, hgen, hf⟩
 
+omit [IsRegularLocalRing Λ] in
 theorem natCast_residueChar_mem_liftedBoundaryIdeal {R : Subalgebra Λ (PolynomialFractionField Λ N)} (hR : R ∈ projectiveLiftSpace s F.X) :
     ((F.p : ℕ) : PolynomialFractionField Λ N) ∈ liftedBoundaryIdeal s F.π R := by
   by_cases h : R ≤ localizationAtKernel s

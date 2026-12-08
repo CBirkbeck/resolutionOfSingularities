@@ -14,6 +14,7 @@ noncomputable def toFinsuppExponent (I : Fin j → Fin p) : Fin j →₀ ℕ := 
 
 noncomputable def monomialX (I : Fin j → Fin p) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P := ∏ m, X m ^ (I m : ℕ)
 
+omit [IsUltrametricDist P] [CharP P p] [PerfectRing P p] in
 lemma monomialX_eq_monomial (I : Fin j → Fin p) : (monomialX I : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = monomial (toFinsuppExponent I) 1 := by
   classical
   unfold monomialX
@@ -31,6 +32,7 @@ lemma monomialX_eq_monomial (I : Fin j → Fin p) : (monomialX I : Desingulariza
     simp [Finsupp.finsetSum_apply, Finsupp.single_apply]
   rw [key, hs]
 
+omit [IsUltrametricDist P] [CharP P p] [PerfectRing P p] in
 lemma norm_coeff_expand_le {h : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} {C : ℝ} (hC : 0 ≤ C) (hh : ∀ K, ‖coeff K h‖ ≤ C) (L : Fin j →₀ ℕ) :
     ‖coeff L (expand p hp.out.ne_zero h)‖ ≤ C := by
   by_cases hd : ∀ m, p ∣ L m

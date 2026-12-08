@@ -18,8 +18,10 @@ def imageGrading (i : ι) : AddSubgroup S where
     rintro _ ⟨a, ha, rfl⟩
     exact ⟨-a, neg_mem ha, map_neg φ a⟩
 
+omit [DecidableEq ι] [AddMonoid ι] [GradedRing 𝒜] in
 theorem map_mem_imageGrading {i : ι} {x : T} (hx : x ∈ 𝒜 i) : φ x ∈ imageGrading 𝒜 φ i := ⟨x, hx, rfl⟩
 
+omit [DecidableEq ι] [AddMonoid ι] [GradedRing 𝒜] in
 theorem mem_imageGrading_iff {i : ι} {y : S} : y ∈ imageGrading 𝒜 φ i ↔ ∃ x ∈ 𝒜 i, φ x = y := Iff.rfl
 
 instance instGradedMonoidImageGrading : SetLike.GradedMonoid (imageGrading 𝒜 φ) where

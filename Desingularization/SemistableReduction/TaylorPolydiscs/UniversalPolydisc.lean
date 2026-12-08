@@ -56,6 +56,7 @@ section
 variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsUltrametricDist P]
   [Algebra k P]
 
+omit [IsUltrametricDist P] in
 theorem exists_subst_eq_of_isUniversalPolydisc (hBig : ExistsBigExtension.{u} k) (η : K →ₐ[k] P) (hPtriv : ∀ c : k, c ≠ 0 → ‖algebraMap k P c‖ = 1)
     {M B₀ : IntermediateField k K} {m : ℕ} {Ψ : M →ₐ[k] Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P} (hP : AffinoidFrames.IsUniversalPolydisc η M B₀ Ψ)
     (y : Fin m → M) (hlin : Desingularization.SemistableReduction.UniversalPolydiscs.jacobianAtOrigin (fun a => Ψ (y a)) ≠ 0)

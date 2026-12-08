@@ -34,6 +34,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   intro x hx
   exact Algebra.subset_adjoin (Or.inl hx)
 
+omit [Fact (Nat.Prime p)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.PointsOverCharts.UniformizerNonUnit.isUnit_uniformizer_of_isUnit_tiltUniformizer {Λ K kb Kb : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [CommRing kb] [Field Kb]
     [Algebra kb Kb] (D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.DoubleChart (p := p) Λ K kb Kb) (hu : IsUnit D.πRb) : IsUnit D.πR := by
   have h1 := hu.map D.ιb
@@ -52,6 +53,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
 variable {Vp : PerfectCompleteValuation p O} {Λ kb : Type u} [CommRing Λ] [Field kb] [CharP kb p] {red : Λ →+* kb} {nt : ℕ} {t : Fin nt → Λ} {KV : Type u} [Field KV] [Algebra Λ KV] {j : ℕ} {FV : EquivariantBoundaryVariety Λ KV j}
     {TD : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltProductData Vp Λ kb red KV t j FV} {ek : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltChartAtlas.IsSurjectiveReductionWithKernel p red t}
 
+omit [CharP kb p] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.PointsOverCharts.UniformizerNonUnit.not_isUnit_uniformizer (CD : TiltChart TD ek) : ¬ IsUnit CD.D.πR := by
   rintro ⟨w, hw⟩
   obtain ⟨R, hR, hR0R, hnon⟩ := CD.overR

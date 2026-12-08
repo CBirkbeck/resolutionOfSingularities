@@ -9,6 +9,7 @@ open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.Non
 variable {H : Type u} [NormedField H] [IsUltrametricDist H] [CompleteSpace H] {m : ℕ}
   {P : Subfield H} {w : Fin m → H}
 
+omit [CompleteSpace H] in
 lemma exists_retraction_tateFractionFieldInClosure (P : Subfield H) (w : Fin m → H) (Pc : Subfield H) :
     ∃ l : Pc →ₗ[tateFractionFieldInClosure P w Pc] tateFractionFieldInClosure P w Pc, ∀ x : tateFractionFieldInClosure P w Pc, l (x : Pc) = x := by
   obtain ⟨g, hg⟩ := LinearMap.exists_leftInverse_of_injective (Algebra.linearMap (tateFractionFieldInClosure P w Pc) Pc)

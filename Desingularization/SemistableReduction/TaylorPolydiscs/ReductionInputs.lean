@@ -25,9 +25,12 @@ variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k] (p : ℕ)
 theorem isometryExtends : IsometryExtends.{u} := Desingularization.SemistableReduction.UniversalPolydiscs.isometryExtends
 theorem smallExtensionEmbeds : SmallExtensionEmbeds.{u} := Desingularization.SemistableReduction.UniversalPolydiscs.smallExtensionEmbeds exists_ambient_algClosed_valuedField
 theorem tensorNormMultiplicative : TensorNormMultiplicative.{u} := Desingularization.SemistableReduction.UniversalPolydiscs.tensorNormMultiplicative
+omit [Desingularization.PerfectBaseField k] in
 theorem existsBigExtension : ExistsBigExtension k := existsBigExtension_of_smallExtensionEmbeds smallExtensionEmbeds
 theorem existsUniqueTaylorMap : ExistsUniqueTaylorMap.{u} p := Desingularization.SemistableReduction.UniversalPolydiscs.existsUniqueTaylorMap
+omit [Desingularization.PerfectBaseField k] [CharP k p] in
 theorem tangentSystemIsFiberSystem : VirtualCoordinatesAreUniversalPolydiscFibers k p := Desingularization.SemistableReduction.UniversalPolydiscs.tangentSystemIsFiberSystem
+omit [Desingularization.PerfectBaseField k] [CharP k p] in
 theorem fiberSystemBaseChangeVolume : UniversalPolydiscFiberBaseChangeAndVolume k p := Desingularization.SemistableReduction.UniversalPolydiscs.fiberSystemBaseChangeVolume
 include p in
 theorem fiberSystemHomogeneous : UniversalPolydiscFiberIsHomogeneous k := fiberSystemHomogeneous_of_baseChangeVolume (fiberSystemBaseChangeVolume k p) Desingularization.AbsorbingWords.smallEmbeddingExtendsToRingEquiv

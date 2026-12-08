@@ -51,11 +51,14 @@ open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.Non
 section
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k] (p : ℕ) [Fact p.Prime] [CharP k p]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem tangentSystemIsFiberSystem : Desingularization.LogResolution.FiberSystems.VirtualCoordinatesIsFiberSystem k p := Desingularization.LogResolution.FiberSystems.virtualCoordinatesIsFiberSystem
+omit [Desingularization.PerfectBaseField k] in
 theorem fiberSystemBaseChangeAndVolume : Desingularization.LogResolution.FiberSystems.FiberSystemBaseChangeAndVolume k p := Desingularization.LogResolution.FiberSystems.fiberSystemBaseChangeAndVolume
 theorem fiberSystemHomogeneous (p : ℕ) [Fact p.Prime] [CharP k p] : Desingularization.LogResolution.FiberSystems.FiberSystemHomogeneous k :=
   Desingularization.LogResolution.FiberSystems.fiberSystemHomogeneous_of_baseChangeAndVolume (fiberSystemBaseChangeAndVolume k p) Desingularization.AbsorbingWords.smallEmbeddingExtendsToRingEquiv
 theorem towerProperties : Desingularization.LogResolution.FiberSystems.TowerProperties.{u} p := Desingularization.LogResolution.FiberSystems.towerProperties
+omit [Desingularization.PerfectBaseField k] in
 theorem existsBigIsometricExtension : Desingularization.LogResolution.FiberSystems.ExistsBigIsometricExtension k := Desingularization.LogResolution.FiberSystems.existsBigIsometricExtension_of_smallExtensionEmbeds (Desingularization.LogResolution.FiberSystems.smallExtensionEmbeds_of_existsIsometricCompleteAlgClosed Desingularization.LogResolution.AlgClosedValuedFields.existsIsometricCompleteAlgClosed)
 theorem existsVirtualCoordinatesPolydisc : AlgClosedValuedFields.ExistsVirtualCoordinatesPolydisc k p := Desingularization.LogResolution.AlgClosedValuedFields.existsVirtualCoordinatesPolydisc (AlgClosedValuedFields.AlgClosedValuedFields.existsOrthoPBasisOfThick p) (AlgClosedValuedFields.AlgClosedValuedFields.taylorMapBound p)
 

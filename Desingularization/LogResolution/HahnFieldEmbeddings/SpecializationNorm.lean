@@ -13,6 +13,7 @@ variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : 
   {ℓA : Fin nA → ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTower p K a FF ℓA} {Y : PushedValuationWithFamilies X}
 variable [CompleteSpace Ω] [IsAlgClosed Ω]
 
+omit [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem mem_of_mem_firstChart_centerRing (X : ChartTower p K a FF ℓA) : ∀ x ∈ X.C₁.R, x ∈ K := by
   intro x hx
   obtain ⟨κ, B, hB', hR⟩ := X.C₁.aff

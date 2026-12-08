@@ -12,6 +12,7 @@ variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsU
   (hfix : ∀ h I, g (coeff I (S.Φ h)) = coeff I (S.Φ h))
 include hg hfix
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma map_fiberCoeff_eq_self (h : S.M) (I : Desingularization.NonarchimedeanAnalysis.FrameIndex n j →₀ ℕ) :
     map (g : P →+* P) (frameCoeff hj (S.Φ h) I) = frameCoeff hj (S.Φ h) I := by
   ext J

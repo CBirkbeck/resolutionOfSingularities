@@ -83,6 +83,7 @@ lemma norm_sum_le_one {ι : Type*} (s : Finset ι) (f : ι → F) (h : ∀ i ∈
     exact (IsUltrametricDist.norm_add_le_max _ _).trans
       (max_le (h a (Finset.mem_insert_self a s)) (ih fun i hi => h i (Finset.mem_insert_of_mem hi)))
 
+omit [IsUltrametricDist F] in
 lemma norm_prod_le_one {ι : Type*} (s : Finset ι) (f : ι → F) (h : ∀ i ∈ s, ‖f i‖ ≤ 1) :
     ‖∏ i ∈ s, f i‖ ≤ 1 := by
   rw [norm_prod]; exact Finset.prod_le_one₀ (fun i _ => norm_nonneg _) h

@@ -11,6 +11,7 @@ variable {C N Nh : Type u} [NormedField C] [NormedField N] [NormedAlgebra C N]
   [IsUltrametricDist N] [CompleteSpace N]
   [NormedField Nh] [IsUltrametricDist Nh] [CompleteSpace Nh] [IsAlgClosed Nh]
 
+omit [CompleteSpace Nh] in
 theorem exists_mem_tensorSpectrum_comp_tensorProductMap_eq (p : ℕ) [Fact p.Prime] [CharP C p] (hAmb : Desingularization.NonarchimedeanAnalysis.ExistsIsometricCompleteAlgClosed.{u}) (hAm : Desingularization.NonarchimedeanAnalysis.AmalgamationProperty.{u})
     (honto : ∀ r : ℝ, 0 ≤ r → ∃ c : C, ‖c‖ = r)
     (j : N →+* Nh) (hj : ∀ x, ‖j x‖ = ‖x‖) (x : N ⊗[C] N → ℝ) (hx : x ∈ separableDiagonalPoints C N) :

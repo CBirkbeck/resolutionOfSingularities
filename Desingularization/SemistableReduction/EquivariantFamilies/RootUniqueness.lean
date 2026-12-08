@@ -54,6 +54,7 @@ theorem norm_div_sub_div_le {a a' b b' : Ω} {θ : ℝ} (hθ0 : 0 ≤ θ) (hθ :
     calc ‖a'‖ * ‖b - b'‖ ≤ ‖a'‖ * (θ * ‖b'‖) := mul_le_mul_of_nonneg_left hb (norm_nonneg _)
       _ = θ * (‖a'‖ / ‖b'‖) * (‖b'‖ * ‖b'‖) := by field_simp
 
+omit [IsUltrametricDist Ω] in
 theorem apply_eval₂_aeval_eq_eval_map {K : IntermediateField k Ω} {σ : Type*} (Q' : K →ₐ[k] Ω) (W : σ → K)
     (H : Polynomial (MvPolynomial σ k)) (e : K) :
     Q' (H.eval₂ (MvPolynomial.aeval W).toRingHom e) =

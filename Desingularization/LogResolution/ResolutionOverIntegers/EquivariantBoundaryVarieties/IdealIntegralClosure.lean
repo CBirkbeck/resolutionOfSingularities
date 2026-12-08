@@ -5,6 +5,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.Integr
 universe u
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem mem_of_mem_span_of_subset_of_le {R O : Subalgebra k K} (hRO : R ≤ O) {S : Set K} {P : Submodule O K} (h : S ⊆ P) :
     ∀ x ∈ Submodule.span R S, x ∈ P := by
   intro x hx
@@ -68,6 +69,7 @@ theorem pow_mem_idealIntegralClosure_pow_iff (hB : ChartAxioms k) {R : Subalgebr
   rw [map_pow] at this
   exact lt_irrefl _ this
 
+omit [FaithfulSMul k K] in
 theorem isValuationSubalgebra_top : IsValuationSubalgebra (⊤ : Subalgebra k K) := fun _ => Or.inl trivial
 
 theorem idealIntegralClosure_singleton_of_isNormal (hB : ChartAxioms k) {R : Subalgebra k K} {g : K} (hR : IsNormal R) :
@@ -88,6 +90,7 @@ theorem idealIntegralClosure_singleton_of_isNormal (hB : ChartAxioms k) {R : Sub
     rw [smul_eq_coe_mul]
     exact div_mul_cancel₀ f g0
 
+omit [FaithfulSMul k K] in
 theorem pow_le_self_of_le_one {R : Subalgebra k K} {P : Submodule R K} (h : P ≤ 1) :
     ∀ m : ℕ, 1 ≤ m → P ^ m ≤ P := by
   intro m hm

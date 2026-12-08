@@ -10,11 +10,14 @@ variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [Field K'] [Alge
   [IsScalarTower k K K'] {p : ℕ} [Fact p.Prime] {mt : ℕ} {t : Fin mt → k}
 variable {F₀ : InvertibleBoundaryVariety k K 0 p t} {l : ℕ} {X' : FrameOverBase F₀.toEquivariantBoundaryVariety l K'} {V : PointSpace k K'} {R : Subalgebra k K'}
 
+omit [Fact (Nat.Prime p)] in
 theorem evalToField_C (D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartAtPoint p F₀ X' V R) (a : D.cB.A) : evalToField D (MvPolynomial.C a) = algebraMap K K' (a : K) := by
   simp [evalToField]
 
+omit [Fact (Nat.Prime p)] in
 theorem evalToField_X (D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartAtPoint p F₀ X' V R) (a : Fin l) : evalToField D (MvPolynomial.X a) = X'.v a := by simp [evalToField]
 
+omit [Fact (Nat.Prime p)] in
 theorem eq_zero_of_evalToField_eq_zero (D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartAtPoint p F₀ X' V R) (x : MvPolynomial (Fin l) D.cB.A) (hx : evalToField D x = 0) : x = 0 := by
   rw [evalToField, MvPolynomial.coe_eval₂Hom, ← MvPolynomial.eval₂_map] at hx
   have hm : MvPolynomial.map D.cB.A.val.toRingHom x = 0 := by

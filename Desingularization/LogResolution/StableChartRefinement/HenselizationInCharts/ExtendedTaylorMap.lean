@@ -9,8 +9,10 @@ open Desingularization.LogResolution.LocalMonomialization
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 variable {L : IntermediateField k Ω} {m : ℕ} (b : Fin m → Ω)
 
+omit [IsUltrametricDist Ω] in
 theorem le_adjoinFamily : L ≤ adjoinFamily L b := le_sup_left
 
+omit [IsUltrametricDist Ω] in
 theorem apply_mem_adjoinFamily (i : Fin m) : b i ∈ adjoinFamily L b :=
   (le_sup_right : adjoin k (Set.range b) ≤ L ⊔ adjoin k (Set.range b)) (subset_adjoin k _ ⟨i, rfl⟩)
 

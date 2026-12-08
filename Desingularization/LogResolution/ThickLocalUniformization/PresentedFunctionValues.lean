@@ -11,6 +11,7 @@ open Desingularization.LogResolution.FFiniteRings.SharpClosureProperties Desingu
 
 variable {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω]
 
+omit [IsUltrametricDist Ω] in
 theorem exists_map_subtype_eq_of_coeff_mem {τ : Type} (B : Subring Ω) (P : MvPolynomial τ Ω) (h : ∀ d, coeff d P ∈ B) :
     ∃ Q : MvPolynomial τ B, map B.subtype Q = P := by
   refine ⟨∑ d ∈ P.support, monomial d ⟨coeff d P, h d⟩, ?_⟩

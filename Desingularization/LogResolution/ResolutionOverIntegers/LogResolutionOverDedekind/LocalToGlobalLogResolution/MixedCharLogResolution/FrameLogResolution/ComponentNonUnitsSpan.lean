@@ -27,6 +27,7 @@ theorem mem_spec_chartRing_and_one_mem_pullback (h : ComponentSetting p K) (MM :
   have := (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.ToricExtensionProperties.varietyProperties p).dom_eq hvar (hc.inWa hRA) hOW hloc hd (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.dominates_refl O)
   exact ⟨this ▸ hRA, hOp⟩
 
+omit [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) K] in
 theorem boundaryGenerator_notMem_nonUnitsIn (h : ComponentSetting p K) (MM : IdealSheaf (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) h.KH) (c : ChartDatum p K h.m) (hc : IsAdaptedChartDatum h MM c)
     {O : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K} (hOA : O ∈ spec c.A) (h1 : (1 : K) ∈ pullback h.F.X h.F.π O) :
     c.π₀ ∉ nonUnitsIn O := by

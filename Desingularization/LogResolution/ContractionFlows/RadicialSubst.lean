@@ -60,11 +60,13 @@ end
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] {n p : ℕ} [Fact p.Prime] [CharP P p]
 
+omit [IsUltrametricDist P] [CharP P p] in
 lemma subst_subst_substPowVar_eq_substPowVar_subst {i : Fin n} {c0 : Fin n → MvPowerSeries (Fin n) P} (hc0 : ∀ m, constantCoeff (c0 m) = 0) (G : MvPowerSeries (Fin n) P) :
     subst (fun l => subst (substPowVar (R := P) p i) (c0 l)) G = subst (substPowVar (R := P) p i) (subst c0 G) := by
   have hp : 1 ≤ p := (Fact.out : p.Prime).one_lt.le
   rw [subst_comp_subst_apply (hasSubst_of_constantCoeff_eq_zero hc0) (hasSubst_substPowVar (R := P) hp)]
 
+omit [IsUltrametricDist P] in
 lemma subst_subst_eq_self_of_subst_eq_X {c0 d : Fin n → MvPowerSeries (Fin n) P} (hc0 : ∀ m, constantCoeff (c0 m) = 0) (hd : ∀ m, constantCoeff (d m) = 0)
     (hcd : ∀ m, subst c0 (d m) = X m) (G : MvPowerSeries (Fin n) P) :
     subst c0 (subst d G) = G := by
@@ -72,6 +74,7 @@ lemma subst_subst_eq_self_of_subst_eq_X {c0 d : Fin n → MvPowerSeries (Fin n) 
   simp_rw [hcd]
   rw [subst_self]; rfl
 
+omit [Fact (Nat.Prime p)] [CharP P p] in
 lemma coeffNormLeOne_substPowVar {i : Fin n} (m : Fin n) : CoeffNormLeOne (substPowVar (R := P) p i m) := by
   simp only [substPowVar]; split_ifs
   · exact coeffNormLeOne_pow (coeffNormLeOne_X m) p

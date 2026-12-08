@@ -8,9 +8,11 @@ variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
 def toValuationSubring (O : Subalgebra k K) (h : IsValuationSubalgebra O) : ValuationSubring K := ValuationSubring.ofSubring O.toSubring h
 
+omit [FaithfulSMul k K] in
 theorem valuation_le_one_iff_mem {O : Subalgebra k K} (h : IsValuationSubalgebra O) {x : K} : (toValuationSubring O h).valuation x ≤ 1 ↔ x ∈ O :=
   (toValuationSubring O h).valuation_le_one_iff x
 
+omit [FaithfulSMul k K] in
 theorem smul_eq_coe_mul {R : Subalgebra k K} (r : R) (x : K) : r • x = (r : K) * x := rfl
 
 theorem valuation_lt_pow_of_mem_span_pow {O R : Subalgebra k K} (h : IsValuationSubalgebra O) (hRO : R ≤ O) {I : Set K} {f : K} (hf : f ≠ 0)

@@ -49,6 +49,7 @@ theorem isGaussTuple_of_gaussBound {L E : IntermediateField k Ω} (ρ : L →ₐ
   rw [norm_prod]
   simpa [norm_pow, hsn] using h
 
+omit [IsUltrametricDist Ω] in
 theorem additiveSystemValue_eq_leading_add_lower (p D : ℕ) {e : ℕ} (ψ : Fin e ⊕ Fin e → Polynomial Ω) (hdeg : ∀ j, (ψ j).natDegree ≤ D)
     (c : Ω → Ω) (hc0 : c 0 = 0) (s s' : Fin e → Ω) :
     additiveSystemValue p ψ c s s' = ∑ j, c ((ψ (Sum.inl j)).coeff D) * s j ^ p ^ D +

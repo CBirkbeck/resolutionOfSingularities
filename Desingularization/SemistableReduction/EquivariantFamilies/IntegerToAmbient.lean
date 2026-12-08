@@ -11,6 +11,7 @@ open Desingularization.SemistableReduction.FormalFlows Desingularization.Henseli
 universe u
 variable {k Ω : Type u} [Field k] [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 
+omit [IsUltrametricDist Ω] in
 theorem trdeg_adjoinTuple_finite (K : IntermediateField k Ω) {N : ℕ} (a : Fin N → Ω) (hK : Algebra.EssFiniteType k K) :
     Algebra.trdeg k (adjoinTuple K a) < Cardinal.aleph0 := by
   have hfg : K.FG := essFiniteType_iff.1 hK

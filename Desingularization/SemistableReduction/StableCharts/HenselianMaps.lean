@@ -24,12 +24,14 @@ theorem isHenselianFunction_comp_of_isHenselianMap {J : Ideal B} {J' : Ideal B'}
   obtain ⟨a, ha⟩ := Ideal.Quotient.mk_surjective (τ b)
   exact ⟨a, ((Desingularization.HenselianFunctions.henselian_function_axioms.2.2.2 B F J) B' J' Ξ τ h1 h2).2 f b a hb ha⟩
 
+omit [IsUltrametricDist F] [CompleteSpace F] [IsAlgClosed F] in
 theorem isHenselianFunction_apply_of_isHenselianMap {J : Ideal B} {J' : Ideal B'} {κ : B₀ →+* B} {κ' : B₀' →+* B'}
     {Ξ : (B →+* F) → (B' →+* F)} (hΞ : IsHenselianMap J J' κ κ' Ξ) (b : B') : Desingularization.HenselianFunctions.IsHenselianFunction J (fun π => Ξ π b) := by
   obtain ⟨τ, h1, -, -⟩ := hΞ
   obtain ⟨a, ha⟩ := Ideal.Quotient.mk_surjective (τ b)
   exact ⟨a, h1 b a ha⟩
 
+omit [IsUltrametricDist F] [CompleteSpace F] [IsAlgClosed F] in
 theorem exists_isHenselianFunctionWithResidue_apply_const {J : Ideal B} {J' : Ideal B'} {κ : B₀ →+* B} {κ' : B₀' →+* B'}
     {Ξ : (B →+* F) → (B' →+* F)} (hΞ : IsHenselianMap J J' κ κ' Ξ) (c : B₀') :
     ∃ c', Desingularization.HenselianFunctions.IsHenselianFunctionWithResidue J (fun π => Ξ π (κ' c)) (κ c') := by
@@ -52,6 +54,7 @@ theorem isHenselianMap_comp {J : Ideal B} {J' : Ideal B'} {J'' : Ideal B''} {κ 
     obtain ⟨c'', hc''⟩ := h3 c'
     exact ⟨c'', by rw [RingHom.comp_apply, hc', Ideal.Quotient.lift_mk, hc'']⟩
 
+omit [IsUltrametricDist F] [CompleteSpace F] [IsAlgClosed F] in
 theorem isHenselianMap_precomp_ringHom {J : Ideal B} {J' : Ideal B'} {κ : B₀ →+* B} {κ' : B₀' →+* B'} (φ : B' →+* B)
     (hJ : ∀ b ∈ J', φ b ∈ J) (hκ : ∀ c, ∃ c', φ (κ' c) = κ c') :
     IsHenselianMap J J' κ κ' (fun π : B →+* F => π.comp φ) := by

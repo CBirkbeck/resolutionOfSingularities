@@ -33,6 +33,7 @@ theorem norm_le_one_of_mem_productChartRing (hw : ∀ c : k, c ≠ 0 → ‖alge
   have h1' : ‖h‖ = 1 := by have : ‖h‖₊ = 1 := h1; exact congrArg NNReal.toReal this
   rw [norm_div, h1', div_one]; exact hB hg
 
+omit [IsUltrametricDist Ω] in
 theorem val_eq_val_comp_inclusion (B B' : Subalgebra k Ω) (h : B ≤ B') : B.val = B'.val.comp (Subalgebra.inclusion h) :=
   AlgHom.ext fun _ => rfl
 

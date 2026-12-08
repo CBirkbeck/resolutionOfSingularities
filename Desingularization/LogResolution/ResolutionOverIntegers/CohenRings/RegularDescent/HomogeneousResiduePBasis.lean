@@ -13,6 +13,7 @@ variable (p : ℕ) [hp : Fact p.Prime] {A : Type u} [CommRing A] {j : ℕ} {σ :
   (mm : Ideal A) [mm.IsPrime] (L : Type u) [CommRing L] [Algebra A L] [IsLocalization.AtPrime L mm] [IsLocalRing L]
   [CharP (ResidueField L) p]
 
+omit [CharP (ResidueField L) p] in
 theorem residue_ne_sum_pow_mul_prod (hmm : mm.IsHomogeneous 𝒜) (hp0 : (p : A) ∈ mm)
     (d : ℤ) (hd : d ≠ 0) (hdiv : ∀ (l : Fin (j + 1) → ℤ) (a : A), a ∈ 𝒜 l → a ∉ mm → d ∣ l (Fin.last j))
     {ν : A} {wν : Fin (j + 1) → ℤ} (hν : ν ∈ 𝒜 wν) (hνd : wν (Fin.last j) = d) (hνm : ν ∉ mm)

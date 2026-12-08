@@ -12,9 +12,11 @@ variable {κg : Subfield Ω}
 variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : Fin n → AutomorphismFamily κg K a}
   {ℓA : Fin nA → ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTower p K a FF ℓA}
 
+omit [IsUltrametricDist Ω] in
 theorem intermediateField_val_comp_inclusion {L : IntermediateField k Ω} (h : K ≤ L) : (L.val).comp (IntermediateField.inclusion h) = K.val :=
   AlgHom.ext fun _ => rfl
 
+omit [IsUltrametricDist Ω] in
 theorem intermediateField_val_inclusion_apply {L : IntermediateField k Ω} (h : K ≤ L) (f : K) : L.val (IntermediateField.inclusion h f) = f :=
   rfl
 

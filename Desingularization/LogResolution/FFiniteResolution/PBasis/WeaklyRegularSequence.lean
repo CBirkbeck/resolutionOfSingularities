@@ -46,6 +46,7 @@ theorem isWeaklyRegularSequence_comp_castSucc {n : ℕ} {x : Fin (n + 1) → A} 
   rw [hset] at hy ⊢
   exact hx (Fin.castSucc k) y hy
 
+omit [CommRing A] in
 theorem image_lt_last_eq_range_castSucc {n : ℕ} (x : Fin (n + 1) → A) :
     x '' {i | i < Fin.last n} = Set.range (x ∘ Fin.castSucc) := by
   ext z

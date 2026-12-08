@@ -33,6 +33,7 @@ end
 section
 variable {Λ K kb Kb : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [CommRing kb] [Field Kb] [Algebra kb Kb]
 
+omit [Fact (Nat.Prime p)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.NormFunctionTransfer.exists_prime_eq_uniformizer_mul (D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.DoubleChart p Λ K kb Kb) : ∃ z : D.R, ((p : ℕ) : K) = ((D.πR : D.R) : K) * (z : K) := by
   set X : D.S := D.C.monomial with hX
   have hFF : Ideal.Quotient.mk (Ideal.span {D.C.definingEquation p}) (D.C.definingEquation p) = 0 :=
@@ -53,6 +54,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   have := congrArg (fun r : D.R => (r : K)) this
   simpa using this
 
+omit [Fact (Nat.Prime p)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.NormFunctionTransfer.exists_eq_uniformizer_mul_of_not_isUnit (D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.DoubleChart p Λ K kb Kb) (c : Λ) (hc : ¬ IsUnit c) :
     ∃ z : D.R, algebraMap Λ K c = ((D.πR : D.R) : K) * (z : K) := by
   obtain ⟨z, hz⟩ := Ideal.mem_span_singleton'.1 (D.algebraMap_mem_span_uniformizer_of_not_isUnit c hc)

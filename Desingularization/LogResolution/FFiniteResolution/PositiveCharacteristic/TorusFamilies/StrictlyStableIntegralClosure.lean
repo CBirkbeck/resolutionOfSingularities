@@ -41,6 +41,7 @@ end
 
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStrictlyStable_integralClosureIdeal_pullback_powIdeal (hN : NormalizedBlowupProperties k) (hChF : ChainProperties k) (hSt : StabilityProperties k) (hCF : CubeProperties k)
     {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {μ : B.K} {N M : ℕ} {a b : IdealSheaf k A.K} {Ξ : IdealSheaf k B.K}
     (hc : IsCubeOneVariable A B i μ N) (ha : A.IsStable a) (hb : A.IsStable b) (hs : A.IsStable (quotientCenterIdeal A N M a b)) (hΞ : B.IsStable Ξ) :

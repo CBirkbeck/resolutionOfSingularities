@@ -11,6 +11,7 @@ universe u
 section
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isIntegral_of_le (hL : LocalAlgebraInputs k) {K : Type u} [Field K] [Algebra k K] {A B : Subalgebra k K} (h : A ≤ B) {z : K}
     (hz : IsIntegral A z) : IsIntegral B z := by
   rw [hL.base.normal_val] at hz ⊢

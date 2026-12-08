@@ -18,10 +18,12 @@ lemma coeffsNormLeOne_add {f g : Desingularization.NonarchimedeanAnalysis.Polydi
   rw [map_add]
   exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le (hf I) (hg I))
 
+omit [IsUltrametricDist P] in
 lemma coeffsNormLeOne_neg {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : CoeffsNormLeOne f) : CoeffsNormLeOne (-f) := fun I => by
   rw [map_neg, norm_neg]
   exact hf I
 
+omit [IsUltrametricDist P] in
 lemma coeffsNormLeOne_zero : CoeffsNormLeOne (0 : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := fun I => by simp
 
 lemma coeffsNormLeOne_one : CoeffsNormLeOne (1 : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := by simpa using coeffsNormLeOne_C (j := j) (a := (1 : P)) (by simp)
@@ -41,12 +43,14 @@ lemma coeffsNormLeOne_sum {ι : Type*} (s : Finset ι) (g : ι → Desingulariza
     exact coeffsNormLeOne_add (h _ (Finset.mem_insert_self _ _))
       (ih fun x hx => h x (Finset.mem_insert_of_mem hx))
 
+omit [IsUltrametricDist P] in
 lemma coeffsNormLeOne_leadingVarQuotient {G : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hG : CoeffsNormLeOne G) (m : Fin j) : CoeffsNormLeOne (leadingVarQuotient G m) := fun I => by
   rw [coeff_leadingVarQuotient]
   split_ifs
   · exact hG _
   · simp
 
+omit [IsUltrametricDist P] in
 lemma subst_C {c : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (ha : HasSubst c) (a : P) :
     subst c (C a : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = C a := by
   have := (substAlgHom ha).commutes a
@@ -63,6 +67,7 @@ include hord
 
 lemma order_one : ord 1 = 0 := (hord.2.1 1 coeffsNormLeOne_one).2 (by simp)
 
+omit [IsUltrametricDist P] in
 lemma order_mul {f g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : CoeffsNormLeOne f) (hg : CoeffsNormLeOne g) : ord (f * g) = ord f + ord g :=
   (hord.1 f g hf hg).1
 
@@ -152,6 +157,7 @@ lemma minCoordOrder_ne_top [Fact p.Prime] [CharP P p] (N : ℕ) : minCoordOrder 
   rw [order_pow hord (coeffsNormLeOne_X m), ← hk, ← Nat.cast_mul] at this
   exact ne_top_of_le_ne_top (ENat.natCast_ne_top _) this
 
+omit [IsUltrametricDist P] in
 lemma minCoordOrder_ne_zero (N : ℕ) : minCoordOrder ord lev N ≠ 0 := by
   obtain ⟨m, hm⟩ := exists_minCoordOrder_eq_order_coords (ord := ord) lev N
   rw [hm]

@@ -15,6 +15,7 @@ lemma norm_add_le_of_le {x y : F} {r : ℝ} (hx : ‖x‖ ≤ r) (hy : ‖y‖ �
 lemma norm_sub_le_of_le {x y : F} {r : ℝ} (hx : ‖x‖ ≤ r) (hy : ‖y‖ ≤ r) : ‖x - y‖ ≤ r := by
   rw [sub_eq_add_neg]; exact norm_add_le_of_le hx (by rwa [norm_neg])
 
+omit [IsUltrametricDist F] in
 lemma norm_mul_le_of_le {x y : F} {r s : ℝ} (hx : ‖x‖ ≤ r) (hy : ‖y‖ ≤ s) (hr : 0 ≤ r) : ‖x * y‖ ≤ r * s := by
   rw [norm_mul]; exact mul_le_mul hx hy (norm_nonneg _) hr
 
@@ -26,6 +27,7 @@ lemma norm_sum_mul_le {m : ℕ} (ℓ : Fin m → F) {s : ℝ} (hs : 0 ≤ s) (h 
     ‖∑ a, ℓ a * Δ a‖ ≤ s * ‖Δ‖ :=
   norm_sum_le_of_le _ _ (mul_nonneg hs (norm_nonneg _)) fun a _ => norm_mul_le_of_le (h a) (norm_le_pi_norm Δ a) hs
 
+omit [IsUltrametricDist F] in
 lemma norm_apply_le {m : ℕ} (w : Fin m → F) (a : Fin m) : ‖w a‖ ≤ ‖w‖ := norm_le_pi_norm w a
 
 def IsGoodOnBall {m : ℕ} (c : Fin m → F) (R : ℝ) (f : (Fin m → F) → F) (v : F) (ℓ : Fin m → F) : Prop :=
@@ -34,6 +36,7 @@ def IsGoodOnBall {m : ℕ} (c : Fin m → F) (R : ℝ) (f : (Fin m → F) → F)
 
 variable {m : ℕ} {c : Fin m → F} {R : ℝ}
 
+omit [IsUltrametricDist F] in
 lemma isGoodOnBall_const (hR0 : 0 ≤ R) (x : F) (hx : ‖x‖ ≤ 1) : IsGoodOnBall c R (fun _ => x) x 0 := by
   refine ⟨hx, fun _ => by simp, fun _ _ => by simpa using hR0, fun w w' _ _ => ?_⟩
   simp only [sub_self, Pi.zero_apply, zero_mul, Finset.sum_const_zero, norm_zero]
@@ -100,6 +103,7 @@ lemma isGoodOnBall_sum (hR0 : 0 ≤ R) {ι : Type*} (s : Finset ι) (f : ι → 
     have := isGoodOnBall_add (h j (Finset.mem_insert_self _ _)) (ih fun i hi => h i (Finset.mem_insert_of_mem hi))
     simpa [Finset.sum_insert hj] using this
 
+omit [IsUltrametricDist F] in
 lemma eq_of_isGoodOnBall_of_zero (hR0 : 0 ≤ R) (hR1 : R < 1) (H : Fin m → (Fin m → F) → F) (vh : Fin m → F)
     (hg : ∀ j, IsGoodOnBall c R (H j) (vh j) (fun a => if j = a then 1 else 0)) (y y' : Fin m → F)
     (hy : ‖y - c‖ ≤ R) (hy' : ‖y' - c‖ ≤ R) (h0 : ∀ j, H j y = 0) (h0' : ∀ j, H j y' = 0) : y = y' := by

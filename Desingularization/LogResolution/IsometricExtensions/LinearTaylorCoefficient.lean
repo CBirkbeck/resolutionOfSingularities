@@ -9,6 +9,7 @@ open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.Non
 section
 variable {p j : ℕ} [Fact p.Prime] {P : Type u} [NormedField P] [IsUltrametricDist P] [CharP P p]
 
+omit [Fact (Nat.Prime p)] [IsUltrametricDist P] in
 lemma charP_field (G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p j P) : CharP G.E p :=
   charP_of_injective_ringHom (f := G.ψ.comp (algebraMap P G.O)) (RingHom.injective _) p
 
@@ -42,10 +43,12 @@ noncomputable def partialDerivToField (G : Desingularization.NonarchimedeanAnaly
     intro x y; rw [← map_add]; congr 1; apply Subtype.ext
     simp only [partialDeriv, Subalgebra.coe_add, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.formalPartialDeriv_add])
 
+omit [Fact (Nat.Prime p)] [IsUltrametricDist P] [CharP P p] in
 lemma linearTaylorCoeff_mul (G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p j P) (b : Fin j) (x y : G.O) :
     linearTaylorCoeff G b (x * y) = G.ψ x * linearTaylorCoeff G b y + G.ψ y * linearTaylorCoeff G b x := by
   simp only [linearTaylorCoeff, AddMonoidHom.mk'_apply, map_mul, coeff_single_one_mul, G.constantCoeff_taylor]; ring
 
+omit [Fact (Nat.Prime p)] [CharP P p] in
 lemma partialDerivToField_mul (G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p j P) (b : Fin j) (x y : G.O) :
     partialDerivToField G b (x * y) = G.ψ x * partialDerivToField G b y + G.ψ y * partialDerivToField G b x := by
   simp only [partialDerivToField, AddMonoidHom.mk'_apply]
@@ -53,6 +56,7 @@ lemma partialDerivToField_mul (G : Desingularization.NonarchimedeanAnalysis.Poly
   simp only [partialDeriv, Subalgebra.coe_mul, Subalgebra.coe_add]
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.formalPartialDeriv_eq_pderiv, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.formalPartialDeriv_eq_pderiv, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.formalPartialDeriv_eq_pderiv, Derivation.leibniz, smul_eq_mul, smul_eq_mul]
 
+omit [Fact (Nat.Prime p)] [CharP P p] in
 lemma linearTaylorCoeff_coordinate (G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p j P) (b m : Fin j) : linearTaylorCoeff G b (G.u m) = partialDerivToField G b (G.u m) := by
   classical
   simp only [linearTaylorCoeff, partialDerivToField, AddMonoidHom.mk'_apply, G.taylor_coordinate, map_add, coeff_single_one_C, zero_add, coeff_X]
@@ -65,6 +69,7 @@ lemma linearTaylorCoeff_coordinate (G : Desingularization.NonarchimedeanAnalysis
     simp only [partialDeriv, G.u_eq, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.formalPartialDeriv_eq_pderiv, MvPowerSeries.pderiv_X_of_ne (Ne.symm h),
       ZeroMemClass.coe_zero]
 
+omit [IsUltrametricDist P] in
 lemma exists_sum_coordinate_pow_mul_pow_char (hac : IsAlgClosed P) (G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p j P) (F : G.O) :
     ∃ g : (Fin j → Fin p) → G.O, F = ∑ I, (∏ m, G.u m ^ (I m : ℕ)) * g I ^ p := by
   have hp := (Fact.out : p.Prime)

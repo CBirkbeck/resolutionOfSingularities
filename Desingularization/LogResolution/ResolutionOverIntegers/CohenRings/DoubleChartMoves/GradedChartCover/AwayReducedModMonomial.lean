@@ -28,6 +28,7 @@ noncomputable def _root_.Desingularization.LogResolution.ExistenceOfResolution.C
       (Ideal.Quotient.mk (Ideal.span {G.FFn}) (G.ι₁ (∏ k, C.coord k ^ C.α k))))})).comp
     ((algebraMap _ (AwayQuotient G g)).comp (Ideal.Quotient.mk (Ideal.span {G.FFn})))
 
+omit [Fact (Nat.Prime p)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses.ZeroSection.toModMonomial_apply (G : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.NaturalPolydiscAlgebra p B N S₁) (g : S₁) (z : S₁) :
     toModMonomial G g z = Ideal.Quotient.mk (Ideal.span {(algebraMap _ (AwayQuotient G g)
       (Ideal.Quotient.mk (Ideal.span {G.FFn}) (G.ι₁ (∏ k, C.coord k ^ C.α k))))})
@@ -63,6 +64,7 @@ noncomputable def _root_.Desingularization.LogResolution.ExistenceOfResolution.C
 noncomputable def _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses.ZeroSection.polyToModMonomial (G : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.NaturalPolydiscAlgebra p B N S₁) (g : S₁) : MvPolynomial (Fin nB) (QuotientPMonomial p C) →+* AwayQuotientModMonomial G g :=
   MvPolynomial.eval₂Hom (quotientPMonomialToModMonomial G g) (fun i => toModMonomial G g (G.bv i))
 
+omit [Fact (Nat.Prime p)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses.ZeroSection.map_eq_zero_of_mem_span_natCast_monomial {T : Type*} [CommRing T] (G : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.NaturalPolydiscAlgebra p B N S₁) (f : S₁ →+* T) (h1 : f (G.ι₁ (p : S)) = 0)
     (h2 : f (G.ι₁ (∏ k, C.coord k ^ C.α k)) = 0) {z : S₁} (hz : z ∈ Ideal.span {(p : S₁), G.ι₁ C.monomial} ^ 1) : f z = 0 := by
   rw [pow_one] at hz

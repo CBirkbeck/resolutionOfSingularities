@@ -7,16 +7,19 @@ universe u
 section
 variable (S : Scheme.{u}) [IsIntegral S]
 
+omit [IsIntegral S] in
 theorem stalkSpecializes_stalkSpecializes_apply {x y z : S} (h : x ⤳ y) (h' : y ⤳ z) (a : S.presheaf.stalk z) :
     (S.presheaf.stalkSpecializes h).hom ((S.presheaf.stalkSpecializes h').hom a) =
       (S.presheaf.stalkSpecializes (h.trans h')).hom a :=
   TopCat.Presheaf.stalkSpecializes_comp_apply S.presheaf h h' a
 
+omit [IsIntegral S] in
 theorem stalkSpecializes_bijective_of_eq {x y : S} (h : x ⤳ y) (e : x = y) : Function.Bijective (S.presheaf.stalkSpecializes h).hom := by
   subst e
   rw [TopCat.Presheaf.stalkSpecializes_refl]
   exact Function.bijective_id
 
+omit [IsIntegral S] in
 theorem stalkSpecializes_self_apply {x : S} (h : x ⤳ x) (a : S.presheaf.stalk x) : (S.presheaf.stalkSpecializes h).hom a = a := by
   rw [TopCat.Presheaf.stalkSpecializes_refl]
   rfl
@@ -35,12 +38,14 @@ instance instIsIntegralNormalization : IsIntegral (normalization S) := inferInst
 
 noncomputable def imageClosedPoint : normalization S := toNormalization S (IsLocalRing.closedPoint S.functionField)
 
+omit [QuasiSeparatedSpace ↥S] in
 theorem normalizationMap_imageClosedPoint : normalizationMap S (imageClosedPoint S) = genericPoint S := by
   have h : (toNormalization S ≫ normalizationMap S) (IsLocalRing.closedPoint S.functionField) = genericPoint S := by
     rw [Scheme.Hom.toNormalization_fromNormalization]
     exact Scheme.fromSpecStalk_closedPoint
   exact h
 
+omit [QuasiSeparatedSpace ↥S] in
 theorem imageClosedPoint_eq_genericPoint : imageClosedPoint S = genericPoint (normalization S) := by
   have hr : Set.range (toNormalization S) = {imageClosedPoint S} := by
     ext z
@@ -66,6 +71,7 @@ theorem stalkClosedPointTo_eq_stalkCongr_comp {R : CommRingCat.{u}} [IsLocalRing
   subst e
   simp
 
+omit [QuasiSeparatedSpace ↥S] in
 theorem stalkMap_comp_stalkClosedPointToFunctionField_eq_stalkSpecializes (h0 : genericPoint S ⤳ normalizationMap S (imageClosedPoint S)) :
     (normalizationMap S).stalkMap (imageClosedPoint S) ≫ stalkClosedPointToFunctionField S = S.presheaf.stalkSpecializes h0 := by
   have h1 := (Scheme.stalkClosedPointTo_comp (toNormalization S) (normalizationMap S)).symm
@@ -105,6 +111,7 @@ theorem normalizationFunctionFieldHom_stalkToFunctionField_stalkMap (x' : normal
   rw [← stalkSpecializes_stalkSpecializes_apply (normalization S) (imageClosedPoint_specializes_genericPoint S) ((genericPoint_spec (normalization S)).specializes (Set.mem_univ x'))] at this
   exact congrArg M.φ this
 
+omit [QuasiSeparatedSpace ↥S] in
 theorem stalkToFunctionField_bijective_of_eq_genericPoint {x : S} (e : x = genericPoint S) : Function.Bijective (stalkToFunctionField x).hom :=
   stalkSpecializes_bijective_of_eq S _ e.symm
 

@@ -15,8 +15,10 @@ namespace IsUltrametricSeminorm
 variable {ν : V → ℝ} (h : IsUltrametricSeminorm (P := P) ν)
 include h
 
+omit [IsUltrametricDist P] in
 lemma map_zero : ν 0 = 0 := by simpa using h.smul 0 0
 
+omit [IsUltrametricDist P] in
 lemma map_neg (x : V) : ν (-x) = ν x := by
   have := h.smul (-1) x; simpa using this
 
@@ -28,6 +30,7 @@ lemma nonneg (x : V) : 0 ≤ ν x := by
 lemma map_sub_comm (x y : V) : ν (x - y) = ν (y - x) := by
   rw [← neg_sub, h.map_neg]
 
+omit [IsUltrametricDist P] in
 lemma map_sub_le_max (x y z : V) : ν (x - z) ≤ max (ν (x - y)) (ν (y - z)) := by
   have := h.add (x - y) (y - z); rwa [sub_add_sub_cancel] at this
 
@@ -67,6 +70,7 @@ lemma apply_add_smul_eq_max_of_forall_le {ν : V → ℝ} (h : IsUltrametricSemi
     rw [add_neg_cancel_right, h.map_neg, h.smul] at this
     exact this.trans (max_le le_rfl h1)
 
+omit [IsUltrametricDist P] in
 lemma isSphericallyCompleteOn_norm_univ (hP : Desingularization.AbsorbingWords.SphericallyComplete P) : IsSphericallyCompleteOn (fun x : P => ‖x‖) (Set.univ : Set P) := by
   intro T hT _ hpair
   obtain ⟨x, hx⟩ := hP T hT (by
@@ -84,6 +88,7 @@ lemma isSphericallyCompleteOn_norm_univ (hP : Desingularization.AbsorbingWords.S
   have := Set.mem_iInter₂.1 hx a ha
   simpa [Metric.mem_closedBall, dist_eq_norm] using this
 
+omit [IsUltrametricDist P] in
 lemma mem_span_range_iff_exists_add_smul_last {d : ℕ} (e : Fin (d + 1) → V) (y : V) :
     y ∈ Submodule.span P (Set.range e) ↔
       ∃ w ∈ Submodule.span P (Set.range (fun i : Fin d => e i.castSucc)), ∃ a : P,

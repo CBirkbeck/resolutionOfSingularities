@@ -24,6 +24,7 @@ lemma add_single_ne_zero (l : Fin j) (J : Fin j →₀ ℕ) : J + Finsupp.single
 noncomputable def shiftedPart (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (l : Fin j) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P := fun J =>
   if supportVar (J + Finsupp.single l 1) (add_single_ne_zero l J) = l then coeff (J + Finsupp.single l 1) f else 0
 
+omit [IsUltrametricDist P] in
 lemma coeff_shiftedPart (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (l : Fin j) (J : Fin j →₀ ℕ) :
     coeff J (shiftedPart f l) = if supportVar (J + Finsupp.single l 1) (add_single_ne_zero l J) = l then
       coeff (J + Finsupp.single l 1) f else 0 := rfl
@@ -51,6 +52,7 @@ lemma constantCoeff_shiftedPart (f : Desingularization.NonarchimedeanAnalysis.Po
   simp only [zero_add]
   rw [ite_eq_left (supportVar_single l _)]
 
+omit [IsUltrametricDist P] in
 lemma coeff_X_mul (l : Fin j) (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (I : Fin j →₀ ℕ) :
     coeff I (X l * g) = if Finsupp.single l 1 ≤ I then coeff (I - Finsupp.single l 1) g else 0 := by
   rw [X_def, coeff_monomial_mul, one_mul]
@@ -153,6 +155,7 @@ theorem norm_map_sub_firstOrder_le {ψ : O →+* P} (hψ : IsContractive ψ) {r 
 noncomputable def geometricSeries (b : P) (l : Fin j) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P := fun I =>
   if ∀ m, m ≠ l → I m = 0 then b ^ I l else 0
 
+omit [IsUltrametricDist P] in
 lemma coeff_geometricSeries (b : P) (l : Fin j) (I : Fin j →₀ ℕ) :
     coeff I (geometricSeries b l) = if ∀ m, m ≠ l → I m = 0 then b ^ I l else 0 := rfl
 

@@ -19,6 +19,7 @@ theorem norm_pow_sub_pow_le_norm_sub {x y : Ω} (hx : ‖x‖ ≤ 1) (hy : ‖y�
     · rw [norm_mul]
       exact (mul_le_of_le_one_right (norm_nonneg _) hy).trans ih
 
+omit [IsUltrametricDist Ω] in
 theorem norm_algebraMap_le_one (htriv : ∀ c : k, c ≠ 0 → ‖algebraMap k Ω c‖ = 1) (c : k) :
     ‖algebraMap k Ω c‖ ≤ 1 := by
   by_cases h : c = 0

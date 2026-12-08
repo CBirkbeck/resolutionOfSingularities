@@ -11,29 +11,35 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Desing
 universe u
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem spanIn_spanIn (R : Subalgebra k K) (S : Set K) : spanIn R (spanIn R S) = spanIn R S := by
   unfold spanIn; rw [Submodule.span_eq]
 
+omit [FaithfulSMul k K] in
 theorem radicalIn_mono {R : Subalgebra k K} {S T : Set K} (h : S ⊆ T) : radicalIn R S ⊆ radicalIn R T := by
   rintro f ⟨hf, n, hn⟩
   exact ⟨hf, n, Submodule.span_mono h hn⟩
 
+omit [FaithfulSMul k K] in
 theorem spanIn_subset_spanIn_of_subset {R : Subalgebra k K} {S T : Set K} (h : S ⊆ spanIn R T) : spanIn R S ⊆ spanIn R T := by
   intro x hx
   have : Submodule.span R S ≤ Submodule.span R T := Submodule.span_le.2 h
   exact this hx
 
+omit [FaithfulSMul k K] in
 theorem mem_spanIn_one {R : Subalgebra k K} {f : K} (hf : f ∈ R) : f ∈ spanIn R {(1 : K)} := by
   have : (⟨f, hf⟩ : R) • (1 : K) = f := by
     show (f : K) * 1 = f; ring
   rw [← this]; exact Submodule.smul_mem _ _ (Submodule.subset_span rfl)
 
+omit [FaithfulSMul k K] in
 theorem mul_mem_of_spanIn_eq {R : Subalgebra k K} {I : Set K} (hI : spanIn R I = I) {r x : K} (hr : r ∈ R) (hx : x ∈ I) :
     r * x ∈ I := by
   rw [← hI]
   have : (⟨r, hr⟩ : R) • x = r * x := rfl
   rw [← this]; exact Submodule.smul_mem _ _ (Submodule.subset_span hx)
 
+omit [FaithfulSMul k K] in
 theorem boundaryIdealWithDivisors_subset {π : IdealSheaf k K} {m : ℕ} {D : Fin m → Set (Subalgebra k K)} {R : Subalgebra k K} (hπ : π R ⊆ R) :
     Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors π D R ⊆ R := by
   unfold Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors idealMul

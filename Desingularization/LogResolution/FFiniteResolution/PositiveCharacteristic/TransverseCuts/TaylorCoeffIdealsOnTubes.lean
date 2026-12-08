@@ -7,11 +7,13 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem zero_mem_of_isCoherentIdeal {K : Type u} [Field K] [Algebra k K] {j : ℕ} {F : TorusVarietyWithBoundary k K j} {W : BirationalSpace k K}
     (hW : F.G.IsCoveredByGradedCharts W) {J : IdealSheaf k K} (hJ : IsCoherentIdeal W J) {R} (hR : R ∈ W) : (0 : K) ∈ J R := by
   rw [← spanIn_eq_self hW hJ hR]
   exact zero_mem _
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem subset_of_isTaylorCoeffIdeal {K : Type u} [Field K] [Algebra k K] {π a MI : IdealSheaf k K} {R : Subalgebra k K}
     (hMI : Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.IsTaylorCoeffIdeal π a MI R) : a R ⊆ MI R := by
   obtain ⟨cc, τ, h0, -, e⟩ := hMI

@@ -7,6 +7,7 @@ namespace Desingularization.PowerSeriesHomomorphisms.UnramifiedExtensions
 
 variable {Kb : Type u} [NormedField Kb] [IsUltrametricDist Kb]
 
+omit [IsUltrametricDist Kb] in
 theorem scaleRoots_comp_C_mul_X (μ : Kb[X]) (c : Kb) :
     (scaleRoots μ c).comp (C c * X) = C (c ^ μ.natDegree) * μ := by
   ext i

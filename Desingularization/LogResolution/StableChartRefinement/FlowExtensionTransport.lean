@@ -7,6 +7,7 @@ open Desingularization.LogResolution.LocalMonomialization
 namespace StabilizingChartTheoremCorankSucc
 variable {k Ω : Type u} [Field k] [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 
+omit [NormedField Ω] [IsUltrametricDist Ω] in
 theorem append_append_single_cast {j s : ℕ} (T : Fin j → Ω) (u₀ : Ω) (u : Fin s → Ω) (x : Fin (j + 1 + s)) :
     Fin.append T (Fin.append ![u₀] u) (Fin.cast (Nat.add_assoc j 1 s) x) = Fin.append (Fin.append T ![u₀]) u x :=
   (congrFun (Fin.append_assoc T ![u₀] u) x).symm

@@ -78,6 +78,7 @@ noncomputable def residueSubfieldOver {P₀ : K →ₐ[k] Desingularization.Abso
   (residueBound P₀ α₀).toSubfield.toIntermediateField fun c =>
     (le_sup_left : Desingularization.AbsorbingWords.GaussPointIsometries.residueIntermediateField P₀ ≤ residueBound P₀ α₀) (mem_residueIntermediateField_of_mem_fieldRange h (c : κ) c.2)
 
+omit [Algebra g K] in
 theorem residueBound_subset_closure (P₀ : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ) {n : ℕ} (α₀ : Fin n → κ) :
     (residueBound P₀ α₀ : Set κ) ⊆ (Desingularization.AbsorbingWords.AlgebraicClosureMatroid.algebraicMatroid ι₀.fieldRange κ).closure (Desingularization.AbsorbingWords.residueFieldImage P₀ ∪ range α₀) := by
   have h1 : ∀ c ∈ Desingularization.AbsorbingWords.residueFieldImage P₀ ∪ range α₀,

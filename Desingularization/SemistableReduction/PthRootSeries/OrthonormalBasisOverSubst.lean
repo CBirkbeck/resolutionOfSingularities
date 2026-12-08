@@ -48,6 +48,7 @@ structure IsOrthonormalBasisOverSubst (w : Fin j → Desingularization.Nonarchim
   orth : ∀ c : Fin d → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P, (∀ i, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (c i)) → ∀ i,
     Desingularization.NonarchimedeanAnalysis.supNorm (c i) ≤ Desingularization.NonarchimedeanAnalysis.supNorm (∑ i', subst w (c i') * bas i')
 
+omit [IsUltrametricDist P] in
 lemma exists_isOrthonormalBasisOverSubst_of_isQuotient {p : ℕ} {w : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (h : Desingularization.NonarchimedeanAnalysis.Polydisc.IsQuotientPolydisc p w) :
     ∃ (d : ℕ) (bas : Fin d → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P), IsOrthonormalBasisOverSubst w d bas := by
   obtain ⟨h1, -, ⟨d, bas, hi, hs, ho⟩, -⟩ := h
@@ -126,11 +127,13 @@ namespace IsOrthonormalBasisOverSubst
 variable {w : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} {d : ℕ} {bas : Fin d → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hB : IsOrthonormalBasisOverSubst w d bas)
 include hB
 
+omit [IsUltrametricDist P] in
 lemma isBounded_basisCoeffs (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (i : Fin d) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (basisCoeffs hB f i) := by
   unfold basisCoeffs; split_ifs with h
   · exact (hB.span f h).choose_spec.1 i
   · exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_zero
 
+omit [IsUltrametricDist P] in
 lemma eq_sum_basisCoeffs {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) : f = ∑ i, subst w (basisCoeffs hB f i) * bas i := by
   unfold basisCoeffs; rw [dite_eq_left hf]; exact (hB.span f hf).choose_spec.2
 

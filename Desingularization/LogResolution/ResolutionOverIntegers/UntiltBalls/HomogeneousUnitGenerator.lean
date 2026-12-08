@@ -34,6 +34,7 @@ theorem isUnitIn_prod {R : Subalgebra k K} {ι : Type*} (s : Finset ι) (f : ι 
     rw [Finset.prod_insert ha]
     exact Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.AwayLocalization.isUnitIn_mul (h a (Finset.mem_insert_self _ _)) (ih fun i hi => h i (Finset.mem_insert_of_mem hi))
 
+omit [FaithfulSMul k K] in
 theorem spanIn_subset_of_le {A R : Subalgebra k K} (hle : A ≤ R) {S : Set K} : spanIn A S ⊆ spanIn R S := by
   intro x hx
   rw [← spanIn_spanIn_of_le hle S]

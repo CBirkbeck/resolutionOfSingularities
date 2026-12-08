@@ -98,6 +98,7 @@ variable {p : ℕ} [hp : Fact p.Prime]
 section
 variable {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] {n : ℕ}
 
+omit [IsUltrametricDist Ω] in
 theorem norm_finsuppProd_pow_eq_one (w : Fin n → Ω) (hw : ∀ s, ‖w s‖ = 1) (I : Fin n →₀ ℕ) :
     ‖I.prod fun s k => w s ^ k‖ = 1 := by
   simp [Finsupp.prod, norm_prod, norm_pow, hw]
@@ -249,6 +250,7 @@ variable {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω]
 
 noncomputable def scaleRatio (ι₁ ι₂ : N →+* Ω) : Fin S.F.j → Ω := fun s => ι₁ (S.jE (S.lam s)) / ι₂ (S.jE (S.lam s))
 
+omit [IsUltrametricDist Ω] in
 theorem norm_scaleRatio (ι₁ ι₂ : N →+* Ω) (h₁ : ∀ x, ‖ι₁ x‖ = ‖x‖) (h₂ : ∀ x, ‖ι₂ x‖ = ‖x‖) (s : Fin S.F.j) :
     ‖S.scaleRatio ι₁ ι₂ s‖ = 1 := by
   have h0 : ‖S.lam s‖ ≠ 0 := norm_ne_zero_iff.mpr (S.hlam s)
@@ -263,6 +265,7 @@ noncomputable def rescaledBoundedTaylorEmbedding (ι₁ ι₂ : N →+* Ω) (h�
     E →+* (boundedSubring : Subring (MvPowerSeries (Fin S.F.j) Ω)) :=
   (boundedRescale (S.scaleRatio ι₁ ι₂) (S.norm_scaleRatio ι₁ ι₂ h₁ h₂)).comp (S.boundedTaylorEmbedding ι₂ h₂)
 
+omit [IsUltrametricDist Ω] in
 theorem prod_scaleRatio_pow (ι₁ ι₂ : N →+* Ω) (J : Fin S.F.j →₀ ℕ) :
     (J.prod fun s k => S.scaleRatio ι₁ ι₂ s ^ k) = ι₁ (S.jE (S.scalePow J)) * ι₂ (S.jE (S.scalePow J)⁻¹) := by
   simp only [scalePow, Finsupp.prod, scaleRatio, map_prod, map_pow, map_inv₀, div_eq_mul_inv, mul_pow,

@@ -15,6 +15,7 @@ theorem spanIn_singleton_one (R : Subalgebra k K) : spanIn R {1} = R :=
   Set.Subset.antisymm (spanIn_subset_self (Set.singleton_subset_iff.mpr R.one_mem))
     (subset_spanIn_of_isUnitIn_mem (Submodule.subset_span rfl) (NormalAffineChart.isUnitIn_one R))
 
+omit [FaithfulSMul k K] in
 theorem ne_top_of_two_le_ncard_components {π : IdealSheaf k K} {η : Subalgebra k K} (h : 2 ≤ (components V π η).ncard) : η ≠ ⊤ := by
   rintro rfl
   have hsub : components V π ⊤ ⊆ {⊤} := fun ξ hξ => by
@@ -40,6 +41,7 @@ theorem isOpenSubspace_setOf_not_le_finite (hI : IdealSheafProperties k) (hVar :
 
 variable {η : Subalgebra k K} {w : components V (πb) η → ℚ}
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_of_one_mem {π : IdealSheaf k K} {R : Subalgebra k K} {m : K} (h1 : (1 : K) ∈ π R) (hm : m ∈ boundaryMonoid π R) :
     IsUnitIn R m := by
   obtain ⟨-, n, hn⟩ := hm.2.2 h1

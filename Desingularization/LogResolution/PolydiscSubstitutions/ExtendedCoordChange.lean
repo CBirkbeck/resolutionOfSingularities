@@ -13,6 +13,7 @@ noncomputable def baseSeriesOfFlow (Sy : Fin J → MvPowerSeries (Fin n ⊕ Fin 
     (χ : Fin J → MvPowerSeries (Fin J) Q) (l : Fin J) : MvPowerSeries (Fin n ⊕ Fin 1) Q :=
   subst (fun l' => subst (baseSeriesNegVarSubst Sy) (φ l')) (χ l)
 
+omit [IsUltrametricDist Q] in
 lemma baseSeriesNegVarSubst_some (Sy : Fin J → MvPowerSeries (Fin n ⊕ Fin 0) Q) (l : Fin J) : baseSeriesNegVarSubst Sy (some l) = renameSumFinZeroFinOne (Sy l) := rfl
 
 lemma map_baseSeriesNegVarSubst (h : Q →+* Q') (Sy : Fin J → MvPowerSeries (Fin n ⊕ Fin 0) Q) (o : Option (Fin J)) :

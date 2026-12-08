@@ -15,6 +15,7 @@ universe u
 section
 variable {k L : Type u} [CommRing k] [Field L] [Algebra k L] [FaithfulSMul k L]
 
+omit [FaithfulSMul k L] in
 private theorem mem_norm' {C : Subalgebra k L} {x : L} : x ∈ normalization C ↔ IsIntegral C x := by
   refine ⟨fun hx => ?_, fun hx => Algebra.subset_adjoin hx⟩
   induction hx using Algebra.adjoin_induction with

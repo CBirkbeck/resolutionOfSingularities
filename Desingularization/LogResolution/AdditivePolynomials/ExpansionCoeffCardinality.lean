@@ -35,6 +35,7 @@ end ExpansionData
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P]
 
+omit [IsUltrametricDist P] in
 theorem exists_subfield_map_mem_card_le (g : P ≃+* P) (T₀ : Set P) :
     ∃ A : Subfield P, T₀ ⊆ A ∧ (∀ x ∈ A, g x ∈ A) ∧ (∀ x ∈ A, g.symm x ∈ A) ∧
       #A ≤ max #T₀ ℵ₀ := by

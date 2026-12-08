@@ -15,6 +15,7 @@ def IsIntegralPolyOver (E : Subfield P) {σ : Type} (q : MvPolynomial σ P) : Pr
 section
 variable (E : Subfield P) {σ : Type}
 
+omit [IsUltrametricDist P] in
 lemma isIntegralPolyOver_zero : IsIntegralPolyOver E (0 : MvPolynomial σ P) := fun α => by simp [E.zero_mem]
 
 lemma isIntegralPolyOver_add {p q : MvPolynomial σ P} (hp : IsIntegralPolyOver E p) (hq : IsIntegralPolyOver E q) : IsIntegralPolyOver E (p + q) :=
@@ -23,6 +24,7 @@ lemma isIntegralPolyOver_add {p q : MvPolynomial σ P} (hp : IsIntegralPolyOver 
     exact ⟨E.add_mem (hp α).1 (hq α).1,
       (Desingularization.LogResolution.AnalyticFrames.ResidueActionPolynomial.norm_add_le_max _ _).trans (max_le (hp α).2 (hq α).2)⟩
 
+omit [IsUltrametricDist P] in
 lemma isIntegralPolyOver_C {c : P} (hc : c ∈ E) (hc1 : ‖c‖ ≤ 1) :
     IsIntegralPolyOver E (MvPolynomial.C c : MvPolynomial σ P) :=
   fun α => by
@@ -35,6 +37,7 @@ lemma isIntegralPolyOver_C {c : P} (hc : c ∈ E) (hc1 : ‖c‖ ≤ 1) :
 lemma isIntegralPolyOver_one : IsIntegralPolyOver E (1 : MvPolynomial σ P) := by
   simpa using isIntegralPolyOver_C E (σ := σ) E.one_mem (by simp)
 
+omit [IsUltrametricDist P] in
 lemma isIntegralPolyOver_X (ν : σ) : IsIntegralPolyOver E (MvPolynomial.X ν : MvPolynomial σ P) := fun α => by
   classical
   rw [MvPolynomial.coeff_X]
@@ -99,6 +102,7 @@ lemma isMonomialSpan_monomial (J : Fin M → Fin D) : IsMonomialSpan E D x a₀ 
   · simp only [apply_ite (MvPolynomial.eval a₀), map_one, map_zero, ite_mul, one_mul, zero_mul,
       Finset.sum_ite_eq', Finset.mem_univ, ite_true]
 
+omit [IsUltrametricDist P] in
 lemma monomial_update (J : Fin M → Fin D) (a : Fin M) (v : Fin D) :
     monomial D x (Function.update J a v) = x a ^ (v : ℕ) * ∏ b ∈ Finset.univ.erase a, x b ^ (J b : ℕ) := by
   classical

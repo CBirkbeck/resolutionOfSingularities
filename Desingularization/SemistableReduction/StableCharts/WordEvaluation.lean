@@ -10,11 +10,13 @@ variable {K : IntermediateField k Ω} {N : ℕ} {a : Fin N → Ω} {n : ℕ} {FF
   {nA : ℕ} {ℓA : Fin nA → HenselianPointAction k (Desingularization.restrict (normValuation Ω) K) Ω 1} {e : ℕ} {Θ Θi : HenselianPointAction k (Desingularization.restrict (normValuation Ω) K) Ω e}
   {p : ℕ}
 
+omit [IsUltrametricDist Ω] in
 theorem sum_coordinateForm_mul {M : ℕ} (f : Fin e → Fin M) (z : Fin M → Ω) :
     (fun i => ∑ m, ((coordinateForm e M f i m : ℤ) : Ω) * z m) = fun i => z (f i) := by
   funext i
   simp [coordinateForm]
 
+omit [IsUltrametricDist Ω] in
 theorem sum_coordinateForm_add_mul {M : ℕ} (f g : Fin e → Fin M) (z : Fin M → Ω) :
     (fun i => ∑ m, (((coordinateForm e M f + coordinateForm e M g) i m : ℤ) : Ω) * z m) = fun i => z (f i) + z (g i) := by
   funext i

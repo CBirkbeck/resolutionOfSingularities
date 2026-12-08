@@ -94,6 +94,7 @@ variable {k : Type u} [Field k] {M M' P : Type u} [Field M] [Field M'] [Algebra 
   [NormedField P] [IsUltrametricDist P] [Algebra k P] (p : ℕ) [hp : Fact p.Prime] [CharP M' p]
   (ι : M →ₐ[k] M') {m : ℕ} (B : IntermediateField k M) (η : M' →ₐ[k] P) (Ψ : M →ₐ[k] Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P)
 
+omit [CharP M' p] in
 theorem finiteDimensional_of_pow_mem_fieldRange [Algebra.EssFiniteType k M'] {a : ℕ} (hpow : ∀ g : M', g ^ p ^ a ∈ ι.fieldRange)
     (N : IntermediateField k M') (hN : ι.fieldRange ≤ N) : FiniteDimensional N M' := by
   obtain ⟨s, hs⟩ := IntermediateField.fg_top k M'

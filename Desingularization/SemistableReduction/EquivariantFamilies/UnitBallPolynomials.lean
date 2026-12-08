@@ -12,6 +12,7 @@ theorem norm_sum_le_one {ι : Type*} (s : Finset ι) (f : ι → L) (h : ∀ i �
     ‖∑ i ∈ s, f i‖ ≤ 1 :=
   IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one h
 
+omit [IsUltrametricDist L] in
 theorem coeffsNormLeOne_C {c : L} (hc : ‖c‖ ≤ 1) : CoeffsNormLeOne (C c) := fun i => by
   rw [coeff_C]; split_ifs
   · exact hc
@@ -104,11 +105,13 @@ theorem norm_add_eq_of_lt {a b : L} (h : ‖b‖ < ‖a‖) : ‖a + b‖ = ‖a
 theorem norm_sub_eq_of_lt {a b : L} (h : ‖b‖ < ‖a‖) : ‖a - b‖ = ‖a‖ := by
   rw [sub_eq_add_neg]; exact norm_add_eq_of_lt (by rwa [norm_neg])
 
+omit [IsUltrametricDist L] in
 theorem eval_divByMonic_eq_zero_of_isRoot {G : L[X]} {r t : L} (hr : G.IsRoot r) (ht : G.eval t = 0)
     (hne : t ≠ r) : (G /ₘ (X - C r)).eval t = 0 := by
   rw [← mul_divByMonic_eq_iff_isRoot.2 hr, eval_mul] at ht
   simpa [sub_ne_zero.2 hne] using ht
 
+omit [IsUltrametricDist L] in
 theorem eval_derivative_eq_eval_divByMonic_of_isRoot {G : L[X]} {r : L} (hr : G.IsRoot r) :
     (derivative G).eval r = (G /ₘ (X - C r)).eval r := by
   conv_lhs => rw [← mul_divByMonic_eq_iff_isRoot.2 hr]

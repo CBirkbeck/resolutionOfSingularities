@@ -11,6 +11,7 @@ variable {σ : Type} [Finite σ] {R : Type*} [CommRing R]
 noncomputable def lineThroughOrigin (σ : Type) (R : Type*) [CommRing R] : Option σ → PowerSeries R :=
   fun o => Option.elim o PowerSeries.X fun _ => 0
 
+omit [Finite σ] in
 lemma constantCoeff_lineThroughOrigin (o : Option σ) : constantCoeff (lineThroughOrigin σ R o) = 0 := by
   cases o with
   | none => exact constantCoeff_X _

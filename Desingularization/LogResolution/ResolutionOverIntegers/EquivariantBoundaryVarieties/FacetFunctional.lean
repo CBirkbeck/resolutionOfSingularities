@@ -58,6 +58,7 @@ theorem exists_eq_zero_pos_of_isFacetFunctional_ne {r : ℕ} {Q : Set (Fin r →
 section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] {T : EtaleChartStructure k}
 
+omit [FaithfulSMul k K] in
 theorem mem_radicalIn_of_pow_mem {R : Subalgebra k K} {T : Set K} {f : K} (hf : f ∈ R) {n : ℕ} (h : f ^ n ∈ radicalIn R T) :
     f ∈ radicalIn R T := by
   obtain ⟨-, m, hm⟩ := h
@@ -70,6 +71,7 @@ theorem radicalIn_spanIn_subset {R : Subalgebra k K} {S T : Set K} (h : S ⊆ ra
   rw [hss] at hn
   exact mem_radicalIn_of_pow_mem hf (spanIn_subset_radicalIn h hn)
 
+omit [FaithfulSMul k K] in
 theorem mem_radicalIn_self {R : Subalgebra k K} {T : Set K} {f : K} (hf : f ∈ R) (hT : f ∈ T) : f ∈ radicalIn R T :=
   ⟨hf, 1, by rw [pow_one]; exact Submodule.subset_span hT⟩
 
@@ -96,6 +98,7 @@ theorem radicalIn_spanIn_eq_of_le {R₀ R₁ : Subalgebra k K} (hle : R₀ ≤ R
     rw [Submodule.span_eq]
     exact hn
 
+omit [FaithfulSMul k K] in
 theorem isOpenSubspace_spec {V : PointSpace k K} {A : Subalgebra k K} (hA : IsNormalAffineChart A) (hAV : spec A ⊆ V) :
     IsOpenSubspace (spec A) V :=
   ⟨hAV, fun _ hR => ⟨A, hA, hR, subset_rfl⟩⟩

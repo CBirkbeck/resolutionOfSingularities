@@ -16,10 +16,12 @@ variable [Desingularization.LogResolution.IsPerfectPrimeField k]
 
 variable {Z : GaussExtension Y} {g : Ω ≃ₐ[k] Ω}
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem tuple_mem_adjoinTuple_append (i : Fin N) : a i ∈ adjoinTuple Y.Q.fieldRange (Fin.append a Y.c) :=
   (le_sup_right : _ ≤ adjoinTuple Y.Q.fieldRange (Fin.append a Y.c))
     (IntermediateField.subset_adjoin k _ ⟨Fin.castAdd X.e i, by simp⟩)
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem familyParams_mem_adjoinTuple_append (i : Fin X.e) : Y.c i ∈ adjoinTuple Y.Q.fieldRange (Fin.append a Y.c) :=
   (le_sup_right : _ ≤ adjoinTuple Y.Q.fieldRange (Fin.append a Y.c))
     (IntermediateField.subset_adjoin k _ ⟨Fin.natAdd N i, by simp⟩)
@@ -32,6 +34,7 @@ theorem apply_familyParams_eq_of_isCompatibleAutomorphism (hg : IsCompatibleAuto
   rw [hg.2.1 _ (familyParams_mem_adjoinTuple_append (Y := Y) i)]
   simpa using Y.Θp.apply_param_eq (Fin.natAdd N i)
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem apply_gaussVariable_eq_of_isCompatibleAutomorphism (hg : IsCompatibleAutomorphism Z g) : g Y.u = Y.u := by
   have hu : Y.u ∈ adjoinTuple K ![Y.u] := (le_sup_right : _ ≤ adjoinTuple K ![Y.u])
     (IntermediateField.subset_adjoin k _ ⟨0, by simp⟩)
@@ -39,11 +42,13 @@ theorem apply_gaussVariable_eq_of_isCompatibleAutomorphism (hg : IsCompatibleAut
   rw [hg.2.1 _ ((le_sup_left : Y.Q.fieldRange ≤ adjoinTuple Y.Q.fieldRange (Fin.append a Y.c)) hQ)]
   exact Y.pushedFamilies_apply_gaussVariable_eq.2
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem isInUnitBallOf_refl (π : centerSubalgebraSupAdjoin Z.R₁ a →ₐ[k] Ω) (hπ : IsCentredPoint (centerSubalgebraSupAdjoin Z.R₁ a) Z.R₁.x π) : IsInUnitBallOf Z.R₁.x π π := by
   refine ⟨⟨0, one_pos, fun f => by simp⟩, fun i f hf => ?_⟩
   rw [sub_self, norm_zero, hπ.2 i f hf]
   exact norm_pos_iff.2 (Z.R₁.monomialCoords_ne_zero i)
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem eq_of_liesOver (π : centerSubalgebraSupAdjoin Z.R₁ a →ₐ[k] Ω) (P P' : Point Z) (h : LiesOver Z π P) (h' : LiesOver Z π P') :
     P = P' := by
   have h2 : P.2 = P'.2 := funext fun i => by
@@ -64,6 +69,7 @@ theorem eq_of_liesOver (π : centerSubalgebraSupAdjoin Z.R₁ a →ₐ[k] Ω) (P
         h'.1.2 i ⟨a i, apply_mem_centerSubalgebraAdjoin X.C₁ i⟩ ⟨a i, apply_mem_centerSubalgebraAdjoin Z.R₁ i⟩ rfl rfl]
   exact Prod.ext h1 h2
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem exists_liesOver (hB : IsLargeHahnField k Ω) [CompleteSpace Ω]
     (hGaussTupleAdjoin : IsGaussTuple (normValuation Ω) (adjoinTuple (adjoinTuple K ![Y.u]) Z.b).val a 1) (hGQ : IsGaussTuple (normValuation Ω) Z.Qb.fieldRange.val a 1)
     (π : centerSubalgebraSupAdjoin Z.R₁ a →ₐ[k] Ω) (hπ : IsCentredPoint (centerSubalgebraSupAdjoin Z.R₁ a) Z.R₁.x π) : ∃ P, LiesOver Z π P := by
@@ -109,6 +115,7 @@ theorem isRelativelyClose_mul {z z' y y' : Ω} (h : IsRelativelyClose z z') (h' 
   · rw [norm_mul]
     exact mul_lt_mul_of_pos_right h (lt_of_le_of_lt (norm_nonneg _) h')
 
+omit [IsUltrametricDist Ω] in
 theorem isRelativelyClose_one : IsRelativelyClose (1 : Ω) 1 := by simp [IsRelativelyClose]
 
 theorem isRelativelyClose_pow {z z' : Ω} (h : IsRelativelyClose z z') (n : ℕ) : IsRelativelyClose (z ^ n) (z' ^ n) := by
@@ -137,6 +144,7 @@ theorem isRelativelyClose_of_mul {f f' v v' : Ω} (hf0 : f ≠ 0) (hv : IsRelati
   rw [norm_mul, norm_eq_of_isRelativelyClose hv] at h1
   exact lt_of_mul_lt_mul_right h1 hv0.le
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem isRelativelyClose_of_isMonomial (π π' : centerSubalgebraSupAdjoin Z.R₁ a →ₐ[k] Ω) (hπ : IsCentredPoint (centerSubalgebraSupAdjoin Z.R₁ a) Z.R₁.x π) (hs : IsInUnitBallOf Z.R₁.x π π')
     (f : centerSubalgebraSupAdjoin Z.R₁ a) (hf : Z.R₁.IsMonomial (f : Ω)) : IsRelativelyClose (π f) (π' f) := by
   have hfn : ‖π f‖ = ‖(f : Ω)‖ := norm_map_eq_of_isMonomial Z.R₁ (centerRing_chart_le_centerSubalgebraAdjoin Z) (inv_mem_centerSubalgebraAdjoin Z.R₁) π (fun f => (hπ.1 f).1) hπ.2 f hf

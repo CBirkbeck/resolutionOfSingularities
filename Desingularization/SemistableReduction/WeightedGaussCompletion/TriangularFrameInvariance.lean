@@ -7,6 +7,7 @@ namespace Desingularization.SemistableReduction.AdditivePolynomials.TriangularFr
 section
 variable {N : Type u} [NormedField N] [IsUltrametricDist N] {m : ℕ}
 
+omit [IsUltrametricDist N] in
 lemma isLowerTriangular_map {Ω : Type u} [Field Ω] (ι : N →+* Ω) {X : Matrix (Fin m) (Fin m) N} (h : IsLowerTriangular X) :
     IsLowerTriangular (X.map ι) := fun a l hal => by rw [Matrix.map_apply, h a l hal, map_zero]
 
@@ -35,6 +36,7 @@ lemma forallIsometricPairs_norm_mul_inv_entry_sub_le (K : Subfield N) (M B : Mat
       exact hG k hk l') l
   rwa [one_mul] at h
 
+omit [IsUltrametricDist N] in
 lemma mul_apply_mem_subfield (K : Subfield N) {X Y : Matrix (Fin m) (Fin m) N} (hX : ∀ a l, X a l ∈ K)
     (hY : ∀ a l, Y a l ∈ K) (a l : Fin m) : (X * Y) a l ∈ K := by
   rw [Matrix.mul_apply]

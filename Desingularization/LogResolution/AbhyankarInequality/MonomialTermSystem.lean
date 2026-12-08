@@ -54,6 +54,7 @@ theorem neg_mem_monomialTerms {t : Ω} (ht : t ∈ monomialTerms κ₀ x) : -t �
   obtain ⟨c, hc, hc0, a, rfl⟩ := ht
   exact ⟨-c, neg_mem hc, neg_ne_zero.2 hc0, a, by ring⟩
 
+omit [CharP k p] in
 theorem one_mem_primeToPRootsOfTerms : (1 : Ω) ∈ primeToPRootsOfTerms κ₀ p x := mem_primeToPRootsOfTerms_of_mem_separableClosure hpf.out.ne_one (one_mem _) one_ne_zero
 
 theorem mem_span_of_mem_sup_adjoin {L' : IntermediateField k Ω} {S : Set Ω} (h1 : (1 : Ω) ∈ S)

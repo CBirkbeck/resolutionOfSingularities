@@ -6,6 +6,7 @@ section
 variable {k K : Type*} [Field k] [Field K] [Algebra k K] {ι : Type} [Fintype ι]
 variable {B : Type*} [CommRing B] [Algebra (MvPolynomial ι k) B] [Algebra (MvPolynomial ι k) K]
 
+omit [Fintype ι] in
 theorem isAlgebraic_adjoin_of_isStandardEtale [Algebra.IsStandardEtale (MvPolynomial ι k) B] (t : ι → K)
     (hPK : ∀ q, algebraMap (MvPolynomial ι k) K q = MvPolynomial.aeval t q)
     (χ : B →ₐ[MvPolynomial ι k] K) (hgen : ∀ x : K, ∃ a b : B, χ b ≠ 0 ∧ x = χ a / χ b) :

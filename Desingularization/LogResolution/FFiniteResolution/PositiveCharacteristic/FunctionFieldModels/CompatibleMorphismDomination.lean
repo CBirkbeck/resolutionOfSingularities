@@ -65,6 +65,7 @@ theorem eq_base_of_dominates (y : S) (x' : S') (hC : IsCompatible M M' f) (h : D
   obtain ⟨O, hO, hd⟩ := ValuativeSeparatedness.exists_valuationSubalgebra_dominates_stalkSubalgebra M' x'
   exact eq_of_valuationRing_dominates k K S M y (f.base x') O hO (dominates_trans hd h) (dominates_trans hd (dominates_of_isCompatible M M' f hC x'))
 
+omit [IsIntegral S] [IsIntegral S'] in
 theorem germ_appLE_eq_stalkMap_germ {V : S.Opens} {U' : S'.Opens} (e : U' ≤ f ⁻¹ᵁ V) {x' : S'} (hx' : x' ∈ U') (a : Γ(S, V)) :
     (S'.presheaf.germ U' x' hx').hom ((f.appLE V U' e).hom a) =
       (f.stalkMap x').hom ((S.presheaf.germ V (f.base x') (show f.base x' ∈ V from e hx')).hom a) := by

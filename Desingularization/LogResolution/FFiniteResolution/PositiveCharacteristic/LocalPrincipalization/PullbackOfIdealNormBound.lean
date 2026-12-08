@@ -6,6 +6,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k] {K : Type u} [Field K] [Algebra k K] {j : ℕ}
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isPoint_of_mem (L : CommutativeAlgebraHypotheses k) {W : BirationalSpace k K} (hv : IsNormalSeparatedVariety W) {R} (hR : R ∈ W) : IsPoint R := by
   obtain ⟨A, hA, hRA, -⟩ := L.var.pt hv hR
   exact ⟨A, hA, hRA⟩

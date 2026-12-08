@@ -13,15 +13,18 @@ noncomputable def weightedCoeffNorm (F : MvPolynomial (Fin j) S) (I : Fin j →�
 
 noncomputable def gaussNorm (F : MvPolynomial (Fin j) S) : ℝ≥0 := F.support.sup (weightedCoeffNorm l F)
 
+omit [IsUltrametricDist S] in
 lemma weightedCoeffNorm_le_gaussNorm (F : MvPolynomial (Fin j) S) (I : Fin j →₀ ℕ) : weightedCoeffNorm l F I ≤ gaussNorm l F := by
   by_cases h : I ∈ F.support
   · exact Finset.le_sup (f := weightedCoeffNorm l F) h
   · rw [MvPolynomial.notMem_support_iff] at h
     simp [weightedCoeffNorm, h]
 
+omit [IsUltrametricDist S] in
 lemma gaussNorm_le_of_forall_weightedCoeffNorm_le (F : MvPolynomial (Fin j) S) (C : ℝ≥0) (h : ∀ I, weightedCoeffNorm l F I ≤ C) : gaussNorm l F ≤ C :=
   Finset.sup_le fun I _ => h I
 
+omit [IsUltrametricDist S] in
 lemma gaussNorm_zero : gaussNorm l (0 : MvPolynomial (Fin j) S) = 0 := by simp [gaussNorm]
 
 lemma gaussNorm_one : gaussNorm l (1 : MvPolynomial (Fin j) S) = 1 := by
@@ -68,6 +71,7 @@ lemma gaussNorm_pos {F : MvPolynomial (Fin j) S} (hl : 0 < l) (hF : F ≠ 0) : 0
   rw [MvPolynomial.mem_support_iff] at hI
   exact mul_pos (nnNorm_pos.2 hI) (pow_pos hl _)
 
+omit [IsUltrametricDist S] in
 lemma mem_support_of_weightedCoeffNorm_pos {F : MvPolynomial (Fin j) S} {I : Fin j →₀ ℕ} (h : 0 < weightedCoeffNorm l F I) : I ∈ F.support := by
   rw [MvPolynomial.mem_support_iff]
   intro h0

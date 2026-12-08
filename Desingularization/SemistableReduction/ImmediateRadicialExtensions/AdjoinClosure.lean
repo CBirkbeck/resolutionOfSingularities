@@ -16,6 +16,7 @@ def adjoinClosure (K₀ : Subfield Ω) {e : ℕ} (s : Fin e → Ω) : Subfield �
 
 variable {K₀ : Subfield Ω} {e : ℕ} {s : Fin e → Ω}
 
+omit [IsUltrametricDist Ω] in
 theorem adjoinSubfield_le_adjoinClosure : adjoinSubfield K₀ s ≤ adjoinClosure K₀ s := fun x hx => subset_closure hx
 
 theorem le_adjoinClosure : K₀ ≤ adjoinClosure K₀ s := fun x hx => adjoinSubfield_le_adjoinClosure (le_sup_left (a := K₀) hx)
@@ -23,12 +24,14 @@ theorem le_adjoinClosure : K₀ ≤ adjoinClosure K₀ s := fun x hx => adjoinSu
 theorem apply_mem_adjoinClosure (i : Fin e) : s i ∈ adjoinClosure K₀ s :=
   adjoinSubfield_le_adjoinClosure (le_sup_right (a := K₀) (Subfield.subset_closure ⟨i, rfl⟩))
 
+omit [IsUltrametricDist Ω] in
 theorem isClosed_adjoinClosure : IsClosed (adjoinClosure K₀ s : Set Ω) := isClosed_closure
 
 theorem exists_one_lt_norm_mem_adjoinClosure (honto : ∀ r : ℝ, 0 ≤ r → ∃ x ∈ K₀, ‖x‖ = r) : ∃ x ∈ adjoinClosure K₀ s, 1 < ‖x‖ := by
   obtain ⟨x, hx, h2⟩ := honto 2 (by norm_num)
   exact ⟨x, le_adjoinClosure hx, by rw [h2]; norm_num⟩
 
+omit [IsUltrametricDist Ω] in
 theorem exists_mem_adjoinSubfield_norm_sub_lt {x : Ω} (hx : x ∈ adjoinClosure K₀ s) {ε : ℝ} (hε : 0 < ε) : ∃ y ∈ adjoinSubfield K₀ s, ‖x - y‖ < ε := by
   obtain ⟨y, hy, hd⟩ := Metric.mem_closure_iff.1 hx ε hε
   exact ⟨y, hy, by rwa [← dist_eq_norm]⟩

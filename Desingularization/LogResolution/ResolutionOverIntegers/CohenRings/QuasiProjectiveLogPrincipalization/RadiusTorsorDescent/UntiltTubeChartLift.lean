@@ -92,6 +92,7 @@ variable {k : Type u} [CommRing k] [IsDomain k] [IsLocalRing k] [IsNoetherianRin
   {L : Type u} [Field L] [Algebra k L] [FaithfulSMul k L]
 variable {mm : ℕ} {tt : Fin mm → k}
 
+omit [IsLocalRing k] [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.DescendedChart.exists_isChartLift_mem_untiltTube {jj : ℕ} (F : EquivariantBoundaryVariety k L jj) (c : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ZariskiChart p (pullback F.X F.π) F.X) (Q : UntiltPoint V k L tt)
     (j' : c.S →+* WittVector p O) (τ' : Fin c.n → O) (hQ : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsChartLift c (AlgHom.id k L) Q j' τ') :
     ∃ Q₀ : UntiltPoint V k L tt, Q₀ ∈ Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.untiltTube F F.X ∧ Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsChartLift c (AlgHom.id k L) Q₀ j' τ' ∧

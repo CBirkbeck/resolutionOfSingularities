@@ -7,6 +7,7 @@ variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k] {K : Type
 variable (L : LocalAlgebraInputs k)
 include L
 
+omit [Desingularization.PerfectBaseField k] in
 theorem div_mem_normalization_adjoin_of_mem_integralClosureIdeal {R : Subalgebra k K} {T0 : Set K} {t f : K} (ht : t ∈ T0) (ht0 : t ≠ 0)
     (hf : f ∈ Desingularization.LogRegularModels.integralClosureIdeal R T0) :
     f / t ∈ Desingularization.LogRegularModels.normalization (Algebra.adjoin k ((R : Set K) ∪ (fun x => x / t) '' T0)) := by

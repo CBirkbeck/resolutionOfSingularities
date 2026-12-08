@@ -11,6 +11,7 @@ variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos 
 theorem lower_of_dim_eq {A B : LocalizedFrame k} {m : ℕ} (h : B.effectiveDim = A.effectiveDim) (hA : A.ResolvedInLowerCodim m) : B.ResolvedInLowerCodim m :=
   fun C m' hC => hA C m' (hC.trans h)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isLogRegularAtCenter_of_isDominatedAt (C : OrderCalculus k) {A : LocalizedFrame k} {s a : IdealSheaf k A.K} (hs : A.IsStable s) (ha : A.IsStable a) {w : A.Point}
     (hw : w ∈ A.F.tube A.space) (h : A.IsDominatedAt s a w) : IsLogRegularAtCenter A.F s w :=
   ((C.see.ops A s a a hs.1 ha.1 ha.1 w hw).2.2.2.2.1) h

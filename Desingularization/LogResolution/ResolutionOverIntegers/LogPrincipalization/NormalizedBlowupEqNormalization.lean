@@ -7,6 +7,7 @@ universe u
 namespace NormalizedBlowupEqNormalizationBlowup
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem isIntegral_of_le {A B : Subalgebra k K} (h : A ≤ B) {x : K} (hx : IsIntegral A x) : IsIntegral B x := by
   let _ : Algebra A B := (Subalgebra.inclusion h).toRingHom.toAlgebra
   have : IsScalarTower A B K := IsScalarTower.of_algebraMap_eq fun _ => rfl

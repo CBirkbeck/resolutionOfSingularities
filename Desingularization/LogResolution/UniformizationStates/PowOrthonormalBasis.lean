@@ -7,6 +7,7 @@ namespace Desingularization.LogResolution.AlgClosedValuedFields.PthPowerSpan
 
 variable {M : Type u} [NormedField M] [IsUltrametricDist M] {p : ℕ} [hp : Fact p.Prime] [CharP M p]
 
+omit [IsUltrametricDist M] in
 lemma mem_closure_of_sum_restrictedMonomial_mul_pow {σ : Type} [Fintype σ] [DecidableEq σ] (F0 : Subfield M) (w : σ → M)
     (horth : ∀ (a : (σ → Fin p) → M) J, ‖a J‖ ^ p ≤ ‖∑ I, restrictedMonomial w I * a I ^ p‖)
     (hF0 : ∀ y ∈ F0, y ∈ pthPowerSpan (p := p) F0 w)

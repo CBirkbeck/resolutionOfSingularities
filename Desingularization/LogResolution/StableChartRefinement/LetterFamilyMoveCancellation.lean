@@ -12,6 +12,7 @@ variable {κg : Subfield Ω}
 variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : Fin n → AutomorphismFamily κg K a}
   {ℓA : Fin nA → ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTower p K a FF ℓA}
 
+omit [IsAlgClosed Ω] in
 theorem letterMove_familyMove_cancel (X : ChartTower p K a FF ℓA) (t : Fin n) (P0 : centerSubalgebraSupAdjoin X.C₁ a →ₐ[k] Ω) (hP6 : P0 ∈ X.Lev 6)
     (z σ : Fin X.e → Ω) (hz : ∀ i, ‖z i‖₊ ≤ X.ρ) (hσ : ∀ i, ‖σ i‖₊ ≤ X.ρ) :
     X.mΘ true σ (X.mΘ false σ (X.mφ false t (X.mΘ true z (X.mφ true t (X.mφ false t P0))))) =
@@ -50,6 +51,7 @@ theorem letterMove_eq_comp_of_isClose (hB : IsLargeHahnField k Ω) (htr : IsSmal
   rw [eW]
   exact letterMove_eq_comp_point hB ha Y hT S h1S π hπ P₁ hP₁ hP₁a j₁ hj₁ hj₁P z hj₁z hz
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem algEquiv_refl_comp {A : Subalgebra k Ω} (π : A →ₐ[k] Ω) : ((AlgEquiv.refl : Ω ≃ₐ[k] Ω) : Ω →ₐ[k] Ω).comp π = π :=
   AlgHom.ext fun _ => rfl
 

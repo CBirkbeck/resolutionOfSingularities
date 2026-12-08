@@ -7,6 +7,7 @@ namespace Desingularization.LogResolution.AdditivePolynomials.AdditiveNormalForm
 
 variable {p : ℕ} [hp : Fact p.Prime] {κ : Type u} [Field κ] [CharP κ p] {r : ℕ}
 
+omit [CharP κ p] in
 lemma exists_eq_smul_of_coeffPowRoot_ne_zero {σ : Type} (k : ℕ) (g : MvPolynomial σ κ) (m : σ →₀ ℕ) (h : coeffPowRoot p k g m ≠ 0) :
     ∃ n, m = p ^ k • n ∧ coeff n g ≠ 0 := by
   unfold coeffPowRoot at h

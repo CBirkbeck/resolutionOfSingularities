@@ -12,6 +12,7 @@ variable {V : Type v} [AddCommGroup V] [Module P V]
 
 def spanInitialSegment {d : ℕ} (e : Fin d → V) (i : Fin d) : Submodule P V := Submodule.span P (e '' {j | j < i})
 
+omit [IsUltrametricDist P] in
 lemma spanInitialSegment_castSucc {d : ℕ} (e : Fin (d + 1) → V) (j : Fin d) :
     spanInitialSegment (P := P) e j.castSucc = spanInitialSegment (P := P) (fun i : Fin d => e i.castSucc) j := by
   unfold spanInitialSegment; congr 1
@@ -24,6 +25,7 @@ lemma spanInitialSegment_castSucc {d : ℕ} (e : Fin (d + 1) → V) (j : Fin d) 
   · rintro ⟨i, hi, rfl⟩
     exact ⟨i.castSucc, Fin.castSucc_lt_castSucc_iff.2 hi, rfl⟩
 
+omit [IsUltrametricDist P] in
 lemma spanInitialSegment_last {d : ℕ} (e : Fin (d + 1) → V) :
     spanInitialSegment (P := P) e (Fin.last d) = Submodule.span P (Set.range fun i : Fin d => e i.castSucc) := by
   unfold spanInitialSegment; congr 1

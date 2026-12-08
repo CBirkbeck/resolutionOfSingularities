@@ -10,6 +10,7 @@ variable {L : Type u} {κ : Type v} [Field L] [Field κ] [Algebra L κ] [IsAlgCl
   (p : ℕ) [Fact p.Prime] [CharP κ p] {ι : Type*} [Fintype ι]
   {C : Subgroup (Multiplicative (ι → κ))} {S : Set κ}
 
+omit [IsAlgClosed κ] [Fact (Nat.Prime p)] [CharP κ p] [Fintype ι] in
 lemma map_mem_charAnnihilator_of_stable (hS : ∀ σ ∈ fixingSubgroup (κ ≃ₐ[L] κ) S, ∀ c ∈ C, σ • c ∈ C)
     {σ' : Type*} [Fintype σ']
     (e : σ' → ι) : ∀ σ ∈ fixingSubgroup (κ ≃ₐ[L] κ) S,

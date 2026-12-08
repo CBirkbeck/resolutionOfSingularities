@@ -42,6 +42,7 @@ namespace ClassMapData
 
 noncomputable abbrev denominator : MvPolynomial (Fin (M * N + 1)) K := rename Fin.castSucc St.Ũ
 
+omit [IsScalarTower k g K] in
 theorem valuation_coeff_denominatorInParams_le_one (m : Fin (M * N) →₀ ℕ) : v (St.Ũ.coeff m) ≤ 1 := by
   have hg : Desingularization.AbsorbingWords.IsGaussPoint St.B.P₀ fun i => Desingularization.AbsorbingWords.RealHahnSeries.C (St.α₀ i) := by
     refine Desingularization.AbsorbingWords.GaussPointIsometries.isGaussPoint_of_algebraicIndependent (fun i => Desingularization.AbsorbingWords.RealHahnSeries.norm_C_le_one _) ?_
@@ -60,6 +61,7 @@ theorem valuation_coeff_denominatorInParams_le_one (m : Fin (M * N) →₀ ℕ) 
   rw [h2, St.B.adm.norm_U, St.hP₀] at h1
   exact h1
 
+omit [IsScalarTower k g K] in
 theorem evalAt_denominator_eq_eval₂ (Q : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ) (α : Fin (M * N) → κ) (s : κ) :
     evalAt Q (constParams α s) St.denominator = eval₂ (Q : K →+* Desingularization.AbsorbingWords.RealHahnSeries κ) (fun i => Desingularization.AbsorbingWords.RealHahnSeries.C (α i)) St.Ũ := by
   rw [evalAt_eq_eval₂, eval₂_rename]
@@ -225,6 +227,7 @@ theorem index_wordClassMap (Λ : List (LetterSetup.Letter ι (M * N))) (x : ι �
   | nil => rfl
   | cons l Λ ih => rw [wordClassMap_cons, index_classMap, ih]
 
+omit [IsScalarTower k g K] in
 theorem aeval_toAut (σ : isometriesFixingResidue k κ ι₀.fieldRange) (x : ι → κ) (q : MvPolynomial ι ℤ) :
     aeval (fun i => S.res σ (x i)) q = S.res σ (aeval x q) :=
   (MvPolynomial.comp_aeval_apply (f := x) ((S.res σ : κ →+* κ).toIntAlgHom) q).symm
@@ -244,6 +247,7 @@ open Classical in
 noncomputable def pointMove (Q : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ) (c : Fin (M * N + 1) → Desingularization.AbsorbingWords.RealHahnSeries κ) : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ :=
   if h : LetterSetup.IsAdmissible v St.denominator Q c then St.B.pointOf h else Q
 
+omit [IsScalarTower k g K] in
 theorem pointMove_eq_pointOf {Q : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ} {c : Fin (M * N + 1) → Desingularization.AbsorbingWords.RealHahnSeries κ} (h : LetterSetup.IsAdmissible v St.denominator Q c) :
     St.pointMove Q c = St.B.pointOf h := dite_eq_left h
 
@@ -256,6 +260,7 @@ noncomputable def wordPointMap (Λ : List (LetterSetup.Letter ι (M * N))) (x : 
     K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ :=
   Λ.foldr (fun l Q' => St.pointMove Q' (constParams (x ∘ l.1) (aeval x l.2))) Q
 
+omit [IsScalarTower k g K] in
 theorem wordPointMap_cons (l : LetterSetup.Letter ι (M * N)) (Λ : List (LetterSetup.Letter ι (M * N))) (x : ι → κ)
     (Q : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ) :
     St.wordPointMap (l :: Λ) x Q = St.pointMove (St.wordPointMap Λ x Q) (constParams (x ∘ l.1) (aeval x l.2)) := rfl

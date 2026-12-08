@@ -11,6 +11,7 @@ variable {k Ω : Type u} [Field k] [NormedField Ω] [IsUltrametricDist Ω] [Alge
   {nA : ℕ} {ℓA : Fin nA → HenselianPointAction k (Desingularization.restrict (normValuation Ω) K) Ω 1} {e : ℕ} {Θ Θi : HenselianPointAction k (Desingularization.restrict (normValuation Ω) K) Ω e} {p : ℕ}
   [Desingularization.PerfectBaseField k] [CompleteSpace Ω] [IsAlgClosed Ω]
 
+omit [Desingularization.PerfectBaseField k] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem ProductChartAtlas.productChartRing_mono (S : ProductChartAtlas K a) {C C' : MonomialChart (normValuation Ω) K} (h : C.IsDominatedBy C') : productChartRing C a ≤ productChartRing C' a := by
   intro x hx
   have h1 := ((S.sameElements_chartRing_productChartRing C).mem ⟨x, mem_adjoinTuple_of_mem_productChartRing _ x hx⟩).2 hx

@@ -34,6 +34,7 @@ end
 
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isInvariant_composeList_of_toFun_eq_gaussNorm (hL : Cubes.LocalAlgebraInputs k) (hFc : Cubes.FamilyResults k) (hWeightedBoundProperties : WeightedBoundProperties k) (A : LocalizedFrame k) (η : A.Point) (R : Subalgebra k A.K)
     (hR : R ∈ A.space) (hηc : η.HasCenter R) (hηX : η.R ∈ A.space) (l : List (LocalPresentation k A.K)) (hl : A.c.IsPresentationWordAt R l)
     (hg : ∀ f ∈ R, η.v f = Desingularization.SemistableReduction.BallPresentations.gaussNorm η ((composeList l).τ f)) (τh : SeriesAlgHom k A.K (composeList l).σ) (hτ : ∀ f, τh f = (composeList l).τ f)

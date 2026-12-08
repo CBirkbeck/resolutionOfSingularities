@@ -5,6 +5,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem existsWallQuotient_of_extend_of_wall (hExtUp : ExtendStrictlyStableIdeal k) (hWP : WallIdealsPrincipal k) (hU : WallQuotientLiesOverOpen k) (hR : ExistsDescendedModelOfWall k) (hWallIsBlowupOfPullback : WallIsBlowupOfPullback k) :
     Desingularization.SemistableReduction.Cubes.ExistsWallQuotient k := by
   intro A B i μ N M a b Ξ hC hM ha hb hΞ

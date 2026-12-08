@@ -49,6 +49,7 @@ section
 variable {k : Type u} [Field k] {Ω : Type u} [Field Ω] [Algebra k Ω] {w : Valuation Ω ℝ≥0}
   {σ : Type} [Finite σ] {P : Type*} [CommRing P] [Algebra k P]
 
+omit [Finite σ] in
 theorem exists_evalPoint_eq_of_mem_adjoin (t : σ → Ω) (θ : Ω) {g : Ω} (hg : g ∈ Algebra.adjoin k (insert θ (Set.range t))) :
     ∃ H : (MvPolynomial σ k)[X], evalPoint t θ H = g := by
   induction hg using Algebra.adjoin_induction with

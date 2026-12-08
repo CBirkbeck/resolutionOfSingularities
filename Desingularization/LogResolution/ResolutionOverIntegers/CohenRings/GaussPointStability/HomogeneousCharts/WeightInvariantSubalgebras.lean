@@ -52,6 +52,7 @@ theorem isWeightInvariant_of_isHomogeneous {G : TorusGrading k K'' 1} (hG : G.pc
     exact (mem_extendedGradingPiece_iff_hasWeight T l y).1 hy1
   exact key (h ((Subalgebra.mem_toSubmodule A).2 hx))
 
+omit [Algebra k K'] [IsScalarTower k K' K''] in
 theorem isWeightInvariant_adjoin (hT0 : T ≠ 0) {S : Set K''} (hS : ∀ x ∈ S, ∃ l, HasWeight (K' := K') T l x) :
     IsWeightInvariant (K' := K') T (Algebra.adjoin k S) := by
   set M := Submodule.span k {g | g ∈ Algebra.adjoin k S ∧ ∃ l, HasWeight (K' := K') T l g} with hM

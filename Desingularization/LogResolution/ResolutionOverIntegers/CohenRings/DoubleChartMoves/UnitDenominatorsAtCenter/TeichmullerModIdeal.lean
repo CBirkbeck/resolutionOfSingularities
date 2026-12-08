@@ -32,6 +32,7 @@ noncomputable def teichmullerModIdeal (I : Ideal (WittVector p O)) (hp : (p : Wi
 theorem teichmullerModIdeal_apply (I : Ideal (WittVector p O)) (hp : (p : WittVector p O) ∈ I) (x : O) :
     teichmullerModIdeal I hp x = Ideal.Quotient.mk I (WittVector.teichmuller p x) := rfl
 
+omit [CharP O p] [PerfectRing O p] in
 theorem span_pair_eq_of_span_singleton_eq {a ξ ξ' : WittVector p O} (h : Ideal.span {ξ} = Ideal.span {ξ'}) :
     Ideal.span ({a, ξ} : Set (WittVector p O)) = Ideal.span ({a, ξ'} : Set (WittVector p O)) := by
   rw [Set.insert_eq, Set.insert_eq, Ideal.span_union, Ideal.span_union, h]
@@ -42,6 +43,7 @@ theorem untiltNorm_congr_of_span_eq (V : PerfectCompleteValuation p O) {ξ ξ' :
   unfold untiltNorm
   simp_rw [span_pair_eq_of_span_singleton_eq (a := WittVector.teichmuller p _) h]
 
+omit [Fact (Nat.Prime p)] [PerfectRing O p] in
 theorem exists_map_eq_add_mul_of_sub_mem_span {S : Type u} [CommRing S] (τ : S →+* O) {s s' m : S}
     (h : s - s' ∈ Ideal.span ({(p : S), m} : Set S)) : ∃ c, τ s = τ s' + τ m * c := by
   obtain ⟨a, b, hab⟩ := Ideal.mem_span_pair.1 h

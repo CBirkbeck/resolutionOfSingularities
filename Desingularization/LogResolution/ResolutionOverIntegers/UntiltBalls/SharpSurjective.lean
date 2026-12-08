@@ -9,6 +9,7 @@ variable {p : ℕ} [hp : Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [Pe
 
 namespace PthRootApproximation
 
+omit [PerfectRing O p] in
 theorem dvd_sub_of_teichmuller_congr (ξ : WittVector p O) (a : O) (w : WittVector p O)
     (hξ : ξ = WittVector.teichmuller p a + (p : WittVector p O) * w) (u v : O)
     (k : WittVector p O ⧸ Ideal.span {ξ})

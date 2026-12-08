@@ -8,6 +8,7 @@ universe u
 
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem translationBallCommutes_of_coeffSpanProperties (hA : CoeffSpanProperties k) (hB : DeformationExtensionProperties k) : TranslationBallCommutes k := by
   intro K _ _ σ σ' ι _ _ R₀ R τ q x ε v T hτ hq hR₀ hsep htr hqv hTR hT0 hqR hx hv hTs
   classical

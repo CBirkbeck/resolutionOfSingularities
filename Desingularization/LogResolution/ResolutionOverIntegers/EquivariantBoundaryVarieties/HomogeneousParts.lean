@@ -7,6 +7,7 @@ variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] 
 
 def homogeneousPart (G : TorusGrading k K j) (P : Submodule k K) : Submodule k K := ⨆ l, G.pc l ⊓ P
 
+omit [FaithfulSMul k K] in
 theorem eq_zero_of_sum_piece_eq_zero (G : TorusGrading k K j) (u : Finset (Fin j → ℤ)) (e : (Fin j → ℤ) → K)
     (he : ∀ l ∈ u, e l ∈ G.pc l) (hs0 : ∑ l ∈ u, e l = 0) : ∀ l ∈ u, e l = 0 := by
   classical
@@ -21,6 +22,7 @@ theorem eq_zero_of_sum_piece_eq_zero (G : TorusGrading k K j) (u : Finset (Fin j
     exact (le_iSup₂ (f := fun m (_ : m ≠ l) => G.pc m) m hml) (he m (Finset.mem_of_mem_erase hm))
   exact Submodule.disjoint_def.mp (G.indep l) _ (he l hl) h2
 
+omit [FaithfulSMul k K] in
 theorem mem_homogeneousPart_of_mem_piece (G : TorusGrading k K j) {P : Submodule k K} {l : Fin j → ℤ} {x : K} (h1 : x ∈ G.pc l)
     (h2 : x ∈ P) : x ∈ homogeneousPart G P :=
   (le_iSup (fun m => G.pc m ⊓ P) l) (Submodule.mem_inf.mpr ⟨h1, h2⟩)
@@ -38,6 +40,7 @@ theorem mul_mem_homogeneousPart (G : TorusGrading k K j) {P Q Z : Submodule k K}
     · intro y y' h1 h2; rw [mul_add]; exact add_mem h1 h2
   · intro x x' h1 h2; rw [add_mul]; exact add_mem h1 h2
 
+omit [FaithfulSMul k K] in
 theorem exists_sum_piece_of_mem_homogeneousPart (G : TorusGrading k K j) {P : Submodule k K} {x : K} (hx : x ∈ homogeneousPart G P) :
     ∃ (s : Finset (Fin j → ℤ)) (c : (Fin j → ℤ) → K), (∀ l, c l ∈ G.pc l ∧ c l ∈ P) ∧
       (∀ l ∉ s, c l = 0) ∧ x = ∑ l ∈ s, c l := by

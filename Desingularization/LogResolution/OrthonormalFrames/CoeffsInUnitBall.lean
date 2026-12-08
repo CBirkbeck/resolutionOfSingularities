@@ -13,6 +13,7 @@ variable {Q : Type u} [NormedField Q] [IsUltrametricDist Q] {σ : Type}
 
 def CoeffsInUnitBall (F : MvPowerSeries σ Q) : Prop := ∀ I, ‖coeff I F‖ ≤ 1
 
+omit [IsUltrametricDist Q] in
 lemma coeffsInUnitBall_C {a : Q} (ha : ‖a‖ ≤ 1) : CoeffsInUnitBall (C a : MvPowerSeries σ Q) := fun I => by
   classical
   rw [coeff_C]
@@ -23,6 +24,7 @@ lemma coeffsInUnitBall_C {a : Q} (ha : ‖a‖ ≤ 1) : CoeffsInUnitBall (C a : 
 lemma coeffsInUnitBall_one : CoeffsInUnitBall (1 : MvPowerSeries σ Q) := by
   simpa using coeffsInUnitBall_C (σ := σ) (a := (1 : Q)) (by simp)
 
+omit [IsUltrametricDist Q] in
 lemma coeffsInUnitBall_zero : CoeffsInUnitBall (0 : MvPowerSeries σ Q) := fun I => by simp
 
 lemma coeffsInUnitBall_add {F G : MvPowerSeries σ Q} (hF : CoeffsInUnitBall F) (hG : CoeffsInUnitBall G) : CoeffsInUnitBall (F + G) := fun I => by

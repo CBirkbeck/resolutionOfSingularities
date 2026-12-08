@@ -16,6 +16,7 @@ variable {Λ : Type u} [CommRing Λ] {K : Type u} [Field K] [Algebra (Λ) K] [Fa
 noncomputable def projectiveSectionsToField (V : (projectiveSpaceOfDim (Λ) N).Opens) (h : genericPoint S ∈ j ⁻¹ᵁ V) : Γ(projectiveSpaceOfDim (Λ) N, V) →+* K :=
   (sectionsToField M (j ⁻¹ᵁ V) h).comp (j.app V).hom
 
+omit [FaithfulSMul (Λ) K] in
 theorem projectiveSectionsToField_restrict {V V' : (projectiveSpaceOfDim (Λ) N).Opens} (hle : V ≤ V') (h : genericPoint S ∈ j ⁻¹ᵁ V)
     (h' : genericPoint S ∈ j ⁻¹ᵁ V') (r : Γ(projectiveSpaceOfDim (Λ) N, V')) :
     projectiveSectionsToField M j V h (((projectiveSpaceOfDim (Λ) N).presheaf.map (homOfLE hle).op).hom r) = projectiveSectionsToField M j V' h' r := by

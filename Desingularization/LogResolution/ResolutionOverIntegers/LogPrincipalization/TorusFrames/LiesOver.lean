@@ -76,8 +76,10 @@ end
 section
 variable {Λ K : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [FaithfulSMul Λ K]
 
+omit [FaithfulSMul Λ K] in
 theorem liesOver_normalizedBlowup (W : PointSpace Λ K) (J : IdealSheaf Λ K) : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.LiesOver (normalizedBlowup W J) W := fun _ h => exists_dominates_of_mem_normalizedBlowup h
 
+omit [FaithfulSMul Λ K] in
 theorem liesOver_self (W : PointSpace Λ K) : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.LiesOver W W := fun R _ => ⟨R, ‹_›, dominates_refl R⟩
 
 theorem isDominatedByMonomials_of_isPrincipalAt (hV : VarietyProperties Λ) (hI : IdealSheafProperties Λ) (hN : NormalizedBlowupProperties Λ) (hPt : ValuativePointProperties Λ) {j : ℕ} {F : EquivariantBoundaryVariety Λ K j}

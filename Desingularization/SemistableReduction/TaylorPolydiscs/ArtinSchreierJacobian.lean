@@ -7,6 +7,7 @@ namespace Desingularization.SemistableReduction.UniversalPolydiscs.SubstitutionG
 section
 variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P]
 
+omit [IsUltrametricDist P] in
 lemma jacobianAtOrigin_eq_constantCoeff_jac (f : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : jacobianAtOrigin f = constantCoeff (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian f) := by
   unfold jacobianAtOrigin Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian
   rw [RingHom.map_det]
@@ -30,6 +31,7 @@ lemma jacobianAtOrigin_tupleComp [CompleteSpace P] {τ σ' : Fin j → Desingula
   have : (fun m => constantCoeff (τ m)) = (0 : Fin j → P) := funext h0
   rw [this, evalAt_zero]
 
+omit [IsUltrametricDist P] in
 lemma isIntegral_C {c : P} (hc : ‖c‖ ≤ 1) : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (C c : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := fun I => by
   rw [coeff_C]
   split_ifs
@@ -50,6 +52,7 @@ end
 section
 variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] (p : ℕ)
 
+omit [IsUltrametricDist P] in
 lemma constantCoeff_artinSchreierSubst (hp : p ≠ 0) (a m : Fin j) (π : P) : constantCoeff (artinSchreierSubst p a π m) = 0 := by
   unfold artinSchreierSubst
   split_ifs <;> simp [constantCoeff_X, zero_pow hp]
@@ -64,9 +67,11 @@ lemma isIntegralOpenDiscTuple_artinSchreierSubst (hp : p ≠ 0) (a : Fin j) {π 
         (isIntegral_X m))
   · exact isIntegral_X m
 
+omit [IsUltrametricDist P] in
 lemma charP_powerSeries [CharP P p] : CharP (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) p :=
   charP_of_injective_algebraMap (algebraMap P (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)).injective p
 
+omit [IsUltrametricDist P] in
 lemma pderiv_X (b m : Fin j) : Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b (X m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = if b = m then 1 else 0 := by
   classical
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.formalPartialDeriv_eq_pderiv, MvPowerSeries.pderiv_X]

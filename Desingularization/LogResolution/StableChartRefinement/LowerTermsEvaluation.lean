@@ -24,6 +24,7 @@ theorem eval₂_lowerTerms_eq_sum (TH : ShiftLetterData k Ω p K a FF Θ Θi) (t
   · simp [Desingularization.HenselianFunctions.evalPoint, restrictPoint, coeffInteger]
   · split_ifs <;> simp [Desingularization.HenselianFunctions.evalPoint, restrictPoint, coeffInteger]
 
+omit [IsUltrametricDist Ω] in
 theorem sum_sum_range_eq_sum_ite_add (D : ℕ) (l : Fin e) (B : Fin e → ℕ → Ω) :
     ∑ j, ∑ i ∈ Finset.range (D + 1), B j i =
       ∑ j, ∑ i ∈ Finset.range (D + 1), (if j = l ∧ i = D then 0 else B j i) + B l D := by

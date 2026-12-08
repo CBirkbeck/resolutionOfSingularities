@@ -29,6 +29,7 @@ lemma coeff_reduction {f : MvPowerSeries (Fin m) P} (hf : Desingularization.Nona
     (reduction f).coeff I = residue (coeff I f) := by
   rw [reduction, dite_eq_left hf]; exact (exists_mvPolynomial_coeff_eq_residue hf).choose_spec I
 
+omit [IsUltrametricDist P] in
 lemma isIntegralSeries_smul {c : P} (hc : ‖c‖ ≤ 1) {f : MvPowerSeries (Fin m) P} (hf : IsIntegralSeries f) : IsIntegralSeries (c • f) := fun I => by
   rw [map_smul, smul_eq_mul, norm_mul]; nlinarith [norm_nonneg c, norm_nonneg (coeff I f), hf I]
 
@@ -37,6 +38,7 @@ lemma isIntegralSeries_sum {ι : Type*} (s : Finset ι) (f : ι → MvPowerSerie
   rw [map_sum]
   exact IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one fun i hi => h i hi I
 
+omit [IsUltrametricDist P] in
 lemma isIntegralSeries_iff_supNorm_le_one {f : MvPowerSeries (Fin m) P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) : IsIntegralSeries f ↔ Desingularization.NonarchimedeanAnalysis.supNorm f ≤ 1 :=
   ⟨fun h => Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le zero_le_one h, fun h I => (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm hf I).trans h⟩
 
@@ -110,6 +112,7 @@ lemma residue_evalMonomial {a : Fin m → P} (ha : ∀ l, ‖a l‖ ≤ 1) (I : 
     residue_prod _ _ fun l _ => by rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (ha l)]
   exact Finset.prod_congr rfl fun l _ => residue_pow (ha l) _
 
+omit [IsUltrametricDist P] in
 lemma exists_norm_coeff_le_of_lt_one {f : MvPowerSeries (Fin m) P} (hf : Desingularization.NonarchimedeanAnalysis.IsRestricted f) :
     ∃ ρ : ℝ, 0 ≤ ρ ∧ ρ < 1 ∧ ∀ I, ‖coeff I f‖ < 1 → ‖coeff I f‖ ≤ ρ := by
   classical

@@ -61,6 +61,7 @@ lemma map_residue_liftToUnitBall_eq_C {f : MvPowerSeries (Fin m) P} (x : Desingu
   · rw [ite_eq_right h, dite_eq_left (hI I h).le]
     exact (ballResidue_eq_zero_iff _).2 (hI I h)
 
+omit [IsUltrametricDist P] in
 lemma supNorm_lt_one {f : MvPowerSeries (Fin m) P} (hR : Desingularization.NonarchimedeanAnalysis.IsRestricted f) (h : ∀ I, ‖coeff I f‖ < 1) :
     Desingularization.NonarchimedeanAnalysis.supNorm f < 1 := by
   classical

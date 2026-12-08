@@ -12,6 +12,7 @@ variable (p : ℕ) [Fact p.Prime] {m : ℕ} {t : Fin m → Λ}
 variable {F₀ : InvertibleBoundaryVariety Λ K 0 p t} {N l : ℕ} {X' : FrameOverBase F₀.toEquivariantBoundaryVariety l K'} {V : PointSpace Λ K'} {R : Subalgebra Λ K'}
   (D : NaturalChartAtPoint p F₀ N X' V R)
 
+omit [Fact (Nat.Prime p)] in
 theorem natCast_mem_span_monomial_naturalEquation : (p : D.S₁) ∈ Ideal.span {D.G.ι₁ D.c.C.monomial, D.G.FFn} := by
   have hx : D.G.ι₁ D.c.C.monomial ∈ Ideal.span ({D.G.ι₁ D.c.C.monomial, D.G.FFn} : Set D.S₁) :=
     Ideal.subset_span (by simp)

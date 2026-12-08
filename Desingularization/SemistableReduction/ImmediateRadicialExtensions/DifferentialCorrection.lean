@@ -9,6 +9,7 @@ section
 variable {k : Type u} [Field k] {K : Type u} [Field K] [Algebra k K]
   {M : Type*} [AddCommGroup M] [Module K M] [Module k M] [IsScalarTower k K M]
 
+omit [IsScalarTower k K M] in
 theorem derivation_aeval_eq_derivative_smul (δ : Derivation k K M) (F0 : IntermediateField k K) (h0 : ∀ x ∈ F0, δ x = 0)
     (α : K) (p : F0[X]) : δ (aeval α p) = aeval α (derivative p) • δ α := by
   induction p using Polynomial.induction_on' with

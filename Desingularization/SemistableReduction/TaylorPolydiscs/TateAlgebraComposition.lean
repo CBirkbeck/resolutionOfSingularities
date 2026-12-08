@@ -21,6 +21,7 @@ lemma supNorm_comp_le {τ : Fin m → Desingularization.NonarchimedeanAnalysis.P
     (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) : Desingularization.NonarchimedeanAnalysis.supNorm (Desingularization.NonarchimedeanAnalysis.Polydisc.comp τ f) ≤ Desingularization.NonarchimedeanAnalysis.supNorm f :=
   Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg _) (norm_coeff_comp_le_supNorm hτ hf)
 
+omit [IsUltrametricDist P] in
 lemma comp_zero (τ : Fin m → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P) : Desingularization.NonarchimedeanAnalysis.Polydisc.comp τ 0 = 0 := by
   ext J; simp [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_comp]
 
@@ -32,6 +33,7 @@ lemma isRestricted_aeval {τ : Fin m → Desingularization.NonarchimedeanAnalysi
   | add p q hp hq => rw [map_add]; exact isRestricted_add hp hq
   | mul_X p l hp => rw [map_mul, MvPolynomial.aeval_X]; exact isRestricted_mul hp (hτR l)
 
+omit [IsUltrametricDist P] in
 lemma constantCoeff_monomialSeries (τ : Fin m → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P) (I : Fin m →₀ ℕ) :
     constantCoeff (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst τ I) = Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval (fun l => constantCoeff (τ l)) I := by
   unfold Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval Finsupp.prod; rw [map_prod]; simp [map_pow]
@@ -91,6 +93,7 @@ variable {m : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P]
 
 noncomputable def translate (b : Fin m → P) : Fin m → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P := fun l => C (b l) + X l
 
+omit [IsUltrametricDist P] in
 lemma coeffsNormLeOne_translate {b : Fin m → P} (hb : ∀ l, ‖b l‖ ≤ 1) (l : Fin m) : CoeffsNormLeOne (translate b l) := by
   classical
   intro I
@@ -104,6 +107,7 @@ lemma coeffsNormLeOne_translate {b : Fin m → P} (hb : ∀ l, ‖b l‖ ≤ 1) 
 lemma isRestricted_translate (b : Fin m → P) (l : Fin m) : Desingularization.NonarchimedeanAnalysis.IsRestricted (translate b l) :=
   isRestricted_add (isRestricted_C _) (isRestricted_X _)
 
+omit [IsUltrametricDist P] in
 lemma constantCoeff_translate (b : Fin m → P) : (fun l => constantCoeff (translate b l)) = b := by
   funext l; simp [translate]
 

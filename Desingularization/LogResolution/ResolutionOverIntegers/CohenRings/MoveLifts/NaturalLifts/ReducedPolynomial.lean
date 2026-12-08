@@ -9,6 +9,7 @@ universe w w'
 variable {p : ℕ} [Fact p.Prime] {n nB l : ℕ} {S : Type w} [CommRing S] {SB : Type w'} [CommRing SB]
   {C : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S} {CB : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p nB SB} {B : BaseLogLift p CB l C} {N : ℕ} {S₁ : Type w} [CommRing S₁]
 
+omit [Fact (Nat.Prime p)] in
 theorem monomial_dvd_baseMonomialPow (hN : 1 ≤ N) : (∏ k, C.coord k ^ C.α k) ∣ baseMonomialPow p B N := by
   have h1 : (∏ i, CB.coord i ^ (N * CB.α i)) = (∏ i, CB.coord i ^ CB.α i) ^ N := by
     rw [← Finset.prod_pow]; refine Finset.prod_congr rfl (fun i _ => ?_); rw [mul_comm, pow_mul]
@@ -16,9 +17,11 @@ theorem monomial_dvd_baseMonomialPow (hN : 1 ≤ N) : (∏ k, C.coord k ^ C.α k
   rw [h1, map_pow, B.L.hπ, mul_pow]
   exact Dvd.dvd.mul_right (dvd_pow_self _ (by omega)) _
 
+omit [Fact (Nat.Prime p)] in
 theorem mk_monomial : (Ideal.Quotient.mk (Ideal.span {(p : S), ∏ k, C.coord k ^ C.α k}) (∏ k, C.coord k ^ C.α k)) = 0 :=
   Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.subset_span (by simp))
 
+omit [Fact (Nat.Prime p)] in
 theorem mk_p : (Ideal.Quotient.mk (Ideal.span {(p : S), ∏ k, C.coord k ^ C.α k}) (p : S)) = 0 :=
   Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.subset_span (by simp))
 

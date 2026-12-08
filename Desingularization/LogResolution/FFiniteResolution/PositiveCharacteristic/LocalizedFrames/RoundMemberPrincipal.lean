@@ -14,6 +14,7 @@ variable (L : CommutativeAlgebraHypotheses k) (Fm : FamilyProperties k) (Cc : Or
 variable {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {T : B.K} {N ν : ℕ} {I a b : IdealSheaf k A.K}
 include L Fm Cc h4
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isPrincipalAtCenter_frame_of_isExtension (M : RoundMember A B i T N ν I a b) {σ σ' : IdealSheaf k B.K} (hσ : M.c₁.IsStableIdeal M.C.X σ)
     (ext : IsExtension A B i T M.s₂ M.aG M.bG (mulIdeal I (powIdeal M.s M.d)) M.cG (ν + 1) M.C M.c₀ σ σ')
     {u : B.Point} (hCt : u ∈ M.C.tube M.C.X) {J' : IdealSheaf k B.K} (hJ : ∀ z ∈ M.C.X, IsPrincipalAt (pullback B.space J') z) :
@@ -27,6 +28,7 @@ theorem isPrincipalAtCenter_frame_of_isExtension (M : RoundMember A B i T N ν I
   obtain ⟨g, hg⟩ := Cc.cn.pr_up hloc.st.1 ext.1.1 (hloc.op.1 hz) hRB.1 hd (hJ z hz)
   exact ⟨R, hR, g, hp.trans hg⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem roundMember_isPrincipalAt_pullback_left (M : RoundMember A B i T N ν I a b) (hcube : IsCubeOneVariable A B i T N) (ha : A.IsStable a) (hb : A.IsStable b) :
     (∀ z ∈ M.C.X, IsPrincipalAt (pullback B.space (pullbackIdeal i A.space a)) z) ∧ M.c₁.IsStableIdeal M.C.X (pullback B.space (pullbackIdeal i A.space a)) := by
   have CF := Fm.cubeProperties A B i Unit (fun _ => T) (fun _ => N) hcube
@@ -35,6 +37,7 @@ theorem roundMember_isPrincipalAt_pullback_left (M : RoundMember A B i T N ν I 
     RT.2.2.2.2.2.1 a ha.1 (fun y hy => ((Cc.cn.pr_mul M.hs₂.1 ha.1 hb.1 (M.rad.op.1 hy)).1 (M.prV y hy).1).1)
   exact ⟨hP, RT.2.2.2.1 _ (CF.2.2.2.1 a ha) hP⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem roundMember_isPrincipalAt_pullback_right (M : RoundMember A B i T N ν I a b) (hcube : IsCubeOneVariable A B i T N) (ha : A.IsStable a) (hb : A.IsStable b) :
     (∀ z ∈ M.C.X, IsPrincipalAt (pullback B.space (pullbackIdeal i A.space b)) z) ∧ M.c₁.IsStableIdeal M.C.X (pullback B.space (pullbackIdeal i A.space b)) := by
   have CF := Fm.cubeProperties A B i Unit (fun _ => T) (fun _ => N) hcube

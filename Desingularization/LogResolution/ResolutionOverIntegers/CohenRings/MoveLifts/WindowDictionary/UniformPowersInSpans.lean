@@ -12,6 +12,7 @@ namespace ExistsDescentOfBallConstTiltIdeal
 section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem coe_mem_spanIn_of_mem_span {A : Subalgebra k K} (S : Set K) {y : A}
     (hy : y ∈ Ideal.span {a : A | (a : K) ∈ S}) {R : Subalgebra k K} (hR : R ∈ spec A) :
     (y : K) ∈ spanIn R S := by

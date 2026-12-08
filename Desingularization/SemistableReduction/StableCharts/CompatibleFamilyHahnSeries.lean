@@ -19,6 +19,7 @@ open Desingularization.SemistableReduction.LocalMonomialization Desingularizatio
 section
 variable {k : Type u} {Ω : Type u} [Field k] [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 
+omit [NormedField Ω] [IsUltrametricDist Ω] in
 theorem range_append {N M : ℕ} (x : Fin N → Ω) (y : Fin M → Ω) : range (Fin.append x y) = range x ∪ range y := by
   ext z
   constructor

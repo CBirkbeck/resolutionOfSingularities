@@ -21,6 +21,7 @@ theorem vecMul_eq_sum_smul {R : Type*} [CommRing R] {m n : ℕ} (v : Fin m → R
 
 variable {p z}
 
+omit [z.IsPrime] in
 theorem pMinorOut_iff_exists_det_submatrix_ne_zero (F G : Fin c → IntMvPolynomial N) (hG : ∀ j, (p : IntMvPolynomial N) * G j = expand p (F j) - F j ^ p) :
     HasPDerivationMinorNotMem p F G z ↔ ∃ s : Fin c ↪ Fin (N + 1), ((pDerivationMatrix p z F).submatrix id s).det ≠ 0 := by
   have key : ∀ s : Fin c ↪ Fin (N + 1), Ideal.Quotient.mk z (Matrix.det (Matrix.of fun j k =>

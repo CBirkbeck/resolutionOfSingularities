@@ -33,6 +33,7 @@ noncomputable def evalAdjoin (x : Fin N → Ω) : MvPolynomial (Fin N) F →+* a
   eval₂Hom (inclusion (le_sup_left : F ≤ adjoinTuple F x)).toRingHom fun i =>
     ⟨x i, (le_sup_right : adjoin k _ ≤ adjoinTuple F x) (subset_adjoin k _ ⟨i, rfl⟩)⟩
 
+omit [IsUltrametricDist Ω] in
 theorem coe_evalAdjoin (x : Fin N → Ω) (p : MvPolynomial (Fin N) F) :
     ((evalAdjoin x p : adjoinTuple F x) : Ω) = eval₂ (algebraMap F Ω) x p := by
   have h := comp_eval₂Hom (inclusion (le_sup_left : F ≤ adjoinTuple F x)).toRingHom

@@ -83,6 +83,7 @@ def SatisfiesLawAt (τ : K →ₐ[k] PowerSeries K) (c : K) (x : K) : Prop :=
   ∀ e₁ e₂, expansionCoeff τ e₂ (PowerSeries.coeff e₁ (τ x)) =
     ∑ e ∈ Finset.range (e₁ + e₂ + 1), expansionCoeff τ e x * groupLawCoeff (c : Ω) e e₁ e₂
 
+omit [IsUltrametricDist Ω] in
 theorem expansionCoeff_of_eq_C (τ : K →ₐ[k] PowerSeries K) {z : K} (hz : τ z = PowerSeries.C z) (e : ℕ) :
     expansionCoeff τ e z = if e = 0 then (z : Ω) else 0 := by
   simp only [expansionCoeff, hz, PowerSeries.coeff_C]
@@ -108,6 +109,7 @@ theorem satisfiesLawAt_of_eq_C (τ : K →ₐ[k] PowerSeries K) (c : K) {z : K} 
   · intro e _ he; rw [expansionCoeff_of_eq_C τ hz, ite_eq_right he, zero_mul]
   · intro h; simp at h
 
+omit [IsUltrametricDist Ω] in
 theorem satisfiesLawAt_of_satisfiesLawAt_pBasis (τ : K →ₐ[k] PowerSeries K) (hτ0 : ∀ f, PowerSeries.constantCoeff (τ f) = f)
     (p : ℕ) [Fact p.Prime] [CharP K p] (tt : Fin D → K)
     (hpb : ∀ f : K, ∃! a : (Fin D → Fin p) → K, f = ∑ I, (∏ i, tt i ^ (I i : ℕ)) * a I ^ p)
@@ -181,6 +183,7 @@ theorem single_add_single_eq_iff_fin_two (n e2 a b : ℕ) :
     exact ⟨h0, h1⟩
   · rintro ⟨rfl, rfl⟩; rfl
 
+omit [IsUltrametricDist Ω] in
 theorem groupLawCoeff_zero (c : Ω) (n e2 : ℕ) : groupLawCoeff c 0 n e2 = if n = 0 ∧ e2 = 0 then 1 else 0 := by
   simp only [groupLawCoeff, pow_zero, MvPolynomial.coeff_one]
   have : (0 : Fin 2 →₀ ℕ) = Finsupp.single 0 0 + Finsupp.single 1 0 := by simp
@@ -189,6 +192,7 @@ theorem groupLawCoeff_zero (c : Ω) (n e2 : ℕ) : groupLawCoeff c 0 n e2 = if n
   · rw [ite_eq_left ((single_add_single_eq_iff_fin_two _ _ _ _).2 ⟨h.1.symm, h.2.symm⟩), ite_eq_left h]
   · rw [ite_eq_right (fun h' => h (by have := (single_add_single_eq_iff_fin_two _ _ _ _).1 h'; omega)), ite_eq_right h]
 
+omit [IsUltrametricDist Ω] in
 theorem groupLawCoeff_one (c : Ω) (n e2 : ℕ) : groupLawCoeff c 1 n e2 =
     (if n = 1 ∧ e2 = 0 then 1 else 0) + (if n = 0 ∧ e2 = 1 then 1 else 0) + c * (if n = 1 ∧ e2 = 1 then 1 else 0) := by
   have hX0 : (MvPolynomial.X 0 : MvPolynomial (Fin 2) Ω) = MvPolynomial.monomial (Finsupp.single 0 1 + Finsupp.single 1 0) 1 := by
@@ -213,6 +217,7 @@ theorem groupLawCoeff_one (c : Ω) (n e2 : ℕ) : groupLawCoeff c 1 n e2 =
     · rw [ite_eq_left ⟨h.1.symm, h.2.symm⟩, ite_eq_left h]
     · rw [ite_eq_right (fun h' => h ⟨h'.1.symm, h'.2.symm⟩), ite_eq_right h]
 
+omit [IsUltrametricDist Ω] in
 theorem coeff_C_add_C_mul_X (f ν : K) (n : ℕ) :
     PowerSeries.coeff n (PowerSeries.C f + PowerSeries.C ν * PowerSeries.X) =
       if n = 0 then f else if n = 1 then ν else 0 := by

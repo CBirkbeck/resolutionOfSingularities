@@ -7,6 +7,7 @@ open MvPowerSeries
 section
 variable {K : Type*} [NormedField K] [IsUltrametricDist K] {j : ℕ}
 
+omit [IsUltrametricDist K] in
 theorem monomialEval_add_single (x : Fin j → K) (J : Fin j →₀ ℕ) (n : Fin j) :
     monomialEval x (J + Finsupp.single n 1) = monomialEval x J * x n := by
   unfold monomialEval

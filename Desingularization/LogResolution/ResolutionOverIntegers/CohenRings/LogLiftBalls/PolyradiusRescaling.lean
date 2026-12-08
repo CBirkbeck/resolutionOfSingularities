@@ -9,6 +9,7 @@ universe u w
 
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 
+omit [CharP O p] [PerfectRing O p] in
 theorem rescaleByPolyradius_algebraMap {n : ℕ} (ρ : Fin n → O) (x : WittVector p O) :
     rescaleByPolyradius ρ (algebraMap (WittVector p O) (MvPowerSeries (Fin n) (WittVector p O)) x) =
       algebraMap (WittVector p O) _ x := by
@@ -23,12 +24,14 @@ theorem rescaleByPolyradius_distinguishedPowerSeries {n : ℕ} (ρ : Fin n → O
     rescaleByPolyradius ρ (distinguishedPowerSeries π₀ h) = distinguishedPowerSeries π₀ (rescaleByPolyradius ρ h) := by
   rw [distinguishedPowerSeries, distinguishedPowerSeries, map_sub, map_mul, rescaleByPolyradius_algebraMap, rescaleByPolyradius_algebraMap]
 
+omit [CharP O p] [PerfectRing O p] in
 theorem constantCoeff_rescaleByPolyradius {n : ℕ} (ρ : Fin n → O) (f : MvPowerSeries (Fin n) (WittVector p O)) :
     constantCoeff (rescaleByPolyradius ρ f) = constantCoeff f := by
   rw [rescaleByPolyradius, ← coeff_zero_eq_constantCoeff_apply, ← coeff_zero_eq_constantCoeff_apply,
     coeff_rescale]
   simp
 
+omit [CharP O p] [PerfectRing O p] in
 theorem constantCoeff_algebraMap {n : ℕ} (x : WittVector p O) :
     constantCoeff (algebraMap (WittVector p O) (MvPowerSeries (Fin n) (WittVector p O)) x) = x := by
   rw [← MvPowerSeries.c_eq_algebraMap, constantCoeff_C]

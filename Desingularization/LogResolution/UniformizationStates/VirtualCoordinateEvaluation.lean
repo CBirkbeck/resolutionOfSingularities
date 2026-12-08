@@ -13,6 +13,7 @@ lemma norm_sub_le_max (x y : P) : ‖x - y‖ ≤ max ‖x‖ ‖y‖ := by
   rw [sub_eq_add_neg]
   simpa using IsUltrametricDist.norm_add_le_max x (-y)
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma hasBoundedCoeffs_of_isVirtualCoordinates {p : ℕ} {η : K →ₐ[k] P} {Φ : K →ₐ[k] MvPowerSeries (Fin n) P} (hΦ : Desingularization.NonarchimedeanAnalysis.IsVirtualCoordinates p η Φ)
     (h : K) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (Φ h) := ⟨‖η h‖, hΦ.contr h⟩
 

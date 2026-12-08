@@ -10,6 +10,7 @@ universe u
 section
 variable {R B : Type u} [CommRing R] [IsLocalRing R] [CommRing B] [IsRegularLocalRing B]
 
+omit [IsLocalRing R] in
 theorem mem_span_and_map_comap_span_eq (f : R →+* B) (hprime : ∀ Q : Ideal R, Q.IsPrime → (Q.map f).IsPrime)
     (g : R) {s : ℕ} (x : Fin s → B) (hx : Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.IsPartOfRegularSystemOfParameters x)
     (hrad : (Ideal.span {f g}).radical = (Ideal.span {∏ l, x l}).radical) (l : Fin s) :

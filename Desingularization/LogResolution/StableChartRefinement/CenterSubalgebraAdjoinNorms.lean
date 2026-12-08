@@ -13,6 +13,7 @@ variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDis
 variable {κg : Subfield Ω}
 variable {L : IntermediateField k Ω}
 
+omit [IsUltrametricDist Ω] in
 theorem norm_lt_norm_of_nnnorm_lt {x y : Ω} (h : ‖x‖₊ < ‖y‖₊) : ‖x‖ < ‖y‖ := by
   have := NNReal.coe_lt_coe.mpr h; simpa using this
 

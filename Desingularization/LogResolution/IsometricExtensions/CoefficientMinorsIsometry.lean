@@ -9,6 +9,7 @@ section
 variable {P Q : Type u} [NormedField P] [IsUltrametricDist P] [NormedField Q] [IsUltrametricDist Q]
   {σ : Type}
 
+omit [IsUltrametricDist P] [IsUltrametricDist Q] in
 lemma coeffMinor_map {d : ℕ} (i : P →+* Q) (w : Fin d → MvPowerSeries σ P) (I : Fin d → (σ →₀ ℕ)) :
     coeffMinor (fun b => map i (w b)) I = (coeffMinor w I).map i := by
   ext a b; simp [coeffMinor, coeff_map]

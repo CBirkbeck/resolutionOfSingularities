@@ -10,6 +10,7 @@ universe u
 variable {k κ : Type u} [Field k] [Field κ] [Algebra k κ] [IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ)]
   [CompleteSpace (Desingularization.AbsorbingWords.RealHahnSeries κ)]
 
+omit [IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ)] [CompleteSpace (Desingularization.AbsorbingWords.RealHahnSeries κ)] in
 theorem isNear_of_eq {K : IntermediateField k (Desingularization.AbsorbingWords.RealHahnSeries κ)} {P Q : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ} (h : P = Q) :
     IsNear P Q := ⟨0, zero_lt_one, fun f => by simp [h]⟩
 

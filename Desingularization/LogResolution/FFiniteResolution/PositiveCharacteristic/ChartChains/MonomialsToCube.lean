@@ -7,6 +7,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem monomialsMapToCube_of_idealSheafProperties (hV : VarietyProperties k) (hI : IdealSheafProperties k) (hF : BallAppending.FamilyProperties k) : MonomialsMapToCube k := by
   intro A B i ι _ v N hc y' hy' hR'
   obtain ⟨R'₀, hR'₀, hy'R⟩ := hR'
@@ -29,9 +30,11 @@ theorem monomialsMapToCube_of_idealSheafProperties (hV : VarietyProperties k) (h
       exact map_mem_radical i y y' hdom.1 (hm.2.2 hg)
     · rw [hBπ, hp, spanIn_image_spanIn i hdom.1, Set.image_singleton]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem integralClosureMul_of_integralClosureProperties (hIcl : IntegralClosureProperties k) : IntegralClosureMul k :=
   fun R I J T U hR hIT hJU => PullbackRadicals.integralClosureIdeal_spanIn_mul_congr k hIcl R I J T U hR hIT hJU
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem principalPullbackToCube_of_idealSheafProperties (hB : SubalgebraSpecProperties k) (hV : VarietyProperties k) (hI : IdealSheafProperties k) : PrincipalPullbackToCube k := by
   intro A₀ Ac AU B ι υ _ _ ic μ iU u N jc jU hsq J _ z y' hz hzR hy'pt hy'R hdomz hpr
   obtain ⟨R, hR, hzR⟩ := hzR

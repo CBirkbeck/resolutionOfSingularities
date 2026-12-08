@@ -47,9 +47,11 @@ theorem secondPointMap_eq_fourthPointMap (hB : IsLargeHahnField k Ω) [CompleteS
     (restrictPoint K.val (centerSubring X.C₄)) ChartDynamics.UnitBallMoves.FourthChartAdmissibility.isAdmissible_span_norm_lt_one_fourthChart (restrictPoint K.val (centerSubring X.C₂))
     (fun b b' h => by simp only [restrictPoint, RingHom.comp_apply, Subring.coe_subtype, h]) s hs hs1 b b₃ hb
 
+omit [IsUltrametricDist Ω] in
 theorem val_comp_inclusion_apply {A B : Subalgebra k Ω} (h : A ≤ B) (f : A) :
     B.val.comp (Subalgebra.inclusion h) f = (f : Ω) := rfl
 
+omit [IsUltrametricDist Ω] in
 theorem comp_inclusion_apply {A B : Subalgebra k Ω} (h : A ≤ B) (π : B →ₐ[k] Ω) (f : A) :
     π.comp (Subalgebra.inclusion h) f = π ⟨(f : Ω), h f.2⟩ := rfl
 

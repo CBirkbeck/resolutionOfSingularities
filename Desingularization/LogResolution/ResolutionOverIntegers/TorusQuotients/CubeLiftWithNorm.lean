@@ -26,6 +26,7 @@ section
 variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [Field K'] [Algebra k K'] [Algebra K K']
   [IsScalarTower k K K'] [FaithfulSMul k K] [FaithfulSMul k K']
 
+omit [FaithfulSMul k K] in
 theorem toricExtensionChart_le_valuationSubalgebra_gaussPoint (hB : ChartAxioms k) (w : LocalSeminorm k K) {t : ℝ} (ht : 0 < t) (ht1 : t ≤ 1) {μ : K'} (hμ : Transcendental K μ)
     (hadj : IntermediateField.adjoin K {μ} = ⊤) {A : Subalgebra k K} (hA : IsNormalAffineChart A) (hAR : A ≤ w.R)
     (hA1 : ∀ a ∈ A, w.v a ≤ 1) {S : Set K} (hSA : S ⊆ A) {c₀ : ℕ}

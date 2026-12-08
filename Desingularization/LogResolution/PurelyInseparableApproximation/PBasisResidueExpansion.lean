@@ -41,6 +41,7 @@ lemma residue_pow (x : T.KK) (hx : ‖(x : P)‖ ≤ 1) (e : ℕ) :
 
 def pBasisElem (i : Fin j) : T.KK := ⟨T.u i, T.le₂ (T.u i).2⟩
 
+omit [LinearOrder (Fin n ⊕ Fin n')] in
 lemma norm_pBasisElem_le_one (hp : 0 < p) (i : Fin j) : ‖((pBasisElem T i : T.KK) : P)‖ ≤ 1 :=
   (T.opb.2 (fun _ => 0) (fun _ => ⟨0, hp⟩)).2 i
 

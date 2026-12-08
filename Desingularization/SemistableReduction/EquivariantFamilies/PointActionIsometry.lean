@@ -10,6 +10,7 @@ universe u
 variable {k K : Type u} [Field k] [Field K] [Algebra k K] {v : Valuation K ℝ≥0}
   {F : Type u} [NormedField F] [IsUltrametricDist F] [Algebra k F]
 
+omit [IsUltrametricDist F] in
 theorem norm_restrictPoint_le_one {P : K →ₐ[k] F} (hP : IsPointOverValuation v P) (r : v.integer) : ‖restrictPoint P v.integer r‖ ≤ 1 := by
   have : ‖P (r : K)‖₊ ≤ 1 := (hP r).trans_le r.2
   exact this
@@ -18,6 +19,7 @@ theorem isAdmissible_evalPoint_of_isPointOverValuation {e : ℕ} {P : K →ₐ[k
     Desingularization.HenselianFunctions.IsAdmissible (Desingularization.HenselianFunctions.maximalIdealMvPolynomial v v.integer e) (Desingularization.HenselianFunctions.evalPoint (restrictPoint P v.integer) s) :=
   Desingularization.HenselianFunctions.Overconvergence.isAdmissible_evalPoint v v.integer le_rfl (restrictPoint P v.integer) (fun r => hP r) s hs
 
+omit [IsUltrametricDist F] in
 theorem isPointOverValuation_of_norm_eq {P Q : K →ₐ[k] F} (hP : IsPointOverValuation v P) (h : ∀ f, ‖Q f‖ = ‖P f‖) : IsPointOverValuation v Q :=
   fun f => by rw [← hP f]; exact NNReal.eq (by simpa using h f)
 

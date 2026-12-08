@@ -21,6 +21,7 @@ section
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k] {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {ι : Type} [Fintype ι]
   {v : ι → B.K} {N : ι → ℕ}
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_coeff_expansion_map_mul_monomial {p : LocalPresentation k A.K} {p' : LocalPresentation k B.K} (hp : InducesFixingVariables i v p p') (f : A.K) (d : ι → ℕ) (α) :
     ∃ β, coeff β (p'.τ (i f * ∏ t, v t ^ d t)) = i (coeff α (p.τ f)) * ∏ t, v t ^ d t := by
   obtain ⟨⟨h, -, -, hco⟩, hv⟩ := hp

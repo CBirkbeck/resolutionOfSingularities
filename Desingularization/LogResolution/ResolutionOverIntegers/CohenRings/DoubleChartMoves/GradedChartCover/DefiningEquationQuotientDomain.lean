@@ -8,6 +8,7 @@ variable {Λ K K' : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [Field K'] [A
   [IsScalarTower Λ K K'] {p : ℕ} [Fact p.Prime] {m : ℕ} {t : Fin m → Λ} {F₀ : InvertibleBoundaryVariety Λ K 0 p t} {l : ℕ}
   {X' : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.FrameOverBase F₀.toEquivariantBoundaryVariety l K'} {V : PointSpace Λ K'} {R : Subalgebra Λ K'}
 
+omit [Fact (Nat.Prime p)] in
 theorem span_insert_coord_ne_top (D : GradedChartAtPoint p F₀ X' V R) : Ideal.span (insert (p : D.c.S) (D.c.C.coord '' D.c.C.xs)) ≠ ⊤ := by
   obtain ⟨P, hP, hR⟩ := D.mem
   have hX : ∀ i ∈ D.c.C.xs, D.c.xA i ∈ P := fun i hi => by

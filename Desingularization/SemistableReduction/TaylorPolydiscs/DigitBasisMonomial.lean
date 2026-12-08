@@ -14,6 +14,7 @@ variable {P : Type u} [NormedField P] [IsUltrametricDist P] {n m' : ℕ}
   {z' : Fin m' → E} {T : E →+* MvPowerSeries (Fin n ⊕ Fin m') E}
 
 include hψ in
+omit [IsUltrametricDist P] in
 lemma norm_constantCoeff_le_norm_map {f : O} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (f : MvPowerSeries (Fin n) P)) :
     ‖constantCoeff (f : MvPowerSeries (Fin n) P)‖ ≤ ‖ψ f‖ := by
   rw [hψ, ← coeff_zero_eq_constantCoeff_apply]

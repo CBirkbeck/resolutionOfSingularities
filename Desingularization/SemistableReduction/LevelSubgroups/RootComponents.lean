@@ -11,11 +11,13 @@ variable {p : ℕ} [Fact p.Prime] {σ : Type} [Fintype σ] [DecidableEq σ] {R :
 
 noncomputable def residueExponent {q : ℕ} (J : σ → Fin q) : σ →₀ ℕ := Finsupp.equivFunOnFinite.symm fun i => (J i : ℕ)
 
+omit [DecidableEq σ] in
 lemma residueExponent_apply {q : ℕ} (J : σ → Fin q) (i : σ) : residueExponent J i = J i := by simp [residueExponent]
 
 noncomputable def rootComponent (q : ℕ) (root : R → R) (f : MvPowerSeries σ R) {q' : ℕ} (J : σ → Fin q') :
     MvPowerSeries σ R := fun K => root (coeff (residueExponent J + q • K) f)
 
+omit [Fact (Nat.Prime p)] [CharP R p] in
 lemma forall_exists_pow_prime_pow_eq (hroot : ∀ x : R, ∃ y, y ^ p = x) (N : ℕ) : ∀ x : R, ∃ y, y ^ p ^ N = x := by
   induction N with
   | zero => exact fun x => ⟨x, by simp⟩
@@ -73,6 +75,7 @@ lemma norm_le_max_one_of_pow_eq {q : ℕ} (hq : q ≠ 0) {x y : R} (h : y ^ q = 
     rw [← h, norm_pow]
     exact (le_self_pow₀ hy.le hq).trans (le_max_right _ _)
 
+omit [DecidableEq σ] in
 lemma isBoundedCoeff_rootComponent {q : ℕ} (hq : q ≠ 0) (root : R → R) (hroot : ∀ x, root x ^ q = x) {f : MvPowerSeries σ R}
     (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) {q' : ℕ} (J : σ → Fin q') : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (rootComponent q root f J) := by
   obtain ⟨C, hC⟩ := hf
@@ -80,6 +83,7 @@ lemma isBoundedCoeff_rootComponent {q : ℕ} (hq : q ≠ 0) (root : R → R) (hr
   rw [coeff_apply]
   exact (norm_le_max_one_of_pow_eq hq (hroot _)).trans (max_le_max le_rfl (hC _))
 
+omit [Fintype σ] in
 lemma isBoundedCoeff_monomial (J : σ →₀ ℕ) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (monomial J (1 : R)) := by
   classical
   refine ⟨1, fun K => ?_⟩
@@ -95,6 +99,7 @@ section
 variable {p : ℕ} [Fact p.Prime] {σ : Type} [Fintype σ] [DecidableEq σ] {R : Type u} [NormedField R]
   [CharP R p]
 
+omit [DecidableEq σ] in
 lemma coeff_hasseDeriv (I M : σ →₀ ℕ) (f : MvPowerSeries σ R) :
     coeff M (Desingularization.SemistableReduction.AffinoidFrames.hasseDeriv I f) = (∏ s, (((M s + I s).choose (I s) : ℕ) : R)) * coeff (M + I) f := rfl
 

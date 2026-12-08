@@ -14,6 +14,7 @@ noncomputable def nextLetterParameter {jt : 𝒜.ι} {m e' : ℕ} (r : 𝒜.R jt
     (w : Fin e' → Fin m → ℤ) (π : MvPolynomial (Fin m) (𝒜.R jt) →+* F) : Fin e' → F :=
   fun i => π (C r) * Uν π * π (∑ l, ((w i l : ℤ) : MvPolynomial (Fin m) (𝒜.R jt)) * X l)
 
+omit [IsUltrametricDist F] [CompleteSpace F] [IsAlgClosed F] [Algebra k F] in
 theorem nextLetterParameter_evalPoint_eq {jt jc : 𝒜.ι} {m e' : ℕ} {μ ν : K} (hμ : μ ∈ 𝒜.R jt) (hμ0 : μ ≠ 0) (hνt : ν ∈ 𝒜.R jt)
     (hνc : ν ∈ 𝒜.R jc) (hνμ : ν / μ ∈ 𝒜.R jt)
     (Pt : (MvPolynomial (Fin m) (𝒜.R jt) →+* F) → (𝒜.R jc →+* F))

@@ -23,6 +23,7 @@ theorem exists_normalizedBlowup_liesOver_isLogRegularAtCenter (H : LocalResoluti
   have good : IsLogRegularAtCenter A.F I₁ w := (S I₁ I₁ A.oneIdeal hI₁ hI₁ hone).2.2.1 see2
   exact ⟨see2, good, (hls w hw).2 (hsee w hw), hlr w hw see2, eqv⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem eq_spanIn_one_of_one_mem_boundaryIdeal (A : LocalizedFrame k) {J : IdealSheaf k A.K} (hJ : A.F.IsAdmissibleIdeal A.space J) {R} (hR : R ∈ A.space) (h1 : (1 : A.K) ∈ A.boundaryIdeal R) :
     J R = spanIn R {1} := by
   obtain ⟨n, hn⟩ := (hJ.2.2 R hR h1).2

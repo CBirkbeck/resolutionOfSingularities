@@ -87,6 +87,7 @@ end
 section
 variable [QuasiSeparatedSpace S] {U : S.Opens} (hne : genericPoint S ∈ U)
 
+omit [QuasiSeparatedSpace ↥S] in
 theorem fromSpecFunctionField_closedPoint : fromSpecFunctionField S (IsLocalRing.closedPoint S.functionField) = genericPoint S :=
   Scheme.fromSpecStalk_closedPoint
 

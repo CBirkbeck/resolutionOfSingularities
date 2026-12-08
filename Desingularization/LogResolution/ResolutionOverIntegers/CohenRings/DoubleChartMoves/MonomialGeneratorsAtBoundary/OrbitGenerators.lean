@@ -46,6 +46,7 @@ theorem coe_orbitUnit : ((orbitUnit D M₀ O : (OrbitRing D M₀)ˣ) : OrbitRing
 theorem orbitUnit_mem_orbitRingGrading : ((orbitUnit D M₀ O : (OrbitRing D M₀)ˣ) : OrbitRing D M₀) ∈ orbitRingGrading D M₀ (unitLastWeight D M₀ O) := by
   rw [coe_orbitUnit]; exact toOrbitRing_mem D M₀ O.hνw
 
+omit [Fact (Nat.Prime p)] in
 theorem span_orbitGenerators_eq_map : Ideal.span (↑(orbitGenerators D M₀ O) : Set (OrbitRing D M₀)) = (Ideal.span (O.Xs : Set D.S₁)).map (toOrbitRing D M₀) := by
   rw [Ideal.map_span, Finset.coe_image]
 
@@ -64,6 +65,7 @@ theorem isHomogeneous_span_orbitGenerators : (Ideal.span (↑(orbitGenerators D 
   obtain ⟨x, hx, rfl⟩ := Finset.mem_image.1 (Finset.mem_coe.1 hy)
   exact ⟨_, toOrbitRing_mem D M₀ (O.hXs x hx)⟩
 
+omit [Fact (Nat.Prime p)] in
 theorem unitLastWeight_ne_zero : unitLastWeight D M₀ O ≠ 0 := by have := O.hd; unfold unitLastWeight; omega
 
 theorem exists_toOrbitRing_sub_mul_orbitUnit_zpow_mem_span {l : Fin (j + 1) → ℤ} {z : D.S₁} (hz : z ∈ D.𝒢₁.𝒜 l) :

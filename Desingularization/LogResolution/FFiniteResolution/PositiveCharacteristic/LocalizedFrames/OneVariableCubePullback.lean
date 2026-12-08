@@ -82,6 +82,7 @@ end
 section
 variable [Desingularization.LogResolution.FFiniteCharPos k] {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {T : B.K} {N : ℕ}
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_dominates_map_of_isCubeOneVariable (hc : IsCubeOneVariable A B i T N) {R'' : Subalgebra k B.K} (h : R'' ∈ B.space) :
     ∃ R₀ ∈ A.space, Dominates R'' (R₀.map i) := by
   have h' := h

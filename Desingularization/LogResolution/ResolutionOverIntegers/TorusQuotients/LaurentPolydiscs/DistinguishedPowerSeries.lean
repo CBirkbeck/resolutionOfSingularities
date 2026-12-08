@@ -13,6 +13,7 @@ noncomputable def reduceCoeffs (ξ : WittVector p O) :
       MvPowerSeries (Fin n) (WittVector p O ⧸ Ideal.span {ξ}) :=
   MvPowerSeries.map (Ideal.Quotient.mk _)
 
+omit [CharP O p] [PerfectRing O p] in
 theorem reduceCoeffs_surjective (ξ : WittVector p O) : Function.Surjective (reduceCoeffs (n := n) ξ) := by
   intro g
   refine ⟨(show MvPowerSeries (Fin n) (WittVector p O) from
@@ -21,9 +22,11 @@ theorem reduceCoeffs_surjective (ξ : WittVector p O) : Function.Surjective (red
   rw [reduceCoeffs, MvPowerSeries.coeff_map]
   exact Function.surjInv_eq Ideal.Quotient.mk_surjective (MvPowerSeries.coeff m g)
 
+omit [CharP O p] [PerfectRing O p] in
 theorem algebraMap_eq_C (x : WittVector p O) :
     algebraMap (WittVector p O) (MvPowerSeries (Fin n) (WittVector p O)) x = MvPowerSeries.C x := rfl
 
+omit [CharP O p] [PerfectRing O p] in
 theorem ker_reduceCoeffs (ξ : WittVector p O) :
     RingHom.ker (reduceCoeffs (n := n) ξ) = Ideal.span {MvPowerSeries.C ξ} := by
   apply le_antisymm
@@ -46,6 +49,7 @@ theorem ker_reduceCoeffs (ξ : WittVector p O) :
     · exact Ideal.Quotient.eq_zero_iff_mem.2 (Ideal.mem_span_singleton_self ξ)
     · exact map_zero _
 
+omit [CharP O p] [PerfectRing O p] in
 theorem distinguishedPowerSeries_eq_algebraMap_inv_mul {ξ : WittVector p O} {a₀ : O} {u : (WittVector p O)ˣ}
     (hξ : ξ = WittVector.teichmuller p a₀ + (p : WittVector p O) * u) :
     distinguishedPowerSeries (p := p) (n := n) a₀ (algebraMap (WittVector p O) _ (-(↑u⁻¹ : WittVector p O))) =

@@ -5,6 +5,7 @@ namespace Desingularization.SemistableReduction.UniversalPolydiscs.MaximalIsomet
 
 variable {S : Type*} [NormedField S] [IsUltrametricDist S]
 
+omit [IsUltrametricDist S] in
 lemma exists_near_of_monic_eval₂_lt_pow {K : Type*} [Field K] (φ : K →+* S)
     (hroot : ∀ p : K[X], 0 < p.natDegree → ∃ c : K, p.IsRoot c) (x : S) {ε : ℝ} (hε : 0 < ε) :
     ∀ n, ∀ f : K[X], f.Monic → f.natDegree = n → ‖f.eval₂ φ x‖ < ε ^ n →

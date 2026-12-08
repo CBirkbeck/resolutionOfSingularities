@@ -70,6 +70,7 @@ theorem normValuation_apply (z : Ω) : ((normValuation Ω z : ℝ≥0) : ℝ) = 
 
 noncomputable def partialInv (P : K →ₐ[k] Ω) (z : Ω) : K := Function.invFun P z
 
+omit [IsUltrametricDist Ω] in
 theorem map_partialInv_of_exists (P : K →ₐ[k] Ω) {z : Ω} (hz : ∃ f, P f = z) : P (partialInv P z) = z :=
   Function.invFun_eq hz
 

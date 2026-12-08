@@ -9,6 +9,7 @@ open Desingularization.SemistableReduction.AlgClosedValuedFields Desingularizati
 variable {H : Type u} [NormedField H] [IsUltrametricDist H] [CompleteSpace H] {m : ℕ}
   {P : Subfield H} {w : Fin m → H}
 
+omit [CompleteSpace H] in
 lemma exists_linearMap_retraction (P : Subfield H) (w : Fin m → H) (Pc : Subfield H) :
     ∃ l : Pc →ₗ[fractionFieldTateInClosure P w Pc] fractionFieldTateInClosure P w Pc, ∀ x : fractionFieldTateInClosure P w Pc, l (x : Pc) = x := by
   obtain ⟨g, hg⟩ := LinearMap.exists_leftInverse_of_injective (Algebra.linearMap (fractionFieldTateInClosure P w Pc) Pc)

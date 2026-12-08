@@ -8,16 +8,19 @@ open Desingularization.LogResolution.LocalMonomialization
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 variable {L : IntermediateField k Ω} [CompleteSpace Ω]
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 theorem hasSum_map_isometric_algEquiv (g : Ω ≃ₐ[k] Ω) (hg : ∀ x, ‖g x‖ = ‖x‖) {s : ℕ → Ω} {x : Ω} (h : HasSum s x) :
     HasSum (fun e => g (s e)) (g x) :=
   h.map g (AddMonoidHomClass.isometry_of_norm g hg).continuous
 
+omit [CompleteSpace Ω] in
 theorem evalSeries_zero (A : PowerSeriesFlow L) (f : L) : evalSeries A 0 f = f := by
   unfold evalSeries
   rw [tsum_eq_single 0]
   · simp [coeff_zero_apply]
   · intro e he; simp [zero_pow he]
 
+omit [CompleteSpace Ω] in
 theorem evalSeries_eq_sum_range (A : PowerSeriesFlow L) (β : Ω) {f : L} {d : ℕ} (hd : ∀ e, d < e → A.coeff e f = 0) :
     evalSeries A β f = ∑ e ∈ Finset.range (d + 1), A.coeff e f * β ^ e := by
   unfold evalSeries

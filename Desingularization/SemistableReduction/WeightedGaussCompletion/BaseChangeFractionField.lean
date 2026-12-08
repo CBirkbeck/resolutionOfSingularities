@@ -6,6 +6,7 @@ open TensorProduct
 
 variable {κ M : Type u} [Field κ] [NormedField M] [IsUltrametricDist M] [Algebra κ M]
 
+omit [IsUltrametricDist M] in
 theorem eq_sum_support_repr_tmul {A : Type u} [CommRing A] [Algebra κ A] {ι : Type u} (b : Module.Basis ι κ A)
     (z : M ⊗[κ] A) : z = ∑ j : ((Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.baseChangeBasis b).repr z).support, (Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.baseChangeBasis b).repr z j ⊗ₜ[κ] b j := by
   classical
@@ -19,6 +20,7 @@ variable {A A' : Type u} [Field A] [Algebra κ A] [Field A'] [Algebra κ A']
 
 noncomputable def baseChangeMap : M ⊗[κ] A →ₐ[M] M ⊗[κ] A' := Algebra.TensorProduct.map (AlgHom.id M M) σ
 
+omit [IsUltrametricDist M] [IsDomain (M ⊗[κ] A)] [IsDomain (M ⊗[κ] A')] in
 theorem baseChangeMap_tmul (m : M) (a : A) : baseChangeMap σ (m ⊗ₜ[κ] a) = m ⊗ₜ[κ] σ a := by
   simp [baseChangeMap, Algebra.TensorProduct.map_tmul]
 

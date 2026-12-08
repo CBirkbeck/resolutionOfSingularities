@@ -68,6 +68,7 @@ end
 section
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k] {K : Type u} [Field K] [Algebra k K]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem coeffsMemSpanOfLowerDegree_subst (hBallTranslationProperties : BallTranslationProperties k) {σ₀ σ σ' : Type} [Finite σ] {R : Subalgebra k K} {H : MvPowerSeries σ₀ K}
     {F : MvPowerSeries σ K} (c : σ → MvPowerSeries σ' K) (hc : HasZeroConstantCoeffIn (R : Set K) c) (hF : CoeffsMemSpanOfLowerDegree R H F) :
     CoeffsMemSpanOfLowerDegree R H (subst c F) := by
@@ -78,6 +79,7 @@ theorem coeffsMemSpanOfLowerDegree_subst (hBallTranslationProperties : BallTrans
   rintro g' ⟨d₀, h0, e⟩
   exact ⟨d₀, h0.trans hd, e⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_isLogTaylorTranslation_isLogCoordinateSystem (hBallTranslationProperties : BallTranslationProperties k) (π : IdealSheaf k K) (R : Subalgebra k K) (c : LogCoordinates R (π R)) (hpt : IsPoint R)
     (hsub : π R ⊆ R) (hne : ∃ f ∈ π R, f ≠ 0) :
     ∃ τ : PowerSeriesHom k K (Fin c.r ⊕ Fin c.c ⊕ Fin c.d), IsConstantCoeffSection τ ∧ IsLogTaylorTranslation c 1 τ ∧
@@ -85,6 +87,7 @@ theorem exists_isLogTaylorTranslation_isLogCoordinateSystem (hBallTranslationPro
   obtain ⟨⟨τ, hL⟩, hiff⟩ := hBallTranslationProperties.pt π R c hpt hsub hne
   exact ⟨τ, hL.move, (hiff τ hL.move).2 hL, hL⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isLogCoordinateSystem_of_isLogTaylorTranslation (hBallTranslationProperties : BallTranslationProperties k) (π : IdealSheaf k K) (R : Subalgebra k K) (c : LogCoordinates R (π R)) (hpt : IsPoint R)
     (hsub : π R ⊆ R) (hne : ∃ f ∈ π R, f ≠ 0) (τ : PowerSeriesHom k K (Fin c.r ⊕ Fin c.c ⊕ Fin c.d))
     (h0 : ∀ f, constantCoeff (τ f) = f) (ht : IsLogTaylorTranslation c 1 τ) :

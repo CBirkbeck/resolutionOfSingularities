@@ -11,6 +11,7 @@ variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [Perfect
   {KV : Type u} [Field KV] [Algebra Λ KV] [FaithfulSMul Λ KV] {j : ℕ} {F : EquivariantBoundaryVariety Λ KV j} {eqv : PointSpace Λ KV → Prop}
   {V : PointSpace Λ KV} {Tv : IdealSheaf Λ KV} {r₀ : ℕ} {om omD : UntiltPointRel Vp Λ KV t}
 
+omit [Desingularization.LogResolution.FFiniteCharPos kb] in
 theorem untiltIdealNorm_liftIdeal_twist_eq (hstd : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TiltStandingHypotheses Vp red F eqv V Tv r₀ om omD) (yy : TiltFrame Vp Λ kb red F V Tv r₀ omD)
     (J : IdealSheaf Λ KV) (hI : IsCoherentIdeal V J) (hJinv : F.G.IsHomogeneousIdeal V J) (P P'' : UntiltPoint Vp Λ yy.tiltData.Kh t) (h'' : P''.ξ = P.ξ)
     (θ : Fin (j + yy.tiltData.r) → Oˣ)

@@ -10,6 +10,7 @@ open Desingularization.SemistableReduction.AlgClosedValuedFields Desingularizati
 section
 variable {p : ℕ} {E : Type u} [NormedField E] [IsUltrametricDist E] {j : ℕ}
 
+omit [IsUltrametricDist E] in
 lemma norm_le_one_of_orthoPB [Fact p.Prime] {u : Fin j → E} (hu : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p u) (m : Fin j) : ‖u m‖ ≤ 1 :=
   (hu.2 0 (fun _ => ⟨0, (Fact.out : p.Prime).pos⟩)).2 m
 

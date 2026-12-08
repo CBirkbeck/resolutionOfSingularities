@@ -19,12 +19,14 @@ variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k 
   [FaithfulSMul k K'] [Algebra K K'] [IsScalarTower k K K']
 variable {p : ℕ} {F₀ : EquivariantBoundaryVariety k K 0} {l : ℕ} {X' : FrameOverBase F₀ l K'}
 
+omit [FaithfulSMul k K'] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ToricChartBoundaryGenerator.isIntegral_of_le {A B : Subalgebra k K'} (hAB : A ≤ B) {x : K'} (hx : IsIntegral A x) : IsIntegral B x := by
   obtain ⟨q, hq, hqx⟩ := hx
   refine ⟨q.map (Subalgebra.inclusion hAB).toRingHom, hq.map _, ?_⟩
   rw [Polynomial.eval₂_map]
   exact hqx
 
+omit [FaithfulSMul k K'] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ToricChartBoundaryGenerator.mem_laurentValues_of_isLaurentMonomial (hB : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ChartAxioms k) (c : ZariskiChart p F₀.π F₀.X) {χ : K'} (hχ : IsLaurentMonomial c X'.v χ) :
     χ ∈ laurentValues X' (away c.A (coordinateProduct c)) := by
   obtain ⟨a, b, ha0, rfl⟩ := hχ

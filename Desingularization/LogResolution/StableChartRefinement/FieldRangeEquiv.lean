@@ -68,11 +68,14 @@ def toFieldRange (Q₀ : K →ₐ[k] Ω) : K →ₐ[k] Q₀.fieldRange where
   map_add' x y := Subtype.ext (map_add Q₀ x y)
   commutes' c := Subtype.ext (Q₀.commutes c)
 
+omit [IsUltrametricDist Ω] in
 theorem toFieldRange_apply (Q₀ : K →ₐ[k] Ω) (x : K) : ((toFieldRange Q₀ x : Q₀.fieldRange) : Ω) = Q₀ x := rfl
 
+omit [IsUltrametricDist Ω] in
 theorem toFieldRange_injective (Q₀ : K →ₐ[k] Ω) : Function.Injective (toFieldRange Q₀) := fun x y h =>
   (Q₀ : K →+* Ω).injective (congrArg Subtype.val h)
 
+omit [IsUltrametricDist Ω] in
 theorem toFieldRange_surjective (Q₀ : K →ₐ[k] Ω) : Function.Surjective (toFieldRange Q₀) := by
   rintro ⟨y, hy⟩
   obtain ⟨x, rfl⟩ := AlgHom.mem_fieldRange.1 hy

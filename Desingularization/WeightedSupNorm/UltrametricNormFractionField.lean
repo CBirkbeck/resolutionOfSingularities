@@ -16,6 +16,7 @@ structure IsMulUltrametricNorm (N : D → ℝ) : Prop where
 variable {N : D → ℝ} (hN : IsMulUltrametricNorm N)
 
 include hN in
+omit [IsDomain D] in
 lemma IsMulUltrametricNorm.pos_of_ne_zero {a : D} (ha : a ≠ 0) : 0 < N a :=
   lt_of_le_of_ne (hN.nonneg a) (fun h => ha ((hN.eq_zero a).1 h.symm))
 
@@ -54,6 +55,7 @@ theorem exists_eq_div (q : FractionRing D) :
   obtain ⟨a, b, hb, h⟩ := IsFractionRing.div_surjective (A := D) q
   exact ⟨a, b, nonZeroDivisors.ne_zero hb, h.symm⟩
 
+omit [IsDomain D] in
 lemma algebraMap_ne_zero {b : D} (hb : b ≠ 0) : algebraMap D (FractionRing D) b ≠ 0 := fun h =>
   hb (IsFractionRing.injective D (FractionRing D) (h.trans (map_zero _).symm))
 

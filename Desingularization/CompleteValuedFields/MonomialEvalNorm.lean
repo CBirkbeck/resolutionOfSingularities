@@ -8,6 +8,7 @@ namespace Desingularization.NonarchimedeanAnalysis.FrobeniusRootComponents
 variable {E : Type u} [NormedField E] {j p : ℕ} [Fact p.Prime] [CharP E p]
   {H : Type u} [NormedField H] [IsUltrametricDist H]
 
+omit [IsUltrametricDist H] in
 lemma norm_monomialEval_le_one {u : Fin j → H} (hu : ∀ m, ‖u m‖ ≤ 1) {q : ℕ} (K : Fin j → Fin q) :
     ‖monomialEval u K‖ ≤ 1 := by
   unfold monomialEval
@@ -16,6 +17,7 @@ lemma norm_monomialEval_le_one {u : Fin j → H} (hu : ∀ m, ‖u m‖ ≤ 1) {
     rw [norm_pow]
     exact pow_le_one₀ (norm_nonneg _) (hu m)
 
+omit [IsUltrametricDist H] in
 lemma map_monomialEval (S : E →+* H) (u : Fin j → E) {q : ℕ} (K : Fin j → Fin q) :
     S (monomialEval u K) = monomialEval (fun m => S (u m)) K := by
   simp [monomialEval, map_prod]

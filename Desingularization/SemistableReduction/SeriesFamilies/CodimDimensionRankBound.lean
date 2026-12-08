@@ -7,6 +7,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem codimLeDimAddRank_of_trdegResidueEqEffPlusRank (hGaussPointUnique : BallPresentations.GaussPointUnique k) (hTrdegResidueEqEffPlusRank : BallPresentations.TrdegResidueEqEffPlusRank k) (hM : BirationalAlgebra.NormalizedBlowupModelProperties k) :
     Desingularization.SemistableReduction.Cubes.CodimLeDimAddRank k := by
   intro A w hw

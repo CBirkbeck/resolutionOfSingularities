@@ -43,6 +43,7 @@ end
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] (K' : Subfield P) {M : ℕ} (x : Fin M → P)
 
+omit [IsUltrametricDist P] in
 lemma norm_prod_pow_le_one (hx : ∀ a, ‖x a‖ ≤ 1) (d : Fin M →₀ ℕ) : ‖∏ i ∈ d.support, x i ^ d i‖ ≤ 1 := by
   rw [norm_prod]
   exact Finset.prod_le_one₀ (fun i _ => norm_nonneg _) fun i _ => by
@@ -57,6 +58,7 @@ lemma norm_evalCoeffField_lt_one (hx : ∀ a, ‖x a‖ ≤ 1) (G : MvPolynomial
         mul_le_mul_of_nonneg_left (norm_prod_pow_le_one x hx d) (norm_nonneg _)
     _ < 1 := by rw [mul_one]; exact hG d
 
+omit [IsUltrametricDist P] in
 lemma evalCoeffField_mem (A : Subring P) (hK : K'.toSubring ≤ A) (hx : ∀ a, x a ∈ A) (G : MvPolynomial (Fin M) K') :
     evalCoeffField K' x G ∈ A := by
   rw [evalCoeffField, MvPolynomial.eval₂_eq]

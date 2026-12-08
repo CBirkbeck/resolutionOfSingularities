@@ -54,6 +54,7 @@ lemma linearPart_subst {σ τ : Fin m → Desingularization.NonarchimedeanAnalys
   simp only [linearPart, Matrix.of_apply]
   exact coeff_single_subst h0 (τ l) b
 
+omit [IsUltrametricDist P] in
 lemma constantCoeff_formalPartialDeriv (b : Fin m) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P) : constantCoeff (Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b f) = coeff (Finsupp.single b 1) f := by
   rw [← coeff_zero_eq_constantCoeff_apply, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_formalPartialDeriv]
   simp

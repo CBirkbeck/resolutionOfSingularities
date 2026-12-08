@@ -38,6 +38,7 @@ theorem exists_chartUnits_mem_nonUnitsIn {π : IdealSheaf k K} {m : ℕ} {D : Fi
   obtain ⟨i, -, hi⟩ := exists_mem_nonUnitsIn_of_prod_mem Finset.univ _ (fun i _ => O.pow_mem (he i) _) hN
   exact ⟨i, mem_nonUnitsIn_of_pow_mem (he i) hi⟩
 
+omit [IsNoetherianRing k] [FaithfulSMul k K] in
 theorem exponent_eq_zero_of_one_mem_ideal {π : IdealSheaf k K} {m : ℕ} {D : Fin m → Set (Subalgebra k K)} {A O : Subalgebra k K} {r : ℕ}
     {e : Fin r → Kˣ} {α β : Fin r → ℤ} (hbd : Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.IsBoundaryCompatibleChart π D A e α β) (hα : ∀ i, 0 ≤ α i)
     (hOA : O ∈ spec A)

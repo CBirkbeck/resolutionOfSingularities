@@ -11,9 +11,11 @@ variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDis
   {K : IntermediateField k Ω} {C : MonomialChart (FormalFlows.normValuation Ω) K} {j : Fin C.c}
   {θ : Ω} {G : Polynomial (MvPolynomial C.CoordinateIndex k)} [IsAlgClosed Ω]
 
+omit [IsAlgClosed Ω] in
 theorem coeff_mem_of_coeffsMem {p : Polynomial Ω} (hp : CoeffsMem C.R p) (i : ℕ) : p.coeff i ∈ K :=
   mem_of_mem_localRing C (hp i)
 
+omit [IsAlgClosed Ω] in
 theorem coeffsMem_sub_C {p : Polynomial Ω} (hp : CoeffsMem C.R p) {f : Ω} (hf : f ∈ C.R) :
     CoeffsMem C.R (p - Polynomial.C f) := by
   rw [sub_eq_add_neg]

@@ -37,6 +37,7 @@ theorem exists_eq_div_of_mem_adjoinUnitInverses (hAC : chart.map i ≤ C) {y : K
     refine ⟨c1 * c2, C.mul_mem hc1 hc2, s1 * s2, chart.mul_mem hs1 hs2, isUnitIn_mul hU1 hU2, ?_⟩
     rw [map_mul]; field_simp
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isUnitIn_map_of_adjoinUnitInverses_le (hAC : chart.map i ≤ C) {Q : Subalgebra k K'} (hQ : adjoinUnitInverses i C chart R1 ≤ Q) {s : K} (hs : s ∈ chart)
     (hU : Desingularization.LogRegularModels.IsUnitIn R1 s) : Desingularization.LogRegularModels.IsUnitIn Q (i s) := by
   refine ⟨hQ (Algebra.subset_adjoin (Or.inl (hAC ⟨s, hs, rfl⟩))), by simpa using hU.2.1, ?_⟩

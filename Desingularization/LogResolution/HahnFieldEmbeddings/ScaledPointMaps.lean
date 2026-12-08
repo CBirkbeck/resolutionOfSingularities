@@ -37,9 +37,11 @@ theorem isPresentedFunction_fourthPointMapAtScaled (Z : GaussExtension Y) (b : c
   let b' : centerSubring X.C₄ := ⟨(b : K), X.h₄.le.1.1 b.2⟩
   exact ⟨_, isPresentedFunctionWithResidue_comp_scaleVarsHom Z X.C₄ X.e (fourthScaleDivGaussVariable Z) (GroundSubfield.isPresentedFunctionWithResidue_fourthChart X b b' rfl)⟩
 
+omit [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem isIsometricPoint_val : IsIsometricPoint (Desingularization.restrict (normValuation Ω) K) (K.val) := fun f => by
   simp [Desingularization.restrict, NormedField.valuation_apply]
 
+omit [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem gaussVariable_ne_zero (Y : PushedValuationWithFamilies X) : Y.u ≠ 0 := by
   intro h0
   have := normValuation_gaussVariable Y

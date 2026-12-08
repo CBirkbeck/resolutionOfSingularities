@@ -33,6 +33,7 @@ theorem map_mem_of_hasCenter {k K K' : Type u} [Field k] [Field K] [Algebra k K]
 
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_isStable_sees_pullback_on_cube (hB : SubalgebraSpectrumProperties k) (hI : CoherentIdealProperties k) (hN : NormalizedBlowupChartDescription k) (hPt : SeminormPointProperties k) (hM : NormalizedBlowupModelProperties k) (hVr : NormalVarietyProperties k)
     (hChF : PresentationChainWordProperties k) (hG : GaussExtensionProperties k) (hGC : CubeGaussPoints k) (hCC : CentersOnCubesAndBlowups k) (hRho : RhoCriteria k)
     (hGaussPointUnique : BallPresentations.GaussPointUnique k) (hGaussPointSeparation : BallPresentations.GaussPointSeparation k) (hFL : CubeTorusBallProperties k) (hTC : TorusCarriedAndCubeTorusOfVariables k) (hKM : KeptRegularComesFromStableModel k)

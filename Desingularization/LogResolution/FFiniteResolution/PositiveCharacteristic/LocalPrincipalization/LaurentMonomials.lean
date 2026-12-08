@@ -17,6 +17,7 @@ theorem laurentMonomial_sub {r : ℕ} (e : Fin r → Kˣ) (a b : Fin r → ℤ) 
 
 theorem laurentMonomial_ne_zero {r : ℕ} (e : Fin r → Kˣ) (a : Fin r → ℤ) : laurentMonomial e a ≠ 0 := Units.ne_zero _
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_finite_exponents_adjoin_eq {R : Subalgebra k K} {r : ℕ} (e : Fin r → Kˣ) (Mo : Set K)
     (hM : ∀ m ∈ Mo, ∃ a, IsUnitIn R (m / laurentMonomial e a)) {E : Set K} (hEf : E.Finite)
     (hE : ∀ x ∈ E, ∃ a ∈ Mo, ∃ b ∈ Mo, x = a / b) :
@@ -60,6 +61,7 @@ section
 variable (L : CommutativeAlgebraHypotheses k)
 include L
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isOpenIn_space {j} (F : TorusVarietyWithBoundary k K j) : IsOpenIn F.X F.X :=
   ⟨subset_rfl, fun _ hR => L.var.pt F.var hR⟩
 

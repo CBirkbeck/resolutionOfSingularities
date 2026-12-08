@@ -19,6 +19,7 @@ variable {Λ : Type u} [CommRing Λ] [IsLocalRing Λ] {p : ℕ} [Fact p.Prime] {
   {red : Λ →+* κ} {eb mt : ℕ} {sb : Fin eb → Λ} {tb : Fin mt → Λ} {φb : Λ →+* Λ}
 
 open Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.TorsorLogResolution.TorusFrameDescent Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.TorsorLogResolution in
+omit [IsLocalRing Λ] in
 theorem existsDominatingIdealOnSphere_of_forall_isAdmissibleIdeal {K : Type u} [Field K] [Algebra Λ K] [FaithfulSMul Λ K] (hV : VarietyProperties Λ) (hI : IdealSheafProperties Λ) (hN : NormalizedBlowupProperties Λ) (hPt : ValuativePointProperties Λ) (hPS : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.SeenOfLogBlowup Λ tb)
     (F : EquivariantBoundaryVariety Λ K 0) (hsc : BoundaryContainsParameters F tb) (hπ : ∀ R ∈ F.X, IsPrincipalAt F.π R)
     (hDominatingIdeal : ∀ s₀ I : IdealSheaf Λ K, F.IsAdmissibleIdeal F.X s₀ → F.IsAdmissibleIdeal F.X I → (∃ w ∈ F.normSphere, IsDominatedByMonomials F s₀ unitIdeal w) →

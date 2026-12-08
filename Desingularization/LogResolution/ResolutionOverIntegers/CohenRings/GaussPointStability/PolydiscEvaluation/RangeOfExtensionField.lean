@@ -26,6 +26,7 @@ section
 variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [Field K'] [Algebra k K'] [Algebra K K']
   [IsScalarTower k K K']
 
+omit [Algebra k K'] [IsScalarTower k K K'] in
 theorem range_toExtensionField {p : ℕ} {π : IdealSheaf k K} {U : PointSpace k K} (c : ZariskiChart p π U) :
     Set.range (toExtensionField (K' := K') c) = Set.range (fun a : c.A => algebraMap K K' (a : K)) := rfl
 

@@ -102,11 +102,13 @@ lemma norm_coeff_pow_le {f : PowerSeries F} {A : ℝ} (hA : 0 ≤ A)
 def NormConstCoeffLeOneOtherLtOne (f : PowerSeries F) : Prop :=
   ‖PowerSeries.coeff 0 f‖ ≤ 1 ∧ ∀ k, 0 < k → ‖PowerSeries.coeff k f‖ < 1
 
+omit [IsUltrametricDist F] in
 lemma NormConstCoeffLeOneOtherLtOne.norm_coeff_le_one {f : PowerSeries F} (h : NormConstCoeffLeOneOtherLtOne f) (k : ℕ) : ‖PowerSeries.coeff k f‖ ≤ 1 := by
   rcases Nat.eq_zero_or_pos k with rfl | hk
   · exact h.1
   · exact (h.2 k hk).le
 
+omit [IsUltrametricDist F] in
 lemma normConstCoeffLeOneOtherLtOne_one : NormConstCoeffLeOneOtherLtOne (1 : PowerSeries F) := by
   refine ⟨by simp, fun k hk => ?_⟩
   rw [PowerSeries.coeff_one, ite_eq_right hk.ne']

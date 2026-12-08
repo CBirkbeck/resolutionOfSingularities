@@ -12,6 +12,7 @@ variable {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [CompleteSpace Ω
 variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : Fin n → IsometricFamily K a}
   {ℓA : Fin nA → HenselianPointAction k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTowerData p K a FF ℓA}
 
+omit [CompleteSpace Ω] in
 theorem essFiniteType_imageOfBase (Y : PushedEmbedding X) (hK : Algebra.EssFiniteType k K) : Algebra.EssFiniteType k (imageOfBase Y) := by
   have := hK
   exact Algebra.EssFiniteType.of_surjective
@@ -19,6 +20,7 @@ theorem essFiniteType_imageOfBase (Y : PushedEmbedding X) (hK : Algebra.EssFinit
       (imageOfBase Y).toSubalgebra (fun x => AlgHom.mem_fieldRange.2 ⟨x, rfl⟩))
     (by rintro ⟨z, hz⟩; obtain ⟨x, rfl⟩ := AlgHom.mem_fieldRange.1 hz; exact ⟨x, rfl⟩)
 
+omit [CompleteSpace Ω] in
 theorem imageOfBase_le_fieldRange (Y : PushedEmbedding X) : imageOfBase Y ≤ Y.Q.fieldRange := fun z hz => by
   obtain ⟨f, rfl⟩ := AlgHom.mem_fieldRange.1 hz
   exact AlgHom.mem_fieldRange.2 ⟨_, rfl⟩
@@ -84,6 +86,7 @@ variable {K : IntermediateField k Ω}
 noncomputable def fieldRangeInverse (P : K →ₐ[k] Ω) : P.fieldRange →ₐ[k] K :=
   ((AlgEquiv.ofInjectiveField P).symm : P.range →ₐ[k] K).comp
     (Subalgebra.inclusion (le_of_eq (AlgHom.fieldRange_toSubalgebra P)))
+omit [IsUltrametricDist Ω] in
 theorem apply_fieldRangeInverse (P : K →ₐ[k] Ω) (x : P.fieldRange) : P (fieldRangeInverse P x) = x := by
   have := (AlgEquiv.ofInjectiveField P).apply_symm_apply
     (Subalgebra.inclusion (le_of_eq (AlgHom.fieldRange_toSubalgebra P)) x)

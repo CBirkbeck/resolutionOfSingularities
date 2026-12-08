@@ -141,6 +141,7 @@ theorem span_paramInRing : letI := isLocalRing_chart_ring C; Ideal.span (Set.ran
   exact ⟨fun h => ((memIdealSpan_iff_mem_span hz f).2 h).valuation_lt_one (fun _ hf => C.valuation_le_one hf) fun i => (C.params_mem_and_valuation_lt_one i).2,
     fun h => (memIdealSpan_iff_mem_span hz f).1 (C.memIdealSpan_params f.2 h)⟩
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem coe_sum_pMonomial_mul_pow {ι : Type} [Fintype ι] [DecidableEq ι] (t : ι → C.R) (a : (ι → Fin p) → C.R) :
     ((∑ I, pMonomial p t I * a I ^ p : C.R) : Ω) = ∑ I, pMonomial p (fun i => (t i : Ω)) I * (a I : Ω) ^ p := by
   simp [pMonomial]

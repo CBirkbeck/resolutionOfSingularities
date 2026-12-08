@@ -8,6 +8,7 @@ namespace Desingularization.SemistableReduction.AnalyticFrames.SubstTaylorSubrin
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P]
 
+omit [IsUltrametricDist P] in
 lemma exists_mvPolynomial_fin_one_eval_eq (G : Polynomial P) : ∃ Gm : MvPolynomial (Fin 1) P, (∀ I, Gm.coeff I = G.coeff (I 0)) ∧
     ∀ z0 : P, MvPolynomial.eval (fun _ => z0) Gm = G.eval z0 := by
   classical

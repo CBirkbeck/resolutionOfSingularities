@@ -6,6 +6,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension
 universe u
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem mem_point_of_eq_top {w : LocalSeminorm k K} (hw : w.R = ⊤) (x : K) : x ∈ w.R := by rw [hw]; exact Algebra.mem_top
 
 theorem apply_zero {w : LocalSeminorm k K} (hw : w.R = ⊤) : w.v 0 = 0 :=

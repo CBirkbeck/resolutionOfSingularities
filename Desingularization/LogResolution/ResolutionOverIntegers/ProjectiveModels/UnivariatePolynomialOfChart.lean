@@ -37,6 +37,7 @@ theorem evalOne_toUnivariatePolynomial (hK : ∀ r : R, algebraMap R K r = dehom
       simp [toUnivariatePolynomial]
   exact congrArg (fun g : MvPolynomial (Fin (N + 1)) R →+* K => g x) this
 
+omit [Algebra R K] in
 theorem dehomogenizeComp_X : dehomogenizeComp i ρ (MvPolynomial.X i) = 1 := by
   simp [dehomogenizeComp, dehomogenize_self]
 
@@ -45,6 +46,7 @@ theorem toUnivariatePolynomial_X : toUnivariatePolynomial i ρ (MvPolynomial.X i
 
 variable {i ρ}
 
+omit [Algebra R K] in
 theorem dehomogenizeComp_eq_apply_awayMk {n : ℕ} {s : MvPolynomial (Fin (N + 1)) R} (hs : s ∈ totalDegreeGrading R N n) :
     dehomogenizeComp i ρ s = ρ (Away.mk (totalDegreeGrading R N) (X_mem_totalDegreeGrading_one R N i) n s (by simpa using hs)) := by
   simp only [dehomogenizeComp, RingHom.comp_apply, dehomogenize_eq_mk R N (X_mem_totalDegreeGrading_one R N i) hs]

@@ -70,6 +70,7 @@ variable {Λ K : Type u} [CommRing Λ] [Field K] [Algebra Λ K]
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p] [Algebra Λ (WittVector p O)]
 variable {Vp : PerfectCompleteValuation p O} [FaithfulSMul Λ K]
 
+omit [FaithfulSMul Λ K] in
 theorem eval_ne_zero_iff_isUnitIn (Q : UntiltPoint Vp Λ K) (x : Q.R) : Q.η x ≠ 0 ↔ IsUnitIn Q.R (x : K) := by
   rw [Ne, Q.ker]; exact not_not
 
@@ -94,6 +95,7 @@ theorem evalKernel_isPrime (Q : UntiltPoint Vp Λ K) {R : Subalgebra Λ K} (h : 
 
 noncomputable def localizedSubalgebra (Q : UntiltPoint Vp Λ K) {R : Subalgebra Λ K} (h : R ≤ Q.R) : Subalgebra Λ K := localizationAt R (evalKernel Q h)
 
+omit [FaithfulSMul Λ K] in
 theorem le_localizedSubalgebra (Q : UntiltPoint Vp Λ K) {R : Subalgebra Λ K} (h : R ≤ Q.R) : R ≤ localizedSubalgebra Q h :=
   fun _ hx => Algebra.subset_adjoin (Or.inl hx)
 
@@ -142,9 +144,11 @@ variable {Λ K : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [FaithfulSMul Λ
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p] [Algebra Λ (WittVector p O)]
 variable {Vp : PerfectCompleteValuation p O}
 
+omit [FaithfulSMul Λ K] in
 theorem spanIn_spanIn (R : Subalgebra Λ K) (S : Set K) : spanIn R (spanIn R S) = spanIn R S := by
   unfold spanIn; rw [Submodule.span_eq]
 
+omit [FaithfulSMul Λ K] in
 theorem isUnitIn_pow {R : Subalgebra Λ K} {x : K} (hx : IsUnitIn R x) (n : ℕ) : IsUnitIn R (x ^ n) := by
   induction n with
   | zero => exact ⟨by simp [R.one_mem], by simp, by simp [R.one_mem]⟩

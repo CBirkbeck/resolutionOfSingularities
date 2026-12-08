@@ -7,6 +7,7 @@ namespace Desingularization.SemistableReduction.AnalyticFrames.FiberAtZeroTaylor
 section
 variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P]
 
+omit [CompleteSpace P] in
 lemma norm_sub_le_max (x y : P) : ‖x - y‖ ≤ max ‖x‖ ‖y‖ := by
   rw [sub_eq_add_neg]
   exact (IsUltrametricDist.norm_add_le_max _ _).trans (by rw [norm_neg])
@@ -69,6 +70,7 @@ lemma inD_evalAt_of_isAut {A : Fin j → Desingularization.NonarchimedeanAnalysi
   exact lt_of_le_of_lt (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_evalTsum_apply_le (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.isAdmissibleSubst_of_le hA' (le_max_left ρ1 ρ2)) (le_max_of_le_left h10)
     (max_lt h11 h21).le (fun i => (hx' i).trans (le_max_right _ _)) m) (max_lt h11 h21)
 
+omit [CompleteSpace P] in
 theorem supN_le_of_forall_norm_evalAt_le {k : Type u} [Field k] [Algebra k P] (hP : Desingularization.NonarchimedeanAnalysis.IsLargeValuedField k P) {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f)
     {c : ℝ} (hc : 0 ≤ c) (h : ∀ x, Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc x → ‖Desingularization.NonarchimedeanAnalysis.evalTsum x f‖ ≤ c) : Desingularization.NonarchimedeanAnalysis.supNorm f ≤ c := by
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_eq_iSup_norm_evalTsum_of_isLargeValuedField hP hf]

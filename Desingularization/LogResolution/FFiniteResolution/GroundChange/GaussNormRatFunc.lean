@@ -18,6 +18,7 @@ theorem isNonarchimedean_toAbsoluteValue : IsNonarchimedean (NormedField.toAbsol
 theorem gaussNormPoly_mul {r : ℝ} (hr : 0 < r) (p q : (Polynomial Ω)) : gaussNormPoly r (p * q) = gaussNormPoly r p * gaussNormPoly r q :=
   Polynomial.gaussNorm_mul isNonarchimedean_toAbsoluteValue hr p q
 
+omit [IsUltrametricDist Ω] in
 theorem gaussNormPoly_nonneg {r : ℝ} (hr : 0 < r) (p : (Polynomial Ω)) : 0 ≤ gaussNormPoly r p := p.gaussNorm_nonneg _ hr.le
 
 theorem gaussNormPoly_pos {r : ℝ} (hr : 0 < r) {p : (Polynomial Ω)} (hp : p ≠ 0) : 0 < gaussNormPoly r p := by
@@ -25,6 +26,7 @@ theorem gaussNormPoly_pos {r : ℝ} (hr : 0 < r) {p : (Polynomial Ω)} (hp : p �
   exact (Polynomial.gaussNorm_eq_zero_iff (NormedField.toAbsoluteValue Ω) p
     (fun x hx => norm_eq_zero.1 hx) hr).1 h
 
+omit [IsUltrametricDist Ω] in
 theorem gaussNormPoly_one {r : ℝ} : gaussNormPoly r (1 : (Polynomial Ω)) = 1 := by
   unfold gaussNormPoly
   rw [← Polynomial.C_1, Polynomial.gaussNorm_C]
@@ -42,6 +44,7 @@ theorem gaussNormPoly_eq_iSup_coeff {r : ℝ} (hr : 0 < r) (p : (Polynomial Ω))
       exact Real.iSup_nonneg fun _ => by positivity
   · exact Real.iSup_le (fun i => p.le_gaussNorm (NormedField.toAbsoluteValue Ω) hr.le i) (gaussNormPoly_nonneg hr p)
 
+omit [IsUltrametricDist Ω] in
 theorem coeff_sum_C_mul_X_pow_fin (m : ℕ) (g : Fin m → Ω) (j : ℕ) :
     (∑ i : Fin m, C (g i) * X ^ (i : ℕ)).coeff j = if h : j < m then g ⟨j, h⟩ else 0 := by
   rw [Polynomial.finsetSum_coeff]

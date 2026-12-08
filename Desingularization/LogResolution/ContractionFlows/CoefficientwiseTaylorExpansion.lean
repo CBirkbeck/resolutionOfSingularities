@@ -53,6 +53,7 @@ noncomputable def flowInCoords (tay' : K' →+* MvPowerSeries (Fin n) P) (ψ : K
     (u : Fin n → K') (i : Fin n) : MvPowerSeries (Option (Fin n)) P :=
   coeffwiseTaylor tay' (ψ (u i)) - C ((u i : K') : P)
 
+omit [IsUltrametricDist P] in
 lemma optionEquivLeft_coeffwiseTaylor (tay' : K' →+* MvPowerSeries (Fin n) P) (f : PowerSeries K') :
     optionEquivLeft (Fin n) P (coeffwiseTaylor tay' f) = PowerSeries.map tay' f := by
   simp only [coeffwiseTaylor, RingHom.comp_apply]

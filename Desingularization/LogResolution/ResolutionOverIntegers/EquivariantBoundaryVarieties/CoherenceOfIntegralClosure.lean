@@ -5,6 +5,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.Integr
 universe u
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_prod {R : Subalgebra k K} {s : Finset ℕ} {b : ℕ → K} (h : ∀ j ∈ s, IsUnitIn R (b j)) :
     IsUnitIn R (∏ j ∈ s, b j) := by
   refine ⟨Subalgebra.prod_mem R fun j hj => (h j hj).1,
@@ -87,10 +88,12 @@ theorem isCoherentIdeal_integralClosureIdeal (hB : ChartAxioms k) {W : PointSpac
     unfold spanIn
     rw [← span_span_of_le hloc.1 (idealIntegralClosure A S), ← span_span_of_le hloc.1 T, hTe']
 
+omit [FaithfulSMul k K] in
 theorem toFun_pow {w : LocalSeminorm k K} {x : K} (hx : x ∈ w.R) : ∀ n : ℕ, w.v (x ^ n) = w.v x ^ n
   | 0 => by simp [w.one]
   | n + 1 => by rw [pow_succ, w.mul _ (pow_mem hx n) _ hx, toFun_pow hx n, pow_succ]
 
+omit [FaithfulSMul k K] in
 theorem toFun_neg {w : LocalSeminorm k K} {x : K} (hx : x ∈ w.R) : w.v (-x) = w.v x := by
   have hm : (-1 : K) ∈ w.R := neg_mem (one_mem _)
   have h1 : w.v (-1) = 1 := by
@@ -99,6 +102,7 @@ theorem toFun_neg {w : LocalSeminorm k K} {x : K} (hx : x ∈ w.R) : w.v (-x) = 
     nlinarith [w.nonneg (-1)]
   rw [neg_eq_neg_one_mul, w.mul _ hm _ hx, h1, one_mul]
 
+omit [FaithfulSMul k K] in
 theorem toFun_sum_lt {w : LocalSeminorm k K} {M : ℝ} (hM : 0 < M) (hv0 : w.v 0 = 0) {s : Finset ℕ} {F : ℕ → K}
     (h : ∀ i ∈ s, F i ∈ w.R ∧ w.v (F i) < M) : (∑ i ∈ s, F i) ∈ w.R ∧ w.v (∑ i ∈ s, F i) < M := by
   induction s using Finset.induction_on with

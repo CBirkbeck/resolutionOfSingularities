@@ -179,6 +179,7 @@ theorem fractionRingEquiv_symm_mem_adjoinQuotients : ∀ y ∈ adjoinQuotientsIn
   | add y z _ _ hy hz => rw [map_add]; exact Subalgebra.add_mem _ hy hz
   | mul y z _ _ hy hz => rw [map_mul]; exact Subalgebra.mul_mem _ hy hz
 
+omit [IsFractionRing (↥R1) K] in
 theorem div_mem_of_mem_spanIn {g : K} (hg : g ∈ spanIn R1 (Set.range fun i => (f i : K))) : g / (f 0 : K) ∈ adjoinQuotientsInField R1 f := by
   induction hg using Submodule.span_induction with
   | mem g hg =>

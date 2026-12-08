@@ -10,10 +10,12 @@ variable {k K : Type u} [Field k] [Field K] [Algebra k K] (Q : TaylorChartData k
 
 noncomputable def taylorModW : Q.R →+* MvPowerSeries Q.TaylorVars Q.R := (Desingularization.CommutativeAlgebraAndCones.CommutativeAlgebra.ProductsOfOneAddX.zeroVarsRingHom (fun i => Q.isResidueVar i = true)).comp Q.taylorRingHom
 
+omit [IsLocalRing ↥Q.R] in
 theorem coeff_taylorModW (f : Q.R) (N : Q.TaylorVars →₀ ℕ) :
     coeff N (Q.taylorModW f) = if (∀ i, Q.isResidueVar i = true → N i = 0) then Q.hasseOperator N f else 0 := by
   rw [taylorModW, RingHom.comp_apply, Desingularization.CommutativeAlgebraAndCones.CommutativeAlgebra.ProductsOfOneAddX.coeff_zeroVarsRingHom]; rfl
 
+omit [IsLocalRing ↥Q.R] in
 theorem taylorModW_algebraMap (c : k) : Q.taylorModW (algebraMap k Q.R c) = algebraMap k (MvPowerSeries Q.TaylorVars Q.R) c := by
   rw [taylorModW, RingHom.comp_apply, taylorRingHom_algebraMap, Desingularization.CommutativeAlgebraAndCones.CommutativeAlgebra.ProductsOfOneAddX.zeroVarsRingHom_C, MvPowerSeries.algebraMap_apply]
 
@@ -33,6 +35,7 @@ theorem taylorModW_residueCoord (j : Fin Q.L.d) : Q.taylorModW ⟨Q.L.W j, Q.res
 theorem coeff_zero_taylorModW (f : Q.R) : coeff 0 (Q.taylorModW f) = f := by
   simp only [coeff_taylorModW, Finsupp.coe_zero, Pi.zero_apply, implies_true, ite_true, hasseOperator_zero]
 
+omit [IsLocalRing ↥Q.R] in
 theorem parameterDegree_le_degree (N : Q.TaylorVars →₀ ℕ) : Desingularization.CommutativeAlgebraAndCones.CommutativeAlgebra.ProductsOfOneAddX.yDegree Q.isParameterVar N ≤ N.degree := by
   rw [Finsupp.degree_eq_sum, Desingularization.CommutativeAlgebraAndCones.CommutativeAlgebra.ProductsOfOneAddX.yDegree]
   exact Finset.sum_le_sum fun i _ => by split_ifs <;> omega

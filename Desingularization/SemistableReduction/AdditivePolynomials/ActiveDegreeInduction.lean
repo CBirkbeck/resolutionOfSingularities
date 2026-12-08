@@ -11,6 +11,7 @@ open Classical in
 noncomputable def activeDegreeSum (d : Fin s → ℕ) (α : Fin s → ℕ → κ) : ℕ :=
   ∑ l, if VariableOccurs d α l then d l + 1 else 0
 
+omit [CharP κ p] in
 lemma activeDegreeSum_reduced_lt (d : Fin s → ℕ) (α : Fin s → ℕ → κ) (x : Fin s → κ) (l₀ : Fin s)
     (hx0 : ∀ l, ¬ VariableOccurs d α l → x l = 0) (hxl₀ : x l₀ ≠ 0) (hb : combinedCoeff p d α x l₀ (d l₀) = 0) :
     activeDegreeSum (reducedDegrees d l₀) (reducedCoeffs p d α x l₀) < activeDegreeSum d α := by
@@ -36,6 +37,7 @@ lemma activeDegreeSum_reduced_lt (d : Fin s → ℕ) (α : Fin s → ℕ → κ)
       · omega
     · omega
 
+omit [CharP κ p] in
 lemma additivePolyEval_eq_zero_of_not_variableOccurs (d : Fin s → ℕ) (α : Fin s → ℕ → κ) (h : ∀ l, ¬ VariableOccurs d α l) {R : Type u}
     [CommRing R] [Algebra κ R] (y : Fin s → R) : additivePolyEval p d α y = 0 := by
   unfold additivePolyEval

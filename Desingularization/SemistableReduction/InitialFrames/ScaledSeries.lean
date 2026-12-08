@@ -12,6 +12,7 @@ variable {j : ℕ} {Q : Type u} [NormedField Q] [IsUltrametricDist Q]
 
 noncomputable def scale (π : Q) (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q := fun I => π ^ I.degree * coeff I g
 
+omit [IsUltrametricDist Q] in
 lemma coeff_scale (π : Q) (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q) (I : Fin j →₀ ℕ) : coeff I (scale π g) = π ^ I.degree * coeff I g := rfl
 
 lemma evalAt_scale (π : Q) (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q) (b : Fin j → Q) :
@@ -20,6 +21,7 @@ lemma evalAt_scale (π : Q) (g : Desingularization.NonarchimedeanAnalysis.Polydi
   congr 1; funext I
   rw [coeff_scale, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval_const_mul]; ring
 
+omit [IsUltrametricDist Q] in
 lemma isRestricted_scale {π : Q} (hπ : ‖π‖ < 1) {g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q} (hg : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g) : Desingularization.NonarchimedeanAnalysis.IsRestricted (scale π g) := by
   obtain ⟨C, hC⟩ := hg
   intro ε hε
@@ -48,6 +50,7 @@ lemma evalAt_C_mul (π : Q) (S : Desingularization.NonarchimedeanAnalysis.Polydi
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_eq, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_eq, ← tsum_mul_left]
   congr 1; funext I; rw [coeff_C_mul, mul_assoc]
 
+omit [IsUltrametricDist Q] in
 lemma pderiv_sub_C (m : Fin j) (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q) (c : Q) : Desingularization.NonarchimedeanAnalysis.formalPartialDeriv m (g - C c) = Desingularization.NonarchimedeanAnalysis.formalPartialDeriv m g := by
   ext I
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_formalPartialDeriv, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_formalPartialDeriv, map_sub, coeff_C, ite_eq_right, sub_zero]

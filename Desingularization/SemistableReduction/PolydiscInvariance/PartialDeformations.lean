@@ -18,6 +18,7 @@ def ExistsPartialDeformation (k : Type u) [Field k] [Algebra k K] (x : σ → K)
       (∀ l, PreservesCoeffs (rescaleSeries (fun _ => v) (α l)) (y : Set K) ∧ ∀ m ∈ M, MapsToUnitMultiple (y : Set K) (rescaleSeries (fun _ => v) (α l)) m) →
       PreservesCoeffs (rescaleSeries (fun _ => v) τ) (y : Set K) ∧ ∀ m ∈ M, MapsToUnitMultiple (y : Set K) (rescaleSeries (fun _ => v) τ) m)
 
+omit [DecidableEq σ] in
 theorem existsPartialDeformation_zero (hG : WeightedBoundProperties k) (x : σ → K) (ε : σ → Bool) (α : σ → SeriesAlgHom k K Unit) : ExistsPartialDeformation k x ε α 0 (Nat.zero_le _) := by
   refine ⟨constAlgHom k (Fin 0), fun f => by rw [constAlgHom_apply, constantCoeff_C], fun i => ?_, ?_, ?_⟩
   · rw [constAlgHom_apply, dite_eq_right (Nat.not_lt_zero _)]

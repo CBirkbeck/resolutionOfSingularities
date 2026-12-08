@@ -35,6 +35,7 @@ section
 variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] [Field K'] [Algebra k K']
   [Algebra K K'] [IsScalarTower k K K'] {p : ℕ} [Fact p.Prime] {π : IdealSheaf k K} {U : PointSpace k K}
 
+omit [FaithfulSMul k K] in
 theorem coordinate_isUnitIn_or_isPrimeElementIn_localizationAt (hPF : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.LogCoordIsUnitOrPrime k) (c : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ZariskiChart p π U) {l : ℕ} (v : Fin l → K') (hv : AlgebraicIndependent K v)
     (Q : Ideal (adjoinVars c.A v)) (hQ : Q.IsPrime) (i : Fin c.n) (hα : c.C.α i ≠ 0) :
     IsUnitIn (localizationAt (adjoinVars c.A v) Q) (algebraMap K K' ((c.xA i : c.A) : K)) ∨

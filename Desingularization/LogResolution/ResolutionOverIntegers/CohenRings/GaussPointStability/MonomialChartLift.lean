@@ -122,6 +122,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     have h2 := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.MoveSeminorm.seminorm_nonneg P a
     nlinarith
 
+omit [FaithfulSMul k L] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ClosedUnitBallRing.seminorm_pos_of_untiltFieldNorm_sub_teichmuller_lt (hCy : UntiltFieldIsValued V) {P : UntiltPoint V k L t} {x : L} (hx : x ∈ P.R) {c : O}
     (h : untiltFieldNorm V P.ξ (P.η ⟨x, hx⟩ - algebraMap (UntiltRing V P.ξ) (UntiltField V P.ξ)
       (Ideal.Quotient.mk _ (WittVector.teichmuller p c))) < V.v c) : 0 < P.seminorm x := by

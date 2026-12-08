@@ -6,6 +6,7 @@ namespace Desingularization.SemistableReduction.AdditivePolynomials.NearlyInvari
 
 variable {K : Type u} [NormedField K] [IsUltrametricDist K] {H1 : Subfield K}
 
+omit [IsUltrametricDist K] in
 theorem norm_map_sub_map {σ : H1 ≃+* H1} (hσ : ∀ z, ‖(σ z : K)‖ = ‖(z : K)‖) (z w : H1) :
     ‖(σ z : K) - σ w‖ = ‖(z : K) - w‖ := by
   rw [← Subfield.coe_sub, ← map_sub, hσ, Subfield.coe_sub]
@@ -26,15 +27,18 @@ theorem residueFun_residue (σ : H1 ≃+* H1) (hσ : ∀ z, ‖(σ z : K)‖ = �
   rw [residue_eq_residue_iff (by rw [hσ]; exact h1) (by rw [hσ]; exact hz), norm_map_sub_map hσ,
     ← residue_eq_residue_iff h1 hz, h2, hu]
 
+omit [IsUltrametricDist K] in
 theorem norm_symm_apply_eq {σ : H1 ≃+* H1} (hσ : ∀ z, ‖(σ z : K)‖ = ‖(z : K)‖) :
     ∀ z, ‖(σ.symm z : K)‖ = ‖(z : K)‖ := fun z => by
   rw [← hσ (σ.symm z), RingEquiv.apply_symm_apply]
 
+omit [IsUltrametricDist K] in
 theorem norm_apply_le_one {z : H1} (hz : ‖(z : K)‖ ≤ 1) {σ : H1 ≃+* H1} (hσ : ∀ z, ‖(σ z : K)‖ = ‖(z : K)‖) :
     ‖(σ z : K)‖ ≤ 1 := by
   rw [hσ]
   exact hz
 
+omit [IsUltrametricDist K] in
 theorem norm_mul_le_one {z w : H1} (hz : ‖(z : K)‖ ≤ 1) (hw : ‖(w : K)‖ ≤ 1) :
     ‖((z * w : H1) : K)‖ ≤ 1 := by
   rw [Subfield.coe_mul, norm_mul]

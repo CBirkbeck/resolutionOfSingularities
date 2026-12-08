@@ -48,9 +48,11 @@ def HasApproxMonomialExpansion (n0 n j : ℕ) (x : A) : Prop :=
   ∃ (F : Finset (σ → ℤ)) (l : (σ → ℤ) → A), (∀ p ∈ F, S.Valid p ∧ S.mon p ∈ maximalIdeal A ^ j ∧ S.IsApproxConstant n0 (l p)) ∧
     x - ∑ p ∈ F, l p * S.mon p ∈ maximalIdeal A ^ n
 
+omit [IsNoetherianRing A] in
 theorem hasApproxMonomialExpansion_zero (n0 n j : ℕ) : S.HasApproxMonomialExpansion n0 n j 0 :=
   ⟨∅, fun _ => 0, by simp, by simp⟩
 
+omit [IsNoetherianRing A] in
 theorem hasApproxMonomialExpansion_add {n0 n j : ℕ} {x y : A} (hx : S.HasApproxMonomialExpansion n0 n j x) (hy : S.HasApproxMonomialExpansion n0 n j y) : S.HasApproxMonomialExpansion n0 n j (x + y) := by
   classical
   obtain ⟨F1, l1, h1, e1⟩ := hx
@@ -78,12 +80,14 @@ theorem hasApproxMonomialExpansion_add {n0 n j : ℕ} {x y : A} (hx : S.HasAppro
     convert this using 1
     ring
 
+omit [IsNoetherianRing A] in
 theorem hasApproxMonomialExpansion_mono {n0 n n' j j' : ℕ} {x : A} (hx : S.HasApproxMonomialExpansion n0 n' j' x) (hn : n ≤ n') (hj : j ≤ j') :
     S.HasApproxMonomialExpansion n0 n j x := by
   obtain ⟨F, l, h, e⟩ := hx
   exact ⟨F, l, fun p hp => ⟨(h p hp).1, Ideal.pow_le_pow_right hj (h p hp).2.1, (h p hp).2.2⟩,
     Ideal.pow_le_pow_right hn e⟩
 
+omit [IsNoetherianRing A] in
 theorem maximalIdeal_pow_le_span_monomial (i : ℕ) :
     maximalIdeal A ^ i ≤ Ideal.span {x | ∃ p, S.Valid p ∧ S.mon p ∈ maximalIdeal A ^ i ∧ x = S.mon p} := by
   induction i with

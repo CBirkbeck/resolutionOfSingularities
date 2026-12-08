@@ -13,6 +13,7 @@ namespace IsOrthonormalBasis
 variable (hB : IsOrthonormalBasis w d bas)
 include hB
 
+omit [CompleteSpace P] in
 lemma dimension_pos : 0 < d := by
   rcases Nat.eq_zero_or_pos d with h | h
   · subst h
@@ -20,6 +21,7 @@ lemma dimension_pos : 0 < d := by
     simp at this
   · exact h
 
+omit [CompleteSpace P] in
 lemma one_eq_sum_basisCoeffs : (1 : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = ∑ i, subst w (basisCoeffs hB 1 i) * bas i := hB.eq_sum_subst_basisCoeffs_mul Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_one
 
 lemma supNorm_basisCoeffs_one_le (i : Fin d) : Desingularization.NonarchimedeanAnalysis.supNorm (basisCoeffs hB 1 i) ≤ 1 := by

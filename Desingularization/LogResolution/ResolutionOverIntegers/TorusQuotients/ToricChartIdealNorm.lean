@@ -39,10 +39,12 @@ variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k 
   [FaithfulSMul k K'] [Algebra K K'] [IsScalarTower k K K']
 variable {F₀ : EquivariantBoundaryVariety k K 0} {l : ℕ} {X' : FrameOverBase F₀ l K'}
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem mem_tube_of_subset_of_mem {A B : PointSpace k K'} (hAB : A ⊆ B) {w : LocalSeminorm k K'} (hw : w ∈ boundaryTube X'.F A) : w ∈ boundaryTube X'.F B := by
   obtain ⟨⟨h1, h2, R, hR, hc⟩, h3⟩ := hw
   exact ⟨⟨h1, h2, R, hAB hR, hc⟩, h3⟩
 
+omit [FaithfulSMul k K] in
 theorem idealNorm_eq_sup_of_spanIn_range (hPt : ValuativePointProperties k) {A : Subalgebra k K'} (hAX : spec A ⊆ X'.F.X) {J : IdealSheaf k K'} {r : ℕ} (hr : 0 < r)
     {g : Fin r → K'} (hgA : ∀ i, g i ∈ A) (hJg : ∀ R' ∈ spec A, J R' = spanIn R' (Set.range g))
     (hB : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ChartAxioms k) {w : LocalSeminorm k K'} {R : Subalgebra k K'} (hRA : R ∈ spec A) (hc : w.IsCentredAt R) :

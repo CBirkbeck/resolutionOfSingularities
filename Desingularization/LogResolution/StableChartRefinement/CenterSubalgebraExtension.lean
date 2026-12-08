@@ -50,6 +50,7 @@ theorem exists_extend_to_centerSubalgebra (B : Subalgebra k Ω) (φ : B →ₐ[k
   rw [e, IsLocalization.lift_eq]
   exact φ.commutes c
 
+omit [IsUltrametricDist Ω] in
 theorem exists_eval₂_eq_of_mem_sup_adjoin (R : Subalgebra k Ω) {N : ℕ} (a : Fin N → Ω) {g : Ω}
     (hg : g ∈ R ⊔ Algebra.adjoin k (Set.range a)) :
     ∃ P : MvPolynomial (Fin N) R, g = eval₂ (R.val : R →+* Ω) a P := by

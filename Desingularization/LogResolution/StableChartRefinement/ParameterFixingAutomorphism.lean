@@ -11,6 +11,7 @@ variable {κg : Subfield Ω} [Desingularization.LogResolution.IsPerfectPrimeFiel
 variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : Fin n → AutomorphismFamily κg K a}
   {ℓA : Fin nA → ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTower p K a FF ℓA}
 
+omit [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem mem_of_mem_firstChart_centerRing (X : ChartTower p K a FF ℓA) (S : Subalgebra k Ω) (hS : (S : Set Ω) = localHenselization κg (normValuation Ω) (centerSubalgebraSupAdjoin X.C₂ a))
     {f : Ω} (hf : f ∈ X.C₁.R) : f ∈ S := by
   rw [← SetLike.mem_coe, hS]

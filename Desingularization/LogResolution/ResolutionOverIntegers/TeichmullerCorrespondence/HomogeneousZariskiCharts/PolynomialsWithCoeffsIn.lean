@@ -23,6 +23,7 @@ theorem isPolynomialWithCoeffsIn_algebraMap {I : Set K} (z : Fin r → K') (hI0 
     IsPolynomialWithCoeffsIn I z (algebraMap K K' x) :=
   ⟨C x, fun m => by rw [coeff_C]; split_ifs <;> assumption, by rw [aeval_C]⟩
 
+omit [Algebra Λ K'] [IsScalarTower Λ K K'] in
 theorem isPolynomialWithCoeffsIn_coord (A : Subalgebra Λ K) (z : Fin r → K') (i : Fin r) : IsPolynomialWithCoeffsIn (A : Set K) z (z i) :=
   ⟨X i, fun m => by rw [coeff_X]; split_ifs; exacts [A.one_mem, A.zero_mem], by rw [aeval_X]⟩
 
@@ -32,6 +33,7 @@ theorem isPolynomialWithCoeffsIn_add {I : Set K} {z : Fin r → K'} (hI : ∀ x 
   obtain ⟨q₂, hq₂, rfl⟩ := h₂
   exact ⟨q₁ + q₂, fun m => by rw [MvPolynomial.coeff_add_apply]; exact hI _ (hq₁ m) _ (hq₂ m), by rw [map_add]⟩
 
+omit [Algebra Λ K'] [IsScalarTower Λ K K'] in
 theorem isPolynomialWithCoeffsIn_mul {A : Subalgebra Λ K} {I : Set K} {z : Fin r → K'} (hI : IsSubmoduleCarrier A I) {y₁ y₂ : K'}
     (h₁ : IsPolynomialWithCoeffsIn (A : Set K) z y₁) (h₂ : IsPolynomialWithCoeffsIn I z y₂) : IsPolynomialWithCoeffsIn I z (y₁ * y₂) := by
   obtain ⟨q₁, hq₁, rfl⟩ := h₁
@@ -41,6 +43,7 @@ theorem isPolynomialWithCoeffsIn_mul {A : Subalgebra Λ K} {I : Set K} {z : Fin 
   exact Finset.sum_induction _ (· ∈ I) (fun a b ha hb => hI.add a ha b hb) hI.zero
     fun x _ => hI.mul _ (hq₁ _) _ (hq₂ _)
 
+omit [Algebra Λ K'] [IsScalarTower Λ K K'] in
 theorem isPolynomialWithCoeffsIn_one (A : Subalgebra Λ K) (z : Fin r → K') : IsPolynomialWithCoeffsIn (A : Set K) z 1 := by
   have := isPolynomialWithCoeffsIn_algebraMap (I := (A : Set K)) z A.zero_mem A.one_mem
   rwa [map_one] at this
@@ -118,6 +121,7 @@ theorem exists_isPolynomialWithCoeffsIn_of_mem_spanIn (A : Subalgebra Λ K) {I :
     rw [e]
     exact isPolynomialWithCoeffsIn_mul hI h₁ h₂
 
+omit [Algebra Λ K] [IsScalarTower Λ K K'] in
 theorem aeval_mem_spanIn {S : Subalgebra Λ K'} {T : Set K'} (z : Fin r → K') (hzS : ∀ i, z i ∈ S)
     (q : MvPolynomial (Fin r) K) (hq : ∀ m, algebraMap K K' (q.coeff m) ∈ T) : aeval z q ∈ spanIn S T := by
   rw [aeval_def, eval₂_eq']

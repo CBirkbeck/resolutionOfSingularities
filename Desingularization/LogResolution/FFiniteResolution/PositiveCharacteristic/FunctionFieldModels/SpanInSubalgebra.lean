@@ -37,6 +37,7 @@ end
 
 variable {k K : Type u} [Field k] [Field K] [Algebra k K] {S : Scheme.{u}} [IsIntegral S] (M : FunctionFieldModel S k K)
 
+omit [IsIntegral S] in
 theorem exists_affineOpens_mem_le {U : S.Opens} {x : S} (hx : x ∈ U) : ∃ W : S.affineOpens, x ∈ (W : S.Opens) ∧ (W : S.Opens) ≤ U := by
   obtain ⟨_, ⟨W, hW, rfl⟩, hxW, hWU⟩ :=
     S.isBasis_affineOpens.exists_subset_of_mem_open hx U.isOpen

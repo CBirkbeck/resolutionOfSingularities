@@ -19,6 +19,7 @@ theorem normalizationModel_point_dominates (x' : normalization S) : Dominates ((
     rw [isUnitIn_stalkToField_iff] at h ⊢
     exact isUnit_of_map_unit ((fromNormalization S).stalkMap x').hom a h
 
+omit [QuasiSeparatedSpace ↥S] in
 theorem isIntegral_point_of_isIntegral_sections {x : S} {U : S.Opens} (hx : x ∈ U) (w : K)
     (hw : letI := (sectionsToField M (genericPoint_mem_of_mem hx)).toAlgebra; IsIntegral Γ(S, U) w) : IsIntegral (M.point x) w := by
   letI := (sectionsToField M (genericPoint_mem_of_mem hx)).toAlgebra

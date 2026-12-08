@@ -377,6 +377,7 @@ theorem prod_dite_mem_eq_prod_equivFin_symm {M : Type*} [CommMonoid M] {n : ℕ}
   rw [dite_eq_left (Lz.equivFin.symm j).2]
   simp
 
+omit [Fact (Nat.Prime p)] in
 theorem exists_toRingHom_monomial_eq_monomial_mul_unit {n : ℕ} {S S' : Type u} [CommRing S] [CommRing S'] (C : StrictLogChart p n S) (C' : StrictLogChart p n S')
     (L : LogLift p C C') (γ : Fin n → ℕ) (hγ : ∀ i, i ∉ C.xs → γ i = 0) :
     ∃ U : S', IsUnit U ∧ L.Φ (∏ i, C.coord i ^ γ i) = (∏ l, C'.coord l ^ (∑ i, γ i * L.a i l)) * U := by

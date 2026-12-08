@@ -37,15 +37,15 @@ theorem hasCoeffsOfWeight_pow {P : MvPolynomial σ A} (h1 : (1 : A) ∈ H 0) (hP
     · exact zero_mem _
   | succ k ih => rw [pow_succ]; simpa using hasCoeffsOfWeight_mul hmul ih hP
 
-omit hmul in
+omit hmul [AddCommGroup W] in
 theorem hasCoeffsOfWeight_add {w₀ : W} {P Q : MvPolynomial σ A} (hP : HasCoeffsOfWeight H w₀ P) (hQ : HasCoeffsOfWeight H w₀ Q) : HasCoeffsOfWeight H w₀ (P + Q) :=
   fun d => by rw [MvPolynomial.coeff_add_apply]; exact add_mem (hP d) (hQ d)
 
-omit hmul in
+omit hmul [AddCommGroup W] in
 theorem hasCoeffsOfWeight_neg {w₀ : W} {P : MvPolynomial σ A} (hP : HasCoeffsOfWeight H w₀ P) : HasCoeffsOfWeight H w₀ (-P) :=
   fun d => by rw [MvPolynomial.coeff_neg]; exact neg_mem (hP d)
 
-omit hmul in
+omit hmul [AddCommGroup W] in
 theorem hasCoeffsOfWeight_zero (w₀ : W) : HasCoeffsOfWeight H w₀ (0 : MvPolynomial σ A) := fun d => by rw [MvPolynomial.coeff_zero_apply]; exact zero_mem _
 
 variable {h : MvPolynomial σ A} (hh : HasCoeffsOfWeight H 0 h) (h0 : constantCoeff h = 1)

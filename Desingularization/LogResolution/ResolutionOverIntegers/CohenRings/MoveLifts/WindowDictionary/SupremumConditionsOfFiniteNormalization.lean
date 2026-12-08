@@ -14,6 +14,7 @@ variable (Λ : Type u) [CommRing Λ] [IsLocalRing Λ] (p : ℕ) [Fact p.Prime] (
 
 theorem blowupPointIsCenterOfUntiltPoint_of_finiteNormalization (hFN : FiniteNormalization Λ) : HasUntiltCenterOfBlowupPoint Λ p κ red s t φ := hasUntiltCenterOfBlowupPoint_of_finiteNormalization Λ p κ red s t φ hFN
 
+omit [IsLocalRing Λ] in
 theorem blowupOffBoundaryIsSncPrincipal : BlowupOffBoundaryIsSncPrincipal Λ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.blowupOffBoundaryIsSncPrincipal Λ
 
 theorem untiltIdealNormLeSupremum_of_finiteNormalization (hFN : FiniteNormalization Λ) (hZ : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.ExistsStrictChartWithDimension Λ) (hX : ChartPointExtendsAlongChartMap.{u}) :

@@ -8,6 +8,7 @@ universe u
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 variable {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {μ : B.K} {N M : ℕ}
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isNormal_and_isLocal_of_mem_normalizedBlowup (L : CommutativeAlgebraHypotheses k) {F : LocalizedFrame k} {J : IdealSheaf k F.K} (hJ : IsCoherentIdeal F.space J) {R : Subalgebra k F.K} (hR : R ∈ normalizedBlowup F.space J) :
     BirationalSubalgebras.IsNormal R ∧ BirationalSubalgebras.IsLocalSubalgebra R := by
   obtain ⟨A', hA, hs, -⟩ := L.var.pt (L.normalizedBlowup.var F.F.var hJ).1 hR

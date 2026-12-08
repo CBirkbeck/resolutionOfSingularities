@@ -37,12 +37,14 @@ end
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] {j : ℕ}
 
+omit [IsUltrametricDist P] in
 lemma norm_coeff_divXOfFirstVar_le {m : Fin j} {g : MvPowerSeries (Fin j) P} {c : ℝ} (hc : 0 ≤ c)
     (hg : ∀ I, ‖coeff I g‖ ≤ c) (J : Fin j →₀ ℕ) : ‖coeff J (divXOfFirstVar m g)‖ ≤ c := by
   rw [coeff_divXOfFirstVar]; split_ifs
   · exact hg _
   · simpa using hc
 
+omit [IsUltrametricDist P] in
 lemma norm_coeff_divXOfFirstVar_lt_one {m : Fin j} {g : MvPowerSeries (Fin j) P}
     (hg : ∀ I, ‖coeff I g‖ < 1) (J : Fin j →₀ ℕ) : ‖coeff J (divXOfFirstVar m g)‖ < 1 := by
   rw [coeff_divXOfFirstVar]; split_ifs

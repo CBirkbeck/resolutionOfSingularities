@@ -141,6 +141,7 @@ def HasTaylorEstimate (P : MvPolynomial σ R) : Prop := ∀ (n : ℕ) (δ δ' : 
 
 variable {J f b}
 
+omit [DecidableEq σ] in
 lemma HasTaylorEstimate.eval₂_add_sub_eval₂_add_mem_pow {P : MvPolynomial σ R} (h : HasTaylorEstimate J f b P) (n : ℕ) (δ δ' : σ → C) (hδ : ∀ v, δ v ∈ J)
     (hδ' : ∀ v, δ' v ∈ J) (hd : ∀ v, δ v - δ' v ∈ J ^ n) :
     eval₂ f (b + δ) P - eval₂ f (b + δ') P ∈ J ^ n := by

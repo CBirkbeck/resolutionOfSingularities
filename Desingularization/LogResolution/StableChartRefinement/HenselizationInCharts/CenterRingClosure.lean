@@ -136,7 +136,7 @@ theorem norm_monomial_injective (C : ValuationChart (normValuation Ω) K) : Func
     exact div_self (Finset.prod_ne_zero_iff.2 fun i _ => pow_ne_zero _ (h0 i)))
   funext i; have := congrFun this i; simp only [Pi.zero_apply] at this; omega
 
-omit [CompleteSpace Ω] in
+omit [CompleteSpace Ω] [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem adaptedCoordinatePoint_of_isPBasis (ho : IsNormSurjective Ω) (C : ValuationChart (normValuation Ω) K) (T : Subring Ω) (hT : IsValuationLocal T) (ι : C.R →+* T) (hι : ∀ r, (ι r : Ω) = r)
     (hp : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.IsPBasis p fun i => ι (coordInRing C i))
     (hm : ∀ s : T, ‖(s : Ω)‖ < 1 → s ∈ Ideal.span (Set.range (ι ∘ paramInRing C))) : MonomialBoundsOnBall.AdaptedCoordinatePoint p (fun i => ι (coordInRing C i)) T.subtype := by

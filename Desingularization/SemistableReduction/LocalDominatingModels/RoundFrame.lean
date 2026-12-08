@@ -9,12 +9,14 @@ universe u
 namespace PointwiseOrderReductionInduction
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem mem_tube_of_subset_normalizedBlowup {K : Type u} [Field K] [Algebra k K] {j : ℕ} {F : Desingularization.LogRegularModels.TorusInvariantPair k K j} {s : Desingularization.LogRegularModels.IdealSheaf k K} {V : Desingularization.LogRegularModels.Model k K}
     (hV : V ⊆ Desingularization.LogRegularModels.normalizedBlowup F.X s) {w : Desingularization.LogRegularModels.SeminormPoint k K} (hw : w ∈ F.tube V) : w ∈ F.tube F.X := by
   obtain ⟨h1, h2, R, hR, hc⟩ := hw
   obtain ⟨R0, hR0, -, -, -, -, -, -, hd⟩ := hV hR
   exact ⟨h1, h2, R0, hR0, Desingularization.SemistableReduction.GermFamilies.ResolutionHypotheses.hasCenter_of_dominates hc hd⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isModelCenter_iff_of_exists_common (Cc : NormCalculus k) (A : LocalizedFrame k) {s s' : Desingularization.LogRegularModels.IdealSheaf k A.K} (hs : A.IsStable s) (hs' : A.IsStable s') {w : A.Point}
     (hw : w ∈ A.F.tube A.space) {R : Subalgebra k A.K} (h1 : IsCenterOnNormalizedBlowup A.F s w R) (h2 : IsCenterOnNormalizedBlowup A.F s' w R) :
     ∀ R', IsCenterOnNormalizedBlowup A.F s w R' ↔ IsCenterOnNormalizedBlowup A.F s' w R' := by

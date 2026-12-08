@@ -7,6 +7,7 @@ universe u
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 variable {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {μ : B.K} {N M : ℕ}
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isNormal_isLocalSubalgebra_of_mem_normalizedBlowup (L : LocalAlgebraInputs k) {F : LocalizedFrame k} {J : Desingularization.LogRegularModels.IdealSheaf k F.K} (hJ : Desingularization.LogRegularModels.IsCoherentIdeal F.space J) {R : Subalgebra k F.K} (hR : R ∈ Desingularization.LogRegularModels.normalizedBlowup F.space J) :
     BirationalAlgebra.IsNormal R ∧ BirationalAlgebra.IsLocalSubalgebra R := by
   obtain ⟨A', hA, hs, -⟩ := L.var.pt (L.normalizedBlowupChartDescription.var F.F.var hJ).1 hR

@@ -11,10 +11,12 @@ open Polynomial in
 noncomputable def monicPolynomial (N : ℕ) (a : Fin N → F) : F[X] := X ^ N + ∑ i : Fin N, C (a i) * X ^ (i : ℕ)
 
 open Polynomial in
+omit [IsUltrametricDist F] [IsAlgClosed F] in
 theorem monicPolynomial_monic (N : ℕ) (a : Fin N → F) : (monicPolynomial N a).Monic :=
   monic_X_pow_add (degree_sum_fin_lt a)
 
 open Polynomial in
+omit [IsUltrametricDist F] [IsAlgClosed F] in
 theorem monicPolynomial_natDegree (N : ℕ) (a : Fin N → F) : (monicPolynomial N a).natDegree = N := by
   unfold monicPolynomial
   rw [natDegree_add_eq_left_of_degree_lt, natDegree_X_pow]
@@ -22,6 +24,7 @@ theorem monicPolynomial_natDegree (N : ℕ) (a : Fin N → F) : (monicPolynomial
   exact degree_sum_fin_lt a
 
 open Polynomial in
+omit [IsUltrametricDist F] [IsAlgClosed F] in
 theorem monicPolynomial_coeff (N : ℕ) (a : Fin N → F) (j : ℕ) :
     (monicPolynomial N a).coeff j = if h : j < N then a ⟨j, h⟩ else if j = N then 1 else 0 := by
   unfold monicPolynomial
@@ -38,6 +41,7 @@ theorem monicPolynomial_coeff (N : ℕ) (a : Fin N → F) (j : ℕ) :
     rw [hz, add_zero]
 
 open Polynomial in
+omit [IsUltrametricDist F] [IsAlgClosed F] in
 theorem monicPolynomial_isRoot_iff (N : ℕ) (a : Fin N → F) (z : F) :
     (monicPolynomial N a).IsRoot z ↔ z ^ N + ∑ i : Fin N, a i * z ^ (i : ℕ) = 0 := by
   simp [monicPolynomial, IsRoot, eval_finsetSum]

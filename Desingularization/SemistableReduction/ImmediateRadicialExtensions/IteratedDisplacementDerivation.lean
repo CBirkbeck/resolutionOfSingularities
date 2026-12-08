@@ -37,6 +37,7 @@ section
 variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P]
   {p : ℕ} [hp : Fact p.Prime] (τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (a₀ : Fin j)
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma constantCoeff_displacementCoeff_self (hπ0 : constantCoeff (τ a₀) ≠ 0) :
     constantCoeff (displacementCoeff τ (constantCoeff (τ a₀)) a₀) = 1 := by
   unfold displacementCoeff; simp [inv_mul_cancel₀ hπ0]

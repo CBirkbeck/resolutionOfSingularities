@@ -172,6 +172,7 @@ theorem exists_monomial_refinement_mem_of_numParamCoords_eq_zero (hk : ∀ c : k
 
 variable [IsAlgClosed Ω]
 
+omit [IsAlgClosed Ω] in
 theorem exists_finset_mem_localHenselization_adjoin (hk : ∀ c : k, algebraMap k Ω c ∈ (⊥ : Subfield Ω)) (hκK : ∀ c ∈ κ, c ∈ K) (hκ1 : ∀ c ∈ κ, ‖c‖ ≤ 1)
     (hnt : ∃ x ∈ K, x ≠ 0 ∧ ‖x‖ < 1) {N : ℕ} {b : Fin N → Ω} (hG : IsGaussTuple (normValuation Ω) K.val b 1) {z : Ω}
     (hz : z ∈ henselizationOver κ (normValuation Ω) (adjoinTuple K b)) (h1 : ‖z‖ ≤ 1) :

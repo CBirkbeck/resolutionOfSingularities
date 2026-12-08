@@ -7,6 +7,7 @@ open Desingularization.SemistableReduction.LocalMonomialization Desingularizatio
 variable {k : Type u} [Field k] {Ω : Type u} [Field Ω] [Algebra k Ω] {w : Valuation Ω ℝ≥0}
 variable {r : ℕ} {κ : Type} [Fintype κ]
 
+omit [Fintype κ] in
 theorem sumElim_apply_mem_adjoin_range (x : Fin r → Ω) (u : κ → Ω) (i : Fin r ⊕ κ) :
     Sum.elim x u i ∈ Algebra.adjoin k (Set.range (Sum.elim x u)) := Algebra.subset_adjoin ⟨i, rfl⟩
 

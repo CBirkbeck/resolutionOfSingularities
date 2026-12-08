@@ -8,13 +8,16 @@ open Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition
 section
 variable {j : ℕ} {K : Type u} [NormedField K] [IsUltrametricDist K]
 
+omit [IsUltrametricDist K] in
 lemma supp_sub {n : ℕ} {g h : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j K} (hg : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast n g) (hh : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast n h) : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast n (g - h) :=
   fun J hJ => by rw [map_sub, hg J hJ, hh J hJ, sub_zero]
 
+omit [IsUltrametricDist K] in
 lemma supp_one_of_constantCoeff_eq_zero {g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j K} (h0 : constantCoeff g = 0) : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast 1 g := fun J hJ => by
   rw [Nat.lt_one_iff, Finsupp.degree_eq_zero_iff] at hJ
   rw [hJ, coeff_zero_eq_constantCoeff_apply, h0]
 
+omit [IsUltrametricDist K] in
 lemma supp_mul_and_sub_of_supp_sub {N k l : ℕ} {A A' B B' : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j K}
     (hA : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast k A) (hA' : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast k A') (hAd : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast (N + k) (A - A'))
     (hB : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast l B) (hB' : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast l B') (hBd : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast (N + l) (B - B')) :
@@ -28,6 +31,7 @@ lemma supp_mul_and_sub_of_supp_sub {N k l : ℕ} {A A' B B' : Desingularization.
   · have := hA'.mul hBd
     rwa [show k + (N + l) = N + (k + l) by omega] at this
 
+omit [IsUltrametricDist K] in
 lemma monoS_single (τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j K) (a : Fin j) (b : ℕ) :
     Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst τ (Finsupp.single a b) = τ a ^ b := by
   simp [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst, Finsupp.prod_single_index]

@@ -15,6 +15,7 @@ variable {k K P Q : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [A
   (hsph : Desingularization.AbsorbingWords.SphericallyComplete P)
 include hi honto hsph
 
+omit [Algebra k Q] in
 lemma supNorm_sum_smul_fiberAt_le {r r' : ℕ} {h : Fin r → S.M} {A : Matrix (Fin r') (Fin r) (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)}
     {B : Matrix (Fin r) (Fin r') (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)} (hF : IsPointwiseOrthonormalFrame S hj h A B) {x : Fin j → Q} (hx : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc x)
     (c : Fin r' → Q) {ρ : ℝ} (hρ : 0 ≤ ρ) (hc : ∀ a, ‖c a‖ ≤ ρ) :
@@ -31,6 +32,7 @@ lemma supNorm_sum_smul_fiberAt_le {r r' : ℕ} {h : Fin r → S.M} {A : Matrix (
   calc ‖c a‖ * _ ≤ ρ * 1 := mul_le_mul (hc a) h1 (norm_nonneg _) hρ
     _ = ρ := mul_one ρ
 
+omit [Algebra k Q] in
 lemma norm_le_supNorm_sum_smul_fiberAt {r r' : ℕ} {h : Fin r → S.M} {A : Matrix (Fin r') (Fin r) (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)}
     {B : Matrix (Fin r) (Fin r') (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)} (hF : IsPointwiseOrthonormalFrame S hj h A B) {x : Fin j → Q} (hx : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc x)
     (c : Fin r' → Q) (a0 : Fin r') :

@@ -4,10 +4,12 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Desing
 universe u
 variable {k : Type u} [CommRing k] {K : Type u} [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem tube_mono {j} {F : EquivariantBoundaryVariety k K j} {V V' : PointSpace k K} (h : V ⊆ V') : F.tube V ⊆ F.tube V' := by
   rintro w ⟨hX, h1, R, hR, c⟩
   exact ⟨hX, h1, R, h hR, c⟩
 
+omit [FaithfulSMul k K] in
 theorem normSphere_inter_tube_empty {j} (F : EquivariantBoundaryVariety k K j) : F.normSphere ∩ F.tube (∅ : PointSpace k K) = ∅ := by
   ext w
   simp [EquivariantBoundaryVariety.tube]

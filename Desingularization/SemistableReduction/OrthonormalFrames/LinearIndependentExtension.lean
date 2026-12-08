@@ -5,6 +5,7 @@ namespace Desingularization.SemistableReduction.AffinoidFrames.IndependentSpans
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] (K' : Subfield P) {K : Type*} (η : K → P)
 
+omit [IsUltrametricDist P] in
 theorem exists_extend_linearIndependent_spanning {r : ℕ} (h₀ : Fin r → K) (hind0 : LinearIndependentOver K' (fun i => η (h₀ i))) (S : Finset K) :
     ∃ (M : ℕ) (hr : r ≤ M) (h : Fin M → K), (∀ s, h (Fin.castLE hr s) = h₀ s) ∧
       LinearIndependentOver K' (fun i => η (h i)) ∧

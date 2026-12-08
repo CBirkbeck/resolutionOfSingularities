@@ -23,6 +23,7 @@ theorem eval₂_familyLowerTerms (TH : ThetaPushAxioms k Ω p K a FF Θ Θi) (t 
   · simp [Desingularization.HenselianFunctions.evalPoint, restrictPoint, psiCoeff]
   · split_ifs <;> simp [Desingularization.HenselianFunctions.evalPoint, restrictPoint, psiCoeff]
 
+omit [IsUltrametricDist Ω] in
 theorem sum_sum_range_eq_ite_add (D : ℕ) (l : Fin e) (B : Fin e → ℕ → Ω) :
     ∑ j, ∑ i ∈ Finset.range (D + 1), B j i =
       ∑ j, ∑ i ∈ Finset.range (D + 1), (if j = l ∧ i = D then 0 else B j i) + B l D := by

@@ -11,18 +11,21 @@ def CoeffsMem {n : ℕ} (K : Ideal (WittVector p O)) (G : MvPowerSeries (Fin n) 
     Prop :=
   ∀ I, MvPowerSeries.coeff I G ∈ K
 
+omit [CharP O p] [PerfectRing O p] in
 theorem coeffsMem_add {n : ℕ} {K : Ideal (WittVector p O)}
     {G H : MvPowerSeries (Fin n) (WittVector p O)} (hG : CoeffsMem K G)
     (hH : CoeffsMem K H) : CoeffsMem K (G + H) := fun I => by
   rw [map_add]
   exact K.add_mem (hG I) (hH I)
 
+omit [CharP O p] [PerfectRing O p] in
 theorem coeffsMem_sub {n : ℕ} {K : Ideal (WittVector p O)}
     {G H : MvPowerSeries (Fin n) (WittVector p O)} (hG : CoeffsMem K G)
     (hH : CoeffsMem K H) : CoeffsMem K (G - H) := fun I => by
   rw [map_sub]
   exact K.sub_mem (hG I) (hH I)
 
+omit [CharP O p] [PerfectRing O p] in
 theorem coeffsMem_mul_left {n : ℕ} {K : Ideal (WittVector p O)}
     (H : MvPowerSeries (Fin n) (WittVector p O)) {G : MvPowerSeries (Fin n) (WittVector p O)}
     (hG : CoeffsMem K G) : CoeffsMem K (H * G) := fun I => by
@@ -35,6 +38,7 @@ theorem coeffsMem_mul_right {n : ℕ} {K : Ideal (WittVector p O)}
   rw [mul_comm]
   exact coeffsMem_mul_left H hG
 
+omit [CharP O p] [PerfectRing O p] in
 theorem coeff_sub_trunc {n : ℕ} (D : ℕ) (G : MvPowerSeries (Fin n) (WittVector p O))
     (I : Fin n →₀ ℕ) :
     MvPowerSeries.coeff I (G - (MvPowerSeries.trunc' (WittVector p O) (boxIndex n D) G :
@@ -53,6 +57,7 @@ theorem coeffsMem_sub_trunc {n : ℕ} {K : Ideal (WittVector p O)} (D : ℕ)
   · exact K.zero_mem
   · exact h I hI
 
+omit [CharP O p] [PerfectRing O p] in
 theorem eval_eq_sum_coeff_mul_prod {n : ℕ} (x : Fin n → WittVector p O) (P : MvPolynomial (Fin n) (WittVector p O))
     (s : Finset (Fin n →₀ ℕ))
     (hs : ∀ d, d ∉ s → P.coeff d = 0) :
@@ -64,6 +69,7 @@ theorem eval_eq_sum_coeff_mul_prod {n : ℕ} (x : Fin n → WittVector p O) (P :
   intro d _ hd
   rw [MvPolynomial.notMem_support_iff.1 hd, zero_mul]
 
+omit [CharP O p] [PerfectRing O p] in
 theorem eval_mem_of_coeff_mem {n : ℕ} {K : Ideal (WittVector p O)} (x : Fin n → WittVector p O)
     (P : MvPolynomial (Fin n) (WittVector p O))
     (hP : ∀ d, P.coeff d ∈ K) : MvPolynomial.eval x P ∈ K := by

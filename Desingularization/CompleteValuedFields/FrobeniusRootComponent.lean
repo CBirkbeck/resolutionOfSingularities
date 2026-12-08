@@ -16,6 +16,7 @@ noncomputable def frobeniusRootComponent (f : MvPowerSeries (Fin j) P) (K : Fin 
 lemma coeff_frobeniusRootComponent (f : MvPowerSeries (Fin j) P) (K : Fin j → Fin p) (J : Fin j →₀ ℕ) :
     coeff J (frobeniusRootComponent f K) = (frobeniusEquiv P p).symm (coeff (toExponent K + p • J) f) := rfl
 
+omit [PerfectRing P p] in
 lemma coeff_pow_char (g : MvPowerSeries (Fin j) P) (L : Fin j →₀ ℕ) :
     coeff L (g ^ p) = frobenius P p (coeff L (expand p (Fact.out : p.Prime).ne_zero g)) := by
   rw [← map_frobenius_expand p (Fact.out : p.Prime).ne_zero, coeff_map]
@@ -68,6 +69,7 @@ lemma prod_X_pow_eq_monomial (e : Fin j → ℕ) :
   | insert a s ha ih =>
     rw [Finset.prod_insert ha, Finset.sum_insert ha, ih, X_pow_eq, monomial_mul_monomial, one_mul]
 
+omit [Fact (Nat.Prime p)] in
 lemma toExponent_eq_sum_single (K : Fin j → Fin p) : toExponent K = ∑ m, Finsupp.single m (K m : ℕ) := by
   classical
   ext m'; simp [toExponent, Finsupp.finsetSum_apply, Finsupp.single_apply]
@@ -92,6 +94,7 @@ lemma hasBoundedCoeffs_pderiv {f : MvPowerSeries (Fin j) P} (hf : HasBoundedCoef
 noncomputable def pderivBounded (m : Fin j) (f : G.O) : G.O :=
   ⟨MvPowerSeries.pderiv (R := P) m (f : MvPowerSeries (Fin j) P), (G.O_eq _).mpr (hasBoundedCoeffs_pderiv ((G.O_eq _).mp f.2) m)⟩
 
+omit [IsUltrametricDist P] in
 lemma hasBoundedCoeffs_frobeniusRootComponent {f : MvPowerSeries (Fin j) P} (hf : HasBoundedCoeffs f) (K : Fin j → Fin p) : HasBoundedCoeffs (frobeniusRootComponent f K) := by
   obtain ⟨C0, hC⟩ := hf
   refine ⟨max 1 C0, fun J => ?_⟩
@@ -108,9 +111,11 @@ lemma hasBoundedCoeffs_frobeniusRootComponent {f : MvPowerSeries (Fin j) P} (hf 
   · push Not at h1
     exact ((le_self_pow₀ h1.le (Fact.out : p.Prime).ne_zero).trans ht).trans (le_max_right _ _)
 
+omit [Fact (Nat.Prime p)] [IsUltrametricDist P] [PerfectRing P p] in
 lemma charP_field : CharP G.E p :=
   charP_of_injective_ringHom (G.ψ.comp (algebraMap P G.O)).injective p
 
+omit [Fact (Nat.Prime p)] [CharP P p] [PerfectRing P p] in
 lemma pderivBounded_coordinate (m m' : Fin j) : pderivBounded G m (G.u m') = if m' = m then 1 else 0 := by
   apply Subtype.ext
   simp only [pderivBounded, G.u_eq]

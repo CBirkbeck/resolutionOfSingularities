@@ -21,6 +21,7 @@ lemma coe_compRingHom_iterate (hτ : Desingularization.NonarchimedeanAnalysis.Po
   | zero => rfl
   | succ n ih => rw [Function.iterate_succ_apply', Function.iterate_succ_apply', coe_compRingHom, ih]
 
+omit [CharP P p] in
 lemma comp_iterate_eq_self_of_X (hτ : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst ρ τ) (hρ0 : 0 ≤ ρ) (hρ1 : ρ < 1)
     (hper : ∀ m, (Desingularization.NonarchimedeanAnalysis.Polydisc.comp τ)^[p] (X m) = X m) {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) :
     (Desingularization.NonarchimedeanAnalysis.Polydisc.comp τ)^[p] f = f := by
@@ -78,6 +79,7 @@ section
 variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P]
   {τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} {ρ : ℝ} (π : P)
 
+omit [CompleteSpace P] in
 lemma isIntegralPerturbation_X (hπ0 : π ≠ 0) (hτi : ∀ m, Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (τ m)) (hd : ∀ m, Desingularization.NonarchimedeanAnalysis.supNorm (τ m - X m) ≤ ‖π‖) (m : Fin j) :
     Desingularization.NonarchimedeanAnalysis.IntegralPerturbation.IsIntegralPerturbation π (τ m) (X m) := by
   refine ⟨hτi m, Desingularization.NonarchimedeanAnalysis.IntegralPerturbation.hasIntegralCoeffs_X m, C π⁻¹ * (τ m - X m), fun I => ?_, ?_⟩

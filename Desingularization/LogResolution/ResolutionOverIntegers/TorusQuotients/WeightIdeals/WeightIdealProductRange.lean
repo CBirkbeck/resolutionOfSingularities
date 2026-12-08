@@ -146,6 +146,7 @@ section
 variable {k K' K'' : Type u} [CommRing k] [Field K'] [Algebra k K'] [Field K''] [Algebra k K''] [Algebra K' K'']
   [IsScalarTower k K' K'']
 
+omit [Algebra k K'] [IsScalarTower k K' K''] in
 theorem foldr_idealMul_weightIdeal_eq {j : ℕ} (G : TorusGrading k K'' (j + 1)) (T : K'') {R₁ : Subalgebra k K''}
     (h : ∀ w : ℤ, Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.weightIdeal G w R₁ = weightIdeal (K' := K') T w R₁) (L : List ℤ) :
     L.foldr (fun l J => idealMul (Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.weightIdeal G l) J) (fun R' => spanIn R' {1}) R₁ =

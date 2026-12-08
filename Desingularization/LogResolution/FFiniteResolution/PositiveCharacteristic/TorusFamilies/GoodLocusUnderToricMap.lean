@@ -7,6 +7,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem goodUnderToricMapOnWall (hB : SubalgebraSpecProperties k) (hG : GradedSubalgebraProperties k) (hV : VarietyProperties k) (hI : IdealSheafProperties k) (hMu : WeightGradingExists k)
     (hWP : WallIdealsPrincipal k) (hWO : WallIsOpenInvariant k) (hTG : GoodUnderToricMap k) : GoodUnderToricMapOnWall k := by
   intro A B i μ N M a b Ξ hC hM ha hb hΞ R' hR' hgood R'' hR''

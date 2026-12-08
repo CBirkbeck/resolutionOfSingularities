@@ -10,6 +10,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Desing
 section
 variable {Λ K : Type u} [CommRing Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [Field K] [Algebra Λ K] [FaithfulSMul Λ K]
 
+omit [IsNoetherianRing Λ] [FaithfulSMul Λ K] in
 theorem algebraMap_maximalIdeal_mem_nonUnitsIn (hb : ChartAxioms Λ) {p : ℕ} {m : ℕ} {t : Fin m → Λ}
     (hmax : maximalIdeal Λ = Ideal.span (insert (p : Λ) (Set.range t))) {R : Subalgebra Λ K} (hRl : IsLocalSubalgebra R)
     {J : Set K} (hJ : ∃ S : Set K, J = spanIn R S) (h1 : (1 : K) ∉ J) (hp : (p : K) ∈ J)

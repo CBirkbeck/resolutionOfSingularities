@@ -51,10 +51,12 @@ lemma HasIntegralCoeffs.mul {x y : PowerSeries P} (hx : HasIntegralCoeffs x) (hy
   rw [norm_mul]
   exact mul_le_one₀ (hx _) (norm_nonneg _) (hy _)
 
+omit [IsUltrametricDist P] in
 lemma hasIntegralCoeffs_powerSeries_one : HasIntegralCoeffs (1 : PowerSeries P) := fun n => by
   rw [coeff_one]
   split_ifs <;> simp
 
+omit [IsUltrametricDist P] in
 lemma hasIntegralCoeffs_C_of_norm_le_one {a : P} (ha : ‖a‖ ≤ 1) : HasIntegralCoeffs (C a : PowerSeries P) := fun n => by
   rw [coeff_C]
   split_ifs <;> simp [ha]
@@ -66,8 +68,10 @@ lemma HasIntegralCoeffs.pow {x : PowerSeries P} (hx : HasIntegralCoeffs x) (n : 
     rw [pow_succ]
     exact ih.mul hx
 
+omit [IsUltrametricDist P] in
 lemma isCloseCoeffwise_refl (x : PowerSeries P) : IsCloseCoeffwise x x := fun n => by simp
 
+omit [IsUltrametricDist P] in
 lemma IsCloseCoeffwise.symm {x y : PowerSeries P} (h : IsCloseCoeffwise x y) : IsCloseCoeffwise y x := fun n => by
   rw [← neg_sub, map_neg, norm_neg]
   exact h n

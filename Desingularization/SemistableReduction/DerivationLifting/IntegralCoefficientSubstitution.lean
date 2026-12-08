@@ -87,10 +87,12 @@ lemma coeffsNormLeOne_mul {f g : MvPowerSeries σ P} (hf : CoeffsNormLeOne f) (h
   exact IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one fun x _ => by
     rw [norm_mul]; exact mul_le_one₀ (hf _) (norm_nonneg _) (hg _)
 
+omit [IsUltrametricDist P] in
 lemma coeffsNormLeOne_one : CoeffsNormLeOne (1 : MvPowerSeries σ P) := fun I => by
   classical
   rw [coeff_one]; split_ifs <;> simp
 
+omit [IsUltrametricDist P] in
 lemma coeffsNormLeOne_X (i : σ) : CoeffsNormLeOne (X i : MvPowerSeries σ P) := fun I => by
   classical
   rw [coeff_X]; split_ifs <;> simp
@@ -128,6 +130,7 @@ lemma coeffsNormLeOne_subst {α : Type} [Finite α] {a : α → MvPowerSeries σ
     (hf : CoeffsNormLeOne f) : CoeffsNormLeOne (subst a f) :=
   norm_coeff_subst_le ha0 ha zero_le_one hf
 
+omit [IsUltrametricDist P] in
 lemma coeffsNormLeOne_map_iff {Q : Type u} [NormedField Q] (i : P →+* Q) (hi : ∀ x, ‖i x‖ = ‖x‖)
     {f : MvPowerSeries σ P} : CoeffsNormLeOne (map i f) ↔ CoeffsNormLeOne f := by
   constructor <;> intro h I

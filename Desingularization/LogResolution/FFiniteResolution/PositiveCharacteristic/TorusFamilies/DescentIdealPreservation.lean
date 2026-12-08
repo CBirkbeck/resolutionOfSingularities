@@ -8,6 +8,7 @@ variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos 
 
 namespace StrictlyStableIntegralClosure
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_localPresentation_lift (hB : SubalgebraSpecProperties k) (hV : VarietyProperties k) {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {μ : B.K} {N : ℕ}
     (hc : IsCubeOneVariable A B i μ N) {R Rc Rx : Subalgebra k A.K} (hRloc : IsLocalSubalgebra R) (hRc : Rc ∈ A.space)
     (hdRc : Dominates R Rc) (hRx : Rx ∈ spec Rc) {R'' Rs : Subalgebra k B.K} (hR'' : R'' ∈ B.space)

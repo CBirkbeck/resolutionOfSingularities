@@ -109,6 +109,7 @@ theorem norm_sum_le_one {ι : Type*} (t : Finset ι) (f : ι → Ω) (h : ∀ i 
     ‖∑ i ∈ t, f i‖ ≤ 1 :=
   IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one h
 
+omit [IsUltrametricDist Ω] in
 theorem norm_prod_le_one {ι : Type*} (t : Finset ι) (f : ι → Ω) (h : ∀ i ∈ t, ‖f i‖ ≤ 1) :
     ‖∏ i ∈ t, f i‖ ≤ 1 := by
   rw [norm_prod]; exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) h

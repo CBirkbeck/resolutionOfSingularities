@@ -174,6 +174,7 @@ section
 variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsUltrametricDist P] [Algebra k P]
   {p n j : ℕ} {ι : K →ₐ[k] P} {t : Fin n → K}
 
+omit [IsUltrametricDist P] in
 private lemma fiberCoeff_one_of_ne_zero {hj : j ≤ n} {I : Desingularization.NonarchimedeanAnalysis.FrameIndex n j →₀ ℕ} (hI : I ≠ 0) : fiberCoeff hj (1 : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P) I = 0 := by
   ext J
   rw [coeff_eq_coeff_mapDomain_add_mapDomain, coeff_one, ite_eq_right, map_zero]
@@ -183,6 +184,7 @@ private lemma fiberCoeff_one_of_ne_zero {hj : j ≤ n} {I : Desingularization.No
     exact (add_eq_zero.mp h).2
   exact hI (Finsupp.mapDomain_injective Subtype.val_injective (h2.trans Finsupp.mapDomain_zero.symm))
 
+omit [IsUltrametricDist P] in
 private lemma norm_coeff_fiberCoeff_le (S : TangentModelData p ι t j) (hj : j ≤ n) (h : S.M) (I : Desingularization.NonarchimedeanAnalysis.FrameIndex n j →₀ ℕ) :
     ∀ J, ‖coeff J (fiberCoeff hj (S.Φ h) I)‖ ≤ ‖ι h‖ := fun J => by
   rw [coeff_eq_coeff_mapDomain_add_mapDomain]; exact S.vc.contr h _

@@ -22,6 +22,7 @@ namespace ChartFormCorrespondence
 
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p] {Vp : PerfectCompleteValuation p O}
 
+omit [CharP O p] [PerfectRing O p] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.ChartFormCorrespondence.constantCoeff_teichmuller (c : O) : WittVector.constantCoeff (WittVector.teichmuller p c) = c := by
   rw [WittVector.constantCoeff_apply, WittVector.teichmuller_coeff_zero]
 
@@ -32,6 +33,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   · rw [map_mul]; exact mul_le_of_le_one_left zero_le (Vp.le_one _)
   · rw [map_mul]; exact mul_le_of_le_one_left zero_le (Vp.le_one _)
 
+omit [CharP O p] [PerfectRing O p] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.ChartFormCorrespondence.constantCoeff_mem_span_pair {a ξ x : WittVector p O} (h : x ∈ Ideal.span ({a, ξ} : Set (WittVector p O))) :
     WittVector.constantCoeff x ∈
       Ideal.span ({WittVector.constantCoeff a, WittVector.constantCoeff ξ} : Set O) := by

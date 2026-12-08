@@ -18,12 +18,14 @@ variable (hO : ∀ f, f ∈ O ↔ Desingularization.NonarchimedeanAnalysis.HasBo
   (hroot : ∀ f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f → ∃ g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g ∧ f ^ p ^ e = subst c g)
 
 include hO hc in
+omit [CharP P p] in
 lemma frobeniusPreimage_eq (f g : O) (h : (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P) ^ p ^ e = subst c (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P)) : frobeniusPreimage hO e hroot f = g := by
   have hs := (Classical.choose_spec (hroot f ((hO f).1 f.2))).2
   apply Subtype.ext
   exact eq_of_subst_eq hc (Classical.choose_spec (hroot f ((hO f).1 f.2))).1 ((hO g).1 g.2)
     (hs.symm.trans h)
 
+omit [IsUltrametricDist P] [CharP P p] in
 lemma pow_eq_subst_frobeniusPreimage (f : O) : (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P) ^ p ^ e = subst c (frobeniusPreimage hO e hroot f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P) :=
   (Classical.choose_spec (hroot f ((hO f).1 f.2))).2
 
@@ -31,6 +33,7 @@ variable (ξ : O →+* Q)
 
 noncomputable def frobeniusRoot (f : O) : Q := (iterateFrobeniusEquiv Q p e).symm (ξ (frobeniusPreimage hO e hroot f))
 
+omit [IsUltrametricDist P] [CharP P p] in
 lemma frobeniusRoot_pow (f : O) : frobeniusRoot hO e hroot ξ f ^ p ^ e = ξ (frobeniusPreimage hO e hroot f) := by
   rw [frobeniusRoot, ← iterateFrobeniusEquiv_def, RingEquiv.apply_symm_apply]
 

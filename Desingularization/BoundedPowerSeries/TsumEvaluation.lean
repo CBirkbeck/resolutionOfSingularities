@@ -7,6 +7,7 @@ open Desingularization.NonarchimedeanAnalysis Desingularization.NonarchimedeanAn
 section
 variable {σ : Type} {P : Type u} [NormedField P] [IsUltrametricDist P]
 
+omit [IsUltrametricDist P] in
 lemma hasBoundedCoeffs_of_isRestricted {f : MvPowerSeries σ P} (hf : Desingularization.NonarchimedeanAnalysis.IsRestricted f) : HasBoundedCoeffs f := by
   classical
   have hfin := hf 1 one_pos

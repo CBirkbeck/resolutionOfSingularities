@@ -9,6 +9,7 @@ namespace ScaledCoeffsInChartIffBall
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
   [CompleteSpace Ω]
 
+omit [CompleteSpace Ω] in
 theorem exists_norm_eq_one_norm_sub_eq_one [Desingularization.PerfectBaseField k] (hB : LargeField k Ω) (S : Finset Ω) (hS : ∀ s ∈ S, ‖s‖ ≤ 1) :
     ∃ c : Ω, ‖c‖ = 1 ∧ ∀ s ∈ S, ‖c - s‖ = 1 := by
   classical

@@ -13,6 +13,7 @@ section
 variable {k K KH : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] [Field KH] [Algebra k KH]
   {O : Subalgebra k K} {ρ : O →ₐ[k] KH}
 
+omit [FaithfulSMul k K] in
 theorem map_div_of_isUnitIn {a s : K} (ha : a ∈ O) (hs : IsUnitIn O s) (h : a / s ∈ O) :
     ρ ⟨a / s, h⟩ = ρ ⟨a, ha⟩ * (ρ ⟨s, hs.1⟩)⁻¹ := by
   have hs' : IsUnitIn O (((⟨s, hs.1⟩ : O) : K)) := hs
@@ -32,6 +33,7 @@ theorem isLocalSubalgebra_residueSubalgebra (hρ : IsResidueMap O ρ) {R : Subal
       rw [show (⟨(1 : K) - x, hRO h1⟩ : O) = 1 - x from Subtype.ext (by simp), map_sub, map_one]
     rwa [e] at this
 
+omit [FaithfulSMul k K] in
 theorem exists_isNormalAffineChart_localizationAt {W : PointSpace k K} (hW : IsNormalVariety W) {R : Subalgebra k K} (hR : R ∈ W) :
     ∃ A : Subalgebra k K, Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsNormalAffineChart A ∧ spec A ⊆ W ∧ ∃ P : Ideal A, P.IsPrime ∧ R = localizationAt A P := by
   obtain ⟨⟨s, -, -, hs, hWs⟩, -⟩ := hW

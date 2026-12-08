@@ -25,6 +25,7 @@ variable {k K K' K'' : Type u} [CommRing k] [Field K] [Algebra k K] [Field K'] [
   [IsScalarTower k K K'] [Field K''] [Algebra k K''] [Algebra K K''] [Algebra K' K''] [IsScalarTower k K K'']
   [IsScalarTower k K' K''] [IsScalarTower K K' K'']
 
+omit [IsScalarTower k K' K''] in
 theorem exists_eq_mul_pow_of_mem_piece {F₀ : EquivariantBoundaryVariety k K 0} {l : ℕ} (X' : FrameOverBase F₀ l K') (X'' : FrameOverBase F₀ (l + 1) K'') {T : K''}
     (hv : X''.v = Fin.snoc (fun i => algebraMap K' K'' (X'.v i)) T) (hT0 : T ≠ 0) {e : Fin (l + 1) → ℤ}
     {x : K''} (hx : x ∈ X''.F.G.pc e) :

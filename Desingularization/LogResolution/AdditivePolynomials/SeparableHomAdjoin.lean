@@ -7,6 +7,7 @@ open scoped IntermediateField IntermediateField.algebraAdjoinAdjoin
 
 variable (p : ℕ) [Fact p.Prime]
 
+omit [Fact (Nat.Prime p)] in
 lemma linearIndependent_pow_of_isSeparableHom {κ E : Type u} [Field κ] [Field E] [Algebra κ E] (hsep : IsSeparableHom p (algebraMap κ E))
     {ι : Type*} [Finite ι] (x : ι → E) (hx : LinearIndependent κ x) :
     LinearIndependent κ (fun i => x i ^ p) := by

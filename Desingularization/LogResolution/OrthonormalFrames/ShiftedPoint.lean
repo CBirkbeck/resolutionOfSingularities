@@ -25,6 +25,7 @@ lemma baseToAllBounded_sub (g h : Desingularization.NonarchimedeanAnalysis.Polyd
     baseToAllBounded L (g - h) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sub hg hh) = baseToAllBounded L g hg - baseToAllBounded L h hh :=
   Subtype.ext (Desingularization.LogResolution.AnalyticFrames.FrobeniusDecomposition.baseToAll_sub hj g h)
 
+omit [IsUltrametricDist P] in
 lemma supNorm_baseToAllBounded (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (hg : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g) : Desingularization.NonarchimedeanAnalysis.supNorm ((baseToAllBounded L g hg : L.O) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P) = Desingularization.NonarchimedeanAnalysis.supNorm g :=
   Desingularization.LogResolution.AnalyticFrames.FrobeniusDecomposition.supNorm_baseToAll hj hg
 

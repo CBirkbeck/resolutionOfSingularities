@@ -14,6 +14,7 @@ def CoeffStabilityIndependentOfBall : Prop := ∀ (A B : LocalizedFrame k) (i : 
   IsBallPresentationAt i A.boundaryIdeal V₂ ![T] T z p₂ → ∀ S : Submodule z B.K, (∀ f ∈ S, HasCoeffsIn S (p₁.τ f)) → ∀ f ∈ S, HasCoeffsIn S (p₂.τ f)
 
 variable {k}
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem coeffStabilityIndependentOfBall_of_familyHypotheses (L : CommutativeAlgebraHypotheses k) (FC : FamilyHypotheses k) : CoeffStabilityIndependentOfBall k := by
   intro A B i T N s₁ s₂ V₁ V₂ z p₁ p₂ hc hs₁ hs₂ hV₁ hV₂ hTz hz ⟨y, ⟨hy₁, hy₂⟩, hyz⟩ hb₁ hb₂ S hS f hf
   obtain ⟨-, R₁, hR₁, hd₁, q₁, hq₁, c₁, hrc₁, he₁⟩ := hb₁

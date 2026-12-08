@@ -188,6 +188,7 @@ variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [Perfect
   {Λ kb : Type u} [CommRing Λ] [IsLocalRing Λ] [Field kb] [CharP kb p] [Desingularization.LogResolution.FFiniteCharPos kb] {red : Λ →+* kb} {m : ℕ} {t : Fin m → Λ}
   {KV : Type u} [Field KV] [Algebra Λ KV] [FaithfulSMul Λ KV] {j : ℕ} {F : EquivariantBoundaryVariety Λ KV j} {eqv : PointSpace Λ KV → Prop}
   {V : PointSpace Λ KV} {Tv : IdealSheaf Λ KV} {r₀ : ℕ} {om omD : UntiltPointRel Vp Λ KV t}
+omit [IsLocalRing Λ] [CharP kb p] [Desingularization.LogResolution.FFiniteCharPos kb] [FaithfulSMul Λ KV] in
 theorem exists_chain_of_lies (yy : TiltFrame Vp Λ kb red F V Tv r₀ om) {ζ : yy.A.Point} {P : UntiltPoint Vp Λ KV t} (h : SeminormPointLiesOver yy ζ P) :
     ∃ (z : TubeTiltPoint Vp yy.A) (P' : UntiltPoint Vp Λ yy.tiltData.Kh t) (τ : TiltPoint Vp kb yy.tiltData.Kb) (wb : LocalSeminorm kb yy.tiltData.Kb),
       ζ ∈ yy.A.F.tube yy.A.space ∧ P ∈ boundaryPoints (Vp := Vp) (t := t) F V ∧ LiesOverSeminormPoint z.1 ζ ∧ UntiltPointRestriction.IsRestriction yy.tiltData.ι P' P ∧
@@ -196,6 +197,7 @@ theorem exists_chain_of_lies (yy : TiltFrame Vp Λ kb red F V Tv r₀ om) {ζ : 
   obtain ⟨P', τ, h1, h2, h3⟩ := (yy.lies_eq z ⟨P, hP⟩).1 hl
   exact ⟨z, P', τ, _, hζ, hP, hz, h1, h2, h3, over_restrictPoint yy.ib hz h2⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos kb] in
 theorem isConstOnUnitBall_iff_isDominatedAt_oneIdeal_of_forall (hstd : TiltStandingHypotheses Vp red F eqv V Tv r₀ om omD) (yy : TiltFrame Vp Λ kb red F V Tv r₀ omD)
     (hSt : yy.A.IsStable yy.A.oneIdeal) (hN : normalizedBlowup V (unitIdeal : IdealSheaf Λ KV) = V)
     (hB : ∀ (I J : IdealSheaf Λ KV) (I' J' : Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.IdealSheaf kb yy.A.K), IsMonomialRadiusStable F om V Tv V I → IsMonomialRadiusStable F om V Tv V J →

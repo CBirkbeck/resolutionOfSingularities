@@ -41,6 +41,7 @@ end
 section
 variable {Q : Type u} [NormedField Q] [IsUltrametricDist Q] {σ : Type}
 
+omit [IsUltrametricDist Q] in
 lemma isRestr_zero : Desingularization.NonarchimedeanAnalysis.IsRestricted (0 : MvPowerSeries σ Q) := fun ε hε => by
   apply Set.finite_empty.subset
   intro I hI
@@ -56,6 +57,7 @@ lemma isRestr_sum {ι : Type} [DecidableEq ι] (s : Finset ι) (f : ι → MvPow
     exact Desingularization.SemistableReduction.AnalyticFrames.LiftCoefficientApproximation.isRestricted_add (h a (Finset.mem_insert_self a s))
       (ih fun i hi => h i (Finset.mem_insert_of_mem hi))
 
+omit [IsUltrametricDist Q] in
 lemma isRestr_map {P : Type u} [NormedField P] (i : P →+* Q) (hi : ∀ x, ‖i x‖ = ‖x‖)
     {f : MvPowerSeries σ P} (hf : Desingularization.NonarchimedeanAnalysis.IsRestricted f) : Desingularization.NonarchimedeanAnalysis.IsRestricted (MvPowerSeries.map i f) := fun ε hε => by
   simpa [coeff_map, hi] using hf ε hε

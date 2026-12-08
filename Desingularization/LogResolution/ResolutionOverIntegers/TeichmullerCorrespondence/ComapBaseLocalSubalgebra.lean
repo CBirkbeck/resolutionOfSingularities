@@ -10,6 +10,7 @@ universe u
 section
 variable {Λ K : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [FaithfulSMul Λ K]
 
+omit [FaithfulSMul Λ K] in
 theorem exists_isNormalAffineChart_mem_spec {W : PointSpace Λ K} (hW : IsNormalVariety W) {R : Subalgebra Λ K} (hR : R ∈ W) :
     ∃ A : Subalgebra Λ K, IsNormalAffineChart A ∧ R ∈ spec A ∧ spec A ⊆ W := by
   obtain ⟨⟨s, -, -, hc, e⟩, -⟩ := hW
@@ -46,6 +47,7 @@ theorem mem_spec_of_le {W : PointSpace Λ K} (hW : IsNormalVariety W) {A R : Sub
   have := eq_of_dominates hW (hA h1) hR hL h2 (NormalAffineChart.dominates_refl R)
   rw [← this]; exact h1
 
+omit [FaithfulSMul Λ K] in
 theorem pullback_subset {X : PointSpace Λ K} {J : IdealSheaf Λ K} (hJ : ∀ R ∈ X, J R ⊆ R) (R : Subalgebra Λ K) :
     pullback X J R ⊆ R := by
   intro x hx
@@ -110,6 +112,7 @@ theorem one_not_mem_pullToExtension {X : PointSpace Λ K} (hX : IsNormalVariety 
   rw [NormalAffineChart.spanIn_nonUnitsIn_eq hR'] at h2
   exact h2.2 ⟨one_mem _, one_ne_zero, by simp⟩
 
+omit [FaithfulSMul Λ K] [FaithfulSMul Λ K'] in
 theorem one_mem_pullToExtension {X : PointSpace Λ K} {J : IdealSheaf Λ K} {R : Subalgebra Λ K} (hR : R ∈ X) {R' : Subalgebra Λ K'}
     (hd : Dominates (comapBase R') R) (h1 : (1 : K) ∈ J R) : (1 : K') ∈ pullToExtension X J R' :=
   Submodule.subset_span ⟨1, ⟨R, hR, hd, h1⟩, map_one _⟩

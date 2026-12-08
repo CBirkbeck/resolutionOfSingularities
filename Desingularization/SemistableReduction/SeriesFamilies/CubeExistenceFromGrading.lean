@@ -7,6 +7,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem cubeProperties_of_cubeGradingDetermined (hG : CubeGradingDetermined k) (hcod : CubeCodimLE k) (hS : CubeStableIdealsPullback k) (hP : CubeRestrictionOfPoints k) (hE : CubeGaussExtension k)
     (hO : CubePreimageInvariantOpen k) : Cubes.CubeProperties k := by
   intro A B i ι _ v N h
@@ -17,10 +18,12 @@ theorem cubeProperties_of_cubeGradingDetermined (hG : CubeGradingDetermined k) (
   exact ⟨by simp only [LocalizedFrame.effectiveDim, he], by simp only [LocalizedFrame.rank, hr], hcod A B i ι v N h, hS'.1,
     hS'.2.1, hS'.2.2, hP A B i ι v N h, hE A B i ι v N h, hO A B i ι v N h⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem cubePreservesGood_of_cubeGoodnessPullback (hGd : CubeGoodnessPullback k) (hDn : CubeHasseNormsBallSupremaEq k) : Cubes.CubePreservesGood k := by
   intro A B i ι _ v N h s hs u hu w hw hg
   exact ⟨hGd A B i ι v N h s hs u hu w hw hg, fun J hJ => hDn A B i ι v N h s hs u hu w hw hg J hJ⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem existsCube_of_existsCubeGrading (hGE : ExistsCubeGrading k) (hF : CubeIsFrame k) (hC : CubeChainLifts k) : Cubes.ExistsCube k := by
   intro A K' _ _ i ι _ v N hN hind hgen
   have hV : IsCubeVariables i v N := ⟨hN, hind, hgen⟩

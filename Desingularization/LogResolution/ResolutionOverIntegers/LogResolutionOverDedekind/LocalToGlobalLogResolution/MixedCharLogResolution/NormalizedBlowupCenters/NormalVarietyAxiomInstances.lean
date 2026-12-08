@@ -21,12 +21,14 @@ namespace Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.N
 universe u
 variable (Λ : Type u) [CommRing Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [IsDomain Λ]
 
+omit [IsLocalRing Λ] [IsDomain Λ] in
 theorem specAxioms : SpecAxioms Λ := specAxioms_of_isNoetherianRing Λ
 
 theorem torusGradingAxioms : TorusGradingAxioms Λ := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.torusGradingAxioms Λ (specAxioms Λ)
 
 theorem normalVarietyAxioms : NormalVarietyAxioms Λ := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.normalVarietyAxioms Λ (specAxioms Λ) (torusGradingAxioms Λ)
 
+omit [IsLocalRing Λ] [IsNoetherianRing Λ] [IsDomain Λ] in
 theorem normalizationIsFiniteChart (hFN : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FiniteNormalization Λ) : NormalizationIsFiniteChart Λ :=
   fun hA hF => Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FiniteNormalization.normalization_isNormalAffineChart_and_finite_of_finiteNormalization Λ hFN hA hF
 
@@ -70,6 +72,7 @@ theorem spaceIsBlowupModel (hFN : Desingularization.LogResolution.ExistenceOfRes
 
 theorem openSubspaceIsNormalVariety : OpenSubspaceIsNormalVariety Λ := (normalVarietyAxioms Λ).openVar
 
+omit [IsLocalRing Λ] [IsDomain Λ] in
 theorem isRegularLocalRingOfSnc : IsRegularLocalRingOfSnc Λ := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.MonomialPowerIdeal.isRegularLocalRingOfSnc Λ
 
 end Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.NormalVarietyAxioms

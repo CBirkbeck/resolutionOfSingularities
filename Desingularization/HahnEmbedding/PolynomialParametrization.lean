@@ -14,6 +14,7 @@ variable {G : Type*} [Group G] [MulDistribMulAction (κ ≃ₐ[L] κ) G] {e : �
 lemma IsAdditiveToMul.map_neg {A : Type*} [AddGroup A] {f : A → G} (h : IsAdditiveToMul f) (a : A) : f (-a) = (f a)⁻¹ :=
   eq_inv_of_mul_eq_one_left (by rw [← h, neg_add_cancel, h.map_zero])
 
+omit [IsAlgClosed κ] [Fact (Nat.Prime p)] [CharP κ p] in
 lemma isPolynomialParametrization_map_of_smul (σ : κ ≃ₐ[L] κ) {f f' : κ → G} {Θ Θ' : (Fin e → κ) → G}
     (hf : ∀ s, σ • f s = f' (σ s))
     (hΘ : ∀ z, σ • Θ z = Θ' fun i => σ (z i)) {P : κ[X]} {Q : Fin e → κ[X]} (h : IsPolynomialParametrization p f Θ P Q) :

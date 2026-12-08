@@ -13,6 +13,7 @@ theorem exists_eq_div_of_mem_centerSubalgebra {y : Ω} (hy : y ∈ centerSubalge
   obtain ⟨g, hg, h, hh, h1, rfl⟩ := hy
   exact ⟨⟨g, hg⟩, ⟨h, hh⟩, normValuation_eq_one_iff.1 h1, rfl⟩
 
+omit [IsUltrametricDist Ω] in
 theorem ne_zero_of_norm_eq_one {x : Ω} (h : ‖x‖ = 1) : x ≠ 0 := by
   intro e
   rw [e, norm_zero] at h

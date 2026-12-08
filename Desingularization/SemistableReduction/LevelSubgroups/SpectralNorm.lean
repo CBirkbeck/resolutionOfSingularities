@@ -14,6 +14,7 @@ noncomputable abbrev normedAlgebraIntermediateField (F : IntermediateField E P) 
       show ‖((c • x : F) : P)‖ ≤ ‖c‖ * ‖(x : P)‖
       rw [IntermediateField.coe_smul, norm_smul] }
 
+omit [IsUltrametricDist P] in
 lemma norm_eq_spectralValue_minpoly {x : P} (hx : IsIntegral E x) :
     ‖x‖ = spectralValue (minpoly E x) := by
   let _ := normedAlgebraIntermediateField (IntermediateField.adjoin E {x})

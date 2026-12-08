@@ -19,6 +19,7 @@ theorem exists_derivation_extend_of_formallyEtale [Algebra.FormallyEtale S T] (D
   refine ⟨L₂.compDer (KaehlerDifferential.D R T), fun s => ?_⟩
   simp [L₂, L₁, L₀, KaehlerDifferential.tensorKaehlerEquivOfFormallyEtale_symm_D_algebraMap]
 
+omit [Algebra R S] [IsScalarTower R S T] [IsScalarTower R T M] [IsScalarTower R S M] in
 theorem derivation_ext_of_formallyUnramified [Algebra.FormallyUnramified S T] (D₁ D₂ : Derivation R T M)
     (h : ∀ s, D₁ (algebraMap S T s) = D₂ (algebraMap S T s)) : D₁ = D₂ := by
   let E := D₁ - D₂

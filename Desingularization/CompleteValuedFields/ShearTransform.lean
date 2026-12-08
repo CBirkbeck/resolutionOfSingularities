@@ -28,6 +28,7 @@ noncomputable def shearInvPolynomials {n : ℕ} (i j : Fin n) (γ : κ) (e : ℕ
 
 variable {p}
 
+omit [Fact (Nat.Prime p)] [CharP κ p] in
 lemma evalTuple_shearInvPolynomials {n : ℕ} (i j : Fin n) (γ : κ) (e : ℕ) (y : Fin n → κ) :
     evalTuple (shearInvPolynomials p i j γ e) y = fun k => if k = j then y j + γ * y i ^ (p ^ e) else y k := by
   ext k; simp only [evalTuple, shearInvPolynomials]; split_ifs <;> simp

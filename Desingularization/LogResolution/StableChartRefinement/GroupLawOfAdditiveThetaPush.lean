@@ -19,8 +19,10 @@ variable {κg : Subfield Ω}
 variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : Fin n → AutomorphismFamily κg K a}
   {ℓA : Fin nA → ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTower p K a FF ℓA}
 
+omit [CompleteSpace Ω] in
 theorem pushedPoint_mem_fieldRange (Y : PushedValuation X) (f : K) : pushedPoint Y f ∈ Y.Q.fieldRange := AlgHom.mem_fieldRange.2 ⟨_, rfl⟩
 
+omit [CompleteSpace Ω] in
 theorem gaussVariable_mem_fieldRange (Y : PushedValuation X) : Y.u ∈ Y.Q.fieldRange :=
   AlgHom.mem_fieldRange.2 ⟨⟨Y.u, apply_mem_sup_adjoin_range K ![Y.u] 0⟩, Y.Q_u _ rfl⟩
 
@@ -29,6 +31,7 @@ noncomputable def restrictToBase (Y : PushedValuation X) (χ : Y.Q.fieldRange �
 
 theorem restrictToBase_apply (Y : PushedValuation X) (χ : Y.Q.fieldRange →ₐ[k] Ω) (f : K) : restrictToBase Y χ f = χ ⟨pushedPoint Y f, pushedPoint_mem_fieldRange Y f⟩ := rfl
 
+omit [CompleteSpace Ω] in
 theorem isGaussTuple_append_natAdd {L : IntermediateField k Ω} (a' a'' : Fin (N + X.e) → Ω)
     (hG : IsGaussTuple (normValuation Ω) L.val (Fin.append a' a'') 1) :
     IsGaussTuple (normValuation Ω) L.val (Fin.append (fun i => a' (Fin.natAdd N i)) (fun i => a'' (Fin.natAdd N i))) 1 := by

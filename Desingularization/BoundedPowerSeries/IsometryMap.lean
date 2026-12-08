@@ -9,15 +9,18 @@ open Desingularization.NonarchimedeanAnalysis Desingularization.NonarchimedeanAn
 section
 variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P]
 
+omit [IsUltrametricDist P] in
 lemma monomialSubst_map (g : P →+* P) (τ : Fin j → PolydiscSeries j P) (I : Fin j →₀ ℕ) :
     monomialSubst (fun m => map g (τ m)) I = map g (monomialSubst τ I) := by
   simp [monomialSubst, Finsupp.prod, map_prod, map_pow]
 
+omit [IsUltrametricDist P] in
 lemma hasBoundedCoeffs_map (g : P →+* P) (hg : ∀ x, ‖g x‖ = ‖x‖) {f : PolydiscSeries j P} (hf : HasBoundedCoeffs f) :
     HasBoundedCoeffs (map g f) := by
   obtain ⟨C, hC⟩ := hf
   exact ⟨C, fun I => by rw [coeff_map, hg]; exact hC I⟩
 
+omit [IsUltrametricDist P] in
 lemma hasIntegralCoeffs_map (g : P →+* P) (hg : ∀ x, ‖g x‖ = ‖x‖) {f : PolydiscSeries j P} (hf : HasIntegralCoeffs f) :
     HasIntegralCoeffs (map g f) := fun I => by rw [coeff_map, hg]; exact hf I
 
@@ -31,6 +34,7 @@ theorem map_comp [CompleteSpace P] (g : P →+* P) (hg : ∀ x, ‖g x‖ = ‖x
   funext I
   rw [map_mul, monomialSubst_map, coeff_map, coeff_map]
 
+omit [IsUltrametricDist P] in
 lemma evalTsum_zero (f : PolydiscSeries j P) : evalTsum (fun _ => (0 : P)) f = constantCoeff f := by
   unfold evalTsum
   rw [tsum_eq_single 0]

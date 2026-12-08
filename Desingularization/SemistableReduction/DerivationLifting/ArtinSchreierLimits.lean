@@ -15,6 +15,7 @@ theorem taylorExpansionAt_zero (f : PowerSeries P) : taylorExpansionAt 0 f = f :
   convert Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_X_self (powerSeriesEquivMvPowerSeriesFinOne f) using 2
   funext m; fin_cases m; simp [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst]
 
+omit [IsUltrametricDist P] in
 theorem rescale_C (t a : P) : PowerSeries.rescale t (PowerSeries.C a) = PowerSeries.C a := by
   ext n; rw [PowerSeries.coeff_rescale, PowerSeries.coeff_C]; split_ifs with h
   · rw [h, pow_zero, one_mul]
@@ -60,6 +61,7 @@ theorem coeffsNormLeOne_of_artinSchreier_of_tendsto (honto : ∀ r : ℝ, 0 ≤ 
   rw [PowerSeries.coeff_rescale, norm_mul, norm_pow, ht, mul_comm] at this
   exact this
 
+omit [IsUltrametricDist P] in
 theorem artinSchreier_add_C_sub_constantCoeff {π y₀ : P} {H y : PowerSeries P} (hy : y ^ p - PowerSeries.C (π ^ (p - 1)) * y = H)
     (hy₀ : y₀ ^ p - π ^ (p - 1) * y₀ = PowerSeries.constantCoeff H) :
     (y + PowerSeries.C (y₀ - PowerSeries.constantCoeff y)) ^ p -

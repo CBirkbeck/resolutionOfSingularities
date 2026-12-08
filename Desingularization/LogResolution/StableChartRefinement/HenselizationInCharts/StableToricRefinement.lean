@@ -130,6 +130,7 @@ theorem existsToricRefinementStableAt (p : ℕ) [Fact p.Prime] [CharP Ω p] (hk 
   rintro h (rfl | rfl)
   exacts [key t true, key t false]
 
+omit [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem exists_chart_adjoinTuple (hP : ExistsChartAdjoinGaussUnits k Ω (normValuation Ω)) (C : ValuationChart (normValuation Ω) K) {N : ℕ} {a : Fin N → Ω} (hG : Desingularization.LogResolution.PushedBall.IsGaussTuple (normValuation Ω) K.val a 1) :
     ∃ D : ValuationChart (normValuation Ω) (adjoinTuple K a), D.R = centerRingAdjoin C a ∧ D.HasParams C.x C.y ∧ ∀ κ, C.IsCenterOfFiniteType κ → D.IsCenterOfFiniteType κ := by
   obtain ⟨D, h1, h2, h3, -⟩ := hP K C N a hG.1 fun P d => by simpa using hG.2 P d

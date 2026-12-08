@@ -24,6 +24,7 @@ lemma exists_norm_sub_sum_le_of_sphericallyComplete (hsph : Desingularization.Ab
   have := hc c'
   rwa [e, e, pi_norm_const, pi_norm_const] at this
 
+omit [IsUltrametricDist P] in
 lemma hasOrthonormalFlag_zero (v : Fin 0 → P) : HasOrthonormalFlag K' P₀ v :=
   ⟨0, fun a => Fin.elim0 a, fun a => Fin.elim0 a, fun a => Fin.elim0 a, fun a => Fin.elim0 a,
     fun _ _ a => Fin.elim0 a⟩

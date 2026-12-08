@@ -7,6 +7,7 @@ variable {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω]
 
 def TendsToZero (s : ℕ → Ω) : Prop := ∀ ε : ℝ, 0 < ε → ∃ N, ∀ e, N ≤ e → ‖s e‖ ≤ ε
 
+omit [IsUltrametricDist Ω] in
 theorem tendsToZero_of_norm_le_geometric (s : ℕ → Ω) (K r : ℝ) (hr0 : 0 ≤ r) (hr : r < 1) (hs : ∀ e, ‖s e‖ ≤ K * r ^ e) :
     TendsToZero s := by
   intro ε hε
@@ -16,6 +17,7 @@ theorem tendsToZero_of_norm_le_geometric (s : ℕ → Ω) (K r : ℝ) (hr0 : 0 �
   obtain ⟨N, hN⟩ := Filter.eventually_atTop.1 (ht.eventually (ge_mem_nhds hε))
   exact ⟨N, fun e he => (hs e).trans (hN e he)⟩
 
+omit [IsUltrametricDist Ω] in
 theorem exists_norm_le_lt_one_of_tendsToZero (s : ℕ → Ω) (hs : TendsToZero s) (hs1 : ∀ e, 0 < e → ‖s e‖ < 1) :
     ∃ θ : ℝ, 0 ≤ θ ∧ θ < 1 ∧ ∀ e, 0 < e → ‖s e‖ ≤ θ := by
   obtain ⟨N, hN⟩ := hs (1 / 2) (by norm_num)

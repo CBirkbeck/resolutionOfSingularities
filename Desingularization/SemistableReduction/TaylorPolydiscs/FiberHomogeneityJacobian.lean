@@ -52,6 +52,7 @@ end
 section
 variable {P : Type u} [NormedField P] {σ : Type} [Fintype σ] [DecidableEq σ]
 
+omit [Fintype σ] [DecidableEq σ] in
 lemma degree_le_order_prod_pow {τ : σ → MvPowerSeries σ P} (hτ : ∀ i, constantCoeff (τ i) = 0) (d : σ →₀ ℕ) :
     (d.degree : ℕ∞) ≤ order (d.prod fun s e => τ s ^ e) := by
   unfold Finsupp.prod

@@ -13,6 +13,7 @@ variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [Perfect
 
 variable (V : PerfectCompleteValuation p O) {n : ℕ} {S : Type w} [CommRing S]
 
+omit [CharP O p] [PerfectRing O p] in
 theorem mk_mem_span_of_mem_span_pair (ξ : WittVector p O) (c : O) {x : WittVector p O}
     (hx : x ∈ Ideal.span ({WittVector.teichmuller p c, ξ} : Set (WittVector p O))) :
     Ideal.Quotient.mk (Ideal.span {ξ}) x ∈

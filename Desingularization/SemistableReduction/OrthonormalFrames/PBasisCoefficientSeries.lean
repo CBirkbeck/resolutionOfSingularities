@@ -16,6 +16,7 @@ def modIndex (K : σ →₀ ℕ) : σ → Fin p := fun a => ⟨K a % p, Nat.mod_
 
 noncomputable def divIndex (p : ℕ) (K : σ →₀ ℕ) : σ →₀ ℕ := Finsupp.equivFunOnFinite.symm (fun a => K a / p)
 
+omit [DecidableEq σ] in
 lemma addMulIndex_apply (J : σ → Fin p) (K : σ →₀ ℕ) (a : σ) : addMulIndex J K a = J a + p * K a := by
   simp [addMulIndex]
 
@@ -47,6 +48,7 @@ variable {F : Type u} [NormedField F] [IsUltrametricDist F] {j : ℕ} {u : Fin j
 
 noncomputable def pBasisCoords (hu : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p u) (c : F) : (Fin j → Fin p) → F := Classical.choose (hu.1 c)
 
+omit [IsUltrametricDist F] in
 lemma eq_sum_basisMonomial_mul_pBasisCoords_pow (hu : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p u) (c : F) : c = ∑ I, basisMonomial u I * pBasisCoords hu c I ^ p :=
   Classical.choose_spec (hu.1 c)
 
@@ -59,6 +61,7 @@ lemma norm_pBasisCoords_pow_le (hu : Desingularization.NonarchimedeanAnalysis.Is
 noncomputable def pBasisCoeffSeries (hu : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p u) (a : MvPowerSeries σ F) (I : Fin j → Fin p) (J : σ → Fin p) :
     MvPowerSeries σ F := fun K => pBasisCoords hu (coeff (addMulIndex J K) a) I
 
+omit [DecidableEq σ] [IsUltrametricDist F] in
 lemma coeff_pBasisCoeffSeries (hu : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p u) (a : MvPowerSeries σ F) (I : Fin j → Fin p) (J : σ → Fin p)
     (K : σ →₀ ℕ) : coeff K (pBasisCoeffSeries hu a I J) = pBasisCoords hu (coeff (addMulIndex J K) a) I := rfl
 
@@ -79,6 +82,7 @@ variable {σ : Type} [Fintype σ] [DecidableEq σ] {p : ℕ} [hp : Fact p.Prime]
   {R : Type u} [NormedCommRing R] [IsUltrametricDist R] [CompleteSpace R] [CharP R p]
   {φ : F →+* R} {w : σ → R}
 
+omit [IsUltrametricDist R] [CompleteSpace R] in
 lemma continuous_frobenius : Continuous (frobenius R p) := by
   convert continuous_pow (M := R) p using 1
   ext x; exact frobenius_def (R := R) (p := p) x

@@ -5,6 +5,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension
 universe u
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] {j : ℕ} {G : TorusGrading k K j}
 
+omit [FaithfulSMul k K] in
 theorem exists_sum_piece_of_mem {A : Subalgebra k K} (hA : G.IsHomogeneous A) {x : K} (hx : x ∈ A) :
     ∃ (s : Finset (Fin j → ℤ)) (c : (Fin j → ℤ) → K), (∀ l, c l ∈ G.pc l ∧ c l ∈ A) ∧ x = ∑ l ∈ s, c l := by
   have h1 := hA (show x ∈ Subalgebra.toSubmodule A from hx)

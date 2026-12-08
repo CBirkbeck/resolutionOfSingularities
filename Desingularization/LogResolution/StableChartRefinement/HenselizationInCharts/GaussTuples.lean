@@ -112,6 +112,7 @@ theorem isGaussVariable_zero_of_isGaussTuple {N : ℕ} {a : Fin (N + 1) → Ω} 
     rw [← map_mul, hcoef i hiT, ← map_mul, mul_comm, ← hFev]; exact hP
   exact le_of_mul_le_mul_right h1 (pos_iff_ne_zero.2 hw0)
 
+omit [Field Ω] in
 theorem range_append {N M : ℕ} (a : Fin N → Ω) (c : Fin M → Ω) :
     Set.range (Fin.append a c) = Set.range a ∪ Set.range c := by
   ext x; constructor
@@ -123,6 +124,7 @@ theorem range_append {N M : ℕ} (a : Fin N → Ω) (c : Fin M → Ω) :
     · exact ⟨Fin.castAdd M j, Fin.append_left a c j⟩
     · exact ⟨Fin.natAdd N j, Fin.append_right a c j⟩
 
+omit [Field Ω] in
 theorem range_snoc {n : ℕ} (v : Fin n → Ω) (l : Ω) :
     Set.range (Fin.snoc v l : Fin (n + 1) → Ω) = insert l (Set.range v) := by
   rw [Fin.snoc_eq_cons_rotate]

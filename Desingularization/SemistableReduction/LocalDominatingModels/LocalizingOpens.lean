@@ -10,6 +10,7 @@ variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 theorem log_sub_log_le_iff_le_exp_mul {α β t : ℝ} (ha : 0 < α) (hb : 0 < β) : Real.log α - Real.log β ≤ t ↔ α ≤ Real.exp t * β := by
   rw [sub_le_iff_le_add, Real.log_le_iff_le_exp ha, Real.exp_add, Real.exp_log hb]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem idealNorm_pos (L : LocalAlgebraInputs k) {A : LocalizedFrame k} {J : Desingularization.LogRegularModels.IdealSheaf k A.K} (hJ : A.F.IsAdmissibleIdeal A.space J) {w : A.Point} (hw : w ∈ A.F.tube A.space) :
     0 < A.idealNorm J w := by
   obtain ⟨R₀, C⟩ := exists_hasUniqueCenter L.resolutionHypotheses_of_logRegularChartProperties hw
@@ -35,6 +36,7 @@ def localizingOpen (A : LocalizedFrame k) (s₂ E a' b' : Desingularization.LogR
   {R ∈ Desingularization.LogRegularModels.normalizedBlowup A.space s₂ | pullback A.space b' R ⊆ Desingularization.LogRegularModels.pullback A.space a' R} ∪
     ({R ∈ Desingularization.LogRegularModels.normalizedBlowup A.space s₂ | IsLogRegular A.uniformizerIdeal R} ∩ {R ∈ Desingularization.LogRegularModels.normalizedBlowup A.space s₂ | IsPrincipalAt (Desingularization.LogRegularModels.pullback A.space E) R})
 
+omit [Desingularization.PerfectBaseField k] in
 theorem mem_tube_singleton_of_hasCenter {A : LocalizedFrame k} {w : A.Point} (hw : w ∈ A.F.tube A.space) {R} (c : w.HasCenter R) : w ∈ A.F.tube {R} :=
   ⟨hw.1, hw.2.1, R, rfl, c⟩
 

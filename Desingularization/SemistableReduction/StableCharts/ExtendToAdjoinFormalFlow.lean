@@ -11,6 +11,7 @@ variable {L : IntermediateField k Ω} {m : ℕ} {b : Fin m → Ω} {r : Fin m �
 theorem mem_henselization_of_mem {F : IntermediateField k Ω} {x : Ω} (hx : x ∈ F) : x ∈ Desingularization.henselization (normValuation Ω) F :=
   ⟨isSeparable_of_mem hx, fun ε hε => ⟨x, hx, by simpa using hε⟩⟩
 
+omit [IsUltrametricDist Ω] in
 theorem hasSum_ite_zero_mul_pow (v Y : Ω) : HasSum (fun e : ℕ => (if e = 0 then v else 0) * Y ^ e) v := by
   convert hasSum_ite_eq 0 v using 1
   funext e; split_ifs with h <;> simp [h]

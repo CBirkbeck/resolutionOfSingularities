@@ -49,6 +49,7 @@ theorem exists_sum_mem_piece_eq_of_isHomogeneous (G : TorusGrading Λ K j) {A : 
 noncomputable def evalHom (A : Subalgebra Λ K) {e : ℕ} (z : Fin e → K') : MvPolynomial (Fin e) A →+* K' :=
   eval₂Hom ((algebraMap K K').comp (A.val : A →+* K)) z
 
+omit [Algebra Λ K'] [IsScalarTower Λ K K'] in
 theorem evalHom_eq_sum (A : Subalgebra Λ K) {e : ℕ} (z : Fin e → K') (y : MvPolynomial (Fin e) A) :
     evalHom A z y = ∑ μ ∈ y.support, algebraMap K K' ((y.coeff μ : A) : K) * ∏ i, z i ^ μ i := by
   rw [evalHom, coe_eval₂Hom, eval₂_eq']; rfl

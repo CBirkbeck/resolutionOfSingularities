@@ -9,6 +9,7 @@ namespace FiberRestriction
 section
 variable {M : Type u} [NormedField M] [IsUltrametricDist M]
 
+omit [IsUltrametricDist M] in
 lemma mul_mem_span (K' : Subfield M) (c : K') {x : M} {S : Set M}
     (hx : x ∈ Submodule.span K' S) : (c : M) * x ∈ Submodule.span K' S := by
   have h := Submodule.smul_mem _ c hx

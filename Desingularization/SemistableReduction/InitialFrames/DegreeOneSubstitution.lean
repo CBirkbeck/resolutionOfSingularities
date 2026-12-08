@@ -30,6 +30,7 @@ lemma exists_eq_single_of_degree_eq_one {σ : Type} (F : σ →₀ ℕ) (h : F.d
 
 variable {σ τ : Type} [Fintype σ] [DecidableEq σ] [DecidableEq τ] {R : Type u} [NormedField R]
 
+omit [Fintype σ] in
 lemma supp_mul_degree_prod_pow (d : ℕ) (γ : σ → MvPowerSeries τ R) (hγ : ∀ b, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast d (γ b)) (I : σ →₀ ℕ) :
     Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast (d * I.degree) (I.prod fun s e => γ s ^ e) := by
   classical

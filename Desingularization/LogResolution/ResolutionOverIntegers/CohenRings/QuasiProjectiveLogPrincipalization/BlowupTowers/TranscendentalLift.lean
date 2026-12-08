@@ -54,6 +54,7 @@ variable {Q T cT}
 theorem mem_liftedSupport_iff {f : K₂} : f ∈ liftedSupport Q T cT ↔ ∃ a b : Polynomial Q.R, polynomialEvalUntilt Q cT b ≠ 0 ∧ f * polynomialToField Q.R T b = polynomialToField Q.R T a :=
   Iff.rfl
 
+omit [IsDomain (UntiltRing Vp Q.ξ)] in
 theorem polynomialEvalUntilt_mul_eq_of_eq_ratio (hT : Transcendental K T) {f : K₂} {a b a' b' : Polynomial Q.R}
     (h : f * polynomialToField Q.R T b = polynomialToField Q.R T a) (h' : f * polynomialToField Q.R T b' = polynomialToField Q.R T a') :
     polynomialEvalUntilt Q cT a * polynomialEvalUntilt Q cT b' = polynomialEvalUntilt Q cT a' * polynomialEvalUntilt Q cT b := by

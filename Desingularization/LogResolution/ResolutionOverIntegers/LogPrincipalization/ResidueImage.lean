@@ -10,6 +10,7 @@ variable {Λ : Type u} [CommRing Λ] [IsDomain Λ] {N : ℕ} {K : Type u} [Field
 
 noncomputable def residueImage (R : Subalgebra Λ (PolynomialFractionField Λ N)) : Subalgebra Λ K := (R.comap (localizationAtKernel s).val).map (residueAlgHom s)
 
+omit [FaithfulSMul Λ K] in
 theorem mem_residueImage {R : Subalgebra Λ (PolynomialFractionField Λ N)} {z : K} : z ∈ residueImage s R ↔ ∃ x ∈ R, x ∈ localizationAtKernel s ∧ residue s x = z := by
   simp only [residueImage, Subalgebra.mem_map, Subalgebra.mem_comap]
   constructor
@@ -57,9 +58,11 @@ theorem residueImage_mem_spec (hB : ChartAxioms Λ) {A : Subalgebra Λ (Polynomi
     have hbU' := (isUnitIn_residueImage_iff s hRη hloc (hle hb)).1 hbU
     exact ⟨residue s a, h.2.1 a ha, residue s b, h.2.1 b hb, hbU', (residue_div s (h.1 ha) (h.1 hb) hbU'.2.1).2⟩
 
+omit [IsDomain Λ] in
 theorem isUnitIn_one {L : Type u} [Field L] [Algebra Λ L] (R : Subalgebra Λ L) : IsUnitIn R 1 :=
   ⟨R.one_mem, one_ne_zero, by simp⟩
 
+omit [IsDomain Λ] in
 theorem isUnitIn_mul {L : Type u} [Field L] [Algebra Λ L] {R : Subalgebra Λ L} {x y : L} (hx : IsUnitIn R x)
     (hy : IsUnitIn R y) : IsUnitIn R (x * y) := by
   refine ⟨R.mul_mem hx.1 hy.1, mul_ne_zero hx.2.1 hy.2.1, ?_⟩

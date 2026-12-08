@@ -40,6 +40,7 @@ def _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis
     WindowHypotheses (p := p) D.X2.F (RadiusTorsorTower.IsTorsorEquivariant D V tb) (normalizedBlowup (radiusTorsor (T.X' i).F Vb r₀ D.Tt) m) (principalIdeal D.Tt) r₀ ∧
     D.X2.F.IsAdmissibleIdeal D.X2.F.X J ∧ IsOpenSubspace (normalizedBlowup (radiusTorsor (T.X' i).F Vb r₀ D.Tt) m) (normalizedBlowup D.X2.F.X J)
 
+omit [IsLocalRing k] [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.LogGeometryFoundations k] [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.RadiusTorsorAtLevel.TorsorPullbackAxioms k] [FaithfulSMul k K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.RadiusTorsorAtLevel.RegularLogResolutionOfTorsor.isAdmissibleIdeal_of_isStableOnCube {J : IdealSheaf k (T.Kf i)} (h : IsStableOnCube V tb B T i J) : (T.X' i).F.IsAdmissibleIdeal (T.X' i).F.X J :=
   ⟨h.1, h.2.1, h.2.2.1⟩
 
@@ -55,6 +56,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   obtain ⟨W, ⟨J, hJ, rfl⟩, hWo⟩ := hd.1
   exact ⟨m, J, h1, h2, h3, hd, hw, hJ, hWo⟩
 
+omit [IsLocalRing k] [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.LogGeometryFoundations k] [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.RadiusTorsorAtLevel.TorsorPullbackAxioms k] [FaithfulSMul k K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.RadiusTorsorAtLevel.RegularLogResolutionOfTorsor.forget_isEquivariant {Vb : PointSpace k (T.Kf i)} (h : IsSncDomain (T.X' i).F (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsEquivariant V tb (some B.N) (T.X' i)) Vb) :
     IsSncDomain (T.X' i).F (fun _ => True) Vb := ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1, trivial⟩
 
@@ -70,6 +72,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   obtain ⟨R, hR, hcR⟩ := hc
   exact exists_center_mem_normalizedBlowup hW hWo hinv hO.1 hO.2.1 hO.2.2.1 hw hR hcR
 
+omit [IsLocalRing k] [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.LogGeometryFoundations k] [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.RadiusTorsorAtLevel.TorsorPullbackAxioms k] [FaithfulSMul k K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.RadiusTorsorAtLevel.RegularLogResolutionOfTorsor.pullback_congr {W : PointSpace k D.K₂} {Y Y' : IdealSheaf k D.K₂} (h : ∀ R ∈ W, Y R = Y' R) (S : Subalgebra k D.K₂) :
     pullback W Y S = pullback W Y' S := by
   unfold pullback; congr 1; ext f
@@ -117,6 +120,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   rw [hlev Q hPQ.2.1, hlev P hPQ.1]
   exact hUp.2.2.2.2 P hP0 Q hm
 
+omit [IsLocalRing k] [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.LogGeometryFoundations k] [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.RadiusTorsorAtLevel.TorsorPullbackAxioms k] [FaithfulSMul k K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.RadiusTorsorAtLevel.RegularLogResolutionOfTorsor.properties_of_isRegularLogResolutionOfTorsor {Vb : PointSpace k (T.Kf i)} {m J : IdealSheaf k D.K₂} (h : IsRegularLogResolutionOfTorsor (V := V) (tb := tb) D Vb m J) :
     D.X2.F.IsAdmissibleIdeal D.X2.F.X J ∧ IsOpenSubspace (normalizedBlowup (radiusTorsor (T.X' i).F Vb r₀ D.Tt) m) (normalizedBlowup D.X2.F.X J) ∧
       (normalizedBlowup (radiusTorsor (T.X' i).F Vb r₀ D.Tt) m).Nonempty ∧ D.X2.F.G.IsCoveredByHomogeneousCharts (normalizedBlowup (radiusTorsor (T.X' i).F Vb r₀ D.Tt) m) ∧

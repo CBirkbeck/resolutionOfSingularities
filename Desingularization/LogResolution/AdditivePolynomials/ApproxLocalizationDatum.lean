@@ -22,6 +22,7 @@ lemma isRestrictedSeriesLE_extendToLocalization_sub_of_isFracApprox (h : IsAppro
   rw [extendToLocalization, dite_eq_left hex]
   exact isRestrictedSeriesLE_sub_of_isFracApprox h.ph h.fC h.f1 h.G h.hE h.hE1.le hex.choose_spec.choose_spec ha hy
 
+omit [IsUltrametricDist P] in
 lemma exists_isFracApprox (h : IsApproxLocalizationDatum N K' C φ₁ ε f E) {y : P}
     (hA : y ∈ closure {y | ∃ (x : C) (e : ℕ), y = x / f ^ e}) : ∃ x e, IsFracApprox C f E y x e := by
   obtain ⟨b, ⟨x, e, rfl⟩, hd⟩ := Metric.mem_closure_iff.1 hA E h.hE0

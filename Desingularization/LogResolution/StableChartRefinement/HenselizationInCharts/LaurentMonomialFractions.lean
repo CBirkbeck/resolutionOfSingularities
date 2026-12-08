@@ -59,6 +59,7 @@ noncomputable def evalFraction (s : Ω) : Ω :=
 
 variable {π}
 
+omit [IsUltrametricDist Ω] in
 theorem coe_ne_zero_of_apply_ne_zero {b : R} (hb : π b ≠ 0) : (b : Ω) ≠ 0 := by
   intro h; apply hb; rw [show b = 0 from Subtype.ext h, map_zero]
 
@@ -75,6 +76,7 @@ theorem evalFraction_eq_of_eq_div {s : Ω} {a b : R} (hb : π b ≠ 0) (hs : s =
   rw [map_mul, map_mul] at h3
   rw [div_eq_div_iff hb' hb]; exact h3.symm
 
+omit [IsUltrametricDist Ω] in
 theorem isFractionDefinedAt_coe (r : R) : IsFractionDefinedAt π r := ⟨r, 1, by rw [map_one]; exact one_ne_zero, by simp⟩
 
 theorem evalFraction_coe (r : R) : evalFraction π r = π r := by
@@ -119,6 +121,7 @@ end IntegralFractions
 namespace IntegralFractions
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 
+omit [IsUltrametricDist Ω] in
 theorem prod_zpow_eq_div {r : ℕ} (z : Fin r → Ω) (hz : ∀ j, z j ≠ 0) (a : Fin r → ℤ) :
     ∏ j, z j ^ a j = (∏ j, z j ^ (a j).toNat) / ∏ j, z j ^ (-a j).toNat := by
   rw [← Finset.prod_div_distrib]

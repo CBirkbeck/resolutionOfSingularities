@@ -12,6 +12,7 @@ def IsBoundedFamily (x : ∀ a, H a) : Prop := ∃ C : ℝ, ∀ a, ‖x a‖ ≤
 
 noncomputable def ultralimitNorm (x : ∀ a, H a) : ℝ := limUnder (U : Filter ι) (fun a => ‖x a‖)
 
+omit [∀ a, IsUltrametricDist (H a)] in
 lemma tendsto_norm_ultralimitNorm {x : ∀ a, H a} (hx : IsBoundedFamily x) :
     Tendsto (fun a => ‖x a‖) U (𝓝 (ultralimitNorm U x)) := by
   apply tendsto_nhds_limUnder
@@ -26,10 +27,13 @@ lemma ultralimitNorm_eq_of_tendsto {x : ∀ a, H a} (hx : IsBoundedFamily x) {b 
     (h : Tendsto (fun a => ‖x a‖) U (𝓝 b)) : ultralimitNorm U x = b :=
   tendsto_nhds_unique (tendsto_norm_ultralimitNorm U hx) h
 
+omit [∀ a, IsUltrametricDist (H a)] in
 lemma isBoundedFamily_zero : IsBoundedFamily (0 : ∀ a, H a) := ⟨0, fun a => by simp⟩
 
+omit [∀ a, IsUltrametricDist (H a)] in
 lemma isBoundedFamily_one : IsBoundedFamily (1 : ∀ a, H a) := ⟨1, fun a => by simp⟩
 
+omit [∀ a, IsUltrametricDist (H a)] in
 lemma isBoundedFamily_neg {x : ∀ a, H a} (hx : IsBoundedFamily x) : IsBoundedFamily (-x) := by
   obtain ⟨C, hC⟩ := hx
   exact ⟨C, fun a => by rw [Pi.neg_apply, norm_neg]; exact hC a⟩
@@ -41,6 +45,7 @@ lemma isBoundedFamily_add {x y : ∀ a, H a} (hx : IsBoundedFamily x) (hy : IsBo
   rw [Pi.add_apply]
   exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le_max (hC a) (hD a))
 
+omit [∀ a, IsUltrametricDist (H a)] in
 lemma isBoundedFamily_mul {x y : ∀ a, H a} (hx : IsBoundedFamily x) (hy : IsBoundedFamily y) : IsBoundedFamily (x * y) := by
   obtain ⟨C, hC⟩ := hx
   obtain ⟨D, hD⟩ := hy

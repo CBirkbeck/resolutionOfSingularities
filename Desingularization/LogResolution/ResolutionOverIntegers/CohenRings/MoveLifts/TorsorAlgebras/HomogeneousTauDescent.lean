@@ -43,6 +43,7 @@ theorem chartProjection_X (C : Desingularization.LogResolution.ExistenceOfResolu
     projection p C r' (algebraMap _ (TorsorCoordRing p C r') (X v : MvPolynomial (Fin n ⊕ Fin r') (QuotientPMonomial p C))) = varImage p C r' v := by
   simp [chartProjection_algebraMap, projectionPolyHom]
 
+omit [Fact (Nat.Prime p)] in
 theorem unitCoordinateLift_sumMap_val (C : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S) (r' : ℕ) (v : ↥C.xs ⊕ Fin r') :
     varImage p C r' (Sum.map Subtype.val id v) = torsorVar p C C.xs r' v := by
   rcases v with i | e
@@ -57,6 +58,7 @@ theorem chartSection_ofBase (C : Desingularization.LogResolution.ExistenceOfReso
     sectionHom p C r' (ofChartRing p C C.xs r' s) = Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.ofChartRing (p := p) (r' := r') C s := by
   simp [chartSection_algebraMap, sectionPolyHom]
 
+omit [Fact (Nat.Prime p)] in
 theorem isUnit_unitCoordinate (C : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S) (r' : ℕ) (v : ↥C.xs ⊕ Fin r') : IsUnit (torsorVar p C C.xs r' v) := by
   refine isUnit_of_dvd_unit ?_ (IsLocalization.Away.algebraMap_isUnit (torsorDenominator p C C.xs r'))
   apply map_dvd

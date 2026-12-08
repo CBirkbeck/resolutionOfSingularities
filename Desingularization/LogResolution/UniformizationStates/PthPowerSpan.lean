@@ -14,6 +14,7 @@ def pthPowerSpan : Set M := {x | ∃ a : (σ → Fin p) → M, (∀ I, a I ∈ F
 
 variable {F0 w}
 
+omit [CharP M p] in
 lemma zero_mem_pthPowerSpan : (0 : M) ∈ pthPowerSpan (p := p) F0 w :=
   ⟨fun _ => 0, fun _ => F0.zero_mem, by simp [zero_pow hp.out.ne_zero]⟩
 
@@ -26,6 +27,7 @@ lemma add_mem_pthPowerSpan {x y : M} (hx : x ∈ pthPowerSpan (p := p) F0 w) (hy
   refine Finset.sum_congr rfl fun I _ => ?_
   simp only [Pi.add_apply, add_pow_char]; ring
 
+omit [CharP M p] in
 lemma mul_pow_mem_pthPowerSpan {x c : M} (hx : x ∈ pthPowerSpan (p := p) F0 w) (hc : c ∈ F0) :
     x * c ^ p ∈ pthPowerSpan (p := p) F0 w := by
   obtain ⟨a, ha, rfl⟩ := hx
@@ -34,6 +36,7 @@ lemma mul_pow_mem_pthPowerSpan {x c : M} (hx : x ∈ pthPowerSpan (p := p) F0 w)
   refine Finset.sum_congr rfl fun I _ => ?_
   rw [mul_pow]; ring
 
+omit [CharP M p] in
 lemma restrictedMonomial_mul_pow_mem_pthPowerSpan (I : σ → Fin p) {c : M} (hc : c ∈ F0) : restrictedMonomial w I * c ^ p ∈ pthPowerSpan (p := p) F0 w := by
   refine ⟨fun J => if J = I then c else 0, fun J => ?_, ?_⟩
   · dsimp only; split_ifs; exacts [hc, F0.zero_mem]
@@ -76,6 +79,7 @@ lemma pow_mem_pthPowerSpan (hw : ∀ m, w m ∈ F0) {x : M} (hx : x ∈ pthPower
   | zero => simpa using one_mem_pthPowerSpan (p := p) hw
   | succ n ih => rw [pow_succ]; exact mul_mem_pthPowerSpan hw ih hx
 
+omit [CharP M p] in
 lemma mem_of_mem_pthPowerSpan (hw : ∀ m, w m ∈ F0) {x : M} (hx : x ∈ pthPowerSpan (p := p) F0 w) : x ∈ F0 := by
   obtain ⟨a, ha, rfl⟩ := hx
   exact F0.sum_mem fun I _ => F0.mul_mem (F0.prod_mem fun m _ => F0.pow_mem (hw m) _)

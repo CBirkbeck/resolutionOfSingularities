@@ -11,6 +11,7 @@ variable {Q : Type u} [NormedField Q] [IsUltrametricDist Q] {n J : ℕ}
 noncomputable def dropEmptyVars (F : MvPowerSeries (Fin n ⊕ Fin 0) Q) : MvPowerSeries (Fin n) Q :=
   subst (Sum.elim (fun a => (X a : MvPowerSeries (Fin n) Q)) Fin.elim0) F
 
+omit [IsUltrametricDist Q] in
 lemma sumElim_X_finZeroElim_eq_X_comp : (Sum.elim (fun a => (X a : MvPowerSeries (Fin n) Q)) Fin.elim0) =
     (X ∘ (Sum.elim id Fin.elim0 : Fin n ⊕ Fin 0 → Fin n)) := by
   funext v; rcases v with a | a
@@ -45,6 +46,7 @@ end
 section
 variable {Q : Type u} [NormedField Q] [IsUltrametricDist Q] {n J : ℕ}
 
+omit [IsUltrametricDist Q] in
 lemma hasSubst_sumElim_X_finZeroElim : HasSubst (Sum.elim (fun a => (X a : MvPowerSeries (Fin n) Q)) Fin.elim0) :=
   hasSubst_of_constantCoeff_zero fun (v : Fin n ⊕ Fin 0) => by
     rcases v with a | a
@@ -91,6 +93,7 @@ lemma taylorSubstNegLast_eq_subst_negNoneSubst (Sy : Fin J → MvPowerSeries (Fi
     · simp only [Sum.elim_inl]; rw [subst_X (HasSubst.X_comp _)]; rfl
     · exact a.elim0
 
+omit [IsUltrametricDist Q] in
 lemma constantCoeff_taylorSubstNegLast {Sy : Fin J → MvPowerSeries (Fin n ⊕ Fin 0) Q} (hS0 : ∀ l, constantCoeff (Sy l) = 0)
     (o : Option (Fin J)) : constantCoeff (taylorSubstNegLast Sy o) = 0 := by
   cases o with

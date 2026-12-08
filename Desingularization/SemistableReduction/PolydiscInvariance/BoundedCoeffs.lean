@@ -14,6 +14,7 @@ theorem radiusPow_one {σ : Type} (d : σ →₀ ℕ) : radiusPow (fun _ => (1 :
 section
 variable {η : Desingularization.LogRegularModels.SeminormPoint k K} {P : K →ₐ[k] Ω}
 
+omit [IsUltrametricDist Ω] in
 theorem toFun_eq_norm (hP : IsIsometricEmbedding η P) (f : K) : η.v f = ‖P f‖ := (hP.2 f).symm
 
 theorem toFun_zero_of_isIsometricEmbedding (hP : IsIsometricEmbedding η P) : η.v 0 = 0 := by rw [toFun_eq_norm hP]; simp

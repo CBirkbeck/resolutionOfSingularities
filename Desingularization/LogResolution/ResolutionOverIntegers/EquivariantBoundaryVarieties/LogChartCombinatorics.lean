@@ -53,6 +53,7 @@ section
 variable {k : Type u} [CommRing k] {K : Type u} [Field K] [Algebra k K] [FaithfulSMul k K] {X : PointSpace k K} {π₀ : IdealSheaf k K} {T : EtaleChartStructure k}
   {V : PointSpace k K} {η : Subalgebra k K}
 
+omit [FaithfulSMul k K] in
 theorem laurentMonomial_mem_nonUnitsIn_of_ne_zero {R : Subalgebra k K} {πR : Set K} (C : LogCoordinates R πR) {a : Fin C.r → ℤ} (ha : a ∈ C.Q)
     (h0 : a ≠ 0) : laurentMonomial C.e a ∈ nonUnitsIn R := by
   rw [C.maxl]; exact Submodule.subset_span (Or.inl ⟨a, ha, h0, rfl⟩)

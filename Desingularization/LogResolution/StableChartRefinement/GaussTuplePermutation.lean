@@ -10,6 +10,7 @@ namespace Approximation
 variable {k : Type u} [Field k] {Ω : Type u} [Field Ω] [Algebra k Ω] {w : Valuation Ω ℝ≥0}
   {K : IntermediateField k Ω}
 
+omit [Field Ω] in
 theorem range_fin_append {N M : ℕ} (a : Fin N → Ω) (c : Fin M → Ω) :
     Set.range (Fin.append a c) = Set.range a ∪ Set.range c := by
   ext x

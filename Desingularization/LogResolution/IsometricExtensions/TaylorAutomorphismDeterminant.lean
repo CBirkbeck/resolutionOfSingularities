@@ -18,6 +18,7 @@ lemma norm_det_le_one_of_norm_entry_le_one {j : ℕ} {E : Type u} [NormedField E
 variable {p : ℕ} [hp : Fact p.Prime] {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P]
   [CharP P p] {G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p j P}
 
+omit [IsUltrametricDist P] [CharP P p] in
 lemma coeff_single_one_sub_C (b : Fin j) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j G.E) (c : G.E) :
     coeff (Finsupp.single b 1) (f - C c) = coeff (Finsupp.single b 1) f := by
   rw [map_sub, coeff_C, ite_eq_right (Finsupp.single_ne_zero.2 one_ne_zero), sub_zero]

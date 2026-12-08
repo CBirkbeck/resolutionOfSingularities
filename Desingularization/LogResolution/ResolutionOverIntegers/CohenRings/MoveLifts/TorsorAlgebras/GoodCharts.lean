@@ -102,6 +102,7 @@ theorem pullback_boundaryIdeal_eq (FV : EquivariantBoundaryVariety Λ KV l) (F�
   rw [hX, hπ]
   exact pullback_pullback hR
 
+omit [Fact (Nat.Prime p)] in
 theorem exists_isGoodChart_of_one_not_mem_pullback {kb : Type u} [CommRing kb] (red : Λ →+* kb) (FV : EquivariantBoundaryVariety Λ KV l) (F₀ : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.InvertibleBoundaryVariety Λ K₀ 0 p t) (N : ℕ) (X' : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.FrameOverBase F₀.toEquivariantBoundaryVariety l KV)
     (V : PointSpace Λ KV) (hX : FV.X = V) (hG : FV.G = X'.F.G) (hπ : FV.π = pullback X'.F.X X'.F.π)
     (hNaturalChartsCoverBoundary : NaturalChartsCoverBoundaryWithWeightZero p F₀ N X' V) :

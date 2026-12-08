@@ -11,11 +11,13 @@ variable {p : ℕ} [Fact p.Prime] {σ : Type} [Fintype σ] [DecidableEq σ] {R :
 
 noncomputable def exponentFinsupp {q : ℕ} (J : σ → Fin q) : σ →₀ ℕ := Finsupp.equivFunOnFinite.symm fun i => (J i : ℕ)
 
+omit [DecidableEq σ] in
 lemma exponentFinsupp_apply {q : ℕ} (J : σ → Fin q) (i : σ) : exponentFinsupp J i = J i := by simp [exponentFinsupp]
 
 noncomputable def rootComponent (q : ℕ) (root : R → R) (f : MvPowerSeries σ R) {q' : ℕ} (J : σ → Fin q') :
     MvPowerSeries σ R := fun K => root (coeff (exponentFinsupp J + q • K) f)
 
+omit [Fact (Nat.Prime p)] [CharP R p] in
 lemma exists_pow_char_pow_eq_of_exists_pow_eq (hroot : ∀ x : R, ∃ y, y ^ p = x) (N : ℕ) : ∀ x : R, ∃ y, y ^ p ^ N = x := by
   induction N with
   | zero => exact fun x => ⟨x, by simp⟩
@@ -73,6 +75,7 @@ lemma norm_le_max_one_of_pow_eq {q : ℕ} (hq : q ≠ 0) {x y : R} (h : y ^ q = 
     rw [← h, norm_pow]
     exact (le_self_pow₀ hy.le hq).trans (le_max_right _ _)
 
+omit [DecidableEq σ] in
 lemma hasBoundedCoeffs_rootComponent {q : ℕ} (hq : q ≠ 0) (root : R → R) (hroot : ∀ x, root x ^ q = x) {f : MvPowerSeries σ R}
     (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) {q' : ℕ} (J : σ → Fin q') : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (rootComponent q root f J) := by
   obtain ⟨C, hC⟩ := hf
@@ -80,6 +83,7 @@ lemma hasBoundedCoeffs_rootComponent {q : ℕ} (hq : q ≠ 0) (root : R → R) (
   rw [coeff_apply]
   exact (norm_le_max_one_of_pow_eq hq (hroot _)).trans (max_le_max le_rfl (hC _))
 
+omit [Fintype σ] in
 lemma hasBoundedCoeffs_monomial (J : σ →₀ ℕ) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (monomial J (1 : R)) := by
   classical
   refine ⟨1, fun K => ?_⟩
@@ -95,6 +99,7 @@ section
 variable {p : ℕ} [Fact p.Prime] {σ : Type} [Fintype σ] [DecidableEq σ] {R : Type u} [NormedField R]
   [CharP R p]
 
+omit [DecidableEq σ] in
 lemma coeff_hasseDeriv (I M : σ →₀ ℕ) (f : MvPowerSeries σ R) :
     coeff M (Desingularization.LogResolution.DeckTransformations.hasseDeriv I f) = (∏ s, (((M s + I s).choose (I s) : ℕ) : R)) * coeff (M + I) f := rfl
 

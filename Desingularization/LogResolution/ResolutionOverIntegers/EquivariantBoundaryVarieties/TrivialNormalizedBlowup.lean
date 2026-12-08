@@ -5,6 +5,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Desing
 universe u
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem exists_isNormalAffineChart_mem_spec_subset {W : PointSpace k K} (hW : IsNormalVariety W) {R : Subalgebra k K} (hR : R ∈ W) :
     ∃ A, IsNormalAffineChart A ∧ R ∈ spec A ∧ spec A ⊆ W := by
   obtain ⟨⟨s, -, -, hs, rfl⟩, -⟩ := hW
@@ -16,11 +17,13 @@ theorem isChartPoint_of_mem {V : PointSpace k K} (hV : IsNormalVariety V) {R : S
   obtain ⟨A, hA, hRA, -⟩ := exists_isNormalAffineChart_mem_spec_subset hV hR
   exact ⟨A, hA, hRA⟩
 
+omit [FaithfulSMul k K] in
 theorem le_of_mem_spec {A R : Subalgebra k K} (h : R ∈ spec A) : A ≤ R := by
   obtain ⟨p, -, rfl⟩ := h
   intro x hx
   exact Algebra.subset_adjoin (Or.inl hx)
 
+omit [FaithfulSMul k K] in
 theorem spanIn_subset_of_subset {R : Subalgebra k K} {S : Set K} (h : S ⊆ R) : spanIn R S ⊆ R := by
   intro x hx
   unfold spanIn at hx
@@ -32,6 +35,7 @@ theorem spanIn_subset_of_subset {R : Subalgebra k K} {S : Set K} (h : S ⊆ R) :
     rw [Subalgebra.smul_def, smul_eq_mul]
     exact R.mul_mem a.2 hx
 
+omit [FaithfulSMul k K] in
 theorem spanIn_singleton_one (R : Subalgebra k K) : spanIn R {(1:K)} = (R : Set K) := by
   ext x
   simp only [spanIn, SetLike.mem_coe, Submodule.mem_span_singleton]
@@ -68,6 +72,7 @@ theorem isCoherentIdeal_unitIdeal (W : PointSpace k K) : IsCoherentIdeal W (unit
   rw [Set.mem_singleton_iff.mp hx]
   exact A.one_mem
 
+omit [FaithfulSMul k K] in
 theorem mem_spanIn_of_one_mem {R : Subalgebra k K} {S : Set K} (h1 : (1:K) ∈ spanIn R S) {x : K} (hx : x ∈ R) :
     x ∈ spanIn R S := by
   have : x = (⟨x, hx⟩ : R) • (1:K) := by rw [Subalgebra.smul_def, smul_eq_mul, mul_one]
@@ -142,6 +147,7 @@ theorem mem_normalizedBlowup_of_one_mem (hN : NormalizedBlowupProperties k) {V :
   intro x hx
   exact mem_spanIn_of_one_mem h1 hx
 
+omit [FaithfulSMul k K] in
 theorem exists_dominates_of_mem_normalizedBlowup {V : PointSpace k K} {J : IdealSheaf k K} {R' : Subalgebra k K} (h : R' ∈ normalizedBlowup V J) :
     ∃ R ∈ V, Dominates R' R := by
   obtain ⟨R, hR, -, -, -, -, -, -, hdom⟩ := h
@@ -155,9 +161,11 @@ theorem isLocalSubalgebra_of_mem_normalizedBlowup (hB : ChartAxioms k) {V : Poin
 noncomputable def orderLatticeOfComponents (π : IdealSheaf k K) (S : Set (Subalgebra k K)) (M : Set K) : AddSubgroup (S → ℤ) :=
   AddSubgroup.closure ((fun m (ξ : S) => ord π ξ.1 m) '' M)
 
+omit [FaithfulSMul k K] in
 theorem monomialLattice_eq_orderLatticeOfComponents (V : PointSpace k K) (π : IdealSheaf k K) (R : Subalgebra k K) :
     monomialLattice V π R = orderLatticeOfComponents π (components V π R) (boundaryMonoid π R) := rfl
 
+omit [FaithfulSMul k K] in
 theorem orderLatticeOfComponents_le_of_ord_eq {π : IdealSheaf k K} {S : Set (Subalgebra k K)} {M M' : Set K}
     (h : ∀ m' ∈ M', ∃ m ∈ M, ∀ ξ ∈ S, ord π ξ m' = ord π ξ m) : orderLatticeOfComponents π S M' ≤ orderLatticeOfComponents π S M := by
   rw [orderLatticeOfComponents, AddSubgroup.closure_le]

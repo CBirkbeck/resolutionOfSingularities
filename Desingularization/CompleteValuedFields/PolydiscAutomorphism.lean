@@ -16,6 +16,7 @@ lemma exists_isAdmissibleSubst_of_isPolydiscAutomorphism {τ : Fin j → Polydis
   obtain ⟨ρ, h0, h1, h⟩ := exists_lt_one_forall_norm_le (a := fun m => constantCoeff (τ m)) fun m => (hτ.1 m).2
   exact ⟨ρ, h0, h1, fun m => ⟨(hτ.1 m).1, h m⟩⟩
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma isPolydiscAutomorphism_of_isAdmissibleSubst {ρ : ℝ} (hρ1 : ρ < 1) {τ : Fin j → Polydisc.PolydiscSeries j P} (hτ : IsAdmissibleSubst ρ τ)
     (hj : ‖constantCoeff (Polydisc.jacobian τ)‖ = 1) : Polydisc.IsPolydiscAutomorphism τ :=
   ⟨fun m => ⟨(hτ m).1, (hτ m).2.trans_lt hρ1⟩, hj⟩

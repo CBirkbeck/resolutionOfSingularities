@@ -11,6 +11,7 @@ variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [Alg
   [IsUltrametricDist P] {p : ℕ} {η : K →ₐ[k] P} {n : ℕ} {t : Fin n → K} {j : ℕ} {hj : j ≤ n}
   {κ : QuotientKind} [CharP k p] [Fact p.Prime] {Y : DescentLevel p η t j hj κ}
 
+omit [CharP k p] [Fact (Nat.Prime p)] in
 lemma exists_trivialOnGraded_extension (E : BigIsometricExtension k P) (ψ : Y.KKj →+* E.Q) {ρ : ℝ} (hρ1 : ρ < 1)
     (hψ : ∀ y, ‖ψ y - E.i y‖ ≤ ρ * ‖y‖)
     (hk : ∀ (c : k) (hc : algebraMap k P c ∈ Y.KKj), ψ ⟨_, hc⟩ = algebraMap k E.Q c) :
@@ -76,6 +77,7 @@ noncomputable def conjugateShift (m : Fin j) : E.Q := σ (E.i (Y.uj m)) - E.i (Y
 variable (hσ : IsIsometryFixing (E.i '' Y.T.K') σ)
 include D hσ
 
+omit [CompleteSpace E.Q] in
 lemma norm_conjugateShift_le (m : Fin j) : ‖conjugateShift (Y := Y) E σ m‖ ≤ uniformConst D :=
   (norm_sub_le_uniformConst_mul_of_mem_coeffField D E σ hσ (Y.uj m).2).trans (mul_le_of_le_one_right (uniformConst_nonneg D) (norm_coeffCoords_le_one m))
 

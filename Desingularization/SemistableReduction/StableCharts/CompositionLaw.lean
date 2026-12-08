@@ -12,6 +12,7 @@ def CompositionLawAt (τ : K →ₐ[k] PowerSeries K) (c : K) (x : K) : Prop :=
   ∀ e₁ e₂, powerSeriesCoeff τ e₂ (PowerSeries.coeff e₁ (τ x)) =
     ∑ e ∈ Finset.range (e₁ + e₂ + 1), powerSeriesCoeff τ e x * groupLawCoeff (c : Ω) e e₁ e₂
 
+omit [IsUltrametricDist Ω] in
 theorem powerSeriesCoeff_of_eq_C (τ : K →ₐ[k] PowerSeries K) {z : K} (hz : τ z = PowerSeries.C z) (e : ℕ) :
     powerSeriesCoeff τ e z = if e = 0 then (z : Ω) else 0 := by
   simp only [powerSeriesCoeff, hz, PowerSeries.coeff_C]

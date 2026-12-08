@@ -45,6 +45,7 @@ def IntegralSpanCoeffBound {σ : Type} (S : Set (MvPowerSeries σ P)) (x : σ �
   (∀ l, x l ∈ Submodule.span P S ∧ CoeffNormLeOne (x l)) ∧
     ∀ (G : MvPolynomial σ P) I, ∃ I', ‖G.coeff I‖ ≤ ‖coeff I' (MvPolynomial.aeval x G)‖
 
+omit [IsUltrametricDist P] in
 theorem integralSpanCoeffBound_rename {σ τ : Type} (e : σ ≃ τ) {S : Set (MvPowerSeries τ P)}
     {y : τ → MvPowerSeries τ P} (hy : IntegralSpanCoeffBound S y) :
     IntegralSpanCoeffBound (rename e.symm '' S) (fun l => rename e.symm (y (e l))) := by

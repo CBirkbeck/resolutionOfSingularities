@@ -7,6 +7,7 @@ open Desingularization.SemistableReduction.AlgClosedValuedFields Desingularizati
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P] {j : ℕ}
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma powerSeries_subst_X (f : PowerSeries P) : PowerSeries.subst (PowerSeries.X : PowerSeries P) f = f := by
   show MvPowerSeries.subst (fun _ : Unit => (MvPowerSeries.X () : MvPowerSeries Unit P)) f = f
   rw [show (fun _ : Unit => (MvPowerSeries.X () : MvPowerSeries Unit P)) = MvPowerSeries.X from
@@ -48,6 +49,7 @@ theorem isLeafDisc_of_isUniversalLeafOnDisc {F : Fin j → Desingularization.Non
   rw [e1, e2, e3, e4] at H
   exact H
 
+omit [CompleteSpace P] in
 theorem isLeafDisc_subst_of_subst_inverse {F v d : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} {U u : Fin j → PowerSeries P} {A : PowerSeries P}
     (hv0 : ∀ m, constantCoeff (v m) = 0) (hvI : ∀ m, CoeffsNormLeOne (v m)) (hd0 : ∀ m, constantCoeff (d m) = 0)
     (hdI : ∀ m, CoeffsNormLeOne (d m)) (hvd : ∀ m, subst v (d m) = X m) (hdv : ∀ m, subst d (v m) = X m)

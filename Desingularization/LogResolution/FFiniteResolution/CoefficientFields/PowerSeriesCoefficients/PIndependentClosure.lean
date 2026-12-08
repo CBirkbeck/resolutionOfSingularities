@@ -91,6 +91,7 @@ theorem closureSubfield_le_valuationClosure {κ : Subfield Ω} (K : Intermediate
   intro x hx ε hε
   exact hx ε hε
 
+omit [CharP Ω p] in
 theorem eq_zero_of_sum_monomial_mul_pow_eq_zero {κ : Subfield Ω} (K : IntermediateField κ Ω) {N : ℕ} (τ : Fin N → K) (hpb : ThickLocalUniformization.IsPBasis p τ)
     (a : (Fin N → Fin p) → K) (h : ∑ I, (∏ i, τ i ^ (I i : ℕ)) * a I ^ p = 0) : ∀ I, a I = 0 := by
   obtain ⟨c, -, hc⟩ := hpb 0
@@ -225,6 +226,7 @@ theorem exists_eq_sum_monomial_mul_pow_of_mem_span (F : Subfield Ω) {n : ℕ} (
   rw [← hc]; refine Finset.sum_congr rfl fun J _ => ?_
   rw [subfield_smul_eq_mul, hap J, mul_comm]
 
+omit [CharP Ω p] in
 theorem pIndependentWithin_mono {S T : Set Ω} (hTS : T ⊆ S) {n : ℕ} {t : Fin n → Ω} (h : PIndependentWithin p S t) : PIndependentWithin p T t :=
   fun a ha hs => h a (fun I => hTS (ha I)) hs
 
@@ -237,6 +239,7 @@ variable {p : ℕ} [Fact p.Prime] {Ω : Type u} [Field Ω] [CharP Ω p] {w : Val
 theorem subset_closureSubfield (K : Set Ω) : K ⊆ (closureSubfield w K : Set Ω) := fun x hx =>
   Subfield.subset_closure (fun ε hε => ⟨x, hx, by simpa using hε⟩)
 
+omit [Field Ω] in
 theorem coe_append_append {A : Type*} [SetLike A Ω] {S : A} {a b c : ℕ} (x : Fin a → S) (y : Fin b → S) (z : Fin c → S) :
     (fun i => ((Fin.append (Fin.append x y) z i : S) : Ω)) =
       Fin.append (Fin.append (fun i => (x i : Ω)) (fun i => (y i : Ω))) (fun i => (z i : Ω)) := by

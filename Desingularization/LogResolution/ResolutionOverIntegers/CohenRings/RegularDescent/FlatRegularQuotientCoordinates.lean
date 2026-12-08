@@ -6,6 +6,7 @@ namespace RegularQuotientFlatDescent
 
 variable {p : ℕ} [Fact p.Prime] {n : ℕ} {S : Type w} [CommRing S]
 
+omit [Fact (Nat.Prime p)] in
 theorem exists_localization_quotient_ringEquiv (C : StrictLogChart p n S) (z : Ideal S) [z.IsPrime] (hFFz : C.definingEquation p ∈ z)
     [(z.map (Ideal.Quotient.mk (Ideal.span {C.definingEquation p}))).IsPrime] :
     ∃ e : (Localization.AtPrime z ⧸ Ideal.span {algebraMap S (Localization.AtPrime z) (C.definingEquation p)}) ≃+*

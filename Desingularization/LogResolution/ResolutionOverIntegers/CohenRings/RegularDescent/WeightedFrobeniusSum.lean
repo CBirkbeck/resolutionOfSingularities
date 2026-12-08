@@ -12,6 +12,7 @@ variable {A : Type*} [CommRing A]
 def weight (p : ℕ) {e m : ℕ} (s : Fin e → A) (t : Fin m → A) (i : (Fin e → Fin p) × (Fin m → Fin p)) : A :=
   NilpotentLifting.monomial s i.1 * NilpotentLifting.monomial t i.2
 
+omit [CommRing A] in
 theorem ncard_range_le {m : ℕ} (t : Fin m → A) : (Set.range t).ncard ≤ m := by
   rw [← Set.image_univ]
   exact (Set.ncard_image_le Set.finite_univ).trans (by simp [Set.ncard_univ])

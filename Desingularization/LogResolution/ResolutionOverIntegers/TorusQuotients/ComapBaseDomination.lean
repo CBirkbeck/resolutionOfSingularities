@@ -9,15 +9,18 @@ section
 variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] [Field K'] [Algebra k K']
   [FaithfulSMul k K'] [Algebra K K'] [IsScalarTower k K K']
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem mem_comapBase {R' : Subalgebra k K'} {x : K} : x ∈ comapBase (K := K) R' ↔ algebraMap K K' x ∈ R' := Iff.rfl
 
 theorem isUnitIn_comapBase_iff {R' : Subalgebra k K'} {x : K} : IsUnitIn (comapBase (K := K) R') x ↔ IsUnitIn R' (algebraMap K K' x) := by
   unfold IsUnitIn
   rw [mem_comapBase, mem_comapBase, map_inv₀, map_ne_zero]
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem comapBase_mono {R S : Subalgebra k K'} (h : R ≤ S) : comapBase (K := K) R ≤ comapBase (K := K) S :=
   fun _ hx => h hx
 
+omit [FaithfulSMul k K'] in
 theorem dominates_trans {A B C : Subalgebra k K'} (h1 : Dominates C B) (h2 : Dominates B A) : Dominates C A :=
   ⟨h2.1.trans h1.1, h2.2.trans h1.2⟩
 
@@ -70,6 +73,7 @@ theorem isLocalSubalgebra_of_mem (hB : ChartAxioms k) (hV : VarietyProperties k)
   obtain ⟨A, _, hRA, _⟩ := hV.pt hW hR
   exact (hB.spec_iff.1 hRA).1
 
+omit [FaithfulSMul k K] in
 theorem zpow_mem_of_inv_mem {B : Subalgebra k K} {u : K} (h1 : u ∈ B) (h2 : u⁻¹ ∈ B) (n : ℤ) : u ^ n ∈ B := by
   cases n with
   | ofNat m => simpa using pow_mem h1 m
@@ -77,6 +81,7 @@ theorem zpow_mem_of_inv_mem {B : Subalgebra k K} {u : K} (h1 : u ∈ B) (h2 : u�
     rw [zpow_negSucc, ← inv_pow]
     exact pow_mem h2 _
 
+omit [FaithfulSMul k K] in
 theorem pow_mem_piece {j : ℕ} (G : TorusGrading k K j) {u : K} {e : Fin j → ℤ} (hu : u ∈ G.pc e) (m : ℕ) :
     u ^ m ∈ G.pc (m • e) := by
   induction m with
@@ -93,16 +98,19 @@ theorem zpow_mem_piece {j : ℕ} (G : TorusGrading k K j) {u : K} {e : Fin j →
     rw [zpow_negSucc, negSucc_zsmul]
     exact G.inv _ _ (by simpa [natCast_zsmul] using pow_mem_piece G hu (m + 1))
 
+omit [FaithfulSMul k K] in
 theorem mem_spanIn_one {R : Subalgebra k K} {x : K} (h : x ∈ R) : x ∈ spanIn R {1} := by
   change x ∈ Submodule.span R {(1 : K)}
   rw [Submodule.mem_span_singleton]
   exact ⟨⟨x, h⟩, by simp [Algebra.smul_def]⟩
 
+omit [FaithfulSMul k K] in
 theorem mem_of_mem_spanIn_one {R : Subalgebra k K} {x : K} (h : x ∈ spanIn R {1}) : x ∈ R := by
   change x ∈ Submodule.span R {(1 : K)} at h
   obtain ⟨a, rfl⟩ := Submodule.mem_span_singleton.1 h
   simp [Algebra.smul_def]
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_mul {R : Subalgebra k K} {a b : K} (ha : IsUnitIn R a) (hb : IsUnitIn R b) : IsUnitIn R (a * b) :=
   ⟨mul_mem ha.1 hb.1, mul_ne_zero ha.2.1 hb.2.1, by rw [mul_inv]; exact mul_mem ha.2.2 hb.2.2⟩
 

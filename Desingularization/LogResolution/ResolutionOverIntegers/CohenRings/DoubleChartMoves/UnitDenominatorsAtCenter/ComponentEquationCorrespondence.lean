@@ -22,9 +22,11 @@ variable {Λ K Kh kb Kb : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [Field 
     {ι : K →ₐ[Λ] Kh} {X : Fin r → Kh} {p : ℕ} [Fact p.Prime] {D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.DoubleChart p Λ Kh kb Kb}
     {zc : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ZariskiChart p (pullback F.X F.π) F.X}
 
+omit [Fact (Nat.Prime p)] in
 theorem componentLabel_of_mem_matchedSet (P : ProductDoubleChartOverData F FGh ι X D zc) (k : Fin r) (hk : k ∈ P.I) : P.componentLabel k = Sum.inl (P.μ ⟨k, hk⟩) := by
   simp [ProductDoubleChartOverData.componentLabel, Equiv.sumCompl, hk]
 
+omit [Fact (Nat.Prime p)] in
 theorem componentLabel_of_not_mem_matchedSet (P : ProductDoubleChartOverData F FGh ι X D zc) (k : Fin r) (hk : k ∉ P.I) :
     P.componentLabel k = Sum.inr (Fintype.equivFin _ ⟨k, hk⟩) := by
   simp [ProductDoubleChartOverData.componentLabel, Equiv.sumCompl, hk]

@@ -26,6 +26,7 @@ universe u
 section
 variable (Λ : Type u) [CommRing Λ] [IsLocalRing Λ] (p : ℕ) [Fact p.Prime] {e m : ℕ} {t : Fin m → Λ}
 
+omit [IsLocalRing Λ] [Fact (Nat.Prime p)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.SliceResidueIsomorphism.genericPoint_isLocal_isIntegrallyClosed_isFractionField [IsDomain Λ] [IsNoetherianRing Λ] (D : DivisorConstructionData.{u} Λ p e t) :
     IsLocalSubalgebra D.xm.η ∧ IsIntegrallyClosed D.xm.η ∧ (∀ x : D.H.K, ∃ a ∈ D.xm.η, ∃ b ∈ D.xm.η, b ≠ 0 ∧ x = a / b) := by
   obtain ⟨normalChart, hA0c, hηA0, -⟩ := exists_isNormalAffineChart_mem_spec D.H.F.var D.xm.mem

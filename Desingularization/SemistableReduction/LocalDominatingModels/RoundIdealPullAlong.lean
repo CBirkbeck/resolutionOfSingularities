@@ -8,6 +8,7 @@ universe u
 namespace ExistsModelOnAnnulusOfLowerCodim
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem principalIdeal_pow {K : Type u} [Field K] [Algebra k K] (T : K) (M : ℕ) :
     (principalIdeal (T ^ M) : Desingularization.LogRegularModels.IdealSheaf k K) = powIdeal (principalIdeal T) M := by
   funext R
@@ -33,6 +34,7 @@ theorem isPrincipalAt_pullback_pullAlong_mulIdeal_iff (L : LocalAlgebraInputs k)
 namespace InductionData
 variable {A : LocalizedFrame k} {t W : Desingularization.LogRegularModels.IdealSheaf k A.K} (D : InductionData A t W)
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isStable_pullAlong (Fm : CubeTorusBallProperties k) {J : Desingularization.LogRegularModels.IdealSheaf k D.B.K} (h : D.B.IsStable J) : D.B'.IsStable (pullAlong D.i' D.B.space J) :=
   (Fm.cubeProperties D.B D.B' D.i' Unit (fun _ => D.T) (fun _ => D.N') D.cube').2.2.2.1 J h
 

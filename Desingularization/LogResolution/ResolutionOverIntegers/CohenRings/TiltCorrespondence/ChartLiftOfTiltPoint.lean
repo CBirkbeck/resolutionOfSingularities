@@ -84,11 +84,13 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   obtain ⟨x, y, h⟩ := (D.modπb m).1 s
   exact ⟨x, y, h⟩
 
+omit [Fact (Nat.Prime p)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.ExistsChartFormOfTiltPoint.approx_mono {s : D.S} {m n : ℕ} {x : D.Rb} (h : ApproximatesModPAndPow D s n x) (hmn : m ≤ n) : ApproximatesModPAndPow D s m x := by
   obtain ⟨y, hy⟩ := h
   refine ⟨boundaryMonomial D ^ (n - m) * y, ?_⟩
   rw [hy, ← mul_assoc, ← pow_add, Nat.add_sub_cancel' hmn]
 
+omit [Fact (Nat.Prime p)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.ExistsChartFormOfTiltPoint.exists_sub_eq_pow_mul_of_approx {s : D.S} {m : ℕ} {x x' : D.Rb} (h : ApproximatesModPAndPow D s m x) (h' : ApproximatesModPAndPow D s m x') :
     ∃ z : D.Rb, x - x' = D.πRb ^ m * z := by
   obtain ⟨y, hy⟩ := h
@@ -98,9 +100,11 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     rw [map_sub]; simp only [map_mul, map_sub] at hy hy' ⊢; linear_combination hy' - hy
   exact e1
 
+omit [Fact (Nat.Prime p)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.ExistsChartFormOfTiltPoint.approx_of_eq {s : D.S} {x : D.Rb} (h : mkModP D s = D.ιb x) (m : ℕ) : ApproximatesModPAndPow D s m x :=
   ⟨0, by rw [h, sub_self, mul_zero, map_zero]⟩
 
+omit [Fact (Nat.Prime p)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.ExistsChartFormOfTiltPoint.approx_add {s s' : D.S} {m : ℕ} {x x' : D.Rb} (h : ApproximatesModPAndPow D s m x) (h' : ApproximatesModPAndPow D s' m x') :
     ApproximatesModPAndPow D (s + s') m (x + x') := by
   obtain ⟨y, hy⟩ := h
@@ -108,6 +112,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   refine ⟨y + y', ?_⟩
   simp only [map_mul, map_add] at hy hy' ⊢; linear_combination hy + hy'
 
+omit [Fact (Nat.Prime p)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.ExistsChartFormOfTiltPoint.approx_mul {s s' : D.S} {m : ℕ} {x x' : D.Rb} (h : ApproximatesModPAndPow D s m x) (h' : ApproximatesModPAndPow D s' m x') :
     ApproximatesModPAndPow D (s * s') m (x * x') := by
   obtain ⟨y, hy⟩ := h

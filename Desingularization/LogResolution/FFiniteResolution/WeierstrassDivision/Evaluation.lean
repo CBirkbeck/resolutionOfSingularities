@@ -40,12 +40,14 @@ theorem norm_pow_sub_pow_le (x w : Ω) (n : ℕ) (δ : ℝ) (hδ : 0 ≤ δ) (hx
     (fun _ => h)
   simpa [Finset.prod_const, Finset.card_range] using this
 
+omit [IsUltrametricDist Ω] in
 theorem norm_prod_pow_le_one {ι : Type*} [Fintype ι] (z : ι → Ω) (hz : ∀ i, ‖z i‖ ≤ 1) (m : ι →₀ ℕ) :
     ‖∏ i, z i ^ m i‖ ≤ 1 := by
   rw [norm_prod]
   exact Finset.prod_le_one₀ (fun i _ => norm_nonneg _)
     (fun i _ => by rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hz i))
 
+omit [IsUltrametricDist Ω] in
 theorem norm_prod_pow_le_norm_pow {ι : Type*} [Fintype ι] [DecidableEq ι] (z : ι → Ω) (hz : ∀ i, ‖z i‖ ≤ 1)
     (m : ι →₀ ℕ) (j : ι) : ‖∏ i, z i ^ m i‖ ≤ ‖z j‖ ^ m j := by
   rw [norm_prod, ← Finset.mul_prod_erase _ _ (Finset.mem_univ j), norm_pow]
@@ -92,21 +94,25 @@ theorem summable_mul_prod_pow_of_bounded {k : ℕ} (y : Fin k → Ω) (hy : ∀ 
   rw [norm_mul]
   exact mul_le_mul_of_nonneg_right (hc n) (norm_nonneg _)
 
+omit [CompleteSpace Ω] in
 theorem norm_tsum_le_of_norm_le {ι : Type*} (f : ι → Ω) (C : ℝ) (hC : 0 ≤ C) (h : ∀ i, ‖f i‖ ≤ C) : ‖∑' i, f i‖ ≤ C :=
   IsUltrametricDist.norm_tsum_le_of_forall_le_of_nonneg hC h
 
 variable {F₁ : Subfield Ω}
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 theorem norm_coe_le_one (hF : IsCoefficientField F₁) (x : F₁) : ‖(x : Ω)‖ ≤ 1 := by
   by_cases h : (x : Ω) = 0
   · rw [h, norm_zero]; exact zero_le_one
   · exact (hF.1 _ x.2 h).le
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 theorem coeff_substPoint {k a : ℕ} (y : Fin k → Ω) (G : MvPowerSeries (Fin k ⊕ Fin a) F₁) (m : Fin a →₀ ℕ) :
     MvPowerSeries.coeff m (substPoint F₁ y G) = ∑' n : Fin k →₀ ℕ,
       ((MvPowerSeries.coeff (Finsupp.sumFinsuppEquivProdFinsupp.symm (n, m)) G : F₁) : Ω) * ∏ i, y i ^ n i :=
   rfl
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 theorem coeff_mapCoeffField {a : ℕ} (H : MvPowerSeries (Fin a) F₁) (m : Fin a →₀ ℕ) :
     MvPowerSeries.coeff m (mapCoeffField F₁ H) = ((MvPowerSeries.coeff m H : F₁) : Ω) := by
   simp [mapCoeffField, MvPowerSeries.coeff_map]
@@ -161,6 +167,7 @@ open Desingularization.LogResolution.FFiniteRings.WeierstrassNoetherNormalizatio
 variable {Ω : Type u} [NontriviallyNormedField Ω] [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω]
   {F₁ : Subfield Ω}
 
+omit [IsAlgClosed Ω] in
 theorem evalSummableRingHom (hF : IsCoefficientField F₁) : EvalSummableRingHom F₁ := by
   classical
   intro a z hz
@@ -201,6 +208,7 @@ theorem evalSummableRingHom (hF : IsCoefficientField F₁) : EvalSummableRingHom
       · simp
     · intro m hm; rw [MvPowerSeries.coeff_X, ite_eq_right hm, zero_mul]
 
+omit [IsAlgClosed Ω] in
 theorem evalLipschitzBoundNonneg (hF : IsCoefficientField F₁) : EvalLipschitzBoundNonneg F₁ := by
   intro a f hf z hz
   obtain ⟨k, y, G, hy, rfl⟩ := hf
@@ -225,6 +233,7 @@ namespace SubstSeries
 
 variable {Ω : Type u} [NontriviallyNormedField Ω] [IsUltrametricDist Ω] [CompleteSpace Ω] {F₁ : Subfield Ω}
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 theorem exists_norm_le_of_norm_lt_one {k : ℕ} (y : Fin k → Ω) (hy : ∀ i, ‖y i‖ < 1) :
     ∃ ρ : ℝ, 0 ≤ ρ ∧ ρ < 1 ∧ ∀ i, ‖y i‖ ≤ ρ := by
   rcases isEmpty_or_nonempty (Fin k) with h | h

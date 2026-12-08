@@ -6,6 +6,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem torificationBlowupPreservesGoodOnWall (hB : SubalgebraSpectrumProperties k) (hG : GradingProperties k) (hV : NormalVarietyProperties k) (hI : CoherentIdealProperties k) (hMu : ExistsMuPowerGrading k)
     (hWP : WallIdealsPrincipal k) (hWO : WallIsInvariantOpen k) (hTG : TorificationBlowupPreservesGood k) : TorificationBlowupPreservesGoodOnWall k := by
   intro A B i μ N M a b Ξ hC hM ha hb hΞ R' hR' hgood R'' hR''

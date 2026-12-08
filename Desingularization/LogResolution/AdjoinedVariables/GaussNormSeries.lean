@@ -60,13 +60,16 @@ theorem norm_coeff_mul_le_norm_eval_of_mem_closure {L : IntermediateField k Ω} 
 
 noncomputable def laurentMonomial {M : ℕ} (x : Fin M → Ω) (e : Fin M → ℤ) : Ω := ∏ l, x l ^ e l
 
+omit [IsUltrametricDist Ω] in
 theorem laurentMonomial_ne_zero {M : ℕ} {x : Fin M → Ω} (hx : ∀ l, x l ≠ 0) (e : Fin M → ℤ) : laurentMonomial x e ≠ 0 :=
   Finset.prod_ne_zero_iff.2 fun l _ => zpow_ne_zero _ (hx l)
 
+omit [IsUltrametricDist Ω] in
 theorem laurentMonomial_add {M : ℕ} {x : Fin M → Ω} (hx : ∀ l, x l ≠ 0) (e e' : Fin M → ℤ) :
     laurentMonomial x (e + e') = laurentMonomial x e * laurentMonomial x e' := by
   simp only [laurentMonomial, Pi.add_apply, zpow_add₀ (hx _), Finset.prod_mul_distrib]
 
+omit [IsUltrametricDist Ω] in
 theorem laurentMonomial_natCast {M : ℕ} (x : Fin M → Ω) (d : Fin M → ℕ) : laurentMonomial x (fun l => (d l : ℤ)) = ∏ l, x l ^ d l := by
   simp only [laurentMonomial, zpow_natCast]
 

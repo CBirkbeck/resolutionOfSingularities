@@ -6,6 +6,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension
 universe u
 variable {k K : Type u} [CommRing k] [IsNoetherianRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [IsNoetherianRing k] [FaithfulSMul k K] in
 theorem coe_mem_spanIn_iff_mem_span (R : Subalgebra k K) {X : Set K} (hX : X ⊆ R) (x : R) :
     (x : K) ∈ spanIn R X ↔ x ∈ Ideal.span {r : R | (r : K) ∈ X} := by
   obtain ⟨X', hX'def⟩ : ∃ X' : Set R, X' = {r : R | (r : K) ∈ X} := ⟨_, rfl⟩

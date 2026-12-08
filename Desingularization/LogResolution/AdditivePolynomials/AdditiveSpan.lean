@@ -33,12 +33,13 @@ theorem pow_mem_additiveSpan {x : Rg} (hx : x ∈ additiveSpan (E := E) p z) : x
   rintro _ ⟨_, ⟨⟨i, n⟩, rfl⟩, rfl⟩
   exact subset_span ⟨(i, n + 1), by simp only; rw [← pow_mul, ← pow_succ]⟩
 
-omit [CharP Rg p] in
+omit [CharP Rg p] [Fact (Nat.Prime p)] in
 theorem map_additivePolyEval {R S : Type u} [CommRing R] [CommRing S] [Algebra E R] [Algebra E S] (φ : R →ₐ[E] S)
     (χ : Fin N → Polynomial E) (w : Fin N → R) :
     φ (Desingularization.LogResolution.AlgClosedValuedFields.additivePolyEval p χ w) = Desingularization.LogResolution.AlgClosedValuedFields.additivePolyEval p χ (fun i => φ (w i)) := by
   simp only [Desingularization.LogResolution.AlgClosedValuedFields.additivePolyEval, map_sum, Polynomial.sum, map_mul, map_pow, AlgHom.commutes]
 
+omit [Fact (Nat.Prime p)] [CharP Rg p] in
 theorem exists_additivePolyEval_eq_of_mem_additiveSpan {x : Rg} (hx : x ∈ additiveSpan (E := E) p z) :
     ∃ χ : Fin N → Polynomial E, x = Desingularization.LogResolution.AlgClosedValuedFields.additivePolyEval p χ z := by
   classical

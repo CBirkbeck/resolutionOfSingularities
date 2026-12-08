@@ -19,6 +19,7 @@ variable {κg : Subfield Ω}
 
 namespace IsTorusAction
 
+omit [IsUltrametricDist Ω] in
 theorem map_mem_of_mem_adjoinTuple {F L : IntermediateField k Ω} {m : ℕ} {t : Fin m → Ω} (h : Ω ≃ₐ[k] Ω)
     (hF : ∀ x ∈ F, h x ∈ L) (ht : ∀ i, h (t i) ∈ L) : ∀ x ∈ adjoinTuple F t, h x ∈ L := by
   have key : adjoinTuple F t ≤ L.map (h.symm : Ω →ₐ[k] Ω) := by
@@ -29,6 +30,7 @@ theorem map_mem_of_mem_adjoinTuple {F L : IntermediateField k Ω} {m : ℕ} {t :
   obtain ⟨y, hy, rfl⟩ := key hx
   simpa using hy
 
+omit [IsUltrametricDist Ω] in
 theorem norm_symm_apply {σ : Ω ≃ₐ[k] Ω} (hσ : ∀ z, ‖σ z‖ = ‖z‖) (z : Ω) : ‖σ.symm z‖ = ‖z‖ := by
   rw [← hσ (σ.symm z), AlgEquiv.apply_symm_apply]
 

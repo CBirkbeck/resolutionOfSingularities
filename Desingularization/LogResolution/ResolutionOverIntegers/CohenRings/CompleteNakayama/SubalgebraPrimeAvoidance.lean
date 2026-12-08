@@ -9,6 +9,7 @@ universe u
 
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 
+omit [Fact (Nat.Prime p)] in
 theorem exists_mem_subalgebra_not_mem_prime_mul_mem {Λ K Kh kb Kb : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [Field Kh] [Algebra Λ Kh] [Field kb]
     [Field Kb] [Algebra kb Kb] {jj r : ℕ} (F : EquivariantBoundaryVariety Λ K jj) (FGh : TorusGrading Λ Kh (jj + r)) (ι : K →ₐ[Λ] Kh)
     (X : Fin r → Kh) (D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.DoubleChart p Λ Kh kb Kb) (zc : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ZariskiChart p (pullback F.X F.π) F.X)

@@ -8,6 +8,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem inducedPresentationProperties : InducedPresentationProperties k where
   ex ξ ρ p := InducedPresentationProperties.exists_inducesPresentation_of_isResidueMap ξ ρ p
   grp ξ ρ p p' := InducedPresentationProperties.isGroupLaw_of_inducesPresentation ξ ρ p p'

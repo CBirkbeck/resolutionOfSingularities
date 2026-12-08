@@ -7,6 +7,7 @@ namespace Desingularization.SemistableReduction.AnalyticFrames.GenericResiduePoi
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] {K' : Subfield P}
 
+omit [IsUltrametricDist P] in
 lemma linearIndependent_of_isOrthonormal {t : ℕ} {b : Fin t → P} (hb : IsOrthonormal K' b) : LinearIndependent K' b := by
   rw [Fintype.linearIndependent_iff]
   intro g hg i

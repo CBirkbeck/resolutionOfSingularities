@@ -61,6 +61,7 @@ def finAddPiEquiv (a b p : ℕ) : (Fin (a + b) → Fin p) ≃ (Fin a → Fin p) 
   left_inv I := Fin.append_castAdd_natAdd
   right_inv q := by ext <;> simp
 
+omit [CharP K p] in
 lemma basisMonomial_append (I : Fin (a + b) → Fin p) :
     basisMonomial (Fin.append x W) I = basisMonomial x (finAddPiEquiv a b p I).1 * basisMonomial W (finAddPiEquiv a b p I).2 := by
   simp [basisMonomial, Fin.prod_univ_add, finAddPiEquiv]

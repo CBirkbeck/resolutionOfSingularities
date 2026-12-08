@@ -10,6 +10,7 @@ variable {k K K' : Type u} [CommRing k] [Field K] [Field K'] [Algebra k K] [Alge
 
 theorem ne_zero_of_transcendental {μ : K'} (htr : Transcendental K μ) : μ ≠ 0 := fun h => htr (h ▸ isAlgebraic_zero)
 
+omit [FaithfulSMul k K'] in
 theorem le_normalizedBlowupChart (C : Subalgebra k K') (T : Set K') (s : K') : C ≤ normalizedBlowupChart C T s :=
   fun x hx => by unfold normalizedBlowupChart; exact le_normalization _ (Algebra.subset_adjoin (Or.inl hx))
 

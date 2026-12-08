@@ -31,6 +31,7 @@ theorem originalValues_restrictedInitialValue : originalValues b p (RingHom.id E
       · simp
     rw [Finset.sum_congr rfl fun J _ => this J, ← Finset.mul_sum, sum_algebraMap_repr_mul, mul_one]
 
+omit [IsScalarTower κ A E] in
 theorem sum_restrictedSeries_linear_coeff (v : RestrictedUnknowns p n → A) (l : Fin p.r) (J L : Fin n) :
     ∑ q, algebraMap κ A (restrictedSeries p (l, J, L) (Finsupp.single q 1)) * v (restrictedArgument p (l, J, L) q) =
       ∑ i, algebraMap κ A (p.φ l (Finsupp.single i 1)) * v (Sum.inr ⟨l, entryEquivFin p n l (i, J, L)⟩) := by

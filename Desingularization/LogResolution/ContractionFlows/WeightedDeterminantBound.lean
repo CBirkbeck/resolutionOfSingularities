@@ -90,6 +90,7 @@ end
 section
 variable {σ : Type} [Fintype σ] [DecidableEq σ] {P : Type u} [NormedField P] [IsUltrametricDist P]
 
+omit [DecidableEq σ] [IsUltrametricDist P] in
 lemma linearTerm_sub_linearTerm (X Y Y' : σ → PowerSeries P) (G : MvPowerSeries σ P) :
     linearTerm X Y G - linearTerm X Y' G = linearTerm X (Y - Y') G := by
   simp only [linearTerm, ← Finset.sum_sub_distrib, Pi.sub_apply, mul_sub]

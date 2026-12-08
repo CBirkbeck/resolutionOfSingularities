@@ -16,6 +16,7 @@ theorem evalTsum_mem [CompleteSpace P] (S : Subfield P) (hS : IsClosed (S : Set 
   unfold monomialEval Finsupp.prod
   exact S.prod_mem fun m _ => S.pow_mem (haS m) _
 
+omit [IsUltrametricDist P] in
 theorem det_mem (S : Subfield P) (A : Matrix (Fin j) (Fin j) P) (h : ∀ i k, A i k ∈ S) :
     A.det ∈ S := by
   let A' : Matrix (Fin j) (Fin j) S := Matrix.of fun i k => ⟨A i k, h i k⟩

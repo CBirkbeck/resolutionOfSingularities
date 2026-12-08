@@ -22,9 +22,11 @@ lemma norm_add_lt_one {a b : R} (ha : ‖a‖ < 1) (hb : ‖b‖ < 1) : ‖a + b
 lemma norm_sub_lt_one {a b : R} (ha : ‖a‖ < 1) (hb : ‖b‖ < 1) : ‖a - b‖ < 1 := by
   rw [sub_eq_add_neg]; exact norm_add_lt_one ha (by rwa [norm_neg])
 
+omit [IsUltrametricDist R] in
 lemma norm_mul_lt_one_of_lt_of_le {a b : R} (ha : ‖a‖ < 1) (hb : ‖b‖ ≤ 1) : ‖a * b‖ < 1 :=
   lt_of_le_of_lt (norm_mul_le _ _) (by nlinarith [norm_nonneg a, norm_nonneg b])
 
+omit [IsUltrametricDist R] in
 lemma norm_mul_lt_one_of_le_of_lt {a b : R} (ha : ‖a‖ ≤ 1) (hb : ‖b‖ < 1) : ‖a * b‖ < 1 :=
   lt_of_le_of_lt (norm_mul_le _ _) (by nlinarith [norm_nonneg a, norm_nonneg b])
 
@@ -33,6 +35,7 @@ end
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] {j : ℕ}
 
+omit [IsUltrametricDist P] in
 lemma isInt_one : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (1 : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := fun I => by
   classical
   rw [MvPowerSeries.coeff_one]; split_ifs <;> simp
@@ -40,6 +43,7 @@ lemma isInt_one : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralC
 lemma isInt_add {f g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs f) (hg : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs g) : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (f + g) := fun I => by
   rw [map_add]; exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le (hf I) (hg I))
 
+omit [IsUltrametricDist P] in
 lemma isInt_neg {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs f) : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (-f) := fun I => by
   rw [map_neg, norm_neg]; exact hf I
 
@@ -69,6 +73,7 @@ lemma isInt_of_supN_le_one {f : U.O} (hf : Desingularization.NonarchimedeanAnaly
 
 def frameElement (a : Fin U.M) : U.AA := ⟨U.x a, (U.aff.1 a).1⟩
 
+omit [IsUltrametricDist P] in
 lemma norm_prod_le_one {M : ℕ} (x : Fin M → P) (hx : ∀ a, ‖x a‖ ≤ 1) (I : Fin M →₀ ℕ) :
     ‖I.prod fun m e => x m ^ e‖ ≤ 1 := by
   rw [Finsupp.prod, norm_prod]

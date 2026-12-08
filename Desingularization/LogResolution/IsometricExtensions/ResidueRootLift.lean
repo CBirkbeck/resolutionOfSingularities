@@ -26,6 +26,7 @@ lemma residue_sum {ι : Type*} (s : Finset ι) (t : ι → P) (h : ∀ i, ‖t i
 
 variable {E₂ : Type*} [NormedField E₂] [IsUltrametricDist E₂]
 
+omit [IsUltrametricDist P] [IsUltrametricDist E₂] in
 lemma exists_norm_sub_fstHom_lt_one_of_norm_eval₂_lt_one {A : Subfield P} {G : Subring (P × E₂)} (hG : IsIsometricGraph A G)
     (hroot : ∀ p : G[X], 0 < p.natDegree → ∃ c : G, p.IsRoot c) (u : P) :
     ∀ n, ∀ f : G[X], f.Monic → f.natDegree = n → ‖f.eval₂ (fstHom G) u‖ < 1 →

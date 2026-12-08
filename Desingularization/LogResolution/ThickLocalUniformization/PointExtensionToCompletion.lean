@@ -97,6 +97,7 @@ theorem div_mem_henselValues_of_mem_completionImage (hC : IsChartRing κ R) {f b
   have e4 : x = y * d := congrArg Subtype.val hd
   rw [hg' _ hA _ hπ', e1, e4, map_mul, ← e2, mul_div_cancel_left₀ _ hb0]
 
+omit [IsAlgClosed Ω] in
 theorem exists_isPoint_extension_of_subset_completionImage (hC : IsChartRing κ R) {S : Subring Ω} (hS : (S : Set Ω) ⊆ completionImage R) (π : R →+* Ω) (hπ : IsPoint R π) :
     ∃ π' : S →+* Ω, IsPoint S π' ∧ ∀ (z : S) c, extendPointToCompletion hC.noeth _ (isAdmissible_normLtOneIdeal_subtype hC.loc.le) c = z →
       π' z = extendPointToCompletion hC.noeth π ((isAdmissible_normLtOneIdeal_iff_isPoint hC.loc.le π).2 hπ) c := by

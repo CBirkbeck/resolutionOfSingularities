@@ -9,6 +9,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem cubeCodimLE_of_codIffCodAtEveryPoint (hCod : CodIffCodAtEveryPoint k) (hRM : RankInMap k) (hRA : RankInRenameAddVariables k) (hWC : CubeWordsLift k)
     (hB : BirationalAlgebra.SubalgebraSpectrumProperties k) (hV : BirationalAlgebra.NormalVarietyProperties k) : CubeCodimLE k := by
   intro A B i ι _ v N hc m hA

@@ -7,6 +7,7 @@ universe u
 namespace Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.BoundedMonomialCoordinates.PrincipalLogResolutionSaturation
 variable (p : Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.CohenPowerSeriesBase.{u}) [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))]
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] in
 theorem existsPrincipalLogResolutionSaturated_of_extendingFaithful (hM : ExistsPrincipalLogResolutionOfExtending.{u} p) (hS : ∀ m, ExistsPrincipalLogResolutionExtendingFaithful.{u} p m) : ExistsPrincipalLogResolutionSaturated.{u} p :=
   hM hS
 

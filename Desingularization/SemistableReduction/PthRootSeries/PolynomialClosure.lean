@@ -11,14 +11,17 @@ variable (ι : P →+* Q)
 
 noncomputable def polynomialClosure (t : Q) : Subring Q := ((Polynomial.eval₂RingHom ι t).range).topologicalClosure
 
+omit [IsUltrametricDist P] in
 lemma isClosed_polynomialClosure (t : Q) : IsClosed (polynomialClosure ι t : Set Q) := Subring.isClosed_topologicalClosure _
 
+omit [IsUltrametricDist P] in
 lemma eval₂_mem_polynomialClosure (t : Q) (W : P[X]) : W.eval₂ ι t ∈ polynomialClosure ι t :=
   Subring.le_topologicalClosure _ ⟨W, rfl⟩
 
 lemma map_mem_polynomialClosure (t : Q) (c : P) : ι c ∈ polynomialClosure ι t := by
   simpa using eval₂_mem_polynomialClosure ι t (C c)
 
+omit [IsUltrametricDist P] in
 lemma exists_polynomial_norm_sub_eval₂_lt {t y : Q} (hy : y ∈ polynomialClosure ι t) {δ : ℝ} (hδ : 0 < δ) :
     ∃ W : P[X], ‖y - W.eval₂ ι t‖ < δ := by
   have hcl : y ∈ closure (((Polynomial.eval₂RingHom ι t).range : Subring Q) : Set Q) := hy
@@ -60,6 +63,7 @@ section
 variable {P Q : Type u} [NormedField P] [IsUltrametricDist P] [IsAlgClosed P] [NormedField Q]
   [IsUltrametricDist Q] {ι : P →+* Q}
 
+omit [IsAlgClosed P] in
 lemma gaussNorm_le_gaussNorm_add_mul {G Q' W : P[X]} (hQm : Q'.Monic) {θ : ℝ} (hθ0 : 0 ≤ θ) (hθ : θ < 1)
     (hQc : ∀ n < Q'.natDegree, ‖Q'.coeff n‖ ≤ θ) (hG : G.natDegree < Q'.natDegree) :
     gaussNorm G ≤ gaussNorm (G + Q' * W) := by
@@ -108,6 +112,7 @@ lemma gaussNorm_le_gaussNorm_add_mul {G Q' W : P[X]} (hQm : Q'.Monic) {θ : ℝ}
     refine hWG.le.trans (le_of_eq_of_le ?_ (norm_coeff_le_gaussNorm _ (d + n)))
     rw [coeff_add, hG0, zero_add, hbig]
 
+omit [IsAlgClosed P] in
 lemma gaussNorm_eq_one_of_monic {Q' : P[X]} (hQm : Q'.Monic) {θ : ℝ} (hθ : θ < 1)
     (hQc : ∀ n < Q'.natDegree, ‖Q'.coeff n‖ ≤ θ) : gaussNorm Q' = 1 := by
   refine le_antisymm (gaussNorm_le fun n => ?_) ?_
@@ -120,6 +125,7 @@ lemma gaussNorm_eq_one_of_monic {Q' : P[X]} (hQm : Q'.Monic) {θ : ℝ} (hθ : �
 
 variable [CompleteSpace Q]
 
+omit [CompleteSpace Q] in
 theorem gaussNorm_le_norm_eval₂_div_add (hι : ∀ x, ‖ι x‖ = ‖x‖) {T : Q} (hT : IsGaussPoint ι T) {G Q' : P[X]} (hQm : Q'.Monic)
     {θ : ℝ} (hθ0 : 0 ≤ θ) (hθ : θ < 1) (hQc : ∀ n < Q'.natDegree, ‖Q'.coeff n‖ ≤ θ)
     (hG : G.natDegree < Q'.natDegree) {y : Q} (hy : y ∈ polynomialClosure ι T) :

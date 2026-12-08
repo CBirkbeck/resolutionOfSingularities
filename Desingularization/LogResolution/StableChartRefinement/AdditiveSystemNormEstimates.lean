@@ -46,6 +46,7 @@ variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : 
 
 namespace SolutionNorms
 
+omit [CompleteSpace Ω] in
 theorem norm_le_one_of_isGaussTuple (hga : IsGaussTuple (normValuation Ω) K.val a 1) (i : Fin N) : ‖a i‖ ≤ 1 := by
   have h : normValuation Ω (a i) = 1 := by simpa using hga.1 i
   change ‖a i‖₊ = 1 at h
@@ -62,10 +63,12 @@ theorem norm_le_one_of_mem_localHenselization [IsAlgClosed Ω] (hB : IsLargeHahn
 theorem norm_normalizedParameter (Y : PushedValuation X) (j : Fin X.e) : ‖normalizedParameter Y j‖ = ((Y.ru⁻¹ : ℝ≥0) : ℝ) := by
   rw [← coe_nnNorm, nnnorm_normalizedParameter_eq]
 
+omit [CompleteSpace Ω] in
 theorem one_le_gaussRadius_inv (Y : PushedValuation X) : (1 : ℝ) ≤ ((Y.ru⁻¹ : ℝ≥0) : ℝ) := by
   have : (1 : ℝ≥0) ≤ Y.ru⁻¹ := (one_le_inv₀ Y.ru_pos).2 Y.ru_lt.le
   exact_mod_cast this
 
+omit [CompleteSpace Ω] in
 theorem nnnorm_le_of_norm_le (Y : PushedValuation X) {z : Ω} (h : ‖z‖ ≤ ((Y.ru⁻¹ : ℝ≥0) : ℝ)) : ‖z‖₊ ≤ Y.ru⁻¹ := by
   rw [← NNReal.coe_le_coe, coe_nnNorm]; exact h
 

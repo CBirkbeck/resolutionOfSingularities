@@ -35,6 +35,7 @@ theorem norm_eval_lt_one_of_weightedCoeff_lt_one {φ : Polynomial Ω} {r : ℝ} 
   rw [norm_mul, norm_pow, hu]
   exact h i
 
+omit [IsUltrametricDist Ω] in
 theorem exists_isLargestIndexOfWeightOne {φ : Polynomial Ω} {r : ℝ} (hlow : ∀ i, weightedCoeff φ r i ≤ 1)
     (hex : ∃ i, 1 ≤ i ∧ weightedCoeff φ r i = 1) : ∃ i₀, 1 ≤ i₀ ∧ IsLargestIndexOfWeightOne φ r i₀ := by
   classical
@@ -68,6 +69,7 @@ variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDis
   {K : IntermediateField k Ω} {C : MonomialChart (FormalFlows.normValuation Ω) K} {j : Fin C.c}
   {θ : Ω} {G : Polynomial (MvPolynomial C.CoordinateIndex k)} [IsAlgClosed Ω]
 
+omit [IsUltrametricDist Ω] [IsAlgClosed Ω] in
 theorem coe_aeval {σ : Type*} (W : σ → K) (g : MvPolynomial σ k) :
     ((MvPolynomial.aeval W g : K) : Ω) = MvPolynomial.aeval (fun l => (W l : Ω)) g :=
   congrArg (fun φ : MvPolynomial σ k →ₐ[k] Ω => φ g) (MvPolynomial.comp_aeval (R := k) (f := W) K.val)

@@ -10,6 +10,7 @@ variable {E : Type u} [NontriviallyNormedField E] [CompleteSpace E] [IsUltrametr
   {H : Type u} [NormedField H] [IsUltrametricDist H]
   {Q : Type u} [NormedField Q] [IsUltrametricDist Q] [IsAlgClosed Q] {j : ℕ}
 
+omit [IsUltrametricDist H] in
 theorem exists_evalAt_map_eq_of_isIntegral (T : E →+* H) (hT : ∀ x, ‖T x‖ = ‖x‖) (ξ : E →+* Q) (hξ : ∀ x, ‖ξ x‖ = ‖x‖)
     (z : Fin j → H) (hz : ∀ m, @IsIntegral E H _ _ T.toAlgebra (z m)) :
     ∃ z' : Fin j → Q, (∀ m, ‖z' m‖ = ‖z m‖) ∧ ∀ (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j E) (c : E),

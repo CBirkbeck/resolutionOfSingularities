@@ -9,6 +9,7 @@ section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] {p : ℕ} [hp : Fact p.Prime] [CharP P p]
   {j : ℕ} (G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p j P)
 
+omit [CharP P p] in
 lemma supNorm_lt_one_of_pow_mem_normLtOneAddSubgroup {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (h : f ^ p ∈ normLtOneAddSubgroup j P) : Desingularization.NonarchimedeanAnalysis.supNorm f < 1 := by
   have h1 := h.2
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_pow hf] at h1

@@ -55,6 +55,7 @@ theorem mem_centerRing_of_mem_ambientSubring {σ : UniformizationState p w κ₀
   Subring.subset_closure ⟨f, (le_sup_left : σ.ch.S.map σ.l.val ≤ σ.ch.S.map σ.l.val ⊔ Algebra.adjoin σ.κ {σ.U}) hf,
     1, Subalgebra.one_mem _, map_one w, (div_one f).symm⟩
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem valuation_le_one_of_mem_ring {κ : Subfield Ω} {N : ℕ} {τ : Fin N → Ω} (d : RegularLocalChartData p w κ τ) :
     ∀ y : d.R.toSubring, w (y : Ω) ≤ 1 := fun y => (d.dom ⟨y.1, y.2⟩).1
 

@@ -35,20 +35,24 @@ def groundEquivComap (h : ∀ c ∈ κ, c ∈ L) : κ ≃+* (κ.comap (L.val : L
   map_mul' _ _ := rfl
   map_add' _ _ := rfl
 
+omit [IsUltrametricDist Ω] in
 theorem isFFiniteSubfield_comap (hκ : IsFFiniteSubfield κ) (h : ∀ c ∈ κ, c ∈ L) : IsFFiniteSubfield (κ.comap (L.val : L →+* Ω)) :=
   IsPresentedFunction.RingEquivTransfer.of_ringEquiv (groundEquivComap h) hκ
 
 variable [CompleteSpace Ω]
 
+omit [CompleteSpace Ω] in
 theorem mem_henselizationOver_of_mem {z : Ω} (hz : z ∈ L) : z ∈ henselizationOver κ (normValuation Ω) L := NondegenerateZeros.mem_sharpClosure_of_mem hz
 
 def sharpClosureIntermediateField (κ : Subfield Ω) (L : IntermediateField k Ω) : IntermediateField k Ω :=
   (NondegenerateZeros.sharpClosureSubfield (κ ⊓ L.toSubfield) L.toSubfield).toIntermediateField fun c => NondegenerateZeros.mem_sharpClosure_of_mem (L.algebraMap_mem c)
 
+omit [CompleteSpace Ω] in
 theorem mem_sharpClosureIntermediateField_iff {z : Ω} : z ∈ sharpClosureIntermediateField κ L ↔ z ∈ henselizationOver κ (normValuation Ω) L := Iff.rfl
 
 theorem le_sharpClosureIntermediateField : L ≤ sharpClosureIntermediateField κ L := fun _ hz => mem_henselizationOver_of_mem hz
 
+omit [CompleteSpace Ω] in
 theorem henselizationOver_mono (h : ∀ c ∈ κ, c ∈ L) (hle : L ≤ L') : henselizationOver κ (normValuation Ω) L ⊆ henselizationOver κ (normValuation Ω) L' := by
   rw [henselizationOver_eq_sharpClosure h, henselizationOver_eq_sharpClosure fun c hc => hle (h c hc)]
   rintro _ ⟨S, y, j, hS, rfl⟩
@@ -56,10 +60,12 @@ theorem henselizationOver_mono (h : ∀ c ∈ κ, c ∈ L) (hle : L ≤ L') : he
   exact NondegenerateZeros.mem_sharpClosure_of_coeffs_subset_sharpClosure (L := L'.toSubfield) (L' := L.toSubfield) (fun x hx => NondegenerateZeros.mem_sharpClosure_of_mem (hle hx))
     ⟨fun i => closure_mono (fun x hx => hle hx) (h1 i), h2⟩ j
 
+omit [CompleteSpace Ω] in
 theorem eq_on_henselizationOver_of_eq_on {j j' : Ω → Ω} (hj : Continuous j) (hj' : Continuous j') (h : ∀ f ∈ L, j f = j' f) :
     ∀ x ∈ henselizationOver κ (normValuation Ω) L, j x = j' x := fun _ hx =>
   (isClosed_eq hj hj').closure_subset_iff.2 (fun f hf => h f hf) (mem_closure_of_mem_henselizationOver hx)
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 theorem continuous_of_norm_map_eq (j : Ω →+* Ω) (hj : ∀ z, ‖j z‖ = ‖z‖) : Continuous j :=
   (AddMonoidHomClass.isometry_of_norm j hj).continuous
 
@@ -75,9 +81,11 @@ theorem image_henselizationOver_subset (hκ : IsFFiniteSubfield κ) (h : ∀ c �
     ⟨fun b => by simp, ρ, hρ, fun c => hl c c.2⟩ hL
   exact (NondegenerateZeros.sharpClosureSubfield κ L.toSubfield).sub_mem (hL _ (h _ (t.s b).2)) (NondegenerateZeros.mem_sharpClosure_of_mem (h _ (t.s b).2))
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 theorem norm_symm_apply_eq (g : Ω ≃ₐ[k] Ω) (hg : ∀ z, ‖g z‖ = ‖z‖) (z : Ω) : ‖g.symm z‖ = ‖z‖ := by
   rw [← hg (g.symm z), AlgEquiv.apply_symm_apply]
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 theorem exists_norm_symm_sub_le_of_lt_one (g : Ω ≃ₐ[k] Ω) (hg : ∀ z, ‖g z‖ = ‖z‖) (hl : ∃ ρ : ℝ, ρ < 1 ∧ ∀ c ∈ κ, ‖g c - c‖ ≤ ρ) :
     ∃ ρ : ℝ, ρ < 1 ∧ ∀ c ∈ κ, ‖g.symm c - c‖ ≤ ρ := by
   obtain ⟨ρ, hρ, hl⟩ := hl
@@ -92,6 +100,7 @@ theorem image_henselizationOver_eq (hκ : IsFFiniteSubfield κ) (h : ∀ c ∈ �
   refine le_antisymm (image_henselizationOver_subset hκ h htr g hg hl hL) fun z hz => ⟨g.symm z, ?_, by simp⟩
   exact image_henselizationOver_subset hκ h htr g.symm (norm_symm_apply_eq g hg) (exists_norm_symm_sub_le_of_lt_one g hg hl) hL' ⟨z, hz, rfl⟩
 
+omit [CompleteSpace Ω] in
 theorem apply_mem_henselizationOver_of_generators (g : Ω ≃ₐ[k] Ω) {M : IntermediateField k Ω} (S : Set Ω) (hM : ∀ x ∈ M, g x ∈ henselizationOver κ (normValuation Ω) L)
     (hS : ∀ x ∈ S, g x ∈ henselizationOver κ (normValuation Ω) L) : ∀ x ∈ M ⊔ adjoin k S, g x ∈ henselizationOver κ (normValuation Ω) L := by
   have : M ⊔ adjoin k S ≤ (sharpClosureIntermediateField κ L).comap (g : Ω →ₐ[k] Ω) := sup_le hM (adjoin_le_iff.2 hS)

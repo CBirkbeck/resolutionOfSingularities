@@ -20,6 +20,7 @@ variable {P Q H : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P
   {w : Fin m → P} (hwA : ∀ l, w l ∈ A)
 
 include hi hζ in
+omit [CompleteSpace P] in
 lemma cardinal_coeffFieldImage_lt_normResidueField (hcard : Cardinal.mk K' < Cardinal.mk (Desingularization.NonarchimedeanAnalysis.NormResidueField P))
     (hcard0 : Cardinal.aleph0 < Cardinal.mk (Desingularization.NonarchimedeanAnalysis.NormResidueField P)) :
     Cardinal.mk (coeffFieldImage i hO ζ (K' := K')) < Cardinal.mk (Desingularization.NonarchimedeanAnalysis.NormResidueField (carrierImage hO ζ)) ∧

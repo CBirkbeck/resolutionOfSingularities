@@ -17,8 +17,10 @@ open Classical in
 noncomputable def pBasisCoeff (hgr : Desingularization.NonarchimedeanAnalysis.IsGradedPBasis v p t s) (x : K) : (Desingularization.NonarchimedeanAnalysis.FinBelow n s → Fin p) → K :=
   if hx : x = 0 then 0 else Classical.choose (hgr.2.2 x hx)
 
+omit [Fact (Nat.Prime p)] [CharP K p] in
 lemma pBasisCoeff_zero (hgr : Desingularization.NonarchimedeanAnalysis.IsGradedPBasis v p t s) : pBasisCoeff v hgr 0 = 0 := by simp [pBasisCoeff]
 
+omit [Fact (Nat.Prime p)] [CharP K p] in
 lemma valuation_sub_sum_pBasisCoeff_lt (hgr : Desingularization.NonarchimedeanAnalysis.IsGradedPBasis v p t s) (x : K) (hx : x ≠ 0) :
     v (x - ∑ I, pBasisMonomial t I * pBasisCoeff v hgr x I ^ p) < v x := by
   have := Classical.choose_spec (hgr.2.2 x hx)

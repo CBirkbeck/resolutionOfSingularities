@@ -36,6 +36,7 @@ section
 variable {E H : Type u} [NormedField E] [NormedField H] [IsUltrametricDist H] [CompleteSpace H]
   (ι : E →+* H)
 
+omit [CompleteSpace H] in
 lemma subst_eq_cmp {W : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j H} (hW : IntegralWithZeroConstantCoeff W) (F : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j H) : subst W F = Desingularization.NonarchimedeanAnalysis.Polydisc.comp W F :=
   (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_eq_subst (fun m => (hW m).2) F).symm
 
@@ -142,6 +143,7 @@ end
 section
 variable {H : Type u} [NormedField H] [IsUltrametricDist H]
 
+omit [IsUltrametricDist H] in
 lemma prod_const_pow_eq_pow_degree (c : H) (I : Fin j →₀ ℕ) : (I.prod fun _ e => c ^ e) = c ^ I.degree := by
   rw [Finsupp.prod, Finsupp.degree_apply, Finset.prod_pow_eq_pow_sum]
 
@@ -161,6 +163,7 @@ lemma evalAt_const_mul_eq_evalAt_rescale (c : H) (y : Fin j → H) (G : Desingul
   congr 1; funext I
   rw [coeff_rescale_const, mono_const_mul]; ring
 
+omit [IsUltrametricDist H] in
 lemma rescale_subst (c : H) {s : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j H} (hs : ∀ m, constantCoeff (s m) = 0) (F : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j H) :
     rescale (fun _ => c) (subst s F) = subst (fun m => rescale (fun _ => c) (s m)) F := by
   rw [rescale_eq_subst, subst_comp_subst_apply (hasSubst_of_constantCoeff_zero hs)

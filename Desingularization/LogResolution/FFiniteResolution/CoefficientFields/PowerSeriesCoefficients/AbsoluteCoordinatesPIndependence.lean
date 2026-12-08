@@ -15,10 +15,12 @@ variable {p : ℕ} [hp : Fact p.Prime] {Ω : Type u} [Field Ω] [CharP Ω p]
 theorem closure_range_eq_range {R : Subring Ω} (φ : R →+* Ω) : Subring.closure (Set.range φ) = φ.range := by
   rw [← RingHom.coe_range]; exact Subring.closure_eq _
 
+omit [CharP Ω p] in
 theorem map_pMonomial {R : Subring Ω} (φ : R →+* Ω) {N : ℕ} (t : Fin N → R) (I : Fin N → Fin p) :
     φ (PBasisAndFrobeniusFiniteness.pMonomial p t I) = pMonomial (p := p) (fun i => φ (t i)) I := by
   simp [pMonomial, PBasisAndFrobeniusFiniteness.pMonomial, map_prod, map_pow]
 
+omit [CharP Ω p] in
 theorem coe_pMonomial {R : Subring Ω} {N : ℕ} (t : Fin N → R) (I : Fin N → Fin p) :
     ((PBasisAndFrobeniusFiniteness.pMonomial p t I : R) : Ω) = PBasisAndFrobeniusFiniteness.pMonomial p (fun i => (t i : Ω)) I := by
   simp [PBasisAndFrobeniusFiniteness.pMonomial]

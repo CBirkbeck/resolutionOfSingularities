@@ -13,15 +13,18 @@ variable (β : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.Polyd
 
 noncomputable def jacobianMatrix : Matrix (Fin j) (Fin j) (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := Matrix.of fun m l => MvPowerSeries.pderiv (R := P) l (β m)
 
+omit [IsUltrametricDist P] in
 lemma det_jacobianMatrix : (jacobianMatrix β).det = Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian β := by
   unfold Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian jacobianMatrix
   congr 1; ext a b; simp only [Matrix.of_apply, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.formalPartialDeriv_eq_pderiv]
 
 noncomputable def taylorDifference (m : Fin j) : MvPowerSeries (Fin j) (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := Desingularization.NilpotentDerivations.OrderIdeals.taylorCurried (β m) - C (β m)
 
+omit [IsUltrametricDist P] in
 lemma constantCoeff_taylorDifference (m : Fin j) : constantCoeff (taylorDifference β m) = 0 := by
   simp [taylorDifference, Desingularization.NilpotentDerivations.OrderIdeals.constantCoeff_taylorCurried]
 
+omit [IsUltrametricDist P] in
 lemma coeff_single_taylorDifference (m l : Fin j) : coeff (Finsupp.single l 1) (taylorDifference β m) = jacobianMatrix β m l := by
   classical
   rw [taylorDifference, map_sub, Desingularization.NilpotentDerivations.OrderIdeals.coeff_single_taylorCurried, coeff_C, ite_eq_right (Finsupp.single_ne_zero.2 one_ne_zero), sub_zero]
@@ -42,6 +45,7 @@ lemma constantCoeff_taylorInverseCoords_and_subst_eq_X (hJ : Desingularization.N
     (∀ m, constantCoeff (taylorInverseCoords β m) = 0) ∧ ∀ m, subst (taylorInverseCoords β) (taylorDifference β m) = X m :=
   Desingularization.NilpotentDerivations.OrderIdeals.constantCoeff_compInverse_eq_zero_and_subst_eq_X (constantCoeff_taylorDifference β) (coeff_single_taylorDifference β) (jacobianMatrix_mul_jacobianRightInverse hJ)
 
+omit [IsUltrametricDist P] in
 lemma algebraMap_eq_C_C (a : P) :
     algebraMap P (MvPowerSeries (Fin j) (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) a = C (C a) := by
   rw [MvPowerSeries.algebraMap_apply, MvPowerSeries.algebraMap_apply, Algebra.algebraMap_self,

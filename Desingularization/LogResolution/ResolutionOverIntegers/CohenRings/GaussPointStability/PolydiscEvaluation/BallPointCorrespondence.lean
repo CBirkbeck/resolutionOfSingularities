@@ -8,6 +8,7 @@ universe u
 section
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p] {n : ℕ}
 
+omit [CharP O p] [PerfectRing O p] in
 theorem apply_C_of_comp_mapQuotientMk (ξ : WittVector p O) (ψ : MvPowerSeries (Fin n) (WittVector p O) →ₐ[WittVector p O] WittVector p O)
     (Ψ : MvPowerSeries (Fin n) (WittVector p O ⧸ Ideal.span {ξ}) →+* (WittVector p O ⧸ Ideal.span {ξ}))
     (hΨ : ∀ g, Ψ (mapQuotientMk ξ g) = Ideal.Quotient.mk _ (ψ g)) (o : WittVector p O ⧸ Ideal.span {ξ}) :
@@ -18,6 +19,7 @@ theorem apply_C_of_comp_mapQuotientMk (ξ : WittVector p O) (ψ : MvPowerSeries 
   have hw : ψ (MvPowerSeries.C w) = w := ψ.commutes w
   rw [hC, hΨ, hw]
 
+omit [CharP O p] [PerfectRing O p] in
 theorem apply_X_of_comp_mapQuotientMk (ξ : WittVector p O) (ψ : MvPowerSeries (Fin n) (WittVector p O) →ₐ[WittVector p O] WittVector p O)
     (Ψ : MvPowerSeries (Fin n) (WittVector p O ⧸ Ideal.span {ξ}) →+* (WittVector p O ⧸ Ideal.span {ξ}))
     (hΨ : ∀ g, Ψ (mapQuotientMk ξ g) = Ideal.Quotient.mk _ (ψ g)) (i : Fin n) :

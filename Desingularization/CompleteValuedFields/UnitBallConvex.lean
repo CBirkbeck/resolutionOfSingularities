@@ -18,9 +18,11 @@ variable {Y : Set P} {y₀ : P}
 
 noncomputable def radiusAround (Y : Set P) (y₀ : P) : ℝ := ⨆ y : Y, ‖(y : P) - y₀‖
 
+omit [IsUltrametricDist P] in
 lemma norm_sub_le_radiusAround (hb : ∀ y ∈ Y, ‖y - y₀‖ ≤ 1) {y : P} (hy : y ∈ Y) : ‖y - y₀‖ ≤ radiusAround Y y₀ :=
   le_ciSup (f := fun y : Y => ‖(y : P) - y₀‖) ⟨1, by rintro _ ⟨z, rfl⟩; exact hb z z.2⟩ ⟨y, hy⟩
 
+omit [IsUltrametricDist P] in
 lemma mem_of_norm_sub_lt_radiusAround (hY : IsUnitBallConvex Y) (hy₀ : y₀ ∈ Y) {z : P} (hz : ‖z - y₀‖ < radiusAround Y y₀) : z ∈ Y := by
   have hne : Nonempty Y := ⟨⟨y₀, hy₀⟩⟩
   obtain ⟨⟨y, hy⟩, hlt⟩ := exists_lt_of_lt_ciSup (f := fun y : Y => ‖(y : P) - y₀‖) hz
@@ -32,6 +34,7 @@ lemma mem_of_norm_sub_lt_radiusAround (hY : IsUnitBallConvex Y) (hy₀ : y₀ �
     rw [norm_div]; exact (div_le_one (norm_pos_iff.2 hd)).2 hlt.le)
   rwa [div_mul_cancel₀ _ hd, add_sub_cancel] at this
 
+omit [IsUltrametricDist P] in
 lemma mem_of_norm_sub_le_radiusAround (hY : IsUnitBallConvex Y) (hy₀ : y₀ ∈ Y) {y₁ : P} (hy₁ : y₁ ∈ Y)
     (h₁ : ‖y₁ - y₀‖ = radiusAround Y y₀) {z : P} (hz : ‖z - y₀‖ ≤ radiusAround Y y₀) : z ∈ Y := by
   by_cases hd : y₁ - y₀ = 0

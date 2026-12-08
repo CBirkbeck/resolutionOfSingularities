@@ -9,8 +9,10 @@ section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P] (p : ℕ) [hp : Fact p.Prime]
   [CharP P p]
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 theorem isBounded_C (a : P) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (PowerSeries.C a : PowerSeries P) := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_C a
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 theorem isBounded_X : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (PowerSeries.X : PowerSeries P) := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X ()
 
 theorem taylorExpansionAt_X_pow_sub_C_mul_X {S₀ : P} (hS : ‖S₀‖ < 1) (γ : P) :

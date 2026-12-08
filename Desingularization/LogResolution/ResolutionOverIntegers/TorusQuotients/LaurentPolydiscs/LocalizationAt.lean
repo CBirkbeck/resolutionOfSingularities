@@ -68,6 +68,7 @@ theorem localizationAt_le_localizationAt_of_le {A : Subalgebra k K} {p q : Ideal
   · exact le_localizationAt A q hx
   · exact (isUnitIn_localizationAt (fun h' => hb (h h'))).2.2
 
+omit [FaithfulSMul k K] in
 theorem le_normalization (A : Subalgebra k K) : A ≤ normalization A := fun x hx => by
   apply Algebra.subset_adjoin
   show IsIntegral A x

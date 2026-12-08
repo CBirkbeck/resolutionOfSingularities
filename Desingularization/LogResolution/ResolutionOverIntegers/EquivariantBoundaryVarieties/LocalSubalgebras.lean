@@ -4,6 +4,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Submod
 universe u
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_iff_isUnit {R : Subalgebra k K} (x : R) : IsUnitIn R (x : K) ↔ IsUnit x := by
   constructor
   · rintro ⟨-, h0, hi⟩
@@ -35,12 +36,14 @@ def mulMaximalIdeal (R : Subalgebra k K) [IsLocalRing R] (g : K) : Submodule R K
     exact ⟨c * r, Ideal.mul_mem_left _ c hr, by
       show (c : K) * (g * r) = g * ((c * r : R) : K); push_cast; ring⟩
 
+omit [FaithfulSMul k K] in
 theorem not_mem_mulMaximalIdeal {R : Subalgebra k K} [IsLocalRing R] {g : K} (h0 : g ≠ 0) : g ∉ mulMaximalIdeal R g := by
   rintro ⟨r, hr, e⟩
   have : r = 1 := Subtype.ext (mul_left_cancel₀ h0 (e.symm.trans (mul_one g).symm))
   rw [this] at hr
   exact (IsLocalRing.maximalIdeal.isMaximal R).ne_top ((Ideal.eq_top_iff_one _).2 hr)
 
+omit [FaithfulSMul k K] in
 theorem isUnit_of_not_mem_maximalIdeal {R : Subalgebra k K} [IsLocalRing R] {a : R} (ha : a ∉ IsLocalRing.maximalIdeal R) :
     IsUnit a := by
   rw [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff, not_not] at ha; exact ha

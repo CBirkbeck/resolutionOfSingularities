@@ -13,10 +13,12 @@ noncomputable def substInverseIterate : ℕ → MvPowerSeries σ R
 
 noncomputable def substInverseLimit : MvPowerSeries σ R := fun J => coeff J (substInverseIterate i u J.degree)
 
+omit [Fintype σ] in
 lemma coeff_substInverseLimit (J : σ →₀ ℕ) : coeff J (substInverseLimit i u) = coeff J (substInverseIterate i u J.degree) := rfl
 
 variable {i u}
 
+omit [Fintype σ] in
 lemma updateVariable_X : updateVariable i (X i : MvPowerSeries σ R) = X := by
   funext m; unfold updateVariable; split_ifs with h <;> simp [h]
 
@@ -65,6 +67,7 @@ lemma constantCoeff_substInverseLimit : constantCoeff (substInverseLimit i u) = 
   rw [← coeff_zero_eq_constantCoeff_apply, coeff_substInverseLimit]
   simp [substInverseIterate]
 
+omit [Fintype σ] [DecidableEq σ] in
 lemma coeff_single_one_eq_zero : coeff (Finsupp.single i 1) u = 0 := by
   by_contra h
   have h2 := hu _ h (by simp)
@@ -101,6 +104,7 @@ variable {σ : Type} [Fintype σ] [DecidableEq σ] {P : Type u} [NormedField P] 
 lemma norm_sub_le_max (x y : P) : ‖x - y‖ ≤ max ‖x‖ ‖y‖ := by
   rw [sub_eq_add_neg, ← norm_neg y]; exact IsUltrametricDist.norm_add_le_max x (-y)
 
+omit [Fintype σ] [IsUltrametricDist P] in
 lemma norm_coeff_X_le_one (m : σ) : ∀ I, ‖coeff I (X m : MvPowerSeries σ P)‖ ≤ 1 := by
   intro I; rw [coeff_X]; split_ifs <;> simp
 

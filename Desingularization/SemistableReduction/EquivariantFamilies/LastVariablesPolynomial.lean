@@ -18,6 +18,7 @@ theorem norm_aeval_le_one (htriv : ∀ c : k, ‖algebraMap k (Ω) c‖ ≤ 1) {
   | mul_X p i hp =>
     rw [map_mul, aeval_X, norm_mul]; exact mul_le_one₀ hp (norm_nonneg _) (hY i)
 
+omit [IsUltrametricDist Ω] in
 theorem aeval_mem_of_forall_mem {K₀ : IntermediateField k (Ω)} {ι : Type*} {Y : ι → Ω}
     (hY : ∀ i, Y i ∈ K₀) (P : MvPolynomial ι k) : aeval Y P ∈ K₀ := by
   induction P using MvPolynomial.induction_on with
@@ -25,10 +26,12 @@ theorem aeval_mem_of_forall_mem {K₀ : IntermediateField k (Ω)} {ι : Type*} {
   | add p q hp hq => rw [map_add]; exact add_mem hp hq
   | mul_X p i hp => rw [map_mul, aeval_X]; exact mul_mem hp (hY i)
 
+omit [IsUltrametricDist Ω] in
 theorem laurentMonomial_mem {K₀ : IntermediateField k (Ω)} {ι : Type} [Fintype ι] {Y : ι → Ω}
     (hY : ∀ i, Y i ∈ K₀) (a : ι → ℤ) : laurentMonomial Y a ∈ K₀ := by
   unfold laurentMonomial; exact prod_mem fun i _ => zpow_mem (hY i) _
 
+omit [IsUltrametricDist Ω] in
 theorem aeval_sumElim_eq_eval₂_sumAlgEquiv {n c : ℕ} (W : Fin n → Ω) (ζ : Fin c → Ω)
     (Q : MvPolynomial (Fin c ⊕ Fin n) k) :
     aeval (Sum.elim ζ W) Q = eval₂ (aeval W).toRingHom ζ (sumAlgEquiv k (Fin c) (Fin n) Q) := by

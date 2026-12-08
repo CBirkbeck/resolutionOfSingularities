@@ -8,13 +8,16 @@ variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
 namespace ExistsSliceAtWallPoint
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isGoodAtCenter_of_modelBoundsTaylorNorm (C : NormCalculus k) {A : LocalizedFrame k} {s a : Desingularization.LogRegularModels.IdealSheaf k A.K} {w : A.Point} (hs : A.IsStable s) (ha : A.IsStable a)
     (hw : w ∈ A.F.tube A.space) (h : A.ModelBoundsTaylorNorm s a w) : IsLogRegularAtCenterOnBlowup A.F s w :=
   (C.see.ops A s a a hs.1 ha.1 ha.1 w hw).2.2.2.2.1 h
 
+omit [Desingularization.PerfectBaseField k] in
 theorem boundsMutually_symm {A : LocalizedFrame k} {s t : Desingularization.LogRegularModels.IdealSheaf k A.K} {w : A.Point} (h : A.BoundsMutually s t w) : A.BoundsMutually t s w :=
   ⟨h.2, h.1⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem boundsMutually_trans (C : NormCalculus k) {A : LocalizedFrame k} {r s t : Desingularization.LogRegularModels.IdealSheaf k A.K} {w : A.Point} (hr : A.IsStable r) (hs : A.IsStable s)
     (ht : A.IsStable t) (hw : w ∈ A.F.tube A.space) (h1 : A.BoundsMutually r s w) (h2 : A.BoundsMutually s t w) : A.BoundsMutually r t w :=
   ⟨C.see.trans A r s t hr hs ht w hw h1.1 h2.1, C.see.trans A t s r ht hs hr w hw h2.2 h1.2⟩

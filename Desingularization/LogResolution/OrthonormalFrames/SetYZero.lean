@@ -176,9 +176,11 @@ theorem isRestricted_eval₂_and_evalSeriesVia_eval₂ {τ κ : Type*} [CommRing
     rw [MvPolynomial.eval₂_mul, MvPolynomial.eval₂_mul, MvPolynomial.eval₂_X, MvPolynomial.eval₂_X]
     exact ⟨isRestricted_mul hP.1 (hV t), by rw [evalSeriesVia_mul hφ h1 hw hP.1 (hV t), hP.2, hv t]⟩
 
+omit [CompleteSpace H] in
 theorem evalSeriesVia_C (c : F) : evalSeriesVia φ w (C c : MvPowerSeries σ F) = φ c := by
   rw [← MvPolynomial.coe_C, evalSeriesVia_coe, MvPolynomial.eval₂_C]
 
+omit [CompleteSpace H] in
 theorem evalSeriesVia_X (l : σ) : evalSeriesVia φ w (X l : MvPowerSeries σ F) = w l := by
   rw [← MvPolynomial.coe_X, evalSeriesVia_coe, MvPolynomial.eval₂_X]
 

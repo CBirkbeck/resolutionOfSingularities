@@ -15,6 +15,7 @@ theorem mem_maximalIdeal_sq_of_tmul_D_eq_zero (p : ℕ) [Fact p.Prime] [Algebra 
   rw [LinearMap.lTensor_tmul, map_zero, KaehlerDifferential.map_D] at h1
   exact h1
 
+omit [IsNoetherianRing B] in
 theorem tmul_D_mul (a x : B) : ((1 : ResidueField B) ⊗ₜ[B] D ℤ B (a * x) : ResidueField B ⊗[B] Ω[B⁄ℤ]) =
     residue B a • ((1 : ResidueField B) ⊗ₜ[B] D ℤ B x) + residue B x • ((1 : ResidueField B) ⊗ₜ[B] D ℤ B a) := by
   rw [Derivation.leibniz, tmul_add, tmul_smul, tmul_smul]

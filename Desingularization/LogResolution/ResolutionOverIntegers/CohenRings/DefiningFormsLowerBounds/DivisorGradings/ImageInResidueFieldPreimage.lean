@@ -21,6 +21,7 @@ universe u
 section
 variable {k L M : Type u} [CommRing k] [Field L] [Algebra k L] [FaithfulSMul k L] [Field M] [Algebra k M]
 
+omit [FaithfulSMul k L] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.ResidueToTorsorField.mem_imageInResidueField {η : Subalgebra k L} {ρ : η →ₐ[k] M} {R₀ : Subalgebra k L} {y : M} :
     y ∈ imageInResidueField η ρ R₀ ↔ ∃ z : η, (z : L) ∈ R₀ ∧ ρ z = y := by
   constructor

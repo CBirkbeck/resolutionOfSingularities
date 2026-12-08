@@ -43,6 +43,7 @@ theorem norm_aeval_sub_lt_one_of_isTrivialOn (hw : Henselization.IsTrivialOn k �
       calc _ ≤ 1 * ‖x i - x' i‖ := mul_le_mul_of_nonneg_right hP.2.1 (norm_nonneg _)
         _ < 1 := by rw [one_mul]; exact hxx i
 
+omit [IsUltrametricDist Ω] in
 theorem aeval_cons_eq_eval₂_finSuccEquiv {s : ℕ} (z : Ω) (W : Fin s → Ω) (P : MvPolynomial (Fin (s + 1)) k) :
     aeval (Fin.cons z W : Fin (s + 1) → Ω) P =
       Polynomial.eval₂ ((aeval W : MvPolynomial (Fin s) k →ₐ[k] Ω) : MvPolynomial (Fin s) k →+* Ω) z

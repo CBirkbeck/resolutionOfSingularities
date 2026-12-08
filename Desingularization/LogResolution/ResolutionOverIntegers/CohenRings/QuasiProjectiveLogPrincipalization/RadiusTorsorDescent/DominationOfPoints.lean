@@ -77,6 +77,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   obtain ⟨RB, hRB, hd2⟩ := Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.InterpolatingIdeals.RadiusTorsorConstruction.DominatingRestriction.exists_mem_dominates_comapBase_of_mem_prodAffineSpace hRt
   exact ⟨RB, hRB, Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.InterpolatingIdeals.CubeChartTower.dominates_trans (Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.InterpolatingIdeals.RadiusTorsorConstruction.DominatingRestriction.dominates_restrict hd) hd2⟩
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.DominatingPoints.var_mem_of_mem_space {F₀ : EquivariantBoundaryVariety k K 0} {l : ℕ} (X : FrameOverBase F₀ l K') {R₀ : Subalgebra k K'} (h : R₀ ∈ X.F.X)
     (i : Fin l) : X.v i ∈ R₀ := by
   obtain ⟨I, -, -, -, hop⟩ := X.exists_isOpenSubspace_normalizedBlowup

@@ -90,6 +90,7 @@ section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] [Algebra k P] {p : ℕ} [hp : Fact p.Prime]
   [CharP K p] [CharP P p]
 
+omit [Field K] in
 lemma norm_le_of_distLE {η Q : K → P} {d : ℝ} (hd : d < 1) (h : Desingularization.NonarchimedeanAnalysis.DistLE η Q d) (x : K) :
     ‖Q x‖ ≤ ‖η x‖ := by
   have h1 := IsUltrametricDist.norm_add_le_max (Q x - η x) (η x)

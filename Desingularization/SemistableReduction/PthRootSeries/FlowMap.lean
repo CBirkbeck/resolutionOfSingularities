@@ -10,6 +10,7 @@ noncomputable def flowMap (T : E →+* MvPowerSeries (Fin n) E) (z : Fin n → P
     (hz : ∀ i, constantCoeff (z i) = 0) : E →+* PowerSeries E :=
   ((substAlgHom (hasSubst_of_constantCoeff_zero hz)).toRingHom).comp T
 
+omit [IsUltrametricDist E] in
 lemma flowMap_apply (T : E →+* MvPowerSeries (Fin n) E) (z : Fin n → PowerSeries E)
     (hz : ∀ i, constantCoeff (z i) = 0) (x : E) : flowMap T z hz x = subst z (T x) := by
   simp [flowMap]

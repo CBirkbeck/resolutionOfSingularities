@@ -12,6 +12,7 @@ variable {Q : Type u} [NormedField Q] [IsUltrametricDist Q] (F : Subfield Q)
 def IsOrthonormalOver {m : ℕ} (w : Fin m → Q) : Prop :=
   ∀ y : Fin m → Q, (∀ b, y b ∈ F) → ∀ a, ‖y a‖ ≤ ‖∑ b, y b * w b‖
 
+omit [IsUltrametricDist Q] in
 theorem smul_eq_coe_mul (c : F) (x : Q) : c • x = (c : Q) * x := rfl
 
 theorem linearIndependent_of_isOrthonormalOver {m : ℕ} {w : Fin m → Q} (hw : IsOrthonormalOver F w) : LinearIndependent F w := by
@@ -23,6 +24,7 @@ theorem linearIndependent_of_isOrthonormalOver {m : ℕ} {w : Fin m → Q} (hw :
   rw [h0, norm_zero] at h1
   exact Subtype.ext (norm_le_zero_iff.mp h1)
 
+omit [IsUltrametricDist Q] in
 theorem isOrthonormalOver_comp_equiv {m m' : ℕ} {w : Fin m → Q} (hw : IsOrthonormalOver F w) (e : Fin m' ≃ Fin m) : IsOrthonormalOver F (w ∘ e) := by
   intro y hy a
   have h1 := hw (y ∘ e.symm) (fun b => hy _) (e a)
@@ -140,6 +142,7 @@ theorem exists_isOrthonormalOver_extend_finrank (hF : Desingularization.Absorbin
           rw [← h3 (Fin.last m)]; exact congrArg w' (Fin.ext (by simp; omega))
         rw [e2, Fin.snoc_last, hu1]
 
+omit [IsUltrametricDist Q] in
 theorem exists_linearIndependent_subfamily_span_eq {T : ℕ} (g : Fin T → Q) : ∃ (R : ℕ) (a : Fin R → Fin T), LinearIndependent F (g ∘ a) ∧
     Submodule.span F (Set.range (g ∘ a)) = Submodule.span F (Set.range g) := by
   obtain ⟨κ, a, ha, hsp, hli⟩ := exists_linearIndependent' F g

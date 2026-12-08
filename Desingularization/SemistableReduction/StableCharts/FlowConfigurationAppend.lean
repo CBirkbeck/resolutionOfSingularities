@@ -10,6 +10,7 @@ variable {k Ω : Type u} [Field k] [NormedField Ω] [IsUltrametricDist Ω] [Alge
 theorem adjoinTuple_le_adjoinTuple_append (K₀ : IntermediateField k Ω) {j m : ℕ} (T : Fin j → Ω) (u : Fin m → Ω) :
     adjoinTuple K₀ T ≤ adjoinTuple K₀ (Fin.append T u) := le_sup_left.trans (adjoinTuple_adjoinTuple K₀ T u).le
 
+omit [IsUltrametricDist Ω] in
 theorem mem_adjoinTuple (K₀ : IntermediateField k Ω) {j : ℕ} (T : Fin j → Ω) (i : Fin j) : T i ∈ adjoinTuple K₀ T :=
   (le_sup_right : adjoin k (Set.range T) ≤ adjoinTuple K₀ T) (IntermediateField.subset_adjoin k _ ⟨i, rfl⟩)
 

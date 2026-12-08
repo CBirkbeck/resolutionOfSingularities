@@ -17,9 +17,11 @@ def differenceSums : Set (MvPolynomial (Fin m) (Desingularization.Nonarchimedean
   {q | ∃ (d : ℕ) (lm : Fin d → Desingularization.NonarchimedeanAnalysis.NormResidueField P) (ρ σ : Fin d → S.CoeffFieldCombination), (∀ i, ‖(ρ i).value‖ ≤ 1 ∧ ‖(σ i).value‖ ≤ 1) ∧
     q = ∑ i, differenceTerm hδ (lm i) (ρ i) (σ i)}
 
+omit [CompleteSpace P] in
 lemma zero_mem_differenceSums : (0 : MvPolynomial (Fin m) (Desingularization.NonarchimedeanAnalysis.NormResidueField P)) ∈ differenceSums hδ :=
   ⟨0, Fin.elim0, Fin.elim0, Fin.elim0, fun i => i.elim0, by simp⟩
 
+omit [CompleteSpace P] in
 lemma add_mem_differenceSums {a b : MvPolynomial (Fin m) (Desingularization.NonarchimedeanAnalysis.NormResidueField P)} (ha : a ∈ differenceSums hδ) (hb : b ∈ differenceSums hδ) :
     a + b ∈ differenceSums hδ := by
   obtain ⟨d, lm, ρ, σ, h1, rfl⟩ := ha
@@ -30,6 +32,7 @@ lemma add_mem_differenceSums {a b : MvPolynomial (Fin m) (Desingularization.Nona
     · simp only [Fin.append_right]; exact h1' i
   · rw [Fin.sum_univ_add]; simp only [Fin.append_left, Fin.append_right]
 
+omit [CompleteSpace P] in
 lemma smul_mem_differenceSums (c : Desingularization.NonarchimedeanAnalysis.NormResidueField P) {a : MvPolynomial (Fin m) (Desingularization.NonarchimedeanAnalysis.NormResidueField P)} (ha : a ∈ differenceSums hδ) : c • a ∈ differenceSums hδ := by
   obtain ⟨d, lm, ρ, σ, h1, rfl⟩ := ha
   refine ⟨d, fun i => c * lm i, ρ, σ, h1, ?_⟩

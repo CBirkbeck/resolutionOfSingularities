@@ -24,6 +24,7 @@ variable {k L : Type u} [CommRing k] [Field L] [Algebra k L]
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 variable {V : Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.PerfectCompleteValuation p O} {mm : ℕ} {tt : Fin mm → k}
 
+omit [Fact (Nat.Prime p)] in
 theorem coordinate_dvd_monomial_of_mem_logCoords {π : IdealSheaf k L} {U : PointSpace k L} (c : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ZariskiChart p π U) {i : Fin c.n} (hi : i ∈ c.C.xs) :
     ∃ y ∈ c.A, (((∏ l, c.xA l ^ c.C.α l : c.A)) : L) = ((c.xA i : c.A) : L) * y := by
   refine ⟨((c.xA i ^ (c.C.α i - 1) * ∏ l ∈ Finset.univ.erase i, c.xA l ^ c.C.α l : c.A) : L), Subtype.mem _, ?_⟩

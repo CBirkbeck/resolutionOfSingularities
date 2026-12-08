@@ -42,6 +42,7 @@ theorem centerSubalgebra_algHom_ext (w : Valuation Ω ℝ≥0) (B : Subalgebra k
     Subtype.ext (div_eq_mul_inv x y)
   rw [e1, map_mul, map_mul, inv, inv, h x hx, h y hy]
 
+omit [IsUltrametricDist Ω] in
 theorem sup_adjoin_range_le_equalizer (B₀ : Subalgebra k Ω) {ι : Type} (z : ι → Ω) (T : Subalgebra k Ω)
     (hT : B₀ ⊔ Algebra.adjoin k (Set.range z) ≤ T) (φ₁ φ₂ : T →ₐ[k] Ω)
     (h₀ : ∀ f : T, (f : Ω) ∈ B₀ → φ₁ f = φ₂ f) (hz : ∀ i (f : T), (f : Ω) = z i → φ₁ f = φ₂ f) :

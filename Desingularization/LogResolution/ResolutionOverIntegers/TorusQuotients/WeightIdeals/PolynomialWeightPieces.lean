@@ -13,6 +13,7 @@ variable {k K K' K'' : Type u} [CommRing k] [Field K] [Algebra k K] [Field K'] [
   [Algebra K K'] [IsScalarTower k K K'] [Field K''] [Algebra k K'']
   [Algebra K K''] [Algebra K' K''] [IsScalarTower k K K''] [IsScalarTower k K' K''] [IsScalarTower K K' K'']
 
+omit [IsScalarTower k K' K''] in
 theorem exists_eq_mul_pow_of_mem_piece_snoc {F₀ : EquivariantBoundaryVariety k K 0} {l : ℕ} {X' : FrameOverBase F₀ l K'} (X'' : FrameOverBase F₀ (l + 1) K'') {T : K''}
     (hv : X''.v = Fin.snoc (fun i => algebraMap K' K'' (X'.v i)) T) {d : Fin l → ℤ} {j : ℤ} {x : K''}
     (hx : x ∈ X''.F.G.pc (Fin.snoc d j)) : ∃ c : K', x = algebraMap K' K'' c * T ^ j := by
@@ -53,6 +54,7 @@ variable {k K K' K'' : Type u} [CommRing k] [Field K] [Algebra k K] [Field K'] [
   [Algebra K K'] [IsScalarTower k K K'] [Field K''] [Algebra k K'']
   [Algebra K K''] [Algebra K' K''] [IsScalarTower k K K''] [IsScalarTower k K' K''] [IsScalarTower K K' K'']
 
+omit [IsScalarTower k K' K''] in
 theorem transcendental_last_var {F₀ : EquivariantBoundaryVariety k K 0} {l : ℕ} (X' : FrameOverBase F₀ l K') (X'' : FrameOverBase F₀ (l + 1) K'') {T : K''}
     (hv : X''.v = Fin.snoc (fun i => algebraMap K' K'' (X'.v i)) T) : Transcendental K' T := by
   set s : Set (Fin (l + 1)) := Set.range (Fin.castSucc : Fin l → Fin (l + 1)) with hs
@@ -88,6 +90,7 @@ theorem transcendental_last_var {F₀ : EquivariantBoundaryVariety k K 0} {l : �
   have hc : (algebraMap L K'').comp φ = algebraMap K' K'' := RingHom.ext fun _ => rfl
   rw [hc]; exact hpT
 
+omit [IsScalarTower k K' K''] in
 theorem adjoin_last_var_eq_top {F₀ : EquivariantBoundaryVariety k K 0} {l : ℕ} (X' : FrameOverBase F₀ l K') (X'' : FrameOverBase F₀ (l + 1) K'') {T : K''}
     (hv : X''.v = Fin.snoc (fun i => algebraMap K' K'' (X'.v i)) T) :
     IntermediateField.adjoin K' {T} = ⊤ := by

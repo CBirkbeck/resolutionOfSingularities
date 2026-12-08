@@ -250,6 +250,7 @@ theorem isIntegral_of_mem {x : Ω} (h : x ∈ E) : IsIntegral E x := by
 
 def InPowerSpan (U y : Ω) : Prop := ∃ n, ∃ cs : ℕ → Ω, (∀ i, cs i ∈ L) ∧ y = ∑ i ∈ Finset.range n, cs i * U ^ i
 
+omit [IsAlgClosed Ω] in
 theorem isDivisibleValue_pow {a : ℝ≥0} (ha : IsDivisibleValue w L a) (k : ℕ) : IsDivisibleValue w L (a ^ k) := by
   induction k with
   | zero => exact ⟨1, one_pos, 1, L.one_mem, one_ne_zero, by simp⟩
@@ -262,6 +263,7 @@ variable (hLE : ∀ g ∈ L, g ∈ E) (hd : ∀ e ∈ E, ∀ ε : ℝ≥0, 0 < �
   (hUtr : ∀ P : Polynomial Ω, P ≠ 0 → (∀ i, P.coeff i ∈ E) → P.eval U ≠ 0)
 include hτ hmin
 
+omit [IsAlgClosed Ω] in
 theorem valuation_sub_sub_eq_max_of_isIntegral (c : Ω) (hc : IsIntegral E c) : w (U - τ - c) = max (w (U - τ)) (w c) := by
   have h1 : w (U - τ) ≤ w (U - τ - c) := by
     have := hmin (τ + c) (hτ.add hc); rwa [show U - (τ + c) = U - τ - c by ring] at this
@@ -270,7 +272,7 @@ theorem valuation_sub_sub_eq_max_of_isIntegral (c : Ω) (hc : IsIntegral E c) : 
     _ ≤ max (w (U - τ)) (w (U - τ - c)) := w.map_sub _ _
     _ = w (U - τ - c) := max_eq_right h1
 
-omit hmin in
+omit hmin [IsAlgClosed Ω] in
 theorem minpoly_map_ne_zero_coeff_mem_eval_eq_zero : ((minpoly E τ).map E.subtype) ≠ 0 ∧ (∀ i, ((minpoly E τ).map E.subtype).coeff i ∈ E) ∧
     ((minpoly E τ).map E.subtype).eval τ = 0 := by
   refine ⟨(Polynomial.map_ne_zero_iff E.subtype_injective).2 (minpoly.ne_zero hτ), fun i => ?_, ?_⟩
@@ -332,6 +334,7 @@ variable (hLE : ∀ g ∈ L, g ∈ E) (hd : ∀ e ∈ E, ∀ ε : ℝ≥0, 0 < �
   (hUtr : ∀ P : Polynomial Ω, P ≠ 0 → (∀ i, P.coeff i ∈ E) → P.eval U ≠ 0)
 
 include hd hU1 in
+omit [IsAlgClosed Ω] in
 theorem exists_inPowerSpan_valuation_sub_eval_lt (P : Polynomial Ω) (hP : ∀ i, P.coeff i ∈ E) (ε : ℝ≥0) (hε : 0 < ε) :
     ∃ y, InPowerSpan L U y ∧ w (y - P.eval U) < ε := by
   choose cs hcs hcε using fun i => hd (P.coeff i) (hP i) ε hε
@@ -454,6 +457,7 @@ theorem isDivisibleValue_zpow {a : ℝ≥0} (ha : IsDivisibleValue w L a) (m : �
   · rw [h, zpow_natCast]; exact isDivisibleValue_pow w L ha _
   · rw [h, zpow_neg, zpow_natCast]; exact isDivisibleValue_inv (isDivisibleValue_pow w L ha _)
 
+omit [IsAlgClosed Ω] in
 theorem isDivisibleValue_prod {n : ℕ} (f : Fin n → ℝ≥0) (hf : ∀ i, IsDivisibleValue w L (f i)) : IsDivisibleValue w L (∏ i, f i) := by
   classical
   refine Finset.prod_induction _ _ (fun a b ha hb => isDivisibleValue_mul ha hb) ?_ fun i _ => hf i

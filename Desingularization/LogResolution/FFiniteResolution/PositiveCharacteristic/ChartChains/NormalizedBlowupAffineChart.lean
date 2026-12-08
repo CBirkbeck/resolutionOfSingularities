@@ -14,6 +14,7 @@ variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos 
 variable {A₀ Ac : LocalizedFrame k} {ι : Type} [Fintype ι] {ic : A₀.K →ₐ[k] Ac.K} {μ : ι → Ac.K} {η : A₀.Point}
   {Ξ : IdealSheaf k Ac.K} {J₀ : IdealSheaf k A₀.K} {Q : Set (ι → ℝ)}
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_isAffineChart_of_mem_normalizedBlowup (hL : CommutativeAlgebraHypotheses k) (A : LocalizedFrame k) {s : IdealSheaf k A.K} (hs : A.F.IsAdmissibleIdeal A.space s) {R : Subalgebra k A.K}
     (hR : R ∈ normalizedBlowup A.space s) : ∃ B, GlobalPresentations.IsAffineChart B ∧ A.F.G.IsGradedSubalgebra B ∧ R ∈ spec B := by
   have hmod : A.F.IsNormalizedBlowup (normalizedBlowup A.space s) := hL.model.isModel_normalizedBlowup (hL.model.self A.F).1 hs

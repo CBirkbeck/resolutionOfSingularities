@@ -11,6 +11,7 @@ variable {k : Type u} [Field k] {K P : Type u} [Field K] [Algebra k K] [NormedFi
   [IsUltrametricDist P] [Algebra k P] {p : ℕ} [Fact p.Prime] [CharP P p] {η : K →ₐ[k] P} {n n' j : ℕ}
   (T : Desingularization.LogResolution.DeckTransformations.UltrametricSetting p η n n' j)
 
+omit [CharP P p] in
 lemma norm_baseCoords_le_one (i : Fin j) : ‖((T.u i : T.K') : P)‖ ≤ 1 :=
   (T.opb.2 0 (fun _ => ⟨0, (Fact.out : p.Prime).pos⟩)).2 i
 
@@ -24,6 +25,7 @@ lemma norm_coeff_baseSeries_le_one (i : Fin j) (I : Fin n ⊕ Fin n' →₀ ℕ)
   · rw [sub_zero]
     exact (T.norm_coeff_taylor_le _ I).trans (norm_baseCoords_le_one T i)
 
+omit [Fact (Nat.Prime p)] [CharP P p] in
 lemma constantCoeff_baseSeries (i : Fin j) : constantCoeff (T.st i) = 0 := by
   rw [T.st_eq, map_sub, T.constantCoeff_taylor, constantCoeff_C, sub_self]
 
@@ -42,14 +44,17 @@ lemma coe_substBaseSeries (f : Desingularization.NonarchimedeanAnalysis.Polydisc
 noncomputable def taylorBdd : T.KK →+* Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.boundedSeries (Fin n ⊕ Fin n') P :=
   RingHom.codRestrict T.taylor (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.boundedSeries (Fin n ⊕ Fin n') P) fun x => ⟨‖(x : P)‖, T.norm_coeff_taylor_le x⟩
 
+omit [Fact (Nat.Prime p)] [CharP P p] in
 lemma coe_taylorBdd (x : T.KK) : (taylorBdd T x : MvPowerSeries (Fin n ⊕ Fin n') P) = T.taylor x := rfl
 
+omit [Fact (Nat.Prime p)] [CharP P p] in
 lemma norm_taylorBdd_le (x : T.KK) : ‖taylorBdd T x‖ ≤ ‖(x : P)‖ :=
   Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le (norm_nonneg _) (T.norm_coeff_taylor_le x)
 
 noncomputable def taylorBddOfEmbedding : K →+* Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.boundedSeries (Fin n ⊕ Fin n') P :=
   (taylorBdd T).comp (RingHom.codRestrict (η : K →+* P) T.KK T.L_le)
 
+omit [Fact (Nat.Prime p)] [CharP P p] in
 lemma taylorBddOfEmbedding_apply (g : K) : taylorBddOfEmbedding T g = taylorBdd T ⟨η g, T.L_le g⟩ := rfl
 
 section
@@ -63,10 +68,12 @@ instance instCharPK' : CharP T.K' p where
 noncomputable def coeffFieldTaylor : T.K' →+* MvPowerSeries (Fin j) T.K' :=
   (hTay T.K' (Fin j) T.u T.opb).exists.choose
 
+omit [Fact (Nat.Prime p)] in
 lemma isTaylorMap_coeffFieldTaylor : Desingularization.LogResolution.FiberSystems.IsTaylorMap T.u (coeffFieldTaylor T hTay) := (hTay T.K' (Fin j) T.u T.opb).exists.choose_spec
 
 noncomputable def coeffFieldTaylorAmbient : T.K' →+* Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P := (MvPowerSeries.map T.K'.subtype).comp (coeffFieldTaylor T hTay)
 
+omit [Fact (Nat.Prime p)] in
 lemma coeff_coeffFieldTaylorAmbient (x : T.K') (I : Fin j →₀ ℕ) : coeff I (coeffFieldTaylorAmbient T hTay x) = ((coeff I (coeffFieldTaylor T hTay x) : T.K') : P) := by
   rw [coeffFieldTaylorAmbient, RingHom.comp_apply, coeff_map]; rfl
 

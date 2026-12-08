@@ -146,6 +146,7 @@ section
 variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [Field K'] [Algebra k K'] [FaithfulSMul k K]
   [FaithfulSMul k K']
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem isUnitIn_comap (φ : K →ₐ[k] K') {R'' : Subalgebra k K'} {x : K} (h : IsUnitIn R'' (φ x)) : IsUnitIn (R''.comap φ) x := by
   refine ⟨(Subalgebra.mem_comap _ _ _).2 h.1, fun hx => h.2.1 (by rw [hx, map_zero]), (Subalgebra.mem_comap _ _ _).2 ?_⟩
   rw [map_inv₀]

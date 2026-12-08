@@ -14,6 +14,7 @@ theorem normValuation_algebraMap_eq_one_of_isLargeHahnField (hB : IsLargeHahnFie
   have h := hB.triv c hc
   ext; simpa using h
 
+omit [NormedField Ω] [IsUltrametricDist Ω] in
 theorem elim_comp_finSuccEquiv_last_eq_append {j : ℕ} (T : Fin j → Ω) (u₀ : Ω) :
     (fun o : Option (Fin j) => o.elim u₀ T) ∘ (finSuccEquiv' (Fin.last j)) = Fin.append T ![u₀] := by
   funext i
@@ -22,6 +23,7 @@ theorem elim_comp_finSuccEquiv_last_eq_append {j : ℕ} (T : Fin j → Ω) (u₀
   · simp only [Function.comp_apply, finSuccEquiv'_last_apply_castSucc, Option.elim_some]
     exact (Fin.append_left T ![u₀] l).symm
 
+omit [IsUltrametricDist Ω] in
 theorem mem_adjoinTuple_of_mem_algebraAdjoin (K₀ : IntermediateField k Ω) {j : ℕ} (T : Fin j → Ω) {x : Ω}
     (hx : x ∈ Algebra.adjoin K₀ (Set.range T)) : x ∈ adjoinTuple K₀ T := by
   induction hx using Algebra.adjoin_induction with

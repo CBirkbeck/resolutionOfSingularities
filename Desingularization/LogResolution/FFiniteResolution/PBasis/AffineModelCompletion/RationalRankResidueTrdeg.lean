@@ -89,6 +89,7 @@ end
 
 variable (p : ℕ) [Fact p.Prime]
 
+omit [Fact (Nat.Prime p)] in
 theorem ratRankEqAndResTrdeg : RatRankEqAndResTrdeg.{u} p := by
   intro Ω _ _ _ w _ κ₁ L₁ κ₂ L₂ hL1 hL2 h12 h21
   refine ⟨Desingularization.LogResolution.FFiniteRings.GroundFieldChange.rationalRank_eq_of_inValuationClosure w h12 h21, ?_⟩

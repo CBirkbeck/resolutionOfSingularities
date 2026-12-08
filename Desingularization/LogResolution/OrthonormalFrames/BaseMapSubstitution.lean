@@ -11,6 +11,7 @@ variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsU
   [Algebra k P] {p n j : ℕ} {ι : K →ₐ[k] P} {t : Fin n → K} {S₀ : TangentModelData p ι t j} {hj : j ≤ n}
   {w₀ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} {E : BigIsometricExtension k P}
 
+omit [IsUltrametricDist P] in
 lemma seriesMap_base_eq_baseToAll_baseMap (hj : j ≤ n) (S : TangentModelData p ι t j) (m : Fin j) :
     S.Φ ⟨t (Fin.castLE hj m), S.base_mem ⟨Fin.castLE hj m, m.2⟩⟩ = baseToAll hj (baseMap S hj m) := by
   rw [Desingularization.LogResolution.ArtinSchreierFlows.BaseChangeConjugation.baseToAll_eq_rename, baseMap, fiberCoeff_zero, rename_killCompl_of_varsSubset hj (S.base ⟨Fin.castLE hj m, m.2⟩)]

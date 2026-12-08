@@ -56,6 +56,7 @@ theorem valuation_prod_sub_prod_le {δ : ℝ≥0} (hδ : δ ≤ 1) (x y : Ω) (m
     have e : x - τ - (y - τ) = x - y := by ring
     rw [e]; exact h τ (Multiset.mem_cons_self _ _)
 
+omit [Field Ω] in
 theorem exists_lt_le_of_forall_lt (f : Ω → ℝ≥0) (ρ : ℝ≥0) (m : Multiset Ω) (h : ∀ τ ∈ m, ρ < f τ) :
     ∃ s, ρ < s ∧ ∀ τ ∈ m, s ≤ f τ := by
   induction m using Multiset.induction_on with
@@ -79,6 +80,7 @@ theorem aeval_eq_leadingCoeff_mul_prod_roots (T : Ω) (p : Cf[X]) :
   congr 2
   exact Multiset.map_congr rfl fun a _ => by simp
 
+omit [IsAlgClosed ↥Cf] in
 theorem mem_of_mem_map_roots {p : Cf[X]} {τ : Ω} (h : τ ∈ p.roots.map (algebraMap Cf Ω)) : τ ∈ Cf := by
   obtain ⟨a, -, rfl⟩ := Multiset.mem_map.1 h
   exact a.2
@@ -103,6 +105,7 @@ theorem mem_sup_adjoin_induction (T : Ω) (M : Ω → Prop)
     obtain ⟨τ, hτ, rfl⟩ := Multiset.mem_map.1 hb
     exact hXi τ (mem_of_mem_map_roots Cf hτ)
 
+omit [IsAlgClosed ↥Cf] in
 theorem exists_map_eq_of_coeff_mem (G : Polynomial Ω) (hG : ∀ i, G.coeff i ∈ Cf) :
     ∃ G₀ : Cf[X], G₀.map (algebraMap Cf Ω) = G :=
   (mem_lifts G).1 ((lifts_iff_coeff_lifts G).2 fun n => ⟨⟨_, hG n⟩, rfl⟩)

@@ -40,9 +40,11 @@ noncomputable def wordProduct (h : (Fin N → κ) → κ → G) {m : ℕ} (β : 
 
 variable {h : (Fin N → κ) → κ → G}
 
+omit [Field κ] in
 @[simp] lemma wordProduct_of_fin_zero (β : Fin 0 → Fin N → κ) (z : Fin 0 → κ) : wordProduct h β z = 1 := by
   simp [wordProduct, valueWord]
 
+omit [Field κ] in
 lemma wordProduct_succ {m : ℕ} (β : Fin (m + 1) → Fin N → κ) (z : Fin (m + 1) → κ) :
     wordProduct h β z = h (β 0) (z 0) * wordProduct h (Fin.tail β) (Fin.tail z) := by
   simp [wordProduct, valueWord, List.ofFn_succ, Fin.tail]
@@ -52,6 +54,7 @@ variable {L : Type u} {κ : Type v} [Field L] [Field κ] [Algebra L κ] [IsAlgCl
 variable {G : Type w} [Group G] [MulDistribMulAction (κ ≃ₐ[L] κ) G] {N : ℕ}
 variable {h : (Fin N → κ) → κ → G}
 
+omit [IsAlgClosed κ] in
 lemma wordProduct_zero {m : ℕ} {β : Fin m → Fin N → κ} (hA : ∀ j, IsAdditiveToMul (h (β j))) :
     wordProduct h β 0 = 1 := by
   induction m with
@@ -60,6 +63,7 @@ lemma wordProduct_zero {m : ℕ} {β : Fin m → Fin N → κ} (hA : ∀ j, IsAd
     rw [wordProduct_succ, Pi.zero_apply, (hA 0).map_zero, one_mul]
     exact ih (β := Fin.tail β) fun j => hA j.succ
 
+omit [IsAlgClosed κ] in
 lemma commute_wordProduct {m : ℕ} {β : Fin m → Fin N → κ} {z : Fin m → κ} {x : G}
     (hc : ∀ j, Commute x (h (β j) (z j))) : Commute x (wordProduct h β z) := by
   induction m with
@@ -101,6 +105,7 @@ lemma wordProduct_single {m : ℕ} {β : Fin m → Fin N → κ} (hA : ∀ j, Is
       rw [e1, e2, (hA 0).map_zero, one_mul, ih (β := Fin.tail β) (fun j => hA j.succ)]
       rfl
 
+omit [IsAlgClosed κ] in
 lemma smul_wordProduct (σ : κ ≃ₐ[L] κ) {m : ℕ} {β : Fin m → Fin N → κ}
     (hσ : ∀ j s, σ • h (β j) s = h (fun i => σ (β j i)) (σ s)) (z : Fin m → κ) :
     σ • wordProduct h β z = wordProduct h (fun j i => σ (β j i)) (fun j => σ (z j)) := by

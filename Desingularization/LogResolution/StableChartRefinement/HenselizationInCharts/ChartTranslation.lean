@@ -11,6 +11,7 @@ open Desingularization.LogResolution.LocalMonomialization
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 variable {K : IntermediateField k Ω} {D : ℕ}
 
+omit [IsUltrametricDist Ω] in
 theorem expansionCoeff_mem_of_mem (p : ℕ) [hp : Fact p.Prime] [CharP K p] (U : Subalgebra k Ω) (τ : K →ₐ[k] PowerSeries K)
     (hτ0 : ∀ f, PowerSeries.constantCoeff (τ f) = f) (tt : Fin D → K) (hτt : ∀ i, τ (tt i) ∈ coeffSubring U)
     (hsp : ∀ f : K, (f : Ω) ∈ U → ∃ c : (Fin D → Fin p) → K, (∀ I, ((c I : K) : Ω) ∈ U) ∧

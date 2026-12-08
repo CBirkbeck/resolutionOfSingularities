@@ -36,6 +36,7 @@ theorem exists_finite_isInvariantPrincipalChart_cover (L : LocalAlgebraInputs k)
 
 variable {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {ι : Type} [Fintype ι] {v : ι → B.K} {N : ι → ℕ}
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isHomogeneous_map_of_isHomogeneous (hc : IsCube A B i v N) {f : A.K} (hf : BirationalAlgebra.IsHomogeneous A.F.G f) : BirationalAlgebra.IsHomogeneous B.F.G (i f) := by
   obtain ⟨σ, hσ⟩ := hc.wt
   obtain ⟨l, hl⟩ := hf
@@ -43,6 +44,7 @@ theorem isHomogeneous_map_of_isHomogeneous (hc : IsCube A B i v N) {f : A.K} (hf
   simp only [Pi.zero_apply, zpow_zero, Finset.prod_const_one, mul_one] at this
   exact ⟨_, this⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isHomogeneous_cubeCoordinate (hc : IsCube A B i v N) (a : ι) : BirationalAlgebra.IsHomogeneous B.F.G (v a) := by
   classical
   obtain ⟨σ, hσ⟩ := hc.wt

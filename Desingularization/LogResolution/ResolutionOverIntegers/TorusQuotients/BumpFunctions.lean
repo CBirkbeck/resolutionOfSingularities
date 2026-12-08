@@ -7,6 +7,7 @@ universe u
 section
 variable {k : Type u} [CommRing k] {K : Type u} [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem mem_piece_zero_of_zero (G : TorusGrading k K 0) (x : K) : x ∈ G.pc 0 := by
   have hsup : (⨆ l, G.pc l) = G.pc 0 := by
     rw [iSup_unique]; congr 1; exact Subsingleton.elim _ _
@@ -29,6 +30,7 @@ theorem isAdmissibleIdeal_iff_of_zero (hB : Desingularization.LogResolution.Exis
   · rintro ⟨h1, h3⟩
     exact ⟨h1, isHomogeneousIdeal_of_zero F h1, fun R hR => by rw [e R hR]; exact h3 R hR⟩
 
+omit [FaithfulSMul k K] in
 theorem inseparable_of_idealNorm_eq {j : ℕ} (F : EquivariantBoundaryVariety k K j) {w w' : LocalSeminorm k K}
     (h : ∀ J, IsCoherentIdeal F.X J → IsCosupportedIn F.X J F.π → idealNorm F.X J w = idealNorm F.X J w') : @Inseparable _ F.topology w w' := by
   let _ := F.topology

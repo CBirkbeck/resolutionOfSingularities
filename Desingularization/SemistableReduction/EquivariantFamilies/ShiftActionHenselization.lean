@@ -12,6 +12,7 @@ variable {k κ : Type u} [Field k] [Field κ] [Algebra k κ]
   {u : Desingularization.AbsorbingWords.RealHahnSeries κ} {e : Desingularization.AbsorbingWords.RealHahnSeries κ} {θ : Desingularization.AbsorbingWords.RealHahnSeries κ} {G : Polynomial (MvPolynomial Ch.CoordinateIndex k)}
   {N : ℕ} {a : Fin N → Desingularization.AbsorbingWords.RealHahnSeries κ} [IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ)]
 
+omit [IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ)] in
 theorem evalPoint_mem_adjoinTuple (b : Desingularization.AbsorbingWords.RealHahnSeries κ) (hb : b ∈ adjoinTuple (K ⊔ k⟮u⟯) a) (q : ValuationIntegerPolynomialRing K u) :
     Desingularization.HenselianFunctions.evalPoint (restrictPoint (K ⊔ k⟮u⟯ : IntermediateField k (Desingularization.AbsorbingWords.RealHahnSeries κ)).val (valuationAdjoin K u).integer) ![b] q ∈
       adjoinTuple (K ⊔ k⟮u⟯) a := by

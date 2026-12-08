@@ -46,6 +46,7 @@ variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [Perfect
 variable {κ : Type u} [Field κ] [CharP κ p] {red : k →+* κ} {eb : ℕ} {sb : Fin eb → k} {φb : k →+* k}
 variable (V : PerfectCompleteValuation p O) {F₀ : EquivariantBoundaryVariety k K 0} (N? : Option ℕ) {l : ℕ} (X' : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.FrameOverBase F₀ l K')
 
+omit [IsLocalRing k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.NormalizedBlowupDomination.liesOver_normalizedBlowup {W : PointSpace k K'} {J : IdealSheaf k K'} : LiesOver (normalizedBlowup W J) W := by
   rintro R ⟨R₀, hR₀, -, -, -, -, -, -, hd⟩
   exact ⟨R₀, hR₀, hd⟩
@@ -64,6 +65,7 @@ variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [Perfect
 variable {κ : Type u} [Field κ] [CharP κ p] {red : k →+* κ} {eb : ℕ} {sb : Fin eb → k} {φb : k →+* k}
 variable (V : PerfectCompleteValuation p O) {F₀ : EquivariantBoundaryVariety k K 0} (N? : Option ℕ) {l : ℕ} (X' : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.FrameOverBase F₀ l K')
 
+omit [IsLocalRing k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.NormalizedBlowupDomination.isCenter_of_dominates {P : UntiltPoint V k K' tt} {R R₁ : Subalgebra k K'} (hc : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsCenter P R) (hdom : Dominates R R₁) :
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsCenter P R₁ := by
   refine ⟨le_trans hdom.1 hc.1, fun f hf => ⟨(hc.2 f (hdom.1 hf)).1, ?_, ?_⟩⟩

@@ -7,6 +7,7 @@ universe u
 section
 variable {k : Type u} [CommRing k] {K : Type u} [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_of_one_mem_radicalIn {R : Subalgebra k K} {m : K} (h : (1 : K) ∈ radicalIn R {m}) (hm : m ∈ R) : IsUnitIn R m := by
   obtain ⟨-, n, hn⟩ := h
   rw [one_pow] at hn
@@ -23,11 +24,13 @@ theorem isUnitIn_of_one_mem_radicalIn {R : Subalgebra k K} {m : K} (h : (1 : K) 
   rw [hinv]
   exact g.2
 
+omit [FaithfulSMul k K] in
 theorem one_mem_radicalIn_of_isUnitIn {R : Subalgebra k K} {m : K} (h : IsUnitIn R m) : (1 : K) ∈ radicalIn R {m} :=
   ⟨R.one_mem, 1, by
     rw [one_pow]
     exact Submodule.mem_span_singleton.mpr ⟨⟨m⁻¹, h.2.2⟩, by change m⁻¹ * m = 1; exact inv_mul_cancel₀ h.2.1⟩⟩
 
+omit [FaithfulSMul k K] in
 theorem one_mem_pullback_of_one_mem_radicalIn {X : PointSpace k K} {π₀ : IdealSheaf k K} {R : Subalgebra k K} (h : (1 : K) ∈ radicalIn R (pullback X π₀ R)) :
     (1 : K) ∈ pullback X π₀ R := by
   obtain ⟨-, n, hn⟩ := h

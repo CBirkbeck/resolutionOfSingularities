@@ -8,6 +8,7 @@ open Desingularization.LogResolution.LocalMonomialization
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 variable {L : IntermediateField k Ω} [CompleteSpace Ω]
 
+omit [CompleteSpace Ω] in
 theorem coeff_mul_of_toPowerSeries_eq_C (A : PowerSeriesFlow L) {f : L} (hf : A.τ f = PowerSeries.C f) (g : L) (e : ℕ) :
     A.coeff e (f * g) = f * A.coeff e g := by
   simp only [PowerSeriesFlow.coeff, expansionCoeff, map_mul, hf, PowerSeries.coeff_C_mul]

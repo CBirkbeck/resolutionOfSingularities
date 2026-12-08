@@ -23,9 +23,11 @@ theorem evalSeries_ne_zero_of_mem_axisRing {d : L} (hd : (d : Ω) ∈ A.Sg) (hd0
   rw [h, nnNorm_zero] at this
   exact hd0 (nnNorm_eq_zero.mp this.symm)
 
+omit [CompleteSpace Ω] in
 theorem mul_mem_axisRing {f g : L} (hf : (f : Ω) ∈ A.Sg) (hg : (g : Ω) ∈ A.Sg) : ((f * g : L) : Ω) ∈ A.Sg := by
   push_cast; exact mul_mem hf hg
 
+omit [CompleteSpace Ω] in
 theorem add_mem_axisRing {f g : L} (hf : (f : Ω) ∈ A.Sg) (hg : (g : Ω) ∈ A.Sg) : ((f + g : L) : Ω) ∈ A.Sg := by
   push_cast; exact add_mem hf hg
 
@@ -43,6 +45,7 @@ theorem specializationFun_eq_div {f n d : L} (hn : (n : Ω) ∈ A.Sg) (hd : (d :
   rw [div_eq_div_iff (evalSeries_ne_zero_of_mem_axisRing A hG z' j hz hd' hd0') (evalSeries_ne_zero_of_mem_axisRing A hG z' j hz hd hd0)]
   rw [e1]
 
+omit [CompleteSpace Ω] in
 theorem one_mem_axisRing : ((1 : L) : Ω) ∈ A.Sg := by simp
 
 theorem evalSeries_mul_algebraMap (c : k) : evalSeries A ((z' : Ω) * a j) (algebraMap k L c) = algebraMap k Ω c := evalSeries_algebraMap A _ c

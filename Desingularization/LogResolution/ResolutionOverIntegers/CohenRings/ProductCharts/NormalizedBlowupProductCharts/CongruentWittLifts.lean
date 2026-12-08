@@ -51,6 +51,7 @@ section
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p] {Vp : PerfectCompleteValuation p O}
 variable {Λ K' : Type u} [CommRing Λ] [Field K'] [Algebra Λ K'] {mm : ℕ} {t : Fin mm → Λ}
 
+omit [CharP O p] [PerfectRing O p] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.NormalizedBlowupPolynomialLocalization.CommonWittLift.constantCoeff_sub_mem_span_of_quotient_mk_eq {ξ : WittVector p O} {ϖ : O} (hξ : WittVector.constantCoeff ξ ∈ Ideal.span {ϖ})
     {w w' : WittVector p O} (h : Ideal.Quotient.mk (Ideal.span {ξ}) w = Ideal.Quotient.mk _ w') :
     WittVector.constantCoeff w - WittVector.constantCoeff w' ∈ Ideal.span {ϖ} := by

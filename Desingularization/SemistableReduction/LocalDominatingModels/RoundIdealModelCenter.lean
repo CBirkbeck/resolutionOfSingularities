@@ -9,9 +9,11 @@ variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 variable {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {T : B.K} {N : ℕ} {s : Desingularization.LogRegularModels.IdealSheaf k A.K} {V : Desingularization.LogRegularModels.Model k A.K}
   {H a b c : Desingularization.LogRegularModels.IdealSheaf k A.K} {M e : ℕ} {C : Desingularization.LogRegularModels.TorusInvariantPair k B.K B.j} {c₀ c₁ : PresentationChain C C.X}
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isStable_pullAlong (Fm : CubeTorusBallProperties k) (hc : IsOneVariableCube A B i T N) {J : Desingularization.LogRegularModels.IdealSheaf k A.K} (h : A.IsStable J) : B.IsStable (pullAlong i A.space J) :=
   (Fm.cubeProperties A B i Unit (fun _ => T) (fun _ => N) hc).2.2.2.1 J h
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isStable_principalIdeal (Fm : CubeTorusBallProperties k) (hc : IsOneVariableCube A B i T N) : B.IsStable (principalIdeal T) :=
   ((Fm.cubeProperties A B i Unit (fun _ => T) (fun _ => N) hc).2.2.2.2.2.1 ()).1
 
@@ -22,9 +24,11 @@ theorem isStable_wallIdeal (Fm : CubeTorusBallProperties k) (Cc : NormCalculus k
   have st := (Cc.see.st B).2.2
   exact (st _ _ (st _ _ ((st _ _ hT hT).2.2 M) (isStable_pullAlong Fm hc hb)).1 (isStable_pullAlong Fm hc ha)).2.1
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isStable_mulIdeal_mulIdeal (Cc : NormCalculus k) (ha : A.IsStable a) (hb : A.IsStable b) (hc : A.IsStable c) : A.IsStable (mulIdeal a (mulIdeal b c)) :=
   ((Cc.see.st A).2.2 _ _ ha ((Cc.see.st A).2.2 _ _ hb hc).1).1
 
+omit [Desingularization.PerfectBaseField k] in
 theorem hasCenter_iff_isModelCenter_roundIdeal (h4 : RoundTubeDescription k) (hR : IsRoundConstruction A B i T N s V H a b c M e C c₀ c₁) {u : B.Point}
     (hu : u ∈ C.tube C.X) (z : Subalgebra k B.K) :
     (z ∈ C.X ∧ u.HasCenter z ↔ IsCenterOnNormalizedBlowup B.F (roundIdeal A B i T s a b c M) u z) ∧

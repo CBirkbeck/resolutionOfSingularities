@@ -5,12 +5,15 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k] {K : Type u} [Field K] [Algebra k K] {j : ℕ}
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isOpenSubspace_self (L : LocalAlgebraInputs k) {W : Desingularization.LogRegularModels.Model k K} (hv : Desingularization.LogRegularModels.IsNormalVariety W) : Desingularization.LogRegularModels.IsOpenSubspace W W :=
   ⟨subset_rfl, fun _ hR => L.var.pt hv hR⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isOpenSubspace_of_subset {V U W : Desingularization.LogRegularModels.Model k K} (h : Desingularization.LogRegularModels.IsOpenSubspace V U) (hU : U ⊆ W) : Desingularization.LogRegularModels.IsOpenSubspace V W :=
   ⟨h.1.trans hU, h.2⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isNormalizedBlowupModel_normalizedBlowup (L : LocalAlgebraInputs k) (F : Desingularization.LogRegularModels.TorusInvariantPair k K j) {s} (hs : F.IsAdmissibleIdeal F.X s) : F.IsNormalizedBlowupModel (Desingularization.LogRegularModels.normalizedBlowup F.X s) :=
   L.model.isModel_blowup (L.model.self F).1 hs
 
@@ -32,6 +35,7 @@ theorem mem_top_of_isCoherentIdeal {W : Desingularization.LogRegularModels.Model
     simpa [smul_eq_mul, div_mul_cancel₀ x hf0] using h
   exact h2
 
+omit [Desingularization.PerfectBaseField k] in
 theorem top_mem_variety (L : LocalAlgebraInputs k) (F : Desingularization.LogRegularModels.TorusInvariantPair k K j) : (⊤ : Subalgebra k K) ∈ F.X := L.var.top F.var
 
 theorem one_mem_boundaryIdeal_top (L : LocalAlgebraInputs k) (F : Desingularization.LogRegularModels.TorusInvariantPair k K j) : (1 : K) ∈ F.π ⊤ :=
@@ -65,6 +69,7 @@ section
 variable {w : Desingularization.LogRegularModels.SeminormPoint k K} (h : w.R = ⊤)
 include h
 
+omit [Desingularization.PerfectBaseField k] in
 theorem mem_ring (x : K) : x ∈ w.R := by rw [h]; exact Algebra.mem_top
 
 theorem toFun_mul (x y : K) : w.v (x * y) = w.v x * w.v y := w.mul x (mem_ring h x) y (mem_ring h y)

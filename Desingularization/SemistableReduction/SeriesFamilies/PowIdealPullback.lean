@@ -28,6 +28,7 @@ end
 
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_finite_homogeneous_generators_pull (hI : CoherentIdealProperties k) {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {μ : B.K} {Ξ : Desingularization.LogRegularModels.IdealSheaf k B.K}
     {G : Desingularization.LogRegularModels.TorusGrading k B.K 1} (hG : ∀ l, (G.pc l : Set B.K) = {x | HasMuWeight i μ (l 0) x})
     (hG2 : ∀ L (x : B.K), x ∈ B.F.G.pc L → ∃ e : ℤ, HasMuWeight i μ e x) (hΞ : B.IsStable Ξ)
@@ -52,6 +53,7 @@ theorem exists_finite_homogeneous_generators_pull (hI : CoherentIdealProperties 
   obtain ⟨h1, -, h3⟩ := hI.pull_idl (W := B.space) (W' := Desingularization.LogRegularModels.spec E) (J := Ξ) B.F.var (isOpenIn_spec_self_of_isChart hE) hover hΞ.1.1
   exact hI.inv_fin h1 (h3 G hsp hsE hiX) hE hEi subset_rfl
 
+omit [Desingularization.PerfectBaseField k] in
 theorem powIdeal_pull_eq_spanIn_pow_of_isValuation (hB : SubalgebraSpectrumProperties k) (hI : CoherentIdealProperties k) {B : LocalizedFrame k} {Ξ : Desingularization.LogRegularModels.IdealSheaf k B.K} {E : Subalgebra k B.K}
     (hover : ∀ R' ∈ Desingularization.LogRegularModels.spec E, ∃ Rc ∈ B.space, Desingularization.LogRegularModels.Dominates R' Rc) {S : Set B.K} (hS : IsGeneratedOn E (Desingularization.LogRegularModels.pullback B.space Ξ) S)
     (M : ℕ) {O : Subalgebra k B.K} (hO : IsValuationSubalgebra O) (hEO : E ≤ O) :

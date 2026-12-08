@@ -69,6 +69,7 @@ theorem isPrincipalAt_pullback_pullbackIdeal (L : CommutativeAlgebraHypotheses k
   rw [pullback_pullbackIdeal_eq_of_isCubeOneVariable L hc hly' hy', hF J]
   exact spanIn_image_eq_singleton_of_spanIn_eq i (fun x hx => hd.1 ⟨x, hx, rfl⟩) hf
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isPrincipalAt_pullback_principalIdeal_pow (L : CommutativeAlgebraHypotheses k) {y' : Subalgebra k B.K} (hly' : BirationalSubalgebras.IsLocalSubalgebra y') {R'' : Subalgebra k B.K} (h'' : R'' ∈ B.space)
     (d : Dominates y' R'') (M : ℕ) : IsPrincipalAt (pullback B.space (principalIdeal (T ^ M))) y' := by
   refine ⟨T ^ M, ?_⟩

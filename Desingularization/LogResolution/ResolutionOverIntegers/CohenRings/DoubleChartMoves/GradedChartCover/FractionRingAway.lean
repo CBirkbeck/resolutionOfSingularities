@@ -19,6 +19,7 @@ noncomputable def toFractionRingAway [IsDomain (Localization.Away (Ideal.Quotien
 
 variable [IsDomain (Localization.Away (Ideal.Quotient.mk (Ideal.span {G₀.FFn}) g₀))]
 
+omit [Fact (Nat.Prime p)] in
 theorem toFractionRingAway_apply (x : S₁) : toFractionRingAway G₀ g₀ x = algebraMap _ _ (algebraMap _
     (Localization.Away (Ideal.Quotient.mk (Ideal.span {G₀.FFn}) g₀)) (Ideal.Quotient.mk (Ideal.span {G₀.FFn}) x)) := rfl
 
@@ -52,22 +53,26 @@ def HasPowDenominator (g : S₁) (X : FractionRing (Localization.Away (Ideal.Quo
 
 variable {G₀ g₀}
 
+omit [Fact (Nat.Prime p)] in
 theorem HasPowDenominator.mul_right {g : S₁} {X} (h : HasPowDenominator G₀ g₀ g X) (f : S₁) : HasPowDenominator G₀ g₀ (g * f) X := by
   obtain ⟨z, n, h⟩ := h
   exact ⟨z * f ^ n, n, by rw [map_mul, mul_pow, ← mul_assoc, h, map_mul, map_pow]⟩
 
+omit [Fact (Nat.Prime p)] in
 theorem HasPowDenominator.add {g : S₁} {X Y} (hX : HasPowDenominator G₀ g₀ g X) (hY : HasPowDenominator G₀ g₀ g Y) : HasPowDenominator G₀ g₀ g (X + Y) := by
   obtain ⟨z, n, hz⟩ := hX
   obtain ⟨z', n', hz'⟩ := hY
   refine ⟨z * g ^ n' + z' * g ^ n, n + n', ?_⟩
   simp only [map_add, map_mul, map_pow, pow_add, ← hz, ← hz']; ring
 
+omit [Fact (Nat.Prime p)] in
 theorem HasPowDenominator.mul {g : S₁} {X Y} (hX : HasPowDenominator G₀ g₀ g X) (hY : HasPowDenominator G₀ g₀ g Y) : HasPowDenominator G₀ g₀ g (X * Y) := by
   obtain ⟨z, n, hz⟩ := hX
   obtain ⟨z', n', hz'⟩ := hY
   refine ⟨z * z', n + n', ?_⟩
   simp only [map_mul, pow_add, ← hz, ← hz']; ring
 
+omit [Fact (Nat.Prime p)] in
 theorem HasPowDenominator.toFractionRingAway (g z : S₁) : HasPowDenominator G₀ g₀ g (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses.AwayPullback.toFractionRingAway G₀ g₀ z) := ⟨z, 0, by simp⟩
 
 theorem exists_mul_toFractionRingAway_eq_of_mul_eq (hg : ZeroSection.zeroSectionModMonomial G₀ g₀ = 1) (X : FractionRing
@@ -106,6 +111,7 @@ noncomputable def awayLiftToFractionRing : Localization.Away (Ideal.Quotient.mk 
       (algebraMap (S₁ ⧸ Ideal.span {G₀.FFn}) (Localization.Away (Ideal.Quotient.mk (Ideal.span {G₀.FFn}) g₀))))
     (by exact Ne.isUnit hgι)
 
+omit [Fact (Nat.Prime p)] in
 theorem awayLiftToFractionRing_algebraMap_mk (z : S₁) : awayLiftToFractionRing G₀ g₀ g hgι (algebraMap _ _ (Ideal.Quotient.mk (Ideal.span {G₀.FFn}) z)) =
     toFractionRingAway G₀ g₀ z :=
   IsLocalization.Away.lift_eq _ _ _
@@ -153,6 +159,7 @@ section
 variable {p : ℕ} [Fact p.Prime] {n nB l : ℕ} {S SB : Type u} [CommRing S] [CommRing SB] {C : StrictLogChart p n S}
   {CB : StrictLogChart p nB SB} {B : BaseLogLift p CB l C} {N : ℕ} {S₁ : Type u} [CommRing S₁] (G : NaturalPolydiscAlgebra p B N S₁)
 
+omit [Fact (Nat.Prime p)] in
 theorem exists_naturalEquation_eq_sub_monomial_mul : ∃ g', G.FFn = (p : S₁) - G.ι₁ C.monomial * g' := by
   have : Ideal.span (Set.range fun i => G.ι₁ (∏ k, C.coord k ^ C.α k) * G.ι₁ (baseMonomialPow p B N) * G.bv i) ≤ Ideal.span {G.ι₁ C.monomial} :=
     Ideal.span_le.2 (by

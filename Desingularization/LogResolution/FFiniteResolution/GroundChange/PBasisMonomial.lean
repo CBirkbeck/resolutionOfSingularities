@@ -307,6 +307,7 @@ section
 variable (p : ℕ) [Fact p.Prime]
 open Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness
 
+omit [Fact (Nat.Prime p)] in
 theorem pMonomial_mul_pow {K : Type u} [CommRing K] {ι : Type} [Fintype ι] [DecidableEq ι] (t c : ι → K)
     (I : ι → Fin p) : pMonomial p (fun i => t i * c i ^ p) I = pMonomial p t I * (∏ i, c i ^ (I i : ℕ)) ^ p := by
   unfold pMonomial
@@ -341,6 +342,7 @@ theorem isPBasis_mul_pow {K : Type u} [Field K] {ι : Type} [Fintype ι] [Decida
     simp only []
     field_simp [hD I]
 
+omit [Fact (Nat.Prime p)] in
 theorem isPBasis_map {A B : Type u} [CommRing A] [CommRing B] (e : A ≃+* B) {ι : Type} [Fintype ι]
     [DecidableEq ι] (t : ι → A) (ht : Desingularization.LogResolution.ThickLocalUniformization.IsPBasis p t) : Desingularization.LogResolution.ThickLocalUniformization.IsPBasis p (fun i => e (t i)) := by
   intro f
@@ -381,6 +383,7 @@ variable (p : ℕ) [Fact p.Prime] {Ω : Type u} [Field Ω] [CharP Ω p] (w : Val
 open Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness
 variable {k : Subfield Ω} (K : IntermediateField k Ω) {ι : Type} [Fintype ι] [DecidableEq ι]
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem exists_sum_pMonomial_mul_pow_of_isPBasis (t : ι → K) (ht : Desingularization.LogResolution.ThickLocalUniformization.IsPBasis p t) (f : Ω) (hf : f ∈ K) :
     ∃ a : (ι → Fin p) → Ω, (∀ I, a I ∈ K) ∧ f = ∑ I, pMonomial p (fun i => (t i : Ω)) I * a I ^ p := by
   obtain ⟨a, ha, -⟩ := ht ⟨f, hf⟩
@@ -388,6 +391,7 @@ theorem exists_sum_pMonomial_mul_pow_of_isPBasis (t : ι → K) (ht : Desingular
   have := congrArg Subtype.val ha
   simpa [pMonomial] using this
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem eq_of_sum_pMonomial_mul_pow_eq (t : ι → K) (ht : Desingularization.LogResolution.ThickLocalUniformization.IsPBasis p t) (a b : (ι → Fin p) → Ω) (ha : ∀ I, a I ∈ K)
     (hb : ∀ I, b I ∈ K)
     (h : ∑ I, pMonomial p (fun i => (t i : Ω)) I * a I ^ p = ∑ I, pMonomial p (fun i => (t i : Ω)) I * b I ^ p) :
@@ -435,6 +439,7 @@ end
 section
 variable (p : ℕ) [Fact p.Prime] {Ω : Type u} [Field Ω] [CharP Ω p] (w : Valuation Ω ℝ≥0)
 
+omit [Fact (Nat.Prime p)] in
 theorem exists_pos_mul_pow_le_valuation_sum_of_isThick {K : Type u} [Field K] {v : Valuation K ℝ≥0} (h : IsThick p v) {ι : Type} [Fintype ι]
     (b : ι → K) (hb : ∀ a : ι → K, ∑ i, b i * a i ^ p = 0 → ∀ i, a i = 0) :
     ∃ c : ℝ≥0, 0 < c ∧ ∀ (a : ι → K) (i : ι), c * v (a i) ^ p ≤ v (∑ j, b j * a j ^ p) := by
@@ -715,6 +720,7 @@ theorem valuation_le_one_of_isRankOneFunctionFieldValuation {Ω : Type u} [Field
 
 variable {Ω : Type u} [Field Ω] [CharP Ω p] (w : Valuation Ω ℝ≥0)
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem isPBasis_of_exists_unique_repr {k : Subfield Ω} (K : IntermediateField k Ω) {ι : Type} [Fintype ι] [DecidableEq ι] (t : ι → Ω)
     (htK : ∀ i, t i ∈ K)
     (hsp : ∀ f ∈ K, ∃ a : (ι → Fin p) → Ω, (∀ I, a I ∈ K) ∧ f = ∑ I, pMonomial p t I * a I ^ p)
@@ -738,6 +744,7 @@ theorem isPBasis_of_exists_unique_repr {k : Subfield Ω} (K : IntermediateField 
 
 noncomputable def toUnitBall {ι : Type} (t : ι → Ω) (i : ι) : Ω := t i * (if 1 < w (t i) then (t i)⁻¹ else 1) ^ p
 
+omit [CharP Ω p] in
 theorem valuation_toUnitBall_le_one {ι : Type} (t : ι → Ω) (i : ι) : w (toUnitBall p w t i) ≤ 1 := by
   unfold toUnitBall
   split_ifs with h
@@ -748,6 +755,7 @@ theorem valuation_toUnitBall_le_one {ι : Type} (t : ι → Ω) (i : ι) : w (to
     exact pow_le_one₀ (by positivity) (inv_le_one_of_one_le₀ h.le)
   · simpa using not_lt.1 h
 
+omit [CharP Ω p] in
 theorem isPBasis_toUnitBall {k : Subfield Ω} (K : IntermediateField k Ω) {ι : Type} [Fintype ι] [DecidableEq ι]
     (t : ι → Ω) (htK : ∀ i, t i ∈ K) (ht : Desingularization.LogResolution.ThickLocalUniformization.IsPBasis p (fun i => (⟨t i, htK i⟩ : K))) :
     ∃ h : ∀ i, toUnitBall p w t i ∈ K, Desingularization.LogResolution.ThickLocalUniformization.IsPBasis p (fun i => (⟨toUnitBall p w t i, h i⟩ : K)) := by

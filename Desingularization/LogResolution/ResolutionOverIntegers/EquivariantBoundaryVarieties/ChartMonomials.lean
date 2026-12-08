@@ -13,6 +13,7 @@ lemma monomial_zero {r : ℕ} (e : Fin r → Kˣ) : monomial e 0 = 1 := by simp 
 
 lemma monomial_ne_zero {r : ℕ} (e : Fin r → Kˣ) (a : Fin r → ℤ) : monomial e a ≠ 0 := Units.ne_zero _
 
+omit [FaithfulSMul k K] in
 lemma mem_span_of_coe_mem_spanIn {A : Subalgebra k K} {S : Set A} {z : A}
     (h : (z : K) ∈ spanIn A ((↑) '' S)) : z ∈ Ideal.span S := by
   have e1 : Submodule.span A ((↑) '' S : Set K) = (Submodule.span A S).map (Algebra.linearMap A K) := by
@@ -22,6 +23,7 @@ lemma mem_span_of_coe_mem_spanIn {A : Subalgebra k K} {S : Set A} {z : A}
   have : w = z := Subtype.val_injective (by simpa using hwz)
   rw [← this]; exact hw
 
+omit [FaithfulSMul k K] in
 theorem exists_isUnitIn_div_monomial {π : IdealSheaf k K} {R : Subalgebra k K} (C : LogCoordinates R (π R)) {m : K} (hm : m ∈ boundaryMonoid π R) :
     ∃ a ∈ C.Q, IsUnitIn R (m / monomial C.e a) := by
   obtain ⟨a, haQ, u, hu, rfl⟩ := C.mono m hm.1 hm.2.1 hm.2.2
@@ -100,6 +102,7 @@ theorem numParameters_eq_zero (hB : ChartAxioms k) {π : IdealSheaf k K} {R : Su
   have h2 : C.c ≤ 0 := by exact_mod_cast h1
   omega
 
+omit [FaithfulSMul k K] in
 theorem eq_zero_of_isUnitIn_monomial {π : IdealSheaf k K} {R : Subalgebra k K} (C : LogCoordinates R (π R)) (d : Fin C.r → ℤ)
     (hd : IsUnitIn R (monomial C.e d)) : d = 0 := by
   have hmem : d ∈ AddSubgroup.closure (C.Q : Set (Fin C.r → ℤ)) := by rw [C.gen]; trivial
@@ -121,6 +124,7 @@ theorem eq_zero_of_isUnitIn_monomial {π : IdealSheaf k K} {R : Subalgebra k K} 
     rw [← monomial_add, sub_add_cancel]
   rw [C.inj b hb c hc _ hd e1, sub_self]
 
+omit [FaithfulSMul k K] in
 theorem natCast_mem_pullback {X V : PointSpace k K} {π₀ : IdealSheaf k K} (h : IsGoodLogSetting X π₀ V) {p : ℕ}
     (hp : ∀ R ∈ X, (p : K) ∈ π₀ R) {R : Subalgebra k K} (hR : R ∈ V) : (p : K) ∈ pullback X π₀ R := by
   obtain ⟨R₀, hR₀, hdom⟩ := h.2.2.2.1 R hR

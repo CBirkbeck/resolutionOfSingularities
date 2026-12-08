@@ -11,8 +11,10 @@ variable {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [CompleteSpace Ω
 variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : Fin n → IsometricFamily K a}
   {ℓA : Fin nA → HenselianPointAction k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTowerData p K a FF ℓA}
 
+omit [CompleteSpace Ω] in
 theorem baseEmbedding_mem_fieldRange (Y : PushedEmbedding X) (f : K) : baseEmbedding Y f ∈ Y.Q.fieldRange := AlgHom.mem_fieldRange.2 ⟨_, rfl⟩
 
+omit [CompleteSpace Ω] in
 theorem parameter_mem_fieldRange_embedding (Y : PushedEmbedding X) : Y.u ∈ Y.Q.fieldRange :=
   AlgHom.mem_fieldRange.2 ⟨⟨Y.u, mem_sup_adjoin_range_self K ![Y.u] 0⟩, Y.Q_u _ rfl⟩
 
@@ -21,6 +23,7 @@ noncomputable def pullbackToBase (Y : PushedEmbedding X) (χ : Y.Q.fieldRange �
 
 theorem pullbackToBase_apply (Y : PushedEmbedding X) (χ : Y.Q.fieldRange →ₐ[k] Ω) (f : K) : pullbackToBase Y χ f = χ ⟨baseEmbedding Y f, baseEmbedding_mem_fieldRange Y f⟩ := rfl
 
+omit [CompleteSpace Ω] in
 theorem isGaussTuple_append_natAdd {L : IntermediateField k Ω} (a' a'' : Fin (N + X.e) → Ω)
     (hG : IsGaussTuple (normValuation Ω) L.val (Fin.append a' a'') 1) :
     IsGaussTuple (normValuation Ω) L.val (Fin.append (fun i => a' (Fin.natAdd N i)) (fun i => a'' (Fin.natAdd N i))) 1 := by

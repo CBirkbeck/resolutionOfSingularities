@@ -16,6 +16,7 @@ section
 variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsUltrametricDist P]
   [Algebra k P] {p n j : ℕ} {η : K →ₐ[k] P} {t : Fin n → K} {hj : j + 1 ≤ n}
 
+omit [IsUltrametricDist P] in
 lemma charP_normedField [CharP k p] : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
 
 lemma charP_coeffField [CharP k p] (Y : DescentLevel p η t (j + 1) hj .flat) : CharP Y.T.K' p :=

@@ -8,14 +8,17 @@ universe u
 section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem normalization_mono {A A' : Subalgebra k K} (h : A ≤ A') : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.normalization A ≤ Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.normalization A' :=
   Algebra.adjoin_le fun x hx => Algebra.subset_adjoin
     (IsIntegral.map_of_comp_eq (Subalgebra.inclusion h).toRingHom (RingHom.id K) (by ext; rfl) hx)
 
+omit [FaithfulSMul k K] in
 theorem normalization_le_of_isNormal {A S : Subalgebra k K} (h : A ≤ S) (hn : IsNormal S) : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.normalization A ≤ S :=
   Algebra.adjoin_le fun x hx => hn x
     (IsIntegral.map_of_comp_eq (Subalgebra.inclusion h).toRingHom (RingHom.id K) (by ext; rfl) hx)
 
+omit [FaithfulSMul k K] in
 theorem le_normalization (A : Subalgebra k K) : A ≤ Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.normalization A := fun x hx =>
   Algebra.subset_adjoin (isIntegral_algebraMap (R := A) (x := ⟨x, hx⟩))
 

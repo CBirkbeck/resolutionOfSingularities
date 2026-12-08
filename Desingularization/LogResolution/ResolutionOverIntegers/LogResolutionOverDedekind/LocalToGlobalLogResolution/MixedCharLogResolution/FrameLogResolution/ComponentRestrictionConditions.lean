@@ -47,6 +47,7 @@ section
 variable {k K KH : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] [Field KH] [Algebra k KH]
   {O : Subalgebra k K} {ρ : O →ₐ[k] KH}
 
+omit [FaithfulSMul k K] in
 theorem localSeminorm_ext {w₁ w₂ : LocalSeminorm k K} (hR : w₁.R = w₂.R) (hv : w₁.v = w₂.v) : w₁ = w₂ := by
   cases w₁; cases w₂; cases hR; cases hv; rfl
 

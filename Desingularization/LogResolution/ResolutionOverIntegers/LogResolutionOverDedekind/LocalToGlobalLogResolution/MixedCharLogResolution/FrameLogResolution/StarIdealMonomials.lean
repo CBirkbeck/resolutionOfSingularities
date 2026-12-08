@@ -12,6 +12,7 @@ section
 variable {π : IdealSheaf k K} {A : Subalgebra k K} {r c d : ℕ} {e : Fin r → Kˣ} {Q : AddSubmonoid (Fin r → ℤ)}
   {y : Fin c → K} {W : Fin d → K} {a₀ : Fin r → ℤ}
 
+omit [FaithfulSMul k K] in
 theorem laurentMonomial_mem_of_isToricLogChart (h : IsToricLogChart T π A e Q y W a₀) {a : Fin r → ℤ} (ha : a ∈ Q) : laurentMonomial e a ∈ A :=
   h.2.2.2.2.2.1 a ha
 

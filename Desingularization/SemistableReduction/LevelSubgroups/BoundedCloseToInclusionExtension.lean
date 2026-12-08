@@ -26,6 +26,7 @@ lemma norm_le_one_of_pow_add_sum_eq_zero {u : P} {d : ℕ} {c : ℕ → P} (hc :
   have h3 : ‖u‖ ^ (d - 1) < ‖u‖ ^ d := pow_lt_pow_right₀ h1 (by omega)
   linarith
 
+omit [IsUltrametricDist P] in
 lemma pow_natDegree_add_sum_eq_zero_of_eval_eq_zero {f : Polynomial P} (hmon : f.Monic) {u : P} (hroot : f.eval u = 0) :
     u ^ f.natDegree + ∑ i ∈ Finset.range f.natDegree, f.coeff i * u ^ i = 0 := by
   rw [← hroot, Polynomial.eval_eq_sum_range, Finset.sum_range_succ, hmon.coeff_natDegree, one_mul,
@@ -125,6 +126,7 @@ theorem exists_isBoundedCloseToInclusion_extension {M D : ℕ} (x : Fin M → P)
     exact this.trans (mul_le_mul_of_nonneg_right (le_max_right _ _) hm)
   · rw [norm_sub_rev]; exact h1.trans (mul_le_mul_of_nonneg_right (le_max_left _ _) hm)
 
+omit [IsAlgClosed P] in
 theorem isBoundedCloseToInclusion_comp_inclusion (hKA : K'.toSubring ≤ AA) (x' : AA →+* P) (hx' : IsBoundedCloseToInclusion K' AA x') :
     IsBoundedCloseToInclusion ι.fieldRange CC (x'.comp (Subring.inclusion hle)) := by
   refine ⟨fun y => hx'.1 _, ?_⟩

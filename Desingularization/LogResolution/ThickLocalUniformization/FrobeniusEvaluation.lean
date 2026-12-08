@@ -44,6 +44,7 @@ theorem exists_frobeniusEval_eq_ofComponents_and_pderiv (t : Fin D → K) (g : M
 
 variable {t : Fin D → K}
 
+omit [CharP K p] in
 theorem ofComponents_injective (ht : IsPBasis p t) {a b : (Fin D → Fin p) → K} (h : ofComponents p t a = ofComponents p t b) : a = b := by
   obtain ⟨a₀, -, hu⟩ := ht (ofComponents p t a)
   rw [hu a rfl, hu b h]

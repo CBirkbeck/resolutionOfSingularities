@@ -23,9 +23,11 @@ noncomputable def mapAlgHom (g : P ≃ₐ[k] P) : MvPowerSeries (Fin n) P →ₐ
       congr 1
       exact g.commutes c }
 
+omit [IsUltrametricDist P] in
 lemma mapAlgHom_apply (g : P ≃ₐ[k] P) (f : MvPowerSeries (Fin n) P) :
     mapAlgHom g f = MvPowerSeries.map (g : P →+* P) f := rfl
 
+omit [IsUltrametricDist P] in
 lemma isVC_map_of_norm_apply_eq {L : Type u} [Field L] [Algebra k L] {η : L →ₐ[k] P} {Φ : L →ₐ[k] MvPowerSeries (Fin n) P}
     (hΦ : Desingularization.NonarchimedeanAnalysis.IsVirtualCoordinates p η Φ) {g : P ≃ₐ[k] P} (hg : ∀ z, ‖g z‖ = ‖z‖) :
     Desingularization.NonarchimedeanAnalysis.IsVirtualCoordinates p ((g : P →ₐ[k] P).comp η) ((mapAlgHom g).comp Φ) where

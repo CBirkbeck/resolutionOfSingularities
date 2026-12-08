@@ -15,6 +15,7 @@ section
 variable {K : Type u} [Field K] [CharP K p] {v : Valuation K ℝ≥0} {θ : K →+* PowerSeries K} {ρ c0 : ℝ≥0}
   {κ : Type u} [Field κ] [CharP κ p] [Algebra κ K] {A : Subalgebra κ K} {W : K}
 
+omit [CharP κ p] in
 theorem charP_fieldQuotient (hS : IsAlmostIterativeAtRadius v θ ρ A.toSubring c0) (hDv : DividesUpToIndexZero v θ ρ A.toSubring W) :
     letI := fieldQuotient (weierstrassDivisionData_primeFieldAlgHom_of_dividesUpToIndexZero hS hDv); CharP (subalgebraOfSubring p A.toSubring ⧸ residueZeroIdeal (weierstrassDivisionData_primeFieldAlgHom_of_dividesUpToIndexZero hS hDv)) p := by
   letI := fieldQuotient (weierstrassDivisionData_primeFieldAlgHom_of_dividesUpToIndexZero hS hDv)

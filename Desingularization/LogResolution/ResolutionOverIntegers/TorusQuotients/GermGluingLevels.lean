@@ -12,16 +12,19 @@ variable (F) in
 def levelIdeal (A : IdealSheaf Λ K) (n m : ℕ) : IdealSheaf Λ K := idealMul (idealPow A n) (idealPow F.π m)
 
 include h in
+omit [FaithfulSMul Λ K] in
 theorem sectionCondition_mul {s : StableModel F} {I J : IdealSheaf Λ K} {w : NormSphere F} (hI : F.IsAdmissibleIdeal F.X I) (hJ : F.IsAdmissibleIdeal F.X J)
     (a : IsMonomiallyBoundedAt s I w) (b : IsMonomiallyBoundedAt s J w) : IsMonomiallyBoundedAt s (idealMul I J) w :=
   (h.2.2.2.2.2.1 s I J w hI hJ).2 ⟨a, b⟩
 
 include h in
+omit [FaithfulSMul Λ K] in
 theorem sectionCondition_add {s : StableModel F} {I J : IdealSheaf Λ K} {w : NormSphere F} (hI : F.IsAdmissibleIdeal F.X I) (hJ : F.IsAdmissibleIdeal F.X J)
     (a : IsMonomiallyBoundedAt s I w) (b : IsMonomiallyBoundedAt s J w) : IsMonomiallyBoundedAt s (idealAdd I J) w :=
   h.2.2.2.2.2.2.1 s I J w hI hJ a b
 
 include h in
+omit [FaithfulSMul Λ K] in
 theorem sectionCondition_pow {s : StableModel F} {I : IdealSheaf Λ K} {w : NormSphere F} (hI : F.IsAdmissibleIdeal F.X I) {n : ℕ} (hn : 0 < n)
     (a : IsMonomiallyBoundedAt s I w) : IsMonomiallyBoundedAt s (idealPow I n) w :=
   (h.2.2.2.2.2.2.2.1 s I n w hI hn).2 a
@@ -31,6 +34,7 @@ theorem sectionCondition_boundaryIdeal {s : StableModel F} {I : IdealSheaf Λ K}
   (h.2.2.2.1 s w (isMonomiallyBoundedAt_unitIdeal hP hM a)).2
 
 include h in
+omit [FaithfulSMul Λ K] in
 theorem equivalent_trans {r B s : StableModel F} {w : NormSphere F} (h1 : IsMutuallyBoundedAt r B w) (h2 : IsMutuallyBoundedAt B s w) : IsMutuallyBoundedAt r s w :=
   ⟨h.2.2.2.2.1 B r s.1 w s.2 h1.1 h2.1, h.2.2.2.2.1 B s r.1 w r.2 h2.2 h1.2⟩
 
@@ -75,6 +79,7 @@ theorem idealNorm_eq_exp_mul (a : RationalIdeal F) (w : NormSphere F) : idealNor
   unfold logNorm
   rw [hx, Real.exp_log (idealNorm_pos_of_isAdmissibleIdeal hM a.hJ w)]
 
+omit [FaithfulSMul Λ K] in
 theorem one_le_mul_degree (a b : RationalIdeal F) : (1 : ℝ) ≤ (a.D : ℝ) * b.D := by
   have h1 : 1 ≤ a.D * b.D := by simpa using Nat.mul_le_mul a.hD b.hD
   exact_mod_cast h1

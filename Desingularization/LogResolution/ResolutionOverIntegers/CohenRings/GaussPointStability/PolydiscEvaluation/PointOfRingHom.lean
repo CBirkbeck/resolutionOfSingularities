@@ -143,6 +143,7 @@ theorem exists_isPrime_ker_le_center_pointOfRingHom (hCy : UntiltFieldIsValued V
     not_not]
   exact ⟨hle a, (hmem a).symm⟩
 
+omit [FaithfulSMul k K'] in
 theorem comp_inclusion_apply {A₁ A₂ : Subalgebra k K'} (hRL : A₁ ≤ A₂) {L : Type u} [Semiring L] (e : A₂ →+* L) (a : A₁) :
     (e.comp (Subalgebra.inclusion hRL).toRingHom) a = e ⟨a, hRL a.2⟩ := rfl
 end

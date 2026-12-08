@@ -22,6 +22,7 @@ def IsHenselRepresentative (c : AdicCompletion (maximalIdeal R) R) : Prop :=
     c - algebraMap R (AdicCompletion (maximalIdeal R) R) a ∈
       Ideal.map (algebraMap R (AdicCompletion (maximalIdeal R) R)) (maximalIdeal R)
 
+omit [IsNoetherianRing R] [IsUltrametricDist F] [CompleteSpace F] in
 theorem map_algebraMap_of_isCompletionExtension {π : R →+* F} {π' : AdicCompletion (maximalIdeal R) R →+* F}
     (h : IsCompletionExtension (maximalIdeal R) π π') (a : R) :
     π' (algebraMap R (AdicCompletion (maximalIdeal R) R) a) = π a :=
@@ -31,6 +32,7 @@ theorem isHenselRepresentative_algebraMap (hR : ClosedUnderRingOperations κ (ma
     IsHenselRepresentative κ F (algebraMap R (AdicCompletion (maximalIdeal R) R) a) :=
   ⟨fun π => π a, a, hR.1 a, fun _ _ _ h => (map_algebraMap_of_isCompletionExtension h a).symm, by simp⟩
 
+omit [IsNoetherianRing R] [IsUltrametricDist F] [CompleteSpace F] in
 theorem isHenselRepresentative_add (hR : ClosedUnderRingOperations κ (maximalIdeal R) (F := F)) {c d : AdicCompletion (maximalIdeal R) R}
     (hc : IsHenselRepresentative κ F c) (hd : IsHenselRepresentative κ F d) : IsHenselRepresentative κ F (c + d) := by
   obtain ⟨f, a, h1, h2, h3⟩ := hc
@@ -43,6 +45,7 @@ theorem isHenselRepresentative_add (hR : ClosedUnderRingOperations κ (maximalId
     rw [map_add]; ring
   rw [e]; exact add_mem h3 k3
 
+omit [IsNoetherianRing R] [IsUltrametricDist F] [CompleteSpace F] in
 theorem isHenselRepresentative_mul (hR : ClosedUnderRingOperations κ (maximalIdeal R) (F := F)) {c d : AdicCompletion (maximalIdeal R) R}
     (hc : IsHenselRepresentative κ F c) (hd : IsHenselRepresentative κ F d) : IsHenselRepresentative κ F (c * d) := by
   obtain ⟨f, a, h1, h2, h3⟩ := hc
@@ -67,6 +70,7 @@ theorem isUnit_of_sub_algebraMap_mem {c : AdicCompletion (maximalIdeal R) R} {a 
       algebraMap R (AdicCompletion (maximalIdeal R) R) a := by ring
   exact not_isUnit_of_mem (e ▸ add_mem h h1) hc
 
+omit [IsUltrametricDist F] [CompleteSpace F] in
 theorem isHenselRepresentative_of_mul_eq_one (hR : ClosedUnderRingOperations κ (maximalIdeal R) (F := F)) {c d : AdicCompletion (maximalIdeal R) R}
     (hcd : c * d = 1) (hc : IsHenselRepresentative κ F c) : IsHenselRepresentative κ F d := by
   obtain ⟨f, a, h1, h2, h3⟩ := hc
@@ -103,6 +107,7 @@ variable (P : ImplicitPresentation κ (maximalIdeal R)) (y : Fin P.m → AdicCom
     Ideal.map (algebraMap R (AdicCompletion (maximalIdeal R) R)) (maximalIdeal R))
 include hy
 
+omit [IsNoetherianRing R] in
 theorem mem_of_initialValue_mem {a : Fin P.m} (ha : P.y₀ a ∈ maximalIdeal R) :
     y a ∈ Ideal.map (algebraMap R (AdicCompletion (maximalIdeal R) R)) (maximalIdeal R) := by
   have e : y a = (y a - algebraMap R (AdicCompletion (maximalIdeal R) R) (P.y₀ a)) +

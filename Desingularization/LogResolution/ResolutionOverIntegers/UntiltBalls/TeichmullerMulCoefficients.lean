@@ -13,6 +13,7 @@ namespace GaussNormMultiplicativity
 
 variable (V : PerfectCompleteValuation p O) {n : ℕ}
 
+omit [CharP O p] [PerfectRing O p] in
 lemma coeff_mem_of_forall_coeff_mul_mem {Φ' w : MvPowerSeries (Fin n) (WittVector p O)} {J : Ideal (WittVector p O)}
     (hξc : ∀ z, MvPowerSeries.constantCoeff Φ' * z ∈ J → z ∈ J)
     (h : ∀ I, MvPowerSeries.coeff I (Φ' * w) ∈ J) (I : Fin n →₀ ℕ) :

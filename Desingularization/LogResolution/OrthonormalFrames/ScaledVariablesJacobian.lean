@@ -12,6 +12,7 @@ variable {j : ℕ} {Q : Type u} [NormedField Q] [IsUltrametricDist Q]
 
 noncomputable def scaleVars (π : Q) (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q := fun I => π ^ I.degree * coeff I g
 
+omit [IsUltrametricDist Q] in
 lemma coeff_scaleVars (π : Q) (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q) (I : Fin j →₀ ℕ) : coeff I (scaleVars π g) = π ^ I.degree * coeff I g := rfl
 
 lemma evalTsum_scaleVars (π : Q) (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q) (b : Fin j → Q) :
@@ -20,6 +21,7 @@ lemma evalTsum_scaleVars (π : Q) (g : Desingularization.NonarchimedeanAnalysis.
   congr 1; funext I
   rw [coeff_scaleVars, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval_const_mul]; ring
 
+omit [IsUltrametricDist Q] in
 lemma isRestricted_scaleVars {π : Q} (hπ : ‖π‖ < 1) {g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q} (hg : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g) : Desingularization.NonarchimedeanAnalysis.IsRestricted (scaleVars π g) := by
   obtain ⟨C, hC⟩ := hg
   intro ε hε
@@ -48,6 +50,7 @@ lemma evalTsum_C_mul (π : Q) (S : Desingularization.NonarchimedeanAnalysis.Poly
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_eq, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_eq, ← tsum_mul_left]
   congr 1; funext I; rw [coeff_C_mul, mul_assoc]
 
+omit [IsUltrametricDist Q] in
 lemma formalPartialDeriv_sub_C (m : Fin j) (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q) (c : Q) : Desingularization.NonarchimedeanAnalysis.formalPartialDeriv m (g - C c) = Desingularization.NonarchimedeanAnalysis.formalPartialDeriv m g := by
   ext I
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_formalPartialDeriv, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_formalPartialDeriv, map_sub, coeff_C, ite_eq_right, sub_zero]

@@ -4,6 +4,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Desing
 universe u
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem isSimplicial_of_minNonSimplicialStrata_eq_empty {V : PointSpace k K} {π : IdealSheaf k K} (hfin : (strata V π).Finite)
     (h0 : minNonSimplicialStrata V π = ∅) : ∀ η ∈ strata V π, IsSimplicial V π η := by
   by_contra hne

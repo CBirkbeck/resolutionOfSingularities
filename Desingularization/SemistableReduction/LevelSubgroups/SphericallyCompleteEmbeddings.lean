@@ -34,6 +34,7 @@ lemma norm_eq_of_norm_sub_le_mul {a b : P} {c : ℝ} (hc : c < 1) (h : ‖a - b�
     rw [this]
     exact IsUltrametricDist.norm_add_eq_max_of_norm_ne_norm (ne_of_gt hlt) |>.trans (max_eq_left hlt.le)
 
+omit [IsUltrametricDist P] in
 lemma exists_pow_pow_eq_of_exists_pow_eq {p : ℕ} {P₀ : Subfield P} (hS : ∀ x ∈ P₀, ∃ y ∈ P₀, y ^ p = x) (n : ℕ) :
     ∀ x ∈ P₀, ∃ y ∈ P₀, y ^ p ^ n = x := by
   induction n with
@@ -44,6 +45,7 @@ lemma exists_pow_pow_eq_of_exists_pow_eq {p : ℕ} {P₀ : Subfield P} (hS : ∀
     obtain ⟨d, hd, rfl⟩ := ih e he
     exact ⟨d, hd, by rw [← pow_mul, pow_succ]⟩
 
+omit [IsUltrametricDist P] in
 lemma eq_of_forall_roots_close {p : ℕ} [Fact p.Prime] [CharP P p] {c : ℝ} (hc : c < 1) {a b : P}
     (h : ∀ n : ℕ, ∃ a' b' : P, a = a' ^ p ^ n ∧ b = b' ^ p ^ n ∧ ‖a' - b'‖ ≤ c * ‖b'‖) : a = b := by
   set c' := max c 0

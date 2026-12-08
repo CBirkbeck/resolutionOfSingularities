@@ -72,6 +72,7 @@ theorem evalTaylorAtPoint_eq_deckExtension (hUU : UniversalPolydiscs.TaylorMapUn
   have := (hUU Y.Kj (Fin j) Y.uj Y.opbj P φ hφle).1 φ' ρ hdisp hclose hag
   exact congrArg (fun f : Y.Kj →+* P => f x) this
 
+omit [CharP P p] in
 theorem exists_isometry_algEquiv_eq_evalTaylorAtPoint (hUE : UniversalPolydiscs.IsometryExtends.{u}) (hT : TaylorProperties Y) {a : Fin j → P} (ha : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a) {ρ : ℝ} (hρ0 : 0 ≤ ρ)
     (hρ1 : ρ < 1) (haρ : ∀ m, ‖a m‖ ≤ ρ) :
     ∃ g : P ≃ₐ[k] P, (∀ x, ‖g x‖ = ‖x‖) ∧ ∀ x : Y.KKj, g x = evalTaylorAtPoint Y a ha x := by

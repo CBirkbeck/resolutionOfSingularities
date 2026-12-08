@@ -38,11 +38,13 @@ variable {k K K' : Type u} [CommRing k] [IsDomain k] [IsLocalRing k] [IsNoetheri
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p] {V : PerfectCompleteValuation p O} {mt : ℕ}
   {t : Fin mt → k} {F₀ : EquivariantBoundaryVariety k K 0} {N l : ℕ} {X : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.FrameOverBase F₀ l K'}
 
+omit [IsDomain k] [IsLocalRing k] [IsNoetherianRing k] [CharZero k] [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.EquivariantNormalizedBlowup.equivariant_empty : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsEquivariant V t (some N) X (∅ : PointSpace k K') := by
   refine ⟨fun _ h => by simp at h, fun P hP => ?_⟩
   obtain ⟨-, -, ⟨R, hR, -⟩, -⟩ := hP
   simp at hR
 
+omit [IsDomain k] [IsLocalRing k] [IsNoetherianRing k] [CharZero k] [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.EquivariantNormalizedBlowup.stableOn_blowupLogRegularLocus {s : IdealSheaf k K'} (h : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsStableOn V t (some N) X X.F.X X.F.X s) :
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsStableOn V t (some N) X X.F.X (blowupLogRegularLocus X.F s) s :=
   ⟨h.1, h.2.1, h.2.2.1, fun P hP Q hQ =>

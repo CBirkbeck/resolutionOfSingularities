@@ -58,11 +58,13 @@ noncomputable def differenceSystem (π : G.E) (i : Fin j) : MvPowerSeries (Fin j
 variable {G} {S : G.E →+* Q} (hS : ∀ x, ‖S x‖ = ‖x‖)
 include hS
 
+omit [Fact (Nat.Prime p)] [IsUltrametricDist P] [CharP P p] [PerfectRing P p] in
 lemma evalTsum_map_differenceSystem (π : G.E) {z : Fin j → Q} (hz : ∀ m, ‖S π * z m‖ < 1) (i : Fin j) :
     evalTsum z (map S (differenceSystem G β π i)) = taylorPointHom G.norm_coeff_taylor_le hS hz (G.ψ (β i)) - S (G.ψ (β i)) := by
   rw [differenceSystem, map_rescale, evalTsum_rescale, map_sub, map_C,
     PolydiscSeriesComposition.evalTsum_sub hz (hasBoundedCoeffs_map G.norm_coeff_taylor_le hS _) (PolydiscSeriesComposition.hasBoundedCoeffs_C _), PolydiscSeriesComposition.evalTsum_C, taylorPointHom_apply]
 
+omit [IsUltrametricDist Q] [CompleteSpace Q] in
 lemma formalPartialDeriv_differenceSystem (π : G.E) (i m : Fin j) :
     formalPartialDeriv m (differenceSystem G β π i) = C π * rescale π (G.taylor (firstHasseDeriv G.taylor m (G.ψ (β i)))) := by
   have := charP_field G
@@ -75,6 +77,7 @@ lemma evalTsum_map_formalPartialDeriv_differenceSystem (π : G.E) {z : Fin j →
   rw [show formalPartialDeriv m (differenceSystem G β π i) = _ from formalPartialDeriv_differenceSystem β hS π i m, map_mul, map_C, evalTsum_C_mul, map_rescale,
     evalTsum_rescale]
 
+omit [Fact (Nat.Prime p)] [IsUltrametricDist P] [CharP P p] [PerfectRing P p] [IsUltrametricDist Q] [CompleteSpace Q] in
 lemma isRestricted_differenceSystem (π : G.E) (hπ1 : ‖π‖ < 1) (i : Fin j) : IsRestricted (differenceSystem G β π i) := by
   classical
   intro ε hε

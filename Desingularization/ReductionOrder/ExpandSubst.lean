@@ -17,6 +17,7 @@ lemma expandExponent_apply (d : σ →₀ ℕ) (k : σ) : expandExponent p i d k
 
 variable [hp : Fact p.Prime]
 
+omit [Fintype σ] in
 lemma expandWeight_pos (s : σ) : 0 < expandWeight p i s := by
   unfold expandWeight; split_ifs
   · exact hp.out.pos
@@ -29,6 +30,7 @@ lemma expandExponent_injective : Function.Injective (expandExponent p i) := by
   rw [expandExponent_apply, expandExponent_apply] at this
   exact Nat.eq_of_mul_eq_mul_left (expandWeight_pos p i k) this
 
+omit [Fintype σ] in
 lemma prod_monomial_one (t : Finset σ) (m : σ → σ →₀ ℕ) :
     ∏ s ∈ t, (monomial (m s) (1 : R)) = monomial (∑ s ∈ t, m s) 1 := by
   induction t using Finset.induction_on with

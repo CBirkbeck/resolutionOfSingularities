@@ -7,6 +7,7 @@ universe w
 
 variable {p : ℕ} [Fact p.Prime] {r c : ℕ} {Q : AddSubmonoid (Fin r → ℤ)} {S : Type w} [CommRing S]
 
+omit [Fact (Nat.Prime p)] in
 theorem isBoundaryPrime_of_isMaximal (T : ToricAdicChartPair p Q c S) (z : Ideal S) (hz : z.IsMaximal) : IsBoundaryPrime T z := by
   haveI := T.isAdicComplete
   have hJ := IsAdicComplete.le_jacobson_bot (Ideal.span {(p : S), T.χ (Multiplicative.ofAdd T.α)})

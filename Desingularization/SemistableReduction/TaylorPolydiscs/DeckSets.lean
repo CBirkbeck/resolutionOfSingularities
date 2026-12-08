@@ -16,6 +16,7 @@ def IsDeckSet (G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField 
     (∀ m, Desingularization.NonarchimedeanAnalysis.supNorm ((δ m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) - X m) ≤ ρ) ∧
     ∀ m, Desingularization.NonarchimedeanAnalysis.Polydisc.comp (fun a => (δ a : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) (β m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = β m
 
+omit [Fact (Nat.Prime p)] [IsUltrametricDist P] in
 lemma isBdd_coe (G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p j P) (f : G.O) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := (G.O_eq _).mp f.2
 
 theorem finite_of_isDeckSet (hFZ : Desingularization.NonarchimedeanAnalysis.FiniteSeparableCommonZeros.{u}) (hP : Desingularization.NonarchimedeanAnalysis.IsLargeValuedField k P) (G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p j P) (β : Fin j → G.O)

@@ -34,6 +34,7 @@ variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] 
   [IsNoetherianRing R] {πR : Set K} (C : LogCoordinates R πR) (hS : IsPositiveOrthant C)
 include hS
 
+omit [FaithfulSMul k K] [IsLocalRing ↥R] [IsNoetherianRing ↥R] in
 theorem maximalIdealGenerators_inl_eq_boundaryEquation : (fun i => maximalIdealGenerators C (boundaryEquation_mem C hS) (Sum.inl i)) = (fun i => (⟨C.boundaryEquation i, boundaryEquation_mem C hS i⟩ : R)) := rfl
 
 theorem monomialIdeal_inter (E E' : Set (Fin C.r → ℕ)) (hE : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsUpperSet E) (hE' : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsUpperSet E') :

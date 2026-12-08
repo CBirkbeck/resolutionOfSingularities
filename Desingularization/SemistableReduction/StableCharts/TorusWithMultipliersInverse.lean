@@ -12,6 +12,7 @@ variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDis
 variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : Fin n → IsometricFamily K a}
   {ℓA : Fin nA → HenselianPointAction k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTowerData p K a FF ℓA} {Y : PushedValuation X}
 
+omit [IsUltrametricDist Ω] in
 theorem apply_eq_self_of_mem_adjoin_range (j : Ω ≃ₐ[k] Ω) (ha : ∀ i, j (a i) = a i) : ∀ x ∈ Algebra.adjoin k (Set.range a), j x = x := by
   have hle : Algebra.adjoin k (Set.range a) ≤ AlgHom.equalizer (j : Ω →ₐ[k] Ω) (AlgHom.id k Ω) := by
     refine Algebra.adjoin_le ?_

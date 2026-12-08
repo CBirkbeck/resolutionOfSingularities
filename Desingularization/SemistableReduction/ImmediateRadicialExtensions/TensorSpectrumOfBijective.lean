@@ -9,6 +9,7 @@ section
 variable {C N N' : Type u} [NormedField C] [NormedField N] [NormedField N'] [IsUltrametricDist N']
   [NormedAlgebra C N] [NormedAlgebra C N']
 
+omit [IsUltrametricDist N'] in
 theorem exists_eq_one_tmul_of_surjective (hs : Function.Surjective (algebraMap C N)) (z : N ⊗[C] N') :
     ∃ b : N', z = (1 : N) ⊗ₜ b := by
   induction z using TensorProduct.induction_on with
@@ -34,6 +35,7 @@ noncomputable def tensorToRightOfBijective (hb : Function.Bijective (algebraMap 
     (Algebra.TensorProduct.map (AlgEquiv.ofBijective (Algebra.ofId C N) hb).symm.toAlgHom
       (AlgHom.id C N'))
 
+omit [IsUltrametricDist N'] in
 theorem tensorToRightOfBijective_algebraMap_tmul (hb : Function.Bijective (algebraMap C N)) (c : C) (b : N') :
     tensorToRightOfBijective hb (algebraMap C N c ⊗ₜ b) = c • b := by
   have : (AlgEquiv.ofBijective (Algebra.ofId C N) hb).symm (algebraMap C N c) = c := by

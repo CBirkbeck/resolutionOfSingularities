@@ -21,6 +21,7 @@ lemma nonUnitsIn_eq_spanIn_of_span_eq_maximalIdeal {R : Subalgebra k K} [IsLocal
   · rintro ⟨r, hr, rfl⟩
     exact (ToricExtensionRegularity.mem_maximalIdeal_iff_mem_nonUnitsIn (chartAxioms_of_isNoetherianRing k) r).1 hr
 
+omit [IsNoetherianRing k] [FaithfulSMul k K] in
 lemma prod_chartUnits_zpow_mem_spanIn_and_exists_pow {R : Subalgebra k K} {πR : Set K} (C : LogCoordinates R πR) (hS : IsPositiveOrthant C) (a₀ : Fin C.r → ℤ)
     (ha₀ : a₀ ∈ C.Q) (hord : ∀ a ∈ C.Q, ∃ n : ℕ, n • a₀ - a ∈ C.Q) :
     ((∏ i, C.e i ^ a₀ i : Kˣ) : K) ∈ spanIn R {∏ i, C.boundaryEquation i} ∧

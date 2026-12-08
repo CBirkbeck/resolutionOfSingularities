@@ -12,10 +12,12 @@ variable (R : Subalgebra k Ω)
 
 def convolution (s t : ℕ → Ω) (e : ℕ) : Ω := ∑ p ∈ Finset.HasAntidiagonal.antidiagonal e, s p.1 * t p.2
 
+omit [IsUltrametricDist Ω] in
 theorem convolution_eq (s t : ℕ → Ω) (e : ℕ) : convolution s t e = ∑ i ∈ Finset.range (e + 1), s i * t (e - i) := by
   unfold convolution
   exact Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk _ e |>.trans rfl
 
+omit [IsUltrametricDist Ω] in
 theorem convolution_mem {s t : ℕ → Ω} (hs : ∀ e, s e ∈ R) (ht : ∀ e, t e ∈ R) (e : ℕ) : convolution s t e ∈ R :=
   Subalgebra.sum_mem _ (fun _ _ => Subalgebra.mul_mem _ (hs _) (ht _))
 

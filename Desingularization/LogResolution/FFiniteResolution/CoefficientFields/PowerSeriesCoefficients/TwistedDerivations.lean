@@ -81,6 +81,7 @@ theorem le_order_sum {σ : Type*} {ι : Type*} (s : Finset ι) (f : ι → MvPow
     rw [map_add, MvPowerSeries.coeff_of_lt_order (lt_of_lt_of_le hd hf),
       MvPowerSeries.coeff_of_lt_order (lt_of_lt_of_le hd hg), add_zero])
 
+omit [CharP K p] in
 theorem twistedDerivation_eq_zero_of_pBasis {σ : Type*} (Φ Ψ : K →+* MvPowerSeries σ K) (E : K →+ MvPowerSeries σ K)
     (hE : ∀ x y, E (x * y) = Φ x * E y + E x * Ψ y)
     (hE0 : ∀ x, MvPowerSeries.constantCoeff (E x) = 0)
@@ -130,6 +131,7 @@ section
 variable (p : ℕ) [Fact p.Prime] {K : Type u} [Field K] [CharP K p]
   {M : Type*} [AddCommGroup M] [Module K M]
 
+omit [Fact (Nat.Prime p)] in
 theorem derivation_eq_zero_of_pBasis (δ : Derivation ℤ K M) {n : ℕ} (τ : Fin n → K)
     (hdec : ∀ g, ∃ a : (Fin n → Fin p) → K, g = ∑ I, evalMonomial τ I * a I ^ p) (hτ : ∀ i, δ (τ i) = 0)
     (g : K) : δ g = 0 := by
@@ -374,6 +376,7 @@ def HasPowerDecomposition (A : Subalgebra S K) (G : Finset K) : Prop :=
   ∀ c : S, ∃ (m : ℕ) (σ' : Fin m → K) (a : Fin m → K), (∀ i, σ' i ∈ G) ∧ (∀ i, a i ∈ A) ∧
     algebraMap S K c = ∑ i, σ' i * a i ^ p
 
+omit [Fact (Nat.Prime p)] in
 theorem differentialDefectSubalgebra_eq_zero_of_generators (hTc : ∀ g, MvPowerSeries.constantCoeff (T g) = g) (C : Subalgebra S K)
     (hτC : ∀ j, τ j ∈ C) (hdC : ∀ c ∈ C, ∀ j, taylorDerivative T j c ∈ C) (A : Subalgebra S K) (hAC : A ≤ C)
     (G : Finset K) (hG : Algebra.adjoin S (G : Set K) = A) (hGd : HasPowerDecomposition p A G)

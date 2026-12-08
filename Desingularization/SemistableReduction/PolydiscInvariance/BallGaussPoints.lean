@@ -6,6 +6,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem ballGaussPointProperties_of_gaussExtensionProperties (hB : SubalgebraSpectrumProperties k) (hWeightedBoundProperties : WeightedBoundProperties k) (hRS : RegularChartLogCoordCorrespondence k) (hSA : CoeffSpanProperties k) (hDeformationExtensionProperties : DeformationExtensionProperties k) (hK : CoeffPreservationProperties k)
     (hML : LogCharts.TaylorStableIdealMonomial k) (hCB : TranslationBallCommutes k) (hGE : GaussExtensionProperties k) : BallGaussPointProperties k where
   val := fun C q r hb _ hx hr hfix => BallGaussPointProperties.ring_eq_top_of_isInvariantUnderPolydisc hB hRS hSA hDeformationExtensionProperties hK hML C q r hb hx hr hfix
@@ -14,6 +15,7 @@ theorem ballGaussPointProperties_of_gaussExtensionProperties (hB : SubalgebraSpe
   gauss := BallGaussPointProperties.toFun_eq_gaussNorm_rescaleSeries k hWeightedBoundProperties hGE
   ballExt := BallGaussPointProperties.isInvariantUnderBall_of_isGaussExtension k hWeightedBoundProperties hSA hDeformationExtensionProperties hGE
 
+omit [Desingularization.PerfectBaseField k] in
 theorem preservesNormalizationLocalizations_of_normalizationFinite (hB : SubalgebraSpectrumProperties k) (hN : NormalizationFinite k) (hK : CoeffPreservationProperties k) (hS : CoeffSpanProperties k) : PreservesNormalizationLocalizations k :=
   fun τ A B y hτ hA hF hAB hKB hy => BallGaussPointProperties.preservesCoeffs_of_mem_spec_normalization hB hN hK hS τ A B y hτ hA hF hAB hKB hy
 

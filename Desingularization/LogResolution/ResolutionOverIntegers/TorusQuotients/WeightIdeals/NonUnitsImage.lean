@@ -19,12 +19,14 @@ theorem nonUnitsIn_eq_image_maximalIdeal (R : Subalgebra k K) [IsLocalRing R] :
   · rintro ⟨x, hx, rfl⟩
     exact (coe_mem_nonUnitsIn_iff R x).2 hx
 
+omit [FaithfulSMul k K] in
 theorem spanIn_image_coe (R : Subalgebra k K) (T : Set R) :
     spanIn R (((↑) : R → K) '' T) = ((↑) : R → K) '' (Ideal.span T : Set R) := by
   unfold spanIn
   have h : (((↑) : R → K)) = (Algebra.linearMap R K : R → K) := rfl
   rw [h, Submodule.span_image, Submodule.map_coe]
 
+omit [FaithfulSMul k K] in
 theorem image_coe_preimage_eq_of_subset (R : Subalgebra k K) (S : Set K) (hS : S ⊆ R) :
     ((↑) : R → K) '' {x : R | (x : K) ∈ S} = S := by
   ext x

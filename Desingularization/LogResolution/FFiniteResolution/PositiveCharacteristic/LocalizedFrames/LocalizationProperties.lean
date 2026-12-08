@@ -6,6 +6,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem localizationProperties (L : CommutativeAlgebraHypotheses k) (FC : FamilyHypotheses k) (hc : BallFamilies.CodimLEOnModel k) : LocalizationProperties k := by
   intro A J F' c' h
   have hXv : IsNormalSeparatedVariety A.space := A.F.var

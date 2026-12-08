@@ -14,6 +14,7 @@ variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [Perfect
   {Vp : PerfectCompleteValuation p O} {Λ kb : Type u} [CommRing Λ] [IsLocalRing Λ] [Field kb] [CharP kb p] [Desingularization.LogResolution.FFiniteCharPos kb] {red : Λ →+* kb} {mt : ℕ} {t : Fin mt → Λ} {KV : Type u} [Field KV] [Algebra Λ KV] {j : ℕ} {FV : EquivariantBoundaryVariety Λ KV j}
   {TD : TiltProductData Vp Λ kb red KV t j FV} {ek : IsSurjectiveReductionWithKernel p red t}
 
+omit [IsLocalRing Λ] [CharP kb p] [Desingularization.LogResolution.FFiniteCharPos kb] in
 theorem coe_uniformizer_eq_prod_pow (CD : TiltChart TD ek) : ((CD.D.πRb : CD.D.Rb) : TD.Kb) = ∏ i, TD.tiltCoord i ^ TD.α i :=
   (ChartCoordinates.tie_of_mem_charts CD.mem).2.2.2.1
 
@@ -26,6 +27,7 @@ include lk
 noncomputable def chartAlgebraEquiv (i : At.ι) : Y.A (lk.e i) ≃ₐ[kb] (atlasChartPairData At).A i :=
   Subalgebra.equivOfEq _ _ (lk.hA i).symm
 
+omit [IsLocalRing Λ] [CharP kb p] in
 theorem coe_chartAlgebraEquiv_apply (i : At.ι) (x : Y.A (lk.e i)) : ((chartAlgebraEquiv Y At lk i x : (atlasChartPairData At).A i) : KY) = x := rfl
 
 theorem coe_chartUniformizer (i : At.ι) : ((uniformizerOnChart (atlasChartPairData At) i : (atlasChartPairData At).A i) : KY) = (Y.πA (lk.e i) : KY) := by
@@ -68,6 +70,7 @@ theorem tMap_algebraMap (i : At.ι) (c : kb) : secondSectionModUniformizer Y At 
 noncomputable def labelEquiv (i : At.ι) : Fin (atlasChartPairData At).r ≃ ↥(Y.L (lk.e i)).doubleChart.P.J ⊕ Fin (Y.L (lk.e i)).doubleChart.P.numUnmatched :=
   (finCongr lk.hr).trans (Y.L (lk.e i)).doubleChart.P.componentLabel
 
+omit [IsLocalRing Λ] [CharP kb p] in
 theorem coord_mem_chartAlgebra (i : At.ι) (a : Fin (atlasChartPairData At).r) : (atlasChartPairData At).X a ∈ (atlasChartPairData At).A i := by
   show At.X a ∈ (At.Y i).A
   have h1 : At.X a = ((Y.XA (lk.e i) (Fin.cast lk.hr a) : Y.A (lk.e i)) : KY) := by
@@ -110,6 +113,7 @@ noncomputable def firstRadiusIndexEquiv (i : At.ι) : Fin (Y.L (lk.e i)).doubleC
 noncomputable def secondRadiusIndexEquiv (i : At.ι) : Fin (Y.L (lk.e i)).doubleChart.zc.n ≃ Fin ((atlasChartPairData At).CB i).m :=
   finCongr ((Y.hM _).trans lk.hM.symm)
 
+omit [IsLocalRing Λ] [CharP kb p] in
 theorem firstTheta_mem_chartAlgebra (i : At.ι) (m : Fin ((atlasChartPairData At).CA i).m) : ((atlasChartPairData At).CA i).θ m ∈ (atlasChartPairData At).A i := by
   revert m
   show ∀ m : Fin At.M, (At.Y i).θA m ∈ (At.Y i).A
@@ -117,6 +121,7 @@ theorem firstTheta_mem_chartAlgebra (i : At.ι) (m : Fin ((atlasChartPairData At
   rw [lk.hθA, lk.hA]
   exact Y.hRb _ _
 
+omit [IsLocalRing Λ] [CharP kb p] in
 theorem secondTheta_mem_chartAlgebra (i : At.ι) (m : Fin ((atlasChartPairData At).CB i).m) : ((atlasChartPairData At).CB i).θ m ∈ (atlasChartPairData At).A i := by
   revert m
   show ∀ m : Fin At.M, (At.Y i).θB m ∈ (At.Y i).A

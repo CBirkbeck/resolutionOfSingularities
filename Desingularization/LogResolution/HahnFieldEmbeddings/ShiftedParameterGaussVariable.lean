@@ -14,6 +14,7 @@ variable {κg : Subfield Ω} [Desingularization.LogResolution.IsPerfectPrimeFiel
 variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : Fin n → AutomorphismFamily κg K a}
   {ℓA : Fin nA → ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTower p K a FF ℓA} {Y : PushedValuationWithFamilies X}
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem shiftedParameter_mul_gaussVariable (Z : GaussExtension Y) (j : Fin Z.m) (c : Fin X.e → Polynomial k) (i : Fin X.e) :
     shiftedParameter Z j c i * Y.u = Y.s' i - constantsAtRatio Z j c i := by
   have hu : Y.u ≠ 0 := LocalHenselizationCharts.gaussVariable_ne_zero Y

@@ -10,6 +10,7 @@ universe u
 
 variable (p : ℕ) [Fact p.Prime]
 
+omit [Fact (Nat.Prime p)] in
 lemma isPBasis_comp_ringEquiv {R S : Type u} [CommRing R] [CommRing S] (e : R ≃+* S) {ι : Type} [Fintype ι] [DecidableEq ι]
     (t : ι → R) (ht : IsPBasis p t) : IsPBasis p (e ∘ t) := by
   have hm : ∀ I, pMonomial p (e ∘ t) I = e (pMonomial p t I) := fun I => by simp [pMonomial, map_prod, map_pow]

@@ -46,6 +46,7 @@ variable (k : Type u) [CommRing k] [IsDomain k] [IsLocalRing k] [IsNoetherianRin
 variable {mm : ℕ} {tt : Fin mm → k}
 variable {κ : Type u} [Field κ] [CharP κ p] {red : k →+* κ} {eb : ℕ} {sb : Fin eb → k} {φb : k →+* k}
 
+omit [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.AllBasesReduction.towerFrameBallPropertyOnAllBases_of_chartMono (hCM : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.MonomialEqProdChartCoordMulUnit k p κ red sb tt φb) (hZ : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.ExistsZariskiChartAt k) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.TowerFrameBallPropertyOnAllBases k p κ red sb tt φb := by
   intro hR K _ _ _ O _ _ _ V B T hX hGV hB i
   have := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.BaseGermAxioms.faithfulSMul_field T i

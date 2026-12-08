@@ -9,11 +9,13 @@ section
 variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P]
   {ρ : ℝ} {τ : Fin j → Polydisc.PolydiscSeries j P}
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma formalPartialDeriv_aeval (τ : Fin j → Polydisc.PolydiscSeries j P) (p : MvPolynomial (Fin j) P) (m : Fin j) :
     formalPartialDeriv m (MvPolynomial.aeval τ p) =
       ∑ a, MvPolynomial.aeval τ (MvPolynomial.pderiv a p) * formalPartialDeriv m (τ a) := by
   rw [formalPartialDeriv_eq_pderiv, pderiv_aeval]; simp only [formalPartialDeriv_eq_pderiv]
 
+omit [CompleteSpace P] in
 lemma isCoeffBoundedPow_formalPartialDeriv_of_isAdmissibleSubst (hτ : IsAdmissibleSubst ρ τ) (m a : Fin j) : IsCoeffBoundedPow ρ 1 0 (formalPartialDeriv m (τ a)) :=
   isCoeffBoundedPow_exponent_zero_of_norm_coeff_le (hasIntegralCoeffs_formalPartialDeriv (hτ a).1 m)
 

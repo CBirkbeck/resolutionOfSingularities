@@ -8,13 +8,16 @@ variable {k : Type u} [CommRing k]
 section
 variable {K : Type u} [Field K] [Algebra k K] [FaithfulSMul k K] {j : ℕ}
 
+omit [FaithfulSMul k K] in
 theorem isHomogeneous_one (G : TorusGrading k K j) : IsHomogeneous G 1 := ⟨0, G.one⟩
 
+omit [FaithfulSMul k K] in
 theorem isHomogeneous_mul {G : TorusGrading k K j} {a b : K} (ha : IsHomogeneous G a) (hb : IsHomogeneous G b) : IsHomogeneous G (a * b) := by
   obtain ⟨l, hl⟩ := ha
   obtain ⟨m, hm⟩ := hb
   exact ⟨l + m, G.mul l m a b hl hm⟩
 
+omit [FaithfulSMul k K] in
 theorem isHomogeneous_inv {G : TorusGrading k K j} {a : K} (ha : IsHomogeneous G a) : IsHomogeneous G a⁻¹ := by
   obtain ⟨l, hl⟩ := ha
   exact ⟨-l, G.inv l a hl⟩
@@ -35,9 +38,11 @@ theorem isHomogeneous_prod {G : TorusGrading k K j} {ι : Type*} (s : Finset ι)
     rw [Finset.prod_insert ha]
     exact isHomogeneous_mul (h a (Finset.mem_insert_self a s)) (ih fun i hi => h i (Finset.mem_insert_of_mem hi))
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_mul {R : Subalgebra k K} {a b : K} (ha : IsUnitIn R a) (hb : IsUnitIn R b) : IsUnitIn R (a * b) :=
   ⟨R.mul_mem ha.1 hb.1, mul_ne_zero ha.2.1 hb.2.1, by rw [mul_inv]; exact R.mul_mem ha.2.2 hb.2.2⟩
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_pow {R : Subalgebra k K} {a : K} (ha : IsUnitIn R a) (n : ℕ) : IsUnitIn R (a ^ n) :=
   ⟨R.pow_mem ha.1 n, pow_ne_zero n ha.2.1, by rw [← inv_pow]; exact R.pow_mem ha.2.2 n⟩
 
@@ -52,6 +57,7 @@ theorem isUnitIn_prod {R : Subalgebra k K} {ι : Type*} (s : Finset ι) (f : ι 
     rw [Finset.prod_insert ha]
     exact isUnitIn_mul (h a (Finset.mem_insert_self a s)) (ih fun i hi => h i (Finset.mem_insert_of_mem hi))
 
+omit [FaithfulSMul k K] in
 theorem mem_spanIn_singleton_one {R : Subalgebra k K} {x : K} : x ∈ spanIn R {1} ↔ x ∈ R := by
   show x ∈ Submodule.span R {(1 : K)} ↔ _
   rw [Submodule.mem_span_singleton]
@@ -70,11 +76,14 @@ theorem isHomogeneous_away (G : TorusGrading k K j) {A : Subalgebra k K} {f : K}
     G.IsHomogeneous (away A f) :=
   isHomogeneous_adjoin_union G hA (fun g hg => by rw [Set.mem_singleton_iff.mp hg]; exact isHomogeneous_inv hf)
 
+omit [FaithfulSMul k K] in
 theorem le_away (A : Subalgebra k K) (f : K) : A ≤ away A f := fun _ hx => Algebra.subset_adjoin (Or.inl hx)
 
+omit [FaithfulSMul k K] in
 theorem inv_mem_away (A : Subalgebra k K) (f : K) : f⁻¹ ∈ away A f :=
   Algebra.subset_adjoin (Or.inr rfl)
 
+omit [FaithfulSMul k K] in
 theorem away_le_of_inv_mem {A C : Subalgebra k K} {f : K} (h1 : A ≤ C) (h2 : f⁻¹ ∈ C) : away A f ≤ C :=
   Algebra.adjoin_le (Set.union_subset h1 (Set.singleton_subset_iff.mpr h2))
 

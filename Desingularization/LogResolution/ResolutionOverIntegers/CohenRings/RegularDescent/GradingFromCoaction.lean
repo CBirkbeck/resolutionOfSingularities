@@ -13,6 +13,7 @@ variable {B : Type*} [CommRing B] {G : Type*} [AddCommGroup G] [DecidableEq G]
 noncomputable def counit : AddMonoidAlgebra B G →+* B :=
   AddMonoidAlgebra.liftNCRingHom (RingHom.id B) (1 : Multiplicative G →* B) (fun _ _ => Commute.all _ _)
 
+omit [DecidableEq G] in
 @[simp] theorem counit_single (l : G) (b : B) : counit (single l b : AddMonoidAlgebra B G) = b := by
   simp [counit]
 
@@ -33,6 +34,7 @@ def weightPiece (ρ : B →+* AddMonoidAlgebra B G) (l : G) : AddSubgroup B wher
     simp only [Set.mem_ofPred_eq] at *
     rw [map_neg, ha, single_neg]
 
+omit [DecidableEq G] in
 theorem mem_weightPiece_iff {ρ : B →+* AddMonoidAlgebra B G} {l : G} {b : B} : b ∈ weightPiece ρ l ↔ ρ b = single l b := Iff.rfl
 
 theorem one_mem_weightPiece (ρ : B →+* AddMonoidAlgebra B G) : (1 : B) ∈ weightPiece ρ 0 := by

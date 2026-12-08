@@ -34,6 +34,7 @@ noncomputable instance instOneAutomorphisms : One (UnitPolydiscAut j P) :=
 
 lemma unitPolydiscAut_mul_val (a b : UnitPolydiscAut j P) (m : Fin j) : (a * b).1 m = comp b.1 (a.1 m) := rfl
 
+omit [CompleteSpace P] in
 lemma unitPolydiscAut_one_val (m : Fin j) : (1 : UnitPolydiscAut j P).1 m = X m := rfl
 
 lemma unitPolydiscAut_mul_assoc (a b c : UnitPolydiscAut j P) : a * b * c = a * (b * c) := by

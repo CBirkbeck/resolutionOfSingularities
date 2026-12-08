@@ -62,6 +62,7 @@ theorem valuation_inv_sub_one_lt_one (c : Oˣ) (hc : Vp.v ((c : O) - 1) < 1) : V
 
 variable {j : ℕ}
 
+omit [CharP O p] [PerfectRing O p] in
 theorem prod_teichmullerUnit_inv_zpow_mul (c₀ : Fin j → Oˣ) (u : Fin j → ℤ) :
     ((∏ k, teichmullerUnit (p := p) (fun k => (c₀ k)⁻¹) k ^ u k : (WittVector p O)ˣ) : WittVector p O) *
       ((∏ k, teichmullerUnit (p := p) c₀ k ^ u k : (WittVector p O)ˣ) : WittVector p O) = 1 := by

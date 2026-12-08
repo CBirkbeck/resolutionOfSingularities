@@ -9,6 +9,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Desing
 universe u
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 
+omit [CharP O p] [PerfectRing O p] in
 theorem constantCoeff_teichmuller (a : O) : WittVector.constantCoeff (WittVector.teichmuller p a) = a := by
   rw [WittVector.constantCoeff_apply, WittVector.teichmuller_coeff_zero]
 
@@ -249,6 +250,7 @@ theorem exists_isChartLift_coord_eq_pulledCoord (V : PerfectCompleteValuation p 
     rw [hjs s]
     exact (hη ⟨ι a, ix.hA a a.2⟩ _ (ix.hΦ a _ s rfl hs.symm).symm).symm
 
+omit [Fact (Nat.Prime p)] in
 theorem mk_ringHom_definingEquation_eq_zero (ix : ProductIndexData c ι D) :
     Ideal.Quotient.mk (Ideal.span {D.C.definingEquation p}) (ix.Φ (c.C.definingEquation p)) = Ideal.Quotient.mk _ 0 := by
   have h0 : Ideal.Quotient.mk (Ideal.span {c.C.definingEquation p}) (c.C.definingEquation p) = 0 :=

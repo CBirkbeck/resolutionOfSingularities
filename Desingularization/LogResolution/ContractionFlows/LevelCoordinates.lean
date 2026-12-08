@@ -15,14 +15,18 @@ noncomputable def levelMap (T : ArtinSchreierTower j P) : ℕ → ℕ → Fin j 
 
 variable {p}
 
+omit [IsUltrametricDist P] in
 lemma levelCoords_succ (T : ArtinSchreierTower j P) (l : ℕ) (m : Fin j) :
     T.levelCoords p (l + 1) m = subst (T.levelCoords p l) (nextLevelMap p T l m) := rfl
 
+omit [IsUltrametricDist P] in
 lemma constantCoeff_levelMaps (T : ArtinSchreierTower j P) (l : ℕ) (m : Fin j) : constantCoeff (T.v l m) = 0 := (T.aut l).2 m
 
+omit [IsUltrametricDist P] in
 lemma coeffNormLeOne_levelMaps (T : ArtinSchreierTower j P) (l : ℕ) (m : Fin j) : CoeffNormLeOne (T.v l m) :=
   fun I => ((T.aut l).1.1 m).1 I
 
+omit [IsUltrametricDist P] in
 lemma norm_artinSchreierParam_le_one (T : ArtinSchreierTower j P) (l : ℕ) : ‖T.π l‖ ≤ 1 := (T.π_lt l).2.le
 
 lemma constantCoeff_nextLevelMap (hp : 0 < p) (T : ArtinSchreierTower j P) (l : ℕ) (m : Fin j) : constantCoeff (nextLevelMap p T l m) = 0 :=

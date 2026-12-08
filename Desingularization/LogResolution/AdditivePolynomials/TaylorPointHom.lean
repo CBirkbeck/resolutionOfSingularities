@@ -12,6 +12,7 @@ variable {H P : Type u} [NormedField H] [IsUltrametricDist H] [NormedField P]
   (T : H →+* MvPowerSeries (Fin n) H) (hle : ∀ x I, ‖coeff I (T x)‖ ≤ ‖x‖)
 include hι hle
 
+omit [IsUltrametricDist H] [IsUltrametricDist P] [CompleteSpace P] in
 lemma hasBoundedCoeffs_map_apply (x : H) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (map ι (T x)) :=
   ⟨‖x‖, fun I => by rw [coeff_map, hι]; exact hle x I⟩
 
@@ -57,6 +58,7 @@ variable {k : Type u} [Field k] {p : ℕ} [Fact p.Prime] {K P : Type u} [Field K
   [NormedField P] [IsUltrametricDist P] [Algebra k P] [CompleteSpace P] [CharP P p]
   {η : K →ₐ[k] P} {n : ℕ} {t : Fin n → K} {j : ℕ} {hj : j ≤ n} (Y : DescentLevel p η t j hj .top)
 
+omit [CompleteSpace P] in
 theorem exists_isTaylorMap_restrict_taylorCompleted (hExistsUniqueTaylorMap : FiberSystems.ExistsUniqueTaylorMap.{u} p) (H : IntermediateField Y.KKj P)
     (hOrthonormalPBasis : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p fun m => algebraMap Y.KKj H (Y.εj m)) :
     ∃ T : H →+* MvPowerSeries (Fin n) H, FiberSystems.IsTaylorMap (fun m => algebraMap Y.KKj H (Y.εj m)) T ∧

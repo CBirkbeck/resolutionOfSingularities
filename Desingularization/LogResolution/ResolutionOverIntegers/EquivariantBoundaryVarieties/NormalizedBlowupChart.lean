@@ -13,6 +13,7 @@ theorem le_normalizedBlowupChart (A : Subalgebra k K) (S : Set K) (s : K) : A �
 theorem div_mem_normalizedBlowupChart (A : Subalgebra k K) {S : Set K} (s : K) {f : K} (hf : f ∈ S) : f / s ∈ normalizedBlowupChart A S s :=
   adjoin_div_le_normalizedBlowupChart A S s (Algebra.subset_adjoin (Or.inr ⟨f, hf, rfl⟩))
 
+omit [FaithfulSMul k K] in
 theorem mul_mem_submodule_of_mem {R : Subalgebra k K} {N : Submodule R K} {a x : K} (ha : a ∈ R) (hx : x ∈ N) :
     a * x ∈ N := by
   have := N.smul_mem ⟨a, ha⟩ hx

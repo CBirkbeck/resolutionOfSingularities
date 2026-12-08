@@ -7,17 +7,20 @@ namespace PowerSpanApproximation
 
 variable {M : Type u} [NormedField M] [IsUltrametricDist M]
 
+omit [IsUltrametricDist M] in
 theorem mem_lifts_subtype_iff (A : Subring M) {p : M[X]} : p ∈ lifts A.subtype ↔ ∀ i, p.coeff i ∈ A := by
   rw [lifts_iff_coeff_lifts]
   refine forall_congr' fun i => ⟨?_, fun h => ⟨⟨_, h⟩, rfl⟩⟩
   rintro ⟨x, hx⟩; rw [← hx]; exact x.2
 
+omit [IsUltrametricDist M] in
 theorem X_pow_add_sum_mem_lifts (A : Subring M) (m : ℕ) (d : Fin m → M) (hd : ∀ j, d j ∈ A) :
     (X ^ m + ∑ j, C (d j) * X ^ (j : ℕ) : M[X]) ∈ lifts A.subtype := by
   refine (lifts A.subtype).add_mem (X_pow_mem_lifts _ _) ((lifts A.subtype).sum_mem fun j _ => ?_)
   refine (lifts A.subtype).mul_mem ?_ (X_pow_mem_lifts _ _)
   exact C_mem_lifts A.subtype ⟨d j, hd j⟩
 
+omit [IsUltrametricDist M] in
 theorem eval_X_pow_add_sum (m : ℕ) (d : Fin m → M) (y : M) :
     (X ^ m + ∑ j, C (d j) * X ^ (j : ℕ) : M[X]).eval y = y ^ m + ∑ j, d j * y ^ (j : ℕ) := by
   simp [eval_finsetSum]

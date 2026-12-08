@@ -126,6 +126,7 @@ theorem scaledSchurComplement_mul_self (A : Matrix ι ι R) (hA : A * A = A) (J 
   rw [hA] at e1 e2 e3 e4
   exact blockSchurComplement_mul_self (topLeftBlock A J) (topRightBlock A J) (bottomLeftBlock A J) (bottomRightBlock A J) e1.symm e2.symm e3.symm e4.symm
 
+omit [Fintype ι] in
 theorem map_scaledSchurComplement {R' : Type*} [CommRing R'] (φ : R →+* R') (A : Matrix ι ι R) (J : Finset ι) :
     (scaledSchurComplement A J).map φ = scaledSchurComplement (A.map φ) J := by
   have hP : (topLeftBlock A J).map φ = topLeftBlock (A.map φ) J := rfl
@@ -147,6 +148,7 @@ end
 section
 variable {K : Type*} [Field K] {ι : Type*} [Fintype ι] [DecidableEq ι]
 
+omit [Fintype ι] in
 theorem det_union_eq_mul_det_scaledSchurComplement (A : Matrix ι ι K) (J : Finset ι) (hJ : (topLeftBlock A J).det ≠ 0) (I : Finset {x // x ∉ J}) :
     (topLeftBlock A (J ∪ I.map (Function.Embedding.subtype _))).det =
       (topLeftBlock A J).det * (((topLeftBlock A J).det⁻¹ • scaledSchurComplement A J).submatrix (Subtype.val : I → _) Subtype.val).det := by

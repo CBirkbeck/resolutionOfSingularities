@@ -12,6 +12,7 @@ variable {κg : Subfield Ω}
 variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : Fin n → AutomorphismFamily κg K a}
   {ℓA : Fin nA → ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTower p K a FF ℓA} {Y : PushedValuationWithFamilies X}
 
+omit [IsUltrametricDist Ω] in
 theorem nnnorm_eq_of_norm_eq {x y : Ω} (h : ‖x‖ = ‖y‖) : ‖x‖₊ = ‖y‖₊ := by
   rw [← NNReal.coe_inj, coe_nnNorm, coe_nnNorm]; exact h
 

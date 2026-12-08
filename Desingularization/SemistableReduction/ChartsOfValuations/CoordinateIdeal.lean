@@ -106,6 +106,7 @@ variable (k w t θ) {ι : Type} [Fintype ι] (e : ι → σ)
 noncomputable def coordinateIdeal : Ideal (centerLocalization k w t θ) :=
   Ideal.span (Set.range fun i => evalCenter k w t θ (Polynomial.C (MvPolynomial.X (e i))))
 
+omit [Fintype ι] in
 theorem coordinateIdeal_le_maximalIdeal (hR1 : ∀ f ∈ centerLocalization k w t θ, w f ≤ 1) (he : ∀ i, w (t (e i)) < 1) :
     coordinateIdeal k w t θ e ≤ maximalIdeal hR1 := by
   rw [coordinateIdeal, Ideal.span_le]

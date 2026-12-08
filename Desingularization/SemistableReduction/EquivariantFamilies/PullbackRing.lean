@@ -60,6 +60,7 @@ theorem norm_evalAt_eq_one_of_norm_evalMapped_eq_one (q : MvPolynomial (Fin D.M)
     rw [h] at this
     exact lt_irrefl _ this)
 
+omit [IsUltrametricDist Ω] in
 theorem ne_zero_of_norm_eq_one {z : Ω} (h : ‖z‖ = 1) : z ≠ 0 := fun h0 => by
   rw [h0, norm_zero] at h
   exact zero_ne_one h

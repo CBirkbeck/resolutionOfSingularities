@@ -84,20 +84,26 @@ variable {σ : Type*} [Fintype σ] [DecidableEq σ] {R : Type*} [CommRing R]
 
 noncomputable def taylorVar (s : σ) : MvPowerSeries (σ ⊕ σ) R := X (Sum.inl s) + X (Sum.inr s)
 
+omit [DecidableEq σ] in
 lemma hasSubst_taylorVar : HasSubst (taylorVar (σ := σ) (R := R)) :=
   hasSubst_of_constantCoeff_zero fun s => by simp [taylorVar]
 
 noncomputable def taylorExpansion : MvPowerSeries σ R →ₐ[R] MvPowerSeries (σ ⊕ σ) R := substAlgHom hasSubst_taylorVar
 
+omit [Fintype σ] [DecidableEq σ] in
 @[simp] lemma sumExponentEquiv_symm_inl (J I : σ →₀ ℕ) (s : σ) : (sumExponentEquiv.symm (J, I)) (Sum.inl s) = J s := rfl
+omit [Fintype σ] [DecidableEq σ] in
 @[simp] lemma sumExponentEquiv_symm_inr (J I : σ →₀ ℕ) (s : σ) : (sumExponentEquiv.symm (J, I)) (Sum.inr s) = I s := rfl
 
+omit [Fintype σ] in
 lemma single_inl_eq_sumExponentEquiv_symm (s : σ) : (Finsupp.single (Sum.inl s) 1 : σ ⊕ σ →₀ ℕ) = sumExponentEquiv.symm (Finsupp.single s 1, 0) := by
   ext (x | x) <;> simp [Finsupp.single_apply]
 
+omit [Fintype σ] in
 lemma single_inr_eq_sumExponentEquiv_symm (s : σ) : (Finsupp.single (Sum.inr s) 1 : σ ⊕ σ →₀ ℕ) = sumExponentEquiv.symm (0, Finsupp.single s 1) := by
   ext (x | x) <;> simp [Finsupp.single_apply]
 
+omit [Fintype σ] [DecidableEq σ] in
 lemma sumExponentEquiv_symm_le_iff (J I J' I' : σ →₀ ℕ) : sumExponentEquiv.symm (J', I') ≤ sumExponentEquiv.symm (J, I) ↔ J' ≤ J ∧ I' ≤ I := by
   constructor
   · intro h
@@ -106,6 +112,7 @@ lemma sumExponentEquiv_symm_le_iff (J I J' I' : σ →₀ ℕ) : sumExponentEqui
     · simpa using h1 x
     · simpa using h2 x
 
+omit [Fintype σ] [DecidableEq σ] in
 lemma sumExponentEquiv_symm_sub (J I J' I' : σ →₀ ℕ) : sumExponentEquiv.symm (J, I) - sumExponentEquiv.symm (J', I') = sumExponentEquiv.symm (J - J', I - I') := by
   ext (x | x) <;> simp
 
@@ -155,6 +162,7 @@ lemma coeff_mul_X_inr (Q : MvPowerSeries (σ ⊕ σ) R) (J I : σ →₀ ℕ) (s
       have := ((sumExponentEquiv_symm_le_iff J I 0 (Finsupp.single s 1)).1 h').2
       simpa [Finsupp.single_le_iff] using this)), ite_eq_right h]
 
+omit [Fintype σ] in
 lemma sub_single_one_apply (J : σ →₀ ℕ) (s t : σ) :
     (J - Finsupp.single s 1 : σ →₀ ℕ) t = if t = s then J t - 1 else J t := by
   rw [Finsupp.tsub_apply, Finsupp.single_apply]
@@ -163,11 +171,13 @@ lemma sub_single_one_apply (J : σ →₀ ℕ) (s t : σ) :
     simp
   · rw [ite_eq_right (Ne.symm h), ite_eq_right h, tsub_zero]
 
+omit [Fintype σ] [DecidableEq σ] in
 lemma eq_sub_single_add_iff {d J I : σ →₀ ℕ} {s : σ} (h : 1 ≤ J s) :
     d = J - Finsupp.single s 1 + I ↔ d + Finsupp.single s 1 = J + I := by
   have hle : Finsupp.single s 1 ≤ J := by simpa [Finsupp.single_le_iff] using h
   rw [tsub_add_eq_add_tsub hle, eq_tsub_iff_add_eq_of_le (le_add_right hle)]
 
+omit [Fintype σ] [DecidableEq σ] in
 lemma eq_add_sub_single_iff {d J I : σ →₀ ℕ} {s : σ} (h : 1 ≤ I s) :
     d = J + (I - Finsupp.single s 1) ↔ d + Finsupp.single s 1 = J + I := by
   have hle : Finsupp.single s 1 ≤ I := by simpa [Finsupp.single_le_iff] using h

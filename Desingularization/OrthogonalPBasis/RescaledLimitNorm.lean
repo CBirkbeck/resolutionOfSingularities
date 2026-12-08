@@ -16,8 +16,10 @@ noncomputable def limitNorm (x : ∀ n, H n) : ℝ := limUnder (U : Filter ℕ) 
 
 variable {t}
 
+omit [∀ n, IsUltrametricDist (H n)] in
 lemma rescaledNorm_nonneg (x : ∀ n, H n) (n : ℕ) : 0 ≤ rescaledNorm t x n := Real.rpow_nonneg (norm_nonneg _) _
 
+omit [∀ n, IsUltrametricDist (H n)] in
 lemma rescaledNorm_le_exp (ht : ∀ n, 0 < t n) {x : ∀ n, H n} {C : ℝ} {n : ℕ} (h : ‖x n‖ ≤ Real.exp (C * t n)) :
     rescaledNorm t x n ≤ Real.exp C := by
   have h1 : rescaledNorm t x n ≤ (Real.exp (C * t n)) ^ (1 / t n) :=
@@ -40,11 +42,14 @@ lemma limitNorm_eq_of_tendsto (ht : ∀ n, 0 < t n) {x : ∀ n, H n} (hx : IsExp
     (h : Tendsto (rescaledNorm t x) U (𝓝 a)) : limitNorm t U x = a :=
   tendsto_nhds_unique (tendsto_rescaledNorm_limitNorm U ht hx) h
 
+omit [∀ n, IsUltrametricDist (H n)] in
 lemma isExponentiallyBounded_zero : IsExponentiallyBounded t (0 : ∀ n, H n) :=
   ⟨0, fun n => by rw [Pi.zero_apply, norm_zero]; exact (Real.exp_pos _).le⟩
 
+omit [∀ n, IsUltrametricDist (H n)] in
 lemma isExponentiallyBounded_one : IsExponentiallyBounded t (1 : ∀ n, H n) := ⟨0, fun n => by simp⟩
 
+omit [∀ n, IsUltrametricDist (H n)] in
 lemma isExponentiallyBounded_neg {x : ∀ n, H n} (hx : IsExponentiallyBounded t x) : IsExponentiallyBounded t (-x) := by
   obtain ⟨C, hC⟩ := hx
   exact ⟨C, fun n => by rw [Pi.neg_apply, norm_neg]; exact hC n⟩
@@ -58,6 +63,7 @@ lemma isExponentiallyBounded_add (ht : ∀ n, 0 < t n) {x y : ∀ n, H n} (hx : 
   · exact Real.exp_le_exp.2 (mul_le_mul_of_nonneg_right (le_max_left _ _) (ht n).le)
   · exact Real.exp_le_exp.2 (mul_le_mul_of_nonneg_right (le_max_right _ _) (ht n).le)
 
+omit [∀ n, IsUltrametricDist (H n)] in
 lemma isExponentiallyBounded_mul {x y : ∀ n, H n} (hx : IsExponentiallyBounded t x) (hy : IsExponentiallyBounded t y) : IsExponentiallyBounded t (x * y) := by
   obtain ⟨C, hC⟩ := hx
   obtain ⟨D, hD⟩ := hy
@@ -68,6 +74,7 @@ lemma isExponentiallyBounded_mul {x y : ∀ n, H n} (hx : IsExponentiallyBounded
 lemma isExponentiallyBounded_sub (ht : ∀ n, 0 < t n) {x y : ∀ n, H n} (hx : IsExponentiallyBounded t x) (hy : IsExponentiallyBounded t y) : IsExponentiallyBounded t (x - y) := by
   rw [sub_eq_add_neg]; exact isExponentiallyBounded_add ht hx (isExponentiallyBounded_neg hy)
 
+omit [∀ n, IsUltrametricDist (H n)] in
 lemma rescaledNorm_mul (x y : ∀ n, H n) (n : ℕ) : rescaledNorm t (x * y) n = rescaledNorm t x n * rescaledNorm t y n := by
   simp only [rescaledNorm, Pi.mul_apply, norm_mul, Real.mul_rpow (norm_nonneg _) (norm_nonneg _)]
 

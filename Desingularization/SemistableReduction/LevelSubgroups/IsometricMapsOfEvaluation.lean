@@ -10,6 +10,7 @@ section
 variable {k : Type u} [Field k] {P : Type u} [NormedField P] [IsUltrametricDist P] [Algebra k P]
   [CompleteSpace P] {K' N : Subfield P} {CC : Subring P} {D : ℕ → CC → CC} {φ₀ : CC →+* PowerSeries P}
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma continuous_of_norm_map_eq (h : P ≃ₐ[k] P) (hh : ∀ z, ‖h z‖ = ‖z‖) : Continuous h :=
   AddMonoidHomClass.continuous_of_bound h 1 (fun z => by rw [hh, one_mul])
 

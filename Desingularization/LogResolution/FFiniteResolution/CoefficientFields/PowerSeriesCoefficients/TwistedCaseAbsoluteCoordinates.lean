@@ -69,7 +69,7 @@ theorem add_pow_pred_mul_pow_char (j : ℕ) (hj : 1 ≤ j) (c b y : Ω) :
     (c ^ p ^ (j - 1) + b ^ p ^ (j - 1) * y) ^ p = c ^ p ^ j + b ^ p ^ j * y ^ p := by
   rw [add_pow_char, mul_pow, ← pow_mul, ← pow_mul, ← pow_succ, Nat.sub_add_cancel hj]
 
-omit [Fact p.Prime] in
+omit [Fact p.Prime] [CharP Ω p] in
 theorem valuation_le_one_of_mem_ambientSubring {κ : Subfield Ω} {l : IntermediateField κ Ω} (S : CoordinateChart p w κ l) {g : Ω} (hg : g ∈ S.ambientSubring) :
     w g ≤ 1 := by
   have hg' : g ∈ S.S.map l.val := hg
@@ -117,14 +117,14 @@ namespace AbsoluteCoordinates
 
 variable {p} {Ω : Type u} [Field Ω] [CharP Ω p] (w : Valuation Ω ℝ≥0)
 
-omit [Fact p.Prime] in
+omit [Fact p.Prime] [CharP Ω p] in
 theorem mem_baseField_of_mem_ambientSubring {κ : Subfield Ω} {l : IntermediateField κ Ω} (S : CoordinateChart p w κ l) {g : Ω} (hg : g ∈ S.ambientSubring) :
     g ∈ l := by
   have hg' : g ∈ S.S.map l.val := hg
   obtain ⟨x, _, rfl⟩ := Subalgebra.mem_map.mp hg'
   exact x.2
 
-omit [Fact p.Prime] in
+omit [Fact p.Prime] [CharP Ω p] in
 theorem coe_localization_mem_ambientSubring {κ : Subfield Ω} {l : IntermediateField κ Ω} (S : CoordinateChart p w κ l) (x : S.S) :
     ((x : l) : Ω) ∈ S.ambientSubring :=
   Subalgebra.mem_map.mpr ⟨_, x.2, rfl⟩
@@ -141,7 +141,7 @@ theorem absoluteCoords_mem_ambientSubring {κ : Subfield Ω} {l : IntermediateFi
 def logFlags (r c s : ℕ) : Fin (r + c + s) → Bool :=
   Fin.append (Fin.append (fun _ : Fin r => true) (fun _ : Fin c => false)) (fun _ : Fin s => false)
 
-omit [Fact p.Prime] in
+omit [Fact p.Prime] [CharP Ω p] in
 theorem isAbsoluteCoordinate_absoluteCoords {κ : Subfield Ω} {l : IntermediateField κ Ω} (S : CoordinateChart p w κ l)
     (i : Fin (Desingularization.rationalRank (Desingularization.restrict w l) + S.c + S.s)) :
     IsAbsoluteCoordinate p w S (S.absoluteCoords p w i) (logFlags (Desingularization.rationalRank (Desingularization.restrict w l)) S.c S.s i) := by

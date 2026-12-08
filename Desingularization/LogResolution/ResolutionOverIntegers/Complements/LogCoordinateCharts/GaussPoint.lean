@@ -69,6 +69,7 @@ theorem gaussSeminorm_eq_zero_iff_not_isUnitIn {x : K'} (hx : x ∈ gaussPointRi
     have hP : gaussNormResidue w ρ P ≠ 0 := fun h => h0 (by rw [h, zero_div])
     exact ⟨⟨P, Q, hQ, rfl⟩, div_ne_zero (eval_ne_zero_of_gaussNorm_ne_zero hT hP) (eval_ne_zero_of_gaussNorm_ne_zero hT hQ), ⟨Q, P, hP, by rw [inv_div]⟩⟩
 
+omit [IsLocalRing ↥w.R] in
 theorem algebraMap_eq_evalAtT_C (c : k) : algebraMap k K' c = evalAtT w T (C (algebraMap k w.R c)) := by
   rw [eval_C]
   simp [IsScalarTower.algebraMap_apply k K K']

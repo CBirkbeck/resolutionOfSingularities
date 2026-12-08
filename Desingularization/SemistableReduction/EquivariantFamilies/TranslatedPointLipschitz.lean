@@ -11,11 +11,13 @@ section
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
   {K : IntermediateField k Ω} [IsAlgClosed Ω]
 
+omit [IsAlgClosed Ω] in
 theorem ne_zero_of_isMonomial (C' : MonomialChart (FormalFlows.normValuation Ω) K) {b : Ω} (h : C'.IsMonomial b) : b ≠ 0 := by
   obtain ⟨e, -, he, a, rfl⟩ := h
   have he0 : e ≠ 0 := by rintro rfl; simp at he
   exact mul_ne_zero he0 (Finset.prod_ne_zero_iff.2 fun i _ => zpow_ne_zero _ (C'.valIndep.1 i))
 
+omit [IsAlgClosed Ω] in
 theorem apply_eq_apply_of_mem_localRing (C' : MonomialChart (FormalFlows.normValuation Ω) K) {ϑ : Ω} {G' : Polynomial (MvPolynomial C'.CoordinateIndex k)}
     (hstd' : C'.IsStandardEtale ϑ G') (Q₁ Q₂ : K →ₐ[k] Ω)
     (ht : ∀ i, Q₁ ⟨C'.coordinates i, mem_of_mem_localRing C' (coordinates_mem_localRing C' i)⟩ = Q₂ ⟨C'.coordinates i, mem_of_mem_localRing C' (coordinates_mem_localRing C' i)⟩)

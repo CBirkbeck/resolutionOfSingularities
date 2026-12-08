@@ -107,6 +107,7 @@ theorem isRelativelyClose_mul {z z' y y' : Ω} (h : IsRelativelyClose z z') (h' 
   · rw [norm_mul]
     exact mul_lt_mul_of_pos_right h (lt_of_le_of_lt (norm_nonneg _) h')
 
+omit [IsUltrametricDist Ω] in
 theorem isRelativelyClose_one : IsRelativelyClose (1 : Ω) 1 := by simp [IsRelativelyClose]
 
 theorem isRelativelyClose_pow {z z' : Ω} (h : IsRelativelyClose z z') (n : ℕ) : IsRelativelyClose (z ^ n) (z' ^ n) := by

@@ -7,6 +7,7 @@ open Desingularization.LogResolution.BirationalAlgebra.ToricFans (IsFacetFunctio
 universe u
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] {T : EtaleChartStructure k}
 
+omit [FaithfulSMul k K] in
 theorem isMonomialIdealAt_of_eq_spanIn (π J : IdealSheaf k K) (R : Subalgebra k K) (G : Set K) (hG : G ⊆ boundaryMonoid π R)
     (hJ : J R = spanIn R G) : IsMonomialIdealAt π J R := by
   unfold IsMonomialIdealAt
@@ -29,6 +30,7 @@ theorem isMonomialIdealAt_starIdeal (V : PointSpace k K) (π : IdealSheaf k K) (
 def idealOfSpan (R : Subalgebra k K) (T : Set K) : Ideal R :=
   (Submodule.span R T).comap (Algebra.linearMap R K)
 
+omit [FaithfulSMul k K] in
 theorem mem_idealOfSpan {R : Subalgebra k K} {T : Set K} (x : R) : x ∈ idealOfSpan R T ↔ (x : K) ∈ spanIn R T := Iff.rfl
 
 theorem mem_radicalIn_iff {R : Subalgebra k K} {T : Set K} (x : R) : (x : K) ∈ radicalIn R T ↔ x ∈ (idealOfSpan R T).radical := by
@@ -54,6 +56,7 @@ theorem spanIn_subset_radicalIn {R : Subalgebra k K} {S T : Set K} (h : S ⊆ ra
     have := (mem_radicalIn_iff (T := T) (r * ⟨x, hx.1⟩)).2 (Ideal.mul_mem_left _ r hx')
     rw [Subalgebra.smul_def]; simpa using this
 
+omit [FaithfulSMul k K] in
 theorem radicalIn_singleton_subset_of_le {R R' : Subalgebra k K} (hle : R ≤ R') {m : K} : radicalIn R {m} ⊆ radicalIn R' {m} := by
   rintro f ⟨hf, n, hn⟩
   obtain ⟨r, hr⟩ := Submodule.mem_span_singleton.mp hn
@@ -67,6 +70,7 @@ theorem boundaryMonoid_subset_of_le {π : IdealSheaf k K} {R R' : Subalgebra k K
   rw [hπ]
   exact spanIn_subset_radicalIn (fun f hf => radicalIn_singleton_subset_of_le hle (hrad hf))
 
+omit [FaithfulSMul k K] in
 theorem mul_mem_boundaryMonoid {π : IdealSheaf k K} {R : Subalgebra k K} {m m' : K} (hm : m ∈ boundaryMonoid π R) (hm' : m' ∈ boundaryMonoid π R) :
     m * m' ∈ boundaryMonoid π R := by
   refine ⟨mul_mem hm.1 hm'.1, mul_ne_zero hm.2.1 hm'.2.1, fun f hf => ?_⟩
@@ -79,6 +83,7 @@ theorem mul_mem_boundaryMonoid {π : IdealSheaf k K} {R : Subalgebra k K} {m m' 
   change ((r : K) * (s : K)) * (m * m') = ((r : K) * m) * ((s : K) * m')
   ring
 
+omit [FaithfulSMul k K] in
 theorem one_mem_boundaryMonoid {π : IdealSheaf k K} {R : Subalgebra k K} (hπ : π R ⊆ R) : (1 : K) ∈ boundaryMonoid π R := by
   refine ⟨R.one_mem, one_ne_zero, fun f hf => ?_⟩
   have hfR : f ∈ R := hπ hf

@@ -26,6 +26,7 @@ end
 
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 lemma algHom_mem_pullAlong_of_dominates (hI : CoherentIdealProperties k) {A B : LocalizedFrame k} (i : A.K →ₐ[k] B.K) {J : Desingularization.LogRegularModels.IdealSheaf k A.K} (hJ : Desingularization.LogRegularModels.IsCoherentIdeal A.space J)
     {Rc Rx : Subalgebra k A.K} (hRc : Rc ∈ A.space) (hRx : Rx ∈ A.space) (hle : Rc ≤ Rx) {R'' : Subalgebra k B.K}
     (hd : Desingularization.LogRegularModels.Dominates R'' (Rx.map i)) {f : A.K} (hf : f ∈ J Rc) : i f ∈ pullAlong i A.space J R'' := by
@@ -33,6 +34,7 @@ lemma algHom_mem_pullAlong_of_dominates (hI : CoherentIdealProperties k) {A B : 
     rw [hI.gen A.F.var hJ hRc hRx hle]; exact mem_spanIn_of_mem hf
   exact mem_spanIn_of_mem ⟨Rx, hRx, hd, f, hfx, rfl⟩
 
+omit [Desingularization.PerfectBaseField k] in
 lemma pullAlong_subset_spanIn_image_stalk (hB : SubalgebraSpectrumProperties k) (hV : NormalVarietyProperties k) (hI : CoherentIdealProperties k) {A B : LocalizedFrame k} (i : A.K →ₐ[k] B.K) {J : Desingularization.LogRegularModels.IdealSheaf k A.K}
     (hJ : Desingularization.LogRegularModels.IsCoherentIdeal A.space J) {Rc : Subalgebra k A.K} (hRc : Rc ∈ A.space) {R'' O : Subalgebra k B.K}
     (hdO : Desingularization.LogRegularModels.Dominates O R'') (hOl : IsLocalSubalgebra (O.comap i)) (hRcO : Rc ≤ O.comap i) :

@@ -7,6 +7,7 @@ universe u
 
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem cubePointLiesOverUniquePoint_of_variety (hB : SubalgebraSpectrumProperties k) (hV : NormalVarietyProperties k) : CubePointLiesOverUniquePoint k := by
   intro K K' _ _ _ _ i ι _ v N X π hQ hX hπ hP R' hR'
   obtain ⟨R, hRX, hdom, hspec⟩ := hR'

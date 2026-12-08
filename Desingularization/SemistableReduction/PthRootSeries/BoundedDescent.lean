@@ -45,6 +45,7 @@ def LiftsBounded (M : IntermediateField k K) (Φ : M →ₐ[k] Desingularization
 
 variable {M : IntermediateField k K} {Φ : M →ₐ[k] Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P} {C : Fin n → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P}
 
+omit [IsUltrametricDist P] in
 theorem hasSubst_of_isCoeffwiseInjectiveSubst (hC : IsCoeffwiseInjectiveSubst C) : HasSubst C :=
   hasSubst_of_constantCoeff_zero fun m => (hC.1 m).2
 
@@ -73,6 +74,7 @@ theorem liftsBounded_mul (hC : IsCoeffwiseInjectiveSubst C) {x y : K} (hx : Lift
   rw [subst_mul (hasSubst_of_isCoeffwiseInjectiveSubst hC), ← e, ← e', ← map_mul]
   rfl
 
+omit [IsUltrametricDist P] in
 theorem liftsBounded_algebraMap (hC : IsCoeffwiseInjectiveSubst C) (c : k) : LiftsBounded M Φ C (algebraMap k K c) := by
   refine ⟨M.algebraMap_mem c, MvPowerSeries.C (algebraMap k P c), Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_C _, ?_⟩
   rw [subst_C]
@@ -132,8 +134,10 @@ variable (M' : IntermediateField k K) (hlift : ∀ x : M', LiftsBounded M Φ C x
 
 noncomputable def descend (x : M') : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P := Classical.choose (hlift x).2
 
+omit [IsUltrametricDist P] in
 theorem isBdd_descend (x : M') : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (descend M' hlift x) := (Classical.choose_spec (hlift x).2).1
 
+omit [IsUltrametricDist P] in
 theorem eq_subst_descend (x : M') (hx : (x : K) ∈ M) : Φ ⟨x, hx⟩ = subst C (descend M' hlift x) :=
   (Classical.choose_spec (hlift x).2).2
 

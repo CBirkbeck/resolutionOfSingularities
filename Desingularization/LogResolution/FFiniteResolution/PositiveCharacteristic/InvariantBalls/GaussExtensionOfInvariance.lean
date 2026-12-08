@@ -9,6 +9,7 @@ variable {k K K' : Type u} [Field k] [Field K] [Algebra k K] [Field K'] [Algebra
 section
 variable {ι : Type} [Fintype ι] [DecidableEq ι] {i : K →ₐ[k] K'} {v : ι → K'} {η : SeminormPoint k K} {η' : SeminormPoint k K'}
 
+omit [Fintype ι] [DecidableEq ι] in
 theorem apply_eval₂_eq_sum_onePlusXPow (τ' : PowerSeriesHom k K' ι) (h1 : ∀ f, τ' (i f) = C (i f))
     (h2 : ∀ a, τ' (v a) = C (v a) * (1 + X a)) (P : MvPolynomial ι K) :
     τ' (MvPolynomial.eval₂ (i : K →+* K') v P) =

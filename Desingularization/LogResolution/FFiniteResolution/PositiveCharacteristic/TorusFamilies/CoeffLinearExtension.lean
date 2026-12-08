@@ -11,6 +11,7 @@ noncomputable def evalCoeffsHom (τ : K →+* MvPowerSeries σ K) : MvPowerSerie
   eval₂Hom (φ := τ) (a := X) continuous_of_discreteTopology
     (HasSubst.X (S := K) (σ := σ)).hasEval
 
+omit [Finite σ] in
 theorem coeff_evalCoeffsHom [DecidableEq σ] (τ : K →+* MvPowerSeries σ K) (F : MvPowerSeries σ K) (d : σ →₀ ℕ) :
     coeff d (evalCoeffsHom τ F) = ∑ p ∈ Finset.HasAntidiagonal.antidiagonal d, coeff p.1 (τ (coeff p.2 F)) := by
   let : UniformSpace K := ⊥
@@ -58,10 +59,12 @@ section
 universe u
 variable {k K : Type u} [Field k] [Field K] [Algebra k K] {σ : Type} [Finite σ]
 
+omit [Finite σ] in
 theorem evalCoeffsHom_C (τ : K →+* MvPowerSeries σ K) (f : K) : evalCoeffsHom τ (C f) = τ f := by
   let : UniformSpace K := ⊥
   simp only [evalCoeffsHom]; rw [coe_eval₂Hom, eval₂_C]
 
+omit [Finite σ] in
 theorem evalCoeffsHom_X (τ : K →+* MvPowerSeries σ K) (i : σ) : evalCoeffsHom τ (X i) = X i := by
   let : UniformSpace K := ⊥
   simp only [evalCoeffsHom]; rw [coe_eval₂Hom, eval₂_X]

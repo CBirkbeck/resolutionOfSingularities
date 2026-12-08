@@ -7,6 +7,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem codimLEOfCodAt_of_gaussPointUnique (hGaussPointUnique : BallPresentations.GaussPointUnique k) (hGam : BallFamilies.GaussPointGenerizationProperties k) (hM : BirationalAlgebra.NormalizedBlowupModelProperties k)
     (hI : BirationalAlgebra.CoherentIdealProperties k) : Desingularization.SemistableReduction.BallFamilies.CodimLEOfCodAt k := by
   intro K _ _ j F W V c W' hW hVW hinv hW' w hw z hz hcz m hcod

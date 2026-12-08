@@ -30,6 +30,7 @@ theorem exists_isUnit_mul_multiset_prod_of_dvd {r : ℕ} (x : Fin r → T) (hx :
         linear_combination h
       exact ih u d q' hu h'
 
+omit [IsDomain T] in
 theorem prod_map_bind_replicate_eq_prod_pow {r : ℕ} (x : Fin r → T) (a : Fin r → ℕ) :
     ((Finset.univ.val.bind fun i => Multiset.replicate (a i) i).map x).prod = ∏ i, x i ^ a i := by
   rw [Multiset.map_bind, Multiset.prod_bind, Finset.prod_eq_multiset_prod]
@@ -38,6 +39,7 @@ theorem prod_map_bind_replicate_eq_prod_pow {r : ℕ} (x : Fin r → T) (a : Fin
   intro i _
   rw [Multiset.map_replicate, Multiset.prod_replicate]
 
+omit [IsDomain T] in
 theorem multiset_map_prod_eq_prod_pow_count {r : ℕ} (x : Fin r → T) (m : Multiset (Fin r)) :
     (m.map x).prod = ∏ i, x i ^ m.count i := by
   classical

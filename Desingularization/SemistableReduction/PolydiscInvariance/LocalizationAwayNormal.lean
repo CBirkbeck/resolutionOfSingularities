@@ -70,6 +70,7 @@ end ExistsCenterOfBoundedSubalgebra
 
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem awayIsNoetherianNormal_of_chartSpectrum (hB : SubalgebraSpectrumProperties k) : AwayIsNoetherianNormal k := by
   intro K _ _ z f hz hf hf0
   obtain ⟨-, hzN, -, hzNoeth, -⟩ := hB.pt hz

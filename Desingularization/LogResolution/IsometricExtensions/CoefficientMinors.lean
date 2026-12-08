@@ -34,6 +34,7 @@ noncomputable def coeffMinor {d : ℕ} (w : Fin d → MvPowerSeries σ F) (I : F
     Matrix (Fin d) (Fin d) F :=
   Matrix.of fun a b => coeff (I a) (w b)
 
+omit [IsUltrametricDist F] in
 lemma coeff_sum_smul {d : ℕ} (w : Fin d → MvPowerSeries σ F) (c : Fin d → F) (J : σ →₀ ℕ) :
     coeff J (∑ b, c b • w b) = ∑ b, c b * coeff J (w b) := by
   rw [map_sum]; simp [coeff_smul]

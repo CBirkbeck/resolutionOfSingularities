@@ -14,6 +14,7 @@ variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsU
   [Algebra k P] {p n j : ℕ} {ι : K →ₐ[k] P} {t : Fin n → K} {S₀ : TangentModelData p ι t j} {hj : j ≤ n}
   {w₀ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} {E : BigIsometricExtension k P}
 
+omit [IsUltrametricDist P] in
 lemma pointEmbedding_mem_completedFirstVarsField (L : FieldTower S₀ hj w₀ E) (h : S₀.M) : L.η h ∈ L.KKj := by
   have := L.O_le ⟨S₀.Φ h, (L.O_eq _).2 ⟨_, S₀.vc.contr h⟩⟩
   rwa [L.ξ_L h _ rfl] at this

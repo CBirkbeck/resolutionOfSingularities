@@ -23,9 +23,11 @@ theorem axisSeries_ne_zero_of_mem_localSubalgebra {d : L} (hd : (d : Ω) ∈ A.S
   rw [h, nnNorm_zero] at this
   exact hd0 (nnNorm_eq_zero.mp this.symm)
 
+omit [CompleteSpace Ω] in
 theorem mul_mem_localSubalgebra {f g : L} (hf : (f : Ω) ∈ A.Sg) (hg : (g : Ω) ∈ A.Sg) : ((f * g : L) : Ω) ∈ A.Sg := by
   push_cast; exact mul_mem hf hg
 
+omit [CompleteSpace Ω] in
 theorem add_mem_localSubalgebra {f g : L} (hf : (f : Ω) ∈ A.Sg) (hg : (g : Ω) ∈ A.Sg) : ((f + g : L) : Ω) ∈ A.Sg := by
   push_cast; exact add_mem hf hg
 
@@ -43,6 +45,7 @@ theorem translateFun_eq_div {f n d : L} (hn : (n : Ω) ∈ A.Sg) (hd : (d : Ω) 
   rw [div_eq_div_iff (axisSeries_ne_zero_of_mem_localSubalgebra A hG z' j hz hd' hd0') (axisSeries_ne_zero_of_mem_localSubalgebra A hG z' j hz hd hd0)]
   rw [e1]
 
+omit [CompleteSpace Ω] in
 theorem one_mem_localSubalgebra : ((1 : L) : Ω) ∈ A.Sg := by simp
 
 theorem axisSeries_mul_algebraMap (c : k) : axisSeries A ((z' : Ω) * a j) (algebraMap k L c) = algebraMap k Ω c := axisSeries_algebraMap A _ c

@@ -35,12 +35,14 @@ namespace AdjoinUnionIntegral
 variable {p}
 variable {Ω : Type u} [Field Ω] [CharP Ω p] {w : Valuation Ω ℝ≥0}
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem valuation_le_one_of_mem_ambientSubring {κ : Subfield Ω} {l : IntermediateField κ Ω} (C : CoordinateChart p w κ l) {g : Ω} (hg : g ∈ C.ambientSubring) :
     w g ≤ 1 := by
   obtain ⟨s, hs, rfl⟩ := (Subalgebra.mem_map.1 hg)
   have h := RegularChartData.IsRegularChartData.valuation_le_one (v := Desingularization.restrict w l) ⟨C.chart.1, C.chart.2.1⟩ ⟨s, hs⟩
   exact h
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem div_mem_ambientSubring_of_valuation_eq_one {κ : Subfield Ω} {l : IntermediateField κ Ω} (C : CoordinateChart p w κ l) {g h : Ω}
     (hg : g ∈ C.ambientSubring) (hh : h ∈ C.ambientSubring) (hw : w h = 1) : g / h ∈ C.ambientSubring := by
   obtain ⟨s, hs, rfl⟩ := (Subalgebra.mem_map.1 hh)

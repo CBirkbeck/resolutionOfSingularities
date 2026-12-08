@@ -17,6 +17,7 @@ theorem etalePoly_eval_etaleGen_eq_zero (A : FormalFlow L) :
 
 noncomputable def aevalScaledParameter (z aj : Ω) : L[X] →ₐ[k] Ω := (Polynomial.aeval (z * aj)).restrictScalars k
 
+omit [IsUltrametricDist Ω] in
 theorem aevalScaledParameter_apply (z aj : Ω) (p : L[X]) : aevalScaledParameter (L := L) z aj p = p.eval₂ (algebraMap L Ω) (z * aj) := by
   rw [aevalScaledParameter, AlgHom.restrictScalars_apply, Polynomial.aeval_def]
 

@@ -56,11 +56,14 @@ noncomputable def coordIndexEquiv (CD : TiltChart TD ek) : Fin TD.r ⊕ Fin CD.z
   (Equiv.sumCongr (Equiv.refl _) ((Equiv.sumCongr (radiusIndexEquiv CD) (Equiv.refl _)).trans (Equiv.sumAssoc _ _ _))).trans
     CD.P.σ.symm
 
+omit [IsLocalRing Λ] [CharP kb p] [Desingularization.LogResolution.FFiniteCharPos kb] in
 theorem coordEquiv_inl (CD : TiltChart TD ek) (a : Fin TD.r) : coordIndexEquiv CD (Sum.inl a) = CD.P.σ.symm (Sum.inl a) := rfl
 
+omit [IsLocalRing Λ] [CharP kb p] [Desingularization.LogResolution.FFiniteCharPos kb] in
 theorem coordEquiv_inr_inr (CD : TiltChart TD ek) (k : Fin CD.P.e) :
     coordIndexEquiv CD (Sum.inr (Sum.inr k)) = CD.P.σ.symm (Sum.inr (Sum.inr (Sum.inr k))) := rfl
 
+omit [IsLocalRing Λ] [CharP kb p] [Desingularization.LogResolution.FFiniteCharPos kb] in
 theorem coordEquiv_inr_inl (CD : TiltChart TD ek) (m : Fin CD.zc.n) : coordIndexEquiv CD (Sum.inr (Sum.inl m)) = CD.radiusCoordIndex m := by
   by_cases h : m ∈ CD.P.J
   · simp [coordIndexEquiv, radiusIndexEquiv, TiltChart.radiusCoordIndex, h, Equiv.sumCompl_symm_apply_of_pos]
@@ -81,6 +84,7 @@ noncomputable def chartCoordEquiv (i : At.ι) : Fin At.r ⊕ Fin At.M ⊕ Fin Y.
   (Equiv.sumCongr (finCongr lk.hr) (Equiv.sumCongr (finCongr (lk.hM.trans (Y.hM (lk.e i)).symm))
     (finCongr (Y.he (lk.e i)).symm))).trans (coordIndexEquiv (Y.L (lk.e i)).doubleChart)
 
+omit [IsLocalRing Λ] [CharP kb p] [Desingularization.LogResolution.FFiniteCharPos kb] in
 theorem reindex_inl_eq_coord (i : At.ι) (a : Fin At.r) :
     Y.ib ((Y.L (lk.e i)).doubleChart.xbD (chartCoordEquiv Y At lk i (Sum.inl a)) : TD.Kb) = At.X a := by
   show Y.ib ((Y.L (lk.e i)).doubleChart.tiltCoord (Fin.cast lk.hr a)) = At.X a
@@ -92,6 +96,7 @@ theorem reindex_inr_inl_eq_theta (i : At.ι) (m : Fin At.M) :
   rw [coordEquiv_inr_inl, lk.hθA]
   rfl
 
+omit [IsLocalRing Λ] [CharP kb p] [Desingularization.LogResolution.FFiniteCharPos kb] in
 theorem reindex_inr_inr_eq_omega (i : At.ι) (e : Fin Y.e0) :
     Y.ib ((Y.L (lk.e i)).doubleChart.xbD (chartCoordEquiv Y At lk i (Sum.inr (Sum.inr e))) : TD.Kb) =
       (At.Y i).ω (Fin.cast lk.hE.symm (Fin.castAdd Y.N1 e)) := by
@@ -100,6 +105,7 @@ theorem reindex_inr_inr_eq_omega (i : At.ι) (e : Fin Y.e0) :
   have : Fin.cast lk.hE (Fin.cast lk.hE.symm (Fin.castAdd Y.N1 e)) = Fin.castAdd Y.N1 e := by ext; simp
   rw [this, Y.ωφ]
 
+omit [IsLocalRing Λ] [CharP kb p] [Desingularization.LogResolution.FFiniteCharPos kb] in
 theorem omega_natAdd_eq_sum (i : At.ι) (b : Fin Y.N1) :
     (At.Y i).ω (Fin.cast lk.hE.symm (Fin.natAdd Y.e0 b)) =
       ∑ b', Y.ib ((Y.G (lk.e i) b b' : (Y.L (lk.e i)).doubleChart.D.Rb) : TD.Kb) * enumBaseCoord Y b' := by
@@ -108,6 +114,7 @@ theorem omega_natAdd_eq_sum (i : At.ι) (b : Fin Y.N1) :
   rw [this, Y.ωG]
   rfl
 
+omit [IsLocalRing Λ] [CharP kb p] [Desingularization.LogResolution.FFiniteCharPos kb] in
 theorem exists_mvPolynomial_aeval_eq_denominator (a : Fin Y.m) : ∃ P : MvPolynomial (Fin Y.N1) TD.Kb, (∀ d, P.coeff d ∈ (Y.L a).doubleChart.D.Rb) ∧
     MvPolynomial.aeval (enumBaseCoord Y) (MvPolynomial.map Y.ib.toRingHom P) = chartPolynomial Y a ∧
     ∃ c ∈ (Y.L a).doubleChart.D.Rb, MvPolynomial.constantCoeff P = 1 + ((Y.L a).doubleChart.D.πRb : TD.Kb) * c := by

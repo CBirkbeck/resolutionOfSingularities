@@ -21,6 +21,7 @@ noncomputable def rpowPoint (w : LocalSeminorm k K) (t : ℝ) (ht : 0 < t) : Loc
   triv c := Real.rpow_le_one (w.nonneg _) (w.triv c) ht.le
   supp x hx := by rw [Real.rpow_eq_zero (w.nonneg x) ht.ne']; exact w.supp x hx
 
+omit [FaithfulSMul k K] in
 theorem rpowPoint_isCentredAt_iff (w : LocalSeminorm k K) (t : ℝ) (ht : 0 < t) (R : Subalgebra k K) :
     (rpowPoint w t ht).IsCentredAt R ↔ w.IsCentredAt R := by
   have kle : ∀ x, w.v x ^ t ≤ 1 ↔ w.v x ≤ 1 := fun x => by

@@ -226,6 +226,7 @@ def ResidueAlgIndependentNormalizedGenerators : Prop := ForallDescentLevel k p .
         ‖MvPolynomial.eval (fun l => x'' l / ((π (Multiplicative.ofAdd (Real.log ‖x'' l‖)) : Pˣ) : P)) Gp‖ = 1
 
 set_option maxHeartbeats 1000000 in
+omit [Fact (Nat.Prime p)] in
 theorem gaussSectionAndNormFormula_of_gaussSectionOfResidueIndependent [CharP k p] (hGaussSection : GaussSectionOfResidueIndependent.{u} p) (hResidueValueBasis : ExistsResidueValueBasisOfOrthogonalMonomials.{u} p)
     (hFI : UnitriangularApproxOfPairWeightedBounds.{u} p) (hTO : IsOrthoPBasisBaseGenerators k p) (hXL : ExistsGaussLayoutIndependentValues k p) (hT1 : ResidueAlgIndependentNormalizedGenerators k p) : GaussSectionAndNormFormula k p := by
   intro K P _ _ _ _ _ v G η n t s e' j hj hη hF hsj Y he hjs hjn hDk F Δ hO hW π hπ B K₂ θ tK aK mmK htK haK hmmK

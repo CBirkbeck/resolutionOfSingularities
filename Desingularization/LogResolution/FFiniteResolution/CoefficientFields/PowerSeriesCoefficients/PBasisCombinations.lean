@@ -97,6 +97,7 @@ def IsPBasisCombination (A : Subalgebra κ K) {n : ℕ} (t0 : Fin n → K) (f : 
 
 variable (A : Subalgebra κ K) {n : ℕ} (t0 : Fin n → K)
 
+omit [CharP Ω p] in
 theorem isPBasisCombination_zero : IsPBasisCombination (p := p) A t0 0 :=
   ⟨0, fun _ => A.zero_mem, by simp [zero_pow (Fact.out : p.Prime).ne_zero]⟩
 
@@ -108,6 +109,7 @@ theorem isPBasisCombination_add {f g : Ω} (hf : IsPBasisCombination (p := p) A 
   refine Finset.sum_congr rfl fun I _ => ?_
   simp only [Pi.add_apply, IntermediateField.coe_add, add_pow_char]; ring
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem isPBasisCombination_pow_mul {f : Ω} (hf : IsPBasisCombination (p := p) A t0 f) {α : K} (hα : α ∈ A) : IsPBasisCombination (p := p) A t0 ((α : Ω) ^ p * f) := by
   obtain ⟨b, hb, rfl⟩ := hf
   refine ⟨fun I => α * b I, fun I => A.mul_mem hα (hb I), ?_⟩
@@ -139,6 +141,7 @@ theorem exists_pow_mul_mem_of_forall_eq_div_pow {A₀ A : Subalgebra κ K} {m : 
     rw [pow_add]; field_simp
   rw [this]; exact A₀.mul_mem (A₀.pow_mem hmA _) ha
 
+omit [CharP Ω p] in
 theorem exists_pPowerExpansion_of_pow_mul_mem {A₀ : Subalgebra κ K} {N : ℕ} {τ : Fin N → K} {b₀ m f : K}
     (hB1 : ∀ a ∈ A₀, ∃ c : (Fin N → Fin p) → K, (∀ I, c I ∈ A₀) ∧
       b₀ ^ p * a = ∑ I, (∏ i, τ i ^ (I i : ℕ)) * c I ^ p) {k : ℕ} (hk : m ^ k * f ∈ A₀) (hmA : m ∈ A₀) :
@@ -170,6 +173,7 @@ theorem eq_of_sum_mul_pow_eq (F : Subring Ω) {ι : Type*} [Fintype ι] (u : ι 
     simp_rw [sub_pow_char, mul_sub, Finset.sum_sub_distrib, h, sub_self]) J
   exact sub_eq_zero.1 this
 
+omit [CharP Ω p] in
 theorem eq_zero_of_sum_monomial_mul_pow_eq_zero {N : ℕ} {τ : Fin N → K} (hpb : ThickLocalUniformization.IsPBasis p τ) (a : (Fin N → Fin p) → Ω)
     (ha : ∀ I, a I ∈ K.toSubfield.toSubring) (h0 : ∑ I, (∏ i, (τ i : Ω) ^ (I i : ℕ)) * a I ^ p = 0) :
     ∀ I, a I = 0 := by

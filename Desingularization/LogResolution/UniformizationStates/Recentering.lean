@@ -7,6 +7,7 @@ open MvPowerSeries Desingularization.NonarchimedeanAnalysis.PolydiscSeriesCompos
 variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsUltrametricDist P]
   [Algebra k P] [CompleteSpace P] {n : ℕ}
 
+omit [CompleteSpace P] in
 lemma exists_isAdmissibleSubst_translateSubst {a : Fin n → P} (ha : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a) : ∃ ρ : ℝ, 0 ≤ ρ ∧ ρ < 1 ∧ Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst ρ (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst a) ∧
     ∀ m, ‖a m‖ ≤ ρ := by
   obtain ⟨ρ, h0, h1, h⟩ := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.exists_lt_one_forall_norm_le ha
@@ -30,6 +31,7 @@ noncomputable def recentre (Φ : K →ₐ[k] MvPowerSeries (Fin n) P) (hb : ∀ 
 lemma recentre_apply (Φ : K →ₐ[k] MvPowerSeries (Fin n) P) (hb : ∀ h, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (Φ h))
     (a : Fin n → P) (ha : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a) (h : K) : recentre Φ hb a ha h = Desingularization.NonarchimedeanAnalysis.Polydisc.comp (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst a) (Φ h) := rfl
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma evalTsum_zero {f : MvPowerSeries (Fin n) P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) :
     Desingularization.NonarchimedeanAnalysis.evalTsum (0 : Fin n → P) f = constantCoeff f := by
   classical

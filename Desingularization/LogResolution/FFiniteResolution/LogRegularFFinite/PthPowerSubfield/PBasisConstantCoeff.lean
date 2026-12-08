@@ -15,6 +15,7 @@ noncomputable def pBasisConstCoeff (hPB : Desingularization.LogResolution.ThickL
 
 variable {p e y W}
 
+omit [CharP K p] in
 theorem pBasisConstCoeff_eq_of_eq_sum (hPB : Desingularization.LogResolution.ThickLocalUniformization.IsPBasis p (logCoordinates e y W)) {f : K}
     (cf : (Fin r ⊕ Fin c ⊕ Fin d → Fin p) → K)
     (h : f = ∑ I, (∏ i, logCoordinates e y W i ^ (I i : ℕ)) * cf I ^ p) : pBasisConstCoeff p e y W hPB f = cf 0 := by
@@ -72,6 +73,7 @@ noncomputable def pthRootPart (u : K) (a : Fin r → ℤ) (α : Fin c → ℕ) (
 theorem laurentMonomial_eq_prod (a : Fin r → ℤ) : laurentMonomial e a = ∏ i, (e i : K) ^ a i := by
   simp [laurentMonomial, Units.coe_prod, Units.val_zpow_eq_zpow_val]
 
+omit [CharP K p] in
 theorem generator_eq_pthRootPart_pow_mul (u : K) (a : Fin r → ℤ) (α : Fin c → ℕ) (β : Fin d → ℕ) :
     generator p e y W u a α β = pthRootPart p e y W u a α β ^ p * ∏ i, logCoordinates e y W i ^ (exponentResidue p a α β i : ℕ) := by
   have hE : laurentMonomial e a = (∏ i, (e i : K) ^ (a i / (p : ℤ))) ^ p * ∏ i, (e i : K) ^ (a i % (p : ℤ)).toNat := by

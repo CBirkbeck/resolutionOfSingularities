@@ -26,6 +26,7 @@ end GaussPoints
 
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem gaussPointExistsUnique_of_stabilityProperties (hA : PowerSeriesMapProperties k) (hC : ChainProperties k) (hG : GaussNormProperties k) (hB : SubalgebraSpecProperties k) (hV : VarietyProperties k) (hP : ValuativePointProperties k)
     (hM : ModelProperties k) (hI : IdealSheafProperties k) (hIc : IntegralClosureProperties k) (hSt : StabilityProperties k) : GlobalPresentations.GaussPointExistsUnique k := by
   intro K _ _ j F W V c hW hVW hInv w hwt
@@ -45,6 +46,7 @@ theorem gaussPointExistsUnique_of_stabilityProperties (hA : PowerSeriesMapProper
   exact GaussPoints.gaussNorm_expansion_eq_at_center_of_isMember hA hC hG hV c hVv hInv hz (GaussPoints.isNoetherianRing_of_mem hB hV hVv hz) hwz hl hξz
     (GaussPoints.isNoetherianRing_of_mem hB hV hVv hξV) hηξ hv hp f hf
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem GaussPoints.gaussNorm_eq_and_isGenericTranslate (hA : PowerSeriesMapProperties k) (hC : ChainProperties k) (hG : GaussNormProperties k) (hB : SubalgebraSpecProperties k) (hV : VarietyProperties k) (hP : ValuativePointProperties k)
     (hM : ModelProperties k) : ∀ {K : Type u} [Field K] [Algebra k K] {j} {F : TorusVarietyWithBoundary k K j} {V : BirationalSpace k K} {W : BirationalSpace k K} (c : PresentationChain F V), F.IsNormalizedBlowup W → IsOpenIn V W → F.G.IsCoveredByGradedCharts V → ∀ w ∈ F.tube V, ∀ η, c.IsGaussPoint w η → ∀ z ∈ V, ∀ ξ ∈ V, w.HasCenterOn z → η.HasCenterOn ξ →
     ∀ l, c.IsPresentationWordAt z l → (∀ f ∈ z, η.v f = Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.gaussNorm w ((wordExpansion l).τ f)) ∧ IsGenericTranslate (wordExpansion l).τ z ξ := by
@@ -58,6 +60,7 @@ theorem GaussPoints.gaussNorm_eq_and_isGenericTranslate (hA : PowerSeriesMapProp
   exact hG.gen (wordExpansion l').τ (GaussPoints.isNoetherianRing_of_mem hB hV hVv hz) (GaussPoints.preserves_wordExpansion_and_forall_mem hA hC c hVv hInv hz hl').2 hwz hηξ hξz
     (fun f hf => by rw [GaussPoints.gaussNorm_eq_gaussNorm_toFun]; exact hform f hf)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem GaussPoints.isInvariantPoint_and_isGaussPoint_self (hA : PowerSeriesMapProperties k) (hC : ChainProperties k) (hG : GaussNormProperties k) (hB : SubalgebraSpecProperties k) (hV : VarietyProperties k) (hP : ValuativePointProperties k)
     (hM : ModelProperties k) : ∀ {K : Type u} [Field K] [Algebra k K] {j} {F : TorusVarietyWithBoundary k K j} {V : BirationalSpace k K} {W : BirationalSpace k K} (c : PresentationChain F V), F.IsNormalizedBlowup W → IsOpenIn V W → F.G.IsCoveredByGradedCharts V → ∀ w ∈ F.tube V, ∀ η, c.IsGaussPoint w η → IsInvariantPoint c η.R ∧ c.IsGaussPoint η η ∧
     ∀ ξ ∈ V, η.HasCenterOn ξ → IsInvariantPoint c ξ := by

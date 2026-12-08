@@ -11,6 +11,7 @@ variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P]
 
 noncomputable def translate (a : Fin j → P) : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P := fun l => C (a l) + X l
 
+omit [IsUltrametricDist P] in
 lemma isIntegral_C_add {a : P} (ha : ‖a‖ ≤ 1) {τ : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hτ : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs τ)
     (h0 : constantCoeff τ = 0) : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (C a + τ) := by
   classical
@@ -23,6 +24,7 @@ lemma isIntegral_C_add {a : P} (ha : ‖a‖ ≤ 1) {τ : Desingularization.Nona
   · rw [ite_eq_right hI, zero_add]
     exact hτ I
 
+omit [IsUltrametricDist P] in
 lemma isIntegral_X (l : Fin j) : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (X l : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := by
   classical
   intro I
@@ -32,6 +34,7 @@ lemma isIntegral_X (l : Fin j) : Desingularization.NonarchimedeanAnalysis.Polydi
 lemma adm_translate {a : Fin j → P} {ρ : ℝ} (ha : ∀ m, ‖a m‖ ≤ ρ) (hρ1 : ρ ≤ 1) : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst ρ (translate a) := fun m =>
   ⟨isIntegral_C_add ((ha m).trans hρ1) (isIntegral_X m) (constantCoeff_X m), by simp [translate, ha m]⟩
 
+omit [IsUltrametricDist P] in
 lemma constantCoeff_cmp (τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :
     constantCoeff (Desingularization.NonarchimedeanAnalysis.Polydisc.comp τ f) = Desingularization.NonarchimedeanAnalysis.evalTsum (fun m => constantCoeff (τ m)) f := by
   rw [← coeff_zero_eq_constantCoeff_apply, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_comp, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_eq]

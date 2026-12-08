@@ -74,6 +74,7 @@ theorem exists_isUnitIn_div_zpow_of_ne_zero {ξ : Subalgebra k K} (hfrac : ∀ y
   rwa [show a / g ^ n₁ / (b / g ^ n₂) = a / b / g ^ (n₁ - n₂) by
     rw [zpow_sub₀ hg0]; field_simp] at this
 
+omit [FaithfulSMul k K] in
 theorem isChartPoint_and_exists_eq_div_of_isNormalVariety {V : PointSpace k K} (hV : IsNormalVariety V) {ξ : Subalgebra k K} (hξ : ξ ∈ V) :
     IsChartPoint ξ ∧ ∀ y : K, ∃ a ∈ ξ, ∃ b ∈ ξ, b ≠ 0 ∧ y = a / b := by
   obtain ⟨s, -, -, hs, hVeq⟩ := hV.1

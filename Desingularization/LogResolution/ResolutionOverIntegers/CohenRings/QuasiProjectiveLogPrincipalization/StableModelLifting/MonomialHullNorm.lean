@@ -17,6 +17,7 @@ universe u
 variable {Λ : Type u} [CommRing Λ] [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite Λ)]
   {K : Type u} [Field K] [Algebra Λ K] [FaithfulSMul Λ K]
 
+omit [IsLocalRing Λ] [CharZero Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.LocalSncPrincipalization.LocalMonomialization.idealNorm_monomialHull_le {F : EquivariantBoundaryVariety Λ K 0} (hπ : ∀ R ∈ F.X, IsPrincipalAt F.π R) {s : StableModel F} {J : IdealSheaf Λ K}
     (hJ : F.IsAdmissibleIdeal F.X J) {w : NormSphere F} (hPS : IsMonomiallyBoundedAt s J w)
     {W1 V1 : PointSpace Λ K} (hW1 : F.IsBlowupModel W1) (hV1V : IsNormalVariety V1) (hV1W : V1 ⊆ W1) {R1 : Subalgebra Λ K}
@@ -56,6 +57,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   exact toFun_le_of_mem_spanIn hc1 (fun m hm => (hTmono1 hm).1) hJ0 (fun m hm => hTw m (Finset.mem_coe.1 hm)) g0
     (hMT (hS ▸ subset_spanIn hg0S))
 
+omit [IsLocalRing Λ] [CharZero Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.LocalSncPrincipalization.LocalMonomialization.exists_stableModel_blowup_of_isAdmissibleIdeal {F : EquivariantBoundaryVariety Λ K 0} (t : StableModel F) {m₀ : IdealSheaf Λ K} (hm₀ : F.IsAdmissibleIdeal (normalizedBlowup F.X t.1) m₀) :
     ∃ (t' : StableModel F) (d : ℕ), (∀ R ∈ normalizedBlowup F.X t.1, pullback F.X t'.1 R = idealMul (idealPow (pullback F.X t.1) d) m₀ R) ∧
       normalizedBlowup F.X t'.1 = normalizedBlowup (normalizedBlowup F.X t.1) m₀ := by

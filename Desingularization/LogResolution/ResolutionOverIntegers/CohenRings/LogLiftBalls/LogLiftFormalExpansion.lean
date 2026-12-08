@@ -16,6 +16,7 @@ universe u w w'
 
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 
+omit [CharP O p] [PerfectRing O p] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.FormalExpansionFunctoriality.prod_pow_teichmuller_mul_unit {ι : Type*} [Fintype ι] (g : ι → WittVector p O) (b : ι → ℕ) (c : ι → O)
     (hg : ∀ i, b i ≠ 0 → ∃ w : WittVector p O, IsUnit w ∧ g i = WittVector.teichmuller p (c i) * w) :
     ∃ W : WittVector p O, IsUnit W ∧
@@ -126,6 +127,7 @@ noncomputable def _root_.Desingularization.LogResolution.ExistenceOfResolution.C
   (∏ l, (1 + X l) ^ L.a i l) *
     (algebraMap (WittVector p O) _ (Ring.inverse (j' (L.u i))) * J' (L.u i))
 
+omit [CharP O p] [PerfectRing O p] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.FormalExpansionFunctoriality.constantCoeff_logUnitFactor (C : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S) (C' : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n' S')
     (L : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.LogLift p C C') (j' : S' →+* WittVector p O)
     (J' : S' →+* MvPowerSeries (Fin n') (WittVector p O)) (hJ' : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.IsFormalExpansionMap C' j' J')
@@ -138,6 +140,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     RingHom.id_apply, constantCoeff_C]
   exact Ring.inverse_mul_cancel _ hu
 
+omit [CharP O p] [PerfectRing O p] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.FormalExpansionFunctoriality.formalExpansion_prod_coord_pow (C' : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n' S') (j' : S' →+* WittVector p O)
     (J' : S' →+* MvPowerSeries (Fin n') (WittVector p O))
     (hJ' : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.IsFormalExpansionMap C' j' J') (a : Fin n' → ℕ) (ha : ∀ l, l ∉ C'.xs → a l = 0) :

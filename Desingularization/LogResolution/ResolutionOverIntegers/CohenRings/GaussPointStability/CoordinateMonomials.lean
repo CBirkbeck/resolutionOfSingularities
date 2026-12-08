@@ -30,9 +30,11 @@ variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [Field K'] [Alge
 noncomputable def toExtensionRingHom {p : ℕ} {π : IdealSheaf k K} {U : PointSpace k K} (c : ZariskiChart p π U) : c.A →+* K' :=
   (algebraMap K K').comp (c.A.val : c.A →ₐ[k] K).toRingHom
 
+omit [Algebra k K'] [IsScalarTower k K K'] in
 theorem chartElement_eq_ringHom_apply {p : ℕ} {π : IdealSheaf k K} {U : PointSpace k K} (c : ZariskiChart p π U) (a : c.A) :
     chartElement (K' := K') c a = toExtensionRingHom (K' := K') c a := rfl
 
+omit [IsScalarTower k K K'] in
 theorem coordinateMonomial_mem_of_isUnitIn {p : ℕ} {π : IdealSheaf k K} {U : PointSpace k K} (c : ZariskiChart p π U) {R : Subalgebra k K'}
     (hx : ∀ i ∈ c.C.xs, IsUnitIn R (algebraMap K K' ((c.xA i : c.A) : K))) {e : Fin c.n → ℤ}
     (he : ∀ i, i ∉ c.C.xs → e i = 0) : coordinateMonomial (K' := K') c e ∈ R := by
@@ -42,6 +44,7 @@ theorem coordinateMonomial_mem_of_isUnitIn {p : ℕ} {π : IdealSheaf k K} {U : 
   · exact zpow_mem_of_isUnitIn (hx i hi) _
   · rw [he i hi, zpow_zero]; exact R.one_mem
 
+omit [Algebra k K'] [IsScalarTower k K K'] in
 theorem coordinateMonomial_mul {p : ℕ} {π : IdealSheaf k K} {U : PointSpace k K} (c : ZariskiChart p π U)
     (hx : ∀ i ∈ c.C.xs, algebraMap K K' ((c.xA i : c.A) : K) ≠ 0) {e b : Fin c.n → ℤ}
     (he : ∀ i, i ∉ c.C.xs → e i = 0) (hb : ∀ i, i ∉ c.C.xs → b i = 0) :

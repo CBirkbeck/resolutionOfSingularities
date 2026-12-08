@@ -11,6 +11,7 @@ variable {A A' K' L' : Type u} [CommRing A] [IsDomain A] [CommRing A'] [IsDomain
   [Algebra K' L'] [Algebra A L'] [IsScalarTower A K' L'] [IsScalarTower A A' L']
 
 include A K' in
+omit [FaithfulSMul A A'] in
 theorem isLocalization_fractionField :
     IsLocalization (Algebra.algebraMapSubmonoid A' (nonZeroDivisors A)) L' := by
   have hinj : ∀ c : A, c ≠ 0 → algebraMap A L' c ≠ 0 := by

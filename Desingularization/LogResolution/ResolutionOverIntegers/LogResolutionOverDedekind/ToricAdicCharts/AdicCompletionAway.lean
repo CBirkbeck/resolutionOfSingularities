@@ -19,15 +19,18 @@ noncomputable def completionIdealAway (T : ToricAdicChartPair p Q c S) (h : S) :
 noncomputable def toAdicCompletionAway (T : ToricAdicChartPair p Q c S) (h : S) : S →+* AdicCompletion (completionIdealAway T h) (Localization.Away h) :=
   (algebraMap (Localization.Away h) _).comp (algebraMap S _)
 
+omit [Fact (Nat.Prime p)] in
 theorem toAdicCompletionAway_apply (T : ToricAdicChartPair p Q c S) (h : S) (x : S) :
     toAdicCompletionAway T h x = algebraMap (Localization.Away h) (AdicCompletion (completionIdealAway T h) (Localization.Away h))
       (algebraMap S _ x) := rfl
 
+omit [Fact (Nat.Prime p)] in
 theorem map_completionIdealAway (T : ToricAdicChartPair p Q c S) (h : S) {B : Type u} [CommRing B] (f : Localization.Away h →+* B) :
     (completionIdealAway T h).map f = Ideal.span {(p : B), f (algebraMap S _ T.uniformizerCharacter)} := by
   rw [show completionIdealAway T h = Ideal.span {(p : Localization.Away h), algebraMap S _ T.uniformizerCharacter} from rfl, Ideal.map_span,
     Set.image_insert_eq, Set.image_singleton, map_natCast]
 
+omit [Fact (Nat.Prime p)] in
 theorem completionIdealAway_fg (T : ToricAdicChartPair p Q c S) (h : S) : (completionIdealAway T h).FG := by
   classical
   exact ⟨{(p : Localization.Away h), algebraMap S _ T.uniformizerCharacter}, by rw [Finset.coe_insert, Finset.coe_singleton]; rfl⟩
@@ -48,6 +51,7 @@ variable (T : ToricAdicChartPair p Q c S) (h : S) (T'' : ToricAdicChartPair p Q 
   (hα : T''.α = T.α) (hg : T''.g = toAdicCompletionAway T h T.g) (hχ : ∀ q, T''.χ q = toAdicCompletionAway T h (T.χ q))
 
 include hα hχ in
+omit [Fact (Nat.Prime p)] in
 theorem uniformizerCharacter_eq : T''.uniformizerCharacter = toAdicCompletionAway T h T.uniformizerCharacter := by
   simp only [ToricAdicChartPair.uniformizerCharacter, hα, hχ]
 

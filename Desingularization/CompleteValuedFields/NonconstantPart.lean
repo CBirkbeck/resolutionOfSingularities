@@ -14,6 +14,7 @@ noncomputable def subConstantCoeff (β : Fin j → PolydiscSeries j F) (m : Fin 
 noncomputable def recenterSubConstantCoeff (β : Fin j → PolydiscSeries j F) (c : Fin j → F) (m : Fin j) : PolydiscSeries j F :=
   comp (translateSubst c) (β m) - C (constantCoeff (β m))
 
+omit [CompleteSpace F] in
 lemma isIntegralConstantCoeffLtOne_translateSubst {c : Fin j → F} (hc : InOpenUnitPolydisc c) : IsIntegralConstantCoeffLtOne (translateSubst c) := fun m =>
   ⟨fun I => by
     rw [translateSubst, map_add]
@@ -22,6 +23,7 @@ lemma isIntegralConstantCoeffLtOne_translateSubst {c : Fin j → F} (hc : InOpen
     · rw [coeff_X]; split_ifs <;> simp,
    by simp [translateSubst, hc m]⟩
 
+omit [IsUltrametricDist F] [CompleteSpace F] in
 lemma constantCoeff_subConstantCoeff (β : Fin j → PolydiscSeries j F) (m : Fin j) : constantCoeff (subConstantCoeff β m) = 0 := by
   simp [subConstantCoeff]
 
@@ -34,6 +36,7 @@ lemma constantCoeff_recenterSubConstantCoeff {β : Fin j → PolydiscSeries j F}
 
 noncomputable def nonconstantPart (δ : Fin j → PolydiscSeries j F) (m : Fin j) : PolydiscSeries j F := δ m - C (constantCoeff (δ m))
 
+omit [IsUltrametricDist F] [CompleteSpace F] in
 lemma constantCoeff_nonconstantPart (δ : Fin j → PolydiscSeries j F) (m : Fin j) : constantCoeff (nonconstantPart δ m) = 0 := by
   simp [nonconstantPart]
 

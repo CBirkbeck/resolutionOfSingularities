@@ -8,6 +8,7 @@ section
 variable {H : Type u} [NormedField H] [IsUltrametricDist H] {m : ℕ} (P : Subfield H)
   (w : Fin m → H)
 
+omit [IsUltrametricDist H] in
 lemma norm_coeff_le_norm_aeval (hG : DeckTransformations.IsGaussVariables P w) (G : MvPolynomial (Fin m) P) (I : Fin m →₀ ℕ) :
     ‖((G.coeff I : P) : H)‖ ≤ ‖aeval w G‖ := by
   have := hG.2 (G.map P.subtype) (fun J => by rw [coeff_map]; exact (G.coeff J).2) I
@@ -76,6 +77,7 @@ noncomputable abbrev coeffAutOnRatFunc (g : P ≃+* P) : FractionRing (MvPolynom
     FractionRing (MvPolynomial (Fin m) P) :=
   IsFractionRing.ringEquivOfRingEquiv (MvPolynomial.mapEquiv (Fin m) g)
 
+omit [IsUltrametricDist H] in
 lemma coeffAutOnRatFunc_symm_coeffAutOnRatFunc (g : P ≃+* P) (q : FractionRing (MvPolynomial (Fin m) P)) :
     coeffAutOnRatFunc (m := m) g.symm (coeffAutOnRatFunc g q) = q := by
   have : (coeffAutOnRatFunc (m := m) g.symm).toRingHom.comp (coeffAutOnRatFunc g).toRingHom = RingHom.id _ := by
@@ -105,6 +107,7 @@ lemma norm_coeffAutOnAdjoin (hG : DeckTransformations.IsGaussVariables P w) (g :
   rw [norm_div, norm_div, norm_aeval_eq_of_norm_coeff_eq P w hG (a.map _) a, norm_aeval_eq_of_norm_coeff_eq P w hG (b.map _) b]
   all_goals intro I; rw [MvPolynomial.coeff_map]; exact hg _
 
+omit [IsUltrametricDist H] in
 lemma adjoinVariables_eq_adjoinRange : DeckTransformations.adjoinVariables P w = (adjoinRange P w).toSubfield := by
   rw [IntermediateField.adjoin_toSubfield, Subfield.closure_union, DeckTransformations.adjoinVariables]
   congr 1

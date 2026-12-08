@@ -15,11 +15,13 @@ variable {K : IntermediateField k Ω} {N : ℕ} {a : Fin N → Ω} {n : ℕ} {FF
   {nA : ℕ} {ℓA : Fin nA → ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω 1} {e : ℕ} {Θ Θi : ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω e}
   {p : ℕ}
 
+omit [IsUltrametricDist Ω] in
 theorem sum_coeff_mul_eq_comp {M : ℕ} (f : Fin e → Fin M) (z : Fin M → Ω) :
     (fun i => ∑ m, ((paramForm e M f i m : ℤ) : Ω) * z m) = fun i => z (f i) := by
   funext i
   simp [paramForm]
 
+omit [IsUltrametricDist Ω] in
 theorem sum_coeff_add_mul_eq_add {M : ℕ} (f g : Fin e → Fin M) (z : Fin M → Ω) :
     (fun i => ∑ m, (((paramForm e M f + paramForm e M g) i m : ℤ) : Ω) * z m) = fun i => z (f i) + z (g i) := by
   funext i

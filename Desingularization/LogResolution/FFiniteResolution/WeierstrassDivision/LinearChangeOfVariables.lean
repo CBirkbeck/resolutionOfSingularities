@@ -92,10 +92,12 @@ noncomputable def substInl {ι : Type*} [Fintype ι] {a : ℕ} (y : ι → Ω) (
     MvPowerSeries (Fin a) Ω :=
   fun m => ∑' n : ι →₀ ℕ, ((coeff (Finsupp.sumFinsuppEquivProdFinsupp.symm (n, m)) G : F₁) : Ω) * monomialValue y n
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 lemma coeff_substInl {ι : Type*} [Fintype ι] {a : ℕ} (y : ι → Ω) (G : MvPowerSeries (ι ⊕ Fin a) F₁)
     (m : Fin a →₀ ℕ) : coeff m (substInl F₁ y G) =
       ∑' n : ι →₀ ℕ, ((coeff (Finsupp.sumFinsuppEquivProdFinsupp.symm (n, m)) G : F₁) : Ω) * monomialValue y n := rfl
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 lemma substPoint_eq_substInl {k a : ℕ} (y : Fin k → Ω) (G : MvPowerSeries (Fin k ⊕ Fin a) F₁) :
     substPoint F₁ y G = substInl F₁ y G := rfl
 
@@ -186,6 +188,7 @@ section
 variable {Ω : Type u} [NontriviallyNormedField Ω] [IsUltrametricDist Ω] [CompleteSpace Ω]
   {F₁ : Subfield Ω}
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 lemma prodLinearFormsPow_map_subtype {a : ℕ} (A : Matrix (Fin a) (Fin a) F₁) (d : Fin a →₀ ℕ) :
     prodLinearFormsPow (A.map (↑) : Matrix (Fin a) (Fin a) Ω) d = MvPolynomial.map F₁.subtype (prodLinearFormsPow A d) := by
   rw [← prodLinearFormsPow_map]; rfl
@@ -202,6 +205,7 @@ noncomputable def linearChangeInr {ι : Type*} {a : ℕ} (A : Matrix (Fin a) (Fi
     coeff (Finsupp.sumFinsuppEquivProdFinsupp.symm ((Finsupp.sumFinsuppEquivProdFinsupp p).1, d)) G *
       MvPolynomial.coeff (Finsupp.sumFinsuppEquivProdFinsupp p).2 (prodLinearFormsPow A d)
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 lemma coeff_linearChangeInr {ι : Type*} {a : ℕ} (A : Matrix (Fin a) (Fin a) F₁) (G : MvPowerSeries (ι ⊕ Fin a) F₁)
     (ν : ι →₀ ℕ) (m : Fin a →₀ ℕ) :
     coeff (Finsupp.sumFinsuppEquivProdFinsupp.symm (ν, m)) (linearChangeInr A G) =
@@ -232,6 +236,7 @@ lemma linearSubst_substInl (hF : IsCoefficientField F₁) {ι : Type*} [Fintype 
     refine this.congr (fun n => ?_)
     ring
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 lemma eval_eq_tsum_monomialValue {a : ℕ} (f : MvPowerSeries (Fin a) Ω) (z : Fin a → Ω) :
     eval f z = ∑' m, coeff m f * monomialValue z m := rfl
 
@@ -414,6 +419,7 @@ lemma evalSeries_sum (hF : IsCoefficientField F₁) {ι α : Type*} [Fintype ι]
   simp_rw [Finset.sum_mul]
   exact Summable.tsum_finsetSum (fun j _ => summable_coeff_mul_monomialValue hF y hy (P j))
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 lemma tsum_coeff_mul_monomialValue_eq_eval₂ {κ : Type*} [Fintype κ] (w : κ → Ω) (p : MvPolynomial κ F₁) :
     ∑' ξ, ((MvPolynomial.coeff ξ p : F₁) : Ω) * monomialValue w ξ = MvPolynomial.eval₂ F₁.subtype w p := by
   classical
@@ -452,6 +458,7 @@ noncomputable def coeffInr {ι : Type*} {a : ℕ} (G : MvPowerSeries (ι ⊕ Fin
     MvPowerSeries ι F₁ :=
   fun ν => coeff (Finsupp.sumFinsuppEquivProdFinsupp.symm (ν, m)) G
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 lemma coeff_substInl_eq_evalSeries_coeffInr {ι : Type*} [Fintype ι] {a : ℕ} (y : ι → Ω) (G : MvPowerSeries (ι ⊕ Fin a) F₁)
     (m : Fin a →₀ ℕ) : coeff m (substInl F₁ y G) = evalSeries y (coeffInr G m) := rfl
 

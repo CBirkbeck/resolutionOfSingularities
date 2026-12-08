@@ -19,6 +19,7 @@ theorem exists_mem_support_idealNorm_eq_of_isStable (L : CommutativeAlgebraHypot
   have hpos := L.model.pos (L.model.self A.F).1 (PrincipalLocus.isOpenIn_self L hv) hJ.1.1 hJ.1.2.2 ⟨hwX, h1, R, hR, c⟩
   exact ⟨g, c.1 (hTR hgT), hg, hg ▸ hpos⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem toFun_inv_of_pos {K : Type u} [Field K] [Algebra k K] (w : SeminormPoint k K) {f : K} (hf : f ∈ w.R) (hp : 0 < w.v f) :
     w.v f⁻¹ = (w.v f)⁻¹ := by
   have hu : IsUnitIn w.R f := by

@@ -15,6 +15,7 @@ variable {Vp : PerfectCompleteValuation p O} {Λ kb : Type u} [CommRing Λ] [Fie
   {X' : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.FrameOverBase F₀.toEquivariantBoundaryVariety l KV} {V : PointSpace Λ KV} [CharP kb p] [FaithfulSMul Λ K₀] [FaithfulSMul Λ KV]
   {KY : Type u} [Field KY] [Algebra kb KY]
 
+omit [CharP kb p] [FaithfulSMul Λ K₀] [FaithfulSMul Λ KV] in
 theorem coe_tiltUniformizer_eq_prod_tiltCoord_pow (G : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltChartAtlas.ChartGluingConditions.LinkedChartGeometry TD ek F₀ N X' V KY) (a : Fin G.m) :
     (((G.L a).doubleChart.D.πRb : TD.Kb)) = ∏ k, TD.tiltCoord k ^ TD.α k := by
   apply (G.ib : TD.Kb →+* KY).injective

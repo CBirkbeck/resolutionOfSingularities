@@ -395,6 +395,7 @@ variable {B : Type u} [CommRing B] [Fintype β]
 noncomputable def liftCoeffs (ζ : B → MvPolynomial α A) (P : MvPolynomial β B) : MvPolynomial (α ⊕ β) A :=
   ∑ d ∈ P.support, rename Sum.inl (ζ (P.coeff d)) * ∏ j, X (Sum.inr j) ^ d j
 
+omit [Fintype β] in
 theorem map_eq_eval₂_C_comp (τ : B →+* A ⧸ I) (P : MvPolynomial β B) : map τ P = eval₂ (C.comp τ) X P := by
   induction P using MvPolynomial.induction_on with
   | C a => simp

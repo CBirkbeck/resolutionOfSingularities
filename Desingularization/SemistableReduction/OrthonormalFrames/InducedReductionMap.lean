@@ -130,6 +130,7 @@ variable {m : ℕ} {L Q : Type u} [CommRing L] [NormedField Q] [IsUltrametricDis
 
 noncomputable def frameElement (a : Fin M) : MvPowerSeries (Fin m) Q := ∑ l, B a l • ex (hfam l)
 
+omit [IsUltrametricDist Q] in
 lemma isCombinationOfImages_frameElement (a : Fin M) : IsCombinationOfImages ex (frameElement (ex := ex) hfam B a) := ⟨M, B a, hfam, rfl⟩
 
 include hr in

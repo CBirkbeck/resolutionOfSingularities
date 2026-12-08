@@ -11,9 +11,11 @@ variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 section
 variable {K : Type u} [Field K] [Algebra k K]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isOpenSubspace_self (hL : LocalAlgebraInputs k) {W : Desingularization.LogRegularModels.Model k K} (h : Desingularization.LogRegularModels.IsNormalVariety W) : Desingularization.LogRegularModels.IsOpenSubspace W W :=
   ⟨subset_rfl, fun _ hR => hL.var.pt h hR⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isPoint_of_mem (hL : LocalAlgebraInputs k) {W : Desingularization.LogRegularModels.Model k K} (h : Desingularization.LogRegularModels.IsNormalVariety W) {R : Subalgebra k K} (hR : R ∈ W) : IsPoint R := by
   obtain ⟨A, hA, hRA, -⟩ := hL.var.pt h hR
   exact ⟨A, hA, hRA⟩
@@ -22,6 +24,7 @@ theorem isPoint_of_mem_normalizedBlowup (hL : LocalAlgebraInputs k) {W : Desingu
     {R : Subalgebra k K} (hR : R ∈ Desingularization.LogRegularModels.normalizedBlowup W J) : IsPoint R :=
   isPoint_of_mem hL (hL.normalizedBlowupChartDescription.var h hJ).1 hR
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isIntegral_of_le (hL : LocalAlgebraInputs k) {A B : Subalgebra k K} (h : A ≤ B) {z : K} (hz : IsIntegral A z) : IsIntegral B z := by
   rw [hL.base.normal_val] at hz ⊢
   exact fun O hO hBO => hz O hO (h.trans hBO)
@@ -32,6 +35,7 @@ theorem normalization_le (hL : LocalAlgebraInputs k) {A R : Subalgebra k K} (hR 
   intro z hz
   exact hR z (isIntegral_of_le hL h hz)
 
+omit [Desingularization.PerfectBaseField k] in
 theorem le_normalization (A : Subalgebra k K) : A ≤ Desingularization.LogRegularModels.normalization A := by
   intro z hz
   unfold Desingularization.LogRegularModels.normalization
@@ -43,11 +47,13 @@ theorem normalization_mono (hL : LocalAlgebraInputs k) {A B : Subalgebra k K} (h
   unfold Desingularization.LogRegularModels.normalization
   exact Algebra.adjoin_mono fun z hz => isIntegral_of_le hL h hz
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isUnitIn_of_toFun_pos {w : Desingularization.LogRegularModels.SeminormPoint k K} {f : K} (hf : f ∈ w.R) (h : 0 < w.v f) : Desingularization.LogRegularModels.IsUnitIn w.R f := by
   by_contra hn
   have := (w.supp f hf).2 hn
   linarith
 
+omit [Desingularization.PerfectBaseField k] in
 theorem toFun_le_one_of_hasCenter {w : Desingularization.LogRegularModels.SeminormPoint k K} {R : Subalgebra k K} (hc : w.HasCenter R) {f : K} (hf : f ∈ R) : w.v f ≤ 1 :=
   (hc.2 f hf).1
 
@@ -59,6 +65,7 @@ theorem idealNorm_eq_max_of_eq_spanIn_finite (hL : LocalAlgebraInputs k) {F : De
     0 < Desingularization.LogRegularModels.idealNorm F.X J w ∧ (∃ g ∈ T, Desingularization.LogRegularModels.idealNorm F.X J w = w.v g) ∧ ∀ f ∈ J R, w.v f ≤ Desingularization.LogRegularModels.idealNorm F.X J w :=
   ⟨hL.model.pos (hL.model.self F).1 (isOpenSubspace_self hL F.var) hJ.1 hJ.2.2 hw, hL.valuation_point.norm F.var hR hc hT hTne hTR hJT⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem pullback_boundaryIdeal_eq_spanIn_singleton (hL : LocalAlgebraInputs k) {F : Desingularization.LogRegularModels.TorusInvariantPair k K j} {R₁ : Subalgebra k K} (hR₁ : R₁ ∈ F.X) {p : K}
     (hp : F.π R₁ = Desingularization.LogRegularModels.spanIn R₁ {p}) {S : Subalgebra k K} (hS : IsLocalSubalgebra S) (hd : Desingularization.LogRegularModels.Dominates S R₁) :
     Desingularization.LogRegularModels.pullback F.X F.π S = Desingularization.LogRegularModels.spanIn S {p} := by

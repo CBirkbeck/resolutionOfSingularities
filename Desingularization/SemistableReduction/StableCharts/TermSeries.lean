@@ -83,6 +83,7 @@ theorem termsTendstoZero_mul {f g : L} (hf : TermsTendstoZero A P x f) (hg : Ter
   · unfold TermsTendstoZero; rw [e1]; exact sa.tendsto_atTop_zero
   · unfold termSeries; rw [e1]; exact (sf.tsum_mul_tsum_eq_tsum_sum_antidiagonal sg sfg).symm
 
+omit [CompleteSpace Ω] in
 theorem termsTendstoZero_algebraMap (c : k) : TermsTendstoZero A P x (algebraMap k L c) ∧ termSeries A P x (algebraMap k L c) = algebraMap k Ω c := by
   have e1 : seriesTerm A P x (algebraMap k L c) = fun e => if e = 0 then algebraMap k Ω c else 0 :=
     funext (seriesTerm_algebraMap A P x c)

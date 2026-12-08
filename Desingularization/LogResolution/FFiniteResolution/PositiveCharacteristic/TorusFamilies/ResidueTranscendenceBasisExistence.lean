@@ -9,12 +9,14 @@ universe u
 section
 variable {k K : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k] [Field K] [Algebra k K]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem coe_aeval_subalgebra (z : Subalgebra k K) {ι : Type} (v : ι → z) (q : MvPolynomial ι k) :
     aeval (fun i => (v i : K)) q = ((aeval v q : z) : K) := by
   have h := congrArg (fun φ => φ q) (MvPolynomial.comp_aeval (R := k) v z.val)
   simp only [AlgHom.comp_apply, Subalgebra.coe_val] at h
   exact h.symm
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem essFiniteType_residueField_of_isPoint (hB : BirationalSubalgebras.SubalgebraSpecProperties k) {z : Subalgebra k K} (hz : IsPoint z) [IsLocalRing z] :
     Algebra.EssFiniteType k (IsLocalRing.ResidueField z) := by
   obtain ⟨-, -, -, -, -, -, hess⟩ := hB.pt hz

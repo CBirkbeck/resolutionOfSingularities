@@ -9,6 +9,7 @@ universe u
 section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem idealNorm_unitIdeal {X : PointSpace k K} {w : LocalSeminorm k K} (h : ∃ R ∈ X, w.IsCentredAt R) : idealNorm X unitIdeal w = 1 := by
   obtain ⟨R, hR, hc⟩ := h
   unfold idealNorm
@@ -22,6 +23,7 @@ section
 variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] [Field K'] [Algebra k K']
   [Algebra K K'] [IsScalarTower k K K'] [FaithfulSMul k K']
 
+omit [FaithfulSMul k K'] in
 theorem idealNorm_congr {W : PointSpace k K'} {J J' : IdealSheaf k K'} (h : ∀ R ∈ W, J R = J' R) (w : LocalSeminorm k K') :
     idealNorm W J w = idealNorm W J' w := by
   unfold idealNorm
@@ -33,6 +35,7 @@ theorem idealNorm_congr {W : PointSpace k K'} {J J' : IdealSheaf k K'} (h : ∀ 
   · rintro ⟨R, hR, hc, f, hf, rfl⟩
     exact ⟨R, hR, hc, f, (h R hR).symm ▸ hf, rfl⟩
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem pullToExtension_congr {X : PointSpace k K} {J J' : IdealSheaf k K} (h : ∀ R ∈ X, J R = J' R) (R' : Subalgebra k K') :
     pullToExtension X J R' = pullToExtension X J' R' := by
   unfold pullToExtension

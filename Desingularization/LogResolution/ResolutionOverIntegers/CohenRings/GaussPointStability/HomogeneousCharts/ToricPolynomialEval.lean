@@ -68,6 +68,7 @@ variable {p : ℕ} [Fact p.Prime] {T : K''} {E : Subalgebra k K''} {r : ℕ} {f 
   (g : Fin r → ExponentLattice H.s H.cc)
 variable {r₀ f₀ : ℕ} (ψ : H.wt.ker ≃+ (Fin r₀ → ℤ) × (Fin f₀ → ℤ)) (Q₀ : AddSubmonoid (Fin r₀ → ℤ))
 
+omit [FaithfulSMul k K''] in
 theorem exists_mem_comapBase_algebraMap_eq_residueGenerators (j : Fin H.ny2) : ∃ z : K', z ∈ comapBase (K := K') E ∧ algebraMap K' K'' z = H.y'' j := by
   obtain ⟨-, hM, -⟩ := H.differentialsSpanned
   obtain ⟨z, hz, hzy⟩ := Subalgebra.mem_map.1 (hM (Or.inr ⟨j, rfl⟩))

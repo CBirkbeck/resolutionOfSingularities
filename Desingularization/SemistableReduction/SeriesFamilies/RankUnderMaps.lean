@@ -7,6 +7,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem rankInMap : RankInMap k := by
   intro K K' _ _ _ _ σ φ z z' hD hz' ρ F G hR
   refine ⟨fun i => ⟨?_, ?_, ?_⟩, ?_⟩
@@ -47,6 +48,7 @@ theorem rankInMap : RankInMap k := by
     simp only [pairMonomial_map, coeff_map]
     exact hd
 
+omit [Desingularization.PerfectBaseField k] in
 theorem rankInRenameAddVariables : RankInRenameAddVariables k := by
   intro K _ _ σ σ' z e s e' he he' hdis hz ρ F G hR
   classical

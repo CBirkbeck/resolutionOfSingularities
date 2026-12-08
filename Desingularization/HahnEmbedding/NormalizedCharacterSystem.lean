@@ -15,6 +15,7 @@ theorem characterEval_X_pow_mul_map_iterateFrobenius {ι : Type*} [Fintype ι] (
   rw [additivePolyEval_X_pow_mul, show z j ^ p ^ m = iterateFrobenius κ p m (z j) by
     rw [iterateFrobenius_def], additivePolyEval_map]
 
+omit [Fact (Nat.Prime p)] [CharP κ p] in
 theorem characterEval_sum_C_mul {ι σ : Type*} [Fintype ι] [Fintype σ] (b : σ → κ) (q : σ → ι → κ[X])
     (z : ι → κ) :
     characterEval p (fun j => ∑ m, C (b m) * q m j) z = ∑ m, b m * characterEval p (q m) z := by

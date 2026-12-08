@@ -46,6 +46,7 @@ section
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
   {K : IntermediateField k Ω}
 
+omit [IsUltrametricDist Ω] in
 theorem norm_symm_apply_of_isometry {j' : Ω ≃ₐ[k] Ω} (hj : ∀ z, ‖j' z‖ = ‖z‖) (x : Ω) : ‖j'.symm x‖ = ‖x‖ := by
   rw [← hj (j'.symm x), AlgEquiv.apply_symm_apply]
 

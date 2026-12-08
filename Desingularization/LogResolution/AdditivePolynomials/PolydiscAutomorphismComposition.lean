@@ -69,6 +69,7 @@ lemma inOpenUnitPolydisc_evalTsum_of_isPolydiscAutomorphism {τ : Fin j → Desi
   obtain ⟨ρ, h0, h1, h, hr⟩ := exists_isAdmissibleSubst_norm_le hτ hx
   exact fun m => (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_evalTsum_apply_le h h0 h1.le hr m).trans_lt h1
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma evalTsum_zero_eq_constantCoeff (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : Desingularization.NonarchimedeanAnalysis.evalTsum (0 : Fin j → P) g = constantCoeff g := by
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_eq, tsum_eq_single 0]
   · simp [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval_zero]
@@ -104,6 +105,7 @@ lemma norm_evalTsum_of_hasConstantNorm {g : Desingularization.NonarchimedeanAnal
   · intro he; rw [he] at htail
     nlinarith [norm_nonneg (Desingularization.NonarchimedeanAnalysis.evalTsum y (g - C (constantCoeff g)))]
 
+omit [CompleteSpace P] in
 lemma hasConstantNorm_jacobian_of_isPolydiscAutomorphism {σ' : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hσ : Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydiscAutomorphism σ') : Desingularization.NonarchimedeanAnalysis.Polydisc.HasConstantNorm (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian σ') :=
   ⟨fun h0 => by have := hσ.2; rw [h0, norm_zero] at this; exact zero_ne_one this,
     fun I => by rw [hσ.2]; exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasIntegralCoeffs_jacobian (fun m => (hσ.1 m).1) I⟩

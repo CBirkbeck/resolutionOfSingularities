@@ -19,6 +19,7 @@ variable {Λ : Type u} [CommRing Λ] [IsDomain Λ] {L : Type u} [Field L] [Algeb
   {K' : Type u} [Field K'] [Algebra Λ K'] [FaithfulSMul Λ K']
   {η : Subalgebra Λ L} {ρ : η →ₐ[Λ] K'}
 
+omit [IsDomain Λ] [FaithfulSMul Λ L] in
 theorem isUnitIn_algebraMap (hker : ∀ x : η, ρ x = 0 ↔ ¬ IsUnitIn η (x : L)) {c : Λ} (hc : c ≠ 0) :
     IsUnitIn η (algebraMap Λ L c) := by
   by_contra h

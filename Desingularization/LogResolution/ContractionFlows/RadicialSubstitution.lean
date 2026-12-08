@@ -10,9 +10,11 @@ variable {m : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P]
 
 def IsIntegralNoConstant (c : Fin m → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P) : Prop := ∀ i, CoeffNormLeOne (c i) ∧ constantCoeff (c i) = 0
 
+omit [IsUltrametricDist P] in
 lemma IsIntegralNoConstant.isAdmissibleSubst {c : Fin m → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P} (h : IsIntegralNoConstant c) : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst 0 c :=
   fun i => ⟨(h i).1, by rw [(h i).2, norm_zero]⟩
 
+omit [IsUltrametricDist P] in
 lemma IsIntegralNoConstant.hasSubst {c : Fin m → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P} (h : IsIntegralNoConstant c) : HasSubst c :=
   hasSubst_of_constantCoeff_zero fun i => (h i).2
 
@@ -32,6 +34,7 @@ lemma IsIntegralNoConstant.subst_subst {c₁ c₂ : Fin m → Desingularization.
     subst c₂ (subst c₁ g) = subst (fun i => subst c₂ (c₁ i)) g :=
   subst_comp_subst_apply h1.hasSubst h2.hasSubst g
 
+omit [IsUltrametricDist P] in
 lemma hasBoundedCoeffs_of_hasIntegralCoeffs {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P} (h : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs f) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f := ⟨1, h⟩
 
 lemma hasIntegralCoeffs_mul {f g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P} (hf : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs f) (hg : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs g) : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (f * g) := fun I => by
@@ -46,6 +49,7 @@ lemma IsIntegralNoConstant.subst_sum_mul {c : Fin m → Desingularization.Nonarc
   rw [← coe_substAlgHom h.hasSubst, map_sum]
   simp only [map_mul]
 
+omit [IsUltrametricDist P] in
 lemma isRadicialSubst_X (p : ℕ) : IsRadicialSubst p (fun i => X i : Fin m → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P) := by
   have hX : ∀ g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P, subst (fun i => X i : Fin m → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P) g = g := fun g => by
     rw [subst_self]; rfl
@@ -121,6 +125,7 @@ def SpansBddSeries {M : Type u} [Field M] [Algebra k M] (c : Fin m → Desingula
   ∀ g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g → ∃ (r : ℕ) (a : Fin r → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P) (h : Fin r → M), (∀ s, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (a s)) ∧
     g = ∑ s, subst c (a s) * Ψ (h s)
 
+omit [IsUltrametricDist P] in
 lemma spansBddSeries_X {M : Type u} [Field M] [Algebra k M] (Ψ : M →ₐ[k] Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P) :
     SpansBddSeries (fun i => X i : Fin m → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P) Ψ := fun g hg =>
   ⟨1, fun _ => g, fun _ => 1, fun _ => hg, by

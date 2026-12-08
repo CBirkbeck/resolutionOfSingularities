@@ -8,6 +8,7 @@ section
 variable {T : Type*} [DecidableEq T] [Fintype T] {r : ℕ} {I : Finset (Fin r)} {J : Finset T}
   (μ : {i // i ∈ I} ≃ {l // l ∈ J})
 
+omit [DecidableEq T] [Fintype T] in
 theorem map_chartCoordValue {R R' : Type*} [CommRing R] [CommRing R'] (φ : R →+* R') (t : T → R) (z : Fin r → R)
     (v : Fin r ⊕ {l // l ∉ J} ⊕ {i // i ∈ I}) : φ (chartCoordValue μ t z v) = chartCoordValue μ (fun l => φ (t l)) (fun i => φ (z i)) v := by
   rcases v with i | l | i
@@ -21,6 +22,7 @@ theorem prod_chartCoordValue_pow_sumElim_zero {R : Type*} [CommRing R] {n : ℕ}
   rw [Equiv.prod_comp e (fun v => chartCoordValue μ t z v ^ Sum.elim α (fun _ => 0) v), Fintype.prod_sum_type]
   simp
 
+omit [DecidableEq T] [Fintype T] in
 theorem prod_chartCoordValue_inl_pow {R : Type*} [CommRing R] (t : T → R) (z : Fin r → R) (α : Fin r → ℕ) (α₁ : T → ℕ)
     (hαm : ∀ i (hi : i ∈ I), α₁ (μ ⟨i, hi⟩).1 = α i) :
     ∏ i, chartCoordValue μ t z (Sum.inl i) ^ α i = (∏ l ∈ J, t l ^ α₁ l) * ∏ i, z i ^ α i := by

@@ -37,10 +37,12 @@ noncomputable def tateEval : TateAlgebra m Q →+* H :=
       map_zero' := rfl
       map_add' := fun _ _ => rfl }
 
+omit [CompleteSpace Q] [IsUltrametricDist H] [CompleteSpace H] in
 lemma tateEval_apply (f : TateAlgebra m Q) : tateEval hO ζ f = evalBounded hO ζ (f : MvPowerSeries (Fin m) Q)
     (UniversalPolydiscs.TateAlgebraEvaluation.IsRestricted.isBounded f.2) := rfl
 
 include hζ in
+omit [CompleteSpace Q] [IsUltrametricDist H] [CompleteSpace H] in
 lemma norm_tateEval (f : TateAlgebra m Q) : ‖tateEval hO ζ f‖ = Desingularization.NonarchimedeanAnalysis.supNorm (f : MvPowerSeries (Fin m) Q) := hζ _
 
 include hζ in
@@ -75,6 +77,7 @@ variable {Q H : Type u} [NormedField Q] [IsUltrametricDist Q] [NormedField H] [I
   (ι : Q →+* H) (hι : ∀ x, ‖ι x‖ = ‖x‖)
 include hι
 
+omit [IsUltrametricDist Q] [IsUltrametricDist H] in
 lemma isMaximalValuedField_fieldRange (hac : IsAlgClosed Q) (hsph : Desingularization.AbsorbingWords.SphericallyComplete Q)
     (honto : ∀ r : ℝ, 0 ≤ r → ∃ a : Q, ‖a‖ = r) : UniversalPolydiscs.IsMaximalValuedField ι.fieldRange where
   ac := IsAlgClosed.of_ringEquiv Q _ ι.rangeRestrictFieldEquiv
@@ -83,6 +86,7 @@ lemma isMaximalValuedField_fieldRange (hac : IsAlgClosed Q) (hsph : Desingulariz
     obtain ⟨a, ha⟩ := honto r hr
     exact ⟨ι.rangeRestrictField a, by rw [← ha, ← hι a]; rfl⟩
 
+omit [IsUltrametricDist Q] [IsUltrametricDist H] in
 lemma completeSpace_fieldRange (hsph : Desingularization.AbsorbingWords.SphericallyComplete Q) : CompleteSpace ι.fieldRange :=
   Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete (CoefficientBaseChange.sphericallyComplete_fieldRange_of_isometry ι hι hsph)
 
@@ -90,6 +94,7 @@ lemma isClosed_fieldRange (hsph : Desingularization.AbsorbingWords.SphericallyCo
   have := completeSpace_fieldRange ι hι hsph
   exact (completeSpace_coe_iff_isComplete.1 this).isClosed
 
+omit [IsUltrametricDist Q] [IsUltrametricDist H] in
 lemma norm_rangeRestrictField (x : Q) : ‖ι.rangeRestrictField x‖ = ‖x‖ := hι x
 
 end

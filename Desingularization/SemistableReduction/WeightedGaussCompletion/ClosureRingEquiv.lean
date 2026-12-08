@@ -28,6 +28,7 @@ theorem exists_ringEquiv_topologicalClosure_extend (S : Subfield K) (γ : S ≃+
   exact ⟨RingEquiv.ofRingHom F1 F2 (RingHom.ext fun z => congrFun h12 z)
     (RingHom.ext fun z => congrFun h21 z), hc1, hn1, he1⟩
 
+omit [CompleteSpace K] in
 theorem extension_mapsTo_closure (S T : Subfield K) (hTS : T ≤ S) (E : topologicalClosure S ≃+* topologicalClosure S) (hE : Continuous E)
     (γ : S ≃+* S) (he : ∀ a : S, (E (Subfield.inclusion (le_topologicalClosure S) a) : K) = γ a)
     (hγT : ∀ a : S, (a : K) ∈ T → (γ a : K) ∈ T) :
@@ -51,6 +52,7 @@ theorem extension_mapsTo_closure (S T : Subfield K) (hTS : T ≤ S) (E : topolog
 
 variable [IsUltrametricDist K]
 
+omit [CompleteSpace K] in
 theorem norm_extension_sub_lt_one (S T : Subfield K) (hTS : T ≤ S) (E : topologicalClosure S ≃+* topologicalClosure S)
     (hn : ∀ x, ‖(E x : K)‖ = ‖(x : K)‖) (γ : S ≃+* S)
     (he : ∀ a : S, (E (Subfield.inclusion (le_topologicalClosure S) a) : K) = γ a)

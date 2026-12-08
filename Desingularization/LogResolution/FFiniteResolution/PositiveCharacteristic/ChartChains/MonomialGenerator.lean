@@ -9,6 +9,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStable_principalIdeal_prod (hSee : SeeingProperties k) (B : LocalizedFrame k) {ι : Type} (x : ι → B.K) (hx : ∀ a, B.IsStable (principalIdeal (x a)))
     (s : Finset ι) : B.IsStable (principalIdeal (∏ b ∈ s, x b)) := by
   classical
@@ -20,6 +21,7 @@ theorem isStable_principalIdeal_prod (hSee : SeeingProperties k) (B : LocalizedF
     rw [Finset.prod_insert ha, ← mulIdeal_principalIdeal]
     exact ((hSee.st B).2.2 _ _ (hx a) ih).1
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStable_principalIdeal_pow (hSee : SeeingProperties k) (B : LocalizedFrame k) (x : B.K) (hx : B.IsStable (principalIdeal x)) (n : ℕ) : B.IsStable (principalIdeal (x ^ n)) := by
   induction n with
   | zero =>
@@ -29,6 +31,7 @@ theorem isStable_principalIdeal_pow (hSee : SeeingProperties k) (B : LocalizedFr
     rw [pow_succ, ← mulIdeal_principalIdeal]
     exact ((hSee.st B).2.2 _ _ ih hx).1
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem pullback_principalIdeal (hL : CommutativeAlgebraHypotheses k) (B : LocalizedFrame k) (c : B.K) {y' R' : Subalgebra k B.K} (hy : BirationalSubalgebras.IsLocalSubalgebra y') (hR' : R' ∈ B.space)
     (hd : Dominates y' R') : pullback B.space (principalIdeal c) y' = spanIn y' {c} := by
   rw [hL.idls.pull_at B.F.var hR' hy hd]
@@ -36,6 +39,7 @@ theorem pullback_principalIdeal (hL : CommutativeAlgebraHypotheses k) (B : Local
   rw [span_spanIn_eq_span_of_le hd.1]
   rfl
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_monomial_generator_of_isPrincipalAt (hL : CommutativeAlgebraHypotheses k) (hC : OrderCalculus k) (B : LocalizedFrame k) (a : IdealSheaf k B.K) (ha : B.IsStable a) {y' R' : Subalgebra k B.K}
     (hy : IsPoint y') (hR' : R' ∈ B.space) (hd : Dominates y' R') (hP : IsPrincipalAt (pullback B.space a) y') :
     ∃ m ∈ monomials B.boundaryIdeal y', ∀ O : Subalgebra k B.K, y' ≤ O →

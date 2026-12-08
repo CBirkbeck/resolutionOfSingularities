@@ -17,6 +17,7 @@ variable [Desingularization.LogResolution.IsPerfectPrimeField k]
 
 variable {Z : GaussExtension Y} {g : Ω ≃ₐ[k] Ω}
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem exists_isPoint_restrictToAdjoin_eq_comp [CompleteSpace Ω] [IsAlgClosed Ω] [Desingularization.LogResolution.IsPerfectPrimeField k] (hB : IsLargeHahnField k Ω) (E : InvariantHenselization Z g)
     (j : Ω ≃ₐ[k] Ω) (hj : ∀ z, ‖j z‖ = ‖z‖) (hja : ∀ i, j (a i) = a i) (P : Point Z)
     (hP : LiesOver Z ((j : Ω →ₐ[k] Ω).comp (centerSubalgebraSupAdjoin Z.R₁ a).val) P) (s : Fin X.e → Ω) (hs : IsGenericParam Z P s) :

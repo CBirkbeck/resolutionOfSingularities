@@ -365,6 +365,7 @@ namespace Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRe
 section
 variable {L : Type u} [Field L] {v : Valuation L ℝ≥0} {p : ℕ} [Fact p.Prime]
 
+omit [Fact (Nat.Prime p)] in
 theorem valuation_prod_pow_eq_monomialValue {r : ℕ} (y : Fin r → L) (K : Fin r → Fin p) :
     v (∏ k, y k ^ (K k : ℕ)) = monomialValue (fun k => v (y k)) (fun k => ((K k : ℕ) : ℤ)) := by
   simp [monomialValue, map_prod, map_pow, zpow_natCast]
@@ -446,10 +447,12 @@ variable {L : Type u} [Field L] {v : Valuation L ℝ≥0} {p : ℕ} [Fact p.Prim
 def finAddArrowEquivProd (N r : ℕ) : (Fin (N + r) → Fin p) ≃ (Fin N → Fin p) × (Fin r → Fin p) :=
   (Equiv.arrowCongr finSumFinEquiv.symm (Equiv.refl _)).trans (Equiv.sumArrowEquivProdArrow _ _ _)
 
+omit [Fact (Nat.Prime p)] in
 theorem finAddArrowEquivProd_symm_apply_castAdd {N r : ℕ} (J : Fin N → Fin p) (K : Fin r → Fin p) (j : Fin N) :
     (finAddArrowEquivProd N r).symm (J, K) (Fin.castAdd r j) = J j := by
   simp [finAddArrowEquivProd, Equiv.arrowCongr]
 
+omit [Fact (Nat.Prime p)] in
 theorem finAddArrowEquivProd_symm_apply_natAdd {N r : ℕ} (J : Fin N → Fin p) (K : Fin r → Fin p) (k : Fin r) :
     (finAddArrowEquivProd N r).symm (J, K) (Fin.natAdd N k) = K k := by
   simp [finAddArrowEquivProd, Equiv.arrowCongr]

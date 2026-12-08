@@ -122,6 +122,7 @@ private theorem exists_coeffs_mul_eq_sub_and_norm_le {P : Type u} [NormedField P
 
 variable (k : Type u) [Field k] (p : ℕ) [Fact p.Prime]
 
+omit [Fact (Nat.Prime p)] in
 theorem norm_anchorValue_diff_le_radius : NormAnchorValueDiffLeRadius k p := by
   intro K P _ _ _ _ _ v G η n t s e' j hj hη hFr hsj Y hjs hjn F Δ hO Ω _ _ i₁ i₂ tt hiso hZC b
   set E := Y.T.K' with hE

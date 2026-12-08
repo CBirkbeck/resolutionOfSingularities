@@ -15,6 +15,7 @@ variable (p : ℕ) [hp : Fact p.Prime] {C : Type*} [CommRing C] [CharP C p] {D :
 
 def monomialWeight (a : Fin D → Fin p) : Fin j → ℤ := ∑ i, (a i : ℕ) • w i
 
+omit [CharP C p] in
 theorem monomial_mem_monomialWeight (ht : ∀ i, t i ∈ 𝒞 (w i)) (a : Fin D → Fin p) : NilpotentLifting.monomial t a ∈ 𝒞 (monomialWeight p w a) := by
   unfold NilpotentLifting.monomial monomialWeight
   exact SetLike.prod_pow_mem_graded 𝒞 w t (fun i => (a i : ℕ)) (fun i _ => ht i)

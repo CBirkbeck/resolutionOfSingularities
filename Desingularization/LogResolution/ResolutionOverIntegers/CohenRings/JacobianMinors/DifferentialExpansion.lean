@@ -47,11 +47,13 @@ def HasDifferentialExpansion (g : MvPolynomial (Fin N) Λ) : Prop :=
 
 variable {p s t D δ}
 
+omit [IsScalarTower k (PolynomialModP Λ p N) M] in
 theorem hasDifferentialExpansion_add {f g : MvPolynomial (Fin N) Λ} (hf : HasDifferentialExpansion p s t D δ f) (hg : HasDifferentialExpansion p s t D δ g) :
     HasDifferentialExpansion p s t D δ (f + g) := by
   unfold HasDifferentialExpansion at *
   simp only [map_add, add_smul, Finset.sum_add_distrib, hf, hg]
 
+omit [IsScalarTower k (PolynomialModP Λ p N) M] in
 theorem hasDifferentialExpansion_mul {f g : MvPolynomial (Fin N) Λ} (hf : HasDifferentialExpansion p s t D δ f) (hg : HasDifferentialExpansion p s t D δ g) :
     HasDifferentialExpansion p s t D δ (f * g) := by
   unfold HasDifferentialExpansion at *
@@ -61,6 +63,7 @@ theorem hasDifferentialExpansion_mul {f g : MvPolynomial (Fin N) Λ} (hf : HasDi
 theorem polynomialModPMk_natCast_mul (x : MvPolynomial (Fin N) Λ) : polynomialModPMk Λ p N ((p : MvPolynomial (Fin N) Λ) * x) = 0 :=
   Ideal.Quotient.eq_zero_iff_mem.2 (Ideal.mul_mem_right _ _ (Ideal.mem_span_singleton_self _))
 
+omit [IsScalarTower k (PolynomialModP Λ p N) M] in
 theorem hasDifferentialExpansion_natCast_mul (g : MvPolynomial (Fin N) Λ) : HasDifferentialExpansion p s t D δ ((p : MvPolynomial (Fin N) Λ) * g) := by
   unfold HasDifferentialExpansion
   rw [polynomialModPMk_natCast_mul, map_zero]
@@ -69,12 +72,15 @@ theorem hasDifferentialExpansion_natCast_mul (g : MvPolynomial (Fin N) Λ) : Has
   rw [show derivativeRowDerivation D i ((p : MvPolynomial (Fin N) Λ) * g) = (p : MvPolynomial (Fin N) Λ) * derivativeRowDerivation D i g by
     rw [← nsmul_eq_mul, map_nsmul, nsmul_eq_mul], polynomialModPMk_natCast_mul, zero_smul]
 
+omit [IsScalarTower k (PolynomialModP Λ p N) M] in
 theorem hasDifferentialExpansion_zero : HasDifferentialExpansion p s t D δ 0 := by
   unfold HasDifferentialExpansion; simp
 
+omit [IsScalarTower k (PolynomialModP Λ p N) M] in
 theorem hasDifferentialExpansion_one : HasDifferentialExpansion p s t D δ 1 := by
   unfold HasDifferentialExpansion; simp
 
+omit [IsScalarTower k (PolynomialModP Λ p N) M] in
 theorem hasDifferentialExpansion_pow_char [Fact p.Prime] (g : MvPolynomial (Fin N) Λ) : HasDifferentialExpansion p s t D δ (g ^ p) := by
   unfold HasDifferentialExpansion
   have hp0 : ((p : ℕ) : PolynomialModP Λ p N) = 0 := by
@@ -84,6 +90,7 @@ theorem hasDifferentialExpansion_pow_char [Fact p.Prime] (g : MvPolynomial (Fin 
   refine Finset.sum_eq_zero fun i _ => ?_
   rw [Derivation.leibniz_pow, smul_eq_mul, nsmul_eq_mul, polynomialModPMk_natCast_mul, zero_smul]
 
+omit [IsScalarTower k (PolynomialModP Λ p N) M] in
 theorem hasDifferentialExpansion_differentialCoordinates (hD : IsDualToCoordinates s t D) (j : Fin (e + m + N)) : HasDifferentialExpansion p s t D δ (differentialCoordinates s t N j) := by
   unfold HasDifferentialExpansion
   simp only [derivativeRowDerivation_differentialCoordinates s t D hD]

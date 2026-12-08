@@ -11,6 +11,7 @@ open Desingularization.SemistableReduction.LocalMonomialization
 
 variable {k : Type u} [Field k] {Ω : Type u} [Field Ω] [Algebra k Ω]
 
+omit [Algebra k Ω] in
 theorem exists_monic_irreducible_factor {σ : Type} (φ : (MvPolynomial σ k)[X] →+* Ω)
     {G : (MvPolynomial σ k)[X]} (hG : G.Monic) (h0 : φ G = 0) :
     ∃ g : (MvPolynomial σ k)[X], g.Monic ∧ Irreducible g ∧ g ∣ G ∧ φ g = 0 := by
@@ -61,6 +62,7 @@ theorem eq_one_of_mul_eq_one_of_le_one {w : Valuation Ω ℝ≥0} {a b : Ω} (h 
   have : w a * w b < 1 := lt_of_le_of_lt (mul_le_of_le_one_right' hb) hlt
   rw [h] at this; exact lt_irrefl _ this
 
+omit [Algebra k Ω] in
 theorem eval_derivative_mul_of_eval_eq_zero {σ : Type*} (ψ : MvPolynomial σ k →+* Ω) {g h : (MvPolynomial σ k)[X]} {θ : Ω}
     (hg : (g.map ψ).eval θ = 0) :
     (derivative ((g * h).map ψ)).eval θ = (derivative (g.map ψ)).eval θ * (h.map ψ).eval θ := by

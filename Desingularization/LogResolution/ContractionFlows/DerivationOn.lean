@@ -110,6 +110,7 @@ theorem exists_eq_sum_mul_of_isDerivationOn {p : ℕ} [Fact p.Prime] [CharP M p]
 
 noncomputable def gradientCoords (y : Fin m → M) (δ : Fin m → M → P) (f : M) : Fin m → P := ((derivationMatrix y δ).transpose)⁻¹ *ᵥ fun l => δ l f
 
+omit [Field M] in
 lemma apply_eq_sum_gradientCoords_mul (hA : (derivationMatrix y δ).det ≠ 0) (f : M) (l : Fin m) :
     δ l f = ∑ b, gradientCoords y δ f b * δ l (y b) := by
   have hU : IsUnit ((derivationMatrix y δ).transpose).det := by

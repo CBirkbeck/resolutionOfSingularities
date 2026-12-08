@@ -28,11 +28,12 @@ lemma aeval_ne_zero_and_isJointlyGeneric_tail {α : Fin N → κ} {β : Fin e �
   rw [empty_union] at this
   exact isGenericTuple_of_subset isRkFinite_empty (isRkFinite_range_of_finite α) (empty_subset _) this
 
-omit hinf H hF he in
+omit hinf H hF he [IsAlgClosed κ] in
 lemma wordProduct_sub {m : ℕ} {β : Fin m → Fin N → κ} (hadd : IsAdditiveToMul (wordProduct h β)) (a b : Fin m → κ) :
     wordProduct h β (a - b) = wordProduct h β a * (wordProduct h β b)⁻¹ := by
   rw [eq_mul_inv_iff_mul_eq, ← hadd, sub_add_cancel]
 
+omit [CharP κ p] in
 lemma noPolynomialLineInKer_wordProduct {β : Fin e → Fin N → κ} (hβ : IsJointlyGeneric L ∅ β) : NoPolynomialLineInKer p (wordProduct h β) :=
   noPolynomialLineInKer_of_ker_subset_closure hinf p (isRkFinite_range_family β) fun _ hz i =>
     mem_closure_of_wordProduct_eq_one hinf H hF (hβ.aeval_ne_zero H isRkFinite_empty) (he β hβ) hz i

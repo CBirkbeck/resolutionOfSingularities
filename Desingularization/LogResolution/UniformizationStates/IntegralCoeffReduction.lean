@@ -167,6 +167,7 @@ end
 section
 variable {e : ℕ} (s : Fin e → M)
 
+omit [IsUltrametricDist M] in
 lemma norm_coeff_le_norm_aeval
     (hs : ∀ G : MvPolynomial (Fin e) M, (∀ I, G.coeff I ∈ K') → ∀ I, ‖G.coeff I‖ ≤ ‖MvPolynomial.eval s G‖)
     (a : MvPolynomial (Fin e) K') (I : Fin e →₀ ℕ) : ‖((a.coeff I : K') : M)‖ ≤ ‖aeval s a‖ := by

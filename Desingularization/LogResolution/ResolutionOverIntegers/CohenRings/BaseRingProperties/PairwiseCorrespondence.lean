@@ -30,6 +30,7 @@ theorem centerLeIffTiltCenterLe_of_boundedSeminorms (hF1 : BoundedSeminormsArePu
   TiltCorrespondence.TiltCorrespondence.centerLeIffTiltCenterLe_of_integralClosureOfNormBound V Λ κ hB hF1 (reesPrimesConstantOnPolydisc_of_frobeniusLiftBase V Λ κ hB) (tiltIntegralClosureOfNormBound_of_frobeniusLiftBase V Λ κ hB) (untiltIntegralClosureOfNormBound_of_frobeniusLiftBase V Λ κ hB)
     (tiltReesPrimesEqOfMaxNormConstOnPolydisc_of_frobeniusLiftBase V Λ κ hB)
 
+omit [CharP κ p] in
 theorem pointsExistForAllSides : PointsExistForAllSides V κ := fun _ _ _ _ _ _ _ _ _ _ sd => doubleChartSide_hasCenters V sd
 
 variable (hLocalTilt : CompletedCoordinateChart.LocalTiltExists Λ) (nc : NormalCompletion Λ) (rc : ReducedCompletion Λ)

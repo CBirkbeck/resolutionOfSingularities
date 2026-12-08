@@ -10,8 +10,10 @@ section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P]
   {K' N : Subfield P} {CC : Subring P} {D : ℕ → CC → CC} {φ₀ : CC →+* PowerSeries P}
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma isRestricted_of_isRestrictedSeriesLift (hφ : IsRestrictedSeriesLift K' N CC D φ₀) (y : CC) : IsRestricted (φ₀ y) := ((hφ.1 y).1).2
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma isRestricted_C (c : P) : IsRestricted (PowerSeries.C c) := by
   unfold IsRestricted
   refine tendsto_const_nhds.congr' ?_
@@ -33,6 +35,7 @@ lemma pointOfLift_apply (y : CC) : pointOfLift hφ t ht y = evalAt (φ₀ y) t :
 lemma pointOfLift_sub_eq_evalAt (y : CC) : pointOfLift hφ t ht y - y = evalAt (φ₀ y - PowerSeries.C (y : P)) t := by
   rw [evalAt_sub (isRestricted_of_isRestrictedSeriesLift hφ y) (isRestricted_C _) ht, evalAt_C]; rfl
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma coeff_sub_C (y : CC) (m : ℕ) :
     PowerSeries.coeff m (φ₀ y - PowerSeries.C (y : P)) = if m = 0 then 0 else PowerSeries.coeff m (φ₀ y) := by
   rcases Nat.eq_zero_or_pos m with rfl | hm

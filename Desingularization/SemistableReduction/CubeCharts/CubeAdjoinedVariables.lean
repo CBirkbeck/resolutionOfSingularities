@@ -69,6 +69,7 @@ theorem varExponent_eq_one_of_mem_cubeVariables (i : ℕ) (x : Desingularization
   obtain ⟨l, rfl⟩ := exists_inl_of_mem_cubeVariables i x hx
   rfl
 
+omit [Desingularization.PerfectBaseField k] in
 theorem incl_comp_incl (Y : CubeSystem k) {R S T : Finset Desingularization.Patching.Variable} (h : R ⊆ S) (h' : S ⊆ T) (h'' : R ⊆ T) :
     (Y.i h').comp (Y.i h) = Y.i h'' :=
   AlgHom.ext fun f => Y.i_i h h' f

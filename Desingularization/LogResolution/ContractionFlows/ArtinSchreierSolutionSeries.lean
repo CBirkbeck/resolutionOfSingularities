@@ -73,8 +73,10 @@ noncomputable def artinSchreierSolutionCoeff (K : ℕ → P) (z0 : P) : ℕ → 
   | n + 1 => (if _h : 1 < p ∧ p ∣ n + 1 then artinSchreierSolutionCoeff K z0 ((n + 1) / p) ^ p else 0) - K (n + 1)
 decreasing_by exact Nat.div_lt_self (Nat.succ_pos n) _h.1
 
+omit [CharP P p] in
 theorem artinSchreierSolutionCoeff_zero (K : ℕ → P) (z0 : P) : artinSchreierSolutionCoeff p K z0 0 = z0 := by rw [artinSchreierSolutionCoeff]
 
+omit [CharP P p] in
 theorem artinSchreierSolutionCoeff_of_pos (K : ℕ → P) (z0 : P) {n : ℕ} (hn : 0 < n) :
     artinSchreierSolutionCoeff p K z0 n = (if p ∣ n then artinSchreierSolutionCoeff p K z0 (n / p) ^ p else 0) - K n := by
   obtain ⟨m, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hn.ne'

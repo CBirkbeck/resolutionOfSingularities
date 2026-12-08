@@ -94,6 +94,7 @@ theorem substGroupLaw_injective : Function.Injective (substGroupLaw (k := k) T �
   rw [← subst_setSecondBlockZero_subst_groupLaw T ε F, ← subst_setSecondBlockZero_subst_groupLaw T ε G, h]
 
 include hR hT in
+omit [Finite σ] in
 theorem coeffsNormLeOne_groupLaw (i : σ) : CoeffsNormLeOne η (groupLaw T ε i) := by
   unfold groupLaw
   refine coeffsNormLeOne_add hR (coeffsNormLeOne_add hR (coeffsNormLeOne_X _) (coeffsNormLeOne_X _)) ?_
@@ -102,6 +103,7 @@ theorem coeffsNormLeOne_groupLaw (i : σ) : CoeffsNormLeOne η (groupLaw T ε i)
   · exact coeffsNormLeOne_zero
 
 include hR in
+omit [Finite σ] in
 theorem coeffsNormLeOne_setSecondBlockZero (s : σ ⊕ σ) : CoeffsNormLeOne η (setSecondBlockZero (K := K) s) := by
   cases s
   · exact coeffsNormLeOne_X _

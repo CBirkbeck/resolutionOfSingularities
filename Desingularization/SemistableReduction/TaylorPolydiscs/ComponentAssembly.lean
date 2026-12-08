@@ -23,6 +23,7 @@ lemma norm_coeff_assembleComponents_sub_le (hπ : ‖π‖ ≤ 1) {G : Fin p →
       (mul_le_mul_of_nonneg_left (hM m) hε0)
   simpa using Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_mul_le (mul_nonneg hε0 hM0) zero_le_one h1 (isIntegral_pow (isIntegral_X a) _) K
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma norm_pow_pred_lt_one (hπ : ‖π‖ < 1) : ‖π‖ ^ (p - 1) < 1 :=
   pow_lt_one₀ (norm_nonneg _) hπ (by have := hp.out.two_le; omega)
 
@@ -68,6 +69,7 @@ lemma assembleComponents_sub {τ : Fin j → Desingularization.NonarchimedeanAna
   rw [sub_eq_add_neg, assembleComponents_add (H := -H) hτ hG (fun m => Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_neg (hH m)), assembleComponents_neg hτ hH,
     ← sub_eq_add_neg]
 
+omit [CompleteSpace P] in
 lemma assembleComponents_zero {τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} : assembleComponents p a τ (0 : Fin p → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = 0 := by
   simp [assembleComponents, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_zero]
 

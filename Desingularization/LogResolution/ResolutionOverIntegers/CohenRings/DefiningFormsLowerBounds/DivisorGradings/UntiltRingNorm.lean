@@ -74,6 +74,7 @@ theorem untiltPoint_valuation_coe (x : R) : (untiltPointOfLocalization R e0 t hd
   show ((untiltFieldNorm V ξ (localizationLift R e0 ⟨x, le_localizationAt _ _ x.2⟩) : NNReal) : ℝ) = _
   rw [localizationLift_coe, (hCy ξ hd).2.2.2.2.2.1]
 
+omit [IsDomain (UntiltRing V ξ)] in
 theorem localizationAt_openUnitBallIdeal_le_localizationAt_kernelIdeal : localizationAt R (openUnitBallIdeal hCy hd R e0) ≤ localizationAt R (kernelIdeal R e0) := by
   apply Algebra.adjoin_le
   rintro x (hx | ⟨b, hb, rfl⟩)

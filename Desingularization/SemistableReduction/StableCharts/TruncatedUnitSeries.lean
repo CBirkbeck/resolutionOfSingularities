@@ -77,6 +77,7 @@ theorem norm_pointAction_sub_mul_truncatedUnitSeries_lt (H : RadiusHypotheses A 
   rw [evalPoint_truncatedUnitSeries, mul_div_cancel₀ _ hPf, pointAction_eq_seriesAlgHom H hP hs, seriesAlgHom_eq_termSeries H P hP _ _ hfS]
   exact norm_termSeries_sub_sum_seriesTerm_lt H hP (norm_map_mul_le hP hs) (termsTendstoZero_of_mem_localSubalgebra H hP (norm_map_mul_le hP hs) hfS) N hε hN
 
+omit [CompleteSpace Ω] in
 theorem exists_norm_coeff_mul_norm_pow_lt (H : RadiusHypotheses A z') {f : L} (hfS : MemCoordinateRing A f) {ε : ℝ} (hε : 0 < ε) :
     ∃ N, ∀ e, N < e → ‖A.coeff e f‖ * ‖(z' : Ω)‖ ^ e < ε := by
   have h1 := (H.nul f hfS).eventually (gt_mem_nhds hε)

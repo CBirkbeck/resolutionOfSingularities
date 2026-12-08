@@ -47,6 +47,7 @@ variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [Perfect
 variable {V : PerfectCompleteValuation p O} {F₀ : EquivariantBoundaryVariety k K 0} {N? : Option ℕ} {l : ℕ} (X' : FrameOverBase F₀ l K')
 variable {m : ℕ} {t : Fin m → k}
 
+omit [FaithfulSMul k K'] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.BaseGermAxioms.isAdmissibleIdeal_of_isStableOn {J : IdealSheaf k K'} (h : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsStableOn V t N? X' X'.F.X X'.F.X J) : X'.F.IsAdmissibleIdeal X'.F.X J :=
   ⟨h.1, h.2.1, h.2.2.1⟩
 

@@ -15,13 +15,16 @@ lemma evalTsum_zero (g : PolydiscSeries j P) : evalTsum (fun _ => (0 : P)) g = c
   rw [comp_X_self] at h
   simpa using h.symm
 
+omit [IsUltrametricDist P] in
 lemma coeff_single_eq_constantCoeff_formalPartialDeriv (b : Fin j) (h : PolydiscSeries j P) :
     coeff (Finsupp.single b 1) h = constantCoeff (formalPartialDeriv b h) := by
   rw [← coeff_zero_eq_constantCoeff_apply, coeff_formalPartialDeriv]; simp
 
+omit [IsUltrametricDist P] in
 lemma formalPartialDeriv_mul (b : Fin j) (f g : PolydiscSeries j P) : formalPartialDeriv b (f * g) = f * formalPartialDeriv b g + g * formalPartialDeriv b f := by
   rw [formalPartialDeriv_eq_pderiv, formalPartialDeriv_eq_pderiv, formalPartialDeriv_eq_pderiv, Derivation.leibniz, smul_eq_mul, smul_eq_mul]
 
+omit [IsUltrametricDist P] in
 lemma formalPartialDeriv_pow_char [CharP P p] (b : Fin j) (f : PolydiscSeries j P) : formalPartialDeriv b (f ^ p) = 0 := by
   have : CharP (PolydiscSeries j P) p :=
     charP_of_injective_algebraMap (algebraMap P (PolydiscSeries j P)).injective p

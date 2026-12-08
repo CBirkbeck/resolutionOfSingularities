@@ -117,6 +117,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
           · simp [hL'' i' h']
         · rw [hcu, List.map_cons, List.prod_cons]; ring
 
+omit [Fact (Nat.Prime p)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses.PrimeCoordinates.prod_coordinate_pow_exponent_mem (c : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ZariskiChart p π U) {q : Ideal c.A} (hxq : ∀ i ∈ c.C.xs, c.xA i ∈ q) :
     (∏ i, c.xA i ^ c.C.α i) ∈ q := by
   obtain ⟨i, hi⟩ := c.C.xs_ne

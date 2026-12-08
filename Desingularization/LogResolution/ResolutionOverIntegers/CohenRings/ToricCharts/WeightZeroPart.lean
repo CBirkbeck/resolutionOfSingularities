@@ -143,6 +143,7 @@ theorem div_mem_of_forall_mem_spanIn [FaithfulSMul Λ K''] {x F : K''} (hF : F �
     obtain ⟨a, ha⟩ := Submodule.mem_span_singleton.1 (h R hR)
     rw [← ha, Subalgebra.smul_def, smul_eq_mul, mul_div_assoc, div_self hF, mul_one]; exact a.2
 
+omit [Fact (Nat.Prime p)] in
 theorem mem_weightZeroPart_away {c : K'} (hTS : InvariantChartSetting p T E r c f) (s1 : K'') : algebraMap K' K'' f ∈ weightZeroPart (K' := K') (away E s1) :=
   weightZeroPart_le_away s1 ((mem_weightZeroPart_iff (T := T)).2 ⟨hTS.f_mem, hasWeight_algebraMap f⟩)
 
@@ -174,6 +175,7 @@ theorem algebraMap_mem_span_of_map_eq_zero [FaithfulSMul Λ K''] {κ : Type u} [
   rw [hFrobeniusLiftBase.maxl] at h1
   exact hle h1
 
+omit [Fact (Nat.Prime p)] in
 theorem finiteType_weightZeroPart_away [FaithfulSMul Λ K'] [FaithfulSMul Λ K''] (hB : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ChartAxioms Λ) {c : K'} (hTS : InvariantChartSetting p T E r c f)
     {s1 : K''} (hs1 : s1 ∈ weightZeroPart (K' := K') E) (hs10 : s1 ≠ 0) :
     Algebra.FiniteType Λ (weightZeroPart (K' := K') (away E s1)) := by

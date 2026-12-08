@@ -9,6 +9,7 @@ universe u
 variable {k Ω : Type u} [Field k] [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 variable {K : IntermediateField k Ω} {N : ℕ} {a : Fin N → Ω}
 
+omit [IsUltrametricDist Ω] in
 theorem apply_mem_adjoinTuple (K : IntermediateField k Ω) (a : Fin N → Ω) (i : Fin N) : a i ∈ adjoinTuple K a :=
   (le_sup_right : adjoin k (Set.range a) ≤ adjoinTuple K a) (subset_adjoin k _ ⟨i, rfl⟩)
 

@@ -38,6 +38,7 @@ theorem exists_sum_pow_mul_of_mem_span {A : Subring K} {ι : Type*} [Fintype ι]
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [Subring.smul_def, smul_eq_mul, hpa]
 
+omit [CharP K p] in
 theorem exists_sum_pow_mul_of_forall_eq_div {A B : Subring K} {ι : Type*} [Fintype ι] (g : ι → K) (hAB : A ≤ B)
     (hA : ∀ a ∈ A, ∃ c : ι → K, (∀ i, c i ∈ A) ∧ a = ∑ i, c i ^ p * g i)
     (hB : ∀ x ∈ B, ∃ a ∈ A, ∃ s ∈ A, s ≠ 0 ∧ s⁻¹ ∈ B ∧ x = a / s) :

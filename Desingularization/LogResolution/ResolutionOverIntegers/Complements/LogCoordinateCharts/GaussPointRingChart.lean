@@ -8,6 +8,7 @@ variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [Field K'] [Alge
   [IsScalarTower k K K']
 variable {w : LocalSeminorm k K} {T : K'} [IsLocalRing w.R] {ρ : ℝ} {hT : Transcendental K T} {hρ : 0 < ρ}
 
+omit [Algebra k K'] [IsScalarTower k K K'] [IsLocalRing ↥w.R] in
 theorem evalAtT_monomial (n : ℕ) (a : w.R) : evalAtT w T (Polynomial.monomial n a) = algebraMap K K' (a : K) * T ^ n := by
   simp [evalAtT, valuationRingToField]
 

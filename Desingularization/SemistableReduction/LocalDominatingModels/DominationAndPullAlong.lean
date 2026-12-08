@@ -142,11 +142,13 @@ end
 section
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isLocalSubalgebra_of_mem_of_isNormalVariety (L : LocalAlgebraInputs k) {K : Type u} [Field K] [Algebra k K] {X : Desingularization.LogRegularModels.Model k K} (hX : Desingularization.LogRegularModels.IsNormalVariety X) {R}
     (h : R ∈ X) : BirationalAlgebra.IsLocalSubalgebra R := by
   obtain ⟨A, -, hA, -⟩ := L.var.pt hX h
   exact (L.base.spec_iff.1 hA).1
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_finite_generators_of_isCoherentIdeal (L : LocalAlgebraInputs k) {K : Type u} [Field K] [Algebra k K] {X : Desingularization.LogRegularModels.Model k K} (hXo : Desingularization.LogRegularModels.IsOpenSubspace X X) {J}
     (hJ : Desingularization.LogRegularModels.IsCoherentIdeal X J) {R} (h : R ∈ X) : J R ⊆ R ∧ ∃ T : Set K, T.Finite ∧ T.Nonempty ∧ T ⊆ J R ∧
       J R = Desingularization.LogRegularModels.spanIn R T ∧ ∃ f ∈ T, f ≠ 0 := by
@@ -154,6 +156,7 @@ theorem exists_finite_generators_of_isCoherentIdeal (L : LocalAlgebraInputs k) {
   refine ⟨hs, T, hT, ⟨f, hf⟩, fun x hx => ?_, e, f, hf, hf0⟩
   rw [e]; exact subset_span hx
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_span_singleton_of_mul_eq_span_singleton (L : LocalAlgebraInputs k) {K : Type u} [Field K] [Algebra k K] {z : Subalgebra k K} (hz : BirationalAlgebra.IsLocalSubalgebra z)
     {I J : Submodule z K} (hI : I ≠ ⊥) (hJ : J ≠ ⊥) {g : K} (h : I * J = span z {g}) :
     (∃ a, I = span z {a}) ∧ ∃ b, J = span z {b} := by
@@ -170,6 +173,7 @@ theorem exists_span_singleton_of_mul_eq_span_singleton (L : LocalAlgebraInputs k
 
 variable {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {T : B.K} {N : ℕ}
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_dominates_map_of_isOneVariableCube (hc : IsOneVariableCube A B i T N) {R₁} (h₁ : R₁ ∈ B.space) : ∃ R₀ ∈ A.space, Desingularization.LogRegularModels.Dominates R₁ (R₀.map i) := by
   have h := h₁
   change R₁ ∈ B.F.X at h
@@ -220,15 +224,19 @@ theorem toFun_eq_idealNorm_of_isRestriction (L : LocalAlgebraInputs k) {u : B.Po
   have := (hz.2 r r.2).1
   nlinarith [u.nonneg r, u.nonneg f]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem idealNorm_pos_of_isAdmissibleIdeal (L : LocalAlgebraInputs k) {J} (hJ : A.F.IsAdmissibleIdeal A.space J) {w} (hw : w ∈ A.F.tube A.space) : 0 < A.idealNorm J w :=
   L.model.pos (L.model.self A.F).1 (isOpenSubspace_of_subset A.F.inv subset_rfl) hJ.1 hJ.2.2 hw
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isStable_pullAlong (Fm : CubeTorusBallProperties k) (hc : IsOneVariableCube A B i T N) {J} (hJ : A.IsStable J) : B.IsStable (pullAlong i A.space J) :=
   (Fm.cubeProperties A B i Unit _ _ hc).2.2.2.1 J hJ
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isStable_principalIdeal_of_isOneVariableCube (Fm : CubeTorusBallProperties k) (hc : IsOneVariableCube A B i T N) : B.IsStable (principalIdeal T) :=
   ((Fm.cubeProperties A B i Unit _ _ hc).2.2.2.2.2.1 ()).1
 
+omit [Desingularization.PerfectBaseField k] in
 theorem mem_of_isOneVariableCube (Fm : CubeTorusBallProperties k) (hc : IsOneVariableCube A B i T N) {R₁} (h₁ : R₁ ∈ B.space) : T ∈ R₁ :=
   ((Fm.cubeProperties A B i Unit _ _ hc).2.2.2.2.2.1 ()).2 R₁ h₁ |>.1
 
@@ -238,6 +246,7 @@ theorem isStable_wallIdeal (Fm : CubeTorusBallProperties k) (C : NormCalculus k)
     rw [← (powIdeal_principalIdeal T M).2]; exact ((C.see.st B).2.2 _ _ (isStable_principalIdeal_of_isOneVariableCube Fm hc) (isStable_principalIdeal_of_isOneVariableCube Fm hc)).2.2 M
   exact ⟨hT, ((C.see.st B).2.2 _ _ ((C.see.st B).2.2 _ _ hT (isStable_pullAlong Fm hc hb)).1 (isStable_pullAlong Fm hc ha)).2.1⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isStable_mulIdeal (C : NormCalculus k) {a b c : Desingularization.LogRegularModels.IdealSheaf k A.K} (ha : A.IsStable a) (hb : A.IsStable b) (hc : A.IsStable c) :
     A.IsStable (mulIdeal a (mulIdeal b c)) :=
   ((C.see.st A).2.2 _ _ ha ((C.see.st A).2.2 _ _ hb hc).1).1
@@ -251,6 +260,7 @@ end
 section
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isLocalSubalgebra_and_exists_dominates_of_mem_normalizedBlowup (L : LocalAlgebraInputs k) {K : Type u} [Field K] [Algebra k K] {X : Desingularization.LogRegularModels.Model k K} {J : Desingularization.LogRegularModels.IdealSheaf k K} {y}
     (h : y ∈ Desingularization.LogRegularModels.normalizedBlowup X J) : BirationalAlgebra.IsLocalSubalgebra y ∧ ∃ R ∈ X, Desingularization.LogRegularModels.Dominates y R := by
   obtain ⟨R, hR, -, -, -, A, -, hA, d⟩ := h
@@ -258,6 +268,7 @@ theorem isLocalSubalgebra_and_exists_dominates_of_mem_normalizedBlowup (L : Loca
 
 variable {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {T : B.K} {N : ℕ}
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isPrincipalAt_pullAlong_of_isPrincipalAt_pullback (L : LocalAlgebraInputs k) {g : Desingularization.LogRegularModels.IdealSheaf k A.K} {y : Subalgebra k A.K} (hy : BirationalAlgebra.IsLocalSubalgebra y) {R₀} (h₀ : R₀ ∈ A.space)
     (hy0 : Desingularization.LogRegularModels.Dominates y R₀) (hp : IsPrincipalAt (Desingularization.LogRegularModels.pullback A.space g) y) {z : Subalgebra k B.K} (hz : BirationalAlgebra.IsLocalSubalgebra z)
     (hd : Desingularization.LogRegularModels.Dominates z (y.map i)) : IsPrincipalAt (pullAlong i A.space g) z := by

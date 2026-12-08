@@ -598,6 +598,7 @@ theorem localizedPolynomialChart : LocalizedPolynomialChart.{u} p := by
     · rw [mul_comm]; exact hcl _ H (le_max_right _ _)
     · rw [mul_comm (H.eval₂ ι T), mul_div_mul_left _ _ (pow_ne_zero _ hb0)]
 
+omit [Fact (Nat.Prime p)] in
 theorem exists_monic_valuation_lt_one_of_residueTrdeg_eq {Ω : Type u} [Field Ω] [CharP Ω p] (w : Valuation Ω ℝ≥0) (κ : Subfield Ω)
     (l L : IntermediateField κ Ω) (Sp : CoordinateChart p w κ l) (hlL : l ≤ L)
     (hB : BddAbove {m | ∃ W : Fin m → L, Desingularization.AlgebraicIndependentResidues κ (Desingularization.restrict w L) W})

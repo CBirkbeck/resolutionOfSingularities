@@ -115,6 +115,7 @@ theorem isUnit_of_not_mem_of_isCenter {n : ℕ} {π₀ : O} {h : MvPowerSeries (
   rw [← hg, he, map_add, map_mul, Ideal.Quotient.eq_zero_iff_mem.2 (Ideal.mem_span_singleton_self _),
     zero_mul, add_zero]
   exact hw.map _
+omit [CharP O p] [PerfectRing O p] in
 theorem exists_mul_sub_teichmuller_pow_mem_span {n : ℕ} {π₀ : O} {h : MvPowerSeries (Fin n) (WittVector p O)}
     (B : Subalgebra Λ K) (q : Ideal B) (hq : q.IsPrime)
     (θ : B →+* MvPowerSeries (Fin n) (WittVector p O) ⧸ Ideal.span {distinguishedPowerSeries π₀ h}) (hu : ∀ s : B, s ∉ q → IsUnit (θ s))

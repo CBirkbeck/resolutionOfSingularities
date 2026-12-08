@@ -5,6 +5,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem existsDescendedModelOfWall_of_weightZeroIdeal (hV : NormalVarietyProperties k) (hI : CoherentIdealProperties k) (hN : NormalizedBlowupChartDescription k) (hCG : ClosureExtensionProperties k) (hQU : WallQuotientLiesOverOpen k)
     (h1 : WallValuations.WeightZeroIdealIsCoherent k) (h2 : WallValuations.WeightZeroIdealKept k) (h3 : WallValuations.WeightZeroIdealCosupported k) (h4 : WallValuations.WallQuotientMemBlowupWeightZero k) : ExistsDescendedModelOfWall k := by
   intro A B i μ N M a b Ξ hc hM ha hb hΞ

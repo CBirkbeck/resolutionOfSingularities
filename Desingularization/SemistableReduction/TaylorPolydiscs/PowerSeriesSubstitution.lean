@@ -39,6 +39,7 @@ section
 variable {p : ℕ} [hp : Fact p.Prime] {E : Type u} [NormedField E] [IsUltrametricDist E] [CharP E p]
   {j : ℕ}
 
+omit [IsUltrametricDist E] in
 lemma charP_mvPowerSeries : CharP (MvPowerSeries (Fin j) E) p :=
   charP_of_injective_ringHom (f := (C : E →+* MvPowerSeries (Fin j) E))
     (fun a b h => by simpa using congrArg constantCoeff h) p
@@ -99,6 +100,7 @@ lemma coeff_subst_eq_tsum (h0 : ∀ m, constantCoeff (τ m) = 0) (f : MvPowerSer
     (J : Fin j →₀ ℕ) : coeff J (subst τ f) = ∑' I, coeff I f * coeff J (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst τ I) := by
   rw [← Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_eq_subst h0, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_comp]
 
+omit [IsUltrametricDist E] in
 lemma monomialSubst_single (m : Fin j) : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst τ (Finsupp.single m 1) = τ m := by
   unfold Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst
   rw [Finsupp.prod_single_index (by simp), pow_one]

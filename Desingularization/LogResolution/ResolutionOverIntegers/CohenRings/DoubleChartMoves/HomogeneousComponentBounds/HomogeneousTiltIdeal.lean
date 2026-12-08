@@ -15,6 +15,7 @@ variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [Perfect
   {KV : Type u} [Field KV] [Algebra Λ KV] [FaithfulSMul Λ KV] {j : ℕ} {F : EquivariantBoundaryVariety Λ KV j} {eqv : PointSpace Λ KV → Prop}
   {V : PointSpace Λ KV} {Tv : IdealSheaf Λ KV} {r₀ : ℕ} {om omD : UntiltPointRel Vp Λ KV t}
 
+omit [IsLocalRing Λ] [CharP kb p] [Desingularization.LogResolution.FFiniteCharPos kb] in
 theorem exists_isCenter_of_isChartLift (hC : UntiltFieldIsValued Vp) {K Kb : Type u} [Field K] [Algebra Λ K] [Field Kb] [Algebra kb Kb]
     {D : DoubleChart p Λ K kb Kb} {Q : UntiltPoint Vp Λ K t} {jq : D.S →+* WittVector p O} (hlift : D.IsChartLift Vp Q jq) :
     ∃ R' ∈ spec D.R, IsCenter Q R' := by

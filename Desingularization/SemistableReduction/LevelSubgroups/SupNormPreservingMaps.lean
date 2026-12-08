@@ -48,6 +48,7 @@ theorem eq_of_evalAt_expansion_eq {z z' : Fin m → P} (hz : ∀ l, ‖z l‖ �
   rw [← e1, ← e2]
   simp only [h]
 
+omit [CompleteSpace P] in
 theorem movesResiduePoint_transport (g₀ : P ≃+* P) (hgn : ∀ x, ‖g₀ x‖ = ‖x‖) (hgK : ∀ x ∈ S.K', g₀ x = x)
     {δ : S.AA ≃+* S.AA} (hδ : δ ∈ S.Γ) {z w w' : Fin m → P} (hz : ∀ l, ‖z l‖ ≤ 1)
     (hw : ∀ l, ‖w l‖ ≤ 1) (hw' : ∀ l, ‖w' l‖ ≤ 1)
@@ -63,6 +64,7 @@ theorem movesResiduePoint_transport (g₀ : P ≃+* P) (hgn : ∀ x, ‖g₀ x�
   · exact Finset.sum_congr rfl fun s _ => by rw [map_mul, hgK _ (hc s), hgw]
   · exact Finset.sum_congr rfl fun s _ => by rw [map_mul, hgK _ (S.base δ hδ _ (hc s)), hgz]
 
+omit [IsUltrametricDist P] [Algebra k P] [CompleteSpace P] in
 lemma near_map (g : P ≃+* P) (hgn : ∀ x, ‖g x‖ = ‖x‖) {Q Q' : M → P} (h : Desingularization.NonarchimedeanAnalysis.DistLtOne Q Q') :
     Desingularization.NonarchimedeanAnalysis.DistLtOne (fun x => g (Q x)) (fun x => g (Q' x)) := by
   obtain ⟨c, hc, hd⟩ := h

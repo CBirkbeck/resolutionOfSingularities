@@ -12,13 +12,16 @@ def spanSet : Set Q := {x | ∃ c : Fin d → Q, (∀ i, c i ∈ N) ∧ x = ∑ 
 
 variable {N b}
 
+omit [IsUltrametricDist Q] in
 lemma zero_mem_spanSet : (0 : Q) ∈ spanSet N b := ⟨0, fun _ => N.zero_mem, by simp⟩
 
+omit [IsUltrametricDist Q] in
 lemma add_mem_spanSet {x y : Q} (hx : x ∈ spanSet N b) (hy : y ∈ spanSet N b) : x + y ∈ spanSet N b := by
   obtain ⟨c, hc, rfl⟩ := hx
   obtain ⟨c', hc', rfl⟩ := hy
   exact ⟨c + c', fun i => N.add_mem (hc i) (hc' i), by simp [add_mul, Finset.sum_add_distrib]⟩
 
+omit [IsUltrametricDist Q] in
 lemma smul_mem_spanSet {a x : Q} (ha : a ∈ N) (hx : x ∈ spanSet N b) : a * x ∈ spanSet N b := by
   obtain ⟨c, hc, rfl⟩ := hx
   exact ⟨fun i => a * c i, fun i => N.mul_mem ha (hc i), by rw [Finset.mul_sum]; simp [mul_assoc]⟩

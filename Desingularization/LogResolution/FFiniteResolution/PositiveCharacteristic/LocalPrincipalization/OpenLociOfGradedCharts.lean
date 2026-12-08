@@ -25,6 +25,7 @@ theorem isOpenIn_isCoveredByGradedCharts_top_mem_loci (L : CommutativeAlgebraHyp
     exact ⟨h1, h2 F.G hmv.2.1 hqb.2.1 hqa.2.1, L.var.top hv,
       fun x _ => PrincipalLocus.mem_top_of_isCoherentIdeal L hv hqa.1 (L.var.top hv) x⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isOpenIn_inter_union_of_isCoveredByGradedCharts (L : CommutativeAlgebraHypotheses k) : ∀ {K : Type u} [Field K] [Algebra k K] {j} {F : TorusVarietyWithBoundary k K j} {s V V'}, F.IsAdmissibleIdeal F.X s →
     IsOpenIn V (normalizedBlowup F.X s) → F.G.IsCoveredByGradedCharts V → IsOpenIn V' (normalizedBlowup F.X s) → F.G.IsCoveredByGradedCharts V' →
     (IsOpenIn (V ∩ V') (normalizedBlowup F.X s) ∧ F.G.IsCoveredByGradedCharts (V ∩ V')) ∧ IsOpenIn (V ∪ V') (normalizedBlowup F.X s) ∧ F.G.IsCoveredByGradedCharts (V ∪ V') := by

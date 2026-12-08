@@ -11,14 +11,17 @@ variable {σ : Type} {P : Type u} [NormedField P] [IsUltrametricDist P]
 
 noncomputable def monomialEval (q : σ → Polynomial P) (I : σ →₀ ℕ) : Polynomial P := I.prod fun ν e => q ν ^ e
 
+omit [IsUltrametricDist P] in
 lemma monomialEval_zero (q : σ → Polynomial P) : monomialEval q 0 = 1 := Finsupp.prod_zero_index
 
+omit [IsUltrametricDist P] in
 lemma monomialEval_add (q : σ → Polynomial P) (I J : σ →₀ ℕ) : monomialEval q (I + J) = monomialEval q I * monomialEval q J := by
   classical
   exact Finsupp.prod_add_index' (fun _ => pow_zero _) (fun _ _ _ => pow_add _ _ _)
 
 def CoeffNormLeOne (p : Polynomial P) : Prop := ∀ n, ‖p.coeff n‖ ≤ 1
 
+omit [IsUltrametricDist P] in
 lemma coeffNormLeOne_one : CoeffNormLeOne (1 : Polynomial P) := by
   intro n
   rw [Polynomial.coeff_one]
@@ -42,6 +45,7 @@ lemma coeffNormLeOne_monomialEval {q : σ → Polynomial P} (hq : ∀ ν, CoeffN
   unfold monomialEval Finsupp.prod
   exact Finset.prod_induction _ CoeffNormLeOne (fun _ _ => coeffNormLeOne_mul) coeffNormLeOne_one fun ν _ => coeffNormLeOne_pow (hq ν) _
 
+omit [IsUltrametricDist P] in
 lemma coeff_zero_monomialEval (q : σ → Polynomial P) (I : σ →₀ ℕ) :
     (monomialEval q I).coeff 0 = Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval (fun ν => (q ν).coeff 0) I := by
   rw [Polynomial.coeff_zero_eq_eval_zero]
@@ -56,6 +60,7 @@ noncomputable def substPowerSeriesCoeff (q : σ → Polynomial P) (G : MvPowerSe
 noncomputable def substPowerSeries (q : σ → Polynomial P) (G : MvPowerSeries σ P) : PowerSeries P :=
   PowerSeries.mk (substPowerSeriesCoeff q G)
 
+omit [IsUltrametricDist P] in
 lemma coeff_substPowerSeries (q : σ → Polynomial P) (G : MvPowerSeries σ P) (m : ℕ) :
     PowerSeries.coeff m (substPowerSeries q G) = substPowerSeriesCoeff q G m := by
   simp [substPowerSeries]
@@ -73,6 +78,7 @@ lemma summable_coeff_mul_coeff_monomialEval {G : MvPowerSeries σ P} (hG : Desin
     Summable fun I => coeff I G * (monomialEval q I).coeff m :=
   summable_of_tendsToZeroCofinite (tendsToZeroCofinite_coeff_mul_coeff_monomialEval hq hG m)
 
+omit [CompleteSpace P] in
 lemma norm_substPowerSeriesCoeff_le {G : MvPowerSeries σ P} {c : ℝ} (hc : 0 ≤ c) (h : ∀ I, ‖coeff I G‖ ≤ c)
     (m : ℕ) : ‖substPowerSeriesCoeff q G m‖ ≤ c :=
   Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_tsum_le_of_forall_norm_le hc fun I => by
@@ -91,12 +97,14 @@ lemma substPowerSeriesCoeff_sub {G H : MvPowerSeries σ P} (hG : Desingularizati
   simp only [map_sub, sub_mul]
   exact (summable_coeff_mul_coeff_monomialEval hq hG m).tsum_sub (summable_coeff_mul_coeff_monomialEval hq hH m)
 
+omit [CompleteSpace P] in
 lemma substPowerSeriesCoeff_smul (c : P) (G : MvPowerSeries σ P) (m : ℕ) :
     substPowerSeriesCoeff q (c • G) m = c * substPowerSeriesCoeff q G m := by
   unfold substPowerSeriesCoeff
   simp only [coeff_smul, mul_assoc]
   exact tsum_mul_left
 
+omit [CompleteSpace P] in
 lemma substPowerSeriesCoeff_C (c : P) (m : ℕ) : substPowerSeriesCoeff q (C c) m = PowerSeries.coeff m (PowerSeries.C c) := by
   classical
   unfold substPowerSeriesCoeff
@@ -106,6 +114,7 @@ lemma substPowerSeriesCoeff_C (c : P) (m : ℕ) : substPowerSeriesCoeff q (C c) 
   · intro I hI
     rw [coeff_C, ite_eq_right hI, zero_mul]
 
+omit [CompleteSpace P] in
 lemma substPowerSeriesCoeff_zero_eq_evalAt (G : MvPowerSeries σ P) :
     substPowerSeriesCoeff q G 0 = Desingularization.NonarchimedeanAnalysis.evalTsum (fun ν => (q ν).coeff 0) G := by
   unfold substPowerSeriesCoeff

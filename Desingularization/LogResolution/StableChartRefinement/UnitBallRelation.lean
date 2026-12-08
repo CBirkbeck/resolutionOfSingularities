@@ -13,6 +13,7 @@ variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDis
 section
 variable {B : Subalgebra k Ω} {r : ℕ} {x : Fin r → Ω}
 
+omit [IsUltrametricDist Ω] in
 theorem norm_sub_lt_one_of_isInUnitBallOf {π π' : B →ₐ[k] Ω} (h : IsInUnitBallOf x π π') (f : B) : ‖π' f - π f‖ < 1 :=
   let ⟨_, h1, h2⟩ := h.1; (h2 f).trans_lt h1
 
@@ -53,6 +54,7 @@ theorem isInUnitBallOf_trans {π π' π'' : B →ₐ[k] Ω} (h : IsInUnitBallOf 
 
 end
 
+omit [IsUltrametricDist Ω] in
 theorem map_ne_zero_of_inv_mem {B : Subalgebra k Ω} (π : B →ₐ[k] Ω) (e : B) (hi : (e : Ω)⁻¹ ∈ B) (he : (e : Ω) ≠ 0) :
     π e ≠ 0 := by
   have hm : e * ⟨_, hi⟩ = 1 := Subtype.ext (by simp [he])

@@ -24,6 +24,7 @@ variable {S : SimpleRootSetup K} (F : OrthogonalFrame S)
 
 def frameVector (a : Fin F.m) : K := ∑ l, F.M a l * F.h l
 
+omit [IsUltrametricDist K] [CompleteSpace K] in
 theorem norm_frameVector_le_one (a : Fin F.m) : ‖F.frameVector a‖ ≤ 1 := F.x1 a
 
 theorem gen_mem (l : Fin F.m) : F.h l ∈ S.compositumClosureAdjoinRoot := S.compositum_le_compositumClosureAdjoinRoot (S.imageSubfield_le_compositum (F.hL l))
@@ -39,6 +40,7 @@ theorem apply_frameVector_eq_sum {σ : S.compositumClosureAdjoinRoot ≃+* S.com
   refine Finset.sum_congr rfl fun l _ => ?_
   rw [map_mul, Subfield.coe_mul, hσ.lfix ⟨F.h l, F.gen_mem l⟩ (F.hL l)]
 
+omit [IsUltrametricDist K] [CompleteSpace K] in
 theorem det_mem_of_forall_mem (T : Subfield K) {n : ℕ} (A : Matrix (Fin n) (Fin n) K) (hA : ∀ i j, A i j ∈ T) :
     A.det ∈ T := by
   rw [Matrix.det_apply']

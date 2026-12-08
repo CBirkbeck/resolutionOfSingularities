@@ -25,6 +25,7 @@ theorem pullback_subset_spanIn_image_algebraMap (hv : VarietyProperties k) (hI :
   subst e
   exact Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.TorsorLogResolution.TorsorChart.algebraMap_mem_spanIn_image_of_le_comapBase ((dominates_trans (Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.TorsorLogResolution.TorsorChart.dominates_comapBase hd) hd₀).1) hf
 
+omit [FaithfulSMul k K'] in
 theorem image_algebraMap_subset_pullback (hv : VarietyProperties k) {X : PointSpace k K} {πX : IdealSheaf k K} (hX : IsNormalVariety X)
     {Y' : PointSpace k K'} {πY' : IdealSheaf k K'} (hπY' : ∀ R ∈ Y', πY' R = pullToExtension X πX R)
     (hY'X : ∀ R ∈ Y', ∃ Rx ∈ X, Dominates (comapBase (K := K) R) Rx)

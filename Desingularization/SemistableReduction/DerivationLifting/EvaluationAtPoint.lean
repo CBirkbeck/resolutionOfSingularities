@@ -10,6 +10,7 @@ variable {Q : Type u} [NormedField Q] [IsUltrametricDist Q] [CompleteSpace Q]
 
 instance instEquivCof {ι κ : Type} (e : ι ≃ κ) : Filter.TendstoCofinite e := ⟨e.injective.tendsto_cofinite⟩
 
+omit [IsUltrametricDist Q] [CompleteSpace Q] in
 lemma evalAt_rename_equiv {ι κ : Type} (e : ι ≃ κ) (c : κ → Q) (f : MvPowerSeries ι Q) :
     Desingularization.NonarchimedeanAnalysis.evalTsum c (rename e f) = Desingularization.NonarchimedeanAnalysis.evalTsum (c ∘ e) f := by
   unfold Desingularization.NonarchimedeanAnalysis.evalTsum
@@ -33,6 +34,7 @@ lemma evalAt_X {σ : Type} [Finite σ] (a : σ → Q) (m : σ) : Desingularizati
   letI : LinearOrder σ := LinearOrder.lift' (Fintype.equivFin σ) (Fintype.equivFin σ).injective
   exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_X a m
 
+omit [CompleteSpace Q] in
 lemma evalAt_neg {σ : Type} (a : σ → Q) (f : MvPowerSeries σ Q) : Desingularization.NonarchimedeanAnalysis.evalTsum a (-f) = -Desingularization.NonarchimedeanAnalysis.evalTsum a f := by
   unfold Desingularization.NonarchimedeanAnalysis.evalTsum
   simp only [map_neg, neg_mul, tsum_neg]
@@ -57,6 +59,7 @@ theorem evalAt_subst_of_isBdd {ι σ : Type} [Fintype ι] [Finite σ] {a : ι �
   rw [key, Desingularization.SemistableReduction.AffinoidFrames.ShiftedMonomials.evalAt_subst ha' (fun i => ha1 _) hb hbd, ← rename_eq_subst, evalAt_rename_equiv]
   congr 1; funext i; simp
 
+omit [IsUltrametricDist Q] [CompleteSpace Q] in
 lemma evalAt_eq_tsum_of_apply_none_eq_zero {α : Type} {c : Option α → Q} (hc : c none = 0) (f : MvPowerSeries (Option α) Q) :
     Desingularization.NonarchimedeanAnalysis.evalTsum c f = ∑' I : α →₀ ℕ, coeff (Finsupp.mapDomain some I) f * I.prod fun l k => c (some l) ^ k := by
   classical

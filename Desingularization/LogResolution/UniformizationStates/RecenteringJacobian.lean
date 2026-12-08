@@ -33,10 +33,12 @@ lemma norm_evalTsum_eq_of_hasConstantNorm {J : Desingularization.NonarchimedeanA
   · apply max_eq_left; exact hsmall.trans (by nlinarith)
   · exact (hsmall.trans_lt (by nlinarith)).ne'
 
+omit [IsUltrametricDist F] [CompleteSpace F] in
 lemma coeff_single_eq_constantCoeff_formalPartialDeriv (m : Fin j) (h : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j F) :
     coeff (Finsupp.single m 1) h = constantCoeff (Desingularization.NonarchimedeanAnalysis.formalPartialDeriv m h) := by
   rw [← coeff_zero_eq_constantCoeff_apply, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_formalPartialDeriv]; simp
 
+omit [IsUltrametricDist F] [CompleteSpace F] in
 lemma formalPartialDeriv_translateSubst (c : Fin j → F) (a b : Fin j) : Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst c a) = if a = b then 1 else 0 := by
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.formalPartialDeriv_eq_pderiv, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst, map_add, pderiv_C, zero_add]
   split_ifs with h

@@ -43,6 +43,7 @@ noncomputable def compLetter [IsAlgClosed F] {a b n : ℕ} (ℓA : ParametrizedP
       (max_le_max (hB2 c (by rw [hg]; exact hc)) (hA2 c hc))
   hf f hf := exists_act_act_eq_mul_isPresentedFunctionWithResidue ℓA ℓB hA hg σA σB f hf
 
+omit [CompleteSpace F] in
 theorem sameGraded_trans {P Q R : K →ₐ[k] F} (h1 : Desingularization.AbsorbingWords.SameGraded P Q) (h2 : Desingularization.AbsorbingWords.SameGraded Q R) : Desingularization.AbsorbingWords.SameGraded P R := by
   intro f hf
   have hQ : ‖Q f‖ = ‖P f‖ := h1.norm_eq f
@@ -57,6 +58,7 @@ theorem sameGraded_trans {P Q R : K →ₐ[k] F} (h1 : Desingularization.Absorbi
   refine (IsUltrametricDist.norm_add_le_max _ _).trans_lt (max_lt ?_ (h1 f hf))
   rw [← hQ]; exact h2 f (fun h0 => hQ0 (by rw [h0, map_zero]))
 
+omit [IsUltrametricDist F] [CompleteSpace F] in
 theorem preservesGroundClass_idLetter (γ : Subfield K) (hγ : IsFFiniteSubfield γ ∧ ∀ c ∈ γ, v c ≤ 1) (e : ℕ) :
     PreservesGroundClass (idLetter (k := k) (v := v) (F := F) γ hγ e) :=
   fun P _ _ _ => Desingularization.AbsorbingWords.SameGraded.refl P

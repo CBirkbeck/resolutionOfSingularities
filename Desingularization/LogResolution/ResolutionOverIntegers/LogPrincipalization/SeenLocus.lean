@@ -11,8 +11,10 @@ def rationalIdealOfModel (s : StableModel F) : RationalIdeal F := ⟨s.1, 1, s.2
 
 noncomputable def principalLocusLevelZero (s : StableModel F) (J : RationalIdeal F) : Set (NormSphere F) := interior {w | IsMonomiallyBoundedAt s J.J w}
 
+omit [FaithfulSMul Λ K] in
 theorem isOpen_seenLocus (s : StableModel F) (J : RationalIdeal F) : IsOpen (principalLocusLevelZero s J) := isOpen_interior
 
+omit [FaithfulSMul Λ K] in
 theorem isMonomiallyBoundedAt_of_mem_seenLocus {s : StableModel F} {J : RationalIdeal F} {w : NormSphere F} (hw : w ∈ principalLocusLevelZero s J) : IsMonomiallyBoundedAt s J.J w :=
   interior_subset (s := {w | IsMonomiallyBoundedAt s J.J w}) hw
 
@@ -47,12 +49,14 @@ theorem seenLocus_one_subset_boundaryRationalIdeal (s : StableModel F) : princip
   interior_mono fun w hw => (h.2.2.2.1 s w hw).2
 
 include h in
+omit [FaithfulSMul Λ K] in
 theorem seenLocus_trans (t s : StableModel F) (J : RationalIdeal F) : principalLocusLevelZero t (rationalIdealOfModel s) ∩ principalLocusLevelZero s J ⊆ principalLocusLevelZero t J := by
   unfold principalLocusLevelZero
   rw [← interior_inter]
   exact interior_mono fun w hw => h.2.2.2.2.1 s t J.J w J.hJ hw.1 hw.2
 
 include h in
+omit [FaithfulSMul Λ K] in
 theorem isMonomiallyBoundedAt_idealPow_iff (s : StableModel F) (a : RationalIdeal F) (n : ℕ) (hn : 1 ≤ n) (w : NormSphere F) : IsMonomiallyBoundedAt s (idealPow a.J n) w ↔ IsMonomiallyBoundedAt s a.J w :=
   h.2.2.2.2.2.2.2.1 s a.J n w a.hJ (by omega)
 

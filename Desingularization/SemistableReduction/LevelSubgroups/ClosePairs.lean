@@ -178,6 +178,7 @@ lemma IsClosePair.mul {c : ℝ} (hc : 0 ≤ c) {A A' B B' : Desingularization.No
     · exact (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_mul_le a2 (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sub b1 b2)).trans
         (by nlinarith [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg A', Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg (B - B')])
 
+omit [IsUltrametricDist P] in
 lemma isClosePair_one {c : ℝ} (hc : 0 ≤ c) : IsClosePair c (1 : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) 1 :=
   ⟨Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_one, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_one, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_one.le, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_one.le, by
     rw [sub_self, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_zero]; exact hc⟩
@@ -205,6 +206,7 @@ lemma isClosePair_monomialSubst {c : ℝ} (hc : 0 ≤ c) {τ : Fin j → Desingu
   unfold Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst Finsupp.prod
   exact isClosePair_prod hc _ _ _ fun m => (h m).pow hc _
 
+omit [IsUltrametricDist P] in
 lemma isClosePair_X_of_supNorm_sub_X_le {c : ℝ} {τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hτ : ∀ m, Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (τ m)) (hd : ∀ m, Desingularization.NonarchimedeanAnalysis.supNorm (τ m - X m) ≤ c)
     (m : Fin j) : IsClosePair c (τ m) (X m) :=
   ⟨⟨1, hτ m⟩, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X m, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le zero_le_one (hτ m), (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_X m).le, hd m⟩

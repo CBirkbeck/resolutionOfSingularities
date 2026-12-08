@@ -10,9 +10,11 @@ variable {P : Type u} [NormedField P] [IsUltrametricDist P] {n j : ℕ}
 
 def extendByZero (_hj : j ≤ n) (a : Fin j → P) : Fin n → P := fun i => if h : (i : ℕ) < j then a ⟨i, h⟩ else 0
 
+omit [IsUltrametricDist P] in
 lemma extendByZero_castLE (hj : j ≤ n) (a : Fin j → P) (m : Fin j) : extendByZero hj a (Fin.castLE hj m) = a m := by
   simp [extendByZero, m.2]
 
+omit [IsUltrametricDist P] in
 lemma norm_extendByZero_le (hj : j ≤ n) {a : Fin j → P} {ρ : ℝ} (hρ : 0 ≤ ρ) (ha : ∀ m, ‖a m‖ ≤ ρ) (i : Fin n) :
     ‖extendByZero hj a i‖ ≤ ρ := by
   unfold extendByZero
@@ -20,6 +22,7 @@ lemma norm_extendByZero_le (hj : j ≤ n) {a : Fin j → P} {ρ : ℝ} (hρ : 0 
   · exact ha _
   · simpa using hρ
 
+omit [IsUltrametricDist P] in
 lemma monomialEval_mapDomain_castLE (hj : j ≤ n) (A : Fin n → P) (d : Fin j →₀ ℕ) :
     Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval A (Finsupp.mapDomain (Fin.castLE hj) d) = Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval (fun m => A (Fin.castLE hj m)) d := by
   unfold Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval
@@ -39,6 +42,7 @@ lemma evalTsum_baseToAll (hj : j ≤ n) (A : Fin n → P) (f : Desingularization
       apply hI
       rw [coeff_baseToAll, ite_eq_right hr, zero_mul]
 
+omit [IsUltrametricDist P] in
 lemma evalTsum_zero {σ : Type} (f : MvPowerSeries σ P) : Desingularization.NonarchimedeanAnalysis.evalTsum (0 : σ → P) f = constantCoeff f := by
   classical
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_eq, tsum_eq_single 0]

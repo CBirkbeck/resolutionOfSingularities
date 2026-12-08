@@ -67,6 +67,7 @@ end
 section
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k] {K : Type u} [Field K] [Algebra k K]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem coeffInSpanOfLowerDegree_subst (hLogChartBallPresentationProps : LogChartBallPresentationProperties k) {σ₀ σ σ' : Type} [Finite σ] {R : Subalgebra k K} {H : MvPowerSeries σ₀ K}
     {F : MvPowerSeries σ K} (c : σ → MvPowerSeries σ' K) (hc : HasZeroConstantCoeffIn (R : Set K) c) (hF : CoeffInSpanOfLowerDegree R H F) :
     CoeffInSpanOfLowerDegree R H (subst c F) := by
@@ -77,6 +78,7 @@ theorem coeffInSpanOfLowerDegree_subst (hLogChartBallPresentationProps : LogChar
   rintro g' ⟨d₀, h0, e⟩
   exact ⟨d₀, h0.trans hd, e⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_isDeformation_isLogTranslation (hLogChartBallPresentationProps : LogChartBallPresentationProperties k) (π : Desingularization.LogRegularModels.IdealSheaf k K) (R : Subalgebra k K) (c : Desingularization.LogRegularModels.LogCoordinates R (π R)) (hpt : IsPoint R)
     (hsub : π R ⊆ R) (hne : ∃ f ∈ π R, f ≠ 0) :
     ∃ τ : SeriesAlgHom k K (Fin c.r ⊕ Fin c.c ⊕ Fin c.d), IsDeformation τ ∧ IsLogTranslation c 1 τ ∧
@@ -84,6 +86,7 @@ theorem exists_isDeformation_isLogTranslation (hLogChartBallPresentationProps : 
   obtain ⟨⟨τ, hL⟩, hiff⟩ := hLogChartBallPresentationProps.pt π R c hpt hsub hne
   exact ⟨τ, hL.move, (hiff τ hL.move).2 hL, hL⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isLogCoordSystem_of_isLogTranslation (hLogChartBallPresentationProps : LogChartBallPresentationProperties k) (π : Desingularization.LogRegularModels.IdealSheaf k K) (R : Subalgebra k K) (c : Desingularization.LogRegularModels.LogCoordinates R (π R)) (hpt : IsPoint R)
     (hsub : π R ⊆ R) (hne : ∃ f ∈ π R, f ≠ 0) (τ : SeriesAlgHom k K (Fin c.r ⊕ Fin c.c ⊕ Fin c.d))
     (h0 : ∀ f, constantCoeff (τ f) = f) (ht : IsLogTranslation c 1 τ) :

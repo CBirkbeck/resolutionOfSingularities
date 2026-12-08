@@ -13,6 +13,7 @@ theorem natCast_ne_zero_of_not_dvd (p : ℕ) [CharP κ p] {c : ℕ} (hc : ¬ p �
   intro h
   exact hc ((CharP.cast_eq_zero_iff κ p c).1 ((map_eq_zero_iff _ (algebraMap κ A).injective).1 h))
 
+omit [IsDomain A] in
 theorem natDegree_coeff_le_sub_and_coeff_eq_choose_mul (hH : ∀ f l n, (γ ((γ f).coeff n)).coeff l = ((l + n).choose l : A) * (γ f).coeff (l + n))
     (f : A) {l : ℕ} (hl : l ≤ (γ f).natDegree) :
     (γ ((γ f).coeff l)).natDegree ≤ (γ f).natDegree - l ∧
@@ -34,6 +35,7 @@ theorem natDegree_coeff_eq_sub_of_not_dvd_choose (p : ℕ) [CharP κ p]
   refine mul_ne_zero (natCast_ne_zero_of_not_dvd (κ := κ) (A := A) p hc) (leadingCoeff_ne_zero.2 fun h => hf ?_)
   rw [← h0 f, h, coeff_zero]
 
+omit [IsDomain A] in
 theorem apply_coeff_eq_C_of_natDegree_le (h0 : ∀ f, (γ f).coeff 0 = f)
     (hH : ∀ f l n, (γ ((γ f).coeff n)).coeff l = ((l + n).choose l : A) * (γ f).coeff (l + n))
     (f : A) {d : ℕ} (hd : (γ f).natDegree ≤ d) : γ ((γ f).coeff d) = C ((γ f).coeff d) := by

@@ -5,6 +5,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem wallPointIsTorsorLocalization_of_existsMuPowerGrading (hBase : SubalgebraSpectrumProperties k) (hGrad : GradingProperties k) (hMu : ExistsMuPowerGrading k) (hWO : WallIsInvariantOpen k) : WallPointIsTorsorLocalization k := by
   intro A B i μ N M a b Ξ hc hM ha hb hΞ R' hR' f g _ _ hu
   obtain ⟨-, hinv⟩ := hWO A B i μ N M a b Ξ hc hM ha hb hΞ

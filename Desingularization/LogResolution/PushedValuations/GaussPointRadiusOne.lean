@@ -15,6 +15,7 @@ theorem le_norm_of_norm_sub_lt {a b : Ω} {r : ℝ} (ha : r ≤ ‖a‖) (hab : 
   · exact absurd (ha.trans h') (not_le.2 hab)
   · exact ha.trans h'
 
+omit [IsUltrametricDist Ω] in
 theorem norm_eval_monomial_le {e : ℕ} {x : Fin e → Ω} (hx : ∀ i, ‖x i‖ ≤ 1) (d : Fin e →₀ ℕ) (c : Ω) :
     ‖eval x (monomial d c)‖ ≤ ‖c‖ := by
   rw [eval_monomial, norm_mul]

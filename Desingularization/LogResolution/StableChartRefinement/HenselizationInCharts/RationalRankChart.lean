@@ -42,6 +42,7 @@ theorem apply_mem_closure_of_isHenselianLetterExtension {e : ℕ} {ℓ : Paramet
   exact GroundAdjunction.apply_mem_closure_of_isPresentedFunctionWithResidue ((IsPresentedFunction.isGround_groundPolynomial_iff (fun c hc => h.le.1.1 (h.gr_le c hc)) e).2 ℓ.gr_ok.1)
     (h.hf b ⟨b, h.le.1.1 b.2⟩ rfl) π hπ E hE
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem apply_mem_of_mem_firstChart_of_mem_variables (Z : GaussExtension Y) (φ : adjoinTuple (adjoinTuple K ![Y.u]) Z.b →ₐ[k] Ω) (E : IntermediateField k Ω)
     (h1 : ∀ f : adjoinTuple (adjoinTuple K ![Y.u]) Z.b, (f : Ω) ∈ X.C₁.R → φ f ∈ E)
     (h2 : ∀ i (f : adjoinTuple (adjoinTuple K ![Y.u]) Z.b), (f : Ω) = allGaussVars Z i → φ f ∈ E) (f) : φ f ∈ E := by

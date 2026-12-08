@@ -196,7 +196,7 @@ theorem isUnitTimesMonomial_inv {κ : Subfield Ω} {l : IntermediateField κ Ω}
   rw [he, mul_inv, ← Finset.prod_inv_distrib]
   simp [zpow_neg]
 
-omit [Fact p.Prime] in
+omit [Fact p.Prime] [CharP Ω p] in
 theorem absoluteCoords_mem_ambientSubring {κ : Subfield Ω} {l : IntermediateField κ Ω} (S : CoordinateChart p w κ l)
     (i : Fin (Desingularization.rationalRank (Desingularization.restrict w l) + S.c + S.s)) : S.absoluteCoords p w i ∈ S.ambientSubring := by
   refine Fin.addCases (fun i => ?_) (fun k => ?_) i
@@ -205,7 +205,7 @@ theorem absoluteCoords_mem_ambientSubring {κ : Subfield Ω} {l : IntermediateFi
     · simp only [CoordinateChart.absoluteCoords, Fin.append_left, Fin.append_right]; exact Subalgebra.mem_map.mpr ⟨_, (S.y k).2, rfl⟩
   · simp only [CoordinateChart.absoluteCoords, Fin.append_right]; exact Subalgebra.mem_map.mpr ⟨_, (S.W k).2, rfl⟩
 
-omit [Fact p.Prime] in
+omit [Fact p.Prime] [CharP Ω p] in
 theorem absoluteCoords_eq_boundary_or_param_or_residueCoord {κ : Subfield Ω} {l : IntermediateField κ Ω} (S : CoordinateChart p w κ l)
     (i : Fin (Desingularization.rationalRank (Desingularization.restrict w l) + S.c + S.s)) :
     (∃ k, S.absoluteCoords p w i = S.boundary p w k) ∨ (∃ k, S.absoluteCoords p w i = ((S.y k : S.S) : Ω)) ∨

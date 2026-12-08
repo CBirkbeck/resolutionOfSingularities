@@ -17,6 +17,7 @@ variable (p : ℕ) [hp : Fact p.Prime] [CharP K' p] (hb : LocalizationAxioms k) 
     ∃ e ∈ Algebra.adjoin k (i '' (R₀ : Set K) ∪ {ν}), Desingularization.LogRegularModels.IsUnitIn S e ∧ f * e - n ∈ Desingularization.LogRegularModels.nonUnits S)
   (hW : IsResidueFieldPBasis p R₀ W)
 
+omit [CharP K' p] in
 theorem pow_mem_nonUnits (hb' : LocalizationAxioms k) {S' : Subalgebra k K'} (hl : IsLocalSubring S') {x : K'} (hx : x ∈ Desingularization.LogRegularModels.nonUnits S') :
     x ^ p ∈ Desingularization.LogRegularModels.nonUnits S' := by
   have hp1 : p - 1 + 1 = p := Nat.sub_add_cancel hp.out.pos

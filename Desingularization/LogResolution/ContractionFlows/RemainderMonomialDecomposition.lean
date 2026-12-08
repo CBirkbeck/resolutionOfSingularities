@@ -23,6 +23,7 @@ theorem coeffNormLeOne_mul {f g : MvPowerSeries τ P} (hf : CoeffNormLeOne f) (h
   classical
   intro I; simpa using Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_mul_le zero_le_one zero_le_one hf hg I
 
+omit [IsUltrametricDist P] in
 theorem coeffNormLeOne_one : CoeffNormLeOne (1 : MvPowerSeries τ P) := by
   intro I; classical
   rw [coeff_one]; split_ifs <;> simp

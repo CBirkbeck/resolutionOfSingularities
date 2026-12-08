@@ -30,6 +30,7 @@ theorem untiltNorm_congr {ξ ξ' : WittVector p O} (h : Ideal.span {ξ} = Ideal.
     rw [Ideal.span_insert, Ideal.span_insert, h]
   simp only [this]
 
+omit [CharP O p] [PerfectRing O p] in
 theorem span_singleton_isUnit_mul {u ξ : WittVector p O} (hu : IsUnit u) : Ideal.span {u * ξ} = Ideal.span {ξ} := by
   obtain ⟨u, rfl⟩ := hu
   exact Ideal.span_singleton_mul_left_unit u.isUnit ξ
@@ -165,6 +166,7 @@ noncomputable def constantCoeffAlgHom : MvPowerSeries (Fin n) (WittVector p O) �
   { (MvPowerSeries.constantCoeff : MvPowerSeries (Fin n) (WittVector p O) →+* WittVector p O) with
     commutes' := fun r => by simp [MvPowerSeries.algebraMap_apply] }
 
+omit [CharP O p] [PerfectRing O p] in
 theorem constantCoeffAlgHom_apply (g : MvPowerSeries (Fin n) (WittVector p O)) : constantCoeffAlgHom g = MvPowerSeries.constantCoeff g := rfl
 
 theorem isOpenUnitBallPoint_constantCoeffAlgHom : IsOpenUnitBallPoint V (fun _ : Fin n => (0 : O)) constantCoeffAlgHom :=
@@ -187,6 +189,7 @@ theorem untiltNorm_eq_zero_of_mem_span {ξ : WittVector p O} (hξ : IsDistinguis
 theorem mem_span_of_untiltNorm_eq_zero {ξ : WittVector p O} (hξ : IsDistinguished V ξ) {x : WittVector p O} (hx : untiltNorm V ξ x = 0) :
     x ∈ Ideal.span {ξ} := (((ChartDistanceProperties.untiltNormIsValuation V) ξ hξ).2.2.2.2.1 x).1 hx
 
+omit [CharP O p] [PerfectRing O p] in
 theorem map_mem_span_singleton {R : Type w} [CommRing R] (f : R →+* WittVector p O) {x y : R} (h : x ∈ Ideal.span {y}) :
     f x ∈ Ideal.span {f y} := by
   obtain ⟨a, rfl⟩ := Ideal.mem_span_singleton'.1 h

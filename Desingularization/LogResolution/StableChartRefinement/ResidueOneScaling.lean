@@ -12,6 +12,7 @@ variable {k K : Type u} [Field k] [Field K] [Algebra k K] {v : Valuation K ℝ�
 def IsGradedTrivial (ℓ : ParametrizedPointMap k v F e) : Prop :=
   ∀ P s, IsIsometricPoint v P → (∀ l, ‖s l‖ ≤ 1) → ∀ f, f ≠ 0 → ‖ℓ.act P s f - P f‖ < ‖P f‖
 
+omit [IsUltrametricDist F] [CompleteSpace F] [IsAlgClosed F] in
 theorem norm_act_sub_lt_one {ℓ : ParametrizedPointMap k v F e} (hgr : IsGradedTrivial ℓ) {P : K →ₐ[k] F} (hP : IsIsometricPoint v P) {s : Fin e → F}
     (hs : ∀ l, ‖s l‖ ≤ 1) {f : K} (hf : v f ≤ 1) : ‖ℓ.act P s f - P f‖ < 1 := by
   by_cases h0 : f = 0

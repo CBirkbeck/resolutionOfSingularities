@@ -180,6 +180,7 @@ noncomputable def baseChangeIncludeRight (T : ToricFPair p Q c S) (f : Q →+ Q'
   letI := algebraMonoidAlgebra T; letI := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{w} f
   (Algebra.TensorProduct.includeRight (R := AddMonoidAlgebra ULiftInt.{w} Q) (A := AddMonoidAlgebra ULiftInt.{w} Q')).toRingHom
 
+omit [Fact (Nat.Prime p)] in
 theorem baseChangeIncludeRight_apply (T : ToricFPair p Q c S) (f : Q →+ Q') (s : S) :
     letI := algebraMonoidAlgebra T; letI := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{w} f; baseChangeIncludeRight T f s = (1 : AddMonoidAlgebra ULiftInt.{w} Q') ⊗ₜ s := rfl
 
@@ -234,11 +235,13 @@ section
 variable {p r r' c : ℕ} [Fact p.Prime] {Q : AddSubmonoid (Fin r → ℤ)} {Q' : AddSubmonoid (Fin r' → ℤ)} {S : Type w}
   [CommRing S]
 
+omit [Fact (Nat.Prime p)] in
 theorem baseChangeToCompletion_apply (T : ToricFPair p Q c S) (f : Q →+ Q') (a : Q') :
     letI := algebraMonoidAlgebra T; letI := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{w} f
     ∀ x : ToricCompletedBaseChange.BaseChange Q Q' S, baseChangeToCompletion T f a x = algebraMap (ToricCompletedBaseChange.CompletedBaseChange p Q Q' S) (AdicCompletion (primeAndMonomialIdeal p T f a)
       (ToricCompletedBaseChange.CompletedBaseChange p Q Q' S)) (algebraMap (ToricCompletedBaseChange.BaseChange Q Q' S) (ToricCompletedBaseChange.CompletedBaseChange p Q Q' S) x) := fun _ => rfl
 
+omit [Fact (Nat.Prime p)] in
 theorem natCast_eq_includeRight_definingElement_add_mul (T : ToricChart p Q c S) (f : Q →+ Q') :
     letI := algebraMonoidAlgebra T.toToricFPair; letI := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{w} f
     ((p : ℕ) : ToricCompletedBaseChange.BaseChange Q Q' S) = baseChangeIncludeRight T.toToricFPair f T.definingElement + baseChangeIncludeRight T.toToricFPair f T.interiorCharacter * baseChangeIncludeRight T.toToricFPair f T.g := by

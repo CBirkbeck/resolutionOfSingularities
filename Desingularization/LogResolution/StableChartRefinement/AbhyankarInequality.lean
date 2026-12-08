@@ -91,6 +91,7 @@ noncomputable def groundEquivMap (Q : K →ₐ[k] Ω) (h : ∀ c ∈ κ, c ∈ K
       fun c => ⟨⟨c, h c c.2⟩, c.2, rfl⟩)
     ⟨RingHom.injective _, by rintro ⟨_, c, hc, rfl⟩; exact ⟨⟨c, hc⟩, rfl⟩⟩
 
+omit [IsUltrametricDist Ω] in
 theorem groundEquivMap_apply (Q : K →ₐ[k] Ω) (h : ∀ c ∈ κ, c ∈ K) (c : κ) : (groundEquivMap Q h c : Ω) = Q ⟨c, h c c.2⟩ := rfl
 
 omit [IsUltrametricDist Ω] in

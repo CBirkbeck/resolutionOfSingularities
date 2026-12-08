@@ -9,8 +9,10 @@ open Desingularization.LogResolution.LocalMonomialization Desingularization.LogR
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
   {K L : IntermediateField k Ω} {m : ℕ} {z : Fin m → Ω}
 
+omit [IsUltrametricDist Ω] in
 theorem le_of_eq_adjoinTuple (hL : L = adjoinTuple K z) : K ≤ L := hL ▸ le_sup_left
 
+omit [IsUltrametricDist Ω] in
 theorem mem_of_eq_adjoinTuple (hL : L = adjoinTuple K z) (i : Fin m) : z i ∈ L :=
   hL ▸ (le_sup_right : adjoin k (Set.range z) ≤ _) (subset_adjoin _ _ ⟨i, rfl⟩)
 
@@ -53,6 +55,7 @@ theorem norm_coeff_mul_prod_pow_le_norm_eval₂ {rz : Fin m → ℝ≥0} (hG : D
   rw [← NNReal.coe_le_coe] at this
   simpa [coe_normValuation] using this
 
+omit [IsUltrametricDist Ω] in
 theorem eval₂_sub_eval₂_eq_sum (P Q : K →+* Ω) (y : Fin m → Ω) (F : MvPolynomial (Fin m) K) :
     eval₂ Q y F - eval₂ P y F = ∑ d ∈ F.support, (Q (F.coeff d) - P (F.coeff d)) * ∏ i, y i ^ d i := by
   rw [eval₂_eq', eval₂_eq', ← Finset.sum_sub_distrib]; simp only [sub_mul]
@@ -146,6 +149,7 @@ variable (p : ℕ) [Fact p.Prime] [CharP Ω p] (hk : ∀ c : k, algebraMap k Ω 
   (hG : Desingularization.LogResolution.PushedBall.IsGaussTuple (normValuation Ω) K.val z rz)
 
 include hG h0 in
+omit [PerfectField k] [CompleteSpace Ω] in
 theorem norm_coord_mul_le {P : L →ₐ[k] Ω} (hP : PreservesValuation (normValuation Ω) P) {s : Ω} (hs : ‖s‖ ≤ 1) :
     ‖P ⟨z i₀, mem_of_eq_adjoinTuple hL i₀⟩ * s‖ ≤ r := by
   have : ‖P ⟨z i₀, mem_of_eq_adjoinTuple hL i₀⟩‖ = r :=
@@ -182,9 +186,11 @@ theorem IsTranslateByCoord.comp {P Q Q' : L →ₐ[k] Ω} {s t : Ω} (h : IsTran
   rw [h'.1.2, h.1.2, h.2]
   split_ifs <;> ring
 
+omit [PerfectField k] [CompleteSpace Ω] in
 theorem isTranslateByCoord_zero (P : L →ₐ[k] Ω) : IsTranslateByCoord C j r hL i₀ P 0 P :=
   ⟨⟨fun f => by simp, fun i => by simp⟩, fun _ => rfl⟩
 
+omit [PerfectField k] [CompleteSpace Ω] in
 theorem IsTranslateByCoord.map {P Q : L →ₐ[k] Ω} {s : Ω} (h : IsTranslateByCoord C j r hL i₀ P s Q) (J : Ω →ₐ[k] Ω)
     (hJ : ∀ x, ‖J x‖ = ‖x‖) : IsTranslateByCoord C j r hL i₀ (J.comp P) (J s) (J.comp Q) := by
   refine ⟨⟨fun f => ?_, fun i => ?_⟩, fun i => congrArg J (h.2 i)⟩
@@ -197,6 +203,7 @@ theorem IsTranslateByCoord.map {P Q : L →ₐ[k] Ω} {s : Ω} (h : IsTranslateB
     congr 1
     split_ifs <;> simp
 
+omit [PerfectField k] [CompleteSpace Ω] in
 theorem preservesValuation_of_sameGraded {P Q : L →ₐ[k] Ω} (hP : PreservesValuation (normValuation Ω) P) (h : Desingularization.AbsorbingWords.SameGraded P Q) : PreservesValuation (normValuation Ω) Q := fun f =>
   NNReal.eq ((h.norm_eq f).trans (congrArg NNReal.toReal (hP f)))
 

@@ -8,10 +8,12 @@ namespace Desingularization.SemistableReduction.AlgClosedValuedFields.Convergent
 variable {k : Type u} [Field k] {K : Type u} [Field K] [Algebra k K]
   {P : Type u} [NormedField P] [IsUltrametricDist P] [Algebra k P]
 
+omit [IsUltrametricDist P] in
 theorem coeff_map_eq_familyCoeff (η : K →ₐ[k] P) (θ : K →ₐ[k] PowerSeries K) (g : K) (m : ℕ) :
     PowerSeries.coeff m (PowerSeries.map (η : K →+* P) (θ g)) = η (familyCoeff θ m g) := by
   rw [PowerSeries.coeff_map]; rfl
 
+omit [IsUltrametricDist P] in
 theorem arcPoint_eq_tsumEval (φ : K →ₐ[k] PowerSeries P) (b : P) (g : K) : arcPoint φ b g = tsumEval (φ g) b := rfl
 
 variable (v : Valuation K ℝ≥0) (η : K →ₐ[k] P) (φ : K →ₐ[k] PowerSeries P) (Λ : ℝ)

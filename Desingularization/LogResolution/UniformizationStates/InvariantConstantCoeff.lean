@@ -34,9 +34,11 @@ variable {j : ℕ} {F F' : Type u} [NormedField F] [IsUltrametricDist F] [Comple
   [NormedField F'] [IsUltrametricDist F'] [CompleteSpace F'] (i : F →+* F') (hi : ∀ x, ‖i x‖ = ‖x‖)
 include hi
 
+omit [IsUltrametricDist F] [CompleteSpace F] [IsUltrametricDist F'] [CompleteSpace F'] in
 lemma map_translateSubst (c : Fin j → F) (m : Fin j) : map i (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst c m) = Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst (fun l => i (c l)) m := by
   simp [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst]
 
+omit [IsUltrametricDist F] [CompleteSpace F] [IsUltrametricDist F'] [CompleteSpace F'] in
 lemma map_subConstantCoeff (β : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j F) (m : Fin j) : map i (Desingularization.NonarchimedeanAnalysis.PolydiscRecentering.subConstantCoeff β m) = Desingularization.NonarchimedeanAnalysis.PolydiscRecentering.subConstantCoeff (fun l => map i (β l)) m := by
   simp [Desingularization.NonarchimedeanAnalysis.PolydiscRecentering.subConstantCoeff, constantCoeff_map]
 

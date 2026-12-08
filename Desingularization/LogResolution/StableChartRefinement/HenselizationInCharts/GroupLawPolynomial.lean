@@ -10,12 +10,14 @@ variable {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω]
 
 noncomputable def lawPolynomial (c : Ω) : MvPolynomial (Fin 2) Ω := X 0 + X 1 + C c * X 0 * X 1
 
+omit [IsUltrametricDist Ω] in
 theorem groupLawCoeff_eq_coeff_lawPolynomial_pow (c : Ω) (e e₁ e₂ : ℕ) :
     groupLawCoeff c e e₁ e₂ = (lawPolynomial c ^ e).coeff (Finsupp.single 0 e₁ + Finsupp.single 1 e₂) := rfl
 
 theorem eq_single_zero_add_single_one (d : Fin 2 →₀ ℕ) : d = Finsupp.single 0 (d 0) + Finsupp.single 1 (d 1) := by
   ext i; fin_cases i <;> simp
 
+omit [IsUltrametricDist Ω] in
 theorem one_le_add_of_mem_support_lawPolynomial (c : Ω) {d : Fin 2 →₀ ℕ} (hd : d ∈ (lawPolynomial c).support) : 1 ≤ d 0 + d 1 := by
   by_contra h
   have h0 : d = 0 := by
@@ -61,11 +63,13 @@ theorem coeffNormLeOne_add {p q : MvPolynomial (Fin 2) Ω} (hp : CoeffNormLeOne 
   rw [MvPolynomial.coeff_add_apply]
   exact (IsUltrametricDist.nnNorm_add_le_max _ _).trans (max_le (hp d) (hq d))
 
+omit [IsUltrametricDist Ω] in
 theorem coeffNormLeOne_X (i : Fin 2) : CoeffNormLeOne (X i : MvPolynomial (Fin 2) Ω) := fun d => by
   classical
   rw [MvPolynomial.coeff_X]
   split_ifs <;> simp
 
+omit [IsUltrametricDist Ω] in
 theorem coeffNormLeOne_C {c : Ω} (hc : ‖c‖₊ ≤ 1) : CoeffNormLeOne (C c : MvPolynomial (Fin 2) Ω) := fun d => by
   classical
   rw [MvPolynomial.coeff_C]
@@ -87,6 +91,7 @@ theorem nnnorm_groupLawCoeff_le_one {c : Ω} (hc : ‖c‖₊ ≤ 1) (e e₁ e�
   refine coeffNormLeOne_pow ?_ e _
   exact coeffNormLeOne_add (coeffNormLeOne_add (coeffNormLeOne_X 0) (coeffNormLeOne_X 1)) (coeffNormLeOne_mul (coeffNormLeOne_mul (coeffNormLeOne_C hc) (coeffNormLeOne_X 0)) (coeffNormLeOne_X 1))
 
+omit [IsUltrametricDist Ω] in
 theorem eval₂_lawPolynomial_pow (c Y X : Ω) (n : ℕ) :
     eval₂ (RingHom.id Ω) ![Y, X] (lawPolynomial c ^ n) = (Y + X + c * Y * X) ^ n := by
   simp [lawPolynomial]

@@ -11,10 +11,12 @@ namespace Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModifi
 
 variable (p : Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.CohenPowerSeriesBase.{u}) [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))]
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] in
 theorem residueImageIntegrallyClosedOffBoundary_of_imagePointNormalOffBoundary (h : ImagePointNormalOffBoundary.{u} p) : ResidueImageIntegrallyClosedOffBoundary.{u} p := by
   intro K _ _ _ F hF m D hD O hO KH _ _ _ ρ hρ R hR h1 hRO x hx
   exact h K F hF D hD O hO KH ρ hρ R hR h1 hRO x hx
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] in
 theorem residueImageNormalOverBoundary : ResidueImageNormalOverBoundary.{u} p := by
   intro K _ _ _ F hF m D hDD W hW O hO KH _ _ _ ρ hρ R hRW hRO _ hsnc
   obtain ⟨hWv, -, -, hπQ, -, hiff⟩ := (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.NormalizedBlowupProperties.blowupModelProperties p).var hW

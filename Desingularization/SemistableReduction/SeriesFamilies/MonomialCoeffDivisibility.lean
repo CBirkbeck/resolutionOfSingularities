@@ -40,6 +40,7 @@ end
 section
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k] {K K' : Type u} [Field K] [Algebra k K] [Field K'] [Algebra k K']
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_coeff_expand_eq_mul_of_ne_zero (hLogChartBallPresProps : LogChartBallPresentationProperties k) (i : K →ₐ[k] K') {T : K'} (π : Desingularization.LogRegularModels.IdealSheaf k K) {y : Subalgebra k K}
     (hPt : IsPoint y) (hπ : π y ⊆ y) (hne : ∃ f ∈ π y, f ≠ 0) {z : Subalgebra k K'} (hle : y.map i ≤ z) (hT : T ∈ z)
     {p : LocalPresentation k K'} (hp : IsBallPresentation i π y ![T] T p) {n₁ u₁ : K} (hn : n₁ ∈ Desingularization.LogRegularModels.monomials π y) (hu : u₁ ∈ y)
@@ -54,6 +55,7 @@ theorem exists_coeff_expand_eq_mul_of_ne_zero (hLogChartBallPresProps : LogChart
   refine ⟨T ^ m * i r, z.mul_mem (z.pow_mem hT m) (hle ⟨r, hr, rfl⟩), ?_⟩
   rw [hm, pow_succ, map_mul]; ring
 
+omit [Desingularization.PerfectBaseField k] in
 theorem coeff_subst_mem_of_hasZeroConstantCoeffIn (hLogChartBallPresProps : LogChartBallPresentationProperties k) {N N' : ℕ} {z : Subalgebra k K'} {c : Fin N → MvPowerSeries (Fin N') K'}
     (hc : HasZeroConstantCoeffIn (z : Set K') c) (S : Submodule z K') {F : MvPowerSeries (Fin N) K'}
     (hF : ∀ d, d ≠ 0 → coeff d F ∈ S) (d' : Fin N' →₀ ℕ) (hd' : d' ≠ 0) : coeff d' (subst c F) ∈ S := by

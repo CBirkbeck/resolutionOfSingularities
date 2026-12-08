@@ -5,6 +5,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension
 universe u
 variable {k K : Type u} [CommRing k] [IsNoetherianRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [IsNoetherianRing k] [FaithfulSMul k K] in
 theorem away_le_of_isUnitIn {A R : Subalgebra k K} (hAR : A ≤ R) {s : K} (hs : IsUnitIn R s) : away A s ≤ R := by
   unfold away
   rw [Algebra.adjoin_le_iff]
@@ -39,6 +40,7 @@ theorem not_mem_comapMaximalIdeal_iff {R : Subalgebra k K} [IsLocalRing R] {S : 
     by_contra h''
     exact h' ⟨h x, h''⟩, fun h' h'' => h''.2 h'⟩
 
+omit [IsNoetherianRing k] [FaithfulSMul k K] in
 theorem unitMonomial_mem_nonUnitsIn {π : IdealSheaf k K} {R : Subalgebra k K} (C : LogCoordinates R (π R)) {q : Fin C.r → ℤ} (hq : q ∈ C.Q)
     (hq0 : q ≠ 0) : unitMonomial C.e q ∈ nonUnitsIn R := by
   refine ⟨C.mem q hq, fun hu => hq0 ?_⟩

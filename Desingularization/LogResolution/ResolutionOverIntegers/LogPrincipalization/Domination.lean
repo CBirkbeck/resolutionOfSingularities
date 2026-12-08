@@ -11,6 +11,7 @@ namespace LocalPoints
 section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem mem_spec_self (A : Subalgebra k K) [IsLocalRing A] : A ∈ spec A := by
   refine ⟨IsLocalRing.maximalIdeal A, inferInstance, le_antisymm ?_ ?_⟩
   · intro a ha
@@ -27,6 +28,7 @@ theorem mem_spec_self (A : Subalgebra k K) [IsLocalRing A] : A ∈ spec A := by
       rw [inv_eq_of_mul_eq_one_right h1]
       exact (↑u⁻¹ : A).2
 
+omit [FaithfulSMul k K] in
 theorem isLocalRing_of_mem_spec_self (O : Subalgebra k K) (h : O ∈ spec O) : IsLocalRing O := by
   obtain ⟨p, hp, hO⟩ := h
   have hunit : ∀ b : O, b ∉ p → IsUnit b := by
@@ -51,10 +53,12 @@ theorem isLocalRing_of_mem_spec_self (O : Subalgebra k K) (h : O ∈ spec O) : I
     intro hu
     exact hp.ne_top (Ideal.eq_top_of_isUnit_mem p hab hu)
 
+omit [FaithfulSMul k K] in
 theorem dominates_trans {A B C : Subalgebra k K} (h1 : Dominates C B) (h2 : Dominates B A) :
     Dominates C A :=
   ⟨h2.1.trans h1.1, h2.2.trans h1.2⟩
 
+omit [FaithfulSMul k K] in
 theorem exists_valuationSubalgebra_dominates (O : Subalgebra k K) [IsLocalRing O] :
     ∃ V : Subalgebra k K, (∀ z : K, z ∈ V ∨ z⁻¹ ∈ V) ∧ Dominates V O := by
   let L : LocalSubring K := @LocalSubring.mk K _ O.toSubring (inferInstanceAs (IsLocalRing O))

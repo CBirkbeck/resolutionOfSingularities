@@ -12,6 +12,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.S
 section
 variable {Λ K : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [FaithfulSMul Λ K] {j : ℕ} (F : EquivariantBoundaryVariety Λ K j)
 
+omit [FaithfulSMul Λ K] in
 theorem dominates_trans {A B C : Subalgebra Λ K} (h1 : Dominates A B) (h2 : Dominates B C) : Dominates A C :=
   ⟨h2.1.trans h1.1, h2.2.trans h1.2⟩
 

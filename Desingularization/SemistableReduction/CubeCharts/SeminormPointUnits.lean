@@ -8,12 +8,15 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k] {K : Type u} [Field K] [Algebra k K]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isUnitIn_mul {R : Subalgebra k K} {f g : K} (hf : Desingularization.LogRegularModels.IsUnitIn R f) (hg : Desingularization.LogRegularModels.IsUnitIn R g) : Desingularization.LogRegularModels.IsUnitIn R (f * g) :=
   ⟨R.mul_mem hf.1 hg.1, mul_ne_zero hf.2.1 hg.2.1, by rw [mul_inv]; exact R.mul_mem hf.2.2 hg.2.2⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isUnitIn_inv {R : Subalgebra k K} {f : K} (hf : Desingularization.LogRegularModels.IsUnitIn R f) : Desingularization.LogRegularModels.IsUnitIn R f⁻¹ :=
   ⟨hf.2.2, inv_ne_zero hf.2.1, by rw [inv_inv]; exact hf.1⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isUnitIn_one (R : Subalgebra k K) : Desingularization.LogRegularModels.IsUnitIn R 1 :=
   ⟨R.one_mem, one_ne_zero, by rw [inv_one]; exact R.one_mem⟩
 
@@ -36,10 +39,12 @@ theorem isUnitIn_div {R : Subalgebra k K} {f g : K} (hf : Desingularization.LogR
   rw [div_eq_mul_inv]
   exact isUnitIn_mul hf (isUnitIn_inv hg)
 
+omit [Desingularization.PerfectBaseField k] in
 theorem toFun_mul (w : Desingularization.LogRegularModels.SeminormPoint k K) {f g : K} (hf : Desingularization.LogRegularModels.IsUnitIn w.R f) (hg : Desingularization.LogRegularModels.IsUnitIn w.R g) :
     w.v (f * g) = w.v f * w.v g :=
   w.mul f hf.1 g hg.1
 
+omit [Desingularization.PerfectBaseField k] in
 theorem toFun_pos (w : Desingularization.LogRegularModels.SeminormPoint k K) {f : K} (hf : Desingularization.LogRegularModels.IsUnitIn w.R f) : 0 < w.v f := by
   rcases (w.nonneg f).lt_or_eq with h | h
   · exact h
@@ -124,6 +129,7 @@ theorem mem_of_hasCenter_of_toFun_le_one {w : Desingularization.LogRegularModels
     have := hu.2.2
     rwa [inv_inv] at this
 
+omit [Desingularization.PerfectBaseField k] in
 theorem movesVisibly_of_le {σ : Type} {R R' : Subalgebra k K} (h : R ≤ R') {M : Set K}
     {τ : K → MvPowerSeries σ K}
     (hv : MovesVisibly R M τ) : MovesVisibly R' M τ := by

@@ -7,6 +7,7 @@ open Desingularization.LogResolution.LocalMonomialization Desingularization.LogR
 namespace RingAlphaBetaBallCriterion
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 
+omit [IsUltrametricDist Ω] in
 theorem summable_mul_pow_of_norm_le_geometric [CompleteSpace Ω] (s : ℕ → Ω) (K r : ℝ) (hr0 : 0 ≤ r) (hr : r < 1)
     (hs : ∀ e, ‖s e‖ ≤ K * r ^ e) (c : Ω) (hc : ‖c‖ ≤ 1) : Summable (fun e => s e * c ^ e) := by
   refine Summable.of_norm_bounded (g := fun e => K * r ^ e)

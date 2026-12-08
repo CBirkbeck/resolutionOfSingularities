@@ -162,8 +162,10 @@ noncomputable def newtonIterate : ℕ → σ → MvPowerSeries σ R
 
 noncomputable def formalInverse (m : σ) : MvPowerSeries σ R := fun K => newtonIterate E A B (K.degree + 1) m K
 
+omit [Fintype σ] [DecidableEq σ] in
 lemma coeff_eq_apply (f : MvPowerSeries σ R) (K : σ →₀ ℕ) : coeff K f = f K := rfl
 
+omit [DecidableEq σ] in
 lemma formalInverse_apply (m : σ) (K : σ →₀ ℕ) : formalInverse E A B m K = newtonIterate E A B (K.degree + 1) m K := rfl
 
 lemma coeff_formalInverse (m : σ) (K : σ →₀ ℕ) :
@@ -189,6 +191,7 @@ lemma coeff_nonlinearPart_eq_zero_of_degree_lt_two (m : σ) (J : σ →₀ ℕ) 
     intro h; exact hb (Finsupp.single_left_injective one_ne_zero h).symm
   · simp
 
+omit [DecidableEq σ] in
 lemma constantCoeff_nonlinearPart (m : σ) : constantCoeff (nonlinearPart E A m) = 0 := by
   simp [nonlinearPart, hE0, map_sum]
 

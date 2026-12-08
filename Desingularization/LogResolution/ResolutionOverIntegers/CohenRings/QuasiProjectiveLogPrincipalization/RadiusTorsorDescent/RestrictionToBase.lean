@@ -219,6 +219,7 @@ variable {κ : Type u} [Field κ] [CharP κ p] {red : k →+* κ} {eb : ℕ} {sb
 variable {V : Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.PerfectCompleteValuation p O} {B : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.SncBase k K} (T : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.CubeTower B.F)
 variable [Fact (BoundaryContainsParameters B.F tt)]
 
+omit [Fact (BoundaryContainsParameters B.F tt)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.RestrictionToBase.liesOver_restrictToBase {n : ℕ} {P₁ : UntiltPoint V k (T.Kf n) tt} {P₀ : UntiltPoint V k (T.Kf 0) tt} {g : LocalSeminorm k (T.Kf n)}
     (ho : P₁.LiesOver g) (hr : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.UntiltRestrictsTo (baseEmbedding T n) P₁ P₀) : P₀.LiesOver (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.StablePrincipalization.restrictToBase T n g) := by
   obtain ⟨h1, h2⟩ := restrictToBase_point_and_toFun T n g

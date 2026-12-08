@@ -12,9 +12,11 @@ noncomputable def mapCoeffsLinear {K' : Subfield H} (π : H →ₗ[K'] K') (d : 
 
 variable {K' : Subfield H} (π : H →ₗ[K'] K')
 
+omit [IsUltrametricDist H] [CompleteSpace H] in
 lemma coeff_mapCoeffsLinear (d : MvPowerSeries (Fin m) H) (I : Fin m →₀ ℕ) :
     coeff I (mapCoeffsLinear π d) = ((π (coeff I d) : K') : H) := rfl
 
+omit [IsUltrametricDist H] [CompleteSpace H] in
 lemma isRestricted_mapCoeffsLinear (hπ : ∀ x, ‖π x‖ ≤ ‖x‖) {d : MvPowerSeries (Fin m) H} (hd : Desingularization.NonarchimedeanAnalysis.IsRestricted d) :
     Desingularization.NonarchimedeanAnalysis.IsRestricted (mapCoeffsLinear π d) := by
   intro ε hε
@@ -63,6 +65,7 @@ lemma mapCoeffsLinear_eq_self (hπ1 : ∀ c : K', π c = c) (U : MvPowerSeries (
   have := hπ1 ⟨_, hU I⟩
   exact congrArg Subtype.val this
 
+omit [IsUltrametricDist H] [CompleteSpace H] in
 lemma isRestricted_coe_mvPolynomial (V : MvPolynomial (Fin m) H) : Desingularization.NonarchimedeanAnalysis.IsRestricted (V : MvPowerSeries (Fin m) H) := by
   intro ε hε
   refine V.support.finite_toSet.subset fun I hI => ?_
@@ -84,6 +87,7 @@ end
 section
 variable {H : Type u} [NormedField H] [IsUltrametricDist H] [CompleteSpace H] {m : ℕ}
 
+omit [CompleteSpace H] in
 lemma exists_eq_eval_div_eval_of_mem_adjoinVariables {K' : Subfield H} {w : Fin m → H} {x : H} (hx : x ∈ DeckTransformations.adjoinVariables K' w) :
     ∃ U V : MvPolynomial (Fin m) H, (∀ I, U.coeff I ∈ K') ∧ (∀ I, V.coeff I ∈ K') ∧
       MvPolynomial.eval w V ≠ 0 ∧ x = MvPolynomial.eval w U / MvPolynomial.eval w V := by

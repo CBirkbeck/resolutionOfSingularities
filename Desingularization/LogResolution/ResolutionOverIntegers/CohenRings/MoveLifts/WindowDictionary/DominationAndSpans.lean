@@ -53,6 +53,7 @@ end
 section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem localSeminorm_apply_zero (w : LocalSeminorm k K) : w.v 0 = 0 := (w.supp 0 (zero_mem _)).2 fun hu => hu.2.1 rfl
 
 theorem mem_and_toFun_eq_zero_of_mem_spanIn {w : LocalSeminorm k K} {R : Subalgebra k K} (hc : w.IsCentredAt R) {S : Set K} (hS : S ⊆ R)

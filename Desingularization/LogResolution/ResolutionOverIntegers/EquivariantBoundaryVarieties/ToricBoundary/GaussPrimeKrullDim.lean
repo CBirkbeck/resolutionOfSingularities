@@ -37,6 +37,7 @@ variable (R : Subalgebra k K) [IsLocalRing R]
 
 noncomputable abbrev gaussPrime : Ideal (MvPolynomial (Fin j) R) := (maximalIdeal R).map C
 
+omit [FaithfulSMul k K] in
 theorem mem_gaussPrime_iff {b : MvPolynomial (Fin j) R} : b ∈ gaussPrime (j := j) R ↔ reduction R b = 0 := by
   rw [gaussPrime, map_C_maximalIdeal_eq_ker_map_residue, RingHom.mem_ker]; rfl
 

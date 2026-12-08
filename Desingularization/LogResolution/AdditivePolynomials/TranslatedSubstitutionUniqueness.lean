@@ -53,6 +53,7 @@ theorem eq_zero_of_evalTsum_eq_constantCoeff {g : Fin j → Desingularization.No
   rw [le_div_iff₀ hc0] at hle
   nlinarith
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma formalPartialDeriv_C (b : Fin j) (c : P) : Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b (C c : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = 0 := by
   ext K
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_formalPartialDeriv, coeff_C, ite_eq_right, mul_zero, map_zero]

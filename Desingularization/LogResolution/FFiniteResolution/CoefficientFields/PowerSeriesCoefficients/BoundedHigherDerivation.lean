@@ -269,12 +269,15 @@ noncomputable def coordinates (S : CoordinateChart p w κ l) : Fin (Desingulariz
 
 def chartRingInclusion (S : CoordinateChart p w κ l) : S.S →+* Ω := (l.val : l →ₐ[κ] Ω).toRingHom.comp (S.S.val : S.S →ₐ[κ] l).toRingHom
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem chartRingInclusion_apply (S : CoordinateChart p w κ l) (a : S.S) : chartRingInclusion S a = ((a : l) : Ω) := rfl
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem chartRingInclusion_injective (S : CoordinateChart p w κ l) : Function.Injective (chartRingInclusion S) := by
   intro a b h
   exact Subtype.ext (Subtype.ext h)
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem mem_ambientSubring_iff (S : CoordinateChart p w κ l) (x : Ω) : x ∈ S.ambientSubring p w ↔ ∃ a, chartRingInclusion S a = x := by
   unfold CoordinateChart.ambientSubring
   rw [Subalgebra.mem_toSubring, Subalgebra.mem_map]
@@ -284,6 +287,7 @@ theorem mem_ambientSubring_iff (S : CoordinateChart p w κ l) (x : Ω) : x ∈ S
 
 theorem chartRingInclusion_mem (S : CoordinateChart p w κ l) (a : S.S) : chartRingInclusion S a ∈ S.ambientSubring p w := (mem_ambientSubring_iff S _).2 ⟨a, rfl⟩
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem absoluteCoords_eq_chartRingInclusion (S : CoordinateChart p w κ l) (k : Fin (Desingularization.rationalRank (Desingularization.restrict w l) + S.c + S.s)) :
     S.absoluteCoords p w k = chartRingInclusion S (coordinates S k) := by
   refine Fin.addCases (fun i => ?_) (fun i => ?_) k
@@ -378,6 +382,7 @@ theorem hasseDerivAlong_coordinates (j : ℕ) (hj : 1 ≤ j) (k : Fin (Desingula
     · exact hk ⟨h1.symm, h2⟩
     · omega
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem isFractionRing_and_valuation_le_one : IsFractionRing S.S l ∧ ∀ x : S.S, Desingularization.restrict w l (x : l) ≤ 1 := by
   obtain ⟨_, _, h1, h2, -⟩ := S.regm
   exact ⟨h1, h2⟩
@@ -397,6 +402,7 @@ variable (S : CoordinateChart p w κ l) (h : IsCoordPBasis p w S)
 
 noncomputable def coordinatesInField (k : Fin (Desingularization.rationalRank (Desingularization.restrict w l) + S.c + S.s)) : l := algebraMap S.S l (coordinates S k)
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem algebraMap_pMonomial_coordinates (I : Fin (Desingularization.rationalRank (Desingularization.restrict w l) + S.c + S.s) → Fin p) :
     algebraMap S.S l (PBasisAndFrobeniusFiniteness.pMonomial p (coordinates S) I) = PBasisAndFrobeniusFiniteness.pMonomial p (coordinatesInField S) I := by
   simp only [PBasisAndFrobeniusFiniteness.pMonomial, map_prod, map_pow, coordinatesInField]
@@ -529,14 +535,17 @@ theorem isBoundedHigherDerivation_scaledHasseOperator {r0 : ℝ≥0} (hr0 : 0 < 
           gcongr; exact pow_le_one₀ (by positivity) hc1
       _ ≤ w (chartRingInclusion S a) := by rw [one_mul]; exact hb a j
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem absoluteCoords_castAdd_castAdd (i : Fin (Desingularization.rationalRank (Desingularization.restrict w l))) :
     S.absoluteCoords p w (Fin.castAdd S.s (Fin.castAdd S.c i)) = S.boundary p w i := by
   simp [CoordinateChart.absoluteCoords]
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem absoluteCoords_castAdd_natAdd (i : Fin S.c) :
     S.absoluteCoords p w (Fin.castAdd S.s (Fin.natAdd _ i)) = ((S.y i : S.S) : Ω) := by
   simp [CoordinateChart.absoluteCoords]
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem absoluteCoords_natAdd (i : Fin S.s) :
     S.absoluteCoords p w (Fin.natAdd _ i) = ((S.W i : S.S) : Ω) := by
   simp [CoordinateChart.absoluteCoords]

@@ -195,6 +195,7 @@ end
 section
 variable {k K K' : Type u} [Field k] [Field K] [Algebra k K] [Field K'] [Algebra k K'] {ι : Type} [Fintype ι]
 
+omit [Fintype ι] in
 theorem apply_zpow_eq_C_of_apply_eq_C (αT : FractionRing (MvPolynomial ι K') →+* MvPowerSeries Unit (FractionRing (MvPolynomial ι K')))
     (x : FractionRing (MvPolynomial ι K')) (hx : αT x = C x) (n : ℤ) : αT (x ^ n) = C (x ^ n) := by
   have hinv : ∀ y, αT y = C y → αT y⁻¹ = C y⁻¹ := by

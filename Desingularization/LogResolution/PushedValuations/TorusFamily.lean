@@ -86,6 +86,7 @@ theorem mem_henselizationOver_of_isTorusAction {L : IntermediateField k Ω} {m N
   have h := mapsTo_adjoinTuple_of_isTorusAction hGa hg f ((le_sup_left : adjoinTuple L bv ≤ adjoinTuple (adjoinTuple L bv) a) hf)
   exact ⟨GaussTupleAppend.mem_henselizationOver_of_mem h.1, GaussTupleAppend.mem_henselizationOver_of_mem h.2⟩
 
+omit [IsUltrametricDist Ω] in
 theorem exists_norm_sub_le_lt_one_of_isTorusAction {L : IntermediateField k Ω} {z : Set Ω} {N : ℕ} {a : Fin N → Ω} {g : Ω ≃ₐ[k] Ω}
     (hg : IsTorusAction (L : Set Ω) z a g) (hκ : ∀ c ∈ κg, c ∈ L) : ∃ ρ : ℝ, ρ < 1 ∧ ∀ c ∈ κg, ‖g c - c‖ ≤ ρ :=
   ⟨0, zero_lt_one, fun c hc => by rw [hg.2.2.1 c (hκ c hc), sub_self, norm_zero]⟩

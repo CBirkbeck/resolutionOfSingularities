@@ -11,14 +11,20 @@ abbrev StableIdeal (A : LocalizedFrame k) : Type u := {J : IdealSheaf k A.K // A
 noncomputable def logNorm (J : StableRationalIdeal A) (w : NormalizedTube A) : ℝ := Real.log (A.idealNorm J.1.1 w.1) / J.1.2
 def dominatedLocus (s : StableIdeal A) (J : StableRationalIdeal A) : Set (NormalizedTube A) := {w | A.IsDominatedAt s.1 J.1.1 w.1}
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isAdmissibleIdeal_stableRationalIdeal (J : StableRationalIdeal A) : A.F.IsAdmissibleIdeal A.space J.1.1 := J.2.1.1
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isAdmissibleIdeal_stableIdeal (s : StableIdeal A) : A.F.IsAdmissibleIdeal A.space s.1 := s.2.1
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem stableRationalIdeal_exponent_pos (J : StableRationalIdeal A) : (0 : ℝ) < J.1.2 := Nat.cast_pos.2 J.2.2
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStable_powIdeal (C : OrderCalculus k) {a : IdealSheaf k A.K} (h : A.IsStable a) (n : ℕ) : A.IsStable (powIdeal a n) :=
   ((C.see.st A).2.2 a a h h).2.2 n
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStable_mulIdeal (C : OrderCalculus k) {a b : IdealSheaf k A.K} (ha : A.IsStable a) (hb : A.IsStable b) : A.IsStable (mulIdeal a b) :=
   ((C.see.st A).2.2 a b ha hb).1
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStable_addIdeal (C : OrderCalculus k) {a b : IdealSheaf k A.K} (ha : A.IsStable a) (hb : A.IsStable b) : A.IsStable (addIdeal a b) :=
   ((C.see.st A).2.2 a b ha hb).2.1
 
@@ -47,6 +53,7 @@ theorem logNorm_rationalIdealOne (w : NormalizedTube A) : logNorm (rationalIdeal
   show Real.log (A.idealNorm A.oneIdeal w.1) / ((1 : ℕ) : ℝ) = 0
   rw [idealNorm_oneIdeal L w.2.1 (isAdmissibleIdeal_stableRationalIdeal (rationalIdealOne C)).1]; simp
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem logNorm_rationalIdealBoundary (w : NormalizedTube A) : logNorm (rationalIdealBoundary C) w = -1 := by
   show Real.log (A.idealNorm A.F.π w.1) / ((1 : ℕ) : ℝ) = -1
   rw [show A.idealNorm A.F.π w.1 = Real.exp (-1) from w.2.2, Real.log_exp]; simp
@@ -113,6 +120,7 @@ theorem dominatedLocus_one_subset_toRationalIdeal (s : StableIdeal A) : dominate
 theorem dominatedLocus_one_subset_boundary (s : StableIdeal A) : dominatedLocus s (rationalIdealOne C) ⊆ dominatedLocus s (rationalIdealBoundary C) := fun w h =>
   ((C.see.ops A s.1 A.oneIdeal A.oneIdeal (isAdmissibleIdeal_stableIdeal s) (isAdmissibleIdeal_stableRationalIdeal (rationalIdealOne C)) (isAdmissibleIdeal_stableRationalIdeal (rationalIdealOne C)) w.1 w.2.1).2.2.2.2.2 (isLogRegularAtCenter_of_mem_dominatedLocus_one L C h)).2
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem dominatedLocus_trans (t s : StableIdeal A) (J : StableRationalIdeal A) : dominatedLocus t (toRationalIdeal s) ∩ dominatedLocus s J ⊆ dominatedLocus t J := fun w h =>
   C.see.trans A t.1 s.1 J.1.1 t.2 s.2 J.2.1 w.1 w.2.1 h.1 h.2
 

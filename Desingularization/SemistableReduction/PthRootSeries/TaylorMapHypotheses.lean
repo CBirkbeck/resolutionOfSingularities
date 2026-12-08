@@ -25,9 +25,11 @@ lemma smul_integers_eq_coe_smul (r : integers P) (x : Desingularization.Nonarchi
     MvPowerSeries.algebraMap_apply]
   rfl
 
+omit [IsUltrametricDist P] in
 lemma coeffsNormLeOne_X (m : Fin j) : CoeffsNormLeOne (X m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := fun I => by
   rw [coeff_X]; split_ifs <;> simp
 
+omit [IsUltrametricDist P] in
 lemma coeffsNormLeOne_C {a : P} (ha : ‖a‖ ≤ 1) : CoeffsNormLeOne (C a : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := fun I => by
   rw [coeff_C]; split_ifs <;> simp [ha]
 
@@ -52,6 +54,7 @@ section
 variable {p : ℕ} [Fact p.Prime] [CharP P p] {β : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P}
   {T : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P →ₐ[P] MvPowerSeries (Fin j) (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)}
 
+omit [Fact (Nat.Prime p)] [CharP P p] in
 lemma isIntegralInLevel_of_isIntegralCoordinateSystem {i : Fin j} {N : ℕ} {c : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hc : IsIntegralCoordinateSystem T i p N c) (m : Fin j) :
     IsIntegralInLevel T i p N (c m) := by
   have := hc.2.1 (X m) (coeffsNormLeOne_X m)

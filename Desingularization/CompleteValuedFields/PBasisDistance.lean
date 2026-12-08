@@ -11,6 +11,7 @@ variable {p j : ℕ} [Fact p.Prime] {P : Type u} [NormedField P] [IsUltrametricD
   [PerfectRing P p] {G : GaussField p j P} {β : Fin j → G.O} {m₀ r : ℕ}
   {M : Matrix (Fin m₀) (Fin m₀) G.E} {b : Fin r → G.E} {s : ℝ}
 
+omit [Fact (Nat.Prime p)] [IsUltrametricDist P] [CharP P p] [PerfectRing P p] in
 lemma isAdmissiblePair_refl {H : Type u} [NormedField H] (hM : M.det ≠ 0) (hs : 0 < s) (S : G.E →+* H)
     (hS : ∀ x, ‖S x‖ = ‖x‖) : IsAdmissiblePair G β M b s S S := by
   have hd : (M.map S).det ≠ 0 := by
@@ -26,13 +27,16 @@ lemma isAdmissiblePair_refl {H : Type u} [NormedField H] (hM : M.det ≠ 0) (hs 
 noncomputable def pBasisDist [Nonempty (Fin j)] {H : Type u} [NormedField H] (A B : G.E →+* H) : ℝ :=
   Finset.univ.sup' Finset.univ_nonempty fun m => ‖B (G.ψ (G.u m)) - A (G.ψ (G.u m))‖
 
+omit [Fact (Nat.Prime p)] [IsUltrametricDist P] [CharP P p] [PerfectRing P p] in
 lemma norm_sub_le_pBasisDist [Nonempty (Fin j)] {H : Type u} [NormedField H] (A B : G.E →+* H) (m : Fin j) :
     ‖B (G.ψ (G.u m)) - A (G.ψ (G.u m))‖ ≤ pBasisDist A B :=
   Finset.le_sup' (fun m => ‖B (G.ψ (G.u m)) - A (G.ψ (G.u m))‖) (Finset.mem_univ m)
 
+omit [Fact (Nat.Prime p)] [IsUltrametricDist P] [CharP P p] [PerfectRing P p] in
 lemma pBasisDist_comm [Nonempty (Fin j)] {H : Type u} [NormedField H] (A B : G.E →+* H) : pBasisDist A B = pBasisDist B A := by
   simp only [pBasisDist]; congr 1; funext m; rw [norm_sub_rev]
 
+omit [Fact (Nat.Prime p)] [IsUltrametricDist P] [CharP P p] [PerfectRing P p] in
 lemma pBasisDist_lt [Nonempty (Fin j)] {H : Type u} [NormedField H] {A B : G.E →+* H} {c : ℝ}
     (h : ∀ m, ‖B (G.ψ (G.u m)) - A (G.ψ (G.u m))‖ < c) : pBasisDist A B < c :=
   (Finset.sup'_lt_iff _).mpr fun m _ => h m
@@ -46,6 +50,7 @@ lemma eq_of_pBasisDist_nonpos [Nonempty (Fin j)] {H : Type u} [NormedField H] [I
   have := (norm_sub_le_pBasisDist A B m).trans h0
   exact (sub_eq_zero.mp (norm_le_zero_iff.mp this))
 
+omit [Fact (Nat.Prime p)] [IsUltrametricDist P] [CharP P p] [PerfectRing P p] in
 lemma exists_norm_eq_embedding_algebraMap (hon : ∀ r : ℝ, 0 ≤ r → ∃ c : P, ‖c‖ = r) {r : ℝ} (hr : 0 ≤ r) :
     ∃ π : G.E, ‖π‖ = r ∧ ∃ c : P, π = G.ψ (algebraMap P G.O c) := by
   obtain ⟨c, hc⟩ := hon r hr
@@ -102,11 +107,13 @@ lemma eq_apply_coordinate_of_pBasisDist_minimal [Nonempty (Fin j)] {Q : Type u} 
 
 lemma norm_subfield_coe {Q : Type u} [NormedField Q] (L : Subfield Q) (x : L) : ‖x‖ = ‖(x : Q)‖ := rfl
 
+omit [Fact (Nat.Prime p)] in
 lemma isOrthonormalPBasis_congr_subfield {Q : Type u} [NormedField Q] {L1 L2 : Subfield Q} (h : L1 = L2) {u : Fin j → Q}
     (hu1 : ∀ m, u m ∈ L1) (hu2 : ∀ m, u m ∈ L2)
     (h1 : IsOrthonormalPBasis p fun m => (⟨u m, hu1 m⟩ : L1)) : IsOrthonormalPBasis p fun m => (⟨u m, hu2 m⟩ : L2) := by
   subst h; exact h1
 
+omit [Fact (Nat.Prime p)] [IsUltrametricDist P] [CharP P p] [PerfectRing P p] in
 lemma isAdmissiblePair_of_comp_isometry_eq {H H' : Type u} [NormedField H] [NormedField H'] (σ : H →+* H')
     (hσ : ∀ x, ‖σ x‖ = ‖x‖) (hM : M.det ≠ 0) {S T : G.E →+* H} {S' T' : G.E →+* H'}
     (h : IsAdmissiblePair G β M b s S' T') (e1 : σ.comp S = S') (e2 : σ.comp T = T') : IsAdmissiblePair G β M b s S T := by

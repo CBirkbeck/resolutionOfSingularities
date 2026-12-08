@@ -74,6 +74,7 @@ theorem sup_adjoin_subset_closure_union (L : IntermediateField k κ) (B : Set κ
       exact (algebraicMatroid k κ).subset_closure _ (subset_univ _) (Or.inr hx)
   exact this
 
+omit [Field κ] in
 theorem isRkFinite_range [Finite J] (M : Matroid κ) (a : J → κ) : M.IsRkFinite (range a) :=
   Matroid.isRkFinite_of_finite _ (finite_range a)
 

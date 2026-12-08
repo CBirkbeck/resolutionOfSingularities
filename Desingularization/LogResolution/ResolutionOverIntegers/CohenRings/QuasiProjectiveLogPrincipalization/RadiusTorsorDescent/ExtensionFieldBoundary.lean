@@ -53,6 +53,7 @@ variable {mm : ℕ} {tt : Fin mm → k}
 variable {B : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.SncBase k K} (T : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.CubeTower B.F)
 variable [Fact (BoundaryContainsParameters B.F tt)]
 
+omit [IsDomain k] [IsLocalRing k] [IsNoetherianRing k] [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] [FaithfulSMul k K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.RankZeroPieces.mapToExtensionField_mem_space {R : Subalgebra k K} (hR : R ∈ B.F.X) : mapToExtensionField (K' := T.Kf 0) R ∈ (T.X' 0).F.X := by
   rw [T.base_X]
   exact ⟨R, hR, rfl⟩

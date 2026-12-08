@@ -14,6 +14,7 @@ lemma eq_zero_of_sum_basisVarMonomial_mul_pow_eq_zero (hO : Desingularization.No
   have := norm_le_of_mem_closure_tateSubring_of_norm_sum_le hO hG hρ le_rfl (by rw [h0, norm_zero, zero_pow hp.out.ne_zero]) α
   exact norm_le_zero_iff.1 this
 
+omit [CharP E p] in
 lemma memTateAlgebra_basisVarMonomial (hw : ∀ k, ‖w k‖ ≤ 1) (α : (Fin j → Fin p) × (Fin m → Fin p)) : Desingularization.LogResolution.DeckTransformations.TateSubring.MemTateAlgebra K' w (basisVarMonomial u w α) := by
   unfold basisVarMonomial basisMonomial
   exact memTateAlgebra_mul hw (memTateAlgebra_prod hw _ _ fun i _ => memTateAlgebra_pow hw (memTateAlgebra_of_mem (u i).2) _)

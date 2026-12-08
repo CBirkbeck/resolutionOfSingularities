@@ -10,10 +10,14 @@ universe u
 section
 variable {k K : Type u} [Field k] [Field K] [Algebra k K] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω]
   [Algebra k Ω]
+omit [IsUltrametricDist Ω] in
 theorem mem_overPrimeSubfield {L : IntermediateField k Ω} {z : Ω} : z ∈ overPrimeSubfield L ↔ z ∈ L := Iff.rfl
+omit [IsUltrametricDist Ω] in
 theorem IsImageOf.eq_overPrimeSubfield_fieldRange {P : K →ₐ[k] Ω} {L : IntermediateField (PrimeField Ω) Ω} (h : IsImageOf P L) : L = overPrimeSubfield P.fieldRange :=
   IntermediateField.ext fun z => (h z).trans (AlgHom.mem_fieldRange (f := P)).symm
+omit [IsUltrametricDist Ω] in
 theorem isImageField_fieldRange (P : K →ₐ[k] Ω) : IsImageField P P.fieldRange := fun _ => AlgHom.mem_fieldRange
+omit [IsUltrametricDist Ω] in
 theorem adjoinTuple_overPrimeSubfield (L : IntermediateField k Ω) {N : ℕ} (a : Fin N → Ω) : adjoinTuple (overPrimeSubfield L) a = overPrimeSubfield (adjoinTuple L a) := by
   apply le_antisymm
   · refine sup_le (fun x hx => (le_sup_left : L ≤ adjoinTuple L a) hx) (IntermediateField.adjoin_le_iff.2 ?_)

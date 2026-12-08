@@ -34,11 +34,13 @@ noncomputable def closedRelationIdeal (ι : F →+* P) (x' : Fin M' → P) : Ide
 instance instIsClosedClosedRelationIdeal : IsClosed (closedRelationIdeal ι x' : Set (TateAlgebra (Fin M') F)) := by
   rw [closedRelationIdeal, Ideal.coe_closure]; exact isClosed_closure
 
+omit [CompleteSpace F] [IsUltrametricDist P] [CompleteSpace P] in
 lemma ofPolynomial_mem_closedRelationIdeal {Q : MvPolynomial (Fin M') F} (hQ : MvPolynomial.eval₂ ι x' Q = 0) :
     ofPolynomial Q ∈ closedRelationIdeal ι x' :=
   show ofPolynomial Q ∈ ((closedRelationIdeal ι x' : Ideal _) : Set (TateAlgebra (Fin M') F)) by
     rw [closedRelationIdeal, Ideal.coe_closure]; exact subset_closure (Ideal.subset_span ⟨Q, hQ, rfl⟩)
 
+omit [CompleteSpace F] in
 lemma eval_C_eq_ringHom_apply {R : Type u} [NormedCommRing R] [IsUltrametricDist R] {σ : Type} (φ : F →+* R)
     (w : σ → R) (c : F) : eval φ w (C c) = φ c := by
   have := eval_ofPolynomial (φ := φ) (w := w) (MvPolynomial.C c)
@@ -61,12 +63,14 @@ def RestrictedRelationsTransfer (ι : F →+* P) (x : Fin M → P) (G : Fin s �
       (∀ l, ‖MvPolynomial.eval₂ φ z (G l)‖ ≤ ε) →
       ∀ c : MvPowerSeries (Fin M) F, Desingularization.NonarchimedeanAnalysis.IsRestricted c → evalSeriesVia ι x c = 0 → evalSeriesVia φ z c = 0
 
+omit [CompleteSpace F] in
 lemma eval_ofPolynomial_eq_ofPolynomial_bind₁ (ℓ : Fin M → MvPolynomial (Fin M') F) (Q : MvPolynomial (Fin M) F) :
     eval C (fun a => ofPolynomial (ℓ a)) (ofPolynomial Q) = (ofPolynomial (MvPolynomial.bind₁ ℓ Q) : TateAlgebra (Fin M') F) := by
   rw [eval_ofPolynomial]
   change _ = MvPolynomial.eval₂Hom C tateAlgebraX (MvPolynomial.bind₁ ℓ Q)
   rw [MvPolynomial.eval₂Hom_bind₁]; rfl
 
+omit [IsUltrametricDist F] [CompleteSpace F] [IsUltrametricDist P] [CompleteSpace P] in
 lemma eval₂_bind₁_of_eval₂_eq (ℓ : Fin M → MvPolynomial (Fin M') F) (hℓ : ∀ a, MvPolynomial.eval₂ ι x' (ℓ a) = x a)
     (Q : MvPolynomial (Fin M) F) :
     MvPolynomial.eval₂ ι x' (MvPolynomial.bind₁ ℓ Q) = MvPolynomial.eval₂ ι x Q := by
@@ -107,6 +111,7 @@ lemma apply_eval_subst_eq_zero_of_restrictedRelationsTransfer (π : TateAlgebra 
   exact h
 
 set_option maxHeartbeats 1600000 in
+omit [CompleteSpace R] in
 lemma apply_eq_zero_of_eval_eq_zero (π : TateAlgebra (Fin M') F →+* R) (hπn : ∀ r, ‖π r‖ ≤ ‖r‖) (hπc : Continuous π)
     (hπJ : ∀ A, MvPolynomial.eval₂ ι x' A = 0 → π (ofPolynomial A) = 0)
     (hι : ∀ c, ‖ι c‖ ≤ ‖c‖) (hx : ∀ a, ‖x a‖ ≤ 1)

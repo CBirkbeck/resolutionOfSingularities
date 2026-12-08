@@ -11,6 +11,7 @@ variable {k Ω : Type u} [Field k] [NormedField Ω] [IsUltrametricDist Ω] [Alge
   {nA : ℕ} {ℓA : Fin nA → HenselianPointAction k (Desingularization.restrict (normValuation Ω) K) Ω 1} {e : ℕ} {Θ Θi : HenselianPointAction k (Desingularization.restrict (normValuation Ω) K) Ω e} {p : ℕ}
   [Desingularization.PerfectBaseField k] [CompleteSpace Ω] [IsAlgClosed Ω]
 
+omit [IsUltrametricDist Ω] [Desingularization.PerfectBaseField k] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem algHom_comp_inclusion_eq_comp {A : Type u} [CommRing A] [Algebra k A] {B₀ B S' : Subalgebra k Ω} (π : S' →ₐ[k] A)
     (h₁ : B₀ ≤ B) (h₂ : B ≤ S') (h : B₀ ≤ S') :
     π.comp (Subalgebra.inclusion h) = (π.comp (Subalgebra.inclusion h₂)).comp (Subalgebra.inclusion h₁) := by
@@ -23,6 +24,7 @@ theorem ringHom_comp_inclusion_comp_inclusion {L A : Type u} [Field L] [CommRing
   ext x
   rfl
 
+omit [Desingularization.PerfectBaseField k] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem productChartRing_le_of_coe_eq_henselization {C : MonomialChart (normValuation Ω) K} (S' : Subalgebra k Ω) (hS' : (S' : Set Ω) = localHenselization (normValuation Ω) (productChartRing C a)) :
     productChartRing C a ≤ S' := by
   intro x hx
@@ -30,6 +32,7 @@ theorem productChartRing_le_of_coe_eq_henselization {C : MonomialChart (normValu
   rw [hS']
   exact LocalHenselizationToricRefinement.mem_localHenselization_of_mem hx
 
+omit [Desingularization.PerfectBaseField k] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem ProductChartAtlas.pointRingHom_comp_inclusion_mem_centredPoints (S : ProductChartAtlas K a) {C : MonomialChart (normValuation Ω) K} (S' : Subalgebra k Ω) (hCS : productChartRing C a ≤ S') (π : S' →ₐ[k] Ω)
     (hπ : IsCentredPoint S' C.x π) : pointRingHom (S.sameElements_chartRing_productChartRing C) (π.comp (Subalgebra.inclusion hCS)) ∈ S.𝒜.centredPoints Ω (S.eA.symm C) :=
   (S.mem_centredPoints_iff_isCentredPoint_of_sameElements _ (S.sameElements_chartRing_productChartRing C) C.x (S.mem_monomialCoordinates_iff C) _).2 ⟨fun _ => hπ.1 _, fun l _ hg => hπ.2 l _ hg⟩
@@ -37,6 +40,7 @@ theorem ProductChartAtlas.pointRingHom_comp_inclusion_mem_centredPoints (S : Pro
 namespace ChartTowerData
 variable {S : ProductChartAtlas K a} {TH : ThetaPushAxioms k Ω p K a FF Θ Θi} {Lt : ExtendedLetters K a FF ℓA Θ Θi} (D : ChartTowerData S TH Lt)
 
+omit [Desingularization.PerfectBaseField k] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem chartIndex_isDominatedBy_of_isDominatedBy {C : MonomialChart (normValuation Ω) K} (hC : D.Ctop.IsDominatedBy C) {l : ℕ} (hl : l ≤ 31) : S.𝒜.le (D.j l) (S.eA.symm C) := by
   refine S.𝒜.le_trans _ _ _ (D.isDominatedBy_chartIndex_of_le hl) (S.atlas_isDominatedBy_of_isDominatedBy ?_)
   rw [S.eA.apply_symm_apply]

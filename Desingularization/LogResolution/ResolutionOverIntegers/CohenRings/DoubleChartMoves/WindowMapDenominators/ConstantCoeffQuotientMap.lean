@@ -94,6 +94,7 @@ noncomputable def constantCoeffQuotientMap {n : ℕ} (Φ : MvPowerSeries (Fin n)
     rw [RingHom.comp_apply, map_mul, Ideal.Quotient.eq_zero_iff_mem]
     exact Ideal.mul_mem_left _ _ (Ideal.mem_span_singleton_self _)
 
+omit [CharP O p] [PerfectRing O p] in
 theorem constantCoeffQuotientMap_mk {n : ℕ} (Φ g : MvPowerSeries (Fin n) (WittVector p O)) :
     constantCoeffQuotientMap Φ (Ideal.Quotient.mk _ g) = Ideal.Quotient.mk _ (constantCoeff g) := rfl
 
@@ -106,6 +107,7 @@ theorem exists_mk_eq_of_constantCoeffQuotientMap_eq {n : ℕ} {Φ : MvPowerSerie
   rw [Ideal.Quotient.eq, show g - C t * Φ - g = -(C t) * Φ by ring]
   exact Ideal.mul_mem_left _ _ (Ideal.mem_span_singleton_self _)
 
+omit [CharP O p] [PerfectRing O p] in
 theorem mem_idealOfConstAndVars_of_constantCoeff_eq_mul {n : ℕ} {g : MvPowerSeries (Fin n) (WittVector p O)} {q w : WittVector p O}
     (h : constantCoeff g = q * w) : g ∈ WeightedFiltrationFrobeniusLift.idealOfConstAndVars n q := by
   have h1 : g - C (q * w) ∈ WeightedFiltrationFrobeniusLift.idealOfVars n (WittVector p O) ^ 1 := WeightedFiltrationFrobeniusLift.mem_idealOfVars_pow_of_coeff_eq_zero fun e he => by
@@ -129,6 +131,7 @@ theorem exists_map_monomial_eq_teichmuller_mul {V : PerfectCompleteValuation p O
   rw [StrictLogChart.monomial, map_prod, map_prod, ← Finset.prod_mul_distrib]
   exact Finset.prod_congr rfl fun i _ => by rw [map_pow]; exact hw i
 
+omit [Fact (Nat.Prime p)] in
 theorem toQuotient_prod_pow_eq_mk_monomial {Λ K : Type u} [CommRing Λ] [Field K] [Algebra Λ K] {π : IdealSheaf Λ K} {U : PointSpace Λ K} (c : ZariskiChart p π U) :
     c.fch.ι (∏ i, c.xA i ^ c.C.α i) = Ideal.Quotient.mk _ c.C.monomial := by
   simp only [StrictLogChart.monomial, map_prod, map_pow, c.hx]

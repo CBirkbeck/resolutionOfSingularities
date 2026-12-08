@@ -18,6 +18,7 @@ theorem norm_sum_lt_one {ι : Type*} (s : Finset ι) (f : ι → P) (h : ∀ i �
       (max_lt (h a (Finset.mem_insert_self a s))
         (ih fun i hi => h i (Finset.mem_insert_of_mem hi)))
 
+omit [IsUltrametricDist P] in
 theorem det_mul_eq_sum_prod_mul_det {T α : Type*} [Fintype T] [DecidableEq T] [Fintype α] [DecidableEq α]
     (A : Matrix T α P) (B : Matrix α T P) :
     (A * B).det = ∑ r : T → α, (∏ τ, B (r τ) τ) * (Matrix.of fun σ τ => A σ (r τ)).det := by
@@ -103,6 +104,7 @@ theorem linearIndependent_of_one_le_norm_det {T : Type*} [Fintype T] [DecidableE
   rw [hc] at this
   simpa using this
 
+omit [IsUltrametricDist P] in
 theorem det_entrywise_pow_char {T : Type*} [Fintype T] [DecidableEq T] (p : ℕ) [Fact p.Prime] [CharP P p]
     (M : Matrix T T P) : (Matrix.of fun σ τ => M σ τ ^ p).det = M.det ^ p := by
   have := RingHom.map_det (frobenius P p) M

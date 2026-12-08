@@ -12,6 +12,7 @@ variable {C N Nh : Type u} [NormedField C] [NormedField N] [NormedAlgebra C N]
   [IsUltrametricDist N] [CompleteSpace N]
   [NormedField Nh] [IsUltrametricDist Nh] [CompleteSpace Nh] [IsAlgClosed Nh]
 
+omit [CompleteSpace Nh] in
 theorem exists_tensorSpectrum_lift_of_mem_separableDiagonalLocus (p : ℕ) [Fact p.Prime] [CharP C p] (hAmb : Desingularization.NonarchimedeanAnalysis.ExistsIsometricCompleteAlgClosed.{u}) (hAm : Desingularization.NonarchimedeanAnalysis.AmalgamationProperty.{u})
     (hnt : ∃ c : C, 1 < ‖c‖)
     (j : N →+* Nh) (hj : ∀ x, ‖j x‖ = ‖x‖) (x : N ⊗[C] N → ℝ) (hx : x ∈ separableDiagonalLocus C N) :

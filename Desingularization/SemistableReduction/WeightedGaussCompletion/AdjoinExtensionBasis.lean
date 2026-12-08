@@ -35,6 +35,7 @@ theorem mem_adjoinExtensionBasis_of_coe_mem (Z : ReductionSetup p KK) (y : Z.com
   have : y' = y := Subtype.ext he
   exact this ▸ hy'
 
+omit [CompleteSpace KK] [CharP KK p] in
 theorem norm_extensionBasisInCompositum_le_one (Z : ReductionSetup p KK) (i : Fin Z.e) : ‖extensionBasisInCompositum Z i‖ ≤ 1 := by
   have h := (Z.opb.2 (fun _ => 0) (fun _ => ⟨0, (Fact.out : p.Prime).pos⟩)).2 i
   exact h

@@ -50,6 +50,7 @@ theorem mem_span_of_mem_spanIn {ξ : Subalgebra k K} {T : Set K} (hT : T ⊆ ξ)
     have : (⟨r • x, h⟩ : ξ) = r * ⟨x, hxξ⟩ := rfl
     rw [this]; exact (Ideal.span _).mul_mem_left r (ihx hxξ)
 
+omit [Finite σ] in
 theorem DescentHypotheses.card_derivations_le_numFreeParams_add_numResidueLifts [Desingularization.LogResolution.FFiniteCharPos k] (hB : BirationalSubalgebras.SubalgebraSpecProperties k) (H : DescentHypotheses τ z ξ π) [IsLocalRing z] (c : LogCoordinates ξ (π ξ))
     (E : Set K) (hEs : ∀ f ∈ E, IsUnitMultiple z τ f) (hEz : E ⊆ nonUnitsIn z)
     (hEξ : ∀ a ∈ c.Q, a ≠ 0 → Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.LogCharts.laurentMonomial c.e a ∈ spanIn ξ E)

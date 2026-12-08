@@ -12,6 +12,7 @@ noncomputable def zerothWittCoeff {n : ℕ} (G : MvPowerSeries (Fin n) (WittVect
     MvPowerSeries (Fin n) O :=
   fun J => (MvPowerSeries.coeff J G).coeff 0
 
+omit [CharP O p] [PerfectRing O p] in
 theorem coeff_zerothWittCoeff {n : ℕ} (G : MvPowerSeries (Fin n) (WittVector p O)) (J : Fin n →₀ ℕ) :
     MvPowerSeries.coeff J (zerothWittCoeff G) = (MvPowerSeries.coeff J G).coeff 0 := rfl
 

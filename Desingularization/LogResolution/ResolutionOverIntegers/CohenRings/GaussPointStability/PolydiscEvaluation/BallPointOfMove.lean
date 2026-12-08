@@ -12,6 +12,7 @@ variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [Field K'] [Alge
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 variable {V : PerfectCompleteValuation p O} {m : ℕ} {t₀ : Fin m → k}
 
+omit [FaithfulSMul k K'] in
 theorem isUnitIn_of_eval_ne_zero {Q : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltPoint V k K' t₀} {x : K'} (h : x ∈ Q.R) (h0 : Q.η ⟨x, h⟩ ≠ 0) : IsUnitIn Q.R x :=
   not_not.1 (mt (Q.ker ⟨x, h⟩).2 h0)
 

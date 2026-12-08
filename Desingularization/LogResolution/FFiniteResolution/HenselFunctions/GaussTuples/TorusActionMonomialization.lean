@@ -13,6 +13,7 @@ theorem mem_of_isAffineModel {K : IntermediateField k Ω} {B : Subalgebra k Ω} 
     (hx : x ∈ B) : x ∈ K :=
   (hB.2.2 x).2 ⟨x, hx, 1, B.one_mem, (div_one x).symm⟩
 
+omit [IsUltrametricDist Ω] in
 theorem movedGround_val_of_le {K₀ : IntermediateField k Ω} (hκ : ∀ c ∈ κg, c ∈ K₀) :
     Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.movedGround κg K₀.val = κg := by
   ext x

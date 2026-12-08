@@ -15,6 +15,7 @@ noncomputable def reindexCoeff {a : ℕ} (P : (Fin a →₀ ℕ) → Prop) (σ :
   fun m => if P m then coeff (σ m) f else 0
 
 open Classical in
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 lemma coeff_reindexCoeff {a : ℕ} (P : (Fin a →₀ ℕ) → Prop) (σ : (Fin a →₀ ℕ) → (Fin a →₀ ℕ))
     (f : MvPowerSeries (Fin a) Ω) (m : Fin a →₀ ℕ) :
     coeff m (reindexCoeff P σ f) = if P m then coeff (σ m) f else 0 := rfl
@@ -45,20 +46,24 @@ lemma norm_coeff_le_one_of_memIntegralSubstSeries (hF : IsCoefficientField F₁)
   obtain ⟨k, y, G, hy, rfl⟩ := hf
   exact WeierstrassDivision.norm_coeff_substPoint_le_one hF y hy G m
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 lemma memSubstSeries_of_memIntegralSubstSeries {a : ℕ} {f : MvPowerSeries (Fin a) Ω} (hf : MemIntegralSubstSeries F₁ f) : MemSubstSeries F₁ f :=
   ⟨1, f, hf, (one_smul _ _).symm⟩
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 lemma memIntegralSubstSeries_one (hC : ContainsConstantsAndVariables F₁) (a : ℕ) : MemIntegralSubstSeries F₁ (1 : MvPowerSeries (Fin a) Ω) := by
   simpa using (hC a).1 1 (by simp)
 
 lemma memSubstSeries_C (hC : ContainsConstantsAndVariables F₁) {a : ℕ} (c : Ω) : MemSubstSeries F₁ (C c : MvPowerSeries (Fin a) Ω) :=
   ⟨c, 1, memIntegralSubstSeries_one hC a, by rw [smul_eq_C_mul, mul_one]⟩
 
+omit [CompleteSpace Ω] in
 lemma eval_smul {a : ℕ} (c : Ω) (f : MvPowerSeries (Fin a) Ω) (z : Fin a → Ω) : eval (c • f) z = c * eval f z := by
   unfold eval
   simp_rw [coeff_smul, mul_assoc]
   exact tsum_mul_left
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 lemma eq_C_constantCoeff_of_fin_zero (g : MvPowerSeries (Fin 0) Ω) : g = C (constantCoeff g) := by
   classical
   ext n
@@ -239,6 +244,7 @@ lemma reindexCoeff_firstVarsExponentZero_all_eq_C {a : ℕ} (g : MvPowerSeries (
   · have hP : ¬ FirstVarsExponentZero a m := fun hP => hm (Finsupp.ext fun i => hP i i.2)
     rw [ite_eq_right hP, ite_eq_right hm]
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 lemma reindexCoeff_firstVarsExponentZero_eq_add_X_mul {a : ℕ} (g : MvPowerSeries (Fin a) Ω) (j : ℕ) (hj : j < a) :
     reindexCoeff (FirstVarsExponentZero j) id g = reindexCoeff (FirstVarsExponentZero (j + 1)) id g + X ⟨j, hj⟩ *
       reindexCoeff (fun _ => True) (fun m => m + Finsupp.single ⟨j, hj⟩ 1) (reindexCoeff (FirstVarsExponentZero j) id g) := by
@@ -420,10 +426,12 @@ lemma memIntegralSubstSeries_mul (hF : IsCoefficientField F₁) {a : ℕ} {f g :
   have e2 : Y ∘ (Fin.natAddEmb k) = y' := funext fun i => by simp [Y]
   rw [WeierstrassDivision.substPoint_mul hF Y hY, WeierstrassDivision.substPoint_rename hF _ Y hY, WeierstrassDivision.substPoint_rename hF _ Y hY, e1, e2]
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 lemma hasSubst_linear {a : ℕ} (A : Matrix (Fin a) (Fin a) Ω) :
     HasSubst (fun i => ∑ j, C (A i j) * X j : Fin a → MvPowerSeries (Fin a) Ω) :=
   hasSubst_of_constantCoeff_zero fun i => by simp
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 lemma linearSubst_eq_subst {a : ℕ} (A : Matrix (Fin a) (Fin a) Ω) (f : MvPowerSeries (Fin a) Ω) :
     linearSubst A f = subst (fun i => ∑ j, C (A i j) * X j) f := by
   rw [linearSubst, substAlgHom_apply]
@@ -516,6 +524,7 @@ noncomputable def reindexCoeffs {a b : ℕ} (P : (Fin b →₀ ℕ) → Prop) (�
   fun m => if P m then coeff (σ m) f else 0
 
 open Classical in
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 lemma coeff_reindexCoeffs {a b : ℕ} (P : (Fin b →₀ ℕ) → Prop) (σ : (Fin b →₀ ℕ) → (Fin a →₀ ℕ))
     (f : MvPowerSeries (Fin a) Ω) (m : Fin b →₀ ℕ) :
     coeff m (reindexCoeffs P σ f) = if P m then coeff (σ m) f else 0 := rfl
@@ -580,6 +589,7 @@ lemma restrictCastSucc_sub_single_last {a : ℕ} (m : Fin (a + 1) →₀ ℕ) (j
 noncomputable abbrev castSuccRename (a : ℕ) : MvPowerSeries (Fin a) Ω →ₐ[Ω] MvPowerSeries (Fin (a + 1)) Ω :=
   rename (Fin.castSuccEmb : Fin a ↪ Fin (a + 1))
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 lemma coeff_castSuccRename {a : ℕ} (g : MvPowerSeries (Fin a) Ω) (m : Fin (a + 1) →₀ ℕ) :
     coeff m (castSuccRename a g) = if m (Fin.last a) = 0 then coeff (restrictCastSucc m) g else 0 := by
   classical
@@ -861,6 +871,7 @@ lemma eq_single_last_of_le_single_last {a : ℕ} {m : Fin (a + 1) →₀ ℕ} {j
     simp [Finsupp.single_apply, (Fin.castSucc_lt_last i).ne'] at this ⊢
     omega
 
+omit [CompleteSpace Ω] in
 lemma norm_sum_lt_one {ι : Type*} (s : Finset ι) (f : ι → Ω) (h : ∀ i ∈ s, ‖f i‖ < 1) :
     ‖∑ i ∈ s, f i‖ < 1 := by
   classical
@@ -871,6 +882,7 @@ lemma norm_sum_lt_one {ι : Type*} (s : Finset ι) (f : ι → Ω) (h : ∀ i �
     exact lt_of_le_of_lt (IsUltrametricDist.norm_add_le_max _ _)
       (max_lt (h i (Finset.mem_insert_self _ _)) (ih fun j hj => h j (Finset.mem_insert_of_mem hj)))
 
+omit [CompleteSpace Ω] in
 lemma norm_eq_one_of_norm_one_sub_lt_one {x : Ω} (h : ‖1 - x‖ < 1) : ‖x‖ = 1 := by
   have h1 : x = 1 + -(1 - x) := by ring
   have h2 : ‖-(1 - x)‖ < ‖(1 : Ω)‖ := by rw [norm_neg, norm_one]; exact h
@@ -895,6 +907,7 @@ lemma exists_reducesTo_of_norm_coeff_le_one (hF : IsCoefficientField F₁) {a : 
       exact lt_of_le_of_lt (IsUltrametricDist.norm_add_le_max _ _) (max_lt hlt (by rw [norm_neg]; exact h2))
     linarith
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 lemma coeff_single_last_X_last_pow {a : ℕ} (D j : ℕ) :
     coeff (Finsupp.single (Fin.last a) j) (X (Fin.last a) ^ D : MvPowerSeries (Fin (a + 1)) Ω) =
       if j = D then 1 else 0 := by
@@ -984,6 +997,7 @@ lemma exists_X_last_pow_eq_mul_add_of_isRegularInLastVar (hF : IsCoefficientFiel
     nlinarith [norm_nonneg (coeff 0 q), norm_nonneg (coeff (Finsupp.single (Fin.last a) D) g)]
   exact ⟨q, r, hq, hr, hdeg, heq, exists_mul_eq_one_of_norm_constantCoeff_eq_one hF hC hDiv hq hq0, hr_small⟩
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 lemma map_mul_map_inv_eq_one {a : ℕ} (A : Matrix (Fin a) (Fin a) F₁) (hA : IsUnit A) :
     (A.map (↑) : Matrix (Fin a) (Fin a) Ω) * (A⁻¹).map (↑) = 1 ∧
       ((A⁻¹).map (↑) : Matrix (Fin a) (Fin a) Ω) * A.map (↑) = 1 := by

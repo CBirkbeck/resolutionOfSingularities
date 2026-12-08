@@ -37,10 +37,12 @@ lemma norm_sum_sub_sum_lt_one {ι : Type*} (s : Finset ι) (f g : ι → P) (h :
     ‖∑ i ∈ s, f i - ∑ i ∈ s, g i‖ < 1 := by
   rw [← Finset.sum_sub_distrib]; exact norm_sum_lt_of_forall_lt _ _ one_pos h
 
+omit [IsUltrametricDist P] in
 lemma norm_mul_sub_mul_lt_one {a b c : P} (h : ‖a - b‖ < 1) (hc : ‖c‖ ≤ 1) : ‖a * c - b * c‖ < 1 := by
   rw [← sub_mul, norm_mul]
   exact lt_of_le_of_lt (mul_le_of_le_one_right (norm_nonneg _) hc) h
 
+omit [IsUltrametricDist P] in
 lemma norm_pow_le_one {t : P} (ht : ‖t‖ ≤ 1) (n : ℕ) : ‖t ^ n‖ ≤ 1 := by
   rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) ht
 

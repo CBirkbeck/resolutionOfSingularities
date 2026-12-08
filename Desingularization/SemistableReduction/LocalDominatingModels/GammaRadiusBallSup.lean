@@ -8,6 +8,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isOpenSubspace_self {K : Type u} [Field K] [Algebra k K] {X : Desingularization.LogRegularModels.Model k K} (h : Desingularization.LogRegularModels.IsNormalVariety X) : Desingularization.LogRegularModels.IsOpenSubspace X X := by
   obtain ⟨⟨s, -, -, hch, hX⟩, -⟩ := h
   refine ⟨le_rfl, fun R hR => ?_⟩
@@ -32,10 +33,12 @@ variable (C : NormCalculus k) (A : LocalizedFrame k) {s J : Desingularization.Lo
   (hw : w ∈ A.F.tube A.space) (hg : IsLogRegularAtCenterOnBlowup A.F s w)
 include C hs hJ hw hg
 
+omit [Desingularization.PerfectBaseField k] in
 theorem ballSup_one_pos : 0 < ballSup A.F s J 1 w := by
   obtain ⟨hD0, hpos, -, hDle, -⟩ := (C.num _ _ _ _ _ hs hJ w hw).2 hg
   have := hDle 0; rw [hD0] at this; linarith
 
+omit [Desingularization.PerfectBaseField k] in
 theorem maxDerivNorm_pos (n : ℕ) : 0 < maxDerivNorm A.F s J n w := by
   obtain ⟨hD0, hpos, hmono, -⟩ := (C.num _ _ _ _ _ hs hJ w hw).2 hg
   have : maxDerivNorm A.F s J 0 w ≤ maxDerivNorm A.F s J n w := hmono (Nat.zero_le n)
@@ -146,6 +149,7 @@ theorem gammaRadius_eq_of_ballSup_eq {J J' : Desingularization.LogRegularModels.
   · refine (b5 _ a1 a2).1 ?_
     rw [← hB _ a1.le a2, ← hB 1 zero_le_one le_rfl]; exact (a5 _ a1 a2).2 le_rfl
 
+omit [Desingularization.PerfectBaseField k] in
 theorem ballSup_integralClosureIdeal (L : LocalAlgebraInputs k) {I : Desingularization.LogRegularModels.IdealSheaf k A.K} (hI : A.F.IsAdmissibleIdeal A.space I) (hI' : A.F.IsAdmissibleIdeal A.space (BirationalAlgebra.integralClosureIdeal I))
     (r : ℝ) (h0 : 0 ≤ r) (h1 : r ≤ 1) : ballSup A.F s (BirationalAlgebra.integralClosureIdeal I) r w = ballSup A.F s I r w := by
   obtain ⟨R, hR, hgood⟩ := hg

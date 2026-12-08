@@ -183,6 +183,7 @@ theorem chart_ambientSubring_subset (σ' : UniformizationState p w κ₀ K₀ n�
   obtain ⟨z, hz, rfl⟩ := Subalgebra.mem_map.mp hf
   exact hSL ⟨z, hz⟩
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem mem_ambientSubring_of_mem_map_base {κ : Subfield Ω} {l : IntermediateField κ Ω} (C : CoordinateChart p w κ l) {x : Ω}
     (hx : x ∈ ((C.B.map l.val : Subalgebra κ Ω) : Set Ω)) : x ∈ C.ambientSubring := by
   obtain ⟨z, hz, rfl⟩ := Subalgebra.mem_map.mp hx

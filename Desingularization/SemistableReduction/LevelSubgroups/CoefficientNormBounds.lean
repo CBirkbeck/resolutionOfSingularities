@@ -12,16 +12,20 @@ variable {P : Type u} [NormedField P] [IsUltrametricDist P]
 
 def CoeffsNormLE (c : ℝ) (f : PowerSeries P) : Prop := ∀ m, ‖PowerSeries.coeff m f‖ ≤ c
 
+omit [IsUltrametricDist P] in
 theorem CoeffsNormLE.mono {c d : ℝ} {f : PowerSeries P} (h : CoeffsNormLE c f) (hcd : c ≤ d) : CoeffsNormLE d f :=
   fun m => (h m).trans hcd
 
+omit [IsUltrametricDist P] in
 theorem CoeffsNormLE.nonneg {c : ℝ} {f : PowerSeries P} (h : CoeffsNormLE c f) : 0 ≤ c := (norm_nonneg _).trans (h 0)
 
+omit [IsUltrametricDist P] in
 theorem coeffsNormLE_zero {c : ℝ} (hc : 0 ≤ c) : CoeffsNormLE c (0 : PowerSeries P) := fun m => by simpa using hc
 
 theorem CoeffsNormLE.add {c : ℝ} {f g : PowerSeries P} (hf : CoeffsNormLE c f) (hg : CoeffsNormLE c g) : CoeffsNormLE c (f + g) := fun m => by
   rw [map_add]; exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le (hf m) (hg m))
 
+omit [IsUltrametricDist P] in
 theorem CoeffsNormLE.neg {c : ℝ} {f : PowerSeries P} (hf : CoeffsNormLE c f) : CoeffsNormLE c (-f) := fun m => by
   rw [map_neg, norm_neg]; exact hf m
 
@@ -45,9 +49,11 @@ theorem CoeffsNormLE.mul {a b : ℝ} {f g : PowerSeries P} (hf : CoeffsNormLE a 
   rw [norm_mul]
   exact mul_le_mul (hf _) (hg _) (norm_nonneg _) hf.nonneg
 
+omit [IsUltrametricDist P] in
 theorem coeffsNormLE_one : CoeffsNormLE 1 (1 : PowerSeries P) := fun m => by
   rw [PowerSeries.coeff_one]; split_ifs <;> simp
 
+omit [IsUltrametricDist P] in
 theorem coeffsNormLE_C {a : P} {c : ℝ} (h : ‖a‖ ≤ c) : CoeffsNormLE c (PowerSeries.C a) := fun m => by
   rw [PowerSeries.coeff_C]; split_ifs
   · exact h
@@ -98,6 +104,7 @@ theorem coeffsNormLE_pow_sub_pow {a b : PowerSeries P} {δ : ℝ} (hδ : 0 ≤ �
     (fun _ _ => h)
   simpa using this
 
+omit [IsUltrametricDist P] in
 theorem eq_zero_of_forall_coeffsNormLE {ε : ℝ} (h0 : 0 ≤ ε) (h1 : ε < 1) {p : ℕ} (hp : 1 < p) {f : PowerSeries P}
     (h : ∀ n, CoeffsNormLE (ε ^ (p ^ n)) f) : f = 0 := by
   refine PowerSeries.ext fun m => ?_
@@ -105,6 +112,7 @@ theorem eq_zero_of_forall_coeffsNormLE {ε : ℝ} (h0 : 0 ≤ ε) (h1 : ε < 1) 
   refine norm_le_zero_iff.1 (ge_of_tendsto' (tendsto_pow_atTop_nhds_zero_of_lt_one h0 h1) fun n => ?_)
   exact (h n m).trans (pow_le_pow_of_le_one h0 h1.le (Nat.lt_pow_self hp).le)
 
+omit [IsUltrametricDist P] in
 theorem eq_zero_of_forall_norm_le {ε : ℝ} (h0 : 0 ≤ ε) (h1 : ε < 1) {p : ℕ} (hp : 1 < p) {x : P}
     (h : ∀ n, ‖x‖ ≤ ε ^ (p ^ n)) : x = 0 := by
   refine norm_le_zero_iff.1 (ge_of_tendsto' (tendsto_pow_atTop_nhds_zero_of_lt_one h0 h1) fun n => ?_)
@@ -208,6 +216,7 @@ theorem pow_pow_le_pow_pow_of_le (h0 : 0 ≤ ε) (h1 : ε < 1) (hp : 1 < p) {n k
 theorem pow_pow_succ (p n : ℕ) : ε ^ (p ^ (n + 1)) = (ε ^ (p ^ n)) ^ p := by
   rw [← pow_mul, pow_succ]
 
+omit [CompleteSpace P] in
 theorem norm_coeff_sub_le_of_cauchy (h0 : 0 ≤ ε) (h1 : ε < 1) (hp : 1 < p) {f : ℕ → PowerSeries P}
     (hf : ∀ n, CoeffsNormLE (ε ^ (p ^ n)) (f (n + 1) - f n)) (m n k : ℕ) (hnk : n ≤ k) :
     ‖PowerSeries.coeff m (f k) - PowerSeries.coeff m (f n)‖ ≤ ε ^ (p ^ n) := by
@@ -221,6 +230,7 @@ theorem norm_coeff_sub_le_of_cauchy (h0 : 0 ≤ ε) (h1 : ε < 1) (hp : 1 < p) {
     exact (IsUltrametricDist.norm_add_le_max _ _).trans
       (max_le ((hf k m).trans (pow_pow_le_pow_pow_of_le h0 h1 hp hk)) ih)
 
+omit [IsUltrametricDist P] in
 theorem tendsto_coeff_coeffLimit (h0 : 0 ≤ ε) (h1 : ε < 1) (hp : 1 < p) {f : ℕ → PowerSeries P}
     (hf : ∀ n, CoeffsNormLE (ε ^ (p ^ n)) (f (n + 1) - f n)) (m : ℕ) :
     Tendsto (fun n => PowerSeries.coeff m (f n)) atTop (𝓝 (PowerSeries.coeff m (coeffLimit f))) := by

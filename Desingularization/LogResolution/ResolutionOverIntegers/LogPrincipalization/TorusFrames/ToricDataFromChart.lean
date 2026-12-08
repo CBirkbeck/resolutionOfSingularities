@@ -12,6 +12,7 @@ namespace ToricMonomialAlgebra
 section
 variable {Λ K : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [FaithfulSMul Λ K]
 
+omit [FaithfulSMul Λ K] in
 theorem isUnitIn_mul {R : Subalgebra Λ K} {a b : K} (ha : IsUnitIn R a) (hb : IsUnitIn R b) : IsUnitIn R (a * b) := by
   refine ⟨mul_mem ha.1 hb.1, mul_ne_zero ha.2.1 hb.2.1, ?_⟩
   rw [mul_inv]
@@ -90,6 +91,7 @@ theorem exists_le_away_of_fg_le_localizationAt {A B : Subalgebra Λ K} (hA : A.F
   rw [this]
   exact mul_mem (Subtype.mem _) (Subtype.mem _)
 
+omit [FaithfulSMul Λ K] in
 theorem isUnitIn_localizationAt_of_not_mem {A : Subalgebra Λ K} {q : Ideal A} {b : A} (hb : b ∉ q) :
     IsUnitIn (localizationAt A q) (b : K) := by
   refine ⟨Algebra.subset_adjoin (Or.inl b.2), fun h0 => hb ?_, Algebra.subset_adjoin (Or.inr ⟨b, hb, rfl⟩)⟩

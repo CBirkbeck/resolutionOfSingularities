@@ -60,6 +60,7 @@ def trivialGrading (k K : Type u) [CommRing k] [Field K] [Algebra k K] : TorusGr
   frac x := ⟨x, Submodule.mem_iSup_of_mem 0 Submodule.mem_top, 1, Submodule.mem_iSup_of_mem 0 Submodule.mem_top,
     one_ne_zero, (div_one x).symm⟩
 
+omit [FaithfulSMul k K] in
 theorem trivialGrading_isHomogeneous (A : Subalgebra k K) : (trivialGrading k K).IsHomogeneous A := by
   intro x hx
   exact Submodule.mem_iSup_of_mem 0 (Submodule.mem_inf.2 ⟨Submodule.mem_top, hx⟩)

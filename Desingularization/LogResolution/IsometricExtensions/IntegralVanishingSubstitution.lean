@@ -7,6 +7,7 @@ namespace Desingularization.LogResolution.FiberSystems.ImageSubfieldExpansion
 
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] {m : ℕ}
 
+omit [IsUltrametricDist P] in
 lemma hasBoundedCoeffs_of_isRestricted {f : MvPowerSeries (Fin m) P} (hf : Desingularization.NonarchimedeanAnalysis.IsRestricted f) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f := by
   classical
   obtain hfin := hf 1 one_pos
@@ -27,12 +28,14 @@ lemma isRestricted_add {f g : MvPowerSeries (Fin m) P} (hf : Desingularization.N
   simp only [Set.mem_union, Set.mem_ofPred_eq, not_or, not_le] at h
   exact absurd ((IsUltrametricDist.norm_add_le_max _ _).trans_lt (max_lt h.1 h.2)) (not_lt.2 hI)
 
+omit [IsUltrametricDist P] in
 lemma isRestricted_neg {f : MvPowerSeries (Fin m) P} (hf : Desingularization.NonarchimedeanAnalysis.IsRestricted f) : Desingularization.NonarchimedeanAnalysis.IsRestricted (-f) := fun ε hε => by
   simpa using hf ε hε
 
 lemma isRestricted_sub {f g : MvPowerSeries (Fin m) P} (hf : Desingularization.NonarchimedeanAnalysis.IsRestricted f) (hg : Desingularization.NonarchimedeanAnalysis.IsRestricted g) :
     Desingularization.NonarchimedeanAnalysis.IsRestricted (f - g) := by rw [sub_eq_add_neg]; exact isRestricted_add hf (isRestricted_neg hg)
 
+omit [IsUltrametricDist P] in
 lemma isRestricted_C (a : P) : Desingularization.NonarchimedeanAnalysis.IsRestricted (C a : MvPowerSeries (Fin m) P) := fun ε hε => by
   classical
   refine (Set.finite_singleton (0 : Fin m →₀ ℕ)).subset fun I hI => ?_
@@ -41,6 +44,7 @@ lemma isRestricted_C (a : P) : Desingularization.NonarchimedeanAnalysis.IsRestri
   · exact h
   · simp at hI; linarith
 
+omit [IsUltrametricDist P] in
 lemma isRestricted_coe (G : MvPolynomial (Fin m) P) : Desingularization.NonarchimedeanAnalysis.IsRestricted (G : MvPowerSeries (Fin m) P) := fun ε hε => by
   refine G.support.finite_toSet.subset fun I hI => ?_
   simp only [Set.mem_ofPred_eq, MvPolynomial.coeff_coe] at hI
@@ -88,8 +92,10 @@ structure IsIntegralVanishingAtZero (hv : Fin m → MvPowerSeries (Fin m) P) : P
 section
 variable {hv : Fin m → MvPowerSeries (Fin m) P}
 
+omit [IsUltrametricDist P] in
 lemma IsIntegralVanishingAtZero.hasSubst (h : IsIntegralVanishingAtZero hv) : HasSubst hv := hasSubst_of_constantCoeff_zero h.zero
 
+omit [IsUltrametricDist P] in
 lemma IsIntegralVanishingAtZero.isAdmissibleSubst (h : IsIntegralVanishingAtZero hv) : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst 0 hv := fun l => ⟨fun I => h.int l I, by rw [h.zero l, norm_zero]⟩
 
 lemma IsIntegralVanishingAtZero.subst_eq_comp (h : IsIntegralVanishingAtZero hv) (f : MvPowerSeries (Fin m) P) : subst hv f = Desingularization.NonarchimedeanAnalysis.Polydisc.comp hv f :=
@@ -114,6 +120,7 @@ noncomputable def truncFinset (T : Finset (Fin m →₀ ℕ)) (f : MvPowerSeries
     MvPolynomial (Fin m) P :=
   ∑ J ∈ T, MvPolynomial.monomial J (coeff J f)
 
+omit [IsUltrametricDist P] in
 lemma coeff_truncFinset (T : Finset (Fin m →₀ ℕ)) (f : MvPowerSeries (Fin m) P) (I : Fin m →₀ ℕ) :
     (truncFinset T f).coeff I = if I ∈ T then coeff I f else 0 := by
   classical

@@ -37,6 +37,7 @@ theorem boundaryMonomial_ne_zero [Nontrivial (universalRing τL.h τL.tau)] [IsD
   intro i _
   exact pow_ne_zero _ (coordinate_ne_zero Ch τL i)
 
+omit [Fact (Nat.Prime p)] in
 theorem isPrime_span_mk_coord (i : Fin n) (hi : IsDomain (S ⧸ Ideal.span {(p : S), Ch.coord i})) :
     (Ideal.span {Ideal.Quotient.mk (Ideal.span {(p : S)}) (Ch.coord i)}).IsPrime := by
   have e := DoubleQuot.quotQuotEquivQuotSup (Ideal.span {(p : S)}) (Ideal.span {Ch.coord i})

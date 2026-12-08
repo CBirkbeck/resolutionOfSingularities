@@ -8,6 +8,7 @@ variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 def boundedIdeal {jj : ℕ} (F : EquivariantBoundaryVariety k K jj) (O : PointSpace k K) (G : LocalSeminorm k K → ℝ) (D : ℕ) : IdealSheaf k K :=
   fun R => {h | h ∈ R ∧ ∀ w ∈ boundaryTube F O, w.IsCentredAt R → w.v h ≤ G w ^ D}
 
+omit [FaithfulSMul k K] in
 theorem pow_subset (S : Subalgebra k K) (T : Set K) (hT : T ⊆ S) : ∀ e : ℕ, T ^ e ⊆ S := by
   intro e
   induction e with

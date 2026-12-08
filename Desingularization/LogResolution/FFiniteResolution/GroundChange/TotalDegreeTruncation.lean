@@ -11,6 +11,7 @@ variable {E : Type u} [NormedField E] [IsUltrametricDist E] {m : ℕ}
 noncomputable def truncTotalDegree (d : ℕ) (G : MvPowerSeries (Fin m) E) : MvPolynomial (Fin m) E :=
   ∑ α ∈ (Finsupp.finite_of_degree_le (σ := Fin m) d).toFinset, MvPolynomial.monomial α (MvPowerSeries.coeff α G)
 
+omit [IsUltrametricDist E] in
 lemma coeff_truncTotalDegree (d : ℕ) (G : MvPowerSeries (Fin m) E) (α : Fin m →₀ ℕ) :
     MvPolynomial.coeff α (truncTotalDegree d G) = if α.degree ≤ d then MvPowerSeries.coeff α G else 0 := by
   classical
@@ -19,6 +20,7 @@ lemma coeff_truncTotalDegree (d : ℕ) (G : MvPowerSeries (Fin m) E) (α : Fin m
   rw [Finset.sum_ite_eq']
   simp only [Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
 
+omit [IsUltrametricDist E] in
 lemma totalDegree_truncTotalDegree_le (d : ℕ) (G : MvPowerSeries (Fin m) E) : (truncTotalDegree d G).totalDegree ≤ d := by
   rw [truncTotalDegree]
   refine (MvPolynomial.totalDegree_finsetSum _ _).trans (Finset.sup_le fun α hα => ?_)
@@ -31,6 +33,7 @@ lemma coeff_coe_truncTotalDegree (d : ℕ) (G : MvPowerSeries (Fin m) E) (α : F
       if α.degree ≤ d then MvPowerSeries.coeff α G else 0 := by
   rw [MvPolynomial.coeff_coe, coeff_truncTotalDegree]
 
+omit [IsUltrametricDist E] in
 lemma exists_norm_coeff_le_lt_one_of_isRestricted {σ : Type} {f : MvPowerSeries σ E} (hf : Desingularization.NonarchimedeanAnalysis.IsRestricted f) (P : (σ →₀ ℕ) → Prop)
     (h : ∀ I, P I → ‖MvPowerSeries.coeff I f‖ < 1) :
     ∃ c : ℝ, 0 ≤ c ∧ c < 1 ∧ ∀ I, P I → ‖MvPowerSeries.coeff I f‖ ≤ c := by
@@ -110,6 +113,7 @@ end
 section
 variable {H : Type u} [NormedField H] [IsUltrametricDist H]
 
+omit [IsUltrametricDist H] in
 lemma isRestricted_coe_mvPolynomial {σ : Type} (g : MvPolynomial σ H) : Desingularization.NonarchimedeanAnalysis.IsRestricted (g : MvPowerSeries σ H) :=
   fun δ hδ => g.support.finite_toSet.subset fun I hI => by
     have hI' : δ ≤ ‖MvPowerSeries.coeff I (g : MvPowerSeries σ H)‖ := hI

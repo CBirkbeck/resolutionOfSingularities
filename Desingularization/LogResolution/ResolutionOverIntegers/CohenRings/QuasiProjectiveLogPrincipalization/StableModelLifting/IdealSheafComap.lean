@@ -8,9 +8,11 @@ section
 variable {k K : Type u} [CommRing k] [IsNoetherianRing k]
   [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [IsNoetherianRing k] [FaithfulSMul k K] in
 theorem dominates_trans {R2 R1 R0 : Subalgebra k K} (h1 : Dominates R2 R1) (h0 : Dominates R1 R0) : Dominates R2 R0 :=
   ⟨h0.1.trans h1.1, h0.2.trans h1.2⟩
 
+omit [IsNoetherianRing k] in
 theorem inv_mem_of_dominates {O R₂ : Subalgebra k K} (hd : Dominates O R₂) {b : K} (hb : b ∈ R₂) (hb0 : b ≠ 0)
     (hbi : b⁻¹ ∈ O) : b⁻¹ ∈ R₂ :=
   (NormalizedBlowupProperties.isUnitIn_of_dominates hd hb ⟨hd.1 hb, hb0, hbi⟩).2.2

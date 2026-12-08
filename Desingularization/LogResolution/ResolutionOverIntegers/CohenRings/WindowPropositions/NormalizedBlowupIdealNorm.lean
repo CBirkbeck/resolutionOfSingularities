@@ -21,6 +21,7 @@ theorem seeingCenterLogBlowupProperties (kb : Type u) [Field kb] [Desingularizat
 namespace PrincipalIdealNormPower
 variable {kb : Type u} [Field kb] [Desingularization.LogResolution.FFiniteCharPos kb]
 
+omit [Desingularization.LogResolution.FFiniteCharPos kb] in
 theorem toFun_pow {K : Type u} [Field K] [Algebra kb K] (w : SeminormPoint kb K) {x : K} (hx : x ∈ w.R) : ∀ n : ℕ, w.v (x ^ n) = w.v x ^ n
   | 0 => by simpa using w.one
   | n + 1 => by rw [pow_succ, w.mul _ (pow_mem hx n) _ hx, toFun_pow w hx n, pow_succ]

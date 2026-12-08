@@ -8,11 +8,13 @@ open Desingularization.NonarchimedeanAnalysis Desingularization.NonarchimedeanAn
 
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] {j d : ℕ}
 
+omit [IsUltrametricDist P] in
 lemma supNorm_units_smul (u : ℤˣ) {x : PolydiscSeries j P} : supNorm (u • x) = supNorm x := by
   rcases Int.units_eq_one_or u with rfl | rfl
   · simp
   · rw [Units.neg_smul, one_smul, supNorm_neg]
 
+omit [IsUltrametricDist P] in
 lemma hasBoundedCoeffs_units_smul (u : ℤˣ) {x : PolydiscSeries j P} (hx : HasBoundedCoeffs x) : HasBoundedCoeffs (u • x) := by
   rcases Int.units_eq_one_or u with rfl | rfl
   · simpa using hx

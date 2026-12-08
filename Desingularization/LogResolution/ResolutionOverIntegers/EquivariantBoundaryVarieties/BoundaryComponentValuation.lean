@@ -5,15 +5,18 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Desing
 universe u
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_mul {R : Subalgebra k K} {a b : K} (ha : IsUnitIn R a) (hb : IsUnitIn R b) : IsUnitIn R (a * b) :=
   ⟨mul_mem ha.1 hb.1, mul_ne_zero ha.2.1 hb.2.1, by rw [mul_inv]; exact mul_mem ha.2.2 hb.2.2⟩
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_inv {R : Subalgebra k K} {a : K} (ha : IsUnitIn R a) : IsUnitIn R a⁻¹ :=
   ⟨ha.2.2, inv_ne_zero ha.2.1, by rw [inv_inv]; exact ha.1⟩
 
 theorem isUnitIn_div {R : Subalgebra k K} {a b : K} (ha : IsUnitIn R a) (hb : IsUnitIn R b) : IsUnitIn R (a / b) := by
   rw [div_eq_mul_inv]; exact isUnitIn_mul ha (isUnitIn_inv hb)
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_one (R : Subalgebra k K) : IsUnitIn R 1 := ⟨one_mem _, one_ne_zero, by rw [inv_one]; exact one_mem _⟩
 
 theorem isUnitIn_pow {R : Subalgebra k K} {a : K} (ha : IsUnitIn R a) (n : ℕ) : IsUnitIn R (a ^ n) := by
@@ -26,6 +29,7 @@ theorem isUnitIn_zpow {R : Subalgebra k K} {a : K} (ha : IsUnitIn R a) (n : ℤ)
   | ofNat n => rw [Int.ofNat_eq_natCast, zpow_natCast]; exact isUnitIn_pow ha n
   | negSucc n => rw [zpow_negSucc]; exact isUnitIn_inv (isUnitIn_pow ha _)
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_left_of_isUnitIn_mul {R : Subalgebra k K} {a b : K} (ha : a ∈ R) (hb : b ∈ R) (h : IsUnitIn R (a * b)) : IsUnitIn R a := by
   refine ⟨ha, fun h0 => h.2.1 (by rw [h0, zero_mul]), ?_⟩
   have : a⁻¹ = b * (a * b)⁻¹ := by
@@ -42,6 +46,7 @@ theorem isUnitIn_of_isUnitIn_mul_of_isUnitIn {R : Subalgebra k K} {u x : K} (hu 
   have : x = u⁻¹ * (u * x) := by field_simp
   rw [this]; exact isUnitIn_mul (isUnitIn_inv hu) h
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_mono {R S : Subalgebra k K} (h : R ≤ S) {x : K} (hx : IsUnitIn R x) : IsUnitIn S x :=
   ⟨h hx.1, hx.2.1, h hx.2.2⟩
 
@@ -60,11 +65,14 @@ theorem eq_zero_of_isUnitIn_zpow {R : Subalgebra k K} {g : K} (hg : g ∈ R) (hg
 def IsMonomialGenerator (π : IdealSheaf k K) (ξ : Subalgebra k K) (g : K) : Prop :=
   g ∈ boundaryMonoid π ξ ∧ ¬ IsUnitIn ξ g ∧ ∀ m ∈ boundaryMonoid π ξ, ∃ n : ℕ, IsUnitIn ξ (m / g ^ n)
 
+omit [FaithfulSMul k K] in
 theorem exists_isMonomialGenerator {π : IdealSheaf k K} {ξ : Subalgebra k K} (h : IsBoundaryComponent π ξ) : ∃ g, IsMonomialGenerator π ξ g := by
   obtain ⟨_, g, hg, h1, h2⟩ := h; exact ⟨g, hg, h1, h2⟩
 
+omit [FaithfulSMul k K] in
 theorem ne_zero_of_mem_boundaryMonoid {π : IdealSheaf k K} {ξ : Subalgebra k K} {m : K} (h : m ∈ boundaryMonoid π ξ) : m ≠ 0 := h.2.1
 
+omit [FaithfulSMul k K] in
 theorem ne_zero_of_isMonomialGenerator {π : IdealSheaf k K} {ξ : Subalgebra k K} {g : K} (hg : IsMonomialGenerator π ξ g) : g ≠ 0 := hg.1.2.1
 
 theorem isUnitIn_div_of_isMonomialGenerator {π : IdealSheaf k K} {ξ : Subalgebra k K} {g g' : K} (hg : IsMonomialGenerator π ξ g) (hg' : IsMonomialGenerator π ξ g') :
@@ -149,6 +157,7 @@ theorem ord_mul_div_on_boundaryMonoid (K : Type u) [Field K] [Algebra k K] [Fait
     · intro h; have := ord_eq_of_isUnitIn_div_zpow (n := 0) hg (by rw [zpow_zero, div_one]; exact h)
       rw [hon] at this; exact_mod_cast this
 
+omit [FaithfulSMul k K] in
 theorem mem_spanIn_iff_mem_span {R : Subalgebra k K} {T : Set K} {x : K} : x ∈ spanIn R T ↔ x ∈ Submodule.span R T := Iff.rfl
 
 theorem spanIn_subset_of_le {R S : Subalgebra k K} (h : R ≤ S) (T : Set K) : spanIn R T ⊆ spanIn S T := by
@@ -162,6 +171,7 @@ theorem spanIn_subset_of_le {R S : Subalgebra k K} (h : R ≤ S) (T : Set K) : s
     have : r • x = (⟨r, h r.2⟩ : S) • x := rfl
     rw [this]; exact Submodule.smul_mem _ _ hx
 
+omit [FaithfulSMul k K] in
 theorem subset_spanIn (R : Subalgebra k K) (T : Set K) : T ⊆ spanIn R T := fun _ h => Submodule.subset_span h
 
 theorem mem_spanIn_singleton {R : Subalgebra k K} {m x : K} : x ∈ spanIn R {m} ↔ ∃ r ∈ R, x = r * m := by
@@ -194,6 +204,7 @@ theorem spanIn_subset_radicalIn {R : Subalgebra k K} {S T : Set K} (h : S ⊆ ra
 theorem radicalIn_le_of_le {R S : Subalgebra k K} (h : R ≤ S) (T : Set K) : radicalIn R T ⊆ radicalIn S T := by
   rintro f ⟨hf, n, hn⟩; exact ⟨h hf, n, spanIn_subset_of_le h T hn⟩
 
+omit [FaithfulSMul k K] in
 theorem radicalIn_mono {R : Subalgebra k K} {T T' : Set K} (h : T ⊆ T') : radicalIn R T ⊆ radicalIn R T' := by
   rintro f ⟨hf, n, hn⟩; exact ⟨hf, n, Submodule.span_mono h hn⟩
 
@@ -212,6 +223,7 @@ theorem isUnitIn_of_isUnitIn_pow {R : Subalgebra k K} {x : K} (hx : x ∈ R) {n 
   obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
   exact isUnitIn_left_of_isUnitIn_mul hx (pow_mem hx m) (by rw [← pow_succ']; exact h)
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_coe_iff (R : Subalgebra k K) (x : R) : IsUnitIn R (x : K) ↔ IsUnit x := by
   constructor
   · rintro ⟨_, h0, hi⟩
@@ -224,8 +236,10 @@ theorem isUnitIn_coe_iff (R : Subalgebra k K) (x : R) : IsUnitIn R (x : K) ↔ I
     refine ⟨(u : R).2, h0, ?_⟩
     rw [inv_eq_of_mul_eq_one_right h1]; exact ((u⁻¹ : Rˣ) : R).2
 
+omit [FaithfulSMul k K] in
 theorem dominates_refl (R : Subalgebra k K) : Dominates R R := ⟨le_rfl, fun _ h => h⟩
 
+omit [FaithfulSMul k K] in
 theorem mem_nonUnitsIn_of_isMonomialGenerator {π : IdealSheaf k K} {ξ : Subalgebra k K} {g : K} (hg : IsMonomialGenerator π ξ g) : g ∈ nonUnitsIn ξ := ⟨hg.1.1, hg.2.1⟩
 
 theorem subset_nonUnitsIn_of_isBoundaryComponent {π : IdealSheaf k K} {ξ : Subalgebra k K} (hc : IsBoundaryComponent π ξ) : π ξ ⊆ nonUnitsIn ξ := by

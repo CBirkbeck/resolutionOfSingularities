@@ -27,6 +27,7 @@ universe u
 
 variable {Λ : Type u} [CommRing Λ] {p e m : ℕ} {t : Fin m → Λ} [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ] [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum Λ]
 
+omit [IsDomain Λ] [IsNoetherianRing Λ] [CharZero Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.TorsorFrameQuasiProjectivity.nonempty_quasiProjectiveSections_torsorFrame (D : DivisorConstructionData.{u} Λ p e t) : Nonempty (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.QuasiProjectiveSections D.Hp.F) := by
   have hQuasiProjectiveSections : Nonempty (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.QuasiProjectiveSections D.H.F) := D.levelHypotheses.2.2.2.1
   obtain ⟨J, hJ, hXJ⟩ := ((Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.modelProperties Λ).self D.H.F).1

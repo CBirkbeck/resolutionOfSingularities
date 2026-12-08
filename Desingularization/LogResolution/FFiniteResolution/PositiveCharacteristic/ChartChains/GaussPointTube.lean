@@ -71,10 +71,12 @@ variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos 
 variable {A₀ Ac : LocalizedFrame k} {ι : Type} [Fintype ι] {ic : A₀.K →ₐ[k] Ac.K} {μ : ι → Ac.K} {η : A₀.Point}
   {Ξ : IdealSheaf k Ac.K} {J₀ : IdealSheaf k A₀.K} {Q : Set (ι → ℝ)}
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem cellRadius_mem_Ioo (hin : LocalHypotheses A₀ Ac ic μ η Ξ J₀ Q) (X : CellDecomposition A₀ Ac ic μ η Ξ Q) (γ : X.Γ) (b : ι) :
     Real.exp (-1) < X.r γ b ∧ X.r γ b < 1 :=
   hin.rng _ (X.cell γ).1 b
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem idealNorm_boundaryIdeal_eq_exp_neg_one (hin : LocalHypotheses A₀ Ac ic μ η Ξ J₀ Q) : A₀.idealNorm A₀.F.π η = Real.exp (-1) := hin.mem.2
 
 theorem cubeGaussExtension_mem_tube_idealNorm_eq_exp (hFL : FamilyProperties k) (hGC : GaussPointsOfCubes k) (hin : LocalHypotheses A₀ Ac ic μ η Ξ J₀ Q)

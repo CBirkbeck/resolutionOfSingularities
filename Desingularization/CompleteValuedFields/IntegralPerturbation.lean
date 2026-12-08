@@ -14,11 +14,13 @@ lemma hasIntegralCoeffs_mul {f g : Polydisc.PolydiscSeries j P} (hf : Polydisc.H
 lemma hasIntegralCoeffs_add {f g : Polydisc.PolydiscSeries j P} (hf : Polydisc.HasIntegralCoeffs f) (hg : Polydisc.HasIntegralCoeffs g) : Polydisc.HasIntegralCoeffs (f + g) :=
   fun I => by rw [map_add]; exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le (hf I) (hg I))
 
+omit [IsUltrametricDist P] in
 lemma hasIntegralCoeffs_C {c : P} (hc : ‖c‖ ≤ 1) : Polydisc.HasIntegralCoeffs (C c : Polydisc.PolydiscSeries j P) := fun I => by
   rw [coeff_C]; split_ifs <;> simp [hc]
 
 lemma hasIntegralCoeffs_one : Polydisc.HasIntegralCoeffs (1 : Polydisc.PolydiscSeries j P) := by simpa using hasIntegralCoeffs_C (j := j) (c := (1 : P)) (by simp)
 
+omit [IsUltrametricDist P] in
 lemma hasIntegralCoeffs_X (m : Fin j) : Polydisc.HasIntegralCoeffs (X m : Polydisc.PolydiscSeries j P) := fun I => by
   rw [coeff_X]; split_ifs <;> simp
 
@@ -69,6 +71,7 @@ lemma add_sub_one_mul_self_eq_mul {p : ℕ} (hp : 1 ≤ p) (n : ℕ) : n + (p - 
   | zero => omega
   | succ q => simp only [Nat.add_sub_cancel]; ring
 
+omit [IsUltrametricDist P] in
 lemma prod_monomial_one {ι : Type*} (s : Finset ι) (f : ι → Fin j →₀ ℕ) :
     ∏ i ∈ s, (monomial (f i) (1 : P) : Polydisc.PolydiscSeries j P) = monomial (∑ i ∈ s, f i) 1 := by
   classical

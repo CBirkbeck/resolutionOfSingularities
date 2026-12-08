@@ -13,6 +13,7 @@ variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 variable {A₀ Ac : LocalizedFrame k} {ι : Type} [Fintype ι] {ic : A₀.K →ₐ[k] Ac.K} {μ : ι → Ac.K} {η : A₀.Point}
   {Ξ : Desingularization.LogRegularModels.IdealSheaf k Ac.K} {J₀ : Desingularization.LogRegularModels.IdealSheaf k A₀.K} {Q : Set (ι → ℝ)}
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_isAffineChart_of_mem_normalizedBlowup (hL : LocalAlgebraInputs k) (A : LocalizedFrame k) {s : Desingularization.LogRegularModels.IdealSheaf k A.K} (hs : A.F.IsAdmissibleIdeal A.space s) {R : Subalgebra k A.K}
     (hR : R ∈ Desingularization.LogRegularModels.normalizedBlowup A.space s) : ∃ B, Desingularization.LogRegularModels.IsAffineChart B ∧ A.F.G.IsInvariant B ∧ R ∈ Desingularization.LogRegularModels.spec B := by
   have hmod : A.F.IsNormalizedBlowupModel (Desingularization.LogRegularModels.normalizedBlowup A.space s) := hL.model.isModel_blowup (hL.model.self A.F).1 hs

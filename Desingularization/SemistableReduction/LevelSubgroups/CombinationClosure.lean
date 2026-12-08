@@ -42,6 +42,7 @@ noncomputable def closureExtend (L : Subring P) (d : K' →+* K') : combinationC
   (isUniformInducing_combinationToClosure.isDenseInducing denseRange_combinationToClosure).extend (combinationMap L d)
 
 include hd in
+omit [CompleteSpace P] in
 lemma closureExtend_combinationToClosure (x : combinationSubring K' L) : closureExtend L d (combinationToClosure K' L x) = mapCoeffsOnCombination L d x.1 :=
   uniformly_extend_of_ind isUniformInducing_combinationToClosure denseRange_combinationToClosure (uniformContinuous_combinationMap hd) x
 

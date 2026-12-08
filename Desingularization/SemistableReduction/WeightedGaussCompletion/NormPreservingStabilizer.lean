@@ -23,6 +23,7 @@ lemma completeSpace_of_sphericallyComplete {F : Type*} [PseudoMetricSpace F] (h 
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] {m : ℕ}
 
+omit [IsUltrametricDist P] in
 lemma evalAt_C (z : Fin m → P) (a : P) : Desingularization.NonarchimedeanAnalysis.evalTsum z (C a : MvPowerSeries (Fin m) P) = a := by
   unfold Desingularization.NonarchimedeanAnalysis.evalTsum
   rw [tsum_eq_single 0]
@@ -69,6 +70,7 @@ lemma norm_apply_of_inG {g : P ≃ₐ[k] P} (hg : Desingularization.Nonarchimede
   have : g a = (g a - a) + a := by ring
   rw [this, IsUltrametricDist.norm_add_eq_max_of_norm_ne_norm h.ne, max_eq_right h.le]
 
+omit [IsUltrametricDist P] in
 lemma trivialOnGraded_one : Desingularization.NonarchimedeanAnalysis.TrivialOnGraded (1 : P ≃ₐ[k] P) := fun a ha => by simpa using norm_pos_iff.2 ha
 
 lemma trivialOnGraded_mul {g h : P ≃ₐ[k] P} (hg : Desingularization.NonarchimedeanAnalysis.TrivialOnGraded g) (hh : Desingularization.NonarchimedeanAnalysis.TrivialOnGraded h) : Desingularization.NonarchimedeanAnalysis.TrivialOnGraded (g * h) := by
@@ -92,13 +94,16 @@ lemma trivialOnGraded_inv {g : P ≃ₐ[k] P} (hg : Desingularization.Nonarchime
 
 variable {n : ℕ} (Φ : K →ₐ[k] Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P)
 
+omit [IsUltrametricDist P] in
 lemma preservesSupNorm_one : PreservesSupNorm Φ (1 : P ≃ₐ[k] P) := fun r c h => by simp
 
+omit [IsUltrametricDist P] in
 lemma preservesSupNorm_mul {g h : P ≃ₐ[k] P} (hg : PreservesSupNorm Φ g) (hh : PreservesSupNorm Φ h) : PreservesSupNorm Φ (g * h) := by
   intro r c hr
   simp only [AlgEquiv.mul_apply]
   rw [hg r (fun s => h (c s)) hr, hh r c hr]
 
+omit [IsUltrametricDist P] in
 lemma preservesSupNorm_inv {g : P ≃ₐ[k] P} (hg : PreservesSupNorm Φ g) : PreservesSupNorm Φ g⁻¹ := by
   intro r c hr
   rw [AlgEquiv.aut_inv]

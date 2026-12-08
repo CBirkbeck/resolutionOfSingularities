@@ -61,6 +61,7 @@ theorem forall₂_exists_of_mem_left {α β : Type*} {P : α → β → Prop} {l
 
 variable [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isLocalSubalgebra_of_mem_variety (L : CommutativeAlgebraHypotheses k) {K : Type u} [Field K] [Algebra k K] {W : BirationalSpace k K} (hW : IsNormalSeparatedVariety W)
     {R : Subalgebra k K} (hR : R ∈ W) : BirationalSubalgebras.IsLocalSubalgebra R := by
   obtain ⟨A, -, hRA, -⟩ := L.var.pt hW hR

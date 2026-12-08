@@ -50,6 +50,7 @@ end
 section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_inv {R : Subalgebra k K} {x : K} (h : IsUnitIn R x) : IsUnitIn R x⁻¹ :=
   ⟨h.2.2, inv_ne_zero h.2.1, by rw [inv_inv]; exact h.1⟩
 
@@ -75,6 +76,7 @@ theorem isUnitIn_prod {R : Subalgebra k K} {ι : Type*} (s : Finset ι) (f : ι 
     rw [Finset.prod_insert ha]
     exact isUnitIn_mul (h a (Finset.mem_insert_self _ _)) (ih fun i hi => h i (Finset.mem_insert_of_mem hi))
 
+omit [FaithfulSMul k K] in
 theorem eq_zero_of_isUnitIn_unitMonomial {R : Subalgebra k K} {πR : Set K} (C : LogCoordinates R πR) (c : Fin C.r → ℤ)
     (h : IsUnitIn R (unitMonomial C.e c)) : c = 0 := by
   obtain ⟨c₁, hc₁, c₂, hc₂, rfl⟩ := exists_eq_sub_of_closure_eq_top C.gen c

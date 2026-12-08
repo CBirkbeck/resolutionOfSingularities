@@ -10,6 +10,7 @@ variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos 
 
 namespace TubePoints
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem complementVarsIndependent : GoodIdealOnSquareExists.ComplementVarsIndependent k := by
   intro A₀ Ac AU ι υ _ _ ic μ iU u N cp κ hc hU hκi hκμ
   classical

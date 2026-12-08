@@ -99,6 +99,7 @@ theorem fun_mul_mem_span (A : Subalgebra k K) {ι : Type} {T : Set (ι → K)} {
     (hv : v ∈ Submodule.span A T) : (fun i => c * v i) ∈ Submodule.span A T :=
   Submodule.smul_mem _ (⟨c, hc⟩ : A) hv
 
+omit [Field K] in
 theorem matrix_of_update_eq_updateRow {ι : Type} {n : ℕ} (w : Fin n → ι → K) (C : Fin n → ι) (a : Fin n) (v : ι → K) :
     (Matrix.of fun r c => Function.update w a v r (C c)) =
       (Matrix.of fun r c => w r (C c)).updateRow a (fun c => v (C c)) := by

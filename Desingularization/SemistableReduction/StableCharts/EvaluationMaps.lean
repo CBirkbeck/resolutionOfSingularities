@@ -49,12 +49,14 @@ def evalMapped {B : Subalgebra k Ω} (φ : B →ₐ[k] Ω) (a : Fin N → Ω) : 
 
 variable {B : Subalgebra k Ω}
 
+omit [IsUltrametricDist Ω] in
 theorem evalAt_eq_eval₂ (p : MvPolynomial (Fin N) B) : evalAt B a p = eval₂ (B.val : B →+* Ω) a p := rfl
 
 theorem evalAt_eq_sum (p : MvPolynomial (Fin N) B) :
     evalAt B a p = ∑ d ∈ p.support, ((p.coeff d : B) : Ω) * ∏ i ∈ d.support, a i ^ d i := by
   rw [evalAt_eq_eval₂, eval₂_eq]; rfl
 
+omit [IsUltrametricDist Ω] in
 theorem evalMapped_eq_sum (φ : B →ₐ[k] Ω) (p : MvPolynomial (Fin N) B) :
     evalMapped φ a p = ∑ d ∈ p.support, φ (p.coeff d) * ∏ i ∈ d.support, a i ^ d i := by
   rw [evalMapped, coe_eval₂Hom, eval₂_eq]; rfl
@@ -63,11 +65,14 @@ theorem evalAt_C (b : B) : evalAt B a (C b) = b := by rw [evalAt_eq_eval₂, eva
 
 theorem evalAt_X (i : Fin N) : evalAt B a (X i : MvPolynomial (Fin N) B) = a i := by rw [evalAt_eq_eval₂, eval₂_X]
 
+omit [IsUltrametricDist Ω] in
 theorem evalMapped_C (φ : B →ₐ[k] Ω) (b : B) : evalMapped φ a (C b) = φ b := by rw [evalMapped, eval₂Hom_C]; rfl
 
+omit [IsUltrametricDist Ω] in
 theorem evalMapped_X (φ : B →ₐ[k] Ω) (i : Fin N) : evalMapped φ a (X i : MvPolynomial (Fin N) B) = a i := by
   rw [evalMapped, eval₂Hom_X']
 
+omit [IsUltrametricDist Ω] in
 theorem norm_prod_pow_eq_one (ha1 : ∀ i, ‖a i‖ = 1) (d : Fin N →₀ ℕ) : ‖∏ i ∈ d.support, a i ^ d i‖ = 1 := by
   rw [norm_prod]; exact Finset.prod_eq_one fun i _ => by rw [norm_pow, ha1, one_pow]
 

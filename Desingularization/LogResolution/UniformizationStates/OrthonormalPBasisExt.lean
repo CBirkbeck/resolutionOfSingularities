@@ -11,6 +11,7 @@ section
 variable {p j : ℕ} [hp : Fact p.Prime] {E : Type u} [NormedField E] [CharP E p]
   {Q : Type u} [NormedField Q] [IsUltrametricDist Q] [CharP Q p]
 
+omit [IsUltrametricDist Q] in
 lemma hasOrderAtLeast_one_of_constantCoeff_eq_zero {D : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q} (hD : constantCoeff D = 0) : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast 1 D := fun J hJ => by
   have : J = 0 := (Finsupp.degree_eq_zero_iff J).1 (by omega)
   subst this

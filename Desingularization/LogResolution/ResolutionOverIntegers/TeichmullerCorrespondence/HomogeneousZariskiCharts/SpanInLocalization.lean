@@ -16,6 +16,7 @@ variable {Λ K : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [FaithfulSMul Λ
 
 def idealSet {A : Subalgebra Λ K} (P : Ideal A) : Set K := {x | ∃ a ∈ P, (a : K) = x}
 
+omit [FaithfulSMul Λ K] in
 theorem mem_spanIn_singleton_iff {R : Subalgebra Λ K} {m z : K} : z ∈ spanIn R {m} ↔ ∃ r ∈ R, z = r * m := by
   unfold spanIn
   rw [SetLike.mem_coe, Submodule.mem_span_singleton]
@@ -25,12 +26,15 @@ theorem mem_spanIn_singleton_iff {R : Subalgebra Λ K} {m z : K} : z ∈ spanIn 
   · rintro ⟨r, hr, rfl⟩
     exact ⟨⟨r, hr⟩, rfl⟩
 
+omit [FaithfulSMul Λ K] in
 theorem mul_mem_spanIn {R : Subalgebra Λ K} {S : Set K} {a y : K} (ha : a ∈ R) (hy : y ∈ spanIn R S) :
     a * y ∈ spanIn R S := Submodule.smul_mem _ (⟨a, ha⟩ : R) hy
 
+omit [FaithfulSMul Λ K] in
 theorem mem_spanIn_of_mem {R : Subalgebra Λ K} {S : Set K} {y : K} (hy : y ∈ S) : y ∈ spanIn R S :=
   Submodule.subset_span hy
 
+omit [FaithfulSMul Λ K] in
 theorem spanIn_subset {R : Subalgebra Λ K} {S : Set K} (h : S ⊆ R) : spanIn R S ⊆ R := by
   intro x hx
   unfold spanIn at hx
@@ -40,6 +44,7 @@ theorem spanIn_subset {R : Subalgebra Λ K} {S : Set K} (h : S ⊆ R) : spanIn R
   | add x y _ _ hx hy => exact add_mem hx hy
   | smul a x _ hx => exact mul_mem a.2 hx
 
+omit [FaithfulSMul Λ K] in
 theorem spanIn_subset_spanIn {R : Subalgebra Λ K} {S T : Set K} (h : S ⊆ spanIn R T) :
     spanIn R S ⊆ spanIn R T := by
   unfold spanIn
@@ -78,6 +83,7 @@ theorem mem_spanIn_idealSet_iff {A : Subalgebra Λ K} (P : Ideal A) {x : K} :
       exact ⟨c * a, P.mul_mem_left c ha, rfl⟩
   · exact fun hx => mem_spanIn_of_mem hx
 
+omit [FaithfulSMul Λ K] in
 theorem idealSet_subset {A : Subalgebra Λ K} (P : Ideal A) : idealSet P ⊆ (A : Set K) := by
   rintro _ ⟨a, _, rfl⟩
   exact a.2

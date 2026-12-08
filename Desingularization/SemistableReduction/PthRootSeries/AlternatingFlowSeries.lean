@@ -7,9 +7,11 @@ namespace Desingularization.SemistableReduction.ArtinSchreierDiscs.TaylorLineSub
 section
 variable {Q : Type u} [NormedField Q] [IsUltrametricDist Q]
 
+omit [IsUltrametricDist Q] in
 lemma charP_mvPowerSeries {σ : Type} (p : ℕ) [CharP Q p] : CharP (MvPowerSeries σ Q) p :=
   charP_of_injective_algebraMap (algebraMap Q (MvPowerSeries σ Q)).injective p
 
+omit [IsUltrametricDist Q] in
 lemma constantCoeff_subst {σ τ : Type} [Finite σ] {a : σ → MvPowerSeries τ Q}
     (ha0 : ∀ s, constantCoeff (a s) = 0) (f : MvPowerSeries σ Q) :
     constantCoeff (subst a f) = constantCoeff f := by
@@ -71,6 +73,7 @@ noncomputable def compSubst {R : Type*} [CommRing R] {σ τ : Type} [Finite σ] 
     (ha0 : ∀ s, constantCoeff (a s) = 0) (φ : R →+* MvPowerSeries σ Q) : R →+* MvPowerSeries τ Q :=
   (substAlgHom (hasSubst_of_constantCoeff_zero ha0)).toRingHom.comp φ
 
+omit [IsUltrametricDist Q] in
 lemma compSubst_apply {R : Type*} [CommRing R] {σ τ : Type} [Finite σ] {a : σ → MvPowerSeries τ Q}
     (ha0 : ∀ s, constantCoeff (a s) = 0) (φ : R →+* MvPowerSeries σ Q) (x : R) :
     compSubst ha0 φ x = subst a (φ x) := by

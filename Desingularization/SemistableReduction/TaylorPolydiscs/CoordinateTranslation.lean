@@ -33,12 +33,14 @@ lemma comp_sub_of_isBounded (hτ : Desingularization.NonarchimedeanAnalysis.Poly
 
 noncomputable def translateCoord (a : Fin j) (π : P) : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst (Pi.single a π)
 
+omit [CompleteSpace P] in
 lemma isAdmissible_translateCoord (a : Fin j) {π : P} (hπ : ‖π‖ < 1) : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst ‖π‖ (translateCoord a π) :=
   Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.isAdmissibleSubst_translateSubst hπ.le fun m => by
     by_cases h : m = a
     · subst h; simp
     · simp [h]
 
+omit [CompleteSpace P] in
 lemma comp_translateCoord_X (a : Fin j) (π : P) (n : Fin j) :
     Desingularization.NonarchimedeanAnalysis.Polydisc.comp (translateCoord a π) (X n) = if n = a then C π + X a else X n := by
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_X, translateCoord, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst]
@@ -71,6 +73,7 @@ section
 variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P] {p : ℕ}
   [hp : Fact p.Prime] [CharP P p]
 
+omit [IsUltrametricDist P] [CompleteSpace P] [CharP P p] in
 lemma C_add_X_pow_eq_sum_fin (a : Fin j) (π : P) {m : ℕ} (hm : m < p) :
     (C π + X a : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) ^ m =
       ∑ k : Fin p, C (((m.choose k : ℕ) : P) * π ^ (m - k)) * X a ^ (k : ℕ) := by
@@ -109,6 +112,7 @@ lemma comp_translateCoord_assembleComponents (a : Fin j) {π : P} (hπ : ‖π�
   refine Finset.sum_congr rfl fun m _ => ?_
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_C_mul]; ring
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma eq_zero_of_C_mul_eq_zero {c : P} (hc : c ≠ 0) {g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (h : C c * g = 0) : g = 0 := by
   ext J
   have := congrArg (coeff J) h

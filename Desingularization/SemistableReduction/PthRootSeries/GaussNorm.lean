@@ -14,6 +14,7 @@ def IsGaussPoint (T : Q) : Prop := ∀ c : P, ‖c‖ ≤ 1 → ‖T - ι c‖ =
 noncomputable def gaussNorm (W : P[X]) : ℝ :=
   (Finset.range (W.natDegree + 1)).sup' (by simp) fun n => ‖W.coeff n‖
 
+omit [IsUltrametricDist P] in
 lemma norm_coeff_le_gaussNorm (W : P[X]) (n : ℕ) : ‖W.coeff n‖ ≤ gaussNorm W := by
   by_cases hn : n ≤ W.natDegree
   · exact Finset.le_sup' (fun n => ‖W.coeff n‖) (Finset.mem_range.2 (Nat.lt_succ_of_le hn))
@@ -23,6 +24,7 @@ lemma norm_coeff_le_gaussNorm (W : P[X]) (n : ℕ) : ‖W.coeff n‖ ≤ gaussNo
 
 lemma gaussNorm_nonneg (W : P[X]) : 0 ≤ gaussNorm W := (norm_nonneg _).trans (norm_coeff_le_gaussNorm W 0)
 
+omit [IsUltrametricDist P] in
 lemma exists_norm_coeff_eq_gaussNorm (W : P[X]) : ∃ n, ‖W.coeff n‖ = gaussNorm W := by
   obtain ⟨n, _, hn⟩ := Finset.exists_mem_eq_sup' (s := Finset.range (W.natDegree + 1)) (by simp)
     fun n => ‖W.coeff n‖
@@ -53,6 +55,7 @@ lemma gaussNorm_mul_pow_le_norm_eval₂ [IsAlgClosed P] (hι : ∀ x, ‖ι x‖
   rw [← hn]
   exact norm_coeff_mul_pow_natDegree_le_norm_eval₂ ι hs W hW hι n
 
+omit [IsUltrametricDist P] in
 lemma IsGaussPoint.norm_sub_eq_max (hι : ∀ x, ‖ι x‖ = ‖x‖) {T : Q} (hT : IsGaussPoint ι T) (z : P) :
     ‖T - ι z‖ = max 1 ‖z‖ := by
   rcases le_or_gt ‖z‖ 1 with hz | hz

@@ -62,6 +62,7 @@ structure IsFiberPointData (pb : PowerBasis B K) (x : B ⊗[C] N' → ℝ) {Ω :
   fac : (minpoly B pb.gen).map (ψ.comp Algebra.TensorProduct.includeLeftRingHom) =
     ∏ j, (X - Polynomial.C (ρ j))
 
+omit [IsUltrametricDist K] [IsUltrametricDist N'] in
 theorem exists_isFiberPointData [CompleteSpace B] [FiniteDimensional B K] [Algebra.IsSeparable B K]
     (hB : ∃ c : B, c ≠ 0 ∧ ‖c‖ < 1) (pb : PowerBasis B K) {x : B ⊗[C] N' → ℝ}
     (hx : x ∈ tensorSpectrum C B N') :

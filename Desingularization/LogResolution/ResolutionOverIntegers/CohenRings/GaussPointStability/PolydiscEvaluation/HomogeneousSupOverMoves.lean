@@ -13,6 +13,7 @@ variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [Perfect
 variable {V : PerfectCompleteValuation p O} {m : ℕ} {tt : Fin m → k}
 variable {F₀ : EquivariantBoundaryVariety k K 0} {N l : ℕ} {X' : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.FrameOverBase F₀ l K'} {P : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltPoint V k K' tt}
 
+omit [FaithfulSMul k K'] in
 theorem eval_congr (X : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltPoint V k K' tt) {x y : K'} (h : x = y) (hx : x ∈ X.R) (hy : y ∈ X.R) :
     X.η ⟨x, hx⟩ = X.η ⟨y, hy⟩ := by subst h; rfl
 
@@ -106,6 +107,7 @@ noncomputable def classInUntiltField (V : PerfectCompleteValuation p O) (ξ : Wi
 theorem untiltClass_apply (V : PerfectCompleteValuation p O) (ξ x : WittVector p O) :
     classInUntiltField V ξ x = algebraMap (UntiltRing V ξ) (UntiltField V ξ) (Ideal.Quotient.mk _ x) := rfl
 
+omit [CharP O p] [PerfectRing O p] in
 theorem sum_single_eval_teichmuller_pow {l : ℕ} (s : Finset (Fin l → ℤ)) (z : (Fin l → ℤ) → WittVector p O) (γ : Fin l → Oˣ) :
     laurentSum (∑ d ∈ s, Finsupp.single (Finsupp.equivFunOnFinite.symm d) (z d)) γ =
       ∑ d ∈ s, z d * ((∏ i, (Units.map (WittVector.teichmuller p) (γ i)) ^ (d i) : (WittVector p O)ˣ) :
@@ -116,6 +118,7 @@ theorem sum_single_eval_teichmuller_pow {l : ℕ} (s : Finset (Fin l → ℤ)) (
   rw [Finsupp.sum_single_index (zero_mul _)]
   simp
 
+omit [CharP O p] [PerfectRing O p] in
 theorem sum_single_equivFunOnFinite_apply {l : ℕ} (s : Finset (Fin l → ℤ)) (z : (Fin l → ℤ) → WittVector p O) {d₀ : Fin l → ℤ}
     (hd₀ : d₀ ∈ s) : (∑ d ∈ s, Finsupp.single (Finsupp.equivFunOnFinite.symm d) (z d))
       (Finsupp.equivFunOnFinite.symm d₀) = z d₀ := by

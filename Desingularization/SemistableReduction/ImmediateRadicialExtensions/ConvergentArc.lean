@@ -9,6 +9,7 @@ namespace Desingularization.SemistableReduction.AlgClosedValuedFields.Convergent
 variable {k : Type u} [Field k] {K : Type u} [Field K] [Algebra k K]
   {P : Type u} [NormedField P] [IsUltrametricDist P] [Algebra k P]
 
+omit [IsUltrametricDist P] in
 theorem gaussBound_of_isConvergentArc (v : Valuation K ℝ≥0) (η : K →ₐ[k] P) (φ : K →ₐ[k] PowerSeries P) (Λ : ℝ)
     (hη : ∀ g, ‖η g‖ = v g) (harc : IsConvergentArc η φ Λ) (h : K) : GaussBound Λ (φ h) (v h) := by
   intro m
@@ -18,6 +19,7 @@ theorem gaussBound_of_isConvergentArc (v : Valuation K ℝ≥0) (η : K →ₐ[k
     · simp [h0]
     · rw [← hη]; exact (harc.coeff_mul_pow_degree_lt h h0 m hm).le
 
+omit [IsUltrametricDist P] in
 theorem weightedCoeffTendstoZero_of_isConvergentArc (η : K →ₐ[k] P) (φ : K →ₐ[k] PowerSeries P) (Λ : ℝ)
     (harc : IsConvergentArc η φ Λ) (h : K) : WeightedCoeffTendstoZero Λ (φ h) := by
   intro ε hε

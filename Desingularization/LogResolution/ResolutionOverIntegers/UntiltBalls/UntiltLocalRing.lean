@@ -48,6 +48,7 @@ variable [IsLocalRing O]
 
 open IsLocalRing
 
+omit [PerfectRing O p] in
 theorem charP_residueField : CharP (ResidueField O) p :=
   (CharP.charP_iff_prime_eq_zero hp.out).2 (by
     rw [← map_natCast (residue O) p, CharP.cast_eq_zero, map_zero])

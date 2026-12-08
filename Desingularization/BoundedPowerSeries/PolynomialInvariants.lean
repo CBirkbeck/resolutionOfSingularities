@@ -11,6 +11,7 @@ variable {κ R : Type u} [Field κ] [CommRing R] [IsDomain R] [Algebra κ R]
 noncomputable def invariants (γ : R →ₐ[κ] R[X]) : Subalgebra κ R :=
   AlgHom.equalizer γ (IsScalarTower.toAlgHom κ R R[X])
 
+omit [IsDomain R] in
 lemma mem_invariants_iff (γ : R →ₐ[κ] R[X]) {g : R} : g ∈ invariants γ ↔ γ g = C g := by
   simp [invariants, AlgHom.mem_equalizer]
 
@@ -21,6 +22,7 @@ include h0
 lemma mem_invariants_of_natDegree_eq_zero {g : R} (h : (γ g).natDegree = 0) : g ∈ invariants γ := by
   rw [mem_invariants_iff, eq_C_of_natDegree_eq_zero h, h0]
 
+omit [IsDomain R] in
 lemma ne_zero_of_natDegree_pos {g : R} (h : 0 < (γ g).natDegree) : γ g ≠ 0 := by
   intro h'
   rw [h'] at h

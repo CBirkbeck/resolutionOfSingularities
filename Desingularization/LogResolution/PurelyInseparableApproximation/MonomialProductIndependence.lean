@@ -129,6 +129,7 @@ lemma isIntegralSeries_aeval {m : ℕ} {y : Fin m → MvPowerSeries σ F} (hy : 
     · simp
   exact isIntegralSeries_mul h1 (isIntegralSeries_prod _ _ fun l => isIntegralSeries_pow (hy l) _) J
 
+omit [IsUltrametricDist F] in
 lemma exists_norm_coeff_eq_one {m : ℕ} {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m F} (hR : Desingularization.NonarchimedeanAnalysis.IsRestricted f) (hI : IsIntegralSeries f)
     (h1 : 1 ≤ Desingularization.NonarchimedeanAnalysis.supNorm f) : ∃ J, ‖coeff J f‖ = 1 := by
   classical

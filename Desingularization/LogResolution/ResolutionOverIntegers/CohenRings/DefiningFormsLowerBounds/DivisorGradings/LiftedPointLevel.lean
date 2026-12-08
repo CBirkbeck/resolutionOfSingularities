@@ -35,6 +35,7 @@ end
 section
 variable {Λ : Type u} [CommRing Λ] [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ] {p e m : ℕ} {t : Fin m → Λ}
 
+omit [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ] in
 theorem localSeminorm_ext {L : Type u} [Field L] [Algebra Λ L] {w w' : LocalSeminorm Λ L} (hR : w.R = w'.R) (hv : w.v = w'.v) : w = w' := by
   cases w; cases w'; cases hR; cases hv; rfl
 

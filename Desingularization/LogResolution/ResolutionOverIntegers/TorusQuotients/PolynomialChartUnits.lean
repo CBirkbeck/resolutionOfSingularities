@@ -54,6 +54,7 @@ section
 variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [Field K'] [Algebra k K'] [Algebra K K']
   [IsScalarTower k K K'] [FaithfulSMul k K]
 
+omit [Algebra k K'] [IsScalarTower k K K'] [FaithfulSMul k K] in
 theorem mul_coeff_eq_of_algebraicIndependent {A : Subalgebra k K} {l : ℕ} {v : Fin l → K'} (hind : AlgebraicIndependent K v)
     (P Q : MvPolynomial (Fin l) A) (x : K)
     (h : algebraMap K K' x * Q.eval₂ (CubeVariety.inclusionToExtension (K' := K') A) v = P.eval₂ (CubeVariety.inclusionToExtension (K' := K') A) v)

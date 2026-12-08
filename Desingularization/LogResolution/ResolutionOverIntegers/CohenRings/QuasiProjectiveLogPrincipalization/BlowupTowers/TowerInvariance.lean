@@ -38,6 +38,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   have hvo := isNormalVariety_of_isOpenSubspace hV hMo hWm hVW hne
   exact ⟨hvo.1, hvo.2, hinv⟩
 
+omit [FaithfulSMul k K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.TowerLeafDescent.nonempty_of_mem_points {j : ℕ} {F : EquivariantBoundaryVariety k D.K₂ j} {A : PointSpace k D.K₂} {P : UntiltPoint V k D.K₂ tb}
     (h : P ∈ boundaryPoints (Vp := V) (t := tb) F A) : A.Nonempty := by
   obtain ⟨⟨-, -, ⟨R, hR, -⟩, -⟩, -⟩ := h

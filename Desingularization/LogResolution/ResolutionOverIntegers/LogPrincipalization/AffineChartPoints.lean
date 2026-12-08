@@ -15,14 +15,17 @@ theorem genericPoint_mem_of_mem {U : S.Opens} {x : S} (hx : x ∈ U) : genericPo
 noncomputable def sectionsToField (U : S.Opens) (h : genericPoint S ∈ U) : Γ(S, U) →+* K :=
   M.φ.comp (S.presheaf.germ U (genericPoint S) h).hom
 
+omit [FaithfulSMul k K] in
 theorem stalkToField_germ (U : S.Opens) (x : S) (hx : x ∈ U) (a : Γ(S, U)) :
     stalkToField M x ((S.presheaf.germ U x hx).hom a) = sectionsToField M U (genericPoint_mem_of_mem hx) a := by
   simp only [stalkToField, sectionsToField, RingHom.comp_apply]
   exact congrArg M.φ (stalkToFunctionField_germ x U hx a)
 
+omit [FaithfulSMul k K] in
 theorem sectionsToField_injective (U : S.Opens) (h : genericPoint S ∈ U) : Function.Injective (sectionsToField M U h) :=
   M.bij.1.comp (germ_injective_of_isIntegral S _ h)
 
+omit [FaithfulSMul k K] in
 theorem algebraMap_mem_range_sectionsToField (U : S.Opens) (h : genericPoint S ∈ U) (c : k) : algebraMap k K c ∈ (sectionsToField M U h).range := by
   rw [← M.kcomp c]
   refine ⟨(S.presheaf.map (homOfLE le_top : U ⟶ ⊤).op).hom
@@ -35,6 +38,7 @@ noncomputable def chart (U : S.Opens) (h : genericPoint S ∈ U) : Subalgebra k 
 
 theorem mem_chart {U : S.Opens} {h : genericPoint S ∈ U} {z : K} : z ∈ chart M U h ↔ ∃ a, sectionsToField M U h a = z := Iff.rfl
 
+omit [FaithfulSMul k K] in
 theorem mem_point {x : S} {z : K} : z ∈ M.point x ↔ ∃ t, stalkToField M x t = z := by
   rw [point_eq_stalkImage]; exact Iff.rfl
 

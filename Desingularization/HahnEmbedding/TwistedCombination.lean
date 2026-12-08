@@ -61,6 +61,7 @@ end
 
 variable [IsAlgClosed κ] {σ : Type*} [Fintype σ] [DecidableEq σ]
 
+omit [CharP κ p] in
 lemma exists_eq_pow_pow (d : ℕ) (x : κ) : ∃ y, x = y ^ p ^ d :=
   (IsAlgClosed.exists_pow_nat_eq x (pow_pos hp.out.pos d)).imp fun _ h => h.symm
 
@@ -101,6 +102,7 @@ lemma exists_coeff_eq_pow_sum_of_degreeLT {P : (σ ⊕ σ → κ[X]) → Prop} {
     · subst e; simpa using hw i
     · simpa [e, Matrix.updateRow_ne e] using h.2.2.2 m i
 
+omit [IsAlgClosed κ] in
 lemma degreeLT_of_degreeLT_succ_of_coeff_eq_zero {ι : Type*} {d : ℕ} {χ : ι → κ[X]} (h : DegreeLT (d + 1) χ) (h' : ∀ i, (χ i).coeff d = 0) :
     DegreeLT d χ := fun i k hk => hk.eq_or_lt.elim (fun e => e ▸ h' i) (h i k)
 

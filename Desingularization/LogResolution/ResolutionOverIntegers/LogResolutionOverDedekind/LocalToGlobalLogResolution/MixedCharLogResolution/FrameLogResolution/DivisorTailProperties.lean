@@ -26,6 +26,7 @@ def DivisorTailProperties : Prop :=
       Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.IsSncWithDivisorsPrincipal (pullback F.X F.π) (fun i => D i.succ) R) ∧
     ∀ C Ws Vs, IsSncStructureNear F D C Ws Vs → IsSncStructureNear F (fun i => D i.succ) C Ws Vs
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] in
 theorem divisorTailProperties_of_sncDivisorTailOfPrincipal (hdrop : SncDivisorTailOfPrincipal.{u} p) : DivisorTailProperties.{u} p := by
   intro K _ _ _ F m D hF hD
   have hMo := Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.ToricExtensionProperties.modelProperties.{u} p

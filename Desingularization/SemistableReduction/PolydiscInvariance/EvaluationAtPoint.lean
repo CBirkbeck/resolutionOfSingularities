@@ -39,6 +39,7 @@ noncomputable def evalAt (P : K →ₐ[k] Ω) (a : Fin N → Ω) : MvPolynomial 
   { MvPolynomial.eval₂Hom (P : K →+* Ω) a with
     commutes' := fun c => by simp [MvPolynomial.algebraMap_apply] }
 
+omit [IsUltrametricDist Ω] in
 theorem evalAt_apply (P : K →ₐ[k] Ω) (a : Fin N → Ω) (p : MvPolynomial (Fin N) K) :
     evalAt P a p = MvPolynomial.eval₂ (P : K →+* Ω) a p := rfl
 

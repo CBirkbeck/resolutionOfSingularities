@@ -8,6 +8,7 @@ open Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition
 section
 variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P]
 
+omit [IsUltrametricDist P] in
 lemma supNorm_le_one_of_hasIntegralCoeffs {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs f) : Desingularization.NonarchimedeanAnalysis.supNorm f ≤ 1 := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le zero_le_one hf
 
 lemma supNorm_mul_sub_mul_le {x x' y y' : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hx' : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs x') (hy : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs y) {s : ℝ} (hs : 0 ≤ s)

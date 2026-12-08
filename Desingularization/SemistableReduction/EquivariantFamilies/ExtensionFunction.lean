@@ -34,9 +34,11 @@ theorem isHenselianFunction_fourthExtensionFunction (hB : Desingularization.Hens
   let b' : chartSubring X.C₄ := ⟨(b : K), X.h₄.le.1.1 b.2⟩
   exact ⟨_, isHenselianFunctionWithResidue_comp hB _ _ _ (maximalIdealMvPolynomial_le_comap_scaledVariablesHom Z X.C₄ X.e (fourthNormalizerDivParameter Z)) _ _ (X.h₄.hf b b' rfl)⟩
 
+omit [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem isPointOverValuation_val : IsPointOverValuation (Desingularization.restrict (normValuation Ω) K) (K.val) := fun f => by
   simp [Desingularization.restrict, NormedField.valuation_apply]
 
+omit [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem parameter_ne_zero (Y : PushedValuation X) : Y.u ≠ 0 := by
   intro h0; have := normValuation_parameter Y; rw [h0, map_zero] at this; exact (ne_of_lt Y.ru_pos) this
 

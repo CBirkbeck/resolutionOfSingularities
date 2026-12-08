@@ -401,6 +401,7 @@ theorem isTriviallyValued_of_subset_adicCompletion {R : Subring Ω} (hw : ∀ x 
   have hpos : 0 < w (a : Ω) := lt_of_le_of_ne zero_le (fun h => ha ((map_eq_zero w).1 h.symm))
   exact le_antisymm h1 (by rwa [inv_le_one₀ hpos] at h2)
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem mem_baseField_of_mem_ambientSubring {κ : Subfield Ω} {l : IntermediateField κ Ω} (S : CoordinateChart p w κ l) {f : Ω} (hf : f ∈ S.ambientSubring) :
     f ∈ l := by
   obtain ⟨g, -, rfl⟩ := hf
@@ -506,6 +507,7 @@ variable {p : ℕ} [hp : Fact p.Prime] {Ω : Type u} [Field Ω] [CharP Ω p] {w 
 theorem charP_subfield (K : Subfield Ω) : CharP K p := ⟨fun n => by
   rw [← (algebraMap K Ω).injective.eq_iff, map_natCast, map_zero]; exact CharP.cast_eq_zero_iff Ω p n⟩
 
+omit [CharP Ω p] in
 theorem coe_pMonomial (K : Subfield Ω) {s : ℕ} (t : Fin s → K) (I : Fin s → Fin p) :
     ((PBasisAndFrobeniusFiniteness.pMonomial p t I : K) : Ω) = ∏ k, ((t k : K) : Ω) ^ (I k : ℕ) := by
   simp [PBasisAndFrobeniusFiniteness.pMonomial]

@@ -8,6 +8,7 @@ open Desingularization.SemistableReduction.LocalMonomialization Desingularizatio
 namespace PrimitiveHenselianRoot
 variable {k : Type u} [Field k] {Ω : Type u} [Field Ω] [Algebra k Ω] {w : Valuation Ω ℝ≥0} [IsAlgClosed Ω]
 
+omit [IsAlgClosed Ω] in
 theorem isHenselianRoot_X {A : Subalgebra k Ω} : IsHenselianRoot w A X 0 0 := by
   refine ⟨monic_X, fun i => ?_, zero_mem _, by simp, by simp, by simp⟩
   rw [coeff_X]

@@ -7,6 +7,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem inducedPresentationProperties : ResidueMapInducedPresentationProperties k where
   ex ξ ρ p := ResidueMapInducedPresentationProperties.exists_induces_of_isResidueMap ξ ρ p
   grp ξ ρ p p' := ResidueMapInducedPresentationProperties.isGroupLaw_of_induces ξ ρ p p'

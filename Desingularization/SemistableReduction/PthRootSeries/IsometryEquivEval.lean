@@ -7,6 +7,7 @@ namespace Desingularization.SemistableReduction.ArtinSchreierDiscs.BaseChangeJac
 section
 variable {P Q : Type u} [NormedField P] [NormedField Q] [IsUltrametricDist Q] {j : ℕ}
 
+omit [IsUltrametricDist Q] in
 lemma supNorm_map_of_isometry (φ : P →+* Q) (hφ : ∀ x, ‖φ x‖ = ‖x‖) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :
     Desingularization.NonarchimedeanAnalysis.supNorm (map φ f) = Desingularization.NonarchimedeanAnalysis.supNorm f := by
   unfold Desingularization.NonarchimedeanAnalysis.supNorm
@@ -14,6 +15,7 @@ lemma supNorm_map_of_isometry (φ : P →+* Q) (hφ : ∀ x, ‖φ x‖ = ‖x�
   funext I
   rw [coeff_map, hφ]
 
+omit [IsUltrametricDist Q] in
 lemma norm_symm_apply_of_isometry (g : Q ≃+* Q) (hg : ∀ x, ‖g x‖ = ‖x‖) (x : Q) : ‖g.symm x‖ = ‖x‖ := by
   have h := hg (g.symm x)
   rw [RingEquiv.apply_symm_apply] at h

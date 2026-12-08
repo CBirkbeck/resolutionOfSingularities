@@ -27,6 +27,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   obtain ⟨w, hw⟩ := Ideal.mem_span_singleton'.1 h
   exact ⟨w, by rw [mul_comm, hw]; ring⟩
 
+omit [CharP O p] [PerfectRing O p] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.PolydiscEvaluation.ScaledEmbedding.mk_eq_mk_of_sub_mem_span_singleton {ξ x y : WittVector p O} (h : x - y ∈ Ideal.span {ξ}) :
     Ideal.Quotient.mk (Ideal.span {ξ}) x = Ideal.Quotient.mk (Ideal.span {ξ}) y :=
   Ideal.Quotient.eq.2 h

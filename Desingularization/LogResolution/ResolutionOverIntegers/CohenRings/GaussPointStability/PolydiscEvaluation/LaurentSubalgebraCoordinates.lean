@@ -14,6 +14,7 @@ section
 variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [Field K'] [Algebra k K'] [Algebra K K']
   [IsScalarTower k K K']
 
+omit [IsScalarTower k K K'] in
 theorem coordinate_mem_laurentSubalgebra {p : ℕ} {π : IdealSheaf k K} {U : PointSpace k K} (c : ZariskiChart p π U) {l : ℕ} (v : Fin l → K')
     (i : Fin c.n) : algebraMap K K' ((c.xA i : c.A) : K) ∈ Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.Polydisc.LaurentSubalgebraEvaluation.laurentSubalgebra c.A (boundaryMonomial c) v :=
   Algebra.subset_adjoin (Or.inl (Or.inl (Or.inl ⟨_, rfl⟩)))

@@ -60,6 +60,7 @@ end
 
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem pull_isPrincipal_of_mem_wallQuotientOpen (hI : CoherentIdealProperties k) (hB : SubalgebraSpectrumProperties k) (hN : NormalizedBlowupChartDescription k) {A : LocalizedFrame k} {N M : ℕ} {a b : Desingularization.LogRegularModels.IdealSheaf k A.K}
     (hsI : Desingularization.LogRegularModels.IsCoherentIdeal A.space (wallQuotientIdeal A N M a b)) {R : Subalgebra k A.K} (hR : R ∈ wallQuotientOpen A N M a b) :
     (∃ f, f ≠ 0 ∧ Desingularization.LogRegularModels.pullback A.space a R = Desingularization.LogRegularModels.spanIn R {f}) ∧ (∃ g, g ≠ 0 ∧ Desingularization.LogRegularModels.pullback A.space b R = Desingularization.LogRegularModels.spanIn R {g}) := by

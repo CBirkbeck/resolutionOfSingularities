@@ -33,6 +33,7 @@ noncomputable def orbitIdealAmbient : Ideal c.S := Ideal.span ((fun i => c.C.coo
 
 noncomputable def orbitIdealQuotient : Ideal (c.S ⧸ Ideal.span {c.C.definingEquation p}) := (orbitIdealAmbient c Io).map (Ideal.Quotient.mk _)
 
+omit [Fact (Nat.Prime p)] in
 theorem exists_sub_toQuotient_eq_mk_monomial_mul (y : c.S ⧸ Ideal.span {c.C.definingEquation p}) :
     ∃ (r : c.A) (z : c.S), y - c.fch.ι r = Ideal.Quotient.mk _ (c.C.monomial * z) := by
   obtain ⟨s, rfl⟩ := Ideal.Quotient.mk_surjective y
@@ -41,6 +42,7 @@ theorem exists_sub_toQuotient_eq_mk_monomial_mul (y : c.S ⧸ Ideal.span {c.C.de
 
 variable {Io}
 
+omit [Fact (Nat.Prime p)] in
 theorem prod_pow_exponent_mem_span_image {B : Type*} [CommRing B] (hxs : c.C.xs ⊆ Io) (f : Fin c.n → B) :
     ∏ i, f i ^ c.C.α i ∈ Ideal.span (f '' (Io : Set (Fin c.n))) := by
   obtain ⟨i, hi⟩ := c.C.xs_ne
@@ -52,6 +54,7 @@ theorem prod_pow_exponent_mem_span_image {B : Type*} [CommRing B] (hxs : c.C.xs 
 theorem mk_monomial_mul_mem_orbitIdealQuotient (hxs : c.C.xs ⊆ Io) (z : c.S) : Ideal.Quotient.mk _ (c.C.monomial * z) ∈ orbitIdealQuotient c Io :=
   Ideal.mem_map_of_mem _ (Ideal.mul_mem_right _ _ (prod_pow_exponent_mem_span_image c hxs c.C.coord))
 
+omit [Fact (Nat.Prime p)] in
 theorem toQuotient_mem_orbitIdealQuotient {r : c.A} (hr : r ∈ orbitIdeal c Io) : c.fch.ι r ∈ orbitIdealQuotient c Io := by
   have : orbitIdeal c Io ≤ (orbitIdealQuotient c Io).comap c.fch.ι := by
     unfold orbitIdeal
@@ -118,10 +121,12 @@ variable {p : ℕ} [Fact p.Prime] {m : ℕ} {t : Fin m → Λ}
 variable {F₀ : InvertibleBoundaryVariety Λ K 0 p t} {N l : ℕ} {X' : FrameOverBase F₀.toEquivariantBoundaryVariety l K'} {V : PointSpace Λ K'} {R : Subalgebra Λ K'}
   (D : NaturalChartAtPoint p F₀ N X' V R)
 
+omit [Fact (Nat.Prime p)] in
 theorem one_mem_homogeneous_zero : (1 : D.c.S) ∈ D.𝒢.𝒜 0 := D.𝒢.closed _ _ fun M => by
   obtain ⟨s, hs, h⟩ := (D.𝒢.graded M).toGradedMonoid.toGradedOne.one_mem
   exact ⟨s, hs, Ideal.Quotient.eq.1 (by simpa using h.symm)⟩
 
+omit [Fact (Nat.Prime p)] in
 theorem exists_homogeneous_sub_chartMap_mem (w : Fin l → ℤ) (z : D.S₁) (hz : z ∈ D.𝒢₁.𝒜 w) : ∃ s ∈ D.𝒢.𝒜 w,
     z - D.G.ι₁ s ∈ Ideal.span (Set.range D.G.bv) ⊔ Ideal.span {(p : D.S₁), D.G.ι₁ D.c.C.monomial} := by
   obtain ⟨y, hy⟩ := D.G.c3 1 z

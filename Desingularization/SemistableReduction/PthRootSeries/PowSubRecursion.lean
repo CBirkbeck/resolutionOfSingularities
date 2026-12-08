@@ -65,6 +65,7 @@ theorem exists_norm_pow_pow_add_powSubRecursion_le [IsAlgClosed P] (hsph : Desin
   rw [e, norm_pow, ← hρ j]
   exact pow_le_pow_left₀ (norm_nonneg _) hcj _
 
+omit [IsUltrametricDist P] in
 theorem artinSchreierSolutionCoeff_mul_prime_pow (F : ℕ → P) (c : ℕ → P) (K : ℕ → P)
     (hK : ∀ n, 0 < n → K n = if p ∣ n then F n else -c n) {m : ℕ} (hm : ¬ p ∣ m) (hm0 : 0 < m) :
     ∀ j, artinSchreierSolutionCoeff p K 0 (m * p ^ j) = c m ^ p ^ j + powSubRecursion p (fun j => F (m * p ^ j)) j := by

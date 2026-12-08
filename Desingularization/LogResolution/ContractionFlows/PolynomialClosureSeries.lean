@@ -19,6 +19,7 @@ lemma norm_coeff_mul_pow_le_norm_eval₂ [IsAlgClosed P] (hι : ∀ x, ‖ι x�
   calc ‖W.coeff n‖ * ‖π‖ ^ n = ‖(W.comp (C π * X)).coeff n‖ := by rw [hc, norm_mul, norm_pow]
     _ ≤ _ := norm_coeff_le_gaussNorm _ n
 
+omit [IsUltrametricDist P] in
 lemma hasSum_coeff_mul_pow_eval (W : P[X]) (t : P) : HasSum (fun n => W.coeff n * t ^ n) (W.eval t) := by
   rw [eval_eq_sum_range]
   apply hasSum_sum_of_ne_finset_zero

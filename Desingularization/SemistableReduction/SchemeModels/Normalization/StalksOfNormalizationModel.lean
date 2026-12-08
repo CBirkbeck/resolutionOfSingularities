@@ -49,6 +49,7 @@ theorem dominates_normalizationModel (x' : Desingularization.SemistableReduction
   rw [← key a, isUnit_stalkToField_iff]
   exact fun hu => hnu (isUnit_of_map_unit _ a hu)
 
+omit [QuasiSeparatedSpace ↥S] in
 private theorem sectionsToField_mem {x : S} {U : S.Opens} (hx : x ∈ U) (m : Γ(S, U)) :
     Desingularization.SemistableReduction.SchemeModels.Normalization.sectionsToField M
       (Desingularization.SemistableReduction.SchemeModels.Normalization.genericPoint_mem_of_mem hx) m ∈

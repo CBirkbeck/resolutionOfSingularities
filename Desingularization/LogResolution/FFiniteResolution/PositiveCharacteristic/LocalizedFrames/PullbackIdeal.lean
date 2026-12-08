@@ -144,11 +144,13 @@ end
 section
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isLocalSubalgebra_of_mem (L : CommutativeAlgebraHypotheses k) {K : Type u} [Field K] [Algebra k K] {X : BirationalSpace k K} (hX : IsNormalSeparatedVariety X) {R}
     (h : R ∈ X) : BirationalSubalgebras.IsLocalSubalgebra R := by
   obtain ⟨A, -, hA, -⟩ := L.var.pt hX h
   exact (L.base.spec_iff.1 hA).1
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_finite_generators_of_isCoherentIdeal (L : CommutativeAlgebraHypotheses k) {K : Type u} [Field K] [Algebra k K] {X : BirationalSpace k K} (hXo : IsOpenIn X X) {J}
     (hJ : IsCoherentIdeal X J) {R} (h : R ∈ X) : J R ⊆ R ∧ ∃ T : Set K, T.Finite ∧ T.Nonempty ∧ T ⊆ J R ∧
       J R = spanIn R T ∧ ∃ f ∈ T, f ≠ 0 := by
@@ -156,6 +158,7 @@ theorem exists_finite_generators_of_isCoherentIdeal (L : CommutativeAlgebraHypot
   refine ⟨hs, T, hT, ⟨f, hf⟩, fun x hx => ?_, e, f, hf, hf0⟩
   rw [e]; exact subset_span hx
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_span_singleton_of_mul_eq_span_singleton (L : CommutativeAlgebraHypotheses k) {K : Type u} [Field K] [Algebra k K] {z : Subalgebra k K} (hz : BirationalSubalgebras.IsLocalSubalgebra z)
     {I J : Submodule z K} (hI : I ≠ ⊥) (hJ : J ≠ ⊥) {g : K} (h : I * J = span z {g}) :
     (∃ a, I = span z {a}) ∧ ∃ b, J = span z {b} := by
@@ -172,6 +175,7 @@ theorem exists_span_singleton_of_mul_eq_span_singleton (L : CommutativeAlgebraHy
 
 variable {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {T : B.K} {N : ℕ}
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_dominates_map_of_isCubeOneVariable (hc : IsCubeOneVariable A B i T N) {R₁} (h₁ : R₁ ∈ B.space) : ∃ R₀ ∈ A.space, Dominates R₁ (R₀.map i) := by
   have h := h₁
   change R₁ ∈ B.F.X at h
@@ -222,15 +226,19 @@ theorem toFun_eq_idealNorm_of_isRestriction (L : CommutativeAlgebraHypotheses k)
   have := (hz.2 r r.2).1
   nlinarith [u.nonneg r, u.nonneg f]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem idealNorm_pos (L : CommutativeAlgebraHypotheses k) {J} (hJ : A.F.IsAdmissibleIdeal A.space J) {w} (hw : w ∈ A.F.tube A.space) : 0 < A.idealNorm J w :=
   L.model.pos (L.model.self A.F).1 (isOpenIn_of_subset A.F.inv subset_rfl) hJ.1 hJ.2.2 hw
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStable_pullbackIdeal (Fm : FamilyProperties k) (hc : IsCubeOneVariable A B i T N) {J} (hJ : A.IsStable J) : B.IsStable (pullbackIdeal i A.space J) :=
   (Fm.cubeProperties A B i Unit _ _ hc).2.2.2.1 J hJ
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStable_principalIdeal (Fm : FamilyProperties k) (hc : IsCubeOneVariable A B i T N) : B.IsStable (principalIdeal T) :=
   ((Fm.cubeProperties A B i Unit _ _ hc).2.2.2.2.2.1 ()).1
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem mem_of_isCubeOneVariable (Fm : FamilyProperties k) (hc : IsCubeOneVariable A B i T N) {R₁} (h₁ : R₁ ∈ B.space) : T ∈ R₁ :=
   ((Fm.cubeProperties A B i Unit _ _ hc).2.2.2.2.2.1 ()).2 R₁ h₁ |>.1
 
@@ -240,6 +248,7 @@ theorem isStable_wallIdeal (Fm : FamilyProperties k) (C : OrderCalculus k) (hc :
     rw [← (principalIdeal_pow T M).2]; exact ((C.see.st B).2.2 _ _ (isStable_principalIdeal Fm hc) (isStable_principalIdeal Fm hc)).2.2 M
   exact ⟨hT, ((C.see.st B).2.2 _ _ ((C.see.st B).2.2 _ _ hT (isStable_pullbackIdeal Fm hc hb)).1 (isStable_pullbackIdeal Fm hc ha)).2.1⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStable_mulIdeal (C : OrderCalculus k) {a b c : IdealSheaf k A.K} (ha : A.IsStable a) (hb : A.IsStable b) (hc : A.IsStable c) :
     A.IsStable (mulIdeal a (mulIdeal b c)) :=
   ((C.see.st A).2.2 _ _ ha ((C.see.st A).2.2 _ _ hb hc).1).1
@@ -253,6 +262,7 @@ end
 section
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_dominates_of_mem_normalizedBlowup (L : CommutativeAlgebraHypotheses k) {K : Type u} [Field K] [Algebra k K] {X : BirationalSpace k K} {J : IdealSheaf k K} {y}
     (h : y ∈ normalizedBlowup X J) : BirationalSubalgebras.IsLocalSubalgebra y ∧ ∃ R ∈ X, Dominates y R := by
   obtain ⟨R, hR, -, -, -, A, -, hA, d⟩ := h
@@ -260,6 +270,7 @@ theorem exists_dominates_of_mem_normalizedBlowup (L : CommutativeAlgebraHypothes
 
 variable {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {T : B.K} {N : ℕ}
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isPrincipalAt_pullbackIdeal (L : CommutativeAlgebraHypotheses k) {g : IdealSheaf k A.K} {y : Subalgebra k A.K} (hy : BirationalSubalgebras.IsLocalSubalgebra y) {R₀} (h₀ : R₀ ∈ A.space)
     (hy0 : Dominates y R₀) (hp : IsPrincipalAt (pullback A.space g) y) {z : Subalgebra k B.K} (hz : BirationalSubalgebras.IsLocalSubalgebra z)
     (hd : Dominates z (y.map i)) : IsPrincipalAt (pullbackIdeal i A.space g) z := by

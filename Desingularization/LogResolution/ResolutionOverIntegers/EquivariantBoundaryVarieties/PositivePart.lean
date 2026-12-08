@@ -12,6 +12,7 @@ def positivePart (R : Subalgebra k K) (I : Set K) (f : K) : Submodule R K := ⨆
 def adjoinQuotients (R : Subalgebra k K) (I : Set K) (f : K) : Subalgebra k K :=
   Algebra.adjoin k ((R : Set K) ∪ (fun x => x / f) '' I)
 
+omit [FaithfulSMul k K] in
 theorem pow_mul_mem_span_pow_of_mem_spanQuotients_pow {R : Subalgebra k K} {I : Set K} {f : K} (hf : f ≠ 0) :
     ∀ m : ℕ, ∀ x ∈ spanQuotients R I f ^ m, f ^ m * x ∈ (Submodule.span R I ^ m : Submodule R K) := by
   intro m
@@ -34,10 +35,12 @@ theorem pow_mul_mem_span_pow_of_mem_spanQuotients_pow {R : Subalgebra k K} {I : 
         exact Submodule.mul_mem_mul (ih a ha) (h1 hb)
     exact h2 hx
 
+omit [FaithfulSMul k K] in
 theorem spanQuotients_le_positivePart (R : Subalgebra k K) (I : Set K) (f : K) : spanQuotients R I f ≤ positivePart R I f := by
   have := le_iSup (fun i : ℕ => spanQuotients R I f ^ (i + 1)) 0
   unfold positivePart; simpa using this
 
+omit [FaithfulSMul k K] in
 theorem positivePart_mul_self_le (R : Subalgebra k K) (I : Set K) (f : K) : positivePart R I f * positivePart R I f ≤ positivePart R I f := by
   unfold positivePart
   rw [Submodule.iSup_mul]
@@ -127,6 +130,7 @@ theorem exists_pow_mul_eq_sum_of_mem_positivePart {R : Subalgebra k K} {I : Set 
     rw [show f ^ n = f ^ (n - i) * f ^ i by rw [← pow_add, Nat.sub_add_cancel hi'.le]]
     ring
 
+omit [FaithfulSMul k K] in
 theorem zero_mem_idealIntegralClosure (R : Subalgebra k K) (I : Set K) : (0 : K) ∈ idealIntegralClosure R I :=
   ⟨1, fun _ => 0, one_pos, fun _ => Submodule.zero_mem _, by simp⟩
 

@@ -78,6 +78,7 @@ theorem reducedDenominator_ne_zero (z : PointClassOver K v ι₀) : St.reducedDe
   exact St.aeval_initialParams_reducedDenominator_ne_zero hc ((map_eq_zero_iff _ (S.res σ).injective).1 this.symm)
 
 include hsh in
+omit [IsScalarTower k g K] in
 theorem evalShape_zero {z : PointClassOver K v ι₀} {α : Fin M → Fin N → κ} (hα : Desingularization.AbsorbingWords.IsGenericFamilyOver ι₀.fieldRange (S.L (S.xi z)) α) :
     S.evalShape R sh α 0 z = z := by
   obtain ⟨hall, hadd⟩ := hsh z α hα
@@ -85,10 +86,12 @@ theorem evalShape_zero {z : PointClassOver K v ι₀} {α : Fin M → Fin N → 
   refine ShapeEvaluation.evalShape_inj R sh α 0 _ _ ((hsh _ α hα').1 0).1 (hall 0).1 ?_
   rw [← hadd, add_zero]
 
+omit [IsScalarTower k g K] in
 theorem isGenericFamilyOver_of_isGenericOver (z : PointClassOver K v ι₀) {α : Fin (M * N) → κ} (h : Desingularization.AbsorbingWords.IsGenericOver ι₀.fieldRange (S.L (S.xi z)) α) :
     Desingularization.AbsorbingWords.IsGenericFamilyOver ι₀.fieldRange (S.L (S.xi z)) fun i j => α (finProdFinEquiv (i, j)) :=
   h.comp (fun x : Fin M × Fin N => finProdFinEquiv (x.1, x.2)) (fun a b e => by simpa using e)
 
+omit [IsScalarTower k g K] in
 theorem isGenericOver_snoc_aeval {z : PointClassOver K v ι₀} {ι : Type} {x : ι → κ} (hx : Desingularization.AbsorbingWords.IsGenericOver ι₀.fieldRange (S.L (S.xi z)) x)
     (e : Fin (M * N) → ι)
     (q : MvPolynomial ι (IntermediateField.adjoin ι₀.fieldRange (S.L (S.xi z) : Set κ)))

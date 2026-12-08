@@ -165,6 +165,7 @@ variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [Perfect
 variable {V : PerfectCompleteValuation p O} {m : ℕ} {t : Fin m → k}
 variable {F₀ : EquivariantBoundaryVariety k K 0} {N l : ℕ} {X' : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.FrameOverBase F₀ l K'} {P : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltPoint V k K' t}
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem exists_laurentSubalgebra_le_support_isEvalAt (S : PolydiscData V F₀ N X' P) {Z : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltPoint V k K' t} {q : PolydiscPoint p O S.c.n l} (hq : IsOpenUnitBallPoint V q.1 q.2.1)
     (hZ : IsPolydiscPointOf S.c S.J S.tiltUniformizer S.h S.vb X'.v Z q) :
     ∃ hle : laurentSubalgebra (k := k) S.c X'.v ≤ Z.R,

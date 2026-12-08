@@ -36,6 +36,7 @@ lemma mvTaylorSubValue_artinSchreierSubst {p : ℕ} [Fact p.Prime] [CharP P p] {
     rw [this, zero_add, constantCoeff_C, add_sub_cancel_right]
   · exact (mvTaylorSubValue_X_and_evalAt_X hx n).1
 
+omit [CompleteSpace P] in
 lemma isUniversalArtinSchreierSolution_sub_constantCoeff {p : ℕ} [Fact p.Prime] [CharP P p] {π : P} {H e y : PowerSeries P} (h : IsUniversalArtinSchreierSolution p π H e y) :
     IsUniversalArtinSchreierSolution p π (H - PowerSeries.C (PowerSeries.constantCoeff H)) e (y - PowerSeries.C (PowerSeries.constantCoeff y)) := by
   obtain ⟨he0, heI, heu, he1, hyI, hyeq, hU⟩ := h

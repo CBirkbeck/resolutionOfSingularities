@@ -8,6 +8,7 @@ open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.Non
 section
 variable {E : Type u} [NormedField E] [IsUltrametricDist E]
 
+omit [IsUltrametricDist E] in
 private theorem adjoin_toSubmodule_le_span_of_forall_mem_span (Kc : Subfield E) (A : Subring E) {d : ℕ} (b : Fin d → E)
     (hA : ∀ a ∈ A, a ∈ Submodule.span Kc (Set.range b)) :
     Subalgebra.toSubmodule (Algebra.adjoin Kc (A : Set E)) ≤ Submodule.span Kc (Set.range b) := by
@@ -16,6 +17,7 @@ private theorem adjoin_toSubmodule_le_span_of_forall_mem_span (Kc : Subfield E) 
   have h : Submonoid.closure (A : Set E) ≤ A.toSubmonoid := Submonoid.closure_le.2 (fun y hy => hy)
   exact hA x (h hx)
 
+omit [IsUltrametricDist E] in
 private theorem mem_span_of_mem_adjoin (Kc : Subfield E) (A : Subring E) {s : E}
     (hs : s ∈ Algebra.adjoin Kc (A : Set E)) : s ∈ Submodule.span Kc (A : Set E) := by
   have h1 : s ∈ Subalgebra.toSubmodule (Algebra.adjoin Kc (A : Set E)) := hs
@@ -155,6 +157,7 @@ private theorem norm_coeff_le_norm_sum_of_norm_sub_mul_lt_one (Kc : Subfield E) 
       · exact absurd h (not_le.2 hY)
     exact (hX i).trans h3
 
+omit [IsUltrametricDist E] in
 private theorem span_le_span_of_norm_coeff_le (Kc : Subfield E) {d : ℕ} (b e : Fin d → E)
     (hle : ∀ i, e i ∈ Submodule.span Kc (Set.range b))
     (horth : ∀ c : Fin d → E, (∀ i, c i ∈ Kc) → ∀ i, ‖c i‖ ≤ ‖∑ i', c i' * e i'‖) :

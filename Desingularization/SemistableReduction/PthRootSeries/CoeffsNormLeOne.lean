@@ -180,14 +180,17 @@ section
 variable {τ : Type} {K : Type u} [NormedField K] [IsUltrametricDist K]
 open Desingularization.SemistableReduction.AlgClosedValuedFields (CoeffsNormLeOne)
 
+omit [IsUltrametricDist K] in
 lemma coeffsNormLeOne_one : CoeffsNormLeOne (1 : MvPowerSeries τ K) := fun I => by
   classical
   rw [coeff_one]; split_ifs <;> simp
 
+omit [IsUltrametricDist K] in
 lemma coeffsNormLeOne_X (i : τ) : CoeffsNormLeOne (X i : MvPowerSeries τ K) := fun I => by
   classical
   rw [coeff_X]; split_ifs <;> simp
 
+omit [IsUltrametricDist K] in
 lemma coeffsNormLeOne_C {a : K} (ha : ‖a‖ ≤ 1) : CoeffsNormLeOne (C a : MvPowerSeries τ K) := fun I => by
   classical
   rw [coeff_C]; split_ifs <;> simp [ha]
@@ -195,6 +198,7 @@ lemma coeffsNormLeOne_C {a : K} (ha : ‖a‖ ≤ 1) : CoeffsNormLeOne (C a : Mv
 lemma coeffsNormLeOne_add {f g : MvPowerSeries τ K} (hf : CoeffsNormLeOne f) (hg : CoeffsNormLeOne g) : CoeffsNormLeOne (f + g) := fun I => by
   rw [map_add]; exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le (hf I) (hg I))
 
+omit [IsUltrametricDist K] in
 lemma coeffsNormLeOne_neg {f : MvPowerSeries τ K} (hf : CoeffsNormLeOne f) : CoeffsNormLeOne (-f) := fun I => by
   rw [map_neg, norm_neg]; exact hf I
 

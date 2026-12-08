@@ -51,15 +51,18 @@ theorem norm_laurentMonomial_sub_one_lt_one {ι : Type} [Fintype ι] {y : ι →
   refine Finset.prod_induction _ (fun z => ‖z - 1‖ < 1) (fun _ _ ha hb => norm_mul_sub_one_lt_one ha hb)
     (by simp) fun i _ => norm_zpow_sub_one_lt_one (hy i) (e i)
 
+omit [IsUltrametricDist Ω] in
 theorem laurentMonomial_mul {ι : Type} [Fintype ι] (u v : ι → Ω) (e : ι → ℤ) :
     laurentMonomial (fun i => u i * v i) e = laurentMonomial u e * laurentMonomial v e := by
   simp only [laurentMonomial, mul_zpow, Finset.prod_mul_distrib]
 
+omit [IsUltrametricDist Ω] in
 theorem map_laurentMonomial {L : Type*} [Field L] (φ : L →+* Ω) {ι : Type} [Fintype ι] (u : ι → L)
     (e : ι → ℤ) :
     φ (laurentMonomial u e) = laurentMonomial (fun i => φ (u i)) e := by
   simp only [laurentMonomial, map_prod, map_zpow₀]
 
+omit [IsUltrametricDist Ω] in
 theorem norm_mul_sub_self_lt_one {z y : Ω} (hz : ‖z‖ = 1) (hy : ‖y - 1‖ < 1) : ‖z * y - z‖ < 1 := by
   have e : z * y - z = z * (y - 1) := by ring
   rw [e, norm_mul, hz, one_mul]

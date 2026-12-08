@@ -16,16 +16,19 @@ variable [CharP P p] [Fact p.Prime] {P₀ N : Subfield P} {A : Subring P} {s : �
   {zs : Fin s → PowerSeries P} {φ₁ : P → PowerSeries P} {ε : ℝ} (H : IsApproxLift p P₀ N A z zs φ₁ ε)
 include H
 
+omit [IsUltrametricDist P] [CompleteSpace P] [CharP P p] [Fact (Nat.Prime p)] in
 theorem IsApproxLift.scalarOfNorm_mem_and_norm_eq (y : P) : scalarOfNorm P₀ y ∈ P₀ ∧ ‖scalarOfNorm P₀ y‖ = ‖y‖ := by
   have h : ∃ c ∈ P₀, ‖c‖ = ‖y‖ := H.scal.2 ‖y‖ (norm_nonneg y)
   unfold scalarOfNorm; rw [dite_eq_left h]; exact h.choose_spec
 
+omit [IsUltrametricDist P] [CompleteSpace P] [CharP P p] [Fact (Nat.Prime p)] in
 theorem IsApproxLift.exists_scalar_norm_le (y : P) : ∃ c ∈ P₀, c ≠ 0 ∧ ‖y‖ ≤ ‖c‖ := by
   obtain ⟨c, hc, hn⟩ := H.scal.2 (max ‖y‖ 1) (le_max_of_le_right zero_le_one)
   refine ⟨c, hc, fun h0 => ?_, hn ▸ le_max_left _ _⟩
   rw [h0, norm_zero] at hn
   linarith [le_max_right ‖y‖ 1]
 
+omit [IsUltrametricDist P] [CompleteSpace P] [CharP P p] [Fact (Nat.Prime p)] in
 theorem IsApproxLift.exists_scalar_norm_le_and_norm_le (y y' : P) : ∃ c ∈ P₀, c ≠ 0 ∧ ‖y‖ ≤ ‖c‖ ∧ ‖y'‖ ≤ ‖c‖ := by
   obtain ⟨c, hc, hn⟩ := H.scal.2 (max (max ‖y‖ ‖y'‖) 1) (le_max_of_le_right zero_le_one)
   refine ⟨c, hc, fun h0 => ?_, hn ▸ (le_max_left _ _).trans (le_max_left _ _),
@@ -33,6 +36,7 @@ theorem IsApproxLift.exists_scalar_norm_le_and_norm_le (y y' : P) : ∃ c ∈ P�
   rw [h0, norm_zero] at hn
   linarith [le_max_right (max ‖y‖ ‖y'‖) 1]
 
+omit [IsUltrametricDist P] [CompleteSpace P] [CharP P p] [Fact (Nat.Prime p)] in
 theorem IsApproxLift.inUnitBall_div {y c : P} (hy : y ∈ A) (hc : c ∈ P₀) (hyc : ‖y‖ ≤ ‖c‖) : InUnitBall A (y / c) := by
   refine ⟨?_, ?_⟩
   · rw [div_eq_mul_inv]; exact A.mul_mem hy (H.h0A (P₀.inv_mem hc))

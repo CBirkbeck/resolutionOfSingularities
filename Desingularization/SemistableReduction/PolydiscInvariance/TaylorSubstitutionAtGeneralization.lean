@@ -8,6 +8,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem RhoCriteria.taylorMapsSubstituteAtGeneralization_of_chart_hypotheses (hB : BirationalAlgebra.SubalgebraSpectrumProperties k) (hV : BirationalAlgebra.NormalVarietyProperties k) (hM : BirationalAlgebra.NormalizedBlowupModelProperties k) (hVT : BirationalAlgebra.ValuativeCriterion k)
     (hGC : BirationalAlgebra.LogCharts.ExistsLogChartNearPoint k) (hCG : BirationalAlgebra.LogCharts.LogChartPointHasLogCoord k) (hTP : BirationalAlgebra.LogCharts.ExistsUniqueTaylorMapAtPoint k) (hRp : BirationalAlgebra.LogCharts.ReparametrizationGaussNorm k) :
     RhoCriteria.TaylorMapsSubstituteAtGeneralization k := by

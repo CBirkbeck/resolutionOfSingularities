@@ -11,9 +11,11 @@ section
 variable {σ : Type} [Fintype σ] [DecidableEq σ] {P : Type u} [NormedField P] [IsUltrametricDist P]
   [CompleteSpace P]
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma coeffNormLeOneDegreeLe_natDegree_of_norm_coeff_le_one {F : Polynomial P} (hc : ∀ j, ‖F.coeff j‖ ≤ 1) : CoeffNormLeOneDegreeLe F.natDegree F := fun j =>
   ⟨hc j, fun h => coeff_eq_zero_of_natDegree_lt h⟩
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma natDegree_sub_C_and_norm_coeff_le_one {F : Polynomial P} {e' : ℕ} (he : F.natDegree = e' + 1) (hlead : ‖F.leadingCoeff‖ = 1)
     (hc : ∀ j, ‖F.coeff j‖ ≤ 1) (hF0 : F.coeff 0 = 0) {s : P} (hs : ‖s‖ ≤ 1) :
     (F - Polynomial.C s).natDegree = e' + 1 ∧ ‖(F - Polynomial.C s).leadingCoeff‖ = 1 ∧
@@ -29,6 +31,7 @@ lemma natDegree_sub_C_and_norm_coeff_le_one {F : Polynomial P} {e' : ℕ} (he : 
     · rw [sub_zero]
       exact hc j
 
+omit [Fintype σ] in
 lemma evalPowerSeries_subst_of_subst_eq {β : σ → MvPowerSeries σ P} {i : σ} {lam : P} {F : Polynomial P} {u' : σ → PowerSeries P}
     (hsol : ∀ m, subst u' (β m) = PowerSeries.C (constantCoeff (β m)) +
       if m = i then PowerSeries.C lam * (F : PowerSeries P) else 0) (m : σ) {t : P} (ht : ‖t‖ ≤ 1) :

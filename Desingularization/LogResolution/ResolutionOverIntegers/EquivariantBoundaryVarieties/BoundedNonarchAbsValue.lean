@@ -28,6 +28,7 @@ def ker (hv : IsBoundedNonarchAbsValue v) : Ideal A where
     simp only [Set.mem_ofPred_eq, smul_eq_mul] at ha ⊢
     rw [hv.mul, ha, mul_zero]
 
+omit [FaithfulSMul k K] in
 theorem mem_ker (hv : IsBoundedNonarchAbsValue v) {a : A} : a ∈ ker hv ↔ v a = 0 := Iff.rfl
 
 theorem ker_isPrime (hv : IsBoundedNonarchAbsValue v) : (ker hv).IsPrime := by
@@ -35,6 +36,7 @@ theorem ker_isPrime (hv : IsBoundedNonarchAbsValue v) : (ker hv).IsPrime := by
   · rw [Ne, Ideal.eq_top_iff_one, mem_ker, hv.one]; exact one_ne_zero
   · rw [mem_ker, hv.mul] at h; exact mul_eq_zero.1 h
 
+omit [FaithfulSMul k K] in
 theorem coe_ne_zero_of_ne_zero (hv : IsBoundedNonarchAbsValue v) {b : A} (hb : v b ≠ 0) : (b : K) ≠ 0 :=
   fun h => hb (by rw [show b = 0 from Subtype.ext h]; exact hv.zero)
 
@@ -65,6 +67,7 @@ theorem extendDiv_one (hv : IsBoundedNonarchAbsValue v) : extendDiv v 1 = 1 := b
 theorem mem_localizationAt_ker_iff (hv : IsBoundedNonarchAbsValue v) {x : K} : x ∈ localizationAt A (ker hv) ↔ ∃ a b : A, v b ≠ 0 ∧ x = a / b :=
   SeparatedLocalization.mem_localizationAt_iff (ker_isPrime hv)
 
+omit [FaithfulSMul k K] in
 theorem extendDiv_nonneg (hv : IsBoundedNonarchAbsValue v) (x : K) : 0 ≤ extendDiv v x := by
   unfold extendDiv; split_ifs
   · exact div_nonneg (hv.nonneg _) (hv.nonneg _)

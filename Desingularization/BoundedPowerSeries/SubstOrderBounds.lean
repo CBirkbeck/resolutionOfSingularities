@@ -26,11 +26,14 @@ lemma exists_eq_single_of_degree_eq_one {I : Fin j →₀ ℕ} (h : I.degree = 1
 
 variable [DecidableEq (Fin j)]
 
+omit [IsUltrametricDist P] [DecidableEq (Fin j)] in
 lemma hasOrderAtLeast_mono {n m : ℕ} {g : PolydiscSeries j P} (h : HasOrderAtLeast n g) (hm : m ≤ n) : HasOrderAtLeast m g :=
   fun J hJ => h J (lt_of_lt_of_le hJ hm)
 
+omit [IsUltrametricDist P] [DecidableEq (Fin j)] in
 lemma hasOrderAtLeast_zero (n : ℕ) : HasOrderAtLeast n (0 : PolydiscSeries j P) := fun J _ => by simp
 
+omit [IsUltrametricDist P] [DecidableEq (Fin j)] in
 lemma hasOrderAtLeast_one_of_constantCoeff_eq_zero {f : PolydiscSeries j P} (h : constantCoeff f = 0) : HasOrderAtLeast 1 f := fun J hJ => by
   have : J = 0 := (Finsupp.degree_eq_zero_iff _).1 (by omega)
   subst this; rw [coeff_zero_eq_constantCoeff_apply, h]

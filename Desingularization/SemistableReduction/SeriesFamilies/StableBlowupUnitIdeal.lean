@@ -5,6 +5,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem codimLEBlowupAndUnitIdeal_of_codimLEBlowupOfStable (ha : Desingularization.SemistableReduction.BallFamilies.CodimLEBlowupOfStable k) (hb : Desingularization.SemistableReduction.BallFamilies.OneMemOfOneMemMonomialPart k) (hc : Desingularization.SemistableReduction.BallFamilies.CodimZeroOfUnitRadius k) :
     Desingularization.SemistableReduction.BallPresentations.CodimLEBlowupAndUnitIdeal k := by
   intro K _ _ j F W V c hW hV hI w hw

@@ -34,6 +34,7 @@ lemma hasBoundedCoeffs_of_isRestricted {f : MvPowerSeries σ E} (hf : Desingular
   obtain ⟨A, -, hA⟩ := exists_pos_norm_le_of_tendsToZeroCofinite (t := fun I => coeff I f) hf
   exact ⟨A, hA⟩
 
+omit [IsUltrametricDist E] in
 lemma isRestricted_zero : Desingularization.NonarchimedeanAnalysis.IsRestricted (0 : MvPowerSeries σ E) := by
   intro δ hδ
   convert Set.finite_empty using 1
@@ -54,6 +55,7 @@ lemma isRestricted_sum {ι : Type*} (s : Finset ι) (F : ι → MvPowerSeries σ
 variable [CompleteSpace E] {q : σ → Polynomial E} (hq : ∀ ν, CoeffsNormLeOne (q ν))
 include hq
 
+omit [IsUltrametricDist E] [CompleteSpace E] in
 lemma substPolynomialsCoeff_zero (m : ℕ) : substPolynomialsCoeff q (0 : MvPowerSeries σ E) m = 0 := by simp [substPolynomialsCoeff]
 
 lemma substPolynomialsCoeff_sum {ι : Type*} (s : Finset ι) (F : ι → MvPowerSeries σ E)

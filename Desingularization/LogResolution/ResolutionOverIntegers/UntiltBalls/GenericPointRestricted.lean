@@ -83,6 +83,7 @@ theorem rescaleByTeichmuller_injective (V : PerfectCompleteValuation p O) {n : �
   rw [coeff_rescaleByTeichmuller, coeff_rescaleByTeichmuller] at h1
   exact mul_left_cancel₀ (pow_ne_zero _ (teichmuller_ne_zero hρ)) h1
 
+omit [CharP O p] [PerfectRing O p] in
 theorem exists_mvPolynomial_coe_eq_of_hasFiniteSupport {n : ℕ} (G : MvPowerSeries (Fin n) (WittVector p O)) (hG : HasFiniteSupport G) :
     ∃ P : MvPolynomial (Fin n) (WittVector p O),
       (P : MvPowerSeries (Fin n) (WittVector p O)) = G := by

@@ -9,6 +9,7 @@ variable {E : Type*} [NormedField E] [IsUltrametricDist E] (F : Subfield E)
 def IsOrthogonal (θ : ℝ) {m : ℕ} (π : Fin m → E) : Prop :=
   ∀ l : Fin m → E, (∀ k, l k ∈ F) → ∀ k, θ * (‖π k‖ * ‖l k‖) ≤ ‖∑ k, π k * l k‖
 
+omit [IsUltrametricDist E] in
 lemma IsOrthogonal.mono {θ θ' : ℝ} {m : ℕ} {π : Fin m → E} (h : IsOrthogonal F θ' π) (hθ : θ ≤ θ') :
     IsOrthogonal F θ π :=
   fun l hl k => (mul_le_mul_of_nonneg_right hθ (by positivity)).trans (h l hl k)

@@ -26,6 +26,7 @@ theorem isRestrictedWeighted_add {w : (σ →₀ ℕ) → ℝ} (hw : ∀ I, 0 �
   have h3 := lt_of_le_of_lt h2 (max_lt hc.1 hc.2)
   linarith
 
+omit [IsUltrametricDist E] in
 theorem isRestrictedWeighted_neg {w : (σ →₀ ℕ) → ℝ} {f : MvPowerSeries σ E} (hf : IsRestrictedWeighted w f) : IsRestrictedWeighted w (-f) := by
   intro δ hδ
   refine (hf δ hδ).subset ?_
@@ -38,6 +39,7 @@ theorem isRestrictedWeighted_sub {w : (σ →₀ ℕ) → ℝ} (hw : ∀ I, 0 �
     (hg : IsRestrictedWeighted w g) : IsRestrictedWeighted w (f - g) := by
   rw [sub_eq_add_neg]; exact isRestrictedWeighted_add hw hf (isRestrictedWeighted_neg hg)
 
+omit [IsUltrametricDist E] in
 theorem isRestrictedWeighted_zero {w : (σ →₀ ℕ) → ℝ} : IsRestrictedWeighted w (0 : MvPowerSeries σ E) := by
   intro δ hδ
   refine Set.finite_empty.subset ?_
@@ -54,6 +56,7 @@ theorem isRestrictedWeighted_sum {w : (σ →₀ ℕ) → ℝ} (hw : ∀ I, 0 �
   | empty => simpa using (isRestrictedWeighted_zero (w := w) (E := E))
   | insert a s ha ih => rw [Finset.sum_insert ha]; exact isRestrictedWeighted_add hw (hf a) ih
 
+omit [IsUltrametricDist E] in
 theorem exists_bound_of_isRestrictedWeighted {w : (σ →₀ ℕ) → ℝ} (hw : ∀ I, 0 ≤ w I) {f : MvPowerSeries σ E} (hf : IsRestrictedWeighted w f) :
     ∃ B : ℝ, 0 < B ∧ ∀ I, ‖f I‖ * w I ≤ B := by
   have hS := hf 1 one_pos
@@ -100,6 +103,7 @@ theorem isRestrictedWeighted_mul {w : (σ →₀ ℕ) → ℝ} (hw : ∀ I, 0 �
         mul_le_mul_of_nonneg_right (hfA _) (mul_nonneg (norm_nonneg _) (hw _))
     _ = _ := mul_comm _ _
 
+omit [IsUltrametricDist E] in
 theorem isRestrictedWeighted_coe (w : (σ →₀ ℕ) → ℝ) (φ : MvPolynomial σ E) : IsRestrictedWeighted w (φ : MvPowerSeries σ E) := by
   classical
   intro δ hδ
@@ -116,6 +120,7 @@ theorem isRestrictedWeighted_coe (w : (σ →₀ ℕ) → ℝ) (φ : MvPolynomia
 noncomputable def truncOn (S : Finset (σ →₀ ℕ)) (f : MvPowerSeries σ E) : MvPolynomial σ E :=
   ∑ I ∈ S, MvPolynomial.monomial I (MvPowerSeries.coeff I f)
 
+omit [IsUltrametricDist E] in
 theorem coeff_truncOn [DecidableEq σ] (S : Finset (σ →₀ ℕ)) (f : MvPowerSeries σ E) (J : σ →₀ ℕ) :
     MvPowerSeries.coeff J (truncOn S f : MvPowerSeries σ E) = if J ∈ S then MvPowerSeries.coeff J f else 0 := by
   classical
@@ -157,6 +162,7 @@ theorem exists_mvPolynomial_norm_coeff_sub_mul_le {q F : MvPowerSeries σ E} (hq
   refine (norm_coeff_mul_le_mul (by positivity) hd (fun J => (hF J).trans (le_max_left B 1)) I).trans ?_
   rw [div_mul_cancel₀ _ hB1.ne']
 
+omit [IsUltrametricDist E] in
 theorem exists_lt_one_bound_of_isRestricted {h : MvPowerSeries σ E} (hr : Desingularization.NonarchimedeanAnalysis.IsRestricted h) (h1 : ∀ I, ‖h I‖ < 1) :
     ∃ c : ℝ, 0 < c ∧ c < 1 ∧ ∀ I, ‖h I‖ ≤ c := by
   have hS := hr (1 / 2) (by norm_num)
@@ -199,6 +205,7 @@ theorem pow_degree_add {m : ℕ} (R : ℝ) (I J : Fin m →₀ ℕ) :
     R ^ (I + J).degree = R ^ I.degree * R ^ J.degree := by
   rw [map_add, pow_add]
 
+omit [IsUltrametricDist E] in
 theorem isRestrictedWeighted_weight_of_isWeightedRestricted {m M1 : ℕ} {R ε : ℝ} {f : MvPowerSeries (Fin m ⊕ Fin M1) E} (h : IsWeightedRestricted R ε f) :
     IsRestrictedWeighted (weight R ε) f := by
   intro δ hδ
@@ -208,6 +215,7 @@ theorem isRestrictedWeighted_weight_of_isWeightedRestricted {m M1 : ℕ} {R ε :
   rw [weight, ← mul_assoc] at h2
   exact h2
 
+omit [IsUltrametricDist E] in
 theorem isRestrictedWeighted_restrictYZero {m M1 : ℕ} {R : ℝ} {f : MvPowerSeries (Fin m ⊕ Fin M1) E} (h : IsRestrictedWeighted (weight R 0) f) :
     IsRestrictedWeighted (fun I : Fin m →₀ ℕ => R ^ I.degree) (restrictYZero f) := by
   intro δ hδ
@@ -260,6 +268,7 @@ theorem isRestrictedWeighted_frameLinearForms {m M1 : ℕ} {w : (Fin m ⊕ Fin M
   | inr r =>
     exact isRestrictedWeighted_add hw (isRestrictedWeighted_X w _) (isRestrictedWeighted_sum hw _ _ fun l => isRestrictedWeighted_mul hw hwm (isRestrictedWeighted_C w _) (hl l))
 
+omit [IsUltrametricDist E] in
 theorem exists_one_lt_radius_bound_lt_one {m : ℕ} {g : MvPowerSeries (Fin m) E} {R0 c : ℝ} (hR0 : 1 < R0)
     (hg : IsRestrictedWeighted (fun I : Fin m →₀ ℕ => R0 ^ I.degree) g) (hc1 : c < 1) (hgc : ∀ I, ‖g I‖ ≤ c) :
     ∃ r : ℝ, 1 < r ∧ r ≤ R0 ∧ ∃ b : ℝ, b < 1 ∧ ∀ I, ‖g I‖ * r ^ I.degree ≤ b := by

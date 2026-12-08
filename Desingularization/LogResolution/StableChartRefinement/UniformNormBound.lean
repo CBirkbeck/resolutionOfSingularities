@@ -158,6 +158,7 @@ theorem mem_movedGround_iff_of_le {K L : IntermediateField k Ω} (h : K ≤ L) (
     z ∈ movedGround κg ϑ ↔ ∃ c ∈ groundComapSubfield κg K, ((ϑ : L →+* Ω).comp (IntermediateField.inclusion h : K →+* L)) c = z :=
   ⟨fun ⟨c, hc, e⟩ => ⟨⟨c, hκ c hc⟩, hc, e⟩, fun ⟨c, hc, e⟩ => ⟨IntermediateField.inclusion h c, hc, e⟩⟩
 
+omit [IsUltrametricDist Ω] in
 theorem norm_sub_lt_one_of_isInUnitBallOf {B : Subalgebra k Ω} {r : ℕ} {x : Fin r → Ω} {π π' : B →ₐ[k] Ω} (h : IsInUnitBallOf x π π') (f : B) :
     ‖π' f - π f‖ < 1 := let ⟨_, h1, h2⟩ := h.1; (h2 f).trans_lt h1
 

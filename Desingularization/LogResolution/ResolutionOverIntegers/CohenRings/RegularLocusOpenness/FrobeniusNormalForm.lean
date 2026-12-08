@@ -13,11 +13,13 @@ noncomputable def teichmullerMonomial (a : Fin e → Fin p) : WittVector p R := 
 theorem teichmullerMonomial_mem_frobeniusTeichmullerSubring (n : ℕ) (a : Fin e → Fin p) : teichmullerMonomial p s a ∈ frobeniusTeichmullerSubring p s n :=
   Subring.prod_mem _ (fun i _ => Subring.pow_mem _ (teichmuller_mem_frobeniusTeichmullerSubring s n i) _)
 
+omit [CharP R p] in
 theorem constantCoeff_teichmullerMonomial (a : Fin e → Fin p) :
     constantCoeff (teichmullerMonomial p s a) = Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.NilpotentLifting.monomial s a := by
   simp only [teichmullerMonomial, map_prod, map_pow, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.NilpotentLifting.monomial]
   rfl
 
+omit [CharP R p] in
 theorem teichmullerMonomial_mul_teichmuller [NeZero p] (a : Fin e → Fin p) (i : Fin e) :
     teichmullerMonomial p s a * teichmuller p (s i) = teichmullerMonomial p s (a + Pi.single i 1) *
       (if (a i : ℕ) + 1 = p then teichmuller p (s i) ^ p else 1) := by
@@ -43,6 +45,7 @@ variable (p) in
 def IsFrobeniusNormalForm (n : ℕ) (x : WittVector p R) : Prop :=
   ∃ y : (Fin e → Fin p) → WittVector p R, (∀ a, y a ∈ frobeniusTeichmullerSubring p s n) ∧ x = ∑ a, frobenius (y a) * teichmullerMonomial p s a
 
+omit [CharP R p] in
 theorem isFrobeniusNormalForm_frobenius [NeZero p] (n : ℕ) {b : WittVector p R} (hb : b ∈ frobeniusTeichmullerSubring p s n) : IsFrobeniusNormalForm p s n (frobenius b) := by
   classical
   refine ⟨Pi.single 0 b, fun a => ?_, ?_⟩
@@ -54,6 +57,7 @@ theorem isFrobeniusNormalForm_frobenius [NeZero p] (n : ℕ) {b : WittVector p R
     · intro a _ ha; rw [Pi.single_eq_of_ne ha, map_zero, zero_mul]
     · intro h; exact absurd (Finset.mem_univ _) h
 
+omit [CharP R p] in
 theorem isFrobeniusNormalForm_add (n : ℕ) {x x' : WittVector p R} (hx : IsFrobeniusNormalForm p s n x) (hx' : IsFrobeniusNormalForm p s n x') : IsFrobeniusNormalForm p s n (x + x') := by
   obtain ⟨y, hy, rfl⟩ := hx
   obtain ⟨y', hy', rfl⟩ := hx'
@@ -62,6 +66,7 @@ theorem isFrobeniusNormalForm_add (n : ℕ) {x x' : WittVector p R} (hx : IsFrob
   refine Finset.sum_congr rfl (fun a _ => ?_)
   rw [Pi.add_apply, map_add, add_mul]
 
+omit [CharP R p] in
 theorem isFrobeniusNormalForm_neg (n : ℕ) {x : WittVector p R} (hx : IsFrobeniusNormalForm p s n x) : IsFrobeniusNormalForm p s n (-x) := by
   obtain ⟨y, hy, rfl⟩ := hx
   refine ⟨-y, fun a => Subring.neg_mem _ (hy a), ?_⟩
@@ -69,9 +74,11 @@ theorem isFrobeniusNormalForm_neg (n : ℕ) {x : WittVector p R} (hx : IsFrobeni
   refine Finset.sum_congr rfl (fun a _ => ?_)
   rw [Pi.neg_apply, map_neg, neg_mul]
 
+omit [CharP R p] in
 theorem isFrobeniusNormalForm_zero (n : ℕ) : IsFrobeniusNormalForm p s n (0 : WittVector p R) :=
   ⟨0, fun _ => Subring.zero_mem _, by simp⟩
 
+omit [CharP R p] in
 theorem isFrobeniusNormalForm_frobenius_mul (n : ℕ) {b x : WittVector p R} (hb : b ∈ frobeniusTeichmullerSubring p s n) (hx : IsFrobeniusNormalForm p s n x) :
     IsFrobeniusNormalForm p s n (frobenius b * x) := by
   obtain ⟨y, hy, rfl⟩ := hx

@@ -7,12 +7,14 @@ namespace Desingularization.SemistableReduction.UniversalPolydiscs.Recentering
 section
 variable {j : ℕ} {E : Type u} [NormedField E] [IsUltrametricDist E]
 
+omit [IsUltrametricDist E] in
 lemma vanishesToOrder_mono {n m : ℕ} {g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j E} (h : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast n g) (hm : m ≤ n) : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast m g :=
   fun J hJ => h J (lt_of_lt_of_le hJ hm)
 
 def AgreesToOrder (n k : ℕ) (x y : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j E) : Prop :=
   Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast k x ∧ Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast k y ∧ (k = 0 → x = y) ∧ (1 ≤ k → Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast (n + k - 1) (x - y))
 
+omit [IsUltrametricDist E] in
 lemma agreesToOrder_one (n : ℕ) : AgreesToOrder n 0 (1 : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j E) 1 :=
   ⟨Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasOrderAtLeast_zero_one, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasOrderAtLeast_zero_one, fun _ => rfl, fun h => absurd h (by omega)⟩
 
@@ -49,6 +51,7 @@ lemma agreesToOrder_prod {n : ℕ} {ι : Type*} (s : Finset ι) (k : ι → ℕ)
     rw [Finset.sum_insert ha, Finset.prod_insert ha, Finset.prod_insert ha]
     exact (h a (Finset.mem_insert_self a s)).mul (ih fun i hi => h i (Finset.mem_insert_of_mem hi))
 
+omit [IsUltrametricDist E] in
 lemma vanishesToOrder_one_of_constantCoeff_eq_zero {g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j E} (h : constantCoeff g = 0) : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast 1 g := fun J hJ => by
   rw [Nat.lt_one_iff, Finsupp.degree_eq_zero_iff] at hJ
   rw [hJ, coeff_zero_eq_constantCoeff_apply, h]

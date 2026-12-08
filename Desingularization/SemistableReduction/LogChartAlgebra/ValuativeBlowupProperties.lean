@@ -28,6 +28,7 @@ namespace Desingularization.SemistableReduction.BirationalAlgebra.ChartPropertie
 open Desingularization.SemistableReduction.BallPresentations Desingularization.LogRegularModels Desingularization.SemistableReduction.GermFamilies.ResolutionHypotheses
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
+omit [Desingularization.PerfectBaseField k] in
 theorem subalgebraSpectrumProperties : SubalgebraSpectrumProperties k := Desingularization.SemistableReduction.BirationalAlgebra.subalgebraSpectrumProperties k
 theorem gradingProperties : GradingProperties k := gradingProperties_of_subalgebraSpectrumProperties k (subalgebraSpectrumProperties k)
 theorem normalVarietyProperties : NormalVarietyProperties k := normalVarietyProperties_of_gradingProperties k (subalgebraSpectrumProperties k) (gradingProperties k)
@@ -55,5 +56,6 @@ theorem normalizedBlowupIsVariety : NormalizedBlowupIsVariety k := (normalizedBl
 theorem integralClosureEqOfNormEq : IntegralClosureEqOfNormEq k :=
   Desingularization.SemistableReduction.BirationalAlgebra.integralClosureEqOfNormEq k (subalgebraSpectrumProperties k) (normalVarietyProperties k) (idealSheafAxioms k) (integralClosureAxioms k) (valuativeCriterion k) (normalizedBlowupChartDescription k) (normalizedBlowupProperties k) (valuationPointAxioms k)
 theorem blowupComposition : BlowupComposition k := (normalizedBlowupModelProperties k).blowupOfBlowup
+omit [Desingularization.PerfectBaseField k] in
 theorem trdegResidueEqEffPlusRank : TrdegResidueEqEffPlusRank k := trdegResidue_eq_eff_add_rank k
 end Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties

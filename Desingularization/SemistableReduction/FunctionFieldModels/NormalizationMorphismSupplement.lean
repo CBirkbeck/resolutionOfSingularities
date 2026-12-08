@@ -10,21 +10,25 @@ universe u
 section
 variable (S : Scheme.{u}) [IsIntegral S]
 
+omit [IsIntegral S] in
 theorem stalkSpecializes_stalkSpecializes_apply {x y z : S} (h : x ⤳ y) (h' : y ⤳ z) (a : S.presheaf.stalk z) :
     (S.presheaf.stalkSpecializes h).hom ((S.presheaf.stalkSpecializes h').hom a) =
       (S.presheaf.stalkSpecializes (h.trans h')).hom a :=
   TopCat.Presheaf.stalkSpecializes_comp_apply S.presheaf h h' a
 
+omit [IsIntegral S] in
 theorem stalkSpecializes_bijective_of_eq {x y : S} (h : x ⤳ y) (e : x = y) : Function.Bijective (S.presheaf.stalkSpecializes h).hom := by
   subst e
   rw [TopCat.Presheaf.stalkSpecializes_refl]
   exact Function.bijective_id
 
+omit [IsIntegral S] in
 theorem stalkSpecializes_self_apply {x : S} (h : x ⤳ x) (a : S.presheaf.stalk x) : (S.presheaf.stalkSpecializes h).hom a = a := by
   rw [TopCat.Presheaf.stalkSpecializes_refl]; rfl
 
 variable [QuasiSeparatedSpace S]
 
+omit [QuasiSeparatedSpace ↥S] in
 theorem imageOfClosedPoint_eq_genericPoint : _root_.Desingularization.SemistableReduction.SchemeModels.Normalization.imageOfClosedPoint S = genericPoint (_root_.Desingularization.SemistableReduction.SchemeModels.Normalization.normalization S) := by
   have hr : Set.range (_root_.Desingularization.SemistableReduction.SchemeModels.Normalization.toNormalization S) = {_root_.Desingularization.SemistableReduction.SchemeModels.Normalization.imageOfClosedPoint S} := by
     ext z
@@ -45,6 +49,7 @@ theorem stalkClosedPointTo_eq_of_eq {R : CommRingCat.{u}} [IsLocalRing R] {Y : S
   subst e
   simp
 
+omit [QuasiSeparatedSpace ↥S] in
 theorem stalkMap_imageOfClosedPoint_comp (h0 : genericPoint S ⤳ _root_.Desingularization.SemistableReduction.SchemeModels.Normalization.fromNormalization S (_root_.Desingularization.SemistableReduction.SchemeModels.Normalization.imageOfClosedPoint S)) :
     (_root_.Desingularization.SemistableReduction.SchemeModels.Normalization.fromNormalization S).stalkMap (_root_.Desingularization.SemistableReduction.SchemeModels.Normalization.imageOfClosedPoint S) ≫ _root_.Desingularization.SemistableReduction.SchemeModels.Normalization.stalkNormalizationToFunctionField S = S.presheaf.stalkSpecializes h0 := by
   have h1 := (Scheme.stalkClosedPointTo_comp (_root_.Desingularization.SemistableReduction.SchemeModels.Normalization.toNormalization S) (_root_.Desingularization.SemistableReduction.SchemeModels.Normalization.fromNormalization S)).symm
@@ -83,6 +88,7 @@ theorem normalizationFunctionFieldToField_stalkMap (x' : _root_.Desingularizatio
   rw [← stalkSpecializes_stalkSpecializes_apply (_root_.Desingularization.SemistableReduction.SchemeModels.Normalization.normalization S) (imageOfClosedPoint_specializes_genericPoint S) ((genericPoint_spec (_root_.Desingularization.SemistableReduction.SchemeModels.Normalization.normalization S)).specializes (Set.mem_univ x'))] at this
   exact congrArg M.φ this
 
+omit [QuasiSeparatedSpace ↥S] in
 theorem stalkToFunctionField_bijective_of_eq_genericPoint {x : S} (e : x = genericPoint S) : Function.Bijective (stalkToFunctionField x).hom :=
   stalkSpecializes_bijective_of_eq S _ e.symm
 

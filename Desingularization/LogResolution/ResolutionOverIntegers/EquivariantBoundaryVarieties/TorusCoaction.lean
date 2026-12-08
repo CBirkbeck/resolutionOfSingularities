@@ -43,10 +43,12 @@ noncomputable def coaction : HomogeneousDirectSum G →+* RationalFunctionField 
   DirectSum.toSemiring (componentToLaurent G) (by simp [componentToLaurent, laurentMonomial_zero]) (fun {l l'} ai aj => by
     simp only [componentToLaurent, AddMonoidHom.mk'_apply, SetLike.coe_gMul, map_mul, laurentMonomial_add]; ring)
 
+omit [FaithfulSMul k K] in
 theorem coaction_of (l : Fin j → ℤ) (y : G.pc l) :
     coaction G (of (fun l => G.pc l) l y) = algebraMap (MvPolynomial (Fin j) K) _ (C (y : K)) * laurentMonomial l :=
   DirectSum.toSemiring_of _ _ _ _ _
 
+omit [FaithfulSMul k K] in
 theorem of_apply_coe (a l : Fin j → ℤ) (y : G.pc a) :
     (((of (fun l => G.pc l) a y) l : G.pc l) : K) = if a = l then (y : K) else 0 := by
   by_cases h : a = l
@@ -67,6 +69,7 @@ open Classical in
 noncomputable def negDegreeBound (r : HomogeneousDirectSum G) : ℕ := r.support.sup (fun l => Finset.univ.sup (fun i => (-(l i)).toNat))
 
 open Classical in
+omit [FaithfulSMul k K] in
 theorem neg_negDegreeBound_le (r : HomogeneousDirectSum G) {l : Fin j → ℤ} (hl : l ∈ r.support) (i : Fin j) : -(negDegreeBound G r : ℤ) ≤ l i := by
   have h1 : (-(l i)).toNat ≤ negDegreeBound G r :=
     le_trans (Finset.le_sup (f := fun i => (-(l i)).toNat) (Finset.mem_univ i))

@@ -34,6 +34,7 @@ lemma tensorToField_apply (x : P ⊗[k] K) : tensorToField T G x = G.ψ ⟨tenso
 lemma norm_tensorToField (x : P ⊗[k] K) : ‖tensorToField T G x‖ = Desingularization.NonarchimedeanAnalysis.supNorm (tensorLiftTangent T x) := by
   rw [tensorToField_apply, G.iso]
 
+omit [IsUltrametricDist P] in
 lemma exists_eq_sum_tmul (x : P ⊗[k] K) : ∃ (r : ℕ) (c : Fin r → P) (h : Fin r → K),
     x = ∑ s, c s ⊗ₜ h s := by
   classical
@@ -45,6 +46,7 @@ lemma exists_eq_sum_tmul (x : P ⊗[k] K) : ∃ (r : ℕ) (c : Fin r → P) (h :
 noncomputable def tensorCongrLeft (g : P ≃ₐ[k] P) : P ⊗[k] K ≃ₐ[k] P ⊗[k] K :=
   Algebra.TensorProduct.congr g AlgEquiv.refl
 
+omit [IsUltrametricDist P] in
 lemma tensorCongrLeft_tmul (g : P ≃ₐ[k] P) (c : P) (h : K) : tensorCongrLeft g (c ⊗ₜ h) = g c ⊗ₜ h := rfl
 
 lemma norm_tensorToField_tensorCongrLeft (g : P ≃ₐ[k] P) (hW : PreservesSupNorm T.Φ g) (x : P ⊗[k] K) :
@@ -54,6 +56,7 @@ lemma norm_tensorToField_tensorCongrLeft (g : P ≃ₐ[k] P) (hW : PreservesSupN
   simp only [tensorCongrLeft_tmul, tensorLiftTangent_tmul]
   exact hW r c h
 
+omit [IsUltrametricDist P] in
 lemma tensorCongrLeft_mul (g g' : P ≃ₐ[k] P) (x : P ⊗[k] K) :
     tensorCongrLeft (g * g') x = tensorCongrLeft g (tensorCongrLeft g' x) := by
   induction x using TensorProduct.induction_on with
@@ -61,6 +64,7 @@ lemma tensorCongrLeft_mul (g g' : P ≃ₐ[k] P) (x : P ⊗[k] K) :
   | tmul c h => rfl
   | add x y hx hy => simp only [map_add, hx, hy]
 
+omit [IsUltrametricDist P] in
 lemma tensorCongrLeft_one (x : P ⊗[k] K) : tensorCongrLeft (1 : P ≃ₐ[k] P) x = x := by
   induction x using TensorProduct.induction_on with
   | zero => simp

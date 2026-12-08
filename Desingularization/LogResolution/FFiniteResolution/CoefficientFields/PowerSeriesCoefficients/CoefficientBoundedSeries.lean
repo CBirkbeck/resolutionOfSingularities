@@ -166,6 +166,7 @@ open Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegular
 section
 variable {p : ℕ} [Fact p.Prime] {Ω : Type u} [Field Ω] [CharP Ω p] [IsAlgClosed Ω] (w : Valuation Ω ℝ≥0)
 
+omit [IsAlgClosed Ω] in
 theorem eval_map_iterateFrobenius_pow (P : Polynomial Ω) (j : ℕ) (x : Ω) :
     (P.map (iterateFrobenius Ω p j)).eval (x ^ p ^ j) = (P.eval x) ^ p ^ j := by
   rw [← iterateFrobenius_def p j x, ← iterateFrobenius_def p j (P.eval x), Polynomial.eval_map,
@@ -823,6 +824,7 @@ section
 variable {p : ℕ} [Fact p.Prime] {Ω : Type u} [Field Ω] [CharP Ω p] {w : Valuation Ω ℝ≥0}
   {κ : Subfield Ω} {l : IntermediateField κ Ω}
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem hasseDerivation_apply_zero {S : CoordinateChart p w κ l} {wc : Ω} {wlog : Bool} {DD : ℕ → Ω → Ω}
     (hHa : IsHasseDerivationAlong p w S wc wlog DD) (k : ℕ) : DD k 0 = 0 := by
   have h0 : (0 : Ω) ∈ adicCompletion w S.ambientSubring := AdicCompletionMembership.mem_adicCompletion_of_mem w _ S.ambientSubring.zero_mem
@@ -830,6 +832,7 @@ theorem hasseDerivation_apply_zero {S : CoordinateChart p w κ l} {wc : Ω} {wlo
   rw [add_zero] at h
   linear_combination (-1 : Ω) * h
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem hasseDerivation_apply_one_eq_zero_of_pos {S : CoordinateChart p w κ l} {wc : Ω} {wlog : Bool} {DD : ℕ → Ω → Ω}
     (hHa : IsHasseDerivationAlong p w S wc wlog DD) : ∀ k, 1 ≤ k → DD k 1 = 0 := by
   have h1 : (1 : Ω) ∈ adicCompletion w S.ambientSubring := AdicCompletionMembership.mem_adicCompletion_of_mem w _ S.ambientSubring.one_mem

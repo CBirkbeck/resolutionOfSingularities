@@ -19,9 +19,11 @@ variable {k K κ I : Type*} [Field k] [Field K] [Field κ] [Algebra k K] [Algebr
 
 namespace WordBaseData
 
+omit [IsAlgClosed κ] in
 theorem wordOnClasses_append {ι : Type} (A B : List (ParameterLetter ι (M * N))) (x : ι → κ) (y : Desingularization.AbsorbingWords.PointClassOver k κ v) :
     St.wordOnClasses hc (A ++ B) x y = St.wordOnClasses hc A x (St.wordOnClasses hc B x y) := List.foldr_append ..
 
+omit [IsAlgClosed κ] in
 theorem wordOnClasses_replicate {ι : Type} (k' : ℕ) (l : ParameterLetter ι (M * N)) (x : ι → κ) (y : Desingularization.AbsorbingWords.PointClassOver k κ v) :
     St.wordOnClasses hc (List.replicate k' l) x y = (St.classMap hc (x ∘ l.1) (aeval x l.2))^[k'] y := by
   induction k' with

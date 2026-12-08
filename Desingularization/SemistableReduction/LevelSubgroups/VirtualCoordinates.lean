@@ -9,12 +9,14 @@ open Desingularization.SemistableReduction.AlgClosedValuedFields Desingularizati
 section
 variable {k : Type u} [Field k] {P : Type u} [NormedField P] [IsUltrametricDist P] [Algebra k P] {p n : ℕ}
 
+omit [IsUltrametricDist P] in
 lemma isContractiveFiberMap_bot_of_isVirtualCoordinates {L : Type u} [Field L] [Algebra k L] {η : L →ₐ[k] P} {Φ : L →ₐ[k] MvPowerSeries (Fin n) P}
     (h : Desingularization.NonarchimedeanAnalysis.IsVirtualCoordinates p η Φ) : UniversalPolydiscs.IsContractivePolydiscMap (⊥ : IntermediateField k L) η Φ := by
   refine ⟨h.const, h.contr, fun b hb => ?_⟩
   obtain ⟨c, rfl⟩ := IntermediateField.mem_bot.1 hb
   rw [AlgHom.commutes, AlgHom.commutes, MvPowerSeries.algebraMap_apply]
 
+omit [IsUltrametricDist P] in
 lemma map_algHom_id (f : MvPowerSeries (Fin n) P) : map ((AlgHom.id k P : P →ₐ[k] P) : P →+* P) f = f := by
   ext I
   simp
@@ -28,6 +30,7 @@ lemma isInt_det {ι : Type} [Fintype ι] [DecidableEq ι] (M : Matrix ι ι (Des
   rw [hM]
   exact (M'.det).2
 
+omit [IsUltrametricDist P] in
 lemma det_linearPart_ne_zero_of_constN_jac {j : ℕ} {β : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (h : Desingularization.NonarchimedeanAnalysis.Polydisc.HasConstantNorm (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian β)) :
     (Matrix.of fun a b => coeff (Finsupp.single b 1) (β a)).det ≠ 0 := by
   have h1 := h.1

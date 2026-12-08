@@ -28,11 +28,13 @@ noncomputable def weightedCoeff (f : AddMonoidAlgebra N ℝ) (γ : ℝ) : ℝ≥
 
 noncomputable def gaussNorm (f : AddMonoidAlgebra N ℝ) : ℝ≥0 := f.coeff.support.sup (weightedCoeff f)
 
+omit [IsUltrametricDist N] in
 lemma weightedCoeff_le_gaussNorm (f : AddMonoidAlgebra N ℝ) (γ : ℝ) : weightedCoeff f γ ≤ gaussNorm f := by
   by_cases h : γ ∈ f.coeff.support
   · exact Finset.le_sup (f := weightedCoeff f) h
   · rw [Finsupp.notMem_support_iff] at h; simp [weightedCoeff, h]
 
+omit [IsUltrametricDist N] in
 lemma gaussNorm_le {f : AddMonoidAlgebra N ℝ} {C : ℝ≥0} (h : ∀ γ, weightedCoeff f γ ≤ C) : gaussNorm f ≤ C :=
   Finset.sup_le fun γ _ => h γ
 
@@ -40,6 +42,7 @@ lemma gaussNorm_zero : gaussNorm (0 : AddMonoidAlgebra N ℝ) = 0 := by
   refine le_antisymm (gaussNorm_le fun γ => ?_) zero_le
   simp [weightedCoeff]
 
+omit [IsUltrametricDist N] in
 lemma weightedCoeff_single (γ δ : ℝ) (b : N) :
     weightedCoeff (AddMonoidAlgebra.single γ b) δ = if γ = δ then ‖b‖₊ * expWeight γ else 0 := by
   unfold weightedCoeff
@@ -83,6 +86,7 @@ end
 section
 variable {N : Type u} [NormedField N] [IsUltrametricDist N]
 
+omit [IsUltrametricDist N] in
 lemma coeff_mul_eq_sum (f g : AddMonoidAlgebra N ℝ) (x : ℝ) :
     (f * g).coeff x = ∑ p ∈ f.coeff.support ×ˢ g.coeff.support,
       (if p.1 + p.2 = x then f.coeff p.1 * g.coeff p.2 else 0) := by
@@ -257,6 +261,7 @@ noncomputable def const : N →+* AddMonoidAlgebra N ℝ where
   map_zero' := AddMonoidAlgebra.single_zero 0
   map_add' a b := AddMonoidAlgebra.single_add 0 a b
 
+omit [IsUltrametricDist N] in
 lemma const_apply (b : N) : const N b = AddMonoidAlgebra.single 0 b := rfl
 
 noncomputable def embedding : N →+* GaussCompletion N := (toCompletion N).comp (const N)
@@ -280,6 +285,7 @@ end
 section
 variable (N : Type u) [NormedField N] [IsUltrametricDist N]
 
+omit [IsUltrametricDist N] in
 lemma coeff_sum_single_apply {n : ℕ} (b : Fin n → N) (γ : Fin n → ℝ) (hγ : Function.Injective γ) (j : Fin n) :
     (∑ i, AddMonoidAlgebra.single (γ i) (b i)).coeff (γ j) = b j := by
   rw [AddMonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply]
@@ -289,6 +295,7 @@ lemma coeff_sum_single_apply {n : ℕ} (b : Fin n → N) (γ : Fin n → ℝ) (h
     rw [AddMonoidAlgebra.coeff_single, Finsupp.single_apply, ite_eq_right (fun h => hij (hγ h))]
   · intro h; exact absurd (Finset.mem_univ j) h
 
+omit [IsUltrametricDist N] in
 lemma coeff_sum_single_eq_zero {n : ℕ} (b : Fin n → N) (γ : Fin n → ℝ) (δ : ℝ) (hδ : ∀ j, γ j ≠ δ) :
     (∑ i, AddMonoidAlgebra.single (γ i) (b i)).coeff δ = 0 := by
   rw [AddMonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply]
@@ -891,6 +898,7 @@ end
 section
 variable {N : Type u} [NormedField N] [IsUltrametricDist N] {m : ℕ} {c : Fin m → ℝ}
 
+omit [IsUltrametricDist N] in
 private lemma isLowerTriangular_map {Ω : Type u} [Field Ω] (ι : N →+* Ω) {X : Matrix (Fin m) (Fin m) N} (h : IsLowerTriangular X) :
     IsLowerTriangular (X.map ι) := fun a l hal => by rw [Matrix.map_apply, h a l hal, map_zero]
 
@@ -990,6 +998,7 @@ theorem exists_unitriangular_approx_of_hasPairApproximation (K : Subfield N) (hA
   exact ⟨(hG a a.2 l).2.trans (mul_le_mul_of_nonneg_right hle hw),
     (hG a a.2 l).1.trans (mul_le_mul_of_nonneg_right hle hw)⟩
 
+omit [IsUltrametricDist N] in
 theorem mem_of_hasPairApproximation_of_isClosed (K : Subfield N) (hA : HasPairApproximation K) (hcl : IsClosed (K : Set N)) (a : N)
     (h : ForallIsometricEmbeddingPairs K (fun _ _ ι₁ ι₂ => ι₁ a = ι₂ a)) : a ∈ K := by
   have h0 : ForallIsometricEmbeddingPairs K (fun _ _ ι₁ ι₂ => ‖ι₁ a - ι₂ a‖ ≤ 0) := fun Ω _ _ ι₁ ι₂ hι hK => by

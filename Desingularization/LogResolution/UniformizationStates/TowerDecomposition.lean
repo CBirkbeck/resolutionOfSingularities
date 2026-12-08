@@ -13,11 +13,13 @@ def HasTowerDecompositionAt (E0 : IntermediateField k K) (τ : ℕ → K) (c' : 
     g = ∑ t, (∏ j ∈ Finset.range i, τ j ^ J t j) * b t ∧
     ∀ t, v ((∏ j ∈ Finset.range i, τ j ^ J t j) * b t) ≤ c' ^ (i * (p - 1)) * v g
 
+omit [CharP K p] in
 lemma hasTowerDecompositionAt_zero (E0 : IntermediateField k K) (τ : ℕ → K) (c' : ℝ≥0) (g : K) (hg : g ∈ E0) :
     HasTowerDecompositionAt v (p := p) E0 τ c' 0 g :=
   ⟨Unit, inferInstance, fun _ _ => 0, fun _ => g, fun _ => hg,
     fun _ _ => (Fact.out : p.Prime).pos, by simp, fun _ => by simp⟩
 
+omit [CharP K p] in
 lemma hasTowerDecompositionAt_succ (E0 Ei : IntermediateField k K) (τ : ℕ → K) (c' : ℝ≥0) (i : ℕ)
     (hτp : τ i ^ p ∈ Ei)
     (hstep : ∀ G : Polynomial Ei, G.natDegree < p → ∀ j,

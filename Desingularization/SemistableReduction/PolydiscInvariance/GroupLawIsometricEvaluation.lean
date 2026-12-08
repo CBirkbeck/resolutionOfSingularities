@@ -6,6 +6,7 @@ universe u
 variable {k K : Type u} [Field k] [Field K] [Algebra k K] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω]
   [Algebra k Ω] {η : Desingularization.LogRegularModels.SeminormPoint k K} {P : K →ₐ[k] Ω} {σ σ' : Type}
 
+omit [IsUltrametricDist Ω] in
 theorem apply_eq_comp_of_represents {a : σ → Ω} {τ : K → MvPowerSeries σ K} {g : Ω ≃ₐ[k] Ω} (hRep : Represents η P a τ g)
     (ι : boundedAlgebraicSeriesAlgebra η σ' →ₐ[k] Ω) (Θ : boundedAlgebraicSeriesAlgebra η σ →ₐ[k] boundedAlgebraicSeriesAlgebra η σ') (j : Ω ≃ₐ[k] Ω) (hj : ∀ z, ‖j z‖ = ‖z‖)
     (hC : ∀ y (h : (C y : MvPowerSeries σ K) ∈ boundedAlgebraicSeriesAlgebra η σ), ι (Θ ⟨_, h⟩) = j (P y))
@@ -33,6 +34,7 @@ theorem isIsometricEvaluation_comp_renameBounded (hP : IsIsometricEmbedding η P
     rw [AlgHom.comp_apply, this, hι.2.1]
   · rw [AlgHom.comp_apply, hι.2.2, GaussNormIsometries.coe_renameBounded, GaussNormIsometries.gaussNorm_rename _ (GaussNormIsometries.boundedCoeffs_of_mem hP F.2)]
 
+omit [IsUltrametricDist Ω] in
 theorem isIsometricEvaluation_apply_groupLaw (hR : η.R = ⊤) {n : ℕ} (b : Fin n ⊕ Fin n → Ω) (ι : boundedAlgebraicSeriesAlgebra η (Fin n ⊕ Fin n) →ₐ[k] Ω)
     (hι : IsIsometricEvaluation η P b ι) (T : K) (ε : Fin n → Bool) (i : Fin n) (h : groupLaw T ε i ∈ boundedAlgebraicSeriesAlgebra η (Fin n ⊕ Fin n)) :
     ι ⟨groupLaw T ε i, h⟩ = b (Sum.inl i) + b (Sum.inr i) +

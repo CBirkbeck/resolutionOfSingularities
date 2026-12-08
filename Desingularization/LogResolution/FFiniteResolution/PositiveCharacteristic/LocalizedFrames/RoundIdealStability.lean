@@ -11,6 +11,7 @@ variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos 
 section
 variable {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {T : B.K} {N : ℕ}
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_dominates_map_of_isCubeOneVariable (hcube : IsCubeOneVariable A B i T N) : ∀ R' ∈ B.space, ∃ R₀ ∈ A.space, Dominates R' (R₀.map i) := by
   intro R' hR'
   have h := hcube.X_eq
@@ -23,12 +24,15 @@ theorem isDeterminedNear_pullbackIdeal_of_isCubeOneVariable (L : CommutativeAlge
     (g : IdealSheaf k A.K) : IsDeterminedNear B.space (pullbackIdeal i A.space g) z :=
   isDeterminedNear_pullbackIdeal L.var A.F.var (exists_dominates_map_of_isCubeOneVariable hcube) (fun _ hR' => isLocalSubalgebra_of_mem_variety L.base L.var B.F.var hR') hz g
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem mem_monomials_boundaryIdeal_of_isCubeOneVariable (Fm : FamilyProperties k) (hcube : IsCubeOneVariable A B i T N) : ∀ R' ∈ B.space, T ∈ monomials B.F.π R' :=
   ((Fm.cubeProperties _ _ _ _ _ _ hcube).2.2.2.2.2.1 ()).2
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStable_principalIdeal_of_isCubeOneVariable (Fm : FamilyProperties k) (hcube : IsCubeOneVariable A B i T N) : B.IsStable (principalIdeal T) :=
   ((Fm.cubeProperties _ _ _ _ _ _ hcube).2.2.2.2.2.1 ()).1
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStable_pullbackIdeal_of_isCubeOneVariable (Fm : FamilyProperties k) (hcube : IsCubeOneVariable A B i T N) {g : IdealSheaf k A.K} (hg : A.IsStable g) :
     B.IsStable (pullbackIdeal i A.space g) :=
   (Fm.cubeProperties _ _ _ _ _ _ hcube).2.2.2.1 g hg
@@ -94,9 +98,11 @@ theorem isPrincipalAt_of_mem_normalizedBlowup_roundIdeal (L : CommutativeAlgebra
   exact ⟨(hpull _ (hE _)).1 hps, (hpull _ (hE _)).1 hpa, (hpull _ (hE _)).1 hpb, (hpull _ (hE _)).1 hpc,
     (hpull _ (isDeterminedNear_addIdeal (isDeterminedNear_mulIdeal (isDeterminedNear_principalIdeal _ _ _) (hE _)) (hE _))).1 hwall⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem spanIn_subset_spanIn_of_subset_spanIn {R : Subalgebra k B.K} {S S' : Set B.K} (h : S ⊆ spanIn R S') : spanIn R S ⊆ spanIn R S' :=
   spanIn_subset_of_subset (S := Submodule.span R S') h
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem ne_zero_of_pullbackIdeal_eq_spanIn_singleton (L : CommutativeAlgebraHypotheses k) (hcube : IsCubeOneVariable A B i T N) {g : IdealSheaf k A.K} (hg : IsCoherentIdeal A.space g)
     {z R₀} (hR₀ : R₀ ∈ A.space) (hzl : BirationalSubalgebras.IsLocalSubalgebra z) (h₀ : Dominates z (R₀.map i)) {f : B.K}
     (hf : pullbackIdeal i A.space g z = spanIn z {f}) : f ≠ 0 := by
@@ -110,6 +116,7 @@ theorem ne_zero_of_pullbackIdeal_eq_spanIn_singleton (L : CommutativeAlgebraHypo
   rw [mul_zero, map_eq_zero_iff i (RingHom.injective i.toRingHom)] at h
   exact hx0 h
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem mulIdeal_principalIdeal_pow_pullbackIdeal_eq {z : Subalgebra k B.K} {b : IdealSheaf k A.K} {g : B.K} (M : ℕ) (hg : pullbackIdeal i A.space b z = spanIn z {g}) :
     mulIdeal (principalIdeal (T ^ M)) (pullbackIdeal i A.space b) z = spanIn z {T ^ M * g} := by
   unfold mulIdeal principalIdeal
@@ -156,6 +163,7 @@ theorem isOnWall_iff (L : CommutativeAlgebraHypotheses k) (Fm : FamilyProperties
         ((spanIn_mono Set.subset_union_left).trans h1)
     exact isUnitIn_div_of_spanIn_eq hf0 (mul_ne_zero (pow_ne_zero _ hT0) hg0) e
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem dominates_top_map_top {K K' : Type u} [Field K] [Algebra k K] [Field K'] [Algebra k K'] (j : K →ₐ[k] K') :
     Dominates (⊤ : Subalgebra k K') ((⊤ : Subalgebra k K).map j) := by
   refine ⟨le_top, fun x hx => ⟨trivial, ?_⟩⟩

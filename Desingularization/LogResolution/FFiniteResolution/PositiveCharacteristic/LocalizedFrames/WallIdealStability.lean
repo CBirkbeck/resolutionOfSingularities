@@ -6,16 +6,19 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_dominates_of_mem_normalizedBlowup {K : Type u} [Field K] [Algebra k K] {W : BirationalSpace k K} {J : IdealSheaf k K} {R : Subalgebra k K}
     (h : R ∈ normalizedBlowup W J) : ∃ R₀ ∈ W, Dominates R R₀ := by
   obtain ⟨R₀, h0, -, -, -, -, -, -, hd⟩ := h
   exact ⟨R₀, h0, hd⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem toFun_pow {K : Type u} [Field K] [Algebra k K] (w : SeminormPoint k K) {x : K} (hx : x ∈ w.R) (n : ℕ) : w.v (x ^ n) = w.v x ^ n := by
   induction n with
   | zero => simpa using w.one
   | succ n ih => rw [pow_succ, w.mul _ (pow_mem hx n) _ hx, ih, pow_succ]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isRestriction_unique {K K' : Type u} [Field K] [Algebra k K] [Field K'] [Algebra k K'] {i : K →ₐ[k] K'} {u : SeminormPoint k K'}
     {w w' : SeminormPoint k K} (h : IsRestriction i u w) (h' : IsRestriction i u w') : w = w' := by
   have e1 : w.R = w'.R := h.1.trans h'.1.symm
@@ -25,19 +28,25 @@ theorem isRestriction_unique {K K' : Type u} [Field K] [Algebra k K] [Field K'] 
 section
 variable {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {μ : B.K} {N : ℕ}
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStable_pullbackIdeal (Fm : FamilyProperties k) (hc : IsCubeOneVariable A B i μ N) {J : IdealSheaf k A.K} (hJ : A.IsStable J) : B.IsStable (pullbackIdeal i A.space J) :=
   (Fm.cubeProperties A B i Unit _ _ hc).2.2.2.1 J hJ
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStable_principalIdeal_of_isCubeOneVariable (Fm : FamilyProperties k) (hc : IsCubeOneVariable A B i μ N) : B.IsStable (principalIdeal μ) :=
   ((Fm.cubeProperties A B i Unit _ _ hc).2.2.2.2.2.1 ()).1
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem mem_monomials_of_isCubeOneVariable (Fm : FamilyProperties k) (hc : IsCubeOneVariable A B i μ N) : ∀ R' ∈ B.space, μ ∈ monomials B.F.π R' :=
   ((Fm.cubeProperties A B i Unit _ _ hc).2.2.2.2.2.1 ()).2
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStable_mulIdeal (C : OrderCalculus k) {F : LocalizedFrame k} {a b : IdealSheaf k F.K} (ha : F.IsStable a) (hb : F.IsStable b) : F.IsStable (mulIdeal a b) :=
   ((C.see.st F).2.2 a b ha hb).1
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStable_addIdeal (C : OrderCalculus k) {F : LocalizedFrame k} {a b : IdealSheaf k F.K} (ha : F.IsStable a) (hb : F.IsStable b) : F.IsStable (addIdeal a b) :=
   ((C.see.st F).2.2 a b ha hb).2.1
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStable_powIdeal (C : OrderCalculus k) {F : LocalizedFrame k} {a : IdealSheaf k F.K} (ha : F.IsStable a) (n : ℕ) : F.IsStable (powIdeal a n) :=
   ((C.see.st F).2.2 a a ha ha).2.2 n
 

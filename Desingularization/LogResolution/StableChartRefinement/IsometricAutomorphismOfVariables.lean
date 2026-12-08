@@ -46,6 +46,7 @@ variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : 
   {ℓA : Fin nA → ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTower p K a FF ℓA} {Y : PushedValuationWithFamilies X}
 variable [Desingularization.LogResolution.IsPerfectPrimeField k]
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem exists_isometric_automorphism_eq_on_variables (hB : IsLargeHahnField k Ω) (Z : GaussExtension Y) (hGa : IsGaussTuple (normValuation Ω) (adjoinTuple (adjoinTuple K ![Y.u]) Z.b).val a 1)
     (g : Ω ≃ₐ[k] Ω) (hg : IsTorusAction (K : Set Ω) (insert Y.u (Set.range Z.b)) a g) :
     ∃ g' : Ω ≃ₐ[k] Ω, (∀ z, ‖g' z‖ = ‖z‖) ∧ (∀ f ∈ K, g' f = f) ∧ (∀ i, g' (a i) = a i) ∧

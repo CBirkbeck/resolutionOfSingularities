@@ -48,6 +48,7 @@ theorem norm_root_le_one {G : K[X]} (hm : G.Monic) (hG : CoeffNormLe G 1) {r : K
 
 noncomputable def polynomialOfCoeffs (z : ℕ → K) (n : ℕ) : K[X] := ∑ i ∈ Finset.range n, C (z i) * X ^ i
 
+omit [IsUltrametricDist K] in
 theorem coeff_polynomialOfCoeffs (z : ℕ → K) (n i : ℕ) : (polynomialOfCoeffs z n).coeff i = if i < n then z i else 0 := by
   unfold polynomialOfCoeffs
   rw [finsetSum_coeff]
@@ -93,6 +94,7 @@ theorem exists_monic_lift_residuePolynomial (S : Subfield K) (P : (Desingulariza
     · subst h2; rw [residue_one, hm.coeff_natDegree]
     · rw [residue_zero, coeff_eq_zero_of_natDegree_lt (by omega)]
 
+omit [IsUltrametricDist K] in
 theorem eval_mem_of_coeffsMem {H : Subfield K} {G : K[X]} (hG : CoeffsMem H G) {t : K} (ht : t ∈ H) : G.eval t ∈ H := by
   rw [eval_eq_sum_range]; exact H.sum_mem fun i _ => H.mul_mem (hG i) (H.pow_mem ht i)
 

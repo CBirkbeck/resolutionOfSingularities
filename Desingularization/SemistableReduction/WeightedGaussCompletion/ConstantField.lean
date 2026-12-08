@@ -58,6 +58,7 @@ lemma taylor_eq_C_of_mem_perfectField (x : T.K') (hx : (x : P) ∈ T.P₀) : tay
 
 noncomputable def constMap : P →+* extensionHomRange T G G' := (toImageField T G G').comp (G'.ψ.comp (algebraMap P G'.O))
 
+omit [CharP P p] in
 lemma coe_constMap (c : P) : ((constMap T G G' c : extensionHomRange T G G') : G.E) = G.ψ (algebraMap P G.O c) := by
   change extensionHom T G G' (G'.ψ (algebraMap P G'.O c)) = _
   rw [extensionHom_apply_psi, substHom_apply]
@@ -89,6 +90,7 @@ variable (T : AffinoidFrames.TangentSetting p η n 0 j) (G : Desingularization.N
 
 noncomputable def constField : Subfield (extensionHomRange T G G') := (constMap T G G').fieldRange
 
+omit [CharP P p] in
 lemma constMap_mem_constField (c : P) : constMap T G G' c ∈ constField T G G' := ⟨c, rfl⟩
 
 lemma exists_pow_eq_of_mem_constField (hroot : ∀ x : P, ∃ y, y ^ p = x) :
@@ -106,6 +108,7 @@ lemma exists_mem_constField_norm_eq (honto : ∀ r : ℝ, 0 ≤ r → ∃ a : P,
 noncomputable def constFieldEquiv : P ≃+* constField T G G' :=
   RingEquiv.ofBijective (constMap T G G').rangeRestrictField (constMap T G G').rangeRestrictField_bijective
 
+omit [CharP P p] in
 lemma coe_constFieldEquiv (c : P) : ((constFieldEquiv T G G' c : constField T G G') : extensionHomRange T G G') = constMap T G G' c := rfl
 
 lemma sphericallyComplete_constField (hsph : Desingularization.AbsorbingWords.SphericallyComplete P) : Desingularization.AbsorbingWords.SphericallyComplete (constField T G G') := by
@@ -114,6 +117,7 @@ lemma sphericallyComplete_constField (hsph : Desingularization.AbsorbingWords.Sp
   change ‖constMap T G G' c‖ = ‖c‖
   exact norm_constMap T G G' c
 
+omit [CharP P p] in
 lemma isAlgClosed_constField [IsAlgClosed P] : IsAlgClosed (constField T G G') :=
   IsAlgClosed.of_ringEquiv P _ (constFieldEquiv T G G')
 end

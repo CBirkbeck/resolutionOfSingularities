@@ -42,6 +42,7 @@ lemma bddAbove_norm_evalTsum_sub_integralInvariants (Γ : Set (Fin j → Desingu
   have h2 := (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_evalTsum_le_supNorm (fun m => (hy m).le) f (hasBoundedCoeffs_of_hasIntegralCoeffs hf)).trans (supNorm_le_one hf)
   exact (norm_sub_le_max _ _).trans (max_le h1 h2)
 
+omit [CompleteSpace P] in
 lemma nonempty_norm_evalTsum_sub_integralInvariants (Γ : Set (Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) (x y : Fin j → P) :
     ((fun f => ‖Desingularization.NonarchimedeanAnalysis.evalTsum x f - Desingularization.NonarchimedeanAnalysis.evalTsum y f‖) '' integralInvariants Γ).Nonempty :=
   ⟨_, 0, ⟨fun I => by simp, fun γ _ => Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_zero γ⟩, rfl⟩

@@ -120,9 +120,11 @@ noncomputable def toExtensionField : MonoidAlgebraTensor T hQ →+* K' :=
   tensorLift T hQ (monoidAlgebraLift (extendedMonomialHom (e := e) (Q' := Q') tt)) ((algebraMap K K').comp A.val) (fun q => by
     rw [monoidAlgebraLift_single, extendedMonomialHom_apply, coe_appendZeroSubmonoidHom_apply, unitMonomial_appendUnits_append_zero]; rfl)
 
+omit [Algebra Λ K'] [IsScalarTower Λ K K'] in
 theorem toExtensionField_includeMonoidAlgebra (m : AddMonoidAlgebra ULiftInt.{u} Q') : toExtensionField T hQ tt (includeMonoidAlgebra T hQ m) = monoidAlgebraLift (extendedMonomialHom (e := e) (Q' := Q') tt) m :=
   tensorLift_includeMonoidAlgebra T hQ _ _ _ m
 
+omit [Algebra Λ K'] [IsScalarTower Λ K K'] in
 theorem toExtensionField_includeSubalgebra (a : A) : toExtensionField T hQ tt (includeSubalgebra T hQ a) = algebraMap K K' (a : K) := tensorLift_includeSubalgebra T hQ _ _ _ a
 
 theorem range_toExtensionField : Set.range (toExtensionField T hQ tt) = (adjoinMonomials A Q' (appendUnits e tt) : Set K') := by

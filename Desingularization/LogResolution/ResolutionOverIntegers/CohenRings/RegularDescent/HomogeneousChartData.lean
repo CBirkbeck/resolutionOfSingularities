@@ -50,6 +50,7 @@ theorem prod_coord_pow_mem_and_toQuotient_monomial : (∏ i, H.tR i ^ C.α i) �
   refine ⟨SetLike.prod_pow_mem_graded _ _ _ _ (fun i _ => H.htR i), ?_⟩
   simp only [map_prod, map_pow, H.hι, StrictLogChart.monomial, StrictLogChart.coord]
 
+omit [DecidableEq G] in
 theorem single_mem_chartIdealGroupAlgebra (M : ℕ) (l : G) {b : QuotientPow C M} (hb : b ∈ chartIdeal C M) : single l b ∈ chartIdealGroupAlgebra C G M := by
   have : single l b = algebraMap (QuotientPow C M) (QuotientPowGroupAlgebra C G M) b * single l 1 := by
     rw [AddMonoidAlgebra.coe_algebraMap, Function.comp_apply, single_mul_single, zero_add, mul_one]; rfl

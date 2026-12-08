@@ -43,6 +43,7 @@ variable (T : AffinoidFrames.TangentSetting p η n 0 j) (G : Desingularization.N
 def coeffFieldInclusion : T.K' →+* T.KK := Subfield.inclusion T.le₂
 
 include hte in
+omit [CharP P p] in
 lemma subtype_comp_thetaCoeffField : (extensionHomRange T G G').subtype.comp (thetaCoeffField T G G' tay' htl) = (taylorEmbedding T G).comp (coeffFieldInclusion T) :=
   RingHom.ext fun x => coe_thetaCoeffField T G G' tay' htl hte x
 
@@ -53,6 +54,7 @@ lemma eval₂_map_thetaCoeffField {σ : Type} (Q : MvPolynomial σ T.K') (pt : �
   rw [MvPolynomial.eval₂_map, subtype_comp_thetaCoeffField T G G' tay' htl hte, MvPolynomial.eval₂_comp_left]
   rfl
 
+omit [CharP P p] in
 lemma coe_eval₂_coeffFieldInclusion {σ : Type} (Q : MvPolynomial σ T.K') (pt : σ → T.KK) :
     ((MvPolynomial.eval₂ (coeffFieldInclusion T) pt Q : T.KK) : P) =
       MvPolynomial.eval₂ T.K'.subtype (fun l => (pt l : P)) Q := by

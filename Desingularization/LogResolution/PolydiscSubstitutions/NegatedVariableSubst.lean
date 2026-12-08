@@ -10,6 +10,7 @@ open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.Non
 section
 variable {α β : Type} {Q : Type u} [NormedField Q] [IsUltrametricDist Q]
 
+omit [IsUltrametricDist Q] in
 lemma coeffNormLeOne_rename_inl {G : MvPowerSeries β Q} (hG : CoeffNormLeOne G) : CoeffNormLeOne (rename (Sum.inl : β → β ⊕ Fin 1) G) := by
   intro L
   obtain ⟨K, e, rfl⟩ := exists_eq_inlAddSingleInr L
@@ -18,6 +19,7 @@ lemma coeffNormLeOne_rename_inl {G : MvPowerSeries β Q} (hG : CoeffNormLeOne G)
   · exact hG K
   · simp
 
+omit [IsUltrametricDist Q] in
 lemma coeffNormLeOne_X {σ : Type} (s : σ) : CoeffNormLeOne (X s : MvPowerSeries σ Q) := by
   classical
   intro I
@@ -29,6 +31,7 @@ lemma coeffNormLeOne_liftSubst {S : α → MvPowerSeries β Q} (hS : ∀ l, Coef
   | none => exact coeffNormLeOne_X _
   | some l => exact coeffNormLeOne_rename_inl (hS l)
 
+omit [IsUltrametricDist Q] in
 lemma constantCoeff_liftSubst {S : α → MvPowerSeries β Q} (hS : ∀ l, constantCoeff (S l) = 0) (o : Option α) :
     constantCoeff (liftSubst S o) = 0 := by
   cases o with
@@ -62,6 +65,7 @@ theorem supNorm_le_supNorm_subst_liftSubst [Fintype α] {S : α → MvPowerSerie
 noncomputable def negNoneSubst : Option α → MvPowerSeries (Option α) Q :=
   fun o => o.elim (-X none) fun l => X (some l)
 
+omit [IsUltrametricDist Q] in
 lemma negNoneSubst_eq_smul_X : (negNoneSubst : Option α → MvPowerSeries (Option α) Q) =
     (fun o : Option α => o.elim (-1 : Q) fun _ => 1) • X := by
   funext o
@@ -82,6 +86,7 @@ lemma supNorm_subst_negNoneSubst {H : MvPowerSeries (Option α) Q} (hH : Desingu
   · rw [← norm_coeff_subst_negNoneSubst]
     exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm (hasBoundedCoeffs_subst_negNoneSubst hH) d
 
+omit [IsUltrametricDist Q] in
 theorem coeff_someAddSingleNone_zero_subst [Fintype α] {φ : α → MvPowerSeries (Option α) Q}
     (h0 : ∀ m, constantCoeff (φ m) = 0)
     (hφ : ∀ m I, coeff (Finsupp.mapDomain some I) (φ m) = coeff I (X m : MvPowerSeries α Q))

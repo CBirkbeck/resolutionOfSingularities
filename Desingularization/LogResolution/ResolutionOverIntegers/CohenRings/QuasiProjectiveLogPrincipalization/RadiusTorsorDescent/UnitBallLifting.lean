@@ -212,6 +212,7 @@ theorem torsorLocalForm_of_torsorChartLocalForm [FaithfulSMul k K] (hB : Frobeni
       OrderReductionOnBalls.BaseBoundaryVariety.boundaryContainsParameters_frameOverBase (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.chartAxioms_of_frobeniusLiftBase k hB) hsc D.X2 R₀ hR₀X l⟩) hprin hpt hgood hML
     (hTLB.2.2.1 R₁ hR₁) hjj hj0 (hN ▸ hspec) hdom (pullback_eq_spanIn_of_dominates D.X2.F.var _ hval hd' hdom hR₀X hR₁R₀)
 
+omit [IsLocalRing k] in
 theorem unitBallCube_of_cubeLocalForm (hC : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.CubeTorsorLogResolution.LocallyToricLogBlowups.LogBlowupOfCubeIsLocallyToric V tt T i) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.CubeTorsorLogResolution.UnitBallLifting.InUnitBallOfCubeLogBlowup V tt T i := by
   intro hAC _ U Uc hU hUc hIsLogBlowup P Q P₁ Q₁ hr1 hr2 hP hD hμ
   obtain ⟨z, hz, hU'⟩ := hD
@@ -222,6 +223,7 @@ theorem unitBallCube_of_cubeLocalForm (hC : Desingularization.LogResolution.Exis
   exact inUnitBall_of_untiltRestrictsTo_of_nearAt hAC _ hr1 hr2 hs hn hmono hμ hR' hc' ⟨A₁, hA₁, hRA₁⟩ (exists_finset_v_lt_one_pull_subset_spanIn _ h1 hc' (hUc.2.2.1 R' hR').2)
     (fun W' hW' d1 d2 => hC U Uc hU hUc hIsLogBlowup z hz R' hR' W' hW' d1 d2)
 
+omit [IsLocalRing k] in
 theorem unitBallTorsor_of_torsorLocalForm (hTL : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.CubeTorsorLogResolution.LocallyToricLogBlowups.LogBlowupOfTorsorIsLocallyToric V tt T i) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.CubeTorsorLogResolution.UnitBallLifting.InUnitBallOfTorsorLogBlowup V tt T i := by
   intro hAC _ r₀ D Uc m W hUc hTLB hOpen hW P Q P' Q' hr1 hr2 hP hD hT
   obtain ⟨z, hz, hU'⟩ := hD

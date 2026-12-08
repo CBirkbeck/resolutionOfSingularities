@@ -50,6 +50,7 @@ theorem exists_extend_of_map_ne_zero_of_nnnorm_eq_one (B : Subalgebra k Ω) (φ 
   rw [e, IsLocalization.lift_eq]
   exact φ.commutes c
 
+omit [IsUltrametricDist Ω] in
 theorem exists_eq_eval₂_of_mem_sup_adjoin (R : Subalgebra k Ω) {N : ℕ} (a : Fin N → Ω) {g : Ω}
     (hg : g ∈ R ⊔ Algebra.adjoin k (Set.range a)) :
     ∃ P : MvPolynomial (Fin N) R, g = eval₂ (R.val : R →+* Ω) a P := by

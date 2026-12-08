@@ -49,6 +49,7 @@ theorem isPrincipalAt_pullback_of_hasCenter_of_dominates (hI : CoherentIdealProp
 
 variable [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem boundsMutually_and_exists_snc_center_of_modelBounds (hPrincipalizationCalculus : PrincipalizationCalculus k) (hI : CoherentIdealProperties k) (hN : NormalizedBlowupChartDescription k) (hP : SeminormPointProperties k) (A : LocalizedFrame k)
     {Z Ψ I₁ I₂ : Desingularization.LogRegularModels.IdealSheaf k A.K} (hZ : A.IsStable Z) (hΨ : A.IsStable Ψ) (h1 : A.IsStable I₁) (h2 : A.IsStable I₂)
     (h1e : ∀ w ∈ A.F.link, (A.ModelBoundsTaylorNorm Z A.unitIdeal w → A.BoundsMutually I₁ Z w) ∧ (A.ModelBoundsTaylorNorm Z Ψ w → IsPrincipalAtCenterOnBlowup A.F I₁ Ψ w))

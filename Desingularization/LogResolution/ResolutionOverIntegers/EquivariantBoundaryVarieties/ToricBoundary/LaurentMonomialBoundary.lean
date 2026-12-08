@@ -7,6 +7,7 @@ open Desingularization.LogResolution.BirationalAlgebra.ToricFans (IsFacetFunctio
 universe u
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] {T : EtaleChartStructure k}
 
+omit [FaithfulSMul k K] in
 theorem spanIn_pullback (X : PointSpace k K) (π₀ : IdealSheaf k K) (R : Subalgebra k K) : spanIn R (pullback X π₀ R) = pullback X π₀ R := by
   unfold pullback spanIn
   rw [Submodule.span_eq]
@@ -15,6 +16,7 @@ section
 variable {π : IdealSheaf k K} {A : Subalgebra k K} {r c d : ℕ} {e : Fin r → Kˣ} {Q : AddSubmonoid (Fin r → ℤ)}
   {y : Fin c → K} {W : Fin d → K} {a₀ : Fin r → ℤ}
 
+omit [FaithfulSMul k K] in
 theorem laurentMonomial_mem_of_isToricLogChart (h : IsToricLogChart T π A e Q y W a₀) {a : Fin r → ℤ} (ha : a ∈ Q) : laurentMonomial e a ∈ A := by
   exact h.2.2.2.2.2.1 a ha
 

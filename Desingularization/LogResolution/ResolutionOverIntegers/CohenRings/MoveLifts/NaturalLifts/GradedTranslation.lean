@@ -63,6 +63,7 @@ variable {p : ℕ} [Fact p.Prime] {n nB lv : ℕ} {S : Type u} [CommRing S] {SB 
 
 noncomputable def reductionMap : G.O' →+* Localization.Away G.h₀ := G.modπ.toRingHom.comp (Ideal.Quotient.mk _)
 
+omit [Fact (Nat.Prime p)] in
 theorem reductionMap_apply (x : G.O') : reductionMap G x = G.modπ (Ideal.Quotient.mk _ x) := rfl
 
 theorem psiM_toTarget_chartMap_eq_zero (s : S) (hs : s ∈ C.completionIdeal) : reductionMap G (G.φ (Ideal.Quotient.mk _ (G.ι₁ s))) = 0 := by

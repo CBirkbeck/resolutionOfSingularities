@@ -14,6 +14,7 @@ variable {κg : Subfield Ω}
 variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : Fin n → AutomorphismFamily κg K a}
   {ℓA : Fin nA → ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTower p K a FF ℓA}
 
+omit [IsUltrametricDist Ω] in
 theorem adjoinTuple_empty_le (K : IntermediateField k Ω) (u : Ω) : adjoinTuple (adjoinTuple K ![u]) (![] : Fin 0 → Ω) ≤ adjoinTuple K ![u] := by
   intro x hx
   have h : IntermediateField.adjoin k (Set.range (![] : Fin 0 → Ω)) = ⊥ := by

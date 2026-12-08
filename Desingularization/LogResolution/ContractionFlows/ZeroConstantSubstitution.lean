@@ -41,6 +41,7 @@ end
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P]
 
+omit [IsUltrametricDist P] in
 lemma coeffNormLeOne_map {Q : Type u} [NormedField Q] {σ : Type} {i : P →+* Q} (hi : IsIsometric i)
     {f : MvPowerSeries σ P} (hf : CoeffNormLeOne f) : CoeffNormLeOne (map i f) := fun I => by
   rw [coeff_map, hi]; exact hf I

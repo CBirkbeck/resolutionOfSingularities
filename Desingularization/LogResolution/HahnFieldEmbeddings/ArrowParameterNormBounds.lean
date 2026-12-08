@@ -24,6 +24,7 @@ theorem exists_isPresentedFunction_symm_extendedPoint [CompleteSpace Ω] [IsAlgC
   refine ⟨pulledPointFunction hA b, ⟨_, pulledPointFunction_isPresentedFunctionWithResidue Z hA b⟩, ?_⟩
   rw [pulledPointFunction_apply_val_eq_symm Z g hg hA b]
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem norm_arrowParameterValues_le_one_of_le_one (cv : Fin X.e → Ω) (hc : ∀ i, ‖cv i‖ ≤ 1) : ∀ i, ‖arrowParameterValues Y cv i‖ ≤ 1 := by
   intro i
   refine Fin.addCases (fun i => ?_) (fun i => ?_) i

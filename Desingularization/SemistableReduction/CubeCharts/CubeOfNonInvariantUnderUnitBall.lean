@@ -8,6 +8,7 @@ variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
 namespace ExistsCubeModel
 variable {k}
+omit [Desingularization.PerfectBaseField k] in
 theorem isFrac_of_mem_variety {K : Type u} [Field K] [Algebra k K] {j : ℕ} (F : Desingularization.LogRegularModels.TorusInvariantPair k K j) {R : Subalgebra k K} (hR : R ∈ F.X) : SpansFractionField R := by
   obtain ⟨⟨s, -, -, hs, hX⟩, -⟩ := F.var
   rw [hX] at hR

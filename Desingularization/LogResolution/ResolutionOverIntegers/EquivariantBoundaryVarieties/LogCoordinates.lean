@@ -31,6 +31,7 @@ end
 section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem spanIn_image_eq {R : Subalgebra k K} (s : Set R) :
     spanIn R (Subtype.val '' s) = Subtype.val '' (Ideal.span s : Set R) := by
   have h : Submodule.span R (Subtype.val '' s) = Submodule.map (Algebra.linearMap R K) (Ideal.span s) := by

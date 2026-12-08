@@ -38,6 +38,7 @@ private lemma ne_zero_of_isPBasis {R : Type u} [CommRing R] [Nontrivial R] {ι :
   have : a I0 = 0 := by rw [e1, ← e2]; rfl
   simp [a] at this
 
+omit [Fact (Nat.Prime p)] in
 private lemma isOrthonormalPBasis_div_pow {F : Type u} [NormedField F] {j : ℕ} (tK μ : Fin j → F)
     (hμ : ∀ m, μ m ≠ 0) (hn : ∀ m, ‖tK m‖ = ‖μ m‖ ^ p) (hpb : Desingularization.LogResolution.ThickLocalUniformization.IsPBasis p tK)
     (ho : ∀ (c : (Fin j → Fin p) → F) (J : Fin j → Fin p), ‖monomial p tK J‖ * ‖c J‖ ^ p ≤
@@ -220,6 +221,7 @@ def MemPthPowerSpan (L : Subfield E) (u : Fin j → E) (x : E) : Prop :=
 
 variable {L : Subfield E} {u : Fin j → E}
 
+omit [CharP E p] in
 lemma memPthPowerSpan_zero : MemPthPowerSpan p L u 0 :=
   ⟨0, fun _ => L.zero_mem, by simp [zero_pow (Fact.out : p.Prime).ne_zero]⟩
 
@@ -231,6 +233,7 @@ lemma memPthPowerSpan_add {x y : E} (hx : MemPthPowerSpan p L u x) (hy : MemPthP
   refine Finset.sum_congr rfl fun I _ => ?_
   rw [Pi.add_apply, add_pow_char, mul_add]
 
+omit [Fact (Nat.Prime p)] [CharP E p] in
 lemma memPthPowerSpan_pow_mul {x y : E} (hy : y ∈ L) (hx : MemPthPowerSpan p L u x) : MemPthPowerSpan p L u (y ^ p * x) := by
   obtain ⟨c, hc, rfl⟩ := hx
   refine ⟨fun I => y * c I, fun I => L.mul_mem hy (hc I), ?_⟩
@@ -250,6 +253,7 @@ lemma memPthPowerSpan_sum {β : Type*} (s : Finset β) (f : β → E) (hf : ∀ 
     rw [Finset.sum_insert hb]
     exact memPthPowerSpan_add (hf b (Finset.mem_insert_self _ _)) (ih fun b' hb' => hf b' (Finset.mem_insert_of_mem hb'))
 
+omit [CharP E p] in
 lemma memPthPowerSpan_monomial (I : Fin j → Fin p) : MemPthPowerSpan p L u (monomial p u I) := by
   classical
   refine ⟨fun J => if J = I then 1 else 0, fun J => by dsimp only; split_ifs <;> simp [L.one_mem, L.zero_mem], ?_⟩
@@ -372,6 +376,7 @@ private lemma norm_eq_of_gaussNorm {P : Type u} [NormedField P] (K' : Subfield P
 end
 
 variable (p) in
+omit [Fact (Nat.Prime p)] in
 theorem existsGaussVariable : ExistsGaussVariable k p := by
   intro K P _ _ _ _ _ v G η n t s e' j hj hη hFr hsj Y
   obtain ⟨a, haP0, ha⟩ := Y.T.P₀_onto (1 / 2) (by norm_num)

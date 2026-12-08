@@ -5,6 +5,7 @@ open Desingularization.LogResolution.AnalyticFrames
 
 variable {P : Type u} [Field P] {p : ℕ} [Fact p.Prime] [CharP P p]
 
+omit [Fact (Nat.Prime p)] [CharP P p] in
 lemma exists_pow_prime_pow_eq_of_mem {P₀ : Subfield P} (hP₀ : ∀ x ∈ P₀, ∃ y ∈ P₀, y ^ p = x) (n : ℕ) :
     ∀ x ∈ P₀, ∃ y ∈ P₀, y ^ (p ^ n) = x := by
   induction n with

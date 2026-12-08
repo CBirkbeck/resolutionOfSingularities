@@ -803,6 +803,7 @@ open Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegular
 
 variable {p : ℕ} [Fact p.Prime] {Ω : Type u} [Field Ω] [CharP Ω p] {w : Valuation Ω ℝ≥0}
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem existsResidueGenerators : ExistsResidueGenerators p Ω w := by
   intro κ n τ d
   have : IsLocalRing d.R := d.reg.toIsLocalRing

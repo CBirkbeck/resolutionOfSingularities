@@ -12,10 +12,12 @@ variable {k : Type u} [Field k] {K P : Type u} [Field K] [Algebra k K] [NormedFi
   {t : Fin n → K} {hj : j ≤ n} (Y : LevelData p η t j hj .top) {U : FrameSetting k p η j} {F : OrthonormalFlagFrame Y.T.toTangentSetting}
   (Fr : U.DerivedFrom Y.T.toTangentSetting F)
 
+omit [Fact (Nat.Prime p)] [CharP P p] in
 lemma constantCoeff_levelSeries (m : Fin j) : constantCoeff (Y.w m) = 0 := (Y.st.quot.1 m).2
 
 lemma hasSubst_levelSeries : HasSubst Y.w := hasSubst_of_constantCoeff_zero (constantCoeff_levelSeries Y)
 
+omit [IsUltrametricDist P] in
 lemma constantCoeff_extendVars (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : constantCoeff (extendVars hj f) = constantCoeff f := by
   have h0 : SupportInBase j (0 : Fin n →₀ ℕ) := fun m hm => by simp at hm
   rw [← coeff_zero_eq_constantCoeff_apply, coeff_extendVars, ite_eq_left h0,
@@ -25,6 +27,7 @@ lemma constantCoeff_extendVars (f : Desingularization.NonarchimedeanAnalysis.Pol
 lemma hasSubst_extendVars_levelSeries : HasSubst (fun i => extendVars hj (Y.w i)) :=
   hasSubst_of_constantCoeff_zero fun i => by rw [constantCoeff_extendVars, constantCoeff_levelSeries]
 
+omit [Fact (Nat.Prime p)] [CharP P p] in
 lemma hasSubst_coordSeries : HasSubst Y.c := hasSubst_of_constantCoeff_zero fun m => (Y.c_int m).2
 
 lemma extendVars_subst_levelSeries (G : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : extendVars hj (subst Y.w G) = subst (fun i => extendVars hj (Y.w i)) G := by
@@ -62,7 +65,7 @@ lemma eq_zero_of_subst_coordSeries_extendVars_eq_zero {F : Desingularization.Non
     exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.eq_zero_of_supNorm_eq_zero hG this.symm
   rw [hFG, hG0, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_zero]
 
-omit hw in
+omit hw [Fact (Nat.Prime p)] [CharP P p] in
 lemma hasBoundedCoeffs_fiberCoeff_taylorCompleted (x' : Y.KKj) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (frameCoeff hj (Y.tayj x') 0) :=
   ⟨‖x'‖, fun J => Y.tayj_le x' _⟩
 

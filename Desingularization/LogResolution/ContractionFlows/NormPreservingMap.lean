@@ -9,10 +9,12 @@ section
 variable {P Q : Type u} [NormedField P] [IsUltrametricDist P] [NormedField Q] [IsUltrametricDist Q]
 variable {ι : P →+* Q}
 
+omit [IsUltrametricDist P] [IsUltrametricDist Q] in
 lemma norm_coeff_map (hι : ∀ x, ‖ι x‖ = ‖x‖) {σ : Type} (g : MvPowerSeries σ P) (I : σ →₀ ℕ) :
     ‖coeff I (map ι g)‖ = ‖coeff I g‖ := by
   rw [coeff_map, hι]
 
+omit [IsUltrametricDist P] [IsUltrametricDist Q] in
 lemma formalPartialDeriv_map {j : ℕ} (g : MvPowerSeries (Fin j) P) (m : Fin j) : Desingularization.NonarchimedeanAnalysis.formalPartialDeriv m (map ι g) = map ι (Desingularization.NonarchimedeanAnalysis.formalPartialDeriv m g) := by
   ext I
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_formalPartialDeriv, coeff_map, coeff_map, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_formalPartialDeriv, map_mul, map_natCast]
@@ -35,6 +37,7 @@ lemma hasConstantNorm_jacobian_map (hι : ∀ x, ‖ι x‖ = ‖x‖) {j : ℕ}
       coeff_zero_eq_constantCoeff_apply]
     exact h.2 I
 
+omit [IsUltrametricDist P] [IsUltrametricDist Q] in
 lemma isClosed_range_of_norm_map_eq [CompleteSpace P] (hι : ∀ x, ‖ι x‖ = ‖x‖) : IsClosed (ι.range : Set Q) := by
   have hiso : Isometry ι := AddMonoidHomClass.isometry_of_norm ι hι
   exact (hiso.antilipschitzWith.isComplete_range hiso.uniformContinuous).isClosed

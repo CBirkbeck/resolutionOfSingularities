@@ -31,6 +31,7 @@ variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [Perfect
   {Λ kb : Type u} [CommRing Λ] [IsLocalRing Λ] [Field kb] [CharP kb p] [Desingularization.LogResolution.FFiniteCharPos kb] {m : ℕ} {t : Fin m → Λ} {red : Λ →+* kb}
   {KV : Type u} [Field KV] [Algebra Λ KV] [FaithfulSMul Λ KV] {j : ℕ}
 
+omit [IsLocalRing Λ] [CharP kb p] [Desingularization.LogResolution.FFiniteCharPos kb] in
 theorem mem_boundaryPoints_and_isCenter_of_liesOver_boundaryTube {F FV : EquivariantBoundaryVariety Λ KV j} {V : PointSpace Λ KV} (TD : TiltProductData Vp Λ kb red KV t j FV)
     (hX : FV.X = V) (hπ : FV.π = pullback F.X F.π) (hmod : ∃ W, F.IsBlowupModel W ∧ IsOpenSubspace V W)
     (hB : ChartAxioms Λ) (hVa : VarietyProperties Λ) (hI : IdealSheafProperties Λ) (hPt : ValuativePointProperties Λ) :

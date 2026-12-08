@@ -80,6 +80,7 @@ section
 variable {p r r' c : ℕ} [Fact p.Prime] {Q : AddSubmonoid (Fin r → ℤ)} {Q' : AddSubmonoid (Fin r' → ℤ)} {S : Type w}
   [CommRing S]
 
+omit [Fact (Nat.Prime p)] in
 theorem natCast_eq_boundaryEquation_add_mul (T : ToricAdicChartPair p Q c S) (f : Q →+ Q') :
     letI := algebraMonoidAlgebra T.toToricFPair; letI := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{w} f
     ((p : ℕ) : ToricCompletedBaseChange.BaseChange Q Q' S) = baseChangeIncludeRight T.toToricFPair f T.boundaryEquation + baseChangeIncludeRight T.toToricFPair f T.uniformizerCharacter * baseChangeIncludeRight T.toToricFPair f T.g := by

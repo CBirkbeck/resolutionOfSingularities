@@ -15,22 +15,28 @@ open Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.Mixed
 variable {p : ℕ} [Fact p.Prime] {Λ KV : Type u} [CommRing Λ] [Field KV] [Algebra Λ KV] {π : IdealSheaf Λ KV}
   {U : PointSpace Λ KV}
 
+omit [Fact (Nat.Prime p)] in
 lemma chartElement_mul (c : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ZariskiChart p π U) (a b : c.A) : chartElement c (a * b) = chartElement c a * chartElement c b := by
   simp [chartElement]
 
+omit [Fact (Nat.Prime p)] in
 lemma chartElement_one (c : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ZariskiChart p π U) : chartElement c 1 = 1 := by simp [chartElement]
 
+omit [Fact (Nat.Prime p)] in
 lemma ofChartAlgebra_mul (c : ZariskiChart p π U) (J : Finset (Fin c.n)) (r' : ℕ) (a b : c.A) :
     ofChartAlgebra p c J r' (a * b) = ofChartAlgebra p c J r' a * ofChartAlgebra p c J r' b := by
   simp only [ofChartAlgebra, map_mul]
 
+omit [Fact (Nat.Prime p)] in
 lemma ofChartAlgebra_one (c : ZariskiChart p π U) (J : Finset (Fin c.n)) (r' : ℕ) : ofChartAlgebra p c J r' 1 = 1 := by
   simp only [ofChartAlgebra, map_one]
 
+omit [Fact (Nat.Prime p)] in
 lemma ofChartAlgebra_add (c : ZariskiChart p π U) (J : Finset (Fin c.n)) (r' : ℕ) (a b : c.A) :
     ofChartAlgebra p c J r' (a + b) = ofChartAlgebra p c J r' a + ofChartAlgebra p c J r' b := by
   simp only [ofChartAlgebra, map_add]
 
+omit [Fact (Nat.Prime p)] in
 lemma reductionModPMonomial_coordinate (c : ZariskiChart p π U) (i : Fin c.n) : reductionModPMonomial c (c.xA i) = Ideal.Quotient.mk _ (c.C.coord i) := by
   rw [reductionModPMonomial, RingHom.comp_apply, c.hx i]; rfl
 
@@ -46,6 +52,7 @@ lemma ofChartAlgebra_monomial_mul_eq_zero (c : ZariskiChart p π U) (J : Finset 
     exact Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.subset_span (Set.mem_insert_of_mem _ rfl))
   simp only [ofChartAlgebra, map_mul, this, map_zero, zero_mul]
 
+omit [Fact (Nat.Prime p)] in
 lemma mem_span_monomial_of_reductionModPMonomial_eq_zero (c : ZariskiChart p π U) {a : c.A} (h : reductionModPMonomial c a = 0) : a ∈ Ideal.span {∏ i, c.xA i ^ c.C.α i} := by
   obtain ⟨s, hs⟩ := Ideal.Quotient.mk_surjective (c.fch.ι a)
   rw [reductionModPMonomial, RingHom.comp_apply, ← hs] at h
@@ -56,6 +63,7 @@ lemma mem_span_monomial_of_reductionModPMonomial_eq_zero (c : ZariskiChart p π 
     simp only [StrictLogChart.definingEquation, StrictLogChart.monomial, pow_one]; ring⟩
   rwa [pow_one] at this
 
+omit [Fact (Nat.Prime p)] in
 lemma ofChartAlgebra_eq_of_chartElement_eq (c : ZariskiChart p π U) (J : Finset (Fin c.n)) (r' : ℕ) {a b : c.A}
     (h : chartElement c a = chartElement c b) : ofChartAlgebra p c J r' a = ofChartAlgebra p c J r' b := by
   rw [show a = b from Subtype.ext h]
@@ -71,6 +79,7 @@ noncomputable abbrev unitImageSubmonoid (u₁ : TorsorAlgebra p c₁.C J₁ r₁
 
 abbrev LocalizationAtUnitImage (u₁ : TorsorAlgebra p c₁.C J₁ r₁ →+* W) : Type u := Localization (unitImageSubmonoid u₁)
 
+omit [Fact (Nat.Prime p)] in
 lemma chartElement_add (c : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ZariskiChart p π U) (a b : c.A) : chartElement c (a + b) = chartElement c a + chartElement c b := by
   simp [chartElement]
 
@@ -80,9 +89,11 @@ noncomputable def reprNumerator (s₂ : c₂.A) : c₁.A := (hC.z12 s₂).choose
 
 noncomputable def reprDenominator (s₂ : c₂.A) : c₁.A := (hC.z12 s₂).choose_spec.choose
 
+omit [Fact (Nat.Prime p)] in
 lemma isUnit_reprDenominator (s₂ : c₂.A) : IsUnit (u₁ (ofChartAlgebra p c₁ J₁ r₁ (reprDenominator hC s₂))) :=
   (hC.z12 s₂).choose_spec.choose_spec.1
 
+omit [Fact (Nat.Prime p)] in
 lemma chartElement_mul_reprDenominator (s₂ : c₂.A) : chartElement c₂ s₂ * chartElement c₁ (reprDenominator hC s₂) = chartElement c₁ (reprNumerator hC s₂) :=
   (hC.z12 s₂).choose_spec.choose_spec.2
 

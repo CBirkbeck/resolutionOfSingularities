@@ -14,6 +14,7 @@ structure IsWeakGrading : Prop where
 
 variable {𝒟}
 
+omit [IsDomain D] in
 theorem IsWeakGrading.prod_mem (h : IsWeakGrading 𝒟) {α : Type*} (t : Finset α) (f : α → D) (d : α → Fin n → ℤ)
     (hf : ∀ i ∈ t, f i ∈ 𝒟 (d i)) : ∏ i ∈ t, f i ∈ 𝒟 (∑ i ∈ t, d i) := by
   classical
@@ -23,6 +24,7 @@ theorem IsWeakGrading.prod_mem (h : IsWeakGrading 𝒟) {α : Type*} (t : Finset
     rw [Finset.prod_insert ha, Finset.sum_insert ha]
     exact h.mul (hf a (Finset.mem_insert_self a t)) (ih fun i hi => hf i (Finset.mem_insert_of_mem hi))
 
+omit [IsDomain D] in
 theorem mem_of_mem_of_eq {a : D} {l l' : Fin n → ℤ} (h : a ∈ 𝒟 l) (e : l = l') : a ∈ 𝒟 l' := e ▸ h
 
 variable (𝒟)
@@ -33,6 +35,7 @@ def homogeneousFractions (l : Fin n → ℤ) : Set (FractionRing D) :=
 
 variable {𝒟}
 
+omit [IsDomain D] in
 theorem algebraMap_ne_zero {b : D} (hb : b ≠ 0) : algebraMap D (FractionRing D) b ≠ 0 :=
   (map_ne_zero_iff _ (IsFractionRing.injective D (FractionRing D))).mpr hb
 

@@ -22,10 +22,12 @@ variable [Desingularization.LogResolution.IsPerfectPrimeField k]
 
 variable {g : Ω ≃ₐ[k] Ω}
 
+omit [IsUltrametricDist Ω] [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem symm_apply_eq_of_apply_eq {g : Ω ≃ₐ[k] Ω} {z : Ω} (h : g z = z) : g.symm z = z := by
   rw [AlgEquiv.symm_apply_eq]
   exact h.symm
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem gaussStableMapsInto_of_isCompatibleAutomorphism (hB : IsLargeHahnField k Ω) [CompleteSpace Ω] [IsAlgClosed Ω] [Desingularization.LogResolution.IsPerfectPrimeField k] (Z : GaussExtension Y)
     (hGaussTupleAdjoin : IsGaussTuple (normValuation Ω) (adjoinTuple (adjoinTuple K ![Y.u]) Z.b).val a 1) (hGQ : IsGaussTuple (normValuation Ω) Z.Qb.fieldRange.val a 1)
     (g : Ω ≃ₐ[k] Ω) (hg : IsCompatibleAutomorphism Z g) : GaussStableDynamics.GaussStableMapsInto Z := by
@@ -53,6 +55,7 @@ theorem gaussStableMapsInto_of_isCompatibleAutomorphism (hB : IsLargeHahnField k
   · exact liesOver_compAutomorphism_thetaMap hB hGaussTupleAdjoin hGQ hg E σ₀ h₀ hr₀' Q (hr₀ ▸ ho) c hc₀ (mem_closedBallSubgroup_of_isGenericParam Z Q c hc)
   · exact liesOver_compAutomorphism_thetaMap hB hGaussTupleAdjoin hGQ hg E σ₁ h₁ (hr₁ ▸ hπ') Q' (hr₁ ▸ ho') c' hc₁ (mem_closedBallSubgroup_of_isGenericParam Z Q c' hgc')
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem gaussStableMapsOnto_of_isCompatibleAutomorphism (hB : IsLargeHahnField k Ω) [CompleteSpace Ω] [IsAlgClosed Ω] [Desingularization.LogResolution.IsPerfectPrimeField k] (Z : GaussExtension Y)
     (hGaussTupleAdjoin : IsGaussTuple (normValuation Ω) (adjoinTuple (adjoinTuple K ![Y.u]) Z.b).val a 1) (hGQ : IsGaussTuple (normValuation Ω) Z.Qb.fieldRange.val a 1)
     (g : Ω ≃ₐ[k] Ω) (hg : IsCompatibleAutomorphism Z g) : GaussStableDynamics.GaussStableMapsOnto Z := by
@@ -108,6 +111,7 @@ theorem gaussStableMapsOnto_of_isCompatibleAutomorphism (hB : IsLargeHahnField k
   rw [h2, hrτ] at hov
   exact ⟨Ps, Or.inr ⟨_, _, hπ, ho, hPs, hsame⟩, eq_of_liesOver ρ'' _ _ hov ho''⟩
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem gaussStableMapsInto_of_exists_automorphism (hB : IsLargeHahnField k Ω) [CompleteSpace Ω] [IsAlgClosed Ω] [Desingularization.LogResolution.IsPerfectPrimeField k] (Z : GaussExtension Y)
     (hGaussTupleAdjoin : IsGaussTuple (normValuation Ω) (adjoinTuple (adjoinTuple K ![Y.u]) Z.b).val a 1) (hGQ : IsGaussTuple (normValuation Ω) Z.Qb.fieldRange.val a 1)
     (hg : ∃ g : Ω ≃ₐ[k] Ω, (∀ y, ‖g y‖ = ‖y‖) ∧ (∀ f ∈ adjoinTuple Y.Q.fieldRange (Fin.append a Y.c), g f = Y.Θp.g f) ∧
@@ -115,6 +119,7 @@ theorem gaussStableMapsInto_of_exists_automorphism (hB : IsLargeHahnField k Ω) 
   obtain ⟨g, hg⟩ := hg
   exact gaussStableMapsInto_of_isCompatibleAutomorphism hB Z hGaussTupleAdjoin hGQ g hg
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem gaussStableMapsOnto_of_exists_automorphism (hB : IsLargeHahnField k Ω) [CompleteSpace Ω] [IsAlgClosed Ω] [Desingularization.LogResolution.IsPerfectPrimeField k] (Z : GaussExtension Y)
     (hGaussTupleAdjoin : IsGaussTuple (normValuation Ω) (adjoinTuple (adjoinTuple K ![Y.u]) Z.b).val a 1) (hGQ : IsGaussTuple (normValuation Ω) Z.Qb.fieldRange.val a 1)
     (hg : ∃ g : Ω ≃ₐ[k] Ω, (∀ y, ‖g y‖ = ‖y‖) ∧ (∀ f ∈ adjoinTuple Y.Q.fieldRange (Fin.append a Y.c), g f = Y.Θp.g f) ∧

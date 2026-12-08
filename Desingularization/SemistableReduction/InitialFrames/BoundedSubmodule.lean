@@ -151,6 +151,7 @@ lemma hasseDeriv_hasseDeriv_of_disjoint_support (K L : σ →₀ ℕ) (hKL : ∀
   refine Finset.prod_congr rfl fun s _ => ?_
   rcases hKL s with h | h <;> simp [h]
 
+omit [Fintype σ] in
 lemma mono_zero_of_ne_zero (I : σ →₀ ℕ) (hI : I ≠ 0) : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval (0 : σ → P) I = 0 := by
   classical
   obtain ⟨m, hm⟩ := Finsupp.ne_iff.1 hI

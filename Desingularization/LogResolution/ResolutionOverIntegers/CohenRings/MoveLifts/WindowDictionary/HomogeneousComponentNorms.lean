@@ -42,6 +42,7 @@ variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [Perfect
   {K Kb : Type u} [Field K] [Algebra Λ K] [FaithfulSMul Λ K] [Field Kb] [Algebra kb Kb] [FaithfulSMul kb Kb]
   {jj : ℕ} (T : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltPairWithChartBasis V Λ K kb Kb t jj)
 
+omit [Desingularization.LogResolution.FFiniteCharPos kb] in
 theorem exists_liesOver_mem_boundaryTube_idealNorm_eq (hB : ChartAxioms Λ) (hVa : VarietyProperties Λ) (hI : IdealSheafProperties Λ) (hPt : ValuativePointProperties Λ) {D : DoubleChart p Λ K kb Kb}
     (hD : D ∈ T.ch) {P : UntiltPoint V Λ K t} {jl : D.S →+* WittVector p O} (h : D.IsChartLift V P jl) {J : IdealSheaf Λ K}
     (hJ : IsCoherentIdeal T.F.X J) :
@@ -116,6 +117,7 @@ def HomogeneousComponentNormLe (eqv : PointSpace Λ KV → Prop) (yy : TiltFrame
       (∀ l ∈ L, fl l ∈ Ach ∧ fl l ∈ yy.tiltData.T.F.G.pc l) → (∀ R ∈ spec Ach, ∑ l ∈ L, fl l ∈ J R) →
       w ∈ Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.boundaryTube yy.tiltData.T.F (spec Ach) → ∀ l ∈ L, w.v (fl l) ≤ idealNorm yy.tiltData.T.F.X J w
 
+omit [FaithfulSMul Λ KV] in
 theorem existsHomogeneousIdealOfNormEqPow_of_homogeneousComponentNormLe {eqv : PointSpace Λ KV → Prop} (hIN : HomogeneousClosureOfNormBounds Λ) (yy : TiltFrame Vp Λ kb red F V Tv r₀ om)
     (hHom : HomogeneousComponentNormLe eqv yy) : ExistsHomogeneousIdealOfNormEqPow eqv yy := by
   intro hstd Ib hIi hIinv hIc J d hd hJi hJc hJ

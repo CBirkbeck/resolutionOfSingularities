@@ -38,6 +38,7 @@ variable {R : Subalgebra k K} {t c : ℕ} (x : Fin t → K) (y : Fin c → K) (h
 
 def coordinateFamily : Fin t ⊕ Fin c → R := Sum.elim (fun i => ⟨x i, hxR i⟩) (fun j => ⟨y j, hyR j⟩)
 
+omit [IsNoetherianRing k] in
 theorem span_range_coordinateFamily_eq_maximalIdeal [IsLocalRing R] (hmax : nonUnitsIn R = spanIn R (Set.range x ∪ Set.range y)) :
     Ideal.span (Set.range (coordinateFamily x y hxR hyR)) = maximalIdeal R := by
   ext z
@@ -54,6 +55,7 @@ theorem span_range_coordinateFamily_eq_maximalIdeal [IsLocalRing R] (hmax : nonU
   rw [← h1, hmax, ← e, MonomialDegreeIdeal.coe_mem_spanIn_iff]
 
 include hxR in
+omit [IsNoetherianRing k] [FaithfulSMul k K] in
 theorem spanIn_nonzero_monomials_union_eq (hx0 : ∀ i, x i ≠ 0) :
     spanIn R ({f | ∃ a ∈ nonnegOrthant t, a ≠ 0 ∧ f = ((∏ i, unitsOfNeZero x hx0 i ^ a i : Kˣ) : K)} ∪ Set.range y) =
       spanIn R (Set.range x ∪ Set.range y) := by
@@ -71,6 +73,7 @@ theorem spanIn_nonzero_monomials_union_eq (hx0 : ∀ i, x i ≠ 0) :
     · exact Submodule.subset_span (Or.inl ⟨_, single_mem_nonnegOrthant i, single_one_ne_zero i, eq_prod_unitsOfNeZero_zpow_single x hx0 i⟩)
     · exact Submodule.subset_span (Or.inr ⟨j, rfl⟩)
 
+omit [IsNoetherianRing k] [FaithfulSMul k K] in
 theorem nonUnitMonomialIdeal_nonnegOrthant_eq_span (hx0 : ∀ i, x i ≠ 0) :
     nonUnitMonomialIdeal R (unitsOfNeZero x hx0) (nonnegOrthant t) = Ideal.span (Set.range fun i => (⟨x i, hxR i⟩ : R)) := by
   unfold nonUnitMonomialIdeal; apply le_antisymm

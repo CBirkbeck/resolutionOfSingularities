@@ -11,6 +11,7 @@ namespace UntiltIdealNormOnTower
 section
 variable {Λ K : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [FaithfulSMul Λ K]
 
+omit [FaithfulSMul Λ K] in
 theorem isCentredAt_of_dominates {w : LocalSeminorm Λ K} {R R₀ : Subalgebra Λ K} (hc : w.IsCentredAt R) (hd : Dominates R R₀) :
     w.IsCentredAt R₀ := by
   refine ⟨hd.1.trans hc.1, fun f hf => ⟨(hc.2 f (hd.1 hf)).1, ?_⟩⟩
@@ -20,6 +21,7 @@ theorem isCentredAt_of_dominates {w : LocalSeminorm Λ K} {R R₀ : Subalgebra �
   · intro hnU
     exact (hc.2 f (hd.1 hf)).2.2 (hd.2 ⟨hf, hnU⟩).2
 
+omit [FaithfulSMul Λ K] in
 theorem spanIn_eq_spanIn_one_of_one_mem {R : Subalgebra Λ K} {S : Set K} (hS : S ⊆ R) (h1 : (1 : K) ∈ spanIn R S) :
     spanIn R S = spanIn R {1} := by
   unfold spanIn

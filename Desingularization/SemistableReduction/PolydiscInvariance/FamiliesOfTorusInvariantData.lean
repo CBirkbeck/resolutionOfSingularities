@@ -7,6 +7,7 @@ universe u
 
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_families_of_torusInvariantData {K : Type u} [Field K] [Algebra k K] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω]
     [Algebra k Ω] [IsAlgClosed Ω] {j N : ℕ} (K₀ : IntermediateField k K) (χ : Fin j → K) (η : Desingularization.LogRegularModels.SeminormPoint k K)
     (A R₀ : Subalgebra k K) (Ps : List (LocalPresentation k K)) (P : K →ₐ[k] Ω) (L : IntermediateField k Ω)

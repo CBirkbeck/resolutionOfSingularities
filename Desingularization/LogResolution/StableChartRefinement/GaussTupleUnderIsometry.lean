@@ -170,6 +170,7 @@ theorem isGaussTuple_map_of_isometry (F : IntermediateField k Ω) {N : ℕ} {x :
   rw [e3, hw]
   exact h
 
+omit [IsUltrametricDist Ω] in
 theorem exists_eq_div_of_le_adjoin_range {A : Type u} [CommRing A] [Algebra k A] (ev : A →ₐ[k] Ω) (F : IntermediateField k Ω)
     (hF : F ≤ IntermediateField.adjoin k (Set.range ev)) :
     ∀ f ∈ F, ∃ g h, (ev : A →+* Ω) h ≠ 0 ∧ f = (ev : A →+* Ω) g / (ev : A →+* Ω) h := by

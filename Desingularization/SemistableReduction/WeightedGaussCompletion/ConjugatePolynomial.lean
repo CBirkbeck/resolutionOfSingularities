@@ -14,6 +14,7 @@ noncomputable def IsResiduallyTrivialIsometry.conjPoly (P : S.compositumClosure[
 namespace IsResiduallyTrivialIsometry
 include hγ
 
+omit [IsUltrametricDist K] in
 theorem coeff_conjPoly (P : S.compositumClosure[X]) (i : ℕ) : (hγ.conjPoly P).coeff i = (hγ.extension (P.coeff i) : K) := by
   simp [conjPoly, coeff_map]
 
@@ -35,11 +36,14 @@ theorem residuePolynomial_conjPoly_of_mem_baseClosure {P : S.compositumClosure[X
     residuePolynomial (hγ.conjPoly P) = residuePolynomial (P.map S.compositumClosure.subtype) :=
   hγ.residuePolynomial_conjPoly_of_norm_sub_lt_one hP fun i => hγ.norm_extension_sub_lt_one_of_mem_baseClosure _ (hc i) (by have h := hP i; rwa [coeff_map] at h)
 
+omit [IsUltrametricDist K] in
 theorem conjPoly_mul (P Q : S.compositumClosure[X]) : hγ.conjPoly (P * Q) = hγ.conjPoly P * hγ.conjPoly Q := by
   simp only [conjPoly, Polynomial.map_mul]
 
+omit [IsUltrametricDist K] in
 theorem monic_conjPoly {P : S.compositumClosure[X]} (hP : P.Monic) : (hγ.conjPoly P).Monic := (hP.map _).map _
 
+omit [IsUltrametricDist K] in
 theorem derivative_conjPoly (P : S.compositumClosure[X]) : derivative (hγ.conjPoly P) = hγ.conjPoly (derivative P) := by
   simp only [conjPoly, derivative_map]
 

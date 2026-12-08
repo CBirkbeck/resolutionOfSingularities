@@ -52,12 +52,14 @@ theorem preserves_adjoin_image_union_of_preserves (hSA : PowerSeriesMapPropertie
     exact hasCoeffsIn_mul (hasCoeffsIn_C_of_mem (hsub (Or.inr (Or.inr ⟨a, rfl⟩))))
       (hasCoeffsIn_mul (hasCoeffsIn_pow hu _) hinv)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem map_mem_radicalIn_map {R : Subalgebra k K} {S : Subalgebra k K'} (hRS : ∀ g ∈ R, i g ∈ S) {f m : K}
     (h : f ∈ radicalIn R {m}) : i f ∈ radicalIn S {i m} := by
   obtain ⟨hf, n, hn⟩ := h
   obtain ⟨a, ha, e⟩ := mem_spanIn_singleton.1 hn
   exact ⟨hRS f hf, n, mem_spanIn_singleton.2 ⟨i a, hRS a ha, by rw [← map_pow, e, map_mul]⟩⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem mem_radicalIn_of_mem_spanIn_singleton {R : Subalgebra k K} {f m m' : K} (h : f ∈ radicalIn R {m}) (hm : m ∈ spanIn R {m'}) :
     f ∈ radicalIn R {m'} := by
   obtain ⟨hf, n, hn⟩ := h

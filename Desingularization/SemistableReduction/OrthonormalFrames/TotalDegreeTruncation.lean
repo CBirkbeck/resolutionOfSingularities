@@ -10,6 +10,7 @@ section
 variable {σ : Type} [LinearOrder σ] [Finite σ] {Q : Type u} [NormedField Q] [IsUltrametricDist Q]
   [CompleteSpace Q] {j : ℕ}
 
+omit [LinearOrder σ] [Finite σ] [IsUltrametricDist Q] [CompleteSpace Q] in
 lemma isBdd_of_hasCoeffNormLeOne {f : MvPowerSeries σ Q} (hf : HasCoeffNormLeOne f) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f := ⟨1, hf⟩
 
 lemma isBdd_aeval_and_evalAt_aeval {b : σ → Q} (hb : ∀ m, ‖b m‖ < 1) {a : Fin j → MvPowerSeries σ Q}
@@ -44,6 +45,7 @@ lemma coeff_sub_truncTotalDegree (N : ℕ) (c : Desingularization.Nonarchimedean
   rw [map_sub, MvPolynomial.coeff_coe, coeff_truncTotalDegree]
   split_ifs <;> simp
 
+omit [LinearOrder σ] [Finite σ] [CompleteSpace Q] in
 lemma norm_evalAt_le_of_constantCoeff_eq_zero {a : MvPowerSeries σ Q} (ha0 : constantCoeff a = 0) (ha1 : HasCoeffNormLeOne a)
     {b : σ → Q} {ρ : ℝ} (hρ0 : 0 ≤ ρ) (hρ1 : ρ ≤ 1) (hb : ∀ m, ‖b m‖ ≤ ρ) : ‖Desingularization.NonarchimedeanAnalysis.evalTsum b a‖ ≤ ρ := by
   have := norm_evalAt_le_mul_pow_of_coeff_eq_zero hρ0 hρ1 hb zero_le_one ha1 (N := 1) fun I hI => by

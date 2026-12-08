@@ -13,6 +13,7 @@ variable {κg : Subfield Ω} [Desingularization.LogResolution.IsPerfectPrimeFiel
 variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : Fin n → AutomorphismFamily κg K a}
   {ℓA : Fin nA → ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTower p K a FF ℓA} {Y : PushedValuationWithFamilies X}
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem exists_secondChart_algHom_near_extending (Z : GaussExtension Y) (ϑ : adjoinTuple (adjoinTuple K ![Y.u]) Z.b →ₐ[k] Ω)
     (π₀ : centerSubalgebraSupAdjoin X.C₂ a →ₐ[k] Ω) (hπ₀ : IsCentredPoint (centerSubalgebraSupAdjoin X.C₂ a) X.C₂.x π₀)
     (hπ₀ϑ2 : ∀ (f : adjoinTuple (adjoinTuple K ![Y.u]) Z.b) (f₂ : centerSubalgebraSupAdjoin X.C₂ a), (f : Ω) ∈ X.C₂.R → (f : Ω) = f₂ → π₀ f₂ = ϑ f)

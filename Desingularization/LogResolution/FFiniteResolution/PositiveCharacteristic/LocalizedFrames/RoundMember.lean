@@ -67,6 +67,7 @@ theorem roundMember_isEquivalentAt_refinedIdeal (M : RoundMember A B i T N ν I 
     Cc.see.trans A _ _ _ M.hs₂ M.hs hb w hwt he.2 hO.2.1,
     fun h => Cc.see.trans A _ _ _ M.hs₂ M.hs hI w hwt he.2 h⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem roundMember_exists_isRestriction (M : RoundMember A B i T N ν I a b) (hcube : IsCubeOneVariable A B i T N) {w : A.Point} (hw : w ∈ A.F.normalizedTube)
     (hV : w ∈ A.F.tube M.V) :
     ∃ u ∈ B.F.tube B.space, IsRestriction i u w ∧ u.v T = gammaRadius A M.s₂ I (ν + 1) w := by
@@ -78,6 +79,7 @@ theorem roundMember_exists_isRestriction (M : RoundMember A B i T N ν I a b) (h
     (fun _ => ⟨by rw [e]; exact M.hN w hw hV, g1⟩)
   exact ⟨u, hu, hr, hv ()⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem roundMember_isPrincipalAtCenter_extendedIdeal (M : RoundMember A B i T N ν I a b) {u : B.Point} (hu : u ∈ M.C.tube M.C.X) (hub : u ∈ B.F.tube B.space)
     {J' : IdealSheaf k B.K} (hJ : ∀ z ∈ M.C.X, IsPrincipalAt (pullback B.space J') z) : IsPrincipalAtCenter B.F M.σ' J' u := by
   obtain ⟨R, hR, -⟩ := Cc.cn.ex M.ext.1.1 hub

@@ -16,6 +16,7 @@ theorem mem_point_of_isIntegral (hV : IsNormalVariety M.pointSpace) (x : S) (z :
   rw [e] at hz ⊢
   exact Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.mem_localizationAt_of_isIntegral hP (hs B hB).2.2 z hz
 
+omit [IsIntegral S] in
 theorem exists_isAffineOpen_mem (x : S) : ∃ U : S.Opens, IsAffineOpen U ∧ x ∈ U := by
   obtain ⟨_, ⟨V, hV, rfl⟩, hxV, -⟩ :=
     S.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ x) isOpen_univ
@@ -52,6 +53,7 @@ variable (J : IdealSheaf k K)
 
 def IsSpanAtPoints : Prop := ∀ x : S, ∃ T : Set K, J (M.point x) = spanIn (M.point x) T
 
+omit [FaithfulSMul k K] in
 theorem mul_mem_of_isSpanAtPoints {J : IdealSheaf k K} (hJ : IsSpanAtPoints M J) (x : S) {r w : K} (hr : r ∈ M.point x) (hw : w ∈ J (M.point x)) :
     r * w ∈ J (M.point x) := by
   obtain ⟨T, hT⟩ := hJ x
@@ -59,12 +61,14 @@ theorem mul_mem_of_isSpanAtPoints {J : IdealSheaf k K} (hJ : IsSpanAtPoints M J)
   have := (Submodule.span (M.point x) T).smul_mem (⟨r, hr⟩ : M.point x) hw
   rwa [Subalgebra.smul_def, smul_eq_mul] at this
 
+omit [FaithfulSMul k K] in
 theorem add_mem_of_isSpanAtPoints {J : IdealSheaf k K} (hJ : IsSpanAtPoints M J) (x : S) {r w : K} (hr : r ∈ J (M.point x)) (hw : w ∈ J (M.point x)) :
     r + w ∈ J (M.point x) := by
   obtain ⟨T, hT⟩ := hJ x
   rw [hT] at hr hw ⊢
   exact (Submodule.span (M.point x) T).add_mem hr hw
 
+omit [FaithfulSMul k K] in
 theorem zero_mem_of_isSpanAtPoints {J : IdealSheaf k K} (hJ : IsSpanAtPoints M J) (x : S) : (0 : K) ∈ J (M.point x) := by
   obtain ⟨T, hT⟩ := hJ x
   rw [hT]

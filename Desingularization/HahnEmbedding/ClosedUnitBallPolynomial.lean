@@ -84,11 +84,13 @@ theorem norm_eval_sub_eval_le {P : Polynomial E} (hP : ∀ i, ‖P.coeff i‖ �
   rw [norm_mul]
   exact mul_le_one₀ hc (norm_nonneg _) hh
 
+omit [IsUltrametricDist E] in
 theorem eval_mem (C : Subring E) {P : Polynomial E} (hP : ∀ i, P.coeff i ∈ C) {x : E}
     (hx : x ∈ C) : P.eval x ∈ C := by
   rw [Polynomial.eval_eq_sum_range]
   exact C.sum_mem fun i _ => C.mul_mem (hP i) (C.pow_mem hx i)
 
+omit [IsUltrametricDist E] in
 theorem derivative_coeff_mem (C : Subring E) {P : Polynomial E} (hP : ∀ i, P.coeff i ∈ C) (i : ℕ) :
     P.derivative.coeff i ∈ C := by
   rw [Polynomial.coeff_derivative]

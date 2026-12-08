@@ -27,19 +27,23 @@ noncomputable def localizedBaseSubalgebra : Subalgebra Λ K₃ :=
   Algebra.adjoin Λ ((fun a : zc.A => ι (a : K)) '' Set.univ ∪ {x | ∃ i ∈ I, x = algebraMapFamily K₃ lam i ∨ x = (algebraMapFamily K₃ lam i)⁻¹} ∪
     {x | ∃ i ∉ I, x = algebraMapFamily K₃ X i ∨ x = (algebraMapFamily K₃ X i)⁻¹} ∪ Set.range (fiberCoords K₂ f z))
 
+omit [Fact (Nat.Prime p)] [Algebra Λ K₁] [Algebra Λ K₂] [Algebra K K₁] [IsScalarTower Λ K K₁] [IsScalarTower Λ K₁ K₂] [IsScalarTower Λ K₂ K₃] in
 theorem map_mem_localizedBaseSubalgebra {x : K} (hx : x ∈ zc.A) : ι x ∈ localizedBaseSubalgebra X ι zc f z I lam :=
   Algebra.subset_adjoin (Or.inl (Or.inl (Or.inl ⟨⟨x, hx⟩, trivial, rfl⟩)))
 
+omit [Fact (Nat.Prime p)] [Algebra Λ K₁] [Algebra Λ K₂] [Algebra K K₁] [IsScalarTower Λ K K₁] [IsScalarTower Λ K₁ K₂] [IsScalarTower Λ K₂ K₃] in
 theorem lam_and_inv_mem_localizedBaseSubalgebra {i : Fin r} (hi : i ∈ I) :
     algebraMapFamily K₃ lam i ∈ localizedBaseSubalgebra X ι zc f z I lam ∧ (algebraMapFamily K₃ lam i)⁻¹ ∈ localizedBaseSubalgebra X ι zc f z I lam :=
   ⟨Algebra.subset_adjoin (Or.inl (Or.inl (Or.inr ⟨i, hi, Or.inl rfl⟩))),
     Algebra.subset_adjoin (Or.inl (Or.inl (Or.inr ⟨i, hi, Or.inr rfl⟩)))⟩
 
+omit [Fact (Nat.Prime p)] [Algebra Λ K₁] [Algebra Λ K₂] [Algebra K K₁] [IsScalarTower Λ K K₁] [IsScalarTower Λ K₁ K₂] [IsScalarTower Λ K₂ K₃] in
 theorem X_and_inv_mem_localizedBaseSubalgebra {i : Fin r} (hi : i ∉ I) :
     algebraMapFamily K₃ X i ∈ localizedBaseSubalgebra X ι zc f z I lam ∧ (algebraMapFamily K₃ X i)⁻¹ ∈ localizedBaseSubalgebra X ι zc f z I lam :=
   ⟨Algebra.subset_adjoin (Or.inl (Or.inr ⟨i, hi, Or.inl rfl⟩)),
     Algebra.subset_adjoin (Or.inl (Or.inr ⟨i, hi, Or.inr rfl⟩))⟩
 
+omit [Fact (Nat.Prime p)] [Algebra Λ K₁] [Algebra Λ K₂] [Algebra K K₁] [IsScalarTower Λ K K₁] [IsScalarTower Λ K₁ K₂] [IsScalarTower Λ K₂ K₃] in
 theorem fiberCoords_mem_localizedBaseSubalgebra (k) : fiberCoords K₂ f z k ∈ localizedBaseSubalgebra X ι zc f z I lam :=
   Algebra.subset_adjoin (Or.inr ⟨k, rfl⟩)
 
@@ -71,6 +75,7 @@ variable {Λ K K₁ K₂ K₃ : Type u} [CommRing Λ] [Field K] [Field K₁] [Fi
   {lam : Fin r → K₂} {σ₁ : Fin zc₁.n ≃ Fin zc.n ⊕ Fin (e₁ + e₂)}
   {σ₂ : Fin zc₂.n ≃ Fin r ⊕ {l // l ∉ J₁} ⊕ {i // i ∈ I}} {σ₃ : Fin zh.n ≃ Fin zc₂.n ⊕ Fin (e₃ + e₄)}
 
+omit [Fact (Nat.Prime p)] in
 theorem algebraMap_mem_of_mem (hA₃ : zh.A = awayMixedLaurentExtension zc₂.A h₂ z) {x : K₂} (hx : x ∈ zc₂.A) : algebraMap K₂ K₃ x ∈ zh.A := by
   rw [hA₃]; exact algebraMap_mem_awayMixedLaurentExtension z (HomogeneousOutside.le_adjoinInverse _ _ hx)
 
@@ -81,6 +86,7 @@ theorem algebraMap_algebraMap_mem_of_mem_adjoinInverse (hA₂ : zc₂.A = Algebr
   refine algebraMap_mem_of_mem hA₃ ?_
   rw [hA₂]; exact Algebra.subset_adjoin (Or.inl (Or.inl ⟨x, hx, rfl⟩))
 
+omit [Fact (Nat.Prime p)] in
 theorem lam_and_inv_mem_of_adjoin_eq (hA₂ : zc₂.A = Algebra.adjoin Λ (((mapToExtensionField (K' := K₂) (Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.adjoinInverse A₁ a) : Subalgebra Λ K₂) : Set K₂) ∪
       {x | ∃ i ∈ I, x = lam i ∨ x = (lam i)⁻¹} ∪ {x | ∃ i ∉ I, x = X i ∨ x = (X i)⁻¹})) {i : Fin r} (hi : i ∈ I) :
     lam i ∈ zc₂.A ∧ (lam i)⁻¹ ∈ zc₂.A := by
@@ -88,6 +94,7 @@ theorem lam_and_inv_mem_of_adjoin_eq (hA₂ : zc₂.A = Algebra.adjoin Λ (((map
   exact ⟨Algebra.subset_adjoin (Or.inl (Or.inr ⟨i, hi, Or.inl rfl⟩)),
     Algebra.subset_adjoin (Or.inl (Or.inr ⟨i, hi, Or.inr rfl⟩))⟩
 
+omit [Fact (Nat.Prime p)] in
 theorem X_and_inv_mem_of_adjoin_eq (hA₂ : zc₂.A = Algebra.adjoin Λ (((mapToExtensionField (K' := K₂) (Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.adjoinInverse A₁ a) : Subalgebra Λ K₂) : Set K₂) ∪
       {x | ∃ i ∈ I, x = lam i ∨ x = (lam i)⁻¹} ∪ {x | ∃ i ∉ I, x = X i ∨ x = (X i)⁻¹})) {i : Fin r} (hi : i ∉ I) :
     X i ∈ zc₂.A ∧ (X i)⁻¹ ∈ zc₂.A := by

@@ -9,14 +9,17 @@ universe u
 section
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k] {K : Type u} [Field K] [Algebra k K]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_dominates_hasCenter_of_mem_normalizedBlowup {W : Desingularization.LogRegularModels.Model k K} {J : Desingularization.LogRegularModels.IdealSheaf k K} {S : Subalgebra k K} (hS : S ∈ Desingularization.LogRegularModels.normalizedBlowup W J) {w : Desingularization.LogRegularModels.SeminormPoint k K}
     (hw : w.HasCenter S) : ∃ R₀ ∈ W, Desingularization.LogRegularModels.Dominates S R₀ ∧ w.HasCenter R₀ := by
   obtain ⟨R, hR, -, -, -, -, -, -, hd⟩ := hS
   exact ⟨R, hR, hd, hasCenter_of_dominates hw hd⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem le_normalization (A : Subalgebra k K) : A ≤ Desingularization.LogRegularModels.normalization A := fun a ha =>
   Algebra.subset_adjoin (isIntegral_algebraMap (R := A) (A := K) (x := ⟨a, ha⟩))
 
+omit [Desingularization.PerfectBaseField k] in
 theorem le_of_mem_spec (hB : SubalgebraSpectrumProperties k) {A R : Subalgebra k K} (h : R ∈ Desingularization.LogRegularModels.spec A) : A ≤ R :=
   ((hB.spec_iff.1 h).2).1
 
@@ -24,20 +27,24 @@ theorem subset_of_mem_spec_normalization_adjoin (hB : SubalgebraSpectrumProperti
     (h : R ∈ Desingularization.LogRegularModels.spec (Desingularization.LogRegularModels.normalization (Algebra.adjoin k S))) : S ⊆ R := fun x hx =>
   le_of_mem_spec hB h (le_normalization _ (Algebra.subset_adjoin hx))
 
+omit [Desingularization.PerfectBaseField k] in
 theorem pullback_eq_spanIn_pullback_of_le (hI : CoherentIdealProperties k) {W : Desingularization.LogRegularModels.Model k K} (hW : Desingularization.LogRegularModels.IsNormalVariety W) (J : Desingularization.LogRegularModels.IdealSheaf k K) {R₀ S S' : Subalgebra k K}
     (hR₀ : R₀ ∈ W) (hS : IsLocalSubalgebra S) (hS' : IsLocalSubalgebra S') (hd : Desingularization.LogRegularModels.Dominates S R₀) (hd' : Desingularization.LogRegularModels.Dominates S' R₀) (hle : S ≤ S') :
     Desingularization.LogRegularModels.pullback W J S' = Desingularization.LogRegularModels.spanIn S' (Desingularization.LogRegularModels.pullback W J S) := by
   rw [hI.pull_at hW hR₀ hS' hd', hI.pull_at hW hR₀ hS hd, spanIn_spanIn_of_le hle]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem pullback_principalIdeal (hI : CoherentIdealProperties k) {W : Desingularization.LogRegularModels.Model k K} (hW : Desingularization.LogRegularModels.IsNormalVariety W) (f : K) {R₀ S : Subalgebra k K}
     (hR₀ : R₀ ∈ W) (hS : IsLocalSubalgebra S) (hd : Desingularization.LogRegularModels.Dominates S R₀) : Desingularization.LogRegularModels.pullback W (principalIdeal f) S = Desingularization.LogRegularModels.spanIn S {f} := by
   rw [hI.pull_at hW hR₀ hS hd]
   exact spanIn_spanIn_of_le hd.1 {f}
 
+omit [Desingularization.PerfectBaseField k] in
 theorem mulIdeal_principalIdeal (f g : K) : mulIdeal (principalIdeal (k := k) f) (principalIdeal g) = principalIdeal (f * g) := by
   funext R
   exact spanIn_mul_spanIn_singleton R f g
 
+omit [Desingularization.PerfectBaseField k] in
 theorem spanIn_singleton_one (R : Subalgebra k K) : Desingularization.LogRegularModels.spanIn R {(1 : K)} = (R : Set K) := by
   ext x
   rw [mem_spanIn_singleton_iff]

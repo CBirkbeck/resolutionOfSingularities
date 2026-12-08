@@ -123,6 +123,7 @@ variable {L : Type u} {κ : Type v} [Field L] [Field κ] [Algebra L κ] {ι : Ty
 @[simp] lemma smul_toAdd_apply (σ : κ ≃ₐ[L] κ) (z : Multiplicative (ι → κ)) (i : ι) :
     (σ • z).toAdd i = σ (z.toAdd i) := rfl
 
+omit [Field κ] in
 lemma ext_of_toAdd_apply {x y : Multiplicative (ι → κ)} (h : ∀ i, x.toAdd i = y.toAdd i) : x = y :=
   Multiplicative.toAdd.injective (funext h)
 

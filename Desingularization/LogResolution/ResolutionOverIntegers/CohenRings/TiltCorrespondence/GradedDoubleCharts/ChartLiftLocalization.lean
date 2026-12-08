@@ -13,6 +13,7 @@ variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [Perfect
 variable {Λ K kb Kb : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [CommRing kb] [Field Kb] [Algebra kb Kb]
   {m : ℕ} {t : Fin m → Λ}
 
+omit [CharP O p] [PerfectRing O p] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.DoubleChartLocalization.exists_lift_monomial_eq_teichmuller_mul_unit {n : ℕ} {S : Type u} [CommRing S] (C : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S) (j : S →+* WittVector p O)
     (τ₀ : Fin n → O) (hL1 : ∀ i ∈ C.xs, ∃ w : WittVector p O, IsUnit w ∧
       j (C.coord i) = WittVector.teichmuller p (τ₀ i) * w) :

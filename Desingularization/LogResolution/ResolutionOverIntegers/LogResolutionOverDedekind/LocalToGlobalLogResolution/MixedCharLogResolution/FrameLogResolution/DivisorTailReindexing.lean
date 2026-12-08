@@ -109,6 +109,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModificatio
 
 variable (p : Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.CohenPowerSeriesBase.{u}) [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))]
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] in
 theorem isSncWithDivisors_of_tail_off_first_component : SncOfTailSncOffFirstComponent.{u} p := by
   intro K _ _ _ π m D R hoff h
   obtain ⟨hs, hsub⟩ := h
@@ -117,6 +118,7 @@ theorem isSncWithDivisors_of_tail_off_first_component : SncOfTailSncOffFirstComp
   | zero => exact fun O hO _ _ => absurd hO.2 (hoff O hO.1)
   | succ j => exact hsub j
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] in
 theorem isLogBlowup_of_isLogBlowup_tail : LogBlowupOfTailDivisors.{u} p := by
   intro K _ _ _ π m D V V₁
   refine ⟨?_, ?_, fun R => ?_⟩
@@ -140,6 +142,7 @@ theorem isLogBlowup_of_isLogBlowup_tail : LogBlowupOfTailDivisors.{u} p := by
       have := hsub j.succ
       rwa [e j] at this
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] in
 theorem isSncWithDivisors_of_off_boundary : SncOffBoundaryOfModel.{u} p := by
   intro K _ _ _ F m D _hF hD W hW R hR h1
   have hMo := Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.ToricExtensionProperties.modelProperties.{u} p

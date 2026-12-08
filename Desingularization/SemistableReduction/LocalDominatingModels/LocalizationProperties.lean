@@ -5,6 +5,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem localizationProperties_of_familyResults (L : LocalAlgebraInputs k) (FC : FamilyResults k) (hc : BallFamilies.CodimLEOfDominatingModel k) : LocalizationProperties k := by
   intro A J F' c' h
   have hXv : Desingularization.LogRegularModels.IsNormalVariety A.space := A.F.var

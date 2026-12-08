@@ -11,6 +11,7 @@ variable (k : Type u) [Field k] (p : ℕ) [Fact p.Prime]
 
 def IsAlgClosedBaseField : Prop := ∀ κ, ForallDescentLevel k p κ fun _ _ Y => IsAlgClosed Y.T.P₀
 
+omit [Fact (Nat.Prime p)] in
 theorem isAlgClosedBaseField : IsAlgClosedBaseField k p := by
   intro κ K P _ _ _ _ _ v G η n t s e' j hj _ _ _ Y
   have : IsAlgClosed Y.P₀ := Y.big₀.ac

@@ -7,6 +7,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem SubstitutionInverse.exists_subst_inverse_of_isUnit_det : ∀ {K : Type u} [Field K] [Algebra k K] {σ σ' : Type} [Fintype σ] [DecidableEq σ] [Finite σ']
     {R : Subalgebra k K} (c : σ → MvPowerSeries σ' K) (a : σ → σ'), HasZeroConstantCoeffIn R c →
     Desingularization.LogRegularModels.IsUnitIn R (Matrix.det (Matrix.of fun i l => coeff (Finsupp.single (a l) 1) (c i))) →
@@ -20,6 +21,7 @@ theorem SubstitutionInverse.algebraicIndependent_of_det_coeff_single_ne_zero : �
     Matrix.det (Matrix.of fun i l => coeff (Finsupp.single (a l) 1) (F i)) ≠ 0 → AlgebraicIndependent L F :=
   fun F a h => SubstitutionInverse.algebraicIndependent_of_det_linearCoeff_ne_zero F a h
 
+omit [Desingularization.PerfectBaseField k] in
 theorem SubstitutionInverse.forall_exists_linearExtension_algEquiv : ∀ {K : Type u} [Field K] [Algebra k K] {σ : Type} [Finite σ] (τ : SeriesAlgHom k K σ), IsDeformation τ →
     ∃ θ : MvPowerSeries σ K ≃ₐ[k] MvPowerSeries σ K, (∀ F, θ F = Desingularization.SemistableReduction.BallFamilies.linearExtension τ F) ∧ (∀ i, θ (X i) = X i) ∧
       (∀ f, θ (C f) = τ f) ∧ (∀ F, constantCoeff (θ F) = constantCoeff F) ∧

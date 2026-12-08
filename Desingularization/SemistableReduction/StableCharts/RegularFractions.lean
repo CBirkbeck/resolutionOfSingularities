@@ -77,6 +77,7 @@ noncomputable def evalFraction (s : Ω) : Ω :=
 
 variable {π}
 
+omit [IsUltrametricDist Ω] in
 theorem coe_ne_zero_of_map_ne_zero {b : R} (hb : π b ≠ 0) : (b : Ω) ≠ 0 := by
   intro h
   apply hb
@@ -97,6 +98,7 @@ theorem evalFraction_eq_div {s : Ω} {a b : R} (hb : π b ≠ 0) (hs : s = (a : 
   rw [div_eq_div_iff hb' hb]
   exact h3.symm
 
+omit [IsUltrametricDist Ω] in
 theorem isRegularFraction_coe (r : R) : IsRegularFraction π r := ⟨r, 1, by rw [map_one]; exact one_ne_zero, by simp⟩
 
 theorem evalFraction_coe (r : R) : evalFraction π r = π r := by

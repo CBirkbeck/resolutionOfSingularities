@@ -37,6 +37,7 @@ variable {I : Type*} {E : I → Type*} [∀ i, NormedField (E i)] [∀ i, IsUltr
   [∀ i, Algebra k (E i)] {T : ∀ i, Desingularization.AbsorbingWords.GaussFamily k (E i) (normAbsoluteValue K) N} {n : ℕ}
   {S : Desingularization.AbsorbingWords.MoveSystem k κ (Desingularization.AbsorbingWords.isometricAut k (Desingularization.AbsorbingWords.RealHahnSeries κ)) (Desingularization.AbsorbingWords.PointClassOver k κ (normAbsoluteValue K)) (Desingularization.AbsorbingWords.GradedEmbedding k κ (normAbsoluteValue K)) I N n}
 
+omit [∀ i, IsUltrametricDist (E i)] in
 theorem index_eq_of_sameGraded (hC : IsAttachedSystem T S) {P Q : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ} (hP : P ∈ Desingularization.AbsorbingWords.pointsOver k κ (normAbsoluteValue K))
     (hQ : Q ∈ Desingularization.AbsorbingWords.pointsOver k κ (normAbsoluteValue K)) (h : Desingularization.AbsorbingWords.SameGraded P Q) : S.xi (Desingularization.AbsorbingWords.mkPointClassOver P hP) = S.xi (Desingularization.AbsorbingWords.mkPointClassOver Q hQ) := by
   rw [hC.1, hC.1]

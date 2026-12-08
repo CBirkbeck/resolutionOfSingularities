@@ -7,6 +7,7 @@ namespace Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending.Tub
 universe u
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k] {A : LocalizedFrame k}
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem compactSpace_normalizedTube (L : CommutativeAlgebraHypotheses k) : CompactSpace (NormalizedTube A) := by
   letI : TopologicalSpace A.Point := A.F.normTopology
   exact isCompact_iff_compactSpace.mp (L.tubeTopology.lcompact A.K A.j A.F).1
@@ -23,6 +24,7 @@ theorem hausdorffSpace_normalizedTube (L : CommutativeAlgebraHypotheses k) : T2S
     simp only [TorusVarietyWithBoundary.normTopology, nhds_iInf, nhds_induced, e]
   exact Subtype.ext ((L.tubeTopology.lcompact A.K A.j A.F).2.1 u.1 u.2 u'.1 u'.2 hi)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem seminormPoint_ext {K : Type u} [Field K] [Algebra k K] {w w' : GlobalPresentations.SeminormPoint k K} (hR : w.R = w'.R)
     (hv : ∀ f, w.v f = w'.v f) : w = w' := by
   cases w; cases w'
@@ -38,6 +40,7 @@ theorem isRestriction_unique {K K' : Type u} [Field K] [Algebra k K] [Field K'] 
 variable (Fm : FamilyProperties k) (Y : CubeSystem k)
 include Fm
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_isRestriction {S T : Finset Variable} (h : S ⊆ T) (u : NormalizedTube (Y.A T)) :
     ∃ w : NormalizedTube (Y.A S), IsRestriction (Y.i h) u.1 w.1 := by
   obtain ⟨-, -, -, -, -, -, hres, -⟩ := Fm.cubeProperties _ _ _ _ _ _ (Y.cube h)

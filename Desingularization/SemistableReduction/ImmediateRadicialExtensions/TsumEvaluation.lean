@@ -25,6 +25,7 @@ variable {P : Type u} [NormedField P] [IsUltrametricDist P]
 
 noncomputable def tsumEval (f : PowerSeries P) (b : P) : P := ∑' m, PowerSeries.coeff m f * b ^ m
 
+omit [IsUltrametricDist P] in
 theorem norm_coeff_mul_pow_le {Λ : ℝ} (hΛ : 0 ≤ Λ) (f : PowerSeries P) {b : P} (hb : ‖b‖ ≤ Λ) (m : ℕ) :
     ‖PowerSeries.coeff m f * b ^ m‖ ≤ ‖PowerSeries.coeff m f‖ * Λ ^ m := by
   rw [norm_mul, norm_pow]
@@ -49,11 +50,13 @@ theorem tsumEval_sub [CompleteSpace P] {Λ : ℝ} (hΛ : 0 ≤ Λ) {f g : PowerS
   rw [tsumEval, tsumEval, tsumEval, ← (summable_coeff_mul_pow hΛ hf hb).tsum_sub (summable_coeff_mul_pow hΛ hg hb)]
   congr 1; ext m; rw [map_sub, sub_mul]
 
+omit [IsUltrametricDist P] in
 theorem tsumEval_C (a : P) (b : P) : tsumEval (PowerSeries.C a) b = a := by
   rw [tsumEval, tsum_eq_single 0]
   · simp
   · intro m hm; rw [PowerSeries.coeff_C, ite_eq_right hm, zero_mul]
 
+omit [IsUltrametricDist P] in
 theorem weightedCoeffTendstoZero_C {Λ : ℝ} (a : P) : WeightedCoeffTendstoZero Λ (PowerSeries.C a) := by
   intro ε hε
   refine ⟨1, fun m hm => ?_⟩

@@ -58,6 +58,7 @@ variable {mm : ℕ} {tt : Fin mm → k}
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p] {Vp : PerfectCompleteValuation p O}
 variable {κ : Type u} [Field κ] [CharP κ p] {red : k →+* κ} {eb : ℕ} {sb : Fin eb → k} {φb : k →+* k}
 
+omit [IsDomain k] [IsLocalRing k] [IsNoetherianRing k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] [CharZero k] [FaithfulSMul k K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.BlowupCenterLevels.isCenter_iff_isCenteredAt {P : UntiltPoint Vp k K tt} {w : LocalSeminorm k K} (h : P.LiesOver w) {R : Subalgebra k K} :
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsCenter P R ↔ w.IsCentredAt R := by
   unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsCenter LocalSeminorm.IsCentredAt; rw [h.1]; simp only [h.2]
@@ -75,15 +76,18 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.untiltIdealNorm W J P = idealNorm W J w := by
   unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.untiltIdealNorm idealNorm; congr 1; ext t; simp only [Set.mem_ofPred_eq, isCenter_iff_isCenteredAt h, h.2]
 
+omit [IsDomain k] [IsLocalRing k] [IsNoetherianRing k] [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] [FaithfulSMul k K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.BlowupCenterLevels.isCoherentIdeal_of_subset {W W' : PointSpace k K} {J : IdealSheaf k K} (h : IsCoherentIdeal W J) (hs : W' ⊆ W) : IsCoherentIdeal W' J :=
   fun A hA hAW => h A hA (hAW.trans hs)
 
+omit [IsDomain k] [IsLocalRing k] [IsNoetherianRing k] [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] [FaithfulSMul k K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.BlowupCenterLevels.isInvariant_of_subset {j : ℕ} {G : TorusGrading k K j} {W W' : PointSpace k K} {J : IdealSheaf k K} (h : G.IsHomogeneousIdeal W J) (hs : W' ⊆ W) :
     G.IsHomogeneousIdeal W' J :=
   fun A hA hi hAW => h A hA hi (hAW.trans hs)
 
 variable {j : ℕ} {F : EquivariantBoundaryVariety k K j} {Y W : PointSpace k K}
 
+omit [IsLocalRing k] [CharZero k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.BlowupCenterLevels.isNormalVariety_and_liesOver_of_isBlowupModel (hW : F.IsBlowupModel W) (hYW : IsOpenSubspace Y W) (hne : Y.Nonempty) :
     IsNormalVariety Y ∧ LiesOver Y F.X ∧ IsOpenSubspace Y Y := by
   have hvar : IsNormalVariety Y :=
@@ -107,6 +111,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   ⟨isCoherentIdeal_of_subset ((Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.ToricExtension.modelProperties k).var hW).2.2.2.1.1 hYW.1,
     isInvariant_of_subset ((Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.ToricExtension.modelProperties k).var hW).2.2.2.1.2.1 hYW.1⟩
 
+omit [IsDomain k] [IsLocalRing k] [IsNoetherianRing k] [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] [FaithfulSMul k K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.BlowupCenterLevels.idealNorm_one (hCy : UntiltFieldIsValued Vp) {P : UntiltPoint Vp k K tt} (hc : ∃ R ∈ Y, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsCenter P R) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.untiltIdealNorm Y unitIdeal P = 1 := by
   obtain ⟨R, hR, hcR⟩ := hc
   have hv1 : P.seminorm 1 = 1 := (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.UntiltPointLocalSeminorm.toLocalSeminorm hCy P).one
@@ -116,6 +121,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   rintro t ⟨R', -, hc', f, hf, rfl⟩
   exact (hc'.2 f hf).1
 
+omit [IsDomain k] [IsLocalRing k] [IsNoetherianRing k] [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] [FaithfulSMul k K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.BlowupCenterLevels.isPrincipalAt_pullback_one_of_dominates {R₀ : Subalgebra k K} (h : ∃ R ∈ Y, Dominates R₀ R) : IsPrincipalAt (pullback Y unitIdeal) R₀ := by
   refine ⟨1, ?_⟩
   obtain ⟨R, hR, hd⟩ := h

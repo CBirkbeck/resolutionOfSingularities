@@ -6,6 +6,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem cubePullbackIdeals_of_cubeChartsOverPrincipalChart (hCen : CubePointLiesOverUniquePoint k) (hCh : CubeChartsOverPrincipalChart k) (hB : SubalgebraSpectrumProperties k) (hV : NormalVarietyProperties k) (hI : CoherentIdealProperties k) (hG : GradingProperties k) :
     CubePullbackIdeals k := by
   intro K K' _ _ _ _ i ι _ v N j F hQ hP

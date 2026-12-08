@@ -35,6 +35,7 @@ structure IsSmallPeriodicSubstitution (p : ℕ) (τ : Fin j → Desingularizatio
 
 variable {τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} {a₀ : Fin j}
 
+omit [CompleteSpace P] [CharP P p] in
 lemma IsSmallPeriodicSubstitution.isAdmissible (H : IsSmallPeriodicSubstitution p τ a₀) : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst ‖constantCoeff (τ a₀)‖ τ := fun m => by
   refine ⟨H.int m, ?_⟩
   have hb : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (τ m - X m) := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sub ⟨1, H.int m⟩ (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X m)

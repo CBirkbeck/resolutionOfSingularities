@@ -7,6 +7,7 @@ open Desingularization.SemistableReduction.AlgClosedValuedFields Desingularizati
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] {j : ℕ} {p : ℕ}
 
+omit [IsUltrametricDist P] in
 lemma isArtinSchreierTower_levelCoords (T : ArtinSchreierTower j P) : ∀ l, IsArtinSchreierTower p l (T.levelCoords p l)
   | 0 => IsArtinSchreierTower.base _ (T.aut 0)
   | l + 1 => IsArtinSchreierTower.step l _ (T.a l) (T.π l) (T.v (l + 1)) (isArtinSchreierTower_levelCoords T l) (T.π_lt l).1 (T.π_lt l).2
@@ -31,9 +32,11 @@ end
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P] {j : ℕ}
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma adm_of_coeffsNormLeOne_of_constantCoeff {w : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hw : ∀ m, CoeffsNormLeOne (w m) ∧ constantCoeff (w m) = 0) {ρ : ℝ} (hρ : 0 ≤ ρ) :
     Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst ρ w := fun m => ⟨fun I => (hw m).1 I, by rw [(hw m).2, norm_zero]; exact hρ⟩
 
+omit [CompleteSpace P] in
 lemma coeffsNormLeOne_map_and_constantCoeff_map {g : P →+* P} (hg : IsIsometric g) {w : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hw : ∀ m, CoeffsNormLeOne (w m) ∧ constantCoeff (w m) = 0) :
     ∀ m, CoeffsNormLeOne (map g (w m)) ∧ constantCoeff (map g (w m)) = 0 :=
   fun m => ⟨coeffsNormLeOne_map hg (hw m).1, constantCoeff_map_eq_zero g (hw m).2⟩

@@ -29,6 +29,7 @@ variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [Perfect
 variable {B : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.SncBase k K} {T : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.CubeTower B.F} {i r₀ : ℕ} (D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.RadiusTorsorTower.RadiusTorsorFrame T i r₀) (V : PerfectCompleteValuation p O)
   {nb : ℕ} {tb : Fin nb → k} {κ : Type u} [Field κ] [CharP κ p]
 
+omit [FaithfulSMul k K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.TowerLeafDescent.nonempty_of_radiusTorsor_nonempty {V₀ : PointSpace k (T.Kf i)} (h : (radiusTorsor (T.X' i).F V₀ r₀ D.Tt).Nonempty) : V₀.Nonempty := by
   obtain ⟨R', A, m₁, m₂, ⟨hA, -, hAV, -⟩, -⟩ := h
   exact ⟨localizationAt A ⊥, hAV ⟨⊥, Ideal.isPrime_bot, rfl⟩⟩

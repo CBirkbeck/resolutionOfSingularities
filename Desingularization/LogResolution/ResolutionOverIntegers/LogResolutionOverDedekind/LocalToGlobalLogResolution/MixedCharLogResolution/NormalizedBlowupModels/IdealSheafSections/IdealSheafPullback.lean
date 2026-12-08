@@ -53,6 +53,7 @@ theorem image_span_eq_spanIn (x : S) (T : Set (S.presheaf.stalk x)) :
       refine ⟨a * t, Ideal.mul_mem_left _ a ht, ?_⟩
       rw [map_mul, ha]; rfl
 
+omit [IsIntegral S] in
 theorem stalkIdeal_eq_span_germ_image (I : S.IdealSheafData) (x : S) :
     Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.stalkIdeal I x = Ideal.span (⋃ U : S.affineOpens, ⋃ h : x ∈ (U : S.Opens),
       (fun a => (S.presheaf.germ (U : S.Opens) x h).hom a) '' (I.ideal U : Set Γ(S, U))) := by

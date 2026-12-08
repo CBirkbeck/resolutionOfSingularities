@@ -21,12 +21,14 @@ theorem isGaussPoint_of_isGaussTuple {k' : Type u} [Field k'] [Algebra k' Ω] {L
     simp only [NormedField.valuation_apply, Pi.one_apply, one_pow, Finset.prod_const_one, mul_one] at this
     exact this
 
+omit [IsUltrametricDist Ω] in
 theorem isBoundedConstantCoeffSection_expansion (hP : IsIsometricEmbedding η P) (hF : IsFamily η R₀ S p) : IsBoundedConstantCoeffSection (P : K →+* Ω) (p.τ : K →+* MvPowerSeries (Fin p.N) K) :=
   ⟨p.id0, fun f d => by
     have := (hF.isInvariantUnderUnitPolydisc f (by rw [hP.1]; trivial)).2 d
     simp only [radiusPow, Finsupp.prod, one_pow, Finset.prod_const_one, mul_one] at this
     rw [← hP.2, ← hP.2] at this; exact this⟩
 
+omit [IsUltrametricDist Ω] in
 theorem coeffsBoundedBy_one_of_hasCoeffsIn (hP : IsIsometricEmbedding η P) (hc : η.HasCenterOn R₀) (hS : S ≤ R₀) {σ : Type} {G : MvPowerSeries σ K} (h : HasCoeffsIn S G) :
     CoeffsBoundedBy (P : K →+* Ω) G 1 := fun d => by
   have := (hc.2 _ (hS (h d))).1
@@ -48,6 +50,7 @@ theorem exists_ringHom_hasValueAt_expansion [CompleteSpace Ω] (hP : IsIsometric
   obtain ⟨x, hx, y, hy, h0, rfl⟩ := hF.frac f
   exact ⟨x, y, h0, rfl, key x hx, key y hy⟩
 
+omit [IsUltrametricDist Ω] in
 theorem approxRepresents_of_hasValueAt (hP : IsIsometricEmbedding η P) {σ : Type} {b : σ → Ω} {τ : K → MvPowerSeries σ K} {g : Ω ≃+* Ω}
     (h : ∀ f, HasValueAt (P : K →+* Ω) b (τ f) (g (P f))) : ApproxRepresents η P b τ g := fun f ε hε => by
   obtain ⟨N, Q, h1, -, h3, h4⟩ := (h f).2 ε hε
@@ -93,6 +96,7 @@ end
 
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem existsIsometricAutomorphismRepresenting : ExistsIsometricAutomorphismRepresenting k := by
   intro K _ _ Ω _ _ _ _ N c η P L a R₀ S p e hB hcard hP hL hg hc hF
   have ga : IsGaussPoint (P : K →+* Ω) a := isGaussPoint_of_isGaussTuple _ (fun f => (hL _).2 ⟨f, rfl⟩) hg
@@ -112,6 +116,7 @@ theorem existsIsometricAutomorphismRepresenting : ExistsIsometricAutomorphismRep
   exact ((hχ _).sub (ga.comp_embedding e).1 (HasValueAt.hasValueAt_C _)).norm_le (ga.comp_embedding e)
     (by rw [hG']; exact (CoeffsBoundedBy.of_norm_C_le t le_rfl).mul_of_coeffsBoundedBy_one_right (coeffsBoundedBy_one_of_hasCoeffsIn hP hc hS hG))
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem satisfiesGroupLawOfRepresents : SatisfiesGroupLawOfRepresents k := by
   classical
   intro K _ _ Ω _ _ _ _ N η P L a R₀ S p e g hP hL hg hc hF hR

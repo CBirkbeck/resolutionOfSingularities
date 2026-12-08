@@ -23,6 +23,7 @@ lemma mapPoint_twistByRingEquiv_zero (g : P ≃+* P) (δ : Fin j → Desingulari
 
 variable [CompleteSpace P]
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma image_map_id (Δ : Set (Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) :
     ((fun δ m => map (RingHom.id P) (δ m)) '' Δ) = Δ := by
   simp [MvPowerSeries.map_id]

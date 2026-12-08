@@ -17,9 +17,11 @@ noncomputable def evalThroughPoint {R : Subalgebra k Ω} {N : ℕ} (P : R →ₐ
   { eval₂Hom (P : R →+* Ω) v with
     commutes' := fun c => by simp [MvPolynomial.algebraMap_apply] }
 
+omit [IsUltrametricDist Ω] in
 theorem evalAt_apply (R : Subalgebra k Ω) {N : ℕ} (a : Fin N → Ω) (Q : MvPolynomial (Fin N) R) :
     evalAt R a Q = eval₂ (R.val : R →+* Ω) a Q := rfl
 
+omit [IsUltrametricDist Ω] in
 theorem evalThroughPoint_apply {R : Subalgebra k Ω} {N : ℕ} (P : R →ₐ[k] Ω) (v : Fin N → Ω) (Q : MvPolynomial (Fin N) R) :
     evalThroughPoint P v Q = eval₂ (P : R →+* Ω) v Q := rfl
 

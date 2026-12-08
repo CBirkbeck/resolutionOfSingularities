@@ -13,6 +13,7 @@ universe u
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] {S S' : Scheme.{u}}
   [IsIntegral S] [IsIntegral S'] (M : FunctionFieldModel S k K) (M' : FunctionFieldModel S' k K) (ν : S' ⟶ S)
 
+omit [IsIntegral S] [IsIntegral S'] in
 theorem germ_appLE_eq_stalkMap_germ (w : S') (V : S.Opens) (hV : ν.base w ∈ V) (U : S'.Opens) (hw : w ∈ U)
     (e : U ≤ ν ⁻¹ᵁ V) (a : Γ(S, V)) :
     (S'.presheaf.germ U w hw).hom (ν.appLE V U e a) =

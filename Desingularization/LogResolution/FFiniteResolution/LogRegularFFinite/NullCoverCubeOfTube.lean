@@ -16,11 +16,13 @@ section
 variable {k}
 variable {K : Type u} [Field K] [Algebra k K] {j : ℕ}
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 private theorem near_mono {F : TorusVarietyWithBoundary k K j} {P Q : SeminormPoint k K → Prop} {w : SeminormPoint k K} (h : ∀ w', P w' → Q w')
     (hP : IsEventuallyOnNormalizedTube F P w) : IsEventuallyOnNormalizedTube F Q w := by
   obtain ⟨N, hN, hw, hP⟩ := hP
   exact ⟨N, hN, hw, fun w' hw' => h w' (hP w' hw')⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 private theorem near_and {F : TorusVarietyWithBoundary k K j} {P Q : SeminormPoint k K → Prop} {w : SeminormPoint k K} (hP : IsEventuallyOnNormalizedTube F P w)
     (hQ : IsEventuallyOnNormalizedTube F Q w) : IsEventuallyOnNormalizedTube F (fun w' => P w' ∧ Q w') w := by
   obtain ⟨N, hN, hw, hP⟩ := hP
@@ -28,11 +30,13 @@ private theorem near_and {F : TorusVarietyWithBoundary k K j} {P Q : SeminormPoi
   exact ⟨N ∩ N', @IsOpen.inter _ F.normTopology _ _ hN hN', ⟨hw, hw'⟩,
     fun w' h' => ⟨hP w' ⟨h'.1.1, h'.2⟩, hQ w' ⟨h'.1.2, h'.2⟩⟩⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 private theorem apply_of_near_of_mem_normalizedTube {F : TorusVarietyWithBoundary k K j} {P : SeminormPoint k K → Prop} {w : SeminormPoint k K} (hw : w ∈ F.normalizedTube) (hP : IsEventuallyOnNormalizedTube F P w) :
     P w := by
   obtain ⟨N, -, hwN, hP⟩ := hP
   exact hP w ⟨hwN, hw⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 private theorem mem_closure_of_mem (R : Subalgebra k K) (I : Set K) {f : K} (hf : f ∈ I) : f ∈ integralClosureIdeal R I := by
   refine ⟨1, fun n => if n = 1 then -f else 0, one_pos, fun n => ?_, by simp⟩
   by_cases h : n = 1

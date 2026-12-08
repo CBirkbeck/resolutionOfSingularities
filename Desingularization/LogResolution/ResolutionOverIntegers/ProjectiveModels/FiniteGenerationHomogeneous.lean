@@ -181,6 +181,7 @@ theorem aeval_mem_mul_of_isHomogeneous {N d : ℕ} (g : Fin (N + 1) → A) (hg :
   subst hmn
   simp [Finsupp.weight_apply, Finsupp.sum, Finset.sum_mul, smul_eq_mul]
 
+omit [GradedAlgebra 𝒜] in
 theorem le_map_aeval_homogeneousSubmodule {N d : ℕ} (g : Fin (N + 1) → A)
     (hspan : Submodule.span R (Set.range g) = 𝒜 d) (hV : ∀ n, 1 ≤ n → 𝒜 (n * d) ≤ 𝒜 d ^ n)
     {n : ℕ} (hn : 1 ≤ n) :

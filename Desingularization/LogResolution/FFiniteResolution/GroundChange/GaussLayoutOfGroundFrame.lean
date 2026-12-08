@@ -29,6 +29,7 @@ def ClosureEqOfImmediateSeparable : Prop :=
 variable {k p}
 
 set_option maxHeartbeats 600000 in
+omit [Fact (Nat.Prime p)] in
 theorem exists_gaussLayout_of_gaussAndValueIndependence {K P : Type u} [Field K] [NormedField P] {v : Valuation K ℝ≥0} (G : Ground p K v)
     (η : K →+* P) (hη : ∀ g, ‖η g‖ = v g) {n : ℕ} (t : Fin n → K) (s : ℕ) (hL : GaussAndValueIndependence p G t s 0) :
     ∃ d0 r : ℕ, s = G.e + d0 + r ∧

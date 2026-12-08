@@ -28,10 +28,12 @@ variable {k} [Desingularization.LogResolution.FFiniteCharPos k]
 section
 variable {K L : Type u} [Field K] [Algebra k K] [Field L] [Algebra k L]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem mul_mem_spanIn {R : Subalgebra k L} {S : Set L} {r x : L} (hr : r ∈ R) (hx : x ∈ S) : r * x ∈ spanIn R S := by
   have : (⟨r, hr⟩ : R) • x ∈ Submodule.span R S := Submodule.smul_mem _ _ (Submodule.subset_span hx)
   exact this
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem div_mem_of_mem_spanIn {R P : Subalgebra k L} (hRP : R ≤ P) {T : Set L} {d : L} (hT : ∀ y ∈ T, y / d ∈ P) :
     ∀ y ∈ spanIn R T, y / d ∈ P := by
   intro y hy
@@ -43,6 +45,7 @@ theorem div_mem_of_mem_spanIn {R P : Subalgebra k L} (hRP : R ≤ P) {T : Set L}
   | smul r x _ hx =>
     rw [Subalgebra.smul_def, smul_eq_mul, mul_div_assoc]; exact P.mul_mem (hRP r.2) hx
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem map_div_mem_of_mem_spanIn (i : K →ₐ[k] L) {R : Subalgebra k K} {P : Subalgebra k L} (hRP : ∀ r ∈ R, i r ∈ P) {T : Set K}
     {d : L} (hT : ∀ y ∈ T, i y / d ∈ P) : ∀ y ∈ spanIn R T, i y / d ∈ P := by
   intro y hy
@@ -81,6 +84,7 @@ theorem map_div_pow_mem_of_mem_powIdeal (i : K →ₐ[k] L) {R : Subalgebra k K}
       exact P.mul_mem (ih m hm) (map_div_mem_of_mem_spanIn i hRP hI m' hm')
     · intro a b ha hb; rw [map_add, add_div]; exact add_mem ha hb
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem map_mem_spanIn_image (i : K →ₐ[k] L) {R₀ : Subalgebra k K} {R : Subalgebra k L} (hRP : ∀ r ∈ R₀, i r ∈ R)
     {T : Set K} : ∀ y ∈ spanIn R₀ T, i y ∈ spanIn R (i '' T) := by
   intro y hy
@@ -93,6 +97,7 @@ theorem map_mem_spanIn_image (i : K →ₐ[k] L) {R₀ : Subalgebra k K} {R : Su
     rw [Subalgebra.smul_def, smul_eq_mul, map_mul]
     exact (Submodule.span R (i '' T)).smul_mem (⟨i r, hRP r r.2⟩ : R) hx
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem div_self_mem (P : Subalgebra k L) (x : L) : x / x ∈ P := by
   by_cases h : x = 0
   · rw [h, div_zero]; exact zero_mem P
@@ -113,6 +118,7 @@ end
 section
 variable {K : Type u} [Field K] [Algebra k K]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isHomogeneous_prod {j : ℕ} (G : TorusGrading k K j) {ι : Type*} (s : Finset ι) (h : ι → K) (hh : ∀ a ∈ s, Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.IsHomogeneous G (h a)) :
     Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.IsHomogeneous G (∏ a ∈ s, h a) := by
   classical
@@ -124,6 +130,7 @@ theorem isHomogeneous_prod {j : ℕ} (G : TorusGrading k K j) {ι : Type*} (s : 
     obtain ⟨l2, h2⟩ := ih fun b hb => hh b (Finset.mem_insert_of_mem hb)
     exact ⟨l1 + l2, G.mul _ _ _ _ h1 h2⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isUnitIn_prod {R : Subalgebra k K} {ι : Type*} (s : Finset ι) (h : ι → K) (hh : ∀ a ∈ s, IsUnitIn R (h a)) :
     IsUnitIn R (∏ a ∈ s, h a) := by
   classical
@@ -135,6 +142,7 @@ theorem isUnitIn_prod {R : Subalgebra k K} {ι : Type*} (s : Finset ι) (h : ι 
     obtain ⟨m2, n2, i2⟩ := ih fun b hb => hh b (Finset.mem_insert_of_mem hb)
     exact ⟨R.mul_mem m1 m2, mul_ne_zero n1 n2, by rw [mul_inv]; exact R.mul_mem i1 i2⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isUnitIn_of_isUnitIn_prod {R : Subalgebra k K} {ι : Type*} [DecidableEq ι] (s : Finset ι) (h : ι → K) (hR : ∀ a ∈ s, h a ∈ R)
     (hu : IsUnitIn R (∏ a ∈ s, h a)) {a : ι} (ha : a ∈ s) : IsUnitIn R (h a) := by
   have e := (Finset.mul_prod_erase s h ha).symm
@@ -224,6 +232,7 @@ theorem exists_isAffineChart_mem_spec (L : CommutativeAlgebraHypotheses k) (B : 
 
 end
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem jacobianIdeal_subset_spanIn_jacobianMinors (hJJloc : FittingIdealIndependentOfPresentation k) {K : Type u} [Field K] [Algebra k K] {e : ℕ} {s : Fin e → k}
     {δ : Fin e → Derivation ℤ k k} {D : ℕ} (hG : IsPBasisWithDualDerivations K s δ D) {q : ℕ} {θ : Fin q → K}
     (hA : Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.IsAffineChart (Algebra.adjoin k (Set.range θ))) {R : Subalgebra k K}
@@ -374,6 +383,7 @@ theorem mem_normalizedBlowup_of_mem_spec_normalization (L : CommutativeAlgebraHy
       rw [← div_mul_cancel₀ (i x) hij0]; exact mul_mem_spanIn (hJq x hx) rfl
     · exact spanIn_subset_of_subset (S := Submodule.span P _) (Set.singleton_subset_iff.2 (Submodule.subset_span ⟨j, hjJ, rfl⟩))
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem det_mem {K : Type u} [Field K] [Algebra k K] {n : Type} [Fintype n] [DecidableEq n] (S : Subalgebra k K)
     (Mx : Matrix n n K) (h : ∀ a b, Mx a b ∈ S) : Mx.det ∈ S := by
   rw [Matrix.det_apply]
@@ -423,6 +433,7 @@ theorem nullChartSubalgebra_fg (L : CommutativeAlgebraHypotheses k) {e q : ℕ} 
   rw [heq]
   exact Subalgebra.fg_def.2 ⟨G, hGf, rfl⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem mem_spec_of_le (L : CommutativeAlgebraHypotheses k) {K : Type u} [Field K] [Algebra k K] {W : BirationalSpace k K} (hW : IsNormalSeparatedVariety W)
     {O : Subalgebra k K} (hsub : spec O ⊆ W) {R : Subalgebra k K} (hR : R ∈ W) (hRl : Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.IsLocalSubalgebra R)
     (hOR : O ≤ R) : R ∈ spec O := by
@@ -614,6 +625,7 @@ def GoodDescendsAlongCube : Prop := ∀ (A B : LocalizedFrame k) (i : A.K →ₐ
 section
 variable {K L : Type u} [Field K] [Algebra k K] [Field L] [Algebra k L]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem mul_mem_spanIn_of_forall_mul_mem {R : Subalgebra k L} {X Y Z : Set L} {a b : L} (ha : a ∈ spanIn R X) (hb : b ∈ spanIn R Y)
     (h : ∀ x ∈ X, ∀ y ∈ Y, x * y ∈ spanIn R Z) : a * b ∈ spanIn R Z := by
   have h1 : a * b ∈ Submodule.span R X * Submodule.span R Y := Submodule.mul_mem_mul ha hb
@@ -643,6 +655,7 @@ theorem pow_mem_monomials {π : IdealSheaf k L} {R : Subalgebra k L} (hπ : π R
 
 end
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem mem_of_mem_normalizedBlowup_one (L : CommutativeAlgebraHypotheses k) {K : Type u} [Field K] [Algebra k K] {W : BirationalSpace k K} (hW : IsNormalSeparatedVariety W)
     {R : Subalgebra k K} (hR : R ∈ normalizedBlowup W (fun R => (R : Set K))) : R ∈ W := by
   obtain ⟨R', hR', j, hj, hj0, A, rfl, hRA, hd⟩ := hR

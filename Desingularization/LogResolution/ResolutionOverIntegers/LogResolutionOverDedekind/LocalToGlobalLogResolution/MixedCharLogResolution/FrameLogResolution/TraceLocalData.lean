@@ -33,10 +33,13 @@ variable {h : ComponentSetting p K} (d : TraceLocalData h) [FaithfulSMul (Desing
 
 abbrev residuePoint : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) h.KH := residueSubalgebra h.O h.ρ d.R
 
+omit [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) K] [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem boundaryEquation_mem (l : Fin d.C.r) : d.C.boundaryEquation l ∈ d.R := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.MonomialDegreeIdeal.boundaryEquation_mem d.C d.hS l
 
+omit [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) K] [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem parameters_mem (j : Fin d.C.c) : d.C.y j ∈ d.R := d.C.yR j
 
+omit [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) K] [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem boundaryGenerator_mem_point : d.g ∈ d.R := MonomialBlowupCenter.pullback_boundaryIdeal_subset h.F d.R (by rw [d.hg]; exact Submodule.subset_span rfl)
 
 theorem boundaryGenerator_mem_component : d.g ∈ h.O := d.hRO d.boundaryGenerator_mem_point

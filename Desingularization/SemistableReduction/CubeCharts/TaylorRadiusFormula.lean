@@ -28,6 +28,7 @@ theorem maxDerivNorm_mul_pow_le_idealNorm_iff (hL : Cubes.LocalAlgebraInputs k) 
       have := h1.2.2.1 (Nat.zero_le n); simp only at this; rw [h1.1] at this; exact h1.2.1.le.trans this
     exact mul_pow_le_iff_pow_mul_le_pow_of_dvd h1.2.1.le hDn ht'.2.1 hr0 hn0 (Nat.factorial_pos ν) (Nat.dvd_factorial hn0 hn)
 
+omit [Desingularization.PerfectBaseField k] in
 theorem hasCenter_and_mem_tube_of_mem_normalizedBlowup (hL : Cubes.LocalAlgebraInputs k) (A : LocalizedFrame k) {W : Desingularization.LogRegularModels.IdealSheaf k A.K} (hW : A.F.IsAdmissibleIdeal A.space W) {x : Subalgebra k A.K}
     (hx : x ∈ Desingularization.LogRegularModels.normalizedBlowup A.space W) {w : A.Point} (hw : w ∈ A.F.tube {x}) : w.HasCenter x ∧ w ∈ A.F.tube A.space := by
   have hwx : w.HasCenter x := by

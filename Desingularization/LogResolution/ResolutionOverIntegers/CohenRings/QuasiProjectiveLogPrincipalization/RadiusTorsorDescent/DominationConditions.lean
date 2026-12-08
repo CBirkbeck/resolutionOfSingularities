@@ -48,11 +48,13 @@ variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [Perfect
 variable {κ : Type u} [Field κ] [CharP κ p] {red : k →+* κ} {eb : ℕ} {sb : Fin eb → k} {φb : k →+* k}
 variable (V : Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.PerfectCompleteValuation p O) {B : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.SncBase k K} (T : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.CubeTower B.F)
 
+omit [IsLocalRing k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.dominatesOfPrincipal_of_valuativePointProperties [FaithfulSMul k K] (hV : VarietyProperties k) (hN : NormalizedBlowupCalculus k) (hP : ValuativePointProperties k) (i : ℕ) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.DominatesOfPrincipal V tt T i := by
   have := Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.InterpolatingIdeals.EquivariantBlowup.faithfulSMul_of_isScalarTower (k := k) (K := K) (K' := T.Kf (i+1))
   intro t' s₁ R R₀ w ht' hs₁ hR _ hpr hR₀ _ hc hc₀
   exact Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.InterpolatingIdeals.EquivariantBlowup.dominates_of_isPrincipalAt_pullback hV hN hP (T.X' (i+1)).F ht'.1 ht'.2.1 hs₁.1 hs₁.2.1 hR hpr hR₀ hc hc₀
 
+omit [IsLocalRing k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.isPrincipalAt_or_isSncAt_pullback_boundaryIdeal [IsDomain k] [IsNoetherianRing k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] [FaithfulSMul k K] (hM : ModelProperties k) (i : ℕ) :
     ∀ W, (T.X' (i+1)).F.IsBlowupModel W → ∀ R ∈ W, IsPrincipalAt (pullback (T.X' (i+1)).F.X (T.X' (i+1)).F.π) R ∨
       IsSncAt (pullback (T.X' (i+1)).F.X (T.X' (i+1)).F.π) R := by

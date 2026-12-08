@@ -8,6 +8,7 @@ variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 section
 variable {K : Type u} [Field K] [Algebra k K]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem mulIdeal_eq_spanIn_mul {R : Subalgebra k K} {I J : Desingularization.LogRegularModels.IdealSheaf k K} {x y : K} (hI : I R = Desingularization.LogRegularModels.spanIn R {x}) (hJ : J R = Desingularization.LogRegularModels.spanIn R {y}) :
     mulIdeal I J R = Desingularization.LogRegularModels.spanIn R {x * y} := by
   have e := span_mulIdeal (le_refl R) I J
@@ -16,10 +17,12 @@ theorem mulIdeal_eq_spanIn_mul {R : Subalgebra k K} {I J : Desingularization.Log
     unfold mulIdeal Desingularization.LogRegularModels.spanIn; rw [span_span]
   rw [e2, e]; unfold Desingularization.LogRegularModels.spanIn; rw [span_span, span_span, span_mul_span, Set.singleton_mul_singleton]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem powIdeal_eq_spanIn_pow {R : Subalgebra k K} {I : Desingularization.LogRegularModels.IdealSheaf k K} {g : K} (hI : I R = Desingularization.LogRegularModels.spanIn R {g}) (n : ℕ) :
     powIdeal I n R = Desingularization.LogRegularModels.spanIn R {g ^ n} := by
   unfold powIdeal; rw [hI]; unfold Desingularization.LogRegularModels.spanIn; rw [span_span, span_pow, Set.singleton_pow]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isUnitIn_div_of_spanIn_eq {R : Subalgebra k K} {f p : K} (e : Desingularization.LogRegularModels.spanIn R {f} = Desingularization.LogRegularModels.spanIn R {p}) (hf : f ≠ 0) (hp : p ≠ 0) :
     Desingularization.LogRegularModels.IsUnitIn R (p / f) := by
   have h1 : p ∈ Desingularization.LogRegularModels.spanIn R {f} := by rw [e]; exact mem_spanIn_singleton_iff.2 ⟨1, one_mem _, (one_mul p).symm⟩
@@ -30,6 +33,7 @@ theorem isUnitIn_div_of_spanIn_eq {R : Subalgebra k K} {f p : K} (e : Desingular
   · rw [er, mul_div_assoc, div_self hf, mul_one]; exact hr
   · rw [inv_div, es, mul_div_assoc, div_self hp, mul_one]; exact hs
 
+omit [Desingularization.PerfectBaseField k] in
 theorem idealNorm_principalIdeal (L : LocalAlgebraInputs k) {W : Desingularization.LogRegularModels.Model k K} (hW : Desingularization.LogRegularModels.IsNormalVariety W) {R₀ : Subalgebra k K} (h0 : R₀ ∈ W) {w : Desingularization.LogRegularModels.SeminormPoint k K}
     (hc : w.HasCenter R₀) {x : K} (hx : x ∈ R₀) : Desingularization.LogRegularModels.idealNorm W (principalIdeal x) w = w.v x := by
   obtain ⟨⟨g, hg, e⟩, -⟩ := L.valuation_point.norm (J := principalIdeal x) hW h0 hc (Set.finite_singleton x) (Set.singleton_nonempty x)
@@ -80,6 +84,7 @@ theorem isOnWall_of_isPrincipalAt (L : LocalAlgebraInputs k) (C : NormCalculus k
   · rw [← (pullback_pullAlong L hc h0 hl' hd0 a).1, ef]
   · rw [← (pullback_pullAlong L hc h0 hl' hd0 b).1, eg]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isOnWall_of_dominates (L : LocalAlgebraInputs k) (hc : IsOneVariableCube A B i μ N) {M : ℕ} {a b : Desingularization.LogRegularModels.IdealSheaf k A.K} {R₀ R' R'' : Subalgebra k B.K}
     (h0 : R₀ ∈ B.space) (hl' : BirationalAlgebra.IsLocalSubalgebra R') (hl'' : BirationalAlgebra.IsLocalSubalgebra R'') (hd0 : Desingularization.LogRegularModels.Dominates R' R₀) (hd : Desingularization.LogRegularModels.Dominates R'' R')
     (ow : IsOnWall i A.space μ M a b R') : IsOnWall i A.space μ M a b R'' := by

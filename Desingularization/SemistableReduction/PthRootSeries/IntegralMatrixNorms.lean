@@ -56,6 +56,7 @@ lemma norm_apply_eq_of_mem {k : Type u} [Field k] [Algebra k P] {g : P ≃ₐ[k]
   have : g x = x + (g x - x) := by ring
   rw [this, IsUltrametricDist.norm_add_eq_max_of_norm_ne_norm (ne_of_gt h), max_eq_left h.le]
 
+omit [IsUltrametricDist P] in
 lemma coeff_single_one_eq_constantCoeff_partialDeriv (b : Fin n) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P) :
     coeff (Finsupp.single b 1) f = constantCoeff (Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b f) := by
   rw [← coeff_zero_eq_constantCoeff_apply, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_formalPartialDeriv]

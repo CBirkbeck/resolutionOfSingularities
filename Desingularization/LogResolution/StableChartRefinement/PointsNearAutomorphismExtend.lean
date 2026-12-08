@@ -15,6 +15,7 @@ variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : 
   {ℓA : Fin nA → ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTower p K a FF ℓA} {Y : PushedValuationWithFamilies X}
 variable [Desingularization.LogResolution.IsPerfectPrimeField k]
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem tuple_mem_centerSubalgebraAdjoin (i : Fin N) : a i ∈ centerSubalgebraSupAdjoin X.C₁ a :=
   le_centerSubalgebra _ _ ((le_sup_right : Algebra.adjoin k (Set.range a) ≤ X.C₁.R ⊔ _) (Algebra.subset_adjoin ⟨i, rfl⟩))
 

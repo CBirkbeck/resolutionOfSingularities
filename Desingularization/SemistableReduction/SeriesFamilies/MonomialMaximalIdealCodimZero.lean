@@ -10,6 +10,7 @@ set_option synthInstance.maxHeartbeats 400000
 
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem maximalIdealMonomialOfCodZero (hB : BirationalAlgebra.SubalgebraSpectrumProperties k) (hVar : BirationalAlgebra.NormalVarietyProperties k) (hIdl : BirationalAlgebra.CoherentIdealProperties k) (hMod : BirationalAlgebra.NormalizedBlowupModelProperties k)
     (hSA : CoeffSpanProperties k) (hCh : PresentationChainWordProperties k) (hGa : GaussPointGenerizationProperties k) (hKp : CoeffPreservationProperties k) (hGD : GoodDescendsFromGenericTranslate k)
     (hMonomialDivUnitTimesMonomial : BirationalAlgebra.LogCharts.MonomialDivisorUnitTimesMonomial k) (hMonoidMonomialsAreMonomial : BirationalAlgebra.LogCharts.MonoidMonomialsAreMonomial k) : MaximalIdealMonomialOfCodZero k := by

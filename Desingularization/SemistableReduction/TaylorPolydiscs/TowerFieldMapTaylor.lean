@@ -9,6 +9,7 @@ section
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k] {p : ℕ} [hp : Fact p.Prime] [CharP k p]
   {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] [Algebra k P] (G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p j P)
 
+omit [IsUltrametricDist P] in
 lemma subst_algebraMap {w : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hw0 : ∀ m, constantCoeff (w m) = 0) (c : P) :
     subst w (algebraMap P (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) c) = algebraMap P (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) c := by
   rw [← coe_substAlgHom (hasSubst_of_constantCoeff_eq_zero hw0)]; exact AlgHom.commutes _ c
@@ -17,9 +18,11 @@ lemma isTowerFieldMap_apply_psi_algebraMap {w : Fin j → G.O} (hw0 : ∀ m, con
     (hσ : IsTowerFieldMap G w σ) (c : P) : σ (G.ψ (algebraMap P G.O c)) = G.ψ (algebraMap P G.O c) :=
   hσ.2.1 _ _ (by rw [Subalgebra.coe_algebraMap]; exact (subst_algebraMap hw0 c).symm)
 
+omit [IsUltrametricDist P] in
 lemma isClosed_range_of_isIsometric (σ : G.E →+* G.E) (h : IsIsometric σ) : IsClosed (Set.range σ) :=
   (AddMonoidHomClass.isometry_of_norm σ h).isClosedEmbedding.isClosed_range
 
+omit [Desingularization.PerfectBaseField k] [CharP k p] in
 theorem isClosed_iInf_fieldRange_and_invariants (hFE : FiberThroughOriginOverExtensions k p) {β : Fin j → G.O} (sq : ℕ → TowerSubstDecomposition k p G β)
     (hw0 : ∀ n m, constantCoeff ((sq n).w m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = 0) (σ : ℕ → G.E →+* G.E)
     (hσ : ∀ n, IsTowerFieldMap G (sq n).w (σ n))
@@ -56,9 +59,11 @@ end
 section
 variable {p : ℕ} {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] (G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p j P)
 
+omit [IsUltrametricDist P] in
 lemma constantCoeff_taylor_sub_C (x : G.E) : constantCoeff (G.taylor x - C x) = 0 := by
   rw [map_sub, G.constantCoeff_taylor, constantCoeff_C, sub_self]
 
+omit [IsUltrametricDist P] in
 lemma isInt_taylor_sub_C (x : G.E) (hx : ‖x‖ ≤ 1) : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (G.taylor x - C x) := fun I => by
   classical
   rw [map_sub, coeff_C]
@@ -66,6 +71,7 @@ lemma isInt_taylor_sub_C (x : G.E) (hx : ‖x‖ ≤ 1) : Desingularization.Nona
   · subst h; rw [coeff_zero_eq_constantCoeff_apply, G.constantCoeff_taylor, sub_self, norm_zero]; exact zero_le_one
   · rw [sub_zero]; exact (G.norm_coeff_taylor_le x I).trans hx
 
+omit [IsUltrametricDist P] in
 lemma jacobianAtOrigin_taylor_sub_C (x : Fin j → G.E) :
     jacobianAtOrigin (fun a => G.taylor (x a) - C (x a)) = jacobianAtOrigin (fun a => G.taylor (x a)) := by
   unfold jacobianAtOrigin
@@ -73,9 +79,11 @@ lemma jacobianAtOrigin_taylor_sub_C (x : Fin j → G.E) :
   ext a b
   simp only [Matrix.of_apply, map_sub, coeff_single_one_C, sub_zero]
 
+omit [IsUltrametricDist P] in
 lemma norm_psi_le_one_of_isInt (f : G.O) (hf : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) : ‖G.ψ f‖ ≤ 1 := by
   rw [G.iso]; exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le zero_le_one hf
 
+omit [IsUltrametricDist P] in
 lemma subst_injective_of_jacobianAtOrigin_ne_zero (hN : IntegralInverseFunction.{u}) (V : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j G.E)
     (hV : ∀ a, Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (V a) ∧ constantCoeff (V a) = 0) (hl : jacobianAtOrigin V ≠ 0) {t t' : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j G.E}
     (h : subst V t = subst V t') : t = t' := by
@@ -105,6 +113,7 @@ lemma taylor_eq_subst_map_subst_of_isTowerFieldMap {w : Fin j → G.O} {σ : G.E
   rw [← map_subst (hasSubst_of_constantCoeff_eq_zero hF0), subst_subst hsc hF0, show (fun a => subst F (s a)) = fun a => X a from
     funext hsF, subst_X]
 
+omit [IsUltrametricDist P] in
 lemma norm_mul_pow_le_self_of_le {γ l : ℝ} (hγ0 : 0 < γ) (hγl : γ ≤ l) {x : G.E} {d : ℕ} (hd : d ≠ 0)
     (h : ‖x‖ * l ^ (2 * d) ≤ l) : ‖x‖ * γ ^ (2 * d) ≤ γ := by
   have hl0 : 0 < l := hγ0.trans_le hγl

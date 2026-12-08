@@ -11,6 +11,7 @@ variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos 
 theorem log_sub_log_le_iff_le_exp_mul {α β t : ℝ} (ha : 0 < α) (hb : 0 < β) : Real.log α - Real.log β ≤ t ↔ α ≤ Real.exp t * β := by
   rw [sub_le_iff_le_add, Real.log_le_iff_le_exp ha, Real.exp_add, Real.exp_log hb]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem idealNorm_pos (L : CommutativeAlgebraHypotheses k) {A : LocalizedFrame k} {J : IdealSheaf k A.K} (hJ : A.F.IsAdmissibleIdeal A.space J) {w : A.Point} (hw : w ∈ A.F.tube A.space) :
     0 < A.idealNorm J w := by
   obtain ⟨R₀, C⟩ := exists_hasUniqueCenter L.localResolutionHypotheses hw
@@ -37,6 +38,7 @@ def localizingOpen (A : LocalizedFrame k) (s₂ E a' b' : IdealSheaf k A.K) : Bi
   {R ∈ normalizedBlowup A.space s₂ | pullback A.space b' R ⊆ pullback A.space a' R} ∪
     ({R ∈ normalizedBlowup A.space s₂ | IsLogRegular A.boundaryIdeal R} ∩ {R ∈ normalizedBlowup A.space s₂ | IsPrincipalAt (pullback A.space E) R})
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem mem_tube_singleton {A : LocalizedFrame k} {w : A.Point} (hw : w ∈ A.F.tube A.space) {R} (c : w.HasCenterOn R) : w ∈ A.F.tube {R} :=
   ⟨hw.1, hw.2.1, R, rfl, c⟩
 

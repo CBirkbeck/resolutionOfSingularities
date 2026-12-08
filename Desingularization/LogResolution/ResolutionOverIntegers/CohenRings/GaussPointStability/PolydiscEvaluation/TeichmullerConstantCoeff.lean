@@ -18,6 +18,7 @@ theorem v_constantCoeff_lt_one_of_mem_span (hξ : IsDistinguished V ξ) {z : Wit
   calc V.v (WittVector.constantCoeff y) * V.v a ≤ 1 * V.v a := by gcongr; exact V.le_one _
     _ < 1 := by rw [one_mul]; exact ha
 
+omit [CharP O p] [PerfectRing O p] in
 theorem constantCoeff_teichmuller (c : O) : WittVector.constantCoeff (WittVector.teichmuller p c) = c :=
   WittVector.teichmuller_coeff_zero p c
 

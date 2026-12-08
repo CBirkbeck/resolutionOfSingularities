@@ -40,6 +40,7 @@ theorem exists_eq_div_of_mem_adjoinInvUnits (hAC : baseAlgebra.map i ≤ C) {y :
     refine ⟨c1 * c2, C.mul_mem hc1 hc2, s1 * s2, baseAlgebra.mul_mem hs1 hs2, isUnitIn_mul hU1 hU2, ?_⟩
     rw [map_mul]; field_simp
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isUnitIn_map_of_isUnitIn (hAC : baseAlgebra.map i ≤ C) {Q : Subalgebra k K'} (hQ : adjoinInvUnits i C baseAlgebra R1 ≤ Q) {s : K} (hs : s ∈ baseAlgebra)
     (hU : IsUnitIn R1 s) : IsUnitIn Q (i s) := by
   refine ⟨hQ (Algebra.subset_adjoin (Or.inl (hAC ⟨s, hs, rfl⟩))), by simpa using hU.2.1, ?_⟩

@@ -8,6 +8,7 @@ variable {E : Type*} [Field E] (p : ℕ) [Fact p.Prime]
 
 def exponentFinsupp {r : ℕ} (k : Fin r → Fin p) : Fin r →₀ ℕ := Finsupp.equivFunOnFinite.symm (fun j => (k j : ℕ))
 
+omit [Fact (Nat.Prime p)] in
 theorem exponentFinsupp_injective {r : ℕ} : Function.Injective (exponentFinsupp p (r := r)) := by
   intro k k' h
   funext j
@@ -45,6 +46,7 @@ theorem eq_zero_of_aeval_eq_zero_of_linearIndependent_truncMonomial {S : Type*} 
 def truncatedShiftPoly {r : ℕ} (b : Fin r → E) (a : (Fin r → Fin p) → E) : MvPolynomial (Fin r) E :=
   ∑ k, C (a k) * ∏ j, (C (b j) + X j) ^ (k j : ℕ)
 
+omit [Fact (Nat.Prime p)] in
 theorem degreeOf_truncatedShiftPoly_le {r : ℕ} (b : Fin r → E) (a : (Fin r → Fin p) → E) (i : Fin r) :
     degreeOf i (truncatedShiftPoly p b a) ≤ p - 1 := by
   classical

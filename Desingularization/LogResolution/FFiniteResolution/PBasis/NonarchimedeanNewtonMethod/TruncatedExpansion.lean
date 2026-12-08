@@ -22,9 +22,11 @@ def taylorPoint (U : β → E) : α ⊕ β → E := Sum.elim (fun i => (c0 i : E
 
 variable {p K0 eI ex c0 alK}
 
+omit [Field kst] [DecidableEq α] [DecidableEq β] in
 theorem aeval_truncatedExpansion_zero (U : β → E) (c : kst) : aeval U (truncatedExpansion p K0 eI ex c0 alK 0 c) = (alK c : E) := by
   simp [truncatedExpansion]; rfl
 
+omit [Field kst] [DecidableEq α] [DecidableEq β] in
 theorem aeval_truncatedExpansion_succ (U : β → E) (n : ℕ) (c : kst) : aeval U (truncatedExpansion p K0 eI ex c0 alK (n + 1) c) =
     ∑ I : Jc, (∏ i, taylorPoint K0 c0 U i ^ eI I i) * aeval U (truncatedExpansion p K0 eI ex c0 alK n (ex c I)) ^ p := by
   simp only [truncatedExpansion, map_sum, map_mul, map_prod, map_pow]
@@ -37,12 +39,14 @@ theorem aeval_truncatedExpansion_succ (U : β → E) (n : ℕ) (c : kst) : aeval
 
 variable (w : Valuation E ℝ≥0)
 
+omit [Fintype α] [Fintype β] [DecidableEq α] [DecidableEq β] in
 theorem valuation_taylorPoint_le_one {U : β → E} (h0 : ∀ i, w (c0 i : E) ≤ 1) (hU : ∀ k, w (U k) ≤ 1) (i : α ⊕ β) :
     w (taylorPoint K0 c0 U i) ≤ 1 := by
   cases i with
   | inl i => exact h0 i
   | inr k => exact hU k
 
+omit [Fintype Jc] in
 theorem valuation_prod_taylorPoint_pow_le_one {U : β → E} (h0 : ∀ i, w (c0 i : E) ≤ 1) (hU : ∀ k, w (U k) ≤ 1) (I : Jc) :
     w (∏ i, taylorPoint K0 c0 U i ^ eI I i) ≤ 1 := by
   rw [map_prod]
@@ -58,6 +62,7 @@ theorem valuation_aeval_truncatedExpansion_le_one (h1 : ∀ c, w (alK c : E) ≤
     rw [map_mul, map_pow]
     exact mul_le_one' (valuation_prod_taylorPoint_pow_le_one w h0 hU I) (pow_le_one' (ih _) _)
 
+omit [Fintype Jc] in
 theorem valuation_prod_taylorPoint_pow_sub_le (h0 : ∀ i, w (c0 i : E) ≤ 1) {U U' : β → E} (hU : ∀ k, w (U k) ≤ 1) (hU' : ∀ k, w (U' k) ≤ 1)
     {d : ℝ≥0} (hd : ∀ k, w (U k - U' k) ≤ d) (I : Jc) :
     w (∏ i, taylorPoint K0 c0 U i ^ eI I i - ∏ i, taylorPoint K0 c0 U' i ^ eI I i) ≤ d := by

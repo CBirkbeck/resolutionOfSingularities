@@ -9,6 +9,7 @@ open Desingularization.SemistableReduction.AlgClosedValuedFields Desingularizati
 section
 variable {σ : Type} [Fintype σ] [DecidableEq σ] {P : Type u} [NormedField P] [IsUltrametricDist P]
 
+omit [IsUltrametricDist P] in
 lemma subst_rescale {u : σ → PowerSeries P} (hu : ConstantCoeffsZero u) (c : P) (G : MvPowerSeries σ P) :
     subst (fun m => PowerSeries.rescale c (u m)) G = PowerSeries.rescale c (subst u G) := by
   have hz : ConstantCoeffsZero (fun m => PowerSeries.rescale c (u m)) := fun m => by

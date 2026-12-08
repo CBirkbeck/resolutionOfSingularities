@@ -100,6 +100,7 @@ theorem exists_eq_sum_X_pow_mul_of_coeff_eq_zero {R : Type*} [CommRing R] {n : �
     · intro h
       exact absurd (Finset.mem_univ i0) h
 
+omit [CharP O p] [PerfectRing O p] in
 theorem map_coe_mvPolynomial_eq {n : ℕ}
     (ψ ψ' : MvPowerSeries (Fin n) (WittVector p O) →ₐ[WittVector p O] WittVector p O)
     (hX : ∀ i, ψ (MvPowerSeries.X i) = ψ' (MvPowerSeries.X i))
@@ -111,6 +112,7 @@ theorem map_coe_mvPolynomial_eq {n : ℕ}
   | add P Q hP hQ => rw [MvPolynomial.coe_add, map_add, map_add, hP, hQ]
   | mul_X P i h => rw [MvPolynomial.coe_mul, MvPolynomial.coe_X, map_mul, map_mul, h, hX i]
 
+omit [CharP O p] [PerfectRing O p] in
 theorem map_mem_pow_of_coeff_eq_zero {n : ℕ} (I : Ideal (WittVector p O))
     (ψ : MvPowerSeries (Fin n) (WittVector p O) →ₐ[WittVector p O] WittVector p O)
     (hX : ∀ i, ψ (MvPowerSeries.X i) ∈ I) (g : MvPowerSeries (Fin n) (WittVector p O)) (N : ℕ)

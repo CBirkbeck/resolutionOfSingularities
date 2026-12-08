@@ -31,6 +31,7 @@ namespace Desingularization.SemistableReduction.BirationalAlgebra.ChartPropertie
 open Desingularization.SemistableReduction.BallPresentations Desingularization.SemistableReduction.GermFamilies.ResolutionHypotheses
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
+omit [Desingularization.PerfectBaseField k] in
 theorem normalizedBlowupIntegrallyClosed : NormalizedBlowupIntegrallyClosed k := _root_.Desingularization.SemistableReduction.GermFamilies.ResolutionHypotheses.normalizedBlowupIntegrallyClosed
 theorem isModelSelf : IsModelSelf k := isModelSelf_of_normalizedBlowupIsVariety (_root_.Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.normalizedBlowupIsVariety k)
 theorem blowupCompositionStable : BlowupCompositionStable k :=

@@ -9,12 +9,14 @@ open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.Non
 section
 variable {E : Type u} [NormedField E] [IsUltrametricDist E] [CompleteSpace E] (K' : Subfield E)
 
+omit [CompleteSpace E] in
 lemma eval_C {R : Type u} [NormedCommRing R] [IsUltrametricDist R] {σ : Type} (φ : ↥K' →+* R)
     (w : σ → R) (c : ↥K') : eval φ w (C c) = φ c := by
   have := eval_ofPolynomial (φ := φ) (w := w) (MvPolynomial.C c)
   rwa [show ofPolynomial (MvPolynomial.C c) = (C c : TateAlgebra σ ↥K') from MvPolynomial.eval₂_C _ _ _,
     MvPolynomial.eval₂_C] at this
 
+omit [CompleteSpace E] in
 lemma exists_eval_eq_of_memTateAlgebra {N : ℕ} (z : Fin N → E) {ρ : ℝ} {y : E} (h : MemTateAlgebra K' z ρ y) :
     ∃ f : TateAlgebra (Fin N) ↥K', ‖f‖ ≤ ρ ∧ eval K'.subtype z f = y := by
   obtain ⟨c, hr, hc, rfl⟩ := h
@@ -33,6 +35,7 @@ lemma exists_eval_eq_of_memTateAlgebra {N : ℕ} (z : Fin N → E) {ρ : ℝ} {y
     exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le h0 fun I => by rw [hcc]; exact (hc I).2
   · rw [← hmap]; rfl
 
+omit [CompleteSpace E] in
 lemma memTateAlgebra_eval {N : ℕ} (z : Fin N → E) {ρ : ℝ} (f : TateAlgebra (Fin N) ↥K') (hf : ‖f‖ ≤ ρ) :
     MemTateAlgebra K' z ρ (eval K'.subtype z f) := by
   refine ⟨map K'.subtype (toSeries f), ?_, fun I => ⟨?_, ?_⟩, rfl⟩

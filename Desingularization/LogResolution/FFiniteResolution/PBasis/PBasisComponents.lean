@@ -14,6 +14,7 @@ def HasPBasisComponentsIn (p : ℕ) (t : ι → F) (B : Subalgebra k F) (x : F) 
 
 variable (t : ι → F) (B : Subalgebra k F)
 
+omit [CharP F p] in
 theorem hasPBasisComponentsIn_zero : HasPBasisComponentsIn p t B 0 :=
   ⟨0, fun _ => B.zero_mem, by simp [zero_pow hp.out.ne_zero]⟩
 
@@ -23,6 +24,7 @@ theorem hasPBasisComponentsIn_add {x y : F} (hx : HasPBasisComponentsIn p t B x)
   refine ⟨a + b, fun I => B.add_mem (ha I) (hb I), ?_⟩
   simp only [Pi.add_apply, add_pow_char, mul_add, Finset.sum_add_distrib]
 
+omit [CharP F p] in
 theorem hasPBasisComponentsIn_mul_pow {x c : F} (hx : HasPBasisComponentsIn p t B x) (hc : c ∈ B) : HasPBasisComponentsIn p t B (x * c ^ p) := by
   obtain ⟨a, ha, rfl⟩ := hx
   refine ⟨fun I => a I * c, fun I => B.mul_mem (ha I) hc, ?_⟩
@@ -37,6 +39,7 @@ theorem hasPBasisComponentsIn_sum {κ : Type*} (s : Finset κ) (f : κ → F) (h
     rw [Finset.sum_insert hi]
     exact hasPBasisComponentsIn_add t B (h i (Finset.mem_insert_self _ _)) (ih fun i' hi' => h i' (Finset.mem_insert_of_mem hi'))
 
+omit [CharP F p] in
 theorem hasPBasisComponentsIn_prod_pow (ht : ∀ i, t i ∈ B) (e : ι → ℕ) : HasPBasisComponentsIn p t B (∏ i, t i ^ e i) := by
   have hp0 := hp.out.pos
   let r : ι → Fin p := fun i => ⟨e i % p, Nat.mod_lt _ hp0⟩

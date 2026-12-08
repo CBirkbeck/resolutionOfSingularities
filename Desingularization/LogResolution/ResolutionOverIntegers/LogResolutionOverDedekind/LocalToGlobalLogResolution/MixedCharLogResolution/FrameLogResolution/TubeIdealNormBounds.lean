@@ -28,6 +28,7 @@ theorem toFun_le_idealNorm {W : PointSpace k K} {J : IdealSheaf k K} {w : LocalS
   rintro t ⟨R', -, c', f, hf, rfl⟩
   exact (c'.2 f (hJ R' hf)).1
 
+omit [FaithfulSMul k K] in
 theorem toFun_prod (w : LocalSeminorm k K) {ι : Type*} (s : Finset ι) (g : ι → K) (h : ∀ i ∈ s, g i ∈ w.R) :
     w.v (∏ i ∈ s, g i) = ∏ i ∈ s, w.v (g i) := by
   classical

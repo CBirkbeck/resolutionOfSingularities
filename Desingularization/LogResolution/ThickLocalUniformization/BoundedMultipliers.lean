@@ -14,6 +14,7 @@ theorem ofComponents_add (t : Fin D → K) (a b : (Fin D → Fin p) → K) :
     ofComponents p t (fun I => a I + b I) = ofComponents p t a + ofComponents p t b := by
   simp only [ofComponents, add_pow_char, mul_add, Finset.sum_add_distrib]
 
+omit [CharP K p] in
 theorem ofComponents_const_mul (t : Fin D → K) (c : K) (a : (Fin D → Fin p) → K) :
     ofComponents p t (fun I => c * a I) = c ^ p * ofComponents p t a := by
   simp only [ofComponents, mul_pow, Finset.mul_sum]
@@ -22,12 +23,14 @@ theorem ofComponents_const_mul (t : Fin D → K) (c : K) (a : (Fin D → Fin p) 
 theorem natCast_pow_char (n : ℕ) : (n : K) ^ p = n := by
   rw [← frobenius_def, map_natCast]
 
+omit [CharP K p] in
 theorem ofComponents_eq_of_eq_zero_of_ne (t : Fin D → K) (J : Fin D → Fin p) (a : (Fin D → Fin p) → K) (h : ∀ I, I ≠ J → a I = 0) :
     ofComponents p t a = (∏ i, t i ^ (J i : ℕ)) * a J ^ p := by
   unfold ofComponents
   refine Finset.sum_eq_single J (fun I _ hI => ?_) (fun h => absurd (Finset.mem_univ _) h)
   rw [h I hI, zero_pow hp.out.ne_zero, mul_zero]
 
+omit [CharP K p] in
 theorem eq_zero_of_ofComponents_eq_zero {t : Fin D → K} (ht : IsPBasis p t) (a : (Fin D → Fin p) → K) (h : ofComponents p t a = 0) : a = 0 := by
   obtain ⟨a₀, -, hu⟩ := ht 0
   have h1 := hu a h.symm
@@ -67,6 +70,7 @@ theorem BoundedMultipliers.add {l m : (Fin D → Fin p) → K} (hl : BoundedMult
   · gcongr; exact le_self_add
   · gcongr; exact le_add_self
 
+omit [CharP K p] in
 theorem BoundedMultipliers.mul {l m : (Fin D → Fin p) → K} (hl : BoundedMultipliers p v t l) (hm : BoundedMultipliers p v t m) :
     BoundedMultipliers p v t fun I => l I * m I := by
   obtain ⟨C, hC⟩ := hl

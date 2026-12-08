@@ -50,6 +50,7 @@ theorem isPrincipalAt_of_dominates (hI : IdealSheafProperties k) (hP : Valuative
 
 variable [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isEquivalentAt_and_exists_isCenterOnModel_isPrincipalAt (hMonomializationCalculus : MonomializationCalculus k) (hI : IdealSheafProperties k) (hN : NormalizedBlowupProperties k) (hP : ValuativePointProperties k) (A : LocalizedFrame k)
     {Z Ψ I₁ I₂ : IdealSheaf k A.K} (hZ : A.IsStable Z) (hΨ : A.IsStable Ψ) (h1 : A.IsStable I₁) (h2 : A.IsStable I₂)
     (h1e : ∀ w ∈ A.F.normalizedTube, (A.IsDominatedAt Z A.oneIdeal w → A.IsEquivalentAt I₁ Z w) ∧ (A.IsDominatedAt Z Ψ w → IsPrincipalAtCenter A.F I₁ Ψ w))

@@ -88,6 +88,7 @@ end
 section
 variable {c : Ω}
 
+omit [IsUltrametricDist Ω] in
 theorem summable_norm_mul_pow_of_norm_le_one (s : ℕ → Ω) (hs : ∀ e, ‖s e‖ ≤ 1) (hc : ‖c‖ < 1) :
     Summable (fun e => ‖s e * c ^ e‖) := by
   refine Summable.of_nonneg_of_le (fun _ => norm_nonneg _) (fun e => ?_)

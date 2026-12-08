@@ -7,6 +7,7 @@ variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
 namespace IntegralClosurePowers
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_lift_localPresentation (hB : SubalgebraSpectrumProperties k) (hV : NormalVarietyProperties k) {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {μ : B.K} {N : ℕ}
     (hc : IsOneVariableCube A B i μ N) {R Rc Rx : Subalgebra k A.K} (hRloc : IsLocalSubalgebra R) (hRc : Rc ∈ A.space)
     (hdRc : Desingularization.LogRegularModels.Dominates R Rc) (hRx : Rx ∈ Desingularization.LogRegularModels.spec Rc) {R'' Rs : Subalgebra k B.K} (hR'' : R'' ∈ B.space)

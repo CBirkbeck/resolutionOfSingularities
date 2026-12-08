@@ -9,6 +9,7 @@ section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] {p : ℕ} [hp : Fact p.Prime] [CharP P p]
   {j : ℕ} (G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p j P)
 
+omit [IsUltrametricDist P] in
 lemma series_natCast_char_eq_zero : ((p : ℕ) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = 0 := by
   rw [← map_natCast (C (σ := Fin j) (R := P)), CharP.cast_eq_zero, map_zero]
 
@@ -25,10 +26,12 @@ lemma residue_natCast_char_eq_zero : ((p : ℕ) : Desingularization.Nonarchimede
 
 instance instCharPResidueFieldE : CharP (Desingularization.NonarchimedeanAnalysis.NormResidueField G.E) p := (CharP.charP_iff_prime_eq_zero hp.out).2 (residue_natCast_char_eq_zero G)
 
+omit [CharP P p] in
 lemma norm_psi_le_one_of_isIntegral {f : G.O} (hf : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) : ‖G.ψ f‖ ≤ 1 := by
   rw [G.iso]
   exact supNorm_le_one_of_isIntegral hf
 
+omit [CharP P p] in
 lemma norm_psi_algebraMap (c : P) : ‖G.ψ (algebraMap P G.O c)‖ = ‖c‖ := by
   rw [G.iso, Subalgebra.coe_algebraMap, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.algebraMap_mvPowerSeries_eq_C, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_C]
 

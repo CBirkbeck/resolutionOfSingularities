@@ -139,6 +139,7 @@ lemma isClosed_setOf_forall_eq_of_lipschitz (KK : Subfield P) (hK : IsClosed (KK
   have hpos : 0 < ‖f i ⟨y, hyK⟩ - g i ⟨y, hyK⟩‖ := norm_pos_iff.2 (sub_ne_zero.2 hne)
   exact lt_irrefl _ (key _ hpos)
 
+omit [IsUltrametricDist P] in
 lemma isClosed_setOf_forall_mem_of_lipschitz (KK : Subfield P) (hK : IsClosed (KK : Set P)) {ι : Type*} (C : Set P)
     (hC : IsClosed C) (f : ι → KK → P) (hf : ∀ i a b, ‖f i a - f i b‖ ≤ ‖(a : P) - b‖) :
     IsClosed {y : P | ∃ h : y ∈ KK, ∀ i, f i ⟨y, h⟩ ∈ C} := by

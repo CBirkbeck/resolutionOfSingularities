@@ -32,6 +32,7 @@ theorem shiftAction_zero (H : ShiftHypotheses C j r u) (hP : IsPointOverValuatio
   refine (eq_shiftAction_of_isShiftFixingGenerator H hP (by simp) ⟨⟨fun f _ => by simp, fun i f _ => ?_⟩, rfl⟩).symm
   simp
 
+omit [IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ)] in
 theorem norm_add_le_one {s t : Desingularization.AbsorbingWords.RealHahnSeries κ} (hs : ‖s‖ ≤ 1) (ht : ‖t‖ ≤ 1) : ‖s + t‖ ≤ 1 :=
   (IsUltrametricDist.norm_add_le_max _ _).trans (max_le hs ht)
 

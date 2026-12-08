@@ -10,6 +10,7 @@ variable {k : Type u} [Field k] {L P : Type u} [Field L] [Algebra k L] [NormedFi
   [IsUltrametricDist P] [Algebra k P] {σ : Type} [Fintype σ] [DecidableEq σ]
   {B : IntermediateField k L} {y : σ → L} {η : L →ₐ[k] P} {Ψ : L →ₐ[k] MvPowerSeries σ P}
 
+omit [IsUltrametricDist P] in
 lemma jacobianAtOrigin_map {Q : Type u} [NormedField Q] (i : P →+* Q) (F : σ → MvPowerSeries σ P) :
     Desingularization.LogResolution.FiberSystems.jacobianAtOrigin (fun a => map i (F a)) = i (Desingularization.LogResolution.FiberSystems.jacobianAtOrigin F) := by
   unfold Desingularization.LogResolution.FiberSystems.jacobianAtOrigin
@@ -36,6 +37,7 @@ theorem exists_isFiberSystem_map (hf : IsFiberSystem B y η Ψ) (Q : Type u) [No
     rw [hτe h, AlgHom.comp_apply, mapAlgHom_apply]
     congr 1
 
+omit [IsUltrametricDist P] in
 theorem isFiberSystem_of_isRelativePBasis {p : ℕ} [Fact p.Prime] [CharP k p] (hf : IsFiberSystem B y η Ψ) {y' : σ → L}
     (hrel' : IsRelativePBasis B y') : IsFiberSystem B y' η Ψ := by
   refine ⟨hf.ctr, ?_, hf.univ⟩

@@ -12,9 +12,11 @@ variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos 
 section
 variable {K : Type u} [Field K] [Algebra k K]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isOpenIn_self (hL : CommutativeAlgebraHypotheses k) {W : BirationalSpace k K} (h : IsNormalSeparatedVariety W) : IsOpenIn W W :=
   ⟨subset_rfl, fun _ hR => hL.var.pt h hR⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isPoint_of_mem (hL : CommutativeAlgebraHypotheses k) {W : BirationalSpace k K} (h : IsNormalSeparatedVariety W) {R : Subalgebra k K} (hR : R ∈ W) : IsPoint R := by
   obtain ⟨A, hA, hRA, -⟩ := hL.var.pt h hR
   exact ⟨A, hA, hRA⟩
@@ -23,6 +25,7 @@ theorem isPoint_of_mem_normalizedBlowup (hL : CommutativeAlgebraHypotheses k) {W
     {R : Subalgebra k K} (hR : R ∈ normalizedBlowup W J) : IsPoint R :=
   isPoint_of_mem hL (hL.normalizedBlowup.var h hJ).1 hR
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isIntegral_of_le (hL : CommutativeAlgebraHypotheses k) {A B : Subalgebra k K} (h : A ≤ B) {z : K} (hz : IsIntegral A z) : IsIntegral B z := by
   rw [hL.base.normal_val] at hz ⊢
   exact fun O hO hBO => hz O hO (h.trans hBO)
@@ -33,6 +36,7 @@ theorem normalization_le (hL : CommutativeAlgebraHypotheses k) {A R : Subalgebra
   intro z hz
   exact hR z (isIntegral_of_le hL h hz)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem le_normalization (A : Subalgebra k K) : A ≤ GlobalPresentations.normalization A := by
   intro z hz
   unfold GlobalPresentations.normalization
@@ -44,11 +48,13 @@ theorem normalization_mono (hL : CommutativeAlgebraHypotheses k) {A B : Subalgeb
   unfold GlobalPresentations.normalization
   exact Algebra.adjoin_mono fun z hz => isIntegral_of_le hL h hz
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isUnitIn_of_pos {w : SeminormPoint k K} {f : K} (hf : f ∈ w.R) (h : 0 < w.v f) : IsUnitIn w.R f := by
   by_contra hn
   have := (w.supp f hf).2 hn
   linarith
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem toFun_le_one_of_hasCenter {w : SeminormPoint k K} {R : Subalgebra k K} (hc : w.HasCenterOn R) {f : K} (hf : f ∈ R) : w.v f ≤ 1 :=
   (hc.2 f hf).1
 
@@ -60,6 +66,7 @@ theorem idealNorm_spec_of_eq_spanIn (hL : CommutativeAlgebraHypotheses k) {F : T
     0 < idealNorm F.X J w ∧ (∃ g ∈ T, idealNorm F.X J w = w.v g) ∧ ∀ f ∈ J R, w.v f ≤ idealNorm F.X J w :=
   ⟨hL.model.pos (hL.model.self F).1 (isOpenIn_self hL F.var) hJ.1 hJ.2.2 hw, hL.valuation_point.norm F.var hR hc hT hTne hTR hJT⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem pullback_eq_spanIn_singleton (hL : CommutativeAlgebraHypotheses k) {F : TorusVarietyWithBoundary k K j} {R₁ : Subalgebra k K} (hR₁ : R₁ ∈ F.X) {p : K}
     (hp : F.π R₁ = spanIn R₁ {p}) {S : Subalgebra k K} (hS : IsLocalSubalgebra S) (hd : Dominates S R₁) :
     pullback F.X F.π S = spanIn S {p} := by

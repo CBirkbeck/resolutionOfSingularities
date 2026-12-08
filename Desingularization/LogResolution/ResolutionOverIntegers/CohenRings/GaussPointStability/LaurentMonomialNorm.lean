@@ -12,6 +12,7 @@ section
 variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] [Field K'] [Algebra k K']
   [FaithfulSMul k K'] [Algebra K K'] [IsScalarTower k K K']
 
+omit [FaithfulSMul k K] [Algebra k K'] [FaithfulSMul k K'] [IsScalarTower k K K'] in
 theorem isLaurentMonomial_apply {p : ℕ} {π : IdealSheaf k K} {U : PointSpace k K} (c : ZariskiChart p π U) {l : ℕ} (v : Fin l → K') (i : Fin l) :
     IsLaurentMonomial c v (v i) := by
   refine ⟨0, Pi.single i 1, fun _ _ => rfl, ?_⟩

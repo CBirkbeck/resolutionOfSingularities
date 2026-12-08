@@ -19,6 +19,7 @@ noncomputable def reducedRelations : Set (MvPolynomial (Fin Z.F.m)
     ((simpleRootSetup Z θ g hm hg1 hg0 hgd).intermediateResidueField (perfectSubfield_le_baseClosureAdjoinRoot Z θ g hm hg1 hg0 hgd K1 hK1))) :=
   MvPolynomial.map (residueFieldEquiv Z θ g hm hg1 hg0 hgd K1 hK1 : Desingularization.NonarchimedeanAnalysis.NormResidueField K1 →+* _) '' initialReductions (frameMatrix hM') (relations Z K1)
 
+omit [Fact (Nat.Prime p)] [CompleteSpace KK] [CharP KK p] in
 theorem det_frameMatrix_ne_zero : (frameMatrix hM').det ≠ 0 := by
   refine det_ne_zero_of_lowerTriangular _ (fun a l h => Subtype.ext (hM'.2.1 a l h)) fun a h => ?_
   have e := congrArg Subtype.val h

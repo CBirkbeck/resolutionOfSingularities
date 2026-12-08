@@ -7,6 +7,7 @@ universe u
 section
 variable {Λ : Type u} [CommRing Λ] {K : Type u} [Field K] [Algebra Λ K] [FaithfulSMul Λ K]
 
+omit [FaithfulSMul Λ K] in
 theorem spanIn_top_eq_univ {S : Set K} (h : (1 : K) ∈ spanIn (⊤ : Subalgebra Λ K) S) :
     spanIn (⊤ : Subalgebra Λ K) S = Set.univ := by
   refine Set.eq_univ_of_forall fun w => ?_
@@ -14,6 +15,7 @@ theorem spanIn_top_eq_univ {S : Set K} (h : (1 : K) ∈ spanIn (⊤ : Subalgebra
   have e : (⟨w, trivial⟩ : (⊤ : Subalgebra Λ K)) • (1 : K) = w := by show w * 1 = w; exact mul_one w
   rw [e] at this; exact this
 
+omit [FaithfulSMul Λ K] in
 theorem one_mem_spanIn_top_of_ne_zero {S : Set K} {z : K} (hz : z ∈ S) (h0 : z ≠ 0) :
     (1 : K) ∈ spanIn (⊤ : Subalgebra Λ K) S := by
   have := (Submodule.span (⊤ : Subalgebra Λ K) S).smul_mem (⟨z⁻¹, trivial⟩ : (⊤ : Subalgebra Λ K))
@@ -30,6 +32,7 @@ theorem nonUnitsIn_top : nonUnitsIn (⊤ : Subalgebra Λ K) = spanIn (⊤ : Suba
   · intro hf; by_contra h; exact hf.2 (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.isUnitIn_top h)
   · rintro rfl; exact ⟨trivial, fun h => h.2.1 rfl⟩
 
+omit [FaithfulSMul Λ K] in
 theorem ringKrullDim_top : ringKrullDim (⊤ : Subalgebra Λ K) = ((0 : ℕ) : WithBot ℕ∞) := by
   rw [ringKrullDim_eq_of_ringEquiv (Subalgebra.topEquiv (R := Λ) (A := K)).toRingEquiv,
     ringKrullDim_eq_zero_of_field]; rfl

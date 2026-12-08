@@ -7,9 +7,12 @@ namespace Desingularization.SemistableReduction.UniversalPolydiscs.AdmissibleSub
 section
 variable {p j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] (G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p j P)
 
+omit [IsUltrametricDist P] in
 lemma mem_of_isBounded {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) : f ∈ G.O := (G.O_eq f).2 hf
+omit [IsUltrametricDist P] in
 lemma isBounded_coe (g : G.O) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := (G.O_eq _).1 g.2
 
+omit [IsUltrametricDist P] in
 lemma pderiv_X (b m : Fin j) : Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b (X m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = if b = m then 1 else 0 := by
   classical
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.formalPartialDeriv_eq_pderiv, MvPowerSeries.pderiv_X]; split_ifs <;> simp_all

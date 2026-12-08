@@ -47,6 +47,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
 
 variable {Λ : Type u} [CommRing Λ] [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ]
 
+omit [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.LogLattice.exists_radiusTorsorChart_point_over_mem_spec (hb : ChartAxioms Λ) (hv : VarietyProperties Λ) (hm : ModelProperties Λ) (hk : KrullDomainProperty Λ) (hI : IdealSheafProperties Λ) (hN : NormalizedBlowupProperties Λ)
     {K K₂ : Type u} [Field K] [Algebra Λ K] [FaithfulSMul Λ K] [Field K₂] [Algebra Λ K₂] [FaithfulSMul Λ K₂]
     [Algebra K K₂] [IsScalarTower Λ K K₂] {j : ℕ} {F : EquivariantBoundaryVariety Λ K j} {F₂ : EquivariantBoundaryVariety Λ K₂ (j + 1)}
@@ -73,6 +74,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   have heq := hv.dom_eq hVvar (hD.2.2.1 hRA) hz hloc hd1 hW'z
   exact ⟨R₀, A, m₁, m₂, hdom, hD, hR₀s, heq, heq ▸ hRA⟩
 
+omit [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.LogLattice.exists_isUnitIn_pow_mul_eq_boundaryMonomial {K K₂ : Type u} [Field K] [Algebra Λ K] [Field K₂] [Algebra Λ K₂]
     [Algebra K K₂] [IsScalarTower Λ K K₂] {j : ℕ} {F : EquivariantBoundaryVariety Λ K j} {V : PointSpace Λ K} {T : K₂} {r₀ : ℕ} {p : ℕ}
     {z A : Subalgebra Λ K} {R₀ R' : Subalgebra Λ K₂} {m₁ m₂ : K}

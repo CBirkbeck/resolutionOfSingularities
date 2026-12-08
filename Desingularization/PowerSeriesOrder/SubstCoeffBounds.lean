@@ -142,6 +142,7 @@ lemma coeff_subst_of_degree_eq_one (A : ι → MvPowerSeries σ R) (hA : ∀ i, 
       rw [Finsupp.prod_zero_index, coeff_one, ite_eq_right hJ0, smul_zero]
     · rw [hasOrderAtLeast_prod_pow A hA I J (by omega), smul_zero]
 
+omit [DecidableEq ι] [DecidableEq σ] in
 lemma coeff_subst_sub_coeff_subst (A B : ι → MvPowerSeries σ R) (hA : ∀ i, constantCoeff (A i) = 0)
     (hB : ∀ i, constantCoeff (B i) = 0) (f : MvPowerSeries ι R) (J : σ →₀ ℕ) :
     coeff J (subst A f) - coeff J (subst B f) =
@@ -200,6 +201,7 @@ lemma norm_coeff_mul_le_one {f g : MvPowerSeries σ Q} (hf : ∀ I, ‖coeff I f
   rw [norm_mul]
   exact mul_le_one₀ (hf _) (norm_nonneg _) (hg _)
 
+omit [IsUltrametricDist Q] in
 lemma norm_coeff_one_le_one : ∀ I, ‖coeff I (1 : MvPowerSeries σ Q)‖ ≤ 1 := by
   intro I; rw [coeff_one]; split_ifs <;> simp
 

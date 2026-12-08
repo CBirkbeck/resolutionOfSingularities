@@ -31,6 +31,7 @@ def _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.DivisorVarietyLocalization.isOpenSubspace_blowupSpace_self (hFrobeniusLiftBase : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase Λ p κ red s t φ) (hFN : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FiniteNormalization Λ) (D : DivisorConstructionData.{u} Λ p e t) : IsOpenSubspace D.blowupSpace D.blowupSpace :=
   ⟨subset_rfl, fun _ hR => Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.VarietyProperties.exists_chart_mem_spec_subset (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.DivisorVariety.isNormalVariety_blowupSpace hFrobeniusLiftBase hFN D) hR⟩
 
+omit [IsDomain Λ] [IsNoetherianRing Λ] [CharZero Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.DivisorVarietyLocalization.blowupSpace_liesOver (hFrobeniusLiftBase : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase Λ p κ red s t φ) (hFN : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FiniteNormalization Λ) (D : DivisorConstructionData.{u} Λ p e t) : LiesOver D.blowupSpace D.Hp.F.X :=
   ((Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.normalizedBlowupProperties Λ hFrobeniusLiftBase hFN).var D.Hp.F.var D.q.1).2.1.1
 
@@ -40,15 +41,18 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.DivisorVarietyLocalization.pullbackBoundaryIdeal_subset (hFrobeniusLiftBase : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase Λ p κ red s t φ) (hFN : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FiniteNormalization Λ) (D : DivisorConstructionData.{u} Λ p e t) {R : Subalgebra Λ D.Hp.K} (hR : R ∈ D.blowupSpace) : pullbackBoundaryIdeal D R ⊆ R :=
   ((Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.idealSheafProperties Λ hFrobeniusLiftBase).at_pt (isOpenSubspace_blowupSpace_self hFrobeniusLiftBase hFN D) (isCoherentIdeal_pullbackBoundaryIdeal hFrobeniusLiftBase hFN D) hR).1
 
+omit [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.DivisorVarietyLocalization.imageOfSet_finite {L L' : Type u} [Field L] [Algebra Λ L] [Field L'] [Algebra Λ L'] (η : Subalgebra Λ L)
     (ρ : η →ₐ[Λ] L') {S : Set L} (hS : S.Finite) : (imageOfSet η ρ S).Finite :=
   (hS.preimage Subtype.val_injective.injOn).image _
 
+omit [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.DivisorVarietyLocalization.imageOfSet_subset_imageInResidueField {L L' : Type u} [Field L] [Algebra Λ L] [Field L'] [Algebra Λ L'] (η : Subalgebra Λ L)
     (ρ : η →ₐ[Λ] L') {S : Set L} {R : Subalgebra Λ L} (hS : S ⊆ R) : imageOfSet η ρ S ⊆ imageInResidueField η ρ R := by
   rintro _ ⟨x, hx, rfl⟩
   exact Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.DivisorVariety.residue_mem_imageInResidueField η ρ (hS hx)
 
+omit [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.DivisorVarietyLocalization.residue_mem_spanIn_imageOfSet {L L' : Type u} [Field L] [Algebra Λ L] [Field L'] [Algebra Λ L'] (η : Subalgebra Λ L)
     (ρ : η →ₐ[Λ] L') {R : Subalgebra Λ L} (hR : R ≤ η) {S : Set L} (hS : S ⊆ R) {x : η}
     (hx : (x : L) ∈ spanIn R S) : ρ x ∈ spanIn (imageInResidueField η ρ R) (imageOfSet η ρ S) := by

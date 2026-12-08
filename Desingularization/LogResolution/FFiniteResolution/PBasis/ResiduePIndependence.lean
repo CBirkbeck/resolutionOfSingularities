@@ -432,6 +432,7 @@ variable {p R}
 
 def toFrobeniusModule (x : R) : FrobeniusModule p R := x
 
+omit [ExpChar R p] in
 theorem toFrobeniusModule_add (x y : R) : (toFrobeniusModule (x + y) : FrobeniusModule p R) = toFrobeniusModule x + toFrobeniusModule y := rfl
 
 theorem toFrobeniusModule_sum {ι : Type*} (s : Finset ι) (f : ι → R) : (toFrobeniusModule (∑ i ∈ s, f i) : FrobeniusModule p R) = ∑ i ∈ s, toFrobeniusModule (f i) := by
@@ -444,6 +445,7 @@ theorem smul_toFrobeniusModule (c x : R) : c • (toFrobeniusModule x : Frobeniu
   show frobenius R p c * x = c ^ p * x
   rw [frobenius_def]
 
+omit [CommRing R] [ExpChar R p] in
 theorem eq_of_toFrobeniusModule_eq {x y : R} (h : (toFrobeniusModule x : FrobeniusModule p R) = toFrobeniusModule y) : x = y := h
 
 end

@@ -10,6 +10,7 @@ variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteS
 
 noncomputable def translation : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P := fun m => X m + if m = a then C π else 0
 
+omit [CompleteSpace P] in
 lemma isAdmissible_translation (hπ : ‖π‖ ≤ 1) : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst ‖π‖ (translation a π) := fun m => by
   refine ⟨fun I => ?_, ?_⟩
   · unfold translation

@@ -17,6 +17,7 @@ def IsUniformLimitOfPolynomials (F : Ω → Ω) : Prop :=
 
 variable {R s₀}
 
+omit [IsUltrametricDist Ω] in
 theorem coeffsMem_iff_mem_lifts {p : Polynomial Ω} : CoeffsMem R p ↔ p ∈ Polynomial.lifts (R.val : R →+* Ω) := by
   rw [Polynomial.lifts_iff_coeff_lifts]
   exact ⟨fun h n => ⟨⟨_, h n⟩, rfl⟩, fun h n => by obtain ⟨c, hc⟩ := h n; rw [← hc]; exact c.2⟩
@@ -27,14 +28,17 @@ theorem CoeffsMem.add {p q : Polynomial Ω} (hp : CoeffsMem R p) (hq : CoeffsMem
 theorem CoeffsMem.mul {p q : Polynomial Ω} (hp : CoeffsMem R p) (hq : CoeffsMem R q) : CoeffsMem R (p * q) :=
   coeffsMem_iff_mem_lifts.2 (mul_mem (coeffsMem_iff_mem_lifts.1 hp) (coeffsMem_iff_mem_lifts.1 hq))
 
+omit [IsUltrametricDist Ω] in
 theorem CoeffsMem.neg {p : Polynomial Ω} (hp : CoeffsMem R p) : CoeffsMem R (-p) := fun i => by
   rw [coeff_neg]; exact neg_mem (hp i)
 
+omit [IsUltrametricDist Ω] in
 theorem coeffsMem_C {c : Ω} (hc : c ∈ R) : CoeffsMem R (C c) := fun i => by
   rw [coeff_C]; split_ifs
   · exact hc
   · exact zero_mem _
 
+omit [IsUltrametricDist Ω] in
 theorem coeffsMem_X : CoeffsMem R (X : Polynomial Ω) := fun i => by
   rw [coeff_X]; split_ifs
   · exact one_mem _
@@ -98,6 +102,7 @@ theorem isUniformLimitOfPolynomials_of_forall_approx {F : Ω → Ω} (h : ∀ ε
   rw [← sub_add_sub_cancel _ (G b)]
   exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le (hFG b hb) (hp' b hb))
 
+omit [IsUltrametricDist Ω] in
 theorem isUniformLimitOfPolynomials_congr {F G : Ω → Ω} (hF : IsUniformLimitOfPolynomials R s₀ F) (h : ∀ b, ‖b‖ ≤ s₀ → G b = F b) :
     IsUniformLimitOfPolynomials R s₀ G := fun ε hε => by
   obtain ⟨p, hp, hp'⟩ := hF ε hε

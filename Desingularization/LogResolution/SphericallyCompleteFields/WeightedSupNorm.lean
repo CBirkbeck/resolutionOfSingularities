@@ -37,17 +37,21 @@ variable {p : ℕ} [hp : Fact p.Prime] {Ω : Type u} [NormedField Ω] [IsUltrame
   {n : ℕ} {r : ℝ} {O : Subring (MvPowerSeries (Fin n) Ω)}
   {H : Type u} [NormedField H] [IsUltrametricDist H] [CharP H p] (ψ : O →+* H)
 
+omit [IsUltrametricDist Ω] in
 lemma X_mem (hO : ∀ f, f ∈ O ↔ Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (s : Fin n) : (X s : MvPowerSeries (Fin n) Ω) ∈ O :=
   (hO _).2 (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X s)
 
+omit [CharP Ω p] in
 lemma monomial_reducedExponent_mem (hO : ∀ f, f ∈ O ↔ Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (J : Fin n → Fin p) :
     monomial (Desingularization.PowerSeriesHomomorphisms.WeightedSupNorm.reducedExponent J) (1 : Ω) ∈ O := (hO _).2 (Desingularization.PowerSeriesHomomorphisms.WeightedSupNorm.hasBoundedCoeffs_monomial _)
 
+omit [IsUltrametricDist Ω] [CharP Ω p] in
 lemma monomial_reducedExponent_eq_prod (J : Fin n → Fin p) :
     monomial (Desingularization.PowerSeriesHomomorphisms.WeightedSupNorm.reducedExponent J) (1 : Ω) = ∏ s, (X s : MvPowerSeries (Fin n) Ω) ^ (J s : ℕ) := by
   rw [monomial_one_eq, Finsupp.prod_fintype _ _ (fun _ => pow_zero _)]
   simp [Desingularization.PowerSeriesHomomorphisms.WeightedSupNorm.reducedExponent_apply]
 
+omit [IsUltrametricDist H] [CharP H p] in
 lemma apply_monomial_reducedExponent_eq_prod (hO : ∀ f, f ∈ O ↔ Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (J : Fin n → Fin p) :
     ψ ⟨monomial (Desingularization.PowerSeriesHomomorphisms.WeightedSupNorm.reducedExponent J) (1 : Ω), monomial_reducedExponent_mem hO J⟩ = ∏ s, ψ ⟨X s, X_mem hO s⟩ ^ (J s : ℕ) := by
   have : (⟨monomial (Desingularization.PowerSeriesHomomorphisms.WeightedSupNorm.reducedExponent J) (1 : Ω), monomial_reducedExponent_mem hO J⟩ : O) = ∏ s, (⟨X s, X_mem hO s⟩ : O) ^ (J s : ℕ) := by

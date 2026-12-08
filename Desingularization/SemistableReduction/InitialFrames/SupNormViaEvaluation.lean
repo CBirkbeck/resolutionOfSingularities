@@ -10,6 +10,7 @@ section
 variable {k : Type u} [Field k] {Q : Type u} [NormedField Q] [IsUltrametricDist Q] [Algebra k Q]
   {σ : Type} [LinearOrder σ] [Fintype σ]
 
+omit [LinearOrder σ] in
 theorem exists_norm_evalAt_gt_of_lt_supN (hQ : Desingularization.NonarchimedeanAnalysis.IsLargeValuedField k Q) {F : MvPowerSeries σ Q} (hF : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs F) {c : ℝ}
     (hc : c < Desingularization.NonarchimedeanAnalysis.supNorm F) : ∃ b : σ → Q, (∀ m, ‖b m‖ < 1) ∧ c < ‖Desingularization.NonarchimedeanAnalysis.evalTsum b F‖ := by
   haveI := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete hQ.sph
@@ -59,6 +60,7 @@ lemma isBdd_subst_map {τ : Fin n → Desingularization.NonarchimedeanAnalysis.P
   exact ⟨C, Desingularization.FiniteGeneration.SubstitutionOrder.norm_coeff_subst_le τ (fun m => (hτ.1 m).1) hτ0 (fun I => by
     rw [coeff_map]; exact (hg (coeff I f)).trans_le (hC I))⟩
 
+omit [IsUltrametricDist Q] in
 lemma isBdd_map_of_isIsometric (g : Q ≃ₐ[k] Q) (hg : IsIsometric g) {σ : Type} {f : MvPowerSeries σ Q} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) :
     Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (map (g : Q →+* Q) f) := by
   obtain ⟨C, hC⟩ := hf

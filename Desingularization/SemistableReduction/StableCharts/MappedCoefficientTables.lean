@@ -12,6 +12,7 @@ variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDis
 variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : Fin n → IsometricFamily K a}
   {ℓA : Fin nA → HenselianPointAction k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTowerData p K a FF ℓA} {Y : PushedValuation X}
 
+omit [IsUltrametricDist Ω] in
 theorem evalAdditiveSystem_map_algEquiv (h : Ω ≃ₐ[k] Ω) {e : ℕ} (ψ : Fin e ⊕ Fin e → Polynomial Ω) (c : Ω → Ω)
     (s s' : Fin e → Ω) :
     evalAdditiveSystem p ψ (fun z => h (c z)) (fun i => h (s i)) (fun i => h (s' i)) = h (evalAdditiveSystem p ψ c s s') := by
@@ -37,6 +38,7 @@ theorem evalAdditiveSystem_additiveSystem_eq_mappedCoeffTable (t : Fin n) (c : �
 open Classical in
 noncomputable def extendByZero {S : Subalgebra k Ω} (π : S →ₐ[k] Ω) : Ω → Ω := fun z => if h : z ∈ S then π ⟨z, h⟩ else 0
 
+omit [IsUltrametricDist Ω] in
 theorem extendByZero_apply_coe {S : Subalgebra k Ω} (π : S →ₐ[k] Ω) (f : S) : extendByZero π f = π f := by
   classical
   unfold extendByZero; rw [dite_eq_left f.2]
@@ -83,6 +85,7 @@ theorem autPoint_symm_autPoint (Z : LaterGaussExtension Y) (g : Ω ≃ₐ[k] Ω)
       exact g.symm_apply_apply _)
     (funext fun i => g.symm_apply_apply (P.2 i))
 
+omit [IsUltrametricDist Ω] in
 theorem isCentredPoint_algEquiv_comp {S : Subalgebra k Ω} {r : ℕ} {x : Fin r → Ω} {π : S →ₐ[k] Ω} (h : IsCentredPoint S x π)
     (j : Ω ≃ₐ[k] Ω) (hj : ∀ z, ‖j z‖ = ‖z‖) : IsCentredPoint S x ((j : Ω →ₐ[k] Ω).comp π) := by
   refine ⟨fun f => ?_, fun i f hf => ?_⟩

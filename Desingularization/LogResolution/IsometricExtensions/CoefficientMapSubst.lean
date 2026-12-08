@@ -45,6 +45,7 @@ variable {k : Type u} [Field k] {L P : Type u} [Field L] [Algebra k L] [NormedFi
 
 variable [IsUltrametricDist P]
 
+omit [IsUltrametricDist P] in
 theorem coeffNormLeOne_of_contracting {σ σ' : Type} [Fintype σ] (Ψ : L →ₐ[k] MvPowerSeries σ P) (η : L →ₐ[k] P)
     (Q : Type u) [NormedField Q] [IsUltrametricDist Q] [Algebra k Q] (i : P →ₐ[k] Q)
     (hi : Desingularization.LogResolution.FiberSystems.IsIsometric i) (ρ : σ → MvPowerSeries σ' Q) (hρ : ∀ m, HasOrderAtLeast 1 (ρ m))

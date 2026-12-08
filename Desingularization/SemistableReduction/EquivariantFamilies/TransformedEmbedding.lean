@@ -46,6 +46,7 @@ variable {I : Type*} {E : I → Type*} [∀ i, NormedField (E i)] [∀ i, IsUltr
   [∀ i, Algebra k (E i)] {T : ∀ i, Desingularization.AbsorbingWords.GaussFamily k (E i) (normAbsoluteValue K) N} {n : ℕ}
   {S : Desingularization.AbsorbingWords.MoveSystem k κ (Desingularization.AbsorbingWords.isometricAut k (Desingularization.AbsorbingWords.RealHahnSeries κ)) (Desingularization.AbsorbingWords.PointClassOver k κ (normAbsoluteValue K)) (Desingularization.AbsorbingWords.GradedEmbedding k κ (normAbsoluteValue K)) I N n}
 
+omit [∀ i, IsUltrametricDist (E i)] in
 theorem defField_index_mkPointClassOver_eq (hC : IsAttachedSystem T S) (Q : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ) (hQ : Q ∈ Desingularization.AbsorbingWords.pointsOver k κ (normAbsoluteValue K)) :
     S.L (S.xi (Desingularization.AbsorbingWords.mkPointClassOver Q hQ)) = Desingularization.AbsorbingWords.GaussPointIsometries.residueIntermediateField Q := SetLike.ext' (hC.2.1 Q hQ)
 
@@ -63,6 +64,7 @@ theorem move_mkPointClassOver_of_isTransformedEmbedding (hC : IsAttachedSystem T
   rw [h2]
   exact mkPointClassOver_eq_of_isNear _ _ (Desingularization.AbsorbingWords.GaussPointIsometries.isNear_of_isTransformedEmbedding h1 h (Desingularization.AbsorbingWords.IsNear.refl Q) fun _ => rfl)
 
+omit [∀ i, IsUltrametricDist (E i)] in
 theorem exists_isTransformedEmbedding_move_eq (hC : IsAttachedSystem T S) (i : I) (b : Bool) {A : Fin N → Desingularization.AbsorbingWords.RealHahnSeries κ} (hA : ∀ j, ‖A j‖ ≤ 1)
     {Q : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ} (hQ : Q ∈ Desingularization.AbsorbingWords.pointsOver k κ (normAbsoluteValue K)) (hL : S.IsLegal (Desingularization.AbsorbingWords.mkPointClassOver Q hQ) (fun j => (A j).coeff 0)) :
     ∃ Q' hQ', (T i).IsTransformedEmbedding b A Q Q' ∧ S.mv (i, b) (fun j => (A j).coeff 0) (Desingularization.AbsorbingWords.mkPointClassOver Q hQ) = Desingularization.AbsorbingWords.mkPointClassOver Q' hQ' :=

@@ -66,6 +66,7 @@ theorem isNearSubalgebra_div {R : Subalgebra k Ω} (hloc : ∀ f ∈ R, ‖f‖ 
   · rw [norm_mul, norm_sub_rev]
     exact lt_of_le_of_lt (mul_le_of_le_one_left (norm_nonneg _) ha1) hyc
 
+omit [IsUltrametricDist Ω] in
 theorem norm_map_eq_one_of_isUnit {T : Type*} [CommRing T] (χ : T →+* Ω) (hχ : ∀ e, ‖χ e‖ ≤ 1) {u : T} (hu : IsUnit u) :
     ‖χ u‖ = 1 := by
   obtain ⟨v, hv⟩ := hu.exists_right_inv

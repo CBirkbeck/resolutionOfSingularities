@@ -19,9 +19,11 @@ lemma hasIntegralCoeffs_hasseDeriv (I : Fin j →₀ ℕ) {f : Desingularization
   refine mul_le_one₀ ?_ (norm_nonneg _) (hf _)
   exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun _ _ => IsUltrametricDist.norm_natCast_le_one P _
 
+omit [IsUltrametricDist P] in
 lemma hasIntegralCoeffs_X (b : Fin j) : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (X b : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := fun J => by
   rw [coeff_X]; split_ifs <;> simp
 
+omit [IsUltrametricDist P] in
 lemma hasIntegralCoeffs_C {c : P} (hc : ‖c‖ ≤ 1) : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (C c : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := fun J => by
   rw [coeff_C]; split_ifs <;> simp [hc]
 
@@ -32,10 +34,13 @@ lemma hasIntegralCoeffs_artinSchreierSubst {p : ℕ} (a : Fin j) {π : P} (hπ :
     rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) hπ.le
   · exact hasIntegralCoeffs_X b
 
+omit [IsUltrametricDist P] in
 lemma hasBoundedCoeffs_of_hasIntegralCoeffs {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs f) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f := ⟨1, hf⟩
 
+omit [IsUltrametricDist P] in
 lemma supNorm_le_one_of_hasIntegralCoeffs {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs f) : Desingularization.NonarchimedeanAnalysis.supNorm f ≤ 1 := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le zero_le_one hf
 
+omit [IsUltrametricDist P] in
 lemma hasseDeriv_single_one (b : Fin j) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : hasseDeriv (Finsupp.single b 1) f = Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b f := by
   ext J
   rw [coeff_hasseDeriv, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_formalPartialDeriv, Finset.prod_eq_single b]
@@ -83,6 +88,7 @@ theorem taylorSubConst_subst_subst_artinSchreierSubst {w : Fin j → Desingulari
   rw [e0, taylor_subst (constantCoeff_artinSchreierComp hw0 a π), e1, ← subst_comp_subst_apply hN hD, taylorRemainderAt, subst_sub hN, subst_C,
     subst_sub hD, subst_C]
 
+omit [IsUltrametricDist P] in
 lemma coeff_taylorSubConst (w : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (m : Fin j) (I : Fin j →₀ ℕ) :
     coeff I (taylorSubConst w m) = hasseDeriv I (w m) - if I = 0 then w m else 0 := by
   rw [taylorSubConst, map_sub, coeff_taylor, coeff_C]
@@ -102,6 +108,7 @@ variable (p) in
 noncomputable def artinSchreierOverSubring (a : Fin j) (π : P) : Fin j → MvPowerSeries (Fin j) O :=
   fun b => if b = a then X b ^ p - C (algebraMap P O (π ^ (p - 1))) * X b else X b
 
+omit [CharP P p] in
 lemma map_inclusionHom_artinSchreierOverSubring (a : Fin j) (π : P) (b : Fin j) : map (inclusionHom O) (artinSchreierOverSubring O p a π b) = artinSchreierIterated p a π b := by
   unfold artinSchreierOverSubring artinSchreierIterated; split_ifs <;> simp [map_sub, map_pow, map_mul, map_X, map_C, inclusionHom_apply, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.algebraMap_mvPowerSeries_eq_C]
 

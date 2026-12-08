@@ -11,6 +11,7 @@ variable {k κ : Type*} [Field k] [Field κ] [Algebra k κ] {B : Set κ} {N m : 
 
 def blockCoordinateRange {J : Type*} (α : J → Fin N → κ) : Set κ := range fun x : J × Fin N => α x.1 x.2
 
+omit [Field κ] in
 theorem mem_blockCoordinateRange {J : Type*} (α : J → Fin N → κ) (i : J) (j : Fin N) : α i j ∈ blockCoordinateRange α :=
   ⟨(i, j), rfl⟩
 

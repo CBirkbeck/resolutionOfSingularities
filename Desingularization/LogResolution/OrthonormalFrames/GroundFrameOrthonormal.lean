@@ -14,6 +14,7 @@ theorem isOrthonormalFrame_fFiniteGroundFrame : IsOrthonormalFrame p (fFiniteGro
   refine ⟨basis_zero F, F.x_le, fun b l => ?_⟩
   exact F.orth (fun a => (b a : P)) (fun a => (b a).2) l
 
+omit [Fact (Nat.Prime p)] [CharP P p] in
 theorem adjoinRangeClosure_subset : adjoinRangeClosure T.K'.subtype F.x ⊆ T.toUltrametricSetting.adjoinRangeClosure := by
   unfold adjoinRangeClosure UltrametricSetting.adjoinRangeClosure
   refine closure_mono ?_
@@ -44,6 +45,7 @@ theorem exists_isRestricted_evalMap_eq_of_mem : ∀ y ∈ adjoinRangeClosure T.K
     rw [hmap]
     exact hcy
 
+omit [Fact (Nat.Prime p)] [CharP P p] in
 theorem sphericallyComplete_top : Desingularization.AbsorbingWords.SphericallyComplete (⊤ : Subfield T.K') := by
   intro S hS hmeet
   let f : (⊤ : Subfield T.K') × ℝ → T.K' × ℝ := fun a => ((a.1 : T.K'), a.2)

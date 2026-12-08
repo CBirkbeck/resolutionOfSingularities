@@ -14,6 +14,7 @@ lemma prod_monomial {τ ι : Type} (s : Finset ι) (m : ι → (τ →₀ ℕ)) 
   | insert i s hi ih =>
     rw [Finset.prod_insert hi, Finset.prod_insert hi, Finset.sum_insert hi, ih, monomial_mul_monomial]
 
+omit [Fintype σ] [DecidableEq σ] in
 lemma X_inl_add_X_inr_pow (s : σ) (n : ℕ) :
     (X (Sum.inl s) + X (Sum.inr s) : MvPowerSeries (σ ⊕ σ) R) ^ n =
       ∑ k ∈ Finset.range (n + 1),
@@ -82,6 +83,7 @@ lemma coeff_prod_X_inl_add_X_inr_pow (d : σ →₀ ℕ) (e : σ ⊕ σ →₀ �
     simp only [Finsupp.coe_add, Pi.add_apply, inlPart_apply, inrPart_apply]
     omega
 
+omit [DecidableEq σ] in
 lemma hasSubst_X_inl_add_X_inr :
     HasSubst (fun s : σ => (X (Sum.inl s) + X (Sum.inr s) : MvPowerSeries (σ ⊕ σ) R)) :=
   hasSubst_of_constantCoeff_zero (fun s => by simp)

@@ -10,6 +10,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.Chart
 
 variable (p : ℕ) [Fact p.Prime] {n : ℕ} {S₁ S₂ : Type u} [CommRing S₁] [CommRing S₂]
 
+omit [Fact (Nat.Prime p)] in
 theorem span_natCast_prod_pow_eq_map (C₁ : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S₁) (C₂ : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S₂) (eS : S₁ ≃+* S₂)
     (ht : ∀ i, eS (C₁.coord i) = C₂.coord i) (hα : ∀ i, C₂.α i = C₁.α i) :
     Ideal.span {(p : S₂), ∏ i, C₂.coord i ^ C₂.α i} =

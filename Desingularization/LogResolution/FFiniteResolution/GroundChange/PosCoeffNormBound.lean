@@ -35,6 +35,7 @@ theorem posCoeffNormLE_mul (hle : ∀ x m, ‖coeff m (ψ x)‖ ≤ ‖x‖) (ha
           mul_le_mul (hx _ h0) (h2 _) (norm_nonneg _) hρ
       _ = ρ := mul_one ρ
 
+omit [IsUltrametricDist F] in
 theorem posCoeffNormLE_one {ρ : ℝ} (hρ : 0 ≤ ρ) : PosCoeffNormLE ψ al ρ 1 := by
   intro m hm
   rw [map_one, map_one, coeff_one, ite_eq_right (by omega), norm_zero]

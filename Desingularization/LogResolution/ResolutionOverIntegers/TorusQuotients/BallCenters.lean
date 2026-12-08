@@ -29,6 +29,7 @@ variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [Field K'] [Alge
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 variable {V : PerfectCompleteValuation p O} [Algebra k (WittVector p O)]
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_of_isCenteredAt {w : LocalSeminorm k K} {R : Subalgebra k K} (hc : w.IsCentredAt R) {b : K} (hb : b ∈ R)
     (h : ¬ w.v b < 1) : IsUnitIn R b := by
   by_contra hn

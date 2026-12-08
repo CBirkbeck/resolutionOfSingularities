@@ -12,13 +12,16 @@ def basisMonomial (u : σ → E) (e : σ → ℕ) : E := ∏ m, u m ^ e m
 
 def boxBasis (u : σ → E) (q : ℕ) (I : σ → Fin q) : E := basisMonomial u fun m => (I m : ℕ)
 
+omit [IsUltrametricDist E] [DecidableEq σ] in
 lemma basisMonomial_add (u : σ → E) (e f : σ → ℕ) : basisMonomial u (e + f) = basisMonomial u e * basisMonomial u f := by
   simp [basisMonomial, pow_add, Finset.prod_mul_distrib]
 
+omit [IsUltrametricDist E] [DecidableEq σ] in
 lemma basisMonomial_smul (u : σ → E) (q : ℕ) (e : σ → ℕ) : basisMonomial u (q • e) = basisMonomial u e ^ q := by
   simp only [basisMonomial, Pi.smul_apply, smul_eq_mul, ← Finset.prod_pow, ← pow_mul]
   exact Finset.prod_congr rfl fun m _ => by rw [mul_comm]
 
+omit [IsUltrametricDist E] in
 lemma isOrthonormalPowBasis_of_equiv {q : ℕ} {T T' : Type} [Fintype T] [Fintype T'] {β : T → E} {γ : T' → E}
     {F : Set E} (h : IsOrthonormalPowBasis q β F) (e : T ≃ T') (he : ∀ t, γ (e t) = β t) : IsOrthonormalPowBasis q γ F := by
   have hs : ∀ a : T' → E, ∑ t', γ t' * a t' ^ q = ∑ t, β t * a (e t) ^ q := by
@@ -53,6 +56,7 @@ def digitSplitEquiv (q r : ℕ) (hq : 0 < q) : (σ → Fin q) × (σ → Fin r) 
 
 variable {p : ℕ} [hp : Fact p.Prime] [CharP E p]
 
+omit [IsUltrametricDist E] [CharP E p] in
 lemma isOrthonormalPowBasis_boxBasis_pow_one {u : σ → E} (hu : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p u) : IsOrthonormalPowBasis (p ^ 1) (boxBasis u p) (⊤ : Subfield E) := by
   have hle : ∀ m, ‖u m‖ ≤ 1 := (hu.2 (fun _ => 0) (fun _ => ⟨0, hp.out.pos⟩)).2
   refine ⟨fun I => ?_, fun _ => trivial, fun x => ?_, fun a J => ?_, fun _ _ _ _ _ => trivial⟩
@@ -76,6 +80,7 @@ lemma isOrthonormalPowBasis_boxBasis_pow_succ {u : σ → E} (hu : Desingulariza
     simp only [boxBasis, ← basisMonomial_smul, ← basisMonomial_add]
     congr 1
 
+omit [IsUltrametricDist E] in
 lemma eq_of_isOrthonormalPowBasis_sum_eq {q : ℕ} {T : Type} [Fintype T] {β : T → E} {F : Set E} (h : IsOrthonormalPowBasis q β F)
     (N : ℕ) (hqN : q = p ^ N) (a b : T → E)
     (hab : ∑ t, β t * a t ^ q = ∑ t, β t * b t ^ q) : a = b := by

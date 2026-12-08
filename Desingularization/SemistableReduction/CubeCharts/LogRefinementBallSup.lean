@@ -26,6 +26,7 @@ end
 
 variable [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_isLogRefinement_ballSup_eq (hSR : BallFamilies.ExistsStableSncRefinement k) (hC : NormCalculus k) (hN : BirationalAlgebra.NormalizedBlowupChartDescription k) (hPt : SeminormPointProperties k)
     (A : LocalizedFrame k) {Ξ : Desingularization.LogRegularModels.IdealSheaf k A.K} (hΞ : A.IsStable Ξ) :
     ∃ Ξ₁, A.IsStable Ξ₁ ∧ IsLogRefinement A.F Ξ Ξ₁ ∧ ∀ w ∈ A.F.tube A.space, IsLogRegularAtCenterOnBlowup A.F Ξ w → IsLogRegularAtCenterOnBlowup A.F Ξ₁ w ∧

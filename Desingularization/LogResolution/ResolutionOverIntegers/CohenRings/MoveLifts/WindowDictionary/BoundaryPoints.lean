@@ -25,16 +25,19 @@ theorem untiltIdealNorm_eq_of_subset (hC : UntiltFieldIsValued Vp) (hP : Valuati
     exact hP.norm_res hW h2 ⟨R, h1 hR, h⟩
   exact e1.trans e2.symm
 
+omit [FaithfulSMul k K] in
 theorem toFun_pow (w : LocalSeminorm k K) {x : K} (hx : x ∈ w.R) (n : ℕ) : w.v (x ^ n) = w.v x ^ n := by
   induction n with
   | zero => simp [w.one]
   | succ n ih => rw [pow_succ, w.mul _ (pow_mem hx n) _ hx, ih, pow_succ]
 
+omit [FaithfulSMul k K] in
 theorem boundaryPoints_mono {j : ℕ} {F : EquivariantBoundaryVariety k K j} {A B : PointSpace k K} (h : A ⊆ B) {P : UntiltPoint Vp k K tt}
     (hP : P ∈ boundaryPoints (Vp := Vp) (t := tt) F A) : P ∈ boundaryPoints (Vp := Vp) (t := tt) F B := by
   obtain ⟨⟨h1, h2, ⟨R, hR, hc⟩, h4⟩, h5⟩ := hP
   exact ⟨⟨h1, h2, ⟨R, h hR, hc⟩, h4⟩, h5⟩
 
+omit [FaithfulSMul k K] in
 theorem mem_boundaryPoints_of_isCenter {j : ℕ} {F : EquivariantBoundaryVariety k K j} {A B : PointSpace k K} {P : UntiltPoint Vp k K tt}
     (hP : P ∈ boundaryPoints (Vp := Vp) (t := tt) F B) {R : Subalgebra k K} (hR : R ∈ A) (hc : IsCenter P R) :
     P ∈ boundaryPoints (Vp := Vp) (t := tt) F A := by
@@ -52,6 +55,7 @@ theorem one_notMem_pullback_of_untiltIdealNorm_lt_one (hC : UntiltFieldIsValued 
   have : untiltIdealNorm F.X F.π P = 1 := e
   linarith
 
+omit [FaithfulSMul k K] in
 theorem mem_withoutOtherPieces_of_mem {n : ℕ} {j : ℕ} {F : EquivariantBoundaryVariety k K j} {V : PointSpace k K} {C : Fin n → PointSpace k K} (hD : IsBoundaryComponentDecomposition F V C)
     {R : Subalgebra k K} (hR : R ∈ V) {i : Fin n} (hi : R ∈ C i) : R ∈ withoutOtherPieces V C i :=
   ⟨hR, fun i' hne hR' => Set.disjoint_left.mp (hD.2.2.1 i' i hne) hR' hi⟩

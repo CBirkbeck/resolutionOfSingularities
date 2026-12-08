@@ -20,6 +20,7 @@ theorem isGaussTuple_of_norm_coeff_le {L : IntermediateField k Ω} (σ : L →�
     rw [coeff_map] at this
     exact_mod_cast this
 
+omit [IsUltrametricDist Ω] in
 theorem apply_mem_of_le_map_comap {M : IntermediateField k Ω} (ψ : M →ₐ[k] Ω) (E : IntermediateField k Ω)
     (hM : M ≤ (E.comap ψ).map M.val) (f : M) : ψ f ∈ E := by
   obtain ⟨y, hy, hyf⟩ := hM f.2

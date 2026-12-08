@@ -57,6 +57,7 @@ end
 
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isInvariantPoint_of_radical_eq_nonunits (hB : SubalgebraSpectrumProperties k) (hV : NormalVarietyProperties k) (hI : CoherentIdealProperties k) (hIc : IntegralClosureProperties k) (hT : HasTorusPresentations k) (hK : CoeffPreservationProperties k) (hC : PresentationChainWordProperties k) :
     ∀ {K : Type u} [Field K] [Algebra k K] {j} {F : Desingularization.LogRegularModels.TorusInvariantPair k K j} {V : Desingularization.LogRegularModels.Model k K} (c : PresentationChain F V) {J ξ}, Desingularization.LogRegularModels.IsNormalVariety V → F.G.IsCoveredByInvariantCharts V → IsStable c V J → ξ ∈ V → Desingularization.LogRegularModels.radical ξ (J ξ) = Desingularization.LogRegularModels.nonUnits ξ →
     IsInvariantPoint c ξ := by
@@ -67,6 +68,7 @@ theorem isInvariantPoint_of_radical_eq_nonunits (hB : SubalgebraSpectrumProperti
   have := hK.krad p.τ hk hsub (fun f hf d => hIc.sub hN hsub (hasCoeffsIn_integralClosure_of_isStable hIc hT c hinv hJ hξ hp f hf d))
   rwa [hrad] at this
 
+omit [Desingularization.PerfectBaseField k] in
 theorem one_mem_of_isGenericTranslate (hB : SubalgebraSpectrumProperties k) (hV : NormalVarietyProperties k) (hI : CoherentIdealProperties k) (hIc : IntegralClosureProperties k) (hT : HasTorusPresentations k) :
     ∀ {K : Type u} [Field K] [Algebra k K] {j} {F : Desingularization.LogRegularModels.TorusInvariantPair k K j} {V : Desingularization.LogRegularModels.Model k K} (c : PresentationChain F V) {J}, Desingularization.LogRegularModels.IsNormalVariety V → F.G.IsCoveredByInvariantCharts V → IsStable c V J →
     ∀ z ∈ V, ∀ p, IsMember c z p → ∀ ξ, IsGenericTranslate p.τ z ξ → (1 : K) ∈ J ξ → (1 : K) ∈ J z := by
@@ -93,6 +95,7 @@ theorem one_mem_of_isGenericTranslate (hB : SubalgebraSpectrumProperties k) (hV 
   rw [← mul_pow, inv_mul_cancel₀ hd.2.1, one_pow, hat.2.1] at hm
   exact hm
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isPrincipalAt_of_isGenericTranslate (hV : NormalVarietyProperties k) (hI : CoherentIdealProperties k) (hK : CoeffPreservationProperties k) (hC : PresentationChainWordProperties k) :
     ∀ {K : Type u} [Field K] [Algebra k K] {j} {F : Desingularization.LogRegularModels.TorusInvariantPair k K j} {V : Desingularization.LogRegularModels.Model k K} (c : PresentationChain F V) {J}, Desingularization.LogRegularModels.IsNormalVariety V → F.G.IsCoveredByInvariantCharts V → IsStrictlyStable c V J →
     ∀ z ∈ V, ∀ p, IsMember c z p → ∀ ξ, IsGenericTranslate p.τ z ξ → IsPrincipalAt J ξ → IsPrincipalAt J z := by
@@ -106,6 +109,7 @@ theorem isPrincipalAt_of_isGenericTranslate (hV : NormalVarietyProperties k) (hI
     hat.2.1 (hJ.2 z hz p hp) hg'
   exact ⟨g', hg''⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isInvariantPoint_iff_isStrictlyStable_closureIdeal (hB : SubalgebraSpectrumProperties k) (hV : NormalVarietyProperties k) (hI : CoherentIdealProperties k) (hC : PresentationChainWordProperties k) :
     ∀ {K : Type u} [Field K] [Algebra k K] {j} {F : Desingularization.LogRegularModels.TorusInvariantPair k K j} {V : Desingularization.LogRegularModels.Model k K} (c : PresentationChain F V) {ξ}, Desingularization.LogRegularModels.IsNormalVariety V → F.G.IsCoveredByInvariantCharts V → ξ ∈ V → ξ ≠ ⊤ → (IsInvariantPoint c ξ ↔ IsStrictlyStable c V (SingularLocusIdeals.closureIdeal ξ)) := by
   intro K _ _ j F V c ξ hv hinv hξ htop
@@ -123,6 +127,7 @@ theorem isInvariantPoint_iff_isStrictlyStable_closureIdeal (hB : SubalgebraSpect
     simp only [SingularLocusIdeals.closureIdeal, Set.mem_ofPred_eq] at this
     exact this.2 le_rfl
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isStrictlyStable_complementIdeal (hB : SubalgebraSpectrumProperties k) (hV : NormalVarietyProperties k) (hI : CoherentIdealProperties k) (hT : HasTorusPresentations k) (hK : CoeffPreservationProperties k) (hC : PresentationChainWordProperties k) :
     ∀ {K : Type u} [Field K] [Algebra k K] {j} {F : Desingularization.LogRegularModels.TorusInvariantPair k K j} {V : Desingularization.LogRegularModels.Model k K} (c : PresentationChain F V) {U}, Desingularization.LogRegularModels.IsNormalVariety V → F.G.IsCoveredByInvariantCharts V → Desingularization.LogRegularModels.IsOpenSubspace U V → U.Nonempty →
     (∀ z ∈ V, ∀ p, IsMember c z p → ∀ ξ, IsGenericTranslate p.τ z ξ → ξ ∈ U → z ∈ U) → IsStrictlyStable c V (complementIdeal V U) ∧ F.G.IsCoveredByInvariantCharts U := by

@@ -77,6 +77,7 @@ theorem unitMonomial_add {r : ℕ} (e : Fin r → Kˣ) (a b : Fin r → ℤ) : u
 
 theorem unitMonomial_zero {r : ℕ} (e : Fin r → Kˣ) : unitMonomial e 0 = 1 := by simp [unitMonomial]
 
+omit [FaithfulSMul k K] in
 theorem unitMonomial_mem_adjoin_of_mem_monoidAdjoinDifferences {A : Subalgebra k K} {r : ℕ} {Q : AddSubmonoid (Fin r → ℤ)} {e : Fin r → Kˣ}
     (hQA : ∀ q ∈ Q, unitMonomial e q ∈ A) {Γ : Set (Fin r → ℤ)} (hΓ : Γ ⊆ Q) (q₀ : Fin r → ℤ) :
     ∀ x ∈ monoidAdjoinDifferences Q Γ q₀, unitMonomial e x ∈ Algebra.adjoin k ((A : Set K) ∪ (fun f => f / unitMonomial e q₀) '' ((unitMonomial e) '' Γ)) := by

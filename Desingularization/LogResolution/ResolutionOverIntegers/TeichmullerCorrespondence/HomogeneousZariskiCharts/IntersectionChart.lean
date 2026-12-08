@@ -9,6 +9,7 @@ variable {Λ K₁ K₂ : Type u} [CommRing Λ] [Field K₁] [Field K₂] [Algebr
   {A₁ : Subalgebra Λ K₁} {π : IdealSheaf Λ K₁} {E : Fin r → Subalgebra Λ K₁} {α : Fin r → ℕ} {B : Fin N → Subalgebra Λ K₁}
   {x : Fin N → Fin r → K₁} {lam : Fin r → K₂} {f : Fin m → K₁} {c : Fin m → Fin N}
 
+omit [Algebra Λ K₂] [IsScalarTower Λ K₁ K₂] [FaithfulSMul Λ K₂] in
 theorem exists_sum_mul_pow_eq_one (hb : ChartAxioms Λ) (h : AffineCoverData G A₁ π E α B x lam f c) (M : ℕ) :
     ∃ d : Fin m → K₁, (∀ j, d j ∈ A₁) ∧ ∑ j, d j * f j ^ M = 1 := by
   have h1 : (1 : K₁) ∈ spanIn A₁ (Set.range fun j => f j ^ M) := hb.span_local.2 fun R hR => by

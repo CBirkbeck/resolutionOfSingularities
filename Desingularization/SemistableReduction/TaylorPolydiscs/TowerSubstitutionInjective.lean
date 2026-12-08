@@ -10,6 +10,7 @@ variable {j : ℕ}
 section
 variable {E : Type u} [NormedField E] [IsUltrametricDist E]
 
+omit [IsUltrametricDist E] in
 lemma subst_injective_of_leftInverse {W G : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j E} (hW : HasSubst W) (hG : HasSubst G)
     (h : ∀ m, subst G (W m) = X m) : Function.Injective (subst (R := E) W : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j E → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j E) := by
   intro f g hfg
@@ -146,6 +147,7 @@ noncomputable def evalTaylorRingHom (ι : E →+* H) (hι : IsIsometric ι) (tay
   map_add' a b := by
     rw [map_add, map_add, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_add he (isBdd_map ι hι ⟨_, htay a⟩) (isBdd_map ι hι ⟨_, htay b⟩)]
 
+omit [IsUltrametricDist E] in
 lemma evalTaylorRingHom_apply (ι : E →+* H) (hι : IsIsometric ι) (tay : E →+* Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j E)
     (htay : ∀ a I, ‖coeff I (tay a)‖ ≤ ‖a‖) (e : Fin j → H) (he : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc e) (a : E) :
     evalTaylorRingHom ι hι tay htay e he a = Desingularization.NonarchimedeanAnalysis.evalTsum e (map ι (tay a)) := rfl

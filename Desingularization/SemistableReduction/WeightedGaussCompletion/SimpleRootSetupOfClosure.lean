@@ -38,6 +38,7 @@ theorem det_ne_zero_of_lowerTriangular {E : Type u} [Field E] {m : ℕ} (M : Mat
 namespace ResidueFieldFrameSetup
 variable (Z : ReductionSetup p KK)
 
+omit [Fact (Nat.Prime p)] [CompleteSpace KK] [CharP KK p] in
 theorem sum_mul_generators_eq_of_frameMatrix (M' : Matrix (Fin Z.F.m) (Fin Z.F.m) Z.K') (a : Fin Z.F.m) :
     ∑ l, ((M' a l : Z.K') : KK) * Z.h l =
       ∑ b, (((M' * Z.F.M⁻¹) a b : Z.K') : KK) * ∑ l, ((Z.F.M b l : Z.K') : KK) * Z.h l := by

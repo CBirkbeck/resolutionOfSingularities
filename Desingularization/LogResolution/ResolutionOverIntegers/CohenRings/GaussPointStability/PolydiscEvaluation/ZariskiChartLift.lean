@@ -45,6 +45,7 @@ variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 variable {V : PerfectCompleteValuation p O} {m : ℕ} {t : Fin m → k}
 
+omit [FaithfulSMul k K] in
 theorem exists_ringHom_subalgebra_untiltField {π : IdealSheaf k K} {U : PointSpace k K} (c : ZariskiChart p π U) (j : c.S →+* WittVector p O) :
     ∃ f : c.A →+* UntiltField V (j (c.C.definingEquation p)), ∀ (a : c.A) (s : c.S), Ideal.Quotient.mk _ s = c.fch.ι a →
       f a = algebraMap (UntiltRing V (j (c.C.definingEquation p))) (UntiltField V (j (c.C.definingEquation p))) (Ideal.Quotient.mk _ (j s)) := by

@@ -43,6 +43,7 @@ variable (p A C)
 abbrev IsFrobeniusPushout : Prop := IsPushout (CommRingCat.ofHom (frobenius A p)) (CommRingCat.ofHom (algebraMap A C))
   (CommRingCat.ofHom (algebraMap A C)) (CommRingCat.ofHom (frobenius C p))
 
+omit [CharP C p] in
 theorem isPushout_frobenius_tensorProduct : IsPushout (CommRingCat.ofHom (frobenius A p)) (CommRingCat.ofHom (algebraMap A C))
     (CommRingCat.ofHom (S := C ⊗[A] FrobeniusPushforward p A) (Algebra.TensorProduct.includeRight.toRingHom.comp (equivFrobeniusPushforward p A).toRingHom))
     (CommRingCat.ofHom (S := C ⊗[A] FrobeniusPushforward p A) Algebra.TensorProduct.includeLeftRingHom) :=

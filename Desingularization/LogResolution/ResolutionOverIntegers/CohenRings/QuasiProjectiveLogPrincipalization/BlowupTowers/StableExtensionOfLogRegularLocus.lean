@@ -27,9 +27,11 @@ section
 variable {k : Type u} [CommRing k] [IsLocalRing k] {p : ℕ} [Fact p.Prime] {κ : Type u} [Field κ] [CharP κ p]
   {red : k →+* κ} {eb nb : ℕ} {sb : Fin eb → k} {tb : Fin nb → k} {φ : k →+* k}
 
+omit [IsLocalRing k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.StableExtensionAtLevel.isLocalSubalgebra_of_mem_of_isNormalVariety [LogGeometryFoundations k] {K : Type u} [Field K] [Algebra k K] [FaithfulSMul k K] {W : PointSpace k K} (hW : IsNormalVariety W)
     {R : Subalgebra k K} (hR : R ∈ W) : IsLocalSubalgebra R := Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.TorsorLogResolution.PullbackUnderDomination.isLocalSubalgebra_of_mem (ModelAxioms.chartAxioms k) (ModelAxioms.varietyProperties k) hW hR
 
+omit [IsLocalRing k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.StableExtensionAtLevel.mem_tube_of_center_mem {K : Type u} [Field K] [Algebra k K] {j : ℕ} {F : EquivariantBoundaryVariety k K j} {w : LocalSeminorm k K} (hw : w ∈ F.normSphere)
     {A : PointSpace k K} {R : Subalgebra k K} (hR : R ∈ A) (hc : w.IsCentredAt R) : w ∈ F.tube A :=
   ⟨hw.1.1, hw.1.2.1, R, hR, hc⟩

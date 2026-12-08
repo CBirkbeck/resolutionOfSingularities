@@ -29,6 +29,7 @@ def evalHom (hA : ContainsChartGenerators Y A) : MvPolynomial (Fin X.e) (centerS
 
 def pulledPointFunction (hA : ContainsChartGenerators Y A) (b : centerSubring X.C₁) : (A →+* Ω) → Ω := fun χ => X.T₂ false (χ.comp (evalHom hA)) b
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem comp_evalHom (hA : ContainsChartGenerators Y A) (χ : A →+* Ω) :
     χ.comp (evalHom hA) = Desingularization.HenselianFunctions.evalPoint (χ.comp (centerRingHom hA)) (fun i => χ (letterVarValue hA i)) := by
   apply MvPolynomial.ringHom_ext
@@ -67,6 +68,7 @@ theorem pulledPointFunction_isPresentedFunctionWithResidue [CompleteSpace Ω] [I
     exact norm_extendedPoint_lt_one Z (centerRing_secondChart_le_thirdChart X r.2) hr'
   exact hle hx
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem pulledPointFunction_apply_val (hA : ContainsChartGenerators Y A) (b : centerSubring X.C₁) :
     pulledPointFunction hA b (A.val : A →+* Ω) = X.T₂ false (Desingularization.HenselianFunctions.evalPoint (secondChartRingHom Y) (fun i => secondChartRingHom Y X.ν₂ * (Y.c i / Y.u))) b := by
   have e : (A.val : A →+* Ω).comp (evalHom hA) = Desingularization.HenselianFunctions.evalPoint (secondChartRingHom Y) (fun i => secondChartRingHom Y X.ν₂ * (Y.c i / Y.u)) := by
@@ -76,6 +78,7 @@ theorem pulledPointFunction_apply_val (hA : ContainsChartGenerators Y A) (b : ce
   show X.T₂ false _ b = _
   rw [e]
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem symm_apply_embedding (Z : GaussExtension Y) (g : Ω ≃ₐ[k] Ω) (hg : IsCompatibleAutomorphism Z g) (f : adjoinTuple K ![Y.u]) :
     g.symm (Y.Q f) = Y.Θp.g.symm (Y.Q f) := by
   have hQ : Y.Q f ∈ Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.henselizationOver Y.pushedGround (normValuation Ω) (adjoinTuple Y.Q.fieldRange (Fin.append a Y.c)) :=

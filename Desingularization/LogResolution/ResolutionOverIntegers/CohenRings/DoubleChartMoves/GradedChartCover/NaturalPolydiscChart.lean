@@ -10,6 +10,7 @@ variable {Λ K K' : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [Field K'] [A
   {𝒢₁ : GradedModPowers S₁ (Ideal.span {(p : S₁), G₀.ι₁ D.c.C.monomial}) l} {g : S₁} {W : Type u} [CommRing W] {a : S₁ →+* W}
   {tA : D.c.A →+* W} {u0 : Fin D.c.n → W}
 
+omit [Fact (Nat.Prime p)] in
 theorem mk_monomial_eq_toQuotient_prod : Ideal.Quotient.mk _ D.c.C.monomial = D.c.fch.ι (∏ i, D.c.xA i ^ D.c.C.α i) := by
   rw [StrictLogChart.monomial, map_prod, map_prod]
   exact Finset.prod_congr rfl fun i _ => by rw [map_pow, map_pow, D.c.hx]

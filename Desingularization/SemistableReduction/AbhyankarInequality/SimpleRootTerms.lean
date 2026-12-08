@@ -14,6 +14,7 @@ theorem pow_mem_primeToPRootTerms (hx : Desingularization.MultiplicativelyIndepe
   | zero => rw [pow_zero]; exact one_mem_primeToPRootTerms
   | succ n ih => rw [pow_succ]; exact mul_mem_primeToPRootTerms hpf.out hx.1 ih ht
 
+omit [CharP k p] in
 theorem isIntegral_of_mem_primeToPRootTerms {F : IntermediateField k Ω} (hκF : κ₀ ≤ F) (hxF : ∀ i, x i ∈ F) {t : Ω}
     (ht : t ∈ primeToPRootTerms κ₀ p x) : IsIntegral F t := by
   obtain ⟨N, hN, c, hc, _, a, h⟩ := ht
@@ -24,6 +25,7 @@ theorem isIntegral_of_mem_primeToPRootTerms {F : IntermediateField k Ω} (hκF :
   exact IsIntegral.mul (TypeFourPoint.isIntegral_mono hκF (mem_separableClosureField_iff.1 hc).isIntegral)
     (isIntegral_algebraMap (x := (⟨_, hm⟩ : F)))
 
+omit [CharP k p] in
 theorem exists_valuation_pow_eq_of_not_dvd [IsAlgClosed Ω] {E : IntermediateField k Ω}
     (hLeadE : ∀ a ∈ E, a ≠ 0 → ∃ t ∈ primeToPRootTerms κ₀ p x, w (a - t) < w a) (hRootsSubE : primeToPRootTerms κ₀ p x ⊆ E) :
     ∀ n : ℕ, ¬ p ∣ n → ∀ a ∈ E, ∃ b ∈ E, w b ^ n = w a := by

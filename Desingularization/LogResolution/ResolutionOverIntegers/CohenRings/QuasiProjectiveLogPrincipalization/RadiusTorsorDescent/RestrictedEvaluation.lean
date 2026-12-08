@@ -101,6 +101,7 @@ variable {Vp : PerfectCompleteValuation p O}
 noncomputable def _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.RestrictedEvaluation.restrictEval (Q : UntiltPoint Vp Λ K tt) (A : Subalgebra Λ K) (hAQ : A ≤ Q.R) : A →+* UntiltField Vp Q.ξ :=
   Q.η.comp (Subalgebra.inclusion hAQ).toRingHom
 
+omit [FaithfulSMul Λ K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.RestrictedEvaluation.localizationAt_ker_restrictEval_le_support (Q : UntiltPoint Vp Λ K tt) (A : Subalgebra Λ K) (hAQ : A ≤ Q.R) :
     localizationAt A (RingHom.ker (restrictEval Q A hAQ)) ≤ Q.R := by
   unfold localizationAt

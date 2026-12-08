@@ -36,6 +36,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     obtain ⟨h1, h2⟩ := (h c τc hl hd).2 ⟨hs, hdd⟩
     exact ⟨c, τc, hl, hd, h1, h2, rfl⟩
 
+omit [CharP O p] [PerfectRing O p] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.SupNormOnBall.prod_pow_mul_exponent_eq_boundaryMonomialAt_pow (C : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S) (τ : S →+* O) (N : ℕ) :
     ∏ i, τ (C.coord i) ^ (N * C.α i) = Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.boundaryMonomialAt C τ ^ N := by
   unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.boundaryMonomialAt

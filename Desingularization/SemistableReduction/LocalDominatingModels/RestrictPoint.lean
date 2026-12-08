@@ -6,6 +6,7 @@ namespace Desingularization.SemistableReduction.Cubes.LogNorm
 universe u
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k] {A : LocalizedFrame k}
 
+omit [Desingularization.PerfectBaseField k] in
 theorem compactSpace_locusPoint (L : LocalAlgebraInputs k) : CompactSpace (LocusPoint A) := by
   letI : TopologicalSpace A.Point := A.F.normTopology
   exact isCompact_iff_compactSpace.mp (L.tubeTopology.lcompact A.K A.j A.F).1
@@ -22,6 +23,7 @@ theorem hausdorffSpace_locusPoint (L : LocalAlgebraInputs k) : T2Space (LocusPoi
     simp only [Desingularization.LogRegularModels.TorusInvariantPair.normTopology, nhds_iInf, nhds_induced, e]
   exact Subtype.ext ((L.tubeTopology.lcompact A.K A.j A.F).2.1 u.1 u.2 u'.1 u'.2 hi)
 
+omit [Desingularization.PerfectBaseField k] in
 theorem seminormPoint_ext {K : Type u} [Field K] [Algebra k K] {w w' : Desingularization.LogRegularModels.SeminormPoint k K} (hR : w.R = w'.R)
     (hv : ∀ f, w.v f = w'.v f) : w = w' := by
   cases w; cases w'
@@ -37,6 +39,7 @@ theorem eq_of_isRestriction {K K' : Type u} [Field K] [Algebra k K] [Field K'] [
 variable (Fm : CubeTorusBallProperties k) (Y : CubeSystem k)
 include Fm
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_isRestriction {S T : Finset Desingularization.Patching.Variable} (h : S ⊆ T) (u : LocusPoint (Y.A T)) :
     ∃ w : LocusPoint (Y.A S), IsRestriction (Y.i h) u.1 w.1 := by
   obtain ⟨-, -, -, -, -, -, hres, -⟩ := Fm.cubeProperties _ _ _ _ _ _ (Y.cube h)

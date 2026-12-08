@@ -11,6 +11,7 @@ variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [Perfect
 
 variable {n n' n'' : ℕ} {S : Type w} {S' : Type w'} {S'' : Type w''} [CommRing S] [CommRing S'] [CommRing S'']
 
+omit [Fact (Nat.Prime p)] in
 theorem toRingHom_coord_pow {C' : LogChart n' S'} {C'' : LogChart n'' S''} (M : LogChartHom p C' C'') (l : Fin n') (e : ℕ)
     (he : e ≠ 0 → l ∈ C'.xs) :
     M.Φ (C'.coord l) ^ e = (∏ m, C''.coord m ^ (e * M.a l m)) * M.u l ^ e := by

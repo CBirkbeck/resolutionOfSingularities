@@ -23,6 +23,7 @@ variable {k K' : Type u} [CommRing k] [Field K'] [Algebra k K'] [FaithfulSMul k 
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 variable {V : PerfectCompleteValuation p O} {mt : ℕ} {tB : Fin mt → k}
 
+omit [FaithfulSMul k K'] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.OpenMoveBallLocalization.eval_ne_zero_of_isUnit (hCy : UntiltFieldIsValued V) {n : ℕ} {π₀ : O} {h : MvPowerSeries (Fin n) (WittVector p O)}
     {A : Subalgebra k K'} {G : K' → MvPowerSeries (Fin n) (WittVector p O)} {Q : UntiltPoint V k K' tB}
     {ψ : MvPowerSeries (Fin n) (WittVector p O) →ₐ[WittVector p O] WittVector p O} (hQ : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.OpenUnitBallPoint.CorrespondsToBallPoint π₀ h A G Q ψ)

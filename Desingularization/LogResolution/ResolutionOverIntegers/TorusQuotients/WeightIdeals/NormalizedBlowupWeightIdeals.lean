@@ -8,6 +8,7 @@ section
 variable {k K' K'' : Type u} [CommRing k] [Field K'] [Algebra k K'] [Field K''] [Algebra k K''] [Algebra K' K'']
   [IsScalarTower k K' K''] [FaithfulSMul k K'']
 
+omit [Algebra k K'] [IsScalarTower k K' K''] in
 theorem weightIdeal_subset {T : K''} {R : Subalgebra k K''} (l : ℤ) : weightIdeal (K' := K') T l R ⊆ R :=
   WeightIdealProduct.spanIn_subset_of_le le_rfl (fun _ hf => hf.1)
 
@@ -20,6 +21,7 @@ theorem weightIdealProduct_subset {T : K''} {R : Subalgebra k K''} : ∀ L : Lis
       rintro _ ⟨a, ha, b, hb, rfl⟩
       exact R.mul_mem (weightIdeal_subset (K' := K') _ ha) (weightIdealProduct_subset L hb)
 
+omit [Algebra k K'] [IsScalarTower k K' K''] [FaithfulSMul k K''] in
 theorem pow_mem_weightIdeal {T : K''} {R : Subalgebra k K''} (hT : T ∈ R) (l : ℕ) :
     T ^ l ∈ weightIdeal (K' := K') T (l : ℤ) R :=
   Submodule.subset_span ⟨pow_mem hT l, 1, by rw [map_one, one_mul, zpow_natCast]⟩

@@ -11,6 +11,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem oneMemOfOneMemMonomialPart_of_coeffSpanProperties (hGaussPointUnique : BallPresentations.GaussPointUnique k) (hGO : BallPresentations.GoodLocusIsOpen k) (hCR : Desingularization.SemistableReduction.BallFamilies.CodAtOfCodimLE k)
     (hR0 : Desingularization.SemistableReduction.BallFamilies.MaximalIdealMonomialOfCodZero k) (hGD : BallFamilies.GoodDescendsFromGenericTranslate k) (hGam : BallFamilies.GaussPointGenerizationProperties k) (hChF : BallFamilies.PresentationChainWordProperties k)
     (hSer : BallFamilies.CoeffSpanProperties k) (hKeep : BallFamilies.CoeffPreservationProperties k) (hBall : BallFamilies.LogChartBallPresentationProperties k) (hBase : BirationalAlgebra.SubalgebraSpectrumProperties k)

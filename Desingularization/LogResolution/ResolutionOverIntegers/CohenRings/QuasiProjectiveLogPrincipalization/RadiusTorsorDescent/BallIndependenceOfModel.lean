@@ -46,6 +46,7 @@ variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [Perfect
 variable {κ : Type u} [Field κ] [CharP κ p] {red : Λ →+* κ} {eb : ℕ} {sb : Fin eb → Λ} {φb : Λ →+* Λ}
 variable (Vp : PerfectCompleteValuation p O) {j : ℕ} (F : EquivariantBoundaryVariety Λ K j)
 
+omit [IsLocalRing Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.ballIndependentOfChartOnSncOpen_of_modelProperties [FaithfulSMul Λ K] (hM : ModelProperties Λ) (hBR : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.SeparatedLiftNearBall.ExistsLiftNearOfMemBallOfSeparated Λ) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.BallIndependentOfChartOnSncOpen Vp tt F := by
   intro hAC V hV c P Q jj τ r strict hj hr hs hin
   obtain ⟨⟨W, hW, hVW⟩, -⟩ := hV

@@ -8,6 +8,7 @@ namespace PowerSpanApproximation
 variable {M : Type u} [NormedField M] [IsUltrametricDist M] {K' : Subfield M} {e : ℕ}
   {s : Fin e → M}
 
+omit [IsUltrametricDist M] in
 theorem norm_coeff_le_norm_aeval
     (hG : ∀ G : MvPolynomial (Fin e) M, (∀ I, G.coeff I ∈ K') → ∀ I, ‖G.coeff I‖ ≤ ‖MvPolynomial.eval s G‖)
     (a : MvPolynomial (Fin e) K') (I : Fin e →₀ ℕ) : ‖((a.coeff I : K') : M)‖ ≤ ‖aeval s a‖ := by
@@ -29,6 +30,7 @@ theorem norm_aeval_le_of_norm_coeff_le (hs1 : ∀ i, ‖s i‖ ≤ 1) {C : ℝ} 
         mul_le_mul (h d) hp (norm_nonneg _) hC
     _ = C := mul_one C
 
+omit [IsUltrametricDist M] in
 theorem aeval_mem_of_le {E : Subfield M} (hKE : K' ≤ E) (hsE : ∀ i, s i ∈ E)
     (a : MvPolynomial (Fin e) K') : aeval s a ∈ E := by
   rw [MvPolynomial.aeval_def, MvPolynomial.eval₂_eq]
@@ -39,6 +41,7 @@ variable (K' s) in
 def unitDenominatorFractions : Set M :=
   {x | ∃ a h : MvPolynomial (Fin e) K', ‖aeval s h‖ = 1 ∧ x = aeval s a / aeval s h}
 
+omit [IsUltrametricDist M] in
 theorem ne_zero_of_norm_eq_one {x : M} (h : ‖x‖ = 1) : x ≠ 0 := by
   intro h0; rw [h0, norm_zero] at h; exact zero_ne_one h
 

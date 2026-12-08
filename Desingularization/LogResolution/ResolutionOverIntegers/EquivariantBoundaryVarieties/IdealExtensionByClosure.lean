@@ -15,9 +15,11 @@ theorem spanIn_mono {B R : Subalgebra k K} (h : B ≤ R) (S : Set K) : spanIn B 
   rw [spanIn, span_span_of_le h S] at this
   exact this
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_mul {R : Subalgebra k K} {x y : K} (hx : IsUnitIn R x) (hy : IsUnitIn R y) : IsUnitIn R (x * y) :=
   ⟨mul_mem hx.1 hy.1, mul_ne_zero hx.2.1 hy.2.1, by rw [mul_inv]; exact mul_mem hx.2.2 hy.2.2⟩
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_one (R : Subalgebra k K) : IsUnitIn R 1 :=
   ⟨one_mem _, one_ne_zero, by rw [inv_one]; exact one_mem _⟩
 
@@ -85,6 +87,7 @@ theorem spanIn_extendByClosure_subset (hVr : VarietyProperties k) (hV : IsNormal
   | add x y _ _ a b => exact extendByClosure_add_mem hVr hV hJ a b
   | smul r x _ a => exact extendByClosure_mul_mem hVr hV hJ r.2 a
 
+omit [FaithfulSMul k K] in
 theorem extendByClosure_mono {A R : Subalgebra k K} (h : A ≤ R) : extendByClosure V J A ⊆ extendByClosure V J R :=
   fun _ hf => ⟨h hf.1, fun R' hR' hle => hf.2 R' hR' (h.trans hle)⟩
 

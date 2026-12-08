@@ -46,6 +46,7 @@ theorem supNorm_sum_map_smul_expansion_eq {A : Subfield P} (hA : S.IsSmallSubfie
   · rw [key]; exact ((S.supNorm_sum_smul_expansion_le_iff hA F p (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg _)).1 le_rfl) t
   · rw [← key]; exact ((S.supNorm_sum_smul_expansion_le_iff hA F _ (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg _)).1 le_rfl) t
 
+omit [CompleteSpace P] in
 lemma exists_eq_sum_smul_expansion_of_mem_span (f : MvPowerSeries (Fin m) P) (hf : f ∈ Submodule.span P (Set.range S.ex)) :
     ∃ (r : ℕ) (p : Fin r → P) (h : Fin r → M), f = ∑ s, p s • S.ex (h s) := by
   classical

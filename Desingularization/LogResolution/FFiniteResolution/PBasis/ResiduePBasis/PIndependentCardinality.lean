@@ -41,6 +41,7 @@ theorem top_le_span_pMonomial {ι : Type} [Fintype ι] [DecidableEq ι] {t : ι 
   rw [this]
   exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨I, rfl⟩)
 
+omit [CharP F p] in
 theorem isPIndependent_of_isPBasis {ι : Type} [Fintype ι] [DecidableEq ι] {t : ι → F} (ht : IsPBasis p t) :
     IsPIndependent p t := by
   intro a ha I

@@ -41,6 +41,7 @@ end
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] {j : ℕ}
 
+omit [IsUltrametricDist P] in
 lemma powerSeries_subst_map_subst {Q : Type u} [CommRing Q] (i : P →+* Q) {σ : Type} [Finite σ] {e g : PowerSeries P}
     {θ : MvPowerSeries σ Q} (he0 : PowerSeries.constantCoeff e = 0) (hθ0 : constantCoeff θ = 0) :
     PowerSeries.subst θ (PowerSeries.map i (PowerSeries.subst e g)) =
@@ -52,6 +53,7 @@ lemma powerSeries_subst_map_subst {Q : Type u} [CommRing Q] (i : P →+* Q) {σ 
 noncomputable def artinSchreierLevelMap (p : ℕ) (v : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (a : Fin j) (π : P) : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P :=
   fun n => subst (artinSchreierSubst p a π : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (v n)
 
+omit [IsUltrametricDist P] in
 lemma constantCoeff_artinSchreierLevelMap {p : ℕ} (hp : 0 < p) {v : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hv0 : ∀ m, constantCoeff (v m) = 0) (a : Fin j)
     (π : P) (n : Fin j) : constantCoeff (artinSchreierLevelMap p v a π n) = 0 :=
   constantCoeff_subst_eq_zero (constantCoeff_artinSchreierSubst hp a π) (hv0 n)
@@ -60,6 +62,7 @@ lemma coeffsNormLeOne_artinSchreierLevelMap {p : ℕ} (hp : 0 < p) {v : Fin j �
     {π : P} (hπ : ‖π‖ ≤ 1) (n : Fin j) : CoeffsNormLeOne (artinSchreierLevelMap p v a π n) :=
   coeffsNormLeOne_subst (constantCoeff_artinSchreierSubst hp a π) (coeffsNormLeOne_artinSchreierSubst a hπ) (hvI n)
 
+omit [IsUltrametricDist P] in
 lemma subst_artinSchreierLevelMap_eq_artinSchreierSubst {p : ℕ} (hp : 0 < p) {v d : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hv0 : ∀ m, constantCoeff (v m) = 0)
     (hd0 : ∀ m, constantCoeff (d m) = 0) (hvd : ∀ m, subst v (d m) = X m) (a : Fin j) (π : P) (n : Fin j) :
     subst (artinSchreierLevelMap p v a π) (d n) = artinSchreierSubst p a π n := by

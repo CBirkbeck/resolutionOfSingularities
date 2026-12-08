@@ -107,8 +107,10 @@ open Desingularization.LogResolution.AdditiveWords.PulledPointFunction
 
 variable {A : Subalgebra k Ω}
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem variables_zero (Z : GaussExtension Y) : allGaussVars Z 0 = Y.u := rfl
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem variables_succ (Z : GaussExtension Y) (i : Fin Z.m) : allGaussVars Z i.succ = Z.b i := by simp [ChartDynamics.allGaussVars]
 
 theorem map_letterVarValue_eq_mul (Z : GaussExtension Y) (hA : Desingularization.LogResolution.AdditiveWords.LocalizationAtNormOne.ContainsChartGenerators Y A) (hvA : ∀ i, allGaussVars Z i ∈ A)
@@ -160,6 +162,7 @@ theorem shiftedParameter_mul_gaussVariable (Z : GaussExtension Y) (j : Fin Z.m) 
   rw [variables_zero, variables_succ, sub_mul, div_mul_cancel₀ _ hu, div_mul_cancel₀ _ hu]
   rfl
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem extendedPoint_eq_variables_of_coe_eq (Z : GaussExtension Y) (i : Fin (Z.m + 1)) (y : adjoinTuple (adjoinTuple K ![Y.u]) Z.b) (hi : (y : Ω) = allGaussVars Z i) :
     Z.Qb y = allGaussVars Z i := by
   rcases variables_eq_gaussVariable_or_gaussVars Z i with h | ⟨l, h⟩

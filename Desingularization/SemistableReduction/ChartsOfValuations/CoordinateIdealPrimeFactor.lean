@@ -9,6 +9,7 @@ open Desingularization.SemistableReduction.LocalMonomialization
 variable {k : Type u} [Field k] {Ω : Type u} [Field Ω] [Algebra k Ω] {w : Valuation Ω ℝ≥0}
   {σ : Type} [Finite σ] {t : σ → Ω} {θ : Ω} {ι : Type} [Fintype ι] (e : ι → σ)
 
+omit [Finite σ] in
 theorem evalCenter_eq_zero_of_evalCoords_eq_zero {G : (MvPolynomial σ k)[X]} (hG0 : evalCoords k t θ G = 0) : evalCenter k w t θ G = 0 :=
   Subtype.ext hG0
 
@@ -48,6 +49,7 @@ theorem exists_prime_factor_evalCenter_mem_maximalIdeal (hR1 : ∀ f ∈ centerL
   rw [hG1] at this
   exact lt_irrefl _ this
 
+omit [Finite σ] in
 theorem coord_mem_centerLocalization (j : σ) : t j ∈ centerLocalization k w t θ :=
   mem_centerLocalization_of_mem k w t θ (by simpa using evalCoords_mem_adjoinThetaCoords k t θ (Polynomial.C (MvPolynomial.X j)))
 

@@ -48,6 +48,7 @@ theorem isCosupportedIn_integralClosureIdeal (hc : IntegralClosureProperties k) 
     exact (hc.span (R := R) (I := J R)).2.2.1 (Submodule.subset_span hx)
   exact h1 hn
 
+omit [FaithfulSMul k K] in
 theorem exists_finite_subset_of_subset_spanIn {R : Subalgebra k K} {T G : Set K} (hTf : T.Finite) (hTG : T ⊆ spanIn R G) :
     ∃ T' ⊆ G, T'.Finite ∧ T ⊆ spanIn R T' := by
   have : ∀ t ∈ T, ∃ s : Finset K, (↑s : Set K) ⊆ G ∧ t ∈ Submodule.span R (↑s : Set K) :=

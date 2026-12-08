@@ -250,6 +250,7 @@ private theorem apply_mul_le_of_forall_add_eq {p : ℕ} {F : K → ℕ → ℝ�
     (h : ∀ i j, i + j = n → F x i * F y j ≤ B) : F (x * y) n ≤ B :=
   (hF.mul x y n).trans (Finset.sup_le fun q hq => h q.1 q.2 (Finset.HasAntidiagonal.mem_antidiagonal.1 hq))
 
+omit [Field K] in
 private theorem isOneBoundedWithTailUpTo_mono {F : K → ℕ → ℝ≥0} {N : ℕ} {σ ε : ℝ≥0} {M M' : ℕ} {x : K} (hM : M ≤ M')
     (h : IsOneBoundedWithTailUpTo F N σ ε M x) : IsOneBoundedWithTailUpTo F N σ ε M' x := fun n hn =>
   ⟨(h n hn).1, (h n hn).2.1, fun h' => (h n hn).2.2 (by omega)⟩
@@ -622,12 +623,14 @@ theorem exists_one_lt_mul_le_pow_le (Λ ρ₀ σ₀ σ' : ℝ≥0) (hΛ : 0 < Λ
   have : Λ * r ≤ Λ * (ρ₀ / Λ) := mul_le_mul' le_rfl hr3.le
   rwa [mul_div_cancel₀ _ hΛ.ne'] at this
 
+omit [Field K] in
 theorem isBoundedWithTailUpTo_mono {F : K → ℕ → ℝ≥0} {N : ℕ} {C C' ε : ℝ≥0} {M M' : ℕ} {x : K} (h : IsBoundedWithTailUpTo F N C ε M x)
     (hC : C ≤ C') (hM : M ≤ M') : IsBoundedWithTailUpTo F N C' ε M' x := by
   intro n hn
   obtain ⟨h1, h2⟩ := h n hn
   exact ⟨h1.trans hC, fun hn' => (h2 (lt_of_le_of_lt hM hn')).trans (mul_le_mul' hC le_rfl)⟩
 
+omit [Field K] in
 theorem weighted_zero (F : K → ℕ → ℝ≥0) (ρ : ℝ≥0) (x : K) : weighted F ρ x 0 = F x 0 := by simp [weighted]
 
 theorem exists_larger_radius_bounded_on_subringClosure {p : ℕ} [Fact p.Prime] (F : K → ℕ → ℝ≥0) (hF : IsTotalDegreeCoeffBound p F) (κ' : Set K) (G : Finset K) {e : ℕ}

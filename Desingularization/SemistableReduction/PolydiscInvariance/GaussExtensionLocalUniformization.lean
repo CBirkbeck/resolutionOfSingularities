@@ -41,6 +41,7 @@ theorem consIndices_injective {j m : ℕ} (hm : m < j) : Function.Injective (con
   have := i.2
   omega
 
+omit [Field Ω] in
 theorem range_tail_comp_consIndices {j m : ℕ} (hm : m < j) (T : Fin j → Ω) :
     Set.range (Fin.tail (T ∘ consIndices hm)) = T '' {i | (i : ℕ) < m} := by
   ext z

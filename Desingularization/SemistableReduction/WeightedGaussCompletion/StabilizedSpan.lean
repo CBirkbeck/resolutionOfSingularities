@@ -79,6 +79,7 @@ variable {p : ℕ} [Fact p.Prime] {κ : Type u} [Field κ] [IsAlgClosed κ] [Cha
   {L : Type u} [Field L] [Algebra κ L] (k₁ : IntermediateField κ L)
   [IsDomain (M ⊗[κ] k₁)] [IsDomain (M ⊗[κ] L)]
 
+omit [IsAlgClosed κ] [IsAlgClosed M] in
 theorem eq_zero_of_norm_rightEmbedding_lt_one {A : Type u} [Field A] [Algebra κ A] [IsDomain (M ⊗[κ] A)] {c : A}
     (h : ‖Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.rightToGaussField hR c‖ < 1) : c = 0 := by
   by_contra hc; rw [Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.norm_rightToGaussField_of_ne_zero hR hc] at h; exact lt_irrefl _ h

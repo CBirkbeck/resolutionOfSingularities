@@ -17,6 +17,7 @@ theorem isHomogeneous_polynomialChart (hG : GradingProperties k) {F₀ : Equivar
   · exact ⟨0, X'.deg0 a⟩
   · exact ⟨_, X'.degv i⟩
 
+omit [IsScalarTower k K' K''] in
 theorem isHomogeneous_adjoin_range_snoc (hG : GradingProperties k) {F₀ : EquivariantBoundaryVariety k K 0} {l : ℕ} (X' : FrameOverBase F₀ l K') (A : Subalgebra k K) {μ : K''}
     {G'' : TorusGrading k K'' (l + 1)}
     (hdeg : ∀ m f, f ∈ X'.F.G.pc m → algebraMap K' K'' f ∈ G''.pc (Fin.snoc m 0))

@@ -20,6 +20,7 @@ theorem norm_translatedPoint_eq_of_norm_sub_le (hS : Charts.ExistsUniquePointOfC
   simp only [sub_zero] at h
   exact h.trans (max_le (hle g) le_rfl)
 
+omit [IsAlgClosed Ω] in
 theorem exists_isometric_algHom_extending_localRing {Q : C.R →ₐ[k] Ω} (hQ : ∀ g : C.R, ‖Q g‖ = ‖(g : Ω)‖) :
     ∃ Q' : K →ₐ[k] Ω, (∀ f : C.R, Q' ⟨f, mem_of_mem_localRing C f.2⟩ = Q f) ∧ ∀ z : K, ‖Q' z‖ = ‖(z : Ω)‖ := by
   have hinj : Function.Injective Q := (injective_iff_map_eq_zero Q).2 fun g hg => by

@@ -8,6 +8,7 @@ open Desingularization.SemistableReduction.BallPresentations
 universe u
 variable {k K : Type u} [Field k] [Field K] [Algebra k K] {S : Scheme.{u}} [IsIntegral S] (M : FunctionFieldModel S k K)
 
+omit [IsIntegral S] in
 theorem exists_mul_germ_eq_germ {W : S.Opens} (hW : IsAffineOpen W) {x : S} (hx : x ∈ W) (a : S.presheaf.stalk x) :
     ∃ b t : Γ(S, W), IsUnit ((S.presheaf.germ W x hx).hom t) ∧
       a * (S.presheaf.germ W x hx).hom t = (S.presheaf.germ W x hx).hom b := by

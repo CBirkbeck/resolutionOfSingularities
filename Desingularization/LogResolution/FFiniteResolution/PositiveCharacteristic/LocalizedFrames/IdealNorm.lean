@@ -9,6 +9,7 @@ universe u
 namespace SliceConditionOfLowerCodim
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem toFun_pow {K : Type u} [Field K] [Algebra k K] (w : SeminormPoint k K) {x : K} (hx : x ∈ w.R) :
     ∀ n : ℕ, w.v (x ^ n) = w.v x ^ n
   | 0 => by simpa using w.one
@@ -18,25 +19,31 @@ section
 variable (L : CommutativeAlgebraHypotheses k) (B : LocalizedFrame k) {w : B.Point} (hw : w ∈ B.F.tube B.space)
 include L hw
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem idealNorm_mulIdeal {I J : IdealSheaf k B.K} (hI : B.IsStable I) (hJ : B.IsStable J) :
     B.idealNorm (mulIdeal I J) w = B.idealNorm I w * B.idealNorm J w :=
   (L.valuation_point.norm_ops B.F.var hI.1.1 hJ.1.1 hw.2.2).1
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem idealNorm_addIdeal {I J : IdealSheaf k B.K} (hI : B.IsStable I) (hJ : B.IsStable J) :
     B.idealNorm (addIdeal I J) w = max (B.idealNorm I w) (B.idealNorm J w) :=
   (L.valuation_point.norm_ops B.F.var hI.1.1 hJ.1.1 hw.2.2).2.1
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem idealNorm_powIdeal {I : IdealSheaf k B.K} (hI : B.IsStable I) (n : ℕ) : B.idealNorm (powIdeal I n) w = B.idealNorm I w ^ n :=
   (L.valuation_point.norm_ops B.F.var hI.1.1 hI.1.1 hw.2.2).2.2.1 n
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem idealNorm_nonneg {I : IdealSheaf k B.K} (hI : B.IsStable I) : 0 ≤ B.idealNorm I w :=
   (L.valuation_point.norm_ops B.F.var hI.1.1 hI.1.1 hw.2.2).2.2.2.2.1
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem idealNorm_le_one {I : IdealSheaf k B.K} (hI : B.IsStable I) : B.idealNorm I w ≤ 1 :=
   (L.valuation_point.norm_ops B.F.var hI.1.1 hI.1.1 hw.2.2).2.2.2.2.2.1
 
 end
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem idealNorm_pos_of_isLogRegularAtCenter (C : OrderCalculus k) (B : LocalizedFrame k) {w : B.Point} (hw : w ∈ B.F.tube B.space) {s J : IdealSheaf k B.K} (hs : B.IsStable s)
     (hJ : B.IsStable J) (hg : IsLogRegularAtCenter B.F s w) : 0 < B.idealNorm J w :=
   ((C.num _ _ B.F s J hs.1 hJ.1 w hw).2 hg).2.1

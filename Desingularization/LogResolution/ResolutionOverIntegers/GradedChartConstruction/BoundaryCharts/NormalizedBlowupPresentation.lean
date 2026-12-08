@@ -46,6 +46,7 @@ theorem exists_finset_subset_spanIn_of_subset (R : Subalgebra k L) (M : Set L) (
     · exact Submodule.span_mono (R := R) (by rw [Finset.coe_union]; exact Set.subset_union_right) haT'
     · exact Submodule.span_mono (R := R) (by rw [Finset.coe_union]; exact Set.subset_union_left) (hFT hx)
 
+omit [Field L] in
 theorem exists_fin_range_eq_of_nonempty (T : Finset L) (hT : T.Nonempty) : ∃ (r : ℕ) (g : Fin (r + 1) → L), Set.range g = (T : Set L) := by
   obtain ⟨r, hr⟩ := Nat.exists_eq_succ_of_ne_zero (Finset.card_ne_zero.2 hT)
   let e := T.equivFin.trans (finCongr hr)

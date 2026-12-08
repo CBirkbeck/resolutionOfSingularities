@@ -21,6 +21,7 @@ noncomputable def leafSubstitution (hj : j + 1 ≤ n) (u : Fin (j + 1) → Power
     Fin n → MvPowerSeries (Fin (n - j)) P :=
   fun m => if h : (m : ℕ) < j + 1 then powerSeriesInVariable (leafCoordinate hj) (u ⟨m, h⟩) else X ⟨m - j, by omega⟩
 
+omit [IsUltrametricDist P] in
 lemma constantCoeff_leafSubstitution (hj : j + 1 ≤ n) {u : Fin (j + 1) → PowerSeries P}
     (hu : ∀ m, PowerSeries.constantCoeff (u m) = 0) (m : Fin n) : constantCoeff (leafSubstitution hj u m) = 0 := by
   unfold leafSubstitution; split_ifs
@@ -33,6 +34,7 @@ lemma coeffsNormLeOne_leafSubstitution (hj : j + 1 ≤ n) {u : Fin (j + 1) → P
   · exact coeffsNormLeOne_subst (fun _ => constantCoeff_X _) (fun _ => coeffsNormLeOne_X _) (hu _)
   · exact coeffsNormLeOne_X _
 
+omit [IsUltrametricDist P] in
 lemma subst_powerSeriesInVariable {N : ℕ} (z : Fin N) {α : Type} [Finite α] {v : α → PowerSeries P}
     (hv : ∀ l, PowerSeries.constantCoeff (v l) = 0) (g : MvPowerSeries α P) :
     subst (fun l => powerSeriesInVariable z (v l)) g = powerSeriesInVariable z (subst v g) := by

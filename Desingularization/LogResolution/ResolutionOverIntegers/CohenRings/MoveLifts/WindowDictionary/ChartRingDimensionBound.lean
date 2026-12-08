@@ -111,6 +111,7 @@ variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [Perfect
   {KV : Type u} [Field KV] [Algebra Λ KV] [FaithfulSMul Λ KV] {j : ℕ} {F : EquivariantBoundaryVariety Λ KV j} {eqv : PointSpace Λ KV → Prop}
   {V : PointSpace Λ KV} {Tv : IdealSheaf Λ KV} {r₀ : ℕ} {om omD : UntiltPointRel Vp Λ KV t}
 
+omit [IsLocalRing Λ] [CharP kb p] [FaithfulSMul Λ KV] in
 theorem embedding_mem_affineRing_of_isProductDoubleChartOver (yy : TiltFrame Vp Λ kb red F V Tv r₀ omD)
     {D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.DoubleChart p Λ yy.tiltData.Kh kb yy.tiltData.Kb} {zc : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ZariskiChart p (pullback yy.FV.X yy.FV.π) yy.FV.X}
     (hPO : IsProductDoubleChartOver yy.FV yy.tiltData.T.F.G yy.tiltData.ι yy.tiltData.coord D zc) : ∀ a ∈ zc.A, yy.tiltData.ι a ∈ D.R := by

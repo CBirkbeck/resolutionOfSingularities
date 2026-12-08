@@ -6,12 +6,15 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k] {K : Type u} [Field K] [Algebra k K] {j : ℕ}
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isOpenIn_self (L : CommutativeAlgebraHypotheses k) {W : BirationalSpace k K} (hv : IsNormalSeparatedVariety W) : IsOpenIn W W :=
   ⟨subset_rfl, fun _ hR => L.var.pt hv hR⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isOpenIn_of_isOpenIn_of_subset {V U W : BirationalSpace k K} (h : IsOpenIn V U) (hU : U ⊆ W) : IsOpenIn V W :=
   ⟨h.1.trans hU, h.2⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isNormalizedBlowup_normalizedBlowup (L : CommutativeAlgebraHypotheses k) (F : TorusVarietyWithBoundary k K j) {s} (hs : F.IsAdmissibleIdeal F.X s) : F.IsNormalizedBlowup (normalizedBlowup F.X s) :=
   L.model.isModel_normalizedBlowup (L.model.self F).1 hs
 
@@ -33,6 +36,7 @@ theorem mem_top_of_isCoherentIdeal {W : BirationalSpace k K} {J : IdealSheaf k K
     simpa [smul_eq_mul, div_mul_cancel₀ x hf0] using h
   exact h2
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem top_mem_space (L : CommutativeAlgebraHypotheses k) (F : TorusVarietyWithBoundary k K j) : (⊤ : Subalgebra k K) ∈ F.X := L.var.top F.var
 
 theorem one_mem_boundaryIdeal_top (L : CommutativeAlgebraHypotheses k) (F : TorusVarietyWithBoundary k K j) : (1 : K) ∈ F.π ⊤ :=
@@ -66,6 +70,7 @@ section
 variable {w : SeminormPoint k K} (h : w.R = ⊤)
 include h
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem mem_support (x : K) : x ∈ w.R := by rw [h]; exact Algebra.mem_top
 
 theorem toFun_mul (x y : K) : w.v (x * y) = w.v x * w.v y :=

@@ -65,6 +65,7 @@ theorem residue_eq_zero_iff (x : WittVector p O) :
   rw [RingHom.comp_apply, IsLocalRing.residue_eq_zero_iff, IsLocalRing.mem_maximalIdeal,
     UntiltLocalRing.mem_nonunits_iff_v_lt_one]
 
+omit [CharP O p] [PerfectRing O p] in
 theorem algHom_apply_C (ψ : MvPowerSeries (Fin n) (WittVector p O) →ₐ[WittVector p O] WittVector p O)
     (x : WittVector p O) : ψ (MvPowerSeries.C x) = x := by
   simpa [MvPowerSeries.algebraMap_apply] using ψ.commutes x

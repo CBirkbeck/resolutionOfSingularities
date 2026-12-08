@@ -13,6 +13,7 @@ theorem spanIn_one (R : Subalgebra k K) : spanIn R {1} = R :=
   Set.Subset.antisymm (spanIn_subset_self (Set.singleton_subset_iff.mpr R.one_mem))
     (subset_spanIn_of_isUnitIn_mem (Submodule.subset_span rfl) (NormalAffineChart.isUnitIn_one R))
 
+omit [FaithfulSMul k K] in
 theorem ne_top_of_two_le_ncard_components {π : IdealSheaf k K} {η : Subalgebra k K} (h : 2 ≤ (components V π η).ncard) : η ≠ ⊤ := by
   rintro rfl
   have hsub : components V π ⊤ ⊆ {⊤} := fun ξ hξ => by
@@ -36,6 +37,7 @@ theorem isOpenSubspace_setOf_not_le (hI : IdealSheafProperties k) (hVar : Variet
       ext R₁; simp only [Set.mem_ofPred_eq, Set.mem_insert_iff, Set.mem_inter_iff, forall_eq_or_imp]; tauto
     rw [this]; exact hVar.inter h1 h2
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_of_one_mem {π : IdealSheaf k K} {R : Subalgebra k K} {m : K} (h1 : (1 : K) ∈ π R) (hm : m ∈ boundaryMonoid π R) :
     IsUnitIn R m := by
   obtain ⟨-, n, hn⟩ := hm.2.2 h1
@@ -46,6 +48,7 @@ theorem isUnitIn_of_one_mem {π : IdealSheaf k K} {R : Subalgebra k K} {m : K} (
   have : m⁻¹ = (g : K) := by rw [eq_comm, ← mul_eq_one_iff_eq_inv₀ hm.2.1]; exact hg'
   rw [this]; exact g.2
 
+omit [FaithfulSMul k K] in
 theorem exists_prime_mem_pullback (hGS : IsGoodLogSetting X π₀ V) :
     ∃ p : ℕ, p.Prime ∧ ¬ IsUnit (p : k) ∧ ∀ R' ∈ V, (p : K) ∈ pullback X π₀ R' := by
   obtain ⟨p, hp, hpu, hpX⟩ := hGS.2.2.2.2.2.1

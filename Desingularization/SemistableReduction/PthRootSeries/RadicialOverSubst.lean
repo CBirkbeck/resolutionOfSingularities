@@ -8,6 +8,7 @@ namespace Desingularization.SemistableReduction.ArtinSchreierDiscs.ConstantFiber
 section
 variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P]
 
+omit [CompleteSpace P] in
 lemma norm_sub_le_max (x y : P) : ‖x - y‖ ≤ max ‖x‖ ‖y‖ := by
   rw [sub_eq_add_neg, ← norm_neg y]
   exact IsUltrametricDist.norm_add_le_max _ _

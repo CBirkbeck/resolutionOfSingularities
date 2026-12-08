@@ -8,6 +8,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem existsIdealOfDerivativeNorm (hBase : SubalgebraSpecProperties k) (hVar : VarietyProperties k) (hI : IdealSheafProperties k) (hM : ModelProperties k) (hPt : ValuativePointProperties k)
     (hK : PreservationProperties k) (hPowerSeriesHomExtensionLaws : PowerSeriesHomExtensionLaws k) (hB : BallTranslationProperties k) (hST : TaylorSubstitutionOfLogSubmersive k) (hGC : LogCharts.LogChartOnBasicOpen k)
     (hLogChartTaylorMapExistsUnique : LogCharts.LogChartTaylorMapExistsUnique k) (hCG : LogCharts.LogChartPointHasLogCoord k) (hTP : LogCharts.TaylorMapExistsUniqueAtPoint k) (hTC : LogCharts.TaylorMapsDifferByReparam k)

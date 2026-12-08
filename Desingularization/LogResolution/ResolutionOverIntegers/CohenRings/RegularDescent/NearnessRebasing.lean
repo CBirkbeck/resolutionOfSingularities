@@ -43,6 +43,7 @@ theorem untiltRingNorm_quotEquivOfEq (V : PerfectCompleteValuation p O) {ξ ξ' 
     rw [← Ideal.quotEquivOfEq_mk h, Function.surjInv_eq (f := Ideal.Quotient.mk (Ideal.span {ξ}))]
   exact Ideal.Quotient.eq.mp (e1.trans e2.symm)
 
+omit [CharP O p] [PerfectRing O p] in
 theorem mk_eq_quotEquivOfEq_iff {ξ ξ' : WittVector p O} (h : Ideal.span {ξ} = Ideal.span {ξ'})
     (y : WittVector p O ⧸ Ideal.span {ξ}) (w : WittVector p O) :
     Ideal.Quotient.mk (Ideal.span {ξ'}) w = Ideal.quotEquivOfEq h y ↔ Ideal.Quotient.mk (Ideal.span {ξ}) w = y := by

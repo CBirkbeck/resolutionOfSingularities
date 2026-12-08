@@ -42,6 +42,7 @@ theorem isNormalVariety_of_isBlowupModel [IsLocalRing k] (H : GaussPointAssumpti
   obtain ⟨J, hJ, rfl⟩ := hW
   exact (H.nv K' j F F.X J F.var F.inv hJ.1 hJ.2.1).1
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem isMove_closed_of_isMove_open {F₀ : EquivariantBoundaryVariety k K 0} {N : ℕ} {l : ℕ} {X' : FrameOverBase F₀ l K'} {P Q : UntiltPoint V k K' t}
     (h : IsMove (some N) X' P Q true) : IsMove (some N) X' P Q false := by
   obtain ⟨hP, hQ, ⟨c, j, j', τ, τ', h1, h2, h3, h4⟩, hv⟩ := h
@@ -54,6 +55,7 @@ theorem isMove_closed_of_isMove_open {F₀ : EquivariantBoundaryVariety k K 0} {
     have := V.v.map_add_eq_of_lt_right (x := c' - 1) (y := 1) (by rw [map_one]; exact h7)
     rwa [sub_add_cancel, map_one] at this
 
+omit [FaithfulSMul k K] in
 theorem isCenter_and_seminorm_monomial_eq_of_isMove [IsLocalRing k] (H : GaussPointAssumptions k) (hCy : UntiltFieldIsValued V) {F₀ : EquivariantBoundaryVariety k K 0} {N? : Option ℕ} {l : ℕ}
     {X' : FrameOverBase F₀ l K'} {W U : PointSpace k K'} (hW : IsNormalVariety W) (hUW : U ⊆ W) (hE : IsEquivariant V t N? X' U)
     {P : UntiltPoint V k K' t} (hP : P ∈ untiltTube (V := V) (t := t) X'.F U) {R : Subalgebra k K'} (hR : R ∈ U) (hc : IsCenter P R)

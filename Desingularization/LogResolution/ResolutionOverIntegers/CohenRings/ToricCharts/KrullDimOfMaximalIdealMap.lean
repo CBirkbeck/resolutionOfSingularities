@@ -16,6 +16,7 @@ theorem map_maximalIdeal_le : (maximalIdeal R).map φ ≤ maximalIdeal O := by
   intro h
   exact (mem_nonunits_iff.1 ((mem_maximalIdeal x).1 hx)) ((isUnit_map_iff φ x).1 h)
 
+omit [IsLocalHom φ] in
 theorem mem_maximalIdeal_of_map_mem (x : R) (h : φ x ∈ maximalIdeal O) : x ∈ maximalIdeal R := by
   rw [mem_maximalIdeal, mem_nonunits_iff]
   intro hu
@@ -84,6 +85,7 @@ theorem ringKrullDim_eq_of_map_maximalIdeal_eq (hDF : RingKrullDimEqAddClosedFib
   rw [h0, add_zero] at h
   exact h.symm
 
+omit [IsNoetherianRing A] in
 theorem isUnit_quotient_mk_iff (I : Ideal A) (hI : I ≤ maximalIdeal A) (y : A) :
     IsUnit (Ideal.Quotient.mk I y) ↔ IsUnit y := by
   refine ⟨fun hu => ?_, fun hu => hu.map _⟩
@@ -97,6 +99,7 @@ theorem isUnit_quotient_mk_iff (I : Ideal A) (hI : I ≤ maximalIdeal A) (y : A)
   have h3 : (1 : A) ∈ maximalIdeal A := by simpa using (maximalIdeal A).sub_mem h2 h1
   exact (maximalIdeal.isMaximal A).ne_top ((Ideal.eq_top_iff_one _).2 h3)
 
+omit [IsNoetherianRing A] in
 theorem isLocalRing_quotient (I : Ideal A) (hI : I ≤ maximalIdeal A) : IsLocalRing (A ⧸ I) := by
   haveI : Nontrivial (A ⧸ I) :=
     Ideal.Quotient.nontrivial_iff.2 (ne_top_of_le_ne_top (maximalIdeal.isMaximal A).ne_top hI)

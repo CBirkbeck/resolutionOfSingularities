@@ -39,6 +39,7 @@ theorem isGaussTuple_of_fieldRange_le (Q : K →ₐ[k] Ω) (M : IntermediateFiel
 theorem norm_apply_eq_of_isIsometricPoint {P : K →ₐ[k] Ω} (hP : IsIsometricPoint (Desingularization.restrict (normValuation Ω) K) P) (z : K) : ‖P z‖ = ‖(z : Ω)‖ := by
   have := hP z; rw [LeadingTermTrivialLetterExtends.restrict_normValuation_apply] at this; exact congrArg (fun r : ℝ≥0 => (r : ℝ)) this
 
+omit [IsUltrametricDist Ω] in
 theorem isCentredPoint_algEquiv_comp_of_norm_eq (B : Subalgebra k Ω) {r : ℕ} (x : Fin r → Ω) (hB : IsCentredPoint B x B.val) (ι : Ω ≃ₐ[k] Ω)
     (hι : ∀ z, ‖ι z‖ = ‖z‖) : IsCentredPoint B x ((ι : Ω →ₐ[k] Ω).comp B.val) := by
   refine ⟨fun f => ?_, fun i f hf => ?_⟩

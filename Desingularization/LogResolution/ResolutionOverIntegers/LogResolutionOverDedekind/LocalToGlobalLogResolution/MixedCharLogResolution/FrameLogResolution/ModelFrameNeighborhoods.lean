@@ -78,6 +78,7 @@ theorem nearSet_modelFrame_of_nearSet (hI : IdealSheafProperties k) (hV : Variet
   rw [modelFrame_tube]
   exact hOL ⟨hU'O w0 hw0 w hwU (exists_isCentredAt_of_mem_normSphere hI hM F W hW hwL'), hwL'⟩
 
+omit [FaithfulSMul k K] in
 theorem continuous_idealNorm (F : EquivariantBoundaryVariety k K 0) {J : IdealSheaf k K} (hJ : IsCoherentIdeal F.X J) (hJc : IsCosupportedIn F.X J F.π) :
     @Continuous _ _ F.topology _ (idealNorm F.X J) := by
   letI := F.topology

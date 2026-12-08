@@ -27,6 +27,7 @@ noncomputable def awayMapOfDegreeScalingFun (f : B) (x : Away ℬ f) : Away 𝒜
         IsLocalization.map_mk', ← Localization.mk_eq_mk'] at e
       exact e) x
 
+omit [AddSubgroupClass σ A] [GradedRing 𝒜] [AddSubgroupClass τ B] [GradedRing ℬ] in
 theorem val_awayMapOfDegreeScalingFun (f : B) (x : Away ℬ f) :
     (awayMapOfDegreeScalingFun φ d hφ f x).val = localizationAwayMap φ f x.val := by
   obtain ⟨c, rfl⟩ := mk_surjective x

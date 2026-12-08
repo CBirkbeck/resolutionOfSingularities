@@ -14,6 +14,7 @@ instance instIsDiscreteValuationRingWittVector : IsDiscreteValuationRing (WittVe
 
 instance instIsNoetherianRingWittVector : IsNoetherianRing (WittVector p k) := inferInstance
 
+omit [CharP k p] [PerfectRing k p] in
 theorem constantCoeff_natCast (n : ℕ) :
     WittVector.constantCoeff (n : WittVector p k) = (n : k) :=
   map_natCast _ n

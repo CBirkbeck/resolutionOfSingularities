@@ -8,6 +8,7 @@ universe u
 namespace DominatedCenters
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k] {K : Type u} [Field K] [Algebra k K] {j : ℕ} {F : Desingularization.LogRegularModels.TorusInvariantPair k K j}
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_dominated_mem_variety_of_mem_normalizedBlowup (L : LocalAlgebraInputs k) {s : Desingularization.LogRegularModels.IdealSheaf k K} {R : Subalgebra k K} (hR : R ∈ Desingularization.LogRegularModels.normalizedBlowup F.X s) :
     ∃ R₀ ∈ F.X, Desingularization.LogRegularModels.Dominates R R₀ ∧ BirationalAlgebra.IsLocalSubalgebra R ∧ R₀ ≤ R ∧
       ∀ J : Desingularization.LogRegularModels.IdealSheaf k K, Desingularization.LogRegularModels.pullback F.X J R = ((span R (J R₀) : Submodule R K) : Set K) := by
@@ -15,6 +16,7 @@ theorem exists_dominated_mem_variety_of_mem_normalizedBlowup (L : LocalAlgebraIn
   have hl : BirationalAlgebra.IsLocalSubalgebra R := (L.base.spec_iff.1 hA).1
   exact ⟨R₀, h0, d, hl, d.1, fun J => L.idls.pull_at F.var h0 hl d⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isPrincipalAt_iff_isPrincipalSubmodule {R : Subalgebra k K} {J : Desingularization.LogRegularModels.IdealSheaf k K} {N : Submodule R K} (e : J R = (N : Set K)) :
     IsPrincipalAt J R ↔ IsPrincipalSubmodule R N := by
   constructor
@@ -24,10 +26,12 @@ theorem isPrincipalAt_iff_isPrincipalSubmodule {R : Subalgebra k K} {J : Desingu
   · rintro ⟨g, hg⟩
     exact ⟨g, by rw [e, hg]; rfl⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_ne_zero_mem_of_isAdmissibleIdeal {J : Desingularization.LogRegularModels.IdealSheaf k K} (hJ : F.IsAdmissibleIdeal F.X J) {R₀ : Subalgebra k K} (h0 : R₀ ∈ F.X) : ∃ f ∈ J R₀, f ≠ 0 := by
   obtain ⟨T, -, -, ⟨f, hf, f0⟩, e⟩ := exists_finite_spanIn_eq_of_isCoherentIdeal F.inv hJ.1 h0
   exact ⟨f, e ▸ subset_span hf, f0⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem hasUniqueCenter_and_hasCenter_of_dominates (L : LocalAlgebraInputs k) {R R₀ : Subalgebra k K} (h0 : R₀ ∈ F.X) (d : Desingularization.LogRegularModels.Dominates R R₀) {w : Desingularization.LogRegularModels.SeminormPoint k K}
     (hw : w ∈ F.tube {R}) : IsUniqueCenterInTube F w R₀ ∧ w.HasCenter R := by
   obtain ⟨h1, h2, R', hR', c⟩ := hw
@@ -36,6 +40,7 @@ theorem hasUniqueCenter_and_hasCenter_of_dominates (L : LocalAlgebraInputs k) {R
   have c0 := hasCenter_of_dominates c d
   exact ⟨⟨⟨h1, h2, R₀, h0, c0⟩, h0, c0, fun R₁ hR₁ c1 => L.valuation_point.cen_uniq F.var hR₁ h0 c1 c0⟩, c⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem span_subset_radical_of_pow_mem_span {R : Subalgebra k K} {A : Set K} {g : K} (hg : g ∈ R)
     (hA : ∀ p ∈ A, p ∈ R ∧ ∃ n : ℕ, p ^ n ∈ span R {g}) :
     ((span R A : Submodule R K) : Set K) ⊆ Desingularization.LogRegularModels.radical R {g} := by
@@ -70,6 +75,7 @@ end DominatedCenters
 open Desingularization.SemistableReduction.Cubes.DominatedCenters
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem existsUnique_isModelCenter (L : LocalAlgebraInputs k) : ∀ {K : Type u} [Field K] [Algebra k K] {j} {F : Desingularization.LogRegularModels.TorusInvariantPair k K j} {s w}, F.IsAdmissibleIdeal F.X s → w ∈ F.tube F.X →
     ∃! R, IsCenterOnNormalizedBlowup F s w R := by
   intro K _ _ j F s w hs hw

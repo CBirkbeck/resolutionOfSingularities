@@ -22,6 +22,7 @@ theorem norm_le_one_of_mem_centerSubalgebraAdjoin (f : Ω) (hf : f ∈ centerSub
   rw [norm_div, h1', div_one]
   exact norm_le_one_of_mem_chartSupAdjoinParams ⟨g, hg⟩
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem exists_eq_div_of_mem_centerLocalization (f : Ω) (hf : f ∈ centerLocalization (normValuation Ω) (centerSubalgebraSupAdjoin Z.R₁ (Fin.append a Y.c))) :
     ∃ p ∈ chartSupAdjoinParams Z, ∃ q ∈ chartSupAdjoinParams Z, ‖q‖ = 1 ∧ f = p / q := by
   have hf' : f ∈ centerSubalgebra (normValuation Ω) (centerSubalgebra (normValuation Ω) (chartSupAdjoinParams Z)) := hf

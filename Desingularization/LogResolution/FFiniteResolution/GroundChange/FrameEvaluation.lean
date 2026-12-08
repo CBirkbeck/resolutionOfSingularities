@@ -32,6 +32,7 @@ end
 section
 variable {E Pf : Type u} [NormedField E] [IsUltrametricDist E] [NormedField Pf] [IsUltrametricDist Pf]
 
+omit [IsUltrametricDist E] [IsUltrametricDist Pf] in
 lemma evalFrame_eq_evalSeriesVia {m : ℕ} (ι : E →+* Pf) (x : Fin m → Pf) (G : MvPowerSeries (Fin m) E) :
     evalFrame ι x G = evalSeriesVia ι x G := by
   unfold evalFrame Desingularization.NonarchimedeanAnalysis.evalTsum evalSeriesVia monomialValue
@@ -53,6 +54,7 @@ lemma evalFrame_X {m : ℕ} (ι : E →+* Pf) (x : Fin m → Pf) (l : Fin m) : e
 lemma isRestricted_X {m : ℕ} (l : Fin m) : Desingularization.NonarchimedeanAnalysis.IsRestricted (X l : MvPowerSeries (Fin m) E) := by
   rw [← MvPolynomial.coe_X]; exact isRestricted_coe _
 
+omit [IsUltrametricDist E] [IsUltrametricDist Pf] in
 lemma evalFrame_rename {m m' : ℕ} (ι : E →+* Pf) (f : Fin m ↪ Fin m') (x : Fin m → Pf) (x' : Fin m' → Pf)
     (hx : ∀ l, x' (f l) = x l) (G : MvPowerSeries (Fin m) E) : evalFrame ι x' (rename f G) = evalFrame ι x G := by
   classical
@@ -91,6 +93,7 @@ lemma evalFrame_sum (hι : ∀ y, ‖ι y‖ ≤ ‖y‖) (hx : ∀ l, ‖x l‖
     evalFrame ι x (∑ i ∈ s, G i) = ∑ i ∈ s, evalFrame ι x (G i) := by
   simp only [evalFrame_eq_evalSeriesVia]; exact evalSeriesVia_sum hι norm_one.le hx s G hG
 
+omit [CompleteSpace Pf] in
 lemma norm_evalFrame_le_supNorm (hι : ∀ y, ‖ι y‖ ≤ ‖y‖) (hx : ∀ l, ‖x l‖ ≤ 1) {G : MvPowerSeries (Fin m) E}
     (hG : Desingularization.NonarchimedeanAnalysis.IsRestricted G) : ‖evalFrame ι x G‖ ≤ Desingularization.NonarchimedeanAnalysis.supNorm G := by
   rw [evalFrame_eq_evalSeriesVia]; exact norm_evalSeriesVia_le hι norm_one.le hx (supNorm_nonneg G) (norm_coeff_le_supNorm hG)
@@ -103,20 +106,24 @@ variable {E : Type u} [NormedField E] [IsUltrametricDist E] {m M1 : ℕ}
 noncomputable def setYZeroRingHom : MvPowerSeries (Fin m ⊕ Fin M1) E →+* MvPowerSeries (Fin m) E :=
   (killCompl (R := E) (⟨Sum.inl, Sum.inl_injective⟩ : Fin m ↪ Fin m ⊕ Fin M1)).toRingHom
 
+omit [IsUltrametricDist E] in
 lemma restrictYZero_eq_setYZeroRingHom (f : MvPowerSeries (Fin m ⊕ Fin M1) E) : restrictYZero f = setYZeroRingHom f := by
   ext J
   simp [setYZeroRingHom, coeff_killCompl, Finsupp.embDomain_eq_mapDomain]
   exact rfl
 
+omit [IsUltrametricDist E] in
 lemma setYZeroRingHom_frameCoordInl (l : Fin m) : setYZeroRingHom (M1 := M1) (frameCoordInl l : MvPowerSeries (Fin m ⊕ Fin M1) E) = frameCoord l := by
   unfold frameCoordInl frameCoord; split_ifs
   · exact map_one _
   · exact killCompl_X (R := E) (e := (⟨Sum.inl, Sum.inl_injective⟩ : Fin m ↪ Fin m ⊕ Fin M1)) l
 
+omit [IsUltrametricDist E] in
 lemma setYZeroRingHom_X_inr (r : Fin M1) : setYZeroRingHom (m := m) (X (Sum.inr r) : MvPowerSeries (Fin m ⊕ Fin M1) E) = 0 :=
   killCompl_X_eq_zero (R := E) (e := (⟨Sum.inl, Sum.inl_injective⟩ : Fin m ↪ Fin m ⊕ Fin M1))
     (by rintro ⟨l, hl⟩; cases hl)
 
+omit [IsUltrametricDist E] in
 lemma setYZeroRingHom_C (c : E) : setYZeroRingHom (m := m) (M1 := M1) (C c) = C c := killCompl_C (R := E) c
 
 lemma isRestricted_frameCoord (l : Fin m) : Desingularization.NonarchimedeanAnalysis.IsRestricted (frameCoord l : MvPowerSeries (Fin m) E) := by
@@ -124,6 +131,7 @@ lemma isRestricted_frameCoord (l : Fin m) : Desingularization.NonarchimedeanAnal
   · exact isRestricted_one
   · exact isRestricted_X l
 
+omit [IsUltrametricDist E] in
 lemma isRestricted_restrictYZero {R ε : ℝ} (hR : 1 ≤ R) {f : MvPowerSeries (Fin m ⊕ Fin M1) E}
     (hf : IsWeightedRestricted R ε f) : Desingularization.NonarchimedeanAnalysis.IsRestricted (restrictYZero f) := by
   intro δ hδ
@@ -139,6 +147,7 @@ lemma isRestricted_restrictYZero {R ε : ℝ} (hR : 1 ≤ R) {f : MvPowerSeries 
   rw [h0, pow_zero, mul_one]
   exact hJ.trans (le_mul_of_one_le_right (norm_nonneg _) (one_le_pow₀ hR))
 
+omit [IsUltrametricDist E] in
 lemma restrictYZero_rename {m' M1' : ℕ} (e : Fin m ↪ Fin m') (e1 : Fin M1 ↪ Fin M1')
     (G : MvPowerSeries (Fin m ⊕ Fin M1) E) :
     restrictYZero (rename (e.sumMap e1) G) = rename e (restrictYZero G) := by

@@ -11,6 +11,7 @@ section
 variable {P Q : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P]
   [NormedField Q] [IsUltrametricDist Q] {σ : Type} [Finite σ] [LinearOrder σ]
 
+omit [IsUltrametricDist P] [CompleteSpace P] [IsUltrametricDist Q] [Finite σ] [LinearOrder σ] in
 lemma evalMonomial_map (i : P →+* Q) (a : σ → P) (I : σ →₀ ℕ) :
     Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval (fun m => i (a m)) I = i (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval a I) := by
   simp [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval, Finsupp.prod, map_prod, map_pow]
@@ -71,6 +72,7 @@ lemma norm_apply_eq_of_close_isometry {φ ξ : E →+* Q} (hξ : ∀ x, ‖ξ x�
   have : φ x = ξ x + (φ x - ξ x) := by ring
   rw [this, IsUltrametricDist.norm_add_eq_max_of_norm_ne_norm hlt.ne', max_eq_left hlt.le, hξ]
 
+omit [IsUltrametricDist Q] in
 lemma apply_eq_of_close_of_forall_exists_pow_eq {p : ℕ} [Fact p.Prime] [CharP Q p] {φ ξ : E →+* Q} {c : ℝ} (hc0 : 0 ≤ c)
     (hc : c < 1) (h : ∀ x, ‖φ x - ξ x‖ ≤ c * ‖x‖) {x : E} (hx : ∀ N : ℕ, ∃ y : E, y ^ p ^ N = x) :
     φ x = ξ x := by

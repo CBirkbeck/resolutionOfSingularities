@@ -16,6 +16,7 @@ theorem norm_add_le_of_le {x y : Ω} {t : ℝ} (hx : ‖x‖ ≤ t) (hy : ‖y�
   (IsUltrametricDist.norm_add_le_max _ _).trans (max_le hx hy)
 theorem norm_sub_le_of_le {x y : Ω} {t : ℝ} (hx : ‖x‖ ≤ t) (hy : ‖y‖ ≤ t) : ‖x - y‖ ≤ t := by
   rw [sub_eq_add_neg]; exact norm_add_le_of_le hx (by rwa [norm_neg])
+omit [IsUltrametricDist Ω] in
 theorem norm_mul_le_mul_of_le {x y : Ω} {s t : ℝ} (hx : ‖x‖ ≤ s) (hy : ‖y‖ ≤ t) : ‖x * y‖ ≤ s * t := by
   rw [norm_mul]; exact mul_le_mul hx hy (norm_nonneg _) ((norm_nonneg _).trans hx)
 
@@ -127,12 +128,14 @@ theorem le_of_forall_pos_le_max {x t : ℝ} (h : ∀ ε, 0 < ε → x ≤ max t 
 
 namespace HasValueAt
 variable {F G : MvPowerSeries σ K} {z w : Ω}
+omit [IsUltrametricDist Ω] in
 theorem coe_mvPolynomial (Q : MvPolynomial σ K) : HasValueAt P b (Q : MvPowerSeries σ K) (evalHom P b Q) :=
   ⟨CoeffsBoundedBy.exists_coe_mvPolynomial Q, fun ε hε => ⟨Q, 1, by simp, by simpa using CoeffsBoundedBy.one, by simpa using CoeffsBoundedBy.zero hε.le, by simpa using hε.le⟩⟩
 theorem hasValueAt_C (c : K) : HasValueAt P b (C c : MvPowerSeries σ K) (P c) := by
   simpa [evalHom] using coe_mvPolynomial (P := P) (b := b) (MvPolynomial.C c)
 theorem hasValueAt_X (i : σ) : HasValueAt P b (X i : MvPowerSeries σ K) (b i) := by
   simpa [evalHom] using coe_mvPolynomial (P := P) (b := b) (MvPolynomial.X i)
+omit [IsUltrametricDist Ω] in
 theorem neg (h : HasValueAt P b F z) : HasValueAt P b (-F) (-z) := ⟨h.1.imp fun _ ht => ht.neg, fun ε hε => by
   obtain ⟨N, Q, h1, h2, h3, h4⟩ := h.2 ε hε
   refine ⟨-N, Q, h1, h2, ?_, ?_⟩

@@ -8,6 +8,7 @@ variable {E : Type*} [Field E] (p : ℕ) [Fact p.Prime]
 
 def truncatedExponentFinsupp {r : ℕ} (k : Fin r → Fin p) : Fin r →₀ ℕ := Finsupp.equivFunOnFinite.symm (fun j => (k j : ℕ))
 
+omit [Fact (Nat.Prime p)] in
 theorem truncatedExponentFinsupp_injective {r : ℕ} : Function.Injective (truncatedExponentFinsupp p (r := r)) := by
   intro k k' h
   funext j
@@ -45,6 +46,7 @@ theorem eq_zero_of_degreeOf_lt_of_aeval_eq_zero {S : Type*} [CommRing S] [Algebr
 def shiftedTruncatedPolynomial {r : ℕ} (b : Fin r → E) (a : (Fin r → Fin p) → E) : MvPolynomial (Fin r) E :=
   ∑ k, C (a k) * ∏ j, (C (b j) + X j) ^ (k j : ℕ)
 
+omit [Fact (Nat.Prime p)] in
 theorem degreeOf_shiftedTruncatedPolynomial_le {r : ℕ} (b : Fin r → E) (a : (Fin r → Fin p) → E) (i : Fin r) :
     degreeOf i (shiftedTruncatedPolynomial p b a) ≤ p - 1 := by
   classical

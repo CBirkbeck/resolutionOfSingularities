@@ -98,6 +98,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   rw [e, Submodule.span_empty] at hf
   exact hf
 
+omit [IsDomain k] [IsLocalRing k] [IsNoetherianRing k] [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.LambdaIdeal.mu_mem_of_mem_frame {Rc : Subalgebra k (T.Kf (i+2))} (hRc : Rc ∈ (T.X' (i+2)).F.X) : T.μ (i+1) ∈ Rc := by
   have h := T.isCube (i+1)
   exact CubeExtension.generator_mem_of_mem_cube (h ▸ hRc)
@@ -106,11 +107,13 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   obtain ⟨Rc, hRc, hd⟩ := exists_mem_frame_dominates D hR₀
   exact hd.1 (mu_mem_of_mem_frame hRc)
 
+omit [IsDomain k] [IsLocalRing k] [IsNoetherianRing k] [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.LambdaIdeal.torsorMu_ne_zero : cubeVariableImage D ≠ 0 := by
   have h := (T.X' (i+2)).indep.ne_zero (Fin.last (i+1))
   rw [T.v_last (i+1)] at h
   exact (map_ne_zero (algebraMap (T.Kf (i+2)) D.K₂)).2 h
 
+omit [IsDomain k] [IsLocalRing k] [IsNoetherianRing k] [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.LambdaIdeal.exists_torsorMu_mem_homogeneous : ∃ l, cubeVariableImage D ∈ D.X2.F.G.pc l := by
   have h := D.X2.degv (Fin.castSucc (Fin.last (i+1)))
   rw [D.v_cast (Fin.last (i+1)), T.v_last (i+1)] at h

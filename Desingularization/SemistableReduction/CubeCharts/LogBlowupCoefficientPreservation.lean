@@ -7,6 +7,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem preservesCoeffsLogBlowupOfCube_of_cubeProperties (hBa : BirationalAlgebra.SubalgebraSpectrumProperties k) (hN : BirationalAlgebra.NormalizedBlowupChartDescription k) (hI : BirationalAlgebra.CoherentIdealProperties k) (hK : BallFamilies.CoeffPreservationProperties k) (hA : BallFamilies.CoeffSpanProperties k)
     (hCF : Cubes.CubeProperties k) (hKN : PreservesNormalizationLocalizations k) (hCC : CentersOnCubesAndBlowups k) : ExistsGoodModelOnProductCube.PreservesCoeffsLogBlowupOfCube k := by
   intro A B i ι _ v N hc I W w ζ z y₀ x σ _ τ hIst hWst hw hζ hres hz hy hx hLogBlowupPoint hτ hKz hMz hVz

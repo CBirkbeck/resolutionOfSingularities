@@ -31,11 +31,13 @@ private lemma norm_sum_le_of_forall_norm_le {N : Type*} [SeminormedAddCommGroup 
 
 variable {N : Type u} [NormedField N] [IsUltrametricDist N]
 
+omit [IsUltrametricDist N] in
 private lemma section_ofAdd_add (π : Multiplicative ℝ →* Nˣ) (a b : ℝ) :
     ((π (Multiplicative.ofAdd (a + b)) : Nˣ) : N) =
       ((π (Multiplicative.ofAdd a) : Nˣ) : N) * ((π (Multiplicative.ofAdd b) : Nˣ) : N) := by
   rw [ofAdd_add, map_mul, Units.val_mul]
 
+omit [IsUltrametricDist N] in
 private lemma section_ofAdd_sum_mul_eq_prod_pow (π : Multiplicative ℝ →* Nˣ) {r : ℕ} (w : Fin r → ℝ) (d : Fin r → ℕ) :
     ((π (Multiplicative.ofAdd (∑ l, (d l : ℝ) * w l)) : Nˣ) : N) =
       ∏ l, ((π (Multiplicative.ofAdd (w l)) : Nˣ) : N) ^ d l := by
@@ -365,6 +367,7 @@ def SeparableExtensionGaussIsometric : Prop := ForallDescentLevel k p .top fun {
     (∀ x ∈ G.kap, ∃ y ∈ K₂, (y : P) = η x) → (∀ a, tK a ∈ K₂) →
     IsGaussSection (K₂.map Y.T.K'.subtype) π
 
+omit [Fact (Nat.Prime p)] in
 theorem residueAlgIndependent_of_separableExtensionGaussIsometric (h : SeparableExtensionGaussIsometric k p) : ResidueAlgIndependentNormalizedGenerators k p := by
   intro K P _ _ _ _ _ v G η n t s e' j hj hη hF hsj Y he hjs hjn π hπ B K₂ θ tK htK hB hcl hsep hK₂ happ hkap htKm
     F' r x'' hFK hxK hF1 hx0 _ hval _ _ Gp hGc hG0

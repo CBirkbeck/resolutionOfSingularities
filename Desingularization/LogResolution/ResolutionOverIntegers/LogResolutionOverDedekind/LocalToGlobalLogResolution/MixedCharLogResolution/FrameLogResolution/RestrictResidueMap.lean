@@ -55,6 +55,7 @@ variable {p : Desingularization.LogResolution.ExistenceOfResolution.ComponentLog
   [Algebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K] [FaithfulSMul (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K]
 variable (h : ComponentSetting p K) [TrivialAlgebraCondition (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) h.KH]
 
+omit [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) K] [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem ker_restrictResidueMap_eq_span {R : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K} (hRO : R ≤ h.O) {πR : Set K} (C : LogCoordinates R πR)
     (hS : IsPositiveOrthant C)
     (i : Fin C.r) (hiff : ∀ z ∈ R, z ∈ nonUnitsIn h.O ↔ z ∈ spanIn R {C.boundaryEquation i}) :

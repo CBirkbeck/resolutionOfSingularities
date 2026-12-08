@@ -12,6 +12,7 @@ variable {σ : Type} [Fintype σ] [DecidableEq σ] {P : Type u} [NormedField P] 
 noncomputable def truncLt (d : ℕ) (f : PowerSeries P) : PowerSeries P :=
   PowerSeries.mk fun n => if n < d then PowerSeries.coeff n f else 0
 
+omit [IsUltrametricDist P] in
 lemma coeff_truncLt (d n : ℕ) (f : PowerSeries P) :
     PowerSeries.coeff n (truncLt d f) = if n < d then PowerSeries.coeff n f else 0 :=
   PowerSeries.coeff_mk _ _

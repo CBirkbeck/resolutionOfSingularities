@@ -122,6 +122,7 @@ lemma exponentOfFin_apply {q : ℕ} (I : Fin n → Fin q) (m : Fin n) : exponent
 
 noncomputable def monomialOfFin {q : ℕ} (I : Fin n → Fin q) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P := ∏ m, X m ^ (I m : ℕ)
 
+omit [IsUltrametricDist P] in
 lemma monomialOfFin_eq_monomial {q : ℕ} (I : Fin n → Fin q) : (monomialOfFin I : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P) = monomial (exponentOfFin I) 1 := by
   rw [monomialOfFin]
   simp_rw [X_pow_eq]

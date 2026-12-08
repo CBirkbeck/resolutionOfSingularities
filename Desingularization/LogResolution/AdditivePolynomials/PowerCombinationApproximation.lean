@@ -27,6 +27,7 @@ lemma exists_norm_sub_sum_monomialEval_le (K' : Subfield P) (C : Subring P) {r :
     not_le] at this
   exact this.le
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma monomialEval_eq_evalMonomial_mul_pow {p : ℕ} (hp : 0 < p) {r : ℕ} (a : Fin r → P) (K : Fin r →₀ ℕ) :
     Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval a K = evalMonomial a (fun ν => (⟨K ν % p, Nat.mod_lt _ hp⟩ : Fin p)) *
       (∏ ν, a ν ^ (K ν / p)) ^ p := by
@@ -56,10 +57,12 @@ lemma isPowerCombinationApprox_add {x y : P} (hx : IsPowerCombinationApprox p A 
     simp only [Pi.add_apply, add_pow_char, mul_add, Finset.sum_add_distrib]; ring
   rw [this]; exact (norm_add_le_max _ _).trans (max_le hdx hdy)
 
+omit [IsUltrametricDist P] [CharP P p] in
 lemma isPowerCombinationApprox_of_norm_le {x : P} (hx : ‖x‖ ≤ ε) : IsPowerCombinationApprox p A z ε x := by
   refine ⟨0, fun I => ⟨A.zero_mem, by simp⟩, ?_⟩
   simpa [zero_pow (Fact.out : p.Prime).ne_zero] using hx
 
+omit [IsUltrametricDist P] [Fact (Nat.Prime p)] [CharP P p] in
 lemma isPowerCombinationApprox_mul_pow (hε : 0 ≤ ε) {x : P} (hx : IsPowerCombinationApprox p A z ε x) (w : P) (hw : w ∈ A) (hw1 : ‖w‖ ≤ 1) :
     IsPowerCombinationApprox p A z ε (x * w ^ p) := by
   obtain ⟨d, hd, hdx⟩ := hx

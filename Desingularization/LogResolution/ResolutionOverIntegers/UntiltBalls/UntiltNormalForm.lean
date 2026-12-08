@@ -8,6 +8,7 @@ universe u
 
 variable {p : ℕ} [hp : Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 
+omit [PerfectRing O p] in
 theorem isUnit_iff_isUnit_coeff_zero (x : WittVector p O) : IsUnit x ↔ IsUnit (x.coeff 0) := by
   constructor
   · intro h
@@ -86,6 +87,7 @@ universe u
 
 variable {p : ℕ} [hp : Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 
+omit [CharP O p] [PerfectRing O p] in
 theorem hasNormalForm_of_mem_span {ξ x : WittVector p O} (hx : x ∈ Ideal.span {ξ}) : HasNormalForm ξ x :=
   ⟨0, 1, isUnit_one, by rw [teichmuller_zero, zero_mul, sub_zero]; exact hx⟩
 
@@ -105,6 +107,7 @@ theorem exists_not_hasNormalForm_eq_teichmuller_mul_add (V : PerfectCompleteValu
   rw [e]
   exact Ideal.add_mem _ hy' (Ideal.mul_mem_left _ _ hcu)
 
+omit [CharP O p] [PerfectRing O p] in
 theorem mem_span_pow_smul_top_iff_pow_dvd (t y : WittVector p O) (n : ℕ) :
     y ∈ ((Ideal.span {t}) ^ n • ⊤ : Submodule (WittVector p O) (WittVector p O)) ↔ t ^ n ∣ y := by
   rw [Ideal.smul_eq_mul, Ideal.mul_top, Ideal.span_singleton_pow, Ideal.mem_span_singleton]

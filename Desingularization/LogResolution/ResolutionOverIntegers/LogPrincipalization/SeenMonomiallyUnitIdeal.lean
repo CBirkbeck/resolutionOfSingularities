@@ -8,10 +8,12 @@ universe u
 section
 variable {k : Type u} [CommRing k] {K : Type u} [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem exists_isCentredAt_of_mem_normSphere {j : ℕ} (F : EquivariantBoundaryVariety k K j) {w : LocalSeminorm k K} (hw : w ∈ F.normSphere) : ∃ R ∈ F.X, w.IsCentredAt R := by
   obtain ⟨⟨-, -, R, hR, hc⟩, -⟩ := hw
   exact ⟨R, hR, hc⟩
 
+omit [FaithfulSMul k K] in
 theorem subset_of_isCoherentIdeal {j : ℕ} (F : EquivariantBoundaryVariety k K j) {J : IdealSheaf k K} (hJ : IsCoherentIdeal F.X J) : ∀ R0 ∈ F.X, J R0 ⊆ R0 :=
   fun _ h => Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.EmptyNormSphere.subset_of_isCoherentIdeal F.var hJ h
 

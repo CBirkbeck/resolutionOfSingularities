@@ -11,6 +11,7 @@ universe u
 section
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isOpenSubspace_self {K : Type u} [Field K] [Algebra k K] {W : Desingularization.LogRegularModels.Model k K} (hW : Desingularization.LogRegularModels.IsNormalVariety W) : Desingularization.LogRegularModels.IsOpenSubspace W W := by
   refine ⟨subset_rfl, fun R hR => ?_⟩
   obtain ⟨s, -, -, hch, rfl⟩ := hW.1
@@ -18,6 +19,7 @@ theorem isOpenSubspace_self {K : Type u} [Field K] [Algebra k K] {W : Desingular
   obtain ⟨A, hA, hRA⟩ := hR
   exact ⟨A, hch A hA, hRA, Set.subset_biUnion_of_mem hA⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem toFun_prod_pow_pos {K : Type u} [Field K] [Algebra k K] (w : Desingularization.LogRegularModels.SeminormPoint k K) {ι : Type} [Fintype ι] (x : ι → K)
     (hx : ∀ b, x b ∈ w.R) (hp : ∀ b, 0 < w.v (x b)) (n : ℕ) : 0 < w.v ((∏ b, x b) ^ n) := by
   classical
@@ -54,6 +56,7 @@ theorem toFun_pos_of_forall_div_mem (hL : LocalAlgebraInputs k) (A : LocalizedFr
   rw [← hng] at hvg
   linarith
 
+omit [Desingularization.PerfectBaseField k] in
 theorem map_mem_of_mem_spec_cubeChartOfGenerator (hB : SubalgebraSpectrumProperties k) {A₀ Ac A₁ : LocalizedFrame k} {ι : Type} [Fintype ι] {ic : A₀.K →ₐ[k] Ac.K} {μ : ι → Ac.K}
     {i₁ : A₀.K →ₐ[k] A₁.K} (κ : Ac.K →ₐ[k] A₁.K) (u : ι → A₁.K) (hκ1 : ∀ f, κ (ic f) = i₁ f)
     (hκ2 : ∀ b, κ (μ b) = u b) {ζ : Ac.Point} {η₁ : A₁.Point} (hrk : IsRestriction κ η₁ ζ) {RX : Subalgebra k A₀.K}

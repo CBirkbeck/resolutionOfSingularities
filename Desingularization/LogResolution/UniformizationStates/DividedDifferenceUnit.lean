@@ -24,6 +24,7 @@ section
 variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P]
   {p : ℕ} [hp : Fact p.Prime] [CharP P p] {τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} {a₀ : Fin j}
 
+omit [CompleteSpace P] in
 lemma norm_mul_sub_mul_le {x x' y y' : P} {ε : ℝ} (hx : ‖x - x'‖ ≤ ε) (hy : ‖y - y'‖ ≤ ε) (hy1 : ‖y‖ ≤ 1)
     (hx1 : ‖x'‖ ≤ 1) : ‖x * y - x' * y'‖ ≤ ε := by
   have e : x * y - x' * y' = (x - x') * y + x' * (y - y') := by ring

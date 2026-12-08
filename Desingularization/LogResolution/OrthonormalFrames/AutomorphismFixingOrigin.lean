@@ -35,6 +35,7 @@ theorem exists_eq_subst_of_isAutFixingOrigin {v : Fin j → Desingularization.No
   simp only [h1]
   exact (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_X_self h).symm
 
+omit [CompleteSpace P] in
 theorem hasIntegralCoeffs_artinSchreierSubst (p : ℕ) [hp : Fact p.Prime] (a : Fin j) {π : P} (hπ : ‖π‖ < 1) (m : Fin j) :
     Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (FiberSystems.artinSchreierSubst p a π m) := by
   classical
@@ -53,6 +54,7 @@ theorem hasIntegralCoeffs_artinSchreierSubst (p : ℕ) [hp : Fact p.Prime] (a : 
         _ = 1 := one_mul 1
   · exact hX m I
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 theorem constantCoeff_artinSchreierSubst (p : ℕ) [hp : Fact p.Prime] (a : Fin j) (π : P) (m : Fin j) :
     constantCoeff (FiberSystems.artinSchreierSubst p a π m) = 0 := by
   unfold FiberSystems.artinSchreierSubst; split_ifs

@@ -30,6 +30,7 @@ section
 variable {Λ : Type u} [CommRing Λ] {p e m : ℕ} {t : Fin m → Λ} [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ] [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum Λ]
   {D : DivisorConstructionData.{u} Λ p e t} (P : DivisorPointData D)
 
+omit [IsDomain Λ] [IsNoetherianRing Λ] [CharZero Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.DivisorGrading.boundaryIdeal_eq_spanIn_image {A : Subalgebra Λ D.Hp.K} (hAV : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.spec A ⊆ D.blowupSpace) (hAη : A ≤ P.η) {S : Set D.Hp.K}
     (hSA : S ⊆ A) (hSg : ∀ R' ∈ Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.spec A, pullback D.Hp.F.X D.Hp.F.π R' = spanIn R' S)
     (hIdl : IsCoherentIdeal D.blowupSpace (pullback D.Hp.F.X D.Hp.F.π)) {R'' : Subalgebra Λ P.K'} (hX : R'' ∈ P.divisorSpace)

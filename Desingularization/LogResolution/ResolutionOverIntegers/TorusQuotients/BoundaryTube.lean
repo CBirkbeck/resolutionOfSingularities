@@ -10,6 +10,7 @@ universe u
 section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem exists_isNormalAffineChart_mem_spec_subset {W : PointSpace k K} (hW : IsNormalVariety W) {R : Subalgebra k K} (hR : R ∈ W) :
     ∃ A : Subalgebra k K, IsNormalAffineChart A ∧ R ∈ spec A ∧ spec A ⊆ W := by
   obtain ⟨⟨s, -, -, hc, e⟩, -⟩ := hW
@@ -33,6 +34,7 @@ theorem apply_subset_of_isCoherentIdeal {W : PointSpace k K} (hW : IsNormalVarie
 theorem isOpenSubspace_self_of_isNormalVariety {W : PointSpace k K} (hW : IsNormalVariety W) : IsOpenSubspace W W :=
   ⟨subset_rfl, fun _ hR => exists_isNormalAffineChart_mem_spec_subset hW hR⟩
 
+omit [FaithfulSMul k K] in
 theorem toFun_zero (w : LocalSeminorm k K) : w.v 0 = 0 :=
   (w.supp 0 (zero_mem _)).2 (fun h => h.2.1 rfl)
 
@@ -50,6 +52,7 @@ theorem mem_and_toFun_le_of_mem_spanIn (w : LocalSeminorm k K) {R : Subalgebra k
     rw [w.mul _ (hR r.2) _ (hR ha.1)]
     nlinarith [hR1 r r.2, w.nonneg r, w.nonneg a, ha.2]
 
+omit [FaithfulSMul k K] in
 theorem isCenteredAt_of_dominates {w : LocalSeminorm k K} {R R0 : Subalgebra k K} (c : w.IsCentredAt R) (d : Dominates R R0) : w.IsCentredAt R0 := by
   refine ⟨le_trans d.1 c.1, fun f hf => ⟨(c.2 f (d.1 hf)).1, ?_⟩⟩
   rw [(c.2 f (d.1 hf)).2]

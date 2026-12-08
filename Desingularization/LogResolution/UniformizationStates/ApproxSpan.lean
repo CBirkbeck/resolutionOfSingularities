@@ -7,6 +7,7 @@ namespace ApproximateSpan
 
 variable {M : Type u} [NormedField M] [IsUltrametricDist M] (E : Subfield M) (θ : M)
 
+omit [IsUltrametricDist M] in
 theorem comp_mem_lifts_subtype (A : Subring M) {f h : M[X]} (hf : f ∈ lifts A.subtype) (hh : h ∈ lifts A.subtype) :
     f.comp h ∈ lifts A.subtype := by
   obtain ⟨f₀, hf₀⟩ := (mem_lifts _).1 hf
@@ -39,6 +40,7 @@ def approxSpanSet (r : ℕ) : Set M :=
 
 variable {E θ} {r : ℕ}
 
+omit [IsUltrametricDist M] in
 theorem zero_mem_approxSpanSet : (0 : M) ∈ approxSpanSet E θ r := fun ε hε =>
   ⟨0, fun _ => E.zero_mem, by simpa using hε⟩
 
@@ -77,6 +79,7 @@ theorem mem_approxSpanSet_of_forall_dist_lt {x : M} (h : ∀ ε : ℝ, 0 < ε �
   have e : x - ∑ j, b j * θ ^ (j : ℕ) = (x - y) + (y - ∑ j, b j * θ ^ (j : ℕ)) := by ring
   rw [e]; exact (norm_add_le_max _ _).trans_lt (max_lt h1 h2)
 
+omit [IsUltrametricDist M] in
 theorem pow_mem_approxSpanSet_of_lt {i : ℕ} (hi : i < r) : θ ^ i ∈ approxSpanSet E θ r := by
   intro ε hε
   refine ⟨fun j => if (j : ℕ) = i then 1 else 0, fun j => by

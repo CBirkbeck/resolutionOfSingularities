@@ -11,6 +11,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModificatio
 section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_left_of_mul {R : Subalgebra k K} {x y : K} (hx : x ∈ R) (hy : y ∈ R) (h : IsUnitIn R (x * y)) : IsUnitIn R x := by
   have hx0 : x ≠ 0 := left_ne_zero_of_mul h.2.1
   have hy0 : y ≠ 0 := right_ne_zero_of_mul h.2.1
@@ -22,6 +23,7 @@ theorem isUnitIn_left_of_mul {R : Subalgebra k K} {x y : K} (hx : x ∈ R) (hy :
 theorem isUnitIn_right_of_mul {R : Subalgebra k K} {x y : K} (hx : x ∈ R) (hy : y ∈ R) (h : IsUnitIn R (x * y)) : IsUnitIn R y :=
   isUnitIn_left_of_mul hy hx (by rw [mul_comm]; exact h)
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_mul {R : Subalgebra k K} {x y : K} (hx : IsUnitIn R x) (hy : IsUnitIn R y) : IsUnitIn R (x * y) :=
   ⟨mul_mem hx.1 hy.1, mul_ne_zero hx.2.1 hy.2.1, by rw [mul_inv]; exact mul_mem hx.2.2 hy.2.2⟩
 

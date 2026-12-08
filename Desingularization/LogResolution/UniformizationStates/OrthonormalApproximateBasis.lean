@@ -7,6 +7,7 @@ namespace ApproximateSpan
 
 variable {M : Type u} [NormedField M] [IsUltrametricDist M]
 
+omit [IsUltrametricDist M] in
 theorem eval_monic_eq_pow_add_sum {g : M[X]} (hg : g.Monic) (θ : M) :
     g.eval θ = θ ^ g.natDegree + ∑ i : Fin g.natDegree, g.coeff i * θ ^ (i : ℕ) := by
   conv_lhs => rw [hg.as_sum]

@@ -6,6 +6,7 @@ open Desingularization.SemistableReduction.BallFamilies.NormalizedBlowupDominati
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem wallIsBlowupOfPullback (hWP : WallIdealsPrincipal k) (hTP : WallPointIsTorsorLocalization k) (hCF : CubeProperties k) (hb : SubalgebraSpectrumProperties k)
     (hv : NormalVarietyProperties k) (hI : CoherentIdealProperties k) (hn : NormalizedBlowupChartDescription k) : WallIsBlowupOfPullback k := by
   intro A B i μ N M a b Ξ hcube hM ha hbS hΞ r hr hall R' hR'

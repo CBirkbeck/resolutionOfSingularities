@@ -44,6 +44,7 @@ lemma hasConstantNorm_of_mul_baseToAll (hj : j ≤ n) {g : Desingularization.Non
     nlinarith [norm_nonneg (constantCoeff h)]
   exact (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm hh I).trans hsh
 
+omit [IsUltrametricDist P] in
 lemma jacobian_eq_blockDet_mul_baseToAll (hj : j ≤ n) (F : Fin n → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P) (β : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)
     (hF : ∀ m : Fin j, F (Fin.castLE hj m) = baseToAll hj (β m)) :
     Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian F = (Matrix.toSquareBlockProp (Matrix.of fun a b => Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b (F a)) (fun c : Fin n => j ≤ (c : ℕ))).det *
@@ -92,13 +93,16 @@ section
 variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsUltrametricDist P]
   [Algebra k P] {p n j : ℕ} {η : K →ₐ[k] P} {t : Fin n → K}
 
+omit [IsUltrametricDist P] in
 lemma hasBoundedCoeffs_coordinateSeries (S : TangentModelData p η t j) (h : S.M) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (S.Φ h) := ⟨‖η h‖, S.vc.contr h⟩
 
+omit [IsUltrametricDist P] in
 lemma hasBoundedCoeffs_baseCoordinate (S : TangentModelData p η t j) (hj : j ≤ n) (m : Fin j) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (baseMap S hj m) :=
   ⟨‖η (t (Fin.castLE hj m))‖, fun J => by
     rw [baseMap, coeff_fiberCoeff]
     exact S.vc.contr _ _⟩
 
+omit [IsUltrametricDist P] in
 lemma coordinateSeries_base_eq_baseToAll (S : TangentModelData p η t j) (hj : j ≤ n) (m : Fin j) :
     S.Φ ⟨t (Fin.castLE hj m), S.base_mem ⟨Fin.castLE hj m, m.2⟩⟩ = baseToAll hj (baseMap S hj m) :=
   eq_baseToAll_fiberCoeff_of_varsSubset hj (S.base ⟨Fin.castLE hj m, m.2⟩)

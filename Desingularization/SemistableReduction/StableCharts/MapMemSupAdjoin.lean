@@ -11,6 +11,7 @@ open Desingularization.SemistableReduction.LocalMonomialization Desingularizatio
 section
 variable {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] {k : Type u} [Field k] [Algebra k Ω]
 
+omit [IsUltrametricDist Ω] in
 theorem map_mem_of_forall_mem_sup_adjoin {L₀ : IntermediateField k Ω} {s : Set Ω} (φ : (L₀ ⊔ adjoin k s : IntermediateField k Ω) →ₐ[k] Ω)
     (T : IntermediateField k Ω) (h1 : ∀ x (hx : x ∈ L₀), φ ⟨x, (le_sup_left : L₀ ≤ L₀ ⊔ adjoin k s) hx⟩ ∈ T)
     (h2 : ∀ x (hx : x ∈ s), φ ⟨x, (le_sup_right : adjoin k s ≤ L₀ ⊔ adjoin k s) (subset_adjoin k s hx)⟩ ∈ T) :

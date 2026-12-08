@@ -21,6 +21,7 @@ def HasBasicOpenNeighborhood (mm : Ideal E) (Q : Subalgebra k K'' → Prop) : Pr
 
 def IsUpwardClosed (Q : Subalgebra k K'' → Prop) : Prop := ∀ A B : Subalgebra k K'', A ≤ B → Q A → Q B
 
+omit [FaithfulSMul k K''] in
 theorem coe_ne_zero_of_not_mem {mm : Ideal E} {a : E} (ha : a ∉ mm) : (a : K'') ≠ 0 := by
   intro h
   apply ha
@@ -43,6 +44,7 @@ theorem hasBasicOpenNeighborhood_and {mm : Ideal E} (hm : IsGradedMaximal (weigh
     rw [mul_comm] at this
     exact h2m _ _ this hb
 
+omit [FaithfulSMul k K''] in
 theorem hasBasicOpenNeighborhood_true {mm : Ideal E} (hm : IsGradedMaximal (weightSubmodule (K' := K') T E) mm) :
     HasBasicOpenNeighborhood (K' := K') (T := T) mm (fun _ => True) :=
   ⟨1, SetLike.GradedOne.one_mem, fun h => hm.ne_top ((Ideal.eq_top_iff_one _).2 h), trivial⟩

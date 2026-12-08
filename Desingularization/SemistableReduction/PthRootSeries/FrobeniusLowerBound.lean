@@ -6,6 +6,7 @@ namespace Desingularization.SemistableReduction.ArtinSchreierDiscs.FiberSystemRe
 
 variable {P : Type u} [NormedField P] [IsUltrametricDist P]
 
+omit [IsUltrametricDist P] in
 lemma pow_aeval_eq_aeval_pow_frobenius (p : ℕ) [hp : Fact p.Prime] [CharP P p] [PerfectRing P p] {m : ℕ} (a : ℕ)
     (x : Fin m → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P) (G₁ : MvPolynomial (Fin m) P) :
     haveI : ExpChar P p := ExpChar.prime hp.out
@@ -73,6 +74,7 @@ theorem integralSpanCoeffLowerBound_of_pow_eq_subst (p : ℕ) [hp : Fact p.Prime
       _ ≤ ‖coeff I₃ (subst c (MvPolynomial.aeval x' G₁))‖ := by rw [hsub]; exact h3
       _ ≤ _ := h4
 
+omit [IsUltrametricDist P] in
 lemma IntegralSpanCoeffLowerBound.mono {σ : Type} {S S' : Set (MvPowerSeries σ P)} {x : σ → MvPowerSeries σ P}
     (hx : IntegralSpanCoeffLowerBound S x) (hS : S ⊆ S') : IntegralSpanCoeffLowerBound S' x :=
   ⟨fun l => ⟨Submodule.span_mono hS (hx.1 l).1, (hx.1 l).2⟩, hx.2⟩

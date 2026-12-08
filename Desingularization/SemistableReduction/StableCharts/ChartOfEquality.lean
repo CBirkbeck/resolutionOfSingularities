@@ -48,6 +48,7 @@ theorem axisOfEq_axisOfEq_symm (h : F₁ = F₂) (A : FormalFlow F₂) : axisOfE
   subst h
   rfl
 
+omit [IsUltrametricDist Ω] in
 theorem apply_eq_self_of_mem_adjoinTuple (g : Ω ≃ₐ[k] Ω) {K₀ : IntermediateField k Ω} {j : ℕ} {T : Fin j → Ω}
     (hK : ∀ f ∈ K₀, g f = f) (hT : ∀ i, g (T i) = T i) : ∀ f ∈ adjoinTuple K₀ T, g f = f := by
   intro f hf

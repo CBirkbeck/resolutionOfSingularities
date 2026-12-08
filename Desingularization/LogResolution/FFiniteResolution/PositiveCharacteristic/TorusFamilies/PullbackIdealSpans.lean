@@ -27,6 +27,7 @@ end
 
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 lemma apply_mem_pullbackIdeal (hI : IdealSheafProperties k) {A B : LocalizedFrame k} (i : A.K →ₐ[k] B.K) {J : IdealSheaf k A.K} (hJ : IsCoherentIdeal A.space J)
     {Rc Rx : Subalgebra k A.K} (hRc : Rc ∈ A.space) (hRx : Rx ∈ A.space) (hle : Rc ≤ Rx) {R'' : Subalgebra k B.K}
     (hd : Dominates R'' (Rx.map i)) {f : A.K} (hf : f ∈ J Rc) : i f ∈ pullbackIdeal i A.space J R'' := by
@@ -35,6 +36,7 @@ lemma apply_mem_pullbackIdeal (hI : IdealSheafProperties k) {A B : LocalizedFram
     exact mem_spanIn_of_mem hf
   exact mem_spanIn_of_mem ⟨Rx, hRx, hd, f, hfx, rfl⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 lemma pullbackIdeal_subset_spanIn_image (hB : SubalgebraSpecProperties k) (hV : VarietyProperties k) (hI : IdealSheafProperties k) {A B : LocalizedFrame k} (i : A.K →ₐ[k] B.K) {J : IdealSheaf k A.K}
     (hJ : IsCoherentIdeal A.space J) {Rc : Subalgebra k A.K} (hRc : Rc ∈ A.space) {R'' O : Subalgebra k B.K}
     (hdO : Dominates O R'') (hOl : IsLocalSubalgebra (O.comap i)) (hRcO : Rc ≤ O.comap i) :

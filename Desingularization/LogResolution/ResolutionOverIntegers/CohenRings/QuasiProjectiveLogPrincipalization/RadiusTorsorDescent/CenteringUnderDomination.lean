@@ -40,6 +40,7 @@ universe u
 section
 variable {k : Type u} [CommRing k] [IsDomain k] [IsLocalRing k] [IsNoetherianRing k] [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)]
 
+omit [IsDomain k] [IsLocalRing k] [IsNoetherianRing k] [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.RadiusTorsorFrame.RadiusTorsorLogBlowup.isCentredAt_of_dominates {K₁ : Type u} [Field K₁] [Algebra k K₁] {w : LocalSeminorm k K₁} {R' R : Subalgebra k K₁}
     (hc : w.IsCentredAt R') (hd : Dominates R' R) : w.IsCentredAt R := by
   refine ⟨hd.1.trans hc.1, fun f hf => ⟨(hc.2 f (hd.1 hf)).1, ⟨fun hlt hU => ?_, fun hnU => ?_⟩⟩⟩

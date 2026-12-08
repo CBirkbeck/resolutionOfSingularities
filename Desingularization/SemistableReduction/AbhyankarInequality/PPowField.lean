@@ -26,6 +26,7 @@ def pPowField (p : ℕ) [Fact p.Prime] [Desingularization.PerfectBaseField k] [C
   inv_mem' := by
     rintro _ ⟨a, ha, rfl⟩; exact ⟨a⁻¹, l.inv_mem ha, inv_pow a p⟩
 
+omit [CharP k p] in
 lemma pPowField_le [Desingularization.PerfectBaseField k] [CharP Ω p] (l : IntermediateField k Ω) : pPowField p l ≤ l := by
   rintro _ ⟨c, hc, rfl⟩; exact pow_mem hc p
 

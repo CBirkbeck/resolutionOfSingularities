@@ -77,6 +77,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   rw [h]
   exact Ideal.mul_mem_right _ _ (monomial_mem_of_one_not_mem_pullback D u R' hR' hcorr hZ)
 
+omit [Fact (Nat.Prime p)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses.ChartValuation.coordinate_mem_boundaryMonoid (D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartAtPoint p F₀ X' V R) (R' : Subalgebra k K') (hR' : R' ∈ spec D.c.A) (i : Fin D.c.n)
     (hi : i ∈ D.c.C.xs) (hne : ((D.c.xA i : D.c.A) : K') ≠ 0) :
     ((D.c.xA i : D.c.A) : K') ∈ boundaryMonoid (pullback X'.F.X X'.F.π) R' := by

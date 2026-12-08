@@ -65,9 +65,11 @@ section
 
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem mem_adjoinInverse_of_mem {A : Subalgebra k K} {h x : K} (hx : x ∈ A) : x ∈ adjoinInverse A h :=
   Algebra.subset_adjoin (Or.inl hx)
 
+omit [FaithfulSMul k K] in
 theorem inv_mem_adjoinInverse (A : Subalgebra k K) (h : K) : h⁻¹ ∈ adjoinInverse A h := Algebra.subset_adjoin (Or.inr rfl)
 
 theorem fg_adjoinInverse {A : Subalgebra k K} (hA : A.FG) (h : K) : (adjoinInverse A h).FG := by
@@ -120,11 +122,13 @@ theorem prod_pow_eq_prod_pow_of_embedding {M : Type*} [CommMonoid M] {r n : ℕ}
   rw [← Finset.prod_subset (Finset.subset_univ xs) (fun j _ hj => by rw [h0 j hj, pow_zero]), hxs, Finset.prod_map]
   exact Finset.prod_congr rfl fun i _ => by rw [hα]
 
+omit [FaithfulSMul k K] in
 theorem eq_of_mem_piece_of_mem_piece {n : ℕ} (G : TorusGrading k K n) {x : K} {a b : Fin n → ℤ} (ha : x ∈ G.pc a) (hb : x ∈ G.pc b)
     (hx : x ≠ 0) : a = b := by
   by_contra hab
   exact hx ((Submodule.disjoint_def.1 (G.indep.pairwiseDisjoint hab)) x ha hb)
 
+omit [FaithfulSMul k K] in
 theorem ne_zero_of_pullback_eq_spanIn {n : ℕ} (F : EquivariantBoundaryVariety k K n) (A : Subalgebra k K) (hA : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsNormalAffineChart A) (hX : F.X = spec A) (x : K)
     (hpull : ∀ R ∈ F.X, pullback F.X F.π R = spanIn R {x}) : x ≠ 0 := by
   obtain ⟨S, -, -, ⟨f, hfS, hf0⟩, hSpan⟩ := F.idl A hA (by rw [hX])

@@ -10,10 +10,12 @@ variable {p : ℕ} [Fact p.Prime]
 section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem le_of_mem_spec {Ach R : Subalgebra k K} (h : R ∈ spec Ach) : Ach ≤ R := by
   obtain ⟨q, -, rfl⟩ := h
   exact fun x hx => Algebra.subset_adjoin (Or.inl hx)
 
+omit [FaithfulSMul k K] in
 theorem one_mem_spanIn_singleton_iff {R : Subalgebra k K} {g : K} (hg : g ∈ R) :
     (1 : K) ∈ spanIn R {g} ↔ IsUnitIn R g := by
   constructor
@@ -62,6 +64,7 @@ theorem mem_spec_and_v_lt_one_of_mem_boundaryTube (hB : ChartAxioms k) (hV : Var
     intro hU
     exact hb (by rw [hg R hR, one_mem_spanIn_singleton_iff (hAR hgA)]; exact hU)
 
+omit [FaithfulSMul k K] in
 theorem residueChar_eq_of_natCast_mem_pullback {jj : ℕ} (F : EquivariantBoundaryVariety k K jj) (R : Subalgebra k K) (hR : R ∈ F.X) (hb : (1 : K) ∉ pullback F.X F.π R)
     (hp : ((p : ℕ) : K) ∈ pullback F.X F.π R) : F.p = p := by
   by_contra hne

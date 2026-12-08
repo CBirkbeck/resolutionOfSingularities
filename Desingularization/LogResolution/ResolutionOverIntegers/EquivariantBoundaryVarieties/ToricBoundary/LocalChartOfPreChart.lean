@@ -6,6 +6,7 @@ universe u
 section
 variable {k K : Type u} [CommRing k] [IsNoetherianRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [IsNoetherianRing k] [FaithfulSMul k K] in
 theorem eq_zero_of_mem_of_neg_mem {π : IdealSheaf k K} {R : Subalgebra k K} (C : LogCoordinates R (π R)) {a : Fin C.r → ℤ} (ha : a ∈ C.Q)
     (ha' : -a ∈ C.Q) : a = 0 := by
   have e1 : unitMonomial C.e a * unitMonomial C.e (-a) = 1 := by

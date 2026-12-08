@@ -55,6 +55,7 @@ variable {k : Type u} [Field k] {p : ℕ}
 variable {L Q : Type u} [Field L] [Algebra k L] [NormedField Q] [IsUltrametricDist Q] [Algebra k Q]
   {n : ℕ}
 
+omit [IsUltrametricDist Q] in
 lemma isContractiveFiberMap_comp_of_isVirtualCoordinates (η' : L →ₐ[k] Q) (Φ' : L →ₐ[k] Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n Q) (hΦ' : Desingularization.NonarchimedeanAnalysis.IsVirtualCoordinates p η' Φ')
     (i : Q →ₐ[k] Q) (η : L →ₐ[k] Q) (hi : ∀ h, i (η h) = η' h) : IsContractivePolydiscMap ⊥ (i.comp η) Φ' where
   const h := by rw [hΦ'.const, AlgHom.comp_apply, hi]
@@ -91,6 +92,7 @@ variable {Q : Type u} [NormedField Q] [IsUltrametricDist Q] {n : ℕ}
 noncomputable def linearPartMatrix (τ : Fin n → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n Q) : Matrix (Fin n) (Fin n) Q :=
   Matrix.of fun a b => coeff (Finsupp.single b 1) (τ a)
 
+omit [IsUltrametricDist Q] in
 lemma constantCoeff_jac_eq_det_linearPartMatrix (τ : Fin n → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n Q) : constantCoeff (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian τ) = (linearPartMatrix τ).det := by
   rw [Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian, RingHom.map_det]
   congr 1
@@ -99,12 +101,14 @@ lemma constantCoeff_jac_eq_det_linearPartMatrix (τ : Fin n → Desingularizatio
   rw [← coeff_zero_eq_constantCoeff_apply, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_formalPartialDeriv, zero_add, Finsupp.coe_zero,
     Pi.zero_apply, zero_add, Nat.cast_one, one_mul]
 
+omit [IsUltrametricDist Q] in
 lemma linearPartMatrix_subst (τ A : Fin n → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n Q) (hA : ∀ i, constantCoeff (A i) = 0) :
     linearPartMatrix (fun a => subst A (τ a)) = linearPartMatrix τ * linearPartMatrix A := by
   ext a b
   simp only [linearPartMatrix, Matrix.of_apply, Matrix.mul_apply]
   exact Desingularization.FiniteGeneration.SubstitutionOrder.coeff_subst_of_degree_eq_one A hA (τ a) _ (Finsupp.degree_single b 1)
 
+omit [IsUltrametricDist Q] in
 lemma linearPartMatrix_X : linearPartMatrix (fun m => (X m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n Q)) = 1 := by
   ext a b
   simp only [linearPartMatrix, Matrix.of_apply, coeff_X, Matrix.one_apply]
@@ -140,22 +144,27 @@ variable {k : Type u} [Field k] {p : ℕ}
 variable {L Q : Type u} [Field L] [Algebra k L] [NormedField Q] [IsUltrametricDist Q] [Algebra k Q]
   {n : ℕ}
 
+omit [IsUltrametricDist Q] in
 lemma map_map_symm (g : Q ≃ₐ[k] Q) {σ : Type} (f : MvPowerSeries σ Q) :
     map (g : Q →+* Q) (map (g.symm : Q →+* Q) f) = f := by
   ext I; simp [coeff_map]
 
+omit [IsUltrametricDist Q] in
 lemma map_symm_map (g : Q ≃ₐ[k] Q) {σ : Type} (f : MvPowerSeries σ Q) :
     map (g.symm : Q →+* Q) (map (g : Q →+* Q) f) = f := by
   ext I; simp [coeff_map]
 
+omit [IsUltrametricDist Q] in
 lemma coeffsNormLeOne_map (g : Q ≃ₐ[k] Q) (hg : IsIsometric g) {σ : Type} {f : MvPowerSeries σ Q} (hf : CoeffsNormLeOne f) :
     CoeffsNormLeOne (map (g : Q →+* Q) f) := fun I => by
   rw [coeff_map]; exact (hg _).le.trans (hf I)
 
+omit [IsUltrametricDist Q] in
 lemma constantCoeff_map_eq_zero (g : Q ≃ₐ[k] Q) {σ : Type} {f : MvPowerSeries σ Q} (hf : constantCoeff f = 0) :
     constantCoeff (map (g : Q →+* Q) f) = 0 := by
   rw [← coeff_zero_eq_constantCoeff_apply, coeff_map, coeff_zero_eq_constantCoeff_apply, hf, map_zero]
 
+omit [IsUltrametricDist Q] in
 lemma isIsometric_symm (g : Q ≃ₐ[k] Q) (hg : IsIsometric g) : IsIsometric (g.symm : Q → Q) := fun x => by
   have := hg (g.symm x); rw [AlgEquiv.apply_symm_apply] at this; exact this.symm
 

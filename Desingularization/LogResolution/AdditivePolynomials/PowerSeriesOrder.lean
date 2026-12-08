@@ -93,6 +93,7 @@ end
 section
 variable {σ ι : Type} [Fintype σ] [DecidableEq σ] {R : Type u} [Field R]
 
+omit [Fintype σ] in
 lemma eq_single_of_degree_eq_one {K : σ →₀ ℕ} (h : K.degree = 1) : ∃ b, K = Finsupp.single b 1 := by
   have hK : K ≠ 0 := by rintro rfl; simp at h
   obtain ⟨b, hb⟩ := Finsupp.support_nonempty_iff.2 hK

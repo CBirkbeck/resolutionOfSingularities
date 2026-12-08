@@ -18,6 +18,7 @@ theorem projectiveTensorNorm_one : projectiveTensorNorm P (1 : E ⊗[P] N) = 1 :
 theorem projectiveTensorNorm_mul [IsAlgClosed P] (z z' : E ⊗[P] N) : projectiveTensorNorm P (z * z') = projectiveTensorNorm P z * projectiveTensorNorm P z' :=
   le_antisymm (projectiveTensorNorm_mul_le hE hN hsph hon z z') (mul_projectiveTensorNorm_le hE hN hsph hon z z')
 
+omit [IsUltrametricDist P] [IsUltrametricDist E] [IsUltrametricDist N] in
 theorem cardinal_mk_tensorProduct_le : #(E ⊗[P] N) ≤ max ℵ₀ (max #E #N) := by
   have hs : Function.Surjective
       (fun l : List (E × N) => (l.map fun p => p.1 ⊗ₜ[P] p.2).sum) := by

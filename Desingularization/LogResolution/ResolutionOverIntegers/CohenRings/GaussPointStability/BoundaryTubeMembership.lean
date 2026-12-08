@@ -44,6 +44,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   · rw [heq, one_pow, mul_one] at hfq1
     exact hfq1
 
+omit [FaithfulSMul k K'] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ToricChartBoundaryGenerator.pow_mul_mem_piece {j : ℕ} (G : TorusGrading k K' j) {f h : K'} {a b : Fin j → ℤ} (hf : f ∈ G.pc a) (hh : h ∈ G.pc b) :
     ∀ n : ℕ, f ^ n * h ∈ G.pc (n • a + b)
   | 0 => by simpa using hh
@@ -52,6 +53,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     rw [pow_succ, mul_comm (f ^ n) f, mul_assoc, succ_nsmul, add_comm (n • a) a, add_assoc]
     exact this
 
+omit [FaithfulSMul k K'] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ToricChartBoundaryGenerator.spanIn_range_isUnitIn_mul {R : Subalgebra k K'} {r : ℕ} (u h : Fin r → K') (hu : ∀ i, IsUnitIn R (u i)) :
     spanIn R (Set.range fun i => u i * h i) = spanIn R (Set.range h) := by
   unfold spanIn

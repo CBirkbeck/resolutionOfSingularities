@@ -9,6 +9,7 @@ variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : 
   {ℓA : Fin nA → ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTower p K a FF ℓA} {Y : PushedValuationWithFamilies X}
 variable [Desingularization.LogResolution.IsPerfectPrimeField k]
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem identityPoint_snd_zero (Z : GaussExtension Y) : (ChartDynamics.identityPoint Z).2 0 = Y.u := by simp [ChartDynamics.identityPoint, ChartDynamics.allGaussVars]
 
 theorem isGaussPointRadiusOne_of_isGenericParam (Z : GaussExtension Y) (x : Fin X.e → Ω) (hx : ChartDynamics.IsGenericParam Z (ChartDynamics.identityPoint Z) x) :

@@ -11,6 +11,7 @@ variable {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] {k : Type u} [Fie
 variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : Fin n → IsometricFamily K a}
   {ℓA : Fin nA → HenselianPointAction k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTowerData p K a FF ℓA}
 
+omit [IsUltrametricDist Ω] in
 theorem nnnorm_lt_one_of_norm_lt_one {x : Ω} (h : ‖x‖ < 1) : ‖x‖₊ < 1 := by
   rw [← NNReal.coe_lt_coe, coe_nnNorm]; exact h
 

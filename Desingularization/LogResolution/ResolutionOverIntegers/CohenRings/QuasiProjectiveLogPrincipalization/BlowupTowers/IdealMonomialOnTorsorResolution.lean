@@ -31,6 +31,7 @@ theorem radiusExponentLargeEnough_of_trdeg_le (hB : Desingularization.LogResolut
   have h' : 4 * (n + m + e + 1) + 1 ≤ r₀ := by exact_mod_cast h
   omega
 
+omit [IsLocalRing Λ] in
 theorem radiusExponent_pos_of_trdeg_le {K : Type u} [Field K] [Algebra Λ K] {r₀ : ℕ}
     (h : 4 * (Algebra.trdeg Λ K + m + e + 1) + 1 ≤ (r₀ : Cardinal)) : 0 < r₀ := by
   rcases Nat.eq_zero_or_pos r₀ with h0 | h0

@@ -22,6 +22,7 @@ variable {A z aj S}
 variable (R : Subalgebra k Ω) (hRS : ∀ x ∈ R, x ∈ S) (hz : z ∈ R) (hz0 : z ≠ 0) (haj : aj ∈ S)
 include hRS hz hz0 haj
 
+omit [IsUltrametricDist Ω] in
 theorem eval₂_scaled_div_pow_mem_of_coeff_eq_zero (D : L[X]) (hD : ∀ m, ((D.coeff m : L) : Ω) ∈ R) (E : ℕ) (h0 : ∀ m < E, D.coeff m = 0) :
     D.eval₂ (algebraMap L Ω) (z * aj) / z ^ E ∈ S := by
   rw [Polynomial.eval₂_eq_sum_range, Finset.sum_div]
@@ -37,13 +38,13 @@ theorem eval₂_scaled_div_pow_mem_of_coeff_eq_zero (D : L[X]) (hD : ∀ m, ((D.
     rw [this]
     exact mul_mem (mul_mem (hRS _ (hD _)) (pow_mem (hRS _ hz) _)) (pow_mem haj _)
 
-omit hRS hz hz0 haj in
+omit hRS hz hz0 haj [IsUltrametricDist Ω] in
 theorem coeff_mul_mem (p q : L[X]) (hp : ∀ m, ((p.coeff m : L) : Ω) ∈ R) (hq : ∀ m, ((q.coeff m : L) : Ω) ∈ R) :
     ∀ m, (((p * q).coeff m : L) : Ω) ∈ R := fun m => by
   rw [Polynomial.coeff_mul]; push_cast
   exact sum_mem fun x _ => mul_mem (hp _) (hq _)
 
-omit hRS hz hz0 haj in
+omit hRS hz hz0 haj [IsUltrametricDist Ω] in
 theorem coeff_sub_mem (p q : L[X]) (hp : ∀ m, ((p.coeff m : L) : Ω) ∈ R) (hq : ∀ m, ((q.coeff m : L) : Ω) ∈ R) :
     ∀ m, (((p - q).coeff m : L) : Ω) ∈ R := fun m => by
   rw [Polynomial.coeff_sub]; push_cast; exact sub_mem (hp _) (hq _)

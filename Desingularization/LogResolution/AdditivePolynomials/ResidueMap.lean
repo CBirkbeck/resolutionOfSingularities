@@ -6,6 +6,7 @@ open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.Non
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P]
 
+omit [IsUltrametricDist P] in
 lemma norm_natCast_eq_one_of_not_dvd {p : ℕ} [Fact p.Prime] [CharP P p] (n : ℕ) (h : ¬ p ∣ n) :
     ‖(n : P)‖ = 1 := by
   have hp := (Fact.out : p.Prime)

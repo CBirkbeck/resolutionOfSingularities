@@ -28,6 +28,7 @@ theorem ne_zero_of_isDistinguished (V : PerfectCompleteValuation p O) {ξ : Witt
   rw [WittVector.teichmuller_zero, zero_add] at h0
   exact WittVector.p_ne_zero p O ((IsUnit.mul_left_eq_zero hw).1 h0)
 
+omit [CharP O p] [PerfectRing O p] in
 theorem constantCoeff_algebraMap {n : ℕ} (x : WittVector p O) :
     constantCoeff (algebraMap (WittVector p O) (MvPowerSeries (Fin n) (WittVector p O)) x) = x := by
   rw [← MvPowerSeries.c_eq_algebraMap, constantCoeff_C]

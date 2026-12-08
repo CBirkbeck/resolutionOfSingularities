@@ -8,6 +8,7 @@ variable {Λ K K' : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [Field K'] [A
   [IsScalarTower Λ K K'] {p : ℕ} [Fact p.Prime] {m : ℕ} {t : Fin m → Λ} {F₀ : InvertibleBoundaryVariety Λ K 0 p t} {l : ℕ}
   {X' : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.FrameOverBase F₀.toEquivariantBoundaryVariety l K'} {V : PointSpace Λ K'} {R : Subalgebra Λ K'} (D : GradedChartAtPoint p F₀ X' V R)
 
+omit [Fact (Nat.Prime p)] in
 theorem closure_range_union_range_var_eq_top :
     Subfield.closure (Set.range (fun a : D.cB.A => algebraMap K K' (a : K)) ∪ Set.range X'.v) = ⊤ := by
   set s0 := Set.range (fun a : D.cB.A => algebraMap K K' (a : K)) ∪ Set.range X'.v

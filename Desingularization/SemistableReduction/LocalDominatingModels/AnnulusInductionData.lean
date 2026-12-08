@@ -11,9 +11,11 @@ variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 section
 variable {K : Type u} [Field K] [Algebra k K] {j : ℕ} {F : Desingularization.LogRegularModels.TorusInvariantPair k K j}
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_isModelCenter (C : NormCalculus k) {s : Desingularization.LogRegularModels.IdealSheaf k K} (hs : F.IsAdmissibleIdeal F.X s) {w : Desingularization.LogRegularModels.SeminormPoint k K} (hw : w ∈ F.tube F.X) :
     ∃ R, IsCenterOnNormalizedBlowup F s w R := (C.cn.ex hs hw).exists
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isModelCenter_unique (C : NormCalculus k) {s : Desingularization.LogRegularModels.IdealSheaf k K} (hs : F.IsAdmissibleIdeal F.X s) {w : Desingularization.LogRegularModels.SeminormPoint k K} (hw : w ∈ F.tube F.X) {R R' : Subalgebra k K}
     (h : IsCenterOnNormalizedBlowup F s w R) (h' : IsCenterOnNormalizedBlowup F s w R') : R = R' := (C.cn.ex hs hw).unique h h'
 
@@ -22,17 +24,21 @@ theorem isLogRegular_of_isGoodAtCenter (C : NormCalculus k) {s : Desingularizati
   obtain ⟨R', h', g⟩ := hg
   rwa [isModelCenter_unique C hs hw h h']
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isPrincipalAt_of_mem_normalizedBlowup (L : LocalAlgebraInputs k) {s : Desingularization.LogRegularModels.IdealSheaf k K} (hs : F.IsAdmissibleIdeal F.X s) {R : Subalgebra k K} (hR : R ∈ Desingularization.LogRegularModels.normalizedBlowup F.X s) :
     IsPrincipalAt (Desingularization.LogRegularModels.pullback F.X s) R :=
   (L.resolutionHypotheses_of_logRegularChartProperties.nv _ _ F F.X s F.var F.inv hs.1 hs.2.1).2.2.1 R hR
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_dominates_of_mem_normalizedBlowup {X : Desingularization.LogRegularModels.Model k K} {s : Desingularization.LogRegularModels.IdealSheaf k K} {R : Subalgebra k K} (hR : R ∈ Desingularization.LogRegularModels.normalizedBlowup X s) : ∃ R₀ ∈ X, Desingularization.LogRegularModels.Dominates R R₀ := by
   obtain ⟨R₀, h₀, -, -, -, -, -, -, hd⟩ := hR
   exact ⟨R₀, h₀, hd⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem mem_tube_singleton_of_hasCenter {w : Desingularization.LogRegularModels.SeminormPoint k K} (hw : w ∈ F.tube F.X) {R : Subalgebra k K} (hc : w.HasCenter R) : w ∈ F.tube {R} :=
   ⟨hw.1, hw.2.1, R, rfl, hc⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem mem_tube_and_hasCenter_of_mem_tube_singleton {w : Desingularization.LogRegularModels.SeminormPoint k K} {R R₀ : Subalgebra k K} (hR₀ : R₀ ∈ F.X) (hd : Desingularization.LogRegularModels.Dominates R R₀)
     (hw : w ∈ F.tube {R}) : w ∈ F.tube F.X ∧ w.HasCenter R := by
   obtain ⟨h1, h2, R', hR', hc⟩ := hw

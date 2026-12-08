@@ -85,6 +85,7 @@ variable (p) in
 noncomputable def artinSchreierPoly (c y : P) : Polynomial P :=
   Polynomial.X ^ p - Polynomial.C c * Polynomial.X - Polynomial.C y
 
+omit [IsUltrametricDist P] in
 lemma natDegree_artinSchreierPoly (c y : P) : (artinSchreierPoly p c y).natDegree = p := by
   have h2 := hp.out.two_le
   have h1 : (Polynomial.C c * Polynomial.X + Polynomial.C y : Polynomial P).natDegree < p := by

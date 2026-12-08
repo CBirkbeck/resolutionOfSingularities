@@ -40,6 +40,7 @@ lemma exists_pow_mul_eq_eval_of_powMulIsPolynomialIn {T : Subalgebra κ R} {a S 
 
 variable [IsDomain R]
 
+omit [IsDomain R] in
 lemma exists_adjoin_invariants_powMulIsPolynomialIn (γ : R →ₐ[κ] R[X]) [Algebra.FiniteType κ R] (a S : R) (haI : a ∈ invariants γ)
     (hrep : ∀ g, ∃ (N : ℕ) (P : R[X]), (∀ k, P.coeff k ∈ invariants γ) ∧ a ^ N * g = P.eval S) :
     ∃ (n : ℕ) (x : Fin n → R), (∀ i, x i ∈ invariants γ) ∧ a ∈ Algebra.adjoin κ (Set.range x) ∧

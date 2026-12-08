@@ -94,6 +94,7 @@ lemma movesResiduePoint_zero_of_residue_eq_zero {A : Subfield P} (hA : S.IsSmall
   refine (IsUltrametricDist.norm_add_le_max _ _).trans_lt (max_lt ?_ hm)
   rwa [norm_neg]
 
+omit [CompleteSpace P] in
 lemma eval_reduction_extendByZero_eq_of_eval_invariant {δ : S.AA ≃+* S.AA} (u : Fin m → Desingularization.NonarchimedeanAnalysis.NormResidueField P)
     (hfix : ∀ (r : ℕ) (c : Fin r → S.AA) (h : Fin r → M), (∀ s, (c s : P) ∈ S.K') →
       ‖∑ s, (c s : P) * η (h s)‖ ≤ 1 →

@@ -43,6 +43,7 @@ theorem apply_mem_of_isClosed_subfield {A : Type u} [CommRing A] {gA : Subring A
 
 variable {k : Type u} [Field k] [Algebra k Ω]
 
+omit [CompleteSpace Ω] in
 theorem norm_le_one_of_mem_centerRing {K : IntermediateField k Ω} (C : ValuationChart (normValuation Ω) K) {f : Ω} (hf : f ∈ C.R) : ‖f‖ ≤ 1 := by
   obtain ⟨_, B, hB, hR⟩ := C.aff
   have hf' : f ∈ centerLocalization (normValuation Ω) B := by rw [← hR]; exact hf
@@ -55,6 +56,7 @@ theorem norm_le_one_of_mem_centerRing {K : IntermediateField k Ω} (C : Valuatio
     simpa [normValuation, NormedField.valuation_apply] using this
   rw [norm_div, h1, div_one]; exact h2
 
+omit [CompleteSpace Ω] in
 theorem nnnorm_gaussVariable_scaledParams_familyParams {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : Fin n → AutomorphismFamily κg K a}
     {ℓA : Fin nA → ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTower p K a FF ℓA} (Y : PushedValuation X) :
     ‖Y.u‖₊ = Y.ru ∧ (∀ i, ‖Y.s' i‖₊ = 1) ∧ ∀ i, ‖Y.c i‖₊ = 1 := by

@@ -164,6 +164,7 @@ lemma prod_pow_mul_prod_pow {M : Type*} [CommMonoid M] (w : Fin n → M) (I J : 
 def addMod (I J : Fin n → Fin p) : Fin n → Fin p :=
   fun m => ⟨((I m : ℕ) + J m) % p, Nat.mod_lt _ hp.out.pos⟩
 
+omit [CharP E p] in
 lemma eq_zero_of_sum_basisMonomial_mul_pow_eq_zero (hu : IsOrthonormalPBasis p z) (a : (Fin n → Fin p) → E) (h0 : ∑ I, basisMonomial z I * a I ^ p = 0) :
     a = 0 := by
   funext J
@@ -175,6 +176,7 @@ lemma eq_zero_of_sum_basisMonomial_mul_pow_eq_zero (hu : IsOrthonormalPBasis p z
 
 noncomputable def pthPowerExpansion (hu : IsOrthonormalPBasis p z) (x : E) : (Fin n → Fin p) → E := Classical.choose (hu.1 x)
 
+omit [CharP E p] in
 lemma eq_sum_pthPowerExpansion (hu : IsOrthonormalPBasis p z) (x : E) : x = ∑ I, basisMonomial z I * pthPowerExpansion hu x I ^ p :=
   Classical.choose_spec (hu.1 x)
 
@@ -195,6 +197,7 @@ lemma pthPowerExpansion_add (hu : IsOrthonormalPBasis p z) (x y : E) : pthPowerE
   refine pthPowerExpansion_eq_of_eq_sum hu _ ?_
   simp only [Pi.add_apply, add_pow_char, mul_add, Finset.sum_add_distrib, ← eq_sum_pthPowerExpansion hu]
 
+omit [CharP E p] in
 lemma sum_single_basisMonomial (K : Fin n → Fin p) (c : E) :
     ∑ I, basisMonomial z I * (Pi.single K c : (Fin n → Fin p) → E) I ^ p = basisMonomial z K * c ^ p := by
   rw [Finset.sum_eq_single K]
@@ -210,7 +213,9 @@ noncomputable def truncatedTaylorMap (hu : IsOrthonormalPBasis p z) : ℕ → E 
   | 0, x => C x
   | N + 1, x => ∑ I, shiftedMonomialSeries z I * truncatedTaylorMap hu N (pthPowerExpansion hu x I) ^ p
 
+omit [CharP E p] in
 lemma truncatedTaylorMap_zero_eq_C (hu : IsOrthonormalPBasis p z) (x : E) : truncatedTaylorMap hu 0 x = C x := rfl
+omit [CharP E p] in
 lemma truncatedTaylorMap_succ (hu : IsOrthonormalPBasis p z) (N : ℕ) (x : E) :
     truncatedTaylorMap hu (N + 1) x = ∑ I, shiftedMonomialSeries z I * truncatedTaylorMap hu N (pthPowerExpansion hu x I) ^ p := rfl
 

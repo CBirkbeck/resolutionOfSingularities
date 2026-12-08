@@ -13,6 +13,7 @@ variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos 
 section
 variable {K K' : Type u} [Field K] [Algebra k K] [Field K'] [Algebra k K']
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem span_image_span (i : K →ₐ[k] K') {R : Subalgebra k K} {R0 : Subalgebra k K'} (h : R.map i ≤ R0) (P : Set K) :
     Submodule.span R0 (i '' (Submodule.span R P : Set K)) = Submodule.span R0 (i '' P) := by
   apply le_antisymm
@@ -84,6 +85,7 @@ theorem pullback_pullbackIdeal_mulIdeal (L : CommutativeAlgebraHypotheses k) (A 
   · rwa [← e R0 h0]
   · rwa [e R0 h0]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem powIdeal_succ {K : Type u} [Field K] [Algebra k K] (s : IdealSheaf k K) (d : ℕ) : powIdeal s (d + 1) = mulIdeal (powIdeal s d) s := by
   funext R
   unfold powIdeal mulIdeal spanIn
@@ -96,6 +98,7 @@ theorem powIdeal_succ {K : Type u} [Field K] [Algebra k K] (s : IdealSheaf k K) 
   · rintro ⟨a, ha, b, hb, rfl⟩; exact ⟨a, ha, b, hb, rfl⟩
   · rintro ⟨a, ha, b, hb, rfl⟩; exact ⟨a, ha, b, hb, rfl⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isPrincipalAt_pullback_powIdeal_zero {K : Type u} [Field K] [Algebra k K] {X : BirationalSpace k K} (s s₂ : IdealSheaf k K) {y : Subalgebra k K}
     (hy : y ∈ normalizedBlowup X s₂) : IsPrincipalAt (pullback X (powIdeal s 0)) y := by
   refine ⟨1, ?_⟩
@@ -122,6 +125,7 @@ theorem isPrincipalAt_pullback_powIdeal (Cc : OrderCalculus k) (A : LocalizedFra
     rw [powIdeal_succ]
     exact (Cc.cn.pr_mul hs₂.1 (((Cc.see.st A).2.2 s s hs hs).2.2 d).1 hs.1 hy).2 ⟨isPrincipalAt_pullback_powIdeal Cc A hs hs₂ hy h d, h⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_finite_span_eq (L : CommutativeAlgebraHypotheses k) {K : Type u} [Field K] [Algebra k K] {W : BirationalSpace k K} {J : IdealSheaf k K} (hW : IsNormalSeparatedVariety W)
     (hJ : IsCoherentIdeal W J) {R : Subalgebra k K} (hR : R ∈ W) :
     ∃ T : Set K, T.Finite ∧ T.Nonempty ∧ T ⊆ R ∧ J R = spanIn R T := by
@@ -151,11 +155,13 @@ theorem exists_exp_neg_one_pow_le_idealNorm (L : CommutativeAlgebraHypotheses k)
     _ = A.idealNorm (powIdeal A.F.π M₀) w := ((L.valuation_point.norm_ops A.F.var hπ.1.1 hπ.1.1 ⟨R, hR, hc⟩).2.2.1 M₀).symm
     _ ≤ A.idealNorm a w := idealNorm_mono L A.F.var hpow.1.1 ha.1.1 (fun R' hR' => hM₀ M₀ le_rfl R' hR') hR hc
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem idealNorm_le_one (L : CommutativeAlgebraHypotheses k) (A : LocalizedFrame k) {a : IdealSheaf k A.K} (ha : A.IsStable a) {w : A.Point} (hw : w ∈ A.F.tube A.space) :
     A.idealNorm a w ≤ 1 := by
   obtain ⟨R, hR, hc⟩ := hw.2.2
   exact (L.valuation_point.norm_ops A.F.var ha.1.1 ha.1.1 ⟨R, hR, hc⟩).2.2.2.2.2.1
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem idealNorm_nonneg (L : CommutativeAlgebraHypotheses k) (A : LocalizedFrame k) {a : IdealSheaf k A.K} (ha : A.IsStable a) {w : A.Point} (hw : w ∈ A.F.tube A.space) :
     0 ≤ A.idealNorm a w := by
   obtain ⟨R, hR, hc⟩ := hw.2.2
@@ -167,6 +173,7 @@ theorem le_of_pow_mul_eq_of_le {g nb na e : ℝ} {M : ℕ} (hM : 0 < M) (g0 : 0 
   have h2 : g ^ M * nb ≤ g ^ M := mul_le_of_le_one_right (pow_nonneg g0 _) nb1
   linarith
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStableIdeal_of_appendsBallFamily {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {T : B.K} {V : BirationalSpace k A.K} {C : TorusVarietyWithBoundary k B.K B.j}
     {c c' : PresentationChain C C.X} (h : AppendsBallFamily (A := A) i T V c c') {J : IdealSheaf k B.K} (hJ : c'.IsStableIdeal C.X J) :
     c.IsStableIdeal C.X J := by

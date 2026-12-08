@@ -63,11 +63,13 @@ noncomputable def baseRingToChartRing (C : Desingularization.LogResolution.Exist
   (algebraMap (MvPolynomial (↥J ⊕ Fin r') (QuotientPMonomial p C)) (TorsorAlgebra p C J r')).comp
     (MvPolynomial.C.comp (Ideal.Quotient.mk (Ideal.span {(p : S), ∏ i, C.coord i ^ C.α i})))
 
+omit [Fact (Nat.Prime p)] in
 lemma natCast_p_eq_zero (C : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S) (J : Finset (Fin n)) (r' : ℕ) : ((p : ℕ) : TorsorAlgebra p C J r') = 0 := by
   rw [← map_natCast (baseRingToChartRing C J r') p]
   simp only [baseRingToChartRing, RingHom.comp_apply]
   rw [(Ideal.Quotient.eq_zero_iff_mem).mpr (Ideal.subset_span (Set.mem_insert _ _)), map_zero, map_zero]
 
+omit [Fact (Nat.Prime p)] in
 lemma isUnit_unitCoord (C : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S) (J : Finset (Fin n)) (r' : ℕ) (v : ↥J ⊕ Fin r') :
     IsUnit (torsorVar p C J r' v) := by
   have hd : IsUnit (algebraMap _ (TorsorAlgebra p C J r') (torsorDenominator p C J r')) := IsLocalization.Away.algebraMap_isUnit _
@@ -79,18 +81,22 @@ lemma isUnit_unitCoord (C : Desingularization.LogResolution.ExistenceOfResolutio
 
 variable (kb : Type u)
 
+omit [Fact (Nat.Prime p)] in
 lemma unitCoord_inl_eq (C : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S) (J : Finset (Fin n)) {r r' : ℕ} (lab : Fin r ≃ ↥J ⊕ Fin r') (i : ↥J) :
     torsorVar p C J r' (Sum.inl i) = polynomialToTorsorAlgebra p kb C J lab (MvPolynomial.X (Sum.inr i.1)) := by
   simp [polynomialToTorsorAlgebra, torsorRadiusCoord, i.2]
 
+omit [Fact (Nat.Prime p)] in
 lemma unitCoord_inr_eq (C : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S) (J : Finset (Fin n)) {r r' : ℕ} (lab : Fin r ≃ ↥J ⊕ Fin r') (e : Fin r') :
     torsorVar p C J r' (Sum.inr e) = polynomialToTorsorAlgebra p kb C J lab (MvPolynomial.X (Sum.inl (lab.symm (Sum.inr e)))) := by
   simp [polynomialToTorsorAlgebra, torsorCoord]
 
+omit [Fact (Nat.Prime p)] in
 lemma ofChartRing_coord_eq_X_of_not_mem (C : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S) (J : Finset (Fin n)) {r r' : ℕ} (lab : Fin r ≃ ↥J ⊕ Fin r') (l : Fin n)
     (hl : l ∉ J) : ofChartRing p C J r' (C.coord l) = polynomialToTorsorAlgebra p kb C J lab (MvPolynomial.X (Sum.inr l)) := by
   simp [polynomialToTorsorAlgebra, torsorRadiusCoord, hl]
 
+omit [Fact (Nat.Prime p)] in
 lemma ofChartRing_coord_mul_torsorVar_eq_X (C : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S) (J : Finset (Fin n)) {r r' : ℕ} (lab : Fin r ≃ ↥J ⊕ Fin r') (i : ↥J) :
     ofChartRing p C J r' (C.coord i.1) * torsorVar p C J r' (Sum.inl i) =
       polynomialToTorsorAlgebra p kb C J lab (MvPolynomial.X (Sum.inl (lab.symm (Sum.inl i)))) := by

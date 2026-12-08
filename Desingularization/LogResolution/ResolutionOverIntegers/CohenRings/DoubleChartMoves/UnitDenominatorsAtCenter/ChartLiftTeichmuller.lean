@@ -85,6 +85,7 @@ theorem exists_mem_algebraMap_eq_of_isChartLift (L : Desingularization.LogResolu
   rw [Ideal.Quotient.eq, ← span_definingEquation_eq_span hL, h2, Ideal.span_singleton_mul_right_unit hU, ← hj', ← hj' s₀, ← map_sub, ← hd,
     map_mul]
   exact Ideal.mul_mem_left _ _ (Ideal.subset_span rfl)
+omit [Fact (Nat.Prime p)] in
 theorem quotient_mk_prod_pow_eq_toQuotient {π : IdealSheaf Λ KV} {U : PointSpace Λ KV} (c : ZariskiChart p π U) :
     Ideal.Quotient.mk _ (∏ i, c.C.coord i ^ c.C.α i) = c.fch.ι (∏ i, c.xA i ^ c.C.α i) := by
   simp only [map_prod, map_pow, c.hx]

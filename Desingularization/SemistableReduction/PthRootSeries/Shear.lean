@@ -20,9 +20,11 @@ lemma coeffsNormLeOne_sub_of_coeffsNormLeOne {f g : Desingularization.Nonarchime
 
 lemma coeffsNormLeOne_X_var (m : Fin j) : CoeffsNormLeOne (X m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := ((isCoeffwiseInjectiveSubst_X (j := j) (P := P)).1 m).1
 
+omit [IsUltrametricDist P] in
 lemma subst_zero {a : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (ha : HasSubst a) : subst a (0 : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = 0 := by
   rw [← substAlgHom_apply ha, map_zero]
 
+omit [IsUltrametricDist P] in
 lemma coeff_add_single_X_mul (m₀ : Fin j) (K : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (I : Fin j →₀ ℕ) :
     coeff (I + Finsupp.single m₀ 1) ((X m₀ : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) * K) = coeff I K := by
   rw [X_def, coeff_monomial_mul]
@@ -44,11 +46,14 @@ noncomputable def setVarZero (m₀ : Fin j) : Fin j → Desingularization.Nonarc
 
 variable (m₀ : Fin j) (τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)
 
+omit [IsUltrametricDist P] in
 lemma shear_self : shear m₀ τ m₀ = X m₀ := by simp [shear]
 
+omit [IsUltrametricDist P] in
 lemma constantCoeff_shear (m : Fin j) : constantCoeff (shear m₀ τ m) = 0 := by
   unfold shear; split_ifs <;> simp
 
+omit [IsUltrametricDist P] in
 lemma constantCoeff_setVarZero (m : Fin j) : constantCoeff (setVarZero (P := P) m₀ m) = 0 := by
   unfold setVarZero; split_ifs <;> simp
 

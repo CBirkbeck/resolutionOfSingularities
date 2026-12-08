@@ -6,6 +6,7 @@ universe u
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] {A : Subalgebra k K} {p : ℕ}
   {r : ℕ} {Q : AddSubmonoid (Fin r → ℤ)} {e : Fin r → Kˣ} {α : Fin r → ℤ}
 
+omit [FaithfulSMul k K] in
 theorem zpow_mem_of_nonneg {ξ : Subalgebra k K} {g : K} (hg : g ∈ ξ) {n : ℤ} (hn : 0 ≤ n) : g ^ n ∈ ξ := by
   obtain ⟨m, rfl⟩ := Int.eq_ofNat_of_zero_le hn
   rw [zpow_natCast]

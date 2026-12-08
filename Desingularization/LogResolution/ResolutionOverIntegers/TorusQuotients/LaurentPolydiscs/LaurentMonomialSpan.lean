@@ -25,6 +25,7 @@ theorem prod_zpow_single {F : Type u} [CommRing F] {l : ℕ} (γ : Fin l → Fˣ
 section
 variable {k K' : Type u} [CommRing k] [Field K'] [Algebra k K'] [FaithfulSMul k K']
 
+omit [FaithfulSMul k K'] in
 theorem mem_and_le_of_mem_spanIn {w : LocalSeminorm k K'} {R : Subalgebra k K'} (hc : w.IsCentredAt R) {S : Set K'} (hSR : S ⊆ R) {M : ℝ}
     (hM : 0 ≤ M) (hS : ∀ s ∈ S, w.v s ≤ M) {x : K'} (hx : x ∈ spanIn R S) : x ∈ R ∧ w.v x ≤ M := by
   induction hx using Submodule.span_induction with

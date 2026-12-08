@@ -94,11 +94,13 @@ lemma finsum_eq_finsum_comp_of_injective {γ δ M : Type*} [AddCommMonoid M] {f 
 noncomputable def optionIndex (e : ℕ) (I : α →₀ ℕ) : Option α →₀ ℕ :=
   Finsupp.embDomain ⟨some, Option.some_injective α⟩ I + Finsupp.single none e
 
+omit [Fintype α] in
 lemma optionIndex_some (e : ℕ) (I : α →₀ ℕ) (l : α) : optionIndex e I (some l) = I l := by
   simp only [optionIndex, Finsupp.add_apply]
   rw [Finsupp.single_eq_of_ne (by simp), add_zero]
   exact Finsupp.embDomain_apply_self (f := ⟨some, Option.some_injective α⟩) I l
 
+omit [Fintype α] in
 lemma optionIndex_none (e : ℕ) (I : α →₀ ℕ) : optionIndex e I none = e := by
   simp only [optionIndex, Finsupp.add_apply, Finsupp.single_eq_same]
   rw [Finsupp.embDomain_of_notMem_range]; · simp

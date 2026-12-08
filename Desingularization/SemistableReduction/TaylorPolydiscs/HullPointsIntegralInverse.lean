@@ -16,6 +16,7 @@ lemma sum_smul_sum_smul_of_mul_eq_one {A B : Matrix σ σ R} (hAB : A * B = 1) (
   simp only [this, hAB, Matrix.one_apply, ite_smul, one_smul, zero_smul, Finset.sum_ite_eq,
     Finset.mem_univ, ite_true]
 
+omit [DecidableEq σ] in
 lemma subst_linear_add {τ : Type} {G : σ → MvPowerSeries τ R} (hG : ∀ i, VanishesBelowDegree 1 (G i))
     (c : σ → R) (f : MvPowerSeries σ R) :
     subst G (∑ l, c l • X l + f) = ∑ l, c l • G l + subst G f := by
@@ -76,12 +77,15 @@ section
 variable {τ : Type} {K : Type u} [NormedField K] [IsUltrametricDist K]
 open Desingularization.SemistableReduction.AlgClosedValuedFields (CoeffsNormLeOne)
 
+omit [IsUltrametricDist K] in
 lemma coeffsNormLeOne_zero : CoeffsNormLeOne (0 : MvPowerSeries τ K) := fun I => by simp
 
+omit [IsUltrametricDist K] in
 lemma coeffsNormLeOne_one : CoeffsNormLeOne (1 : MvPowerSeries τ K) := fun I => by
   classical
   rw [coeff_one]; split_ifs <;> simp
 
+omit [IsUltrametricDist K] in
 lemma coeffsNormLeOne_X (i : τ) : CoeffsNormLeOne (X i : MvPowerSeries τ K) := fun I => by
   classical
   rw [coeff_X]; split_ifs <;> simp
@@ -89,12 +93,14 @@ lemma coeffsNormLeOne_X (i : τ) : CoeffsNormLeOne (X i : MvPowerSeries τ K) :=
 lemma coeffsNormLeOne_add {f g : MvPowerSeries τ K} (hf : CoeffsNormLeOne f) (hg : CoeffsNormLeOne g) : CoeffsNormLeOne (f + g) := fun I => by
   rw [map_add]; exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le (hf I) (hg I))
 
+omit [IsUltrametricDist K] in
 lemma coeffsNormLeOne_neg {f : MvPowerSeries τ K} (hf : CoeffsNormLeOne f) : CoeffsNormLeOne (-f) := fun I => by
   rw [map_neg, norm_neg]; exact hf I
 
 lemma coeffsNormLeOne_sub {f g : MvPowerSeries τ K} (hf : CoeffsNormLeOne f) (hg : CoeffsNormLeOne g) : CoeffsNormLeOne (f - g) := by
   rw [sub_eq_add_neg]; exact coeffsNormLeOne_add hf (coeffsNormLeOne_neg hg)
 
+omit [IsUltrametricDist K] in
 lemma coeffsNormLeOne_smul {a : K} (ha : ‖a‖ ≤ 1) {f : MvPowerSeries τ K} (hf : CoeffsNormLeOne f) : CoeffsNormLeOne (a • f) :=
   fun I => by rw [coeff_smul, norm_mul]; exact mul_le_one₀ ha (norm_nonneg _) (hf I)
 
@@ -144,6 +150,7 @@ lemma norm_inv_apply_le_one (M : Matrix σ σ K) (h : ∀ i j, ‖M i j‖ ≤ 1
   · rw [Pi.single_apply]; split_ifs <;> simp
   · exact h _ _
 
+omit [DecidableEq σ] in
 lemma coeffsNormLeOne_nonlinearPart {E : σ → MvPowerSeries σ K} {A : Matrix σ σ K} (hE : ∀ m, CoeffsNormLeOne (E m))
     (hA : ∀ m l, ‖A m l‖ ≤ 1) (m : σ) : CoeffsNormLeOne (nonlinearPart E A m) :=
   coeffsNormLeOne_sub (hE m) (coeffsNormLeOne_sum _ _ fun l _ => coeffsNormLeOne_smul (hA m l) (coeffsNormLeOne_X l))

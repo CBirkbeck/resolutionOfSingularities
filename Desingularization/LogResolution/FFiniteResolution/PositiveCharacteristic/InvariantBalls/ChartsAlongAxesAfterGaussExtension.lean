@@ -32,6 +32,7 @@ theorem lt_and_mul_le_one_of_lt_mul {X m g D cap : ℝ} (hD : 1 ≤ D) (hm : 0 <
 
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem of_chartsAlongAxesAfterGaussExtension (n : ℕ) (hChartsAlongAxes : ChartsAlongAxesAfterGaussExtension k n) (hToricRefinement : ToricRefinement k) (hChartFromBlowup : ChartFromBlowup k) (hKN : KeepsNormalizationOfKeeps k)
     (hRS : RegularChartLogCoord k) (hG : GaussExtensionProperties k) (hGaussBoundRules : GaussBoundRules k) (hB : SubalgebraSpecProperties k) (hSA : PowerSeriesMapProperties k) (hPowerSeriesHomExtensionLaws : PowerSeriesHomExtensionLaws k) (hK : PreservationProperties k) :
     DirectionConclusionOfBallInvariant k n := by

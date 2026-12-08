@@ -13,6 +13,7 @@ variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : 
 
 variable {A : Subalgebra k Ω}
 
+omit [IsUltrametricDist Ω] in
 theorem norm_map_eq_one_of_mul_eq_one {B : Subalgebra k Ω} (π : B →ₐ[k] Ω) (hπ : ∀ f, ‖π f‖ ≤ 1) (e einv : B)
     (h : (e : Ω) * einv = 1) : ‖π e‖ = 1 := by
   have h1 : e * einv = 1 := Subtype.ext (by simpa using h)

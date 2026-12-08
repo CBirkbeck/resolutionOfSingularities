@@ -10,6 +10,7 @@ variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P]
 lemma hasIntegralCoeffs_add {f g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs f) (hg : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs g) : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (f + g) := fun I => by
   rw [map_add]; exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le (hf I) (hg I))
 
+omit [IsUltrametricDist P] in
 lemma hasIntegralCoeffs_smul {c : P} (hc : ‖c‖ ≤ 1) {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs f) : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (c • f) := fun I => by
   rw [map_smul, smul_eq_mul, norm_mul]
   exact mul_le_one₀ hc (norm_nonneg _) (hf I)
@@ -31,6 +32,7 @@ lemma hasIntegralCoeffs_subst {w : Fin j → Desingularization.NonarchimedeanAna
   exact hasIntegralCoeffs_of_supNorm_le_one (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_comp hA le_rfl zero_le_one ⟨1, hg⟩)
     ((Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_comp_le hA le_rfl zero_le_one ⟨1, hg⟩).trans (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le zero_le_one hg))
 
+omit [IsUltrametricDist P] in
 lemma coeff_single_one_sum_C_mul_X (v : Fin j → P) (b : Fin j) :
     coeff (Finsupp.single b 1) (∑ c, C (v c) * (X c : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) = v b := by
   classical

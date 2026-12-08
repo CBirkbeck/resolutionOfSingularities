@@ -8,6 +8,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_invariant_ideal_eq_coeffSpan (hStab : StabilityProperties k) (A : LocalizedFrame k) {J : IdealSheaf k A.K} (hJ : A.F.IsAdmissibleIdeal A.space J) :
     ∃ Jst, A.IsStable Jst ∧ IsStrictlyStable A.c A.space Jst ∧
       ∀ R ∈ A.space, J R ⊆ Jst R ∧ ∀ l, A.c.IsPresentationWordAt R l → Jst R = coeffSpan R (wordExpansion l).τ (J R) := by

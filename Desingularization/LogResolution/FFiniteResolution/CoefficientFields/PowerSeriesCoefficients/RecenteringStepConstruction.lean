@@ -30,6 +30,7 @@ namespace TaylorCoeffCompletion
 variable {p}
 variable {Ω : Type u} [Field Ω] [CharP Ω p] {w : Valuation Ω ℝ≥0}
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem exists_spanValuationLtOne_le_closedBallIdeal {κ : Subfield Ω} {l : IntermediateField κ Ω} (C : CoordinateChart p w κ l)
     (hw : ∀ x : C.ambientSubring, w (x : Ω) ≤ 1) :
     ∃ c0 : ℝ≥0, c0 < 1 ∧ ClosedBallIdeal.spanValuationLtOne w C.ambientSubring ≤ ClosedBallIdeal.closedBallIdeal w C.ambientSubring hw c0 := by
@@ -319,6 +320,7 @@ end Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularM
 namespace Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel
 variable (p : ℕ) [Fact p.Prime]
 
+omit [Fact (Nat.Prime p)] in
 theorem chartParameterNeZero : ChartParameterNeZero.{u} p := by
   intro Ω _ _ w κ l S i h0
   have h := UnitTimesMonomialCharts.ne_zero_of_isRegularLocalModel S.regm (Fin.natAdd _ i)

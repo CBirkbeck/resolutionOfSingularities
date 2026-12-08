@@ -6,12 +6,15 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k] {K : Type u} [Field K] [Algebra k K]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem dominates_trans {a b c : Subalgebra k K} (h1 : Desingularization.LogRegularModels.Dominates a b) (h2 : Desingularization.LogRegularModels.Dominates b c) : Desingularization.LogRegularModels.Dominates a c :=
   ⟨h2.1.trans h1.1, fun _ hf => h1.2 (h2.2 hf)⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isUnitIn_of_dominates {R S : Subalgebra k K} (hd : Desingularization.LogRegularModels.Dominates S R) {b : K} (hb : b ∈ R) (hu : Desingularization.LogRegularModels.IsUnitIn S b) : Desingularization.LogRegularModels.IsUnitIn R b := by
   by_contra h; exact (hd.2 ⟨hb, h⟩).2 hu
 
+omit [Desingularization.PerfectBaseField k] in
 theorem monomials_subset_of_dominates {π : Desingularization.LogRegularModels.IdealSheaf k K} {x y : Subalgebra k K} (hd : Desingularization.LogRegularModels.Dominates x y) (hπ : π x ⊆ Desingularization.LogRegularModels.spanIn x (π y)) :
     Desingularization.LogRegularModels.monomials π y ⊆ Desingularization.LogRegularModels.monomials π x := by
   rintro m ⟨hm, hm0, hr⟩
@@ -28,17 +31,20 @@ theorem eq_of_mem_spec_of_dominates {R S : Subalgebra k K} (hs : S ∈ Desingula
   have u' := isUnitIn_of_dominates hd hb u
   rw [div_eq_mul_inv]; exact mul_mem ha u'.2.2
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isLogBlowupPoint_refl {π : Desingularization.LogRegularModels.IdealSheaf k K} {R : Subalgebra k K} (hR : IsPoint R) : IsLogBlowupPoint π R R := by
   obtain ⟨h1, h2, -⟩ := L.base.pt hR
   refine ⟨⟨le_rfl, subset_rfl⟩, ∅, Set.finite_empty, by simp, ?_⟩
   rw [Set.union_empty, Algebra.adjoin_eq, normalization_eq_self L.base h2]
   exact L.base.self h1
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isPoint_of_mem_normalizedBlowup {X : Desingularization.LogRegularModels.Model k K} {J : Desingularization.LogRegularModels.IdealSheaf k K} (hX : Desingularization.LogRegularModels.IsNormalVariety X) (hJ : Desingularization.LogRegularModels.IsCoherentIdeal X J) {R} (hR : R ∈ Desingularization.LogRegularModels.normalizedBlowup X J) :
     IsPoint R := by
   obtain ⟨A, hA, hRA, -⟩ := L.var.pt (L.normalizedBlowupChartDescription.var hX hJ).1 hR
   exact ⟨A, hA, hRA⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem dominates_of_mem_normalizedBlowup {X : Desingularization.LogRegularModels.Model k K} {J : Desingularization.LogRegularModels.IdealSheaf k K} (hX : Desingularization.LogRegularModels.IsNormalVariety X) {w : Desingularization.LogRegularModels.SeminormPoint k K} {R R'} (hR : R ∈ X)
     (hc : w.HasCenter R) (hc' : w.HasCenter R') (hR' : R' ∈ Desingularization.LogRegularModels.normalizedBlowup X J) : Desingularization.LogRegularModels.Dominates R' R := by
   obtain ⟨R1, h1, -, -, -, -, -, -, hd⟩ := hR'

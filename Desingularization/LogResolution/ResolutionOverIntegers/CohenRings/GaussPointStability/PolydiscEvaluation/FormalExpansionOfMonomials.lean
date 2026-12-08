@@ -12,6 +12,7 @@ variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [Field K'] [Alge
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 variable {V : PerfectCompleteValuation p O} {F₀ : EquivariantBoundaryVariety k K 0} {N l : ℕ} {X' : FrameOverBase F₀ l K'} {m : ℕ} {t : Fin m → k} {P : UntiltPoint V k K' t}
 
+omit [Fact (Nat.Prime p)] in
 theorem toQuotient_boundaryMonomial {π : IdealSheaf k K} {U : PointSpace k K} (c : ZariskiChart p π U) :
     c.fch.ι (boundaryMonomial c) = Ideal.Quotient.mk _ c.C.monomial := by
   rw [boundaryMonomial, map_prod, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart.monomial, map_prod]

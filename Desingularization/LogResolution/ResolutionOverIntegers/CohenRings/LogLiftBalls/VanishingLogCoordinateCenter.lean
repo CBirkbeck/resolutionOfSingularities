@@ -128,6 +128,7 @@ theorem toCotangent_sub {L : Type*} [CommRing L] [IsLocalRing L] (a b : L) (ha :
   have h1 : (⟨a - b, hab⟩ : maximalIdeal L) = (⟨a, ha⟩ : maximalIdeal L) - ⟨b, hb⟩ := Subtype.ext rfl
   rw [h1, map_sub]
 
+omit [Fact (Nat.Prime p)] in
 theorem definingEquation_eq_sub_coord_mul (C : StrictLogChart p n S) {i0 : Fin n} (hα : C.α i0 ≠ 0) :
     C.definingEquation p = (p : S) - C.coord i0 * (C.coord i0 ^ (C.α i0 - 1) * (∏ i ∈ Finset.univ.erase i0, C.coord i ^ C.α i) * C.g) := by
   rw [StrictLogChart.definingEquation, StrictLogChart.monomial, ← Finset.mul_prod_erase Finset.univ _ (Finset.mem_univ i0)]

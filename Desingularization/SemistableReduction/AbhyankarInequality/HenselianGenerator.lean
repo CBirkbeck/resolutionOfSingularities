@@ -10,6 +10,7 @@ open Desingularization.SemistableReduction.LocalMonomialization
 variable {k : Type u} [Field k] {Ω : Type u} [Field Ω] [Algebra k Ω] [IsAlgClosed Ω]
   {w : Valuation Ω ℝ≥0}
 
+omit [Field Ω] [IsAlgClosed Ω] in
 theorem exists_pos_le_of_forall_pos (T : Finset Ω) (g : Ω → ℝ≥0) (h : ∀ x ∈ T, 0 < g x) :
     ∃ ε : ℝ≥0, 0 < ε ∧ ∀ x ∈ T, ε ≤ g x := by
   classical
@@ -23,6 +24,7 @@ theorem exists_pos_le_of_forall_pos (T : Finset Ω) (g : Ω → ℝ≥0) (h : �
     · exact min_le_right _ _
     · exact le_trans (min_le_left _ _) (hT y hy)
 
+omit [IsAlgClosed Ω] in
 theorem valuation_pos_of_ne_zero {x : Ω} (hx : x ≠ 0) : 0 < w x := pos_iff_ne_zero.2 ((Valuation.ne_zero_iff _).2 hx)
 
 theorem exists_generator_valuation_eq_one_mem_sup_adjoin (hB : HenselizationIsImmediateIdempotent k Ω w) (F : IntermediateField k Ω) (c : Ω) (hc : c ∈ Desingularization.henselization w F)

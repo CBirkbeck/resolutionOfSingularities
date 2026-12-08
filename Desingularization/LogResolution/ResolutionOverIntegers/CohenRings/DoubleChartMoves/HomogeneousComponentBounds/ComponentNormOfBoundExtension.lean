@@ -12,6 +12,7 @@ variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [Perfect
   {KV : Type u} [Field KV] [Algebra Λ KV] [FaithfulSMul Λ KV] {j : ℕ} {F : EquivariantBoundaryVariety Λ KV j}
   {V : PointSpace Λ KV} {Tv : IdealSheaf Λ KV} {r₀ : ℕ} {om : UntiltPointRel Vp Λ KV t}
 
+omit [Desingularization.LogResolution.FFiniteCharPos kb] [FaithfulSMul Λ KV] in
 theorem homogeneousComponentNormLe_of_componentBoundExtends (eqv : PointSpace Λ KV → Prop) (yy : TiltFrame Vp Λ kb red F V Tv r₀ om) (hVR : ComponentBoundExtendsFromTopPoints Λ)
     (hUO : ExistsUntiltPointOver eqv yy) (hST : ComponentNormLeOfTwistedSumBound Vp) (hTw : TwistedSumNormLeIdealNorm eqv yy) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.ExistsDescentOfBallConstTiltIdeal.HomogeneousComponentNormLe eqv yy := by
   intro hstd Ib hIi hIinv hIc J d hd hJi hJc hJ Ach L fl w hch hinv hAX hfl hsum hw

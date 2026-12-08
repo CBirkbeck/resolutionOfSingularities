@@ -137,9 +137,11 @@ noncomputable def tensorToField : TensorSubalgebra T hQ →+* K' :=
   tensorLift T hQ (monoidAlgebraLift (extendedFieldMonomial (e := e) (Q' := Q') tt)) ((algebraMap K K').comp A.val) (fun q => by
     rw [monoidAlgebraLift_single, extendedFieldMonomial_ofAdd, coe_appendZeroSubmonoidHom_apply, unitMonomial_appendUnits_append_zero]; rfl)
 
+omit [Algebra Λ K'] [IsScalarTower Λ K K'] in
 theorem tensorToField_tensorIncludeLeft (m : AddMonoidAlgebra ULiftInt.{u} Q') : tensorToField T hQ tt (tensorIncludeLeft T hQ m) = monoidAlgebraLift (extendedFieldMonomial (e := e) (Q' := Q') tt) m :=
   tensorLift_tensorIncludeLeft T hQ _ _ _ m
 
+omit [Algebra Λ K'] [IsScalarTower Λ K K'] in
 theorem tensorToField_tensorIncludeRight (a : A) : tensorToField T hQ tt (tensorIncludeRight T hQ a) = algebraMap K K' (a : K) := tensorLift_tensorIncludeRight T hQ _ _ _ a
 
 theorem range_tensorToField : Set.range (tensorToField T hQ tt) = (adjoinMonomials A Q' (appendUnits e tt) : Set K') := by

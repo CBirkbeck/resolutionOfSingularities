@@ -9,26 +9,34 @@ variable {R : Type u} [CommRing R] {σ : Type*} [Fintype σ] [DecidableEq σ]
 def HasOrderGE (d : ℕ) (f : MvPowerSeries σ R) : Prop :=
   ∀ K : σ →₀ ℕ, K.degree < d → coeff K f = 0
 
+omit [Fintype σ] [DecidableEq σ] in
 lemma HasOrderGE.mono {d e : ℕ} {f : MvPowerSeries σ R} (h : HasOrderGE d f) (he : e ≤ d) : HasOrderGE e f :=
   fun K hK => h K (lt_of_lt_of_le hK he)
 
+omit [Fintype σ] [DecidableEq σ] in
 lemma HasOrderGE.add {d : ℕ} {f g : MvPowerSeries σ R} (hf : HasOrderGE d f) (hg : HasOrderGE d g) :
     HasOrderGE d (f + g) := fun K hK => by rw [map_add, hf K hK, hg K hK, add_zero]
 
+omit [Fintype σ] [DecidableEq σ] in
 lemma HasOrderGE.sub {d : ℕ} {f g : MvPowerSeries σ R} (hf : HasOrderGE d f) (hg : HasOrderGE d g) :
     HasOrderGE d (f - g) := fun K hK => by rw [map_sub, hf K hK, hg K hK, sub_zero]
 
+omit [Fintype σ] [DecidableEq σ] in
 lemma HasOrderGE.smul {d : ℕ} {f : MvPowerSeries σ R} (hf : HasOrderGE d f) (c : R) :
     HasOrderGE d (c • f) := fun K hK => by rw [coeff_smul, hf K hK, mul_zero]
 
+omit [Fintype σ] [DecidableEq σ] in
 lemma hasOrderGE_zero (d : ℕ) : HasOrderGE d (0 : MvPowerSeries σ R) := fun K _ => map_zero _
 
+omit [Fintype σ] [DecidableEq σ] in
 lemma hasOrderGE_zero_left (f : MvPowerSeries σ R) : HasOrderGE 0 f := fun K hK => absurd hK (Nat.not_lt_zero _)
 
+omit [Fintype σ] [DecidableEq σ] in
 lemma HasOrderGE.sum {d : ℕ} {ι : Type*} (s : Finset ι) {f : ι → MvPowerSeries σ R}
     (h : ∀ i ∈ s, HasOrderGE d (f i)) : HasOrderGE d (∑ i ∈ s, f i) := fun K hK => by
   rw [map_sum]; exact Finset.sum_eq_zero fun i hi => h i hi K hK
 
+omit [Fintype σ] in
 lemma HasOrderGE.mul {a b : ℕ} {f g : MvPowerSeries σ R} (hf : HasOrderGE a f) (hg : HasOrderGE b g) :
     HasOrderGE (a + b) (f * g) := by
   intro K hK
@@ -40,6 +48,7 @@ lemma HasOrderGE.mul {a b : ℕ} {f g : MvPowerSeries σ R} (hf : HasOrderGE a f
   · rw [hf _ h1, zero_mul]
   · rw [hg _ (by omega), mul_zero]
 
+omit [Fintype σ] [DecidableEq σ] in
 lemma hasOrderGE_one_of_constantCoeff_eq_zero {f : MvPowerSeries σ R} (h : constantCoeff f = 0) : HasOrderGE 1 f := by
   intro K hK
   have : K = 0 := by
@@ -83,9 +92,11 @@ lemma hasOrderGE_prod_pow_sub_prod_pow {d : ℕ} {a b : σ → MvPowerSeries σ 
     rw [this]
     exact (h1.mono (by omega)).add (h2.mono (by omega))
 
+omit [DecidableEq σ] in
 lemma hasSubst_of_constantCoeff_eq_zero {a : σ → MvPowerSeries σ R} (h : ∀ i, constantCoeff (a i) = 0) :
     HasSubst a := ⟨fun s => by rw [h s]; exact IsNilpotent.zero, fun _ => Set.toFinite _⟩
 
+omit [DecidableEq σ] in
 lemma finsuppProd_pow_eq_prod (a : σ → MvPowerSeries σ R) (J : σ →₀ ℕ) :
     (J.prod fun s e => a s ^ e) = ∏ i, a i ^ J i :=
   Finsupp.prod_fintype _ _ (fun _ => pow_zero _)
@@ -154,6 +165,7 @@ lemma coeff_nonlinearPart_of_degree_lt_two (m : σ) (J : σ →₀ ℕ) (hJ : J 
     intro h; exact hb (Finsupp.single_left_injective one_ne_zero h).symm
   · simp
 
+omit [DecidableEq σ] in
 lemma constantCoeff_nonlinearPart (m : σ) : constantCoeff (nonlinearPart E A m) = 0 := by
   simp [nonlinearPart, hE0, map_sum]
 
@@ -233,6 +245,7 @@ lemma subst_sum_smul_X_add {G : σ → MvPowerSeries σ R} (hG : ∀ i, constant
 noncomputable def newtonLimit (E : σ → MvPowerSeries σ R) (A B : Matrix σ σ R) (m : σ) : MvPowerSeries σ R :=
   fun K => coeff K (newtonIterate E A B (K.degree + 1) m)
 
+omit [DecidableEq σ] in
 lemma coeff_newtonLimit (E : σ → MvPowerSeries σ R) (A B : Matrix σ σ R) (m : σ) (K : σ →₀ ℕ) :
     coeff K (newtonLimit E A B m) = coeff K (newtonIterate E A B (K.degree + 1) m) := by
   rw [coeff_apply (newtonLimit E A B m)]; unfold newtonLimit; rfl

@@ -84,6 +84,7 @@ theorem isChartPoint_of_mem {W : PointSpace k K} (hW : IsNormalVariety W) {R : S
   obtain ⟨A, hA, hRA, -⟩ := VarietyProperties.exists_chart_mem_spec_subset hW hR
   exact ⟨A, hA, hRA⟩
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_of_le {R R' : Subalgebra k K} (h : R ≤ R') {u : K} (hu : IsUnitIn R u) : IsUnitIn R' u :=
   ⟨h hu.1, hu.2.1, h hu.2.2⟩
 

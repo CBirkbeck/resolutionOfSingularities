@@ -94,6 +94,7 @@ end
 section
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isPureTranscendentalExtension_and_isGaussExtension_of_ne (hGE : GaussExtensionProperties k) {A₀ Ac A₁ : LocalizedFrame k} {ι Γ : Type} [Fintype ι] [Fintype Γ] {ic : A₀.K →ₐ[k] Ac.K}
     {μ : ι → Ac.K} (hcc : IsCube A₀ Ac ic μ (fun _ => 1)) {i₁ : A₀.K →ₐ[k] A₁.K} {v : Γ × ι → A₁.K}
     (hc1 : IsCube A₀ A₁ i₁ v (fun _ => 1)) (γ : Γ) (κ : Ac.K →ₐ[k] A₁.K) (hκ1 : ∀ f, κ (ic f) = i₁ f)

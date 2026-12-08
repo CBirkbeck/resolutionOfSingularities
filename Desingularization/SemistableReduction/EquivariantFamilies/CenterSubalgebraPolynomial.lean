@@ -11,28 +11,34 @@ open Desingularization.SemistableReduction.LocalMonomialization Desingularizatio
 
 variable {k Ω : Type u} [Field k] [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 
+omit [IsUltrametricDist Ω] in
 theorem idealNormLtOne_eq_normLtOneIdeal (A : Subalgebra k Ω) : HenselianRepresentation.idealNormLtOne A = LocalHenselianPoint.normLtOneIdeal A := rfl
 
+omit [IsUltrametricDist Ω] in
 theorem exists_map_eq_of_coeff_mem (A : Subalgebra k Ω) (G : Polynomial Ω) (h : ∀ n, G.coeff n ∈ A) :
     ∃ GA : Polynomial A, GA.map (algebraMap A Ω) = G :=
   (mem_lifts G).1 ((lifts_iff_coeff_lifts G).2 fun n => ⟨⟨_, h n⟩, rfl⟩)
 
+omit [IsUltrametricDist Ω] in
 theorem coe_eval_eq_eval_map (A : Subalgebra k Ω) (Q : Polynomial A) (x : A) :
     ((Q.eval x : A) : Ω) = (Q.map (algebraMap A Ω)).eval (x : Ω) := by
   rw [eval_map]
   exact (eval₂_at_apply (algebraMap A Ω) x).symm
 
+omit [IsUltrametricDist Ω] in
 theorem coeff_mem_of_coeffs_mem (A : Subalgebra k Ω) (Q : Polynomial Ω) (h : ∀ c ∈ Q.coeffs, c ∈ A) (n : ℕ) :
     Q.coeff n ∈ A := by
   by_cases h0 : Q.coeff n = 0
   · rw [h0]; exact zero_mem _
   · exact h _ (coeff_mem_coeffs h0)
 
+omit [IsUltrametricDist Ω] in
 theorem eval_mem_of_coeff_mem (A : Subalgebra k Ω) (Q : Polynomial Ω) (hQ : ∀ n, Q.coeff n ∈ A) {x : Ω} (hx : x ∈ A) :
     Q.eval x ∈ A := by
   rw [eval_eq_sum_range]
   exact Subalgebra.sum_mem _ fun i _ => mul_mem (hQ i) (pow_mem hx _)
 
+omit [IsUltrametricDist Ω] in
 theorem derivative_coeff_mem (A : Subalgebra k Ω) (Q : Polynomial Ω) (hQ : ∀ n, Q.coeff n ∈ A) (n : ℕ) :
     (derivative Q).coeff n ∈ A := by
   rw [coeff_derivative]
@@ -69,6 +75,7 @@ theorem norm_eval_sub_eval_lt_one (Q : Polynomial Ω) (hQ : ∀ n, ‖Q.coeff n�
   rw [← mul_sub, norm_mul]
   exact lt_of_le_of_lt (mul_le_of_le_one_left (norm_nonneg _) (hQ i)) (norm_pow_sub_pow_lt_one hx hy h i)
 
+omit [IsUltrametricDist Ω] in
 theorem isHenselianFunctionWithResidue_eval₂ {A : Type u} [CommRing A] {I : Ideal A} {f : (A →+* Ω) → Ω} {a : A}
     (hf : Desingularization.HenselianFunctions.IsHenselianFunctionWithResidue I f a) (Q : Polynomial A) : Desingularization.HenselianFunctions.IsHenselianFunctionWithResidue I (fun π => Q.eval₂ π (f π)) (Q.eval a) := by
   induction Q using Polynomial.induction_on' with

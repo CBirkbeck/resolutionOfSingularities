@@ -23,12 +23,15 @@ theorem mem_span_of_algebraMap_eq_zero (P : UntiltPoint Vp Λ K t) (a : WittVect
   rw [← Ideal.Quotient.eq_zero_iff_mem]
   exact (IsFractionRing.injective (UntiltRing Vp P.ξ) (UntiltField Vp P.ξ)) (by rw [h, map_zero])
 variable {π : IdealSheaf Λ K} {U : PointSpace Λ K}
+omit [Fact (Nat.Prime p)] in
 theorem exists_quotient_mk_eq_toQuotient (c : ZariskiChart p π U) (a : c.A) : ∃ s : c.S, Ideal.Quotient.mk _ s = c.fch.ι a :=
   Ideal.Quotient.mk_surjective _
+omit [Fact (Nat.Prime p)] in
 theorem exists_sub_monomial_mul_eq_toQuotient (c : ZariskiChart p π U) (s : c.S) :
     ∃ (a : c.A) (y : c.S), Ideal.Quotient.mk _ (s - c.C.monomial * y) = c.fch.ι a := by
   obtain ⟨a, y, h⟩ := (c.fch.modπ 1).1 s
   exact ⟨a, y, by rw [map_sub, ← pow_one c.C.monomial, ← h, sub_sub_cancel]⟩
+omit [Fact (Nat.Prime p)] in
 theorem reduction_eq_quotient_mk_of_eq (c : ZariskiChart p π U) {a : c.A} {s : c.S} (h : Ideal.Quotient.mk _ s = c.fch.ι a) :
     reductionModPMonomial c a = Ideal.Quotient.mk _ s := by
   rw [reductionModPMonomial, RingHom.comp_apply, ← h]; rfl

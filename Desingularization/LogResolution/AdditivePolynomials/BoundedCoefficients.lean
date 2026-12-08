@@ -9,6 +9,7 @@ open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.Non
 section
 variable {σ τ : Type} {P : Type u} [NormedField P] [IsUltrametricDist P]
 
+omit [IsUltrametricDist P] in
 theorem hasBoundedCoeffs_of_isRestricted {f : MvPowerSeries σ P} (hf : Desingularization.NonarchimedeanAnalysis.IsRestricted f) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f := by
   classical
   refine ⟨max 1 (∑ I ∈ (hf 1 one_pos).toFinset, ‖coeff I f‖), fun I => ?_⟩
@@ -32,6 +33,7 @@ theorem coeffNormLeOne_mul {f g : MvPowerSeries τ P} (hf : CoeffNormLeOne f) (h
   intro I
   simpa using Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_mul_le zero_le_one zero_le_one hf hg I
 
+omit [IsUltrametricDist P] in
 theorem coeffNormLeOne_one : CoeffNormLeOne (1 : MvPowerSeries τ P) := by
   intro I
   classical
@@ -58,11 +60,13 @@ theorem norm_coeff_subst_le [Finite σ] {a : σ → MvPowerSeries τ P} (ha0 : �
   rw [smul_eq_mul, norm_mul]
   simpa using mul_le_mul (hf d) (coeffNormLeOne_finsuppProd a ha d e) (norm_nonneg _) hB
 
+omit [IsUltrametricDist P] in
 theorem supNorm_map_of_isometry {Q : Type u} [NormedField Q] (i : P →+* Q) (hi : ∀ x, ‖i x‖ = ‖x‖)
     (f : MvPowerSeries σ P) : Desingularization.NonarchimedeanAnalysis.supNorm (map i f) = Desingularization.NonarchimedeanAnalysis.supNorm f := by
   unfold Desingularization.NonarchimedeanAnalysis.supNorm
   simp [coeff_map, hi]
 
+omit [IsUltrametricDist P] in
 theorem hasBoundedCoeffs_map_of_isometry {Q : Type u} [NormedField Q] (i : P →+* Q) (hi : ∀ x, ‖i x‖ = ‖x‖)
     {f : MvPowerSeries σ P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (map i f) := by
   obtain ⟨C, hC⟩ := hf
@@ -101,6 +105,7 @@ section
 variable {p : ℕ} [hp : Fact p.Prime] {τ : Type} {P : Type u} [NormedField P] [IsUltrametricDist P]
   [CharP P p]
 
+omit [IsUltrametricDist P] in
 theorem hasOrderAtLeast_sum {ι : Type*} (s : Finset ι) {n : ℕ} (g : ι → MvPowerSeries τ P)
     (h : ∀ i ∈ s, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast n (g i)) : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast n (∑ i ∈ s, g i) := by
   classical

@@ -17,10 +17,12 @@ noncomputable def scaledTaylorSystem (κ : E) (m : Fin n) : MvPowerSeries (Fin n
 
 variable {T bv}
 
+omit [IsUltrametricDist E] in
 lemma constantCoeff_scaledTaylorSystem (hT : ∀ x, constantCoeff (T x) = x) (κ : E) (m : Fin n) :
     constantCoeff (scaledTaylorSystem T bv κ m) = 0 := by
   simp [scaledTaylorSystem, taylorSystem, hT]
 
+omit [IsUltrametricDist E] in
 lemma coeff_scaledTaylorSystem (κ : E) (m : Fin n) (K : Fin n →₀ ℕ) (hK : K ≠ 0) :
     coeff K (scaledTaylorSystem T bv κ m) = κ⁻¹ * coeff K (T (bv m)) := by
   rw [scaledTaylorSystem, coeff_C_mul, taylorSystem, map_sub, coeff_C, ite_eq_right hK, sub_zero]
@@ -29,6 +31,7 @@ lemma coeff_single_one_scaledTaylorSystem (κ : E) (m l : Fin n) :
     coeff (Finsupp.single l 1) (scaledTaylorSystem T bv κ m) = (κ⁻¹ • linearPartMatrix T bv) m l := by
   rw [coeff_scaledTaylorSystem κ m _ (by simp), Matrix.smul_apply, linearPartMatrix, Matrix.of_apply, smul_eq_mul]
 
+omit [IsUltrametricDist E] in
 lemma eq_C_add_C_mul_scaledTaylorSystem (κ : E) (hκ : κ ≠ 0) (m : Fin n) : T (bv m) = C (bv m) + C κ * scaledTaylorSystem T bv κ m := by
   rw [scaledTaylorSystem, ← mul_assoc, ← map_mul, mul_inv_cancel₀ hκ, map_one, one_mul, taylorSystem]; ring
 

@@ -10,6 +10,7 @@ section
 variable {k K : Type u} [CommRing k] [IsNoetherianRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
 open Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity in
+omit [IsNoetherianRing k] [FaithfulSMul k K] in
 theorem mul_mem_boundaryIdealWithDivisors_of_mem_subalgebra {π : IdealSheaf k K} {m : ℕ} {D : Fin m → Set (Subalgebra k K)} {R : Subalgebra k K} {r z : K}
     (hr : r ∈ R) (hz : z ∈ Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors π D R) : r * z ∈ Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors π D R := by
   unfold Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors idealMul spanIn at *

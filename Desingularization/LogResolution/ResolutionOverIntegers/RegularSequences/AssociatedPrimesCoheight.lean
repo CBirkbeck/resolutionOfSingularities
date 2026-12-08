@@ -77,6 +77,7 @@ lemma exists_mem_associatedPrimes_quotSMulTop_le {M : Type u} [AddCommGroup M] [
     rw [Submodule.Quotient.mk_eq_zero]
     exact Submodule.mem_smul_pointwise_iff_exists _ _ _ |>.mpr ⟨n, Submodule.mem_top, rfl⟩
 
+omit [IsLocalRing R] in
 lemma not_mem_of_isSMulRegular_of_mem_associatedPrimes {M : Type u} [AddCommGroup M] [Module R M] {r : R}
     (reg : IsSMulRegular M r) {P : Ideal R} (hP : P ∈ associatedPrimes R M) : r ∉ P := by
   intro hr

@@ -57,6 +57,7 @@ theorem evalAt_taylorCompleted_eq_of_taylorCorresponds (Y : LevelData p η t j h
   have : (fun m => b (Fin.castLE hj m)) = fun m => constantCoeff (δ₁ m) := funext hb
   rw [this, ← constantCoeff_comp, e1, constantCoeff_fiberCoeff_zero_eq_constantCoeff, Y.tayj_c]
 
+omit [Fact (Nat.Prime p)] [CharP P p] in
 theorem map_eq_evalAt_embedding (Y : LevelData p η t j hj .top)
     (hT1 : ∀ (h : Y.S.M) (x : Y.KKj), (x : P) = η h → Y.tayj x = Y.S.Φ h)
     (hT2 : ∀ h : Y.S.M, η h ∈ Y.KKj) (g : P ≃+* P) (b : Fin n → P)

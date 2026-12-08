@@ -12,6 +12,7 @@ section
 variable {Λ : Type u} [CommRing Λ] [IsLocalRing Λ] {p : ℕ} [Fact p.Prime] {κ : Type u} [Field κ] [CharP κ p]
   {red : Λ →+* κ} {ee m : ℕ} {sb : Fin ee → Λ} {t : Fin m → Λ} {ph : Λ →+* Λ}
 
+omit [IsLocalRing Λ] in
 theorem mul_mem_spanIn {K : Type u} [Field K] [Algebra Λ K] {R : Subalgebra Λ K} {T : Set K} {c x : K} (hc : c ∈ R)
     (hx : x ∈ spanIn R T) : c * x ∈ spanIn R T := by
   unfold spanIn at hx ⊢

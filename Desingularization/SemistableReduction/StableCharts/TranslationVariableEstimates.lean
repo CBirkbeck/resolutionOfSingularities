@@ -76,6 +76,7 @@ theorem norm_eval₂_sub_eval₂_lt_one {R : Type*} [CommRing R] {M : ℕ} (P P�
     exact lt_of_le_of_lt (mul_le_of_le_one_left (norm_nonneg _) (hP₀ _))
       (norm_prod_pow_sub_prod_pow_lt_one _ v v₀ hv hv₀ hvv d)
 
+omit [IsUltrametricDist Ω] in
 theorem algHom_sup_adjoin_apply_eval₂ {R : Subalgebra k Ω} {M : ℕ} {x : Fin M → Ω} (ψ : (R ⊔ Algebra.adjoin k (Set.range x) : Subalgebra k Ω) →ₐ[k] Ω)
     (h : (R ⊔ Algebra.adjoin k (Set.range x) : Subalgebra k Ω)) (Q : MvPolynomial (Fin M) R)
     (hQ : (h : Ω) = eval₂ (R.val : R →+* Ω) x Q) :

@@ -87,6 +87,7 @@ lemma X_pow_sub_C_eq_minpoly (hz : z ∉ K) (hzp : z ^ p ∈ K) :
   · simp
   · exact monic_X_pow_sub_C _ hp.out.ne_zero
 
+omit [CharP k p] in
 lemma isAlgebraic_of_pow_mem (hz : z ∉ K) (hzp : z ^ p ∈ K) : IsAlgebraic K z := by
   refine ⟨X ^ p - C (⟨z ^ p, hzp⟩ : K), X_pow_sub_C_ne_zero hp.out.pos _, ?_⟩
   simp

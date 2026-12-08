@@ -18,6 +18,7 @@ theorem isOrthonormalPBasis_empty {p : ℕ} {S : Type u} [NormedField S] (hperf 
 variable {p : ℕ} [Fact p.Prime] {KK : Type u} [NormedField KK] [IsUltrametricDist KK]
   [CompleteSpace KK] [CharP KK p]
 
+omit [Fact (Nat.Prime p)] [CompleteSpace KK] in
 theorem exists_simple_root_adjoin_frame_of_isWound (h3 : UnipotentFrames.ExistsFrameOverEtaleExtension.{u} p) (Z : ReductionSetup p KK) (hW : IsWound (initialReductions Z.F.M Z.F.I)) :
     ∃ (θ : Z.K') (g : Polynomial Z.Kc) (K1 : Subfield Z.K'), K1 = Z.Kc ⊔ Subfield.closure {θ} ∧
       Z.θ₀ ∈ K1 ∧ g.Monic ∧ (∀ i, ‖g.coeff i‖ ≤ 1) ∧ Polynomial.aeval θ g = 0 ∧

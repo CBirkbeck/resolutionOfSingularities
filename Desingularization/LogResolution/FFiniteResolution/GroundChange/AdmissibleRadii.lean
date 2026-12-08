@@ -31,6 +31,7 @@ lemma radiusEpsWeight_add (R ε : ℝ) (I J : Fin m ⊕ Fin M1 →₀ ℕ) : rad
     Finsupp.sum_add_index' (fun i => by cases i <;> rfl) (fun i a b => by cases i <;> rfl), pow_add, pow_add]
   ring
 
+omit [IsUltrametricDist E] in
 lemma isWeightedRestricted_iff (R ε : ℝ) (f : MvPowerSeries (Fin m ⊕ Fin M1) E) :
     IsWeightedRestricted R ε f ↔ ∀ δ : ℝ, 0 < δ → {I | δ ≤ ‖f I‖ * radiusEpsWeight R ε I}.Finite := by
   unfold IsWeightedRestricted radiusEpsWeight; simp only [mul_assoc]
@@ -228,6 +229,7 @@ lemma isRestricted_restrictYZero {R ε : ℝ} (hR : 1 ≤ R) {f : MvPowerSeries 
   rw [radiusEpsWeight_mapDomain_inl]
   exact hI.trans (le_mul_of_one_le_right (norm_nonneg _) (one_le_pow₀ hR))
 
+omit [IsUltrametricDist E] in
 lemma restrictYZero_X_inr (r : Fin M1) : restrictYZero (X (Sum.inr r) : MvPowerSeries (Fin m ⊕ Fin M1) E) = 0 := by
   classical
   ext I
@@ -366,6 +368,7 @@ lemma isUltrametricDist_quotient : IsUltrametricDist (R ⧸ I) := by
       · rw [max_eq_right h]; exact hb'.trans_le (by gcongr; exact le_max_right _ _)
       · rw [max_eq_left h]; exact ha'.trans_le (by gcongr; exact le_max_left _ _)
 
+omit [IsUltrametricDist R] [IsClosed (I : Set R)] in
 lemma continuous_quotient_mk : Continuous (Ideal.Quotient.mk I) :=
   AddMonoidHomClass.continuous_of_bound (Ideal.Quotient.mk I) 1 fun f => by
     rw [one_mul]; exact Ideal.Quotient.norm_mk_le I _
@@ -377,6 +380,7 @@ namespace WeightedTateAlgebra
 section
 variable {K : Type u} [NormedField K] [IsUltrametricDist K] {m : ℕ}
 
+omit [IsUltrametricDist K] in
 lemma isRestricted_X (l : Fin m) : Desingularization.NonarchimedeanAnalysis.IsRestricted (X l : MvPowerSeries (Fin m) K) := by
   classical
   intro δ hδ
@@ -391,12 +395,14 @@ lemma isRestricted_frameCoord (l : Fin m) : Desingularization.NonarchimedeanAnal
   · simpa using (Desingularization.LogResolution.AnalyticFrames.CoefficientLiftOfAction.isRestricted_C (σ := Fin m) (1 : K))
   · exact isRestricted_X l
 
+omit [IsUltrametricDist K] in
 lemma norm_coeff_frameCoord_le_one (l : Fin m) (I : Fin m →₀ ℕ) : ‖coeff I (frameCoord (H := K) l)‖ ≤ 1 := by
   classical
   unfold frameCoord; split_ifs
   · rw [coeff_one]; split_ifs <;> simp
   · rw [coeff_X]; split_ifs <;> simp
 
+omit [IsUltrametricDist K] in
 lemma map_frameCoord {K' : Type u} [NormedField K'] (f : K →+* K') (l : Fin m) :
     MvPowerSeries.map f (frameCoord (H := K) l) = frameCoord (H := K') l := by
   unfold frameCoord; split_ifs
@@ -417,12 +423,14 @@ lemma supNorm_sum_C_mul_frameCoord_le (c : Fin m → K) {B : ℝ} (hB : 0 ≤ B)
         mul_le_mul (h l') (norm_coeff_frameCoord_le_one l' I) (norm_nonneg _) hB
     _ = B := mul_one B
 
+omit [IsUltrametricDist K] in
 lemma sum_C_mul_sum_C_mul_frameCoord (δ : Fin m → K) (B : Matrix (Fin m) (Fin m) K) :
     ∑ l, C (δ l) * ∑ l', C (B l l') * frameCoord (H := K) l' = ∑ l', C (∑ l, δ l * B l l') * frameCoord (H := K) l' := by
   simp_rw [Finset.mul_sum, ← mul_assoc, ← map_mul]
   rw [Finset.sum_comm]
   simp_rw [map_sum, Finset.sum_mul]
 
+omit [IsUltrametricDist K] in
 lemma supNorm_map {K' : Type u} [NormedField K'] {σ : Type} (f : K →+* K') (hf : ∀ y, ‖f y‖ = ‖y‖)
     (g : MvPowerSeries σ K) : Desingularization.NonarchimedeanAnalysis.supNorm (MvPowerSeries.map f g) = Desingularization.NonarchimedeanAnalysis.supNorm g := by
   unfold Desingularization.NonarchimedeanAnalysis.supNorm; congr 1; funext I; rw [coeff_map, hf]

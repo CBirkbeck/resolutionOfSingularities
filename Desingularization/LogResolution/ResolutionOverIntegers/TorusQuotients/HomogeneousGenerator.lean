@@ -36,6 +36,7 @@ section
 variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] [Field K'] [Algebra k K']
   [FaithfulSMul k K'] [Algebra K K'] [IsScalarTower k K K']
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem algebraMap_mem_spanIn_image {R₀ : Subalgebra k K} {R : Subalgebra k K'} (hd : R₀ ≤ comapBase R) {S : Set K} {x : K}
     (hx : x ∈ spanIn R₀ S) : algebraMap K K' x ∈ spanIn R ((algebraMap K K') '' S) := by
   change x ∈ Submodule.span R₀ S at hx

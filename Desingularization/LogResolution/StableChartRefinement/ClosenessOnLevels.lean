@@ -27,6 +27,7 @@ def IsClose (Q Q' : centerSubalgebraSupAdjoin D.baseChart a →ₐ[k] Ω) : Prop
     ∀ i (f : centerSubalgebraSupAdjoin D.baseChart a), (f : Ω) = a i → Q' f = Q f
 
 open Classical in
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem close_and_close_of_isCloseOnChart (Q Q' : centerSubalgebraSupAdjoin D.baseChart a →ₐ[k] Ω)
     (hC : IsCloseOnChart S.𝒜 (D.j 0) (D.tt.subtype _) D.θ (ringHomOfAlgHom D.hasSameElements_base Q) (ringHomOfAlgHom D.hasSameElements_base Q'))
     (ha : ∀ i (f : centerSubalgebraSupAdjoin D.baseChart a), (f : Ω) = a i → Q' f = Q f) : D.IsClose Q Q' ∧ D.IsClose Q' Q := by
@@ -55,14 +56,17 @@ theorem close_and_close_of_isCloseOnChart (Q Q' : centerSubalgebraSupAdjoin D.ba
     fun i f hf => by rw [← nnNorm_neg, neg_sub]; exact c2 i f hf,
     fun i f hf => (ha i f hf).symm⟩⟩
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem lowerTermsPoly_eq_zero {r : Fin (1 + n + n + nA)} (h : nearLowerTerms TH r = fun _ => 0) (l : Fin e) : D.Lo' r l = 0 :=
   D.map_map_inclusion_injective (by rw [D.hLo, h, map_zero])
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem exists_centredPoint_level_five_of_mem {Q : centerSubalgebraSupAdjoin D.baseChart a →ₐ[k] Ω} {l : ℕ} (hQ : Q ∈ D.level l) (hl : 1 ≤ l) :
     ∃ h π, π ∈ S.𝒜.centredPoints Ω (D.j 5) ∧ π.comp (Subring.inclusion h) = ringHomOfAlgHom D.hasSameElements_base Q := by
   obtain ⟨h, π, hπ, e⟩ := D.atlasLevel_subset_of_le (l := 5) (l' := 5 * l) (by omega) hQ
   exact ⟨h, π, hπ, e⟩
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem nnnorm_append_le_radius {s c : Fin e → Ω} (hs : ∀ i, ‖s i‖₊ ≤ D.ρ) (hc : ∀ i, ‖c i‖₊ ≤ D.ρ) :
     ∀ x, ‖(Fin.append s c) x‖₊ ≤ D.ρ := by
   intro x
@@ -70,6 +74,7 @@ theorem nnnorm_append_le_radius {s c : Fin e → Ω} (hs : ∀ i, ‖s i‖₊ �
   | left i => rw [Fin.append_left]; exact hs i
   | right i => rw [Fin.append_right]; exact hc i
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem nnnorm_add_le_radius {s c : Fin e → Ω} (hs : ∀ i, ‖s i‖₊ ≤ D.ρ) (hc : ∀ i, ‖c i‖₊ ≤ D.ρ) :
     ∀ i, ‖(s + c) i‖₊ ≤ D.ρ := by
   intro i

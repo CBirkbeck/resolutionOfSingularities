@@ -51,6 +51,7 @@ universe u
 
 variable (p : Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.CohenPowerSeriesBase.{u}) [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))]
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] in
 theorem nonSncLiesOverZ : NonSncLiesOverZ.{u} p := by
   intro K _ _ _ F nD D V hV R hR hns h1
   obtain ⟨-, hcase⟩ := (hV.2.2.2.2 R hR).1
@@ -60,6 +61,7 @@ theorem nonSncLiesOverZ : NonSncLiesOverZ.{u} p := by
     rw [hπ] at h1
     exact hNU.2 (DominatesUnitSpan.isUnitIn_of_one_mem_spanIn_singleton hNU.1 (Units.ne_zero _) h1)
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] in
 theorem pullbackPrincipalAtPoint : PullbackPrincipalAtPoint.{u} p := by
   intro K _ _ W J hW R hRW R₁ hpt hdom ⟨g, hg⟩ _
   obtain ⟨A, -, P, hP, rfl⟩ := hpt

@@ -14,9 +14,11 @@ namespace JacobianMonomialNeighborhood
 section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem isUnitAt_one {R : Subalgebra k K} : IsUnitIn R (1 : K) :=
   ⟨one_mem _, one_ne_zero, by rw [inv_one]; exact one_mem _⟩
 
+omit [FaithfulSMul k K] in
 theorem isUnitAt_mul {R : Subalgebra k K} {x y : K} (hx : IsUnitIn R x) (hy : IsUnitIn R y) : IsUnitIn R (x * y) :=
   ⟨mul_mem hx.1 hy.1, mul_ne_zero hx.2.1 hy.2.1, by rw [mul_inv]; exact mul_mem hx.2.2 hy.2.2⟩
 
@@ -91,6 +93,7 @@ theorem norm_pow_of_isDistinguished {ξ : WittVector p O} (hd : IsDistinguished 
   | zero => simp [hunit 1 isUnit_one]
   | succ n ih => rw [pow_succ, hmul, ih, pow_succ]
 
+omit [Fact (Nat.Prime p)] in
 theorem chartMap_prod_pow_eq_mk_monomial {π : IdealSheaf Λ K} {U : PointSpace Λ K} (c : ZariskiChart p π U) :
     c.fch.ι (∏ i, c.xA i ^ c.C.α i) = Ideal.Quotient.mk _ c.C.monomial := by
   simp only [map_prod, map_pow, c.hx, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart.monomial]

@@ -13,6 +13,7 @@ variable {Λ K : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [FaithfulSMul Λ
 def HasPrincipalOpenNeighborhood (A R : Subalgebra Λ K) (P : Subalgebra Λ K → Prop) : Prop :=
   ∃ s ∈ A, IsUnitIn R s ∧ ∀ R' ∈ spec A, IsUnitIn R' s → P R'
 
+omit [FaithfulSMul Λ K] in
 theorem isUnitIn_of_mul_isUnitIn_left {R : Subalgebra Λ K} {x y : K} (hx : x ∈ R) (hy : y ∈ R) (h : IsUnitIn R (x * y)) : IsUnitIn R x := by
   have hx0 : x ≠ 0 := left_ne_zero_of_mul h.2.1
   have hy0 : y ≠ 0 := right_ne_zero_of_mul h.2.1
@@ -36,6 +37,7 @@ theorem HasPrincipalOpenNeighborhood.and (hB : ChartAxioms Λ) {A R : Subalgebra
   have hu' : IsUnitIn R' (s₂ * s₁) := by rw [mul_comm]; exact hu
   exact hP₂ R' hR' (isUnitIn_of_mul_isUnitIn_left (hAR hs₂) (hAR hs₁) hu')
 
+omit [FaithfulSMul Λ K] in
 theorem HasPrincipalOpenNeighborhood.mono {A R : Subalgebra Λ K} {P P' : Subalgebra Λ K → Prop} (h : HasPrincipalOpenNeighborhood A R P) (hP : ∀ R', P R' → P' R') :
     HasPrincipalOpenNeighborhood A R P' := by
   obtain ⟨s, hs, hu, hP'⟩ := h
@@ -66,6 +68,7 @@ theorem HasPrincipalOpenNeighborhood.forall_mem_of_finite (hB : ChartAxioms Λ) 
   (HasPrincipalOpenNeighborhood.forall_mem_finset hB P hS.toFinset (fun x hx => h x (hS.mem_toFinset.1 hx))).mono
     fun _ hR' x hx => hR' x (hS.mem_toFinset.2 hx)
 
+omit [FaithfulSMul Λ K] in
 theorem mem_spanIn_of_le {R R' : Subalgebra Λ K} (h : R ≤ R') {T : Set K} {x : K} (hx : x ∈ spanIn R T) : x ∈ spanIn R' T := by
   unfold spanIn at hx ⊢
   rw [SetLike.mem_coe] at hx ⊢
@@ -88,6 +91,7 @@ theorem HasPrincipalOpenNeighborhood.mem_spanIn (hB : ChartAxioms Λ) {A R : Sub
   rw [SetLike.mem_coe] at h1 ⊢
   exact Submodule.smul_mem _ (⟨b⁻¹, hbR'.2.2⟩ : R') h1
 
+omit [FaithfulSMul Λ K] in
 theorem spanIn_subset {R : Subalgebra Λ K} {S : Set K} (h : S ⊆ R) : spanIn R S ⊆ R := by
   intro x hx
   unfold spanIn at hx

@@ -37,6 +37,7 @@ end
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P] {j : ℕ}
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma formalPartialDeriv_C (l : Fin j) (c : P) : Desingularization.NonarchimedeanAnalysis.formalPartialDeriv l (C c : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = 0 := by
   ext K
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_formalPartialDeriv, coeff_C, ite_eq_right, mul_zero, map_zero]
@@ -44,6 +45,7 @@ lemma formalPartialDeriv_C (l : Fin j) (c : P) : Desingularization.Nonarchimedea
   have := congrArg (fun F => F l) h
   simp at this
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma formalPartialDeriv_X (l c : Fin j) : Desingularization.NonarchimedeanAnalysis.formalPartialDeriv l (X c : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = if l = c then 1 else 0 := by
   ext K
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_formalPartialDeriv, coeff_X]

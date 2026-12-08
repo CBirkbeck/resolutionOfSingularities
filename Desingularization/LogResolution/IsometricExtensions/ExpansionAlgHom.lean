@@ -28,6 +28,7 @@ noncomputable def expansion (h : L) : MvPowerSeries (Fin m) P :=
 
 variable {hv Ψ}
 
+omit [IsUltrametricDist P] in
 lemma isRestricted_expansion_and_subst_eq (hex : ∀ h, ∃ f : MvPowerSeries (Fin m) P, Desingularization.NonarchimedeanAnalysis.IsRestricted f ∧ subst hv f = Ψ h) (h : L) :
     Desingularization.NonarchimedeanAnalysis.IsRestricted (expansion hv Ψ h) ∧ subst hv (expansion hv Ψ h) = Ψ h := by
   rw [expansion, dite_eq_left (hex h)]

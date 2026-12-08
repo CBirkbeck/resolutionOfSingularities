@@ -58,9 +58,12 @@ variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k] (p : ℕ)
 theorem isometryExtends : IsometryExtends.{u} := Desingularization.LogResolution.FiberSystems.isometryExtends
 theorem smallExtensionEmbeds : SmallExtensionEmbeds.{u} := smallExtensionEmbeds_of_existsIsometricCompleteAlgClosed existsIsometricCompleteAlgClosed
 theorem tensorNormMultiplicative : TensorNormMultiplicative.{u} := Desingularization.LogResolution.FiberSystems.tensorNormMultiplicative
+omit [Desingularization.PerfectBaseField k] in
 theorem existsBigIsometricExtension : ExistsBigIsometricExtension k := existsBigIsometricExtension_of_smallExtensionEmbeds smallExtensionEmbeds
 theorem existsUniqueTaylorMap : ExistsUniqueTaylorMap.{u} p := Desingularization.LogResolution.FiberSystems.existsUniqueTaylorMap
+omit [Desingularization.PerfectBaseField k] in
 theorem tangentSystemIsFiberSystem : VirtualCoordinatesIsFiberSystem k p := virtualCoordinatesIsFiberSystem
+omit [Desingularization.PerfectBaseField k] in
 theorem fiberSystemBaseChangeAndVolume : FiberSystemBaseChangeAndVolume k p := Desingularization.LogResolution.FiberSystems.fiberSystemBaseChangeAndVolume
 include p in
 theorem fiberSystemHomogeneous : FiberSystemHomogeneous k := fiberSystemHomogeneous_of_baseChangeAndVolume (fiberSystemBaseChangeAndVolume k p) Desingularization.AbsorbingWords.smallEmbeddingExtendsToRingEquiv
@@ -70,6 +73,7 @@ theorem towerProperties : TowerProperties.{u} p := Desingularization.LogResoluti
 theorem constantDisplacementOnQuotient : ConstantDisplacementOnQuotient k p := constantDisplacementOnQuotient_of_towerProperties (towerProperties p)
 
 include p in
+omit [Desingularization.PerfectBaseField k] in
 theorem hasseDerivNormAtOriginEqSupNorm : HasseDerivNormAtOriginEqSupNorm k := hasseDerivNormAtOriginEqSupNorm_of_charP (p := p)
 theorem invariantsBaseChange : InvariantsBaseChange.{u} p := invariantsBaseChange_of_towerProperties (towerProperties p)
 theorem existsTowerFieldMap : ExistsTowerFieldMap k p := existsTowerFieldMap_of_towerProperties (towerProperties p)

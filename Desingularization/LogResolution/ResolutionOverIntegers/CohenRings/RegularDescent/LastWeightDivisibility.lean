@@ -10,6 +10,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Desing
 section
 variable {Λ K : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [FaithfulSMul Λ K]
 
+omit [FaithfulSMul Λ K] in
 theorem zpow_mem_and_inv_mem_and_mem_piece {n : ℕ} {G : TorusGrading Λ K n} {C : Subalgebra Λ K} {ν : K} {wν : Fin n → ℤ} (hνC : ν ∈ C)
     (hνi : ν⁻¹ ∈ C) (hνw : ν ∈ G.pc wν) (k : ℤ) : ν ^ k ∈ C ∧ (ν ^ k)⁻¹ ∈ C ∧ ν ^ k ∈ G.pc (k • wν) := by
   obtain ⟨m, rfl | rfl⟩ := Int.eq_nat_or_neg k

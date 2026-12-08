@@ -155,6 +155,7 @@ theorem valuation_dualDerivation_le_of_mem_centerRing [CompleteSpace Ω] [IsAlgC
   refine ((normValuation Ω).map_add _ _).trans (max_le ?_ q2)
   rw [map_mul]; exact mul_le_one' q1 hld
 
+omit [IsUltrametricDist Ω] in
 theorem nnnorm_le_div_of_gap {K : IntermediateField k Ω} {a b : ℝ≥0} (hab : a < b) (hb : b ≤ 1)
     (h : ∀ r ∈ K, a < ‖r‖₊ → b ≤ ‖r‖₊) : ∀ r ∈ K, ‖r‖₊ < 1 → ‖r‖₊ ≤ a / b := by
   intro r hr hr1

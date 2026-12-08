@@ -9,6 +9,7 @@ universe u
 section
 variable {k : Type u} [CommRing k] {K : Type u} [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem isCentredAt_of_dominates {w : LocalSeminorm k K} {R' R : Subalgebra k K} (c : w.IsCentredAt R') (d : Dominates R' R) : w.IsCentredAt R := by
   refine ⟨d.1.trans c.1, fun f hf => ⟨(c.2 f (d.1 hf)).1, ?_⟩⟩
   rw [(c.2 f (d.1 hf)).2]
@@ -18,9 +19,11 @@ theorem isCentredAt_of_dominates {w : LocalSeminorm k K} {R' R : Subalgebra k K}
   · intro h
     exact (d.2 ⟨hf, h⟩).2
 
+omit [FaithfulSMul k K] in
 theorem dominates_antisymm {R S : Subalgebra k K} (h1 : Dominates R S) (h2 : Dominates S R) : R = S :=
   le_antisymm h2.1 h1.1
 
+omit [FaithfulSMul k K] in
 theorem dominates_trans {S R' R : Subalgebra k K} (h1 : Dominates S R') (h2 : Dominates R' R) : Dominates S R :=
   ⟨h2.1.trans h1.1, h2.2.trans h1.2⟩
 

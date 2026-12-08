@@ -28,6 +28,7 @@ theorem nnnorm_le_one_of_mem_axisRing (A : PowerSeriesFlow L) {x : Ω} (hx : x �
 theorem coeffBounded_of_mem_axisRing (A : PowerSeriesFlow L) {f : L} (hf : (f : Ω) ∈ A.Sg) : CoeffBounded A 1 1 f := fun e => by
   rw [one_pow, mul_one]; exact nnnorm_le_one_of_mem_axisRing A (A.Sg_co f e hf)
 
+omit [IsUltrametricDist Ω] in
 theorem nnnorm_algebraMap_le_one (hk : ∀ c : k, c ≠ 0 → ‖algebraMap k Ω c‖ = 1) (c : k) :
     ‖algebraMap k Ω c‖₊ ≤ 1 := by
   by_cases hc : c = 0
@@ -57,6 +58,7 @@ theorem coeff_apply_zero (A : PowerSeriesFlow L) (e : ℕ) : A.coeff e 0 = 0 := 
 
 theorem coeffBounded_zero (A : PowerSeriesFlow L) (t : ℝ≥0) : CoeffBounded A t 1 0 := fun e => by simp [coeff_apply_zero]
 
+omit [NormedField Ω] [IsUltrametricDist Ω] in
 theorem exists_common_radius (s : Finset Ω) (P : ℝ≥0 → Ω → Prop) (mono : ∀ t t' x, t' ≤ t → P t x → P t' x)
     (h : ∀ x ∈ s, ∃ t, 0 < t ∧ t ≤ 1 ∧ P t x) : ∃ t, 0 < t ∧ t ≤ 1 ∧ ∀ x ∈ s, P t x := by
   classical

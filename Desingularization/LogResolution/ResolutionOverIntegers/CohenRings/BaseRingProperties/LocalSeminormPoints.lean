@@ -9,6 +9,7 @@ variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] 
 variable {R : Subalgebra k K} (ev : R →+* UntiltRing V ξ)
 include hξ
 
+omit [FaithfulSMul k K] in
 theorem ker_isPrime : (RingHom.ker ev).IsPrime := by
   have : IsDomain (UntiltRing V ξ) := (Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartDistanceProperties.untiltFieldIsValued V ξ hξ).2.1
   exact RingHom.ker_isPrime ev
@@ -64,6 +65,7 @@ theorem exists_localSeminorm_point_eq_localizationAt : ∃ w : LocalSeminorm k K
 variable {w : LocalSeminorm k K} (hR : R ≤ w.R) (hw : ∀ a : R, w.v a = untiltRingNorm V ξ (ev a))
 include hR hw
 
+omit [FaithfulSMul k K] in
 theorem toFun_ne_zero_of_eval_ne_zero {b : R} (hb : ev b ≠ 0) : w.v b ≠ 0 := by
   rw [hw]; exact_mod_cast fun h => hb ((untiltRingNorm_eq_zero_iff V hξ _).1 h)
 

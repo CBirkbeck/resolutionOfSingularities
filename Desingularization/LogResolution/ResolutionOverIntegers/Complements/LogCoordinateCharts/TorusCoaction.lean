@@ -61,6 +61,7 @@ theorem quotientCoaction_mk_of_mem (hP : P.IsHomogeneous 𝒜) {a : D} {l} (h : 
 noncomputable def invertMonomials (P : Ideal D) : AddMonoidAlgebra (D ⧸ P) (Fin n → ℤ) →+* AddMonoidAlgebra (D ⧸ P) (Fin n → ℤ) :=
   (AddMonoidAlgebra.domCongr (D ⧸ P) (D ⧸ P) (AddEquiv.neg (Fin n → ℤ))).toRingEquiv.toRingHom
 
+omit [DecidableEq (Lex (Fin n → ℤ))] in
 theorem invertMonomials_single (m : Fin n → ℤ) (x : D ⧸ P) :
     invertMonomials P (AddMonoidAlgebra.single m x) = AddMonoidAlgebra.single (-m) x := by
   simp [invertMonomials, AddMonoidAlgebra.domCongr_single]

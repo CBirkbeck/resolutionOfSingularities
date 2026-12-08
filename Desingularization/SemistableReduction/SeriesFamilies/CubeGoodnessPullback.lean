@@ -7,6 +7,7 @@ universe u
 
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem cubeGoodnessPullback (hP : CubePullbackIdeals k) (hN : CubeBlowupLiesOverBlowup k) (hG : CubeGoodOfGood k) (hF : CubeRestrictionOfPoints k) (hI : CoherentIdealProperties k) (hM : NormalizedBlowupModelProperties k)
     (hB : NormalizedBlowupChartDescription k) : CubeGoodnessPullback k := by
   intro A B i ι _ v N hc s hs u hu w hw hgd

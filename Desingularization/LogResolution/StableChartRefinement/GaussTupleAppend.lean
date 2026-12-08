@@ -14,6 +14,7 @@ variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : 
   {ℓA : Fin nA → ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTower p K a FF ℓA} {Y : PushedValuationWithFamilies X}
 variable [Desingularization.LogResolution.IsPerfectPrimeField k]
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem isGaussTuple_append_familyParams (Z : GaussExtension Y) : IsGaussTuple (normValuation Ω) Z.Qb.fieldRange.val (Fin.append a Y.c) 1 := by
   have hle : adjoinTuple Y.Q.fieldRange (Fin.append a Y.c) ≤
       adjoinTuple (adjoinTuple K a) (Fin.append ![Y.u] (Fin.append Y.s' Y.c)) ⊔ Y.Q.fieldRange := by
@@ -37,6 +38,7 @@ theorem isGaussTuple_append_familyParams (Z : GaussExtension Y) : IsGaussTuple (
 
 variable {Z : GaussExtension Y}
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem adjoinTuple_map_le_adjoin_range_evalThroughPoint (j : Ω ≃ₐ[k] Ω) (hja : ∀ i, j (a i) = a i) (P : Point Z)
     (hP : LiesOver Z ((j : Ω →ₐ[k] Ω).comp (centerSubalgebraSupAdjoin Z.R₁ a).val) P) :
     adjoinTuple (Z.Qb.fieldRange.map (j : Ω →ₐ[k] Ω)) a ≤

@@ -9,6 +9,7 @@ namespace Desingularization.SemistableReduction.AffinoidFrames.TensorLiftHulls
 section
 variable {Q : Type u} [NormedField Q] [IsUltrametricDist Q] {m : ℕ}
 
+omit [IsUltrametricDist Q] in
 lemma isBounded_of_isRestricted {f : MvPowerSeries (Fin m) Q} (hf : Desingularization.NonarchimedeanAnalysis.IsRestricted f) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f := by
   classical
   obtain hS := hf 1 one_pos

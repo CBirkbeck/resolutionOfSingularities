@@ -134,6 +134,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem imageChartCorrespondence : ImageChartCorrespondence k := by
   intro K _ _ Ω _ _ _ _ η P L C C' hP _ hrel
   exact ⟨MonomialCoordinates.isMonomial_iff hP hrel, MonomialCoordinates.isAdaptedMonomial_iff hP hrel, MonomialCoordinates.hasMonomialDenominators_iff hP hrel⟩
@@ -166,6 +167,7 @@ theorem pointIsValuation : PointIsValuation k := by
     have : η.v (algebraMap k K c) = 1 := le_antisymm h1 (by nlinarith)
     rw [this]; simp
 
+omit [Desingularization.PerfectBaseField k] in
 theorem intermediateFieldEssFiniteType : IntermediateFieldEssFiniteType k := by
   intro K _ _ hK K₀
   have := hK

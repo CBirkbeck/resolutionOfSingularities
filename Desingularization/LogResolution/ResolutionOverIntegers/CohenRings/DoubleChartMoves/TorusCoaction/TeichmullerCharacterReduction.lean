@@ -15,6 +15,7 @@ namespace Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.
 open Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 
+omit [CharP O p] [PerfectRing O p] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.PointsOverCharts.TwistedMoveLift.reductionEq_trans {n : ℕ} {S : Type u} [CommRing S] (C : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S) {j j' j'' : S →+* WittVector p O} {ϖ : O}
     (h1 : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.ReductionEq C j j' ϖ) (h2 : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.ReductionEq C j' j'' ϖ) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.ReductionEq C j j'' ϖ := by
   refine ⟨fun s => ?_, fun i hi => ?_⟩
@@ -54,6 +55,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     calc -(x * w) * (ϖ * a') = -(x * ϖ * a) * (w * (1 + ϖ * x)) := by rw [hx']; ring
       _ = a - a' := by rw [hw, hx']; ring
 
+omit [CharP O p] [PerfectRing O p] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.PointsOverCharts.TwistedMoveLift.reductionEq_comp_ringEquiv_iff {n₁ n₂ : ℕ} {S₁ S₂ : Type u} [CommRing S₁] [CommRing S₂] (C₁ : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n₁ S₁) (C₂ : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n₂ S₂)
     (e : S₂ ≃+* S₁) (hn : n₂ = n₁) (ht : ∀ i, e (C₂.coord i) = C₁.coord (Fin.cast hn i))
     (hxs : ∀ i, i ∈ C₂.xs ↔ Fin.cast hn i ∈ C₁.xs) {j j' : S₁ →+* WittVector p O} {ϖ : O} :

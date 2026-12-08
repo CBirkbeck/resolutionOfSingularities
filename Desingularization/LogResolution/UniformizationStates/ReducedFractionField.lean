@@ -64,6 +64,7 @@ variable (K' s) in
 def IsUnitFraction (x : M) : Prop :=
   ∃ a h : MvPolynomial (Fin e) K', ‖aeval s h‖ = 1 ∧ x = aeval s a / aeval s h
 
+omit [IsUltrametricDist M] in
 lemma aeval_ne_zero_of_norm_eq_one {h : MvPolynomial (Fin e) K'} (hh : ‖aeval s h‖ = 1) : aeval s h ≠ 0 := by
   intro h0; rw [h0, norm_zero] at hh; exact zero_ne_one hh
 
@@ -92,6 +93,7 @@ lemma IsGaussGenerators.reduceFraction_eq_div (H : IsGaussGenerators K' s) {x : 
   obtain ⟨h1, h2, h3⟩ := hin.choose_spec.choose_spec
   exact H.toReducedFractionField_div_eq_of_aeval_div_eq h1 ha h2 hh (h3.symm.trans hx)
 
+omit [IsUltrametricDist M] in
 lemma norm_aeval_mul_eq_one {h h' : MvPolynomial (Fin e) K'} (hh : ‖aeval s h‖ = 1) (hh' : ‖aeval s h'‖ = 1) :
     ‖aeval s (h * h')‖ = 1 := by rw [map_mul, norm_mul, hh, hh', one_mul]
 
@@ -134,6 +136,7 @@ lemma IsGaussGenerators.isIntegralUnitFraction_aeval (H : IsGaussGenerators K' s
     rw [← map_one (map (valuationSubring K').subtype), reducePolynomial_map_subtype, map_one]
   rw [this, map_one, div_one]
 
+omit [IsUltrametricDist M] in
 lemma isIntegralCoeffs_zero : IsIntegralCoeffs K' (0 : MvPolynomial (Fin e) K') := fun I => by simp
 
 lemma isIntegralCoeffs_one : IsIntegralCoeffs K' (1 : MvPolynomial (Fin e) K') := by

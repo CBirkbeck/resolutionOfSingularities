@@ -9,6 +9,7 @@ universe u
 namespace TaylorCoeffSpan
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k] {K : Type u} [Field K] [Algebra k K]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem coeff_mem_spanIn_of_isTaylor (L : LocalAlgebraInputs k) (FC : FamilyResults k) {j : ℕ} (F : Desingularization.LogRegularModels.TorusInvariantPair k K j) {J : Desingularization.LogRegularModels.IdealSheaf k K} {R : Subalgebra k K}
     (hpt : IsPoint R) (hπ : Desingularization.LogRegularModels.pullback F.X F.π R ⊆ R) (c : Desingularization.LogRegularModels.LogCoordinates R (Desingularization.LogRegularModels.pullback F.X F.π R))
     (τ : K →ₐ[k] MvPowerSeries (Fin c.r ⊕ Fin c.c ⊕ Fin c.d) K) (h0 : ∀ f, constantCoeff (τ f) = f)

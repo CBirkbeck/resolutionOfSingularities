@@ -8,6 +8,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem composeList_preservesCoeffs_and_mapsToUnitMultiple (hM : BirationalAlgebra.NormalizedBlowupModelProperties k) (hch : PresentationChainWordProperties k) (hA : CoeffSpanProperties k) {K : Type u} [Field K] [Algebra k K] {j : ℕ}
     {C : Desingularization.LogRegularModels.TorusInvariantPair k K j} {c : PresentationChain C C.X} {z : Subalgebra k K} (hz : z ∈ C.X) {l : List (LocalPresentation k K)}
     (hl : c.IsPresentationWordAt z l) :

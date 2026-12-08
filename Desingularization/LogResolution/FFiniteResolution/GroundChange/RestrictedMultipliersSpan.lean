@@ -19,9 +19,11 @@ lemma bddAbove_norm_coeff_of_isRestricted {f : MvPowerSeries σ E} (hf : Desingu
 lemma norm_coeff_le_supNorm {f : MvPowerSeries σ E} (hf : Desingularization.NonarchimedeanAnalysis.IsRestricted f) (I : σ →₀ ℕ) : ‖coeff I f‖ ≤ Desingularization.NonarchimedeanAnalysis.supNorm f :=
   le_ciSup (bddAbove_norm_coeff_of_isRestricted hf) I
 
+omit [IsUltrametricDist E] in
 lemma supNorm_nonneg (f : MvPowerSeries σ E) : 0 ≤ Desingularization.NonarchimedeanAnalysis.supNorm f :=
   Real.iSup_nonneg fun _ => norm_nonneg _
 
+omit [IsUltrametricDist E] in
 lemma supNorm_le_of_forall_norm_coeff_le {f : MvPowerSeries σ E} {c : ℝ} (h : ∀ I, ‖coeff I f‖ ≤ c) : Desingularization.NonarchimedeanAnalysis.supNorm f ≤ c :=
   ciSup_le h
 
@@ -37,6 +39,7 @@ lemma supNorm_add_le {f g : MvPowerSeries σ E} (hf : Desingularization.Nonarchi
     rw [map_add]
     exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le_max (norm_coeff_le_supNorm hf I) (norm_coeff_le_supNorm hg I))
 
+omit [IsUltrametricDist E] in
 lemma supNorm_neg (f : MvPowerSeries σ E) : Desingularization.NonarchimedeanAnalysis.supNorm (-f) = Desingularization.NonarchimedeanAnalysis.supNorm f := by
   unfold Desingularization.NonarchimedeanAnalysis.supNorm; simp
 
@@ -73,6 +76,7 @@ lemma supNorm_pow_succ_le {f : MvPowerSeries σ E} (hf : Desingularization.Nonar
     exact (supNorm_mul_le (isRestricted_pow hf _) hf).trans
       (mul_le_mul_of_nonneg_right ih (supNorm_nonneg f))
 
+omit [IsUltrametricDist E] in
 lemma tendsToZeroCofinite_of_norm_le_geometric {ι : Type*} {t : ℕ → E} {K : ℝ} (hK0 : 0 ≤ K) (h : ∀ n, ‖t n‖ ≤ K * (1 / 2) ^ n) : TendsToZeroCofinite t := by
   intro δ hδ
   obtain ⟨N, hN⟩ : ∃ N : ℕ, K * (1 / 2) ^ N < δ := by

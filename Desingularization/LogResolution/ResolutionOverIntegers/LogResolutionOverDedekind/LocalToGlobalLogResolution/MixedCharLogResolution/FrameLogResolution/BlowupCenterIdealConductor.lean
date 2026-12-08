@@ -101,6 +101,7 @@ theorem mul_conductor_mul_subset_blowupCenterIdeal {A : Subalgebra (Desingulariz
   rintro _ ⟨_, ⟨a, ha, c, hc, rfl⟩, g, hg, rfl⟩
   exact NormalizedBlowupHypotheses.NormalizedBlowupProperties.subset_spanIn _ _ ⟨a, NormalizedBlowupHypotheses.NormalizedBlowupProperties.subset_spanIn _ _ ha, c, hc, g, hGo hg, rfl⟩
 
+omit [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) K] [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem mul_mem_blowupCenterIdeal_of_mem_normalization {S : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) h.KH} {MM : IdealSheaf (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) h.KH} {y x : h.KH}
     (hy : y ∈ normalization S) (hx : x ∈ h.blowupCenterIdeal MM S) : y * x ∈ h.blowupCenterIdeal MM S :=
   Submodule.smul_mem _ (⟨y, hy⟩ : normalization S) hx

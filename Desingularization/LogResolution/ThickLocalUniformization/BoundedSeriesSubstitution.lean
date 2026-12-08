@@ -142,6 +142,7 @@ theorem HasValueAt.subst [Finite σ] (hb : ∀ i, ‖b' i‖ ≤ 1) {c : σ → 
     HasValueAt P b' (MvPowerSeries.subst c F) z := by
   rw [← substRingHom_apply c hc0]; exact (isBoundedSeriesHomWithValues_substRingHom hb hc0 hcb hw).hasValueAt_of_approx hb h.1 h.2
 
+omit [IsUltrametricDist Ω] in
 theorem HasValueAt.map_isometry (j : Ω →+* Ω) (hj : ∀ x, ‖j x‖ = ‖x‖) (hP : ∀ f, j (P f) = P f) (h : HasValueAt P b F z) :
     HasValueAt P (fun i => j (b i)) F (j z) := ⟨h.1, fun ε hε => by
   obtain ⟨N, Q, h1, h2, h3, h4⟩ := h.2 ε hε

@@ -17,6 +17,7 @@ lemma PartialZeroSubstitution.radiusPow_equivMapDomain_sumComm {σ σ' : Type} (
   intro s _
   cases s <;> rfl
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem RhoCriteria.commuteMovesBounded (hGaussBoundRules : GaussBoundRules k) (hB : PowerSeriesHomExtensionLaws k) : RhoCriteria.CommuteMovesBounded k := by
   intro K _ _ σ σ' _ _ R w τ₁ τ₂ f r t hw hr0 hr1 _ _ _ _ _ hC hbd
   obtain ⟨g, hg1, hg2, hQ⟩ := hC

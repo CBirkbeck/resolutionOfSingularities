@@ -9,13 +9,16 @@ section
 variable {k : Type u} [Field k] {p : ℕ} [Fact p.Prime] {j : ℕ} {P : Type u}
   [NormedField P] [IsUltrametricDist P]
 
+omit [Fact (Nat.Prime p)] in
 lemma norm_psi_algebraMap (G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p j P) (l : P) : ‖G.ψ (algebraMap P G.O l)‖ = ‖l‖ := by
   rw [G.iso]
   have : ((algebraMap P G.O l : G.O) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = C l := by rw [← Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.algebraMap_mvPowerSeries_eq_C]; rfl
   rw [this, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_C]
 
+omit [Fact (Nat.Prime p)] [IsUltrametricDist P] in
 lemma isBounded_taylor (G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p j P) (x : G.E) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (G.taylor x) := ⟨‖x‖, fun I => G.norm_coeff_taylor_le x I⟩
 
+omit [IsUltrametricDist P] in
 theorem exists_ne_zero_zero_of_taylor_of_ne [CharP P p] (G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p j P) (β : Fin j → G.O)
     {H : Type u} [NormedField H] [IsUltrametricDist H] [CompleteSpace H] (T₁ T₂ : G.E →+* H)
     (d : ℝ) (hd : d < 1) (hPt : Desingularization.NonarchimedeanAnalysis.Polydisc.AgreeWithinDistance G β d T₁ T₂) (hne : T₁ ≠ T₂) :

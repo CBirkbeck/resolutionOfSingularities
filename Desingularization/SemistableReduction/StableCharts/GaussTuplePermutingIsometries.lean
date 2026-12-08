@@ -79,6 +79,7 @@ theorem stableAt_congr {K : IntermediateField k Ω} (C : MonomialChart (normValu
   · rw [← hB _ ((le_sup_left : C.R ≤ _) (C.x_mem i).1)]
     exact h.2 i
 
+omit [IsUltrametricDist Ω] in
 theorem mem_adjoinTuple (K : IntermediateField k Ω) {N : ℕ} (a : Fin N → Ω) (i : Fin N) : a i ∈ adjoinTuple K a :=
   (le_sup_right : adjoin k (Set.range a) ≤ adjoinTuple K a) (subset_adjoin k _ ⟨i, rfl⟩)
 

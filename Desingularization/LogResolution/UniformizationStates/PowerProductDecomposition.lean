@@ -57,6 +57,7 @@ lemma exists_forall_lt_pow_and_geomSum_le (I : Fin n →₀ ℕ) : ∃ N, (∀ i
 
 variable (v : Valuation K ℝ≥0) (τ : Fin n → K)
 
+omit [CharP K p] in
 lemma powProd_add_smul_mul_pow_eq (N : ℕ) (J : Fin n → ℕ) (I : Fin n → Fin p) (a : K) :
     powProd τ (J + p ^ N • fun i => (I i : ℕ)) * a ^ p ^ (N + 1) =
       powProd τ J * (evalMonomial τ I * a ^ p) ^ p ^ N := by

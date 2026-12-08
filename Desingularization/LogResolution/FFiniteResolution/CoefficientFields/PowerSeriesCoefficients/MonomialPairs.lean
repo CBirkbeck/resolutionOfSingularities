@@ -23,6 +23,7 @@ abbrev IsMonomialPair {κ : Subfield Ω} {N : ℕ} {τ : Fin N → Ω} (d : Regu
 
 variable {κ : Subfield Ω} {N : ℕ} {τ : Fin N → Ω}
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem isMonomial_one (d : RegularLocalChartData p w κ τ) : IsMonomial d 1 := isMonomialInCompletion_one w d.R.toSubring _
 
 theorem isMonomial_mul (d : RegularLocalChartData p w κ τ) {a b : Ω} (ha : IsMonomial d a) (hb : IsMonomial d b) : IsMonomial d (a * b) :=
@@ -36,6 +37,7 @@ theorem isMonomial_unit_mul_of_mem_adicCompletion (d : RegularLocalChartData p w
     (hui : u⁻¹ ∈ adicCompletion w d.R.toSubring) : IsMonomial d (u * m) :=
   AdicCompletionMembership.isMonomialInCompletion_unit_mul w _ (regularLocalChartData_valuation_le_one d) _ hm hu hu0 hui
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem isMonomial_inv (d : RegularLocalChartData p w κ τ) {a : Ω} (ha : IsMonomial d a) : IsMonomial d a⁻¹ := by
   obtain ⟨e, he, he0, hei, c, rfl⟩ := ha
   refine ⟨e⁻¹, hei, inv_ne_zero he0, by simpa using he, -c, ?_⟩
@@ -73,6 +75,7 @@ private theorem spanFinrank_span_finset_le {R : Type*} [CommRing R] (s : Finset 
   rw [h3] at h1
   exact_mod_cast h1
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem valuation_boundary_lt_one {κ : Subfield Ω} {l : IntermediateField κ Ω} (C : CoordinateChart p w κ l) (i) : w (C.boundary p w i) < 1 := by
   obtain ⟨hreg, _, _, _, hmaxC, hspan, _⟩ := C.regm
   have := hreg.toIsLocalRing
@@ -82,6 +85,7 @@ theorem valuation_boundary_lt_one {κ : Subfield Ω} {l : IntermediateField κ �
   rw [Fin.append_left] at h
   exact h
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem boundary_ne_param {κ : Subfield Ω} {l : IntermediateField κ Ω} (C : CoordinateChart p w κ l) (i) (j : Fin C.c)
     (h : C.boundary p w i = ((C.y j : C.S) : Ω)) : False := by
   classical
@@ -109,6 +113,7 @@ theorem boundary_ne_param {κ : Subfield Ω} {l : IntermediateField κ Ω} (C : 
   have h3 : Desingularization.rationalRank (Desingularization.restrict w l) + C.c ≤ (Ideal.span (s : Set C.S)).spanFinrank := by exact_mod_cast h1
   omega
 
+omit [CharP Ω p] in
 theorem valuation_residueCoord_eq_one {κ : Subfield Ω} {l : IntermediateField κ Ω} (C : CoordinateChart p w κ l) (k : Fin C.s) :
     w ((C.W k : C.S) : Ω) = 1 := by
   classical

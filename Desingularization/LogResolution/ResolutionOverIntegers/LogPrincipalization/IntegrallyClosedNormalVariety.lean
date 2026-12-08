@@ -36,6 +36,7 @@ theorem mem_chartOfOpen_of_isIntegral (hN : ∀ x, IsIntegrallyClosed (M.point x
 noncomputable def baseToSections (U : S.Opens) : k →+* Γ(S, U) :=
   (M.s.appLE ⊤ U (by simp)).hom.comp (Scheme.ΓSpecIso (CommRingCat.of k)).inv.hom
 
+omit [FaithfulSMul k K] in
 theorem sectionsToField_baseToSections (U : S.Opens) (h : genericPoint S ∈ U) (c : k) : sectionsToField M U h (baseToSections M U c) = algebraMap k K c := by
   rw [← M.kcomp c]
   simp only [baseToSections, sectionsToField, RingHom.comp_apply, Scheme.Hom.appLE]
@@ -59,6 +60,7 @@ theorem isNormalAffineChart_chartOfOpen (hN : ∀ x, IsIntegrallyClosed (M.point
     (hU : IsAffineOpen U) (h : genericPoint S ∈ U) : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsNormalAffineChart (chartOfOpen M U h) :=
   ⟨fg_chartOfOpen M hU h, isFractionField_chartOfOpen M hU h, mem_chartOfOpen_of_isIntegral M hN hU h⟩
 
+omit [IsIntegral S] in
 theorem exists_isAffineOpen_mem (x : S) : ∃ U : S.Opens, IsAffineOpen U ∧ x ∈ U := by
   obtain ⟨_, ⟨U, hU, rfl⟩, hxU, -⟩ :=
     S.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ x) isOpen_univ

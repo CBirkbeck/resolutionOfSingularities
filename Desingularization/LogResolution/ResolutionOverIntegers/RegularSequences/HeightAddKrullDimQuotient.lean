@@ -62,6 +62,7 @@ lemma exists_mem_not_mem_minimalPrimes_of_length_lt_height (l : List A) (I : Ide
   obtain ⟨y, hy1, hy2⟩ := this
   exact ⟨y, hy1, fun K hK hyK => hy2 K hK hyK⟩
 
+omit [IsNoetherianRing A] in
 lemma mem_of_pow_mul_mem_of_forall_mul_mem (I : Ideal A) (y : A) (hreg : ∀ b, y * b ∈ I → b ∈ I) :
     ∀ n : ℕ, ∀ b, y ^ n * b ∈ I → b ∈ I := by
   intro n

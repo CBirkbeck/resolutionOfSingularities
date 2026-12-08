@@ -150,6 +150,7 @@ end ValuationSummation
 variable (p : ℕ) [Fact p.Prime]
 
 open Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel.ValuationSummation in
+omit [Fact (Nat.Prime p)] in
 theorem existsTwistedRingHom : ExistsTwistedRingHom.{u} p := by
   intro Ω _ _ w hc κ l S wc wlog DD hH hpres δ hδ
   obtain ⟨h0, hlb, -⟩ := hH

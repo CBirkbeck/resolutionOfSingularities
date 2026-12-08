@@ -11,6 +11,7 @@ open Classical in
 noncomputable def reductionOrder (x : PowerSeries P) : ℕ∞ :=
   if h : ∃ n, 1 ≤ ‖coeff n x‖ then (Nat.find h : ℕ∞) else ⊤
 
+omit [IsUltrametricDist P] in
 lemma reductionOrder_eq_top_iff {x : PowerSeries P} : reductionOrder x = ⊤ ↔ ∀ n, ‖coeff n x‖ < 1 := by
   classical
   unfold reductionOrder
@@ -18,6 +19,7 @@ lemma reductionOrder_eq_top_iff {x : PowerSeries P} : reductionOrder x = ⊤ ↔
   · simp only [ENat.natCast_ne_top, false_iff, not_forall, not_lt]; exact h
   · simp only [true_iff]; intro n; by_contra hc; exact h ⟨n, not_lt.1 hc⟩
 
+omit [IsUltrametricDist P] in
 lemma reductionOrder_eq_coe_iff {x : PowerSeries P} {m : ℕ} :
     reductionOrder x = m ↔ 1 ≤ ‖coeff m x‖ ∧ ∀ n, n < m → ‖coeff n x‖ < 1 := by
   classical

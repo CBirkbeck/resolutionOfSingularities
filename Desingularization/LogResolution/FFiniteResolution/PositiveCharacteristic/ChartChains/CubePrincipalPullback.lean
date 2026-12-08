@@ -10,10 +10,12 @@ universe u
 section
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem dominates_trans {K : Type u} [Field K] [Algebra k K] {R S T : Subalgebra k K} (h1 : Dominates S R)
     (h2 : Dominates T S) : Dominates T R :=
   ⟨h1.1.trans h2.1, h1.2.trans h2.2⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_dominated_hasCenter_of_isCube (hL : CommutativeAlgebraHypotheses k) (hQ : ExistsUniqueCenterOfMemMonomialCube k) {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {ι : Type} [Fintype ι]
     {v : ι → B.K} {N : ι → ℕ} (hc : IsCube A B i v N) {w : A.Point} {w' : B.Point} (hr : IsRestriction i w' w)
     {R' : Subalgebra k B.K} (hR' : R' ∈ B.space) (hc' : w'.HasCenterOn R') :
@@ -57,6 +59,7 @@ theorem principal_pullback_of_isCube (hL : CommutativeAlgebraHypotheses k) (hQ :
     rw [Set.image_image]; exact Set.image_congr (fun x _ => (hi x).symm)
   rw [e3, ← spanIn_image_spanIn i hRz, ← e1, hg, spanIn_image_spanIn i hRz, Set.image_singleton]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isConstantCoeffSection_scale {K : Type u} [Field K] [Algebra k K] {σ : Type} (w : σ → K) {τ : K → MvPowerSeries σ K}
     (h : IsConstantCoeffSection τ) : IsConstantCoeffSection (rescaleFamily w τ) := by
   intro f

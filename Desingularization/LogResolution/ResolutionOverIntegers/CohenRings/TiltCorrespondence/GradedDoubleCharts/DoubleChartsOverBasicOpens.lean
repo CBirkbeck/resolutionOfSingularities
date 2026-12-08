@@ -14,8 +14,10 @@ section
 
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem adjoinInverse_eq_away (A : Subalgebra k K) (h : K) : adjoinInverse A h = Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.away A h := rfl
 
+omit [FaithfulSMul k K] in
 theorem away_eq_adjoinInverse (A : Subalgebra k K) (h : K) : Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.adjoinInverse A h = Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.away A h := rfl
 
 theorem mem_spec_of_le_of_spec_subset {A' AA R : Subalgebra k K} (hsub : spec A' ⊆ spec AA) (hR : R ∈ spec AA) (hle : A' ≤ R) :
@@ -32,6 +34,7 @@ theorem mem_spec_of_le_of_spec_subset {A' AA R : Subalgebra k K} (hsub : spec A'
   rw [e]
   exact hR₀
 
+omit [FaithfulSMul k K] in
 theorem adjoinInverse_le_mul_right {A : Subalgebra k K} {h g : K} (hg : g ∈ A) (h0 : h * g ≠ 0) :
     adjoinInverse A h ≤ adjoinInverse A (h * g) := by
   rw [adjoinInverse, Algebra.adjoin_le_iff]
@@ -49,12 +52,14 @@ theorem adjoinInverse_le_mul_left {A : Subalgebra k K} {h g : K} (hg : g ∈ A) 
   rw [mul_comm] at h0 ⊢
   exact adjoinInverse_le_mul_right hg h0
 
+omit [FaithfulSMul k K] in
 theorem one_mem_spanIn_of_isUnitIn {R : Subalgebra k K} {x : K} (hu : IsUnitIn R x) : (1 : K) ∈ spanIn R {x} := by
   show (1 : K) ∈ Submodule.span R {x}
   have := Submodule.smul_mem (Submodule.span R {x}) (⟨x⁻¹, hu.2.2⟩ : R) (Submodule.subset_span (Set.mem_singleton x))
   simp only [Subalgebra.smul_def, smul_eq_mul] at this
   rwa [inv_mul_cancel₀ hu.2.1] at this
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_of_one_mem_spanIn {R : Subalgebra k K} {x : K} (hx : x ∈ R) (h1 : (1 : K) ∈ spanIn R {x}) : IsUnitIn R x := by
   have h1' : (1 : K) ∈ Submodule.span R {x} := h1
   obtain ⟨a, ha⟩ := Submodule.mem_span_singleton.1 h1'
@@ -64,6 +69,7 @@ theorem isUnitIn_of_one_mem_spanIn {R : Subalgebra k K} {x : K} (hx : x ∈ R) (
   rw [← eq_inv_of_mul_eq_one_left ha]
   exact a.2
 
+omit [FaithfulSMul k K] in
 theorem quotient_mk_ne_zero_of_isUnitIn {A R : Subalgebra k K} (hAR : A ≤ R) {x a : A} (hu : IsUnitIn R (a : K))
     (hbd : (1 : K) ∉ spanIn R {(x : K)}) : Ideal.Quotient.mk (Ideal.span {x}) a ≠ 0 := by
   intro h0

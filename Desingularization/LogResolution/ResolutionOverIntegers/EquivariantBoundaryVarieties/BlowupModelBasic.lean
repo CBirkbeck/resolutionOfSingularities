@@ -5,6 +5,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Submod
 universe u
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem isOpenSubspace_self {W : PointSpace k K} (hW : IsNormalVariety W) : IsOpenSubspace W W := by
   refine ⟨subset_rfl, fun R hR => ?_⟩
   obtain ⟨⟨s, -, -, hc, e⟩, -⟩ := hW
@@ -30,10 +31,12 @@ theorem spanIn_eq_self {W : PointSpace k K} (hW : IsOpenSubspace W W) {J : Ideal
   obtain ⟨T, -, a, -, e⟩ := exists_finite_generators hW hJ hR
   rw [e]; unfold spanIn; rw [span_span]
 
+omit [FaithfulSMul k K] in
 theorem one_mem_of_one_mem_radicalIn {R : Subalgebra k K} {I : Set K} (hs : spanIn R I = I) (h : (1 : K) ∈ radicalIn R I) : (1 : K) ∈ I := by
   obtain ⟨-, n, hn⟩ := h
   rw [one_pow, hs] at hn; exact hn
 
+omit [FaithfulSMul k K] in
 theorem one_mem_of_isUnitIn {R : Subalgebra k K} {I : Set K} (hs : spanIn R I = I) {f : K} (hf : f ∈ I) (u : IsUnitIn R f) :
     (1 : K) ∈ I := by
   rw [← hs]
@@ -41,6 +44,7 @@ theorem one_mem_of_isUnitIn {R : Subalgebra k K} {I : Set K} (hs : spanIn R I = 
   have e : ((⟨f⁻¹, u.2.2⟩ : R) • f : K) = 1 := by show f⁻¹ * f = 1; exact inv_mul_cancel₀ u.2.1
   rw [e] at this; exact this
 
+omit [FaithfulSMul k K] in
 theorem isAdmissibleIdeal_mono {j} {F : EquivariantBoundaryVariety k K j} {V W : PointSpace k K} {J : IdealSheaf k K} (h : F.IsAdmissibleIdeal W J) (s : V ⊆ W) :
     F.IsAdmissibleIdeal V J :=
   ⟨fun A a b => h.1 A a (b.trans s), fun A a g b => h.2.1 A a g (b.trans s), fun R hR => h.2.2 R (s hR)⟩
@@ -53,6 +57,7 @@ theorem isChartPoint_of_isNormalVariety {W : PointSpace k K} (hW : IsNormalVarie
   obtain ⟨A, a, b, -⟩ := (isOpenSubspace_self hW).2 R hR
   exact ⟨A, a, b⟩
 
+omit [FaithfulSMul k K] in
 theorem dominates_refl (R : Subalgebra k K) : Dominates R R := ⟨le_rfl, subset_rfl⟩
 
 theorem one_mem_apply_top (hV : VarietyProperties k) {W : PointSpace k K} (hW : IsNormalVariety W) {J : IdealSheaf k K} (hJ : IsCoherentIdeal W J) :

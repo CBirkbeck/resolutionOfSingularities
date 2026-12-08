@@ -17,6 +17,7 @@ theorem inValuationClosure_singleton_of_mem {Ω : Type u} [Field Ω] (w : Valuat
   rw [hx, sub_self, map_zero]
   exact hε
 
+omit [Fact (Nat.Prime p)] in
 theorem isPBasis_comp_equivFin_symm {R : Type u} [CommRing R] {ι : Type} [Fintype ι] [DecidableEq ι] (t : ι → R)
     (h : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.IsPBasis p t) :
     Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.IsPBasis p (fun i : Fin (Fintype.card ι) => t ((Fintype.equivFin ι).symm i)) :=

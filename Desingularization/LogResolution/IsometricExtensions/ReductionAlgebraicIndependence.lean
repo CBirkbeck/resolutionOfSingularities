@@ -17,6 +17,7 @@ lemma exists_map_eq_of_norm_coeff_le_one {ι : Type*} (G : MvPolynomial ι P) (h
   refine Finset.sum_congr rfl fun I _ => ?_
   rw [MvPolynomial.map_monomial]; rfl
 
+omit [IsUltrametricDist P] in
 lemma exists_max_norm_coeff {ι : Type*} {r : ℕ} (c : Fin r → MvPolynomial ι P)
     (h : ∃ i, c i ≠ 0) : ∃ i0 I0, (c i0).coeff I0 ≠ 0 ∧ ∀ i I, ‖(c i).coeff I‖ ≤ ‖(c i0).coeff I0‖ := by
   classical

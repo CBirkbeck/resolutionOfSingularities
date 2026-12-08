@@ -21,6 +21,7 @@ section
 variable {Λ : Type u} [CommRing Λ] [IsLocalRing Λ] {p : ℕ} [Fact p.Prime] {κ : Type u} [Field κ] [CharP κ p]
   {red : Λ →+* κ} {e m : ℕ} {s : Fin e → Λ} {t : Fin m → Λ} {φ : Λ →+* Λ}
 
+omit [IsLocalRing Λ] in
 theorem idealNorm_eq_of_boundaryIdeal_eq_spanIn {K : Type u} [Field K] [Algebra Λ K] {j : ℕ} (F : EquivariantBoundaryVariety Λ K j) {w : LocalSeminorm Λ K} {x : Subalgebra Λ K}
     (hx : x ∈ F.X) (hc : w.IsCentredAt x) {g : K} (hg : g ∈ x) (hπ : F.π x = spanIn x {g}) : idealNorm F.X F.π w = w.v g := by
   refine Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.InterpolatingIdeals.CenterValuationDimension.idealNorm_eq_of_le_toFun F.var hx hc (by rw [hπ]; exact Submodule.subset_span rfl) ?_

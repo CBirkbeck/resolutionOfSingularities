@@ -9,6 +9,7 @@ noncomputable def keysNormGt (x : Fin s → MvPowerSeries (Fin r) E) (t : ℝ) :
   classical
   exact if h : {ρ | t < ‖coeffAt x ρ‖}.Finite then h.toFinset.image positionKey else ∅
 
+omit [IsUltrametricDist E] in
 lemma mem_keysNormGt_iff {x : Fin s → MvPowerSeries (Fin r) E} (hx : AllRestricted x) {t : ℝ} (ht : 0 < t)
     (k : PositionKey r s) : k ∈ keysNormGt x t ↔ ∃ ρ, t < ‖coeffAt x ρ‖ ∧ positionKey ρ = k := by
   have hfin : {ρ | t < ‖coeffAt x ρ‖}.Finite :=
@@ -18,9 +19,11 @@ lemma mem_keysNormGt_iff {x : Fin s → MvPowerSeries (Fin r) E} (hx : AllRestri
 lemma norm_sub_le_max (a b : E) : ‖a - b‖ ≤ max ‖a‖ ‖b‖ := by
   simpa [sub_eq_add_neg, norm_neg] using IsUltrametricDist.norm_add_le_max a (-b)
 
+omit [IsUltrametricDist E] in
 lemma coeffAt_sub (x y : Fin s → MvPowerSeries (Fin r) E) (ρ) : coeffAt (x - y) ρ = coeffAt x ρ - coeffAt y ρ := by
   simp [coeffAt]
 
+omit [IsUltrametricDist E] in
 lemma sub_mem {M : Set (Fin s → MvPowerSeries (Fin r) E)} (hM : IsRestrictedSubmodule M) {x y}
     (hx : x ∈ M) (hy : y ∈ M) : x - y ∈ M := by
   have : (C (σ := Fin r) (-1 : E)) • y = -y := by
@@ -28,6 +31,7 @@ lemma sub_mem {M : Set (Fin s → MvPowerSeries (Fin r) E)} (hM : IsRestrictedSu
   rw [sub_eq_add_neg, ← this]
   exact hM.add _ hx _ (hM.smul _ (isRestricted_C _) _ hy)
 
+omit [IsUltrametricDist E] in
 lemma isRestricted_monomial (ν : Fin r →₀ ℕ) (a : E) : IsRestricted (monomial ν a) := by
   intro ε hε
   refine (Set.finite_singleton ν).subset fun I hI => ?_
@@ -36,6 +40,7 @@ lemma isRestricted_monomial (ν : Fin r →₀ ℕ) (a : E) : IsRestricted (mono
   rw [Set.mem_singleton_iff] at h
   rw [ite_eq_right h, norm_zero] at hI; linarith
 
+omit [IsUltrametricDist E] in
 lemma coeffAt_monomial_smul (ν : Fin r →₀ ℕ) (a : E) (y : Fin s → MvPowerSeries (Fin r) E) (ρ) :
     coeffAt (monomial ν a • y) ρ = if ν ≤ ρ.2 then a * coeffAt y (ρ.1, ρ.2 - ν) else 0 := by
   simp only [coeffAt, Pi.smul_apply, smul_eq_mul, coeff_monomial_mul]

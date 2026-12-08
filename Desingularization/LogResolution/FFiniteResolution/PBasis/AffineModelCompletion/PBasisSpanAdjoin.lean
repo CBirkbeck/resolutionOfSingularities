@@ -14,6 +14,7 @@ variable {p : ℕ} [Fact p.Prime] {Ω : Type u} [Field Ω] [CharP Ω p] {k : Typ
 def MemPBasisSpan (p : ℕ) (X : Set Ω) {N : ℕ} (τ : Fin N → Ω) (y : Ω) : Prop :=
   ∃ c : (Fin N → Fin p) → Ω, (∀ I, c I ∈ X) ∧ y = ∑ I, pMonomial p τ I * c I ^ p
 
+omit [CharP Ω p] in
 theorem memPBasisSpan_zero (X : Subalgebra k Ω) {N : ℕ} (τ : Fin N → Ω) : MemPBasisSpan p (X : Set Ω) τ 0 :=
   ⟨fun _ => 0, fun _ => X.zero_mem, by simp [zero_pow (Fact.out : p.Prime).ne_zero]⟩
 
@@ -28,6 +29,7 @@ theorem memPBasisSpan_sum (X : Subalgebra k Ω) {N : ℕ} (τ : Fin N → Ω) {�
     (h : ∀ i ∈ s, MemPBasisSpan p (X : Set Ω) τ (f i)) : MemPBasisSpan p (X : Set Ω) τ (∑ i ∈ s, f i) :=
   Finset.sum_induction f (MemPBasisSpan p (X : Set Ω) τ) (fun _ _ => memPBasisSpan_add X τ) (memPBasisSpan_zero X τ) h
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem memPBasisSpan_mul_pow (X : Subalgebra k Ω) {N : ℕ} (τ : Fin N → Ω) {y z : Ω} (h : MemPBasisSpan p (X : Set Ω) τ y)
     (hz : z ∈ X) : MemPBasisSpan p (X : Set Ω) τ (y * z ^ p) := by
   obtain ⟨c, hc, rfl⟩ := h

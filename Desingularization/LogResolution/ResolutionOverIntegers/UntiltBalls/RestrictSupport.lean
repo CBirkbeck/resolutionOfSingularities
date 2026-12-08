@@ -39,6 +39,7 @@ theorem exists_eq_teichmuller_mul_of_p_mul_eq (V : PerfectCompleteValuation p O)
   rw [h, hm']
   ring
 
+omit [CharP O p] [PerfectRing O p] in
 theorem teichmuller_ne_zero {a : O} (ha : a ≠ 0) : WittVector.teichmuller p a ≠ 0 := by
   intro h
   apply ha
@@ -78,6 +79,7 @@ noncomputable def restrictSupport {n : ℕ} (S : Set (Fin n →₀ ℕ)) (g : Mv
     MvPowerSeries (Fin n) (WittVector p O) :=
   open Classical in fun I => if I ∈ S then coeff I g else 0
 
+omit [CharP O p] [PerfectRing O p] in
 theorem coeff_restrictSupport {n : ℕ} (S : Set (Fin n →₀ ℕ)) (g : MvPowerSeries (Fin n) (WittVector p O))
     (I : Fin n →₀ ℕ) :
     coeff I (restrictSupport S g) = open Classical in if I ∈ S then coeff I g else 0 := rfl

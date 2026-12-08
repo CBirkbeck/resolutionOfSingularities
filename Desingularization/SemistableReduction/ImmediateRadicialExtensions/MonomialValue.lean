@@ -24,6 +24,7 @@ lemma basisMonomial_ne_zero (hx : ∀ i, x i ≠ 0) {N : ℕ} (I : Fin a → Fin
 lemma isMonomialValue_valuation_pow {e : K} (he : e ≠ 0) : IsMonomialValue p v x (v e ^ p) :=
   ⟨0, e, he, by rw [basisMonomial_zero, map_one, one_mul]⟩
 
+omit [CharP K p] in
 lemma ne_zero_of_isMonomialValue (hx : ∀ i, x i ≠ 0) {γ : ℝ≥0} (h : IsMonomialValue p v x γ) : γ ≠ 0 := by
   obtain ⟨I, c, hc, rfl⟩ := h
   exact mul_ne_zero ((Valuation.ne_zero_iff v).2 (basisMonomial_ne_zero hx I))
@@ -132,6 +133,7 @@ def intModFin (n : ℤ) : Fin p := ⟨(n % p).toNat, by
   have h2 := Int.emod_lt_of_pos n (by exact_mod_cast hp.out.pos : (0 : ℤ) < p)
   omega⟩
 
+omit [CharP K p] in
 lemma prod_zpow_valuation_eq_mul_pow (hx : ∀ i, x i ≠ 0) (n : Fin a → ℤ) :
     ∏ i, v (x i) ^ n i = v (basisMonomial x (fun i => intModFin (p := p) (n i))) * v (∏ i, x i ^ (n i / p)) ^ p := by
   rw [basisMonomial, map_prod, map_prod, ← Finset.prod_pow, ← Finset.prod_mul_distrib]
@@ -196,6 +198,7 @@ theorem valIndep_of_isValueIndependent (h : IsValueIndependent p v x) : Desingul
       rw [hMq]; have := hp.out.two_le; nlinarith
     exact hq0 (ih _ hlt q rfl hq)
 
+omit [CharP K p] in
 lemma isValueIndependent_fin_zero (x : Fin 0 → K) : IsValueIndependent p v x :=
   ⟨fun i => i.elim0, fun _ _ _ _ _ _ _ => Subsingleton.elim _ _⟩
 

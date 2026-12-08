@@ -28,10 +28,12 @@ def componentwiseMap (hc : IsGrowthUltralimit H t U K Rg π) (hc' : IsGrowthUltr
       show ‖ι n (evalRingHom Rg n x)‖ ≤ _
       rw [hι]; exact hC n⟩
 
+omit [∀ n, IsUltrametricDist (H n)] [∀ n, IsUltrametricDist (H' n)] [IsUltrametricDist K] [IsUltrametricDist K'] in
 lemma evalRingHom_componentwiseMap (hc : IsGrowthUltralimit H t U K Rg π) (hc' : IsGrowthUltralimit H' t U K' Rg' π') (ι : ∀ n, H n →+* H' n)
     (hι : ∀ n x, ‖ι n x‖ = ‖x‖) (x : Rg) (n : ℕ) :
     evalRingHom Rg' n (componentwiseMap hc hc' ι hι x) = ι n (evalRingHom Rg n x) := rfl
 
+omit [∀ n, IsUltrametricDist (H n)] [∀ n, IsUltrametricDist (H' n)] [IsUltrametricDist K] [IsUltrametricDist K'] in
 lemma norm_componentwiseMap (hc : IsGrowthUltralimit H t U K Rg π) (hc' : IsGrowthUltralimit H' t U K' Rg' π') (ι : ∀ n, H n →+* H' n)
     (hι : ∀ n x, ‖ι n x‖ = ‖x‖) (x : Rg) : ‖π' (componentwiseMap hc hc' ι hι x)‖ = ‖π x‖ := by
   refine tendsto_nhds_unique (hc'.lim (componentwiseMap hc hc' ι hι x)) ?_
@@ -133,6 +135,7 @@ noncomputable def evalLiftSequences (hc : IsGrowthUltralimit H t U K Rg π) (T :
     (hT : ∀ n x, ‖T n x‖ = ‖x‖) (f : MvPolynomial σ (Desingularization.NonarchimedeanAnalysis.NormResidueField M)) (y : σ → Rg) : Rg :=
   ∑ d ∈ f.support, valuationRingToSubring hc T hT (residueLift K1 himm (f.coeff d)) * ∏ i ∈ d.support, y i ^ d i
 
+omit [∀ n, IsUltrametricDist (H n)] [IsUltrametricDist K] in
 lemma evalRingHom_evalLiftSequences (hc : IsGrowthUltralimit H t U K Rg π) (T : ∀ n, M →+* H n)
     (hT : ∀ n x, ‖T n x‖ = ‖x‖) (f : MvPolynomial σ (Desingularization.NonarchimedeanAnalysis.NormResidueField M)) (y : σ → Rg) (n : ℕ) :
     evalRingHom Rg n (evalLiftSequences K1 himm hc T hT f y) = evalLift K1 himm (T n) f (fun i => evalRingHom Rg n (y i)) := by

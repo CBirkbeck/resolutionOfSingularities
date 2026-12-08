@@ -9,9 +9,11 @@ variable {κ A : Type u} [Field κ] [CommRing A] [IsDomain A] [Algebra κ A] {γ
 
 noncomputable def invariants (γ : A →ₐ[κ] A[X]) : Subalgebra κ A := AlgHom.equalizer γ (IsScalarTower.toAlgHom κ A A[X])
 
+omit [IsDomain A] in
 theorem mem_invariants_iff {x : A} : x ∈ invariants γ ↔ γ x = C x := by
   rw [invariants, AlgHom.mem_equalizer]; rfl
 
+omit [IsDomain A] in
 theorem natDegree_lt_of_coeff_eq_zero {P : A[X]} {d : ℕ} (hd : 0 < d) (hle : P.natDegree ≤ d) (hc : P.coeff d = 0) :
     P.natDegree < d := by
   refine lt_of_le_of_ne hle fun h => ?_

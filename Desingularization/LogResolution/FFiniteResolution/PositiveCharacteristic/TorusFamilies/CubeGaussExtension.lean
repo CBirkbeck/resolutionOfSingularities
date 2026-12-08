@@ -8,6 +8,7 @@ universe u
 
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem cubeGaussExtensionExists_of_gaussNormProperties (hB : SubalgebraSpecProperties k) (hV : VarietyProperties k) (hI : IdealSheafProperties k) (hP : ValuativePointProperties k) (hM : ModelProperties k) (hG : GaussNormProperties k) :
     CubeGaussExtensionExists k := by
   intro A B i ι _ v N hC w hw r hrq

@@ -7,6 +7,7 @@ namespace Desingularization.SemistableReduction.AlgClosedValuedFields.Orthonorma
 
 variable {M : Type u} [NormedField M] [IsUltrametricDist M] {p : ℕ} [hp : Fact p.Prime] [CharP M p]
 
+omit [IsUltrametricDist M] in
 lemma coeff_mem_closure_of_pow_expansion {σ : Type} [Fintype σ] [DecidableEq σ] (F0 : Subfield M) (w : σ → M)
     (horth : ∀ (a : (σ → Fin p) → M) J, ‖a J‖ ^ p ≤ ‖∑ I, reducedMonomial w I * a I ^ p‖)
     (hF0 : ∀ y ∈ F0, y ∈ monomialPowSpan (p := p) F0 w)

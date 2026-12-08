@@ -16,17 +16,21 @@ def ExponentsModEq (q : ℕ) (γ γ' : ι → ℤ) : Prop := ∀ i, (q : ℤ) �
 instance instDecidableExponentsModEq (q : ℕ) (γ γ' : ι → ℤ) : Decidable (ExponentsModEq q γ γ') := by
   unfold ExponentsModEq; infer_instance
 
+omit [DecidableEq ι] in
 theorem intMonomial_zero (t : ι → K) : intMonomial t 0 = 1 := by simp [intMonomial]
 
+omit [DecidableEq ι] in
 theorem intMonomial_add (t : ι → K) (ht0 : ∀ i, t i ≠ 0) (γ γ' : ι → ℤ) : intMonomial t (γ + γ') = intMonomial t γ * intMonomial t γ' := by
   unfold intMonomial; rw [← Finset.prod_mul_distrib]
   exact Finset.prod_congr rfl fun i _ => by rw [Pi.add_apply, zpow_add₀ (ht0 i)]
 
+omit [DecidableEq ι] in
 theorem intMonomial_nsmul (t : ι → K) (γ : ι → ℤ) (m : ℕ) : intMonomial t (m • γ) = intMonomial t γ ^ m := by
   unfold intMonomial; rw [← Finset.prod_pow]
   exact Finset.prod_congr rfl fun i _ => by
     rw [Pi.smul_apply, nsmul_eq_mul, zpow_mul', zpow_natCast]
 
+omit [DecidableEq ι] in
 theorem intMonomial_ne_zero (t : ι → K) (ht0 : ∀ i, t i ≠ 0) (γ : ι → ℤ) : intMonomial t γ ≠ 0 :=
   Finset.prod_ne_zero_iff.2 fun i _ => zpow_ne_zero _ (ht0 i)
 
@@ -63,6 +67,7 @@ theorem neg_pow_char_pow (n : ℕ) (x : K) : (-x) ^ (p ^ n) = -(x ^ (p ^ n)) := 
   have := map_neg (iterateFrobenius K p n) x
   simpa [iterateFrobenius_def] using this
 
+omit [CharP K p] in
 theorem ne_zero_of_isPBasis {t : ι → K} (ht : Desingularization.LogResolution.ThickLocalUniformization.IsPBasis p t) (i : ι) : t i ≠ 0 := by
   intro h0
   have hp1 : 1 < p := hp.out.one_lt

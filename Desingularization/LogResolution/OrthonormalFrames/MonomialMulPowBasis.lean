@@ -16,12 +16,14 @@ noncomputable def monomialMulPowBasis {d : ℕ} (bas : Fin d → O) (J : Fin n �
   (∏ m, boundedCoeffsX hO m ^ (J m : ℕ)) * bas i ^ p
 
 include hc in
+omit [IsAlgClosed P] [IsUltrametricDist Q] in
 lemma frobeniusRootHom_monomialMulPowBasis {d : ℕ} (bas : Fin d → O) (J : Fin n → Fin p) (i : Fin d) :
     frobeniusRootHom hO hc e hroot ξ (monomialMulPowBasis hO bas J i) =
       Desingularization.NonarchimedeanAnalysis.FrobeniusRootComponents.monomialEval (fun m => frobeniusRootHom hO hc e hroot ξ (boundedCoeffsX hO m)) J * frobeniusRootHom hO hc e hroot ξ (bas i) ^ p := by
   simp only [monomialMulPowBasis, map_mul, map_prod, map_pow, Desingularization.NonarchimedeanAnalysis.FrobeniusRootComponents.monomialEval]
 
 include hc in
+omit [IsAlgClosed P] [IsUltrametricDist Q] in
 lemma norm_frobeniusRootHom_X (hξ : ∀ f : O, ‖ξ f‖ = Desingularization.NonarchimedeanAnalysis.supNorm (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P)) (m : Fin n) :
     ‖frobeniusRootHom hO hc e hroot ξ (boundedCoeffsX hO m)‖ = 1 := by
   rw [norm_frobeniusRootHom hO hc e hroot ξ hξ]

@@ -151,6 +151,7 @@ theorem exists_derivation_eq_sum_mul (hsep : UniversalPolydiscs.IsSeparatingTran
 
 noncomputable def gradientCoords (y : Fin m → M) (δ : Fin m → M → P) (f : M) : Fin m → P := ((derivMatrix y δ).transpose)⁻¹ *ᵥ fun l => δ l f
 
+omit [Field M] in
 lemma sum_gradientCoords_mul_eq (hA : (derivMatrix y δ).det ≠ 0) (f : M) (l : Fin m) :
     δ l f = ∑ b, gradientCoords y δ f b * δ l (y b) := by
   have hU : IsUnit ((derivMatrix y δ).transpose).det := by

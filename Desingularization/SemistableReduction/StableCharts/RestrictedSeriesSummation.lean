@@ -7,6 +7,7 @@ namespace TateAlgebraHensel
 
 variable {A : Type u} [CommRing A] {e : ℕ} {F : Type u} [NormedField F] [IsUltrametricDist F]
 
+omit [IsUltrametricDist F] in
 theorem tendsto_cofinite_zero_of_norm_sub_coeff_le (π : A →+* F) (c : (Fin e →₀ ℕ) → F) (P : ℕ → MvPolynomial (Fin e) A) (θ : ℝ)
     (hθ1 : θ < 1) (hb : ∀ n d, ‖c d - π (coeff d (P n))‖ ≤ θ ^ (n + 1)) (h0 : 0 ≤ θ) :
     Tendsto c cofinite (𝓝 0) := by
@@ -20,11 +21,13 @@ theorem tendsto_cofinite_zero_of_norm_sub_coeff_le (π : A →+* F) (c : (Fin e 
   rw [dist_zero_right]
   exact lt_of_le_of_lt (h1.trans (pow_le_pow_of_le_one h0 hθ1.le (Nat.le_succ n))) hn
 
+omit [IsUltrametricDist F] in
 theorem hasSum_coeff_mul_prod_pow (π : A →+* F) (σ : Fin e → F) (P : MvPolynomial (Fin e) A) :
     HasSum (fun d => π (coeff d P) * ∏ i, σ i ^ d i) (eval₂Hom π σ P) := by
   rw [coe_eval₂Hom, eval₂_eq']
   exact hasSum_sum_of_ne_finset_zero fun d hd => by rw [notMem_support_iff.1 hd, map_zero, zero_mul]
 
+omit [IsUltrametricDist F] in
 theorem norm_prod_pow_le_one (σ : Fin e → F) (hσ : ∀ i, ‖σ i‖ ≤ 1) (d : Fin e →₀ ℕ) : ‖∏ i, σ i ^ d i‖ ≤ 1 := by
   rw [norm_prod]
   exact Finset.prod_le_one₀ (fun i _ => norm_nonneg _)

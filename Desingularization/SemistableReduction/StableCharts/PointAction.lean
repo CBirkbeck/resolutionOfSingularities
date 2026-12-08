@@ -16,10 +16,12 @@ theorem termSeries_zero (P : L →ₐ[k] Ω) (x : Ω) : termSeries A P x 0 = 0 :
   have h := (termsTendstoZero_algebraMap A P x 0).2
   rwa [map_zero, map_zero] at h
 
+omit [CompleteSpace Ω] in
 theorem memCoordinateRing_one (A : FormalFlow L) : MemCoordinateRing A 1 := by
   have h := memCoordinateRing_algebraMap A 1
   rwa [map_one] at h
 
+omit [CompleteSpace Ω] in
 theorem memCoordinateRing_zero (A : FormalFlow L) : MemCoordinateRing A 0 := by
   have h := memCoordinateRing_algebraMap A 0
   rwa [map_zero] at h
@@ -92,6 +94,7 @@ theorem norm_seriesAlgHom_sub_lt (H : RadiusHypotheses A z') (P : L →ₐ[k] Ω
   · rw [norm_map_of_isOverValuation hP]; exact norm_termSeries_sub_lt H hP hx (termsTendstoZero_of_mem_localSubalgebra H hP hx hp) (coe_ne_zero hp0)
   · rw [norm_map_of_isOverValuation hP]; exact norm_termSeries_sub_lt H hP hx (termsTendstoZero_of_mem_localSubalgebra H hP hx hq) (coe_ne_zero hq0)
 
+omit [CompleteSpace Ω] in
 theorem norm_map_mul_le {P : L →ₐ[k] Ω} (hP : IsOverValuation (normValuation Ω) P) {s : Fin 1 → Ω} (hs : ‖s 0‖ ≤ 1) :
     ‖P z' * s 0‖ ≤ ‖(z' : Ω)‖ := by
   rw [norm_mul, norm_map_of_isOverValuation hP]

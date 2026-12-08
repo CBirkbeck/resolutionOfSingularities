@@ -29,9 +29,11 @@ open Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModificatio
 
 variable (p : Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.CohenPowerSeriesBase.{u}) [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p))]
 
+omit [Fact (ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] in
 theorem specAxioms_powerSeriesBaseRing : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.SpecAxioms (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) :=
   Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.NormalVarietyAxioms.specAxioms _
 
+omit [Fact (ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] in
 theorem normalizationIsFiniteChart_powerSeriesBaseRing : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.NormalizationIsFiniteChart (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) :=
   Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.NormalVarietyAxioms.normalizationIsFiniteChart _ (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.finiteNormalization p)
 

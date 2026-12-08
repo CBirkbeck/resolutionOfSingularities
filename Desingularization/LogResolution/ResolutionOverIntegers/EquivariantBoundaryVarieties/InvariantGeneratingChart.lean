@@ -75,6 +75,7 @@ theorem isGeneratedOn_cubeIdeal (hB : ChartAxioms k) (hV : VarietyProperties k) 
     exact hμ
   · exact hsub hx
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem isHomogeneous_of_mem_generatorsMuAndPow {F : EquivariantBoundaryVariety k K j} {G' : TorusGrading k K' (j + 1)} {μ : K'} (hG' : G'.pc = extendedGradingPiece F.G μ)
     {A : Subalgebra k K} {S : Set K} (h : IsInvariantGeneratingChart F A S) (c₀ : ℕ) : ∀ f ∈ generatorsMuAndPow S c₀ μ, IsHomogeneous G' f := by
   rintro _ (hx | ⟨t, ht, rfl⟩)
@@ -82,11 +83,13 @@ theorem isHomogeneous_of_mem_generatorsMuAndPow {F : EquivariantBoundaryVariety 
     exact ⟨_, mem_piece_snoc_zero_one hG'⟩
   · exact ⟨_, algebraMap_mem_piece_snoc_zero hG' (forall_mem_pow_mem_piece_zero F.G h.2.2.2.2.1 c₀ t ht)⟩
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem isHomogeneous_of_mem_image_pow {F : EquivariantBoundaryVariety k K j} {G' : TorusGrading k K' (j + 1)} {μ : K'} (hG' : G'.pc = extendedGradingPiece F.G μ)
     {A : Subalgebra k K} {S : Set K} (h : IsInvariantGeneratingChart F A S) (c₀ : ℕ) : ∀ f ∈ algebraMap K K' '' (S ^ c₀), IsHomogeneous G' f := by
   rintro _ ⟨t, ht, rfl⟩
   exact ⟨_, algebraMap_mem_piece_snoc_zero hG' (forall_mem_pow_mem_piece_zero F.G h.2.2.2.2.1 c₀ t ht)⟩
 
+omit [FaithfulSMul k K'] in
 theorem exists_isInvariantGeneratingChart_of_mem_productAffineLine (hB : ChartAxioms k) (hV : VarietyProperties k) (F : EquivariantBoundaryVariety k K j) {μ : K'} {R' : Subalgebra k K'}
     (hR' : R' ∈ productAffineLine F.X μ) : ∃ A S, IsInvariantGeneratingChart F A S ∧ S.Finite ∧ R' ∈ spec (adjoinElement A μ) := by
   obtain ⟨-, R, hR, hd⟩ := isLocalSubalgebra_and_exists_dominates_of_mem_productAffineLine hB hR'

@@ -15,10 +15,12 @@ def spanMulTruncMonomial {r : ℕ} (P : Subalgebra E Rg) (β : Fin r → Rg) : S
 variable {r : ℕ} (P : Subalgebra E Rg) (β : Fin r → Rg)
   (hβ : ∀ j, β j ^ p ∈ Subalgebra.toSubmodule P ⊔ span E (Set.range β))
 
+omit [Fact (Nat.Prime p)] in
 theorem truncMonomial_eq_pow_mul_prod_erase (k : Fin r → Fin p) (j : Fin r) :
     truncMonomial p β k = β j ^ (k j : ℕ) * ∏ i ∈ Finset.univ.erase j, β i ^ (k i : ℕ) :=
   (Finset.mul_prod_erase Finset.univ (fun i => β i ^ (k i : ℕ)) (Finset.mem_univ j)).symm
 
+omit [Fact (Nat.Prime p)] in
 theorem prod_erase_update_pow [DecidableEq (Fin r)] (k : Fin r → Fin p) (j : Fin r) (a : Fin p) :
     ∏ i ∈ Finset.univ.erase j, β i ^ ((Function.update k j a i : Fin p) : ℕ) =
       ∏ i ∈ Finset.univ.erase j, β i ^ (k i : ℕ) :=
@@ -50,6 +52,7 @@ theorem sum_update_zero_add (k : Fin r → Fin p) (j : Fin r) :
   simp only [Function.update_self]
   ring
 
+omit [Fact (Nat.Prime p)] in
 theorem mul_truncMonomial_mem_spanMulTruncMonomial (x : Rg) (hx : x ∈ P) (k : Fin r → Fin p) : x * truncMonomial p β k ∈ spanMulTruncMonomial p P β :=
   subset_span ⟨x, hx, k, rfl⟩
 
@@ -121,6 +124,7 @@ theorem mem_spanMulTruncMonomial_of_mem_adjoin {f : Rg} (hf : f ∈ Algebra.adjo
   | add a b _ _ ha hb => exact fun y hy => by rw [add_mul]; exact add_mem (ha y hy) (hb y hy)
   | mul a b _ _ ha hb => exact fun y hy => by rw [mul_assoc]; exact ha _ (hb y hy)
 
+omit [Fact (Nat.Prime p)] in
 theorem exists_sum_mul_truncMonomial_of_mem {f : Rg} (hf : f ∈ spanMulTruncMonomial p P β) :
     ∃ x : (Fin r → Fin p) → Rg, (∀ k, x k ∈ P) ∧ f = ∑ k, x k * truncMonomial p β k := by
   classical

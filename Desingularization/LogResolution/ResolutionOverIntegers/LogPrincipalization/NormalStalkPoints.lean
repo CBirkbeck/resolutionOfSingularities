@@ -27,9 +27,11 @@ theorem stalkToFunctionField_injective (x : S) : Function.Injective (stalkToFunc
 
 noncomputable def stalkToField (x : S) : S.presheaf.stalk x →+* K := M.φ.comp (stalkToFunctionField x).hom
 
+omit [FaithfulSMul k K] in
 theorem stalkToField_injective (x : S) : Function.Injective (stalkToField M x) :=
   M.bij.1.comp (stalkToFunctionField_injective x)
 
+omit [FaithfulSMul k K] in
 theorem algebraMap_mem_range_stalkToField (x : S) (c : k) : algebraMap k K c ∈ Set.range (stalkToField M x) := by
   rw [← M.kcomp c]
   refine ⟨(S.presheaf.germ ⊤ x trivial).hom ((M.s.appTop).hom ((Scheme.ΓSpecIso (CommRingCat.of k)).inv.hom c)), ?_⟩

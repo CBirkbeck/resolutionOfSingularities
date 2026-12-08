@@ -8,6 +8,7 @@ open Desingularization.SemistableReduction.LocalMonomialization
 
 variable {k : Type u} [Field k] {Ω : Type u} [Field Ω] [Algebra k Ω] {w : Valuation Ω ℝ≥0}
 
+omit [Field Ω] in
 theorem exists_pos_le_of_forall_pos (S : Finset Ω) (g : Ω → ℝ≥0) (hg : ∀ a ∈ S, 0 < g a) (ε : ℝ≥0) (hε : 0 < ε) :
     ∃ r : ℝ≥0, 0 < r ∧ r ≤ ε ∧ ∀ a ∈ S, r ≤ g a := by
   classical

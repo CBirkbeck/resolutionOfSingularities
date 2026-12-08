@@ -983,6 +983,7 @@ variable {p : ℕ} (D : VisibilityData.{u} p) {L : ℕ} (a : Fin D.e'' → Fin L
   (ξ : D.Kb →+* Om) (hξ : ∀ x, ‖ξ x‖ = ‖x‖) (F₁ : Subfield Om) (hF : ∀ x ∈ F₁, x ≠ 0 → ‖x‖ = 1)
 
 include hF in
+omit [IsUltrametricDist Om] in
 lemma norm_le_one_of_mem {x : Om} (hx : x ∈ F₁) : ‖x‖ ≤ 1 := by
   by_cases h0 : x = 0
   · simp [h0]

@@ -29,6 +29,7 @@ theorem maxDerivNorm_mul_pow_le_iff (hL : BallAppending.CommutativeAlgebraHypoth
       have := h1.2.2.1 (Nat.zero_le n); simp only at this; rw [h1.1] at this; exact h1.2.1.le.trans this
     exact mul_pow_le_iff_pow_mul_pow_le h1.2.1.le hDn ht'.2.1 hr0 hn0 (Nat.factorial_pos ν) (Nat.dvd_factorial hn0 hn)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem hasCenter_and_mem_tube_of_mem_normalizedBlowup (hL : BallAppending.CommutativeAlgebraHypotheses k) (A : LocalizedFrame k) {W : IdealSheaf k A.K} (hW : A.F.IsAdmissibleIdeal A.space W) {x : Subalgebra k A.K}
     (hx : x ∈ normalizedBlowup A.space W) {w : A.Point} (hw : w ∈ A.F.tube {x}) : w.HasCenterOn x ∧ w ∈ A.F.tube A.space := by
   have hwx : w.HasCenterOn x := by

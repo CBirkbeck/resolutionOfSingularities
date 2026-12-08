@@ -7,9 +7,11 @@ section
 variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsUltrametricDist P]
   [Algebra k P] {p : ℕ} [hp : Fact p.Prime] [CharP P p] {η : K →ₐ[k] P} {n n' j m : ℕ}
 
+omit [IsUltrametricDist P] in
 lemma mem_iterateFrobeniusImage {D : ℕ} {M : Subfield P} {z : P} : z ∈ iterateFrobeniusImage p D M ↔ ∃ w ∈ M, w ^ p ^ D = z := by
   simp [iterateFrobeniusImage, Subfield.mem_map, iterateFrobenius_def]
 
+omit [IsUltrametricDist P] in
 lemma mem_fieldRange_toSubfield {z : P} : z ∈ η.fieldRange.toSubfield ↔ ∃ h, η h = z := by
   change z ∈ η.fieldRange ↔ _
   rw [AlgHom.mem_fieldRange]

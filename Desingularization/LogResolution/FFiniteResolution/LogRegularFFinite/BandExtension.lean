@@ -95,6 +95,7 @@ end
 
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 private theorem jacobianIdeal_subset (L : CommutativeAlgebraHypotheses k) {K : Type u} [Field K] [Algebra k K] {e : ℕ}
     (δ : Fin e → Derivation ℤ k k) (D : ℕ) (R : Subalgebra k K) : jacobianIdeal δ D R ⊆ R := by
   apply spanIn_subset

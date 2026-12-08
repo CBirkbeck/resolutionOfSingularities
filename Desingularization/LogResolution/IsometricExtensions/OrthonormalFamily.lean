@@ -40,9 +40,11 @@ def IsOrthonormal {ι : Type*} [Fintype ι] (v : ι → E) : Prop :=
 variable (hE : ∀ c : P, ‖algebraMap P E c‖ = ‖c‖)
 include hE
 
+omit [IsUltrametricDist P] [IsUltrametricDist E] in
 theorem norm_smul_eq_mul_norm (c : P) (x : E) : ‖c • x‖ = ‖c‖ * ‖x‖ := by
   rw [Algebra.smul_def, norm_mul, hE]
 
+omit [IsUltrametricDist P] in
 theorem exists_best_approximation_fin (hsph : Desingularization.AbsorbingWords.SphericallyComplete P) {t : ℕ} (g : Fin t → E) (x : E) :
     ∃ c : Fin t → P, ∀ c' : Fin t → P, ‖x - ∑ i, c i • g i‖ ≤ ‖x - ∑ i, c' i • g i‖ := by
   let K' : Subfield E := (algebraMap P E).fieldRange
@@ -86,6 +88,7 @@ theorem exists_best_approximation (hsph : Desingularization.AbsorbingWords.Spher
   rw [this] at h
   exact h
 
+omit [IsUltrametricDist P] [IsUltrametricDist E] in
 theorem IsOrthonormal.norm_eq_one {ι : Type*} [Fintype ι] [DecidableEq ι] {v : ι → E} (hv : IsOrthonormal (P := P) v) (i : ι) :
     ‖v i‖ = 1 := by
   refine le_antisymm (hv.1 i) ?_
@@ -99,7 +102,7 @@ theorem norm_sum_smul_le_of_norm_le {ι : Type*} [Fintype ι] {v : ι → E} (hv
   calc ‖c i‖ * ‖v i‖ ≤ C * 1 := mul_le_mul (h i) (hv i) (norm_nonneg _) hC
     _ = C := mul_one C
 
-omit hE in
+omit hE [IsUltrametricDist P] [IsUltrametricDist E] in
 theorem IsOrthonormal.linearIndependent {ι : Type*} [Fintype ι] {v : ι → E} (hv : IsOrthonormal (P := P) v) :
     LinearIndependent P v := by
   refine Fintype.linearIndependent_iff.2 fun c hc i => ?_
@@ -113,6 +116,7 @@ section
 variable {P E : Type*} [NormedField P] [IsUltrametricDist P] [NormedField E] [IsUltrametricDist E]
   [Algebra P E]
 
+omit [IsUltrametricDist P] in
 theorem norm_le_norm_add_of_best_approximation {ι : Type*} [Fintype ι] (U : ι → E) (y : E) (c : ι → P)
     (hc : ∀ c' : ι → P, ‖y - ∑ i, c i • U i‖ ≤ ‖y - ∑ i, c' i • U i‖) (d : ι → P) :
     ‖y - ∑ i, c i • U i‖ ≤ ‖(y - ∑ i, c i • U i) + ∑ i, d i • U i‖ ∧

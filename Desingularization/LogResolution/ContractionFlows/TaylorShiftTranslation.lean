@@ -16,6 +16,7 @@ noncomputable def taylorShiftSubConst (S₀ : P) (g : PowerSeries P) : PowerSeri
 noncomputable def mvTaylorShiftSubConst (x : Fin j → P) (F : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P :=
   Desingularization.NonarchimedeanAnalysis.Polydisc.comp (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst x) F - C (Desingularization.NonarchimedeanAnalysis.evalTsum x F)
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma monomialEval_zero {I : Fin j →₀ ℕ} (hI : I ≠ 0) : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval (0 : Fin j → P) I = 0 := by
   obtain ⟨m, hm⟩ := Finsupp.ne_iff.1 hI
   have hm' : m ∈ I.support := by simpa using hm
@@ -26,6 +27,7 @@ lemma evalTsum_zero (F : Desingularization.NonarchimedeanAnalysis.Polydisc.Polyd
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_eq, tsum_eq_single 0 (fun I hI => by rw [monomialEval_zero hI, mul_zero])]
   simp [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval_zero]
 
+omit [CompleteSpace P] in
 lemma exists_isAdmissibleSubst_translateSubst {x : Fin j → P} (hx : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc x) : ∃ ρ : ℝ, 0 ≤ ρ ∧ ρ < 1 ∧ Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst ρ (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst x) ∧ ∀ m, ‖x m‖ ≤ ρ := by
   obtain ⟨ρ, h0, h1, h⟩ := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.exists_lt_one_forall_norm_le hx
   exact ⟨ρ, h0, h1, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.isAdmissibleSubst_translateSubst h1.le h, h⟩
@@ -35,11 +37,14 @@ lemma constantCoeff_comp_of_isAdmissibleSubst {ρ : ℝ} {τ : Fin j → Desingu
   rw [← evalTsum_zero, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_comp hτ hρ0 hρ1 (fun m => by simpa using hρ0) hf]
   simp only [evalTsum_zero]
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma constantCoeff_translateSubst (x : Fin j → P) (m : Fin j) : constantCoeff (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst x m) = x m := by
   simp [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst]
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma hasBoundedCoeffs_of_coeffNormLeOne {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : CoeffNormLeOne f) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f := ⟨1, hf⟩
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma supNorm_le_one {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : CoeffNormLeOne f) : Desingularization.NonarchimedeanAnalysis.supNorm f ≤ 1 := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le zero_le_one hf
 
 lemma constantCoeff_comp_translateSubst {x : Fin j → P} (hx : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc x) {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) :
@@ -54,6 +59,7 @@ lemma coeffNormLeOne_comp_translateSubst {x : Fin j → P} (hx : Desingularizati
   exact (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_comp hA h0 h1.le (hasBoundedCoeffs_of_coeffNormLeOne hf)) I).trans
     ((Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_comp_le hA h0 h1.le (hasBoundedCoeffs_of_coeffNormLeOne hf)).trans (supNorm_le_one hf))
 
+omit [CompleteSpace P] in
 lemma coeffNormLeOne_sub_C {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : CoeffNormLeOne f) {c : P} (hc : ‖c‖ ≤ 1) : CoeffNormLeOne (f - C c) := by
   classical
   intro I

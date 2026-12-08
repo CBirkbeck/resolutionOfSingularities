@@ -13,6 +13,7 @@ variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] {p : ℕ} 
 noncomputable def exponentFinsupp (I : Fin j → Fin p) : Fin j →₀ ℕ :=
   Finsupp.equivFunOnFinite.symm fun m => (I m : ℕ)
 
+omit [Fact (Nat.Prime p)] in
 lemma exponentFinsupp_apply (I : Fin j → Fin p) (m : Fin j) : exponentFinsupp I m = I m := by
   simp [exponentFinsupp]
 
@@ -23,6 +24,7 @@ lemma exponentFinsupp_eq_sum (I : Fin j → Fin p) : exponentFinsupp I = ∑ m, 
 
 noncomputable def monomialX (I : Fin j → Fin p) : Polydisc.PolydiscSeries j P := ∏ m, X m ^ (I m : ℕ)
 
+omit [IsUltrametricDist P] [CharP P p] in
 lemma monomialX_eq (I : Fin j → Fin p) : (monomialX I : Polydisc.PolydiscSeries j P) = monomial (exponentFinsupp I) 1 := by
   rw [monomialX]
   simp_rw [X_pow_eq]

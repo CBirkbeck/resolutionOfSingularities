@@ -10,6 +10,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem rankConditionAtBallPoint_of_modelProperties (hM : BirationalSubalgebras.ModelProperties k) (hCodimLEStableUnderBlowup : CodimLEStableUnderBlowup k) (hctr : RankCodimOfCodimLE k) : Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.BallRankConditions.RankConditionAtBallPoint k := by
   intro A B i T N s V C c J' m hset hcod y hy
   have hyW : y ∈ normalizedBlowup A.space s := hset.op.1 hy

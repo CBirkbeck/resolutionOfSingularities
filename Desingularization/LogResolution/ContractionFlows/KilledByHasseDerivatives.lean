@@ -110,6 +110,7 @@ lemma isKilledByHasseDerivatives_succ_of_hasseDeriv_eq_zero (i : Fin j) (N : ℕ
     rw [hc, one_smul] at h1
     exact h1.symm
 
+omit [CharP P p] [Infinite P] in
 lemma isKilledByHasseDerivatives_and_hasseDerivAlong_eq_zero (i : Fin j) (N : ℕ) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (hf : IsKilledByHasseDerivatives T i (p ^ (N + 1)) f) :
     IsKilledByHasseDerivatives T i (p ^ N) f ∧ hasseDerivAlong T i (p ^ N) f = 0 := by
   have hp := (Fact.out : p.Prime)

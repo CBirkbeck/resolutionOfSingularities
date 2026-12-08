@@ -28,6 +28,7 @@ variable {Λ : Type u} [CommRing Λ] [IsLocalRing Λ] {p : ℕ} [Fact p.Prime] {
   {red : Λ →+* κ} {e m : ℕ} {s : Fin e → Λ} {t : Fin m → Λ} {φ : Λ →+* Λ}
   {KY : Type u} [Field KY] [Algebra Λ KY] [FaithfulSMul Λ KY] {N : ℕ}
 
+omit [IsLocalRing Λ] in
 theorem isNormalAffineChart_blowupChart_of_isRegularSequence [IsDomain Λ] [IsNoetherianRing Λ] (hΛ : IsRegularRing Λ) (A : Subalgebra Λ KY)
     (E : MvPolynomial (Fin N) Λ ≃ₐ[Λ] A) (hA : IsFractionField A) (x' : MvPolynomial (Fin N) Λ)
     (g : ℕ → MvPolynomial (Fin N) Λ) (r : ℕ)

@@ -5,6 +5,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem existsLocalization (L : LocalAlgebraInputs k) (FC : FamilyResults k) : ExistsLocalization k := by
   intro A J V hJ hV hne hinv
   have hXv : Desingularization.LogRegularModels.IsNormalVariety A.space := A.F.var

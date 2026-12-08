@@ -66,9 +66,11 @@ theorem classMapElement_inv_apply {y₀ : PointClassOver K v ι₀} {α : Fin (M
     (s : κ) (y : S.Fiber y₀) : (((St.classMapElement hc hsh hinf hN y₀ α s)⁻¹).1 y).1 = St.classMap hc α (-s) y.1 := by
   rw [classMapElement, dite_eq_left hα]; rfl
 
+omit [IsAlgClosed κ] in
 theorem wordClassMap_append {ι : Type} (A B : List (LetterSetup.Letter ι (M * N))) (x : ι → κ) (y : PointClassOver K v ι₀) :
     St.wordClassMap hc (A ++ B) x y = St.wordClassMap hc A x (St.wordClassMap hc B x y) := List.foldr_append ..
 
+omit [IsAlgClosed κ] in
 theorem wordClassMap_replicate {ι : Type} (k' : ℕ) (l : LetterSetup.Letter ι (M * N)) (x : ι → κ) (y : PointClassOver K v ι₀) :
     St.wordClassMap hc (List.replicate k' l) x y = (St.classMap hc (x ∘ l.1) (aeval x l.2))^[k'] y := by
   induction k' with

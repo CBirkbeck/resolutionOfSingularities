@@ -80,6 +80,7 @@ section
 variable {k : Type u} [CommRing k] {K : Type u} [Field K] [Algebra k K] [FaithfulSMul k K] {πb : IdealSheaf k K} {T : EtaleChartStructure k}
   {V : PointSpace k K} {η : Subalgebra k K}
 
+omit [FaithfulSMul k K] in
 theorem boundaryIdeal_subset (hGS : StarSubdivisionSetting T πb V η) (R : Subalgebra k K) : πb R ⊆ R := hGS.sub R
 
 theorem boundaryIdeal_eq_spanIn_of_le (hI : IdealSheafProperties k) (hGS : StarSubdivisionSetting T πb V η) {R R' : Subalgebra k K} (hR : R ∈ V) (hR' : R' ∈ V)

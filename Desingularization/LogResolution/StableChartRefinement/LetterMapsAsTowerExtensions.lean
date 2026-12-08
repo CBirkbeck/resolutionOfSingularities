@@ -78,6 +78,7 @@ theorem restrictToCenterSubring_action_eq_of_ratio_mem (D : ChartTower S TH Lt) 
   exact restrictToCenterSubring_action_eq_of_common_factor D c idx ℓ hℓ hag hCt ⟨ν, hν⟩ hT h h₁ h₂ π hπ s hs hR1 μ r₀ r₁ (fun h' => hμ (Subtype.ext h'))
     e₀ e₁ t ht ht₀ ht₁
 
+omit [IsUltrametricDist Ω] [Desingularization.LogResolution.IsPerfectPrimeField k] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem val_comp_baseInclusion : (adjoinTuple K a).val.comp (baseInclusion K a) = K.val := AlgHom.ext fun _ => rfl
 
 end LevelZeroAtlas

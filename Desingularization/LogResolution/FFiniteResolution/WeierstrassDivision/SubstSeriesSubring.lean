@@ -83,6 +83,7 @@ theorem substInl_add (hF : IsCoefficientField F₁) {ι : Type*} [Fintype ι] {a
   simp only [map_add, Subfield.coe_add, add_mul]
   exact (summable_coe_mul_prod_pow hF y hy _).tsum_add (summable_coe_mul_prod_pow hF y hy _)
 
+omit [CompleteSpace Ω] in
 theorem substInl_neg {ι : Type*} [Fintype ι] {a : ℕ} (y : ι → Ω)
     (G : MvPowerSeries (ι ⊕ Fin a) F₁) : substInl F₁ y (-G) = - substInl F₁ y G := by
   ext m
@@ -90,6 +91,7 @@ theorem substInl_neg {ι : Type*} [Fintype ι] {a : ℕ} (y : ι → Ω)
   simp only [map_neg, Subfield.coe_neg, neg_mul]
   exact tsum_neg
 
+omit [CompleteSpace Ω] in
 theorem substInl_zero {ι : Type*} [Fintype ι] {a : ℕ} (y : ι → Ω) :
     substInl F₁ y (0 : MvPowerSeries (ι ⊕ Fin a) F₁) = 0 := by
   ext m
@@ -102,6 +104,7 @@ theorem sumFinsuppEquivProdFinsupp_symm_eq_zero_iff {α β : Type*} (n : α →�
     ext <;> simp [Finsupp.sumFinsuppEquivProdFinsupp]
   rw [this, Prod.mk.injEq]
 
+omit [CompleteSpace Ω] in
 theorem substInl_one {ι : Type*} [Fintype ι] {a : ℕ} (y : ι → Ω) :
     substInl F₁ y (1 : MvPowerSeries (ι ⊕ Fin a) F₁) = 1 := by
   classical
@@ -117,6 +120,7 @@ noncomputable def renameInl {ι κ : Type*} {a : ℕ} (e : ι ≃ κ) (G : MvPow
     MvPowerSeries (κ ⊕ Fin a) F₁ :=
   fun p => G (Finsupp.equivMapDomain (Equiv.sumCongr e.symm (Equiv.refl _)) p)
 
+omit [CompleteSpace Ω] in
 theorem substInl_renameInl {ι κ : Type*} [Fintype ι] [Fintype κ] {a : ℕ} (e : ι ≃ κ) (y : ι → Ω)
     (G : MvPowerSeries (ι ⊕ Fin a) F₁) : substInl F₁ (y ∘ e.symm) (renameInl e G) = substInl F₁ y G := by
   ext m
@@ -190,6 +194,7 @@ theorem substInl_mulDisjointInl (hF : IsCoefficientField F₁) {ι ι' : Type*} 
   · exact fun q => summable_norm_coe_mul_prod_pow hF y' hy' _
   · rfl
 
+omit [CompleteSpace Ω] in
 theorem norm_sum_elim_lt_one {ι ι' : Type*} (y : ι → Ω) (y' : ι' → Ω) (hy : ∀ i, ‖y i‖ < 1) (hy' : ∀ i, ‖y' i‖ < 1) :
     ∀ j, ‖Sum.elim y y' j‖ < 1 := by
   rintro (i | i)
@@ -319,6 +324,7 @@ theorem memSubstSeries_mul (hF : IsCoefficientField F₁) {a : ℕ} {f g : MvPow
   obtain ⟨d, g', hg', rfl⟩ := hg
   exact ⟨c * d, f' * g', memIntegralSubstSeries_mul hF hf' hg', by rw [smul_mul_smul_comm]⟩
 
+omit [CompleteSpace Ω] in
 theorem memSubstSeries_neg {a : ℕ} {f : MvPowerSeries (Fin a) Ω} (hf : MemSubstSeries F₁ f) : MemSubstSeries F₁ (-f) := by
   obtain ⟨c, f', hf', rfl⟩ := hf
   exact ⟨-c, f', hf', by rw [neg_smul]⟩
@@ -480,12 +486,14 @@ theorem taylorShift_substInl [IsUltrametricDist Ω] (hF : IsCoefficientField F�
   rw [hFs.tsum_prod]
   exact Summable.tsum_comm (f := fun k n => F (k, n)) hFs
 
+omit [CompleteSpace Ω] in
 theorem taylorShift_smul {a : ℕ} (z : Fin a → Ω) (c : Ω) (h : MvPowerSeries (Fin a) Ω) : taylorShift z (c • h) = c • taylorShift z h := by
   refine MvPowerSeries.ext fun m => ?_
   rw [MvPowerSeries.coeff_smul, coeff_taylorShift, coeff_taylorShift, ← tsum_mul_left]
   refine tsum_congr fun n => ?_
   rw [MvPowerSeries.coeff_smul, mul_assoc]
 
+omit [CompleteSpace Ω] in
 theorem exists_nonneg_bound_norm_coeff_of_memSubstSeries (hF : IsCoefficientField F₁) {a : ℕ} {f : MvPowerSeries (Fin a) Ω} (hf : MemSubstSeries F₁ f) :
     ∃ K, 0 ≤ K ∧ ∀ p, ‖MvPowerSeries.coeff p f‖ ≤ K := by
   obtain ⟨c, g, ⟨k, y, G, hy, rfl⟩, rfl⟩ := hf
@@ -627,11 +635,13 @@ theorem norm_pow_sub_pow_le_norm_sub_of_norm_le_one {x x' : Ω} (hx : ‖x‖ �
 variable (F : Subfield Ω) (hF : ∀ c ∈ F, c ≠ 0 → ‖c‖ = 1)
 include hF
 
+omit [IsUltrametricDist Ω] in
 theorem norm_coe_coeff_le_one (r : F[X]) (i : ℕ) : ‖((r.coeff i : F) : Ω)‖ ≤ 1 := by
   by_cases h : ((r.coeff i : F) : Ω) = 0
   · rw [h, norm_zero]; exact zero_le_one
   · exact (hF _ (r.coeff i).2 h).le
 
+omit [IsUltrametricDist Ω] in
 theorem aeval_eq_sum_range_coeff (x : Ω) (r : F[X]) :
     aeval x r = ∑ i ∈ Finset.range (r.natDegree + 1), ((r.coeff i : F) : Ω) * x ^ i := by
   rw [aeval_eq_sum_range]
@@ -652,6 +662,7 @@ theorem norm_aeval_sub_aeval_le {x x' : Ω} (hx : ‖x‖ ≤ 1) (hx' : ‖x'‖
         mul_le_mul (norm_coe_coeff_le_one F hF r i) (norm_pow_sub_pow_le_norm_sub_of_norm_le_one hx hx' i) (norm_nonneg _) zero_le_one
     _ = _ := one_mul _
 
+omit [IsUltrametricDist Ω] in
 theorem one_le_norm_prod_sub (y : Ω) (s : Multiset Ω) (h : ∀ α ∈ s, 1 ≤ ‖y - α‖) :
     1 ≤ ‖(s.map (fun a => y - a)).prod‖ := by
   induction s using Multiset.induction_on with
@@ -662,6 +673,7 @@ theorem one_le_norm_prod_sub (y : Ω) (s : Multiset Ω) (h : ∀ α ∈ s, 1 ≤
     have hs := ih (fun b hb => h b (Multiset.mem_cons_of_mem hb))
     exact one_le_mul_of_one_le_of_one_le ha hs
 
+omit [IsUltrametricDist Ω] in
 theorem exists_monic_norm_aeval_eq (x : Ω) {r : F[X]} (hr : r ≠ 0) :
     ∃ M : F[X], M.Monic ∧ M.natDegree = r.natDegree ∧ ‖aeval x r‖ = ‖aeval x M‖ := by
   refine ⟨r * C (leadingCoeff r)⁻¹, monic_mul_leadingCoeff_inv hr, ?_, ?_⟩
@@ -676,6 +688,7 @@ theorem exists_monic_norm_aeval_eq (x : Ω) {r : F[X]} (hr : r ≠ 0) :
       rw [hn, inv_one]
     rw [this, mul_one]
 
+omit [IsUltrametricDist Ω] in
 theorem norm_eq_one_of_mem_adjoin_of_aeval {x : Ω} (hx : ∀ r : F[X], aeval x r = 0 ∨ ‖aeval x r‖ = 1) :
     ∀ z ∈ (IntermediateField.adjoin F {x}).toSubfield, z ≠ 0 → ‖z‖ = 1 := by
   intro z hz hz0

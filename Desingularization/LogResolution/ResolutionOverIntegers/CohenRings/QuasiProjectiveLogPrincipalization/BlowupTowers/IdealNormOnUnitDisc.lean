@@ -33,6 +33,7 @@ variable {Λ K : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [FaithfulSMul Λ
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 variable {Vp : PerfectCompleteValuation p O} {m : ℕ} {t : Fin m → Λ} {j : ℕ} (F : EquivariantBoundaryVariety Λ K j) {eqv : PointSpace Λ K → Prop}
 
+omit [FaithfulSMul Λ K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.WindowHypotheses.windowHypotheses_congr {V : PointSpace Λ K} {T T' : IdealSheaf Λ K} {r₀ : ℕ} (h : ∀ R ∈ V, T R = T' R)
     (hw : WindowHypotheses (p := p) F eqv V T r₀) : WindowHypotheses (p := p) F eqv V T' r₀ := by
   obtain ⟨h1, h2, h3, h4, h5, ⟨hI, hInv, hm⟩, hr, h8⟩ := hw
@@ -49,6 +50,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   · intro R hR t ht
     exact hr R hR t (by rw [h R hR]; exact ht)
 
+omit [FaithfulSMul Λ K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.WindowHypotheses.exists_isCenter_of_le_of_dominates {V : ℕ → PointSpace Λ K} {L : ℕ}
     (hst : ∀ i < L, ∀ R ∈ V (i + 1), ∃ R₀ ∈ V i, Dominates R R₀) (Q : UntiltPoint Vp Λ K t) :
     ∀ m, m ≤ L → (∃ R ∈ V m, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsCenter Q R) → ∀ i ≤ m, ∃ R ∈ V i, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsCenter Q R := by
@@ -82,6 +84,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   obtain ⟨R, hR, hcR⟩ := hc
   exact hP.norm_pull hW hW' ho hJ ⟨R, hR, (GaussPoint.isCenter_iff_isCenteredAt hO).1 hcR⟩
 
+omit [FaithfulSMul Λ K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.WindowHypotheses.untiltIdealNorm_nonneg (W : PointSpace Λ K) (J : IdealSheaf Λ K) (Q : UntiltPoint Vp Λ K t) : 0 ≤ Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.untiltIdealNorm W J Q := by
   apply Real.sSup_nonneg
   rintro x ⟨R, -, -, f, -, rfl⟩

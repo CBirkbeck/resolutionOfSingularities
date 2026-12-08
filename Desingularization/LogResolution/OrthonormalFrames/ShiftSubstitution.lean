@@ -12,6 +12,7 @@ variable {n : ℕ} {Q : Type u} [NormedField Q] [IsUltrametricDist Q]
 noncomputable def shiftSubst (j : ℕ) (x : Fin n → Q) : Fin n → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n Q :=
   fun m => C (x m) + if j ≤ (m : ℕ) then X m else 0
 
+omit [IsUltrametricDist Q] in
 lemma isAdmissibleSubst_shiftSubst (j : ℕ) {x : Fin n → Q} {ρ : ℝ} (hρ1 : ρ ≤ 1) (hx : ∀ m, ‖x m‖ ≤ ρ) :
     Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst ρ (shiftSubst j x) := by
   classical
@@ -56,6 +57,7 @@ lemma evalTsum_comp_shiftSubst (j : ℕ) {x z : Fin n → Q} (hx : Desingulariza
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_comp (isAdmissibleSubst_shiftSubst j hρ1.le hx') hρ0 hρ1 hz' hF]
   congr 1; funext m; rw [evalTsum_shiftSubst hz]
 
+omit [CompleteSpace Q] in
 lemma norm_coeff_comp_shiftSubst_le (j : ℕ) {x : Fin n → Q} (hx : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc x) {F : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n Q} (hF : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs F)
     (I : Fin n →₀ ℕ) :
     ‖coeff I (Desingularization.NonarchimedeanAnalysis.Polydisc.comp (shiftSubst j x) F)‖ ≤ Desingularization.NonarchimedeanAnalysis.supNorm F := by
@@ -63,6 +65,7 @@ lemma norm_coeff_comp_shiftSubst_le (j : ℕ) {x : Fin n → Q} (hx : Desingular
   exact (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_comp (isAdmissibleSubst_shiftSubst j hρ1.le hρ) hρ0 hρ1.le hF) I).trans
     (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_comp_le (isAdmissibleSubst_shiftSubst j hρ1.le hρ) hρ0 hρ1.le hF)
 
+omit [IsUltrametricDist Q] [CompleteSpace Q] in
 lemma comp_shiftSubst_of_varsSubset (j : ℕ) (x : Fin n → Q) {F : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n Q}
     (hF : Desingularization.NonarchimedeanAnalysis.VarsSubset {m : Fin n | (m : ℕ) < j} F) : Desingularization.NonarchimedeanAnalysis.Polydisc.comp (shiftSubst j x) F = C (Desingularization.NonarchimedeanAnalysis.evalTsum x F) := by
   classical

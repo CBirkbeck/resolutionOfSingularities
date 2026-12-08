@@ -27,6 +27,7 @@ end
 
 variable [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_isLogRefinement_ballSup_eq (hSR : BallFamilies.StableSncRefinement k) (hC : OrderCalculus k) (hN : BirationalSubalgebras.NormalizedBlowupProperties k) (hPt : ValuativePointProperties k)
     (A : LocalizedFrame k) {Ξ : IdealSheaf k A.K} (hΞ : A.IsStable Ξ) :
     ∃ Ξ₁, A.IsStable Ξ₁ ∧ IsLogRefinement A.F Ξ Ξ₁ ∧ ∀ w ∈ A.F.tube A.space, IsLogRegularAtCenter A.F Ξ w → IsLogRegularAtCenter A.F Ξ₁ w ∧

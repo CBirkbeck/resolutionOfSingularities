@@ -7,6 +7,7 @@ namespace Desingularization.LogResolution.ExistenceOfResolution.NormalizedBlowup
 
 variable {B : Type*} [CommRing B] [IsLocalRing B] [IsNoetherianRing B]
 
+omit [IsNoetherianRing B] in
 theorem linearIndependent_cotangent_of_forall {c : ℕ} (g : Fin c → B) (hg : ∀ k, g k ∈ maximalIdeal B)
     (hind : ∀ l : Fin c → B, ∑ k, l k * g k ∈ maximalIdeal B ^ 2 → ∀ k, l k ∈ maximalIdeal B) :
     LinearIndependent (ResidueField B) (fun k => (maximalIdeal B).toCotangent ⟨g k, hg k⟩) := by

@@ -10,6 +10,7 @@ variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [Perfect
   {K : Type u} [Field K] [Algebra Λ K] [FaithfulSMul Λ K] {j : ℕ} {F : EquivariantBoundaryVariety Λ K j} {eqv : PointSpace Λ K → Prop}
   {V : PointSpace Λ K} {T : IdealSheaf Λ K} {r₀ : ℕ} {om : UntiltPointRel Vp Λ K t}
 
+omit [Desingularization.LogResolution.FFiniteCharPos κ] [FaithfulSMul Λ K] in
 theorem windowPremises_of_tiltStandingHypotheses (hS : TiltStandingHypotheses Vp red F eqv V T r₀ om om) : WindowPremises κ t Vp F :=
   ⟨hS.2.2.2.1, hS.2.1, hS.2.2.2.2.1, hS.2.2.1.1, hS.2.2.1.2, hS.2.2.2.2.2.1, hS.2.2.2.2.2.2.1⟩
 

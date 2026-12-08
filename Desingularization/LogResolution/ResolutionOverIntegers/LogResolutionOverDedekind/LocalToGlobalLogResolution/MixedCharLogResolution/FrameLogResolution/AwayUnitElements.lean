@@ -11,9 +11,11 @@ open Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModificatio
 section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem away_le_of_inv_mem {A R'' : Subalgebra k K} {f : K} (hA : A ≤ R'') (hf : f⁻¹ ∈ R'') : away A f ≤ R'' :=
   Algebra.adjoin_le (Set.union_subset hA (by intro x hx; rw [Set.mem_singleton_iff.1 hx]; exact hf))
 
+omit [FaithfulSMul k K] in
 theorem inv_smul_self {R : Subalgebra k K} {b : K} (hb0 : b ≠ 0) (hbi : b⁻¹ ∈ R) :
     (⟨b⁻¹, hbi⟩ : R) • b = 1 := by
   show b⁻¹ * b = 1

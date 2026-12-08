@@ -111,6 +111,7 @@ section
 variable {Λ : Type u} [CommRing Λ] {e m : ℕ} (s : Fin e → Λ) (t : Fin m → Λ) (D : Fin (e + m) → Derivation ℤ Λ Λ)
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 
+omit [PerfectRing O p] in
 theorem coeff_single_one_eq_derivation_of_isPolydiscMap (hF : IsPBasisPair p (Fin.append s t)) (hD : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PolydiscFrobeniusLift.IsDualToCoordinates s t D) (jT : Λ →+* WittVector p O)
     (G : Λ →+* MvPowerSeries (Fin (e + m)) (WittVector p O)) (hG : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PolydiscFrobeniusLift.IsPolydiscMap (Fin.append s t) jT G)
     (k : Fin (e + m)) (a : Λ) : coeff (Finsupp.single k 1) (G a) = jT (D k a) := by

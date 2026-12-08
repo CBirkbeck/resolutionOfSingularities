@@ -7,6 +7,7 @@ namespace Desingularization.AbsorbingWords.ContinuousExtensionToClosure
 section
 variable {F : Type*} [NormedField F] [CompleteSpace F]
 
+omit [CompleteSpace F] in
 theorem inv_mem_of_isClosed_of_norm_one_sub_lt {S : Subring F} (hS : IsClosed (S : Set F)) {x : F} (hx : x ∈ S)
     (h : ‖1 - x‖ < 1) : x⁻¹ ∈ S := by
   have h1 := hasSum_geometric_of_norm_lt_one h
@@ -18,9 +19,11 @@ variable {R : Type*} [CommRing R]
 
 def rangeClosure (j₀ : R →+* F) : Subring F := j₀.range.topologicalClosure
 
+omit [CompleteSpace F] in
 theorem mem_rangeClosure (j₀ : R →+* F) (r : R) : j₀ r ∈ rangeClosure j₀ :=
   Subring.le_topologicalClosure _ ⟨r, rfl⟩
 
+omit [CompleteSpace F] in
 theorem isClosed_rangeClosure (j₀ : R →+* F) : IsClosed (rangeClosure j₀ : Set F) :=
   Subring.isClosed_topologicalClosure _
 
@@ -47,6 +50,7 @@ theorem denseRange_toRangeClosure (j₀ : R →+* F) : DenseRange (toRangeClosur
 
 variable {j₀ j₁ : R →+* F}
 
+omit [CompleteSpace F] in
 theorem uniformContinuous_of_norm_le (h : ∀ r, ‖j₁ r‖ ≤ ‖j₀ r‖) :
     UniformContinuous (show PulledBackSource j₀ →+* F from j₁) := by
   refine (LipschitzWith.of_dist_le_mul fun a b => ?_).uniformContinuous (K := 1)

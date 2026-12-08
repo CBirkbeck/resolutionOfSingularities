@@ -45,6 +45,7 @@ lemma OrthonormalSpanningBasis.fiberAt_zero_embedding_eq_sum (hT : TaylorPropert
   refine Finset.sum_congr rfl fun l _ => ?_
   rw [fiberAtZero_mul_of_mem_levelField Y hT _ _ (O.hB s l)]
 
+omit [IsUltrametricDist P] in
 lemma coeff_restrictFiber (F : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P) (I : Desingularization.NonarchimedeanAnalysis.FrameIndex n j →₀ ℕ) :
     coeff I (restrictToFrameVariables (j := j) F) = coeff (Finsupp.mapDomain Subtype.val I) F := rfl
 

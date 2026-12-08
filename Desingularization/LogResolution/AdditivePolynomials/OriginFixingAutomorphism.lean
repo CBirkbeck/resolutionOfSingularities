@@ -47,6 +47,7 @@ theorem exists_hasBoundedCoeffs_eq_subst [CompleteSpace P] {w : Fin j → Desing
   have e : (fun m => Desingularization.NonarchimedeanAnalysis.Polydisc.comp w (σ' m)) = fun m => (X m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := funext hwσ
   rw [e, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_X_self]
 
+omit [IsUltrametricDist P] in
 theorem hasBoundedCoeffs_of_baseToAll {n : ℕ} (hj : j ≤ n) {g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hg : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (baseToAll hj g)) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g := by
   obtain ⟨C, hC⟩ := hg
   exact ⟨C, fun d => by rw [← BlockHomogeneity.coeff_mapDomain_castLE_baseToAll hj g d]; exact hC _⟩

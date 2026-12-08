@@ -15,6 +15,7 @@ noncomputable def evalAtT : (w.R)[X] →+* K' := eval₂RingHom (valuationRingTo
 
 variable {w T}
 
+omit [Algebra k K'] [IsScalarTower k K K'] in
 theorem eval_eq_aeval (P : (w.R)[X]) : evalAtT w T P = aeval T (P.map (algebraMap w.R K)) := by
   rw [aeval_def, eval₂_map]; rfl
 
@@ -26,9 +27,11 @@ theorem eval_injective (hT : Transcendental K T) : Function.Injective (evalAtT w
   have h0 : P.map (algebraMap w.R K) = 0 := h (hP.trans (map_zero _).symm)
   exact (Polynomial.map_injective _ Subtype.val_injective) (h0.trans (Polynomial.map_zero _).symm)
 
+omit [Algebra k K'] [IsScalarTower k K K'] in
 theorem eval_C (a : w.R) : evalAtT w T (C a) = algebraMap K K' (a : K) := by
   simp [evalAtT, valuationRingToField]
 
+omit [Algebra k K'] [IsScalarTower k K K'] in
 theorem eval_X : evalAtT w T X = T := by simp [evalAtT]
 
 variable [IsLocalRing w.R] {ρ : ℝ}

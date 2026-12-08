@@ -8,6 +8,7 @@ universe u
 variable {k : Type u} {Ω : Type u} [Field k] [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
   {K : IntermediateField k Ω} {N : ℕ} {a : Fin N → Ω}
 
+omit [NormedField Ω] [IsUltrametricDist Ω] in
 theorem range_fin_append {M : ℕ} (c : Fin M → Ω) : range (Fin.append a c) = range a ∪ range c := by
   ext z
   simp only [mem_range, mem_union]

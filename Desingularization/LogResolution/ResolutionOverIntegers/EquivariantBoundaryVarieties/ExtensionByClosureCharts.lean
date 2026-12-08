@@ -4,6 +4,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Submod
 universe u
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem exists_mem_forall_mem_of_finite {ι : Type u} {s : Set ι} (hs : s.Finite) {A : Subalgebra k K} (Q : ι → K → Prop) (good : K → Prop)
     (hmul : ∀ i t u, u ∈ A → Q i t → Q i (u * t)) (h1 : good 1) (hg : ∀ t u, good t → good u → good (t * u))
     (h : ∀ i ∈ s, ∃ t ∈ A, good t ∧ Q i t) : ∃ t ∈ A, good t ∧ ∀ i ∈ s, Q i t := by

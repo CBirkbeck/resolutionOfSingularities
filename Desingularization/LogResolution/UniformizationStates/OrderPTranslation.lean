@@ -77,6 +77,7 @@ lemma ordPTranslation_divDiff_boundedXDistinguished (hπ0 : π ≠ 0) (hπ : ‖
 def boundedSubstRange (p : ℕ) (a : Fin j) (π : P) : Set (BoundedSeries j P) :=
   {x | ∃ G : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs G ∧ (x : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = subst (Desingularization.LogResolution.FiberSystems.artinSchreierSubst p a π) G}
 
+omit [IsUltrametricDist P] [CompleteSpace P] [CharP P p] in
 lemma constantCoeff_artinSchreierSubst (m : Fin j) : constantCoeff (Desingularization.LogResolution.FiberSystems.artinSchreierSubst p a π m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = 0 := by
   unfold Desingularization.LogResolution.FiberSystems.artinSchreierSubst; split_ifs <;> simp [zero_pow hp.out.ne_zero]
 
@@ -117,6 +118,7 @@ section
 variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P]
   {p : ℕ} [hp : Fact p.Prime] [CharP P p] (a : Fin j) (π : P)
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma natCast_factorial_ne_zero {m : ℕ} (hm : m < p) : ((m.factorial : ℕ) : P) ≠ 0 :=
   (Desingularization.NonarchimedeanAnalysis.DividedDifferenceStructure.DividedDifferenceData.isUnit_factorial_of_lt (A := P) (p := p) hm).ne_zero
 

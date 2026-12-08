@@ -17,6 +17,7 @@ structure IntegralMatrixProductSeq (A B : ℕ → Matrix (Fin j) (Fin j) P) (c :
 
 variable {A B : ℕ → Matrix (Fin j) (Fin j) P} {c : ℝ}
 
+omit [IsUltrametricDist P] in
 lemma IntegralMatrixProductSeq.det_ne_zero (h : IntegralMatrixProductSeq A B c) (n : ℕ) : (A n).det ≠ 0 := by
   intro h0
   have := h.hdet n
@@ -42,11 +43,13 @@ lemma IntegralMatrixProductSeq.antitone_normDet (h : IntegralMatrixProductSeq A 
   rw [h.step, det_mul, norm_mul]
   exact mul_le_of_le_one_left (norm_nonneg _) (norm_det_le_one_of_isIntegralMatrix (h.intB n))
 
+omit [IsUltrametricDist P] in
 lemma IntegralMatrixProductSeq.bddBelow_range_normDet (h : IntegralMatrixProductSeq A B c) : BddBelow (Set.range (normDet A)) :=
   ⟨c, by rintro _ ⟨n, rfl⟩; exact h.hdet n⟩
 
 noncomputable def infNormDet (A : ℕ → Matrix (Fin j) (Fin j) P) : ℝ := ⨅ n, normDet A n
 
+omit [IsUltrametricDist P] in
 lemma IntegralMatrixProductSeq.le_infNormDet (h : IntegralMatrixProductSeq A B c) : c ≤ infNormDet A := le_ciInf fun n => h.hdet n
 
 lemma IntegralMatrixProductSeq.infNormDet_pos (h : IntegralMatrixProductSeq A B c) : 0 < infNormDet A := h.pos.trans_le h.le_infNormDet
@@ -66,6 +69,7 @@ lemma IntegralMatrixProductSeq.bddAbove_range_norm_vecMul_inv (h : IntegralMatri
 lemma IntegralMatrixProductSeq.norm_vecMul_inv_le_supNormVecMulInv (h : IntegralMatrixProductSeq A B c) (x : Fin j → P) (n : ℕ) : ‖x ᵥ* (A n)⁻¹‖ ≤ supNormVecMulInv A x :=
   le_ciSup (h.bddAbove_range_norm_vecMul_inv x) n
 
+omit [IsUltrametricDist P] in
 lemma IntegralMatrixProductSeq.supNormVecMulInv_le (h : IntegralMatrixProductSeq A B c) (x : Fin j → P) {R : ℝ} (hR : ∀ n, ‖x ᵥ* (A n)⁻¹‖ ≤ R) :
     supNormVecMulInv A x ≤ R :=
   ciSup_le hR

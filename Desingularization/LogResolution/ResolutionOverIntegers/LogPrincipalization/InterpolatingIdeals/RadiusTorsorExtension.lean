@@ -24,6 +24,7 @@ universe u
 section
 variable {k K : Type u} [CommRing k] [IsDomain k] [IsDiscreteValuationRing k] [CharZero k] [Field K] [Algebra k K]
 
+omit [IsDomain k] [IsDiscreteValuationRing k] [CharZero k] in
 theorem restrictLocalSeminorm_eq {K₁ K₂ : Type u} [Field K₁] [Algebra k K₁] [Field K₂] [Algebra k K₂] [Algebra K₁ K₂]
     [IsScalarTower k K₁ K₂] (w : LocalSeminorm k K₂) :
     Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.restrictToSubfield (K := K₁) w = Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricExtensionTube.restrict (K := K₁) w := rfl

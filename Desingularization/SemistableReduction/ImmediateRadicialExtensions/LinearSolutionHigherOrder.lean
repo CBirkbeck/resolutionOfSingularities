@@ -6,6 +6,7 @@ open MvPowerSeries Desingularization.NonarchimedeanAnalysis.PolydiscSeriesCompos
 
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P] {n : ℕ}
 
+omit [CompleteSpace P] in
 lemma norm_monomial_sub_le {a a' : Fin n → P} {r δ : ℝ} (hr0 : 0 ≤ r) (hδ : 0 ≤ δ) (ha : ∀ m, ‖a m‖ ≤ r)
     (ha' : ∀ m, ‖a' m‖ ≤ r) (hd : ∀ m, ‖a m - a' m‖ ≤ δ) :
     ∀ d (I : Fin n →₀ ℕ), I.degree = d + 1 → ‖Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval a I - Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval a' I‖ ≤ r ^ d * δ := by

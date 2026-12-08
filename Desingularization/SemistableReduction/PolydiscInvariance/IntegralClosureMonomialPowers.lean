@@ -27,6 +27,7 @@ theorem le_of_dominates_of_le (L : LocalAlgebraInputs k) {K : Type u} [Field K] 
 
 variable {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {ι : Type} [Fintype ι] {v : ι → B.K} {N : ι → ℕ}
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_eq_mul_monomial_of_isHomogeneous (hCubeGradingDetermined : BallFamilies.CubeGradingDetermined k) (hc : IsCube A B i v N) {x : B.K} (hx : BirationalAlgebra.IsHomogeneous B.F.G x) :
     ∃ f : A.K, ∃ e : ι → ℤ, x = i f * ∏ t, v t ^ e t := by
   obtain ⟨σ, hσ⟩ := hc.wt
@@ -46,6 +47,7 @@ theorem exists_eq_mul_monomial_of_isHomogeneous (hCubeGradingDetermined : BallFa
   obtain ⟨f, -, rfl⟩ := this
   exact ⟨f, _, rfl⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem cubeCoordinate_ne_zero (L : LocalAlgebraInputs k) (Fm : CubeTorusBallProperties k) (hc : IsCube A B i v N) (a : ι) : v a ≠ 0 :=
   (((Fm.cubeProperties A B i ι v N hc).2.2.2.2.2.1 a).2 ⊤ (L.var.top B.F.var)).2.1
 

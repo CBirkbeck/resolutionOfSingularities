@@ -12,6 +12,7 @@ namespace PushedInductionDatum
 namespace AppendSingle
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 
+omit [IsUltrametricDist Ω] in
 theorem range_append_single (u : Ω) {m : ℕ} (b : Fin m → Ω) :
     Set.range (Fin.append ![u] b) = insert u (Set.range b) := by
   rw [ApproximableElements.range_append, Matrix.range_cons_empty, Set.singleton_union]

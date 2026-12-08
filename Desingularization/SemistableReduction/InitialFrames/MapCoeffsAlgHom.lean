@@ -55,10 +55,12 @@ lemma dependsOnlyOn_map (g : P ≃ₐ[k] P) {S : Set σ} {f : MvPowerSeries σ P
 
 variable [IsUltrametricDist P]
 
+omit [IsUltrametricDist P] in
 lemma supNorm_map_of_isometry (g : P ≃ₐ[k] P) (hg : ∀ x, ‖g x‖ = ‖x‖) (F : MvPowerSeries σ P) :
     Desingularization.NonarchimedeanAnalysis.supNorm (MvPowerSeries.map (g : P →+* P) F) = Desingularization.NonarchimedeanAnalysis.supNorm F := by
   unfold Desingularization.NonarchimedeanAnalysis.supNorm; congr 1; funext I; rw [coeff_map]; exact hg _
 
+omit [IsUltrametricDist P] in
 lemma map_algHomId (F : MvPowerSeries σ P) : MvPowerSeries.map ((AlgHom.id k P : P →ₐ[k] P) : P →+* P) F = F := by
   ext I; simp [coeff_map]
 

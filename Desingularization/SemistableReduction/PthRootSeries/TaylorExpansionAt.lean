@@ -71,11 +71,13 @@ theorem boundedCoeffs_taylorExpansionAt {c : P} (hc : ‖c‖ ≤ 1) {f : PowerS
   refine ⟨max B 0, fun i => norm_coeff_taylorExpansionAt_le hc (le_max_right _ _) fun l => ?_⟩
   rw [one_pow, mul_one]; exact (hB _).trans (le_max_left _ _)
 
+omit [IsUltrametricDist P] in
 theorem taylorExpansionAt_zero (f : PowerSeries P) : taylorExpansionAt 0 f = f := by
   ext m
   rw [taylorExpansionAt, coeff_mk, tsum_eq_single 0 (fun l hl => by simp [zero_pow hl])]
   simp
 
+omit [IsUltrametricDist P] in
 theorem taylorExpansionAt_C (c a : P) : taylorExpansionAt c (C a) = C a := by
   ext m
   rw [taylorExpansionAt, coeff_mk, tsum_eq_single 0 (fun l hl => by
@@ -110,6 +112,7 @@ section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P] (p : ℕ)
   [hp : Fact p.Prime] [CharP P p]
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 theorem natCast_pow_char (n : ℕ) : ((n : P)) ^ p = n := by
   have := map_natCast (frobenius P p) n; rwa [frobenius_def] at this
 

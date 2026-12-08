@@ -8,6 +8,7 @@ namespace Desingularization.SemistableReduction.UniversalPolydiscs.NewtonIterati
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P]
 
+omit [IsUltrametricDist P] in
 lemma norm_multiset_prod_le_pow {ι : Type*} (b : ι → P) {ρ : ℝ} (hρ : 0 ≤ ρ) (hb : ∀ i, ‖b i‖ ≤ ρ)
     (s : Multiset ι) : ‖(s.map b).prod‖ ≤ ρ ^ Multiset.card s := by
   induction s using Multiset.induction_on with

@@ -35,6 +35,7 @@ lemma isTrivialOn_primeSubfield : Desingularization.LogResolution.Henselization.
 
 variable {Ω} {N : Type u} [NormedField N]
 
+omit [Fact (Nat.Prime p)] [IsUltrametricDist Ω] [CharP Ω p] in
 lemma pow_char_pow_add_mem {K' : Subfield Ω} {x : Ω} {e : ℕ} (h : x ^ (p ^ e) ∈ K') (d : ℕ) :
     x ^ (p ^ (e + d)) ∈ K' := by
   rw [pow_add, pow_mul]; exact K'.pow_mem h _

@@ -14,6 +14,7 @@ theorem monomialChar_ofAdd (Rb : Type u) [CommRing Rb] [Algebra (AddMonoidAlgebr
   simp only [FlatRelativelyPerfectRecognition.monomialChar, MonoidHom.coe_comp, Function.comp_apply, AddMonoidAlgebra.of_apply, toAdd_ofAdd]; rfl
 
 set_option maxHeartbeats 800000 in
+omit [IsLocalRing O] in
 theorem exists_surjective_localization_quotient_nonzeroMonomialIdeal (χ : Multiplicative Q →* O) (α : Q) (hα0 : α ≠ 0)
     (Rb : Type u) [CommRing Rb] [Algebra (AddMonoidAlgebra κ Q) Rb]
     (J : Ideal O) [IsLocalRing (O ⧸ J)] (hJ : J ≤ Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FlatToricModelOfRegularQuotient.nonzeroMonomialIdeal χ) (Φ : Rb →+* O ⧸ J)

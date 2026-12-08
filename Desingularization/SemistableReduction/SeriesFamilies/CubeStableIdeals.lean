@@ -7,6 +7,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem cubeStableIdealsPullback (hCubePointLiesOverUniquePoint : CubePointLiesOverUniquePoint k) (hQP : CubePullbackIdeals k) (hF : PresentationChainWordProperties k) (hK : CoeffPreservationProperties k) (hB : SubalgebraSpectrumProperties k) (hId : CoherentIdealProperties k)
     (hIc : IntegralClosureProperties k) : CubeStableIdealsPullback k := by
   intro A B i ι _ v N hc

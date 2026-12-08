@@ -13,9 +13,11 @@ variable {κ : Type*} [CommRing κ] {σ : Type*} {M : Type*} [AddCommGroup M] [D
 noncomputable def weightCoaction : MvPolynomial σ κ →+* AddMonoidAlgebra (MvPolynomial σ κ) M :=
   (aeval fun i => (single (w i) (X i) : AddMonoidAlgebra (MvPolynomial σ κ) M)).toRingHom
 
+omit [DecidableEq M] in
 theorem weightCoaction_C (c : κ) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WeightGradingCoaction.weightCoaction w (C c : MvPolynomial σ κ) = single 0 (C c) := by
   simp [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WeightGradingCoaction.weightCoaction, AddMonoidAlgebra.coe_algebraMap, MvPolynomial.algebraMap_eq]
 
+omit [DecidableEq M] in
 theorem weightCoaction_X (i : σ) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WeightGradingCoaction.weightCoaction w (X i : MvPolynomial σ κ) = single (w i) (X i) := by
   simp [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WeightGradingCoaction.weightCoaction, aeval_X]
 

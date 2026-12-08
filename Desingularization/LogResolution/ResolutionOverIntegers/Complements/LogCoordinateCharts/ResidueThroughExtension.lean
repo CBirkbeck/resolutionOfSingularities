@@ -6,6 +6,7 @@ universe u
 
 variable {Λ : Type u} [CommRing Λ] [IsNoetherianRing Λ] {D : DivisorData Λ} (P : DivisorPoint D)
 
+omit [IsNoetherianRing Λ] in
 theorem algebraMap_mem_fiberPoint {h : D.H.K} (hh : h ∈ D.xm.η) : algebraMap D.H.K D.Hp.K h ∈ P.ξ := by
   rw [← P.ξover] at hh
   exact hh

@@ -7,6 +7,7 @@ namespace Desingularization.LogResolution.DeckTransformations.SeparatingRelation
 section
 variable {K P Q : Type u} [Field K] [Field P] [Field Q]
 
+omit [Field K] in
 theorem sum_map_mul_eq_zero_of_span_relations (η : K → P) (i : P →+* Q) (ψ : K → Q) (K' B : Set P)
     (hrel : ∀ (r' : ℕ) (g : Fin r' → K) (c : Fin r' → P), (∀ s, c s ∈ K') → ∑ s, c s * η (g s) = 0 →
       ∃ (e : ℕ) (a : Fin e → P) (d : Fin e → Fin r' → P), (∀ l, a l ∈ K') ∧

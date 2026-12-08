@@ -9,9 +9,11 @@ section
 variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [Algebra k P]
   [IsUltrametricDist P] {p n j : ℕ} {ι : K →ₐ[k] P} {t : Fin n → K}
 
+omit [IsUltrametricDist P] in
 lemma charP_of_algebra [CharP k p] : CharP P p :=
   charP_of_injective_algebraMap (algebraMap k P).injective p
 
+omit [IsUltrametricDist P] in
 lemma isMaximalValuedField_of_isLargeValuedField (h : Desingularization.NonarchimedeanAnalysis.IsLargeValuedField k P) : IsMaximalValuedField P := ⟨h.ac, h.sph, h.onto⟩
 
 theorem setOf_sameBetaValues_finite [CharP k p] (hT : TowerProperties.{u} p) (hb : Desingularization.NonarchimedeanAnalysis.IsLargeValuedField k P) (S : TangentModelData p ι t j) (hj : j ≤ n)

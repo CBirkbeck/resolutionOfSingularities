@@ -32,6 +32,7 @@ theorem span_range_coordinates_eq_maximalIdeal : Ideal.span (Set.range d.regular
 
 def residueRingHom : d.R →+* d.residuePoint := restrictResidueMap h.ρ d.hRO
 
+omit [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) K] [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem residueHom_surjective : Function.Surjective d.residueRingHom := restrictResidueMap_surjective h.ρ d.hRO
 
 theorem ker_residueHom_eq_span : RingHom.ker d.residueRingHom = Ideal.span {d.regularParameters (Sum.inl d.i)} := ker_restrictResidueMap_eq_span h d.hRO d.C d.hS d.i d.hiff

@@ -8,6 +8,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k] {K : Type u} [Field K] [Algebra k K] {j : ℕ} {F : TorusVarietyWithBoundary k K j}
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isPoint_of_mem (L : CommutativeAlgebraHypotheses k) {s : IdealSheaf k K} (hs : F.IsAdmissibleIdeal F.X s) {R : Subalgebra k K} (hR : R ∈ normalizedBlowup F.X s) :
     BirationalSubalgebras.IsPoint R := by
   obtain ⟨⟨S, -, -, hch, e⟩, -⟩ := (L.localResolutionHypotheses.nv K j F F.X s F.var F.inv hs.1 hs.2.1).1
@@ -22,12 +23,14 @@ theorem exists_isLogTaylorTranslation (L : CommutativeAlgebraHypotheses k) {s : 
   obtain ⟨τ, h0, hT, hR'⟩ := (L.taylorPt K (pullback F.X F.π) R (isPoint_of_mem L hs hR) c).1 1
   exact ⟨τ, h0, hT, hR' (one_mem _)⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem mem_and_toFun_le_idealNorm_of_mem_pullback (H : LocalResolutionHypotheses k) {R₀ R : Subalgebra k K} {w : SeminormPoint k K} (C : HasUniqueCenter F w R₀) {s J : IdealSheaf k K}
     (hcn : IsCenterOnBlowup F s w R) (hJ : F.IsAdmissibleIdeal F.X J) : ∀ f ∈ pullback F.X J R, f ∈ R ∧ w.v f ≤ idealNorm F.X J w := by
   obtain ⟨-, p, m⟩ := C.exists_eq_idealNorm_and_pos_and_le H hJ
   rw [C.pullback_eq_span hcn.2 (C.le_of_isCenterInBlowup hcn)]
   exact mem_and_toFun_le_of_mem_span hcn.2 (fun x hx => C.le_of_isCenterInBlowup hcn (ideal_subset F.inv hJ.1 C.mem hx)) p.le m
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_mem_pullback_toFun_eq_idealNorm (H : LocalResolutionHypotheses k) {R₀ R : Subalgebra k K} {w : SeminormPoint k K} (C : HasUniqueCenter F w R₀) {s J : IdealSheaf k K}
     (hcn : IsCenterOnBlowup F s w R) (hJ : F.IsAdmissibleIdeal F.X J) : ∃ f ∈ pullback F.X J R, w.v f = idealNorm F.X J w := by
   obtain ⟨⟨f, hf, e⟩, -, -⟩ := C.exists_eq_idealNorm_and_pos_and_le H hJ

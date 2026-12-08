@@ -24,6 +24,7 @@ theorem evalTsum_mem_of_isClosed {σ : Type} [LinearOrder σ] [Finite σ] {E : T
 
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k] (p : ℕ) [Fact p.Prime]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem startAnchorExists_of_forallOrthonormal [CharP k p] (hA : FlowMovesApproxHomBounded k p) (hO : Desingularization.LogResolution.DeckTransformations.ForallOrthonormal k p) : StartAnchorExists k p := by
   classical
   intro K P _ _ _ _ _ v G η n t s e' j hj hη hFr hsj Y hs he hkap F Δ hW W Z

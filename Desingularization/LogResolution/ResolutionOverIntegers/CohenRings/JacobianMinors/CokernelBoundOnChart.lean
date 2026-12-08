@@ -29,6 +29,7 @@ section
 
 variable {Λ K : Type u} [CommRing Λ] [Field K] [Algebra Λ K] {p : ℕ} [Fact p.Prime]
 
+omit [Fact (Nat.Prime p)] in
 theorem toQuotient_prod_coordinate_pow {π : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IdealSheaf Λ K} {U : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.PointSpace Λ K} (ch : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ZariskiChart p π U) :
     ch.fch.ι (∏ i, ch.xA i ^ ch.C.α i) = Ideal.Quotient.mk (Ideal.span {ch.C.definingEquation p}) ch.C.monomial := by
   classical

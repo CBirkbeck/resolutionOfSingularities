@@ -97,6 +97,7 @@ lemma eq_single_of_degree_one {I : Fin m →₀ ℕ} (hI : I.degree = 1) : ∃ c
   rw [Finsupp.degree_eq_zero_iff, tsub_eq_zero_iff_le] at hdeg
   exact le_antisymm hdeg hle
 
+omit [IsUltrametricDist P] in
 lemma monomialSubst_single (c : Fin m) : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst τ (Finsupp.single c 1) = τ c := by
   simp [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst, Finsupp.prod_single_index]
 

@@ -22,6 +22,7 @@ variable [CompleteSpace Ω] [IsAlgClosed Ω]
 section
 variable (Z : GaussExtension Y)
 
+omit [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem isGivenByPresentedFunction_add {x y : extensionField Z} (hx : IsGivenByPresentedFunction Z x) (hy : IsGivenByPresentedFunction Z y) : IsGivenByPresentedFunction Z (x + y) := by
   obtain ⟨f, ⟨a₁, hf⟩, hf1, hf2⟩ := hx
   obtain ⟨g, ⟨a₂, hg⟩, hg1, hg2⟩ := hy
@@ -29,6 +30,7 @@ theorem isGivenByPresentedFunction_add {x y : extensionField Z} (hx : IsGivenByP
   · rw [map_add, hf1 j c ϑ h, hg1 j c ϑ h]
   · rw [map_add, hf2, hg2]
 
+omit [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem isGivenByPresentedFunction_mul {x y : extensionField Z} (hx : IsGivenByPresentedFunction Z x) (hy : IsGivenByPresentedFunction Z y) : IsGivenByPresentedFunction Z (x * y) := by
   obtain ⟨f, ⟨a₁, hf⟩, hf1, hf2⟩ := hx
   obtain ⟨g, ⟨a₂, hg⟩, hg1, hg2⟩ := hy
@@ -36,12 +38,14 @@ theorem isGivenByPresentedFunction_mul {x y : extensionField Z} (hx : IsGivenByP
   · rw [map_mul, hf1 j c ϑ h, hg1 j c ϑ h]
   · rw [map_mul, hf2, hg2]
 
+omit [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem isGivenByPresentedFunction_neg {x : extensionField Z} (hx : IsGivenByPresentedFunction Z x) : IsGivenByPresentedFunction Z (-x) := by
   obtain ⟨f, ⟨a₁, hf⟩, hf1, hf2⟩ := hx
   refine ⟨fun π => - f π, ⟨_, IsPresentedFunction.neg hf⟩, fun j c ϑ h => ?_, ?_⟩
   · rw [map_neg, hf1 j c ϑ h]
   · rw [map_neg, hf2]
 
+omit [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem isGivenByPresentedFunction_of_integer (r : (extensionValuation Z).integer) (hϑ : ∀ j c ϑ, IsSpecialisationAt Z j c ϑ → ϑ (r : extensionField Z) = ((r : extensionField Z) : Ω))
     (hQ : Z.Qb (r : extensionField Z) = ((r : extensionField Z) : Ω)) : IsGivenByPresentedFunction Z (r : extensionField Z) := by
   refine ⟨fun π => π (C r), ⟨_, IsPresentedFunction.const (C r)⟩, fun j c ϑ h => ?_, ?_⟩

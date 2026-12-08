@@ -8,6 +8,7 @@ open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.Non
 
 variable {P : Type u} [NormedField P] [IsUltrametricDist P]
 
+omit [IsUltrametricDist P] in
 lemma norm_finsuppProd_pow_le_one {M : ℕ} {x : Fin M → P} (hx : ∀ a, ‖x a‖ ≤ 1) (I : Fin M →₀ ℕ) :
     ‖I.prod fun a e => x a ^ e‖ ≤ 1 := by
   rw [Finsupp.prod, norm_prod]

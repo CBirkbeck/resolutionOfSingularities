@@ -16,6 +16,7 @@ theorem mul_le_one_of_le_inv {ρ x : ℝ≥0} (h0 : x ≠ 0) (h : ρ ≤ x⁻¹)
 theorem mem_centerRing_of_isAdaptedMonomial {K : IntermediateField k Ω} {C : ValuationChart (normValuation Ω) K} {ψ : Ω} (h : C.IsAdaptedMonomial ψ) (h1 : ‖ψ‖₊ ≤ 1) :
     ψ ∈ C.R := h.2.1 h1
 
+omit [IsUltrametricDist Ω] in
 theorem nnnorm_div_le_one_of_lt {x y : Ω} (h : ‖x‖₊ < ‖y‖₊) : ‖x / y‖₊ ≤ 1 := by
   rw [nnNorm_div]
   exact div_le_one_of_le₀ h.le zero_le

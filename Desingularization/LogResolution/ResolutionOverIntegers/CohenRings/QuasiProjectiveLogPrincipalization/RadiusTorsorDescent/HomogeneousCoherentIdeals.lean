@@ -82,15 +82,19 @@ abbrev _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBa
 
 variable {G}
 
+omit [IsLocalRing k] [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.LogBlowupTube.HomogeneousCoherentIdeals.isHomogeneousCoherent_idealMul {I J : IdealSheaf k L} (hI : IsHomogeneousCoherent G Y I) (hJ : IsHomogeneousCoherent G Y J) : IsHomogeneousCoherent G Y (idealMul I J) :=
   ⟨((Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.ToricExtension.idealSheafProperties k).ops hI.1 hJ.1).1, ((Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.ToricExtension.idealSheafProperties k).ops_inv hI.1 hI.2 hJ.2).1⟩
 
+omit [IsLocalRing k] [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.LogBlowupTube.HomogeneousCoherentIdeals.isHomogeneousCoherent_idealAdd {I J : IdealSheaf k L} (hI : IsHomogeneousCoherent G Y I) (hJ : IsHomogeneousCoherent G Y J) : IsHomogeneousCoherent G Y (idealAdd I J) :=
   ⟨((Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.ToricExtension.idealSheafProperties k).ops hI.1 hJ.1).2.1, ((Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.ToricExtension.idealSheafProperties k).ops_inv hI.1 hI.2 hJ.2).2.1⟩
 
+omit [IsLocalRing k] [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.LogBlowupTube.HomogeneousCoherentIdeals.isHomogeneousCoherent_idealPow {I : IdealSheaf k L} (hI : IsHomogeneousCoherent G Y I) (n : ℕ) : IsHomogeneousCoherent G Y (idealPow I n) :=
   ⟨((Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.ToricExtension.idealSheafProperties k).ops hI.1 hI.1).2.2.1 n, ((Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.ToricExtension.idealSheafProperties k).ops_inv hI.1 hI.2 hI.2).2.2.1 n⟩
 
+omit [IsLocalRing k] [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.LogBlowupTube.HomogeneousCoherentIdeals.isHomogeneousCoherent_unitIdeal {I : IdealSheaf k L} (hI : IsHomogeneousCoherent G Y I) : IsHomogeneousCoherent G Y unitIdeal :=
   ⟨((Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.ToricExtension.idealSheafProperties k).ops hI.1 hI.1).2.2.2.2, ((Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.ToricExtension.idealSheafProperties k).ops_inv hI.1 hI.2 hI.2).2.2.2.2⟩
 
@@ -113,9 +117,11 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   obtain ⟨l1, l2⟩ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.LambdaIdeal.lambdaIdeal_isCoherent_and_invariant D hover
   exact ⟨⟨l1, l2⟩, h1, h3 D.X2.F.G D.X2.F.inv hinv D.X2.F.πinv⟩
 
+omit [IsDomain k] [IsLocalRing k] [IsNoetherianRing k] [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] [FaithfulSMul k D.K₂] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.LogBlowupTube.HomogeneousCoherentIdeals.dominates_trans {R' R R₀ : Subalgebra k D.K₂} (hd : Dominates R' R) (hd0 : Dominates R R₀) : Dominates R' R₀ :=
   ⟨hd0.1.trans hd.1, fun _ hx => hd.2 (hd0.2 hx)⟩
 
+omit [Fact (BoundaryContainsParameters B.F tt)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.LogBlowupTube.HomogeneousCoherentIdeals.exists_monomialIdeal_normalizedBlowup_principalizes_levelIdeals [Fact (BoundaryContainsParameters D.X2.F tt)] (hLR : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogRegularToricCharts.ExistsSncLogResolution k tt) {V₀ W₀ : PointSpace k D.K₂} (hW₀ : D.X2.F.IsBlowupModel W₀) (hV₀W : IsOpenSubspace V₀ W₀)
     (hne : V₀.Nonempty) (hsnc : ∀ R ∈ V₀, IsStrictNormalCrossingsPrincipal (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.CubeTorsorLogResolution.boundaryIdeal D) R) (hinv : D.X2.F.G.IsCoveredByHomogeneousCharts V₀) :
     ∃ mm : IdealSheaf k D.K₂, IsCoherentIdeal V₀ mm ∧ D.X2.F.G.IsHomogeneousIdeal V₀ mm ∧ (∀ R ∈ V₀, IsMonomialIdealAt (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.CubeTorsorLogResolution.boundaryIdeal D) mm R) ∧

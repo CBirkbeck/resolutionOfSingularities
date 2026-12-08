@@ -18,6 +18,7 @@ variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [Perfect
 namespace CorrespondenceIffNearTeichmullerLift
 open  Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.CorrespondenceIffNearTeichmullerLift
 
+omit [CharP O p] [PerfectRing O p] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.CorrespondenceIffNearTeichmullerLift.natCast_mem_of_definingEquation_mem_of_monomial_mem {n : ℕ} {S : Type w} [CommRing S] (C : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S)
     (j : S →+* WittVector p O) (J : Ideal (WittVector p O))
     (hξ : j (C.definingEquation p) ∈ J) (hx : j C.monomial ∈ J) : (p : WittVector p O) ∈ J := by
@@ -26,6 +27,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   rw [e]
   exact J.add_mem hξ (J.mul_mem_right _ hx)
 
+omit [CharP O p] [PerfectRing O p] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.CorrespondenceIffNearTeichmullerLift.mk_mem_span_of_mem_span_pair (ξ a x : WittVector p O) (h : x ∈ Ideal.span ({a, ξ} : Set (WittVector p O))) :
     Ideal.Quotient.mk (Ideal.span {ξ}) x ∈ Ideal.span {Ideal.Quotient.mk (Ideal.span {ξ}) a} := by
   obtain ⟨c, d, hcd⟩ := Ideal.mem_span_pair.1 h
@@ -33,6 +35,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   rw [← hcd, map_add, map_mul, map_mul, Ideal.Quotient.eq_zero_iff_mem.2 (Ideal.mem_span_singleton_self ξ),
     mul_zero, add_zero]
 
+omit [CharP O p] [PerfectRing O p] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.CorrespondenceIffNearTeichmullerLift.mem_span_pair_of_mk_mem_span (ξ a x : WittVector p O)
     (h : Ideal.Quotient.mk (Ideal.span {ξ}) x ∈ Ideal.span {Ideal.Quotient.mk (Ideal.span {ξ}) a}) :
     x ∈ Ideal.span ({a, ξ} : Set (WittVector p O)) := by

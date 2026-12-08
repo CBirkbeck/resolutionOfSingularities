@@ -12,6 +12,7 @@ variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos 
 section
 variable {K : Type u} [Field K] [Algebra k K]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem mem_spanIn_singleton_iff {R : Subalgebra k K} {m f : K} : f ∈ spanIn R {m} ↔ ∃ r ∈ R, f = r * m := by
   unfold spanIn
   rw [SetLike.mem_coe, Submodule.mem_span_singleton]
@@ -54,6 +55,7 @@ theorem pow_mem_monomials {π : IdealSheaf k K} {R : Subalgebra k K} {a : K} (ha
     rw [pow_succ]
     exact mul_mem_monomials (pow_mem_monomials ha (n + 1) (Nat.succ_pos _)) ha
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem pullback_congr {X : BirationalSpace k K} {I J : IdealSheaf k K} (h : ∀ R ∈ X, I R = J R) (S : Subalgebra k K) :
     pullback X I S = pullback X J S := by
   unfold pullback
@@ -69,6 +71,7 @@ theorem pullback_eq_spanIn_singleton (L : CommutativeAlgebraHypotheses k) {X : B
     (hR : R ∈ X) (hJ : J R = spanIn R {p}) (hS : BirationalSubalgebras.IsLocalSubalgebra S) (hSR : Dominates S R) : pullback X J S = spanIn S {p} := by
   rw [L.idls.pull_at hX hR hS hSR, hJ, spanIn_spanIn_of_le hSR.1]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem mem_pullback_of_dominates {X : BirationalSpace k K} {J : IdealSheaf k K} {R S : Subalgebra k K} (hR : R ∈ X) (hSR : Dominates S R) {f : K}
     (hf : f ∈ J R) : f ∈ pullback X J S :=
   Submodule.subset_span ⟨R, hR, hSR, hf⟩

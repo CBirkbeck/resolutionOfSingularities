@@ -31,6 +31,7 @@ section
 variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P]
   {O : Subalgebra P (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)} (hO : ∀ f, f ∈ O ↔ Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f)
 
+omit [IsUltrametricDist P] in
 lemma constantCoeff_jacobianDet (σ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :
     constantCoeff (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian σ) = Matrix.det (Matrix.of fun a b => coeff (Finsupp.single b 1) (σ a)) := by
   rw [Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian, RingHom.map_det]

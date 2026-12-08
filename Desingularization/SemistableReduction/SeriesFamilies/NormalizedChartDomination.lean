@@ -18,6 +18,7 @@ end
 
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem ne_zero_of_isOneVariableCube {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {μ : B.K} {N : ℕ} (hc : IsOneVariableCube A B i μ N) : μ ≠ 0 := by
   intro h
   have ht : Transcendental i.fieldRange μ := hc.indep.transcendental ()

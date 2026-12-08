@@ -12,6 +12,7 @@ noncomputable def equivFractionChart : D ≃ₐ[Λ] fractionChart Λ D :=
 
 variable {Λ D}
 
+omit [IsDomain D] in
 @[simp] theorem coe_equivFractionChart (d : D) : ((equivFractionChart Λ D d : fractionChart Λ D) : FractionRing D) = algebraMap D (FractionRing D) d := rfl
 
 theorem isIntegrallyClosed_of_isRegularLocalRing_localization (h : ∀ (Q : Ideal D) [Q.IsPrime], IsRegularLocalRing (Localization.AtPrime Q)) :

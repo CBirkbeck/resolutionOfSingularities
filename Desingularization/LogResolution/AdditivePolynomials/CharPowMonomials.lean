@@ -54,6 +54,7 @@ end
 section
 variable {σ : Type*} [Fintype σ] [DecidableEq σ] {R : Type*} [CommRing R]
 
+omit [Fintype σ] [DecidableEq σ] in
 lemma prod_monomial {ι : Type*} (s : Finset ι) (f : ι → σ →₀ ℕ) (a : ι → R) :
     ∏ i ∈ s, (monomial (f i) (a i) : MvPowerSeries σ R) = monomial (∑ i ∈ s, f i) (∏ i ∈ s, a i) := by
   classical
@@ -71,6 +72,7 @@ lemma monomial_one_eq_prod_X_pow (J : σ →₀ ℕ) : (monomial J (1 : R)) = �
   congr 1
   rw [sum_single_eq_equivFunOnFinite_symm]; ext k; simp
 
+omit [Fintype σ] [DecidableEq σ] in
 lemma X_pow_mul_C (i : σ) (m : ℕ) (a : R) :
     (X i : MvPowerSeries σ R) ^ m * C a = monomial (Finsupp.single i m) a := by
   rw [X_pow_eq, ← monomial_zero_eq_C_apply, monomial_mul_monomial, add_zero, one_mul]

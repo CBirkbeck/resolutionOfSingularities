@@ -8,6 +8,7 @@ section
 variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P]
   {p : ℕ} [hp : Fact p.Prime] [CharP P p] {τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} {a₀ : Fin j}
 
+omit [CompleteSpace P] in
 lemma coe_binomialBasis_eq_prod (S : Desingularization.NonarchimedeanAnalysis.DividedDifferenceStructure.DividedDifferenceData (BoundedSeries j P) p) (h : BoundedSeries j P) (hπS : ((S.π : BoundedSeries j P) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = C (constantCoeff (τ a₀)))
     {m : ℕ} (hm : m < p) :
     ((S.fallingBinomial h m : BoundedSeries j P) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = (∏ k ∈ Finset.range m, ((h : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) - C ((k : P) * constantCoeff (τ a₀)))) *

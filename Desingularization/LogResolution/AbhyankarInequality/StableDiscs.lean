@@ -23,6 +23,7 @@ open Desingularization.LogResolution.LocalMonomialization Desingularization.LogR
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k] {Ω : Type u} [Field Ω] [Algebra k Ω] [IsAlgClosed Ω]
   {w : Valuation Ω ℝ≥0} {p : ℕ} [Fact p.Prime] [CharP k p]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem powerApproximationOfStableDiscs_of_isTrivialOn (hw : IsTrivialOn k Ω w) : LocalMonomialization.PowerApproximationOfStableDiscs k Ω w p := by
   intro E T τ _ hτ h
   exact exists_pow_sub_lt_valDist_pow_of_forall_root_lt w p hw E T τ hτ h

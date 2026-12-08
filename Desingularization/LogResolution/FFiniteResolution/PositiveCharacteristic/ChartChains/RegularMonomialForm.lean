@@ -7,6 +7,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem regularMonomialForm_of_snc (hRS : RegularChartLogCoord k) (hMonomialDivisorEqUnitMul : LogCharts.MonomialDivisorEqUnitMulMonomial k) (hMonomialUnitExponentEqZero : LogCharts.MonomialUnitExponentEqZero k) : MonomialOfRadicalEqBoundary k := by
   intro K _ _ η C p m hp hp0 h hm hm0 hpm
   have hmon := hRS.mon C

@@ -10,9 +10,11 @@ variable {j : ℕ}
 section
 variable {E : Type u} [NormedField E] [IsUltrametricDist E]
 
+omit [IsUltrametricDist E] in
 lemma hasIntegralCoeffs_X (m : Fin j) : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (X m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j E) := fun I => by
   rw [coeff_X]; split_ifs <;> simp
 
+omit [IsUltrametricDist E] in
 lemma hasIntegralCoeffs_C {c : E} (hc : ‖c‖ ≤ 1) : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (C c : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j E) := fun I => by
   rw [coeff_C]; split_ifs <;> simp [hc]
 
@@ -23,9 +25,11 @@ lemma isIntegralNoConstant_subst {W V : Fin j → Desingularization.Nonarchimede
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_eq_subst (fun m => (hW m).2)] at h
   exact ⟨h.1, norm_le_zero_iff.1 h.2⟩
 
+omit [IsUltrametricDist E] in
 lemma artinSchreierSubst_apply_self (p : ℕ) (a : Fin j) (π : E) : artinSchreierSubst p a π a = X a ^ p - C (π ^ (p - 1)) * X a := by
   simp [artinSchreierSubst]
 
+omit [IsUltrametricDist E] in
 lemma artinSchreierSubst_apply_of_ne (p : ℕ) {a m : Fin j} (π : E) (hm : m ≠ a) : artinSchreierSubst p a π m = X m := by
   simp [artinSchreierSubst, hm]
 
@@ -39,6 +43,7 @@ lemma isIntegralNoConstant_artinSchreierSubst {p : ℕ} (hp : 1 ≤ p) (a : Fin 
     · simp [zero_pow (by omega : p ≠ 0)]
   · rw [artinSchreierSubst_apply_of_ne p π hm]; exact ⟨hasIntegralCoeffs_X m, by simp⟩
 
+omit [IsUltrametricDist E] in
 lemma isIntegralNoConstant_of_isAutFixingOrigin {v : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j E} (hv : IsAutFixingOrigin v) : IsIntegralNoConstant v := fun m => ⟨(hv.1.1 m).1, hv.2 m⟩
 
 theorem isIntegralNoConstant_of_isArtinSchreierTower {p : ℕ} (hp : 1 ≤ p) {r : ℕ} {W : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j E} (h : IsArtinSchreierTower p r W) : IsIntegralNoConstant W := by
@@ -46,6 +51,7 @@ theorem isIntegralNoConstant_of_isArtinSchreierTower {p : ℕ} (hp : 1 ≤ p) {r
   | base v hv => exact isIntegralNoConstant_of_isAutFixingOrigin hv
   | step r w a π v _ _ hπ1 hv ih => exact isIntegralNoConstant_subst ih (isIntegralNoConstant_subst (isIntegralNoConstant_artinSchreierSubst hp a hπ1.le) (isIntegralNoConstant_of_isAutFixingOrigin hv))
 
+omit [IsUltrametricDist E] in
 lemma evalTsum_zero (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j E) : Desingularization.NonarchimedeanAnalysis.evalTsum (0 : Fin j → E) f = constantCoeff f := by
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_eq, tsum_eq_single 0]
   · rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval_zero, mul_one, coeff_zero_eq_constantCoeff_apply]
@@ -87,9 +93,11 @@ def fiberInOpenPolydisc (W : Fin j → Desingularization.NonarchimedeanAnalysis.
 
 variable {ι}
 
+omit [IsUltrametricDist E] [CompleteSpace E] in
 lemma inOpenUnitPolydisc_evalMapped (hι : IsIsometric ι) {W : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j E} (hW : IsIntegralNoConstant W) {e : Fin j → H} (he : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc e) :
     Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc (evalMapped ι W e) := inOpenUnitPolydisc_evalTsum (isIntegralNoConstant_map ι hι hW) he
 
+omit [IsUltrametricDist E] [CompleteSpace E] in
 lemma evalMapped_evalMapped_of_subst_eq_X (hι : IsIsometric ι) {W V : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j E} (hW : IsIntegralNoConstant W) (hV : IsIntegralNoConstant V)
     (h : ∀ m, subst W (V m) = X m) {e : Fin j → H} (he : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc e) : evalMapped ι V (evalMapped ι W e) = e := by
   funext m
@@ -101,6 +109,7 @@ lemma eq_of_evalMapped_eq (hι : IsIsometric ι) {W V : Fin j → Desingularizat
     (hee : evalMapped ι W e = evalMapped ι W e') : e = e' := by
   rw [← evalMapped_evalMapped_of_subst_eq_X hι hW hV h he, ← evalMapped_evalMapped_of_subst_eq_X hι hW hV h he', hee]
 
+omit [CompleteSpace E] in
 lemma evalMapped_artinSchreierSubst (_hι : IsIsometric ι) (p : ℕ) (a : Fin j) (π : E) {y : Fin j → H} (hy : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc y) :
     evalMapped ι (artinSchreierSubst p a π) y = artinSchreierMap p a (ι π) y := by
   funext m

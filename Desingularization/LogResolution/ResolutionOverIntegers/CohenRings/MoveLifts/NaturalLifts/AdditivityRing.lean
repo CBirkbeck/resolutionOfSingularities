@@ -13,6 +13,7 @@ namespace UniversalQuotientRing
 
 variable {p : ℕ} [Fact p.Prime] {n nB r' : ℕ} {S : Type w} [CommRing S]
 
+omit [Fact (Nat.Prime p)] in
 theorem isUnit_torsorVar_inl (Ch : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S) (i : Fin n) (hi : i ∈ Ch.xs) : IsUnit (torsorVar (p := p) (r' := r') Ch (Sum.inl i)) := by
   have hu := IsLocalization.Away.algebraMap_isUnit (S := TorsorCoordRing p Ch r')
     ((∏ i ∈ Ch.xs, X (Sum.inl i)) * ∏ e : Fin r', X (Sum.inr e) : MvPolynomial (Fin n ⊕ Fin r') (QuotientPMonomial p Ch))
@@ -21,6 +22,7 @@ theorem isUnit_torsorVar_inl (Ch : Desingularization.LogResolution.ExistenceOfRe
     dvd_mul_of_dvd_left (Finset.dvd_prod_of_mem _ hi) _
   exact isUnit_of_dvd_unit (map_dvd (algebraMap _ (TorsorCoordRing p Ch r')) hd) hu
 
+omit [Fact (Nat.Prime p)] in
 theorem isUnit_torsorVar_inr (Ch : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S) (e : Fin r') : IsUnit (torsorVar (p := p) (r' := r') Ch (Sum.inr e)) := by
   have hu := IsLocalization.Away.algebraMap_isUnit (S := TorsorCoordRing p Ch r')
     ((∏ i ∈ Ch.xs, X (Sum.inl i)) * ∏ e : Fin r', X (Sum.inr e) : MvPolynomial (Fin n ⊕ Fin r') (QuotientPMonomial p Ch))

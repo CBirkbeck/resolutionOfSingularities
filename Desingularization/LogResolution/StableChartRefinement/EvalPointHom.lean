@@ -17,6 +17,7 @@ variable [Desingularization.LogResolution.IsPerfectPrimeField k]
 
 variable {Z : GaussExtension Y} {g : Ω ≃ₐ[k] Ω}
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem letterMove_eq_secondPointMap [CompleteSpace Ω] (hB : IsLargeHahnField k Ω) (Z : GaussExtension Y)
     (hGaussTupleAdjoin : IsGaussTuple (normValuation Ω) (adjoinTuple (adjoinTuple K ![Y.u]) Z.b).val a 1) (hGQ : IsGaussTuple (normValuation Ω) Z.Qb.fieldRange.val a 1)
     (π : centerSubalgebraSupAdjoin Z.R₁ a →ₐ[k] Ω) (hπ : IsCentredPoint (centerSubalgebraSupAdjoin Z.R₁ a) Z.R₁.x π) (Q₀ : centerSubalgebraSupAdjoin X.C₁ a →ₐ[k] Ω) (hU : Z.LiesUnder π Q₀)
@@ -29,6 +30,7 @@ theorem letterMove_eq_secondPointMap [CompleteSpace Ω] (hB : IsLargeHahnField k
   rw [← hm, e]
   rfl
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem secondChartRingHom_mem_subalgebra (E : InvariantHenselization Z g) (r : centerSubring X.C₂) : secondChartRingHom Y r ∈ E.S := by
   rw [secondChartRingHom_eq_extendedPoint Z r]
   exact E.adjoin_le (centerRing_chart_le_centerSubalgebraAdjoin Z (extendedPoint_mem_centerRing_chart Z (centerRing_secondChart_le_thirdChart X r.2)))
@@ -46,6 +48,7 @@ theorem restrictToCenterSubring_extendedSecondChartPoint_eq [CompleteSpace Ω] (
   show Z.Qb _ = secondChartRingHom Y r
   rw [secondChartRingHom_eq_extendedPoint Z r]
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem secondChartRingHom_secondScale_div_mem_chart (Z : GaussExtension Y) : secondChartRingHom Y X.ν₂ / Y.u ∈ Z.R₁.R := by
   have h3 : X.C₃.IsMonomial ((X.ν₃ : K) : Ω) := (X.h₃ true).mono
   have hν3 : ((X.ν₃ : K) : Ω) ≠ 0 := h3.ne_zero

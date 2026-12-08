@@ -15,6 +15,7 @@ lemma natCast_pow_char_eq (c : ℕ) : ((c : ℕ) : H) ^ p = c := by
   have : ExpChar H p := ExpChar.prime hp.out
   rw [← frobenius_def, map_natCast]
 
+omit [CharP H p] in
 lemma add_pow_eq_sum_fin_choose (x y : H) (i : Fin p) :
     (x + y) ^ (i : ℕ) = ∑ k : Fin p, ((Nat.choose i k : ℕ) : H) * y ^ ((i : ℕ) - k) * x ^ (k : ℕ) := by
   rw [add_pow, Fin.sum_univ_eq_sum_range (fun k => ((Nat.choose i k : ℕ) : H) * y ^ ((i : ℕ) - k) * x ^ k)]
@@ -47,9 +48,11 @@ theorem sum_prod_add_pow_mul_pow_eq (u β : Fin n → H) (a : (Fin n → Fin p) 
   refine Finset.sum_congr rfl fun I _ => ?_
   rw [mul_pow]; ring
 
+omit [CharP H p] in
 lemma binomialMatrix_self (β : Fin n → H) (K : Fin n → Fin p) : binomialMatrix β K K = 1 := by
   simp [binomialMatrix]
 
+omit [CharP H p] in
 lemma binomialMatrix_eq_zero_of_lt (β : Fin n → H) {I K : Fin n → Fin p} (s : Fin n) (h : (I s : ℕ) < K s) :
     binomialMatrix β I K = 0 :=
   Finset.prod_eq_zero (Finset.mem_univ s) (by rw [Nat.choose_eq_zero_of_lt h, Nat.cast_zero, zero_mul])
@@ -59,6 +62,7 @@ end
 section
 variable {n p : ℕ} [hp : Fact p.Prime] {H : Type u} [NormedField H] [IsUltrametricDist H] [CharP H p]
 
+omit [CharP H p] in
 lemma norm_binomialMatrix_le_one {β : Fin n → H} (hβ : ∀ s, ‖β s‖ ≤ 1) (I K : Fin n → Fin p) : ‖binomialMatrix β I K‖ ≤ 1 := by
   rw [binomialMatrix, norm_prod]
   refine Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun s _ => ?_

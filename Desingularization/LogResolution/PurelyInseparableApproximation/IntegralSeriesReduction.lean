@@ -69,6 +69,7 @@ noncomputable def reduction : integralSeriesSubring σ Q →+* ResidueFractionFi
 
 variable {σ Q}
 
+omit [LinearOrder σ] [Finite σ] in
 lemma reduction_eq_zero_iff (f : integralSeriesSubring σ Q) : reduction σ Q f = 0 ↔ Desingularization.NonarchimedeanAnalysis.supNorm (f : MvPowerSeries σ Q) < 1 := by
   rw [reduction, RingHom.comp_apply, IsFractionRing.to_map_eq_zero_iff, Ideal.Quotient.eq_zero_iff_mem,
     mem_supNormLtOneIdeal]

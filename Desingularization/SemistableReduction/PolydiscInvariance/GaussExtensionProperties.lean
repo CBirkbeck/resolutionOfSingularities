@@ -5,6 +5,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem gaussExtensionProperties_of_weightedBoundProperties (hWeightedBoundProperties : WeightedBoundProperties k) (hSA : CoeffSpanProperties k) (hDeformationExtensionProperties : DeformationExtensionProperties k) : GaussExtensionProperties k where
   ex := fun i v c η hV _ hc => GaussExtensionProperties.existsUnique_isGaussExtension hWeightedBoundProperties i v c η hV hc
   top := fun hV hG hc => GaussExtensionProperties.ring_eq_top_iff_and_isUnitIn hV hG hc

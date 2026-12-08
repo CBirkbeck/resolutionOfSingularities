@@ -55,6 +55,7 @@ lemma eq_zero_of_forall_constantCoeffAlgHom_eq_zero (hb : ∀ h, Desingularizati
   exact hsup
 
 variable (Ψ) in
+omit [IsUltrametricDist P] in
 lemma exists_seq_mem_spanBelow (n : ℕ) (x : Fin n → MvPowerSeries (Fin m) P) (hx : ∀ i, x i ∈ spanRange Ψ) :
     ∃ (h : ℕ → L) (N : ℕ), ∀ i, x i ∈ spanBelow Ψ h N := by
   classical

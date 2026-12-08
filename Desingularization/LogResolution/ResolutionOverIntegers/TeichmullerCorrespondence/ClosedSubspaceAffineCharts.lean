@@ -8,6 +8,7 @@ section
 variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] [Field K'] [Algebra k K']
   {j : ℕ} {F : EquivariantBoundaryVariety k K j} {η' : Subalgebra k K} (ρ' : η' →ₐ[k] K') (Q : QuasiProjectiveSections F)
 
+omit [FaithfulSMul k K] in
 theorem mem_specializationImage {A : Subalgebra k K} {x : K'} : x ∈ specializationImage η' ρ' A ↔ ∃ y : η', (y : K) ∈ A ∧ ρ' y = x := by
   simp [specializationImage, Subalgebra.mem_map, Subalgebra.mem_comap]
 
@@ -15,6 +16,7 @@ def ChartIndex (η' : Subalgebra k K) (Q : QuasiProjectiveSections F) : Type := 
 
 noncomputable def affineChart (i : Fin (Q.M + 1)) : Subalgebra k K := Classical.choose (Q.aff i)
 
+omit [FaithfulSMul k K] in
 theorem affineChart_isNormalAffineChart_isHomogeneous_spec (i : Fin (Q.M + 1)) : IsNormalAffineChart (affineChart Q i) ∧ F.G.IsHomogeneous (affineChart Q i) ∧
     spec (affineChart Q i) = {R | R ∈ F.X ∧ ∀ l, Q.s l / Q.s i ∈ R} := Classical.choose_spec (Q.aff i)
 
@@ -42,6 +44,7 @@ theorem exists_pow_ratio_mul_mem_affineChart (hB : ChartAxioms k) (a b : Fin (Q.
     rw [this]; exact R.mul_mem (hRb.2 l) hU.2.2
   exact ((hB.spec_iff).1 hRa).2.1 hy
 
+omit [FaithfulSMul k K] in
 theorem apply_ne_zero_of_isUnitIn (hker : ∀ x : η', ρ' x = 0 ↔ ¬ IsUnitIn η' (x : K)) {x : η'} (hx : IsUnitIn η' (x : K)) : ρ' x ≠ 0 :=
   fun h => ((hker x).1 h) hx
 

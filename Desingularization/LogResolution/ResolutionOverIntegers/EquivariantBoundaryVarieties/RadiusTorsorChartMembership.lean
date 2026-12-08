@@ -8,6 +8,7 @@ section
 variable {k K K' : Type u} [CommRing k] [Field K] [Field K'] [Algebra k K] [Algebra K K'] [Algebra k K']
   [IsScalarTower k K K']
 
+omit [Algebra k K'] [IsScalarTower k K K'] in
 theorem eval₂_map_val_eq_eval₂_toExtensionHom (A : Subalgebra k K) (P : Polynomial A) (u : K') :
     (P.map A.val.toRingHom).eval₂ (algebraMap K K') u = P.eval₂ (toExtensionHom A) u := by
   rw [eval₂_map]; rfl

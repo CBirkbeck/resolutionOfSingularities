@@ -11,6 +11,7 @@ variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k 
 theorem le_of_mem_spec (hB : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ChartAxioms k) {L : Type u} [Field L] [Algebra k L] [FaithfulSMul k L]
     {A R : Subalgebra k L} (h : R ∈ spec A) : A ≤ R := (hB.spec_iff.1 h).2.1
 
+omit [FaithfulSMul k K] in
 theorem polynomialChart_isHomogeneous (hG : GradingProperties k) (A : Subalgebra k K) {l : ℕ} (v : Fin l → K') (G : TorusGrading k K' l)
     (hK : ∀ f : K, algebraMap K K' f ∈ G.pc 0) (hv : ∀ i, v i ∈ G.pc (Pi.single i 1)) : G.IsHomogeneous (polynomialChart A v) := by
   apply isHomogeneous_adjoin hG G

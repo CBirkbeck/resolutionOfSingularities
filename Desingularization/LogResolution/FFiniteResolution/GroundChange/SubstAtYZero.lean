@@ -123,6 +123,7 @@ lemma supNorm_sum_C_mul_frameCoord_le {m : ℕ} (b : Fin m → E) {c : ℝ} (hc 
     calc _ ≤ c * 1 := mul_le_mul (h l) this (norm_nonneg _) hc
       _ = c := mul_one c
 
+omit [IsUltrametricDist E] in
 lemma restrictYZero_rename_inl {m M1 : ℕ} (G : MvPowerSeries (Fin m) E) :
     restrictYZero (rename (⟨Sum.inl, Sum.inl_injective⟩ : Fin m ↪ Fin m ⊕ Fin M1) G) = G := by
   ext J
@@ -134,6 +135,7 @@ lemma restrictYZero_rename_inl {m M1 : ℕ} (G : MvPowerSeries (Fin m) E) :
   · intro t ht
     exact Finsupp.mapDomain_of_notMem_range _ _ ht
 
+omit [IsUltrametricDist E] in
 lemma isWeightedRestricted_rename_inl {m M1 : ℕ} {G : MvPowerSeries (Fin m) E} (hG : Desingularization.NonarchimedeanAnalysis.IsRestricted G) {ε : ℝ} (h0 : 0 ≤ ε) (h1 : ε ≤ 1) :
     IsWeightedRestricted 1 ε (rename (⟨Sum.inl, Sum.inl_injective⟩ : Fin m ↪ Fin m ⊕ Fin M1) G) := by
   classical

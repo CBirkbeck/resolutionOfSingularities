@@ -89,6 +89,7 @@ noncomputable def trivialPoint : LocalSeminorm k K where
     · simp only [hx, ite_false, one_ne_zero, false_iff, not_not]; exact ⟨Algebra.mem_top, hx, Algebra.mem_top⟩
 
 open Classical in
+omit [FaithfulSMul k K] in
 theorem trivialPoint_toFun_le_one (x : K) : (trivialPoint : LocalSeminorm k K).v x ≤ 1 := by
   simp only [trivialPoint]; split_ifs <;> norm_num
 

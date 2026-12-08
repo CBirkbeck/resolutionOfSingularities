@@ -8,23 +8,29 @@ universe u
 section
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k] {K : Type u} [Field K] [Algebra k K]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem le_of_mem_spec (L : LocalAlgebraInputs k) {A R : Subalgebra k K} (h : R ∈ Desingularization.LogRegularModels.spec A) : A ≤ R :=
   ((L.base.spec_iff.1 h).2).1
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isUnitIn_mul {R : Subalgebra k K} {a b : K} (ha : Desingularization.LogRegularModels.IsUnitIn R a) (hb : Desingularization.LogRegularModels.IsUnitIn R b) : Desingularization.LogRegularModels.IsUnitIn R (a * b) :=
   ⟨R.mul_mem ha.1 hb.1, mul_ne_zero ha.2.1 hb.2.1, by rw [mul_inv]; exact R.mul_mem ha.2.2 hb.2.2⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isUnitIn_one (R : Subalgebra k K) : Desingularization.LogRegularModels.IsUnitIn R (1 : K) :=
   ⟨R.one_mem, one_ne_zero, by rw [inv_one]; exact R.one_mem⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isHomogeneous_mul {j : ℕ} {G : Desingularization.LogRegularModels.TorusGrading k K j} {a b : K} (ha : BirationalAlgebra.IsHomogeneous G a) (hb : BirationalAlgebra.IsHomogeneous G b) :
     BirationalAlgebra.IsHomogeneous G (a * b) := by
   obtain ⟨l, hl⟩ := ha
   obtain ⟨l', hl'⟩ := hb
   exact ⟨l + l', G.mul l l' a b hl hl'⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isHomogeneous_one {j : ℕ} (G : Desingularization.LogRegularModels.TorusGrading k K j) : BirationalAlgebra.IsHomogeneous G (1 : K) := ⟨0, G.one⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isHomogeneous_inv {j : ℕ} {G : Desingularization.LogRegularModels.TorusGrading k K j} {a : K} (ha : BirationalAlgebra.IsHomogeneous G a) : BirationalAlgebra.IsHomogeneous G a⁻¹ := by
   obtain ⟨l, hl⟩ := ha
   exact ⟨-l, G.inv l a hl⟩

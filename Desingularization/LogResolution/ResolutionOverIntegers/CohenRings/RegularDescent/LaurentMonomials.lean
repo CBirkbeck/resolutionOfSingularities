@@ -17,6 +17,7 @@ noncomputable def laurentMonomial (c : Desingularization.LogResolution.Existence
 def IsSupportedOnLogCoords (c : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ZariskiChart p π U) {l : ℕ} (z : (Fin c.n → ℤ) × (Fin l → ℤ)) : Prop :=
   ∀ i, i ∉ c.C.xs → z.1 i = 0
 
+omit [Algebra k K'] [IsScalarTower k K K'] in
 theorem isLaurentMonomial_iff (c : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ZariskiChart p π U) {l : ℕ} (v : Fin l → K') (χ : K') :
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsLaurentMonomial c v χ ↔ ∃ z, IsSupportedOnLogCoords c z ∧ χ = laurentMonomial c v z := by
   constructor
@@ -35,10 +36,12 @@ theorem isSupportedOnLogCoords_neg {c : Desingularization.LogResolution.Existenc
   show -z.1 i = 0
   rw [hz i hi, neg_zero]
 
+omit [Algebra k K'] [IsScalarTower k K K'] in
 theorem laurentMonomial_neg (c : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ZariskiChart p π U) {l : ℕ} (v : Fin l → K') (z : (Fin c.n → ℤ) × (Fin l → ℤ)) :
     laurentMonomial c v (-z) = (laurentMonomial c v z)⁻¹ := by
   simp only [laurentMonomial, Prod.fst_neg, Prod.snd_neg, Pi.neg_apply, zpow_neg, Finset.prod_inv_distrib, mul_inv]
 
+omit [Algebra k K'] [IsScalarTower k K K'] in
 theorem laurentMonomial_add (c : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ZariskiChart p π U) {l : ℕ} (v : Fin l → K') {z w : (Fin c.n → ℤ) × (Fin l → ℤ)}
     (hz : laurentMonomial c v z ≠ 0) (hw : laurentMonomial c v w ≠ 0) : laurentMonomial c v (z + w) = laurentMonomial c v z * laurentMonomial c v w := by
   simp only [laurentMonomial, mul_ne_zero_iff] at hz hw ⊢
@@ -50,10 +53,12 @@ theorem laurentMonomial_sub (c : Desingularization.LogResolution.ExistenceOfReso
     (hz : laurentMonomial c v z ≠ 0) (hw : laurentMonomial c v w ≠ 0) : laurentMonomial c v (z - w) = laurentMonomial c v z / laurentMonomial c v w := by
   rw [sub_eq_add_neg, laurentMonomial_add c v hz (by rw [laurentMonomial_neg]; exact inv_ne_zero hw), laurentMonomial_neg, div_eq_mul_inv]
 
+omit [Algebra k K'] [IsScalarTower k K K'] in
 theorem prod_pow_mul_prod_pow_eq_laurentMonomial (c : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ZariskiChart p π U) {l : ℕ} (v : Fin l → K') (a : Fin c.n → ℕ) (b : Fin l → ℕ) :
     (∏ i, (logCoordinate (K' := K') c i) ^ a i) * ∏ j, v j ^ b j = laurentMonomial c v (fun i => (a i : ℤ), fun j => (b j : ℤ)) := by
   simp only [laurentMonomial, zpow_natCast]
 
+omit [IsScalarTower k K K'] in
 theorem isHomogeneous_laurentMonomial (c : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ZariskiChart p π U) {l : ℕ} (v : Fin l → K') (G : TorusGrading k K' l)
     (hK : ∀ f : K, algebraMap K K' f ∈ G.pc 0) (hv : ∀ i, v i ∈ G.pc (Pi.single i 1))
     (z : (Fin c.n → ℤ) × (Fin l → ℤ)) : IsHomogeneous G (laurentMonomial c v z) := by

@@ -41,20 +41,24 @@ theorem isUnitIn_localizationAt {A : Subalgebra k K} {q : Ideal A} {b : A} (hb :
 noncomputable def quotientLift (c : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ZariskiChart p π U) (a : c.A) : c.S :=
   Function.surjInv Ideal.Quotient.mk_surjective (c.fch.ι a)
 
+omit [Fact (Nat.Prime p)] in
 theorem mk_quotientLift (c : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ZariskiChart p π U) (a : c.A) :
     Ideal.Quotient.mk (Ideal.span {c.C.definingEquation p}) (quotientLift c a) = c.fch.ι a :=
   Function.surjInv_eq _ _
 
+omit [Fact (Nat.Prime p)] in
 theorem exists_prod_coordinate_pow_eq_mul (c : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ZariskiChart p π U) {i : Fin c.n} (hα : c.C.α i ≠ 0) :
     ∃ w : c.A, (∏ j, c.xA j ^ c.C.α j) = c.xA i * w := by
   have h1 : c.xA i ^ c.C.α i ∣ ∏ j, c.xA j ^ c.C.α j :=
     Finset.dvd_prod_of_mem (fun j => c.xA j ^ c.C.α j) (Finset.mem_univ i)
   exact (dvd_pow_self _ hα).trans h1
 
+omit [Fact (Nat.Prime p)] in
 theorem span_definingEquation_le_span_p_coord (c : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ZariskiChart p π U) {i : Fin c.n} (hα : c.C.α i ≠ 0) :
     Ideal.span {c.C.definingEquation p} ≤ Ideal.span {(p : c.S), c.C.coord i} :=
   (Ideal.span_singleton_le_iff_mem _).2 (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.ChartPrimeIdeals.definingEquation_mem_span_natCast_coord p c.C hα)
 
+omit [Fact (Nat.Prime p)] in
 theorem monomial_mem_span_p_coord (c : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ZariskiChart p π U) {i : Fin c.n} (hα : c.C.α i ≠ 0) :
     c.C.monomial ∈ Ideal.span {(p : c.S), c.C.coord i} := by
   obtain ⟨w, hw⟩ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.ChartPrimeIdeals.exists_prod_coord_pow_eq_coord_mul_of_exponent_ne_zero c.C hα

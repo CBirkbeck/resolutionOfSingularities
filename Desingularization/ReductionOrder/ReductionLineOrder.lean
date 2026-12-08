@@ -37,6 +37,7 @@ variable {p : ℕ} [Fact p.Prime] [CharP P p] {k : ℕ} (hq : IsQuotientPolydisc
   (hU : ∀ m, HasIntegralCoeffs (U m)) (hr : PowApproxByPullback w q c) (hc : c < 1) (hqk : q = p ^ k)
 include hq hU0 hU hr hc hqk
 
+omit [IsUltrametricDist P] [CharP P p] in
 lemma one_le_q : 1 ≤ q := by
   rw [hqk]; exact Nat.one_le_pow _ _ (Fact.out : p.Prime).pos
 
@@ -61,6 +62,7 @@ lemma lineRestriction_decomp {f : PolydiscSeries j P} (hf : Desingularization.No
   refine (lineRestriction_sum hq hU0 hU hr hc hqk _ hterm).trans (IsCloseCoeffwise.sum _ fun m _ => ?_)
   exact isCloseCoeffwise_lineRestriction_mul hq hU0 hU hr (hasIntegralCoeffs_X m) (hasIntegralCoeffs_divXOfFirstVar hf m) hc
 
+omit [Fact (Nat.Prime p)] [CharP P p] in
 theorem reductionLineOrder_mul {f h : PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs f) (hh : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs h) :
     reductionLineOrder w U q c (f * h) = reductionLineOrder w U q c f + reductionLineOrder w U q c h := by
   unfold reductionLineOrder

@@ -10,6 +10,7 @@ variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos 
 variable {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {T : B.K} {N : ℕ} {s : IdealSheaf k A.K} {V : BirationalSpace k A.K}
   {H a b c : IdealSheaf k A.K} {M e : ℕ} {C : TorusVarietyWithBoundary k B.K B.j} {c₀ c₁ : PresentationChain C C.X}
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isRestriction_unique {K K' : Type u} [Field K] [Algebra k K] [Field K'] [Algebra k K'] {i : K →ₐ[k] K'}
     {u : SeminormPoint k K'} {w w' : SeminormPoint k K} (h : IsRestriction i u w) (h' : IsRestriction i u w') : w = w' := by
   cases w; cases w'
@@ -26,6 +27,7 @@ theorem idealNorm_pullbackIdeal (Fm : FamilyProperties k) (hc : IsCubeOneVariabl
   rw [isRestriction_unique h0 hw] at hn
   exact hn J hJ
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem monomials_subset_of_dominates (L : CommutativeAlgebraHypotheses k) {z S R'' : Subalgebra k B.K} (h'' : R'' ∈ B.space) (hlz : BirationalSubalgebras.IsLocalSubalgebra z) (hlS : BirationalSubalgebras.IsLocalSubalgebra S)
     (dz : Dominates z R'') (dS : Dominates S z) : monomials B.boundaryIdeal z ⊆ monomials B.boundaryIdeal S := by
   apply Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.ToricModels.MonomialIdeals.monomials_subset_of_le dS.1

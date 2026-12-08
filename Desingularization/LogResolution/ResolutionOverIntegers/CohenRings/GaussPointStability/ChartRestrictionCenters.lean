@@ -76,6 +76,7 @@ theorem v_lt_one_of_v_sub_lt_one (x y : O) (hxy : V.v (y - x) < 1) (hx : V.v x <
   rw [sub_add_cancel] at this
   exact lt_of_le_of_lt this (max_lt hxy hx)
 
+omit [Algebra K K'] [IsScalarTower k K K'] [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem seminorm_eq_untiltNorm_of_isChartLift (hCy : UntiltFieldIsValued V) {π : IdealSheaf k K} {U : PointSpace k K} {c : ZariskiChart p π U} {ι : K →ₐ[k] K'}
     {P : UntiltPoint V k K' t} {j : c.S →+* WittVector p O} {τ : Fin c.n → O} (hl : IsChartLift c ι P j τ) (a : c.A) (s : c.S)
     (hs : Ideal.Quotient.mk _ s = c.fch.ι a) :

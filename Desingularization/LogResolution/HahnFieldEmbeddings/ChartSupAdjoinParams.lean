@@ -18,11 +18,14 @@ variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : 
 
 abbrev chartSupAdjoinParams (Z : GaussExtension Y) : Subalgebra k Ω := Z.R₁.R ⊔ Algebra.adjoin k (Set.range (Fin.append a Y.c))
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem chart_le_chartSupAdjoinParams (Z : GaussExtension Y) : Z.R₁.R ≤ chartSupAdjoinParams Z := le_sup_left
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem append_mem_chartSupAdjoinParams (Z : GaussExtension Y) (i : Fin (N + X.e)) : Fin.append a Y.c i ∈ chartSupAdjoinParams Z :=
   (le_sup_right : Algebra.adjoin k _ ≤ chartSupAdjoinParams Z) (Algebra.subset_adjoin ⟨i, rfl⟩)
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem mem_fieldRange_extendedPoint_of_mem_chart (Z : GaussExtension Y) : ∀ f ∈ Z.R₁.R, f ∈ Z.Qb.fieldRange := fun _ hf => MonomialElements.mem_of_mem_centerRing Z.R₁ hf
 
 def pointOnChartSup (Z : GaussExtension Y) (P : Z.R₁.R →ₐ[k] Ω) (v : Fin (N + X.e) → Ω) : chartSupAdjoinParams Z →ₐ[k] Ω :=

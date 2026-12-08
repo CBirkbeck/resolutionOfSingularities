@@ -63,24 +63,29 @@ def HasBoxPresentationLE (N : ℕ) (c : ℝ) (f : MvPowerSeries (Fin n) P) : Pro
 
 variable {v Θ p}
 
+omit [IsUltrametricDist P] in
 lemma HasBoxPresentationLE.mono {N : ℕ} {c c' : ℝ} {f : MvPowerSeries (Fin n) P} (h : HasBoxPresentationLE v Θ p N c f)
     (hc : c ≤ c') : HasBoxPresentationLE v Θ p N c' f := by
   obtain ⟨r, h, a, hc', he⟩ := h
   exact ⟨r, h, a, fun s => (hc' s).trans hc, he⟩
 
+omit [IsUltrametricDist P] in
 lemma HasBoxPresentationLE.congr {N : ℕ} {c : ℝ} {f g : MvPowerSeries (Fin n) P} (h : HasBoxPresentationLE v Θ p N c f)
     (hfg : CoeffEqOnBox p N g f) : HasBoxPresentationLE v Θ p N c g := by
   obtain ⟨r, h, a, hc', he⟩ := h
   exact ⟨r, h, a, hc', hfg.trans he⟩
 
+omit [IsUltrametricDist P] in
 lemma HasBoxPresentationLE.of_level_le {N N' : ℕ} (hp : 1 ≤ p) (hN : N ≤ N') {c : ℝ} {f : MvPowerSeries (Fin n) P}
     (h : HasBoxPresentationLE v Θ p N' c f) : HasBoxPresentationLE v Θ p N c f := by
   obtain ⟨r, h, a, hc', he⟩ := h
   exact ⟨r, h, a, hc', he.mono hp hN⟩
 
+omit [IsUltrametricDist P] in
 lemma HasBoxPresentationLE.zero (N : ℕ) (c : ℝ) : HasBoxPresentationLE v Θ p N c 0 :=
   ⟨0, Fin.elim0, Fin.elim0, fun s => s.elim0, by simpa using CoeffEqOnBox.refl p N 0⟩
 
+omit [IsUltrametricDist P] in
 lemma HasBoxPresentationLE.add {N : ℕ} {c : ℝ} {f g : MvPowerSeries (Fin n) P} (hf : HasBoxPresentationLE v Θ p N c f)
     (hg : HasBoxPresentationLE v Θ p N c g) : HasBoxPresentationLE v Θ p N c (f + g) := by
   obtain ⟨r, h, a, hc, he⟩ := hf
@@ -92,6 +97,7 @@ lemma HasBoxPresentationLE.add {N : ℕ} {c : ℝ} {f g : MvPowerSeries (Fin n) 
   · rw [Fin.sum_univ_add]
     simpa using he.add he'
 
+omit [IsUltrametricDist P] in
 lemma HasBoxPresentationLE.smul {N : ℕ} {c : ℝ} {f : MvPowerSeries (Fin n) P} (hf : HasBoxPresentationLE v Θ p N c f) (b : P) :
     HasBoxPresentationLE v Θ p N (‖b‖ * c) (b • f) := by
   obtain ⟨r, h, a, hc, he⟩ := hf
@@ -102,9 +108,11 @@ lemma HasBoxPresentationLE.smul {N : ℕ} {c : ℝ} {f : MvPowerSeries (Fin n) P
     rw [Finset.smul_sum] at hs
     simpa [smul_smul] using hs
 
+omit [IsUltrametricDist P] in
 lemma HasBoxPresentationLE.smul_generator (N : ℕ) (b : P) (g : K) : HasBoxPresentationLE v Θ p N (‖b‖ * v g) (b • Θ g) :=
   ⟨1, fun _ => g, fun _ => b, fun _ => le_rfl, by simpa using CoeffEqOnBox.refl p N (b • Θ g)⟩
 
+omit [IsUltrametricDist P] in
 lemma HasBoxPresentationLE.mul {N : ℕ} {c d : ℝ} {f g : MvPowerSeries (Fin n) P} (hc0 : 0 ≤ c) (hd0 : 0 ≤ d)
     (hf : HasBoxPresentationLE v Θ p N c f) (hg : HasBoxPresentationLE v Θ p N d g) : HasBoxPresentationLE v Θ p N (c * d) (f * g) := by
   obtain ⟨r, h, a, hc, he⟩ := hf

@@ -45,6 +45,7 @@ theorem mul_mem_nonUnitsIn (hb : ChartAxioms Λ) {x : Subalgebra Λ K} (hxl : Is
   have := Submodule.smul_mem (Submodule.span x (nonUnitsIn x)) (⟨r, hr⟩ : x) ha
   exact this
 
+omit [FaithfulSMul Λ K] in
 theorem isUnitIn_algebraMap_of_isUnit {x : Subalgebra Λ K} {c : Λ} (hc : IsUnit c) : IsUnitIn x (algebraMap Λ K c) := by
   obtain ⟨u, rfl⟩ := hc
   have h1 : algebraMap Λ K (u : Λ) * algebraMap Λ K ((u⁻¹ : Λˣ) : Λ) = 1 := by
@@ -55,6 +56,7 @@ theorem isUnitIn_algebraMap_of_isUnit {x : Subalgebra Λ K} {c : Λ} (hc : IsUni
 def IsIntegralResidueField (x : Subalgebra Λ K) : Prop :=
   ∀ a ∈ x, ∃ (n : ℕ) (c : ℕ → Λ), a ^ n + ∑ i ∈ Finset.range n, algebraMap Λ K (c i) * a ^ i ∈ nonUnitsIn x
 
+omit [FaithfulSMul Λ K] in
 theorem pow_add_sum_mul_pow_mem {x : Subalgebra Λ K} {a : K} (ha : a ∈ x) (m : ℕ) (c : ℕ → Λ) :
     a ^ m + ∑ i ∈ Finset.range m, algebraMap Λ K (c i) * a ^ i ∈ x :=
   x.add_mem (x.pow_mem ha m) (x.sum_mem fun i _ => x.mul_mem (x.algebraMap_mem _) (x.pow_mem ha i))

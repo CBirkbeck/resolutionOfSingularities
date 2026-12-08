@@ -21,6 +21,7 @@ def coeffsInRangeSubring : Subring (Desingularization.NonarchimedeanAnalysis.Pol
   mul_mem' := fun ha hb I => by
     rw [coeff_mul]; exact sum_mem fun x _ => mul_mem (ha _) (hb _)
 
+omit [IsUltrametricDist K] in
 lemma monomialSubst_mem_coeffsInRangeSubring {τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j K} (h : ∀ m, τ m ∈ coeffsInRangeSubring i) (I : Fin j →₀ ℕ) :
     Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst τ I ∈ coeffsInRangeSubring i := by
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst, Finsupp.prod]
@@ -28,6 +29,7 @@ lemma monomialSubst_mem_coeffsInRangeSubring {τ : Fin j → Desingularization.N
 
 noncomputable def truncDegreeLe (N : ℕ) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j K) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j K := fun I => if I.degree ≤ N then coeff I f else 0
 
+omit [IsUltrametricDist K] in
 lemma coeff_truncDegreeLe (N : ℕ) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j K) (I : Fin j →₀ ℕ) :
     coeff I (truncDegreeLe N f) = if I.degree ≤ N then coeff I f else 0 := rfl
 

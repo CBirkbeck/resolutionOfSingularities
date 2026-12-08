@@ -14,12 +14,14 @@ universe u
 
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem le_localizationAt (A : Subalgebra k K) (q : Ideal A) : A ≤ localizationAt A q :=
   fun _ hx => Algebra.subset_adjoin (Or.inl hx)
 
 theorem le_of_mem_spec {A R : Subalgebra k K} (h : R ∈ spec A) : A ≤ R := by
   obtain ⟨q, -, rfl⟩ := h; exact le_localizationAt A q
 
+omit [FaithfulSMul k K] in
 theorem mul_mem_nonUnitsIn {O : Subalgebra k K} {x y : K} (hx : x ∈ nonUnitsIn O) (hy : y ∈ O) : x * y ∈ nonUnitsIn O := by
   refine ⟨mul_mem hx.1 hy, fun hu => hx.2 ⟨hx.1, ?_, ?_⟩⟩
   · intro h0; exact hu.2.1 (by rw [h0, zero_mul])
@@ -28,6 +30,7 @@ theorem mul_mem_nonUnitsIn {O : Subalgebra k K} {x y : K} (hx : x ∈ nonUnitsIn
     have : x⁻¹ = y * (x * y)⁻¹ := by field_simp
     rw [this]; exact mul_mem hy hu.2.2
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_mul {R : Subalgebra k K} {a b : K} (ha : IsUnitIn R a) (hb : IsUnitIn R b) : IsUnitIn R (a * b) :=
   ⟨mul_mem ha.1 hb.1, mul_ne_zero ha.2.1 hb.2.1, by rw [mul_inv]; exact mul_mem ha.2.2 hb.2.2⟩
 
@@ -40,6 +43,7 @@ theorem isUnitIn_prod {R : Subalgebra k K} {ι : Type*} (s : Finset ι) (g : ι 
     rw [Finset.prod_insert ha]
     exact isUnitIn_mul (h a (Finset.mem_insert_self a s)) (ih fun i hi => h i (Finset.mem_insert_of_mem hi))
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_of_not_mem_nonUnitsIn {O : Subalgebra k K} {b : K} (hb : b ∈ O) (hn : b ∉ nonUnitsIn O) : IsUnitIn O b := by
   by_contra h; exact hn ⟨hb, h⟩
 

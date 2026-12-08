@@ -9,6 +9,7 @@ namespace HenselianPresentation
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 variable {L : IntermediateField k Ω} {A : FormalFlow L} {z' : L} [CompleteSpace Ω]
 
+omit [CompleteSpace Ω] in
 theorem evalPoint_C (P : L →ₐ[k] Ω) (s : Fin 1 → Ω) (c : (Desingularization.restrict (normValuation Ω) L).integer) :
     Desingularization.HenselianFunctions.evalPoint (restrictPoint P (Desingularization.restrict (normValuation Ω) L).integer) s (MvPolynomial.C c) = P (c : L) :=
   Desingularization.SemistableReduction.EquivariantActions.ActionExtension.evalPoint_C _ _ _

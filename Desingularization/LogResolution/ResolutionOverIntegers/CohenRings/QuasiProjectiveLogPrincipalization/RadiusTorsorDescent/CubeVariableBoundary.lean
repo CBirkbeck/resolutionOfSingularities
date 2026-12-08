@@ -96,6 +96,7 @@ variable {mm : ℕ} {tt : Fin mm → k}
 variable {B : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.SncBase k K} {T : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.CubeTower B.F} {i r₀ : ℕ} (D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.CubeTorsorLogResolution.RadiusTorsorFrame T i r₀)
 variable [Fact (BoundaryContainsParameters B.F tt)]
 
+omit [IsDomain k] [IsLocalRing k] [IsNoetherianRing k] [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.LogBlowupTube.HomogeneousCoherentIdeals.boundaryIdeal_subset_spanIn_cubeVariable {Rc : Subalgebra k (T.Kf (i+2))} (hRc : Rc ∈ (T.X' (i+2)).F.X) :
     (T.X' (i+2)).F.π Rc ⊆ spanIn Rc {T.μ (i+1)} := by
   have hc := T.isCubeOf (i+1)
@@ -113,6 +114,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   intro Rc' hRc' _
   exact boundaryIdeal_subset_spanIn_cubeVariable hRc'
 
+omit [IsDomain k] [IsLocalRing k] [IsNoetherianRing k] [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.LogBlowupTube.HomogeneousCoherentIdeals.mem_of_mem_spanIn_singleton {S : Subalgebra k D.K₂} {x f : D.K₂} (hx : x ∈ S) (hf : f ∈ spanIn S {x}) : f ∈ S := by
   obtain ⟨a, ha, rfl⟩ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.LambdaIdeal.mem_spanIn_singleton.1 hf
   exact S.mul_mem ha hx

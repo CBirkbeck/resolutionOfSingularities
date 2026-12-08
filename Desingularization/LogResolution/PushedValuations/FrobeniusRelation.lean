@@ -11,6 +11,7 @@ theorem eq_of_nsmul_eq_nsmul {e q : ℕ} (hq : q ≠ 0) {d d' : Fin e →₀ ℕ
   simp only [Finsupp.smul_apply, smul_eq_mul] at hi
   exact Nat.eq_of_mul_eq_mul_left (Nat.pos_of_ne_zero hq) hi
 
+omit [IsUltrametricDist Ω] in
 theorem coeff_expand {e q : ℕ} (R : MvPolynomial (Fin e) Ω) (d : Fin e →₀ ℕ) :
     (expand q R).coeff d = ∑ d' ∈ R.support, if q • d' = d then R.coeff d' else 0 := by
   classical

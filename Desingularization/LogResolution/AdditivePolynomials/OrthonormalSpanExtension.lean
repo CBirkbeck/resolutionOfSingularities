@@ -8,6 +8,7 @@ namespace Desingularization.LogResolution.AnalyticFrames.GenericExpansion
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] {K' : Subfield P}
 
+omit [IsUltrametricDist P] in
 lemma mem_of_inSpan {V : Submodule K' P} {t : ℕ} {b : Fin t → P} (hbV : ∀ l, b l ∈ V) {z : P}
     (hz : InSpan K' b z) : z ∈ V := by
   obtain ⟨a, ha, rfl⟩ := hz

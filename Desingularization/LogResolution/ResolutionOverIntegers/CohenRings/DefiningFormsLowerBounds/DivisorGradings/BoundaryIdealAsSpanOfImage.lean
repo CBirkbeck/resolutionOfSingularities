@@ -75,6 +75,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
 
 variable [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ] [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum Λ]
 
+omit [IsDomain Λ] [IsNoetherianRing Λ] [CharZero Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.DivisorTorusCoordinates.boundaryIdeal_subset {K : Type u} [Field K] [Algebra Λ K] [FaithfulSMul Λ K] {j : ℕ} (F : EquivariantBoundaryVariety Λ K j)
     {R : Subalgebra Λ K} (hR : R ∈ F.X) : F.π R ⊆ R := by
   obtain ⟨A, hA, hRA, hAsub⟩ := (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.varietyProperties Λ).pt F.var hR
@@ -88,6 +89,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   | add a b _ _ ha hb => exact R.add_mem ha hb
   | smul c a _ ha => exact R.mul_mem c.2 ha
 
+omit [IsDomain Λ] [IsNoetherianRing Λ] [CharZero Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.DivisorTorusCoordinates.exists_boundaryIdeal_eq_spanIn_image {D : DivisorConstructionData Λ p e t} (R1 : Subalgebra Λ D.Hp.K) (hR1 : R1 ∈ D.Hp.F.X) :
     ∃ R₀ ∈ D.H.F.X, R₀ ≤ comapBase (K := D.H.K) R1 ∧
       D.Hp.F.π R1 = spanIn R1 ((algebraMap D.H.K D.Hp.K) '' D.H.F.π R₀) := by

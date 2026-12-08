@@ -10,11 +10,14 @@ variable {Λ : Type u} [CommRing Λ] {K K' L L₁ : Type u} [Field K] [Field K']
 
 noncomputable def residueEvalAtT : η[X] →+* L₁ := eval₂RingHom ((algebraMap L L₁).comp ρ.toRingHom) T₁
 
+omit [Algebra Λ L₁] [IsScalarTower Λ L L₁] in
 theorem residueEvalAtT_eq_aeval (g : η[X]) : residueEvalAtT η ρ T₁ g = aeval T₁ (g.map ρ.toRingHom) := by
   rw [aeval_def, eval₂_map]; rfl
 
+omit [Algebra Λ L₁] [IsScalarTower Λ L L₁] in
 theorem residueEvalAtT_C (a : η) : residueEvalAtT η ρ T₁ (C a) = algebraMap L L₁ (ρ a) := by simp [residueEvalAtT]
 
+omit [Algebra Λ L₁] [IsScalarTower Λ L L₁] in
 theorem residueEvalAtT_X : residueEvalAtT η ρ T₁ X = T₁ := by simp [residueEvalAtT]
 
 theorem residueEvalAtT_eq_zero_iff (hT₁ : Transcendental L T₁) (g : η[X]) :
@@ -31,11 +34,13 @@ theorem polynomialEquivSubalgebra_symm_evalAtT (hT : Transcendental K T) (g : η
 
 noncomputable def residueEvalOnPolynomialSubalgebra (hT : Transcendental K T) : polynomialSubalgebra η T →+* L₁ := (residueEvalAtT η ρ T₁).comp (polynomialEquivSubalgebra η T hT).symm.toRingHom
 
+omit [Algebra Λ L₁] [IsScalarTower Λ L L₁] in
 theorem residueEvalOnPolynomialSubalgebra_evalAtT (hT : Transcendental K T) (g : η[X]) : residueEvalOnPolynomialSubalgebra η T ρ T₁ hT ⟨evalAtT η T g, evalAtT_mem η T g⟩ = residueEvalAtT η ρ T₁ g := by
   simp only [residueEvalOnPolynomialSubalgebra, RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom, polynomialEquivSubalgebra_symm_evalAtT]
 
 noncomputable def residueKernel (hT : Transcendental K T) : Ideal (polynomialSubalgebra η T) := RingHom.ker (residueEvalOnPolynomialSubalgebra η T ρ T₁ hT)
 
+omit [Algebra Λ L₁] [IsScalarTower Λ L L₁] in
 theorem residueKernel_isPrime (hT : Transcendental K T) : (residueKernel η T ρ T₁ hT).IsPrime := RingHom.ker_isPrime _
 
 theorem mem_residueKernel (hT : Transcendental K T) (g : η[X]) :
@@ -53,6 +58,7 @@ theorem mem_localizationAtResidueKernel (hT : Transcendental K T) {x : K'} :
   · rintro ⟨a, b, hb, e⟩
     exact ⟨⟨_, evalAtT_mem η T a⟩, ⟨_, evalAtT_mem η T b⟩, fun h => hb ((mem_residueKernel η T ρ T₁ hT b).1 h), e⟩
 
+omit [Algebra Λ L₁] [IsScalarTower Λ L L₁] in
 theorem polynomialSubalgebra_le_localizationAtResidueKernel (hT : Transcendental K T) : polynomialSubalgebra η T ≤ localizationAtResidueKernel η T ρ T₁ hT := le_localizationAt _ _
 
 theorem evalAtT_mem_localizationAtResidueKernel (hT : Transcendental K T) (g : η[X]) : evalAtT η T g ∈ localizationAtResidueKernel η T ρ T₁ hT :=
@@ -66,6 +72,7 @@ theorem not_isUnitIn_localizationAtResidueKernel (hT : Transcendental K T) {a : 
     ¬ IsUnitIn (localizationAtResidueKernel η T ρ T₁ hT) (evalAtT η T a) :=
   not_isUnitIn_localizationAt_of_mem (residueKernel_isPrime η T ρ T₁ hT) (a := ⟨_, evalAtT_mem η T a⟩) ((mem_residueKernel η T ρ T₁ hT a).2 ha)
 
+omit [Algebra Λ L₁] [IsScalarTower Λ L L₁] in
 theorem evalAtT_ne_zero_of_residueEvalAtT_ne_zero (hT : Transcendental K T) {b : η[X]} (hb : residueEvalAtT η ρ T₁ b ≠ 0) : evalAtT η T b ≠ 0 :=
   evalAtT_ne_zero η T hT (fun h => hb (by rw [h, map_zero]))
 

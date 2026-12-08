@@ -11,9 +11,11 @@ noncomputable def addXPow (u : σ → E) (e : σ → ℕ) : MvPowerSeries σ E :
 noncomputable def powIdeal (σ : Type) (E : Type u) [NormedField E] (q : ℕ) : Ideal (MvPowerSeries σ E) :=
   Ideal.span (Set.range fun m : σ => (X m : MvPowerSeries σ E) ^ q)
 
+omit [IsUltrametricDist E] [DecidableEq σ] in
 lemma addXPow_add (u : σ → E) (e f : σ → ℕ) : addXPow u (e + f) = addXPow u e * addXPow u f := by
   simp [addXPow, pow_add, Finset.prod_mul_distrib]
 
+omit [IsUltrametricDist E] [DecidableEq σ] in
 lemma coeff_eq_zero_of_mem_powIdeal {q : ℕ} {f : MvPowerSeries σ E} (hf : f ∈ powIdeal σ E q) (J : σ →₀ ℕ)
     (hJ : ∀ m, J m < q) : coeff J f = 0 := by
   obtain ⟨c, rfl⟩ := (Ideal.mem_span_range_iff_exists_fun).1 hf
@@ -30,6 +32,7 @@ lemma coeff_eq_of_mk_eq {q : ℕ} {f g : MvPowerSeries σ E}
 
 variable {p : ℕ} [hp : Fact p.Prime] [CharP E p]
 
+omit [IsUltrametricDist E] [Fintype σ] [DecidableEq σ] in
 lemma charP_mvPowerSeries : CharP (MvPowerSeries σ E) p :=
   charP_of_injective_ringHom (f := (C : E →+* MvPowerSeries σ E))
     (fun a b h => by simpa using congrArg constantCoeff h) p

@@ -23,6 +23,7 @@ theorem IsSmall.of_subset_closure (h : IsSmall L) (S : Set Ω) (hS : max #S ℵ�
   refine max_lt ((h1.trans (Subfield.cardinalMk_closure_le_max _)).trans_lt (max_lt ?_ h0)) h0
   exact ((mk_union_le _ _).trans (add_le_max _ _)).trans_lt
     (max_lt (max_lt ((le_max_left _ _).trans_lt h) ((le_max_left _ _).trans_lt hS)) h0)
+omit [IsUltrametricDist Ω] in
 theorem sup_adjoin_subset_closure (L : IntermediateField k Ω) (S : Set Ω) :
     ∀ x ∈ L ⊔ adjoin k S, x ∈ Subfield.closure ((L : Set Ω) ∪ S) := by
   let F : IntermediateField k Ω := (Subfield.closure ((L : Set Ω) ∪ S)).toIntermediateField fun x =>
@@ -110,6 +111,7 @@ theorem isAffineModel_map (Q : L →ₐ[k] Ω) {B : Subalgebra k Ω} (hB : IsAff
     rw [this]; exact map_div₀ Q _ _
   · rintro ⟨_, ⟨g, -, rfl⟩, _, ⟨h, -, rfl⟩, rfl⟩; exact ⟨g / h, map_div₀ Q _ _⟩
 
+omit [IsUltrametricDist Ω] in
 theorem IsUniformlyNearId.symm {g : Ω ≃ₐ[k] Ω} (h : IsUniformlyNearId κ g) (hg : ∀ z, ‖g z‖ = ‖z‖) : IsUniformlyNearId κ g.symm := by
   obtain ⟨ρ, h1, h2⟩ := h
   refine ⟨ρ, h1, fun c hc => ?_⟩

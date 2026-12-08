@@ -16,6 +16,7 @@ structure IsOrthonormalPowBasis (q : ℕ) {T : Type} [Fintype T] (β : T → M) 
 
 variable {p : ℕ} [Fact p.Prime] [CharP M p]
 
+omit [IsUltrametricDist M] in
 lemma sum_pow_char_pow {T : Type} [Fintype T] (f : T → M) (n : ℕ) :
     (∑ t, f t) ^ p ^ n = ∑ t, f t ^ p ^ n := by rw [_root_.sum_pow_char_pow]
 
@@ -51,6 +52,7 @@ lemma IsOrthonormalPowBasis.mul_pow_pow {n m : ℕ} {T T' : Type} [Fintype T] [F
     have h1 := hβ.comp x hx _ hc tt.1
     exact hγ.comp _ h1 (fun t' => c (tt.1, t')) rfl tt.2
 
+omit [IsUltrametricDist M] [Fact (Nat.Prime p)] [CharP M p] in
 lemma IsOrthonormalPowBasis.pow_zero_const_one (F : Subfield M) : IsOrthonormalPowBasis (p ^ 0) (fun _ : Unit => (1 : M)) F := by
   refine ⟨fun _ => by simp, fun _ => F.one_mem, fun x => ⟨fun _ => x, by simp⟩,
     fun a t => by simp, fun x hx a ha t => ?_⟩

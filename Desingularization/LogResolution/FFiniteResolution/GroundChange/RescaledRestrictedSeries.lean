@@ -111,6 +111,7 @@ noncomputable def scaleVector (a b : E) : Fin m ⊕ Fin M1 → E := Sum.elim (fu
 
 noncomputable def rescaledRestrictedSeries (a b : E) : Subring (MvPowerSeries (Fin m ⊕ Fin M1) E) := (restrictedSeries _).comap (rescale (scaleVector a b))
 
+omit [IsUltrametricDist E] in
 private lemma norm_finsuppProd_scaleVector_pow (a b : E) (I : Fin m ⊕ Fin M1 →₀ ℕ) :
     ‖I.prod fun s k => scaleVector a b s ^ k‖ = ‖a‖ ^ (I.sum fun i n => Sum.elim (fun _ => n) (fun _ => 0) i) *
       ‖b‖ ^ (I.sum fun i n => Sum.elim (fun _ => 0) (fun _ => n) i) := by
@@ -130,6 +131,7 @@ private lemma mem_rescaledRestrictedSeries_iff {R ε : ℝ} {a b : E} (ha : ‖a
   unfold IsWeightedRestricted Desingularization.NonarchimedeanAnalysis.IsRestricted
   simp only [key]
 
+omit [IsUltrametricDist E] in
 private lemma isWeightedRestricted_of_finite_support {R ε : ℝ} {f : MvPowerSeries (Fin m ⊕ Fin M1) E} (s : Set (Fin m ⊕ Fin M1 →₀ ℕ))
     (hs : s.Finite) (h : ∀ I ∉ s, f I = 0) : IsWeightedRestricted R ε f := by
   intro δ hδ
@@ -149,6 +151,7 @@ private lemma isWeightedRestricted_X {R ε : ℝ} (i : Fin m ⊕ Fin M1) : IsWei
   refine isWeightedRestricted_of_finite_support {Finsupp.single i 1} (Set.finite_singleton _) fun I hI => ?_
   exact (by rw [coeff_X, ite_eq_right (Set.mem_singleton_iff.not.1 hI)] : coeff I (X i : MvPowerSeries (Fin m ⊕ Fin M1) E) = 0)
 
+omit [IsUltrametricDist E] in
 private lemma isRestricted_renameEquiv {σ τ : Type} (e : σ ≃ τ) {f : MvPowerSeries σ E} (hf : Desingularization.NonarchimedeanAnalysis.IsRestricted f) :
     Desingularization.NonarchimedeanAnalysis.IsRestricted (renameEquiv E e f) := by
   intro δ hδ
@@ -164,10 +167,12 @@ private lemma isRestricted_renameEquiv {σ τ : Type} (e : σ ≃ τ) {f : MvPow
   rw [← h]
   exact hJ
 
+omit [IsUltrametricDist E] in
 private lemma scaleVector_mul_inv {a b : E} (ha0 : a ≠ 0) (hb0 : b ≠ 0) :
     (scaleVector (m := m) (M1 := M1) a b) * scaleVector a⁻¹ b⁻¹ = 1 := by
   funext i; rcases i with i | i <;> simp [scaleVector, ha0, hb0]
 
+omit [IsUltrametricDist E] in
 private lemma scaleVector_inv_mul {a b : E} (ha0 : a ≠ 0) (hb0 : b ≠ 0) :
     (scaleVector (m := m) (M1 := M1) a⁻¹ b⁻¹) * scaleVector a b = 1 := by
   funext i; rcases i with i | i <;> simp [scaleVector, ha0, hb0]
@@ -238,6 +243,7 @@ private lemma isNoetherianRing_rescaledRestrictedSeries [CompleteSpace E] (a b :
   rw [hy']
   exact Submodule.sum_mem _ fun l _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨l, rfl⟩)
 
+omit [IsUltrametricDist E] in
 private lemma coeff_restrictYZero (f : MvPowerSeries (Fin m ⊕ Fin M1) E) (J : Fin m →₀ ℕ) :
     coeff J (restrictYZero f) = coeff (Finsupp.mapDomain Sum.inl J) f := rfl
 
@@ -295,6 +301,7 @@ section
 variable {E Pf : Type u} [NormedField E] [IsUltrametricDist E] [NormedField Pf] [IsUltrametricDist Pf]
   {m M1 : ℕ}
 
+omit [IsUltrametricDist E] [IsUltrametricDist Pf] in
 private lemma evalFrame_eq_evalSeriesVia (ι : E →+* Pf) (x : Fin m → Pf) (G : MvPowerSeries (Fin m) E) :
     evalFrame ι x G = evalSeriesVia ι x G := by
   unfold evalFrame Desingularization.NonarchimedeanAnalysis.evalTsum evalSeriesVia monomialValue

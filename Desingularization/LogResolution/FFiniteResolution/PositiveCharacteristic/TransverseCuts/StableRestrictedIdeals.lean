@@ -15,6 +15,7 @@ theorem spanIn_idem {k K : Type u} [Field k] [Field K] [Algebra k K] (R : Subalg
 
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStableIdeal_restrictIdeal (hR : ClosureNormalizationProperties k) (hB : SubalgebraSpecProperties k) (hV : VarietyProperties k) (hI : IdealSheafProperties k) (hIc : IntegralClosureProperties k) (hTor : TorusPresentationProperties k)
     (hK : PreservationProperties k) (A : LocalizedFrame k) {K' : Type u} [Field K'] [Algebra k K'] (F' : TorusVarietyWithBoundary k K' A.j) (c' : PresentationChain F' F'.X)
     (ξ : Subalgebra k A.K) (ρ : ξ →ₐ[k] K') (φ : IdealSheaf k A.K) (hres : IsRestrictionToClosure A.F F' A.c c' ρ φ) (hφ : A.IsStable φ)

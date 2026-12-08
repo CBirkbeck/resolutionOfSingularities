@@ -11,6 +11,7 @@ variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 section
 variable {K K' : Type u} [Field K] [Algebra k K] [Field K'] [Algebra k K']
 
+omit [Desingularization.PerfectBaseField k] in
 theorem mem_spanIn_singleton_iff {R : Subalgebra k K} {m f : K} : f ∈ Desingularization.LogRegularModels.spanIn R {m} ↔ ∃ r ∈ R, f = r * m := by
   unfold Desingularization.LogRegularModels.spanIn
   rw [SetLike.mem_coe, Submodule.mem_span_singleton]
@@ -53,6 +54,7 @@ theorem pow_mem_monomials {π : Desingularization.LogRegularModels.IdealSheaf k 
     rw [pow_succ]
     exact mul_mem_monomials (pow_mem_monomials ha (n + 1) (Nat.succ_pos _)) ha
 
+omit [Desingularization.PerfectBaseField k] in
 theorem pullback_congr {X : Desingularization.LogRegularModels.Model k K} {I J : Desingularization.LogRegularModels.IdealSheaf k K} (h : ∀ R ∈ X, I R = J R) (S : Subalgebra k K) :
     Desingularization.LogRegularModels.pullback X I S = Desingularization.LogRegularModels.pullback X J S := by
   unfold Desingularization.LogRegularModels.pullback
@@ -68,6 +70,7 @@ theorem pullback_eq_spanIn_singleton_of_dominates (L : LocalAlgebraInputs k) {X 
     (hR : R ∈ X) (hJ : J R = Desingularization.LogRegularModels.spanIn R {p}) (hS : BirationalAlgebra.IsLocalSubalgebra S) (hSR : Desingularization.LogRegularModels.Dominates S R) : Desingularization.LogRegularModels.pullback X J S = Desingularization.LogRegularModels.spanIn S {p} := by
   rw [L.idls.pull_at hX hR hS hSR, hJ, spanIn_spanIn_of_le hSR.1]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem mem_pullback_of_dominates {X : Desingularization.LogRegularModels.Model k K} {J : Desingularization.LogRegularModels.IdealSheaf k K} {R S : Subalgebra k K} (hR : R ∈ X) (hSR : Desingularization.LogRegularModels.Dominates S R) {f : K}
     (hf : f ∈ J R) : f ∈ Desingularization.LogRegularModels.pullback X J S :=
   Submodule.subset_span ⟨R, hR, hSR, hf⟩

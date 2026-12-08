@@ -26,6 +26,7 @@ theorem spanFrobeniusImage_span (S : Set Rg) : spanFrobeniusImage p (span E S) =
   · apply span_mono
     exact Set.image_mono subset_span
 
+omit [Fact (Nat.Prime p)] [CharP Rg p] in
 theorem spanFrobeniusImage_le_iff {B C : Submodule E Rg} : spanFrobeniusImage p B ≤ C ↔ ∀ x ∈ B, x ^ p ∈ C := by
   rw [spanFrobeniusImage, span_le]
   constructor
@@ -34,6 +35,7 @@ theorem spanFrobeniusImage_le_iff {B C : Submodule E Rg} : spanFrobeniusImage p 
   · rintro h _ ⟨x, hx, rfl⟩
     exact h x hx
 
+omit [Fact (Nat.Prime p)] [CharP Rg p] in
 theorem spanFrobeniusImage_mono {B C : Submodule E Rg} (h : B ≤ C) : spanFrobeniusImage p B ≤ spanFrobeniusImage p C :=
   span_mono (Set.image_mono h)
 
@@ -213,6 +215,7 @@ def powSpanFiltration (e : ℕ) : Submodule E Rg := span E (Set.range fun x : Fi
 instance instFiniteDimensionalPowSpanFiltration (e : ℕ) : FiniteDimensional E (powSpanFiltration (E := E) p z e) :=
   FiniteDimensional.span_of_finite E (Set.finite_range _)
 
+omit [Fact (Nat.Prime p)] [CharP Rg p] in
 theorem pow_pow_mem_powSpanFiltration {e n : ℕ} (h : n < e) (i : Fin N) : z i ^ p ^ n ∈ powSpanFiltration (E := E) p z e :=
   subset_span ⟨(i, ⟨n, h⟩), rfl⟩
 
@@ -221,6 +224,7 @@ theorem powSpanFiltration_mono {e e' : ℕ} (h : e ≤ e') : powSpanFiltration (
   rintro _ ⟨⟨i, n⟩, rfl⟩
   exact pow_pow_mem_powSpanFiltration p z (lt_of_lt_of_le n.2 h) i
 
+omit [Fact (Nat.Prime p)] [CharP Rg p] in
 theorem powSpanFiltration_zero : powSpanFiltration (E := E) p z 0 = ⊥ := by
   rw [powSpanFiltration, Set.range_eq_empty, span_empty]
 

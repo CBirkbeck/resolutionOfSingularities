@@ -7,6 +7,7 @@ universe u
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 variable {A : LocalizedFrame k} {s W' g₁ g₂ : Desingularization.LogRegularModels.IdealSheaf k A.K} {ν : ℕ} {D : ℕ → Desingularization.LogRegularModels.IdealSheaf k A.K} {d : ℕ → ℕ}
 
+omit [Desingularization.PerfectBaseField k] in
 lemma modelBoundsTaylorNorm_self (C : NormCalculus k) (hs : A.IsStable s) {w : A.Point} (hw : w ∈ A.F.tube A.space) (hG : IsLogRegularAtCenterOnBlowup A.F s w) : A.ModelBoundsTaylorNorm s s w :=
   ((C.see.ops A s s s hs.1 hs.1 hs.1 w hw).2.2.2.2.2 hG).1
 

@@ -9,6 +9,7 @@ section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
   {π : IdealSheaf k K} {R : Subalgebra k K} {r : ℕ} {Q : AddSubmonoid (Fin r → ℤ)} {e : Fin r → Kˣ}
 
+omit [FaithfulSMul k K] in
 theorem sum_mem_spanIn {s : Finset (Fin r → ℤ)} {h : (Fin r → ℤ) → K} (hh : ∀ q ∈ s, h q ∈ R) {S : Set K}
     (hS : ∀ q ∈ s, unitMonomial e q ∈ S) : (∑ q ∈ s, unitMonomial e q * h q) ∈ spanIn R S := by
   unfold spanIn

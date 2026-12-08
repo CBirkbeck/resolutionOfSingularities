@@ -7,6 +7,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_hasCenter_of_mem_tube {K : Type u} [Field K] [Algebra k K] {j : ℕ} {F : Desingularization.LogRegularModels.TorusInvariantPair k K j} {w : Desingularization.LogRegularModels.SeminormPoint k K}
     (hw : w ∈ F.tube F.X) : ∃ R ∈ F.X, w.HasCenter R := hw.2.2
 
@@ -22,6 +23,7 @@ def listProdIdeal {K : Type u} [Field K] [Algebra k K] : List (Desingularization
   | [] => fun R => (R : Set K)
   | I :: l => mulIdeal I (listProdIdeal l)
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isStable_listProdIdeal (hC : Cubes.NormCalculus k) (A : LocalizedFrame k) (l : List (Desingularization.LogRegularModels.IdealSheaf k A.K)) (h : ∀ I ∈ l, A.IsStable I) :
     A.IsStable (listProdIdeal l) := by
   induction l with
@@ -42,6 +44,7 @@ theorem isPrincipalAt_of_listProdIdeal (hC : Cubes.NormCalculus k) (A : Localize
     · exact this.1
     · exact ih hl this.2 J hJ
 
+omit [Desingularization.PerfectBaseField k] in
 theorem ballSup_le_idealNorm_iff (hC : Cubes.NormCalculus k) (A : LocalizedFrame k) {s J : Desingularization.LogRegularModels.IdealSheaf k A.K} (hs : A.F.IsAdmissibleIdeal A.space s) (hJ : A.F.IsAdmissibleIdeal A.space J)
     {w : A.Point} (hw : w ∈ A.F.tube A.space) (hg : IsLogRegularAtCenterOnBlowup A.F s w) {ν : ℕ} (hν : maxDerivNorm A.F s J ν w = ballSup A.F s J 1 w)
     {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r ≤ 1) :

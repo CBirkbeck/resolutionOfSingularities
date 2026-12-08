@@ -9,6 +9,7 @@ variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 variable {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {T : B.K} {N : ℕ} {s : Desingularization.LogRegularModels.IdealSheaf k A.K} {V : Desingularization.LogRegularModels.Model k A.K}
   {H a b c : Desingularization.LogRegularModels.IdealSheaf k A.K} {M e : ℕ} {C : Desingularization.LogRegularModels.TorusInvariantPair k B.K B.j} {c₀ c₁ : PresentationChain C C.X}
 
+omit [Desingularization.PerfectBaseField k] in
 theorem pullback_roundIdeal_eq_spanIn (L : LocalAlgebraInputs k) {y' : Subalgebra k B.K} (hl : BirationalAlgebra.IsLocalSubalgebra y') (hd : ∃ R ∈ B.space, Desingularization.LogRegularModels.Dominates y' R)
     {ms mc m1 ma : B.K} (hS : Desingularization.LogRegularModels.pullback B.space (pullAlong i A.space s) y' = Desingularization.LogRegularModels.spanIn y' {ms})
     (hC : Desingularization.LogRegularModels.pullback B.space (pullAlong i A.space (mulIdeal a (mulIdeal b c))) y' = Desingularization.LogRegularModels.spanIn y' {mc})

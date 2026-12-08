@@ -13,9 +13,10 @@ section
 variable (A : FormalFlow L) {N : ℕ} {a : Fin N → Ω} (hG : IsGaussTuple (normValuation Ω) L.val a 1) (z' : L) (j : Fin N)
   (hz : ‖(z' : Ω)‖₊ ≤ A.radius)
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 theorem le_adjoinTuple : L ≤ adjoinTuple L a := le_sup_left
 
-omit [CompleteSpace Ω] in
+omit [CompleteSpace Ω] [IsUltrametricDist Ω] in
 theorem isSeparable_mono {E F : IntermediateField k Ω} (h : E ≤ F) {x : Ω} (hx : IsSeparable E x) : IsSeparable F x := by
   let _ : Algebra E F := (IntermediateField.inclusion h).toRingHom.toAlgebra
   have : IsScalarTower E F Ω := IsScalarTower.of_algebraMap_eq (fun _ => rfl)

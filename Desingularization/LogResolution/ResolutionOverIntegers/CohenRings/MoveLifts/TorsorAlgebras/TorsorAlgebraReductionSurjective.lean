@@ -11,6 +11,7 @@ namespace ReductionSurjectivity
 
 variable {Λ K : Type u} [CommRing Λ] [Field K] [Algebra Λ K] {π : IdealSheaf Λ K} {U : PointSpace Λ K}
 
+omit [Fact (Nat.Prime p)] in
 lemma reduction_surjective (c : ZariskiChart p π U) : Function.Surjective (reductionModPMonomial c) := by
   intro z
   obtain ⟨s, rfl⟩ := Ideal.Quotient.mk_surjective z

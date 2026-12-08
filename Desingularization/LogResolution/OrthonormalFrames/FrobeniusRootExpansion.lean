@@ -33,11 +33,13 @@ section
 variable {k K Q : Type u} [Field k] [Field K] [Algebra k K] [NormedField Q] [IsUltrametricDist Q]
   [Algebra k Q] {p : ℕ} [Fact p.Prime] [CharP Q p] [PerfectRing Q p] {M : IntermediateField k K}
 
+omit [IsUltrametricDist Q] in
 lemma iterateFrobeniusEquiv_symm_apply_pow (A : ℕ) (y : Q) : ((iterateFrobeniusEquiv Q p A).symm y) ^ p ^ A = y := by
   have h := (iterateFrobeniusEquiv Q p A).apply_symm_apply y
   rw [iterateFrobeniusEquiv_apply, iterateFrobenius_def] at h
   exact h
 
+omit [IsUltrametricDist Q] in
 lemma iterateFrobeniusEquiv_symm_pow_self (A : ℕ) (x : Q) : (iterateFrobeniusEquiv Q p A).symm (x ^ p ^ A) = x := by
   have h := (iterateFrobeniusEquiv Q p A).symm_apply_apply x
   rw [iterateFrobeniusEquiv_apply, iterateFrobenius_def] at h

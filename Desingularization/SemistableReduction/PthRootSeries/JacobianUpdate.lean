@@ -39,6 +39,7 @@ section
 variable {k M M' P : Type u} [Field k] [Field M] [Field M'] [Algebra k M] [Algebra k M'] [Field P]
   {p : ℕ} [Fact p.Prime] [CharP P p]
 
+omit [Fact (Nat.Prime p)] in
 theorem det_linearPartMatrix_update_ne_zero (ι : M →ₐ[k] M') {B : IntermediateField k M} {m : ℕ} {y : Fin m → M}
     (hsep : UniversalPolydiscs.IsSeparatingTranscendenceBasisOver B y) (Ψ : M →+* MvPowerSeries (Fin m) P)
     (hΨB : ∀ b ∈ B, Ψ b = C (constantCoeff (Ψ b)))

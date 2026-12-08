@@ -10,6 +10,7 @@ universe u
 section
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k] {K K' : Type u} [Field K] [Algebra k K] [Field K'] [Algebra k K']
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 lemma hasCoeffsIn_expansion_of_isBallPresentation (hF : BallTranslationProperties k) (i : K →ₐ[k] K') (π : IdealSheaf k K) (y : Subalgebra k K) (z : Subalgebra k K') (T : K')
     (p : LocalPresentation k K') (hy : IsPoint y) (hπ : π y ⊆ y) (hπ0 : ∃ f ∈ π y, f ≠ 0) (hp : IsBallPresentation i π y ![T] T p)
     (hyz : y.map i ≤ z) (hT : T ∈ z) :

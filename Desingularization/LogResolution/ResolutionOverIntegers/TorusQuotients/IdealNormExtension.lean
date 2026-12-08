@@ -25,6 +25,7 @@ theorem idealNorm_extendByClosure (hPt : ValuativePointProperties k) {W Y : Poin
   · rintro ⟨R', hR', hc', f, hf, rfl⟩
     exact ⟨R', hYW hR', hc', f, by rw [heq R' hR']; exact hf, rfl⟩
 
+omit [FaithfulSMul k L] in
 theorem mem_spanIn_singleton_of_forall_eq_mul {R0 RY : Subalgebra k L} (hle : R0 ≤ RY) {I : Set L} {j : L}
     (hI : ∀ g ∈ I, ∃ r ∈ RY, g = r * j) : ∀ y ∈ spanIn R0 I, y ∈ spanIn RY {j} := by
   intro y hy
@@ -45,6 +46,7 @@ theorem mem_spanIn_singleton_of_forall_eq_mul {R0 RY : Subalgebra k L} (hle : R0
     rw [Subalgebra.smul_def, smul_eq_mul]
     exact this
 
+omit [FaithfulSMul k L] in
 theorem pow_mem_spanIn_singleton_iff {RY : Subalgebra k L} {j : L} (hj : j ∈ RY) {y : L} (hy : y ∈ RY) (n : ℕ) :
     y ^ n ∈ spanIn RY {j} ↔ (⟨y, hy⟩ : RY) ^ n ∈ Ideal.span {(⟨j, hj⟩ : RY)} := by
   unfold spanIn

@@ -24,6 +24,7 @@ theorem adjoinTuple_algHom_ext {P Q : adjoinTuple K a →ₐ[k] Ω} (hK : ∀ f 
     (ha : ∀ i, P ⟨a i, apply_mem_adjoinTuple K a i⟩ = Q ⟨a i, apply_mem_adjoinTuple K a i⟩) : P = Q :=
   algHom_ext_of_eq_on_tuple (le_sup_left : K ≤ adjoinTuple K a) (apply_mem_adjoinTuple K a) le_rfl hK ha
 
+omit [IsUltrametricDist Ω] in
 theorem val_comp_inclusionAdjoin : (adjoinTuple K a).val.comp (inclusionAdjoin K a) = K.val := by
   ext x; rfl
 

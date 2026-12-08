@@ -15,6 +15,7 @@ variable {κg : Subfield Ω} [Desingularization.LogResolution.IsPerfectPrimeFiel
 variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : Fin n → AutomorphismFamily κg K a}
   {ℓA : Fin nA → ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTower p K a FF ℓA} {Y : PushedValuationWithFamilies X}
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem exists_finset_mem_centerSubalgebra_adjoin [CompleteSpace Ω] (hB : IsLargeHahnField k Ω) (Z : GaussExtension Y) {j : Fin Z.m} (hj : Z.r j = Y.ru) (H₀ : Finset (adjoinTuple (adjoinTuple K ![Y.u]) Z.b))
     (hH₀ : (Z.R₁.R : Set Ω) = centerLocalization (normValuation Ω) (Algebra.adjoin k ((fun f => Z.Qb f) '' (Desingularization.LogResolution.PushedBall.groundUnion κg H₀))))
     (hvR : ∀ i, allGaussVars Z i ∈ Z.R₁.R) :
@@ -84,6 +85,7 @@ theorem exists_finset_mem_centerSubalgebra_adjoin [CompleteSpace Ω] (hB : IsLar
       exact this
     · rw [← hvϑ, eq_div_iff h0, ← map_mul, hrelv i]
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem isInUnitBall_val {L : IntermediateField k Ω} (C' : ValuationChart (normValuation Ω) L) (S : Subalgebra k Ω) :
     IsInUnitBall (normValuation Ω) S C'.x S.val := by
   refine ⟨⟨0, one_pos, fun f => ?_⟩, fun i f _ => ?_⟩
@@ -91,6 +93,7 @@ theorem isInUnitBall_val {L : IntermediateField k Ω} (C' : ValuationChart (norm
   · simp only [Subalgebra.coe_val, sub_self, map_zero]
     exact (Valuation.pos_iff _).2 (C'.monomialCoords_ne_zero i)
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem mem_pointLevel_two_and_shiftedParameter_le_radius (Z : GaussExtension Y) {j : Fin Z.m} (hj : Z.r j = Y.ru) (D : Desingularization.HenselianFunctions.TranslationDynamics (Point Z) (Fin X.e → Ω)) (H₀ : Finset (adjoinTuple (adjoinTuple K ![Y.u]) Z.b))
     (hC : DynamicsHypotheses Z D H₀) (c : Fin X.e → Polynomial k) (ϑ : adjoinTuple (adjoinTuple K ![Y.u]) Z.b →ₐ[k] Ω) (S : Subalgebra k Ω)
     (hϑS : ∀ f : adjoinTuple (adjoinTuple K ![Y.u]) Z.b, (f : Ω) ∈ X.C₁.R → ϑ f ∈ S) (hvS : ∀ i, allGaussVars Z i ∈ S)

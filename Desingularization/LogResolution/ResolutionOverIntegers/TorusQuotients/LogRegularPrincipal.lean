@@ -10,14 +10,17 @@ namespace Domination
 section
 variable {k : Type u} [CommRing k] {K : Type u} [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem dominates_trans {R2 R1 R0 : Subalgebra k K} (h1 : Dominates R2 R1) (h0 : Dominates R1 R0) : Dominates R2 R0 :=
   ⟨le_trans h0.1 h1.1, fun _ hf => h1.2 (h0.2 hf)⟩
 
+omit [FaithfulSMul k K] in
 theorem dominates_refl (R : Subalgebra k K) : Dominates R R := ⟨le_rfl, fun _ h => h⟩
 
 theorem isOpenSubspace_self (hV : VarietyProperties k) {W : PointSpace k K} (hW : IsNormalVariety W) : IsOpenSubspace W W :=
   ⟨subset_rfl, fun _ hR => hV.pt hW hR⟩
 
+omit [FaithfulSMul k K] in
 theorem exists_mem_dominates_of_mem_normalizedBlowup {W : PointSpace k K} {J : IdealSheaf k K} {R : Subalgebra k K} (hR : R ∈ normalizedBlowup W J) :
     ∃ R₀ ∈ W, Dominates R R₀ := by
   obtain ⟨R₀, hR₀, -, -, -, -, -, -, hd⟩ := hR
@@ -28,6 +31,7 @@ theorem eq_of_dominates (hb : ChartAxioms k) (hV : VarietyProperties k) {W : Poi
   obtain ⟨A, -, hRA, -⟩ := hV.pt hW hR
   exact hV.dom_eq hW hR hR₀ (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.CoherentIdeal.isLocalSubalgebra_of_mem_spec hb hRA) (dominates_refl R) hd
 
+omit [FaithfulSMul k K] in
 theorem isLogRegularPrincipal_of_isStrictNormalCrossingsPrincipal {π : IdealSheaf k K} {R : Subalgebra k K} (h : IsStrictNormalCrossingsPrincipal π R) : IsLogRegularPrincipal π R := by
   obtain ⟨⟨C, -⟩, hg⟩ := h
   exact ⟨⟨C⟩, hg⟩

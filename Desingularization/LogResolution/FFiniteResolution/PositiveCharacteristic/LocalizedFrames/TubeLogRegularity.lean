@@ -16,6 +16,7 @@ theorem mem_monomials_of_dominates (L : CommutativeAlgebraHypotheses k) (Fm : Fa
   show pullback B.F.X B.F.π S = spanIn S (pullback B.F.X B.F.π R'')
   rw [L.idls.pull_at B.F.var h'' hlS dS, L.idls.pull_self B.F.var B.F.idl h'']
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isLogRegularAtCenter_of_mem_tube (hR : IsBallRound A B i T N s V H a b c M e C c₀ c₁) {x : A.Point} (hx : x ∈ A.F.tube V) : IsLogRegularAtCenter A.F s x := by
   obtain ⟨y, hyV, hcy⟩ := hx.2.2
   exact ⟨y, ⟨hR.rad.op.1 hyV, hcy⟩, hR.rad.good y hyV⟩

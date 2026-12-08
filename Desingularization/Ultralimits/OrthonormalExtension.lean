@@ -5,6 +5,7 @@ namespace Desingularization.Ultralimits.UltralimitNorm
 
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] {j : ℕ} {N : (Fin j → P) → ℝ}
 
+omit [IsUltrametricDist P] in
 lemma exists_ne_sum_smul_of_lt {k : ℕ} (hk : k < j) (ω : Fin k → Fin j → P) :
     ∃ v : Fin j → P, ∀ c : Fin k → P, v ≠ ∑ i, c i • ω i := by
   by_contra hcon

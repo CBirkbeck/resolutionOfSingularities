@@ -10,6 +10,7 @@ namespace JacobianBound
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 variable {κg : Subfield Ω} [Fact (ringExpChar Ω).Prime] [CharP Ω (ringExpChar Ω)]
 
+omit [Fact (Nat.Prime (ringExpChar Ω))] [CharP Ω (ringExpChar Ω)] in
 theorem nnnorm_inv_entry_mul_nnnorm_det_le_one {ι : Type*} [Fintype ι] [DecidableEq ι] (A B : Matrix ι ι Ω) (hAB : A * B = 1)
     (hA : ∀ i j, ‖A i j‖₊ ≤ 1) (i j : ι) : ‖B i j‖₊ * ‖A.det‖₊ ≤ 1 := by
   have hB : B = A⁻¹ := (Matrix.inv_eq_right_inv hAB).symm

@@ -29,6 +29,7 @@ instance instIsAffineHomPullbackFstCompletion {S' : Scheme.{u}} (b : S' ⟶ Spec
     IsAffineHom (pullback.fst b (specMap A (LocalCompletion A))) :=
   MorphismProperty.pullback_fst _ _ inferInstance
 
+omit [IsNoetherianRing A] in
 theorem ΓSpecIso_inv_comp_app_fst_eq_snd {S' : Scheme.{u}} (b : S' ⟶ Spec (CommRingCat.of A)) (U : S'.Opens) :
     (Scheme.ΓSpecIso (CommRingCat.of A)).inv ≫ b.appLE ⊤ U le_top ≫
         (pullback.fst b (specMap A (LocalCompletion A))).app U =
@@ -44,6 +45,7 @@ theorem ΓSpecIso_inv_comp_app_fst_eq_snd {S' : Scheme.{u}} (b : S' ⟶ Spec (Co
   congr 1
   exact pullback.condition
 
+omit [IsNoetherianRing A] in
 theorem isPushout_sections_completion {S' : Scheme.{u}} (b : S' ⟶ Spec (CommRingCat.of A)) (U : S'.affineOpens) :
     IsPushout (b.appLE ⊤ U.1 le_top) ((specMap A (LocalCompletion A)).appLE ⊤ ⊤ le_top)
       ((pullback.fst b (specMap A (LocalCompletion A))).appLE U.1 (pullback.fst b (specMap A (LocalCompletion A)) ⁻¹ᵁ U.1)

@@ -7,6 +7,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem preservesCoeffsAfterScaling_of_coeffSpanProperties (hA : CoeffSpanProperties k) : PreservesCoeffsAfterScaling k := by
   classical
   intro K _ _ σ τ R B R₁ p j N T hmove hkeepR hpR hjR hj0 hpj hTfin hT hB hloc

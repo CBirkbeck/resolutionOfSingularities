@@ -225,6 +225,7 @@ private theorem norm_sum_mul_pow_eq_iSup_of_isAlgebraic (K' E L : Subfield P) (h
     rw [hsum, norm_mul, hδn, inv_mul_lt_iff₀ hMpos, mul_one]; exact hlt
   exact htr.algebraicClosure (isAlgebraic_residue_of_norm_sum_lt_one m u (Z / c) hx hu huA i₀ i₀.2 hu1 hs)
 
+omit [IsUltrametricDist P] in
 private theorem isAlgebraic_of_mem_sup_closure_singleton (E : Subfield P) (θ : P) (hθ : IsSeparable E θ) :
     ∀ x ∈ E ⊔ Subfield.closure {θ}, IsAlgebraic E x := by
   have hle : E ⊔ Subfield.closure {θ} ≤ (algebraicClosure E P).toSubfield := by

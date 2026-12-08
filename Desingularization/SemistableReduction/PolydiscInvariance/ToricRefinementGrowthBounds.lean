@@ -35,6 +35,7 @@ theorem lt_cap_and_mul_le_one_of_lt_mul {X m g D cap : ℝ} (hD : 1 ≤ D) (hm :
 
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem directionConclusionOfInvariantBall_of_toricRefinement (n : ℕ) (hVisibleCoordinateCharts : VisibleCoordinateChartsOnGaussExtension k n) (hToricRefinement : ToricRefinementExists k) (hChartFromInvariantBlowup : ChartComesFromInvariantBlowup k)
     (hKN : PreservesNormalizationLocalizations k) (hBallGaussPointProperties : BallGaussPointProperties k)
     (hRS : RegularChartLogCoordCorrespondence k) (hG : GaussExtensionProperties k) (hWeightedBoundProperties : WeightedBoundProperties k) (hB : SubalgebraSpectrumProperties k) (hSA : CoeffSpanProperties k) (hDeformationExtensionProperties : DeformationExtensionProperties k)

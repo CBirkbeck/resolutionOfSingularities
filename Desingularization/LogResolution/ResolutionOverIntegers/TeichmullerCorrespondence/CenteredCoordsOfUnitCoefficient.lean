@@ -8,6 +8,7 @@ variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [Perfect
 variable {Λ K Kh : Type u} [CommRing Λ] [Field K] [Field Kh] [Algebra Λ K] [Algebra Λ Kh] [Algebra K Kh]
   [IsScalarTower Λ K Kh] [FaithfulSMul Λ K] [FaithfulSMul Λ Kh] [Algebra Λ (WittVector p O)]
 
+omit [FaithfulSMul Λ K] [FaithfulSMul Λ Kh] in
 theorem algebraMap_mem_idealPow_of_mem_pow {jj jj' : ℕ} (F : EquivariantBoundaryVariety Λ K jj) (Fh : EquivariantBoundaryVariety Λ Kh jj')
     (hπ : ∀ R' ∈ Fh.X, pullback Fh.X Fh.π R' = pullToExtension F.X (pullback F.X F.π) R') {R : Subalgebra Λ K} (hRX : R ∈ F.X)
     {R'' : Subalgebra Λ Kh} (hR''X : R'' ∈ Fh.X) (hd : Dominates (comapBase R'') R) (Sπ : Set K)

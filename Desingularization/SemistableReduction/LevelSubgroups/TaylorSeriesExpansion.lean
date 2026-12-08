@@ -59,6 +59,7 @@ noncomputable def taylorSeries (x : Y.Kj) : Desingularization.NonarchimedeanAnal
 lemma extendVars_taylorSeries (hT : TaylorProperties Y) (x : Y.Kj) : extendVars hj (taylorSeries Y x) = Y.tayj (Subfield.inclusion Y.Kj_le x) :=
   (eq_extendVars_of_varsSubset_lt hj (hT.only _ x.2)).symm
 
+omit [IsUltrametricDist P] in
 lemma extendVars_mul {n : ℕ} (hj : j ≤ n) (f g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : extendVars hj (f * g) = extendVars hj f * extendVars hj g := by
   rw [← includeVarsAlgHom_apply, ← includeVarsAlgHom_apply, ← includeVarsAlgHom_apply, map_mul]
 

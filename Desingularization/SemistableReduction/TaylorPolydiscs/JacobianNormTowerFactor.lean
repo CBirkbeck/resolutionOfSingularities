@@ -8,6 +8,7 @@ namespace Desingularization.SemistableReduction.UniversalPolydiscs.DerivativeDef
 section
 variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P]
 
+omit [IsUltrametricDist P] in
 lemma isInt_X (m : Fin j) : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (X m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := fun I => by
   classical
   rw [coeff_X]
@@ -16,6 +17,7 @@ lemma isInt_X (m : Fin j) : Desingularization.NonarchimedeanAnalysis.Polydisc.Ha
 lemma isAut_X : Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydiscAutomorphism (fun m => (X m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) :=
   ⟨fun m => ⟨isInt_X m, by simp⟩, by rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.jacobian_X]; simp⟩
 
+omit [IsUltrametricDist P] in
 lemma isInt_C {c : P} (hc : ‖c‖ ≤ 1) : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (C c : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := fun I => by
   classical
   rw [coeff_C]
@@ -40,6 +42,7 @@ lemma adm_of_supN_sub_X_le {δ : Fin j → Desingularization.NonarchimedeanAnaly
       constantCoeff_X, sub_zero] at hle
     exact hle.trans (h m)⟩
 
+omit [IsUltrametricDist P] in
 lemma fil_of_constantCoeff_eq_zero {h : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hh : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs h) (h0 : constantCoeff h = 0) {ρ : ℝ} (hρ0 : 0 ≤ ρ) :
     Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsCoeffBoundedPow ρ 1 1 h := fun J => by
   by_cases hJ : J = 0
@@ -100,11 +103,14 @@ section
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k] {p : ℕ} [hp : Fact p.Prime] [CharP k p]
   {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] [Algebra k P] (G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p j P)
 
+omit [IsUltrametricDist P] in
 lemma charP_of_algebra (K : Type u) [Field K] [Algebra K P] [CharP K p] : CharP P p :=
   charP_of_injective_algebraMap (algebraMap K P).injective p
 
+omit [IsUltrametricDist P] in
 lemma coe_coordinate_eq_X : (fun m => (G.u m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) = fun m => X m := funext G.u_eq
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_tower_factor_norm_jacobianAtOrigin_le (hBD : Desingularization.NonarchimedeanAnalysis.Polydisc.FirstBreakFiniteDeckGroup k p) (hQuotientIsTower : ExistsTowerQuotient k p) (hQuotientHomogeneous : QuotientHomogeneous k p) (hFE : FiberThroughOriginOverExtensions k p)
     (hTL : TowerProperties.{u} p) (b : Fin j → G.O) (hb : Desingularization.NonarchimedeanAnalysis.Polydisc.IsHomogeneousPolydisc k p G b) :
     ∃ (r' : ℕ) (w' b' : Fin j → G.O), IsArtinSchreierTower p r' (fun m => (w' m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) ∧ Desingularization.NonarchimedeanAnalysis.Polydisc.IsHomogeneousPolydisc k p G b' ∧

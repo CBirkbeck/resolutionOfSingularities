@@ -10,20 +10,24 @@ variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsU
   [Algebra k P] {p : ℕ} [Fact p.Prime] [CharP P p] {η : K →ₐ[k] P} {n j : ℕ} {t : Fin n → K}
   {hj : j ≤ n} (Y : DescentLevel p η t j hj .top) (U : FramedSeriesSetting k p η j)
 
+omit [Fact (Nat.Prime p)] [CharP P p] in
 lemma boundedEval_mem_coeffField_of_eq_baseToAll (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Y.P₀) (f : Y.O) (hf : (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n Y.P₀) = baseToAll hj g) : Y.ξ f ∈ Y.Kj := by
   rw [Y.Kj_eq]
   exact (le_sup_right : _ ≤ Y.T.K' ⊔ _) (Subfield.subset_closure ⟨f, g, hf, rfl⟩)
 
 lemma mem_adjoinRangeClosure_of_mem_coeffField {x : P} (hx : x ∈ U.K') : x ∈ U.AA := U.aff.2.2.1 hx
 
+omit [Fact (Nat.Prime p)] [CharP P p] in
 lemma hasBoundedCoeffs_of_coe_eq_baseToAll {g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Y.P₀} {f : Y.O} (hf : (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n Y.P₀) = baseToAll hj g) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g := by
   obtain ⟨C, hC⟩ := (Y.O_eq f).1 f.2
   exact ⟨C, fun d => by rw [← coeff_mapDomain_baseToAll hj g d, ← hf]; exact hC _⟩
 
 noncomputable def ofBoundedBaseSeries {g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Y.P₀} (hg : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g) : Y.O := ⟨baseToAll hj g, (Y.O_eq _).2 (hasBoundedCoeffs_baseToAll hj hg)⟩
 
+omit [Fact (Nat.Prime p)] [CharP P p] in
 lemma coe_ofBoundedBaseSeries {g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Y.P₀} (hg : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g) : (ofBoundedBaseSeries Y hg : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n Y.P₀) = baseToAll hj g := rfl
 
+omit [Fact (Nat.Prime p)] [CharP P p] in
 lemma eq_of_boundedEval_eq {f f' : Y.O} (h : Y.ξ f = Y.ξ f') : f = f' := by
   have h1 := Y.ξ_iso (f - f')
   rw [Y.ξ.map_sub, h, sub_self, norm_zero] at h1

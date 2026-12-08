@@ -7,6 +7,7 @@ namespace Desingularization.SemistableReduction.ArtinSchreierDiscs.HasseDerivati
 section
 variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P]
 
+omit [IsUltrametricDist P] in
 lemma coeffsNormLeOne_X_perm_and_constantCoeff_eq_zero (s : Fin j ≃ Fin j) (m : Fin j) :
     CoeffsNormLeOne (X (s m) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) ∧ constantCoeff (X (s m) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = 0 := by
   refine ⟨fun I => ?_, by simp⟩
@@ -20,6 +21,7 @@ lemma isCoeffwiseInjectiveSubst_X_swap (a b : Fin j) :
     (coeffsNormLeOne_X_perm_and_constantCoeff_eq_zero (Equiv.swap a b)) (coeffsNormLeOne_X_perm_and_constantCoeff_eq_zero (Equiv.swap a b)) fun m => ?_
   rw [subst_X (hasSubst_of_coeffsNormLeOne_of_constantCoeff_eq_zero _ (coeffsNormLeOne_X_perm_and_constantCoeff_eq_zero (Equiv.swap a b))), Equiv.swap_apply_self]
 
+omit [IsUltrametricDist P] in
 lemma exists_smul_coeffsNormLeOne_of_bounded (onto : ∀ r : ℝ, 0 ≤ r → ∃ a : P, ‖a‖ = r) {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) :
     ∃ a : P, a ≠ 0 ∧ CoeffsNormLeOne (a • f) := by
   obtain ⟨C, hC⟩ := hf

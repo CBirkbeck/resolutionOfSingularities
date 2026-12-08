@@ -8,6 +8,7 @@ namespace Desingularization.LogResolution.AlgClosedValuedFields.NewtonMap
 section
 variable {K : Type u} [Field K] {σ : Type*} [DecidableEq σ]
 
+omit [DecidableEq σ] in
 theorem hasOrderAtLeast_zero (N : ℕ) : HasOrderAtLeast N (0 : MvPowerSeries σ K) := fun e _ => by simp
 
 theorem hasOrderAtLeast_sum {ι : Type*} (s : Finset ι) (f : ι → MvPowerSeries σ K) {N : ℕ}

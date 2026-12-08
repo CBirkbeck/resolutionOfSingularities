@@ -48,6 +48,7 @@ theorem evalSeries_mul (A : PowerSeriesFlow L) {t M₁ M₂ r : ℝ≥0} {β : �
   rw [Finset.HasAntidiagonal.mem_antidiagonal] at hp
   rw [← hp, pow_add]; ring
 
+omit [CompleteSpace Ω] in
 theorem evalSeries_algebraMap (A : PowerSeriesFlow L) (β : Ω) (c : k) : evalSeries A β (algebraMap k L c) = algebraMap k Ω c := by
   unfold evalSeries
   rw [tsum_eq_single 0]

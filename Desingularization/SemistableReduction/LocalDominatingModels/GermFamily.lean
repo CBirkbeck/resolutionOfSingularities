@@ -21,13 +21,16 @@ theorem log_div_one_sub_log_div_one_le_iff {a b x : ℝ} (pa : 0 < a) (pb : 0 < 
   simp only [Nat.cast_one, div_one]
   rw [sub_le_iff_le_add, ← Real.log_mul hx.ne' pb.ne', Real.log_le_log_iff pa (mul_pos hx pb)]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem dim_frame_eq_dim_frame_empty (Fm : CubeTorusBallProperties k) (Y : CubeSystem k) (S : Finset Desingularization.Patching.Variable) : (Y.A S).effectiveDim = (Y.A ∅).effectiveDim :=
   (Fm.cubeProperties _ _ _ _ _ _ (Y.cube (Finset.empty_subset S))).1
 
+omit [Desingularization.PerfectBaseField k] in
 theorem rank_frame_eq_rank_frame_empty_add_card (Fm : CubeTorusBallProperties k) (Y : CubeSystem k) (S : Finset Desingularization.Patching.Variable) : (Y.A S).rank = (Y.A ∅).rank + S.card := by
   rw [(Fm.cubeProperties _ _ _ _ _ _ (Y.cube (Finset.empty_subset S))).2.1, Fintype.card_coe,
     Finset.sdiff_empty]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem codim_frame_of_codim_frame_empty (Fm : CubeTorusBallProperties k) (Y : CubeSystem k) (S : Finset Desingularization.Patching.Variable) {m : ℕ} (h : (Y.A ∅).CodimLE m) :
     (Y.A S).CodimLE m :=
   (Fm.cubeProperties _ _ _ _ _ _ (Y.cube (Finset.empty_subset S))).2.2.1 m h

@@ -38,6 +38,7 @@ lemma HasWeightedCoeffBound.mul {f g : MvPowerSeries (Fin n) P} {α β ρ : ℝ}
         mul_le_mul (hf _ h1) (hg _ h2) (norm_nonneg _) (by positivity)
     _ = α * β * (ρ ^ x.1.degree * ρ ^ x.2.degree) := by ring
 
+omit [IsUltrametricDist P] in
 lemma HasWeightedCoeffBound.one {ρ : ℝ} (hρ : 0 ≤ ρ) (K : Fin n →₀ ℕ) : HasWeightedCoeffBound (1 : MvPowerSeries (Fin n) P) 1 ρ K := by
   classical
   intro K' _
@@ -137,12 +138,14 @@ lemma isInBox_single {N : ℕ} (hN : 1 ≤ N) (l : Fin n) : IsInBox p N (Finsupp
     · simp [Finsupp.single_apply, Ne.symm h]
   omega
 
+omit [IsUltrametricDist P] in
 lemma coeff_X_of_two_le_degree {K : Fin n →₀ ℕ} (hK : 2 ≤ K.degree) (m : Fin n) :
     coeff K (X m : MvPowerSeries (Fin n) P) = 0 := by
   classical
   rw [coeff_X, ite_eq_right]
   rintro rfl; simp at hK
 
+omit [CharP P p] in
 theorem norm_coeff_inverse_le_of_coeffEqOnBox_subst {N : ℕ} (hN : 1 ≤ N) (F D : Fin n → MvPowerSeries (Fin n) P)
     (hF0 : ∀ m, constantCoeff (F m) = 0) (hD0 : ∀ i, constantCoeff (D i) = 0)
     {β : ℝ} (hβ : 1 ≤ β) (hF : ∀ m J, J ≠ 0 → ‖coeff J (F m)‖ ≤ β ^ J.degree)

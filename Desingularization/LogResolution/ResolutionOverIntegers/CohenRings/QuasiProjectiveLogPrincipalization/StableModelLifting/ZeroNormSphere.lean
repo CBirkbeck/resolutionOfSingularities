@@ -9,6 +9,7 @@ section
 variable {k : Type u} [CommRing k] [IsLocalRing k] {p : ℕ} [Fact p.Prime] {κ : Type u} [Field κ] [CharP κ p]
   {m : ℕ} {t : Fin m → k} {K : Type u} [Field K] [Algebra k K]
 
+omit [IsLocalRing k] in
 theorem mem_space_zero_iff_comapBase_mem (b : BaseGermData k p κ t K) {R' : Subalgebra k (b.T.Kf 0)} :
     R' ∈ (b.T.X' 0).F.X ↔ comapBase (K := K) R' ∈ b.B.F.X := by
   rw [b.T.base_X]
@@ -31,6 +32,7 @@ theorem idealNorm_boundaryIdeal_zero_eq [FaithfulSMul k K] (hI : IdealSheafPrope
   rw [b.T.base_X]
   exact idealNorm_image_mapToExtensionField _ _ _ (fun R hR => boundaryIdeal_zero_mapToExtensionField hI b hR) u
 
+omit [IsLocalRing k] in
 theorem exists_isCentredAt_zero_iff (b : BaseGermData k p κ t K) (u : LocalSeminorm k (b.T.Kf 0)) :
     (∃ R' ∈ (b.T.X' 0).F.X, u.IsCentredAt R') ↔ ∃ R ∈ b.B.F.X, (Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.restrictToSubfield (K := K) u).IsCentredAt R := by
   rw [b.T.base_X]

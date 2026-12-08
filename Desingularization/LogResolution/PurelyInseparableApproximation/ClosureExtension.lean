@@ -10,6 +10,7 @@ variable {H : Type u} [NormedField H] [IsUltrametricDist H] [CompleteSpace H] {m
   (hPc : (Pc : Set H) = closure (DeckTransformations.adjoinVariables P w : Set H))
 
 include hPc in
+omit [CompleteSpace H] in
 lemma coe_adjoinRange_mem (z : adjoinRange P w) : (z : H) ∈ Pc := by
   rw [← SetLike.mem_coe, hPc]
   apply subset_closure
@@ -30,6 +31,7 @@ lemma denseRange_toClosure : DenseRange (toClosure Pc hPc) := by
   exact ⟨toClosure Pc hPc ⟨y, hy⟩, ⟨⟨y, hy⟩, rfl⟩, rfl⟩
 
 include hPc in
+omit [IsUltrametricDist H] in
 lemma completeSpace_topologicalClosure : CompleteSpace Pc := by
   have hcl : IsClosed (Pc : Set H) := by
     rw [hPc]
@@ -110,6 +112,7 @@ noncomputable def closureExtensionRingHom : Pc →+* Pc where
   map_zero' := closureExtension_zero hG Pc hPc g hg
   map_add' := closureExtension_add hG Pc hPc g hg
 
+omit [IsUltrametricDist H] [CompleteSpace H] in
 lemma norm_symm_apply_eq : ∀ c : P, ‖((g.symm c : P) : H)‖ = ‖(c : H)‖ := by
   intro c
   have h := hg (g.symm c)

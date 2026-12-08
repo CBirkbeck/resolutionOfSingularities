@@ -27,12 +27,14 @@ lemma subst_subst_eq_self_of_inverse {τ σ : Fin j → Desingularization.Nonarc
   simp only [hinv]
   exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_X_self f
 
+omit [IsUltrametricDist Q] [CompleteSpace Q] in
 lemma isBounded_baseMap (S : PowerSeriesModel p ι t j) (hj : j ≤ n) (m : Fin j) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (baseMap S hj m) := by
   refine ⟨‖ι (t (Fin.castLE hj m))‖, fun J => ?_⟩
   unfold baseMap
   rw [coeff_fiberCoeff]
   exact S.vc.contr _ _
 
+omit [CompleteSpace Q] in
 lemma isDeckTransformation_X (S : PowerSeriesModel p ι t j) (hj : j ≤ n) : IsDeckTransformation S hj (fun m => X m) := by
   refine ⟨⟨fun m => ⟨fun I => ?_, by simp⟩, by rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.jacobian_X]; simp⟩, fun m => Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_X_self _, fun r c h _ => ?_⟩
   · rw [coeff_X]

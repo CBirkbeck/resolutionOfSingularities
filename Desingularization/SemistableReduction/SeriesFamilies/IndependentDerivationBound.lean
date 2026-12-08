@@ -8,6 +8,7 @@ variable {k K : Type u} [Field k] [Field K] [Algebra k K]
 section
 variable {σ : Type} [Finite σ] {τ : SeriesAlgHom k K σ} {z ξ : Subalgebra k K} {π : Desingularization.LogRegularModels.IdealSheaf k K}
 
+omit [Finite σ] in
 theorem DescentHypotheses.num_independent_derivations_le (hB : BirationalAlgebra.SubalgebraSpectrumProperties k) (H : DescentHypotheses τ z ξ π) [IsLocalRing z] (c : Desingularization.LogRegularModels.LogCoordinates ξ (π ξ)) (E : Set K)
     (hEs : ∀ f ∈ E, MapsToUnitMultiple z τ f) (hEz : E ⊆ Desingularization.LogRegularModels.nonUnits z) (hEξ : ∀ a ∈ c.Q, a ≠ 0 → laurentMonomial c.e a ∈ Desingularization.LogRegularModels.spanIn ξ E)
     {N : ℕ} (D : Fin N → z → ResidueField z) (hP : ∀ j, IsDerivationAlong (IsScalarTower.toAlgHom k z (ResidueField z)) (D j))

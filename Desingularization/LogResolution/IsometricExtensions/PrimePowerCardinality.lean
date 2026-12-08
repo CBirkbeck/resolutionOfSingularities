@@ -8,6 +8,7 @@ section
 variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P]
   {Δ : Set (Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)} {ρ : ℝ}
 
+omit [CompleteSpace P] in
 lemma evalPoint_idTuple_zero : evalPoint (idTuple : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) 0 = 0 := by
   rw [evalPoint_zero]; funext m; simp [idTuple]
 
@@ -42,6 +43,7 @@ lemma norm_evalTsum_sub_sub_constantCoeff_le (hΔ : IsFreeAutGroup Δ ρ) {δ : 
   rw [hev, show y m + c + Desingularization.NonarchimedeanAnalysis.evalTsum y g - y m - c = Desingularization.NonarchimedeanAnalysis.evalTsum y g by ring]
   simpa using Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_evalTsum_le_of_isCoeffBoundedPow hR0 hR1 hy hρ0 hfil
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma nonneg_of_mem (hΔ : IsFreeAutGroup Δ ρ) {δ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hδ : δ ∈ Δ) (m : Fin j) :
     0 ≤ ρ := (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg _).trans ((hΔ.aut δ hδ).2 m)
 

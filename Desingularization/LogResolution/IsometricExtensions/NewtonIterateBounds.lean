@@ -29,6 +29,7 @@ variable {E : σ → MvPowerSeries σ K} {A B : Matrix σ σ K}
   (hE0 : ∀ m, constantCoeff (E m) = 0) (hE1 : ∀ m l, coeff (Finsupp.single l 1) (E m) = A m l)
 include hE0 hE1
 
+omit [IsUltrametricDist K] in
 lemma norm_coeff_nonlinearPart_le_one (hE : ∀ m I, ‖coeff I (E m)‖ ≤ 1) (m : σ) (I : σ →₀ ℕ) :
     ‖coeff I (nonlinearPart E A m)‖ ≤ 1 := by
   by_cases hI : I.degree < 2

@@ -8,6 +8,7 @@ universe u
 variable {p : ℕ} [Fact p.Prime]
 variable {Λ K kb Kb : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [CommRing kb] [Field Kb] [Algebra kb Kb]
 
+omit [Fact (Nat.Prime p)] in
 theorem exists_p_eq_uniformizer_mul (D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.DoubleChart p Λ K kb Kb) : ∃ z : D.R, (p : D.R) = D.πR * z := by
   obtain ⟨z, hz⟩ := (D.modπ 1).2 (p : D.R) ⟨D.C.g, by
     rw [map_natCast, pow_one, ← map_natCast (Ideal.Quotient.mk _)]
@@ -36,6 +37,7 @@ theorem uniformizer_ne_zero [IsLocalRing Λ] [FaithfulSMul Λ K] {κ : Type u} [
   simp only [Subalgebra.coe_mul, h, zero_mul] at hc
   simpa using hc
 
+omit [Fact (Nat.Prime p)] in
 theorem toFun_lt_one_of_not_isUnit (D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.DoubleChart p Λ K kb Kb) (w : LocalSeminorm Λ K) (hw : w.R = ⊤)
     (h1 : ∀ a ∈ D.R, w.v a ≤ 1) (lt : w.v ((D.πR : D.R) : K) < 1) {c : Λ} (hc : ¬ IsUnit c) :
     w.v (algebraMap Λ K c) < 1 := by

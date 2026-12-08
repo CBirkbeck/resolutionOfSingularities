@@ -27,6 +27,7 @@ theorem unitMonomial_add {r : ℕ} (e : Fin r → Kˣ) (a b : Fin r → ℤ) : u
 
 theorem unitMonomial_zero {r : ℕ} (e : Fin r → Kˣ) : unitMonomial e 0 = 1 := by simp [unitMonomial]
 
+omit [FaithfulSMul Λ K] in
 theorem isSharp_monoid {R : Subalgebra Λ K} {πR : Set K} (C : LogCoordinates R πR) : IsSharp C.Q := by
   intro a ha ha'
   have e1 : unitMonomial C.e a * unitMonomial C.e (-a) = 1 := by rw [← unitMonomial_add, add_neg_cancel, unitMonomial_zero]
@@ -36,6 +37,7 @@ theorem isSharp_monoid {R : Subalgebra Λ K} {πR : Set K} (C : LogCoordinates R
     change unitMonomial C.e a = unitMonomial C.e a * unitMonomial C.e 0
     rw [unitMonomial_zero, mul_one])
 
+omit [FaithfulSMul Λ K] in
 theorem nonzeroMonomialIdeal_unitMonomialHom {R : Subalgebra Λ K} {πR : Set K} (C : LogCoordinates R πR) :
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FlatToricModelOfRegularQuotient.nonzeroMonomialIdeal (unitMonomialHom C.e C.Q R C.mem) = nonUnitMonomialIdeal R C.e C.Q := by
   rw [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FlatToricModelOfRegularQuotient.nonzeroMonomialIdeal, nonUnitMonomialIdeal]

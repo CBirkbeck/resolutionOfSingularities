@@ -8,6 +8,7 @@ namespace ScaledCoeffsInChartIffBall
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
   [CompleteSpace Ω]
 
+omit [CompleteSpace Ω] in
 theorem nonarchimedeanRing : NonarchimedeanRing Ω := ⟨NonarchimedeanAddGroup.is_nonarchimedean⟩
 
 theorem summable_mul_pow_of_tendsToZero (s : ℕ → Ω) (hs : TendsToZero s) (c : Ω) (hc : ‖c‖ ≤ 1) :
@@ -42,6 +43,7 @@ variable {L : IntermediateField k Ω} (A : FormalFlow L) (C : MonomialChart (nor
 
 noncomputable def translateAlongFlow (f : C.R) : Ω := ∑' e, (scaledCoeff A C z hα e f : Ω) * c ^ e
 
+omit [CompleteSpace Ω] in
 theorem translateAlongFlow_eq_self_of_scaledCoeff_eq_zero (f : C.R) (h : ∀ e, e ≠ 0 → scaledCoeff A C z hα e f = 0) :
     translateAlongFlow A C z hα (c := c) f = f := by
   unfold translateAlongFlow

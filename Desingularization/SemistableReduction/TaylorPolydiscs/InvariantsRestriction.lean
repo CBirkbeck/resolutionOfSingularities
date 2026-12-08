@@ -66,6 +66,7 @@ def invariantsGroup (γ : A →ₐ[κ] A[X]) : Subgroup (invariants γ ≃ₐ[κ
     rw [← h (e⁻¹ x), AlgEquiv.aut_inv, AlgEquiv.aut_inv, AlgEquiv.apply_symm_apply,
       AlgEquiv.apply_symm_apply]
 
+omit [IsDomain A] in
 theorem isUnipotentFiltration_invariants (hcomm : ∀ g ∈ Γ', ∀ f n, (γ (g f)).coeff n = g ((γ f).coeff n))
     {F : ℕ → Submodule κ A} (hF : IsUnipotentFiltration Γ' F) :
     IsUnipotentFiltration (invariantsGroup Γ' γ) fun w => (F w).comap (invariants γ).val.toLinearMap := by

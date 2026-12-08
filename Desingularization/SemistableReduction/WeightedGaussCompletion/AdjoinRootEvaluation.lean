@@ -65,6 +65,7 @@ theorem norm_coeff_le_norm_eval (H : Subfield K) {x : Desingularization.Nonarchi
     rw [e, norm_mul, hn1, mul_one]
   intro i; rw [this]; exact hall i
 
+omit [IsUltrametricDist K] in
 theorem eval_eq_sum_range_of_degree_lt {F : K[X]} {d : ℕ} (hd : F.degree < d) (θ : K) :
     F.eval θ = ∑ i ∈ Finset.range d, F.coeff i * θ ^ i := by
   by_cases h0 : F = 0

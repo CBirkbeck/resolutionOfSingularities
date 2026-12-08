@@ -7,11 +7,13 @@ section
 variable {Λ : Type u} [CommRing Λ] {L L' : Type u} [Field L] [Algebra Λ L] [FaithfulSMul Λ L] [Field L'] [Algebra Λ L'] [FaithfulSMul Λ L']
   (η : Subalgebra Λ L) (ρ : η →ₐ[Λ] L')
 
+omit [FaithfulSMul Λ L] in
 theorem isUnitIn_neg {R : Subalgebra Λ L} {z : L} (h : IsUnitIn R z) : IsUnitIn R (-z) :=
   ⟨neg_mem h.1, neg_ne_zero.2 h.2.1, by rw [inv_neg]; exact neg_mem h.2.2⟩
 
 def composite (O : Subalgebra Λ L') : Subalgebra Λ L := (O.comap ρ).map η.val
 
+omit [FaithfulSMul Λ L] [FaithfulSMul Λ L'] in
 theorem mem_composite {O : Subalgebra Λ L'} {z : L} : z ∈ composite η ρ O ↔ ∃ x : η, ρ x ∈ O ∧ (x : L) = z := by
   simp [composite, Subalgebra.mem_map, Subalgebra.mem_comap]
 

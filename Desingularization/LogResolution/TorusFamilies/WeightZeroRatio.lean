@@ -5,6 +5,7 @@ universe u
 variable {k : Type u} [Field k] {K K' : Type u} [Field K] [Algebra k K] [Field K'] [Algebra k K']
 variable {ι : Type*} [Fintype ι]
 
+omit [Fintype ι] in
 theorem weightZeroRatio_eq (i : K →ₐ[k] K') {μ : K'} (hμ : μ ≠ 0) {h : ι → K'} {η : ι → K} {d : ι → ℤ}
     (hh : ∀ t, h t = i (η t) * μ ^ d t) (M : ℕ) (c : K) (t : ι) :
     weightZeroRatio h d (μ ^ M * i c) M t = i (η t ^ M * c ^ (-d t)) := by
@@ -12,6 +13,7 @@ theorem weightZeroRatio_eq (i : K →ₐ[k] K') {μ : K'} (hμ : μ ≠ 0) {h : 
   rw [hh t]
   exact pow_mul_pow_mul_zpow_eq_map i hμ _ _ _ _
 
+omit [Fintype ι] in
 theorem weightZeroRatio_mem {h : ι → K'} {d : ι → ℤ} {E : Subalgebra k K'} (hE : ∀ t, h t ∈ E) {u : K'}
     (hu : Desingularization.LogRegularModels.IsUnitIn E u) (M : ℕ) (t : ι) : weightZeroRatio h d u M t ∈ E :=
   E.mul_mem (E.pow_mem (hE t) _) (zpow_mem_of_isUnitIn hu _)

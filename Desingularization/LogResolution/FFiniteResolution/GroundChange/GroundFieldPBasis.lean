@@ -39,6 +39,7 @@ noncomputable def evalGenerators (P : MvPolynomial (Fin D.d ⊕ Fin D.r) D.κ) :
 
 noncomputable def valueMonomial (m : Fin D.d ⊕ Fin D.r →₀ ℕ) : E := ∏ l, D.x l ^ m (Sum.inr l)
 
+omit [IsUltrametricDist E] in
 theorem evalGenerators_eq_sum (P : MvPolynomial (Fin D.d ⊕ Fin D.r) D.κ) :
     D.evalGenerators P = ∑ m ∈ P.support, ((P.coeff m : D.κ) : E) * (∏ l, D.W l ^ m (Sum.inl l)) * D.valueMonomial m := by
   classical
@@ -47,6 +48,7 @@ theorem evalGenerators_eq_sum (P : MvPolynomial (Fin D.d ⊕ Fin D.r) D.κ) :
   rw [Fintype.prod_sum_type, mul_assoc]
   rfl
 
+omit [IsUltrametricDist E] in
 theorem exists_norm_sum_eq_valueMonomial (S : Finset (Fin D.d ⊕ Fin D.r →₀ ℕ)) (c : (Fin D.d ⊕ Fin D.r →₀ ℕ) → D.κ)
     (hc : ∀ m ∈ S, c m ≠ 0) (hS : S.Nonempty) :
     ∃ m ∈ S, ‖∑ m ∈ S, ((c m : D.κ) : E) * (∏ l, D.W l ^ m (Sum.inl l)) * D.valueMonomial m‖ = ‖D.valueMonomial m‖ ∧
@@ -299,6 +301,7 @@ variable {p : ℕ} [hp : Fact p.Prime] {E : Type u} [NormedField E] [IsUltrametr
 
 def relativeAlgebraicClosure : Subfield E := (algebraicClosure D.groundField E).toSubfield
 
+omit [IsUltrametricDist E] in
 theorem mem_relativeAlgebraicClosure_iff {y : E} : y ∈ D.relativeAlgebraicClosure ↔ IsIntegral D.groundField y := by
   rw [relativeAlgebraicClosure, IntermediateField.mem_toSubfield, mem_algebraicClosure_iff, isAlgebraic_iff_isIntegral]
 

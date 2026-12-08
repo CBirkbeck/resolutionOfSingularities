@@ -20,6 +20,7 @@ theorem dominates_modelOfIsIsoOnDense_point (x' : S') : Dominates ((modelOfIsIso
     exact IsLocalHom.map_nonunit _ h2⟩
   exact dominates_point_of_isLocalHom M β (fun a => isFunctionFieldCompatible_modelOfIsIsoOnDense M f U0 hU0 x' a)
 
+omit [IsIntegral S] [IsIntegral S'] [IsProper f] in
 theorem germ_appLE_apply (V : S.Opens) (W : S'.Opens) (e : W ≤ f ⁻¹ᵁ V) (x' : S') (hx : x' ∈ W) (a : Γ(S, V)) :
     (S'.presheaf.germ W x' hx).hom ((f.appLE V W e).hom a) =
       (f.stalkMap x').hom ((S.presheaf.germ V (f.base x') (show f.base x' ∈ V from e hx)).hom a) := by

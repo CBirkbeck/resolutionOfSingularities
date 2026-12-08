@@ -7,6 +7,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 lemma hasCenter_of_dominates {K : Type u} [Field K] [Algebra k K] {w : Desingularization.LogRegularModels.SeminormPoint k K} {R y : Subalgebra k K} (hw : w.HasCenter R)
     (hd : Desingularization.LogRegularModels.Dominates R y) : w.HasCenter y := by
   refine ⟨hd.1.trans hw.1, fun f hf => ⟨(hw.2 f (hd.1 hf)).1, ?_⟩⟩
@@ -17,6 +18,7 @@ lemma hasCenter_of_dominates {K : Type u} [Field K] [Algebra k K] {w : Desingula
   · intro h
     exact (hd.2 ⟨hf, h⟩).2
 
+omit [Desingularization.PerfectBaseField k] in
 lemma isOpenSubspace_self {K : Type u} [Field K] [Algebra k K] {X : Desingularization.LogRegularModels.Model k K} (hX : Desingularization.LogRegularModels.IsNormalVariety X) : Desingularization.LogRegularModels.IsOpenSubspace X X := by
   refine ⟨le_rfl, fun R hR => ?_⟩
   obtain ⟨⟨s, -, -, hch, hXe⟩, -⟩ := hX
@@ -28,12 +30,14 @@ lemma isOpenSubspace_self {K : Type u} [Field K] [Algebra k K] {X : Desingulariz
   rw [hXe]
   exact Set.subset_biUnion_of_mem (u := fun A => Desingularization.LogRegularModels.spec A) hA
 
+omit [Desingularization.PerfectBaseField k] in
 lemma idealNorm_mul_add_pow_integralClosure (L : LocalAlgebraInputs k) {A : LocalizedFrame k} {I J : Desingularization.LogRegularModels.IdealSheaf k A.K} (hI : A.IsStable I) (hJ : A.IsStable J) {w : A.Point} (hw : w ∈ A.F.tube A.space) :
     A.idealNorm (mulIdeal I J) w = A.idealNorm I w * A.idealNorm J w ∧ A.idealNorm (addIdeal I J) w = max (A.idealNorm I w) (A.idealNorm J w) ∧
     (∀ n, A.idealNorm (powIdeal I n) w = A.idealNorm I w ^ n) ∧ A.idealNorm (Desingularization.SemistableReduction.BirationalAlgebra.integralClosureIdeal I) w = A.idealNorm I w :=
   let h := L.valuation_point.norm_ops A.F.var hI.1.1 hJ.1.1 hw.2.2
   ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1⟩
 
+omit [Desingularization.PerfectBaseField k] in
 lemma ballSup_eq_idealNorm_of_modelBoundsTaylorNorm (C : NormCalculus k) {A : LocalizedFrame k} {s J : Desingularization.LogRegularModels.IdealSheaf k A.K} (hs : A.IsStable s) (hJ : A.IsStable J) {w : A.Point} (hw : w ∈ A.F.tube A.space)
     (hsee : A.ModelBoundsTaylorNorm s J w) {r : ℝ} (h0 : 0 ≤ r) (h1 : r ≤ 1) : ballSup A.F s J r w = A.idealNorm J w := by
   have N := C.num A.K A.j A.F s J hs.1 hJ.1 w hw
@@ -45,6 +49,7 @@ lemma ballSup_eq_idealNorm_of_modelBoundsTaylorNorm (C : NormCalculus k) {A : Lo
     rw [← hB0]
     exact hmono 0 r le_rfl h0 h1
 
+omit [Desingularization.PerfectBaseField k] in
 lemma exists_point_idealNorm_eq_ballSup (C : NormCalculus k) {A : LocalizedFrame k} {s : Desingularization.LogRegularModels.IdealSheaf k A.K} (hs : A.IsStable s) {w : A.Point} (hw : w ∈ A.F.tube A.space) (hG : IsLogRegularAtCenterOnBlowup A.F s w)
     {r : ℝ} (h0 : 0 ≤ r) (h1 : r ≤ 1) : ∃ η ∈ A.F.tube A.space, IsLogRegularAtCenterOnBlowup A.F s η ∧ ∀ J, A.F.IsAdmissibleIdeal A.space J →
       A.idealNorm J η = ballSup A.F s J r w ∧ ∀ r', 0 ≤ r' → r' ≤ 1 → ballSup A.F s J r' η = ballSup A.F s J (max r r') w := by

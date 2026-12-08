@@ -353,17 +353,21 @@ section
 variable {Ω : Type u} [NontriviallyNormedField Ω] [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω]
   {F₁ : Subfield Ω}
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem memSubstSeries_of_memIntegralSubstSeries {a : ℕ} {f : MvPowerSeries (Fin a) Ω} (hf : MemIntegralSubstSeries F₁ f) : MemSubstSeries F₁ f :=
   ⟨1, f, hf, by simp⟩
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem memSubstSeries_smul {a : ℕ} (c : Ω) {f : MvPowerSeries (Fin a) Ω} (hf : MemSubstSeries F₁ f) : MemSubstSeries F₁ (c • f) := by
   obtain ⟨c', g, hg, rfl⟩ := hf
   exact ⟨c * c', g, hg, by rw [smul_smul]⟩
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem map_coe_mul {a : ℕ} (A B : Matrix (Fin a) (Fin a) F₁) :
     (A * B).map ((↑) : F₁ → Ω) = A.map ((↑) : F₁ → Ω) * B.map ((↑) : F₁ → Ω) :=
   Matrix.map_mul (f := F₁.subtype)
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem map_coe_one {a : ℕ} : (1 : Matrix (Fin a) (Fin a) F₁).map ((↑) : F₁ → Ω) = 1 :=
   Matrix.map_one _ (by simp) (by simp)
 
@@ -378,6 +382,7 @@ noncomputable def linearChangeInclRingHom {d a : ℕ} (h : d ≤ a) (A : Matrix 
   map_zero' := Subtype.ext (by simp)
   map_add' x y := Subtype.ext (by simp)
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem coe_linearChangeInclRingHom_apply {d a : ℕ} (h : d ≤ a) (A : Matrix (Fin a) (Fin a) F₁) (hA : IsUnit A) (x : substSeries F₁ hS d) :
     (linearChangeInclRingHom hS hLin h A hA x : MvPowerSeries (Fin a) Ω) = linearSubst (A.map (↑)) (embedFirstVars h x.1) := rfl
 
@@ -489,6 +494,7 @@ theorem isNoetherianRing_substSeries (hC : ContainsConstantsAndVariables F₁) (
     rw [Ideal.mk_ker, inf_eq_right.mpr ((Ideal.span_singleton_le_iff_mem I).mpr hfI)]
     exact Submodule.fg_span_singleton f
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem hasDimension_of_linearChangeInclRingHom {a d : ℕ} (q : Ideal (substSeries F₁ hS a)) (h : d ≤ a) (A : Matrix (Fin a) (Fin a) F₁) (hA : IsUnit A)
     (hinj : ∀ x : substSeries F₁ hS d, linearChangeInclRingHom hS hLin h A hA x ∈ q → x = 0)
     {ι : Type u} [Fintype ι] (w : ι → substSeries F₁ hS a)
@@ -509,6 +515,7 @@ theorem hasDimension_of_linearChangeInclRingHom {a d : ℕ} (q : Ideal (substSer
     refine Finset.sum_congr rfl fun j hj => ?_
     rw [(Finset.mem_filter.mp hj).2]
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem exists_linearChangeInclRingHom_of_hasDimension {a d : ℕ} {q : Ideal (substSeries F₁ hS a)} (hd : HasDimension hS q d) :
     ∃ (h : d ≤ a) (A : Matrix (Fin a) (Fin a) F₁) (hA : IsUnit A),
       (∀ x : substSeries F₁ hS d, linearChangeInclRingHom hS hLin h A hA x ∈ q → x = 0) ∧
@@ -569,6 +576,7 @@ noncomputable def primeKerZeroLastVars (d i : ℕ) (hi : i ≤ d) : PrimeSpectru
   ⟨RingHom.ker (((killCompl (R := Ω) (Fin.castLEEmb hi)).toRingHom).comp (substSeries F₁ hS d).subtype),
     RingHom.ker_isPrime _⟩
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem mem_primeKerZeroLastVars {d i : ℕ} (hi : i ≤ d) (x : substSeries F₁ hS d) :
     x ∈ (primeKerZeroLastVars hS d i hi).asIdeal ↔ killCompl (R := Ω) (Fin.castLEEmb hi) x.1 = 0 := by
   simp [primeKerZeroLastVars]

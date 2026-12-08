@@ -73,6 +73,7 @@ private lemma norm_sum_le_of_forall_le {ι : Type*} (s : Finset ι) (f : ι → 
 
 private abbrev sectionValue (π : Multiplicative ℝ →* Pˣ) (γ : ℝ) : P := ((π (Multiplicative.ofAdd γ) : Pˣ) : P)
 
+omit [IsUltrametricDist P] in
 private lemma section_div_pow_eq (π : Multiplicative ℝ →* Pˣ) (p : ℕ) (hp : p ≠ 0) (γ : ℝ) :
     sectionValue π (γ / p) ^ p = sectionValue π γ := by
   simp only [sectionValue]

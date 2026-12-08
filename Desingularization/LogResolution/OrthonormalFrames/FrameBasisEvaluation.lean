@@ -20,7 +20,7 @@ lemma norm_coeffField_subtype (y : T.K') : ‖T.K'.subtype y‖ = ‖y‖ := rfl
 omit [Fact p.Prime] [CharP P p] in
 lemma completeSpace (T : SettingWithHull p η n n' j m) : CompleteSpace P := Desingularization.AbsorbingWords.GaussPointIsometries.completeSpace_of_sphericallyComplete T.big.sph
 
-omit [Fact p.Prime] in
+omit [Fact p.Prime] [IsUltrametricDist P] in
 lemma charP_of_algHom (η : K →ₐ[k] P) : CharP K p := RingHom.charP (η : K →+* P) (η : K →+* P).injective p
 
 omit [Fact p.Prime] [CharP P p] in

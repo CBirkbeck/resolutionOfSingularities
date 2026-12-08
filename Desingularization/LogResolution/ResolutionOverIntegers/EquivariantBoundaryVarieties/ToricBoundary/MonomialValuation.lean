@@ -20,6 +20,7 @@ structure IsMonomialValuation (R : Subalgebra k K) (e : Fin r → Kˣ) (Q : AddS
 
 variable {R : Subalgebra k K} {lam : (Fin r → ℤ) →+ ℤ} {v : K → WithTop ℤ}
 
+omit [FaithfulSMul k K] in
 theorem IsMonomialValuation.le_apply_and_mem_of_mem_spanIn (hv : IsMonomialValuation R e Q lam v) {S : Set K} (hS : S ⊆ R) {N : WithTop ℤ} (hN0 : 0 ≤ N)
     (hSN : ∀ y ∈ S, N ≤ v y) {x : K} (hx : x ∈ spanIn R S) : N ≤ v x ∧ x ∈ R := by
   unfold spanIn at hx

@@ -8,13 +8,16 @@ namespace Desingularization.SemistableReduction.UniversalPolydiscs.FiberHomogene
 variable {k : Type u} [Field k] {L P : Type u} [Field L] [Algebra k L] [NormedField P]
   [IsUltrametricDist P] [Algebra k P] {m : ℕ}
 
+omit [IsUltrametricDist P] in
 lemma hasBoundedCoeffs_of_isContractivePolydiscMap {B : IntermediateField k L} {η : L →ₐ[k] P} {Ψ : L →ₐ[k] MvPowerSeries (Fin m) P}
     (hΨ : IsContractivePolydiscMap B η Ψ) (h : L) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (Ψ h) := ⟨_, hΨ.contr h⟩
 
+omit [IsUltrametricDist P] in
 lemma supNorm_le_norm_of_isContractivePolydiscMap {B : IntermediateField k L} {η : L →ₐ[k] P}
     {Ψ : L →ₐ[k] MvPowerSeries (Fin m) P} (hΨ : IsContractivePolydiscMap B η Ψ) (h : L) : Desingularization.NonarchimedeanAnalysis.supNorm (Ψ h) ≤ ‖η h‖ :=
   Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le (norm_nonneg _) (hΨ.contr h)
 
+omit [IsUltrametricDist P] in
 lemma algebraMap_mvPowerSeries_eq_C (c : k) :
     algebraMap k (MvPowerSeries (Fin m) P) c = C (algebraMap k P c) := by
   rw [MvPowerSeries.algebraMap_apply]
@@ -102,6 +105,7 @@ theorem exists_algEquiv_apply_eq_evalAt (hL : Desingularization.AbsorbingWords.S
   rw [AlgHom.commutes] at h1
   rw [h1, ← evalAlgHom_apply hΨ ha, AlgHom.commutes]
 
+omit [CompleteSpace P] in
 lemma isIsometric_of_mem {g : P ≃ₐ[k] P} (hg : Desingularization.NonarchimedeanAnalysis.TrivialOnGraded g) : IsIsometric (g : P →ₐ[k] P) := by
   intro x
   by_cases hx : x = 0

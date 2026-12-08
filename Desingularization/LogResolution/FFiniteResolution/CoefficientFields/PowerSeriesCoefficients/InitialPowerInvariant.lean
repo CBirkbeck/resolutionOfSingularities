@@ -81,6 +81,7 @@ theorem closure_centerLocalization_le {κ : Subfield Ω} (D : Subalgebra κ Ω) 
   rintro _ ⟨g, hg, h, hh, hwh, rfl⟩
   rw [div_eq_mul_inv]; exact G.mul_mem (hD g hg) (hinv h hh hwh)
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem valuation_le_one_of_mem_ambientSubring {κ : Subfield Ω} {l : IntermediateField κ Ω} (C : CoordinateChart p w κ l) {g : Ω} (hg : g ∈ C.ambientSubring) :
     w g ≤ 1 := by
   obtain ⟨z, hz, rfl⟩ := (show g ∈ C.S.map l.val from hg)

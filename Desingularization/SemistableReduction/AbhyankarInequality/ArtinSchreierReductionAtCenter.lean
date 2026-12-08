@@ -6,9 +6,11 @@ namespace Desingularization.SemistableReduction.ImmediateExtensions.ArtinSchreie
 
 variable {C : Type u} [Field C] [IsAlgClosed C] {p : ℕ} [hp : Fact p.Prime] [CharP C p]
 
+omit [IsAlgClosed C] in
 theorem coeff_one_pow_eq_zero (S : C[X]) : (S ^ p).coeff 1 = 0 := by
   rw [← map_frobenius_expand p, coeff_map, coeff_expand hp.out.pos, ite_eq_right hp.out.not_dvd_one, map_zero]
 
+omit [IsAlgClosed C] in
 theorem coeff_pow_pow_succ (S : C[X]) (j : ℕ) : (S ^ p).coeff (p ^ (j + 1)) = S.coeff (p ^ j) ^ p := by
   rw [← map_frobenius_expand p, coeff_map, pow_succ, coeff_expand_mul hp.out.pos, frobenius_def]
 
@@ -44,6 +46,7 @@ theorem exists_eq_sum_reducedCoeff_add_pow_sub_self (N : ℕ) (P : C[X]) (hP : P
   simp only [hback, add_comp, sub_comp, pow_comp, hQ] at h3
   rw [add_sub_assoc]; exact h3
 
+omit [IsAlgClosed C] in
 theorem natDegree_sum_C_mul_X_sub_C_pow_le (N : ℕ) (b : ℕ → C) (c : C) :
     (∑ i ∈ Finset.range (N + 1), Polynomial.C (b i) * (X - Polynomial.C c) ^ i).natDegree ≤ N := by
   refine natDegree_sum_le_of_forall_le _ _ fun i hi => ?_

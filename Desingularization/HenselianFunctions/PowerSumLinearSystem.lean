@@ -67,6 +67,7 @@ theorem norm_sum_mul_le {e : ℕ} (b y : Fin e → Ω) (c : ℝ) (hc : 0 ≤ c) 
     calc ‖b l‖ * ‖y l‖ ≤ 1 * c := mul_le_mul (hb l) (hy l) (norm_nonneg _) zero_le_one
       _ = c := one_mul c
 
+omit [IsUltrametricDist Ω] in
 theorem mulVec_sum_mul_pow_pow_add_apply {e D p : ℕ} (α : Fin e → Fin e → ℕ → Ω) (β : Fin e → Ω) (B : Matrix (Fin e) (Fin e) Ω)
     (hBA : B * Matrix.of (fun l j => α l j D) = 1) (x : Fin e → Ω) (m : Fin e) :
     B.mulVec (fun l => ∑ j, ∑ i ∈ Finset.range (D + 1), α l j i * x j ^ p ^ i + β l) m =

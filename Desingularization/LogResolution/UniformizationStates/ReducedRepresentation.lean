@@ -47,6 +47,7 @@ lemma norm_le_norm_sum_mul_of_isUnitFraction (hβ : IsOrthonormalDenseBasis K' K
   rw [this, ha i, norm_div, norm_div, hh, div_one, div_one]
   exact norm_aeval_le_norm_sum_mul hβ H a i
 
+omit [IsUltrametricDist M] in
 lemma IsIntegralUnitFraction.isUnitFraction {x : M} (hx : IsIntegralUnitFraction K' s x) : IsUnitFraction K' s x := by
   obtain ⟨a, h, -, hh, rfl⟩ := hx; exact ⟨a, h, hh, rfl⟩
 

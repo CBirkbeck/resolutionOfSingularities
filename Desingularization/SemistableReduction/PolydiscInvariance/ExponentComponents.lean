@@ -40,6 +40,7 @@ def exponentComponent (A B : LocalizedFrame k) (i : A.K →ₐ[k] B.K) {ι : Typ
     Desingularization.LogRegularModels.IdealSheaf k A.K :=
   fun R => {g | g ∈ R ∧ ∀ R'' ∈ B.space, R.map i ≤ R'' → i g * ∏ t, v t ^ d t ∈ Φ R''}
 
+omit [Desingularization.PerfectBaseField k] [Fintype ι] in
 theorem map_le_cubeChartOfGenerator {chart : Subalgebra k A.K} {g : A.K} : chart.map i ≤ BallFamilies.cubeChartOfGenerator i chart g v N := by
   intro x hx
   apply le_normalization

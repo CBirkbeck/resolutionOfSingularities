@@ -10,6 +10,7 @@ variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 theorem lower_of_n_eq {A B : LocalizedFrame k} {m : ℕ} (h : B.effectiveDim = A.effectiveDim) (hA : A.ExistsIdealSeeingOfLowerCodim m) : B.ExistsIdealSeeingOfLowerCodim m :=
   fun C m' hC => hA C m' (hC.trans h)
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isGoodAtCenter_of_modelBoundsTaylorNorm (C : NormCalculus k) {A : LocalizedFrame k} {s a : Desingularization.LogRegularModels.IdealSheaf k A.K} (hs : A.IsStable s) (ha : A.IsStable a) {w : A.Point}
     (hw : w ∈ A.F.tube A.space) (h : A.ModelBoundsTaylorNorm s a w) : IsLogRegularAtCenterOnBlowup A.F s w :=
   ((C.see.ops A s a a hs.1 ha.1 ha.1 w hw).2.2.2.2.1) h

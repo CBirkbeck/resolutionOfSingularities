@@ -7,12 +7,14 @@ namespace Desingularization.SemistableReduction.AdditivePolynomials.NearlyInvari
 variable {p : ℕ} [Fact p.Prime] {KK : Type u} [NormedField KK] [IsUltrametricDist KK]
   [CompleteSpace KK] [CharP KK p]
 
+omit [Fact (Nat.Prime p)] [CompleteSpace KK] [CharP KK p] in
 theorem extensionBasis_mem_closedSubfield (Z : ReductionSetup p KK) (i : Fin Z.e) : Z.s i ∈ Z.Kc := by
   have h : (Z.s i) ∈ (Z.Kc : Set Z.K') := by
     rw [Z.Kc_eq]
     exact subset_closure (le_sup_right (a := Z.F.P) (Subfield.subset_closure ⟨i, rfl⟩))
   exact h
 
+omit [Fact (Nat.Prime p)] [CompleteSpace KK] [CharP KK p] in
 theorem isSeparable_of_mem_sup_closure (Z : ReductionSetup p KK) (θ : Z.K') (hsep : IsSeparable Z.Kc θ) :
     ∀ x ∈ Z.Kc ⊔ Subfield.closure {θ}, IsSeparable Z.Kc x := by
   intro x hx
@@ -47,6 +49,7 @@ def frameMatrix {E : Type u} [NormedField E] {K1 : Subfield E} {m : ℕ} {c : Fi
 def relations (Z : ReductionSetup p KK) (K1 : Subfield Z.K') : Set (MvPolynomial (Fin Z.F.m) K1) :=
   {G | G.totalDegree ≤ Z.N ∧ MvPolynomial.eval₂ (Z.K'.subtype.comp K1.subtype) Z.h G = 0}
 
+omit [Fact (Nat.Prime p)] [CompleteSpace KK] [CharP KK p] in
 theorem span_map_relations_eq (Z : ReductionSetup p KK) (θ : Z.K') (K1 : Subfield Z.K') (hle : Z.Kc ≤ K1)
     (hθ₀ : Z.θ₀ ∈ K1) :
     Submodule.span Z.K' (MvPolynomial.map K1.subtype '' relations Z K1) = Submodule.span Z.K' Z.F.I := by

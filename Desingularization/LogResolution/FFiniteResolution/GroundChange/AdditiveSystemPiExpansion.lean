@@ -131,13 +131,17 @@ abbrev Exponent (ι : Type*) := (ι → ℤ) × ℝ
 
 noncomputable def piValue (γ : ℝ) : M' := ((S.π (Multiplicative.ofAdd γ) : M'ˣ) : M')
 
+omit [IsUltrametricDist M'] in
 lemma piValue_add (a b : ℝ) : S.piValue (a + b) = S.piValue a * S.piValue b := by
   simp [piValue, ofAdd_add, map_mul, Units.val_mul]
 
+omit [IsUltrametricDist M'] in
 lemma piValue_zero : S.piValue 0 = 1 := by simp [piValue]
 
+omit [IsUltrametricDist M'] in
 lemma norm_piValue (γ : ℝ) : ‖S.piValue γ‖ = Real.exp γ := by simpa [piValue] using S.hπ (Multiplicative.ofAdd γ)
 
+omit [IsUltrametricDist M'] in
 lemma piValue_ne_zero (γ : ℝ) : S.piValue γ ≠ 0 := by simp [piValue]
 
 noncomputable def monomial (s : Exponent ι) : M' := zpowMonomial S.x s.1 * S.piValue s.2
@@ -179,6 +183,7 @@ lemma weight_nsmul (n : ℕ) (s : Exponent ι) : S.weight (n • s) = S.weight s
   | zero => simp [weight, S.monomial_zero]
   | succ n ih => rw [succ_nsmul, S.weight_add, ih, pow_succ]
 
+omit [IsUltrametricDist M'] in
 lemma norm_coeff_eq_one_of_mem_support (a : S.MonomialAlgebra) (s : Exponent ι) (hs : s ∈ a.coeff.support) : ‖((a.coeff s : S.F) : M')‖ = 1 :=
   S.hF1 _ (a.coeff s).2 (by
     intro h; exact (Finsupp.mem_support_iff.mp hs) (Subtype.ext h))
@@ -200,6 +205,7 @@ lemma eval_mem (K : Subfield M') (hF : S.F ≤ K) (hx : ∀ i, S.x i ∈ K) (hπ
 noncomputable def piCoeff (a : S.MonomialAlgebra) (γ : ℝ) : M' :=
   a.coeff.sum fun s f => if s.2 = γ then (f : M') * zpowMonomial S.x s.1 else 0
 
+omit [IsUltrametricDist M'] in
 lemma piCoeff_mem_valueField (a : S.MonomialAlgebra) (γ : ℝ) : S.piCoeff a γ ∈ S.M := by
   unfold piCoeff
   refine S.M.sum_mem fun s _ => ?_
@@ -208,18 +214,21 @@ lemma piCoeff_mem_valueField (a : S.MonomialAlgebra) (γ : ℝ) : S.piCoeff a γ
   · exact S.M.mul_mem (S.F_le_M (a.coeff s).2) (zpowMonomial_mem _ _ S.hxM _)
   · exact S.M.zero_mem
 
+omit [IsUltrametricDist M'] in
 lemma piCoeff_add (a b : S.MonomialAlgebra) (γ : ℝ) : S.piCoeff (a + b) γ = S.piCoeff a γ + S.piCoeff b γ := by
   unfold piCoeff
   rw [AddMonoidAlgebra.coeff_add, Finsupp.sum_add_index']
   · intro s; simp
   · intro s f g; split_ifs <;> simp [add_mul]
 
+omit [IsUltrametricDist M'] in
 lemma piCoeff_single (s : Exponent ι) (f : S.F) (γ : ℝ) :
     S.piCoeff (single s f) γ = if s.2 = γ then (f : M') * zpowMonomial S.x s.1 else 0 := by
   unfold piCoeff
   rw [AddMonoidAlgebra.coeff_single, Finsupp.sum_single_index]
   simp
 
+omit [IsUltrametricDist M'] in
 lemma piCoeff_zero (γ : ℝ) : S.piCoeff 0 γ = 0 := by simp [piCoeff]
 
 lemma piCoeff_sum {κ : Type*} (T : Finset κ) (a : κ → S.MonomialAlgebra) (γ : ℝ) :
@@ -240,6 +249,7 @@ lemma eval_eq_sum_piCoeff (a : S.MonomialAlgebra) (T : Finset ℝ) (hT : ∀ s �
   rw [Finset.sum_ite_eq T s.2]
   rw [ite_eq_left (hT s hs), monomial, mul_assoc]
 
+omit [IsUltrametricDist M'] in
 lemma exists_piCoeff_eq_sum_zpowMonomial (a : S.MonomialAlgebra) (γ : ℝ) :
     ∃ B : Finset (ι → ℤ), (∀ β ∈ B, ((β, γ) : Exponent ι) ∈ a.coeff.support) ∧
       (∀ s ∈ a.coeff.support, s.2 = γ → s.1 ∈ B) ∧
@@ -288,6 +298,7 @@ lemma exists_weight_eq_norm_eval (a : S.MonomialAlgebra) (ha : a ≠ 0) : ∃ s 
 lemma norm_eval_le_one_iff (a : S.MonomialAlgebra) : ‖S.eval a‖ ≤ 1 ↔ ∀ s ∈ a.coeff.support, S.weight s ≤ 1 :=
   ⟨fun h s hs => (S.weight_le_norm_eval a s hs).trans h, fun h => S.norm_eval_le a zero_le_one h⟩
 
+omit [IsUltrametricDist M'] in
 lemma exists_eq_add_of_mem_support_mul (a b : S.MonomialAlgebra) (s : Exponent ι) (hs : s ∈ (a * b).coeff.support) :
     ∃ u ∈ a.coeff.support, ∃ t ∈ b.coeff.support, s = u + t := by
   classical
@@ -301,6 +312,7 @@ variable (p : ℕ) [Fact p.Prime] [CharP M' p]
 instance instCharPMonomialAlgebra : CharP S.MonomialAlgebra p :=
   charP_of_injective_algebraMap (algebraMap S.F S.MonomialAlgebra).injective p
 
+omit [IsUltrametricDist M'] in
 lemma exists_eq_nsmul_of_mem_support_pow (n : ℕ) (a : S.MonomialAlgebra) (s : Exponent ι) (hs : s ∈ (a ^ p ^ n).coeff.support) :
     ∃ t ∈ a.coeff.support, s = (p ^ n) • t := by
   classical
@@ -315,6 +327,7 @@ lemma exists_eq_nsmul_of_mem_support_pow (n : ℕ) (a : S.MonomialAlgebra) (s : 
   have := Finsupp.support_single_subset hst
   simpa using this
 
+omit [IsUltrametricDist M'] in
 lemma sum_mul_sub_pow_pow_eq_sub {N c : ℕ} (d : Fin N → ℕ) (α : Fin N → ℕ → Fin c → M') (x y : Fin N → M') (b : Fin c) :
     (∑ l, ∑ i ∈ Finset.range (d l + 1), α l i b * (x l - y l) ^ p ^ i) =
       (∑ l, ∑ i ∈ Finset.range (d l + 1), α l i b * x l ^ p ^ i) -
@@ -356,6 +369,7 @@ def PiExponentsMem (GG : Finset ℝ) (y : S.MonomialAlgebra) : Prop := ∀ s ∈
 
 noncomputable def piSum (GG : Finset ℝ) (m : ℝ → M') : M' := ∑ γ ∈ GG, m γ * S.piValue γ
 
+omit [IsUltrametricDist M'] in
 lemma piExponentsMem_add (GG : Finset ℝ) (y z : S.MonomialAlgebra) (hy : S.PiExponentsMem GG y) (hz : S.PiExponentsMem GG z) : S.PiExponentsMem GG (y + z) := by
   classical
   intro s hs
@@ -441,6 +455,7 @@ variable {N c : ℕ} (d : Fin N → ℕ) (GG : Fin N → Finset ℝ) (m : Fin N 
 
 noncomputable def approxDistance (y : Fin N → S.MonomialAlgebra) : ℝ := ⨆ l, ‖S.piSum (GG l) (m l) - S.eval (y l)‖ ^ p ^ d l
 
+omit [Fact (Nat.Prime p)] [CharP M' p] in
 lemma norm_piSum_sub_eval_pow_le_approxDistance (y : Fin N → S.MonomialAlgebra) (l : Fin N) :
     ‖S.piSum (GG l) (m l) - S.eval (y l)‖ ^ p ^ d l ≤ S.approxDistance p d GG m y :=
   le_ciSup (f := fun l => ‖S.piSum (GG l) (m l) - S.eval (y l)‖ ^ p ^ d l) (Set.finite_range _).bddAbove l
@@ -477,10 +492,12 @@ lemma exists_approxDistance_add_lt (hlead : S.HasLeadingMonomial) (hm : ∀ l γ
 noncomputable def additiveSystem (α : Fin N → ℕ → Fin c → S.MonomialAlgebra) (y : Fin N → S.MonomialAlgebra) (b : Fin c) : S.MonomialAlgebra :=
   ∑ l, ∑ i ∈ Finset.range (d l + 1), α l i b * y l ^ p ^ i
 
+omit [IsUltrametricDist M'] in
 lemma additiveSystem_add (α : Fin N → ℕ → Fin c → S.MonomialAlgebra) (y z : Fin N → S.MonomialAlgebra) (b : Fin c) :
     S.additiveSystem p d α (y + z) b = S.additiveSystem p d α y b + S.additiveSystem p d α z b := by
   simp only [additiveSystem, Pi.add_apply, add_pow_char_pow, mul_add, Finset.sum_add_distrib]
 
+omit [IsUltrametricDist M'] [CharP M' p] in
 lemma additiveSystem_zero (α : Fin N → ℕ → Fin c → S.MonomialAlgebra) (b : Fin c) : S.additiveSystem p d α 0 b = 0 := by
   have hp : p.Prime := Fact.out
   simp [additiveSystem, zero_pow (pow_ne_zero _ hp.ne_zero)]
@@ -492,6 +509,7 @@ lemma additiveSystem_sum (α : Fin N → ℕ → Fin c → S.MonomialAlgebra) (T
   | empty => simp [S.additiveSystem_zero]
   | insert k T hk ih => rw [Finset.sum_insert hk, Finset.sum_insert hk, S.additiveSystem_add, ih]
 
+omit [Fact (Nat.Prime p)] [CharP M' p] in
 lemma eval_additiveSystem (α : Fin N → ℕ → Fin c → S.MonomialAlgebra) (y : Fin N → S.MonomialAlgebra) (b : Fin c) :
     S.eval (S.additiveSystem p d α y b) = ∑ l, ∑ i ∈ Finset.range (d l + 1), S.eval (α l i b) * S.eval (y l) ^ p ^ i := by
   simp [additiveSystem, map_sum, map_mul, map_pow]
@@ -873,10 +891,12 @@ abbrev SectionPolyAlgebra := AddMonoidAlgebra S.M ℝ
 
 noncomputable def evalPiPolynomial : S.SectionPolyAlgebra →+* M' := (AddMonoidAlgebra.lift S.M M' ℝ S.piHom).toRingHom
 
+omit [IsUltrametricDist M'] in
 lemma evalPiPolynomial_eq_sum (a : S.SectionPolyAlgebra) : S.evalPiPolynomial a = ∑ γ ∈ a.coeff.support, ((a.coeff γ : S.M) : M') * S.piValue γ := by
   simp only [evalPiPolynomial, AlgHom.toRingHom_eq_coe, RingHom.coe_coe, AddMonoidAlgebra.lift_apply]
   rfl
 
+omit [IsUltrametricDist M'] in
 lemma evalPiPolynomial_single (γ : ℝ) (m : S.M) : S.evalPiPolynomial (single γ m) = (m : M') * S.piValue γ := by
   simp only [evalPiPolynomial, AlgHom.toRingHom_eq_coe, RingHom.coe_coe, AddMonoidAlgebra.lift_single]
   rfl
@@ -893,6 +913,7 @@ lemma eval_mem_subringAdjoinPi (a : S.MonomialAlgebra) : S.eval a ∈ S.subringA
   rw [monomial, ← mul_assoc]
   exact S.subringAdjoinPi.mul_mem (S.mem_subringAdjoinPi_of_mem_valueField _ (S.M.mul_mem (S.F_le_M (a.coeff s).2) (zpowMonomial_mem _ _ S.hxM _))) (S.piValue_mem_subringAdjoinPi _)
 
+omit [IsUltrametricDist M'] in
 lemma coe_piUnits_eq_piValue (a : Multiplicative ℝ) : ((S.π a : M'ˣ) : M') = S.piValue (Multiplicative.toAdd a) := by
   simp [piValue]
 
@@ -1157,9 +1178,11 @@ namespace GaussNormSetting
 variable {M' : Type*} [NormedField M'] [IsUltrametricDist M'] {ι : Type*} [Fintype ι] (S : GaussNormSetting M' ι)
 variable (p : ℕ) [Fact p.Prime] [CharP M' p]
 
+omit [IsUltrametricDist M'] in
 lemma distToSubfield_le (x : M') (K : Subfield M') (c : M') (hc : c ∈ K) : Desingularization.LogResolution.AlgClosedValuedFields.distToSubfield x K ≤ ‖x - c‖ :=
   ciInf_le (f := fun c : K => ‖x - (c : M')‖) ⟨0, by rintro _ ⟨c, rfl⟩; exact norm_nonneg _⟩ ⟨c, hc⟩
 
+omit [IsUltrametricDist M'] in
 lemma exists_norm_sub_lt_of_distToSubfield_lt (x : M') (K : Subfield M') {r : ℝ} (h : Desingularization.LogResolution.AlgClosedValuedFields.distToSubfield x K < r) : ∃ c ∈ K, ‖x - c‖ < r := by
   obtain ⟨⟨c, hc⟩, h'⟩ := exists_lt_of_ciInf_lt (f := fun c : K => ‖x - (c : M')‖) h
   exact ⟨c, hc, h'⟩

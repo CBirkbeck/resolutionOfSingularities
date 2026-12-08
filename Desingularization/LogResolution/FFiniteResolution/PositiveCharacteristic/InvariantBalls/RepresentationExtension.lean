@@ -62,6 +62,7 @@ theorem isEvaluation_div (hg : Desingularization.LogResolution.ThickLocalUniform
       by rw [hFG, sub_self]; exact CoeffsBoundedBy.zero hε.le, ?_⟩
   rw [← hz, show z * (P (y⁻¹) * zy) - P (y⁻¹) * (z * zy) = 0 by ring, norm_zero]; exact hε.le
 
+omit [IsUltrametricDist Ω] in
 theorem isEvaluation_map {K' : Type u} [Field K'] (i : K →+* K') {P' : K' →+* Ω} (hPi : ∀ f, P' (i f) = P f)
     {F : MvPowerSeries σ K} {z : Ω} (h : HasValueAt P b F z) : HasValueAt P' b (MvPowerSeries.map i F) z := by
   have hB : ∀ {G : MvPowerSeries σ K} {t : ℝ}, CoeffsBoundedBy P G t → CoeffsBoundedBy P' (MvPowerSeries.map i G) t := fun hG d => by

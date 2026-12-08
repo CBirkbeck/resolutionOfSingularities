@@ -48,6 +48,7 @@ def monomialRatioSubgroup (π : Desingularization.LogRegularModels.IdealSheaf k 
 section
 variable {σ : Type} [Finite σ] {τ : SeriesAlgHom k K σ} {z ξ : Subalgebra k K} {π : Desingularization.LogRegularModels.IdealSheaf k K}
 
+omit [Finite σ] in
 theorem DescentHypotheses.preservesCoeffs_span_singleton (hK : CoeffPreservationProperties k) (H : DescentHypotheses τ z ξ π) {n : K} (hn : n ∈ Desingularization.LogRegularModels.monomials π z) :
     PreservesCoeffs τ (Desingularization.LogRegularModels.spanIn z {n}) := by
   refine fun f hf => hK.kspan τ H.keep (S := {n}) (T := {n}) ?_ f hf

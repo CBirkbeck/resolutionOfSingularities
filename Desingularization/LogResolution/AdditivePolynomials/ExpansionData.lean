@@ -96,6 +96,7 @@ lemma distLtOne_evalTsum_of_norm_lt_one {z : Fin m → P} (hz : ∀ l, ‖z l‖
 lemma exists_movesResiduePoint_zero_of_norm_lt_one {z : Fin m → P} (hz : ∀ l, ‖z l‖ < 1) : ∃ δ ∈ S.Γ, MovesResiduePoint η S.ex S.K' δ 0 z :=
   S.cls1 z (fun l => (hz l).le) (S.distLtOne_evalTsum_of_norm_lt_one hz)
 
+omit [CompleteSpace P] in
 lemma sum_map_mul_eq_map_sum {δ : S.AA ≃+* S.AA} (hδ : δ ∈ S.Γ) {r : ℕ} (c : Fin r → S.AA) (h : Fin r → M) :
     ∑ s, (δ (c s) : P) * η (h s) = (δ (∑ s, c s * ⟨η (h s), S.hL _⟩) : P) := by
   rw [map_sum]

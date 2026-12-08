@@ -35,9 +35,11 @@ theorem existsZariskiChartAt (hFL : ∀ (p : ℕ) [Fact p.Prime], FlatPAdicLiftE
     OrderReductionOnBalls.ExistsZariskiChartAt Λ :=
   Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.CompletedCoordinateChart.existsZariskiChartAt_of_pBasisSpreadsOut hFL hLocalTilt hK2 hN
 
+omit [IsLocalRing Λ] in
 theorem existsLogLiftAtBoundaryPoint : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.ExistsLogLiftAtBoundaryPoint Λ :=
   Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.ChartDistanceBallPoints.existsLogLiftAtBoundaryPoint Λ
 
+omit [IsLocalRing Λ] in
 theorem existsLiftNearOfMemBallOfSeparated : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.SeparatedLiftNearBall.ExistsLiftNearOfMemBallOfSeparated Λ :=
   Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.PolydiscEvaluation.PolydiscDataExistence.exists_lift_near_of_mem_ball_of_separated Λ
 

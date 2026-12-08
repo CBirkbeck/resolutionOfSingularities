@@ -37,6 +37,7 @@ theorem isGaussVariable_of_isGaussTuple_of_pos {F : IntermediateField k Ω} {t :
   rw [h0, map_zero] at hn
   exact hρ.ne hn
 
+omit [IsUltrametricDist Ω] in
 theorem adjoinTuple_singleton_eq_sup (L : IntermediateField k Ω) (t : Ω) : adjoinTuple L ![t] = L ⊔ k⟮t⟯ := by
   show L ⊔ adjoin k (Set.range ![t]) = L ⊔ adjoin k {t}
   congr 2

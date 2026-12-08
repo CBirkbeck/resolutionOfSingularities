@@ -38,15 +38,18 @@ variable (C N') in
 noncomputable def adjoinFinsetSpectrumSet (s : Finset N) : Set (N ⊗[C] N' → ℝ≥0∞) :=
   extendFromAdjoinFinset C N' s '' (tensorSpectrum C (adjoinFinset C s) N' ×ˢ Set.univ)
 
+omit [IsUltrametricDist N] [IsUltrametricDist N'] in
 theorem isConnected_adjoinFinsetSpectrumSet (s : Finset N) (h : IsConnected (tensorSpectrum C (adjoinFinset C s) N')) :
     IsConnected (adjoinFinsetSpectrumSet C N' s) := by
   refine (h.prod ⟨Set.univ_nonempty, ?_⟩).image _ (continuous_extendFromAdjoinFinset s).continuousOn
   rw [← Set.pi_univ]
   exact isPreconnected_univ_pi fun _ => isPreconnected_univ
 
+omit [IsUltrametricDist N] [IsUltrametricDist N'] in
 theorem isCompact_adjoinFinsetSpectrumSet (s : Finset N) : IsCompact (adjoinFinsetSpectrumSet C N' s) :=
   (isCompact_tensorSpectrum.prod isCompact_univ).image (continuous_extendFromAdjoinFinset s)
 
+omit [IsUltrametricDist N] [IsUltrametricDist N'] in
 theorem exists_tensorSpectrum_of_mem_adjoinFinsetSpectrumSet {s : Finset N} {z : N ⊗[C] N' → ℝ≥0∞} (hz : z ∈ adjoinFinsetSpectrumSet C N' s) :
     ∃ w ∈ tensorSpectrum C (adjoinFinset C s) N', ∀ u, z (adjoinFinsetTensorInclusion C N' s u) = ENNReal.ofReal (w u) := by
   obtain ⟨⟨w, z'⟩, ⟨hw, -⟩, rfl⟩ := hz

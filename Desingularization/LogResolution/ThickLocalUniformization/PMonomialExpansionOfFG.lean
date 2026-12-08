@@ -64,6 +64,7 @@ theorem exists_pow_mul_eq_sum_pMonomial_of_fg (hκ : IsFrobeniusFinite p κ) (t 
   rw [hc J, Finset.mul_sum]
   exact Finset.sum_congr rfl fun I _ => by ring
 
+omit [CharP κ p] in
 theorem exists_mem_eq_mul_of_mul_eq_sum_pMonomial {t : ι → K} (hI : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.IsPIndependent p t) (R : Subalgebra κ K) (hR : PSpansWithin p (R : Set K) t) (i₀ : ι)
     (c : K) (hc : c ∈ R) (b : (ι → Fin p) → K) (hb : t i₀ * c = ∑ I, pMonomial p t I * b I ^ p) (I : ι → Fin p)
     (h0 : (I i₀ : ℕ) = 0) : ∃ y ∈ R, b I = t i₀ * y := by

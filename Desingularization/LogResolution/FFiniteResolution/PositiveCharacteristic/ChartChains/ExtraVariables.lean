@@ -70,6 +70,7 @@ theorem variableExponent_eq_one_of_mem_cubeVariables (i : ℕ) (x : CubeVariable
   obtain ⟨l, rfl⟩ := exists_eq_inl_of_mem_cubeVariables i x hx
   rfl
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem inclusion_comp_inclusion (Y : CubeSystem k) {R S T : Finset CubeVariables.Variable} (h : R ⊆ S) (h' : S ⊆ T) (h'' : R ⊆ T) :
     (Y.i h').comp (Y.i h) = Y.i h'' :=
   AlgHom.ext fun f => Y.i_i h h' f

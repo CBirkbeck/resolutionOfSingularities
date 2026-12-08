@@ -24,10 +24,12 @@ open Desingularization.SemistableReduction.LocalMonomialization Desingularizatio
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k] {Ω : Type u} [Field Ω] [Algebra k Ω] [IsAlgClosed Ω]
   {w : Valuation Ω ℝ≥0} {p : ℕ} [Fact p.Prime] [CharP k p]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem frobeniusApproxOfStableDiscs_of_isTrivialOnBase (hw : IsTrivialOnBase k Ω w) : LocalMonomialization.FrobeniusApproxOfStableDiscs k Ω w p := by
   intro E T τ _ hτ h
   exact exists_pow_approx_of_roots_lt_infDist w p hw E T τ hτ h
 
+omit [Desingularization.PerfectBaseField k] in
 theorem infDistLeRootOfPPowApprox_of_isTrivialOnBase (hw : IsTrivialOnBase k Ω w) : InfDistLeRootOfPPowApprox k Ω w p := by
   intro E T a j hE ha hlt hmin G hG0 hGE hdeg τ hτ
   have : CharP Ω p := charP_of_injective_algebraMap (algebraMap k Ω).injective p
@@ -64,6 +66,7 @@ theorem infDistLeRootOfPPowApprox_of_isTrivialOnBase (hw : IsTrivialOnBase k Ω 
     omega
   exact absurd (hmin j' hjj a'' ha'') (not_le.mpr hlt'')
 
+omit [Desingularization.PerfectBaseField k] in
 theorem pPowApproxFarFromPPowers_of_isTrivialOnBase (hw : IsTrivialOnBase k Ω w) : PPowApproxFarFromPPowers k Ω w p := by
   intro E T a j hlt ha hmin b hb
   have : CharP Ω p := charP_of_injective_algebraMap (algebraMap k Ω).injective p
@@ -81,6 +84,7 @@ theorem pPowApproxFarFromPPowers_of_isTrivialOnBase (hw : IsTrivialOnBase k Ω w
     rw [e2, map_pow, pow_succ, pow_mul] at h1
     exact absurd (hmin i (by omega) b hb) (not_le.mpr (lt_of_pow_lt_pow_left₀ p zero_le h1))
 
+omit [Desingularization.PerfectBaseField k] in
 theorem pthRootInfDistLe_of_henselizationIsConjugateIsometric (hw : IsTrivialOnBase k Ω w) (hHBasic : HenselizationIsImmediateIdempotent k Ω w) (hHIso : HenselizationIsConjugateIsometric k Ω w) :
     LocalMonomialization.PthRootInfDistLe k Ω w p := by
   classical

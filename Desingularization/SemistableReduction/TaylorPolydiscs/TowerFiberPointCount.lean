@@ -12,6 +12,7 @@ variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteS
 def fiberPoints (w : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (z : Fin j → P) : Set (Fin j → P) :=
   {a | InOpenUnitPolydisc a ∧ ∀ m, Desingularization.NonarchimedeanAnalysis.evalTsum a (w m) = z m}
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma mem_fiberPoints {w : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} {z a : Fin j → P} : a ∈ fiberPoints w z ↔ Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a ∧ mapPoint w a = z := by
   simp only [fiberPoints, Set.mem_ofPred_eq, funext_iff, mapPoint]
 

@@ -41,6 +41,7 @@ lemma liftCombination_map {r : ℕ} (c : Fin r → Desingularization.Nonarchimed
   exact Finset.sum_congr rfl fun l _ => by rw [map_mul, baseToAll_map, hΦ (h l) _ rfl]
 
 include hi in
+omit [CompleteSpace Q] in
 lemma fiberAt_map {x : Fin j → P} (hx : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc x) {F : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P} (hF : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs F) :
     restrictToFiberAt hj (fun m => i (x m)) (map i F) = map i (restrictToFiberAt hj x F) := by
   ext I

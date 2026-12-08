@@ -22,20 +22,24 @@ def LevelModel : ℕ → Type u
 variable {F} (hP : ValuativePointProperties Λ) (hM : ModelProperties Λ) (h : NormSphereGermAxioms F)
 
 include h in
+omit [FaithfulSMul Λ K] in
 theorem compactSpace_levelSpace : ∀ i, @CompactSpace (LevelSpace F i) (levelTopology F i)
   | 0 => h.1
   | _+1 => @CompactSpace.mk _ ⊥ (by
       rw [Set.univ_eq_empty_iff.2 (inferInstanceAs (IsEmpty PEmpty))]; exact @isCompact_empty _ ⊥)
 include h in
+omit [FaithfulSMul Λ K] in
 theorem hausdorffSpace_levelSpace : ∀ i, @T2Space (LevelSpace F i) (levelTopology F i)
   | 0 => h.2.1
   | _+1 => @T2Space.mk _ ⊥ (fun x => (x : PEmpty).elim)
 def levelProjection (i : ℕ) : LevelSpace F (i+1) → LevelSpace F i := fun x => (x : PEmpty).elim
+omit [FaithfulSMul Λ K] in
 theorem continuous_restrictLevel (i : ℕ) : @Continuous _ _ (levelTopology F (i+1)) (levelTopology F i) (levelProjection i) := continuous_bot
 noncomputable def levelLogNorm : ∀ {i}, LevelIdeal F i → LevelSpace F i → ℝ
   | 0, a, w => logNorm a w
   | _+1, _, w => (w : PEmpty).elim
 include h in
+omit [FaithfulSMul Λ K] in
 theorem continuous_logIdealNorm : ∀ {i} (J : LevelIdeal F i), @Continuous _ _ (levelTopology F i) _ (levelLogNorm J)
   | 0, J => h.2.2.1 J
   | _+1, _ => continuous_bot

@@ -63,6 +63,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   rw [e]
   exact isAdicComplete_span_teichmuller V hN hξ c hc0 h1
 
+omit [Fact (Nat.Prime p)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.ExistsChartLiftOfUntiltPoint.exists_extend_of_isAdicComplete {Λ K κ Kb : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [CommRing κ] [Field Kb] [Algebra κ Kb]
     (D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.DoubleChart p Λ K κ Kb) {B : Type u} [CommRing B] (π' : B) [IsAdicComplete (Ideal.span {π'}) B]
     (η' : D.R →+* B) (hπ : η' D.πR = π') :

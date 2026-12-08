@@ -66,6 +66,7 @@ theorem mem_tube_openSet_and_isGoodAtCenter (M : CubeRoundData A B i T N ν I a 
     Cc.see.trans A _ _ _ M.hs₂ M.hs hb w hwt he.2 hO.2.1,
     fun h => Cc.see.trans A _ _ _ M.hs₂ M.hs hI w hwt he.2 h⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_isRestriction_toFun_eq_gammaRadius (M : CubeRoundData A B i T N ν I a b) (hcube : IsOneVariableCube A B i T N) {w : A.Point} (hw : w ∈ A.F.link)
     (hV : w ∈ A.F.tube M.V) :
     ∃ u ∈ B.F.tube B.space, IsRestriction i u w ∧ u.v T = gammaRadius A M.s₂ I (ν + 1) w := by
@@ -77,6 +78,7 @@ theorem exists_isRestriction_toFun_eq_gammaRadius (M : CubeRoundData A B i T N �
     (fun _ => ⟨by rw [e]; exact M.hN w hw hV, g1⟩)
   exact ⟨u, hu, hr, hv ()⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isPrincipalAtCenter_refinedTargetIdeal (M : CubeRoundData A B i T N ν I a b) {u : B.Point} (hu : u ∈ M.C.tube M.C.X) (hub : u ∈ B.F.tube B.space)
     {J' : Desingularization.LogRegularModels.IdealSheaf k B.K} (hJ : ∀ z ∈ M.C.X, IsPrincipalAt (Desingularization.LogRegularModels.pullback B.space J') z) : IsPrincipalAtCenterOnBlowup B.F M.σ' J' u := by
   obtain ⟨R, hR, -⟩ := Cc.cn.ex M.ext.1.1 hub

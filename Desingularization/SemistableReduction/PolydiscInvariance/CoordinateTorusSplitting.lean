@@ -6,10 +6,12 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem torusSplitsIntoCoordinateTori (hWeightedBoundProperties : WeightedBoundProperties k) (hA : CoeffSpanProperties k) (hB : DeformationExtensionProperties k) : TorusSplitsIntoCoordinateTori k := by
   intro K _ _ j G tor hT
   exact WeightLattice.exists_coordinateTori_of_isTorusPresentation hWeightedBoundProperties hA hB G tor hT
 
+omit [Desingularization.PerfectBaseField k] in
 theorem preservedByTorusOfBasisTori (hA : CoeffSpanProperties k) (hB : DeformationExtensionProperties k) : PreservedByTorusOfBasisTori k := by
   intro K _ _ j r G tor K₀ χ σ _ t x hT hV hK₀ hχ ht
   exact WeightLattice.preservesCoeffs_spanIn_of_coordinateTori hA hB G tor K₀ χ t x hT hV hK₀ hχ ht

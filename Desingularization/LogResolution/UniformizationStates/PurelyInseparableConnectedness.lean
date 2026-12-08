@@ -27,6 +27,7 @@ theorem isConnected_tensorSpectrum_of_restrict_injective (hAm : Desingularizatio
     rintro y₁ ⟨h₁, e₁⟩ y₂ ⟨h₂, e₂⟩
     exact hinj y₁ h₁ y₂ h₂ ((Set.mem_singleton_iff.mp e₁).trans (Set.mem_singleton_iff.mp e₂).symm)
 
+omit [IsUltrametricDist N] [IsUltrametricDist N₂] [IsUltrametricDist N'] in
 theorem exists_tensorMapLeft_eq_pow_of_purelyInseparable {p : ℕ} [Fact p.Prime] [CharP C p] [Nontrivial (N₂ ⊗[C] N')] (f : N →ₐ[C] N₂)
     (hp : ∀ l : N₂, ∃ m : ℕ, ∃ k : N, f k = l ^ p ^ m) (z : N₂ ⊗[C] N') :
     ∃ m : ℕ, ∃ u : N ⊗[C] N', tensorMapLeft f u = z ^ p ^ m := by

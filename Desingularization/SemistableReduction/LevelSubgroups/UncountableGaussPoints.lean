@@ -9,6 +9,7 @@ namespace Desingularization.SemistableReduction.AnalyticFrames.SubstTaylorSubrin
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P]
 
+omit [IsUltrametricDist P] in
 lemma exists_coeff_norm_maximal {r : ℕ} (G : MvPolynomial (Fin r) P) (hG : G ≠ 0) :
     ∃ I0, G.coeff I0 ≠ 0 ∧ ∀ I, ‖G.coeff I‖ ≤ ‖G.coeff I0‖ := by
   classical

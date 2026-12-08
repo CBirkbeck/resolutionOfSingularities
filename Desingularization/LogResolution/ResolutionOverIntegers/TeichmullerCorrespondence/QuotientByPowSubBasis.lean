@@ -76,6 +76,7 @@ variable (q) in
 noncomputable abbrev quotientMk (t : Fin n → R) : MvPolynomial (Fin n) R →ₐ[R] MvPolynomial (Fin n) R ⧸ idealXPowSub q t :=
   Ideal.Quotient.mkₐ R (idealXPowSub q t)
 
+omit [NeZero q] in
 theorem quotientMk_X_pow (t : Fin n → R) (i : Fin n) : quotientMk q t (X i ^ q) = algebraMap R _ (t i) := by
   rw [← (quotientMk q t).commutes, Ideal.Quotient.mkₐ_eq_mk, Ideal.Quotient.eq]
   exact Ideal.subset_span ⟨i, rfl⟩
@@ -202,6 +203,7 @@ noncomputable def liftEvalOfPowEq (t θ : Fin n → R) (hθ : ∀ i, θ i ^ q = 
       simp [RingHom.mem_ker, hθ]
     exact RingHom.mem_ker.1 (hle ha))
 
+omit [NeZero q] in
 theorem liftEvalOfPowEq_quotientMk (t θ : Fin n → R) (hθ : ∀ i, θ i ^ q = t i) (g : MvPolynomial (Fin n) R) :
     liftEvalOfPowEq t θ hθ (quotientMk q t g) = aeval θ g := by
   rw [liftEvalOfPowEq, Ideal.Quotient.liftₐ_apply, Ideal.Quotient.mkₐ_eq_mk]

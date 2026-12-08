@@ -10,10 +10,12 @@ variable {O : Type*} [CommRing O] (p : ℕ) [hp : Fact p.Prime] [CharP O p]
   {σ : Type*} [Fintype σ] [DecidableEq σ]
   (v : Derivation O (MvPowerSeries σ O) (MvPowerSeries σ O)) (i : σ)
 
+omit [Fintype σ] [DecidableEq σ] in
 lemma subst_zero_of_hasSubst {a : σ → MvPowerSeries σ O} (ha : HasSubst a) :
     subst a (0 : MvPowerSeries σ O) = 0 := by
   rw [← substAlgHom_apply ha, map_zero]
 
+omit [Fintype σ] [DecidableEq σ] in
 lemma exists_eq_add_mul_of_map_eq_one (h : MvPowerSeries σ O) (hh : v h = 1) (hnil : ∀ f, (⇑v)^[p] f = 0)
     (f : MvPowerSeries σ O) : ∃ w R : MvPowerSeries σ O, v w = 0 ∧ f = w + h * R := by
   obtain ⟨c, hc, hcf⟩ := exists_eq_sum_range_mul_pow_of_iterate_eq_zero v p h hh p le_rfl f (hnil f)

@@ -10,6 +10,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.LocalCubeCharts.ChainP
 universe u
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem chainPreservesChartAdjoin_of_chainProperties (hPt : Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.ValuativePointProperties k) (hMod : Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.ModelProperties k) (hCh : Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.ChainProperties k)
     (hK : Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.PreservationProperties k) : ChainPreservesChartAdjoin k := by
   intro A₀ Ac ι _ ic μ η Ξ J₀ Q hIn X A₁ i₁ v η₁ κ hcube hG hκi hκμ s R l hs hCn hW hκR γ q hq

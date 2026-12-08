@@ -11,10 +11,13 @@ variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P]
 
 def IsIntegralConstantCoeffLtOne (τ : Fin j → PolydiscSeries j P) : Prop := ∀ m, HasIntegralCoeffs (τ m) ∧ ‖constantCoeff (τ m)‖ < 1
 
+omit [IsUltrametricDist P] in
 lemma IsIntegralConstantCoeffLtOne.hasBoundedCoeffs {τ : Fin j → PolydiscSeries j P} (h : IsIntegralConstantCoeffLtOne τ) (m : Fin j) : HasBoundedCoeffs (τ m) := ⟨1, (h m).1⟩
 
+omit [IsUltrametricDist P] in
 lemma isIntegralConstantCoeffLtOne_of_isPolydiscAutomorphism {τ : Fin j → PolydiscSeries j P} (h : IsPolydiscAutomorphism τ) : IsIntegralConstantCoeffLtOne τ := h.1
 
+omit [IsUltrametricDist P] in
 lemma isIntegralConstantCoeffLtOne_X : IsIntegralConstantCoeffLtOne (fun m => (X m : PolydiscSeries j P)) := fun m =>
   ⟨fun I => by
     rw [coeff_X]; split_ifs <;> simp, by simp⟩
@@ -30,6 +33,7 @@ lemma exists_isAdmissibleSubst_radius_lt_one {τ : Fin j → PolydiscSeries j P}
     (fun m => (h m).2) ha
   exact ⟨ρ, h0, h1, fun m => ⟨(h m).1, h2 m⟩, h3⟩
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma monomialEval_zero (I : Fin j →₀ ℕ) (hI : I ≠ 0) : monomialEval (0 : Fin j → P) I = 0 := by
   classical
   obtain ⟨m, hm⟩ := Finsupp.ne_iff.1 hI

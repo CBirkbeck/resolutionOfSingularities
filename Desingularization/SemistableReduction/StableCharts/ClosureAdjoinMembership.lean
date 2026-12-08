@@ -11,6 +11,7 @@ variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : 
 
 noncomputable abbrev closureSubring (K : IntermediateField k Ω) : Subring Ω := K.toSubfield.topologicalClosure.toSubring
 
+omit [CompleteSpace Ω] in
 theorem fourthNormalizer_mem_adjoinUAndS (Y : PushedEmbedding X) : ((X.ν₄ : K) : Ω) ∈ adjoinUAndS Y := (le_sup_left : K ≤ adjoinUAndS Y) (X.ν₄ : K).2
 
 theorem pushVariables_div_parameter_mem_closureAdjoinUAndS (Y : PushedEmbedding X) (i : Fin X.e) : Y.s' i / Y.u ∈ closureAdjoinUAndS Y :=

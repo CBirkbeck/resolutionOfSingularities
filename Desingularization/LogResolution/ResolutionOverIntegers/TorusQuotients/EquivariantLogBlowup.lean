@@ -30,6 +30,7 @@ theorem isCosupportedIn_of_isMonomialIdealAt (hi : IdealSheafProperties k) {U : 
   have h1 : spanIn R {g} ⊆ spanIn R (m R) := Submodule.span_mono (Set.singleton_subset_iff.2 hgm)
   exact h1 hn
 
+omit [FaithfulSMul k K] in
 theorem exists_boundaryIdeal_eq_spanIn_singleton_of_isBase {F₀ : EquivariantBoundaryVariety k K 0} {N? : Option ℕ} (h : IsBase F₀ N?) :
     ∀ R ∈ F₀.X, ∃ g, F₀.π R = spanIn R {g} := by
   cases N? with

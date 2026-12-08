@@ -12,6 +12,7 @@ open Desingularization.SemistableReduction.LocalMonomialization
 namespace AdjoinTupleHenselization
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 
+omit [IsUltrametricDist Ω] in
 theorem essFiniteType_adjoinTuple {F : IntermediateField k Ω} (hF : Algebra.EssFiniteType k F) {N : ℕ} (a : Fin N → Ω) :
     Algebra.EssFiniteType k (adjoinTuple F a) := by
   classical

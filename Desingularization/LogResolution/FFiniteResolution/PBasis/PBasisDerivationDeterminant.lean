@@ -18,6 +18,7 @@ lemma isUnit_natCast_of_not_dvd {n : ℕ} (h : ¬ p ∣ n) : IsUnit (n : R) := b
 lemma derivation_pow_char (D : Derivation (ZMod p) R R) (a : R) : D (a ^ p) = 0 := by
   rw [D.leibniz_pow, nsmul_eq_mul, CharP.cast_eq_zero, zero_mul]
 
+omit [CharP R p] in
 lemma apply_pow_eq_mul_pow_sub_one (L : Module.End (ZMod p) R) (hL : ∀ x y, L (x * y) = x * L y + y * L x) (t : R) :
     ∀ n : ℕ, L (t ^ n) = n * t ^ (n - 1) * L t
   | 0 => by
@@ -33,6 +34,7 @@ lemma apply_pow_eq_mul_pow_sub_one (L : Module.End (ZMod p) R) (hL : ∀ x y, L 
         push_cast
         ring
 
+omit [CharP R p] in
 lemma iterate_mul_eq_sum_choose (L : Module.End (ZMod p) R) (hL : ∀ x y, L (x * y) = x * L y + y * L x)
     (x y : R) : ∀ n : ℕ, (L ^ n) (x * y) =
       ∑ ij ∈ antidiagonal n, n.choose ij.1 • ((L ^ ij.1) x * (L ^ ij.2) y)
@@ -84,6 +86,7 @@ end
 
 section
 
+omit [CharP R p] in
 lemma apply_one_eq_zero (L : Module.End (ZMod p) R) (hL : ∀ x y, L (x * y) = x * L y + y * L x) : L 1 = 0 := by
   have h := hL 1 1
   simp only [mul_one] at h
@@ -103,6 +106,7 @@ lemma mem_kerSubring {A : Subring R} {L : Module.End (ZMod p) R}
     {hL : ∀ x y, L (x * y) = x * L y + y * L x} {f : R} :
     f ∈ kerSubring A L hL ↔ f ∈ A ∧ L f = 0 := Iff.rfl
 
+omit [CharP R p] in
 lemma iterate_mul_of_apply_eq_zero (L : Module.End (ZMod p) R) (hL : ∀ x y, L (x * y) = x * L y + y * L x)
     {c : R} (hc : L c = 0) (x : R) : ∀ n : ℕ, (L ^ n) (x * c) = c * (L ^ n) x
   | 0 => by simp [mul_comm]
@@ -110,6 +114,7 @@ lemma iterate_mul_of_apply_eq_zero (L : Module.End (ZMod p) R) (hL : ∀ x y, L 
     rw [pow_succ', Module.End.mul_apply, Module.End.mul_apply, iterate_mul_of_apply_eq_zero L hL hc x n, hL, hc,
       mul_zero, add_zero]
 
+omit [CharP R p] in
 lemma iterate_mem_subring (A : Subring R) (L : Module.End (ZMod p) R) (hA : ∀ f ∈ A, L f ∈ A) :
     ∀ n : ℕ, ∀ f ∈ A, (L ^ n) f ∈ A
   | 0 => fun f hf => by simpa using hf
@@ -196,11 +201,13 @@ lemma exists_eq_sum_pow_mul_ker_of_iterate_eq_zero (A : Subring R) (L : Module.E
       rw [Function.update_of_ne (by intro e; subst e; simp at hi)]
       exact hz i (by omega)
 
+omit [CharP R p] [Algebra (ZMod p) R] in
 lemma sum_eq_sum_sum_fin_cons {D : ℕ} (G : (Fin (D + 1) → Fin p) → R) :
     ∑ I, G I = ∑ k : Fin p, ∑ I' : Fin D → Fin p, G (Fin.cons k I') := by
   rw [← (Fin.consEquiv (fun _ => Fin p)).sum_comp, Fintype.sum_prod_type]
   rfl
 
+omit [CharP R p] [Algebra (ZMod p) R] in
 lemma prod_pow_fin_cons {D : ℕ} (τ : Fin (D + 1) → R) (k : Fin p) (I' : Fin D → Fin p) :
     (∏ i, τ i ^ ((Fin.cons k I' : Fin (D + 1) → Fin p) i : ℕ))
       = τ 0 ^ (k : ℕ) * ∏ i, τ i.succ ^ (I' i : ℕ) := by
@@ -299,6 +306,7 @@ def eqLocusSubring (E F : Module.End (ZMod p) R) (hE : ∀ x y, E (x * y) = x * 
     simp only [Set.mem_ofPred_eq, map_neg] at *
     rw [ha]
 
+omit [CharP R p] in
 lemma derivation_sum_smul_apply (c : Fin D → R) (d : Fin D → Derivation (ZMod p) R R) (x : R) :
     (∑ j, c j • d j) x = ∑ j, c j * d j x := by
   have : ∀ s : Finset (Fin D), (∑ j ∈ s, c j • d j) x = ∑ j ∈ s, c j * d j x := by
@@ -348,6 +356,7 @@ lemma eq_zero_of_isUnit_jacobian_det {t τ : Fin D → R} (hB : IsPBasisPowUniqu
   refine Finset.sum_eq_zero fun j _ => ?_
   rw [show E (t j) = 0 from congrFun hv0 j, zero_mul]
 
+omit [CharP R p] in
 lemma mul_derivation_pow {t : Fin D → R} (d : Fin D → Derivation (ZMod p) R R)
     (hdt : ∀ i j, d j (t i) = if i = j then 1 else 0) (i j : Fin D) (n : ℕ) :
     t j * d j (t i ^ n) = (if j = i then (n : R) else 0) * t i ^ n := by
@@ -412,6 +421,7 @@ lemma exists_eq_pow_of_forall_derivation_eq_zero {t : Fin D → R} (hB : IsPBasi
     rw [hcoef I hI, mul_zero]
   · simp
 
+omit [CharP R p] in
 lemma iterate_eq_zero_of_apply_eq_zero (L : Module.End (ZMod p) R) {y : R} (hy : L y = 0) (n : ℕ) (hn : 1 ≤ n) :
     (L ^ n) y = 0 := by
   obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩

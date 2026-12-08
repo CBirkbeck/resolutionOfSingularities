@@ -51,6 +51,7 @@ lemma C_mem_spanRange (Ψ : L →ₐ[k] MvPowerSeries (Fin m) P) (a : P) : (C a 
 
 variable [IsUltrametricDist P]
 
+omit [IsUltrametricDist P] in
 lemma supNorm_sub_C_lt_norm {B : IntermediateField k L} {η : L →ₐ[k] P} {Ψ : L →ₐ[k] MvPowerSeries (Fin m) P}
     (hctr : IsContractingPolydisc B η Ψ) (hAtt : SupNormAttained Ψ) (hCC : NormCoeffLt η Ψ) {h : L} (hh : h ≠ 0) :
     Desingularization.NonarchimedeanAnalysis.supNorm (Ψ h - C (η h)) < ‖η h‖ := by

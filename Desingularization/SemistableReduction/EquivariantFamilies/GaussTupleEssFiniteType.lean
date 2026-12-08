@@ -12,11 +12,13 @@ universe u
 
 variable {k Ω : Type u} [Field k] [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 
+omit [IsUltrametricDist Ω] in
 theorem essFiniteType_sup_adjoin_of_finite {K : IntermediateField k Ω} (hK : Algebra.EssFiniteType k K)
     (S : Set Ω) (hS : S.Finite) :
     Algebra.EssFiniteType k (K ⊔ adjoin k S : IntermediateField k Ω) :=
   essFiniteType_iff.2 (fg_sup (essFiniteType_iff.1 hK) (fg_adjoin_of_finite hS))
 
+omit [IsUltrametricDist Ω] in
 theorem adjoinTuple_succ (K : IntermediateField k (Ω)) {n : ℕ} (T : Fin (n + 1) → Ω) :
     adjoinTuple K T = adjoinTuple K (Fin.tail T) ⊔ k⟮T 0⟯ := by
   have hr : Set.range T = {T 0} ∪ Set.range (Fin.tail T) := by
@@ -25,6 +27,7 @@ theorem adjoinTuple_succ (K : IntermediateField k (Ω)) {n : ℕ} (T : Fin (n + 
   show K ⊔ adjoin k (Set.range T) = K ⊔ adjoin k (Set.range (Fin.tail T)) ⊔ adjoin k {T 0}
   rw [hr, adjoin_union, sup_comm (adjoin k {T 0}), ← sup_assoc]
 
+omit [IsUltrametricDist Ω] in
 theorem adjoinTuple_zero (K : IntermediateField k (Ω)) (T : Fin 0 → Ω) : adjoinTuple K T = K := by
   show K ⊔ adjoin k (Set.range T) = K
   rw [Set.range_eq_empty, adjoin_empty, sup_bot_eq]

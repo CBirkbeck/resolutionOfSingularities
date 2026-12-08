@@ -5,6 +5,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem eq_of_isRestriction {K K' : Type u} [Field K] [Algebra k K] [Field K'] [Algebra k K'] {i : K →ₐ[k] K'}
     {u : Desingularization.LogRegularModels.SeminormPoint k K'} {w w' : Desingularization.LogRegularModels.SeminormPoint k K} (h : IsRestriction i u w) (h' : IsRestriction i u w') : w = w' := by
   obtain ⟨h1, h2⟩ := h
@@ -15,11 +16,13 @@ theorem eq_of_isRestriction {K K' : Type u} [Field K] [Algebra k K] [Field K'] [
   have hv := funext fun f => (h2 f).trans (h2' f).symm
   subst hR; subst hv; rfl
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isLogBlowupPoint_congr {K : Type u} [Field K] [Algebra k K] {π π' : Desingularization.LogRegularModels.IdealSheaf k K} {y R : Subalgebra k K}
     (h : π y = π' y) (hLogBlowupPoint : IsLogBlowupPoint π y R) : IsLogBlowupPoint π' y R := by
   obtain ⟨hd, E, hf, hE, hs⟩ := hLogBlowupPoint
   exact ⟨hd, E, hf, by simpa only [Desingularization.LogRegularModels.monomials, h] using hE, hs⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem mul_mem_radical_singleton {K : Type u} [Field K] [Algebra k K] {R : Subalgebra k K} {x m r : K}
     (h : x ∈ Desingularization.LogRegularModels.radical R {m}) (hr : r ∈ R) : r * x ∈ Desingularization.LogRegularModels.radical R {m} := by
   obtain ⟨hx, n, s, hs, e⟩ := mem_radical_singleton_iff.1 h

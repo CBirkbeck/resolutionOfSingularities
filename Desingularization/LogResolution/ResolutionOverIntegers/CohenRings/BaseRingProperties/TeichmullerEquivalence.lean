@@ -5,6 +5,7 @@ universe u
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 variable {V : PerfectCompleteValuation p O}
 
+omit [CharP O p] [PerfectRing O p] in
 theorem reduction_teichmuller (c : O) : WittVector.constantCoeff (WittVector.teichmuller p c : WittVector p O) = c := by simp
 
 theorem untiltNorm_sub_teichmuller_le {ξ : WittVector p O} (hξ : IsDistinguished V ξ) (x : WittVector p O) :

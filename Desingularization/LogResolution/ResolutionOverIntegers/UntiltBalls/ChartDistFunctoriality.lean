@@ -19,6 +19,7 @@ theorem untiltNorm_le_of_mem_span (V : PerfectCompleteValuation p O) {ξ x : Wit
   unfold untiltNorm
   exact csInf_le (OrderBot.bddBelow _) ⟨c, hx, rfl⟩
 
+omit [CharP O p] [PerfectRing O p] in
 theorem mem_span_pair_one (ξ x : WittVector p O) :
     x ∈ Ideal.span ({WittVector.teichmuller p (1 : O), ξ} : Set (WittVector p O)) := by
   have h1 : (1 : WittVector p O) ∈
@@ -27,6 +28,7 @@ theorem mem_span_pair_one (ξ x : WittVector p O) :
   rw [Ideal.eq_top_of_isUnit_mem _ h1 isUnit_one]
   exact Submodule.mem_top
 
+omit [CharP O p] [PerfectRing O p] in
 theorem mul_mem_span_pair_mul (ξ D y : WittVector p O) (c d : O)
     (hD : D ∈ Ideal.span ({WittVector.teichmuller p d, ξ} : Set (WittVector p O)))
     (hy : y ∈ Ideal.span ({WittVector.teichmuller p c} : Set (WittVector p O))) :

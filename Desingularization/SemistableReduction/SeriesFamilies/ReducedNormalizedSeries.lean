@@ -22,6 +22,7 @@ lemma reducedNormalizedSeries_mul {n m : K} (hcn : HasCoeffsIn (z : Set K) (C n�
   congr 2
   ring
 
+omit [IsLocalRing ↥z] in
 lemma hasCoeffsIn_and_hasUnitCoeff_of_mapsToUnitMultiple {n : K} (hS : MapsToUnitMultiple (z : Set K) τ n) (hn : n ≠ 0) :
     HasCoeffsIn (z : Set K) (C n⁻¹ * τ n) ∧ HasUnitCoeff z (C n⁻¹ * τ n) := by
   obtain ⟨u, hu, hu1, he⟩ := hS
@@ -41,6 +42,7 @@ lemma reducedNormalizedSeries_one : reducedNormalizedSeries (z := z) τ 1 = 1 :=
   unfold reducedNormalizedSeries
   rw [inv_one, map_one, one_mul, map_one, reduction_one, map_one]
 
+omit [IsLocalRing ↥z] in
 lemma hasCoeffsIn_C {x : K} (hx : x ∈ z) : HasCoeffsIn (z : Set K) (C x : MvPowerSeries σ K) := by
   have h : (C x : MvPowerSeries σ K) = map (valRingHom z) (C ⟨x, hx⟩) := by rw [map_C]; rfl
   rw [h]; exact hasCoeffsIn_map_valRingHom _

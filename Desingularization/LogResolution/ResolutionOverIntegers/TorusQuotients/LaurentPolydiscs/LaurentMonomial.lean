@@ -85,6 +85,7 @@ section
 variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [Field K'] [Algebra k K']
   [Algebra K K'] [IsScalarTower k K K']
 
+omit [Algebra k K] [IsScalarTower k K K'] in
 theorem exists_algebraMap_eq_of_mem_piece_zero {l : ℕ} (G : TorusGrading k K' l) (v : Fin l → K') (hv : ∀ i, v i ≠ 0)
     (hdeg : ∀ i, v i ∈ G.pc (Pi.single i 1)) (hK : ∀ f : K, algebraMap K K' f ∈ G.pc 0)
     (hgen : IntermediateField.adjoin K (Set.range v) = ⊤) {x : K'} (hx : x ∈ G.pc 0) :

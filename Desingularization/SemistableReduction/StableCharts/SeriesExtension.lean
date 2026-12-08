@@ -9,8 +9,10 @@ open Desingularization.SemistableReduction.LocalMonomialization
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 variable {L : IntermediateField k Ω} {m : ℕ} (b : Fin m → Ω)
 
+omit [IsUltrametricDist Ω] in
 theorem le_adjoinTuple : L ≤ adjoinTuple L b := le_sup_left
 
+omit [IsUltrametricDist Ω] in
 theorem mem_adjoinTuple (i : Fin m) : b i ∈ adjoinTuple L b :=
   (le_sup_right : adjoin k (Set.range b) ≤ L ⊔ adjoin k (Set.range b)) (subset_adjoin k _ ⟨i, rfl⟩)
 

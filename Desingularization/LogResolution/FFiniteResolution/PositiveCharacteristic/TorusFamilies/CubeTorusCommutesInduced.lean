@@ -14,6 +14,7 @@ theorem CubeTorusCommutesInduced.rename_congr {L : Type u} [Field L] {σ τ : Ty
 
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem cubeTorusCommutesInduced_of_powerSeriesMapProperties (hA : PowerSeriesMapProperties k) (hB : PowerSeriesHomExtensionLaws k) : CubeTorusCommutesInduced k := by
   intro K K' _ _ _ _ i ι _ v N j j' G G' σ R R' tor q tor' q' hQ hpc htor htor' hR hvR hC hInd
   obtain ⟨-, -, hN, hτ⟩ := htor

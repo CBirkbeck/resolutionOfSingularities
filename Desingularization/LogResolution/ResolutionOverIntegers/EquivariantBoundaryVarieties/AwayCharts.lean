@@ -5,16 +5,20 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Submod
 universe u
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem mul_mem_submodule {A : Subalgebra k K} {N : Submodule A K} {c y : K} (hc : c ∈ A) (hy : y ∈ N) :
     c * y ∈ N :=
   N.smul_mem (⟨c, hc⟩ : A) hy
 
+omit [FaithfulSMul k K] in
 theorem le_away (A : Subalgebra k K) (f : K) : A ≤ away A f :=
   fun _ hx => Algebra.subset_adjoin (Or.inl hx)
 
+omit [FaithfulSMul k K] in
 theorem inv_mem_away (A : Subalgebra k K) (f : K) : f⁻¹ ∈ away A f :=
   Algebra.subset_adjoin (Or.inr rfl)
 
+omit [FaithfulSMul k K] in
 theorem away_le {A C : Subalgebra k K} {f : K} (h : A ≤ C) (hf : f⁻¹ ∈ C) : away A f ≤ C :=
   Algebra.adjoin_le (Set.union_subset h (Set.singleton_subset_iff.2 hf))
 

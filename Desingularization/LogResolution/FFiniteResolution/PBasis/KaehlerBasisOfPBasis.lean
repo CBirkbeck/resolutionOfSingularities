@@ -14,7 +14,7 @@ variable {p : ℕ} [hp : Fact p.Prime] {R : Type u} [CommRing R] [CharP R p]
 
 def monomial (t : ι → R) (n : ι → ℕ) : R := ∏ i, t i ^ n i
 
-omit [Fact p.Prime] [CharP R p] in
+omit [Fact p.Prime] [CharP R p] [DecidableEq ι] in
 lemma monomial_eq_mul_pow_of_eq_add_mul (n m q : ι → ℕ) (h : ∀ i, n i = m i + q i * p) : monomial t n = monomial t m * monomial t q ^ p := by
   unfold monomial
   rw [← Finset.prod_pow, ← Finset.prod_mul_distrib]
@@ -23,6 +23,7 @@ lemma monomial_eq_mul_pow_of_eq_add_mul (n m q : ι → ℕ) (h : ∀ i, n i = m
 
 noncomputable def components (hB : IsPBasis p t) (f : R) : (ι → Fin p) → R := (hB f).exists.choose
 
+omit [CharP R p] in
 lemma eq_sum_pMonomial_components (hB : IsPBasis p t) (f : R) : f = ∑ I, pMonomial p t I * components hB f I ^ p :=
   (hB f).exists.choose_spec
 
@@ -93,6 +94,7 @@ lemma natCast_pow_char (k : ℕ) : (k : R) ^ p = k := by
 
 noncomputable def frobeniusEvalHom (t : ι → R) : MvPolynomial ι R →+* R := MvPolynomial.eval₂Hom (frobenius R p) t
 
+omit [DecidableEq ι] in
 lemma frobeniusEvalHom_monomial (s : ι →₀ ℕ) (c : R) : frobeniusEvalHom (p := p) t (MvPolynomial.monomial s c) = c ^ p * monomial t s := by
   rw [frobeniusEvalHom, MvPolynomial.coe_eval₂Hom, MvPolynomial.eval₂_monomial, frobenius_def, Finsupp.prod_fintype]
   · rfl

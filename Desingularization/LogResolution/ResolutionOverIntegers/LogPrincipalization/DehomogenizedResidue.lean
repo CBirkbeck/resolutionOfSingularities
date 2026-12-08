@@ -11,6 +11,7 @@ variable {Λ : Type u} [CommRing Λ] [IsDomain Λ] {N : ℕ} {K : Type u} [Field
 
 noncomputable def homogeneousCoordinatePolynomials (Λ : Type u) [CommRing Λ] (N : ℕ) : Fin (N + 1) → AffinePolynomialRing Λ N := Fin.cons 1 X
 
+omit [IsDomain Λ] in
 theorem homogeneousCoordinates_eq (i : Fin (N + 1)) : homogeneousCoordinates Λ N i = algebraMap (AffinePolynomialRing Λ N) (PolynomialFractionField Λ N) (homogeneousCoordinatePolynomials Λ N i) := by
   refine Fin.cases ?_ (fun j => ?_) i
   · simp [homogeneousCoordinatePolynomials]
@@ -18,6 +19,7 @@ theorem homogeneousCoordinates_eq (i : Fin (N + 1)) : homogeneousCoordinates Λ 
 
 noncomputable def evalDehomogenized : AffinePolynomialRing Λ N →ₐ[Λ] K := aeval (fun i => s i.succ / s 0)
 
+omit [IsDomain Λ] in
 theorem evalDehomogenized_homogeneousCoordinatePolynomials (hs : ∀ a, s a ≠ 0) (i : Fin (N + 1)) : evalDehomogenized s (homogeneousCoordinatePolynomials Λ N i) = s i / s 0 := by
   refine Fin.cases ?_ (fun j => ?_) i
   · simp [homogeneousCoordinatePolynomials, hs 0]

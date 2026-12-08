@@ -7,6 +7,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem existsBallFamilyExtension (hB : SubalgebraSpectrumProperties k) (hV : NormalVarietyProperties k) (hI : CoherentIdealProperties k) (hN : NormalizedBlowupChartDescription k) (hIc : IntegralClosureProperties k) (hK : CoeffPreservationProperties k)
     (hA : CoeffSpanProperties k) (hT : HasTorusPresentations k) (hCh : PresentationChainWordProperties k) (hCB : TranslationBallCommutes k) (hSm : LogSubmersiveOfIsUnitLogJacobian k) (hLogChartBallPresProps : LogChartBallPresentationProperties k)
     (hTC : CubeTorusCompatible k) (hBK : BallsPreservePoints k) (hBFam : ExistsBallFamily k) (hCF : Cubes.CubeProperties k) : Cubes.ExistsBallFamilyExtension k := by

@@ -30,6 +30,7 @@ theorem C_mem_pCombinations_xConsC (h : ∀ f, f ∈ pCombinations p t) (c : K) 
   simp only [map_prod, map_pow]
   exact Subring.prod_mem _ fun i _ => Subring.pow_mem _ (apply_mem_pCombinations p (xConsC t) (some i)) _
 
+omit [CharP K p] in
 theorem coeff_X_pow_mul_expand (r r0 m : ℕ) (hr : r < p) (hr0 : r0 < p) (H : K[X]) :
     AddMonoidAlgebra.coeff (X ^ r * expand K p H) (p * m + r0) = if r = r0 then AddMonoidAlgebra.coeff H m else 0 := by
   rw [coeff_X_pow_mul', coeff_expand hp.out.pos]

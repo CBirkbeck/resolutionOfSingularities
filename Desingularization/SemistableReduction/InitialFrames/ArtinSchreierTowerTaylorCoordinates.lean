@@ -12,9 +12,11 @@ variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsU
   [Algebra k P] {p n j : ℕ} {ι : K →ₐ[k] P} {t : Fin n → K} {S₀ : PowerSeriesModel p ι t j} {hj : j ≤ n}
   {w₀ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} {E : BigIsometricExtension k P}
 
+omit [IsUltrametricDist P] in
 lemma isBdd_extendVars (hj : j ≤ n) {g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hg : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (extendVars hj g) :=
   isBdd_rename (Fin.castLE_injective hj) hg
 
+omit [IsUltrametricDist P] in
 lemma extendVars_eq_rename (hj : j ≤ n) (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : extendVars hj g = MvPowerSeries.rename (baseEmbedding hj) g := Desingularization.SemistableReduction.ArtinSchreierDiscs.BaseChangeJacobian.extendVars_eq_rename hj g
 
 theorem exists_artinSchreierTower_taylorCoord [Fact p.Prime] [CharP k p] (hTT : TaylorExpansionPreservesTower.{u} p) (L : FieldTower S₀ hj w₀ E)

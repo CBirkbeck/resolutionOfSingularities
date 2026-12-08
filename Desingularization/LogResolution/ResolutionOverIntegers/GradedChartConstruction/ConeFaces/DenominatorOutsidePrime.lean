@@ -16,9 +16,11 @@ theorem algebraMap_mem_monomialSubalgebra (A : Subalgebra k K) {r l : ℕ} (e : 
 def HasDenominatorOutsidePrime (A : Subalgebra k K) (B : Subalgebra k K') (𝔭 : Ideal A) (x : K') : Prop :=
   ∃ s : A, s ∉ 𝔭 ∧ algebraMap K K' (s : K) * x ∈ B
 
+omit [IsScalarTower k K K'] in
 theorem hasDenominatorOutsidePrime_zero (A : Subalgebra k K) (B : Subalgebra k K') (𝔭 : Ideal A) (hp : 𝔭.IsPrime) : HasDenominatorOutsidePrime A B 𝔭 0 :=
   ⟨1, fun h => hp.ne_top ((Ideal.eq_top_iff_one _).2 h), by simp⟩
 
+omit [IsScalarTower k K K'] in
 theorem hasDenominatorOutsidePrime_add (A : Subalgebra k K) (B : Subalgebra k K') (𝔭 : Ideal A) (hp : 𝔭.IsPrime)
     (hAB : ∀ a : A, algebraMap K K' (a : K) ∈ B) {x y : K'} (hx : HasDenominatorOutsidePrime A B 𝔭 x) (hy : HasDenominatorOutsidePrime A B 𝔭 y) :
     HasDenominatorOutsidePrime A B 𝔭 (x + y) := by

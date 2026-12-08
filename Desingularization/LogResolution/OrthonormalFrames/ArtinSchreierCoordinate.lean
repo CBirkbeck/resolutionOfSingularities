@@ -13,6 +13,7 @@ def IsTranslationInvariant (a : Fin j) (π : P) (g : Desingularization.Nonarchim
 
 noncomputable def artinSchreierCoord (p : ℕ) (a : Fin j) (π : P) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P := (X a : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) ^ p - C (π ^ (p - 1)) * X a
 
+omit [CompleteSpace P] in
 lemma hasBoundedCoeffs_artinSchreierCoord (p : ℕ) (a : Fin j) (π : P) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (artinSchreierCoord p a π) :=
   Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sub (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_pow (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X a) p) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_mul (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_C _) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X a))
 
@@ -21,6 +22,7 @@ lemma evalTsum_artinSchreierCoord (p : ℕ) (a : Fin j) (π : P) {x : Fin j → 
   rw [artinSchreierCoord, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_sub hx (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_pow (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X a) p) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_mul (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_C _) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X a)),
     Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_pow hx (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X a), Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_mul hx (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_C _) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X a), Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_C, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_X]
 
+omit [CompleteSpace P] in
 lemma norm_natCast_mul_lt_one {π : P} (hπ : ‖π‖ < 1) (n : ℕ) : ‖(n : P) * π‖ < 1 := by
   rw [norm_mul]
   calc ‖(n : P)‖ * ‖π‖ ≤ 1 * ‖π‖ :=
@@ -50,6 +52,7 @@ lemma evalTsum_artinSchreierCoord_update_add (p : ℕ) [hp : Fact p.Prime] [Char
     mul_add, pow_sub_one_mul hp.out.ne_zero]
   ring
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma artinSchreierCoord_ne_zero (p : ℕ) [hp : Fact p.Prime] (a : Fin j) {π : P} (hπ : π ≠ 0) : artinSchreierCoord p a π ≠ 0 := by
   intro h
   have h1 := congrArg (coeff (Finsupp.single a 1)) h
@@ -63,6 +66,7 @@ lemma artinSchreierCoord_ne_zero (p : ℕ) [hp : Fact p.Prime] (a : Fin j) {π :
   simp only [zero_sub, mul_one, neg_eq_zero] at h1
   exact pow_ne_zero _ hπ h1
 
+omit [CompleteSpace P] in
 lemma norm_castHom_le_one (p : ℕ) [Fact p.Prime] [CharP P p] (c : ZMod p) :
     ‖ZMod.castHom (dvd_refl p) P c‖ ≤ 1 := by
   rw [ZMod.castHom_apply, ← ZMod.natCast_val]

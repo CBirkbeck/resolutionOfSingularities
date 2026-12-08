@@ -12,6 +12,7 @@ variable {k K : Type u} [Field k] [Field K] [Algebra k K] {v : Valuation K ℝ�
 
 noncomputable def evalZero (R : Subring K) : MvPolynomial (Fin e) R →+* R := eval₂Hom (RingHom.id R) 0
 
+omit [IsUltrametricDist F] [CompleteSpace F] [IsAlgClosed F] in
 theorem comp_evalZero (R : Subring K) (π : R →+* F) : π.comp (evalZero (e := e) R) = Desingularization.HenselianFunctions.evalPoint π 0 := by
   apply MvPolynomial.ringHom_ext
   · intro r; simp [evalZero, Desingularization.HenselianFunctions.evalPoint]
@@ -26,6 +27,7 @@ theorem evalZero_mem_valuationLtOneIdeal (R : Subring K) (hR : R ≤ v.integer) 
     simpa [evalZero, mem_valuationLtOneIdeal_iff] using hr
   exact this hx
 
+omit [IsUltrametricDist F] [CompleteSpace F] [IsAlgClosed F] in
 theorem isAdmissible_of_mem_points {j : 𝒜.ι} {π : 𝒜.R j →+* F} (hπ : π ∈ 𝒜.centredPoints F j) : Desingularization.HenselianFunctions.IsAdmissible (valuationLtOneIdeal v (𝒜.R j) (𝒜.R_le j)) π :=
   ⟨fun r => (hπ.2.1 r).1, fun r hr => (hπ.2.1 r).2 hr⟩
 

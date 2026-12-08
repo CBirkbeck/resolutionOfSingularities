@@ -54,6 +54,7 @@ lemma eq_zero_of_constantCoeff_orbit_eq_zero (hb : ∀ h, Desingularization.Nona
   rw [e2, norm_apply_of_normPreserving (normPreserving_inv hg.1), hgn]
   exact hsup
 
+omit [IsUltrametricDist P] in
 lemma algebraicIndependent_of_reductionsAlgIndependent {ξ : Fin m → MvPowerSeries (Fin m) P} (hcw : ReductionsAlgIndependent ξ) :
     AlgebraicIndependent P ξ := by
   rw [algebraicIndependent_iff_injective_aeval, injective_iff_map_eq_zero]
@@ -79,6 +80,7 @@ lemma exists_bound_linearIndependentOverPolynomials_reductionSubalgebra {B : Int
   rw [e]; exact h1
 
 variable (Ψ) in
+omit [IsUltrametricDist P] in
 lemma exists_seq_mem_spanOfFirst (n : ℕ) (x : Fin n → MvPowerSeries (Fin m) P) (hx : ∀ i, x i ∈ tensorSpan Ψ) :
     ∃ (h : ℕ → L) (N : ℕ), ∀ i, x i ∈ spanOfFirst Ψ h N := by
   classical

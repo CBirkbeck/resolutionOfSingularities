@@ -15,6 +15,7 @@ variable (T : AffinoidFrames.TangentSetting p η n 0 j) (F : AffinoidFrames.Orth
 
 noncomputable def evalPolynomialsAtSum (l : Fin d.i) : T.KK := MvPolynomial.eval₂ (coeffFieldInclusion T) (matrixGenSum T F Δ) (d.Y l)
 
+omit [CharP P p] in
 lemma coe_matrixGenSum_eq_sum (a : Fin Δ.Fr.m) :
     (matrixGenSum T F Δ a : P) = ∑ l', (Δ.Fr.M a l' : P) * η (F.h (Fin.cast Δ.em l')) := by
   rw [matrixGenSum]; push_cast; rfl

@@ -29,6 +29,7 @@ structure ModelPointsCondition (S : TangentModelData p η t j) : Prop where
 
 variable [Desingularization.PerfectBaseField k] [Fact p.Prime] [CharP k p]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem modelPointsCondition_of_existsVirtualCoordinatesPolydisc (hD0 : ExistsVirtualCoordinatesPolydisc k p) (hTS : ThickOfPowMem k p) {v : Valuation K ℝ≥0} (G : GroundField p K v)
     (hV : ∃ x : K, v x ≠ 0 ∧ v x ≠ 1) (hT : Desingularization.LogResolution.ThickLocalUniformization.IsThick p v) (hiso : ∀ g, ‖η g‖ = v g)
     (hsm : Desingularization.LogResolution.DeckTransformations.CardLtResidueField (Set.range η)) (hP : Desingularization.NonarchimedeanAnalysis.IsLargeValuedField k P) (hj : j ≤ n) (ht : IsSeparatingBasis k t) (S : TangentModelData p η t j) :
@@ -124,6 +125,7 @@ variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k] {p : ℕ}
   {K P : Type u} [Field K] [Algebra k K] [NormedField P] [IsUltrametricDist P] [Algebra k P]
   {η : K →ₐ[k] P} {n j : ℕ} {t : Fin n → K}
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_isPolydiscAutomorphism_map_seriesMap (hTC : TangentModelsDifferByTriangularAut k p) {v : Valuation K ℝ≥0} (G : GroundField p K v)
     (hV : ∃ x : K, v x ≠ 0 ∧ v x ≠ 1) (hT : Desingularization.LogResolution.ThickLocalUniformization.IsThick p v) (hiso : ∀ g, ‖η g‖ = v g)
     (hsm : Desingularization.LogResolution.DeckTransformations.CardLtResidueField (Set.range η)) (hP : Desingularization.NonarchimedeanAnalysis.IsLargeValuedField k P) (hj : j ≤ n) (ht : IsSeparatingBasis k t) (S : TangentModelData p η t j)
@@ -157,6 +159,7 @@ theorem exists_isPolydiscAutomorphism_map_seriesMap (hTC : TangentModelsDifferBy
 
 variable [CompleteSpace P]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem map_evalTsum_of_map_eq_subst_comp {τ : Fin n → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P} (hτ : Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydiscAutomorphism τ) (h0 : ∀ m, constantCoeff (τ m) = 0)
     {a : Fin n → P} (ha : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a) (g : P ≃ₐ[k] P) (hg : ∀ x, ‖g x‖ = ‖x‖) {F : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P} (hF : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs F)
     (hform : map (g : P →+* P) F = subst τ (Desingularization.NonarchimedeanAnalysis.Polydisc.comp (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst a) F)) {b : Fin n → P} (hb : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc b) :

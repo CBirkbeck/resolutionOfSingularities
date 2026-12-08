@@ -19,6 +19,7 @@ noncomputable def mapSubstRingHom (g : Q ≃ₐ[k] Q) (ρ : Desingularization.No
     (hρ : ∀ l, constantCoeff (ρ l) = 0) : MvPowerSeries (Desingularization.NonarchimedeanAnalysis.FrameIndex n j) Q →+* MvPowerSeries (Desingularization.NonarchimedeanAnalysis.FrameIndex n j) Q :=
   (substAlgHom (hasSubst_of_constantCoeff_zero hρ)).toRingHom.comp (map (g : Q →+* Q))
 
+omit [IsUltrametricDist Q] in
 lemma mapSubstRingHom_apply (g : Q ≃ₐ[k] Q) (ρ : Desingularization.NonarchimedeanAnalysis.FrameIndex n j → MvPowerSeries (Desingularization.NonarchimedeanAnalysis.FrameIndex n j) Q)
     (hρ : ∀ l, constantCoeff (ρ l) = 0) (f : MvPowerSeries (Desingularization.NonarchimedeanAnalysis.FrameIndex n j) Q) :
     mapSubstRingHom g ρ hρ f = subst ρ (map (g : Q →+* Q) f) := by

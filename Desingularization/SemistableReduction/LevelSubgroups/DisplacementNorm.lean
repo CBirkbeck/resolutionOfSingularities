@@ -46,7 +46,7 @@ lemma displacementNorm_lt_one (hA : HasAnalyticFrames S hj) (hE : DeckExistsAtOr
   rw [eval_zero_eq_constantCoeff]
   exact (hδ.1.1 m).2
 
-omit honto [Infinite (IsLocalRing.ResidueField (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers P))] in
+omit honto [Infinite (IsLocalRing.ResidueField (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers P))] [CompleteSpace P] in
 lemma norm_constantCoeff_le_displacementNorm {δ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hδ : Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydiscAutomorphism δ) (m : Fin j) :
     ‖constantCoeff (δ m)‖ ≤ displacementNorm δ := by
   have hb : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (δ m - X m) := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sub (hδ.1 m).1.hasBoundedCoeffs (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X m)

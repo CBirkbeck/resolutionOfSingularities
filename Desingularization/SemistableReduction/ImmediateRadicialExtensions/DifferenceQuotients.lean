@@ -13,6 +13,7 @@ noncomputable def differenceQuotient (f : Desingularization.NonarchimedeanAnalys
 
 noncomputable def differenceError (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P := differenceQuotient τ π f - displacementDerivation τ π f
 
+omit [CompleteSpace P] in
 lemma monomialSubst_X_eq_monomial (I : Fin j →₀ ℕ) :
     Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst (fun m => (X m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) I = ((MvPolynomial.monomial I (1 : P) : MvPolynomial (Fin j) P) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := by
   have := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_coe (fun m => (X m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) (MvPolynomial.monomial I (1 : P))
@@ -53,7 +54,7 @@ lemma differenceError_add {f g : Desingularization.NonarchimedeanAnalysis.Polydi
     differenceError τ π (f + g) = differenceError τ π f + differenceError τ π g := by
   unfold differenceError; rw [differenceQuotient_add τ π hτ hρ0 hρ1 hπ0 hπ1 hf hg, map_add]; ring
 
-omit hτ hρ0 hρ1 hπ0 hπ1 hd in
+omit hτ hρ0 hρ1 hπ0 hπ1 hd [CompleteSpace P] in
 lemma differenceError_C_mul (a : P) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : differenceError τ π (C a * f) = C a * differenceError τ π f := by
   unfold differenceError differenceQuotient
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_C_mul, Derivation.leibniz, displacementDerivation_C, smul_eq_mul, smul_eq_mul, mul_zero, add_zero]; ring

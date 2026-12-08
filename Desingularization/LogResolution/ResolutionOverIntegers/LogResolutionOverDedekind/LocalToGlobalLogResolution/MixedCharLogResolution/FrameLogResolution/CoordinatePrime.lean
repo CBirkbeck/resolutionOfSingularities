@@ -42,6 +42,7 @@ theorem boundaryCoord_notMem_coordinatePrime {l m : Fin d.C.r} (hmi : m ≠ d.i)
   rw [coordinatePrime, d.comap_residueBoundaryIdeal]
   exact Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.MonomialDegreeIdeal.notMem_span_image_comp_inl d.regularParameters d.coordinates_mem_maximalIdeal d.span_range_coordinates_eq_maximalIdeal d.C.dim (S := {d.i, l}) (i := m) (by simp [hmi, hml])
 
+omit [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) K] [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem localizationAt_le_of_nonUnitsIn_iff {P : Ideal d.R} {O' : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K} (hRO' : d.R ≤ O') {x : d.R}
     (hxP : x ∈ P) (hiff : ∀ z ∈ d.R, z ∈ nonUnitsIn O' ↔ z ∈ spanIn d.R {(x : K)}) : localizationAt d.R P ≤ O' := by
   apply Algebra.adjoin_le

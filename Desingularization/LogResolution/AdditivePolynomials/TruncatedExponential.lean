@@ -71,6 +71,7 @@ structure IsAdaptedFiltration (p : ℕ) (L : ℕ → Submodule B R) (K : ℕ) (�
 
 variable {L : ℕ → Submodule B R} {K : ℕ} {ι : Fin K → Type} [∀ k, Fintype (ι k)] {b : ∀ k : Fin K, ι k → R}
 
+omit [Fact (Nat.Prime p)] [CharP κ p] in
 lemma IsAdaptedFiltration.isMultiplicativeFiltration (h : IsAdaptedFiltration p L K ι b) : IsMultiplicativeFiltration (κ := κ) (fun k => (L k).restrictScalars κ) K :=
   ⟨by simp [h.top], fun k => by simpa using h.anti k, fun i j x y hx hy => h.mul i j x y hx hy,
     by simp [h.bot]⟩
@@ -79,6 +80,7 @@ variable (p κ) in
 noncomputable def prodExpFamily (b : ∀ k : Fin K, ι k → R) (t : (Σ k, ι k) → B) : R :=
   ∏ i, truncatedExp p (κ := κ) (algebraMap B R (t i) * b i.1 i.2)
 
+omit [Algebra κ B] [IsScalarTower κ B R] in
 lemma prodExpFamily_add (h : IsAdaptedFiltration p L K ι b) (t t' : (Σ k, ι k) → B) :
     prodExpFamily p κ b (t + t') = prodExpFamily p κ b t * prodExpFamily p κ b t' := by
   unfold prodExpFamily
@@ -86,6 +88,7 @@ lemma prodExpFamily_add (h : IsAdaptedFiltration p L K ι b) (t t' : (Σ k, ι k
   refine Finset.prod_congr rfl fun i _ => ?_
   rw [truncatedExp_mul_truncatedExp p _ (h.pz _ _), Pi.add_apply, map_add]
 
+omit [Algebra κ B] [IsScalarTower κ B R] in
 lemma prodExpFamily_zero : prodExpFamily p κ b (0 : (Σ k, ι k) → B) = 1 := by
   unfold prodExpFamily; simp [truncatedExp_zero]
 

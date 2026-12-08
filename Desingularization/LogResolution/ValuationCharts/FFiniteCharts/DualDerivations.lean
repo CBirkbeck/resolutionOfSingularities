@@ -14,10 +14,12 @@ section
 variable {k : Type u} [Field k] {Ω : Type u} [Field Ω] [Algebra k Ω] {w : Valuation Ω ℝ≥0}
   {p : ℕ} [Fact p.Prime] [CharP Ω p] {K : IntermediateField k Ω} (C : ValuationChart w K)
 
+omit [Fact (Nat.Prime p)] in
 theorem derivation_pow_char_eq_zero {A M : Type*} [CommRing A] [Algebra A K] [AddCommGroup M] [Module K M] [Module A M]
     (D : Derivation A K M) (a : K) : D (a ^ p) = 0 := by
   rw [D.leibniz_pow, ← Nat.cast_smul_eq_nsmul K, CharP.cast_eq_zero, zero_smul]
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem sum_pMonomial_mul_pow_mem (S : Subring K) (ht : ∀ i, coordInField C i ∈ S) (a : (C.CoordinateIndex → Fin p) → K) (ha : ∀ I, a I ^ p ∈ S) :
     ∑ I, pMonomial p (coordInField C) I * a I ^ p ∈ S :=
   sum_mem fun I _ => mul_mem (prod_mem fun i _ => pow_mem (ht i) _) (ha I)

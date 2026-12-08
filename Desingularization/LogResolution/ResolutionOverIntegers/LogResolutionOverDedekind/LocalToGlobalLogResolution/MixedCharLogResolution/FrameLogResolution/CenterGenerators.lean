@@ -8,6 +8,7 @@ namespace Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModifi
 universe u
 variable {k K : Type u} [CommRing k] [IsNoetherianRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [IsNoetherianRing k] [FaithfulSMul k K] in
 theorem mul_mem_spanIn_of_mem {R : Subalgebra k K} {T : Set K} {r y : K} (hr : r ∈ R) (hy : y ∈ spanIn R T) :
     r * y ∈ spanIn R T := by
   unfold spanIn at hy ⊢

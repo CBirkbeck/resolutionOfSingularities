@@ -8,6 +8,7 @@ variable {Λ K K₁ K₂ : Type u} [CommRing Λ] [Field K] [Field K₁] [Field K
   [Algebra Λ K₂] [Algebra K K₁] [Algebra K₁ K₂] [Algebra K K₂] [IsScalarTower Λ K K₁] [IsScalarTower Λ K₁ K₂]
   [IsScalarTower Λ K K₂]
 
+omit [IsScalarTower Λ K K₁] in
 theorem isUnitIn_comapBase_iff (hmap : ∀ x : K, algebraMap K K₂ x = algebraMap K₁ K₂ (algebraMap K K₁ x))
     {R₂ : Subalgebra Λ K₂} {x : K} : IsUnitIn (comapBase (K := K) R₂) x ↔ IsUnitIn (comapBase (K := K₁) R₂) (algebraMap K K₁ x) := by
   rw [Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.LaurentChartExtendedIdeal.isUnitIn_comapBase_iff, Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.LaurentChartExtendedIdeal.isUnitIn_comapBase_iff, hmap]
@@ -25,6 +26,7 @@ theorem dominates_comapBase_comapBase (hmap : ∀ x : K, algebraMap K K₂ x = a
 
 variable [FaithfulSMul Λ K] [FaithfulSMul Λ K₂]
 
+omit [FaithfulSMul Λ K₂] in
 theorem dominates_comapBase_comp (hmap : ∀ x : K, algebraMap K K₂ x = algebraMap K₁ K₂ (algebraMap K K₁ x))
     {R₂ : Subalgebra Λ K₂} {R₁ : Subalgebra Λ K₁} {R : Subalgebra Λ K} (h2 : Dominates (comapBase R₂) R₁)
     (h1 : Dominates (comapBase R₁) R) : Dominates (comapBase (K := K) R₂) R :=

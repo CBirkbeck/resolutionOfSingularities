@@ -31,6 +31,7 @@ end
 section
 variable {m : ℕ} {E : Type u} [NormedField E] [IsUltrametricDist E] [CompleteSpace E]
 
+omit [CompleteSpace E] in
 lemma residueOrZero_eval_map_subtype (g : MvPolynomial (Fin m) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers E)) (z : Fin m → Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers E) :
     residueOrZero (MvPolynomial.eval (fun l => (z l : E)) (MvPolynomial.map (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers E).subtype g)) =
       MvPolynomial.eval (fun l => IsLocalRing.residue (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers E) (z l))
@@ -89,6 +90,7 @@ def IsGenericIntegralPoint (z : Fin m → F) : Prop :=
   (∀ l, ‖z l‖ ≤ 1) ∧ ∀ G : MvPolynomial (Fin m) (Desingularization.NonarchimedeanAnalysis.NormResidueField E), G ≠ 0 →
     MvPolynomial.eval (fun l => residueOrZero (z l)) (MvPolynomial.map (residueFieldMap i hi) G) ≠ 0
 
+omit [IsUltrametricDist E] in
 lemma exists_coeff_ne_zero_norm_coeff_le {σ : Type} {f : MvPowerSeries σ E} (hf : Desingularization.NonarchimedeanAnalysis.IsRestricted f) (h0 : f ≠ 0) :
     ∃ I₀, coeff I₀ f ≠ 0 ∧ ∀ I, ‖coeff I f‖ ≤ ‖coeff I₀ f‖ := by
   classical

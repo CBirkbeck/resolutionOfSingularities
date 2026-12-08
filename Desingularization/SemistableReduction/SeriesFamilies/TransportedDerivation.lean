@@ -10,6 +10,7 @@ variable {σ : Type} [DecidableEq σ] {τ : SeriesAlgHom k K σ} {z : Subalgebra
 
 noncomputable def coeffInSubalgebra (hk : PreservesCoeffs τ z) (f : z) (d : σ →₀ ℕ) : z := ⟨coeff d (τ f), hk f f.2 d⟩
 
+omit [DecidableEq σ] in
 theorem coeffInSubalgebra_add (hk : PreservesCoeffs τ z) (f g : z) (d : σ →₀ ℕ) : coeffInSubalgebra hk (f + g) d = coeffInSubalgebra hk f d + coeffInSubalgebra hk g d := by
   apply Subtype.ext
   simp [coeffInSubalgebra]
@@ -32,10 +33,12 @@ theorem coeffInSubalgebra_one (hk : PreservesCoeffs τ z) (d : σ →₀ ℕ) : 
   have h := coeffInSubalgebra_algebraMap hk (1 : k) d
   simpa using h
 
+omit [DecidableEq σ] in
 theorem coeffInSubalgebra_zero (hk : PreservesCoeffs τ z) (d : σ →₀ ℕ) : coeffInSubalgebra hk 0 d = 0 := by
   apply Subtype.ext
   simp [coeffInSubalgebra]
 
+omit [DecidableEq σ] in
 theorem coeffInSubalgebra_apply_zero_of_isDeformation (hm : IsDeformation τ) (hk : PreservesCoeffs τ z) (f : z) : coeffInSubalgebra hk f 0 = f := by
   apply Subtype.ext
   simp only [coeffInSubalgebra]
@@ -47,6 +50,7 @@ variable [IsLocalRing z]
 noncomputable def residueSeries (hk : PreservesCoeffs τ z) (f : z) : MvPowerSeries σ (ResidueField z) :=
   fun d => residue z (coeffInSubalgebra hk f d)
 
+omit [DecidableEq σ] in
 theorem coeff_residueSeries (hk : PreservesCoeffs τ z) (f : z) (d : σ →₀ ℕ) : coeff d (residueSeries hk f) = residue z (coeffInSubalgebra hk f d) := rfl
 
 noncomputable def residueSeriesAlgHom (hk : PreservesCoeffs τ z) : z →ₐ[k] MvPowerSeries σ (ResidueField z) where
@@ -72,6 +76,7 @@ theorem coeff_residueSeriesAlgHom (hk : PreservesCoeffs τ z) (f : z) (d : σ �
 noncomputable def transportedDerivation (hk : PreservesCoeffs τ z) (D : z → ResidueField z) (f : z) : MvPowerSeries σ (ResidueField z) :=
   fun d => D (coeffInSubalgebra hk f d)
 
+omit [DecidableEq σ] in
 theorem coeff_transportedDerivation (hk : PreservesCoeffs τ z) (D : z → ResidueField z) (f : z) (d : σ →₀ ℕ) :
     coeff d (transportedDerivation hk D f) = D (coeffInSubalgebra hk f d) := rfl
 

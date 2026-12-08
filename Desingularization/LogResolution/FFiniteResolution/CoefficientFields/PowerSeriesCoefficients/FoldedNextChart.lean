@@ -13,9 +13,11 @@ namespace Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRe
 variable {p : ℕ} [Fact p.Prime] {Ω : Type u} [Field Ω] [CharP Ω p] {w : Valuation Ω ℝ≥0}
   {κ₀ : Subfield Ω} {K₀ : Set Ω} {n₀ r₀ d₀ : ℕ} {ψ : Ω}
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem ground_mem_ambientSubring {κ : Subfield Ω} {l : IntermediateField κ Ω} (S : CoordinateChart p w κ l) (g : κ) : (g : Ω) ∈ S.ambientSubring :=
   ⟨algebraMap κ l g, S.S.algebraMap_mem g, rfl⟩
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem mem_ambientSubring_of_refinesMonomially {κ : Subfield Ω} {l : IntermediateField κ Ω} {S S' : CoordinateChart p w κ l} (h : RefinesMonomially p w S S')
     {g : Ω} (hg : g ∈ S.ambientSubring) : g ∈ S'.ambientSubring := by
   obtain ⟨x, hx, rfl⟩ := (show g ∈ S.S.map l.val from hg)
@@ -201,6 +203,7 @@ namespace Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRe
 variable {p : ℕ} [Fact p.Prime] {Ω : Type u} [Field Ω] [CharP Ω p] {w : Valuation Ω ℝ≥0}
   {κ₀ : Subfield Ω} {K₀ : Set Ω} {n₀ r₀ d₀ : ℕ} {ψ : Ω}
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem apply_exchangeCoord_eq_add {κ : Subfield Ω} {l : IntermediateField κ Ω} (S : CoordinateChart p w κ l) {wc : Ω} {wlog : Bool}
     {DD : ℕ → Ω → Ω} (hHa : IsHasseDerivationAlong p w S wc wlog DD) (s : Ω → Ω) {δ : Ω}
     (hS : ∀ g ∈ S.ambientSubring, ValuationHasSum w (fun i => DD i g * δ ^ i) (s g)) (hw : wc ∈ S.ambientSubring) :
@@ -398,6 +401,7 @@ theorem coe_nextField_eq_of_not_folded (σ : UniformizationState p w κ₀ K₀ 
   show ((IntermediateField.adjoin (nextGround σ rc) (nextFieldGenerators σ rc) : IntermediateField _ Ω) : Set Ω) = rc.l1
   rw [hl1, coe_adjoin_eq_closure_union, coe_adjoin_eq_closure_union, nextGround_eq_of_not_folded σ rc hf, nextFieldGenerators, ite_eq_right (by simp [hf])]
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem mem_of_mem_ambientSubring {κ : Subfield Ω} {l : IntermediateField κ Ω} (S : CoordinateChart p w κ l) {g : Ω} (hg : g ∈ S.ambientSubring) :
     g ∈ l := by
   obtain ⟨y, -, rfl⟩ := (show g ∈ S.S.map l.val from hg)

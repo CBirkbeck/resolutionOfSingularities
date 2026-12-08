@@ -12,6 +12,7 @@ variable {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P]
 noncomputable def divisionQuotient (F : Polynomial P) (u : PowerSeries P) (a : ℕ) : PowerSeries P :=
   PowerSeries.mk fun j => ∑' n, PowerSeries.coeff n u * (powDivisionCoeff F n a).coeff j
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma coeff_divisionQuotient (F : Polynomial P) (u : PowerSeries P) (a j : ℕ) :
     PowerSeries.coeff j (divisionQuotient F u a) = ∑' n, PowerSeries.coeff n u * (powDivisionCoeff F n a).coeff j :=
   PowerSeries.coeff_mk _ _

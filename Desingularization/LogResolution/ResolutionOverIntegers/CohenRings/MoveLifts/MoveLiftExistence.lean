@@ -34,6 +34,7 @@ universe u w'
 
 variable {p : ℕ} [hp : Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 
+omit [PerfectRing O p] in
 theorem isAdicClosed_span_teichmuller (d : O) :
     NilpotentLifting.IsAdicClosed (Ideal.span ({(p : WittVector p O), WittVector.teichmuller p d} : Set (WittVector p O)))
       (Ideal.span {WittVector.teichmuller p d}) := by

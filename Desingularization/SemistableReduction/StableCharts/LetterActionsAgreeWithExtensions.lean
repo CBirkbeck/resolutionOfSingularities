@@ -77,6 +77,7 @@ theorem letterAction_eq_extension_of_ratios_mem (D : ChartTowerData S TH Lt) (c 
   exact letterAction_eq_extension_of_factorization D c idx ℓ hag hCt ⟨ν, hν⟩ hT h h₁ h₂ π hπ s hs hR1 μ r₀ r₁ (fun h' => hμ (Subtype.ext h'))
     e₀ e₁ t ht ht₀ ht₁
 
+omit [IsUltrametricDist Ω] [Desingularization.PerfectBaseField k] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem val_comp_inclusionAdjoin : (adjoinTuple K a).val.comp (inclusionAdjoin K a) = K.val := AlgHom.ext fun _ => rfl
 
 end LetterActions

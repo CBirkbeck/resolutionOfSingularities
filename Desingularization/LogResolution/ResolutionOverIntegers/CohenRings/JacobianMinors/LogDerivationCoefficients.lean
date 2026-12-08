@@ -43,6 +43,7 @@ section
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 variable {n : ℕ} {S : Type w} [CommRing S]
 
+omit [PerfectRing O p] in
 theorem coeff_single_one_eq_logDerivation (C : StrictLogChart p n S) (j : S →+* WittVector p O) (J : S →+* MvPowerSeries (Fin n) (WittVector p O))
     (hJ : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.IsFormalExpansionMap C j J) (k : Fin n) (s : S) :
     MvPowerSeries.coeff (Finsupp.single k 1) (J s) = j (C.logDerivation Fact.out k s) := by

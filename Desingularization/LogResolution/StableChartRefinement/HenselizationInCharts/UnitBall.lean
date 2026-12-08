@@ -30,6 +30,7 @@ theorem norm_le_one_of_mem_centerRing {L : IntermediateField k Ω} (C : Valuatio
   rw [norm_div, h2', div_one]
   exact_mod_cast h1
 
+omit [IsUltrametricDist Ω] in
 theorem norm_sub_lt_one_of_isInUnitBall {S : Subalgebra k Ω} {r : ℕ} {x : Fin r → Ω} {π : S →ₐ[k] Ω} (hπ : IsInUnitBall S x π) (f : S) : ‖π f - f‖ < 1 := by
   obtain ⟨θ, h1, h2⟩ := hπ.1
   exact lt_of_le_of_lt (h2 f) h1
@@ -89,6 +90,7 @@ end
 section
 variable {c : Ω}
 
+omit [IsUltrametricDist Ω] in
 theorem summable_norm_mul_pow_of_norm_le_one (s : ℕ → Ω) (hs : ∀ e, ‖s e‖ ≤ 1) (hc : ‖c‖ < 1) :
     Summable (fun e => ‖s e * c ^ e‖) := by
   refine Summable.of_nonneg_of_le (fun _ => norm_nonneg _) (fun e => ?_)

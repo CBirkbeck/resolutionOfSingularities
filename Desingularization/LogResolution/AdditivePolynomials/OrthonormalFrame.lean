@@ -9,6 +9,7 @@ section
 variable {F : Type u} [NormedField F] [IsUltrametricDist F] {V : Type u} [NormedField V]
   [IsUltrametricDist V] [Algebra F V]
 
+omit [IsUltrametricDist F] in
 lemma isUltrametricSeminorm_norm (hF : ∀ a : F, ‖algebraMap F V a‖ = ‖a‖) : Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm.IsUltrametricSeminorm (P := F) (fun x : V => ‖x‖) where
   add x y := IsUltrametricDist.norm_add_le_max x y
   smul a x := by rw [Algebra.smul_def, norm_mul, hF]

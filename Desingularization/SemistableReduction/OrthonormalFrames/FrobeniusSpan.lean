@@ -22,6 +22,7 @@ variable {σ : Type} {p : ℕ} [hp : Fact p.Prime] {F : Type u} [Field F] {E : T
   [CharP E p] {ι : F →+* E} {x : σ → E} {j m : ℕ} {u : Fin j → F}
   {yt : Fin m → MvPolynomial σ F}
 
+omit [CharP E p] in
 lemma zero_mem_frobeniusSpanSet : (0 : E) ∈ frobeniusSpanSet p ι x u yt :=
   ⟨fun _ _ => 0, by simp [zero_pow hp.out.ne_zero]⟩
 
@@ -41,6 +42,7 @@ lemma sum_mem_frobeniusSpanSet {κ : Type*} (s : Finset κ) (f : κ → E) (h : 
     rw [Finset.sum_insert hb]
     exact add_mem_frobeniusSpanSet (h b (Finset.mem_insert_self _ _)) (ih fun i hi => h i (Finset.mem_insert_of_mem hi))
 
+omit [CharP E p] in
 lemma monomial_mul_pow_mem_frobeniusSpanSet (e : Fin j → ℕ) (L' : Fin m → ℕ) (q : MvPolynomial σ F) :
     ι (∏ i, u i ^ e i) * (∏ l, MvPolynomial.eval₂ ι x (yt l) ^ L' l) *
       MvPolynomial.eval₂ ι x q ^ p ∈ frobeniusSpanSet p ι x u yt := by

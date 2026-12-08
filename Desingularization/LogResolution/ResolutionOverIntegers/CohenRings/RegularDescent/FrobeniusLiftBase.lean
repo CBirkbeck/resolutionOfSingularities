@@ -51,6 +51,7 @@ theorem isNoetherianRing_of_frobeniusLiftBase (hB : FrobeniusLiftBase Λ p κ re
 theorem p_mem_maximalIdeal (hB : FrobeniusLiftBase Λ p κ red s t φ) : (p : Λ) ∈ maximalIdeal Λ := by
   rw [hB.maxl]; exact Ideal.subset_span (Set.mem_insert _ _)
 
+omit [CommRing Λ] [IsLocalRing Λ] in
 private theorem ncard_range_le (t : Fin m → Λ) : (Set.range t).ncard ≤ m := by
   rw [← Set.image_univ]
   exact (Set.ncard_image_le Set.finite_univ).trans (by simp [Set.ncard_univ])

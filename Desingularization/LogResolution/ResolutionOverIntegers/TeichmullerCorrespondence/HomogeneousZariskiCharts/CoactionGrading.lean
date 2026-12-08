@@ -77,6 +77,7 @@ def coactionGrading (l : Γ) : AddSubgroup T where
     simp only [Set.mem_ofPred_eq] at *
     rw [map_neg, ha, single_neg]
 
+omit [DecidableEq Γ] in
 theorem mem_coactionGrading {l : Γ} {x : T} : x ∈ coactionGrading ρ l ↔ ρ x = single l x := Iff.rfl
 
 instance instGradedMonoidCoactionGrading : SetLike.GradedMonoid (coactionGrading ρ) where
@@ -87,6 +88,7 @@ instance instGradedMonoidCoactionGrading : SetLike.GradedMonoid (coactionGrading
 
 variable {ρ}
 
+omit [DecidableEq Γ] in
 theorem coeff_mem_coactionGrading (hco : (mapCoeffRingHom ρ).comp ρ = (comul T).comp ρ) (x : T) (l : Γ) : (ρ x).coeff l ∈ coactionGrading ρ l := by
   have h := congrArg (fun y => y.coeff l) (RingHom.congr_fun hco x)
   simp only [RingHom.comp_apply, coeff_mapCoeffRingHom, coeff_comul] at h

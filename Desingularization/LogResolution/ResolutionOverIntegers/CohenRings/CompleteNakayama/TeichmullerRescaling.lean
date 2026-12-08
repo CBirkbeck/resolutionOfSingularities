@@ -5,6 +5,7 @@ universe u w
 
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 
+omit [CharP O p] [PerfectRing O p] in
 theorem rescale_X_eq_C_mul_X {n : ℕ} (a : Fin n → WittVector p O) (i : Fin n) :
     MvPowerSeries.rescale a (MvPowerSeries.X i) = MvPowerSeries.C (a i) * MvPowerSeries.X i := by
   classical
@@ -14,6 +15,7 @@ theorem rescale_X_eq_C_mul_X {n : ℕ} (a : Fin n → WittVector p O) (i : Fin n
   · subst h; rw [Finsupp.prod_single_index (by simp)]; simp
   · simp
 
+omit [CharP O p] [PerfectRing O p] in
 theorem apply_rescaleByPolyradius {n : ℕ} (r : Fin n → O) (ψ : MvPowerSeries (Fin n) (WittVector p O) →ₐ[WittVector p O] WittVector p O)
     (f : MvPowerSeries (Fin n) (WittVector p O)) :
     ψ (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.rescaleByPolyradius r f) =
@@ -31,12 +33,14 @@ theorem isOpenUnitBallPoint_comp_rescaleAlgHom {V : PerfectCompleteValuation p O
       Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.UnitBallSurjectivity.map_C, hψ.2 i]
     exact (map_mul (WittVector.teichmuller p) (r i) (ε i)).symm
 
+omit [CharP O p] [PerfectRing O p] in
 theorem rescaleByTeichmuller_one {n : ℕ} (f : MvPowerSeries (Fin n) (WittVector p O)) : rescaleByTeichmuller (n := n) (1 : O) f = f := by
   unfold rescaleByTeichmuller
   rw [show (fun _ : Fin n => WittVector.teichmuller p (1 : O)) = 1 from funext fun _ => map_one _,
     MvPowerSeries.rescale_one]
   rfl
 
+omit [CharP O p] [PerfectRing O p] in
 theorem constantCoeff_mem_span_singleton {n : ℕ} {P x : MvPowerSeries (Fin n) (WittVector p O)} (hx : x ∈ Ideal.span {P}) :
     constantCoeff x ∈ Ideal.span {constantCoeff P} := by
   obtain ⟨k, rfl⟩ := Ideal.mem_span_singleton'.1 hx

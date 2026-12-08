@@ -15,6 +15,7 @@ variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] 
   (M : FunctionFieldModel S k K) (f : S' ⟶ S) (U0 : S.Opens) (hU0 : Dense (U0 : Set S)) [IsIso (f ∣_ U0)] [IsProper f]
 
 set_option backward.isDefEq.respectTransparency false in
+omit [IsIntegral S'] [IsProper f] in
 theorem stalkClosedPointTo_stalkMap_eq_stalkToField (x : S) (L : Subalgebra k K) [IsLocalRing L] (hd : Dominates L (M.point x))
     (h : Spec (CommRingCat.of L) ⟶ S') (hh : h ≫ f = fromSpecDominating M x L hd)
     (hfy : f.base (h.base (IsLocalRing.closedPoint (CommRingCat.of L))) = x)

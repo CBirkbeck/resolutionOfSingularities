@@ -14,6 +14,7 @@ variable {Λ : Type u} [CommRing Λ] {K K' : Type u} [Field K] [Algebra Λ K] [F
   (hToricFPairFlat : ToricFPairFlatOverMonoidAlgebra.{u} p) (hCN : AdicCompletionNoetherian.{u}) (hRP : FormallyEtaleOfRelativelyPerfect.{u, u} p) (hCR : AdicCompletionIsRelativelyPerfect.{u} p)
   (hFL : FormallyEtaleOfFormallyEtaleModNilpotent.{u, u, u})
 
+omit [Fact (Nat.Prime p)] in
 theorem appendZeroSubmonoidHom_uniformizerExponent : (appendZeroSubmonoidHom hQ T.T.α : Q') = ⟨Fin.append α 0, hα'⟩ := Subtype.ext (by rw [coe_appendZeroSubmonoidHom_apply, T.hα])
 
 noncomputable def baseChangeChart :

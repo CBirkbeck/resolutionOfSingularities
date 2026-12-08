@@ -17,6 +17,7 @@ theorem gaussNorm_mul_of_le_radius (h : WeierstrassDivisionData v θ ρ A W) {r 
   exact gaussNorm_mul ((h.conv a ha).mono hr) ((h.conv b hb).mono hr)
     (by rw [← map_mul]; exact (h.conv _ (A.mul_mem ha hb)).mono hr) hr0
 
+omit [CompleteSpace F] in
 theorem exists_sub_mul_approx_residueLift (hσ0 : ∀ x, ‖σ0 x‖₊ = v x) (O : IsResidueLift h σ0 ρ' jH) (g : A) {δ : ℝ≥0} (hδ : 0 < δ) :
     ∃ x : A, ‖σ0 ((g : K) - W * x) - jH (Ideal.Quotient.mk (residueZeroIdeal h) g)‖₊ ≤ δ ∧
       Desingularization.LogResolution.AlgClosedValuedFields.gaussNorm v θ ρ' (W * x) ≤ Desingularization.LogResolution.AlgClosedValuedFields.gaussNorm v θ ρ' g := by

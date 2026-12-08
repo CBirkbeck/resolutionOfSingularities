@@ -8,6 +8,7 @@ variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
 def idealOfSpanSingleton (R : Subalgebra k K) (m : K) : Ideal R := (Submodule.span R {m}).comap (Algebra.linearMap R K)
 
+omit [FaithfulSMul k K] in
 theorem mem_idealOfSpanSingleton_iff {R : Subalgebra k K} {m : K} (x : R) : x ∈ idealOfSpanSingleton R m ↔ (x : K) ∈ spanIn R {m} := Iff.rfl
 
 theorem mem_radicalIn_singleton_iff {R : Subalgebra k K} {m f : K} : f ∈ radicalIn R {m} ↔ ∃ h : f ∈ R, (⟨f, h⟩ : R) ∈ (idealOfSpanSingleton R m).radical := by
@@ -36,6 +37,7 @@ theorem spanIn_radicalIn_subset (R : Subalgebra k K) (m : K) : spanIn R (radical
         have : (⟨a • x, hm⟩ : R) = a * ⟨x, hx'⟩ := by ext; simp [Subalgebra.smul_def]
         rw [this]; exact Ideal.mul_mem_left _ _ hx''⟩
 
+omit [FaithfulSMul k K] in
 theorem mem_radicalIn_of_le {R R' : Subalgebra k K} (h : R ≤ R') {m f : K} (hf : f ∈ radicalIn R {m}) : f ∈ radicalIn R' {m} := by
   obtain ⟨hf, n, hn⟩ := hf
   refine ⟨h hf, n, ?_⟩
@@ -74,10 +76,12 @@ theorem apply_subset_of_isCoherentIdeal (hI : IdealSheafProperties k) {V : Point
     {R : Subalgebra k K} (hR : R ∈ V) : π R ⊆ R :=
   (hI.at_pt (isOpenSubspace_self hV) hπ hR).1
 
+omit [FaithfulSMul k K] in
 theorem one_mem_boundaryMonoid_of_subset {π : IdealSheaf k K} {R : Subalgebra k K} (h : π R ⊆ R) : (1 : K) ∈ boundaryMonoid π R :=
   ⟨R.one_mem, one_ne_zero, fun f hf => ⟨h hf, 1, Submodule.mem_span_singleton.2
     ⟨⟨f, h hf⟩, by rw [Subalgebra.smul_def]; simp⟩⟩⟩
 
+omit [FaithfulSMul k K] in
 theorem spanIn_eq_spanIn_one_of_one_mem {R : Subalgebra k K} {S : Set K} (h1 : (1 : K) ∈ S) (hS : S ⊆ R) :
     spanIn R S = spanIn R {1} := by
   show (Submodule.span R S : Set K) = (Submodule.span R ({1} : Set K) : Set K)
@@ -110,6 +114,7 @@ theorem components_eq_of_not_le (hVr : VarietyProperties k) {V W : PointSpace k 
   · rintro ⟨h1, h2, h3⟩; exact ⟨mem_of_le_of_mem_inter hVr hV hW hRV hRW h1 h2, h2, h3⟩
   · rintro ⟨h1, h2, h3⟩; exact ⟨hoff ξ h1 (fun h => hR (h2.trans h)), h2, h3⟩
 
+omit [FaithfulSMul k K] in
 theorem isSimplicial_congr {V W : PointSpace k K} {π : IdealSheaf k K} {R : Subalgebra k K} (h : components W π R = components V π R) :
     IsSimplicial W π R ↔ IsSimplicial V π R := by
   unfold IsSimplicial monomialLattice tropicalization

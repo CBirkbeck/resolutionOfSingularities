@@ -22,6 +22,7 @@ theorem coeff_single_one_algebraMap_add_mul {R : Type*} [CommRing R] {n : ℕ} (
   classical
   rw [← c_eq_algebraMap, map_add, coeff_C, ite_eq_right (Finsupp.single_ne_zero.2 one_ne_zero), zero_add, coeff_C_mul]
 
+omit [CharP O p] [PerfectRing O p] in
 theorem coeff_single_one_Phi {n : ℕ} (π₀ : O) (h : MvPowerSeries (Fin n) (WittVector p O)) (m : Fin n) :
     coeff (Finsupp.single m 1) (distinguishedPowerSeries π₀ h) = -(WittVector.teichmuller p π₀ * coeff (Finsupp.single m 1) h) := by
   classical

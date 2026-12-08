@@ -103,6 +103,7 @@ lemma coeff_apply_pow_char_pow_eq_zero (tay : E →+* MvPowerSeries (Fin m) E) (
   have hnd : ¬ p ^ N ∣ J l := fun hd => hl (Nat.eq_zero_of_dvd_of_lt hd (hJ l))
   rw [coeff_expand_of_not_dvd _ _ _ hnd, map_zero]
 
+omit [IsUltrametricDist P] in
 lemma hasBoundedCoeffs_iterFrobeniusRootComponent {f : MvPowerSeries (Fin m) P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (N : ℕ) (K : Fin m → Fin (p ^ N)) :
     Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (iterFrobeniusRootComponent N f K) := by
   obtain ⟨C0, hC⟩ := hf
@@ -117,6 +118,7 @@ lemma hasBoundedCoeffs_iterFrobeniusRootComponent {f : MvPowerSeries (Fin m) P} 
     exact ((le_self_pow₀ h1.le (pow_ne_zero N (Fact.out : p.Prime).ne_zero)).trans ht).trans
       (le_max_right _ _)
 
+omit [IsUltrametricDist P] in
 lemma coeffNormLe_iterFrobeniusRootComponent {f : MvPowerSeries (Fin m) P} (hf : CoeffNormLe 1 f) (N : ℕ) (K : Fin m → Fin (p ^ N)) :
     CoeffNormLe 1 (iterFrobeniusRootComponent N f K) := by
   intro J

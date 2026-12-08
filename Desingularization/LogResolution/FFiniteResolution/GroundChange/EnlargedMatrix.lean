@@ -101,6 +101,7 @@ section
 variable {p : ℕ} {E Pf κ : Type u} [NormedField E] [IsUltrametricDist E] [NormedField Pf] [IsUltrametricDist Pf]
   [Field κ]
 
+omit [IsUltrametricDist E] in
 lemma norm_le_norm_sum_lastCases {m : ℕ} (ι : E →+* Pf) (hι : ∀ y, ‖ι y‖ = ‖y‖) (x : Fin m → Pf)
     (hon : ∀ b : Fin m → E, ∀ l, ‖b l‖ ≤ ‖∑ l', ι (b l') * x l'‖) (y : Pf) (β : Fin m → E)
     (hβ : ∀ γ : Fin m → E, ‖y - ∑ l, ι (β l) * x l‖ ≤ ‖y - ∑ l, ι (γ l) * x l‖) (c : E) (hc0 : c ≠ 0)

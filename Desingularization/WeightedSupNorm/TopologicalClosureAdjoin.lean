@@ -7,6 +7,7 @@ namespace Desingularization.PowerSeriesHomomorphisms.UnramifiedExtensions
 
 variable {Kb : Type u} [NormedField Kb] [IsUltrametricDist Kb]
 
+omit [IsUltrametricDist Kb] in
 theorem sup_closure_eq_adjoin (K : Subfield Kb) (S : Set Kb) :
     (K ⊔ Subfield.closure S : Subfield Kb) = (IntermediateField.adjoin K S).toSubfield := by
   rw [IntermediateField.adjoin_toSubfield, Subfield.closure_union]

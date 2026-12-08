@@ -50,6 +50,7 @@ variable {j : ℕ} {G : TorusGrading k K j} {G' : TorusGrading k K' (j + 1)} {T 
 def IsBihomogeneous (G' : TorusGrading k K' (j + 1)) (T : K') (x : K') : Prop :=
   ∃ a : ℤ, x ∈ degreePiece (K := K) T a ∧ ∃ d : Fin j → ℤ, x ∈ G'.pc (Fin.snoc d a)
 
+omit [Algebra k K] [IsScalarTower k K K'] in
 theorem isBihomogeneous_mul (hT0 : T ≠ 0) {x y : K'} (hx : IsBihomogeneous (K := K) G' T x) (hy : IsBihomogeneous (K := K) G' T y) :
     IsBihomogeneous (K := K) G' T (x * y) := by
   obtain ⟨a, ha, d, hd⟩ := hx
@@ -58,6 +59,7 @@ theorem isBihomogeneous_mul (hT0 : T ≠ 0) {x y : K'} (hx : IsBihomogeneous (K 
   rw [← snoc_add_snoc]
   exact G'.mul _ _ _ _ hd he
 
+omit [Algebra k K] [IsScalarTower k K K'] in
 theorem isBihomogeneous_inv (hT0 : T ≠ 0) {x : K'} (hx : IsBihomogeneous (K := K) G' T x) : IsBihomogeneous (K := K) G' T x⁻¹ := by
   obtain ⟨a, ha, d, hd⟩ := hx
   refine ⟨-a, inv_mem_degreePiece_neg hT0 ha, -d, ?_⟩

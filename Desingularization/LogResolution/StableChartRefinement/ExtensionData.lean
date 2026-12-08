@@ -64,10 +64,12 @@ theorem evalAtPoint_point {ℓ : ParametrizedPointMap k v F e} {i j : 𝒜.ι} (
 section
 variable [IsUltrametricDist F] [CompleteSpace F] [IsAlgClosed F]
 
+omit [CompleteSpace F] [IsAlgClosed F] in
 theorem norm_sub_lt_one {a b : F} (ha : ‖a‖ < 1) (hb : ‖b‖ < 1) : ‖a - b‖ < 1 := by
   rw [sub_eq_add_neg]
   exact (IsUltrametricDist.norm_add_le_max _ _).trans_lt (max_lt ha (by rwa [norm_neg]))
 
+omit [Algebra k F] in
 theorem henselianFunctionRing_chartRing (j : 𝒜.ι) : ApproxRingClosedForAllSubrings (MvPolynomial (Fin e) (𝒜.R j)) F (Desingularization.HenselianFunctions.maximalIdealMvPolynomial v (𝒜.R j) e) :=
   IsPresentedFunction.existsUnique_henselSolution_and_approx.2.1 _ F _
 
@@ -91,12 +93,14 @@ theorem isPresentedFunctionWithResidue_evalAtPoint {ℓ : ParametrizedPointMap k
     simp only [map_mul, e1, e2]
     exact (hR.2.1 _ _ _ _ hp (D.hz g g.2)).2.1
 
+omit [IsUltrametricDist F] [CompleteSpace F] [IsAlgClosed F] in
 theorem exists_isIsometricPoint_with_gaussPoint (hL : HasIsometricGaussPoints k v F) :
     ∃ P : K →ₐ[k] F, IsIsometricPoint v P ∧ ∃ s : Fin e → F, Desingularization.HenselianFunctions.IsGaussPoint (restrictPoint P v.integer) s := by
   obtain ⟨⟨P, hP⟩, h2⟩ := hL
   obtain ⟨s, hs⟩ := h2 P hP e
   exact ⟨P, hP, s, hs⟩
 
+omit [CompleteSpace F] [IsAlgClosed F] in
 theorem isAdmissible_point (j : 𝒜.ι) (ν : 𝒜.R j) {P : K →ₐ[k] F} (hP : IsIsometricPoint v P) {σ : Fin e → F}
     (hσ : ∀ l, ‖σ l‖ ≤ 1) : Desingularization.HenselianFunctions.IsAdmissible (Desingularization.HenselianFunctions.maximalIdealMvPolynomial v (𝒜.R j) e) (point 𝒜 j ν P σ) := by
   refine isAdmissible_evalPoint_of_mem_centredPoints 𝒜 (restrictPoint_mem_centredPoints 𝒜 hP j) _ fun l => ?_
@@ -123,6 +127,7 @@ theorem norm_sub_lt_one_of_isPresentedFunctionWithResidue (j : 𝒜.ι) (ν : �
   have h := ((henselianFunctionRing_chartRing (𝒜 := 𝒜) (e := e) (F := F) j).2.2.2.2.1 f _ hf _ (isAdmissible_point j ν hP hσ)).1
   rwa [point_C] at h
 
+omit [IsUltrametricDist F] [CompleteSpace F] [IsAlgClosed F] in
 theorem norm_apply_eq_valuation {P : K →ₐ[k] F} (hP : IsIsometricPoint v P) (x : K) : ‖P x‖ = v x := by
   have := congrArg (fun r : ℝ≥0 => (r : ℝ)) (hP x)
   simpa using this

@@ -8,6 +8,7 @@ open Desingularization.LogResolution.LocalMonomialization
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 variable {L : IntermediateField k Ω} [CompleteSpace Ω]
 
+omit [CompleteSpace Ω] in
 theorem nnnorm_lawConst_le_one (A : PowerSeriesFlow L) : ‖(A.lawc : Ω)‖₊ ≤ 1 := by
   have h := A.law_le
   rw [← NNReal.coe_le_coe]
@@ -24,10 +25,12 @@ theorem summable_norm_lawTripleTerm (A : PowerSeriesFlow L) {f : L} (hf : (f : �
   rw [← NNReal.coe_le_coe] at h
   simpa using h
 
+omit [CompleteSpace Ω] in
 theorem hasSum_lawTripleTerm_sum_snd (A : PowerSeriesFlow L) (f : L) (c X Y : Ω) (n : ℕ) :
     HasSum (fun ee : ℕ × ℕ => lawTripleTerm A f c X Y (n, ee)) (A.coeff n f * (Y + X + c * Y * X) ^ n) :=
   (hasSum_groupLawCoeff_mul_pow c Y X n).mul_left (A.coeff n f)
 
+omit [CompleteSpace Ω] in
 theorem hasSum_lawTripleTerm_sum_fst (A : PowerSeriesFlow L) (f : L) (X Y : Ω) (ee : ℕ × ℕ) :
     HasSum (fun n : ℕ => lawTripleTerm A f (A.lawc : Ω) X Y (n, ee)) (A.coeff ee.2 (coeffElem A ee.1 f) * Y ^ ee.1 * X ^ ee.2) := by
   have hz : ∀ n ∉ Finset.range (ee.1 + ee.2 + 1), lawTripleTerm A f (A.lawc : Ω) X Y (n, ee) = 0 := by

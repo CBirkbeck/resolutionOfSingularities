@@ -11,6 +11,7 @@ open Desingularization.SemistableReduction.LocalMonomialization Desingularizatio
 namespace LocalHenselizationBoundary
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 
+omit [IsUltrametricDist Ω] in
 theorem isIntegral_of_ringHom_compatible {A B : Type u} [CommRing A] [CommRing B] [Algebra A Ω] [Algebra B Ω] (φ : A →+* B)
     (hφ : ∀ x, algebraMap B Ω (φ x) = algebraMap A Ω x) {g : Ω} (hg : IsIntegral A g) : IsIntegral B g := by
   obtain ⟨p, hp, hev⟩ := hg

@@ -7,9 +7,11 @@ open Desingularization.LogResolution.LocalMonomialization
 namespace StabilityUnderIsometries
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 
+omit [IsUltrametricDist Ω] in
 theorem norm_symm_apply_of_norm_apply {g : Ω ≃ₐ[k] Ω} (hg : ∀ z, ‖g z‖ = ‖z‖) : ∀ z, ‖g.symm z‖ = ‖z‖ := fun z => by
   rw [← hg (g.symm z), AlgEquiv.apply_symm_apply]
 
+omit [IsUltrametricDist Ω] in
 theorem norm_trans_apply_of_norm_apply {g g' : Ω ≃ₐ[k] Ω} (hg : ∀ z, ‖g z‖ = ‖z‖) (hg' : ∀ z, ‖g' z‖ = ‖z‖) :
     ∀ z, ‖(g.trans g') z‖ = ‖z‖ := fun z => by rw [AlgEquiv.trans_apply, hg', hg]
 

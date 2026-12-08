@@ -73,6 +73,7 @@ variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [Field K'] [Alge
   [IsScalarTower k K K'] [FaithfulSMul k K']
 variable (A : Subalgebra k K) {l : ℕ} {v : Fin l → K'} (hind : AlgebraicIndependent K v)
 
+omit [FaithfulSMul k K'] in
 theorem prod_var_pow_mem_piece (G : TorusGrading k K' l) (hv : ∀ i, v i ∈ G.pc (Pi.single i 1)) (s : Fin l →₀ ℕ) :
     (∏ j, v j ^ s j) ∈ G.pc (fun j => (s j : ℤ)) := by
   have h := prod_mem_piece G Finset.univ (fun j => v j ^ s j) (fun j => s j • (Pi.single j 1 : Fin l → ℤ))

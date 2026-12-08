@@ -21,7 +21,7 @@ section
 variable {k : Type u} [CommRing k] [IsDomain k] [IsLocalRing k] [IsNoetherianRing k] [CharZero k]
   {K : Type u} [Field K] [Algebra k K] [FaithfulSMul k K]
 
-omit [CharZero k] [IsLocalRing k] in
+omit [CharZero k] [IsLocalRing k] [IsDomain k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.CubeTowerFrames.chartAxioms : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ChartAxioms k := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.chartAxioms_of_isNoetherianRing (k := k)
 
 omit [CharZero k] [IsLocalRing k] in
@@ -64,8 +64,10 @@ noncomputable def _root_.Desingularization.LogResolution.ExistenceOfResolution.C
       rw [prodAffineSpace_fin_zero B.F.X B.F.var, ToricResolution.SimplicialReduction.normalizedBlowup_unitIdeal (normalizedBlowupProperties hFN) (chartAxioms (k := k)) B.F.var]
       exact ToricResolution.StarShape.isOpenSubspace_self B.F.var⟩
 
+omit [IsLocalRing k] [CharZero k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.CubeTowerFrames.frame_overBase (hFN : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FiniteNormalization k) (B : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.SncBase k K) : (levelZeroFrameOverBase hFN B).F = B.F := rfl
 
+omit [IsLocalRing k] [CharZero k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.CubeTowerFrames.isPrincipalAt_boundaryIdeal_of_over (B : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.SncBase k K) {l : ℕ} {K' : Type u} [Field K'] [Algebra k K'] [Algebra K K']
     [IsScalarTower k K K'] (X' : FrameOverBase B.F l K') : ∀ R' ∈ X'.F.X, IsPrincipalAt X'.F.π R' := by
   intro R' hR'

@@ -9,11 +9,13 @@ variable {k : Type u} [Field k] {j : ℕ} {P : Type u} [NormedField P] [IsUltram
   [Algebra k P] [CompleteSpace P] {p : ℕ} [Fact p.Prime]
 open Desingularization.LogResolution.FiberSystems.AdmissibleSeriesGroup
 
+omit [Fact (Nat.Prime p)] in
 lemma hasBoundedCoeffs_of_mem_pullbackImage {W : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hQ : Desingularization.NonarchimedeanAnalysis.Polydisc.IsQuotientPolydisc p W) {β : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} {g : P ≃+* P}
     {τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (h : FixesByConjugation β g τ) {y : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hy : y ∈ pullbackImage g τ W) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs y := by
   obtain ⟨f, hf, rfl⟩ := (mem_pullbackImage (isAdmissible_of_isPolydiscAutomorphism h.aut) (isAdmissible_of_isQuotientPolydisc hQ)).1 hy
   exact hasBoundedCoeffs_pullback h.iso (isAdmissible_of_isPolydiscAutomorphism h.aut) (Desingularization.LogResolution.FiberSystems.AdmissibleSeriesGroup.hasBoundedCoeffs_comp (isAdmissible_of_isQuotientPolydisc hQ) hf)
 
+omit [Fact (Nat.Prime p)] in
 lemma mem_substImage_levelCoords_zero (T : ArtinSchreierTower j P) {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) : f ∈ substImage (T.levelCoords p 0) := by
   have hv := T.aut 0
   obtain ⟨u, hu, h1, -⟩ := ArtinSchreierTower.exists_inverse_of_isAutFixingOrigin hv

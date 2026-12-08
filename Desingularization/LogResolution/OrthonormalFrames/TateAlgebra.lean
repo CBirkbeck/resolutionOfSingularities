@@ -69,6 +69,7 @@ noncomputable def toSeriesHom : TateAlgebra σ F →+* MvPowerSeries σ F :=
 
 @[simp] lemma toSeriesHom_apply (f : TateAlgebra σ F) : toSeriesHom f = toSeries f := rfl
 
+omit [IsUltrametricDist F] in
 lemma algebraMap_eq_C (c : F) : (algebraMap F (MvPowerSeries σ F)) c = C c := by
   rw [MvPowerSeries.algebraMap_apply]; simp
 
@@ -132,6 +133,7 @@ noncomputable def evalHom : TateAlgebra σ F →+* R where
 
 @[simp] lemma evalHom_apply (f : TateAlgebra σ F) : evalHom hφ h1 hw f = eval φ w f := rfl
 
+omit [CompleteSpace R] in
 lemma norm_eval_le (f : TateAlgebra σ F) : ‖eval φ w f‖ ≤ ‖f‖ :=
   norm_evalSeriesVia_le hφ h1 hw (norm_nonneg _) fun I => norm_coeff_toSeries_le f I
 
@@ -156,6 +158,7 @@ end
 section
 variable {σ : Type} {F : Type u} [NormedField F] [IsUltrametricDist F] [CompleteSpace F]
 
+omit [CompleteSpace F] in
 lemma eq_of_eq_on_ofPolynomial {R : Type u} [NormedCommRing R] (A B : TateAlgebra σ F →+ R) (hA : ∀ f, ‖A f‖ ≤ ‖f‖)
     (hB : ∀ f, ‖B f‖ ≤ ‖f‖) (h : ∀ Q, A (ofPolynomial Q) = B (ofPolynomial Q)) (f : TateAlgebra σ F) : A f = B f := by
   refine eq_of_forall_dist_le fun ε hε => ?_

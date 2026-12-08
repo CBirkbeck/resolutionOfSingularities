@@ -29,28 +29,34 @@ theorem existsPositiveLatticeBasis : ExistsPositiveLatticeBasis := existsPositiv
 omit [IsAlgClosed Ω] in
 theorem existsMonomialBasis : ExistsMonomialBasis Ω w := existsMonomialBasis_of_existsPositiveLatticeBasis existsPositiveLatticeBasis
 
+omit [IsAlgClosed Ω] in
 theorem chartParamsSpanAndTrdeg_of_isTrivialOn (hw : Henselization.IsTrivialOn k Ω w) : ChartParamsSpanAndTrdeg k Ω w := by
   obtain ⟨p, _, _, hk⟩ := exists_prime_charP_and_algebraMap_mem_bot k Ω
   exact LocalUniformizationCharts.chartCoordsSpanPBasis_of_charP p hk
 
+omit [IsAlgClosed Ω] in
 theorem coordIdealsPrime_of_isTrivialOn (hw : Henselization.IsTrivialOn k Ω w) : CoordIdealsPrime k Ω w := by
   obtain ⟨p, _, _, hk⟩ := exists_prime_charP_and_algebraMap_mem_bot k Ω
   exact LocalUniformizationCharts.coordIdealIsPrime_of_charP p hk
 
+omit [IsAlgClosed Ω] in
 theorem chartMonomialProperties_of_isTrivialOn (hw : Henselization.IsTrivialOn k Ω w) : ChartMonomialProperties k Ω w := by
   obtain ⟨p, _, _, hk⟩ := exists_prime_charP_and_algebraMap_mem_bot k Ω
   exact LocalUniformizationCharts.monomialProperties_of_charP p hk
 
+omit [IsAlgClosed Ω] in
 theorem chartGOfDenOver_of_isTrivialOn (hw : Henselization.IsTrivialOn k Ω w) : ValuationChartDenominatorsOver k Ω w := by
   obtain ⟨p, _, _, hk⟩ := exists_prime_charP_and_algebraMap_mem_bot k Ω
   exact LocalUniformizationCharts.chartGroundedOfDenOverOrLE_of_charP p hk
 
+omit [IsAlgClosed Ω] in
 theorem toricRefinement_of_isTrivialOn (hw : Henselization.IsTrivialOn k Ω w) : ToricRefinement k Ω w := by
   obtain ⟨p, _, _, hk⟩ := exists_prime_charP_and_algebraMap_mem_bot k Ω
   intro K C Ψ hΨ
   obtain ⟨C', h1, h2, -, h3⟩ := LocalUniformizationCharts.existsToricRefinement_of_charP (w := w) p hk K C Ψ hΨ
   exact ⟨C', h1, h2, h3⟩
 
+omit [IsAlgClosed Ω] in
 theorem localMonomializationOneModelDirected_of_isTrivialOn (hw : Henselization.IsTrivialOn k Ω w) : LocalMonomializationOneModelDirected k Ω w := by
   obtain ⟨p, _, _, hk⟩ := exists_prime_charP_and_algebraMap_mem_bot k Ω
   exact LocalUniformizationCharts.localUniformizationIffMonomialCharts_of_chartGroundedOfDenOverOrLE p hk (LocalUniformizationCharts.chartGroundedOfDenOverOrLE_of_charP p hk)

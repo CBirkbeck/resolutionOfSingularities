@@ -9,6 +9,7 @@ section
 variable {P Q : Type u} [NormedField P] [IsUltrametricDist P] [IsAlgClosed P] [CompleteSpace P]
   [NormedField Q] [IsUltrametricDist Q] [CompleteSpace Q] {ι : P →+* Q}
 
+omit [IsUltrametricDist P] [IsAlgClosed P] [CompleteSpace P] [IsUltrametricDist Q] [CompleteSpace Q] in
 theorem isGaussPoint_of_pow_prime_pow_eq (hι : ∀ x, ‖ι x‖ = ‖x‖) {p : ℕ} [Fact p.Prime] [CharP Q p] {b₀ T : Q} {e : ℕ}
     (hTb : T ^ p ^ e = b₀) (hb₀ : ∀ c : P, ‖c‖ ≤ 1 → ‖b₀ - ι c‖ = 1) : IsGaussPoint ι T := by
   intro c hc

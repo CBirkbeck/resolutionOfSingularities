@@ -16,6 +16,7 @@ lemma topEquiv_symm_apply (h : K) :
 noncomputable def expansionOnField {m : ℕ} {B₀ : IntermediateField k K} (H : PolydiscHull L.η ⊤ B₀ m) : K →ₐ[k] Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m E.Q :=
   H.ex.comp (IntermediateField.topEquiv (F := k) (E := K)).symm.toAlgHom
 
+omit [IsUltrametricDist P] in
 lemma expansionOnField_apply {m : ℕ} {B₀ : IntermediateField k K} (H : PolydiscHull L.η ⊤ B₀ m) (h : K) :
     expansionOnField H h = H.ex ⟨h, trivial⟩ := by
   show H.ex ((IntermediateField.topEquiv (F := k) (E := K)).symm h) = _

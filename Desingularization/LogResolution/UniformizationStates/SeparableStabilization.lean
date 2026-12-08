@@ -25,6 +25,7 @@ theorem isGaussBoundedBy_mul (hΛ : 0 < Λ) {F G : PowerSeries P} {B₁ B₂ : �
       = (‖PowerSeries.coeff p.1 F‖ * Λ ^ p.1) * (‖PowerSeries.coeff p.2 G‖ * Λ ^ p.2) := by ring
     _ ≤ B₁ * B₂ := mul_le_mul (hF p.1) (hG p.2) (by positivity) h₁
 
+omit [IsUltrametricDist P] in
 theorem isGaussBoundedBy_one (hΛ : 0 < Λ) : IsGaussBoundedBy Λ (1 : PowerSeries P) 1 := by
   intro m
   rw [PowerSeries.coeff_one]
@@ -38,6 +39,7 @@ theorem isGaussBoundedBy_pow (hΛ : 0 < Λ) {F : PowerSeries P} {B : ℝ} (hF : 
   | zero => simpa using isGaussBoundedBy_one hΛ
   | succ e ih => rw [pow_succ, pow_succ]; exact isGaussBoundedBy_mul hΛ ih hF (pow_nonneg hB e) hB
 
+omit [IsUltrametricDist P] in
 theorem isGaussBoundedBy_X (hΛ : 0 < Λ) : IsGaussBoundedBy Λ (PowerSeries.X : PowerSeries P) Λ := by
   intro m
   rw [PowerSeries.coeff_X]
@@ -62,6 +64,7 @@ end
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] {n : ℕ}
 
+omit [IsUltrametricDist P] in
 theorem prod_taylorSubstData_pow (δ : Fin n → PowerSeries P) (d : Option (Fin n) →₀ ℕ) :
     d.prod (fun s j => taylorSubstData δ s ^ j) = PowerSeries.X ^ d none * ∏ i, δ i ^ d (some i) := by
   rw [Finsupp.prod_fintype _ _ (fun _ => pow_zero _), Fintype.prod_option]; rfl

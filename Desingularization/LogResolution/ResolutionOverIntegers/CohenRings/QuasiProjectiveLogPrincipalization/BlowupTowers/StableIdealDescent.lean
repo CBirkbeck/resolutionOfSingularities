@@ -40,10 +40,12 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   exact hUU (T.Kf i) D.K₂ i (T.X' i).F D.X2.F D.Tt r₀ Y hr₀ D.rad (isPrincipalAt_boundaryIdeal hB (T.X' i)) hv.2
     (fun R hR => PullbackUnderDomination.isLocalSubalgebra_of_mem hB hV hv.1 hR)
 
+omit [FaithfulSMul k K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.TowerLeafDescent.descent_empty : descent (K := T.Kf i) D.X2.F r₀ (∅ : PointSpace k D.K₂) = ∅ := by
   unfold descent torusQuotient normalizedBlowup
   simp
 
+omit [FaithfulSMul k K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.TowerLeafDescent.descent_mono {Y Y' : PointSpace k D.K₂} (h : Y ⊆ Y') :
     descent (K := T.Kf i) D.X2.F r₀ Y ⊆ descent (K := T.Kf i) D.X2.F r₀ Y' := by
   rintro R ⟨R', ⟨R₀, hR₀, hrest⟩, rfl⟩

@@ -25,13 +25,16 @@ noncomputable def stalkToField (x : S) : S.presheaf.stalk x →+* K := M.φ.comp
 noncomputable def sectionsToField (U : S.Opens) (hη : genericPoint S ∈ U) : Γ(S, U) →+* K :=
   M.φ.comp (S.presheaf.germ U (genericPoint S) hη).hom
 
+omit [FaithfulSMul k K] in
 theorem stalkToField_germ (x : S) (U : S.Opens) (hx : x ∈ U) (a : Γ(S, U)) :
     stalkToField M x ((S.presheaf.germ U x hx).hom a) = sectionsToField M U (genericPoint_mem hx) a := by
   simp only [stalkToField, sectionsToField, RingHom.comp_apply]; rw [stalkToFunctionField_germ]
 
+omit [FaithfulSMul k K] in
 theorem sectionsToField_injective (U : S.Opens) (hη : genericPoint S ∈ U) : Function.Injective (sectionsToField M U hη) :=
   M.bij.1.comp (germ_injective_of_isIntegral S _ hη)
 
+omit [FaithfulSMul k K] in
 theorem sectionsToField_map {U V : S.Opens} (h : V ≤ U) (hη : genericPoint S ∈ V) (a : Γ(S, U)) :
     sectionsToField M V hη ((S.presheaf.map (homOfLE h).op).hom a) = sectionsToField M U (h hη) a := by
   simp only [sectionsToField, RingHom.comp_apply]
@@ -79,6 +82,7 @@ section
 variable {U : S.Opens} (hU : IsAffineOpen U)
 include hU
 
+omit [IsIntegral S] in
 theorem fromSpec_mem (y : PrimeSpectrum Γ(S, U)) : hU.fromSpec y ∈ U :=
   hU.range_fromSpec.subset ⟨y, rfl⟩
 

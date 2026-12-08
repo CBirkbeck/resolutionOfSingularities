@@ -17,6 +17,7 @@ theorem evalTsum_mem_subring (S : Subring P) (hS : IsClosed (S : Set P)) {F : Mv
   unfold Desingularization.NonarchimedeanAnalysis.SmoothCommonZeros.monomialEval Finsupp.prod
   exact S.prod_mem fun m _ => S.pow_mem (haS m) _
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 theorem det_mem_subring {n : Type*} [Fintype n] [DecidableEq n] (S : Subring P) (A : Matrix n n P)
     (h : ∀ i k, A i k ∈ S) : A.det ∈ S := by
   let A' : Matrix n n S := Matrix.of fun i k => ⟨A i k, h i k⟩
@@ -26,6 +27,7 @@ theorem det_mem_subring {n : Type*} [Fintype n] [DecidableEq n] (S : Subring P) 
   rw [this, ← h2]
   exact (A'.det).2
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 theorem inv_mem_of_norm_sub_lt (S : Subring P) (hS : IsClosed (S : Set P)) {c₀ d : P} (hc : c₀⁻¹ ∈ S)
     (hd : d ∈ S) (hdc : ‖d - c₀‖ < ‖c₀‖) : d⁻¹ ∈ S := by
   have hc0 : c₀ ≠ 0 := by intro h0; rw [h0, norm_zero] at hdc; exact (norm_nonneg _).not_gt hdc
@@ -96,11 +98,13 @@ lemma norm_evalTsum_sub_constantCoeff_lt {g : MvPowerSeries (Fin j) Q} (hg : Des
       (by rw [pow_one]; exact mul_lt_of_lt_one_right hc hρ1)
   rwa [hg', Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_sub hz hb (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_C _), Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_C] at htail
 
+omit [CompleteSpace Q] in
 lemma evalTsum_smul (c : Q) (g : MvPowerSeries (Fin j) Q) (a : Fin j → Q) :
     Desingularization.NonarchimedeanAnalysis.evalTsum a (c • g) = c * Desingularization.NonarchimedeanAnalysis.evalTsum a g := by
   simp only [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_eq, coeff_smul, smul_eq_mul, mul_assoc]
   exact tsum_mul_left
 
+omit [IsUltrametricDist Q] [CompleteSpace Q] in
 lemma formalPartialDeriv_C (m : Fin j) (c : Q) : Desingularization.NonarchimedeanAnalysis.formalPartialDeriv m (C c : MvPowerSeries (Fin j) Q) = 0 := by
   ext I; rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_formalPartialDeriv, coeff_C, ite_eq_right, mul_zero, map_zero]
   intro h; have := congrArg (fun J => J m) h; simp at this

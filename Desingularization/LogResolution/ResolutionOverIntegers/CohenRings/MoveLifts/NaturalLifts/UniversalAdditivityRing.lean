@@ -14,6 +14,7 @@ variable {p : ℕ} [Fact p.Prime] {n nB r' : ℕ} {S : Type w} [CommRing S]
 
 variable (Ch : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S) (τL : LocalTranslation p Ch r' nB)
 
+omit [Fact (Nat.Prime p)] in
 theorem span_p_le_span_p_prod_coord_pow : Ideal.span {(p : S)} ≤ Ideal.span {(p : S), ∏ i, Ch.coord i ^ Ch.α i} :=
   Ideal.span_mono (Set.singleton_subset_iff.2 (Set.mem_insert _ _))
 
@@ -43,6 +44,7 @@ noncomputable def boundaryMonomial : localizedRing Ch τL := ∏ i : Ch.xs, coor
 
 abbrev quotientByMonomial : Type w := localizedRing Ch τL ⧸ Ideal.span {boundaryMonomial Ch τL}
 
+omit [Fact (Nat.Prime p)] in
 theorem prod_logCoords_pow_exponent {M : Type*} [CommMonoid M] (y : Fin n → M) :
     ∏ i : Ch.xs, y i.1 ^ Ch.α i.1 = ∏ i, y i ^ Ch.α i := by
   rw [Finset.prod_coe_sort Ch.xs (fun i => y i ^ Ch.α i)]
@@ -52,6 +54,7 @@ theorem polyToUniversal_C (s : S) : polyToUniversal Ch τL (MvPolynomial.C (Idea
     torsorRingToUniversal Ch τL (modMonomialToTorsorRing Ch (Ideal.Quotient.mk _ s)) := by
   simp [polyToUniversal, modPToModMonomial]
 
+omit [Fact (Nat.Prime p)] in
 theorem mk_prod_coord_pow_exponent_eq_zero : (Ideal.Quotient.mk _ (∏ i, Ch.coord i ^ Ch.α i) : QuotientPMonomial p Ch) = 0 :=
   Ideal.Quotient.eq_zero_iff_mem.2 (Ideal.subset_span (Set.mem_insert_of_mem _ rfl))
 

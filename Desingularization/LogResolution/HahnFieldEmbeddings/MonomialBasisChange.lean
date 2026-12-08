@@ -9,10 +9,12 @@ universe u
 
 variable {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω]
 
+omit [IsUltrametricDist Ω] in
 theorem laurentMonomial_sum_eq_prod_mul_prod {r c : ℕ} (v : Fin r ⊕ Fin c → Ω) (e : Fin r ⊕ Fin c → ℤ) :
     laurentMonomial v e = (∏ j, v (Sum.inl j) ^ e (Sum.inl j)) * ∏ l, v (Sum.inr l) ^ e (Sum.inr l) := by
   simp only [laurentMonomial, Fintype.prod_sum_type]
 
+omit [IsUltrametricDist Ω] in
 theorem laurentMonomial_sum {ι κ : Type} [Fintype ι] {u : ι → Ω} (hu : ∀ o, u o ≠ 0) (s : Finset κ) (f : κ → ι → ℤ) :
     laurentMonomial u (∑ j ∈ s, f j) = ∏ j ∈ s, laurentMonomial u (f j) := by
   classical

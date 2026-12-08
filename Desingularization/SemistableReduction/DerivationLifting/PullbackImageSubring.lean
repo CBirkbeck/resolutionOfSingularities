@@ -60,6 +60,7 @@ lemma pullbackSeries_sum_mul (g : P ≃+* P) {τ : Fin j → Desingularization.N
   rw [e, ← pullbackHom_apply g hτ, map_sum]
   simp only [map_mul, pullbackHom_apply]
 
+omit [CompleteSpace P] in
 lemma pullbackSeries_zero (g : P ≃+* P) (τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : pullbackSeries g τ 0 = 0 := by
   simp [pullbackSeries, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_zero]
 

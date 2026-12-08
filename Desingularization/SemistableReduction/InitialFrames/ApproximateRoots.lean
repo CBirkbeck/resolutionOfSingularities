@@ -16,7 +16,7 @@ variable {Q : Type u} [NormedField Q] [IsUltrametricDist Q] [IsAlgClosed Q] {σ 
   (hiso : ∀ f, ‖ζ f‖ = Desingularization.NonarchimedeanAnalysis.supNorm f.1) (hfull : ∀ r : ℝ, 0 < r → ∃ c ∈ Kj, ‖c‖ = r)
   (hdense : ∀ (x : KKj) (e : ℝ), 0 < e → ∃ f g, ‖x - ζ f / ζ g‖ < e)
 
-omit [IsAlgClosed Q] [LinearOrder σ] [Finite σ] in
+omit [IsAlgClosed Q] [LinearOrder σ] [Finite σ] [IsUltrametricDist Q] in
 lemma eval_map_subtype (F : Polynomial Kj) (c : Kj) : (F.map Kj.subtype).eval (c : Q) = ((F.eval c : Kj) : Q) := by
   rw [Polynomial.eval_map]
   exact Polynomial.eval₂_at_apply Kj.subtype c

@@ -19,6 +19,7 @@ theorem div_mem_away {A : Subalgebra Λ K} {a b c d : K} (ha : a ∈ A) (hc : c 
   rw [e]
   exact Subalgebra.mul_mem _ (AwayLocalization.le_away _ _ (A.mul_mem ha hc)) (AwayLocalization.inv_mem_away _ _)
 
+omit [FaithfulSMul Λ K] in
 theorem isUnitIn_prod {R : Subalgebra Λ K} {n : ℕ} {b : Fin n → K} (h : ∀ i, IsUnitIn R (b i)) : IsUnitIn R (∏ i, b i) :=
   ⟨prod_mem fun i _ => (h i).1, Finset.prod_ne_zero_iff.2 fun i _ => (h i).2.1, by
     rw [← Finset.prod_inv_distrib]; exact prod_mem fun i _ => (h i).2.2⟩

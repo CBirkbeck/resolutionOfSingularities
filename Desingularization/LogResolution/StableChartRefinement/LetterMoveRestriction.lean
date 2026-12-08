@@ -12,6 +12,7 @@ variable {κg : Subfield Ω}
 variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : Fin n → AutomorphismFamily κg K a}
   {ℓA : Fin nA → ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTower p K a FF ℓA}
 
+omit [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem restrictToCenterSubring_eq_comp_restrictPoint (P : adjoinTuple K a →ₐ[k] Ω) (j : Ω ≃ₐ[k] Ω) (hjP : ∀ f : adjoinTuple K a, j f = P f) :
     restrictToCenterSubring X.C₂ (secondChart_centerRing_le_centerSubalgebraAdjoin X) (P.comp (Subalgebra.inclusion (centerSubalgebraAdjoin_le_adjoinTuple X))) =
       ((j : Ω →ₐ[k] Ω) : Ω →+* Ω).comp (restrictPoint K.val (centerSubring X.C₂)) := by

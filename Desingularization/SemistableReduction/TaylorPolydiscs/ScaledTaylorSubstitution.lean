@@ -8,6 +8,7 @@ namespace Desingularization.SemistableReduction.UniversalPolydiscs.BoundedAtRadi
 section
 variable {H : Type u} [NormedField H] [IsUltrametricDist H] {j : ℕ}
 
+omit [IsUltrametricDist H] in
 lemma monomialSubst_C_mul (c : H) (Ξ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j H) (K : Fin j →₀ ℕ) :
     Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst (fun m => C c * Ξ m) K = C (c ^ K.degree) * Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst Ξ K := by
   simp only [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst, Finsupp.prod, mul_pow, Finset.prod_mul_distrib, ← map_pow, ← map_prod,
@@ -17,6 +18,7 @@ lemma monomialSubst_C_mul (c : H) (Ξ : Fin j → Desingularization.Nonarchimede
 variable (H₀ : Subfield H) (T₀ : H₀ →+* MvPowerSeries (Fin j) H₀) (lam : H)
   (Ξ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j H)
 
+omit [IsUltrametricDist H] in
 lemma hasSubst_C_inv_mul (hΞ : ∀ m, constantCoeff (Ξ m) = 0) : HasSubst (fun m => C lam⁻¹ * Ξ m) :=
   hasSubst_of_constantCoeff_zero fun m => by simp [hΞ m]
 

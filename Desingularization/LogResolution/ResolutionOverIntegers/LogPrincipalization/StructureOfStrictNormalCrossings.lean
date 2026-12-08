@@ -25,6 +25,7 @@ theorem pullback_space_eq {j : ℕ} (F : EquivariantBoundaryVariety k K j) {J : 
   unfold spanIn
   rw [Submodule.span_eq]
 
+omit [FaithfulSMul k K] in
 theorem isStrictNormalCrossingsPrincipal_congr {π π' : IdealSheaf k K} {R : Subalgebra k K} (h : π R = π' R) (hs : IsStrictNormalCrossingsPrincipal π R) : IsStrictNormalCrossingsPrincipal π' R := by
   unfold IsStrictNormalCrossingsPrincipal IsSncAt at *
   rw [← h]

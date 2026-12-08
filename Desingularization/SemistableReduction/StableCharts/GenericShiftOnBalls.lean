@@ -18,6 +18,7 @@ variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDis
 variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : Fin n → IsometricFamily K a}
   {ℓA : Fin nA → HenselianPointAction k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTowerData p K a FF ℓA} {Y : PushedValuation X}
 
+omit [IsUltrametricDist Ω] in
 theorem symm_apply_eq_self_of_apply_eq_self {g : Ω ≃ₐ[k] Ω} {z : Ω} (h : g z = z) : g.symm z = z := by
   rw [AlgEquiv.symm_apply_eq]; exact h.symm
 

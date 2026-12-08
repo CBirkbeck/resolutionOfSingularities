@@ -11,6 +11,7 @@ variable {κg : Subfield Ω} [Desingularization.LogResolution.IsPerfectPrimeFiel
 variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : Fin n → AutomorphismFamily κg K a}
   {ℓA : Fin nA → ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTower p K a FF ℓA} {M : ℕ}
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem mem_centerSubalgebraAdjoin_of_mem_sup (C : ValuationChart (normValuation Ω) K) (b : Fin M → Ω) {z : Ω} (hz : z ∈ C.R ⊔ Algebra.adjoin k (range b)) :
     z ∈ centerSubalgebraSupAdjoin C b := ⟨z, hz, 1, Subalgebra.one_mem _, by simp, by simp⟩
 

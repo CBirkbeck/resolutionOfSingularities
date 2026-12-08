@@ -17,6 +17,7 @@ def chartField {Ω : Type u} [Field Ω] [CharP Ω p] {w : Valuation Ω ℝ≥0} 
     (d0 : RegularLocalChartData p w κ₀ τ) : IntermediateField d0.κ'' Ω :=
   IntermediateField.adjoin d0.κ'' (d0.R : Set Ω)
 
+omit [Fact (Nat.Prime p)] in
 theorem chartField_subset_of_ring_subset {Ω : Type u} [Field Ω] [CharP Ω p] {w : Valuation Ω ℝ≥0} {κ₀ : Subfield Ω} {N : ℕ}
     {τ : Fin N → Ω} (d0 : RegularLocalChartData p w κ₀ τ) (T : Subfield Ω) (hF : ∀ f : d0.R, (f : Ω) ∈ T) :
     ∀ g ∈ chartField d0, g ∈ T := by
@@ -85,6 +86,7 @@ theorem pSpansWithin_of_pMonomial_change (F : Subfield Ω) {ι ι' : Type} [Fint
   refine Finset.sum_congr rfl fun I hI => ?_
   rw [(Finset.mem_filter.1 hI).2, mul_pow]; ring
 
+omit [CharP Ω p] in
 theorem pIndependentWithin_of_injective_pMonomial_change (F : Subfield Ω) {n n' : ℕ} (t : Fin n → Ω) (t' : Fin n' → Ω)
     (hpi : PIndependentWithin p (F : Set Ω) t) (ψ : (Fin n' → Fin p) → (Fin n → Fin p)) (hψ : Function.Injective ψ)
     (q : (Fin n' → Fin p) → Ω) (hq : ∀ J, q J ∈ F) (hq0 : ∀ J, q J ≠ 0)
@@ -120,6 +122,7 @@ theorem pIndependentWithin_of_injective_pMonomial_change (F : Subfield Ω) {n n'
 
 end
 
+omit [Fact (Nat.Prime p)] in
 theorem valuation_boundaryCoord_lt_one {Ω : Type u} [Field Ω] [CharP Ω p] {w : Valuation Ω ℝ≥0} {κ₀ : Subfield Ω} {N : ℕ} {τ : Fin N → Ω}
     (d : RegularLocalChartData p w κ₀ τ) (i : Fin d.r) : w ((d.x i : d.R) : Ω) < 1 := by
   have : IsLocalRing d.R := d.reg.toIsLocalRing
@@ -189,6 +192,7 @@ variable {Ω : Type u} [Field Ω] [CharP Ω p]
 def blockCoords {r c s : ℕ} (a : Fin r → Ω) (y : Fin c → Ω) (W : Fin s → Ω) : Fin (r + c + s) → Ω :=
   Fin.append (Fin.append a y) W
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem prod_blockCoords_pow {r c s : ℕ} (a : Fin r → Ω) (y : Fin c → Ω) (W : Fin s → Ω) (I : Fin (r + c + s) → Fin p) :
     ∏ i, blockCoords a y W i ^ (I i : ℕ) = (∏ i, a i ^ (I (Fin.castAdd s (Fin.castAdd c i)) : ℕ)) *
       (∏ i, y i ^ (I (Fin.castAdd s (Fin.natAdd r i)) : ℕ)) * ∏ i, W i ^ (I (Fin.natAdd (r + c) i) : ℕ) := by
@@ -202,6 +206,7 @@ theorem prod_zpow_eq_zpow_sum {ι : Type} (s : Finset ι) (X : Ω) (hX : X ≠ 0
   | empty => simp
   | cons j s hj ih => rw [Finset.prod_cons, Finset.sum_cons, ih, zpow_add₀ hX]
 
+omit [Fact (Nat.Prime p)] in
 theorem ext_threeBlocks {r c s : ℕ} {I J : Fin (r + c + s) → Fin p}
     (h1 : ∀ i, I (Fin.castAdd s (Fin.castAdd c i)) = J (Fin.castAdd s (Fin.castAdd c i)))
     (h2 : ∀ i, I (Fin.castAdd s (Fin.natAdd r i)) = J (Fin.castAdd s (Fin.natAdd r i)))

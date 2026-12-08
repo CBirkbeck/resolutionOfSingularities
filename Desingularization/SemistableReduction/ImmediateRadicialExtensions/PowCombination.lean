@@ -36,6 +36,7 @@ lemma isPowCombination_basisMonomial (I : Fin b → Fin p) : IsPowCombination p 
     · exact Subfield.zero_mem _
   · simp
 
+omit [CharP L p] in
 lemma basisMonomial_zero : basisMonomial y (0 : Fin b → Fin p) = 1 := by simp [basisMonomial]
 
 lemma isPowCombination_of_mem_frobeniusImage {t : L} (ht : t ∈ frobeniusImage p (⊤ : Subfield L)) : IsPowCombination p y t := by
@@ -51,6 +52,7 @@ lemma isPowCombination_sum {ι : Type*} (s : Finset ι) (f : ι → L) (hf : ∀
     rw [Finset.sum_insert ha]
     exact (hf a (Finset.mem_insert_self _ _)).add (ih fun i hi => hf i (Finset.mem_insert_of_mem hi))
 
+omit [CharP L p] in
 lemma exists_basisMonomial_mul_eq_pow_mul (I J : Fin b → Fin p) : ∃ (K : Fin b → Fin p) (f : L), basisMonomial y I * basisMonomial y J = f ^ p * basisMonomial y K := by
   refine ⟨fun i => ⟨((I i : ℕ) + J i) % p, Nat.mod_lt _ hp.out.pos⟩,
     ∏ i, y i ^ (((I i : ℕ) + J i) / p), ?_⟩
@@ -151,6 +153,7 @@ lemma isOrthogonal_comp_equiv {ι κ : Type*} [Fintype ι] [Fintype κ] {w : Val
   rw [← Equiv.sum_comp e] at this
   simpa using this
 
+omit [CharP L p] in
 lemma basisMonomial_snoc (g : L) (J : Fin (b + 1) → Fin p) :
     basisMonomial (Fin.snoc y g : Fin (b + 1) → L) J = g ^ (J (Fin.last b) : ℕ) * basisMonomial y (Fin.init J) := by
   simp only [basisMonomial, Fin.prod_univ_castSucc, Fin.snoc_castSucc, Fin.snoc_last, Fin.init]

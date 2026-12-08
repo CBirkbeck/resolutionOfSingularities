@@ -11,18 +11,22 @@ variable {Ω : Type u} [NontriviallyNormedField Ω] [IsUltrametricDist Ω] [Comp
 
 noncomputable def evalMonomial {k : ℕ} (y : Fin k → Ω) (n : Fin k →₀ ℕ) : Ω := ∏ i, y i ^ n i
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 lemma evalMonomial_zero {k : ℕ} (y : Fin k → Ω) : evalMonomial y 0 = 1 := by simp [evalMonomial]
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 lemma evalMonomial_add {k : ℕ} (y : Fin k → Ω) (n n' : Fin k →₀ ℕ) :
     evalMonomial y (n + n') = evalMonomial y n * evalMonomial y n' := by
   simp [evalMonomial, pow_add, Finset.prod_mul_distrib]
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 lemma norm_evalMonomial_le_pow_degree {k : ℕ} (y : Fin k → Ω) {ρ : ℝ} (hρ : 0 ≤ ρ) (hy : ∀ i, ‖y i‖ ≤ ρ)
     (n : Fin k →₀ ℕ) : ‖evalMonomial y n‖ ≤ ρ ^ Finsupp.degree n := by
   rw [evalMonomial, norm_prod, Finsupp.degree_eq_sum, ← Finset.prod_pow_eq_pow_sum]
   exact Finset.prod_le_prod₀ (fun i _ => by positivity)
     (fun i _ => by rw [norm_pow]; exact pow_le_pow_left₀ (norm_nonneg _) (hy i) _)
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 lemma exists_norm_le_lt_one {k : ℕ} (y : Fin k → Ω) (hy : ∀ i, ‖y i‖ < 1) :
     ∃ ρ : ℝ, 0 ≤ ρ ∧ ρ < 1 ∧ ∀ i, ‖y i‖ ≤ ρ := by
   refine ⟨((Finset.univ.sup fun i => ‖y i‖₊ : NNReal) : ℝ), NNReal.coe_nonneg _, ?_, fun i => ?_⟩
@@ -34,6 +38,7 @@ lemma exists_norm_le_lt_one {k : ℕ} (y : Fin k → Ω) (hy : ∀ i, ‖y i‖ 
     exact_mod_cast this
   · exact_mod_cast Finset.le_sup (f := fun i => ‖y i‖₊) (Finset.mem_univ i)
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 lemma tendsto_cofinite_zero_of_norm_le_pow {X : Type*} (F : X → Ω) (d : X → ℕ) (hfin : ∀ N, {x | d x ≤ N}.Finite)
     {ρ C : ℝ} (hρ0 : 0 ≤ ρ) (hρ : ρ < 1) (h : ∀ x, ‖F x‖ ≤ C * ρ ^ d x) :
     Tendsto F cofinite (𝓝 0) := by
@@ -48,17 +53,20 @@ lemma tendsto_cofinite_zero_of_norm_le_pow {X : Type*} (F : X → Ω) (d : X →
 
 variable (F₁ : Subfield Ω)
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 lemma coeff_substPoint {k a : ℕ} (y : Fin k → Ω) (G : MvPowerSeries (Fin k ⊕ Fin a) F₁) (m : Fin a →₀ ℕ) :
     coeff m (substPoint F₁ y G) =
       ∑' n, ((coeff (Finsupp.sumFinsuppEquivProdFinsupp.symm (n, m)) G : F₁) : Ω) * evalMonomial y n := rfl
 
 variable {F₁}
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 lemma norm_le_one_of_isCoefficientField (hF : IsCoefficientField F₁) (x : F₁) : ‖(x : Ω)‖ ≤ 1 := by
   by_cases h : (x : Ω) = 0
   · simp [h]
   · exact (hF.1 x x.2 h).le
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 lemma eq_of_norm_sub_lt_one (hF : IsCoefficientField F₁) (x x' : F₁) (h : ‖(x : Ω) - x'‖ < 1) : x = x' := by
   by_contra hne
   have h1 : ((x - x' : F₁) : Ω) ≠ 0 := by
@@ -207,6 +215,7 @@ lemma substPoint_mul (hF : IsCoefficientField F₁) {k a : ℕ} (y : Fin k → �
     rw [← hn, evalMonomial_add, MulMemClass.coe_mul]
     ring
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 lemma evalMonomial_embDomain {k K : ℕ} (ι : Fin k ↪ Fin K) (Y : Fin K → Ω) (n : Fin k →₀ ℕ) :
     evalMonomial Y (Finsupp.embDomain ι n) = evalMonomial (Y ∘ ι) n := by
   symm
@@ -421,6 +430,7 @@ lemma exists_weierstrass_division {R : Type*} [Field R] {K a : ℕ} (Gf Gg : MvP
     rw [coeff_eq_coeff_mvPowerSeriesEquivPowerSeriesLast, AlgEquiv.apply_symm_apply, Polynomial.coeff_coe,
       Polynomial.coeff_eq_zero_of_degree_lt (lt_of_lt_of_le hdeg (by exact_mod_cast hp)), map_zero]
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 lemma coeff_mapCoeffField {a : ℕ} (H : MvPowerSeries (Fin a) F₁) (m : Fin a →₀ ℕ) :
     coeff m (mapCoeffField F₁ H) = ((coeff m H : F₁) : Ω) := by
   simp [mapCoeffField, MvPowerSeries.coeff_map]

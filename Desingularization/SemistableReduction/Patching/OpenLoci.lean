@@ -24,6 +24,7 @@ theorem isOpenSubspace_and_top_mem_loci (L : LocalAlgebraInputs k) : ∀ {K : Ty
     exact ⟨h1, h2 F.G hmv.2.1 hqb.2.1 hqa.2.1, L.var.top hv,
       fun x _ => NormalizedBlowup.mem_top_of_isCoherentIdeal L hv hqa.1 (L.var.top hv) x⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isOpenSubspace_inter_and_union (L : LocalAlgebraInputs k) : ∀ {K : Type u} [Field K] [Algebra k K] {j} {F : Desingularization.LogRegularModels.TorusInvariantPair k K j} {s V V'}, F.IsAdmissibleIdeal F.X s →
     Desingularization.LogRegularModels.IsOpenSubspace V (Desingularization.LogRegularModels.normalizedBlowup F.X s) → F.G.IsCoveredByInvariantCharts V → Desingularization.LogRegularModels.IsOpenSubspace V' (Desingularization.LogRegularModels.normalizedBlowup F.X s) → F.G.IsCoveredByInvariantCharts V' →
     (Desingularization.LogRegularModels.IsOpenSubspace (V ∩ V') (Desingularization.LogRegularModels.normalizedBlowup F.X s) ∧ F.G.IsCoveredByInvariantCharts (V ∩ V')) ∧ Desingularization.LogRegularModels.IsOpenSubspace (V ∪ V') (Desingularization.LogRegularModels.normalizedBlowup F.X s) ∧ F.G.IsCoveredByInvariantCharts (V ∪ V') := by

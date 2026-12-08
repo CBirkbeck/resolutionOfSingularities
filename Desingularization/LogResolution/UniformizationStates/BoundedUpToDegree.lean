@@ -9,11 +9,13 @@ variable {K : Type u} [Field K] {v : Valuation K ℝ≥0} {σ : Type*} [Decidabl
 
 noncomputable def monomialWeight (w : σ → ℝ≥0) (e : σ →₀ ℕ) : ℝ≥0 := e.prod (fun s k => w s ^ k)
 
+omit [DecidableEq σ] in
 theorem monomialWeight_add (w : σ → ℝ≥0) (e₁ e₂ : σ →₀ ℕ) : monomialWeight w (e₁ + e₂) = monomialWeight w e₁ * monomialWeight w e₂ := by
   classical
   unfold monomialWeight
   exact Finsupp.prod_add_index' (fun _ => pow_zero _) (fun _ _ _ => pow_add _ _ _)
 
+omit [DecidableEq σ] in
 theorem monomialWeight_zero (w : σ → ℝ≥0) : monomialWeight w 0 = 1 := by simp [monomialWeight]
 
 variable (v) in
@@ -27,13 +29,16 @@ def WeightedCoeffBoundedUpToDegree (w : σ → ℝ≥0) (f : MvPowerSeries σ K)
 def HasOrderAtLeast (N : ℕ) (f : MvPowerSeries σ K) : Prop :=
   ∀ e : σ →₀ ℕ, e.degree < N → MvPowerSeries.coeff e f = 0
 
+omit [DecidableEq σ] in
 theorem weightedCoeffBoundedUpToDegree_mono {w : σ → ℝ≥0} {f : MvPowerSeries σ K} {A B : ℝ≥0} {d d' : ℕ}
     (h : WeightedCoeffBoundedUpToDegree v w f A d) (hAB : A ≤ B) (hd : d' ≤ d) : WeightedCoeffBoundedUpToDegree v w f B d' :=
   fun e he => (h e (he.trans hd)).trans hAB
 
+omit [DecidableEq σ] in
 theorem weightedCoeffBoundedUpToDegree_zero (w : σ → ℝ≥0) (B : ℝ≥0) (d : ℕ) : WeightedCoeffBoundedUpToDegree v w (0 : MvPowerSeries σ K) B d :=
   fun e _ => by simp [mvWeightedValue]
 
+omit [DecidableEq σ] in
 theorem weightedCoeffBoundedUpToDegree_add {w : σ → ℝ≥0} {f g : MvPowerSeries σ K} {B : ℝ≥0} {d : ℕ}
     (hf : WeightedCoeffBoundedUpToDegree v w f B d) (hg : WeightedCoeffBoundedUpToDegree v w g B d) : WeightedCoeffBoundedUpToDegree v w (f + g) B d := by
   intro e he
@@ -44,6 +49,7 @@ theorem weightedCoeffBoundedUpToDegree_add {w : σ → ℝ≥0} {f g : MvPowerSe
     _ = max (mvWeightedValue v w f e) (mvWeightedValue v w g e) := max_mul_of_nonneg _ _ zero_le
     _ ≤ B := max_le (hf e he) (hg e he)
 
+omit [DecidableEq σ] in
 theorem weightedCoeffBoundedUpToDegree_neg {w : σ → ℝ≥0} {f : MvPowerSeries σ K} {B : ℝ≥0} {d : ℕ}
     (hf : WeightedCoeffBoundedUpToDegree v w f B d) : WeightedCoeffBoundedUpToDegree v w (-f) B d := fun e he => by
   simpa [mvWeightedValue, v.map_neg] using hf e he
@@ -104,6 +110,7 @@ theorem hasOrderAtLeast_mul {f g : MvPowerSeries σ K} {p q : ℕ} (hf : HasOrde
   · rw [hf _ h1, zero_mul]
   · rw [hg _ (by omega), mul_zero]
 
+omit [DecidableEq σ] in
 theorem hasOrderAtLeast_zero_left (f : MvPowerSeries σ K) : HasOrderAtLeast 0 f := fun e he => absurd he (Nat.not_lt_zero _)
 
 theorem hasOrderAtLeast_pow {f : MvPowerSeries σ K} (hf : HasOrderAtLeast 1 f) (n : ℕ) : HasOrderAtLeast n (f ^ n) := by
@@ -111,9 +118,11 @@ theorem hasOrderAtLeast_pow {f : MvPowerSeries σ K} (hf : HasOrderAtLeast 1 f) 
   | zero => exact hasOrderAtLeast_zero_left _
   | succ n ih => rw [pow_succ]; exact hasOrderAtLeast_mul ih hf
 
+omit [DecidableEq σ] in
 theorem hasOrderAtLeast_add {f g : MvPowerSeries σ K} {N : ℕ} (hf : HasOrderAtLeast N f) (hg : HasOrderAtLeast N g) : HasOrderAtLeast N (f + g) :=
   fun e he => by rw [map_add, hf e he, hg e he, add_zero]
 
+omit [DecidableEq σ] in
 theorem hasOrderAtLeast_mono {f : MvPowerSeries σ K} {N M : ℕ} (hf : HasOrderAtLeast N f) (h : M ≤ N) : HasOrderAtLeast M f :=
   fun e he => hf e (lt_of_lt_of_le he h)
 
@@ -135,6 +144,7 @@ theorem weightedCoeffBoundedUpToDegree_pow {w : σ → ℝ≥0} {f : MvPowerSeri
   | zero => simpa using weightedCoeffBoundedUpToDegree_one w d
   | succ n ih => rw [pow_succ, pow_succ]; exact weightedCoeffBoundedUpToDegree_mul ih hf
 
+omit [DecidableEq σ] in
 theorem finsuppProd_pow_eq_prod_support {τ' : Type*} (a : τ' → MvPowerSeries σ K) (D : τ' →₀ ℕ) :
     (D.prod fun s e => a s ^ e) = ∏ s ∈ D.support, a s ^ D s := rfl
 

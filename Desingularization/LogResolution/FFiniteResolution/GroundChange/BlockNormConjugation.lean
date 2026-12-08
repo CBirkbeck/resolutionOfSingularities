@@ -356,11 +356,13 @@ variable {p : ℕ} [Fact p.Prime] {P : Type u} [NormedField P] [IsUltrametricDis
 private noncomputable def substInclusionRingHom (hj : j ≤ n) {w : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hs : HasSubst w) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P →+* Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P :=
   (baseInclusionAlgHom hj).toRingHom.comp (MvPowerSeries.substAlgHom (R := P) hs).toRingHom
 
+omit [IsUltrametricDist P] in
 private lemma apply_eq_baseToAll_subst (hj : j ≤ n) {w : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hs : HasSubst w) (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :
     substInclusionRingHom hj hs g = baseToAll hj (subst w g) := by
   show baseInclusionAlgHom hj (MvPowerSeries.substAlgHom hs g) = _
   rw [baseInclusionAlgHom_apply, MvPowerSeries.substAlgHom_apply]
 
+omit [IsUltrametricDist P] in
 private lemma varsSubset_baseToAll (hj : j ≤ n) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : Desingularization.NonarchimedeanAnalysis.VarsSubset {m : Fin n | (m : ℕ) < j} (baseToAll hj f) := by
   intro I hI m hm
   rw [coeff_baseToAll] at hI
@@ -368,6 +370,7 @@ private lemma varsSubset_baseToAll (hj : j ≤ n) (f : Desingularization.Nonarch
   · exact hR m hm
   · exact absurd rfl hI
 
+omit [Fact (Nat.Prime p)] in
 private lemma supNorm_baseToAll_subst_eq (hj : j ≤ n) {w : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hQ : Desingularization.NonarchimedeanAnalysis.Polydisc.IsQuotientPolydisc p w) {g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hg : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g) :
     Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (baseToAll hj (subst w g)) ∧ Desingularization.NonarchimedeanAnalysis.supNorm (baseToAll hj (subst w g)) = Desingularization.NonarchimedeanAnalysis.supNorm g := by
   obtain ⟨hb, he⟩ := supNorm_subst_eq_of_isQuotientPolydisc hQ hg

@@ -9,6 +9,7 @@ universe u
 
 variable {R : Type u} [CommRing R] [IsLocalRing R] [IsNoetherianRing R] {N : ℕ}
 
+omit [IsNoetherianRing R] in
 theorem isRegularRing_closedFiber :
     IsRegularRing (MvPolynomial (Fin N) R ⧸ (maximalIdeal R).map (C : R →+* MvPolynomial (Fin N) R)) := by
   let _ : Field (R ⧸ maximalIdeal R) := Ideal.Quotient.field _

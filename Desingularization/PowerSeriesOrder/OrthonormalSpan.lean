@@ -5,9 +5,11 @@ namespace Desingularization.FiniteGeneration.UltrametricBestApproximation
 variable {F V : Type*} [NormedField F] [IsUltrametricDist F] [AddCommGroup V] [Module F V]
   {N : V → ℝ}
 
+omit [IsUltrametricDist F] in
 lemma apply_zero (hsmul : ∀ (c : F) (x : V), N (c • x) = ‖c‖ * N x) : N 0 = 0 := by
   have := hsmul 0 0; simpa using this
 
+omit [IsUltrametricDist F] in
 lemma apply_neg (hsmul : ∀ (c : F) (x : V), N (c • x) = ‖c‖ * N x) (x : V) : N (-x) = N x := by
   have := hsmul (-1) x; simpa using this
 

@@ -34,6 +34,7 @@ section
 variable {Λ K K' : Type u} [CommRing Λ] [Field K] [Field K'] [Algebra Λ K] [Algebra K K'] [Algebra Λ K']
   [IsScalarTower Λ K K'] {j j' : ℕ} {G : TorusGrading Λ K j} {G' : TorusGrading Λ K' j'}
 
+omit [IsScalarTower Λ K K'] in
 theorem algebraMap_mem_iSup_piece_inf (θ : (Fin j → ℤ) → (Fin j' → ℤ))
     (hθ : ∀ l x, x ∈ G.pc l → algebraMap K K' x ∈ G'.pc (θ l)) {T : Subalgebra Λ K} {B : Subalgebra Λ K'}
     (hAlgebraMapMem : ∀ x ∈ T, algebraMap K K' x ∈ B) {c : K} (hc : c ∈ ⨆ l, G.pc l ⊓ Subalgebra.toSubmodule T) :

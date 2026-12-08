@@ -19,6 +19,7 @@ theorem additiveSystem_coeff_mem_localHenselization (t : Fin n) {S₂ : Subalgeb
   exact mem_localHenselization_of_mem _ _ (fun c hc => le_centerSubalgebra _ _ ((le_sup_left : X.C₂.R ≤ _) (mem_centerRing_of_isCenterOfFiniteType X.secondChart_isCenterOfFiniteType c hc))) _
     (X.ψ_mem t l j' i).1
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem targetCoeffTable_degreeBound_eq_one (t : Fin n) (c : Ω → Ω) (h0 : c 0 = 0) (h1 : c 1 = 1) :
     (Matrix.of fun l j => targetCoeffTable X t c l j X.D) = 1 := by
   ext l j

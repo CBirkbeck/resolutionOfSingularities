@@ -56,6 +56,7 @@ theorem wordWeight_true_eq_false_of_isBalanced {sh : List (((I × Bool) × Fin M
 
 variable {χ α₀}
 
+omit [∀ i, IsUltrametricDist (E i)] in
 theorem mul_wordWeight_of_isMoveChain {OK : (K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ) → Prop} (hOK : ∀ Q, OK Q → Q ∈ Desingularization.AbsorbingWords.pointsOver k κ v) {f : K}
     (hχ : ∀ i, ∀ Q ∈ Desingularization.AbsorbingWords.pointsOver k κ v, ∀ a' Q', (T i).IsTransformedEmbedding true a' Q Q' → Q' f = Q f * χ i a')
     (hΦ : (T i₀).Φ ((T i₀).ι f) = (T i₀).ι f) :

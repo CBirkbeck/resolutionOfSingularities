@@ -44,6 +44,7 @@ end ScalingMoveFixesTorusSeminorm
 
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem scalingMoveFixesTorusSeminorm_of_gaussBoundRules (hGaussBoundRules : GaussBoundRules k) (hB : SubalgebraSpecProperties k) : ScalingMoveFixesTorusSeminorm k := by
   intro K _ _ j σ _ G tor t η A R htor hmove hsc hfix hA hRA _ hloc
   classical

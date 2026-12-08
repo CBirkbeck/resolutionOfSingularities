@@ -22,6 +22,7 @@ theorem exists_isStable_liesOver_normalizedBlowup (H : Hypotheses k) (hS : Princ
   have gd : IsLogRegularAtCenterOnBlowup A.F I₁ w := (S I₁ I₁ A.unitIdeal hI₁ hI₁ h1).2.2.1 s2
   exact ⟨s2, gd, (hLS1 w hw).2 (hsee w hw), hLR1 w hw s2, e1⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem eq_spanIn_one_of_one_mem_uniformizerIdeal (A : LocalizedFrame k) {J : Desingularization.LogRegularModels.IdealSheaf k A.K} (hJ : A.F.IsAdmissibleIdeal A.space J) {R} (hR : R ∈ A.space) (h1 : (1 : A.K) ∈ A.uniformizerIdeal R) :
     J R = Desingularization.LogRegularModels.spanIn R {1} := by
   obtain ⟨n, hn⟩ := (hJ.2.2 R hR h1).2

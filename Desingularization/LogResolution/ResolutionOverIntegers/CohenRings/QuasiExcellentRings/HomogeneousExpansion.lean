@@ -85,6 +85,7 @@ attribute [local instance] Polynomial.algebra
 variable {A : Type u} [CommRing A] {N : ℕ} {S : Type u} [CommRing S] [IsDomain S] [Algebra A S]
   (φ : MvPolynomial (Fin N) A →ₐ[A] S)
 
+omit [IsDomain S] in
 theorem exists_isHomogeneous_coeff_mul_pow_eq {K : Type u} [Field K] (ι : S →+* K) (y : ℕ → K) (qa qb : MvPolynomial (Fin N) A) (β : ℕ)
     (hlow : ∀ j < β, φ (MvPolynomial.homogeneousComponent j qb) = 0)
     (hid : ∀ k, ∑ i ∈ Finset.range (k + 1), y i * ι (φ (MvPolynomial.homogeneousComponent (k - i) qb)) =

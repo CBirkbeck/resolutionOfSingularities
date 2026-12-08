@@ -13,6 +13,7 @@ theorem CubeTorusCommutesLifted.rename_congr {L : Type u} [Field L] {σ τ : Typ
 
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem cubeTorusCommutesLifted_of_coeffSpan_deformationExtension (hA : CoeffSpanProperties k) (hB : DeformationExtensionProperties k) : CubeTorusCommutesLifted k := by
   intro K K' _ _ _ _ i ι _ v N j j' G G' σ R R' tor q tor' q' hQ hpc htor htor' hR hvR hC hInd
   obtain ⟨-, -, hN, hτ⟩ := htor

@@ -10,6 +10,7 @@ namespace StabilizingChartTheoremCorankSucc
 variable {k Ω : Type u} [Field k] [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 variable {κg : Subfield Ω}
 
+omit [NormedField Ω] [IsUltrametricDist Ω] in
 theorem range_vec_single (u₀ : Ω) : Set.range ![u₀] = {u₀} := by ext; simp [eq_comm]
 
 theorem isGaussTuple_append_of_isGaussTuple {K₀ : IntermediateField k Ω} {j : ℕ} {T : Fin j → Ω} {N : ℕ} {a : Fin N → Ω}

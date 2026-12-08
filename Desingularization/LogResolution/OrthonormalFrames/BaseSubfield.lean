@@ -15,6 +15,7 @@ lemma varsSubset_map {σ : Type} {A B : Type u} [CommRing A] [CommRing B] (i : A
   refine hF I (fun h => hI ?_) m hm
   rw [coeff_map, h, map_zero]
 
+omit [IsUltrametricDist P] in
 lemma baseSubfield_le_state_model (Y : TaylorData L) : baseSubfield k t j ≤ Y.S.M := by
   unfold baseSubfield
   rw [IntermediateField.adjoin_le_iff]

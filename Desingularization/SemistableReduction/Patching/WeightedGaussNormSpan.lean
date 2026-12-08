@@ -45,6 +45,7 @@ theorem spanIn_spanIn_of_le {R S : Subalgebra k K} (h : R ≤ S) (T : Set K) : D
 section
 variable {σ : Type} [Finite σ]
 
+omit [Finite σ] in
 theorem toFun_le_weightedGaussNorm_of_mem {R : Subalgebra k K} {w : Desingularization.LogRegularModels.SeminormPoint k K} (hw : w.HasCenter R) {τ : K → MvPowerSeries σ K} (h0 : IsDeformation τ)
     (hk : PreservesCoeffs τ (R : Set K)) {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r ≤ 1) {g : K} (hg : g ∈ R) :
     w.v g ≤ weightedGaussNorm w.v r (τ g) := by

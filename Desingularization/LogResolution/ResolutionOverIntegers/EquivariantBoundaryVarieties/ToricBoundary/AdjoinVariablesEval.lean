@@ -13,6 +13,7 @@ def adjoinVariables : Subalgebra k K' := Algebra.adjoin k ((mapToExtensionField 
 noncomputable def mvPolynomialEvalHom : MvPolynomial (Fin l) C →+* K' :=
   MvPolynomial.eval₂Hom ((algebraMap K K').comp C.val.toRingHom) (fun i => (t i : K'))
 
+omit [Algebra k K'] [IsScalarTower k K K'] in
 theorem mvPolynomialEvalHom_eq_aeval_map (Q : MvPolynomial (Fin l) C) :
     mvPolynomialEvalHom t C Q = MvPolynomial.aeval (fun i => (t i : K')) (MvPolynomial.map C.val.toRingHom Q) := by
   rw [mvPolynomialEvalHom, MvPolynomial.coe_eval₂Hom, MvPolynomial.aeval_def, MvPolynomial.eval₂_map]

@@ -9,6 +9,7 @@ variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 variable {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {T : B.K} {N : ℕ} {s : Desingularization.LogRegularModels.IdealSheaf k A.K} {V : Desingularization.LogRegularModels.Model k A.K}
   {H a b c : Desingularization.LogRegularModels.IdealSheaf k A.K} {M e : ℕ} {C : Desingularization.LogRegularModels.TorusInvariantPair k B.K B.j} {c₀ c₁ : PresentationChain C C.X}
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isRestriction_unique {K K' : Type u} [Field K] [Algebra k K] [Field K'] [Algebra k K'] {i : K →ₐ[k] K'}
     {u : Desingularization.LogRegularModels.SeminormPoint k K'} {w w' : Desingularization.LogRegularModels.SeminormPoint k K} (h : IsRestriction i u w) (h' : IsRestriction i u w') : w = w' := by
   cases w; cases w'
@@ -24,6 +25,7 @@ theorem idealNorm_pullAlong (Fm : CubeTorusBallProperties k) (hc : IsOneVariable
   obtain ⟨w₀, -, h0, -, hn, -⟩ := (Fm.cubeProperties A B i Unit (fun _ => T) (fun _ => N) hc).2.2.2.2.2.2.1 u hu
   rw [isRestriction_unique h0 hw] at hn; exact hn J hJ
 
+omit [Desingularization.PerfectBaseField k] in
 theorem monomials_subset_of_dominates (L : LocalAlgebraInputs k) {z S R'' : Subalgebra k B.K} (h'' : R'' ∈ B.space) (hlz : BirationalAlgebra.IsLocalSubalgebra z) (hlS : BirationalAlgebra.IsLocalSubalgebra S)
     (dz : Desingularization.LogRegularModels.Dominates z R'') (dS : Desingularization.LogRegularModels.Dominates S z) : Desingularization.LogRegularModels.monomials B.uniformizerIdeal z ⊆ Desingularization.LogRegularModels.monomials B.uniformizerIdeal S := by
   apply Desingularization.SemistableReduction.BirationalAlgebra.ToricResolution.MonomialIdeals.mono_subset_of_le dS.1

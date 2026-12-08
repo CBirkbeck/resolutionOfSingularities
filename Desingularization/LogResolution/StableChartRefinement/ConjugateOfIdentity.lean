@@ -47,6 +47,7 @@ theorem centerSubalgebraAdjoin_firstChart_le_secondChart : centerSubalgebraSupAd
     sup_le_sup_right h2 _
   exact centerSubalgebra_mono h3
 
+omit [IsUltrametricDist Ω] in
 theorem algHom_eq_comp_inclusion {A B : Subalgebra k Ω} (h : A ≤ B) (π : A →ₐ[k] Ω) (j : Ω →ₐ[k] Ω)
     (h1 : ∀ f : A, π f = j f) : π = (j.comp B.val).comp (Subalgebra.inclusion h) :=
   AlgHom.ext fun f => h1 f

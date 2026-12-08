@@ -7,6 +7,7 @@ namespace Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending.Tub
 universe u
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem idealNorm_principalIdeal (L : CommutativeAlgebraHypotheses k) {A : LocalizedFrame k} {f : A.K} (hf : ∀ R ∈ A.space, f ∈ monomials A.F.π R) {w : A.Point}
     (hw : w ∈ A.F.tube A.space) : A.idealNorm (principalIdeal f) w = w.v f := by
   obtain ⟨R, hR, c⟩ := hw.2.2
@@ -24,6 +25,7 @@ def pullbackStableIdeal (Fm : FamilyProperties k) (Y : CubeSystem k) {S T : Fins
 variable (L : CommutativeAlgebraHypotheses k) (Fm : FamilyProperties k) (C : OrderCalculus k) (Y : CubeSystem k)
 include L Fm C
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStable_principalIdeal_variable_and_mem_monomials {S : Finset Variable} (v : Variable) (hv : v ∈ S) :
     (Y.A S).IsStable (principalIdeal (Y.μ v hv)) ∧ ∀ R ∈ (Y.A S).space, Y.μ v hv ∈ monomials (Y.A S).F.π R :=
   (Fm.cubeProperties _ _ _ _ _ _ (Y.cube (Finset.empty_subset S))).2.2.2.2.2.1

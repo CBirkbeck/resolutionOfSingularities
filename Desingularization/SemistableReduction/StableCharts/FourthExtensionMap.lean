@@ -12,6 +12,7 @@ variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : 
 theorem prod_pow_eq_pow_degree {e : ℕ} (r : ℝ) (d : Fin e →₀ ℕ) : ∏ i, r ^ d i = r ^ d.degree := by
   rw [Finsupp.degree_eq_sum, Finset.prod_pow_eq_pow_sum]
 
+omit [IsUltrametricDist Ω] in
 theorem exists_map_eq_of_coeff_mem {e : ℕ} (q : MvPolynomial (Fin e) Ω) (hq : ∀ d, q.coeff d ∈ K) :
     ∃ q' : MvPolynomial (Fin e) K, map (K.val : K →+* Ω) q' = q := by
   classical

@@ -8,6 +8,7 @@ universe u
 
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem cubeCenter_of_subalgebraSpec_of_variety (hB : SubalgebraSpecProperties k) (hV : VarietyProperties k) : ExistsUniqueCenterOfMemMonomialCube k := by
   intro K K' _ _ _ _ i ι _ v N X π hQ hX hπ hP R' hR'
   obtain ⟨R, hRX, hdom, hspec⟩ := hR'

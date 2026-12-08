@@ -13,10 +13,12 @@ noncomputable def scaleAlgHom {n : ℕ} (ρ : O) :
     MvPowerSeries (Fin n) (WittVector p O) →ₐ[WittVector p O] MvPowerSeries (Fin n) (WittVector p O) :=
   MvPowerSeries.rescaleAlgHom (fun _ => WittVector.teichmuller p ρ)
 
+omit [CharP O p] [PerfectRing O p] in
 theorem scaleAlgHom_apply {n : ℕ} (ρ : O) (f : MvPowerSeries (Fin n) (WittVector p O)) :
     scaleAlgHom ρ f = rescaleByTeichmuller ρ f := by
   simp [scaleAlgHom, rescaleByTeichmuller, MvPowerSeries.rescaleAlgHom_apply]
 
+omit [CharP O p] [PerfectRing O p] in
 theorem rescaleByTeichmuller_X {n : ℕ} (ρ : O) (i : Fin n) :
     rescaleByTeichmuller (p := p) ρ (MvPowerSeries.X i) =
       algebraMap (WittVector p O) _ (WittVector.teichmuller p ρ) * MvPowerSeries.X i := by

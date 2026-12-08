@@ -19,6 +19,7 @@ lemma v_eq_one_of_isUnit (V : PerfectCompleteValuation p O) {u : O} (hu : IsUnit
   calc (1 : ℝ≥0) = V.v (u : O) * V.v ((u⁻¹ : Oˣ) : O) := h1.symm
     _ ≤ V.v (u : O) := mul_le_of_le_one_right' hb
 
+omit [CharP O p] [PerfectRing O p] in
 lemma span_pair_unit_mul {a b u : WittVector p O} (hu : IsUnit u) :
     Ideal.span ({u * a, b} : Set (WittVector p O)) = Ideal.span ({a, b} : Set (WittVector p O)) := by
   obtain ⟨u, rfl⟩ := hu

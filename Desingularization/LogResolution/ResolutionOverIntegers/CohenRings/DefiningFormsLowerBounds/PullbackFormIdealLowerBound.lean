@@ -29,6 +29,7 @@ theorem exists_isDualToCoordinates (hB : FrobeniusLiftBase Λ p κ red s t φ) :
   · subst h; simp
   · rw [ite_eq_right (Ne.symm h), ite_eq_right h]
 
+omit [IsLocalRing Λ] in
 theorem ballGrowthGe_of_le {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p] {V : PerfectCompleteValuation p O} {L : Type u} [Field L]
     [Algebra Λ L] {π : IdealSheaf Λ L} {U : PointSpace Λ L} {fI : IdealSheaf Λ L} {P : UntiltPoint V Λ L t} {c c' : ℝ}
     (h : BallGrowthGe π U fI P c) (hc : c' ≤ c) : BallGrowthGe π U fI P c' := by
@@ -38,6 +39,7 @@ theorem ballGrowthGe_of_le {O : Type u} [CommRing O] [CharP O p] [PerfectRing O 
   have : (0 : ℝ) ≤ r := r.2
   nlinarith
 
+omit [IsLocalRing Λ] [Fact (Nat.Prime p)] in
 theorem form_div_coord_pow_mem_and_toFun_eq_zero {S : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.EmbeddedPointData.{u} Λ p e t} {c : ℕ} (fd : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.DefiningForms S c) {j : ℕ} {H : BundledBoundaryVariety.{u} Λ p t j}
     (ym : EquivariantMapToProductAffineSpace S H) {w₀ : LocalSeminorm Λ S.K} {wH : LocalSeminorm Λ H.K} {b : Fin (S.N + 1)} (hb : IsCentredInChart S w₀ b)
     (htr : ∀ (y : S.e.η) (z : ym.η), (z : S.KY) = y → ym.ρ z ∈ wH.R → wH.v (ym.ρ z) = w₀.v (S.e.ρ y))

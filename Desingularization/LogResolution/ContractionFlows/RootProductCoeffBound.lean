@@ -40,6 +40,7 @@ lemma coeffNormLe_multiset_prod_X_sub_C [IsUltrametricDist P] (s : Multiset P) :
 
 variable (ι : P →+* Q)
 
+omit [IsUltrametricDist Q] in
 lemma norm_eval₂_multiset_prod_X_sub_C (t : Q) (s : Multiset P) :
     ‖(s.map fun z => X - C z).prod.eval₂ ι t‖ = (s.map fun z => ‖t - ι z‖).prod := by
   induction s using Multiset.induction_on with

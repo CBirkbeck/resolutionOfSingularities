@@ -11,9 +11,11 @@ variable {A : Type*} [CommRing A] {H : Type*} [Field H] {ℓ : H → A} {p : ℕ
   {F : Type*} [NormedField F] [CompleteSpace F] [IsUltrametricDist F] {σ : A →+* F}
   [CharP A p] [Fact p.Prime] [CharP H p] [CharP F p]
 
+omit [CompleteSpace F] in
 theorem nnnorm_sub_le_max (a b : F) : ‖a - b‖₊ ≤ max ‖a‖₊ ‖b‖₊ := by
   rw [sub_eq_add_neg, ← nnNorm_neg b]; exact IsUltrametricDist.nnNorm_add_le_max _ _
 
+omit [CharP F p] in
 theorem TeichmullerLimitData.teichmullerLift_basisMonomial_mul_pow (J : TeichmullerLimitData ℓ p u e π ν Nn vH ϑ c σ) (K : Fin n → Fin p) (a : H) :
     teichmullerLift ℓ p u e σ (basisMonomial u K * a ^ p) = σ (monomialProd p (ℓ ∘ u) K) * teichmullerLift ℓ p u e σ a ^ p := by
   rw [J.teichmullerLift_eq_sum, pBasisCoeff_basisMonomial_mul_pow J.T.he J.huniq, Finset.sum_eq_single K (fun I _ hI => by

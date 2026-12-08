@@ -20,6 +20,7 @@ def HasMonomialGeneratorsNumDen (F : EquivariantBoundaryVariety k K j) (U : Poin
 
 variable [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem numPowIdeal_subset_numPowAddDenPowIdeal (F : EquivariantBoundaryVariety k K j) (m : RationalPowerRatio F) (R : Subalgebra k K) : numPowIdeal F m R ⊆ numPowAddDenPowIdeal F m R :=
   fun _ hf => subset_spanIn (Or.inl hf)
 

@@ -7,6 +7,7 @@ variable {Λ K Kh : Type u} [CommRing Λ] [Field K] [Field Kh] [Algebra Λ K] [A
   [IsScalarTower Λ K Kh]
 variable (A : Subalgebra Λ K) {n : ℕ} (z : Fin n → Kh)
 
+omit [Algebra Λ Kh] [IsScalarTower Λ K Kh] in
 theorem mvPolynomialEvalCoords_C (a : A) : mvPolynomialEvalCoords A z (MvPolynomial.C a) = algebraMap K Kh a := by
   show (MvPolynomial.eval₂Hom (chartAlgebraMap A) z) (MvPolynomial.C a) = _
   rw [MvPolynomial.eval₂Hom_C]; rfl

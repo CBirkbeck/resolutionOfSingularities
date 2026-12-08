@@ -48,6 +48,7 @@ variable {KK : Type u} [NormedField KK] [IsUltrametricDist KK] {N : Subfield KK}
   {ρ : O →+* D} (hC : IsField C)
 include hO hC
 
+omit [IsUltrametricDist KK] in
 theorem reduction_mem_of_mem_sup (P L : Subfield KK)
     (hon : ∀ r : ℝ, 0 ≤ r → ∃ x ∈ P, ‖x‖ = r) (hPN : P ≤ N) (hLN : L ≤ N)
     (hR : ∀ y : O, (y : KK) ∈ Subring.closure ((P : Set KK) ∪ L) → ρ y ∈ C) :
@@ -103,6 +104,7 @@ theorem reduction_mem_of_mem_sup (P L : Subfield KK)
   rw [hyw]
   exact C.mul_mem haC w.2
 
+omit [IsDomain D] in
 theorem reduction_mem_of_mem_topologicalClosure (hsmall : ∀ y : O, ‖(y : KK)‖ < 1 → ρ y = 0) (H : Subfield KK) (hHN : H ≤ N)
     (hH : ∀ y : O, (y : KK) ∈ H → ρ y ∈ C) : ∀ y : O, (y : KK) ∈ H.topologicalClosure → ρ y ∈ C := by
   intro y hy
@@ -121,6 +123,7 @@ theorem reduction_mem_of_mem_topologicalClosure (hsmall : ∀ y : O, ‖(y : KK)
   rw [e, map_add, hsmall dO hdz, add_zero]
   exact hH zO hz
 
+omit [IsUltrametricDist KK] in
 theorem reduction_mem_of_isAlgebraic (hint : ∀ d : D, IsIntegral C d → d ∈ C) (H : Subfield KK) (hHN : H ≤ N)
     (hH : ∀ y : O, (y : KK) ∈ H → ρ y ∈ C) (y : O) (hy : IsAlgebraic H (y : KK)) : ρ y ∈ C := by
   obtain ⟨q, hq0, hqy⟩ := hy

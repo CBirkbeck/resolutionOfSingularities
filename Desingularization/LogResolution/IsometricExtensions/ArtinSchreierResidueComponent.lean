@@ -176,6 +176,7 @@ noncomputable def sumCompMulXPow (τ : Fin j → Desingularization.Nonarchimedea
 variable (p a) in
 noncomputable def residueComponent (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (m : Fin p) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P := fun J => coeff (updateMulAdd p a m J) f
 
+omit [IsUltrametricDist P] in
 lemma coeff_residueComponent (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (m : Fin p) (J : Fin j →₀ ℕ) :
     coeff J (residueComponent p a f m) = coeff (updateMulAdd p a m J) f := rfl
 

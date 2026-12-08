@@ -124,6 +124,7 @@ theorem isIntegral_of_pow_mem (E : Subfield Ω) {z : Ω} (hzp : z ^ p ∈ E) : I
     have : z ^ p = algebraMap E Ω ⟨z ^ p, hzp⟩ := rfl
     rw [this]; exact isIntegral_algebraMap)
 
+omit [CharP Ω p] in
 theorem norm_pow_sub_eq_of_mem_aroots_minpoly (F : Subfield (ValuationCompletion w)) [CompleteSpace F] (x0 : F) (h1 : 1 < ‖(x0 : ValuationCompletion w)‖)
     {α : ValuationCompletion w} (hα : IsIntegral F α) {r : ValuationCompletion w} (hr : r ∈ (minpoly F α).aroots (ValuationCompletion w)) (c : F) :
     ‖r ^ p - (c : ValuationCompletion w)‖ = ‖α ^ p - (c : ValuationCompletion w)‖ := by
@@ -298,6 +299,7 @@ namespace DerivationPBasis
 
 variable {p} {K : Type u} [Field K] [CharP K p]
 
+omit [Fact (Nat.Prime p)] in
 theorem apply_eq_zero_of_isPBasis {m : ℕ} {t : Fin m → K} (hB : PBasisAndFrobeniusFiniteness.IsPBasis p t) (D : Derivation ℤ K K)
     (hD : ∀ i, D (t i) = 0) (f : K) : D f = 0 := by
   obtain ⟨c, hc, -⟩ := hB f

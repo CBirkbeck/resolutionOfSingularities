@@ -50,6 +50,7 @@ end
 section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 lemma exists_chartMonomial_isUnitIn_div {π : IdealSheaf k K} {V : PointSpace k K} {R0 : Subalgebra k K} {r : ℕ}
     {e : Fin r → Kˣ} {Q : AddSubmonoid (Fin r → ℤ)} (hL : MonomialsAreChartMonomialsUpToUnits π V R0 e Q) {ξ : Subalgebra k K}
     (hξV : ξ ∈ V) (hRξ : R0 ≤ ξ) {m : K}

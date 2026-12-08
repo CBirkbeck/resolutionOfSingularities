@@ -17,13 +17,17 @@ noncomputable def mapPoint (τ : Fin j → Desingularization.NonarchimedeanAnaly
 
 noncomputable def idTuple : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P := fun m => X m
 
+omit [IsUltrametricDist P] in
 lemma isBounded_of_isIntegral {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (h : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs f) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f := ⟨1, h⟩
 
+omit [IsUltrametricDist P] in
 lemma supNorm_le_one {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (h : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs f) : Desingularization.NonarchimedeanAnalysis.supNorm f ≤ 1 := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le zero_le_one h
 
+omit [IsUltrametricDist P] in
 lemma isIntegral_of_supNorm_le_one {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (h : Desingularization.NonarchimedeanAnalysis.supNorm f ≤ 1) : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs f :=
   fun I => (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm hf I).trans h
 
+omit [IsUltrametricDist P] in
 lemma exists_radius_lt_one_of_isIntegralMapToOpenPolydisc {τ σ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} {a : Fin j → P} (hτ : IsIntegralMapToOpenPolydisc τ) (hσ : IsIntegralMapToOpenPolydisc σ) (ha : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a) :
     ∃ ρ : ℝ, 0 ≤ ρ ∧ ρ < 1 ∧ Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst ρ τ ∧ Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst ρ σ ∧ ∀ m, ‖a m‖ ≤ ρ := by
   let b : Fin j ⊕ (Fin j ⊕ Fin j) → P :=
@@ -37,13 +41,17 @@ lemma exists_radius_lt_one_of_isIntegralMapToOpenPolydisc {τ σ : Fin j → Des
   exact ⟨ρ, h0, h1, fun m => ⟨(hτ m).1, h (Sum.inl m)⟩, fun m => ⟨(hσ m).1, h (Sum.inr (Sum.inl m))⟩,
     fun m => h (Sum.inr (Sum.inr m))⟩
 
+omit [IsUltrametricDist P] in
 lemma memOpenPolydisc_zero : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc (0 : Fin j → P) := fun m => by simp
 
+omit [IsUltrametricDist P] in
 lemma isIntegralMapToOpenPolydisc_of_radius_lt_one {ρ : ℝ} {τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (h : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst ρ τ) (hρ : ρ < 1) : IsIntegralMapToOpenPolydisc τ :=
   fun m => ⟨(h m).1, lt_of_le_of_lt (h m).2 hρ⟩
 
+omit [IsUltrametricDist P] in
 lemma isIntegralMapToOpenPolydisc_of_isAutomorphism {τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (h : Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydiscAutomorphism τ) : IsIntegralMapToOpenPolydisc τ := h.1
 
+omit [IsUltrametricDist P] in
 lemma isIntegral_X (l : Fin j) : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (X l : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := fun I => by
   rw [coeff_X]; split_ifs <;> simp
 
@@ -55,6 +63,7 @@ lemma comp_idTuple (τ : Fin j → Desingularization.NonarchimedeanAnalysis.Poly
 lemma idTuple_comp (τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : comp idTuple τ = τ := by
   funext m; exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_X_self (τ m)
 
+omit [IsUltrametricDist P] in
 lemma eval_zero (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : Desingularization.NonarchimedeanAnalysis.evalTsum (0 : Fin j → P) f = constantCoeff f := by
   classical
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_eq, tsum_eq_single 0]
@@ -73,14 +82,17 @@ end
 section
 variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P]
 
+omit [CompleteSpace P] in
 lemma isIntegralMapToOpenPolydisc_comp {τ σ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hτ : IsIntegralMapToOpenPolydisc τ) (hσ : IsIntegralMapToOpenPolydisc σ) : IsIntegralMapToOpenPolydisc (comp τ σ) := by
   obtain ⟨ρ, h0, h1, hτ', hσ', -⟩ := exists_radius_lt_one_of_isIntegralMapToOpenPolydisc hτ hσ (memOpenPolydisc_zero (P := P))
   exact isIntegralMapToOpenPolydisc_of_radius_lt_one (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.isAdmissibleSubst_comp hτ' hσ' h0 h1.le) h1
 
+omit [CompleteSpace P] in
 lemma isBounded_subst {τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hτ : IsIntegralMapToOpenPolydisc τ) {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (Desingularization.NonarchimedeanAnalysis.Polydisc.comp τ f) := by
   obtain ⟨ρ, h0, h1, hτ', -, -⟩ := exists_radius_lt_one_of_isIntegralMapToOpenPolydisc hτ hτ (memOpenPolydisc_zero (P := P))
   exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_comp hτ' h0 h1.le hf
 
+omit [CompleteSpace P] in
 lemma supNorm_subst_le {τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hτ : IsIntegralMapToOpenPolydisc τ) {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) :
     Desingularization.NonarchimedeanAnalysis.supNorm (Desingularization.NonarchimedeanAnalysis.Polydisc.comp τ f) ≤ Desingularization.NonarchimedeanAnalysis.supNorm f := by
   obtain ⟨ρ, h0, h1, hτ', -, -⟩ := exists_radius_lt_one_of_isIntegralMapToOpenPolydisc hτ hτ (memOpenPolydisc_zero (P := P))
@@ -123,8 +135,10 @@ variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P]
 variable (g : P ≃+* P) (hg : ∀ x, ‖g x‖ = ‖x‖)
 include hg
 
+omit [IsUltrametricDist P] in
 lemma continuous_isometricEquiv : Continuous g := (AddMonoidHomClass.isometry_of_norm g hg).continuous
 
+omit [IsUltrametricDist P] in
 lemma norm_symm_apply : ∀ x, ‖g.symm x‖ = ‖x‖ := fun x => by
   conv_rhs => rw [← g.apply_symm_apply x]
   rw [hg]
@@ -133,7 +147,7 @@ lemma map_tsum {ι : Type*} (f : ι → P) : g (∑' i, f i) = ∑' i, g (f i) :
   Function.LeftInverse.map_tsum (g := (g : P →+* P)) f (continuous_isometricEquiv g hg) (continuous_isometricEquiv g.symm (norm_symm_apply g hg))
     (fun x => g.symm_apply_apply x)
 
-omit hg in
+omit hg [IsUltrametricDist P] in
 lemma coeff_map (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (I : Fin j →₀ ℕ) : coeff I (map (g : P →+* P) f) = g (coeff I f) :=
   MvPowerSeries.coeff_map _ _ _
 
@@ -143,20 +157,20 @@ lemma isIntegral_map {f : Desingularization.NonarchimedeanAnalysis.Polydisc.Poly
 lemma isBounded_map {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (map (g : P →+* P) f) := by
   obtain ⟨C, hC⟩ := hf; exact ⟨C, fun I => by rw [coeff_map, hg]; exact hC I⟩
 
-omit hg in
+omit hg [IsUltrametricDist P] in
 lemma map_symm_map (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : map (g.symm : P →+* P) (map (g : P →+* P) f) = f := by
   ext I; simp
 
-omit hg in
+omit hg [IsUltrametricDist P] in
 lemma map_map_symm (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : map (g : P →+* P) (map (g.symm : P →+* P) f) = f := by
   ext I; simp
 
-omit hg in
+omit hg [IsUltrametricDist P] in
 lemma substMonomial_map (τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (I : Fin j →₀ ℕ) :
     Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst (fun m => map (g : P →+* P) (τ m)) I = map (g : P →+* P) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst τ I) := by
   simp [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst, Finsupp.prod, map_prod, map_pow]
 
-omit hg in
+omit hg [IsUltrametricDist P] in
 lemma evalMonomial_map (a : Fin j → P) (I : Fin j →₀ ℕ) : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval (fun m => g (a m)) I = g (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval a I) := by
   simp [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval, Finsupp.prod, map_prod, map_pow]
 
@@ -173,6 +187,7 @@ lemma eval_map (a : Fin j → P) (f : Desingularization.NonarchimedeanAnalysis.P
   congr 1; funext I
   rw [map_mul, evalMonomial_map, coeff_map]
 
+omit [IsUltrametricDist P] in
 lemma memOpenPolydisc_map {a : Fin j → P} (ha : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a) : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc (fun m => g (a m)) := fun m => by
   rw [hg]; exact ha m
 

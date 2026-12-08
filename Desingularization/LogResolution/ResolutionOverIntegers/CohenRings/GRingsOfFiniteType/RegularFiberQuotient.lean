@@ -10,6 +10,7 @@ open Desingularization.LogResolution.ExistenceOfResolution Desingularization.Log
 
 variable {A B : Type u} [CommRing A] [CommRing B] [Algebra A B] (P : Ideal A) [P.IsPrime]
 
+omit [P.IsPrime] in
 theorem map_comp_le_maximalIdeal (Q' : Ideal B) [Q'.IsPrime] (hQ' : Q'.comap (algebraMap A B) = P) :
     P.map ((algebraMap B (Localization.AtPrime Q')).comp (algebraMap A B)) ≤
       maximalIdeal (Localization.AtPrime Q') := by

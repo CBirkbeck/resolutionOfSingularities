@@ -14,6 +14,7 @@ variable {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P] {n
   (a'H : Fin j → H) (ha : ∀ m, ‖a'H m‖ < 1)
 include hι hle ha
 
+omit [IsUltrametricDist P] [CompleteSpace P] [IsUltrametricDist H] [CompleteSpace H] in
 lemma norm_paddedPoint_lt_one (i : Fin n) : ‖paddedPoint (n := n) a'H i‖ < 1 := by
   unfold paddedPoint
   split_ifs

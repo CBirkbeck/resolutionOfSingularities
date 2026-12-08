@@ -49,6 +49,7 @@ theorem curry_uncurryBlock {κ : Type*} {M N : ℕ} (α : Fin M → Fin N → κ
 variable {k κ : Type u} [Field k] [Field κ] [Algebra k κ]
   [IsAlgClosed κ] {N : ℕ} {M : ℕ}
 
+omit [IsAlgClosed κ] in
 theorem genericValuesSubgroup_eq_genericWordSubgroup {L L₀ : IntermediateField k κ} (fL : (Desingularization.AbsorbingWords.AlgebraicClosureMatroid.algebraicMatroid k κ).IsRkFinite L)
     (fL₀ : (Desingularization.AbsorbingWords.AlgebraicClosureMatroid.algebraicMatroid k κ).IsRkFinite L₀) (hle : L ≤ L₀) {G : Type*} [Group G]
     (h' : (Fin (M * N) → κ) → κ → G) : Desingularization.AbsorbingWords.genericValuesSubgroup L₀ h' = genericWordSubgroup L (L₀ : Set κ) h' := by

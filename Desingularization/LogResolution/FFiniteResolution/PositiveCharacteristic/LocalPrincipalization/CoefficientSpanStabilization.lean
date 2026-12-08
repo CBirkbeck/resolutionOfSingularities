@@ -50,6 +50,7 @@ theorem coeffSpansStabilizeFrom_mono {j : ℕ} {F : TorusVarietyWithBoundary k K
 
 variable [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_coeffSpansStabilizeFrom_of_isLogChart (L : CommutativeAlgebraHypotheses k) (FC : FamilyHypotheses k) {j : ℕ} (F : TorusVarietyWithBoundary k K j) {J : IdealSheaf k K} {A : Subalgebra k K}
     {r c d : ℕ} {e : Fin r → Kˣ} {Q : AddSubmonoid (Fin r → ℤ)} {y : Fin c → K} {W : Fin d → K} {a₀ : Fin r → ℤ}
     (hLC : Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.LogCharts.IsLogChart (pullback F.X F.π) A e Q y W a₀) {S : Set K} (hSA : S ⊆ A)

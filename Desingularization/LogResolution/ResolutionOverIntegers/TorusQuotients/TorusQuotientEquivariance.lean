@@ -84,6 +84,7 @@ variable {k K K' K'' : Type u} [CommRing k] [Field K] [Algebra k K] [Field K'] [
   [Algebra K K'] [IsScalarTower k K K'] [Field K''] [Algebra k K''] [FaithfulSMul k K'']
   [Algebra K K''] [Algebra K' K''] [IsScalarTower k K K''] [IsScalarTower k K' K''] [IsScalarTower K K' K'']
 
+omit [FaithfulSMul k K''] in
 theorem comapBase_comapBase (R : Subalgebra k K'') : comapBase (K := K) (comapBase (K := K') R) = comapBase (K := K) R := by
   ext x
   change algebraMap K' K'' (algebraMap K K' x) ∈ R ↔ algebraMap K K'' x ∈ R
@@ -97,6 +98,7 @@ theorem snoc_natCast_add_single_last {j : ℕ} (n : ℕ) :
   · simp
   · simp [Fin.castSucc_ne_last]
 
+omit [FaithfulSMul k K''] in
 theorem pow_mem_piece_snoc {j : ℕ} (G : TorusGrading k K'' (j + 1)) {T : K''} (hT : T ∈ G.pc (Pi.single (Fin.last j) 1)) (n : ℕ) :
     T ^ n ∈ G.pc (Fin.snoc (0 : Fin j → ℤ) ((n : ℕ) : ℤ)) := by
   induction n with

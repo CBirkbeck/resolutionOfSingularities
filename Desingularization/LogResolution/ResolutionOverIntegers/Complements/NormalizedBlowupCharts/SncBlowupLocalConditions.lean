@@ -9,6 +9,7 @@ namespace BoundaryIdealRadical
 section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem spanIn_subset_of_subset {R : Subalgebra k K} {S : Set K} (h : S ⊆ R) : spanIn R S ⊆ R := by
   intro x hx
   induction hx using Submodule.span_induction with
@@ -22,6 +23,7 @@ theorem boundaryIdeal_subset {j : ℕ} (F : EquivariantBoundaryVariety k K j) {R
   rw [e]
   exact spanIn_subset_of_subset hS
 
+omit [FaithfulSMul k K] in
 theorem mem_radicalIn_of_mem {R : Subalgebra k K} {J : Set K} {f : K} (h0 : f ∈ R) (h1 : f ∈ J) : f ∈ radicalIn R J :=
   ⟨h0, 1, by rw [pow_one]; exact Submodule.subset_span h1⟩
 end

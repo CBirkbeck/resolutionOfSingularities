@@ -25,10 +25,12 @@ noncomputable def _root_.Desingularization.LogResolution.ExistenceOfResolution.C
 
 noncomputable def _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ToricChartBoundaryGenerator.coordinateProduct (c : ZariskiChart p F₀.π F₀.X) : K := ∏ i ∈ c.C.xs, coordinate c i
 
+omit [FaithfulSMul k K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ToricChartBoundaryGenerator.coordinate_mem_subalgebra (c : ZariskiChart p F₀.π F₀.X) (i : Fin c.n) : coordinate c i ∈ c.A := (Subtype.prop _)
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ToricChartBoundaryGenerator.invertedElement_mem_subalgebra (c : ZariskiChart p F₀.π F₀.X) : coordinateProduct c ∈ c.A := prod_mem fun i _ => coordinate_mem_subalgebra c i
 
+omit [FaithfulSMul k K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ToricChartBoundaryGenerator.prod_coordinate_pow_exponent_eq (c : ZariskiChart p F₀.π F₀.X) :
     ((∏ i, c.xA i ^ c.C.α i : c.A) : K) = ∏ i, coordinate c i ^ c.C.α i := by
   simp [coordinate]
@@ -53,6 +55,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ToricChartBoundaryGenerator.invertedElement_ne_zero (hB : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ChartAxioms k) (c : ZariskiChart p F₀.π F₀.X) : coordinateProduct c ≠ 0 :=
   Finset.prod_ne_zero_iff.2 fun i hi => coordinate_ne_zero hB c hi
 
+omit [FaithfulSMul k K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ToricChartBoundaryGenerator.zpow_mem_of_mem_of_inv_mem {S : Subalgebra k K} {z : K} (h1 : z ∈ S) (h2 : z⁻¹ ∈ S) (a : ℤ) : z ^ a ∈ S := by
   cases a with
   | ofNat n => rw [Int.ofNat_eq_natCast, zpow_natCast]; exact pow_mem h1 n

@@ -64,6 +64,7 @@ namespace TaylorShiftSummability
 
 variable {Ω : Type u} [Field Ω] {w : Valuation Ω ℝ≥0}
 
+omit [Fact (Nat.Prime p)] in
 theorem coordinateChart_valuation_le_one [CharP Ω p] {κ : Subfield Ω} {l : IntermediateField κ Ω} (C : CoordinateChart p w κ l) :
     ∀ x : C.ambientSubring, w (x : Ω) ≤ 1 := by
   rintro ⟨x, hx⟩
@@ -75,6 +76,7 @@ theorem valuation_le_one_of_mem_adicCompletion [CharP Ω p] {κ : Subfield Ω} {
     (hf : f ∈ adicCompletion w C.ambientSubring) : w f ≤ 1 :=
   Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel.AdicCompletionMembership.valuation_le_one_of_mem_adicCompletion w C.ambientSubring (coordinateChart_valuation_le_one C) hf
 
+omit [Fact (Nat.Prime p)] in
 theorem mem_closureSubfield_of_mem_adicCompletion [CharP Ω p] {κ : Subfield Ω} {l : IntermediateField κ Ω} (C : CoordinateChart p w κ l) {f : Ω}
     (hf : f ∈ adicCompletion w C.ambientSubring) : f ∈ closureSubfield w (l : Set Ω) := by
   apply Subfield.subset_closure
@@ -433,6 +435,7 @@ end TaylorShiftSummability
 variable {p : ℕ} [Fact p.Prime]
 
 open Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel.TaylorShiftSummability in
+omit [Fact (Nat.Prime p)] in
 theorem krasnerDegreeDrop_of_krasnerLemma (hK : KrasnerLemma.{u} p) : KrasnerDegreeDrop.{u} p :=
   fun Ω _ _ _ w hw κ l E' hEE c z hcE' hcE hci hsep hzi hconj =>
     natDegree_minpoly_sub_lt hEE hcE' hcE hci hzi (hK Ω w hw κ l c z hci hsep hzi hconj)

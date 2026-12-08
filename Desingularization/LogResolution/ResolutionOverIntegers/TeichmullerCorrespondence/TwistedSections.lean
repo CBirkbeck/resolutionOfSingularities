@@ -7,6 +7,7 @@ section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 variable {Y : PointSpace k K} {M : ℕ} {t : Fin (M + 1) → K} {B : Fin (M + 1) → Subalgebra k K}
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_of_isUnitIn_mul_left {R : Subalgebra k K} {x y : K} (hx : x ∈ R) (hy : y ∈ R) (hxy : IsUnitIn R (x * y)) : IsUnitIn R x := by
   have hx0 : x ≠ 0 := left_ne_zero_of_mul hxy.2.1
   have hy0 : y ≠ 0 := right_ne_zero_of_mul hxy.2.1

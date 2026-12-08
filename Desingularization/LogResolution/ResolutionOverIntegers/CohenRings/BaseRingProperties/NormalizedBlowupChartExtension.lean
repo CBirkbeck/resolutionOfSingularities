@@ -17,6 +17,7 @@ theorem exists_mem_iSup_eq_and_le {α : Type*} (T : Finset α) (hT : T.Nonempty)
 
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem le_normalizedBlowupChart (R : Subalgebra k K) (T : Set K) (s : K) : R ≤ normalizedBlowupChart R T s := fun x hx => Algebra.subset_adjoin
   (isIntegral_algebraMap (x := (⟨x, Algebra.subset_adjoin (Or.inl hx)⟩ : Algebra.adjoin k _)))
 

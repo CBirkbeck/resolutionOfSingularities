@@ -105,6 +105,7 @@ theorem exists_finite_generators_componentPreimage_of_le {A : Subalgebra (Desing
       exact hm
     · exact CompositeValuationRing.spanIn_subset_of_subset hsubR
 
+omit [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) K] [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem componentPreimage_eq_spanIn_one_of_not_le {A : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K} (hAO : ¬ A ≤ h.O) (j : IdealSheaf (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) h.KH) :
     ∀ R ∈ spec A, componentPreimage h.O h.ρ j R = spanIn R {1} := by
   intro R hRA

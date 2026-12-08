@@ -30,6 +30,7 @@ variable [FaithfulSMul Λ K₁] [FaithfulSMul Λ K₂] {jj r N m : ℕ} {G : Tor
   {π : IdealSheaf Λ K₁} {E : Fin r → Subalgebra Λ K₁} {α : Fin r → ℕ} {B : Fin N → Subalgebra Λ K₁}
   {x : Fin N → Fin r → K₁} {lam : Fin r → K₂} {f : Fin m → K₁} {c : Fin m → Fin N}
 
+omit [Algebra Λ K₂] [IsScalarTower Λ K₁ K₂] [FaithfulSMul Λ K₁] [FaithfulSMul Λ K₂] in
 theorem AffineCoverData.isLocalEquationChart (h : AffineCoverData G A₁ π E α B x lam f c) (a : Fin N) : IsLocalEquationChart G (spec A₁) π E α (B a) (x a) :=
   h.dd.2.2.2.1 a
 
@@ -39,6 +40,7 @@ theorem AffineCoverData.coord_ne_zero (h : AffineCoverData G A₁ π E α B x la
 theorem le_of_spec_subset (hb : ChartAxioms Λ) {W : Subalgebra Λ K₁} (hW : spec W ⊆ spec A₁) : A₁ ≤ W :=
   fun _ hy => hb.mem_local.2 fun _ hS => le_of_mem_spec (hW hS) hy
 
+omit [Algebra Λ K₂] [IsScalarTower Λ K₁ K₂] [FaithfulSMul Λ K₂] in
 theorem isNormalAffineChart_away_and_spec_eq (hb : ChartAxioms Λ) (h : AffineCoverData G A₁ π E α B x lam f c) (j : Fin m) :
     IsNormalAffineChart (away A₁ (f j)) ∧ spec (away A₁ (f j)) = {R ∈ spec A₁ | IsUnitIn R (f j)} :=
   hb.away_chart h.chart (h.fmem j) (h.fne j)
@@ -70,13 +72,16 @@ theorem away_laurentChartAway_comm (hb : ChartAxioms Λ) (h : AffineCoverData G 
   exact laurentChart_torusFiberCoords_eq lam (h.coord_ne_zero _) (h.coord_ne_zero _) (div_mem_of_spec_subset hb (h.isLocalEquationChart (c j)) (h.isLocalEquationChart (c k)) h1 h2)
     (div_mem_of_spec_subset hb (h.isLocalEquationChart (c k)) (h.isLocalEquationChart (c j)) h2 h1)
 
+omit [FaithfulSMul Λ K₁] [FaithfulSMul Λ K₂] in
 theorem algebraMap_cover_mem_laurentChartAway (h : AffineCoverData G A₁ π E α B x lam f c) (j k : Fin m) :
     algebraMap K₁ K₂ (f k) ∈ laurentChartAway A₁ x lam f c j :=
   algebraMap_mem_laurentChart _ (le_away _ _ (h.fmem k))
 
+omit [Algebra Λ K₂] [IsScalarTower Λ K₁ K₂] [FaithfulSMul Λ K₁] [FaithfulSMul Λ K₂] in
 theorem algebraMap_cover_ne_zero (h : AffineCoverData G A₁ π E α B x lam f c) (j : Fin m) : algebraMap K₁ K₂ (f j) ≠ 0 :=
   (map_ne_zero _).2 (h.fne j)
 
+omit [FaithfulSMul Λ K₁] [FaithfulSMul Λ K₂] in
 theorem mem_intersectionChart_iff {y : K₂} : y ∈ intersectionChart A₁ x lam f c ↔ ∀ j, y ∈ laurentChartAway A₁ x lam f c j := Algebra.mem_iInf
 
 theorem algebraMap_mem_intersectionChart_of_mem {b : K₁} (hb : b ∈ A₁) : algebraMap K₁ K₂ b ∈ intersectionChart A₁ x lam f c :=

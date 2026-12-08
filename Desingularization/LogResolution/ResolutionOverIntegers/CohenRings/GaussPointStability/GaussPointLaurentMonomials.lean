@@ -57,6 +57,7 @@ end
 section
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 
+omit [CharP O p] [PerfectRing O p] in
 theorem sum_teichmuller_monomial_shift_eq {l : ℕ} (s : Finset (Fin l → ℤ)) (M : Fin l → ℕ) (hM : ∀ d ∈ s, ∀ i, 0 ≤ d i + (M i : ℤ))
     (x : (Fin l → ℤ) → WittVector p O) (w : Fin l → O) (γ : Fin l → Oˣ) :
     let e : (Fin l → ℤ) → Fin l → ℕ := fun d i => (d i + (M i : ℤ)).toNat

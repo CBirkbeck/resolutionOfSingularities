@@ -9,10 +9,12 @@ open Desingularization.SemistableReduction.AlgClosedValuedFields Desingularizati
 variable {k : Type u} [Field k] {L Q : Type u} [Field L] [Algebra k L] [NormedField Q]
   [IsUltrametricDist Q] [Algebra k Q] {n j : ℕ}
 
+omit [IsUltrametricDist Q] in
 lemma extendVars_fiberCoeff_zero (hj : j ≤ n) {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n Q} (hf : Desingularization.NonarchimedeanAnalysis.VarsSubset {m : Fin n | (m : ℕ) < j} f) :
     AffinoidFrames.extendVars hj (AffinoidFrames.frameCoeff hj f 0) = f := by
   rw [ArtinSchreierDiscs.BaseChangeJacobian.extendVars_eq_rename, ArtinSchreierDiscs.BaseChangeJacobian.fiberCoeff_zero_eq_killCompl_baseEmbedding, ArtinSchreierDiscs.BaseChangeJacobian.rename_restrictToRange_of_vars_lt hj hf]
 
+omit [IsUltrametricDist Q] in
 lemma map_extendVars (hj : j ≤ n) (g : Q →+* Q) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q) : map g (AffinoidFrames.extendVars hj f) = AffinoidFrames.extendVars hj (map g f) := by
   unfold AffinoidFrames.extendVars
   rw [map_subst (hasSubst_of_constantCoeff_zero fun m => constantCoeff_X _)]

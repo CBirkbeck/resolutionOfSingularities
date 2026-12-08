@@ -20,6 +20,7 @@ variable {n : ℕ} {S : Type w} [CommRing S]
 noncomputable def expansionPow (p m : ℕ) (x : (Fin n → Fin (p ^ m)) → S) : MvPolynomial (Fin n) S :=
   (∑ a, MvPolynomial.C (x a) * prodXPow (fun i => (a i : ℕ))) ^ (p ^ m)
 
+omit [Fact (Nat.Prime p)] in
 theorem eval_map_expansionPow {B : Type*} [CommRing B] (η : S →+* B) (m : ℕ) (x : (Fin n → Fin (p ^ m)) → S) (θ : Fin n → B) :
     MvPolynomial.eval θ (MvPolynomial.map η (expansionPow p m x)) = (∑ a, η (x a) * ∏ i, θ i ^ (a i : ℕ)) ^ (p ^ m) := by
   simp [expansionPow, prodXPow, map_sum, map_mul, map_prod, map_pow]

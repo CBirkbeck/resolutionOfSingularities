@@ -49,6 +49,7 @@ section
 variable {P Q : Type u} [NormedField P] [IsUltrametricDist P] [IsAlgClosed P] [NormedField Q]
   [IsUltrametricDist Q] {ι : P →+* Q}
 
+omit [IsUltrametricDist P] [IsAlgClosed P] [IsUltrametricDist Q] in
 lemma norm_eq_one_of_isGaussPoint {T : Q} (hT : IsGaussPoint ι T) : ‖T‖ = 1 := by
   simpa using hT 0 (by simp)
 

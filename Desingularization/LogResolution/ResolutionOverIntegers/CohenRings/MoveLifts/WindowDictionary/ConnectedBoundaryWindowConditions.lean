@@ -45,6 +45,7 @@ theorem windowConditions_of_isBoundaryNonemptyConnected (hC : UntiltFieldIsValue
   exact windowConditions_of_isBoundaryComponentDecomposition E hB hN hD hinv (fun i I hI => hstab W V _ I hW hVW (hD.2.2.2 i).1 heq hI)
     (fun i => hcomp _ T r₀ (hyp i) (hD.2.2.2 i).2.2)
 
+omit [FaithfulSMul k K] in
 theorem untiltTube_mono {j : ℕ} {F : EquivariantBoundaryVariety k K j} {A B : PointSpace k K} (h : A ⊆ B) {P : UntiltPoint Vp k K tt}
     (hP : P ∈ untiltTube (V := Vp) (t := tt) F A) : P ∈ untiltTube (V := Vp) (t := tt) F B := by
   obtain ⟨h1, h2, ⟨R, hR, hc⟩, h4⟩ := hP

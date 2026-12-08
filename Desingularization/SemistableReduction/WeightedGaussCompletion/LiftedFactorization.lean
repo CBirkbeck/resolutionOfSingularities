@@ -12,6 +12,7 @@ theorem exists_map_subtype_eq_of_coeffsMem (H : Subfield K) {F : K[X]} (hF : Coe
   rw [coe_mapRingHom] at h
   exact ⟨FH, h⟩
 
+omit [IsUltrametricDist K] in
 theorem monic_of_monic_map_subtype (H : Subfield K) {FH : H[X]} (h : (FH.map H.subtype).Monic) : FH.Monic := by
   rw [Monic, leadingCoeff_map_of_injective H.subtype_injective] at h
   exact H.subtype_injective (h.trans (map_one _).symm)

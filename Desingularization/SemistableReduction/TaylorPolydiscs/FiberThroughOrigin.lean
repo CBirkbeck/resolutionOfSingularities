@@ -9,6 +9,7 @@ section
 variable {k : Type u} [Field k] {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P]
   [Algebra k P]
 
+omit [IsUltrametricDist P] in
 lemma exists_ne_zero_le_norm_lt_one (hP : Desingularization.NonarchimedeanAnalysis.IsLargeValuedField k P) {ρ : ℝ} (hρ : ρ < 1) : ∃ l : P, l ≠ 0 ∧ ρ ≤ ‖l‖ ∧ ‖l‖ < 1 := by
   obtain ⟨l, hl⟩ := hP.onto (max ρ (1 / 2)) (le_max_of_le_right (by norm_num))
   refine ⟨l, fun h => ?_, by rw [hl]; exact le_max_left _ _, by rw [hl]; exact max_lt hρ (by norm_num)⟩
@@ -17,6 +18,7 @@ lemma exists_ne_zero_le_norm_lt_one (hP : Desingularization.NonarchimedeanAnalys
   rw [← hl] at this
   norm_num at this
 
+omit [IsUltrametricDist P] in
 lemma completeSpace_of_big (hP : Desingularization.NonarchimedeanAnalysis.IsLargeValuedField k P) : CompleteSpace P := completeSpace_of_sphericallyComplete hP.sph
 
 theorem fiberThroughOrigin_map_eq_image (hFZ : Desingularization.NonarchimedeanAnalysis.FiniteSeparableCommonZeros.{u}) (hP : Desingularization.NonarchimedeanAnalysis.IsLargeValuedField k P) {β : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hb : ∀ m, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (β m))

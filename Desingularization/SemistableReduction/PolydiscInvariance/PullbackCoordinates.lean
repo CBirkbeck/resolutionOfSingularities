@@ -102,6 +102,7 @@ theorem isResidueTranscendenceBasis_pullbackWCoords : Desingularization.LogRegul
   · obtain ⟨q, hq, h1, -⟩ := exists_aeval_mem_nonUnits_pderiv_isUnitIn hL C' hf
     exact ⟨q, hq, h1⟩
 
+omit [IsUltrametricDist Ω] in
 theorem eq_fieldRange : L = P.fieldRange := by
   ext z
   rw [hL z, AlgHom.mem_fieldRange]

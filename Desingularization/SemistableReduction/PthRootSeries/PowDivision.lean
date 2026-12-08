@@ -14,6 +14,7 @@ noncomputable def powDivisionCoeff (F : Polynomial P) : ℕ → ℕ → Polynomi
   | n + 1, a => (if a = 0 then 0 else powDivisionCoeff F n (a - 1)) + powDivisionCoeff F n (F.natDegree - 1) *
       ((if a = 0 then Polynomial.C F.leadingCoeff⁻¹ * X else 0) - Polynomial.C (F.leadingCoeff⁻¹ * F.coeff a))
 
+omit [IsUltrametricDist P] in
 lemma pow_eq_sum_eval_powDivisionCoeff_mul_pow (F : Polynomial P) {e' : ℕ} (he : F.natDegree = e' + 1) (n : ℕ) (t : P) :
     t ^ n = ∑ a ∈ Finset.range (e' + 1), (powDivisionCoeff F n a).eval (F.eval t) * t ^ a := by
   have hlc : F.leadingCoeff ≠ 0 := by
@@ -59,6 +60,7 @@ lemma coeffsNormLeOneDegreeLe_add {n : ℕ} {p p' : Polynomial P} (hp : CoeffsNo
   ⟨by rw [coeff_add]; exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le (hp j).1 (hp' j).1),
    fun h => by rw [coeff_add, (hp j).2 h, (hp' j).2 h, add_zero]⟩
 
+omit [IsUltrametricDist P] in
 lemma coeffsNormLeOneDegreeLe_mono {n n' : ℕ} {p : Polynomial P} (hp : CoeffsNormLeOneDegreeLe n p) (h : n ≤ n') : CoeffsNormLeOneDegreeLe n' p := fun j =>
   ⟨(hp j).1, fun hj => (hp j).2 (by omega)⟩
 
@@ -72,13 +74,16 @@ lemma coeffsNormLeOneDegreeLe_mul {n k : ℕ} {p c : Polynomial P} (hp : CoeffsN
     · rw [(hp x.1).2 h1, zero_mul]
     · rw [(hc x.2).2 (by omega), mul_zero]
 
+omit [IsUltrametricDist P] in
 lemma coeffsNormLeOneDegreeLe_zero (n : ℕ) : CoeffsNormLeOneDegreeLe n (0 : Polynomial P) := fun j => by simp
 
+omit [IsUltrametricDist P] in
 lemma coeffsNormLeOneDegreeLe_C {c : P} (hc : ‖c‖ ≤ 1) (n : ℕ) : CoeffsNormLeOneDegreeLe n (Polynomial.C c) := fun j => by
   rw [coeff_C]; split_ifs with h
   · exact ⟨hc, fun hj => by omega⟩
   · simp
 
+omit [IsUltrametricDist P] in
 lemma coeffsNormLeOneDegreeLe_X : CoeffsNormLeOneDegreeLe 1 (X : Polynomial P) := fun j => by
   rw [coeff_X]; split_ifs with h
   · subst h; simp

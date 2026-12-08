@@ -14,6 +14,7 @@ def IsIsometricSubstitution (W : Fin j → Desingularization.NonarchimedeanAnaly
 section
 variable {a : Fin j} {π : P} {σ : G.E →+* G.E}
 
+omit [CharP P p] in
 lemma isBdd_artinSchreierSubst (m : Fin j) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (artinSchreierSubst p a π m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := by
   unfold artinSchreierSubst
   split_ifs

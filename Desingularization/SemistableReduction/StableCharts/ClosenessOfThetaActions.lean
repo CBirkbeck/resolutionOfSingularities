@@ -14,6 +14,7 @@ variable {k Ω : Type u} [Field k] [NormedField Ω] [IsUltrametricDist Ω] [Alge
 namespace ChartTowerData
 variable {S : ProductChartAtlas K a} {TH : ThetaPushAxioms k Ω p K a FF Θ Θi} {Lt : ExtendedLetters K a FF ℓA Θ Θi} (D : ChartTowerData S TH Lt)
 
+omit [Desingularization.PerfectBaseField k] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem pointRingHom_mem_extendablePoints {Q : productChartRing D.baseChart a →ₐ[k] Ω} {l : ℕ} (hQ : Q ∈ D.extendablePoints l) {L : ℕ} (hL : L + 1 = 5 * l) :
     pointRingHom D.baseIdentification Q ∈ S.𝒜.extendablePoints Ω (D.j 0) (D.j (L + 1)) := by
   have hQ' := hQ

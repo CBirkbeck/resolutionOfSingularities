@@ -7,6 +7,7 @@ universe u
 
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem ne_zero_of_spanIn_eq {π : IdealSheaf k K} {R : Subalgebra k K} (C : LogCoordinates R (π R)) {g : K}
     (hg : π R = spanIn R {g}) : g ≠ 0 := by
   intro h0

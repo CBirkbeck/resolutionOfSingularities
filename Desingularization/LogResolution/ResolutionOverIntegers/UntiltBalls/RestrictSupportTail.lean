@@ -94,6 +94,7 @@ noncomputable def tailDiv {n : ℕ} (ρ s : O) (N : ℕ) (F : MvPowerSeries (Fin
   fun I => if totalDegree I < N then 0 else
     WittVector.teichmuller p s * WittVector.teichmuller p ρ ^ (totalDegree I - N) * coeff I F
 
+omit [CharP O p] [PerfectRing O p] in
 theorem coeff_tailDiv {n : ℕ} (ρ s : O) (N : ℕ) (F : MvPowerSeries (Fin n) (WittVector p O))
     (I : Fin n →₀ ℕ) :
     coeff I (tailDiv ρ s N F) =

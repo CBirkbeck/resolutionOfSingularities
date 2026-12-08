@@ -72,6 +72,7 @@ private noncomputable def integerSubalgebra : Subalgebra κ Ω :=
       have h := hle ⟨algebraMap κ l c, C.S.algebraMap_mem c⟩
       exact (Valuation.mem_integer_iff _ _).2 h }
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 private lemma mem_valuationSubring_iff {x : Ω} : x ∈ integerSubalgebra C ↔ w x ≤ 1 := Valuation.mem_integer_iff _ _
 
 theorem valuation_le_one_of_mem_adjoinSubalgebra (hU : w U ≤ 1) : ∀ x ∈ adjoinSubalgebra p w C U, w x ≤ 1 := by
@@ -104,6 +105,7 @@ private def centerSubring : Subring Ω where
     rintro _ ⟨g, hg, h, hh, hw, rfl⟩
     exact ⟨-g, neg_mem hg, h, hh, hw, (neg_div _ _).symm⟩
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem mem_centerLocalization_iff (_hU : w U ≤ 1) (f : Ω) :
     f ∈ centerLocalization p w C U ↔ ∃ g ∈ adjoinSubalgebra p w C U, ∃ h ∈ adjoinSubalgebra p w C U, w h = 1 ∧ f = g / h := by
   constructor
@@ -175,6 +177,7 @@ variable {p : ℕ} [Fact p.Prime] {Ω : Type u} [Field Ω] [CharP Ω p] {w : Val
 private noncomputable def polynomialEvalRingHom (C : CoordinateChart p w κ l) (U : Ω) : Polynomial C.S →+* Ω :=
   Polynomial.eval₂RingHom ((algebraMap l Ω).comp (algebraMap C.S l)) U
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 private lemma evalRange_subset_adjoinSubalgebra (U : Ω) : ((polynomialEvalRingHom C U).range : Set Ω) ⊆ (adjoinSubalgebra p w C U : Set Ω) := by
   rintro _ ⟨P, rfl⟩
   simp only [polynomialEvalRingHom, Polynomial.coe_eval₂RingHom]
@@ -184,6 +187,7 @@ private lemma evalRange_subset_adjoinSubalgebra (U : Ω) : ((polynomialEvalRingH
     exact Subalgebra.mem_map.2 ⟨_, (P.coeff i).2, rfl⟩
   · exact (le_sup_right : Algebra.adjoin κ {U} ≤ adjoinSubalgebra p w C U) (Algebra.subset_adjoin rfl)
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 private lemma adjoinSubalgebra_subset_range (U : Ω) : (adjoinSubalgebra p w C U : Set Ω) ⊆ ((polynomialEvalRingHom C U).range : Set Ω) := by
   let T : Subalgebra κ Ω :=
     { (polynomialEvalRingHom C U).range with
@@ -254,6 +258,7 @@ def pCombinations (R : Subring Ω) {ι : Type} [Fintype ι] [DecidableEq ι] (t 
 
 variable (R : Subring Ω) {ι : Type} [Fintype ι] [DecidableEq ι] (t : ι → Ω)
 
+omit [CharP Ω p] in
 theorem pMonomial_mul_pow_mem_pCombinations (I : ι → Fin p) {c : Ω} (hc : c ∈ R) : pMonomial p t I * c ^ p ∈ pCombinations (p := p) R t := by
   classical
   refine ⟨fun J => if J = I then c else 0, fun J => by dsimp only; split_ifs <;> simp [hc], ?_⟩
@@ -262,6 +267,7 @@ theorem pMonomial_mul_pow_mem_pCombinations (I : ι → Fin p) {c : Ω} (hc : c 
   · intro J _ hJ; simp [hJ, zero_pow hp.out.ne_zero]
   · simp
 
+omit [CharP Ω p] in
 theorem zero_mem_pCombinations : (0 : Ω) ∈ pCombinations (p := p) R t :=
   ⟨0, fun _ => R.zero_mem, by simp [zero_pow hp.out.ne_zero]⟩
 
@@ -376,6 +382,7 @@ namespace Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRe
 variable {p : ℕ} [Fact p.Prime] {Ω : Type u} [Field Ω] [CharP Ω p] {w : Valuation Ω ℝ≥0}
   {κ : Subfield Ω} {l : IntermediateField κ Ω} (C : CoordinateChart p w κ l) {U : Ω}
 
+omit [CharP Ω p] in
 theorem mem_maximalIdeal_pow_of_valuation_lt [hloc : IsLocalRing (centerLocalization p w C U)]
     (hmax : ∀ f : centerLocalization p w C U, w (f : Ω) ≤ 1 ∧ (f ∈ IsLocalRing.maximalIdeal (centerLocalization p w C U) ↔ w (f : Ω) < 1))
     (hspan : PBasisAndFrobeniusFiniteness.PSpansWithin p (centerLocalization p w C U : Set Ω) (consCoords p w C U))
@@ -465,6 +472,7 @@ open Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness D
 variable {p : ℕ} [Fact p.Prime] {Ω : Type u} [Field Ω] [CharP Ω p] {w : Valuation Ω ℝ≥0} {κ : Subfield Ω}
   {l : IntermediateField κ Ω} (C : CoordinateChart p w κ l) {U : Ω}
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem adjoinSubalgebra_le_sup_adjoin : adjoinSubalgebra p w C U ≤ (l ⊔ κ⟮U⟯ : IntermediateField κ Ω).toSubalgebra := by
   refine sup_le ?_ ?_
   · intro x hx
@@ -557,6 +565,7 @@ namespace Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRe
 variable {p : ℕ} [Fact p.Prime] {Ω : Type u} [Field Ω] [CharP Ω p] {w : Valuation Ω ℝ≥0}
   {κ : Subfield Ω} {l : IntermediateField κ Ω} (C : CoordinateChart p w κ l) {U : Ω}
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem mem_centerLocalization_of_mem_adjoinSubalgebra : ∀ x ∈ adjoinSubalgebra p w C U, x ∈ centerLocalization p w C U := fun x hx =>
   Subring.subset_closure ⟨x, hx, 1, Subalgebra.one_mem _, map_one w, (div_one x).symm⟩
 

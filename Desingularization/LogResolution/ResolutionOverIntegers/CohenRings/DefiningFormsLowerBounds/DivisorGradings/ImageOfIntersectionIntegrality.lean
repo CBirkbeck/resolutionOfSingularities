@@ -129,6 +129,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     exact mul_mem (iha _) (ihb _)
 end
 
+omit [IsDomain Λ] [IsNoetherianRing Λ] [CharZero Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.normalizedStrictTransformEqBlowup.isUnitIn_of_one_mem_spanIn {V : PointSpace Λ L} (hV : IsNormalVariety V) {J : IdealSheaf Λ L} (hJ : IsCoherentIdeal V J) (hξV : ξ ∈ V)
     (h1 : (1 : L) ∈ spanIn ξ (J ξ)) {R0 : Subalgebra Λ L} (hR0 : R0 ∈ V) (hle : R0 ≤ ξ) {j0 : L}
     (hj0 : j0 ∈ J R0) (hne : j0 ≠ 0) (hdiv : ∀ f ∈ J R0, f / j0 ∈ ξ) : IsUnitIn ξ j0 := by

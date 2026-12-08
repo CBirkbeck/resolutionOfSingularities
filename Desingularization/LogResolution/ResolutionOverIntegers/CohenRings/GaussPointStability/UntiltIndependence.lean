@@ -50,6 +50,7 @@ structure StandingHypotheses [IsLocalRing k] (V : PerfectCompleteValuation p O) 
 variable [IsLocalRing k] {κ : Type u} [Field κ] [CharP κ p] {red : k →+* κ} {e : ℕ} {s : Fin e → k} {φ : k →+* k}
 variable {F₀ : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.InvertibleBoundaryVariety k K 0 p t} {N : ℕ} {l : ℕ} {X' : FrameOverBase F₀.toEquivariantBoundaryVariety l K'}
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] [IsLocalRing k] in
 theorem supOpenMoves_nonneg (P : UntiltPoint V k K' t) (x : K') : 0 ≤ GaussPoint.supOpenMoves V N X' P x := by
   unfold GaussPoint.supOpenMoves
   exact Real.sSup_nonneg (by rintro t ⟨Q, -, rfl⟩; exact seminorm_nonneg Q x)
@@ -141,6 +142,7 @@ theorem supOpenMoves_eq_of_mul_isUnitIn (H : IndependenceHypotheses k) (C : Stan
   · rintro ⟨Q, hQ, rfl⟩; exact ⟨Q, hQ, key Q hQ⟩
   · rintro ⟨Q, hQ, rfl⟩; exact ⟨Q, hQ, (key Q hQ).symm⟩
 
+omit [IsLocalRing k] in
 theorem seminorm_sum_le (hCy : UntiltFieldIsValued V) (Q : UntiltPoint V k K' t) {ι : Type*} (S : Finset ι) (f : ι → K')
     (hs : ∀ d ∈ S, f d ∈ Q.R) {r : ℝ} (ht : 0 ≤ r) (h : ∀ d ∈ S, Q.seminorm (f d) ≤ r) : Q.seminorm (∑ d ∈ S, f d) ≤ r := by
   obtain ⟨w, hw⟩ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.untiltPointHasSeminorm k t K' p O V hCy Q

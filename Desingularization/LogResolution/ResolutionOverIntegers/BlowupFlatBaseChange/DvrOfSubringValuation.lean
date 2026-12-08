@@ -20,6 +20,7 @@ def subringValuationLEIdeal (hv : ∀ c : C, v (c : K) ≤ 1) (γ : Γ₀) : Ide
 
 variable {C v}
 
+omit [IsNoetherianRing ↥C] in
 theorem mem_subringValuationLEIdeal_iff (hv : ∀ c : C, v (c : K) ≤ 1) {γ : Γ₀} {c : C} :
     c ∈ subringValuationLEIdeal C v hv γ ↔ v (c : K) ≤ γ := Iff.rfl
 

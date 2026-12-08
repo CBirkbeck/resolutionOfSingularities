@@ -30,6 +30,7 @@ lemma IsJointlyGeneric.comp_of_injective (fS : (AlgebraicIndependent.matroid L �
     (hf : Function.Injective f) : IsJointlyGeneric L S (fun j => β (f j)) :=
   IsGenericTuple.comp fS hβ (f := Prod.map f id) (hf.prodMap Function.injective_id)
 
+omit [Field κ] [IsAlgClosed κ] in
 lemma range_cons_uncurry {m : ℕ} (a : Fin N → κ) (b : Fin m → Fin N → κ) :
     range (fun x : Fin (m + 1) × Fin N => (Fin.cons a b : Fin (m + 1) → Fin N → κ) x.1 x.2) =
       range a ∪ range (fun x : Fin m × Fin N => b x.1 x.2) := by
@@ -56,6 +57,7 @@ lemma isGenericTuple_and_isJointlyGeneric_of_cons (fS : (AlgebraicIndependent.ma
     (h : IsJointlyGeneric L S (Fin.cons a b : Fin (m + 1) → Fin N → κ)) : IsGenericTuple L S a ∧ IsJointlyGeneric L (S ∪ range a) b :=
   isGenericTuple_and_of_union_range fS (range_cons_uncurry a b) (card_fin_succ_prod m) h
 
+omit [IsAlgClosed κ] in
 lemma isRkFinite_range_family {m : ℕ} (β : Fin m → Fin N → κ) :
     (AlgebraicIndependent.matroid L κ).IsRkFinite
       (range fun x : Fin m × Fin N => β x.1 x.2) := isRkFinite_range_of_finite _
@@ -93,7 +95,7 @@ lemma isConnected_range_wordProductHom {m : ℕ} {β : Fin m → Fin N → κ} (
   refine isConnected_range hinf (isRkFinite_range_family β) _ fun σ hσ x => ?_
   exact (wordProduct_smul_of_mem_fixingSubgroup H hU hσ x.toAdd).symm
 
-omit hinf H in
+omit hinf H [Field κ] [IsAlgClosed κ] in
 lemma wordProduct_mem {m : ℕ} {β : Fin m → Fin N → κ} {K : Subgroup G} (hK : ∀ j s, h (β j) s ∈ K)
     (z : Fin m → κ) : wordProduct h β z ∈ K := by
   unfold wordProduct valueWord

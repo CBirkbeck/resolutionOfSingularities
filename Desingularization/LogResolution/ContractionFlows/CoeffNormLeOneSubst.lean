@@ -7,6 +7,7 @@ namespace Desingularization.LogResolution.ArtinSchreierFlows.CoefficientNormSubs
 
 variable {σ τ : Type} {P : Type u} [NormedField P] [IsUltrametricDist P]
 
+omit [IsUltrametricDist P] in
 lemma coeffNormLeOne_one : CoeffNormLeOne (1 : MvPowerSeries σ P) := by
   classical
   intro I

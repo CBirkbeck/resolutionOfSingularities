@@ -53,6 +53,7 @@ lemma isGaussBounded_multiset_prod (u : Ω) (m : Multiset Ω) (f : Ω → Polyno
     exact isGaussBounded_mul w (h a (Multiset.mem_cons_self _ _))
       (ih fun τ hτ => h τ (Multiset.mem_cons_of_mem hτ))
 
+omit [Field Ω] in
 lemma multiset_prod_map_le_pow_card_mul_prod_map (m : Multiset Ω) (f g : Ω → ℝ≥0) (η₁ : ℝ≥0) (h : ∀ τ ∈ m, f τ ≤ η₁ * g τ) :
     (m.map f).prod ≤ η₁ ^ Multiset.card m * (m.map g).prod := by
   induction m using Multiset.induction_on with

@@ -117,6 +117,7 @@ theorem exists_polynomial_norm_eval_aeval_eq_one {k : Type*} [Field k] [Algebra 
   have : (fun i => Polynomial.aeval ω (g i)) = c := funext hg
   rw [this]; exact hS j hj
 
+omit [IsUltrametricDist F] in
 theorem norm_algebraMap_le_one {k : Type*} [Field k] [Algebra k F]
     (htriv : ∀ c : k, c ≠ 0 → ‖algebraMap k F c‖ = 1) (c : k) : ‖algebraMap k F c‖ ≤ 1 := by
   by_cases hc : c = 0

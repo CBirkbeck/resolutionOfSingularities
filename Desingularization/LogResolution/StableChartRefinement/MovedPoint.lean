@@ -15,6 +15,7 @@ noncomputable def movedPoint (f : C.R) : Ω := ∑' e, π (scaledFlowCoeff A C z
 theorem summable_scaledFlowCoeff_mul_pow_of_isInUnitBall (hπ : IsInUnitBall (normValuation Ω) C.R C.x π) (hc : ‖c‖ < 1) (f : C.R) : Summable (fun e => π (scaledFlowCoeff A C z hα e f) * c ^ e) :=
   summable_mul_pow_of_norm_le_one _ (fun _ => norm_le_one_of_isInUnitBall C hπ _) hc
 
+omit [CompleteSpace Ω] in
 theorem movedPoint_eq_of_scaledFlowCoeff_eq_zero (f : C.R) (h : ∀ e, e ≠ 0 → scaledFlowCoeff A C z hα e f = 0) :
     movedPoint A C z hα (π := π) (c := c) f = π f := by
   unfold movedPoint

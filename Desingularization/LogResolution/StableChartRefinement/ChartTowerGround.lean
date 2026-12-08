@@ -13,6 +13,7 @@ theorem isGaussTuple_of_le {L L' : IntermediateField k Ω} (h : L' ≤ L) {N : �
   have := hG.2 (MvPolynomial.map (inclusion h : L' →+* L) P) d
   rwa [MvPolynomial.coeff_map, MvPolynomial.eval₂_map] at this
 
+omit [IsUltrametricDist Ω] in
 theorem fieldRange_adjoinTuple {E : IntermediateField k Ω} {m : ℕ} {b : Fin m → Ω} (Q : E →ₐ[k] Ω) (Qb : adjoinTuple E b →ₐ[k] Ω)
     (h1 : ∀ (f : E) (f' : adjoinTuple E b), (f : Ω) = f' → Qb f' = Q f) (h2 : ∀ i (f' : adjoinTuple E b), (f' : Ω) = b i → Qb f' = b i) :
     Qb.fieldRange = adjoinTuple Q.fieldRange b := by

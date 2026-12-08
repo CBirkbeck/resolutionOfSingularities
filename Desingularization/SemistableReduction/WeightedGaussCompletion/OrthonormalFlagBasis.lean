@@ -28,8 +28,10 @@ theorem basis_mem (i : Fin N) : W.w i ∈ S.compositumClosureAdjoinRoot := by
   exact Subfield.sum_mem _ fun l _ => Subfield.mul_mem _ (S.perfectSubfield_le_compositumClosureAdjoinRoot (W.aP i l))
     (S.compositum_le_compositumClosureAdjoinRoot (S.imageSubfield_le_compositum (W.hL l)))
 
+omit [IsUltrametricDist K] [CompleteSpace K] in
 theorem norm_basis_le_one (i : Fin N) : ‖W.w i‖ ≤ 1 := (W.norm1 i).le
 
+omit [IsUltrametricDist K] [CompleteSpace K] in
 theorem exists_sum_of_mem_span_image (T : Set (Fin N)) {v : K} (hv : v ∈ Submodule.span S.P (W.w '' T)) :
     ∃ e : Fin N → S.P, (∀ k, k ∉ T → e k = 0) ∧ v = ∑ k, (e k : K) * W.w k := by
   classical

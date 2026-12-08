@@ -69,6 +69,7 @@ theorem exists_best_approximation {K₀ : Subfield Ω} (hK : Desingularization.A
     rw [this, pi_norm_const]
   rw [← key, ← key]; exact hc c'
 
+omit [IsUltrametricDist Ω] in
 theorem smul_eq_coe_mul {K₀ : Subfield Ω} (c : K₀) (x : Ω) : c • x = (c : Ω) * x := rfl
 
 end StableFields

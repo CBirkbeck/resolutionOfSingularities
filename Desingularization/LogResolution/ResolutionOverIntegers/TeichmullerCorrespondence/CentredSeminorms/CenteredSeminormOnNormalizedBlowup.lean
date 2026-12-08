@@ -6,6 +6,7 @@ universe u
 section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem isCentredAt_of_dominates {w : LocalSeminorm k K} {R S : Subalgebra k K} (hS : w.IsCentredAt S) (h : Dominates S R) : w.IsCentredAt R := by
   refine ⟨h.1.trans hS.1, fun f hf => ⟨(hS.2 f (h.1 hf)).1, ?_⟩⟩
   rw [(hS.2 f (h.1 hf)).2]

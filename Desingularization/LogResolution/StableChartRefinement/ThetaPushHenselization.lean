@@ -125,6 +125,7 @@ noncomputable def toFieldRange (P : K →ₐ[k] Ω) : K →ₐ[k] P.fieldRange :
   (Subalgebra.inclusion (le_of_eq (AlgHom.fieldRange_toSubalgebra P).symm)).comp
     (AlgEquiv.ofInjectiveField P : K →ₐ[k] P.range)
 
+omit [IsUltrametricDist Ω] in
 theorem coe_toFieldRange (P : K →ₐ[k] Ω) (f : K) : ((toFieldRange P f : P.fieldRange) : Ω) = P f := rfl
 
 theorem algHom_ext_of_eq_on_centerSubring (C : ValuationChart (normValuation Ω) K) (φ ψ : K →ₐ[k] Ω) (h : ∀ b : centerSubring C, φ b = ψ b) : φ = ψ := by

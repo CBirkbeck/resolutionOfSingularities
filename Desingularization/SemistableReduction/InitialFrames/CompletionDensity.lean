@@ -20,6 +20,7 @@ lemma norm_pow_le_norm_sumMonomialPowCompletion_toCompletion {u : τ → N} (hu 
   rw [hJ] at h
   exact h
 
+omit [DecidableEq σ] in
 lemma fractionFieldToCompletion_algebraMap (f : boundedSeriesSubring σ N) : fractionFieldToCompletion σ N (algebraMap (boundedSeriesSubring σ N) (BoundedSeriesFractionField σ N) f) = toCompletion σ N f := rfl
 
 lemma norm_pow_le_norm_sumMonomialPowCompletion_fractionField {u : τ → N} (hu : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p u) (x : (τ ⊕ σ → Fin p) → BoundedSeriesFractionField σ N)
@@ -38,6 +39,7 @@ lemma norm_pow_le_norm_sumMonomialPowCompletion_fractionField {u : τ → N} (hu
   rw [sumMonomialPowCompletion_mul_right, norm_mul, norm_mul, norm_pow, mul_pow]
   exact mul_le_mul_of_nonneg_right (norm_pow_le_norm_sumMonomialPowCompletion_toCompletion hu y J) (pow_nonneg (norm_nonneg _) _)
 
+omit [DecidableEq σ] in
 lemma denseRange_fractionFieldToCompletion : DenseRange (fractionFieldToCompletion σ N) := by
   have : Set.range (fractionFieldToCompletion σ N) = Set.range ((↑) : WithAbs (supAbsoluteValue σ N) → CompletedField σ N) := by
     ext z; constructor
@@ -46,6 +48,7 @@ lemma denseRange_fractionFieldToCompletion : DenseRange (fractionFieldToCompleti
   show Dense (Set.range _)
   rw [this]; exact UniformSpace.Completion.denseRange_coe
 
+omit [CharP N p] in
 lemma continuous_sumMonomialPowCompletion (u : τ → N) : Continuous (sumMonomialPowCompletion σ N p u) := by
   unfold sumMonomialPowCompletion
   exact continuous_finsetSum _ fun I _ => continuous_const.mul ((continuous_apply I).pow p)
@@ -63,6 +66,7 @@ lemma sumMonomialPowCompletion_sub (u : τ → N) (a b : (τ ⊕ σ → Fin p) �
   have := charP_completedField (σ := σ) (N := N) (p := p)
   simp only [sumMonomialPowCompletion, Pi.sub_apply, sub_pow_char, mul_sub, Finset.sum_sub_distrib]
 
+omit [CharP N p] in
 lemma sumMonomialPowCompletion_zero (u : τ → N) : sumMonomialPowCompletion σ N p u 0 = 0 := by
   simp [sumMonomialPowCompletion, zero_pow hp.out.ne_zero]
 

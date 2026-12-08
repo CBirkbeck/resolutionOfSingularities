@@ -9,6 +9,7 @@ open Desingularization.SemistableReduction.LocalMonomialization
 namespace AdjoinTupleMonomialSum
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 
+omit [IsUltrametricDist Ω] in
 theorem adjoinTuple_singleton_eq_sup_adjoin (K : IntermediateField k Ω) (u : Ω) : adjoinTuple K ![u] = K ⊔ k⟮u⟯ := by
   simp only [adjoinTuple, Matrix.range_cons, Matrix.range_empty, Set.union_empty]
 
@@ -17,6 +18,7 @@ theorem coeff_sum_monomial {σ R : Type*} [CommSemiring R] (S : Finset (σ →�
   classical
   rw [MvPolynomial.coeff_sum]; simp [MvPolynomial.coeff_monomial, hd]
 
+omit [IsUltrametricDist Ω] in
 theorem eval₂_sum_monomial {N : ℕ} {F : IntermediateField k Ω} (a : Fin N → Ω) (S : Finset (Fin N →₀ ℕ))
     (c : (Fin N →₀ ℕ) → F) :
     MvPolynomial.eval₂ (F.val : F →+* Ω) a (∑ e ∈ S, MvPolynomial.monomial e (c e)) =
@@ -26,6 +28,7 @@ theorem eval₂_sum_monomial {N : ℕ} {F : IntermediateField k Ω} (a : Fin N �
   rw [MvPolynomial.eval₂_monomial, Finsupp.prod_fintype _ _ (fun _ => pow_zero _)]
   rfl
 
+omit [IsUltrametricDist Ω] in
 theorem sum_mul_prod_pow_mem_adjoinTuple (K : IntermediateField k Ω) {N : ℕ} (a : Fin N → Ω) (S : Finset (Fin N →₀ ℕ))
     (c : (Fin N →₀ ℕ) → K) : (∑ e ∈ S, (c e : Ω) * ∏ i, a i ^ e i) ∈ adjoinTuple K a := by
   refine sum_mem fun e _ => mul_mem ((le_sup_left : K ≤ adjoinTuple K a) (c e).2) (prod_mem fun i _ => pow_mem ?_ _)

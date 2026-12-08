@@ -242,6 +242,7 @@ noncomputable def reductionHom : integralRestrictedSeries σ E →+* MvPolynomia
 
 lemma reductionHom_apply (f : integralRestrictedSeries σ E) : reductionHom f = reduction (f : MvPowerSeries σ E) := rfl
 
+omit [IsUltrametricDist E] in
 lemma isRestricted_coe (G : MvPolynomial σ E) : Desingularization.NonarchimedeanAnalysis.IsRestricted (G : MvPowerSeries σ E) := by
   intro δ hδ
   apply (G.support.finite_toSet).subset
@@ -310,6 +311,7 @@ lemma residueFieldMap_residueOrZero (x : E) : residueFieldMap i hi (residueOrZer
     exact Ideal.Quotient.lift_mk _ _ _
   · rw [residueOrZero_of_not_norm_le_one hx, map_zero, residueOrZero_of_not_norm_le_one (by rwa [hi])]
 
+omit [IsUltrametricDist E] [IsUltrametricDist F] in
 lemma isRestricted_map {σ : Type} {f : MvPowerSeries σ E} (hf : Desingularization.NonarchimedeanAnalysis.IsRestricted f) : Desingularization.NonarchimedeanAnalysis.IsRestricted (map i f) :=
   fun δ hδ => by simpa [coeff_map, hi] using hf δ hδ
 

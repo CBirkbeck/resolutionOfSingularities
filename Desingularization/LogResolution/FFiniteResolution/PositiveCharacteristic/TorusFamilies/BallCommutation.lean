@@ -9,6 +9,7 @@ universe u
 
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem ballsCommute_of_powerSeriesHomExtensionLaws (hA : PowerSeriesMapProperties k) (hB : PowerSeriesHomExtensionLaws k) : CommutesWithBall k := by
   intro K _ _ σ σ' ι _ _ R₀ R τ q x ε v T hτ hq hR₀ hsep htr hqv hTR hT0 hqR hx hv hTs
   classical

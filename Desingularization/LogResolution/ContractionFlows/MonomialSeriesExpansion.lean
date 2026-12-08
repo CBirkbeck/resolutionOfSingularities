@@ -10,6 +10,7 @@ open PowerSeries
 section
 variable {A : Type u} [NormedField A] [IsUltrametricDist A]
 
+omit [IsUltrametricDist A] in
 lemma mvPowerSeries_coeff_eq_coeff (f : PowerSeries A) (I : Unit →₀ ℕ) : MvPowerSeries.coeff I f = coeff (I ()) f := by
   rw [coeff_def rfl]
 
@@ -26,6 +27,7 @@ lemma hasBoundedCoeffs_of_norm_coeff_le {f : PowerSeries A} {C : ℝ} (h : ∀ n
 
 variable {p : ℕ} [hp : Fact p.Prime] [CharP A p]
 
+omit [IsUltrametricDist A] in
 lemma coeff_pow_char (f : PowerSeries A) (n : ℕ) :
     coeff n (f ^ p) = if p ∣ n then coeff (n / p) f ^ p else 0 := by
   have h1 : n < n + 1 := Nat.lt_succ_self n
@@ -46,6 +48,7 @@ noncomputable def monomialSeries (z : σ → A) (I : σ ⊕ Fin 1 → Fin p) : P
 
 def extendIndex (I₁ : σ → Fin p) (e : Fin p) : σ ⊕ Fin 1 → Fin p := Sum.elim I₁ fun _ => e
 
+omit [Fintype σ] [DecidableEq σ] in
 lemma extendIndex_inl_inr (I : σ ⊕ Fin 1 → Fin p) : extendIndex (fun i => I (Sum.inl i)) (I (Sum.inr 0)) = I := by
   funext m
   rcases m with i | a
@@ -90,6 +93,7 @@ section
 variable {A : Type u} [NormedField A] [IsUltrametricDist A] {p : ℕ} [hp : Fact p.Prime] [CharP A p]
   {σ : Type} [Fintype σ] [DecidableEq σ]
 
+omit [CharP A p] [DecidableEq σ] in
 lemma hasBoundedCoeffs_monomialSeries (z : σ → A) (I : σ ⊕ Fin 1 → Fin p) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (monomialSeries z I) :=
   Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_mul (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_C _) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_pow (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X _) _)
 

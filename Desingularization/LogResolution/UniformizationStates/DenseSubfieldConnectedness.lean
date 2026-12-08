@@ -10,6 +10,7 @@ variable {C N N₂ N' : Type u} [NormedField C] [NormedField N] [NormedField N�
   [IsUltrametricDist N] [IsUltrametricDist N₂] [IsUltrametricDist N']
   [NormedAlgebra C N] [NormedAlgebra C N₂] [NormedAlgebra C N']
 
+omit [IsUltrametricDist N] [IsUltrametricDist N₂] [IsUltrametricDist N'] in
 theorem exists_tensorMapLeft_sub_le_of_dense (f : N →ₐ[C] N₂) (hd : ∀ l : N₂, ∀ ε : ℝ, 0 < ε → ∃ k : N, ‖l - f k‖ < ε)
     (z : N₂ ⊗[C] N') {ε : ℝ} (hε : 0 < ε) :
     ∃ z' : N ⊗[C] N', ∀ y ∈ tensorSpectrum C N₂ N', y (z - tensorMapLeft f z') ≤ ε := by

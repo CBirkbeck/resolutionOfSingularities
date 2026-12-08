@@ -23,6 +23,7 @@ theorem isHomogeneous_laurentChart {B' : Subalgebra Λ K₁} {x' : Fin r → K�
     (h : IsLocalEquationChart F₁.G (spec A₁) (pullback F₁.X F₁.π) E α B' x') : G₂.IsHomogeneous (laurentChart B' (torusFiberCoords x' lam)) :=
   Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ExistsTorsorWithMonomialBoundaryNoetherian.isHomogeneous_laurentChart c.hg (isHomogeneous_mapToExtensionField c.hg c.g1 h.2.1) (exists_torusFiberCoords_mem_piece c.g1 c.g2 (fun i => (h.2.2.2.1 i).2.2))
 
+omit [FaithfulSMul Λ K₁] in
 theorem pullback_monomialIdeal_eq_spanIn {R : Subalgebra Λ K₂} (hR : R ∈ spec AA₀) :
     pullback (spec AA₀) (monomialIdeal lam α) R = spanIn R {∏ i, lam i ^ α i} :=
   pullback_eq_spanIn c.hv (c.hv.spec_var c.aa) _ hR (c.hb.spec_iff.1 hR).1 rfl

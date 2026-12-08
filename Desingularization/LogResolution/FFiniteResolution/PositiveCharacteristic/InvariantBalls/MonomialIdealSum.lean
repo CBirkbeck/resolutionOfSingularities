@@ -14,6 +14,7 @@ variable {A B : LocalizedFrame k} (i : A.K →ₐ[k] B.K) {ι : Type} [Fintype �
 
 def monomial (d : ι → ℕ) : B.K := ∏ b, v b ^ d b
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem spanIn_image_mul_monomial_eq_mulIdeal (R : Subalgebra k B.K) (a : ι → ℕ) :
     spanIn R ((fun g => g * monomial v a) '' pullbackIdeal i A.space (J a) R) = mulIdeal (pullbackIdeal i A.space (J a)) (principalIdeal (monomial v a)) R := by
   apply Set.Subset.antisymm

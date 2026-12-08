@@ -14,6 +14,7 @@ variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDis
 
 namespace NormOneMultiplier
 
+omit [IsUltrametricDist Ω] in
 theorem essFiniteType_adjoinTuple {K : IntermediateField k Ω} (hK : Algebra.EssFiniteType k K) {N : ℕ} (a : Fin N → Ω) :
     Algebra.EssFiniteType k (adjoinTuple K a) :=
   essFiniteType_iff.2 (fg_sup (essFiniteType_iff.1 hK) (fg_adjoin_of_finite (Set.finite_range a)))

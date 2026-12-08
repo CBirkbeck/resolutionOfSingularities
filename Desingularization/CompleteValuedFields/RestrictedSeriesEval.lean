@@ -13,6 +13,7 @@ variable {K : Type*} [NormedField K] [IsUltrametricDist K] {j : ℕ}
 
 noncomputable def monomialEval (a : Fin j → K) (I : Fin j →₀ ℕ) : K := I.prod fun m e => a m ^ e
 
+omit [IsUltrametricDist K] in
 theorem evalTsum_eq_tsum (a : Fin j → K) (F : MvPowerSeries (Fin j) K) :
     evalTsum a F = ∑' I, coeff I F * monomialEval a I := rfl
 

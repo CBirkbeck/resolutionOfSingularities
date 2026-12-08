@@ -51,6 +51,7 @@ theorem mem_iff_forall_toFun_le_one [IsNoetherianRing k] {R : Subalgebra k K} {f
 def toValuationSubring (O : Subalgebra k K) (hO : IsValuationSubalgebra O) : ValuationSubring K :=
   { O.toSubring with mem_or_inv_mem' := hO }
 
+omit [FaithfulSMul k K] in
 theorem valuation_lt_one_of_mem_nonUnitsIn {O : Subalgebra k K} (hO : IsValuationSubalgebra O) {x : K} (h : x ∈ nonUnitsIn O) :
     (toValuationSubring O hO).valuation x < 1 := by
   by_cases hx : x = 0

@@ -12,6 +12,7 @@ variable {p : ℕ} [hp : Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [Pe
 theorem isDistinguished_natCast (V : PerfectCompleteValuation p O) : IsDistinguished V (p : WittVector p O) :=
   ⟨0, 1, by simp, isUnit_one, by rw [WittVector.teichmuller_zero, mul_one, zero_add]⟩
 
+omit [CharP O p] [PerfectRing O p] in
 theorem constantCoeff_teichmuller (a : O) : WittVector.constantCoeff (WittVector.teichmuller p a) = a :=
   WittVector.teichmuller_coeff_zero p a
 

@@ -13,6 +13,7 @@ theorem subset_radicalIn_of_mem_boundaryMonoid {π J : IdealSheaf Λ K} {R : Sub
   obtain ⟨hfR, n, hn⟩ := hm.2.2 hf
   exact ⟨hfR, n, CoherentIdeal.spanIn_mono (Set.singleton_subset_iff.2 hg) hn⟩
 
+omit [FaithfulSMul Λ K] in
 theorem exists_dominates_of_mem_normalizedBlowup {W : PointSpace Λ K} {J : IdealSheaf Λ K} {S : Subalgebra Λ K} (h : S ∈ normalizedBlowup W J) :
     ∃ R ∈ W, Dominates S R := by
   obtain ⟨R, hR, _, _, _, _, _, _, hd⟩ := h

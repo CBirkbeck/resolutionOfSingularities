@@ -10,15 +10,18 @@ section
 variable {P Q : Type u} [NormedField P] [IsUltrametricDist P] [NormedField Q] [IsUltrametricDist Q]
   {j d p : ℕ}
 
+omit [IsUltrametricDist P] in
 lemma isBdd_monomial (I : Fin j →₀ ℕ) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (monomial I 1 : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := ⟨1, fun K => by
   classical
   rw [coeff_monomial]; split_ifs <;> simp⟩
 
+omit [IsUltrametricDist P] in
 lemma supN_monomial_le (I : Fin j →₀ ℕ) : Desingularization.NonarchimedeanAnalysis.supNorm (monomial I 1 : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) ≤ 1 :=
   Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le zero_le_one fun K => by
     classical
     rw [coeff_monomial]; split_ifs <;> simp
 
+omit [IsUltrametricDist P] [IsUltrametricDist Q] in
 lemma sum_subst_map_eq_C_mul_map (i : P →+* Q) {w : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hw0 : ∀ m, constantCoeff (w m) = 0)
     {bas : Fin d → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (c : Fin d → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (a : Q) :
     ∑ k, subst (fun m => map i (w m)) (C a * map i (c k)) * map i (bas k) =

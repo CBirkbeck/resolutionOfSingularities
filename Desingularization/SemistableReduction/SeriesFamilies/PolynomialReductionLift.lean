@@ -16,6 +16,7 @@ theorem reduction_pairMonomial {ρ D : ℕ} {F G : Fin ρ → MvPowerSeries σ K
   refine Finset.prod_congr rfl fun i _ => ?_
   rw [reduction_mul z (hasCoeffsIn_pow z (hF i) _) (hasCoeffsIn_pow z (hG i) _), reduction_pow z (hF i), reduction_pow z (hG i)]
 
+omit [IsLocalRing ↥z] in
 theorem hasCoeffsIn_pairMonomial {ρ D : ℕ} {F G : Fin ρ → MvPowerSeries σ K} (hF : ∀ i, HasCoeffsIn (z : Set K) (F i))
     (hG : ∀ i, HasCoeffsIn (z : Set K) (G i)) (α : Fin ρ →₀ ℕ) : HasCoeffsIn (z : Set K) (pairMonomial D F G α) :=
   hasCoeffsIn_prod z _ _ fun i _ => hasCoeffsIn_mul z (hasCoeffsIn_pow z (hF i) _) (hasCoeffsIn_pow z (hG i) _)

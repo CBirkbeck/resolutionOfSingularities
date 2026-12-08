@@ -29,6 +29,7 @@ theorem pullback_subset_of_dominates (W : PointSpace k K) (J : IdealSheaf k K) {
     exact ⟨Rx, hRx, ⟨hdx.1.trans hd.1, fun y hy => hd.2 (hdx.2 hy)⟩, hg⟩
   exact Submodule.span_mono (R := R) hsub this
 
+omit [FaithfulSMul k K] in
 theorem idealMul_eq_spanIn_mul_of_eq_spanIn (I J : IdealSheaf k K) (R : Subalgebra k K) (a t : K) (hI : I R = spanIn R {a})
     (hJ : J R = spanIn R {t}) : idealMul I J R = spanIn R {a * t} := by
   unfold idealMul
@@ -49,6 +50,7 @@ end
 
 variable {p : Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.CohenPowerSeriesBase.{u}} [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] {K : Type u} [Field K] [Algebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K] [FaithfulSMul (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K]
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) K] in
 theorem le_localizationAt (B : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K) (P : Ideal B) : B ≤ localizationAt B P :=
   fun _ hx => Algebra.subset_adjoin (Or.inl hx)
 

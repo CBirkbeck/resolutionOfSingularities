@@ -35,6 +35,7 @@ lemma formalPartialDeriv_rescale (π : Q) (f : MvPowerSeries (Fin j) Q) (m : Fin
 
 variable [IsUltrametricDist Q]
 
+omit [IsUltrametricDist Q] in
 lemma isRestricted_rescale_of_norm_lt_one {π : Q} (hπ : ‖π‖ < 1) {f : MvPowerSeries (Fin j) Q} {B : ℝ}
     (hB : ∀ I, ‖coeff I f‖ ≤ B) : Desingularization.NonarchimedeanAnalysis.IsRestricted (rescale π f) := by
   intro ε hε
@@ -50,6 +51,7 @@ lemma isRestricted_rescale_of_norm_lt_one {π : Q} (hπ : ‖π‖ < 1) {f : MvP
     rw [lt_div_iff₀ (by positivity)] at hN; linarith
   linarith
 
+omit [IsUltrametricDist Q] in
 lemma norm_coeff_rescale_le {π : Q} (hπ : ‖π‖ ≤ 1) {f : MvPowerSeries (Fin j) Q} {B : ℝ}
     (hB : ∀ I, ‖coeff I f‖ ≤ B) (I : Fin j →₀ ℕ) : ‖coeff I (rescale π f)‖ ≤ B := by
   rw [coeff_rescale, norm_mul, norm_pow]

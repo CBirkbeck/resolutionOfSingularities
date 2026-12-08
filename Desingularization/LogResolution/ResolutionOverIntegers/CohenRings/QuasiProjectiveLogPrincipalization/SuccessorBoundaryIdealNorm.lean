@@ -64,6 +64,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   exact FrameOverBase.idealNormPullToExtension k (T.Kf i) (T.Kf (i+1)) _ _ J w' _ (T.X' i).F.var hJ (mem_frame_succ_dominates k T i)
     ⟨R', hR', (MoveCenter.isCenter_iff_isCenteredAt hw' R').1 hcR'⟩ (FrameOverBase.restrictsTo_restrict w')
 
+omit [HasBoundaryVarietyAxioms k] [FaithfulSMul k K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.GermAxiomClauses.untiltIdealNorm_boundaryIdeal_succ_eq_pullToExtension (P : UntiltPoint V k (T.Kf (i+1)) tb) :
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.untiltIdealNorm (T.X' (i+1)).F.X (T.X' (i+1)).F.π P = Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.untiltIdealNorm (T.X' (i+1)).F.X (pullToExtension (T.X' i).F.X (T.X' i).F.π) P := by
   obtain ⟨-, -, -, hπ, -⟩ := T.isCubeOf i

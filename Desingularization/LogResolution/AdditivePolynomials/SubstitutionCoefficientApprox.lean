@@ -10,6 +10,7 @@ section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P] {K' : Subfield P}
   {C : Subring P} {D : ℕ → C → C}
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma coe_finsuppProd_pow_eq_monomialEval {σ : Type} (aC : σ → C) (I : σ →₀ ℕ) :
     (((I.prod fun ν e => aC ν ^ e : C)) : P) = Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval (fun ν => (aC ν : P)) I := by
   unfold Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval Finsupp.prod

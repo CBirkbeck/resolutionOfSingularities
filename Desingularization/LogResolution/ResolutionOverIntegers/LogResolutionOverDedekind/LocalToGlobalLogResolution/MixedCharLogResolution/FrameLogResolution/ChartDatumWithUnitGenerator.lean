@@ -64,6 +64,7 @@ theorem pullback_subset_of_dominates {X : PointSpace k L} {J : IdealSheaf k L} {
     exact (Submodule.span_mono (s := {f | ∃ R ∈ X, Dominates R₁ R ∧ f ∈ J R}) (t := {f | ∃ R ∈ X, Dominates R₂ R ∧ f ∈ J R})
       (fun f hf => by obtain ⟨R₀, hR₀, hd, hf'⟩ := hf; exact ⟨R₀, hR₀, NormalizedBlowupProperties.dominates_trans hd h, hf'⟩)) h1
 
+omit [FaithfulSMul k L] in
 theorem mul_inv_pow_mem_of_mem_pow {C : Subalgebra k L} {S : Set L} {g : L} (hS : ∀ s ∈ S, s * g⁻¹ ∈ C) :
     ∀ (n : ℕ) (z : L), z ∈ S ^ n → z * (g ^ n)⁻¹ ∈ C := by
   intro n

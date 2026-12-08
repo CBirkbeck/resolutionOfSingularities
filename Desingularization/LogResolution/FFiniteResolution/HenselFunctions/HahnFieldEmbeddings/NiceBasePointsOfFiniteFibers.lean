@@ -67,6 +67,7 @@ theorem exists_ringEquiv_coeff_mem_closure_of_map_eq_C {k₁ : Type*} [Field k�
   obtain ⟨ρ, hρ, D, hD, h⟩ := Desingularization.AbsorbingWords.GaussPointIsometries.exists_grTrivialAut_coeff_mem_closure_finite (le_of_eq hn) P₁
   exact ⟨ρ.toRingEquiv, hρ, fun c => by rw [← Desingularization.AbsorbingWords.RealHahnSeries.algebraMap_eq_C]; exact ρ.commutes c, D, hD, h⟩
 
+omit [IsScalarTower k g K] in
 theorem exists_grTrivialAut_coeff_mem_closure_of_map_eq_C [IsAlgClosed κ] [Algebra.EssFiniteType g K] (P : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ)
     (hP : ∀ c : g, P (algebraMap g K c) = Desingularization.AbsorbingWords.RealHahnSeries.C (ι₀ c)) :
     ∃ ρ ∈ Desingularization.AbsorbingWords.grTrivialAut k (Desingularization.AbsorbingWords.RealHahnSeries κ), ∃ D : Set κ, D.Finite ∧

@@ -17,6 +17,7 @@ noncomputable def baseChartExtension {j0 j1 : 𝒜.ι} (h01 : 𝒜.R j0 ≤ 𝒜
   fun s Q => if h : ∃ π ∈ 𝒜.centredPoints F j1, π.comp (Subring.inclusion h01) = Q then
     T0 (Desingularization.HenselianFunctions.evalPoint h.choose fun a => h.choose ν0 * s a) else Q
 
+omit [IsUltrametricDist F] [CompleteSpace F] [IsAlgClosed F] in
 theorem baseChartExtension_comp_inclusion {j0 j1 : 𝒜.ι} (h01 : 𝒜.le j0 j1) {e : ℕ} (ν0 : 𝒜.R j1)
     (T0 : (MvPolynomial (Fin e) (𝒜.R j1) →+* F) → (𝒜.R j0 →+* F)) {π : 𝒜.R j1 →+* F}
     (hπ : π ∈ 𝒜.centredPoints F j1) (s : Fin e → F) :

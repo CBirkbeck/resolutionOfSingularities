@@ -8,6 +8,7 @@ universe u
 namespace PointwiseOrderReductionInduction
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isRestriction_unique {K K' : Type u} [Field K] [Algebra k K] [Field K'] [Algebra k K'] {i : K →ₐ[k] K'}
     {u : Desingularization.LogRegularModels.SeminormPoint k K'} {w w' : Desingularization.LogRegularModels.SeminormPoint k K} (h : IsRestriction i u w) (h' : IsRestriction i u w') : w = w' := by
   rcases w with ⟨R, v, _, _, _, _, _, _, _⟩
@@ -22,6 +23,7 @@ theorem isRestriction_unique {K K' : Type u} [Field K] [Algebra k K] [Field K'] 
 section
 variable {K : Type u} [Field K] [Algebra k K] {j : ℕ} {F : Desingularization.LogRegularModels.TorusInvariantPair k K j} {s s' : Desingularization.LogRegularModels.IdealSheaf k K} {w : Desingularization.LogRegularModels.SeminormPoint k K}
 
+omit [Desingularization.PerfectBaseField k] in
 theorem modelBoundsTaylorNorm_congr (J : Desingularization.LogRegularModels.IdealSheaf k K) (h : ∀ R, IsCenterOnNormalizedBlowup F s w R ↔ IsCenterOnNormalizedBlowup F s' w R) : ModelBoundsTaylorNorm F s J w ↔ ModelBoundsTaylorNorm F s' J w := by
   unfold ModelBoundsTaylorNorm
   constructor
@@ -32,12 +34,15 @@ theorem modelBoundsTaylorNorm_congr (J : Desingularization.LogRegularModels.Idea
     obtain ⟨hR', -⟩ := (h R).2 ⟨hR, hc⟩
     exact ⟨R, hR', hc, ht⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isGoodAtCenter_congr (h : ∀ R, IsCenterOnNormalizedBlowup F s w R ↔ IsCenterOnNormalizedBlowup F s' w R) : IsLogRegularAtCenterOnBlowup F s w ↔ IsLogRegularAtCenterOnBlowup F s' w := by
   unfold IsLogRegularAtCenterOnBlowup; simp_rw [h]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem maxDerivNorm_congr (J : Desingularization.LogRegularModels.IdealSheaf k K) (n : ℕ) (h : ∀ R, IsCenterOnNormalizedBlowup F s w R ↔ IsCenterOnNormalizedBlowup F s' w R) : maxDerivNorm F s J n w = maxDerivNorm F s' J n w := by
   unfold maxDerivNorm; simp_rw [h]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem ballSup_congr (J : Desingularization.LogRegularModels.IdealSheaf k K) (r : ℝ) (h : ∀ R, IsCenterOnNormalizedBlowup F s w R ↔ IsCenterOnNormalizedBlowup F s' w R) : ballSup F s J r w = ballSup F s' J r w := by
   unfold ballSup; simp_rw [h]
 end
@@ -46,9 +51,11 @@ theorem gammaRadius_congr (A : LocalizedFrame k) {s s' : Desingularization.LogRe
     (h : ∀ R, IsCenterOnNormalizedBlowup A.F s w R ↔ IsCenterOnNormalizedBlowup A.F s' w R) : gammaRadius A s I ν w = gammaRadius A s' I ν w := by
   unfold gammaRadius; simp_rw [maxDerivNorm_congr I _ h, ballSup_congr I 1 h]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem dominates_trans {K : Type u} [Field K] [Algebra k K] {R S T : Subalgebra k K} (h1 : Desingularization.LogRegularModels.Dominates T S)
     (h2 : Desingularization.LogRegularModels.Dominates S R) : Desingularization.LogRegularModels.Dominates T R := ⟨h2.1.trans h1.1, h2.2.trans h1.2⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem hasCenter_of_isRestriction_of_dominates {K K' : Type u} [Field K] [Algebra k K] [Field K'] [Algebra k K'] {i : K →ₐ[k] K'}
     {u : Desingularization.LogRegularModels.SeminormPoint k K'} {w : Desingularization.LogRegularModels.SeminormPoint k K} (hr : IsRestriction i u w) {z : Subalgebra k K'} {y : Subalgebra k K}
     (hz : u.HasCenter z) (hd : Desingularization.LogRegularModels.Dominates z (y.map i)) : w.HasCenter y := by
@@ -86,12 +93,14 @@ theorem isLogRefinement_trans {s s₁ s₂ : Desingularization.LogRegularModels.
   have hTg := (Cc.lb.good A.pp hs.1 h1.1 hw hR hT hg (g1 hg)).1
   exact Cc.lb.trans A.pp hs.1 hR.1 hg (g1 hg) (g2 hTg)
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isPrincipalAtCenter_of_isLogRefinement {s₁ s₂ E : Desingularization.LogRegularModels.IdealSheaf k A.K} (h1 : A.IsStable s₁) (h2 : A.IsStable s₂) (l : IsLogRefinement A.F s₁ s₂) {w : A.Point}
     (hw : w ∈ A.F.tube A.space) (h : IsPrincipalAtCenterOnBlowup A.F s₁ E w) : IsPrincipalAtCenterOnBlowup A.F s₂ E w := by
   obtain ⟨R, hR, hP⟩ := h
   obtain ⟨S, hS, -⟩ := Cc.cn.ex h2.1 hw
   exact ⟨S, hS, Cc.cn.pr_up h1.1 h2.1 hR.1 hS.1 (l w hw R S hR hS).1 hP⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem boundsMutually_and_isGoodAtCenter_of_isLogRefinement {s s' : Desingularization.LogRegularModels.IdealSheaf k A.K} (hs : A.IsStable s) (hs' : A.IsStable s') (l : IsLogRefinement A.F s s') {w : A.Point}
     (hw : w ∈ A.F.tube A.space) (hg : IsLogRegularAtCenterOnBlowup A.F s w) : A.BoundsMutually s s' w ∧ IsLogRegularAtCenterOnBlowup A.F s' w := by
   obtain ⟨R, hR, hgR⟩ := hg
@@ -99,14 +108,17 @@ theorem boundsMutually_and_isGoodAtCenter_of_isLogRefinement {s s' : Desingulari
   have := Cc.lb.good A.pp hs.1 hs'.1 hw hR hS hgR ((l w hw R S hR hS).2 hgR)
   exact ⟨this.2.1, S, hS, this.1⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem boundsMutually_trans {a b c : Desingularization.LogRegularModels.IdealSheaf k A.K} (ha : A.IsStable a) (hb : A.IsStable b) (hc : A.IsStable c) {w : A.Point}
     (hw : w ∈ A.F.tube A.space) (h1 : A.BoundsMutually a b w) (h2 : A.BoundsMutually b c w) : A.BoundsMutually a c w :=
   ⟨Cc.see.trans A a b c ha hb hc w hw h1.1 h2.1, Cc.see.trans A c b a hc hb ha w hw h2.2 h1.2⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isGoodAtCenter_of_modelBoundsTaylorNorm {s J : Desingularization.LogRegularModels.IdealSheaf k A.K} (hs : A.IsStable s) (hJ : A.IsStable J) {w : A.Point} (hw : w ∈ A.F.tube A.space)
     (h : A.ModelBoundsTaylorNorm s J w) : IsLogRegularAtCenterOnBlowup A.F s w :=
   ((Cc.see.ops A s J J hs.1 hJ.1 hJ.1 w hw).2.2.2.2.1 h)
 
+omit [Desingularization.PerfectBaseField k] in
 theorem modelBoundsTaylorNorm_self {s : Desingularization.LogRegularModels.IdealSheaf k A.K} (hs : A.IsStable s) {w : A.Point} (hw : w ∈ A.F.tube A.space) (h : IsLogRegularAtCenterOnBlowup A.F s w) :
     A.ModelBoundsTaylorNorm s s w :=
   ((Cc.see.ops A s s s hs.1 hs.1 hs.1 w hw).2.2.2.2.2 h).1

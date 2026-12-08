@@ -14,6 +14,7 @@ noncomputable def frobeniusCombination (mu : (Fin j → Fin p) → E)
     (d : (Fin j → Fin p) × (Fin m → Fin p) → MvPowerSeries (Fin m) E) : MvPowerSeries (Fin m) E :=
   fun N0 => ∑ I, mu I * coeff ((remAddSmulEquiv (m := m) (p := p)).symm N0).2 (d (I, ((remAddSmulEquiv (m := m) (p := p)).symm N0).1)) ^ p
 
+omit [IsUltrametricDist E] [CompleteSpace E] [CharP E p] in
 lemma coeff_frobeniusCombination (mu : (Fin j → Fin p) → E) (d : (Fin j → Fin p) × (Fin m → Fin p) → MvPowerSeries (Fin m) E)
     (J : Fin m → Fin p) (N : Fin m →₀ ℕ) :
     coeff (remAddSmulEquiv (J, N)) (frobeniusCombination mu d) = ∑ I, mu I * coeff N (d (I, J)) ^ p := by
@@ -51,6 +52,7 @@ lemma isRestricted_frobeniusCombination (mu : (Fin j → Fin p) → E) (hmu : �
       _ < δ := by rw [one_mul]; exact (hlt I).trans_le (min_le_left _ _)
   linarith
 
+omit [CompleteSpace E] in
 lemma hasSum_pow_char {ι : Type*} {f : ι → E} {a : E} (h : HasSum f a) :
     HasSum (fun i => f i ^ p) (a ^ p) := by
   have hc : Continuous (frobenius E p) := by

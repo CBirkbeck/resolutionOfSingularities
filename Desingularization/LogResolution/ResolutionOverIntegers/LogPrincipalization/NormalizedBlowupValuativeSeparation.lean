@@ -9,11 +9,13 @@ variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] 
 
 noncomputable def stalkToField (x : S) : S.presheaf.stalk x →+* K := M.φ.comp (stalkToFunctionField x).hom
 
+omit [FaithfulSMul k K] in
 theorem stalkToField_injective (x : S) : Function.Injective (stalkToField M x) := by
   have h1 : Function.Injective (stalkToFunctionField x).hom :=
     IsFractionRing.injective (S.presheaf.stalk x) S.functionField
   exact M.bij.1.comp h1
 
+omit [FaithfulSMul k K] in
 theorem algebraMap_mem_range_stalkToField (x : S) (c : k) : algebraMap k K c ∈ (stalkToField M x).range := by
   rw [← M.kcomp c]
   refine ⟨(S.presheaf.germ ⊤ x trivial).hom (M.s.appTop.hom ((Scheme.ΓSpecIso (CommRingCat.of k)).inv.hom c)), ?_⟩
@@ -70,6 +72,7 @@ noncomputable def fromSpecValuationSubring (x : S) (V : ValuationSubring K) (hV 
     Spec (CommRingCat.of V) ⟶ S :=
   Spec.map (CommRingCat.ofHom (stalkToValuationSubring M x V hV)) ≫ S.fromSpecStalk x
 
+omit [FaithfulSMul k K] in
 theorem specMap_comp_fromSpecValuationSubring (x : S) (V : ValuationSubring K) (hV : ∀ a, stalkToField M x a ∈ V) :
     Spec.map (CommRingCat.ofHom (algebraMap V K)) ≫ fromSpecValuationSubring M x V hV =
       Spec.map (functionFieldHom M) ≫

@@ -15,6 +15,7 @@ structure IsImageFixingIsometry (S : SimpleRootSetup K) (σ : S.compositumClosur
   kmap : ∀ z : S.compositumClosureAdjoinRoot, (z : K) ∈ S.baseClosureAdjoinRoot → (σ z : K) ∈ S.baseClosureAdjoinRoot ∧ (σ.symm z : K) ∈ S.baseClosureAdjoinRoot
   kres : ∀ z : S.compositumClosureAdjoinRoot, (z : K) ∈ S.baseClosureAdjoinRoot → ‖(z : K)‖ ≤ 1 → ‖(σ z : K) - z‖ < 1
 
+omit [CompleteSpace K] in
 theorem IsImageFixingIsometry.symm {S : SimpleRootSetup K} {σ : S.compositumClosureAdjoinRoot ≃+* S.compositumClosureAdjoinRoot} (h : IsImageFixingIsometry S σ) : IsImageFixingIsometry S σ.symm where
   iso := norm_symm_apply_eq h.iso
   lfix z hz := by rw [RingEquiv.symm_apply_eq, h.lfix z hz]
@@ -37,6 +38,7 @@ theorem IsImageFixingIsometry.symm {S : SimpleRootSetup K} {σ : S.compositumClo
     have := h.kres w hw hw1
     rw [e, norm_sub_rev] at this; exact this
 
+omit [CompleteSpace K] in
 theorem IsImageFixingIsometry.mul {S : SimpleRootSetup K} {σ τ : S.compositumClosureAdjoinRoot ≃+* S.compositumClosureAdjoinRoot} (hσ : IsImageFixingIsometry S σ) (hτ : IsImageFixingIsometry S τ) : IsImageFixingIsometry S (σ * τ) where
   iso z := by change ‖(σ (τ z) : K)‖ = _; rw [hσ.iso, hτ.iso]
   lfix z hz := by change σ (τ z) = z; rw [hτ.lfix z hz, hσ.lfix z hz]
@@ -60,6 +62,7 @@ theorem IsImageFixingIsometry.mul {S : SimpleRootSetup K} {σ τ : S.compositumC
     have : (σ (τ z) : K) - z = ((σ (τ z) : K) - τ z) + ((τ z : K) - z) := by ring
     rw [this]; exact lt_of_le_of_lt (IsUltrametricDist.norm_add_le_max _ _) (max_lt h1 h2)
 
+omit [IsUltrametricDist K] [CompleteSpace K] in
 theorem IsImageFixingIsometry.one (S : SimpleRootSetup K) : IsImageFixingIsometry S (1 : S.compositumClosureAdjoinRoot ≃+* S.compositumClosureAdjoinRoot) where
   iso _ := rfl
   lfix _ _ := rfl
@@ -76,7 +79,9 @@ def imageFixingIsometrySubgroup (S : SimpleRootSetup K) : Subgroup (S.compositum
   one_mem' := IsImageFixingIsometry.one S
   inv_mem' := IsImageFixingIsometry.symm
 
+omit [IsUltrametricDist K] [CompleteSpace K] in
 theorem SimpleRootSetup.perfectSubfield_le_compositum (S : SimpleRootSetup K) : S.P ≤ S.compositum := le_sup_left
+omit [IsUltrametricDist K] [CompleteSpace K] in
 theorem SimpleRootSetup.imageSubfield_le_compositum (S : SimpleRootSetup K) : S.L ≤ S.compositum := le_sup_right
 theorem SimpleRootSetup.compositum_le_compositumClosureAdjoinRoot (S : SimpleRootSetup K) : S.compositum ≤ S.compositumClosureAdjoinRoot := fun _ hy => S.compositumClosure_le_compositumClosureAdjoinRoot (S.compositum_le_compositumClosure hy)
 

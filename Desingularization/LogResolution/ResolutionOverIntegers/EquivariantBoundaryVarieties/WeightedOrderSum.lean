@@ -13,11 +13,13 @@ theorem isChartPoint_of_mem {V : PointSpace k K} (hV : IsNormalVariety V) {R : S
 section
 variable {V : PointSpace k K} {π : IdealSheaf k K} {η : Subalgebra k K} {w : components V π η → ℚ}
 
+omit [FaithfulSMul k K] in
 theorem weightedOrderSum_congr {x x' : K} (h : ∀ ξ : components V π η, ord π ξ.1 x = ord π ξ.1 x') :
     weightedOrderSum V π η w x = weightedOrderSum V π η w x' := by
   unfold weightedOrderSum
   exact finsum_congr fun ξ => by rw [h ξ]
 
+omit [FaithfulSMul k K] in
 theorem weightedOrderSum_pow (hfin : (components V π η).Finite) {m : K} (n : ℕ)
     (h : ∀ ξ : components V π η, ord π ξ.1 (m ^ n) = n * ord π ξ.1 m) :
     weightedOrderSum V π η w (m ^ n) = n * weightedOrderSum V π η w m := by
@@ -26,6 +28,7 @@ theorem weightedOrderSum_pow (hfin : (components V π η).Finite) {m : K} (n : �
   rw [mul_finsum _ _]
   exact finsum_congr fun ξ => by rw [h ξ]; push_cast; ring
 
+omit [FaithfulSMul k K] in
 theorem weightedOrderSum_pos (hfin : (components V π η).Finite) (hw : ∀ ξ, 0 < w ξ) {m : K}
     (h : ∀ ξ : components V π η, 0 ≤ ord π ξ.1 m) (hpos : ∃ ξ : components V π η, 0 < ord π ξ.1 m) :
     0 < weightedOrderSum V π η w m := by

@@ -7,9 +7,11 @@ namespace Desingularization.LogResolution.ArtinSchreierFlows.PowerVariableSubsti
 section
 variable {P Q : Type u} [NormedField P] [IsUltrametricDist P] [NormedField Q] [IsUltrametricDist Q]
 
+omit [IsUltrametricDist P] [IsUltrametricDist Q] in
 lemma coeffNormLeOne_map_of_norm_map_eq (iP : P →+* Q) (hiso : ∀ x, ‖iP x‖ = ‖x‖) {σ : Type} {f : MvPowerSeries σ P}
     (hf : CoeffNormLeOne f) : CoeffNormLeOne (map iP f) := fun I => by rw [coeff_map, hiso]; exact hf I
 
+omit [IsUltrametricDist P] [IsUltrametricDist Q] in
 lemma constantCoeff_map_eq_zero (iP : P →+* Q) {σ : Type} {f : MvPowerSeries σ P}
     (hf : constantCoeff f = 0) : constantCoeff (map iP f) = 0 := by
   rw [constantCoeff_map, hf, map_zero]

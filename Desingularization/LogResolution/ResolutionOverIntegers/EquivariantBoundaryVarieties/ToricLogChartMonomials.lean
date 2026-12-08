@@ -6,6 +6,7 @@ open Desingularization.LogResolution.BirationalAlgebra.ToricFans (IsFacetFunctio
 universe u
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] {T : EtaleChartStructure k}
 
+omit [FaithfulSMul k K] in
 theorem spanIn_subset_self {R : Subalgebra k K} {S : Set K} (h : S ⊆ R) : spanIn R S ⊆ R := by
   intro x hx
   change x ∈ Submodule.span R S at hx
@@ -15,11 +16,13 @@ theorem spanIn_subset_self {R : Subalgebra k K} {S : Set K} (h : S ⊆ R) : span
   | add x y _ _ hx hy => exact R.add_mem hx hy
   | smul r x _ hx => rw [Subalgebra.smul_def]; exact R.mul_mem r.2 hx
 
+omit [FaithfulSMul k K] in
 theorem le_of_mem_spec {A R : Subalgebra k K} (h : R ∈ spec A) : A ≤ R := by
   obtain ⟨p, -, rfl⟩ := h
   intro x hx
   exact Algebra.subset_adjoin (Or.inl hx)
 
+omit [FaithfulSMul k K] in
 theorem isOpenSubspace_self {V : PointSpace k K} (hV : IsNormalVariety V) : IsOpenSubspace V V := by
   obtain ⟨⟨s, -, -, hs, hVeq⟩, -⟩ := hV
   refine ⟨subset_rfl, fun R hR => ?_⟩
@@ -52,6 +55,7 @@ section
 variable {π : IdealSheaf k K} {A : Subalgebra k K} {r c d : ℕ} {e : Fin r → Kˣ} {Q : AddSubmonoid (Fin r → ℤ)}
   {y : Fin c → K} {W : Fin d → K} {a₀ : Fin r → ℤ}
 
+omit [FaithfulSMul k K] in
 theorem laurentMonomial_mem_of_isToricLogChart (h : IsToricLogChart T π A e Q y W a₀) {a : Fin r → ℤ} (ha : a ∈ Q) : laurentMonomial e a ∈ A := by
   exact h.2.2.2.2.2.1 a ha
 

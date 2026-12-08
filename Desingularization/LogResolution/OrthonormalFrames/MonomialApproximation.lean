@@ -37,7 +37,7 @@ variable {F : Type u} [NormedField F] [IsUltrametricDist F] [CompleteSpace F] {m
   {τ : Fin m → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m F} (hτ : ∀ l, CoeffNormLeOne (τ l)) (hτR : ∀ l, Desingularization.NonarchimedeanAnalysis.IsRestricted (τ l))
   {b : ι → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m F} (hb : ∀ u, Desingularization.NonarchimedeanAnalysis.IsRestricted (b u))
 
-omit [CompleteSpace F] in
+omit [CompleteSpace F] [IsUltrametricDist F] in
 lemma coe_eq_sum_monomial (p : MvPolynomial (Fin m) F) :
     (p : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m F) = ∑ J ∈ p.support, p.coeff J • (monomial J (1 : F) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m F) := by
   classical

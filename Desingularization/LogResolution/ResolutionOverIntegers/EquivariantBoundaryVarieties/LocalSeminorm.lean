@@ -5,6 +5,7 @@ open scoped Pointwise
 universe u
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem localSeminorm_zero (w : LocalSeminorm k K) : w.v 0 = 0 := (w.supp 0 (zero_mem _)).2 fun hu => hu.2.1 rfl
 
 def closedUnitBall (w : LocalSeminorm k K) : Subalgebra k K where
@@ -16,11 +17,13 @@ def closedUnitBall (w : LocalSeminorm k K) : Subalgebra k K where
   zero_mem' := ⟨zero_mem _, by rw [localSeminorm_zero]; exact zero_le_one⟩
   algebraMap_mem' := fun c => ⟨w.R.algebraMap_mem c, w.triv c⟩
 
+omit [FaithfulSMul k K] in
 theorem localSeminorm_pow (w : LocalSeminorm k K) {x : K} (hx : x ∈ w.R) (n : ℕ) : w.v (x ^ n) = w.v x ^ n := by
   induction n with
   | zero => simp [w.one]
   | succ n ih => rw [pow_succ, w.mul _ (pow_mem hx n) _ hx, ih, pow_succ]
 
+omit [FaithfulSMul k K] in
 theorem localSeminorm_neg (w : LocalSeminorm k K) {x : K} (hx : x ∈ w.R) : w.v (-x) = w.v x := by
   have h1 : w.v (-1) = 1 := by
     have e := w.mul (-1) (neg_mem (one_mem _)) (-1) (neg_mem (one_mem _))

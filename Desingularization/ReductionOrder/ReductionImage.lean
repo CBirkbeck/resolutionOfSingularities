@@ -8,6 +8,7 @@ namespace Desingularization.NilpotentDerivations.Reduction
 
 variable {Q : Type u} [NormedField Q] [IsUltrametricDist Q]
 
+omit [IsUltrametricDist Q] in
 theorem exists_eq_div_of_mem_sup_closure (Ks : Subfield Q) (Lr : Subring Q) (x : Q)
     (hx : x ∈ Ks ⊔ Subfield.closure (Lr : Set Q)) :
     ∃ a ∈ Subring.closure ((Ks : Set Q) ∪ Lr), ∃ b ∈ Subring.closure ((Ks : Set Q) ∪ Lr),
@@ -20,6 +21,7 @@ theorem exists_eq_div_of_mem_sup_closure (Ks : Subfield Q) (Lr : Subring Q) (x :
   · exact ⟨0, Subring.zero_mem _, 1, Subring.one_mem _, one_ne_zero, by simp [hz0]⟩
   · exact ⟨y, hy, z, hz, hz0, rfl⟩
 
+omit [IsUltrametricDist Q] in
 theorem exists_ne_zero_mul_mem_of_forall_eq_div (rg : Subring Q) (E : Set Q)
     (hE : ∀ x ∈ E, ∃ a ∈ rg, ∃ b ∈ rg, b ≠ 0 ∧ x = a / b) (s : Finset ℕ) (f : ℕ → Q)
     (hf : ∀ n ∈ s, f n ∈ E) : ∃ D ∈ rg, D ≠ 0 ∧ ∀ n ∈ s, D * f n ∈ rg := by
@@ -39,6 +41,7 @@ theorem exists_ne_zero_mul_mem_of_forall_eq_div (rg : Subring Q) (E : Set Q)
 
 variable {σ : Type*} {N : Subfield Q} (R : N →+* MvPowerSeries σ Q)
 
+omit [IsUltrametricDist Q] in
 theorem hasIntegralCoeffs_apply_of_norm_le_one (hR1 : ∀ (a : N) I, ‖coeff I (R a)‖ ≤ ‖(a : Q)‖) (a : N) (ha : ‖(a : Q)‖ ≤ 1) :
     HasIntegralCoeffs (R a) := fun I => (hR1 a I).trans ha
 

@@ -107,6 +107,7 @@ noncomputable def extensionFun (A : PowerSeriesFlow L) (P : L →ₐ[k] Ω) (x :
 
 variable {A : PowerSeriesFlow L} {z' : L} [CompleteSpace Ω]
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 theorem coe_ne_zero {f : L} (h : f ≠ 0) : (f : Ω) ≠ 0 := fun h0 => h (Subtype.ext h0)
 
 theorem extensionFun_eq_series_div (H : RadiusHypotheses A z') {P : L →ₐ[k] Ω} (hP : PreservesValuation (normValuation Ω) P) {x : Ω} (hx : ‖x‖ ≤ ‖(z' : Ω)‖)

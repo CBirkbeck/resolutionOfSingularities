@@ -14,6 +14,7 @@ variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [Perfect
   (ψ : R →+* FractionRing O) (hψ : IsUnitBallPoint Vp π R z ψ)
 
 include hψ hzζ hc in
+omit [IsDomain O] in
 theorem exists_algebraMap_eq_apply_sub_residueMap (f : R) : ∃ c : O, algebraMap O (FractionRing O) c = ψ f - z.η ⟨f, le_support_of_liesOverSeminormPoint Vp hzζ hc f.2⟩ ∧
     Vp.v c < 1 := by
   have h := (IsUnitBallPoint.fractionNorm_sub_residueMap_lt_one Vp hψ) f
@@ -23,6 +24,7 @@ theorem exists_algebraMap_eq_apply_sub_residueMap (f : R) : ∃ c : O, algebraMa
   rw [ExistsChartFormOfTiltPoint.norm_algebraMap] at this; exact_mod_cast this
 
 include hψ hzζ hc in
+omit [IsDomain O] in
 theorem fractionNorm_apply_le_one (f : R) : fractionNorm Vp (ψ f) ≤ 1 := by
   have h1 := seminorm_le_one_of_mem Vp hzζ hc f f.2
   rw [seminorm_eq_fractionNorm_of_mem Vp _ (le_support_of_liesOverSeminormPoint Vp hzζ hc f.2)] at h1

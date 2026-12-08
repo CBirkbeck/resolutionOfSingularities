@@ -5,6 +5,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Submod
 universe u
 variable {k : Type u} [CommRing k] {K : Type u} [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem coe_ne_zero_of_not_mem {A : Subalgebra k K} {p : Ideal A} {b : A} (hb : b ∉ p) : (b : K) ≠ 0 :=
   fun h => hb (by rw [show b = 0 from Subtype.ext h]; exact zero_mem _)
 
@@ -51,6 +52,7 @@ theorem mem_localizationAt_of_isIntegral {A : Subalgebra k K} {p : Ideal A} (hp 
   show x = ((m : A) : K) * x / _
   rw [mul_div_cancel_left₀ _ (coe_ne_zero_of_not_mem m.2)]
 
+omit [FaithfulSMul k K] in
 theorem mem_normalization_iff {A : Subalgebra k K} {x : K} : x ∈ Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.normalization A ↔ IsIntegral A x := by
   refine ⟨fun hx => ?_, fun hx => Algebra.subset_adjoin hx⟩
   induction hx using Algebra.adjoin_induction with

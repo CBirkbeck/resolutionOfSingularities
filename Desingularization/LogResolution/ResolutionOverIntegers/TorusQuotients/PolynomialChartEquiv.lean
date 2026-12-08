@@ -38,6 +38,7 @@ theorem exists_eval₂_eq_of_mem_polynomialChart (A : Subalgebra k K) {l : ℕ} 
   | mul x y _ _ hx hy =>
     obtain ⟨P, rfl⟩ := hx; obtain ⟨Q, rfl⟩ := hy; exact ⟨P * Q, eval₂_mul _ _⟩
 
+omit [Algebra k K'] [IsScalarTower k K K'] in
 theorem eval₂Hom_inclusionToExtension_injective (A : Subalgebra k K) {l : ℕ} {v : Fin l → K'} (hind : AlgebraicIndependent K v) :
     Function.Injective (eval₂Hom (CubeVariety.inclusionToExtension (K' := K') A) v) := by
   rw [injective_iff_map_eq_zero]

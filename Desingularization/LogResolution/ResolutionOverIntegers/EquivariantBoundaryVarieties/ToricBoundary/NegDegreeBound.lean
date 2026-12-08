@@ -6,6 +6,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Desing
 universe u
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] {j : ℕ} (G : TorusGrading k K j)
 
+omit [FaithfulSMul k K] in
 theorem negDegreeBound_zero : negDegreeBound G (0 : HomogeneousDirectSum G) = 0 := by classical simp [negDegreeBound]
 
 theorem negDegreeBound_coeff_le_sum (q0 : MvPolynomial (Fin j) (HomogeneousDirectSum G)) (m : Fin j →₀ ℕ) :

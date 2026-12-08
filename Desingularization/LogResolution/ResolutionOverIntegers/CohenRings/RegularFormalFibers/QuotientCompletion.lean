@@ -124,6 +124,7 @@ namespace CompletionBaseChange
 variable {A A' : Type u} [CommRing A] [IsLocalRing A] [CommRing A'] [IsLocalRing A'] [Algebra A A']
   (hs : Function.Surjective (algebraMap A A'))
 
+omit [IsLocalRing A] in
 theorem isScalarTower_localCompletion : IsScalarTower A A' (CohenStructureAndGRings.LocalCompletion A') := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
 
 attribute [local instance] isScalarTower_localCompletion

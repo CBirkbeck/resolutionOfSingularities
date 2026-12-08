@@ -15,6 +15,7 @@ lemma not_pow_dvd_self {p n : ℕ} (hp : 2 ≤ p) (hn : n ≠ 0) : ¬ p ^ n ∣ 
   have h2 : n < p ^ n := Nat.lt_pow_self (by omega)
   omega
 
+omit [IsUltrametricDist P] [IsUltrametricDist E] in
 lemma taylorMap_algebraMap_eq_C (p : ℕ) [Fact p.Prime] [CharP E p] [IsAlgClosed P] (ψ : O →+* E) {u : Fin m ⊕ Fin m' → E}
     (hT : IsTaylorMap u T) (c : P) : T (ψ (algebraMap P O c)) = C (ψ (algebraMap P O c)) := by
   classical
@@ -31,6 +32,7 @@ lemma taylorMap_algebraMap_eq_C (p : ℕ) [Fact p.Prime] [CharP E p] [IsAlgClose
     rw [coeff_C, ite_eq_right hK, h1, map_pow, map_pow,
       coeff_pow_expChar_pow_eq_zero p _ (K i) (i := i) (not_pow_dvd_self hp.two_le hi)]
 
+omit [IsUltrametricDist E] in
 lemma dependsOnlyOn_inl_taylorMap (p : ℕ) [Fact p.Prime] [CharP P p] [CharP E p] [IsAlgClosed P]
     (hO : ∀ f, f ∈ O ↔ Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (hX : ∀ l, X l ∈ O) (ψ : O →+* E) (z' : Fin m' → E)
     (hT : IsTaylorMap (Sum.elim (fun l => ψ ⟨X l, hX l⟩) z') T) (f : O) :
@@ -78,6 +80,7 @@ noncomputable def pderivAddHom (hO : ∀ f, f ∈ O ↔ Desingularization.Nonarc
 lemma coe_pderivAddHom (hO : ∀ f, f ∈ O ↔ Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (b : Fin m) (f : O) :
     (pderivAddHom hO b f : MvPowerSeries (Fin m) P) = Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b (f : MvPowerSeries (Fin m) P) := rfl
 
+omit [IsUltrametricDist P] [IsUltrametricDist E] in
 lemma eq_on_pow_of_leibniz (ψ : O →+* E) {Δ₁ Δ₂ : O → E}
     (h₁ : ∀ f g, Δ₁ (f * g) = Δ₁ f * ψ g + ψ f * Δ₁ g)
     (h₂ : ∀ f g, Δ₂ (f * g) = Δ₂ f * ψ g + ψ f * Δ₂ g) (h1 : Δ₁ 1 = Δ₂ 1) {y : O}

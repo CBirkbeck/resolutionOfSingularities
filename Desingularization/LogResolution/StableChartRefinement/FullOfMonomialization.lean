@@ -21,6 +21,7 @@ variable {K₀ : IntermediateField k (Desingularization.AbsorbingWords.RealHahnS
   {a : Fin N → Desingularization.AbsorbingWords.RealHahnSeries κ} {FF : Fin n → AutomorphismFamily κg (adjoinTuple K₀ T) a}
   {ℓA : Fin nA → ParametrizedPointMap k (Desingularization.restrict (normValuation _) (adjoinTuple K₀ T)) (Desingularization.AbsorbingWords.RealHahnSeries κ) 1} {X : ChartTower p (adjoinTuple K₀ T) a FF ℓA}
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] [IsAlgClosed κ] [Fact (Nat.Prime p)] [CharP k p] in
 theorem isFull_fieldRange_of_hasLocalMonomialization (hJ : PushedJacobianBound.{u}) (Y : PushedValuation X) (H : StandingHypotheses K₀ T a FF ℓA X Y)
     (hHasLocalMonomialization : HasLocalMonomialization Y.pushedGround (normValuation _) Y.Q.fieldRange) : IsFull (normValuation _) Y.Q.fieldRange := by
   exact H.preserves_center_lowers_corank.2.2.2.2.2.2

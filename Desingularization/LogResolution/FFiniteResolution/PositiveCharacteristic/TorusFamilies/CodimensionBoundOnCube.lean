@@ -31,6 +31,7 @@ end
 
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem codimLEOnCube_of_codimLEIffRankEverywhere (hCod : CodimLEIffRankEverywhere k) (hRM : RatiosAlgIndependentMap k) (hRA : RatiosAlgIndependentAppendVariables k) (hWC : CubeWordsExist k)
     (hB : BirationalSubalgebras.SubalgebraSpecProperties k) (hV : BirationalSubalgebras.VarietyProperties k) : CodimLEOnCube k := by
   intro A B i ι _ v N hc m hA

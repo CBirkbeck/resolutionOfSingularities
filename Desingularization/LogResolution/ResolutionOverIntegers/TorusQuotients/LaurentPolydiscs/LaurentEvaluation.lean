@@ -11,6 +11,7 @@ variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [Field K'] [Alge
 noncomputable def laurentEval (B : Subalgebra k K) (v : Fin l → K') (hv : ∀ i, v i ≠ 0) : LaurentRing B l →+* K' :=
   laurentLift ((algebraMap K K').comp (algebraMap B K)) (fun i => Units.mk0 (v i) (hv i))
 
+omit [Algebra k K'] [IsScalarTower k K K'] in
 theorem laurentEval_single (B : Subalgebra k K) {v : Fin l → K'} (hv : ∀ i, v i ≠ 0) (d : Fin l →₀ ℤ) (β : B) :
     laurentEval B v hv (AddMonoidAlgebra.single d β) = algebraMap K K' (β : K) * laurentMonomial v d := by
   rw [laurentEval, laurentLift_single]

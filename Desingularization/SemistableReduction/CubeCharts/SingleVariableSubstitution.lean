@@ -34,6 +34,7 @@ end
 
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem torusPreservesCoeffsStableModel_of_hasTorusPresentations (hN : BirationalAlgebra.NormalizedBlowupChartDescription k) (hI : BirationalAlgebra.CoherentIdealProperties k) (hT : BallFamilies.HasTorusPresentations k) (hK : BallFamilies.CoeffPreservationProperties k)
     (hA : BallFamilies.CoeffSpanProperties k) (hB : BallFamilies.DeformationExtensionProperties k) : ExistsGoodModelOnProductCube.TorusPreservesCoeffsStableModel k := by
   intro A B i ι _ _ v N hc W x a θ hW hx hθi hθv

@@ -31,6 +31,7 @@ theorem apply_evalMonomial_mul_pow_of_unique_expansion (he : ∀ y, y = ∑ I, e
   funext I; have := congrFun this I; simp only [Pi.zero_apply] at this
   exact sub_eq_zero.1 this
 
+omit [Fact (Nat.Prime p)] [CharP H p] in
 theorem apply_zero_of_unique_expansion (he : ∀ y, y = ∑ I, evalMonomial u I * e y I ^ p)
     (hu : ∀ a : (Fin n → Fin p) → H, ∑ I, evalMonomial u I * a I ^ p = 0 → a = 0) : e 0 = 0 :=
   hu _ (he 0).symm
@@ -58,6 +59,7 @@ noncomputable def teichmullerLift (y : H) : F := limUnder atTop (fun N => σ (te
 
 variable [CharP A p] [Fact p.Prime] [CharP H p]
 
+omit [CompleteSpace F] [IsUltrametricDist F] [CharP A p] [Fact (Nat.Prime p)] [CharP H p] in
 theorem TeichmullerLimitData.mul_pow_lt_one (J : TeichmullerLimitData ℓ p u e π ν Nn vH ϑ c σ) : c * (ϑ * c) ^ (p - 1) < 1 :=
   lt_of_le_of_lt (mul_le_mul' (by nlinarith [J.T.hc] : c ≤ c ^ 2) le_rfl) J.hr2
 
@@ -89,6 +91,7 @@ theorem TeichmullerLimitData.nnnorm_teichmullerLift_sub_le (J : TeichmullerLimit
   le_of_tendsto' ((J.tendsto_teichmullerLift y).sub_const _).nnNorm fun N => by
     rw [← map_sub]; exact (J.hσ _).trans (J.T.teichmullerApprox_sub_le N y)
 
+omit [CompleteSpace F] [IsUltrametricDist F] [CharP A p] in
 theorem TeichmullerLimitData.teichmullerApprox_zero (J : TeichmullerLimitData ℓ p u e π ν Nn vH ϑ c σ) (N : ℕ) : teichmullerApprox ℓ p u e N 0 = 0 := by
   induction N with
   | zero => exact J.h0

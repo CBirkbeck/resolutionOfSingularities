@@ -9,9 +9,11 @@ variable {M : Type u} [NormedField M] [IsUltrametricDist M]
 def lowerSpan (P : Subfield M) {N : ℕ} (h : Fin N → M) (i : Fin N) : Set M :=
   {y | ∃ d : Fin N → P, (∀ l, i ≤ l → d l = 0) ∧ y = ∑ l, (d l : M) * h l}
 
+omit [IsUltrametricDist M] in
 theorem zero_mem_lowerSpan (P : Subfield M) {N : ℕ} (h : Fin N → M) (i : Fin N) : (0 : M) ∈ lowerSpan P h i :=
   ⟨0, fun _ _ => rfl, by simp⟩
 
+omit [IsUltrametricDist M] in
 theorem add_mem_lowerSpan (P : Subfield M) {N : ℕ} (h : Fin N → M) (i : Fin N) {x y : M}
     (hx : x ∈ lowerSpan P h i) (hy : y ∈ lowerSpan P h i) : x + y ∈ lowerSpan P h i := by
   obtain ⟨d, hd, rfl⟩ := hx
@@ -19,6 +21,7 @@ theorem add_mem_lowerSpan (P : Subfield M) {N : ℕ} (h : Fin N → M) (i : Fin 
   refine ⟨d + e, fun l hl => by simp [hd l hl, he l hl], ?_⟩
   simp only [Pi.add_apply, Subfield.coe_add, add_mul, Finset.sum_add_distrib]
 
+omit [IsUltrametricDist M] in
 theorem mul_mem_lowerSpan (P : Subfield M) {N : ℕ} (h : Fin N → M) (i : Fin N) {a y : M} (ha : a ∈ P)
     (hy : y ∈ lowerSpan P h i) : a * y ∈ lowerSpan P h i := by
   obtain ⟨d, hd, rfl⟩ := hy
@@ -64,6 +67,7 @@ theorem exists_best_approximation_lowerSpan (hB : Desingularization.SemistableRe
   rw [e1, e2, ← key, ← key]
   exact hc0 d
 
+omit [IsUltrametricDist M] in
 theorem sub_sum_ne_zero_of_linearIndependent (P : Subfield M) {N : ℕ} (h : Fin N → M) (hind : LinearIndependent P h)
     (d : Fin N → P) (i : Fin N) (hd : ∀ l, i ≤ l → d l = 0) : h i - ∑ l, (d l : M) * h l ≠ 0 := by
   classical

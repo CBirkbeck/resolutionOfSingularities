@@ -7,6 +7,7 @@ namespace CompositionLaw
 open Desingularization.SemistableReduction.LocalMonomialization Desingularization.SemistableReduction.FormalFlows.LawPowerSeries
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω] {D : ℕ}
 
+omit [IsUltrametricDist Ω] in
 theorem isSeparable_of_derivative_ne_zero (tt : Fin D → Ω) (θ : Ω) (G : Polynomial (MvPolynomial (Fin D) k)) (hG : G.Monic)
     (hroot : (G.map (MvPolynomial.aeval tt).toRingHom).eval θ = 0)
     (hder : (Polynomial.derivative (G.map (MvPolynomial.aeval tt).toRingHom)).eval θ ≠ 0) :

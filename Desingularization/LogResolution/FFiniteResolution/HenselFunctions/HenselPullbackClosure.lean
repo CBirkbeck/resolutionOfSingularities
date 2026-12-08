@@ -150,6 +150,7 @@ lemma tendsto_sum_add_sum_cofinite_atTop (n e : ℕ) :
     have := Finset.single_le_sum (f := fun b => D.2 b) (fun _ _ => Nat.zero_le _) (Finset.mem_univ b)
     omega
 
+omit [IsUltrametricDist F] in
 lemma exists_lt_one_forall_norm_le {n : ℕ} (σ : Fin n → F) (hσ : ∀ i, ‖σ i‖ < 1) :
     ∃ r : ℝ, 0 ≤ r ∧ r < 1 ∧ ∀ i, ‖σ i‖ ≤ r := by
   set s : NNReal := Finset.univ.sup fun b => ‖σ b‖₊ with hs
@@ -256,6 +257,7 @@ noncomputable def finsuppProdFinAddEquiv (n e : ℕ) : (Fin n →₀ ℕ) × (Fi
     · simp
     · simp
 
+omit [IsUltrametricDist F] in
 lemma monomialValue_append {n e : ℕ} (u : Fin n → F) (σ : Fin e → F) (D : (Fin n →₀ ℕ) × (Fin e →₀ ℕ)) :
     monomialValue (Fin.append u σ) (finsuppProdFinAddEquiv n e D) = monomialValue u D.1 * monomialValue σ D.2 := by
   simp only [monomialValue, finsuppProdFinAddEquiv, Equiv.coe_fn_mk]

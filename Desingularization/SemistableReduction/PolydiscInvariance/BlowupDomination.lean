@@ -55,6 +55,7 @@ end
 
 variable [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem space_and_blowup_properties (hL : Cubes.LocalAlgebraInputs k) (A : LocalizedFrame k) {s : Desingularization.LogRegularModels.IdealSheaf k A.K} (hs : A.IsStable s) :
     Desingularization.LogRegularModels.IsNormalVariety A.space ∧ A.F.IsNormalizedBlowupModel A.space ∧ Desingularization.LogRegularModels.IsOpenSubspace A.space A.space ∧ A.F.IsNormalizedBlowupModel (Desingularization.LogRegularModels.normalizedBlowup A.space s) ∧ Desingularization.LogRegularModels.IsNormalVariety (Desingularization.LogRegularModels.normalizedBlowup A.space s) ∧
     A.F.G.IsCoveredByInvariantCharts (Desingularization.LogRegularModels.normalizedBlowup A.space s) ∧ IsProperBirational (Desingularization.LogRegularModels.normalizedBlowup A.space s) A.space ∧ A.F.IsAdmissibleIdeal (Desingularization.LogRegularModels.normalizedBlowup A.space s) A.uniformizerIdeal ∧

@@ -11,6 +11,7 @@ open Desingularization.SemistableReduction.AlgClosedValuedFields Desingularizati
 section
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k] {p : ℕ} [Fact p.Prime] [CharP k p]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem tangentSettingAtStartExists_of_coordinates (hToDiscCoordinates : ToDiscCoordinates k p) (hA4 : ExistsOrthonormalFrameExtending k p) (hPB : InitialCoordsPBasis k p) : TangentSettingAtStartExists k p := by
   intro K P _ _ _ _ _ v η n t s j hj hv hfr hs Y W Z hprim
   obtain ⟨χ, hχA, hχ⟩ := hToDiscCoordinates K P v η n t s j hj hv hfr hs Y W Z
@@ -57,6 +58,7 @@ end
 section
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k] {p : ℕ} [Fact p.Prime] [CharP k p]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem inertiaActionFixesTaylor_of_coordinates (hToDiscCoordinates : ToDiscCoordinates k p) (hA4 : ExistsOrthonormalFrameExtending k p) (hPB : InitialCoordsPBasis k p) : InertiaActionFixesTaylor k p := by
   intro K P _ _ _ _ _ v η n t s j hj hv hfr hs Y W Z T hT g hg
   obtain ⟨χ, hχA, hχ⟩ := hToDiscCoordinates K P v η n t s j hj hv hfr hs Y W Z

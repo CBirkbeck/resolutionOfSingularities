@@ -8,6 +8,7 @@ section
 variable {N : Type u} [NormedField N] [IsUltrametricDist N] {p : ℕ} [Fact p.Prime] [CharP N p]
   {K : Subfield N} {n : ℕ} {z : Fin n → K}
 
+omit [IsUltrametricDist N] in
 lemma neg_pow_char (y : N) : (-y) ^ p = -(y ^ p) := by
   have := sub_pow_char (p := p) (0 : N) y
   rw [zero_sub, zero_pow (Fact.out : p.Prime).ne_zero, zero_sub] at this

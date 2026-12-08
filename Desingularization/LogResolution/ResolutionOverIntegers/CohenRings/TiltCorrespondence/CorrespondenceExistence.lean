@@ -41,6 +41,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   rw [map_add, map_mul, map_mul, PowerSeriesReductionMap.constantCoeff_teichmuller, PowerSeriesReductionMap.constantCoeff_p_eq_zero, mul_zero, add_zero]
   exact Ideal.mul_mem_left _ _ (Ideal.mem_span_singleton_self ϖ)
 
+omit [CharP O p] [PerfectRing O p] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.EveryPointCorrespondsToTilt.span_teichmuller_pair_eq_of_sub_mem (ϖ : O) (ξ : WittVector p O)
     (h : ξ - (p : WittVector p O) ∈ Ideal.span {WittVector.teichmuller p ϖ}) :
     Ideal.span ({WittVector.teichmuller p ϖ, ξ} : Set (WittVector p O)) =

@@ -60,18 +60,22 @@ lemma actOnCombination_of_image {g : Q ≃+* Q} (hg : PreservesSupNormOfCombinat
   have := actOnCombination_eq_sum hr hg (f := ex h) (r := 1) (c := fun _ => 1) (h := fun _ => h) (by simp)
   simpa using this
 
+omit [IsUltrametricDist Q] in
 lemma IsCombinationOfImages.add {f f' : MvPowerSeries (Fin m) Q} (hf : IsCombinationOfImages ex f) (hf' : IsCombinationOfImages ex f') : IsCombinationOfImages ex (f + f') := by
   obtain ⟨r, c, h, rfl⟩ := hf
   obtain ⟨r', c', h', rfl⟩ := hf'
   refine ⟨r + r', Fin.append c c', Fin.append h h', ?_⟩
   rw [Fin.sum_univ_add]; simp
 
+omit [IsUltrametricDist Q] in
 lemma IsCombinationOfImages.smul (a : Q) {f : MvPowerSeries (Fin m) Q} (hf : IsCombinationOfImages ex f) : IsCombinationOfImages ex (a • f) := by
   obtain ⟨r, c, h, rfl⟩ := hf
   exact ⟨r, fun s => a * c s, h, by rw [Finset.smul_sum]; simp [smul_smul]⟩
 
+omit [IsUltrametricDist Q] in
 lemma isCombinationOfImages_image (h : L) : IsCombinationOfImages ex (ex h) := ⟨1, fun _ => 1, fun _ => h, by simp⟩
 
+omit [IsUltrametricDist Q] in
 lemma sum_smul_mul_sum_smul {r r' : ℕ} (c : Fin r → Q) (h : Fin r → L) (c' : Fin r' → Q) (h' : Fin r' → L) :
     (∑ s, c s • ex (h s)) * (∑ t, c' t • ex (h' t)) =
       ∑ k : Fin (r * r'), (c (finProdFinEquiv.symm k).1 * c' (finProdFinEquiv.symm k).2) •

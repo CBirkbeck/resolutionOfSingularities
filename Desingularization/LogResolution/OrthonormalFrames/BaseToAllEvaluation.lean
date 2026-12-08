@@ -34,12 +34,14 @@ theorem evalTsum_baseToAll {b : Fin n → Q} (hb : ∀ m, ‖b m‖ < 1) {f : De
   · simp only [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_X]
   · rw [coeff_X]; split_ifs <;> simp
 
+omit [IsUltrametricDist Q] [CompleteSpace Q] in
 theorem map_baseToAll {R : Type u} [NormedField R] (i : Q →+* R) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q) :
     map i (baseToAll hj f) = baseToAll hj (map i f) := by
   unfold baseToAll
   rw [map_subst (hasSubst_of_constantCoeff_zero fun m => constantCoeff_X _)]
   congr 1; funext m; exact map_X _ _
 
+omit [IsUltrametricDist Q] [CompleteSpace Q] in
 theorem eq_baseToAll_of_varsSubset {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n Q} (hf : Desingularization.NonarchimedeanAnalysis.VarsSubset {m : Fin n | (m : ℕ) < j} f) :
     f = baseToAll hj (fiberCoeff hj f 0) := by
   ext K

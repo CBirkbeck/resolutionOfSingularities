@@ -6,6 +6,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Desing
 universe u
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] {j : ℕ}
 
+omit [FaithfulSMul k K] in
 theorem zpow_mem_of_inv_mem {S : Subalgebra k (RationalFunctionField K j)} {x : RationalFunctionField K j} (h1 : x ∈ S) (h2 : x⁻¹ ∈ S) (n : ℤ) : x ^ n ∈ S := by
   cases n with
   | ofNat m => rw [Int.ofNat_eq_natCast, zpow_natCast]; exact pow_mem h1 m
@@ -18,18 +19,22 @@ theorem laurentMonomial_mem_of_torusVar_mem {S : Subalgebra k (RationalFunctionF
 section
 variable {A : Subalgebra k K}
 
+omit [FaithfulSMul k K] in
 theorem apply_mem_laurentExtension {φ : K →ₐ[k] RationalFunctionField K j} {x : K} (hx : x ∈ A) : φ x ∈ laurentExtension φ torusVar A :=
   Algebra.subset_adjoin (Or.inl (Or.inl ⟨x, hx, rfl⟩))
 
+omit [FaithfulSMul k K] in
 theorem torusVar_mem_laurentExtension (φ : K →ₐ[k] RationalFunctionField K j) (i : Fin j) : torusVar i ∈ laurentExtension φ torusVar A :=
   Algebra.subset_adjoin (Or.inl (Or.inr ⟨i, rfl⟩))
 
+omit [FaithfulSMul k K] in
 theorem inv_torusVar_mem_laurentExtension (φ : K →ₐ[k] RationalFunctionField K j) (i : Fin j) : (torusVar i)⁻¹ ∈ laurentExtension φ torusVar A :=
   Algebra.subset_adjoin (Or.inr ⟨i, rfl⟩)
 
 theorem laurentMonomial_mem_laurentExtension (φ : K →ₐ[k] RationalFunctionField K j) (l : Fin j → ℤ) : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.TorusInvariantNormalization.laurentMonomial l ∈ laurentExtension φ torusVar A :=
   laurentMonomial_mem_of_torusVar_mem (torusVar_mem_laurentExtension φ) (inv_torusVar_mem_laurentExtension φ) l
 
+omit [FaithfulSMul k K] in
 theorem laurentExtension_le {φ : K →ₐ[k] RationalFunctionField K j} {S : Subalgebra k (RationalFunctionField K j)} (h0 : ∀ x ∈ A, φ x ∈ S)
     (h1 : ∀ i, torusVar i ∈ S) (h2 : ∀ i, (torusVar i)⁻¹ ∈ S) : laurentExtension φ torusVar A ≤ S := by
   refine Algebra.adjoin_le (Set.union_subset (Set.union_subset ?_ ?_) ?_)

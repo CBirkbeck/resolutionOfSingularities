@@ -43,6 +43,7 @@ variable (f : ι → B) (hf : ∀ i, f i ∈ maximalIdeal B)
   (hli : LinearIndependent (ResidueField B) (fun i => (maximalIdeal B).toCotangent ⟨f i, hf i⟩))
 include hli
 
+omit [IsNoetherianRing B] in
 theorem isPrime_span_image (hreg0 : IsRegularLocalRing B) (S : Set ι) : (Ideal.span (f '' S)).IsPrime := by
   classical
   have : Fintype S := Fintype.ofFinite S
@@ -54,6 +55,7 @@ theorem isPrime_span_image (hreg0 : IsRegularLocalRing B) (S : Set ι) : (Ideal.
   rw [Ideal.Quotient.isDomain_iff_prime] at hdom
   rwa [Set.image_eq_range]
 
+omit [IsNoetherianRing B] [Fintype ι] in
 theorem notMem_span_image_of_notMem {S : Set ι} {i : ι} (hi : i ∉ S) : f i ∉ Ideal.span (f '' S) := by
   intro hmem
   set s' : Set (maximalIdeal B) := (fun j => (⟨f j, hf j⟩ : maximalIdeal B)) '' S

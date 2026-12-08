@@ -23,6 +23,7 @@ theorem boundaryMonoid_pullback_subset_of_le (hI : IdealSheafProperties k) (hGS 
     (hle : R ≤ R') : boundaryMonoid (pullback X π₀) R ⊆ boundaryMonoid (pullback X π₀) R' :=
   boundaryMonoid_subset_of_le hle (pullback_eq_spanIn_of_le hI hGS hR hR' hle)
 
+omit [FaithfulSMul k K] in
 theorem spanIn_subset_spanIn_of_le {A R : Subalgebra k K} (hle : A ≤ R) (S : Set K) : spanIn A S ⊆ spanIn R S := by
   intro x hx
   change x ∈ Submodule.span A S at hx
@@ -35,6 +36,7 @@ theorem spanIn_subset_spanIn_of_le {A R : Subalgebra k K} (hle : A ≤ R) (S : S
     rw [h]
     exact Submodule.smul_mem _ _ hx
 
+omit [FaithfulSMul k K] in
 theorem subset_spanIn_of_isUnitIn_mem {R : Subalgebra k K} {S : Set K} {t : K} (ht : t ∈ spanIn R S) (hu : IsUnitIn R t) :
     (R : Set K) ⊆ spanIn R S := by
   intro x hx

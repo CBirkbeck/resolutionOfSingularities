@@ -138,8 +138,10 @@ lemma reduction_aeval {ι : Type*} {z : ι → MvPowerSeries (Fin m) P} (hz : �
   · ext a I; simp only [RingHom.comp_apply, coeff_map, coeff_C, MvPowerSeries.algebraMap_apply,
       Algebra.algebraMap_self, RingHom.id_apply]; split_ifs <;> rfl
 
+omit [IsUltrametricDist P] in
 lemma hasBoundedCoeffs_of_coeffNormLeOne {x : MvPowerSeries (Fin m) P} (hx : CoeffNormLeOne x) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs x := ⟨1, hx⟩
 
+omit [IsUltrametricDist P] in
 lemma coeffNormLeOne_iff_supNorm_le_one {x : MvPowerSeries (Fin m) P} (hx : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs x) : CoeffNormLeOne x ↔ Desingularization.NonarchimedeanAnalysis.supNorm x ≤ 1 :=
   ⟨fun h => Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le zero_le_one h, fun h I => (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm hx I).trans h⟩
 

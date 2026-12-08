@@ -162,6 +162,7 @@ end
 section
 variable {Q : Type u} [NormedField Q] [IsUltrametricDist Q]
 
+omit [IsUltrametricDist Q] in
 lemma pow_card_le_norm_prod (w : Q) {ε : ℝ} (hε : 0 ≤ ε) :
     ∀ s : Multiset Q, (∀ r ∈ s, ε ≤ ‖w - r‖) → ε ^ Multiset.card s ≤ ‖(s.map (fun r => w - r)).prod‖ := by
   intro s
@@ -257,6 +258,7 @@ lemma coeffNormLeOne_mul {G H : MvPolynomial σ Q} (hG : CoeffNormLeOne G) (hH :
   refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one fun x _ => ?_
   rw [norm_mul]; exact mul_le_one₀ (hG _) (norm_nonneg _) (hH _)
 
+omit [IsUltrametricDist Q] in
 lemma coeffNormLeOne_C {c : Q} (hc : ‖c‖ ≤ 1) : CoeffNormLeOne (MvPolynomial.C c : MvPolynomial σ Q) := fun I => by
   classical
   rw [MvPolynomial.coeff_C]; split_ifs <;> simp [hc]
@@ -264,6 +266,7 @@ lemma coeffNormLeOne_C {c : Q} (hc : ‖c‖ ≤ 1) : CoeffNormLeOne (MvPolynomi
 lemma coeffNormLeOne_one : CoeffNormLeOne (1 : MvPolynomial σ Q) := by
   simpa using coeffNormLeOne_C (σ := σ) (c := (1 : Q)) (by simp)
 
+omit [IsUltrametricDist Q] in
 lemma coeffNormLeOne_X (m : σ) : CoeffNormLeOne (MvPolynomial.X m : MvPolynomial σ Q) := fun I => by
   classical
   rw [MvPolynomial.coeff_X]; split_ifs <;> simp

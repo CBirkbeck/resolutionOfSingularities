@@ -16,6 +16,7 @@ def IsBoundedDegreeQuotient (h : MvPolynomial (Fin e) K') (δ k v : ℕ) (x : M)
 section
 variable {h : MvPolynomial (Fin e) K'} {δ : ℕ}
 
+omit [IsUltrametricDist M] in
 lemma isBoundedDegreeQuotient_of_le_exponent (hh : aeval s h ≠ 0) (hδ : h.totalDegree ≤ δ) {k v : ℕ} {x : M}
     (hx : IsBoundedDegreeQuotient K' s h δ k v x) {k' : ℕ} (hk : k ≤ k') : IsBoundedDegreeQuotient K' s h δ k' v x := by
   obtain ⟨Y, hY, rfl⟩ := hx
@@ -26,24 +27,30 @@ lemma isBoundedDegreeQuotient_of_le_exponent (hh : aeval s h ≠ 0) (hδ : h.tot
     apply le_of_eq; ring
   · rw [map_mul, map_pow, pow_add, mul_div_mul_right _ _ (pow_ne_zero _ hh)]
 
+omit [IsUltrametricDist M] in
 lemma isBoundedDegreeQuotient_mono {k v v' : ℕ} {x : M} (hx : IsBoundedDegreeQuotient K' s h δ k v x) (hv : v ≤ v') : IsBoundedDegreeQuotient K' s h δ k v' x := by
   obtain ⟨Y, hY, rfl⟩ := hx
   exact ⟨Y, hY.trans (by omega), rfl⟩
 
+omit [IsUltrametricDist M] in
 lemma isBoundedDegreeQuotient_zero (k v : ℕ) : IsBoundedDegreeQuotient K' s h δ k v 0 := ⟨0, by simp, by simp⟩
 
+omit [IsUltrametricDist M] in
 lemma isBoundedDegreeQuotient_one : IsBoundedDegreeQuotient K' s h δ 0 0 1 := ⟨1, by simp, by simp⟩
 
+omit [IsUltrametricDist M] in
 lemma isBoundedDegreeQuotient_add {k v : ℕ} {x x' : M}
     (hx : IsBoundedDegreeQuotient K' s h δ k v x) (hx' : IsBoundedDegreeQuotient K' s h δ k v x') : IsBoundedDegreeQuotient K' s h δ k v (x + x') := by
   obtain ⟨Y, hY, rfl⟩ := hx
   obtain ⟨Y', hY', rfl⟩ := hx'
   exact ⟨Y + Y', (totalDegree_add _ _).trans (max_le hY hY'), by rw [map_add, add_div]⟩
 
+omit [IsUltrametricDist M] in
 lemma isBoundedDegreeQuotient_neg {k v : ℕ} {x : M} (hx : IsBoundedDegreeQuotient K' s h δ k v x) : IsBoundedDegreeQuotient K' s h δ k v (-x) := by
   obtain ⟨Y, hY, rfl⟩ := hx
   exact ⟨-Y, by rw [totalDegree_neg]; exact hY, by rw [map_neg, neg_div]⟩
 
+omit [IsUltrametricDist M] in
 lemma isBoundedDegreeQuotient_mul {k v k' v' : ℕ} {x x' : M} (hx : IsBoundedDegreeQuotient K' s h δ k v x) (hx' : IsBoundedDegreeQuotient K' s h δ k' v' x') :
     IsBoundedDegreeQuotient K' s h δ (k + k') (v + v') (x * x') := by
   obtain ⟨Y, hY, rfl⟩ := hx
@@ -62,6 +69,7 @@ lemma isBoundedDegreeQuotient_pow {k v : ℕ} {x : M} (hx : IsBoundedDegreeQuoti
     rw [← pow_succ] at this
     convert this using 2 <;> ring
 
+omit [IsUltrametricDist M] in
 lemma isBoundedDegreeQuotient_const_mul (t : K') {k v : ℕ} {x : M} (hx : IsBoundedDegreeQuotient K' s h δ k v x) : IsBoundedDegreeQuotient K' s h δ k v ((t : M) * x) := by
   obtain ⟨Y, hY, rfl⟩ := hx
   refine ⟨C t * Y, (totalDegree_mul _ _).trans (by rw [totalDegree_C]; simpa using hY), ?_⟩

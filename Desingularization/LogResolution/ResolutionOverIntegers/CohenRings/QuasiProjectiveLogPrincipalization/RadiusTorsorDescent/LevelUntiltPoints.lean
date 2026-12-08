@@ -75,6 +75,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     untiltFieldNorm V ξ (cast (congrArg (UntiltField V) h.symm) z) = untiltFieldNorm V ξ' z := by
   subst h; rfl
 
+omit [Fact (BoundaryContainsParameters B.F tt)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.MonomialDomination.toLocalSeminorm_mem_of_mem_levelUntiltPoints (hC : UntiltFieldIsValued V) {Y : PointSpace k D.K₂} {V'' : PointSpace k (T.Kf (i+1))} {P : UntiltPoint V k D.K₂ tt}
     (hP : P ∈ levelUntiltPoints V tt D Y V'') :
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.UntiltPointLocalSeminorm.toLocalSeminorm hC P ∈ D.X2.F.tube Y ∧ Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.UntiltPointLocalSeminorm.toLocalSeminorm hC P ∈ D.X2.F.normSphere ∧

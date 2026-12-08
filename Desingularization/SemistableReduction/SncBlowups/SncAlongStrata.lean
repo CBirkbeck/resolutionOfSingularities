@@ -7,6 +7,7 @@ universe u
 
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isStable_foldr_mulIdeal (hO : IsStableUnderIdealOps k) (A : LocalizedFrame k) {b : Desingularization.LogRegularModels.IdealSheaf k A.K} :
     ∀ {L : List (Desingularization.LogRegularModels.IdealSheaf k A.K)}, (∀ J ∈ b :: L, A.IsStable J) → A.IsStable (L.foldr mulIdeal b)
   | [], h => h b (by simp)

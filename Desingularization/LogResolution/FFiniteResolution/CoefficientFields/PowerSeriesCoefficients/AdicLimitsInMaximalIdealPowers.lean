@@ -1023,6 +1023,7 @@ namespace Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRe
 variable {p : ℕ} [Fact p.Prime] {Ω : Type u} [Field Ω] [CharP Ω p] {w : Valuation Ω ℝ≥0}
   {κ : Subfield Ω} {l : IntermediateField κ Ω}
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem exists_eq_add_mul_of_mem_adjoinSubalgebra (C : CoordinateChart p w κ l) (U : Ω) :
     ∀ g ∈ CenterLocalization.adjoinSubalgebra p w C U, ∃ s0 ∈ C.S.map l.val, ∃ g' ∈ CenterLocalization.adjoinSubalgebra p w C U, g = s0 + U * g' := by
   have hSA : C.S.map l.val ≤ CenterLocalization.adjoinSubalgebra p w C U := le_sup_left

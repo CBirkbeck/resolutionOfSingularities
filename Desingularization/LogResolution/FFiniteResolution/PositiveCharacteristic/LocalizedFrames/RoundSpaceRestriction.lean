@@ -15,6 +15,7 @@ theorem degree_equivMapDomain {σ τ : Type*} (e : σ ≃ τ) (d : σ →₀ ℕ
     Finsupp.degree (Finsupp.equivMapDomain e d) = Finsupp.degree d := by
   rw [Finsupp.equivMapDomain_eq_mapDomain, Finsupp.degree_mapDomain]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem hasCenter_of_dominates {u : SeminormPoint k K} {z R : Subalgebra k K} (hu : u.HasCenterOn z) (hd : Dominates z R) : u.HasCenterOn R := by
   refine ⟨hd.1.trans hu.1, fun f hf => ⟨(hu.2 f (hd.1 hf)).1, ?_⟩⟩
   rw [(hu.2 f (hd.1 hf)).2]
@@ -24,6 +25,7 @@ theorem hasCenter_of_dominates {u : SeminormPoint k K} {z R : Subalgebra k K} (h
   · intro h hU
     exact (hd.2 ⟨hf, h⟩).2 hU
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem hasCenter_of_isRestriction {i : K →ₐ[k] K'} {u : SeminormPoint k K'} {w : SeminormPoint k K} (hr : IsRestriction i u w) {z : Subalgebra k K'}
     {y : Subalgebra k K} (hu : u.HasCenterOn z) (hyz : Dominates z (y.map i)) : w.HasCenterOn y := by
   refine ⟨?_, fun f hf => ?_⟩
@@ -43,11 +45,13 @@ theorem hasCenter_of_isRestriction {i : K →ₐ[k] K'} {u : SeminormPoint k K'}
       have : i f ∈ nonUnitsIn (y.map i) := ⟨(map_mem_map_iff (i := i)).2 hf, by rw [isUnitIn_map_iff]; exact h⟩
       exact (hyz.2 this).2 hU
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem toFun_pow (u : SeminormPoint k K) {x : K} (hx : x ∈ u.R) (n : ℕ) : u.v (x ^ n) = u.v x ^ n := by
   induction n with
   | zero => simp [u.one]
   | succ n ih => rw [pow_succ, u.mul _ (u.R.pow_mem hx n) _ hx, ih, pow_succ]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem idealNorm_eq_toFun_of_pullback_eq_spanIn (L : CommutativeAlgebraHypotheses k) {W : BirationalSpace k K} (hW : IsNormalSeparatedVariety W) {J X : IdealSheaf k K} (hJ : IsCoherentIdeal W J) (hX : IsCoherentIdeal W X)
     {z : Subalgebra k K} (hz : z ∈ normalizedBlowup W J) {u : SeminormPoint k K} (hu : u.HasCenterOn z) {g : K}
     (hpull : pullback W X z = spanIn z {g}) (hg : g ∈ z) : idealNorm W X u = u.v g := by
@@ -61,6 +65,7 @@ theorem idealNorm_eq_toFun_of_pullback_eq_spanIn (L : CommutativeAlgebraHypothes
     (Set.singleton_subset_iff.2 hg) hpull
   rw [h, Set.mem_singleton_iff.1 hg']
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem spanIn_subset_self_of_subset {R : Subalgebra k K} {S : Set K} (h : S ⊆ R) : spanIn R S ⊆ R := by
   intro x hx
   induction hx using Submodule.span_induction with
@@ -69,6 +74,7 @@ theorem spanIn_subset_self_of_subset {R : Subalgebra k K} {S : Set K} (h : S ⊆
   | add x y _ _ hx hy => exact R.add_mem hx hy
   | smul r x _ hx => rw [smul_eq_coe_mul]; exact R.mul_mem r.2 hx
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem toFun_eq_one_of_isUnitIn {u : SeminormPoint k K} {z : Subalgebra k K} (hu : u.HasCenterOn z) {x : K} (hx : IsUnitIn z x) : u.v x = 1 := by
   have h := hu.2 x hx.1
   exact le_antisymm h.1 (not_lt.1 (fun hl => h.2.1 hl hx))

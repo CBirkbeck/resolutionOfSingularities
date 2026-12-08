@@ -13,6 +13,7 @@ noncomputable def toDiscOfFlow (Sy : Fin J → MvPowerSeries (Fin n ⊕ Fin 0) Q
     (χ : Fin J → MvPowerSeries (Fin J) Q) (l : Fin J) : MvPowerSeries (Fin n ⊕ Fin 1) Q :=
   subst (fun l' => subst (taylorSubstNegLast Sy) (φ l')) (χ l)
 
+omit [IsUltrametricDist Q] in
 lemma taylorSubstNegLast_some (Sy : Fin J → MvPowerSeries (Fin n ⊕ Fin 0) Q) (l : Fin J) : taylorSubstNegLast Sy (some l) = renameSumFinZeroToOne (Sy l) := rfl
 
 lemma map_taylorSubstNegLast (h : Q →+* Q') (Sy : Fin J → MvPowerSeries (Fin n ⊕ Fin 0) Q) (o : Option (Fin J)) :

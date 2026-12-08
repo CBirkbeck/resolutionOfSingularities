@@ -272,14 +272,19 @@ variable {F : Type u} [NormedField F] [IsUltrametricDist F] (π : Multiplicative
 
 def sectionValue (γ : ℝ) : F := ((π (Multiplicative.ofAdd γ) : Fˣ) : F)
 
+omit [IsUltrametricDist F] in
 lemma sectionValue_add (a b : ℝ) : sectionValue π (a + b) = sectionValue π a * sectionValue π b := by simp [sectionValue, ofAdd_add]
+omit [IsUltrametricDist F] in
 lemma sectionValue_zero : sectionValue π 0 = 1 := by simp [sectionValue]
+omit [IsUltrametricDist F] in
 lemma sectionValue_ne_zero (a : ℝ) : sectionValue π a ≠ 0 := Units.ne_zero _
+omit [IsUltrametricDist F] in
 lemma sectionValue_natCast_mul (k : ℕ) (a : ℝ) : sectionValue π ((k : ℝ) * a) = sectionValue π a ^ k := by
   rw [← nsmul_eq_mul, sectionValue, ofAdd_nsmul, map_pow, Units.val_pow_eq_pow_val]; rfl
 lemma sectionValue_neg (a : ℝ) : sectionValue π (-a) = (sectionValue π a)⁻¹ := by
   refine eq_inv_of_mul_eq_one_left ?_
   rw [← sectionValue_add, neg_add_cancel, sectionValue_zero]
+omit [IsUltrametricDist F] in
 lemma sectionValue_sum {ι : Type} (s : Finset ι) (f : ι → ℝ) : sectionValue π (∑ i ∈ s, f i) = ∏ i ∈ s, sectionValue π (f i) := by
   simp only [sectionValue, ofAdd_sum, map_prod, Units.coe_prod]
 
@@ -287,6 +292,7 @@ variable (L : Subfield F)
 
 noncomputable def evalAlongSection : (ℝ →₀ L) →+ F := Finsupp.liftAddHom fun a => (AddMonoidHom.mulRight (sectionValue π a)).comp L.subtype.toAddMonoidHom
 
+omit [IsUltrametricDist F] in
 lemma evalAlongSection_apply (g : ℝ →₀ L) : evalAlongSection π L g = g.sum fun a b => (b : F) * sectionValue π a := by
   rw [evalAlongSection, Finsupp.liftAddHom_apply]; rfl
 
@@ -413,6 +419,7 @@ theorem immediateSectionClosureCompositum : ImmediateSectionClosureCompositum.{u
 section
 variable {F : Type u} [Field F] [NeZero p] {n : ℕ}
 
+omit [Fact (Nat.Prime p)] [NeZero p] in
 lemma monomial_update (z : Fin n → F) (I : Fin n → Fin p) (i : Fin n) (v : Fin p) :
     monomial p z (Function.update I i v) = z i ^ (v : ℕ) * ∏ j ∈ Finset.univ \ {i}, z j ^ (I j : ℕ) := by
   classical
@@ -467,9 +474,11 @@ noncomputable def logNormGenerator (a : Fin n) : ℝ := Real.log ‖(t a : NT)�
 noncomputable def logNormMonomial (I : Fin n → Fin p) : ℝ := ∑ a, ((I a : ℕ) : ℝ) * logNormGenerator t a
 noncomputable def normalizedCoord : Fin n → NT := fun a => (t a : NT) / sectionValue π (logNormGenerator t a)
 
+omit [IsUltrametricDist NT] in
 lemma norm_sectionValue (hπ : ∀ a, ‖((π a : NTˣ) : NT)‖ = Real.exp (Multiplicative.toAdd a)) (γ : ℝ) :
     ‖sectionValue π γ‖ = Real.exp γ := by simp [sectionValue, hπ]
 
+omit [Fact (Nat.Prime p)] [CharP NT p] in
 lemma monomial_normalizedCoord (I : Fin n → Fin p) : monomial p (normalizedCoord π t) I = monomial p (fun a => (t a : NT)) I * sectionValue π (-logNormMonomial p t I) := by
   unfold monomial normalizedCoord
   simp only [div_pow, Finset.prod_div_distrib]
@@ -477,6 +486,7 @@ lemma monomial_normalizedCoord (I : Fin n → Fin p) : monomial p (normalizedCoo
   congr 2
   exact Finset.prod_congr rfl fun a _ => (sectionValue_natCast_mul π _ _).symm
 
+omit [Fact (Nat.Prime p)] [IsUltrametricDist NT] [CharP NT p] in
 lemma norm_monomial_eq_exp_logNormMonomial (ht0 : ∀ a, (t a : NT) ≠ 0) (I : Fin n → Fin p) :
     ‖monomial p (fun a => (t a : NT)) I‖ = Real.exp (logNormMonomial p t I) := by
   unfold monomial

@@ -200,6 +200,7 @@ theorem exists_eq_sum_mul_pow_of_mem_sup_adjoin {Ω : Type u} [Field Ω] {κ : S
   rw [Polynomial.aeval_eq_sum_range]
   simp [Algebra.smul_def]
 
+omit [Fact (Nat.Prime p)] in
 theorem baseLeMonomialFractionRing_mono {Ω : Type u} [Field Ω] [CharP Ω p] {w : Valuation Ω ℝ≥0} {κ : Subfield Ω}
     {l : IntermediateField κ Ω} {A A' : Set Ω} (hAA : A ⊆ A') {C : CoordinateChart p w κ l} (h : BaseLeMonomialFractionRing p w A C) :
     BaseLeMonomialFractionRing p w A' C := by
@@ -371,6 +372,7 @@ namespace TranscendentalAdjoin
 
 variable {p}
 
+omit [Fact (Nat.Prime p)] in
 theorem charP_of_injective {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) (hf : Function.Injective f) [CharP S p] :
     CharP R p :=
   ⟨fun x => by rw [← (map_eq_zero_iff f hf), map_natCast, CharP.cast_eq_zero_iff S p]⟩

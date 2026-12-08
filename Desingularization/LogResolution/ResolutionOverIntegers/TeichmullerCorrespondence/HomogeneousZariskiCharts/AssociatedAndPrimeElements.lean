@@ -58,6 +58,7 @@ theorem associatedIn_of_spanIn_eq {R : Subalgebra Λ K} {a b : K} (ha : a ≠ 0)
 def IsPrimeIn (R : Subalgebra Λ K) (Q : Set K) : Prop :=
   (1 : K) ∉ Q ∧ ∀ f ∈ R, ∀ g ∈ R, f * g ∈ Q → f ∈ Q ∨ g ∈ Q
 
+omit [FaithfulSMul Λ K] in
 theorem IsPrimeIn.ne_zero_and_mem_of_pow_mem {R : Subalgebra Λ K} {Q : Set K} (hQ : IsPrimeIn R Q) {x : K} (hx : x ∈ R) (n : ℕ)
     (h : x ^ n ∈ Q) : n ≠ 0 ∧ x ∈ Q := by
   induction n with

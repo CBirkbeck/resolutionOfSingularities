@@ -10,6 +10,7 @@ universe u
 section
 variable {Λ : Type u} [CommRing Λ] [IsNoetherianRing Λ] {K : Type u} [Field K] [Algebra Λ K] [FaithfulSMul Λ K]
 
+omit [IsNoetherianRing Λ] [FaithfulSMul Λ K] in
 theorem away_le_of_le_of_isUnitIn {A R : Subalgebra Λ K} (hAR : A ≤ R) {s : K} (hs : IsUnitIn R s) : away A s ≤ R := by
   unfold away
   rw [Algebra.adjoin_le_iff]

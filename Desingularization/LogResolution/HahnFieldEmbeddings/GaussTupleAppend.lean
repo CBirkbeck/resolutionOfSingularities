@@ -7,6 +7,7 @@ universe u
 
 variable {k : Type u} {F : Type u} [Field k] [NormedField F] [IsUltrametricDist F] [Algebra k F]
 
+omit [IsUltrametricDist F] in
 theorem apply_mem_sup_adjoin_range (L : IntermediateField k F) {n : ℕ} (x : Fin n → F) (i : Fin n) :
     x i ∈ L ⊔ adjoin k (range x) :=
   (le_sup_right : adjoin k (range x) ≤ L ⊔ adjoin k (range x)) (subset_adjoin k _ ⟨i, rfl⟩)

@@ -59,6 +59,7 @@ section
 variable {k : Type u} [CommRing k] [IsLocalRing k] {p : ℕ} [Fact p.Prime] {κ : Type u} [Field κ] [CharP κ p]
   {m : ℕ} {t : Fin m → k} {K : Type u} [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [IsLocalRing k] in
 theorem faithfulSMul_field (b : BaseGermData k p κ t K) : FaithfulSMul k (b.T.Kf 0) :=
   (faithfulSMul_iff_algebraMap_injective k _).2 (by
     rw [IsScalarTower.algebraMap_eq k K (b.T.Kf 0)]
@@ -66,6 +67,7 @@ theorem faithfulSMul_field (b : BaseGermData k p κ t K) : FaithfulSMul k (b.T.K
 
 def idealSheafOnBaseField (b : BaseGermData k p κ t K) (rB : IdealSheaf k (b.T.Kf 0)) : IdealSheaf k K := ExtensionFieldTransport.comapIdealSheaf (K := K) rB
 
+omit [IsLocalRing k] [FaithfulSMul k K] in
 theorem mapIdealSheaf_idealSheafOnBaseField (b : BaseGermData k p κ t K) (rB : IdealSheaf k (b.T.Kf 0)) : Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.ReductionToBase.ExtensionFieldEquivalence.mapIdealSheaf (idealSheafOnBaseField b rB) = rB :=
   ExtensionFieldTransport.mapIdealSheaf_comapIdealSheaf b.T.base_bij rB
 

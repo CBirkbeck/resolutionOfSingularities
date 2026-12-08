@@ -117,6 +117,7 @@ theorem exists_span_singleton_eq_of_radical_map_eq_span [IsRegularLocalRing B] (
     have hrq' : r ∣ q := (h.dvd_mul_right).mp (hc ▸ dvd_refl r)
     exact dvd_trans hrq' hqb
 
+omit [IsNoetherianRing A] [IsNoetherianRing B] [Module.Flat A B] in
 theorem isRegularLocalRing_closedFiber_of_hasRegularLocalFibers (hFib : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.CohenStructureAndGRings.HasRegularLocalFibers (algebraMap A B)) :
     IsRegularLocalRing (B ⧸ (maximalIdeal A).map (algebraMap A B)) := by
   have hQ := hFib (maximalIdeal B)

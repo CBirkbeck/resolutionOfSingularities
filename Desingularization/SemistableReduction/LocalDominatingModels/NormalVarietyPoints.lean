@@ -10,17 +10,21 @@ variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 section
 variable {K : Type u} [Field K] [Algebra k K]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isPoint_of_mem_of_isNormalVariety (hV : BirationalAlgebra.NormalVarietyProperties k) {X : Desingularization.LogRegularModels.Model k K} (hX : Desingularization.LogRegularModels.IsNormalVariety X) {R : Subalgebra k K} (hR : R ∈ X) :
     BirationalAlgebra.IsPoint R := by
   obtain ⟨A, hA, hRA, -⟩ := hV.pt hX hR
   exact ⟨A, hA, hRA⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem le_of_mem_spec (hB : BirationalAlgebra.SubalgebraSpectrumProperties k) {A R : Subalgebra k K} (h : R ∈ Desingularization.LogRegularModels.spec A) : A ≤ R :=
   (hB.spec_iff.1 h).2.1
 
+omit [Desingularization.PerfectBaseField k] in
 theorem le_normalization (A : Subalgebra k K) : A ≤ Desingularization.LogRegularModels.normalization A := fun x hx =>
   Algebra.subset_adjoin (isIntegral_algebraMap (x := (⟨x, hx⟩ : A)))
 
+omit [Desingularization.PerfectBaseField k] in
 theorem span_pow_le_one {R : Subalgebra k K} {S : Set K} (hS : S ⊆ R) (n : ℕ) :
     (Submodule.span R S) ^ n ≤ (1 : Submodule R K) := by
   have h1 : Submodule.span R S ≤ 1 := by
@@ -39,6 +43,7 @@ theorem mem_of_mem_powIdeal {R : Subalgebra k K} {I : Desingularization.LogRegul
   obtain ⟨r, rfl⟩ := this
   exact r.2
 
+omit [Desingularization.PerfectBaseField k] in
 theorem spansFractionField_of_adjoin_eq_top {D : Subalgebra k K} (h : IntermediateField.adjoin k (D : Set K) = ⊤) : BirationalAlgebra.SpansFractionField D := by
   intro x
   have hx : x ∈ IntermediateField.adjoin k (D : Set K) := by rw [h]; trivial
@@ -48,10 +53,12 @@ theorem spansFractionField_of_adjoin_eq_top {D : Subalgebra k K} (h : Intermedia
   · exact ⟨0, D.zero_mem, 1, D.one_mem, one_ne_zero, by simp [h0]⟩
   · exact ⟨r, hr, s, hs, h0, rfl⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem apply_subset_of_isCoherentIdeal (L : LocalAlgebraInputs k) {X : Desingularization.LogRegularModels.Model k K} (hX : Desingularization.LogRegularModels.IsNormalVariety X) {J : Desingularization.LogRegularModels.IdealSheaf k K} (hJ : Desingularization.LogRegularModels.IsCoherentIdeal X J)
     {R : Subalgebra k K} (hR : R ∈ X) : J R ⊆ R :=
   (L.idls.at_pt (isOpenSubspace_self L.var hX) hJ hR).1
 
+omit [Desingularization.PerfectBaseField k] in
 theorem expand_inv (p : LocalPresentation k K) {T : K} (hT : T ≠ 0) (h : p.τ T = C T) : p.τ T⁻¹ = C T⁻¹ := by
   have h1 : p.τ T⁻¹ * C T = 1 := by rw [← h, ← map_mul, inv_mul_cancel₀ hT, map_one]
   calc p.τ T⁻¹ = p.τ T⁻¹ * (C T * C T⁻¹) := by rw [← map_mul, mul_inv_cancel₀ hT, map_one, mul_one]
@@ -61,6 +68,7 @@ end
 section
 variable {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {T : B.K} {N : ℕ}
 
+omit [Desingularization.PerfectBaseField k] in
 theorem dominates_of_mem_normalizedBlowup (L : LocalAlgebraInputs k) {s : Desingularization.LogRegularModels.IdealSheaf k A.K} {y : Subalgebra k A.K} (hy : y ∈ Desingularization.LogRegularModels.normalizedBlowup A.space s) {z : Subalgebra k B.K}
     (hzl : BirationalAlgebra.IsLocalSubalgebra z) (hyz : Desingularization.LogRegularModels.Dominates z (y.map i)) {R₁ : Subalgebra k A.K} (hR₁ : R₁ ∈ A.space)
     (h1 : Desingularization.LogRegularModels.Dominates z (R₁.map i)) : Desingularization.LogRegularModels.Dominates y R₁ := by

@@ -29,6 +29,7 @@ def unmatchedCoordEquiv (hr : ∀ k, σ₁.symm (Sum.inr k) ∉ J₁) :
     (Equiv.subtypeSum.trans (Equiv.sumCongr (Equiv.subtypeEquivRight (fun l => by simp [matchedCoords]))
       (Equiv.subtypeUnivEquiv hr)))
 
+omit [Fact (Nat.Prime p)] [Algebra K K₁] [IsScalarTower Λ K K₁] in
 theorem unmatchedCoordEquiv_of_inl (hr : ∀ k, σ₁.symm (Sum.inr k) ∉ J₁) (n : {l₁ // l₁ ∉ J₁}) (l : Fin zc.n)
     (h : σ₁ n.1 = Sum.inl l) : ∃ hl, unmatchedCoordEquiv J₁ σ₁ hr n = Sum.inl ⟨l, hl⟩ := by
   have hl : l ∉ matchedCoords J₁ σ₁ := by
@@ -40,12 +41,14 @@ theorem unmatchedCoordEquiv_of_inl (hr : ∀ k, σ₁.symm (Sum.inr k) ∉ J₁)
     Subtype.ext h
   rw [e]; rfl
 
+omit [Fact (Nat.Prime p)] [Algebra K K₁] [IsScalarTower Λ K K₁] in
 theorem unmatchedCoordEquiv_of_inr (hr : ∀ k, σ₁.symm (Sum.inr k) ∉ J₁) (n : {l₁ // l₁ ∉ J₁}) (k : Fin (e₁ + e₂))
     (h : σ₁ n.1 = Sum.inr k) : unmatchedCoordEquiv J₁ σ₁ hr n = Sum.inr k := by
   simp only [unmatchedCoordEquiv, Equiv.trans_apply, Equiv.subtypeEquiv_apply]
   have e : (⟨σ₁ n.1, by simpa using n.2⟩ : {x // σ₁.symm x ∉ J₁}) = ⟨Sum.inr k, hr k⟩ := Subtype.ext h
   rw [e]; rfl
 
+omit [Fact (Nat.Prime p)] [Algebra K K₁] [IsScalarTower Λ K K₁] in
 theorem symm_inr_not_mem_of_subset_logCoords (hσ₁x : ∀ l, l ∈ zc₁.C.xs ↔ ∃ l', σ₁ l = Sum.inl l' ∧ l' ∈ zc.C.xs) (hJ₁ : J₁ ⊆ zc₁.C.xs) :
     ∀ k, σ₁.symm (Sum.inr k) ∉ J₁ := by
   intro k hk
@@ -58,11 +61,13 @@ noncomputable def coordEquiv (hr : ∀ k, σ₁.symm (Sum.inr k) ∉ J₁) :
   σ₃.trans ((Equiv.sumCongr (σ₂.trans (Equiv.sumCongr (Equiv.refl _)
     (Equiv.sumCongr (unmatchedCoordEquiv J₁ σ₁ hr) (Equiv.refl _)))) (Equiv.refl _)).trans (sumReassocEquiv _ _ _ _ _))
 
+omit [Fact (Nat.Prime p)] [Algebra K K₁] [Algebra K₁ K₂] [Algebra K₂ K₃] [IsScalarTower Λ K K₁] [IsScalarTower Λ K₁ K₂] [IsScalarTower Λ K₂ K₃] in
 theorem coordEquiv_of_inl (hr : ∀ k, σ₁.symm (Sum.inr k) ∉ J₁) {l : Fin zh.n} {l₂ : Fin zc₂.n} (h3 : σ₃ l = Sum.inl l₂) :
     coordEquiv J₁ σ₁ σ₂ σ₃ hr l =
       sumReassocEquiv _ _ _ _ _ (Sum.inl (Sum.map id (Sum.map (unmatchedCoordEquiv J₁ σ₁ hr) id) (σ₂ l₂))) := by
   simp only [coordEquiv, Equiv.trans_apply, h3, Equiv.sumCongr_apply, Sum.map_inl, Equiv.refl_apply]; rfl
 
+omit [Fact (Nat.Prime p)] [Algebra K K₁] [Algebra K₁ K₂] [Algebra K₂ K₃] [IsScalarTower Λ K K₁] [IsScalarTower Λ K₁ K₂] [IsScalarTower Λ K₂ K₃] in
 theorem coordEquiv_of_inr (hr : ∀ k, σ₁.symm (Sum.inr k) ∉ J₁) {l : Fin zh.n} {k : Fin (e₃ + e₄)} (h3 : σ₃ l = Sum.inr k) :
     coordEquiv J₁ σ₁ σ₂ σ₃ hr l = Sum.inr (Sum.inr (Sum.inr (finSumFinEquiv (Sum.inr k)))) := by
   simp only [coordEquiv, Equiv.trans_apply, h3, Equiv.sumCongr_apply, Sum.map_inr, Equiv.refl_apply]; rfl
@@ -243,6 +248,7 @@ theorem exists_composite_coordEquiv_and_ringHom (hι : ∀ x : K, ι x = algebra
       · rw [coordEquiv_of_inl_of_inr_inr hr h3 h2] at h; exact absurd h (by simp)
     · rw [coordEquiv_of_inr hr h3] at h; exact absurd h (by simp)
 
+omit [Fact (Nat.Prime p)] in
 theorem exists_embedding_logCoords_eq_of_equiv {T : Type*} (σ : Fin zh.n ≃ Fin r ⊕ T) (Y : Fin r → K₃)
     (hc : ∀ l i, σ l = Sum.inl i → Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.coordinateValue zh l = Y i) (hx : ∀ l, l ∈ zh.C.xs ↔ ∃ i, σ l = Sum.inl i)
     (hα : ∀ l i, σ l = Sum.inl i → zh.C.α l = α i) :

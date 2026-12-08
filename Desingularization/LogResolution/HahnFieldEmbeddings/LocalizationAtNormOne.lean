@@ -43,8 +43,10 @@ def localizationAtNormOne (B : Subalgebra k Ω) (σ₀ : B →ₐ[k] Ω) : Subal
 
 variable {B : Subalgebra k Ω} {σ₀ : B →ₐ[k] Ω}
 
+omit [IsUltrametricDist Ω] in
 theorem mem_localizationAtNormOne {f : Ω} : f ∈ localizationAtNormOne B σ₀ ↔ ∃ p q : B, ‖σ₀ q‖ = 1 ∧ f = (p : Ω) / q := Iff.rfl
 
+omit [IsUltrametricDist Ω] in
 theorem le_localizationAtNormOne : B ≤ localizationAtNormOne B σ₀ := fun f hf => ⟨⟨f, hf⟩, 1, norm_apply_one σ₀, by simp⟩
 
 theorem localizationAtNormOne_le_centerSubalgebra (hle : ∀ q : B, ‖(q : Ω)‖ ≤ 1) (hsm : ∀ q : B, ‖(q : Ω)‖ < 1 → ‖σ₀ q‖ < 1) :

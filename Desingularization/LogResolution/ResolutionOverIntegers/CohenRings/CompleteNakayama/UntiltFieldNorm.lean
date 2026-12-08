@@ -119,6 +119,7 @@ section
 variable {Λ K Kh κ Kb : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [Field Kh] [Algebra Λ Kh] [Field κ]
   [Field Kb] [Algebra κ Kb] {jj r : ℕ}
 
+omit [Fact (Nat.Prime p)] in
 theorem exists_affineRing_preimage_coord {F : EquivariantBoundaryVariety Λ K jj} {ι : K →ₐ[Λ] Kh} {X : Fin r → Kh}
     {D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.DoubleChart p Λ Kh κ Kb} {zc : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ZariskiChart p (pullback F.X F.π) F.X}
     {I' : Finset (Fin r)} {J : Finset (Fin zc.n)} {e : ℕ} (lam : Fin r → D.R) (phi : Fin e → D.R)

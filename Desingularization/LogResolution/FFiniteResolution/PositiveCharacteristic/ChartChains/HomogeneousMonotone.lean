@@ -8,11 +8,13 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem spanIn_idem {K : Type u} [Field K] [Algebra k K] (R : Subalgebra k K) (X : Set K) :
     spanIn R (spanIn R X) = spanIn R X := by
   show ((Submodule.span R (spanIn R X) : Submodule R K) : Set K) = _
   rw [span_spanIn_eq_span_of_le le_rfl]; rfl
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem span_spanIn_of_le {K : Type u} [Field K] [Algebra k K] {O y : Subalgebra k K} (h : y ≤ O) (X : Set K) :
     Submodule.span O (spanIn y X) = Submodule.span O X := span_spanIn_eq_span_of_le h X
 end Desingularization.LogResolution.FFiniteRings.PDegree.LocalCubeCharts.MonomialImages

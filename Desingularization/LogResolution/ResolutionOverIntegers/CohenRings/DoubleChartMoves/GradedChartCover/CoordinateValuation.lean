@@ -29,6 +29,7 @@ variable {k : Type u} [CommRing k] {K K' : Type u} [Field K] [Algebra k K] [Fiel
   {V : PointSpace k K'} {R : Subalgebra k K'}
 
 set_option maxHeartbeats 1000000 in
+omit [Fact (Nat.Prime p)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses.ChartValuation.exists_algebraMap_eq_of_mem_adjoin (D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartAtPoint p F₀ X' V R) {S₁ : Type u} [CommRing S₁] (G₀ : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.NaturalPolydiscAlgebra p D.B N S₁) (g₀ : S₁)
     [IsDomain (Localization.Away (Ideal.Quotient.mk (Ideal.span {G₀.FFn}) g₀))]
     (T : K' →+* FractionRing (Localization.Away (Ideal.Quotient.mk (Ideal.span {G₀.FFn}) g₀)))
@@ -100,6 +101,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   rw [map_div₀, hxa, hxs]
   exact hW1 xa xs hxq
 
+omit [Fact (Nat.Prime p)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses.ChartValuation.isUnitIn_coordinate_of_one_mem_pullback (D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartAtPoint p F₀ X' V R) (R' : Subalgebra k K') (hR' : R' ∈ spec D.c.A)
     (hZ : (1 : K') ∈ pullback X'.F.X X'.F.π R') (i : Fin D.c.n) (hi : i ∈ D.c.C.xs) :
     IsUnitIn R' ((D.c.xA i : D.c.A) : K') := by

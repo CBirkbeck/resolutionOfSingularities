@@ -125,6 +125,7 @@ end
 section
 variable {E : Type u} [NormedField E] [IsUltrametricDist E] {α : Type} [Fintype α]
 
+omit [IsUltrametricDist E] [Fintype α] in
 lemma prod_mul_pow_eq_pow_degree_mul (π : E) (z : α → E) (I : α →₀ ℕ) :
     I.prod (fun l k => (π * z l) ^ k) = π ^ I.degree * I.prod (fun l k => z l ^ k) := by
   simp only [mul_pow]

@@ -34,6 +34,7 @@ variable {Λ : Type u} [CommRing Λ] [IsDomain Λ] [IsLocalRing Λ] [IsNoetheria
 variable {K KY : Type u} [Field K] [Algebra Λ K] [FaithfulSMul Λ K] [Field KY] [Algebra Λ KY] [FaithfulSMul Λ KY]
   {F : EquivariantBoundaryVariety Λ K 0} {FY : EquivariantBoundaryVariety Λ KY 0}
 
+omit [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ] [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.StrictTransform.isIntegral_residueMap (e : Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.ClosedEmbedding F FY) {B : Subalgebra Λ KY} (hB : B ≤ e.η) (x : e.η)
     (hx : IsIntegral B (x : KY)) : IsIntegral (imageSubalgebra e B) (e.ρ x) := by
   obtain ⟨p, hm, hp⟩ := hx
@@ -58,6 +59,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   obtain ⟨x, hx, rfl⟩ := (mem_imageSubalgebra e).1 hy
   exact mem_normalization.2 (isIntegral_residueMap e hB x (mem_normalization.1 hx))
 
+omit [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.StrictTransform.natCast_prime_ne_zero (L : Type u) [Field L] [Algebra Λ L] [FaithfulSMul Λ L] (p : ℕ) (hp : p.Prime) : (p : L) ≠ 0 := by
   rw [← map_natCast (algebraMap Λ L)]
   exact (map_ne_zero_iff _ (FaithfulSMul.algebraMap_injective Λ L)).2 (Nat.cast_ne_zero.2 hp.ne_zero)
@@ -79,6 +81,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   have hs := Submodule.smul_mem (Submodule.span e.η (J e.η)) (⟨_, hu.2.2⟩ : e.η) hn
   simpa [Subalgebra.smul_def] using hs
 
+omit [IsDomain Λ] [IsNoetherianRing Λ] [CharZero Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.StrictTransform.mem_imageIdeal_imageSubalgebra_iff (e : Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.ClosedEmbedding F FY) {J : IdealSheaf Λ KY} {R0 : Subalgebra Λ KY} (hR0 : R0 ∈ FY.X) (hle : R0 ≤ e.η)
     {g : K} : g ∈ imageIdeal e J (imageSubalgebra e R0) ↔ ∃ x : e.η, (x : KY) ∈ J R0 ∧ e.ρ x = g := by
   constructor

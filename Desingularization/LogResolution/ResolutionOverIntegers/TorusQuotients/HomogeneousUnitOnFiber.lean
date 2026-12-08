@@ -7,6 +7,7 @@ namespace TorsorBlowupDescent
 section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_div_of_spanIn_eq {R : Subalgebra k K} {a b : K} (ha : a ≠ 0) (hb : b ≠ 0)
     (h : spanIn R {a} = spanIn R {b}) : IsUnitIn R (a / b) := by
   have h1 : a ∈ spanIn R {b} := by rw [← h]; exact Submodule.subset_span rfl
@@ -19,9 +20,11 @@ theorem isUnitIn_div_of_spanIn_eq {R : Subalgebra k K} {a b : K} (ha : a ≠ 0) 
   · rw [← hc2, mul_div_cancel_right₀ _ hb]; exact c.2
   · rw [inv_div, ← hc2', mul_div_cancel_right₀ _ ha]; exact c'.2
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_mono {R S : Subalgebra k K} {x : K} (h : R ≤ S) (hu : IsUnitIn R x) : IsUnitIn S x :=
   ⟨h hu.1, hu.2.1, h hu.2.2⟩
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_inv {R : Subalgebra k K} {x : K} (hu : IsUnitIn R x) : IsUnitIn R x⁻¹ :=
   ⟨hu.2.2, inv_ne_zero hu.2.1, by rw [inv_inv]; exact hu.1⟩
 end

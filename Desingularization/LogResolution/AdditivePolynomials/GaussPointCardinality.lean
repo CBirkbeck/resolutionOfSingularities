@@ -15,10 +15,12 @@ def IsGaussPointOver (S : Set P) (z : P) : Prop :=
 
 variable {k}
 
+omit [IsUltrametricDist P] in
 lemma exists_isGaussPointOver_of_hasGaussPoints {N : Set P} (hN : HasGaussPoints k N) {S : Set P}
     (hS : Cardinal.mk S ≤ Cardinal.mk N + Cardinal.aleph0) : ∃ z, IsGaussPointOver k S z :=
   (hN S hS).2
 
+omit [NormedField P] [IsUltrametricDist P] in
 lemma card_union_le_card_add_alephZero {N S : Set P} (hS : Cardinal.mk S ≤ Cardinal.mk N + Cardinal.aleph0) :
     Cardinal.mk (N ∪ S : Set P) ≤ Cardinal.mk N + Cardinal.aleph0 := by
   refine (Cardinal.mk_union_le _ _).trans ?_
@@ -32,13 +34,16 @@ lemma card_union_le_card_add_alephZero {N S : Set P} (hS : Cardinal.mk S ≤ Car
       _ = Cardinal.mk N + Cardinal.aleph0 := by
           rw [← add_assoc, Cardinal.add_eq_self h]
 
+omit [NormedField P] [IsUltrametricDist P] in
 lemma card_le_card_add_alephZero (N : Set P) : Cardinal.mk N ≤ Cardinal.mk N + Cardinal.aleph0 :=
   le_self_add
 
+omit [NormedField P] [IsUltrametricDist P] in
 lemma card_image_le_card_add_alephZero (N : Set P) (f : P → P) :
     Cardinal.mk (f '' N) ≤ Cardinal.mk N + Cardinal.aleph0 :=
   Cardinal.mk_image_le.trans le_self_add
 
+omit [NormedField P] [IsUltrametricDist P] in
 lemma card_singleton_le_card_add_alephZero (N : Set P) (t : P) :
     Cardinal.mk ({t} : Set P) ≤ Cardinal.mk N + Cardinal.aleph0 := by
   rw [Cardinal.mk_singleton]

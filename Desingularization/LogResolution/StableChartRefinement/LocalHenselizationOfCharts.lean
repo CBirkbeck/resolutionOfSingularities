@@ -11,6 +11,7 @@ variable {κg : Subfield Ω}
 variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : Fin n → AutomorphismFamily κg K a}
   {ℓA : Fin nA → ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTower p K a FF ℓA}
 
+omit [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem centerSubalgebraAdjoin_secondChart_le_localHenselization (X : ChartTower p K a FF ℓA) {S : Subalgebra k Ω} (hS : (S : Set Ω) = localHenselization κg (normValuation Ω) (centerSubalgebraSupAdjoin X.C₂ a)) :
     centerSubalgebraSupAdjoin X.C₂ a ≤ S := fun z hz => by
   rw [← SetLike.mem_coe, hS]
@@ -30,6 +31,7 @@ theorem isCentredPoint_val_localHenselization (hB : IsLargeHahnField k Ω) (ha :
     (hS : (S : Set Ω) = localHenselization κg (normValuation Ω) (centerSubalgebraSupAdjoin X.C₂ a)) : IsCentredPoint S X.C₂.x S.val :=
   ⟨fun f => ⟨norm_le_one_of_mem_localHenselization hB ha X hS f, id⟩, fun i f hf => by simp [hf]⟩
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem isCentredPoint_comp_algEquiv {B : Subalgebra k Ω} {r : ℕ} {x : Fin r → Ω} {π : B →ₐ[k] Ω} (hπ : IsCentredPoint B x π)
     (j : Ω ≃ₐ[k] Ω) (hj : ∀ w, ‖j w‖ = ‖w‖) : IsCentredPoint B x ((j : Ω →ₐ[k] Ω).comp π) :=
   ⟨fun f => by simpa [hj] using hπ.1 f, fun i f hf => by simpa [hj] using hπ.2 i f hf⟩

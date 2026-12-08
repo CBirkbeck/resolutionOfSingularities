@@ -15,6 +15,7 @@ theorem algebraMap_apply_eq_algebraMap_C (x : K) : algebraMap K (RationalFunctio
 
 noncomputable def inclusionAlgHom : K →ₐ[k] RationalFunctionField K j := IsScalarTower.toAlgHom k K (RationalFunctionField K j)
 
+omit [FaithfulSMul k K] in
 theorem inclusionAlgHom_apply (x : K) : inclusionAlgHom (k := k) (j := j) x = algebraMap K (RationalFunctionField K j) x := rfl
 
 variable (G : TorusGrading k K j)

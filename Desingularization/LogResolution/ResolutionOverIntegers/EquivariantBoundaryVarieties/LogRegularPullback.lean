@@ -5,6 +5,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension
 universe u
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem one_mem_radicalIn {R : Subalgebra k K} {T : Set K} (h : (1 : K) ∈ T) : (1 : K) ∈ radicalIn R T :=
   ⟨R.one_mem, 1, by rw [pow_one]; exact Submodule.subset_span h⟩
 

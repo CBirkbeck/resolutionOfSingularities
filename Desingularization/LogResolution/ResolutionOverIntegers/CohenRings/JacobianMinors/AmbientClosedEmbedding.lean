@@ -10,6 +10,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization D
 variable {Λ : Type u} [CommRing Λ] [IsDomain Λ] [IsRegularLocalRing Λ] {N : ℕ} {K : Type u} [Field K]
   [Algebra Λ K] [FaithfulSMul Λ K] {s : Fin (N + 1) → K} (F : EquivariantBoundaryVariety Λ K 0)
 
+omit [IsDomain Λ] in
 theorem boundaryIdeal_subset {R : Subalgebra Λ K} (hR : R ∈ F.X) : F.π R ⊆ R := by
   have hB := chartAxioms_of_isNoetherianRing Λ
   have hV := varietyProperties_of_gradingProperties (k := Λ) hB (gradingProperties_of_chartAxioms (k := Λ) hB)

@@ -8,6 +8,7 @@ universe u
 
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 
+omit [CharP O p] [PerfectRing O p] in
 theorem coeff_single_one_algebraMap_mul {n : ℕ} (q : WittVector p O) (Φ : MvPowerSeries (Fin n) (WittVector p O)) (k : Fin n) :
     MvPowerSeries.coeff (Finsupp.single k 1)
         (algebraMap (WittVector p O) (MvPowerSeries (Fin n) (WittVector p O)) q * Φ) =

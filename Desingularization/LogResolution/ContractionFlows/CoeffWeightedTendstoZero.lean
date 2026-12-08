@@ -113,6 +113,7 @@ theorem coeffWeightedTendstoZero_mk_artinSchreierSolutionCoeff (K : ℕ → P) (
   have hJ' : ρ ^ p ^ J ≤ ρ ^ J := pow_le_pow_of_le_one hρ0' hρ1.le (Nat.lt_pow_self hp1).le
   exact this.trans_lt (max_lt hδε (hJ'.trans_lt hJ |>.trans hδε))
 
+omit [IsUltrametricDist P] in
 theorem coeff_eq_of_pow_sub_self_eq {z K : PowerSeries P} (hz : z ^ p - z = K) (n : ℕ) :
     coeff n K = (if p ∣ n then coeff (n / p) z ^ p else 0) - coeff n z := by
   rw [← hz, map_sub, coeff_pow_char p]

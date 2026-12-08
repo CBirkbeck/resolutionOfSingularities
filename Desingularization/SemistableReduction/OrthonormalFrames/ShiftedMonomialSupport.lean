@@ -119,6 +119,7 @@ lemma exponentFinsupp_apply (K : Fin j → Fin p) (i : Fin j) : exponentFinsupp 
 noncomputable def shiftedMonomial (u : Fin j → Q) (I : Fin j → Fin p) : MvPowerSeries (Fin j) Q :=
   ∏ i, (C (u i) + X i) ^ (I i : ℕ)
 
+omit [IsUltrametricDist Q] in
 lemma supportLe_shiftedMonomial (u : Fin j → Q) (I : Fin j → Fin p) :
     SupportLe (exponentFinsupp I) (shiftedMonomial u I) ∧ coeff (exponentFinsupp I) (shiftedMonomial u I) = 1 := by
   classical

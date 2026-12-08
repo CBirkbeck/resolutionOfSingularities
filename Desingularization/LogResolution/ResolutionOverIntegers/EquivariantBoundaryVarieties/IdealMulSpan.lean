@@ -5,6 +5,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Desing
 universe u
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem mul_mem_spanIn_singleton_mul {R : Subalgebra k K} {m m' f g : K} (hf : f ∈ spanIn R {m}) (hg : g ∈ spanIn R {m'}) :
     f * g ∈ spanIn R {m * m'} := by
   simp only [spanIn, SetLike.mem_coe, Submodule.mem_span_singleton] at hf hg ⊢
@@ -23,6 +24,7 @@ theorem mul_mem_boundaryMonoid {π : IdealSheaf k K} {R : Subalgebra k K} {m m' 
   rw [pow_add]
   exact mul_mem_spanIn_singleton_mul hn hn'
 
+omit [FaithfulSMul k K] in
 theorem idealMul_eq_span_mul (I J : IdealSheaf k K) (R : Subalgebra k K) :
     idealMul I J R = ((Submodule.span R (I R) * Submodule.span R (J R) : Submodule R K) : Set K) := by
   unfold idealMul spanIn
@@ -36,6 +38,7 @@ theorem idealMul_eq_span_mul (I J : IdealSheaf k K) (R : Subalgebra k K) :
   · rintro ⟨a, ha, b, hb, rfl⟩
     exact ⟨a, ha, b, hb, rfl⟩
 
+omit [FaithfulSMul k K] in
 theorem span_spanIn (R : Subalgebra k K) (S : Set K) :
     ((Submodule.span R (spanIn R S) : Submodule R K) : Set K) = spanIn R S := by
   unfold spanIn
@@ -74,6 +77,7 @@ theorem idealMul_eq_spanIn_mul_of_eq_spanIn {I J : IdealSheaf k K} {R : Subalgeb
   unfold spanIn
   rw [Submodule.span_eq, Submodule.span_eq, Submodule.span_mul_span, Set.singleton_mul_singleton]
 
+omit [FaithfulSMul k K] in
 theorem eq_zero_of_mem_spanIn_zero {R : Subalgebra k K} {x : K} (h : x ∈ spanIn R {(0:K)}) : x = 0 := by
   simp only [spanIn, SetLike.mem_coe, Submodule.mem_span_singleton, smul_zero] at h
   obtain ⟨_, rfl⟩ := h

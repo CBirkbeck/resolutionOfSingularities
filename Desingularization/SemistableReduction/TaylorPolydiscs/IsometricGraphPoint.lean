@@ -61,6 +61,7 @@ lemma isGraphPoint_map_of_isIsometric (φ : H →+* A) (hφ : IsIsometric φ) {�
         map (φ.comp ι') f = map φ (map ι' f) := fun ι' f => by rw [MvPowerSeries.map_comp]; rfl
     rw [RingHom.comp_apply, h3 a, k1, evalAt_map_of_isIsometric φ hφ]
 
+omit [CompleteSpace H] [CompleteSpace A] in
 lemma map_comp_mul_inv_map_comp_apply {m₀ : ℕ} (M : Matrix (Fin m₀) (Fin m₀) G.E) (φ : H →+* A) (T₁ T₂ : G.E →+* H)
     (a b : Fin m₀) : (M.map (φ.comp T₂) * (M.map (φ.comp T₁))⁻¹) a b =
       φ ((M.map T₂ * (M.map T₁)⁻¹) a b) := by

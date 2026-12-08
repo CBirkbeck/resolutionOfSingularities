@@ -65,6 +65,7 @@ end
 section
 variable {E : Type u} [NormedField E] [IsUltrametricDist E] (p : ℕ) [hp : Fact p.Prime]
 
+omit [IsUltrametricDist E] in
 lemma norm_le_one_of_orthoPBasis {σ : Type} [Fintype σ] [DecidableEq σ] {u : σ → E} (h : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p u) (s : σ) :
     ‖u s‖ ≤ 1 :=
   (h.2 0 (fun _ => ⟨0, hp.out.pos⟩)).2 s
@@ -72,6 +73,7 @@ lemma norm_le_one_of_orthoPBasis {σ : Type} [Fintype σ] [DecidableEq σ] {u : 
 def basisInValuationRing {σ : Type} [Fintype σ] [DecidableEq σ] {u : σ → E} (h : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p u) : σ → normValuationSubring E :=
   fun s => ⟨u s, mem_normValuationSubring_iff.2 (norm_le_one_of_orthoPBasis p h s)⟩
 
+omit [IsUltrametricDist E] in
 lemma norm_le_one_of_norm_pow_le_one {x : E} (h : ‖x‖ ^ p ≤ 1) : ‖x‖ ≤ 1 :=
   (pow_le_one_iff_of_nonneg (norm_nonneg x) hp.out.ne_zero).1 h
 

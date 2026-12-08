@@ -9,21 +9,25 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem hasCoeffsIn_of_mul_pow_hasCoeffsIn : ∀ {K : Type u} [Field K] [Algebra k K] {σ : Type} [Finite σ] {N : Subalgebra k K}
     {D F : MvPowerSeries σ K}, IsNoetherianRing N →
     IsNormal N → D ≠ 0 → (∀ n : ℕ, HasCoeffsIn N (D * F ^ n)) → HasCoeffsIn N F :=
   fun hN hn hD h => hasCoeffsIn_of_isNormal_of_mul_pow hN hn hD h
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem preserves_normalization (hB : BirationalSubalgebras.SubalgebraSpecProperties k) (hN : BirationalSubalgebras.NormalizationFinite k) : ∀ {K : Type u} [Field K] [Algebra k K] {σ : Type} [Finite σ]
     (τ : PowerSeriesHom k K σ) {A : Subalgebra k K}, IsConstantCoeffSection τ → A.FG → IsFractionSubalgebra A →
     (∀ f ∈ A, HasCoeffsIn (GlobalPresentations.normalization A) (τ f)) → Preserves τ (GlobalPresentations.normalization A) :=
   fun τ _ hτ hA hF h => preserves_normalization_of_hasCoeffsIn hB hN τ hτ hA hF h
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem preserves_integralClosureIdeal (hB : BirationalSubalgebras.SubalgebraSpecProperties k) (hIc : BirationalSubalgebras.IntegralClosureProperties k) : ∀ {K : Type u} [Field K] [Algebra k K] {σ : Type} [Finite σ]
     (τ : PowerSeriesHom k K σ) {R : Subalgebra k K} {I : Set K}, IsNoetherianRing R →
     IsNormal R → Preserves τ R → I ⊆ R → (∀ f ∈ I, HasCoeffsIn (Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.integralClosureIdeal R I) (τ f)) → Preserves τ (Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.integralClosureIdeal R I) :=
   fun τ _ _ hR hn hk hI h => preserves_integralClosureIdeal_of_hasCoeffsIn hB hIc τ hR hn hk hI h
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem preserves_normalizedBlowupChart (hB : BirationalSubalgebras.SubalgebraSpecProperties k) (hN : BirationalSubalgebras.NormalizationFinite k) (hIc : BirationalSubalgebras.IntegralClosureProperties k) (hA : PowerSeriesMapProperties k) :
     ∀ {K : Type u} [Field K] [Algebra k K] {σ : Type} [Finite σ] (τ : PowerSeriesHom k K σ) {A : Subalgebra k K}
     {S : Set K} {s : K}, IsConstantCoeffSection τ →

@@ -30,7 +30,7 @@ lemma evalAt_aeval {a : τ → Q} (ha : ∀ m, ‖a m‖ < 1) {w : σ → MvPowe
   rw [h1]
   exact MvPolynomial.comp_aeval_apply (f := s) (φ := evalAlgHom a ha) (p := q)
 
-omit [LinearOrder τ] [Finite τ] [CompleteSpace Q] in
+omit [LinearOrder τ] [Finite τ] [CompleteSpace Q] [IsUltrametricDist Q] in
 lemma evalAt_coe (a : τ → Q) (q : MvPolynomial τ Q) :
     Desingularization.NonarchimedeanAnalysis.evalTsum a (q : MvPowerSeries τ Q) = MvPolynomial.aeval a q := by
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_eq, tsum_eq_sum (s := q.support) (fun I hI => by
@@ -46,12 +46,12 @@ variable {Q : Type u} [NormedField Q] [IsUltrametricDist Q] [CompleteSpace Q]
 
 noncomputable def evalOneVar (T₀ : Q) (h : PowerSeries Q) : Q := Desingularization.NonarchimedeanAnalysis.evalTsum (fun _ : Unit => T₀) h
 
-omit [CompleteSpace Q] in
+omit [CompleteSpace Q] [IsUltrametricDist Q] in
 lemma mono_const_unit (T₀ : Q) (I : Unit →₀ ℕ) : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval (fun _ : Unit => T₀) I = T₀ ^ I () := by
   conv_lhs => rw [Finsupp.unique_single I]
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval_single]
 
-omit [CompleteSpace Q] in
+omit [CompleteSpace Q] [IsUltrametricDist Q] in
 lemma coeff_finsuppUnit (h : PowerSeries Q) (I : Unit →₀ ℕ) : coeff I h = PowerSeries.coeff (I ()) h := by
   conv_lhs => rw [Finsupp.unique_single I]
   rfl
@@ -84,7 +84,7 @@ section
 variable {σ : Type} [Fintype σ] [DecidableEq σ] [LinearOrder σ] {Q : Type u} [NormedField Q]
   [IsUltrametricDist Q] [CompleteSpace Q]
 
-omit [LinearOrder σ] [CompleteSpace Q] in
+omit [LinearOrder σ] [CompleteSpace Q] [Fintype σ] [DecidableEq σ] in
 lemma weightedCoeffBound_one_of_coeffsNormLeOne {w : σ → PowerSeries Q} (hw : ∀ s, CoeffsNormLeOne (w s)) (s : σ) : WeightedCoeffBound 1 (w s) 1 :=
   fun n => by rw [one_pow, mul_one]; simpa [coeff_finsuppUnit] using hw s (Finsupp.single () n)
 
@@ -95,6 +95,7 @@ lemma isBdd_subst_of_coeffsNormLeOne {w : σ → PowerSeries Q} (hw0 : ConstantC
     (G := H) (fun I => by rw [one_pow, mul_one]; exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm hH I)
   exact ⟨Desingularization.NonarchimedeanAnalysis.supNorm H, fun I => by rw [coeff_finsuppUnit]; simpa using hg (I ())⟩
 
+omit [Fintype σ] [LinearOrder σ] in
 lemma apply_le_degree (I : σ →₀ ℕ) (s : σ) : I s ≤ I.degree := by
   classical
   rw [Finsupp.degree]

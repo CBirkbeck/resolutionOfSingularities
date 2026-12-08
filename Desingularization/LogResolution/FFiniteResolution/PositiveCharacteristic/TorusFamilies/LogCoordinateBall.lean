@@ -10,6 +10,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem forall_exists_isLogCoordinateSystem_and_isLogTaylorTranslation_iff (hTP : LogCharts.TaylorMapExistsUniqueAtPoint k) (hLogCoordIsPBasis : LogCharts.LogCoordIsPBasis k) (hMonomialDivisor : LogCharts.MonomialDivisorEqUnitMulMonomial k) :
     ∀ {K : Type u} [Field K] [Algebra k K] (π : IdealSheaf k K) (y : Subalgebra k K) (c : LogCoordinates y (π y)), IsPoint y → π y ⊆ y →
     (∃ f ∈ π y, f ≠ 0) → (∃ τ₀, IsLogCoordinateSystem π y (logCoords c.e c.y c.W) (logCoordFlags c.r c.c c.d) τ₀) ∧
@@ -17,6 +18,7 @@ theorem forall_exists_isLogCoordinateSystem_and_isLogTaylorTranslation_iff (hTP 
   intro K _ _ π y c hy hπ _
   exact exists_isLogCoordinateSystem_and_isLogTaylorTranslation_iff hTP hLogCoordIsPBasis hMonomialDivisor π y c hy hπ
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_preserves_isLogCoordinateSystem_of_isLogChart (hLogChartTaylorMapExistsUnique : LogCharts.LogChartTaylorMapExistsUnique k) (hCG : LogCharts.LogChartPointHasLogCoord k) (hTP : LogCharts.TaylorMapExistsUniqueAtPoint k) (hMonomialDivisor : LogCharts.MonomialDivisorEqUnitMulMonomial k)
     (hB : SubalgebraSpecProperties k) (hK : PreservationProperties k) :
     ∀ {K : Type u} [Field K] [Algebra k K] (π : IdealSheaf k K) (A : Subalgebra k K) {r c d : ℕ} (e : Fin r → Kˣ) Q
@@ -25,6 +27,7 @@ theorem exists_preserves_isLogCoordinateSystem_of_isLogChart (hLogChartTaylorMap
   intro K _ _ π A r c d e Q y W a₀ hL
   exact exists_preserves_isLogCoordinateSystem_logCoords_of_isLogChart hLogChartTaylorMapExistsUnique hCG hTP hMonomialDivisor hB hK π A e Q y W a₀ hL
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem forall_hasCoeffsIn_of_mem_spec_normalization (hK : PreservationProperties k) (hB : SubalgebraSpecProperties k) :
     ∀ {K : Type u} [Field K] [Algebra k K] {σ : Type} [Finite σ] (τ : PowerSeriesHom k K σ) (A R z : Subalgebra k K), IsConstantCoeffSection τ →
     IsPoint z → IsFractionSubalgebra A → (∀ f ∈ A, HasCoeffsIn z (τ f)) → R ∈ spec (GlobalPresentations.normalization A) → R ≤ z →
@@ -32,6 +35,7 @@ theorem forall_hasCoeffsIn_of_mem_spec_normalization (hK : PreservationPropertie
   intro K _ _ σ _ τ A R z hτ hz hA hAz hR hRz
   exact hasCoeffsIn_of_mem_spec_normalization hK hB τ A R z hτ hz hA hAz hR hRz
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem forall_coeff_subst_mem_spanIn_coeff_degree_le :
     ∀ {K : Type u} [Field K] [Algebra k K] {σ σ' : Type} [Finite σ] {R : Subalgebra k K} (c : σ → MvPowerSeries σ' K)
     (F : MvPowerSeries σ K), HasZeroConstantCoeffIn R c → ∀ d', coeff d' (subst c F) ∈

@@ -6,6 +6,7 @@ universe u
 variable {k : Type u} [Field k] {A B C : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {h : B.K →ₐ[k] C.K}
   {ι κ ι' : Type} [Fintype ι] [Fintype κ] [Fintype ι'] {e : ι ⊕ κ ≃ ι'} {v : ι → B.K} {v' : ι' → C.K} {N' : ι' → ℕ}
 
+omit [Fintype ι] [Fintype κ] [Fintype ι'] in
 theorem adjoin_chartGenerators_comp_le (hv : ∀ a, h (v a) = v' (e (Sum.inl a))) {R : Subalgebra k A.K} {g : A.K}
     (hg : A.F.π R = spanIn R {g}) {R' : Subalgebra k B.K} (hd : Dominates R' (R.map i))
     (hDB : cubeChart i R A.F.π v (fun a => N' (e (Sum.inl a))) ≤ R') (hπ : B.F.π R' = spanIn R' {i g}) :
@@ -36,6 +37,7 @@ theorem adjoin_chartGenerators_comp_le (hv : ∀ a, h (v a) = v' (e (Sum.inl a))
         rwa [Set.image_singleton, map_pow] at hs
       exact div_mem_adjoin_chartGenerators (v := fun b => v' (e (Sum.inr b))) (N := fun b => N' (e (Sum.inr b))) b h1
 
+omit [Fintype ι] [Fintype κ] [Fintype ι'] in
 theorem cubeChart_le_of_cubeChart_comp_le (L : CommutativeAlgebraHypotheses k) {R : Subalgebra k A.K} {g : A.K} (hg : A.F.π R = spanIn R {g})
     {R' : Subalgebra k B.K} (hπ : B.F.π R' = spanIn R' {i g}) {T : Subalgebra k C.K} (hT : IsNormal T)
     (hDC : cubeChart (h.comp i) R A.F.π v' N' ≤ T) (hChartMapMem : ∀ y ∈ R', h y ∈ T) :
@@ -57,6 +59,7 @@ theorem cubeChart_le_of_cubeChart_comp_le (L : CommutativeAlgebraHypotheses k) {
     rw [← div_eq_mul_inv]
     simpa [map_pow] using hx
 
+omit [Fintype ι] [Fintype κ] [Fintype ι'] in
 theorem map_mem_cubeChart_comp (L : CommutativeAlgebraHypotheses k) (hv : ∀ a, h (v a) = v' (e (Sum.inl a))) (R : Subalgebra k A.K) :
     ∀ x ∈ cubeChart i R A.F.π v (fun a => N' (e (Sum.inl a))), h x ∈ cubeChart (h.comp i) R A.F.π v' N' := by
   intro x hx
@@ -75,6 +78,7 @@ theorem map_mem_cubeChart_comp (L : CommutativeAlgebraHypotheses k) (hv : ∀ a,
     rw [map_div₀, hv]
     exact hXO (div_mem_adjoin_chartGenerators (i := h.comp i) (e (Sum.inl a)) hf)
 
+omit [Fintype κ] [Fintype ι'] in
 theorem idealSheaf_eq_spanIn_map_of_isCube (L : CommutativeAlgebraHypotheses k) (hb : IsCube A B i v (fun a => N' (e (Sum.inl a)))) {R : Subalgebra k A.K}
     (hR : R ∈ A.F.X) {g : A.K} (hg : A.F.π R = spanIn R {g}) {R' : Subalgebra k B.K} (hR'B : R' ∈ B.F.X)
     (hd' : Dominates R' (R.map i)) : B.F.π R' = spanIn R' {i g} := by

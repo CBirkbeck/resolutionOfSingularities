@@ -10,15 +10,18 @@ open Desingularization.SemistableReduction.AlgClosedValuedFields Desingularizati
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P] {j : ℕ}
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma isIsometric_symm {g : P ≃+* P} (hg : IsIsometric g) : IsIsometric g.symm := fun x => by
   have := hg (g.symm x)
   rw [RingEquiv.apply_symm_apply] at this
   exact this.symm
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma map_symm_map (g : P ≃+* P) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : map (g.symm : P →+* P) (map (g : P →+* P) f) = f := by
   ext I
   simp
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma map_mem_openUnitDisc_of_isIsometric {g : P ≃+* P} (hg : IsIsometric g) {a : Fin j → P} (ha : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a) : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc fun l => g (a l) :=
   fun l => by
     rw [hg]

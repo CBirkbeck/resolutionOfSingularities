@@ -33,12 +33,18 @@ abbrev baseClosure : Subfield K := topologicalClosure S.Kc0
 abbrev baseClosureAdjoinRoot : Subfield K := S.baseClosure ⊔ Subfield.closure {S.θ}
 abbrev compositumClosureAdjoinRoot : Subfield K := S.compositumClosure ⊔ Subfield.closure {S.θ}
 
+omit [IsUltrametricDist K] [CompleteSpace K] in
 theorem baseClosure_le_compositumClosure : S.baseClosure ≤ S.compositumClosure := fun _ hx => closure_mono (fun _ hy => S.le0 hy) hx
+omit [IsUltrametricDist K] [CompleteSpace K] in
 theorem compositum_le_compositumClosure : S.compositum ≤ S.compositumClosure := le_topologicalClosure _
 theorem baseClosureAdjoinRoot_le_compositumClosureAdjoinRoot : S.baseClosureAdjoinRoot ≤ S.compositumClosureAdjoinRoot := sup_le_sup_right S.baseClosure_le_compositumClosure _
+omit [IsUltrametricDist K] [CompleteSpace K] in
 theorem compositumClosure_le_compositumClosureAdjoinRoot : S.compositumClosure ≤ S.compositumClosureAdjoinRoot := le_sup_left
+omit [IsUltrametricDist K] [CompleteSpace K] in
 theorem root_mem_baseClosureAdjoinRoot : S.θ ∈ S.baseClosureAdjoinRoot := le_sup_right (a := S.baseClosure) (Subfield.subset_closure rfl)
+omit [IsUltrametricDist K] [CompleteSpace K] in
 theorem baseClosure_le_baseClosureAdjoinRoot : S.baseClosure ≤ S.baseClosureAdjoinRoot := le_sup_left
+omit [CompleteSpace K] in
 theorem norm_root_le_one : ‖S.θ‖ ≤ 1 := Desingularization.SemistableReduction.AdditivePolynomials.NearlyInvariantElements.norm_root_le_one S.chartGerm S.g1 S.g0
 theorem coeffsMem_compositumClosure_definingPoly : CoeffsMem S.compositumClosure S.g := fun i => S.baseClosure_le_compositumClosure (S.gH i)
 

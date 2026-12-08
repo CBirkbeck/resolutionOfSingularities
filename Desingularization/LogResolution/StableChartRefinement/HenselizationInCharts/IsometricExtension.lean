@@ -22,6 +22,7 @@ theorem nnnorm_eval₂_le_of_isGaussPoint {N : ℕ} {a a' : Fin N → Ω} {Q Q' 
   simp only [nnNorm_pow, h1, one_pow, Finset.prod_const_one, mul_one]
   exact (h _).le.trans h2
 
+omit [IsUltrametricDist Ω] in
 theorem mk_adjoinFamily_lt {c : Cardinal.{u}} (hL : max (Cardinal.mk L) Cardinal.aleph0 < c) {N : ℕ} (a : Fin N → Ω) :
     Cardinal.mk (adjoinFamily L a).toSubfield < c := by
   let F : IntermediateField k Ω := (Subfield.closure ((L : Set Ω) ∪ Set.range a)).toIntermediateField fun x =>

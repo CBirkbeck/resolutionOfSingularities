@@ -48,6 +48,7 @@ lemma hasPowComponents_add {x y : E} (hx : HasPowComponents p L z x) (hy : HasPo
   refine Finset.sum_congr rfl fun I _ => ?_
   rw [add_pow_char]; ring
 
+omit [DecidableEq σ] [CharP E p] in
 lemma truncMonomial_mul (I J : σ → Fin p) : truncMonomial p z I * truncMonomial p z J =
     truncMonomial p z (fun m => (⟨(I m + J m) % p, Nat.mod_lt _ hp.out.pos⟩ : Fin p)) *
       truncMonomial p z (fun m => (⟨(I m + J m) / p, Nat.div_lt_of_lt_mul (by
@@ -60,6 +61,7 @@ lemma truncMonomial_mul (I J : σ → Fin p) : truncMonomial p z I * truncMonomi
   simp only
   rw [mul_comm, Nat.mod_add_div]
 
+omit [DecidableEq σ] in
 lemma prod_pow_mem (hz : ∀ m, z m ∈ L) {B : ℕ} (K : σ → Fin B) : (∏ m, z m ^ (K m : ℕ)) ∈ L :=
   L.prod_mem fun m _ => L.pow_mem (hz m) _
 
@@ -104,6 +106,7 @@ section
 variable {E : Type u} [NormedField E] [IsUltrametricDist E] {σ : Type} [Fintype σ] [DecidableEq σ]
 variable {p : ℕ} [hp : Fact p.Prime] [CharP E p]
 
+omit [IsUltrametricDist E] [CharP E p] in
 lemma eq_zero_of_sum_truncMonomial_mul_pow_eq_zero {z : σ → E} (hz : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p z) (e : (σ → Fin p) → E)
     (h : ∑ I, truncMonomial p z I * e I ^ p = 0) (I : σ → Fin p) : e I = 0 := by
   have h1 := (hz.2 e I).1
@@ -111,6 +114,7 @@ lemma eq_zero_of_sum_truncMonomial_mul_pow_eq_zero {z : σ → E} (hz : Desingul
   have h2 : ‖e I‖ ^ p = 0 := le_antisymm h1 (by positivity)
   exact norm_eq_zero.mp ((pow_eq_zero_iff hp.out.ne_zero).mp h2)
 
+omit [IsUltrametricDist E] [CharP E p] in
 lemma norm_pow_le_norm_sum_truncMonomial {z : σ → E} (hz : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p z) (c : (σ → Fin p) → E) (I : σ → Fin p) :
     ‖c I‖ ^ p ≤ ‖∑ I, truncMonomial p z I * c I ^ p‖ := (hz.2 c I).1
 
@@ -194,6 +198,7 @@ def closedUnitBall (E : Type u) [NormedField E] [IsUltrametricDist E] : Subring 
 
 lemma mem_closedUnitBall {x : E} : x ∈ closedUnitBall E ↔ ‖x‖ ≤ 1 := Iff.rfl
 
+omit [CharP E p] in
 lemma hasPowComponents_of_orthonormalPBasis {z : σ → E} (hz : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p z) {x : E} (hx : ‖x‖ ≤ 1) : HasPowComponents p (closedUnitBall E) z x := by
   obtain ⟨c, hc⟩ := hz.1 x
   refine ⟨c, fun I => ?_, hc⟩
@@ -205,6 +210,7 @@ lemma hasPowComponents_of_orthonormalPBasis {z : σ → E} (hz : Desingularizati
   have : 1 < ‖c I‖ ^ p := one_lt_pow₀ h hp.out.ne_zero
   linarith
 
+omit [CharP E p] in
 lemma hasPowComponents_map {F : Type u} [NormedField F] [IsUltrametricDist F] (f : E →+* F)
     (hf : ∀ x, ‖f x‖ = ‖x‖) {z : σ → E} {x : E} (h : HasPowComponents p (closedUnitBall E) z x) :
     HasPowComponents p (closedUnitBall F) (fun m => f (z m)) (f x) := by
@@ -223,6 +229,7 @@ lemma hasPowComponents_truncMonomial_of_forall {z w : σ → E} (hz : ∀ m, ‖
     (h : ∀ m, HasPowComponents p (closedUnitBall E) z (w m)) (I : σ → Fin p) : HasPowComponents p (closedUnitBall E) z (truncMonomial p w I) :=
   hasPowComponents_prod (closedUnitBall E) hz Finset.univ _ fun m _ => hasPowComponents_pow (closedUnitBall E) hz (h m) _
 
+omit [IsUltrametricDist E] [CharP E p] in
 lemma truncMonomial_indicator_eq (z : σ → E) (m : σ) :
     truncMonomial p z (fun m' => if m' = m then (⟨1, hp.out.one_lt⟩ : Fin p) else ⟨0, hp.out.pos⟩) = z m := by
   unfold truncMonomial
@@ -231,6 +238,7 @@ lemma truncMonomial_indicator_eq (z : σ → E) (m : σ) :
   · intro b _ hb; simp [hb]
   · intro h; exact absurd (Finset.mem_univ m) h
 
+omit [IsUltrametricDist E] [DecidableEq σ] [CharP E p] in
 lemma truncMonomial_zero (z : σ → E) : truncMonomial p z (fun _ => (⟨0, hp.out.pos⟩ : Fin p)) = 1 := by
   unfold truncMonomial; simp
 

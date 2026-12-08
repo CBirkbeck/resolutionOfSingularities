@@ -150,15 +150,18 @@ open Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegular
 
 variable {p : ℕ} [Fact p.Prime] {Ω : Type u} [Field Ω] [CharP Ω p] {w : Valuation Ω ℝ≥0}
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem boundary_mem_ambientSubring {κ : Subfield Ω} {l : IntermediateField κ Ω} (C : CoordinateChart p w κ l) (i) : C.boundary p w i ∈ C.ambientSubring :=
   Subalgebra.mem_map.mpr ⟨((C.x i : C.S) : l), (C.x i).2, rfl⟩
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem boundary_ne_zero {κ : Subfield Ω} {l : IntermediateField κ Ω} (C : CoordinateChart p w κ l) (i) : C.boundary p w i ≠ 0 := by
   intro h
   apply C.chart.2.1.1 i
   show ((C.x i : C.S) : l) = 0
   exact Subtype.ext h
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem adicCompletion_ambientSubring_subset_monomialFractionClosure {κ : Subfield Ω} {l : IntermediateField κ Ω} (C : CoordinateChart p w κ l)
     {κ' : Subfield Ω} {N : ℕ} {τ : Fin N → Ω} (d : RegularLocalChartData p w κ' τ) (A : Set Ω)
     (hCD : (C.ambientSubring : Set Ω) ⊆ monomialFractionClosure w A d.R.toSubring (fun i => ((d.x i : d.R) : Ω)))
@@ -280,6 +283,7 @@ open Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegular
 
 variable {p : ℕ} [Fact p.Prime] {Ω : Type u} [Field Ω] [CharP Ω p] {w : Valuation Ω ℝ≥0}
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem coe_unit_inv_mul_coe {κ : Subfield Ω} {l : IntermediateField κ Ω} (C : CoordinateChart p w κ l) (e : C.Sˣ) :
     ((((e⁻¹ : C.Sˣ) : C.S) : l) : Ω) * (((e : C.S) : l) : Ω) = 1 := by
   have h : ((e⁻¹ : C.Sˣ) : C.S) * (e : C.S) = 1 := e.inv_mul
@@ -287,6 +291,7 @@ theorem coe_unit_inv_mul_coe {κ : Subfield Ω} {l : IntermediateField κ Ω} (C
       = (((((e⁻¹ : C.Sˣ) : C.S) * (e : C.S) : C.S) : l) : Ω) := by push_cast; rfl
     _ = 1 := by rw [h]; simp
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem coe_localization_mem_ambientSubring {κ : Subfield Ω} {l : IntermediateField κ Ω} (C : CoordinateChart p w κ l) (z : C.S) :
     (((z : C.S) : l) : Ω) ∈ C.ambientSubring :=
   Subalgebra.mem_map.mpr ⟨(z : l), z.2, rfl⟩
@@ -304,6 +309,7 @@ theorem isMonomialInCompletion_of_isMonomialInChart {κ : Subfield Ω} {l : Inte
   exact isMonomialInCompletion_unit_mul w R hw x (isMonomialInCompletion_prod_zpow w R hw x hx0 _ hbd a) (hCR _ (coe_localization_mem_ambientSubring C _)) he0
     (by rw [← heinv]; exact hCR _ (coe_localization_mem_ambientSubring C _))
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem isMonomialInChart_boundary {κ : Subfield Ω} {l : IntermediateField κ Ω} (C : CoordinateChart p w κ l) (i) : IsMonomialInChart p w C (C.boundary p w i) := by
   refine ⟨((C.x i : C.S) : l), rfl, 1, Pi.single i 1, ?_⟩
   simp [Pi.single_apply, Finset.prod_ite_eq']
@@ -894,6 +900,7 @@ namespace ExchangeStepMonomialClosure
 
 variable {p : ℕ} [Fact p.Prime] {Ω : Type u} [Field Ω] [CharP Ω p] {w : Valuation Ω ℝ≥0}
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem boundary_ne_param  {κ : Subfield Ω} {l : IntermediateField κ Ω} (C : CoordinateChart p w κ l) (i) (k) :
     C.boundary p w i ≠ ((C.y k : C.S) : Ω) := by
   classical
@@ -931,6 +938,7 @@ theorem boundary_ne_param  {κ : Subfield Ω} {l : IntermediateField κ Ω} (C :
   have h2 : Desingularization.rationalRank (Desingularization.restrict w l) + C.c ≤ (Finset.univ.image z).card := by exact_mod_cast h1
   omega
 
+omit [CharP Ω p] in
 theorem boundary_ne_residueCoord {κ : Subfield Ω} {l : IntermediateField κ Ω} (C : CoordinateChart p w κ l) (i : Fin (Desingularization.rationalRank (Desingularization.restrict w l))) (j : Fin C.s) :
     C.boundary p w i ≠ (((C.W j : C.S) : l) : Ω) := by
   classical

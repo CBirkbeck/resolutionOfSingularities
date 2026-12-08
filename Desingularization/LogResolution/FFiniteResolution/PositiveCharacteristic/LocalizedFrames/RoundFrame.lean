@@ -10,12 +10,14 @@ universe u
 namespace PointwiseLogOrderReductionSucc
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem mem_tube_space_of_subset_normalizedBlowup {K : Type u} [Field K] [Algebra k K] {j : ℕ} {F : TorusVarietyWithBoundary k K j} {s : IdealSheaf k K} {V : BirationalSpace k K}
     (hV : V ⊆ normalizedBlowup F.X s) {w : GlobalPresentations.SeminormPoint k K} (hw : w ∈ F.tube V) : w ∈ F.tube F.X := by
   obtain ⟨h1, h2, R, hR, hc⟩ := hw
   obtain ⟨R0, hR0, -, -, -, -, -, -, hd⟩ := hV hR
   exact ⟨h1, h2, R0, hR0, Desingularization.LogResolution.FFiniteRings.PDegree.CubeVariables.ResolutionPredicates.hasCenter_of_dominates hc hd⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isCenterOnModel_iff_of_isCenterOnModel (Cc : OrderCalculus k) (A : LocalizedFrame k) {s s' : IdealSheaf k A.K} (hs : A.IsStable s) (hs' : A.IsStable s') {w : A.Point}
     (hw : w ∈ A.F.tube A.space) {R : Subalgebra k A.K} (h1 : IsCenterOnBlowup A.F s w R) (h2 : IsCenterOnBlowup A.F s' w R) :
     ∀ R', IsCenterOnBlowup A.F s w R' ↔ IsCenterOnBlowup A.F s' w R' := by

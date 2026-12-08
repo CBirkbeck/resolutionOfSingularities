@@ -176,6 +176,7 @@ noncomputable def assembleComponents (τ : Fin j → Desingularization.Nonarchim
 variable (p a) in
 noncomputable def decompositionComponent (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (m : Fin p) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P := fun J => coeff (exponentMulAdd p a m J) f
 
+omit [IsUltrametricDist P] in
 lemma coeff_decompositionComponent (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (m : Fin p) (J : Fin j →₀ ℕ) :
     coeff J (decompositionComponent p a f m) = coeff (exponentMulAdd p a m J) f := rfl
 

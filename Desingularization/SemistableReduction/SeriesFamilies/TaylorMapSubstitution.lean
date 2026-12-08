@@ -8,6 +8,7 @@ universe u
 
 variable {k K K' : Type u} [Field k] [Desingularization.PerfectBaseField k] [Field K] [Algebra k K] [Field K'] [Algebra k K']
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isLogCoordSystem_of_isLogTranslation (hLogChartBallPresentation : LogChartBallPresentationProperties k) {L : Type u} [Field L] [Algebra k L] (π : Desingularization.LogRegularModels.IdealSheaf k L) (R : Subalgebra k L) (g : L)
     (hR : IsPoint R) (hg : g ∈ R) (hg0 : g ≠ 0) (hπ : π R = Desingularization.LogRegularModels.spanIn R {g}) (C₀ : Desingularization.LogRegularModels.LogCoordinates R (π R))
     (τ : L →ₐ[k] MvPowerSeries (Fin C₀.r ⊕ Fin C₀.c ⊕ Fin C₀.d) L)

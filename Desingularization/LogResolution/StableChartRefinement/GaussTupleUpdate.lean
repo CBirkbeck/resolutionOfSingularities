@@ -41,6 +41,7 @@ theorem emb_injective (j : Fin N) : Function.Injective (moveToLast j) := by
   · rw [ite_eq_right hx, ite_eq_right hy] at h
     exact Fin.castAdd_injective _ _ h
 
+omit [NormedField Ω] [IsUltrametricDist Ω] in
 theorem append_singleton_comp_emb_eq_update (j : Fin N) (c₀ : Ω) : Fin.append a ![c₀] ∘ moveToLast j = Function.update a j c₀ := by
   funext i
   simp only [Function.comp_apply, moveToLast, Function.update]

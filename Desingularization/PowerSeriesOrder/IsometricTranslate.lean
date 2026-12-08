@@ -46,6 +46,7 @@ section
 variable {P Q : Type u} [NormedField P] [IsUltrametricDist P] [NormedField Q] [IsUltrametricDist Q]
   {j : ℕ} (K' : Subfield P) (u : Fin j → K') (tay' : K' →+* PolydiscSeries j P)
 
+omit [IsUltrametricDist P] in
 theorem exists_isometry_comp_translateSubst_eq_map [CharP Q p] [IsAlgClosed Q] (hQs : Desingularization.AbsorbingWords.SphericallyComplete Q) (hu : SpansOverPthPowers p u)
     (hc : ∀ x, constantCoeff (tay' x) = x) (hu' : ∀ m, tay' (u m) = C (u m : P) + X m)
     (hle : ∀ x I, ‖coeff I (tay' x)‖ ≤ ‖(x : P)‖) (i : P →+* Q) (hi : ∀ x, ‖i x‖ = ‖x‖)

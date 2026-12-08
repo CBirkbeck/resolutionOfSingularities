@@ -20,6 +20,7 @@ section
 variable {k K K' K'' : Type u} [CommRing k] [Field K] [Field K'] [Field K''] [Algebra k K] [Algebra k K']
   [Algebra k K''] [Algebra K K'] [Algebra K' K''] [Algebra K K''] [IsScalarTower k K' K''] [IsScalarTower K K' K'']
 
+omit [Algebra k K] in
 theorem map_mem_piece_of_adjoin_eq_top {n m : ℕ} (G' : TorusGrading k K' n) (G'' : TorusGrading k K'' m) (φ : (Fin n → ℤ) →+ (Fin m → ℤ))
     (v : Fin n → K') (hgen : IntermediateField.adjoin K (Set.range v) = ⊤)
     (h0' : ∀ c : K, algebraMap K K' c ∈ G'.pc 0) (h0'' : ∀ c : K, algebraMap K K'' c ∈ G''.pc 0)

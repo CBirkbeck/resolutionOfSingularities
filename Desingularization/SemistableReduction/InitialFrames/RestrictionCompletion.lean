@@ -198,6 +198,7 @@ end
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P] {m : ℕ}
 
+omit [CompleteSpace P] in
 lemma memTateAlgebra_mul_of_mem {K' : Subfield P} {w : Fin m → P} {ρ : ℝ} {x : P} (hx : MemTateAlgebra K' w ρ x) {a : P}
     (ha : a ∈ K') : MemTateAlgebra K' w (‖a‖ * ρ) (a * x) := by
   obtain ⟨c, hr, hc, rfl⟩ := hx

@@ -10,9 +10,11 @@ universe u
 section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 lemma isUnitIn_of_le {R S : Subalgebra k K} (h : R ≤ S) {x : K} (hx : IsUnitIn R x) : IsUnitIn S x :=
   ⟨h hx.1, hx.2.1, h hx.2.2⟩
 
+omit [FaithfulSMul k K] in
 lemma isUnitIn_of_mul_left {R : Subalgebra k K} {x y : K} (hx : x ∈ R) (hy : y ∈ R) (h : IsUnitIn R (x * y)) :
     IsUnitIn R x := by
   have hx0 : x ≠ 0 := left_ne_zero_of_mul h.2.1
@@ -37,6 +39,7 @@ lemma spanIn_spanIn_of_le {R S : Subalgebra k K} (h : R ≤ S) (T : Set K) :
     exact (Submodule.span_le.mpr (spanIn_subset_of_le h T)) hx
   · exact spanIn_mono Submodule.subset_span
 
+omit [FaithfulSMul k K] in
 lemma coe_mem_spanIn_of_mem_span {A : Subalgebra k K} {S : Set A} {z : A} (h : z ∈ Ideal.span S) :
     (z : K) ∈ spanIn A ((↑) '' S) := by
   have e1 : Submodule.span A ((↑) '' S : Set K) = (Submodule.span A S).map (Algebra.linearMap A K) := by
@@ -179,6 +182,7 @@ lemma ord_eq_zero_of_isUnitIn {π : IdealSheaf k K} {ξ : Subalgebra k K} {x : K
     exact eq_zero_of_isUnitIn_zpow hg.1 hg.2.1 hgU h1
   · rfl
 
+omit [FaithfulSMul k K] in
 lemma isUnitIn_of_ord_eq_zero {π : IdealSheaf k K} {ξ : Subalgebra k K} (hξ : IsBoundaryComponent π ξ) {x : K} (hx : x ∈ boundaryMonoid π ξ)
     (h0 : ord π ξ x = 0) : IsUnitIn ξ x := by
   obtain ⟨-, g, hg, hgU, hall⟩ := hξ

@@ -8,6 +8,7 @@ def monomial (x : ι → A) (a : ι → ℕ) : A := ∏ i, x i ^ a i
 
 variable (x : ι → A)
 
+omit [DecidableEq ι] in
 theorem monomial_add (a b : ι → ℕ) : monomial x (a + b) = monomial x a * monomial x b := by
   simp [monomial, pow_add, Finset.prod_mul_distrib]
 
@@ -18,6 +19,7 @@ theorem monomial_single (t : ι) : monomial x (Pi.single t 1) = x t := by
   · intro b _ hb; simp [Pi.single_apply, hb]
   · simp
 
+omit [Fintype ι] in
 theorem sub_single_add_single {a : ι → ℕ} {t : ι} (h : a t ≠ 0) : a - Pi.single t 1 + Pi.single t 1 = a := by
   funext i
   by_cases hi : i = t

@@ -6,10 +6,12 @@ namespace Desingularization.SemistableReduction.UniversalPolydiscs.MaximalIsomet
 variable {E₁ E₂ : Type*} [NormedField E₁] [NormedField E₂] [IsUltrametricDist E₁]
   [IsUltrametricDist E₂]
 
+omit [IsUltrametricDist E₁] [IsUltrametricDist E₂] in
 lemma norm_graphFst_sub_eq {A : Subfield E₁} {G : Subring (E₁ × E₂)} (hG : IsIsometricGraph A G) (c d : G) :
     ‖graphFst G c - graphFst G d‖ = ‖graphSnd G c - graphSnd G d‖ := by
   rw [← map_sub, ← map_sub]; exact (hG _ (c - d).2).1
 
+omit [IsUltrametricDist E₁] [IsUltrametricDist E₂] in
 lemma norm_graphFst_eq {A : Subfield E₁} {G : Subring (E₁ × E₂)} (hG : IsIsometricGraph A G) (c : G) :
     ‖graphFst G c‖ = ‖graphSnd G c‖ := (hG _ c.2).1
 

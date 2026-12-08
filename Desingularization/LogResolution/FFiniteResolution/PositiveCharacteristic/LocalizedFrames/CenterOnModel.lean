@@ -10,9 +10,11 @@ variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos 
 variable {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {T : B.K} {N : ℕ} {s : IdealSheaf k A.K} {V : BirationalSpace k A.K}
   {H a b c : IdealSheaf k A.K} {M e : ℕ} {C : TorusVarietyWithBoundary k B.K B.j} {c₀ c₁ : PresentationChain C C.X}
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStable_pullbackIdeal (Fm : FamilyProperties k) (hc : IsCubeOneVariable A B i T N) {J : IdealSheaf k A.K} (h : A.IsStable J) : B.IsStable (pullbackIdeal i A.space J) :=
   (Fm.cubeProperties A B i Unit (fun _ => T) (fun _ => N) hc).2.2.2.1 J h
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStable_principalIdeal (Fm : FamilyProperties k) (hc : IsCubeOneVariable A B i T N) : B.IsStable (principalIdeal T) :=
   ((Fm.cubeProperties A B i Unit (fun _ => T) (fun _ => N) hc).2.2.2.2.2.1 ()).1
 
@@ -24,9 +26,11 @@ theorem isStable_wallIdeal (Fm : FamilyProperties k) (Cc : OrderCalculus k) (hc 
   have st := (Cc.see.st B).2.2
   exact (st _ _ (st _ _ ((st _ _ hT hT).2.2 M) (isStable_pullbackIdeal Fm hc hb)).1 (isStable_pullbackIdeal Fm hc ha)).2.1
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStable_mulIdeal_mulIdeal (Cc : OrderCalculus k) (ha : A.IsStable a) (hb : A.IsStable b) (hc : A.IsStable c) : A.IsStable (mulIdeal a (mulIdeal b c)) :=
   ((Cc.see.st A).2.2 _ _ ha ((Cc.see.st A).2.2 _ _ hb hc).1).1
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem mem_space_hasCenter_iff_isCenterOnModel (h4 : RoundTubeProperties k) (hR : IsBallRound A B i T N s V H a b c M e C c₀ c₁) {u : B.Point}
     (hu : u ∈ C.tube C.X) (z : Subalgebra k B.K) :
     (z ∈ C.X ∧ u.HasCenterOn z ↔ IsCenterOnBlowup B.F (roundIdeal A B i T s a b c M) u z) ∧

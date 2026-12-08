@@ -789,6 +789,7 @@ open Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegular
 variable {p : ℕ} [hp : Fact p.Prime] {Ω : Type u} [Field Ω] [CharP Ω p] {w : Valuation Ω ℝ≥0}
   {κ₀ : Subfield Ω} {K₀ : Set Ω} {n₀ r₀ d₀ : ℕ} {ψ : Ω}
 
+omit [CharP Ω p] in
 theorem exists_bound_lt_one_of_valuation_lt_one {κ : Subfield Ω} {l : IntermediateField κ Ω} (S : CoordinateChart p w κ l) :
     ∃ ρ₀ : ℝ≥0, ρ₀ < 1 ∧ ∀ z : S.S, w ((z : l) : Ω) < 1 → w ((z : l) : Ω) ≤ ρ₀ := by
   classical

@@ -6,6 +6,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isMonomialOfRadicalEqBoundary_of_regularChart (hRS : RegularChartLogCoordCorrespondence k) (hMonomialDivisorUnitTimesMonomial : LogCharts.MonomialDivisorUnitTimesMonomial k) (hMonomialUnitExponentZero : LogCharts.MonomialUnitExponentZero k) : IsMonomialOfRadicalEqBoundary k := by
   intro K _ _ η C p m hp hp0 h hm hm0 hpm
   have hmon := hRS.mon C

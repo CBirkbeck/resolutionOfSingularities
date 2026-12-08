@@ -156,6 +156,7 @@ end
 variable {Λ kb : Type u} [CommRing Λ] [IsLocalRing Λ] [Field kb] [CharP kb p] [Desingularization.LogResolution.FFiniteCharPos kb] {red : Λ →+* kb} {mt : ℕ}
   {t : Fin mt → Λ} {KV : Type u} [Field KV] [Algebra Λ KV] [FaithfulSMul Λ KV] {j : ℕ} {F : EquivariantBoundaryVariety Λ KV j}
   {eqv : PointSpace Λ KV → Prop} {V : PointSpace Λ KV} {Tv : IdealSheaf Λ KV} {r₀ : ℕ} {om omD : UntiltPointRel Vp Λ KV t}
+omit [Desingularization.LogResolution.FFiniteCharPos kb] in
 theorem untiltIdealNorm_liftIdeal_pow_eq_untiltNorm_prod (hstd : TiltStandingHypotheses Vp red F eqv V Tv r₀ om omD) (yy : TiltFrame Vp Λ kb red F V Tv r₀ omD)
     {Dc : DoubleChart p Λ yy.tiltData.Kh kb yy.tiltData.Kb} (hDc : Dc ∈ yy.tiltData.T.ch) {P : UntiltPoint Vp Λ yy.tiltData.Kh t}
     {jP : Dc.S →+* WittVector p O} (hP : Dc.IsChartLift Vp P jP) :
@@ -202,6 +203,7 @@ theorem untiltIdealNorm_liftIdeal_pow_eq_untiltNorm_prod (hstd : TiltStandingHyp
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.SchwarzLemma.untiltNorm_congr_of_span_eq Vp hspan.symm]
   rfl
 
+omit [IsLocalRing Λ] [CharP kb p] [Desingularization.LogResolution.FFiniteCharPos kb] [FaithfulSMul Λ KV] in
 theorem seminorm_le_untiltIdealNorm_liftIdeal (hC : UntiltFieldIsValued Vp) (yy : TiltFrame Vp Λ kb red F V Tv r₀ omD) (Th : yy.tiltData.Kh) {Dc : DoubleChart p Λ yy.tiltData.Kh kb yy.tiltData.Kb}
     (hr : 1 ≤ r₀) (x : Fin Dc.n → Dc.R) (γ : Fin Dc.n → ℕ)
     (hx : ∀ l, Dc.ι (x l) = Ideal.Quotient.mk _ (Dc.C.coord l)) (hα : ∀ l, Dc.C.α l = r₀ * γ l)

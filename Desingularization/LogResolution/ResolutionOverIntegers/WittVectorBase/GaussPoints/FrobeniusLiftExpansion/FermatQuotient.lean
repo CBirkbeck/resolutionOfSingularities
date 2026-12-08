@@ -24,6 +24,7 @@ theorem expandMap_X {Λ : Type u} [CommRing Λ] {N : ℕ} (p : ℕ) (φ : Λ →
 section
 variable {Λ : Type u} [CommRing Λ] [IsDomain Λ] [CharZero Λ] {p : ℕ} [hp : Fact p.Prime] {N : ℕ} {φ : Λ →+* Λ}
 
+omit [IsDomain Λ] [CharZero Λ] in
 theorem dvd_expandMap_sub_pow (hF : ∀ x : Λ, (p : Λ) ∣ x ^ p - φ x) (g : MvPolynomial (Fin N) Λ) :
     (p : MvPolynomial (Fin N) Λ) ∣ expandMap (N := N) p φ g - g ^ p := by
   induction g using MvPolynomial.induction_on with
@@ -47,6 +48,7 @@ theorem dvd_expandMap_sub_pow (hF : ∀ x : Λ, (p : Λ) ∣ x ^ p - φ x) (g : 
     rw [map_mul, expandMap_X, mul_pow]
     linear_combination X i ^ p * hx
 
+omit [IsDomain Λ] in
 theorem natCast_ne_zero : (p : MvPolynomial (Fin N) Λ) ≠ 0 := by
   rw [← map_natCast (C : Λ →+* MvPolynomial (Fin N) Λ)]
   exact fun h => (Nat.cast_ne_zero.2 hp.out.ne_zero) ((MvPolynomial.C_eq_zero).1 h)

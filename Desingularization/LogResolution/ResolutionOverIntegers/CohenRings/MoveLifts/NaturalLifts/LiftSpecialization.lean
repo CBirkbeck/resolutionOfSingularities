@@ -114,6 +114,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     algebraMap _ (UntiltField Vp (j (c.C.definingEquation p))) (liftSpecializationOnChart Vp c j (algebraMap k c.A x)) :=
   liftSpecialization_mk Vp c j (algebraMap k c.A x)
 
+omit [IsDomain (UntiltRing Vp (j (StrictLogChart.definingEquation p c.C)))] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses.LiftSpecialization.untiltRingNorm_le_one (hC : UntiltFieldIsValued Vp) (hD : IsDistinguished Vp (j (c.C.definingEquation p))) (x : UntiltRing Vp (j (c.C.definingEquation p))) :
     untiltRingNorm Vp (j (c.C.definingEquation p)) x ≤ 1 := by
   obtain ⟨y, rfl⟩ := Ideal.Quotient.mk_surjective x

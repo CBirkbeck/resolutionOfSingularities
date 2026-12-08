@@ -16,6 +16,7 @@ lemma isRestricted_det (M : Matrix (Fin m) (Fin m) (Desingularization.Nonarchime
   rw [Units.smul_def]
   exact zsmul_mem (Subalgebra.prod_mem _ fun i _ => h _ _) _
 
+omit [Field L] in
 lemma isRestricted_finsupp_sum_smul (c : L →₀ P) (g : L → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P) (hg : ∀ h, Desingularization.NonarchimedeanAnalysis.IsRestricted (g h)) :
     Desingularization.NonarchimedeanAnalysis.IsRestricted (c.sum fun h t => t • g h) := by
   show _ ∈ tateAlgebra (Fin m) P

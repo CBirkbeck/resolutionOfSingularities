@@ -17,6 +17,7 @@ lemma fiberAt_zero_sum (hj : j ≤ n) {ι : Type*} (s : Finset ι) (F : ι → D
     restrictFiberAt hj 0 (∑ i ∈ s, F i) = ∑ i ∈ s, restrictFiberAt hj 0 (F i) := by
   ext I; rw [map_sum, coeff_fiberAt_zero, map_sum]; simp only [coeff_fiberAt_zero]
 
+omit [IsUltrametricDist P] in
 lemma coeff_mul_of_onlyIn {F G : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P} (hF : Desingularization.NonarchimedeanAnalysis.VarsSubset {m : Fin n | (m : ℕ) < j} F) (I : Desingularization.NonarchimedeanAnalysis.FrameIndex n j →₀ ℕ) :
     coeff (Finsupp.mapDomain Subtype.val I) (F * G) =
       constantCoeff F * coeff (Finsupp.mapDomain Subtype.val I) G := by

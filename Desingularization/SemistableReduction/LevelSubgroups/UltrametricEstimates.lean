@@ -70,6 +70,7 @@ lemma norm_finsuppProd_pow_sub_le {r : ℕ} {u w : Fin r → P} {δ : ℝ} (hδ 
     (fun i => by rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hw i))
     (fun i => norm_pow_sub_pow_le (hu i) (hw i) (huw i) hδ _)
 
+omit [IsUltrametricDist P] in
 lemma norm_finsuppProd_pow_le_one {r : ℕ} {u : Fin r → P} (hu : ∀ ν, ‖u ν‖ ≤ 1) (I : Fin r →₀ ℕ) :
     ‖I.prod fun m e => u m ^ e‖ ≤ 1 := by
   unfold Finsupp.prod

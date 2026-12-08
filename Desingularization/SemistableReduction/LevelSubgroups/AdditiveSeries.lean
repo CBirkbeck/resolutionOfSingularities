@@ -9,6 +9,7 @@ open PowerSeries Module Submodule
 section
 variable {E : Type u} [Field E] (p : ℕ) [Fact p.Prime] [CharP E p]
 
+omit [Fact (Nat.Prime p)] in
 theorem charP_powerSeries : CharP E⟦X⟧ p :=
   charP_of_injective_algebraMap (R := E) (A := E⟦X⟧) (fun a b h => by
     rw [PowerSeries.algebraMap_apply, PowerSeries.algebraMap_apply] at h
@@ -85,6 +86,7 @@ theorem isAdditiveSeries_of_mem_additiveElements {N : ℕ} (ψ : Fin N → E⟦X
     rw [map_smul, smul_eq_mul] at hn
     exact hx n (right_ne_zero_of_mul hn)
 
+omit [CharP E p] in
 theorem coeff_zero_eq_zero_of_isAdditiveSeries {f : E⟦X⟧} (hf : IsAdditiveSeries p f) : coeff 0 f = 0 := by
   by_contra h
   obtain ⟨e, he⟩ := hf 0 h

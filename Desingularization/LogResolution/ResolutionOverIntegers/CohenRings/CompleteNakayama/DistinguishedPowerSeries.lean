@@ -88,6 +88,7 @@ theorem exists_v_lt_one_v_apply_sub_constantCoeff_le {n : ℕ} {ε : Fin n → O
   rw [← map_sub, hc, map_mul, PowerSeriesReductionMap.constantCoeff_teichmuller, map_mul]
   exact mul_le_of_le_one_right (by positivity) (V.le_one _)
 
+omit [CharP O p] [PerfectRing O p] in
 theorem distinguishedPowerSeries_zero_zero {n : ℕ} :
     distinguishedPowerSeries (p := p) (n := n) (0 : O) (0 : MvPowerSeries (Fin n) (WittVector p O))
       = algebraMap (WittVector p O) _ (p : WittVector p O) := by

@@ -38,9 +38,11 @@ theorem evalSeries_mem_sharpClosure (hκ : κ ≤ L) {ν : Type} [Fintype ν] [D
 
 variable [IsUltrametricDist Ω] [CompleteSpace Ω] {p e : ℕ} [Fact p.Prime] [CharP κ p]
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 theorem exists_norm_le_lt_one {ι : Type*} [Fintype ι] (z : ι → Ω) (hz : ∀ i, ‖z i‖ < 1) : ∃ r : ℝ, 0 ≤ r ∧ r < 1 ∧ ∀ i, ‖z i‖ ≤ r :=
   ⟨‖z‖, norm_nonneg _, (pi_norm_lt_iff zero_lt_one).2 hz, fun i => norm_le_pi_norm z i⟩
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 theorem norm_coe_le_one (htr : ∀ c : κ, c ≠ 0 → ‖(c : Ω)‖ = 1) (c : κ) : ‖κ.subtype c‖ ≤ 1 := by
   by_cases h : c = 0
   · simp [h]
@@ -102,6 +104,7 @@ theorem tsum_taylorMap_mul_eq_tsum_twist_mul (htr : ∀ c : κ, c ≠ 0 → ‖(
   refine tsum_congr fun K => ?_
   rw [hF, monomialValue]; ring
 
+omit [CompleteSpace Ω] in
 theorem map_tsum_of_norm_map_eq (g : Ω ≃+* Ω) (hg : ∀ z, ‖g z‖ = ‖z‖) {D : Type*} (f : D → Ω) : g (∑' d, f d) = ∑' d, g (f d) := by
   have c1 : Continuous g := (AddMonoidHomClass.isometry_of_norm g hg).continuous
   have c2 : Continuous g.symm :=

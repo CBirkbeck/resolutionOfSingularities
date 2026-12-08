@@ -51,6 +51,7 @@ lemma map_refl_embedding (hbig : Desingularization.NonarchimedeanAnalysis.IsLarg
     map ((refl hbig).i : P →+* (refl hbig).Q) g = g := by
   ext I; rfl
 
+omit [CharP P p] in
 lemma norm_sum_substHom_mul_taylorEmbedding_eq {r : ℕ} (f : Fin r → G'.O) (y : Fin r → T.KK) :
     ‖∑ b, substHom T G G' (f b) * taylorEmbedding T G (y b)‖ =
       Desingularization.NonarchimedeanAnalysis.supNorm (∑ b, subst T.st (f b : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) * T.taylor (y b)) := by
@@ -84,6 +85,7 @@ variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsU
   [Algebra k P] {p : ℕ} [hp : Fact p.Prime] [CharP P p] {η : K →ₐ[k] P} {n j : ℕ}
 variable (T : AffinoidFrames.TangentSetting p η n 0 j) (G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p n P) (G' : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p j P)
 
+omit [CharP P p] in
 lemma exists_quotient_substHom_close (x : G.E) (hx : x ∈ extensionHomRange T G G') (ε : ℝ) (hε : 0 < ε) :
     ∃ d ∈ {x : G.E | ∃ a b : G'.O, x = substHom T G G' a / substHom T G G' b}, ‖x - d‖ < ε := by
   obtain ⟨e, rfl⟩ := hx

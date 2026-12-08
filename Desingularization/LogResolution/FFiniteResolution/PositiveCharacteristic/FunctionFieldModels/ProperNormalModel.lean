@@ -84,6 +84,7 @@ theorem normalizationModel_stalkSubalgebra_eq_of_isIntegrallyClosed (x' : normal
   rw [hn] at this
   exact eq_of_mem_spec_of_dominates (isLocalSubalgebra_stalkSubalgebra M _) this (dominates_normalizationModel_stalkSubalgebra M hNF x')
 
+omit [QuasiSeparatedSpace ↥S] in
 theorem isIntegrallyClosed_sections_of_isIntegrallyClosed_stalkSubalgebra {U : S.Opens} (hU : IsAffineOpen U) (hne : genericPoint S ∈ U)
     (hV : ∀ x ∈ U, IsIntegrallyClosed (M.stalkSubalgebra x)) : IsIntegrallyClosed Γ(S, U) := by
   have : Nonempty U := ⟨⟨_, hne⟩⟩

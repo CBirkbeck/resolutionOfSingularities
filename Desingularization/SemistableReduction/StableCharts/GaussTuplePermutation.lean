@@ -39,6 +39,7 @@ theorem moveToLast_injective (j : Fin N) : Function.Injective (moveToLast j) := 
   · rw [ite_eq_right hx, ite_eq_right hy] at h
     exact Fin.castAdd_injective _ _ h
 
+omit [NormedField Ω] [IsUltrametricDist Ω] in
 theorem append_comp_moveToLast (j : Fin N) (c₀ : Ω) : Fin.append a ![c₀] ∘ moveToLast j = Function.update a j c₀ := by
   funext i
   simp only [Function.comp_apply, moveToLast, Function.update]
@@ -82,6 +83,7 @@ theorem isGaussPoint_of_isGaussTuple (L : IntermediateField k Ω) {M : ℕ} {z :
   rw [e1, mul_one] at h
   exact h
 
+omit [IsUltrametricDist Ω] in
 theorem trdeg_sup_fieldRange_finite (hK : Algebra.EssFiniteType k K) {M : ℕ} (s : Fin M → Ω) (χ : adjoinTuple K a →ₐ[k] Ω) :
     Algebra.trdeg k ↥((adjoinTuple K a ⊔ adjoin k (Set.range s)) ⊔ χ.fieldRange) < Cardinal.aleph0 := by
   have h1 : K.FG := essFiniteType_iff.1 hK

@@ -7,6 +7,7 @@ section
 variable {k K' K'' : Type u} [CommRing k] [Field K'] [Algebra k K'] [FaithfulSMul k K'] [Field K'']
   [Algebra k K''] [FaithfulSMul k K''] [Algebra K' K''] [IsScalarTower k K' K'']
 
+omit [FaithfulSMul k K''] in
 theorem isUnitIn_of_pullToExtension_eq_spanIn (hB : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ChartAxioms k) {j : ℕ} (F : EquivariantBoundaryVariety k K' j) {J : IdealSheaf k K'} (hJ : F.IsAdmissibleIdeal F.X J)
     {S : Subalgebra k K'} (hS : S ∈ F.X) (h1 : (1 : K') ∈ F.π S) {R' : Subalgebra k K''}
     (hdown : comapBase (K := K') R' ≤ S) {m : K'} (hm0 : m ≠ 0)

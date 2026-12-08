@@ -5,6 +5,7 @@ open scoped Pointwise
 universe u
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem isPrincipalAt_congr {X Y : IdealSheaf k K} {R : Subalgebra k K} (h : X R = Y R) : IsPrincipalAt X R ↔ IsPrincipalAt Y R := by
   unfold IsPrincipalAt; rw [h]
 

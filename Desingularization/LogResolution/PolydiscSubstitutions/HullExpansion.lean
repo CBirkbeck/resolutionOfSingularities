@@ -20,6 +20,7 @@ variable {k K Q : Type u} [Field k] [Field K] [Algebra k K] [NormedField Q] [IsU
 noncomputable def expansionOfHullTop {η : K →ₐ[k] Q} {B₀ : IntermediateField k K} {m : ℕ} (H : PolydiscHull η ⊤ B₀ m) :
     K →ₐ[k] Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m Q := H.ex.comp (IntermediateField.topEquiv (F := k) (E := K)).symm.toAlgHom
 
+omit [IsUltrametricDist Q] in
 lemma expansionOfHullTop_apply {η : K →ₐ[k] Q} {B₀ : IntermediateField k K} {m : ℕ} (H : PolydiscHull η ⊤ B₀ m) (h : K) :
     expansionOfHullTop H h = H.ex ⟨h, trivial⟩ := rfl
 

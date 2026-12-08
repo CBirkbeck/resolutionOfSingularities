@@ -21,15 +21,18 @@ noncomputable def trivialPoint (w : LocalSeminorm k K) : LocalSeminorm k K where
   triv c := by split_ifs <;> norm_num
   supp x hx := by rw [← w.supp x hx]; by_cases a : w.v x = 0 <;> simp [a]
 
+omit [FaithfulSMul k K] in
 theorem trivialPoint_isCentredAt_point (w : LocalSeminorm k K) : (trivialPoint w).IsCentredAt w.R := by
   refine ⟨le_rfl, fun f hf => ?_⟩
   by_cases a : w.v f = 0
   · simp only [trivialPoint, a, ite_true]; exact ⟨zero_le_one, by rw [← w.supp f hf, a]; simp⟩
   · simp only [trivialPoint, a, ite_false]; exact ⟨le_rfl, by rw [← w.supp f hf]; simp [a]⟩
 
+omit [FaithfulSMul k K] in
 theorem toFun_zero (w : LocalSeminorm k K) : w.v 0 = 0 :=
   (w.supp 0 (zero_mem _)).2 fun hu => hu.2.1 rfl
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_of_toFun_ne_zero {w : LocalSeminorm k K} {x : K} (hx : x ∈ w.R) (h : w.v x ≠ 0) : IsUnitIn w.R x := by
   by_contra hn; exact h ((w.supp x hx).2 hn)
 

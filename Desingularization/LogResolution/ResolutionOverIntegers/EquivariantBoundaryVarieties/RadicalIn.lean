@@ -8,6 +8,7 @@ variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
 def spanIdeal (A : Subalgebra k K) (T : Set K) : Ideal A := Ideal.span (Subtype.val ⁻¹' T)
 
+omit [FaithfulSMul k K] in
 theorem map_spanIdeal_eq_span (A : Subalgebra k K) {T : Set K} (hT : T ⊆ A) :
     Submodule.map (Algebra.ofId A K).toLinearMap (spanIdeal A T) = Submodule.span A T := by
   unfold spanIdeal
@@ -34,10 +35,12 @@ theorem mem_spanIn_iff {A : Subalgebra k K} {T : Set K} (hT : T ⊆ A) {x : A} :
 theorem spanIn_subset {A : Subalgebra k K} {T : Set K} (hT : T ⊆ A) : spanIn A T ⊆ A :=
   fun x hx => mem_of_mem_span_of_subset hT x hx
 
+omit [FaithfulSMul k K] in
 theorem spanIn_spanIn (A : Subalgebra k K) (T : Set K) : spanIn A (spanIn A T) = spanIn A T := by
   unfold spanIn
   rw [Submodule.span_eq]
 
+omit [FaithfulSMul k K] in
 theorem subset_spanIn (A : Subalgebra k K) (T : Set K) : T ⊆ spanIn A T := fun _ h => subset_span h
 
 theorem spanIn_subset_spanIn_of_le {A B : Subalgebra k K} (h : A ≤ B) {T T' : Set K} (hT : T ⊆ spanIn B T') :
@@ -69,6 +72,7 @@ theorem mem_radicalIn_iff {A : Subalgebra k K} {T : Set K} (hT : T ⊆ A) {x : A
     have := (mem_spanIn_iff hT).2 hn
     simpa using this
 
+omit [FaithfulSMul k K] in
 theorem radicalIn_subset {A : Subalgebra k K} {T : Set K} : radicalIn A T ⊆ A := fun _ h => h.1
 
 theorem radicalIn_spanIn (A : Subalgebra k K) (T : Set K) : radicalIn A (spanIn A T) = radicalIn A T := by
@@ -159,6 +163,7 @@ theorem exists_finite_radicalIn_generators (hB : ChartAxioms k) {A : Subalgebra 
   refine ⟨insert f S₀, hfin.insert f, hsub.trans radicalIn_subset, ⟨f, Set.mem_insert _ _, hf0⟩, fun R hR => ?_⟩
   rw [radicalIn_spanIn_of_mem_spec hB hR hT, ← spanIn_spanIn_of_le (le_of_mem_spec hR) (radicalIn A T), ← hS, spanIn_spanIn_of_le (le_of_mem_spec hR)]
 
+omit [FaithfulSMul k K] in
 theorem coe_span_eq_spanIn (R : Subalgebra k K) (X : Set K) : (span R X : Set K) = spanIn R X := rfl
 
 theorem idealMul_eq_spanIn_mul {R : Subalgebra k K} {I J : IdealSheaf k K} {S₁ S₂ : Set K} (h1 : I R = spanIn R S₁)
@@ -170,6 +175,7 @@ theorem idealMul_eq_spanIn_mul {R : Subalgebra k K} {I J : IdealSheaf k K} {S₁
   unfold spanIn
   rw [Submodule.span_eq, Submodule.span_eq, span_mul_span]
 
+omit [FaithfulSMul k K] in
 theorem idealAdd_eq_spanIn_union {R : Subalgebra k K} {I J : IdealSheaf k K} {S₁ S₂ : Set K} (h1 : I R = spanIn R S₁)
     (h2 : J R = spanIn R S₂) : idealAdd I J R = spanIn R (S₁ ∪ S₂) := by
   unfold idealAdd
@@ -177,6 +183,7 @@ theorem idealAdd_eq_spanIn_union {R : Subalgebra k K} {I J : IdealSheaf k K} {S�
   unfold spanIn
   rw [span_union, span_union, Submodule.span_eq, Submodule.span_eq]
 
+omit [FaithfulSMul k K] in
 theorem idealPow_eq_spanIn_pow {R : Subalgebra k K} {I : IdealSheaf k K} {S₁ : Set K} (h1 : I R = spanIn R S₁) (n : ℕ) :
     idealPow I n R = spanIn R (S₁ ^ n) := by
   unfold idealPow
@@ -184,6 +191,7 @@ theorem idealPow_eq_spanIn_pow {R : Subalgebra k K} {I : IdealSheaf k K} {S₁ :
   unfold spanIn
   rw [Submodule.span_eq, span_pow]
 
+omit [FaithfulSMul k K] in
 theorem isHomogeneous_of_mem_mul {j} (G : TorusGrading k K j) {S₁ S₂ : Set K} (h1 : ∀ f ∈ S₁, IsHomogeneous G f) (h2 : ∀ f ∈ S₂, IsHomogeneous G f) :
     ∀ f ∈ S₁ * S₂, IsHomogeneous G f := by
   rintro _ ⟨a, ha, b, hb, rfl⟩
@@ -202,6 +210,7 @@ theorem isHomogeneous_of_mem_pow {j} (G : TorusGrading k K j) {S : Set K} (h : �
     rw [pow_succ]
     exact isHomogeneous_of_mem_mul G ih h
 
+omit [FaithfulSMul k K] in
 theorem mul_subset_of_subset {A : Subalgebra k K} {S₁ S₂ : Set K} (h1 : S₁ ⊆ A) (h2 : S₂ ⊆ A) : S₁ * S₂ ⊆ A := by
   rintro _ ⟨a, ha, b, hb, rfl⟩
   exact mul_mem (h1 ha) (h2 hb)

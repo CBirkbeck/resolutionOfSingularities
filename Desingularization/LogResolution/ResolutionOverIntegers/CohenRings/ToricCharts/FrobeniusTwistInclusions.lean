@@ -32,7 +32,9 @@ def toFrobeniusTwist (p : ℕ) {A : Type*} (a : A) : FrobeniusTwist p A := a
 
 def ofFrobeniusTwist (p : ℕ) {A : Type*} (a : FrobeniusTwist p A) : A := a
 
+omit [CharP C p] in
 theorem frobeniusTwistIncludeLeft_apply (c : C) : frobeniusTwistIncludeLeft (p := p) A C c = c ⊗ₜ[A] (1 : FrobeniusTwist p A) := rfl
+omit [CharP C p] in
 theorem frobeniusTwistIncludeRight_apply (a : A) : frobeniusTwistIncludeRight (p := p) A C a = (1 : C) ⊗ₜ[A] toFrobeniusTwist p a := rfl
 
 theorem relativeFrobenius_frobeniusTwistIncludeLeft (c : C) : relativeFrobenius (p := p) A C (frobeniusTwistIncludeLeft (p := p) A C c) = c ^ p := by
@@ -103,6 +105,7 @@ noncomputable def lastVariablesMonomial (p : ℕ) (Q : AddSubmonoid (Fin r → �
     ToricPolynomialRing (ZMod p) Q (c' + c'') :=
   NilpotentLifting.monomial (fun j => (X (Fin.natAdd c' j) : ToricPolynomialRing (ZMod p) Q (c' + c''))) α
 
+omit [Fact (Nat.Prime p)] in
 theorem lastVariablesHom_X (j : Fin c'') : lastVariablesHom p Q c' c'' (X j) = X (Fin.natAdd c' j) := by
   simp [lastVariablesHom]
 

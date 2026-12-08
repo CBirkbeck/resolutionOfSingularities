@@ -52,6 +52,7 @@ theorem exists_hasValue_of_isOpenMove {kb K : Type u} [Field kb] [Field K] [Alge
   obtain ⟨c, -, hc2⟩ := hc x x.2
   exact ⟨ψ c, hA' x.2, hc2 _⟩
 
+omit [CharP O p] [PerfectRing O p] in
 theorem reduction_torsorCoord_eq {n : ℕ} {S : Type u} [CommRing S] (C : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S) (J : Finset (Fin n)) {r r' : ℕ}
     (lab : Fin r ≃ ↥J ⊕ Fin r') (j : S →+* WittVector p O) (ξ : Fin n → O) (ξe : Fin r' → O) (ϖ : O)
     (ρ : TorsorAlgebra p C J r' →+* O ⧸ Ideal.span {ϖ}) (hR : IsReductionOnTorsorAlgebra C J j ξ ξe ϖ ρ) (a : Fin r) :

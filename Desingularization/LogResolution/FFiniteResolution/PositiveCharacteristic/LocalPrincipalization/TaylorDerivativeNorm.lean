@@ -10,6 +10,7 @@ universe u
 namespace TaylorCoeffSpans
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k] {K : Type u} [Field K] [Algebra k K]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem coeff_mem_spanIn_of_isLogTaylorTranslation (L : CommutativeAlgebraHypotheses k) (FC : FamilyHypotheses k) {j : ℕ} (F : TorusVarietyWithBoundary k K j) {J : IdealSheaf k K} {R : Subalgebra k K}
     (hpt : IsPoint R) (hπ : pullback F.X F.π R ⊆ R) (c : LogCoordinates R (pullback F.X F.π R))
     (τ : K →ₐ[(⊥ : Subfield k)] MvPowerSeries (Fin c.r ⊕ Fin c.c ⊕ Fin c.d) K) (h0 : ∀ f, constantCoeff (τ f) = f)

@@ -180,14 +180,17 @@ section
 variable {τ : Type} {K : Type u} [NormedField K] [IsUltrametricDist K]
 open Desingularization.LogResolution.AlgClosedValuedFields (CoeffNormLeOne)
 
+omit [IsUltrametricDist K] in
 lemma coeffNormLeOne_one : CoeffNormLeOne (1 : MvPowerSeries τ K) := fun I => by
   classical
   rw [coeff_one]; split_ifs <;> simp
 
+omit [IsUltrametricDist K] in
 lemma coeffNormLeOne_X (i : τ) : CoeffNormLeOne (X i : MvPowerSeries τ K) := fun I => by
   classical
   rw [coeff_X]; split_ifs <;> simp
 
+omit [IsUltrametricDist K] in
 lemma coeffNormLeOne_C {a : K} (ha : ‖a‖ ≤ 1) : CoeffNormLeOne (C a : MvPowerSeries τ K) := fun I => by
   classical
   rw [coeff_C]; split_ifs <;> simp [ha]
@@ -195,6 +198,7 @@ lemma coeffNormLeOne_C {a : K} (ha : ‖a‖ ≤ 1) : CoeffNormLeOne (C a : MvPo
 lemma coeffNormLeOne_add {f g : MvPowerSeries τ K} (hf : CoeffNormLeOne f) (hg : CoeffNormLeOne g) : CoeffNormLeOne (f + g) := fun I => by
   rw [map_add]; exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le (hf I) (hg I))
 
+omit [IsUltrametricDist K] in
 lemma coeffNormLeOne_neg {f : MvPowerSeries τ K} (hf : CoeffNormLeOne f) : CoeffNormLeOne (-f) := fun I => by
   rw [map_neg, norm_neg]; exact hf I
 

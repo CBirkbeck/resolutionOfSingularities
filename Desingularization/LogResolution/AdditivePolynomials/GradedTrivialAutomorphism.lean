@@ -13,6 +13,7 @@ theorem norm_apply_of_trivialOnGraded (g : Q ≃ₐ[k] Q) (hg : Desingularizatio
   · simp [hx]
   · exact norm_eq_of_norm_sub_lt (hg x hx)
 
+omit [IsUltrametricDist Q] in
 theorem norm_symm_apply_of_norm_apply (g : Q ≃ₐ[k] Q) (hg : ∀ x, ‖g x‖ = ‖x‖) (x : Q) : ‖g.symm x‖ = ‖x‖ := by
   have h := hg (g.symm x)
   rw [AlgEquiv.apply_symm_apply] at h
@@ -23,6 +24,7 @@ end
 section
 variable {σ : Type} [LinearOrder σ] [Finite σ] {Q : Type u} [NormedField Q] [IsUltrametricDist Q]
 
+omit [LinearOrder σ] [Finite σ] in
 theorem hasBoundedCoeffs_sum_smul {r : ℕ} (c : Fin r → Q) (f : Fin r → MvPowerSeries σ Q) (hf : ∀ l, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (f l)) :
     Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (∑ l, c l • f l) :=
   Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sum _ _ fun l _ => Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_smul _ (hf l)

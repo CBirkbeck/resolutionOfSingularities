@@ -14,6 +14,7 @@ namespace Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModifi
 
 variable (p : Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.CohenPowerSeriesBase.{u}) [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))]
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] in
 theorem exists_isAdmissibleIdeal_isOpenSubspace_normalizedBlowup (K : Type u) [Field K] [Algebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K] (j : ℕ) (F : EquivariantBoundaryVariety (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K j)
     (I : IdealSheaf (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K) (V : PointSpace (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K) (m : IdealSheaf (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K)
     (hI : F.IsAdmissibleIdeal F.X I) (hVo : IsOpenSubspace V (normalizedBlowup F.X I)) (hne : V.Nonempty) (hinv : F.G.IsCoveredByHomogeneousCharts V) (hm : F.IsAdmissibleIdeal V m) :
@@ -42,6 +43,7 @@ theorem logBlowupOpenInModel : LogBlowupOpenInModel.{u} p := by
       (NormalizationAtCenters.isCoveredByHomogeneousCharts_zero F.G hVW.2) ⟨hJ'i, NormalizationAtCenters.isHomogeneousIdeal_zero F.G hJ'i, hcos⟩
     exact ⟨_, ⟨I', hI', rfl⟩, ho⟩
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] in
 theorem tubeLogBlowupEq : TubeLogBlowupEq.{u} p := by
   intro K _ _ _ F m D _ W V V₁ hW hVW hlog
   obtain ⟨J', hJ'i, -, hcos, rfl⟩ := hlog

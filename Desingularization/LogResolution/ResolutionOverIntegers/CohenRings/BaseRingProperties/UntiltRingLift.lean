@@ -52,6 +52,7 @@ theorem untiltRingLiftOfEqP_bijective {ξ : WittVector p O} (e : ξ = p) : Funct
   · exact (untiltRingNorm_eq_zero_iff V (e ▸ isDistinguished_p V) x).1 (by rw [untiltRingNorm_eq_valuation_untiltRingLiftOfEqP e, hx, map_zero])
   · exact WittVector.teichmuller_coeff_zero p c
 
+omit [CharP O p] [PerfectRing O p] in
 theorem map_definingEquation_tiltChart {n : ℕ} {S : Type u} [CommRing S] (C : StrictLogChart p n S) (j : S →+* WittVector p O) :
     j ((tiltChart C).definingEquation p) = p := by
   rw [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.JacobianPolydiscComparison.ChartDistance.tiltChart_definingEquation, map_natCast]

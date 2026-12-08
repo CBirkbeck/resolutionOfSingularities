@@ -11,6 +11,7 @@ open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.Non
 section
 variable {n : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] {c : Fin n → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P}
 
+omit [IsUltrametricDist P] in
 lemma hasSubst_of_isCoeffwiseInjectiveSubst (hc : ArtinSchreierFlows.IsCoeffwiseInjectiveSubst c) : HasSubst c :=
   hasSubst_of_constantCoeff_zero fun m => (hc.1 m).2
 
@@ -47,6 +48,7 @@ lemma charP_polydiscSeries : CharP (Desingularization.NonarchimedeanAnalysis.Pol
     have := congrArg constantCoeff h
     rwa [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.algebraMap_mvPowerSeries_eq_C, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.algebraMap_mvPowerSeries_eq_C, constantCoeff_C, constantCoeff_C] at this) p
 
+omit [CharP P p] in
 lemma exists_pow_eq_subst_of_isRadicialSubst (hc : ArtinSchreierFlows.IsRadicialSubst p c) (honto : ∀ r : ℝ, 0 ≤ r → ∃ a : P, ‖a‖ = r) :
     ∃ e₀, ∀ e, e₀ ≤ e → ∀ f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f → ∃ g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g ∧ f ^ p ^ e = subst c g := by
   obtain ⟨e₀, he⟩ := hc.2.1

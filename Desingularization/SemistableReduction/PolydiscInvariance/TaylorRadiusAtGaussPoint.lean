@@ -14,6 +14,7 @@ def RelationIffMonomialBound : Prop := ∀ (A : LocalizedFrame k) (t W : Desingu
 
 variable {k}
 
+omit [Desingularization.PerfectBaseField k] in
 theorem toFun_eq_one_of_isUnitIn {K : Type u} [Field K] [Algebra k K] {u : Desingularization.LogRegularModels.SeminormPoint k K} {ξ : Subalgebra k K} (hu : u.HasCenter ξ) {f : K}
     (hf : Desingularization.LogRegularModels.IsUnitIn ξ f) : u.v f = 1 := by
   have h := hu.2 f hf.1

@@ -25,6 +25,7 @@ section
 variable {C M : Type u} [NormedField C] [NormedField M] [IsUltrametricDist M] [CharP C p]
   (f : C →+* M) {σ : Type} [Fintype σ] [DecidableEq σ] (z : σ → C)
 
+omit [IsUltrametricDist M] [CharP C p] in
 lemma map_sum_basisMonomial_mul_pow (c : (σ → Fin p) → C) :
     f (∑ I, (∏ m, z m ^ (I m : ℕ)) * c I ^ p) = ∑ I, (∏ m, f (z m) ^ (I m : ℕ)) * f (c I) ^ p := by
   simp [map_sum, map_mul, map_prod, map_pow]

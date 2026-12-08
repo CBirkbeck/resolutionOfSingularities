@@ -9,6 +9,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Desing
 variable {Λ : Type u} [CommRing Λ] [IsLocalRing Λ] {p : ℕ} [Fact p.Prime] {κ : Type u} [Field κ] [CharP κ p]
   {red : Λ →+* κ} {e m : ℕ} {s : Fin e → Λ} {t : Fin m → Λ} {φ : Λ →+* Λ}
 
+omit [IsLocalRing Λ] in
 theorem cokernelBoundOnChart_mono {S : EmbeddedPointData.{u} Λ p e t} {j : ℕ} {H : BundledBoundaryVariety.{u} Λ p t j} {ym : EquivariantMapToProductAffineSpace S H}
     {b : Fin (S.N + 1)} {a a' : ℕ} (haa : a ≤ a') {ch : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ZariskiChart p H.F.π H.F.X}
     (h : CokernelBoundOnChart Λ p s t ym b a ch) : CokernelBoundOnChart Λ p s t ym b a' ch := by

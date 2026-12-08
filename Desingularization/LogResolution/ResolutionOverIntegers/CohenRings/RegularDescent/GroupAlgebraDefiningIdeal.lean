@@ -47,14 +47,17 @@ theorem natCast_mem_chartIdeal (M : ℕ) : (p : QuotientPow C M) ∈ chartIdeal 
   rw [chartIdeal]
   simpa using this
 
+omit [DecidableEq G] in
 theorem formalEtaleTarget_chartIdealGroupAlgebra (M : ℕ) : FormalEtaleTarget p (chartIdealGroupAlgebra C G M) (definingIdealGroupAlgebra C G M) :=
   formalEtaleTarget_map_of_pow_eq_bot p (chartIdeal C M) (definingIdeal C M) M ((completionIdeal_fg C).map _) (chartIdeal_pow_eq_bot C M) (natCast_mem_chartIdeal C M) (definingIdeal_le_chartIdeal C M)
 
+omit [DecidableEq G] in
 theorem definingIdealGroupAlgebra_le_chartIdealGroupAlgebra (M : ℕ) : definingIdealGroupAlgebra C G M ≤ chartIdealGroupAlgebra C G M := Ideal.map_mono (definingIdeal_le_chartIdeal C M)
 
 theorem mk_monomial_pow_eq_zero (M : ℕ) : Ideal.Quotient.mk (C.completionIdeal ^ M) (C.monomial ^ M) = 0 :=
   Ideal.Quotient.eq_zero_iff_mem.2 (Ideal.pow_mem_pow (monomial_mem_completionIdeal C) M)
 
+omit [DecidableEq G] in
 theorem algebraMap_mem_definingIdealGroupAlgebra {M : ℕ} {b : QuotientPow C M} (hb : b ∈ definingIdeal C M) : algebraMap (QuotientPow C M) (QuotientPowGroupAlgebra C G M) b ∈ definingIdealGroupAlgebra C G M :=
   Ideal.mem_map_of_mem _ hb
 

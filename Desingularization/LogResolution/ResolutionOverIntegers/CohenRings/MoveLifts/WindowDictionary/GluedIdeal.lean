@@ -18,6 +18,7 @@ theorem pullback_boundaryIdeal_subset (hV : VarietyProperties k) (R : Subalgebra
   rintro f ⟨R0, hR0, hd, hf⟩
   exact hd.1 (apply_subset_of_isCoherentIdeal (W' := F.X) ⟨subset_rfl, fun R hR => hV.pt F.var hR⟩ F.idl hR0 hf)
 
+omit [FaithfulSMul k K] in
 theorem gluedIdeal_apply_eq_of_mem (hD : IsBoundaryComponentDecomposition F V C) {J : Fin n → IdealSheaf k K} (i : Fin n) (hJ : IsCoherentIdeal (withoutOtherPieces V C i) (J i))
     (hJc : IsCosupportedIn (withoutOtherPieces V C i) (J i) (pullback F.X F.π)) {R : Subalgebra k K} (hR : R ∈ withoutOtherPieces V C i) :
     gluedIdeal C J R = J i R := by
@@ -48,6 +49,7 @@ theorem isEmpty_of_forall_notMem_withoutOtherPieces (hD : IsBoundaryComponentDec
     exact h i' (mem_withoutOtherPieces_of_mem hD hR hi')
   · exact h i ⟨hR, fun i' _ hi' => hc ⟨i', hi'⟩⟩
 
+omit [FaithfulSMul k K] in
 theorem gluedIdeal_of_isEmpty (he : IsEmpty (Fin n)) (J : Fin n → IdealSheaf k K) (R : Subalgebra k K) :
     gluedIdeal C J R = (R : Set K) := by
   ext f
@@ -106,6 +108,7 @@ theorem isCosupportedIn_gluedIdeal (E : ComponentSetting F om W V T) (hD : IsBou
     have hfR := pullback_boundaryIdeal_subset E.hV R hf
     exact ⟨hfR, 1, by rw [pow_one]; exact Submodule.subset_span hfR⟩
 
+omit [FaithfulSMul k K] in
 theorem untiltIdealNorm_congr {W' : PointSpace k K} {I J : IdealSheaf k K} (h : ∀ R ∈ W', I R = J R) (P : UntiltPoint Vp k K tt) :
     untiltIdealNorm W' I P = untiltIdealNorm W' J P := by
   unfold untiltIdealNorm

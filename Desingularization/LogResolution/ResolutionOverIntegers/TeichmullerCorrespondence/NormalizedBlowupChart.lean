@@ -37,6 +37,7 @@ theorem idealNorm_eq_toFun_of_div_mem (hV : VarietyProperties k) (hP : Valuative
   rw [hgs, w.mul _ (c.1 hgsR) _ (c.1 hsR)]
   exact mul_le_of_le_one_left (w.nonneg s) (c.2 _ hgsR).1
 
+omit [FaithfulSMul k K] in
 theorem div_mem_of_mem_span {Ach R : Subalgebra k K} {T : Set K} {s : K} (hAR : Ach ≤ R)
     (hTR : ∀ t ∈ T, t / s ∈ R) : ∀ x ∈ Submodule.span Ach T, x / s ∈ R := by
   intro x hx

@@ -12,6 +12,7 @@ def unitsAtSubmonoid (hB : ChartAxioms k) (C R' : Subalgebra k K) : Submonoid K 
   one_mem' := ⟨C.one_mem, R'.one_mem, one_ne_zero, by simp [R'.one_mem]⟩
   mul_mem' := fun ha hb => ⟨C.mul_mem ha.1 hb.1, isUnitIn_mul_of_chartAxioms hB ha.2 hb.2⟩
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_mono {R R' : Subalgebra k K} (h : R ≤ R') {x : K} (hx : IsUnitIn R x) : IsUnitIn R' x :=
   ⟨h hx.1, hx.2.1, h hx.2.2⟩
 

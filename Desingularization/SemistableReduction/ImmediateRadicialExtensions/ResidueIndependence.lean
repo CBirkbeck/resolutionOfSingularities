@@ -15,6 +15,7 @@ def ResidueMvPolyIndependent (K₀ : Subfield Ω) (s : Fin e → Ω) {f : ℕ} (
   ∀ P : Fin f → MvPolynomial (Fin e) (residueSubfield K₀),
     ∑ i, MvPolynomial.aeval (residueVector s) (P i) * b i = 0 → ∀ i, P i = 0
 
+omit [IsUltrametricDist Ω] in
 theorem aeval_C_inv_mul (c : K₀) (a : MvPolynomial (Fin e) K₀) :
     MvPolynomial.aeval s (MvPolynomial.C c⁻¹ * a) = ((c : Ω))⁻¹ * MvPolynomial.aeval s a := by
   rw [map_mul, MvPolynomial.aeval_C]; rfl

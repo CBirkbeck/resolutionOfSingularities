@@ -48,6 +48,7 @@ lemma IsPeriodicContraction.comp_comp_coordinates_eq_comp_translation (H : IsPer
   · rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_add H.isAdmissibleSubst_coordinates h0 H.lt (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X m) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_C _), Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_X, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_C]
   · rw [add_zero, add_zero, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_X]
 
+omit [CompleteSpace P] in
 lemma constantCoeff_comp_eq_zero {v : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hv : ∀ m, constantCoeff (v m) = 0) {g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P}
     (hg : constantCoeff g = 0) : constantCoeff (Desingularization.NonarchimedeanAnalysis.Polydisc.comp v g) = 0 := by
   rw [← coeff_zero_eq_constantCoeff_apply, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_comp, tsum_eq_single 0]

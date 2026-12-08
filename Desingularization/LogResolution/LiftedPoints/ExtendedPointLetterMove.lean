@@ -14,6 +14,7 @@ variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : 
 
 variable {A : Subalgebra k Ω}
 
+omit [IsUltrametricDist Ω] [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem norm_map_eq_one_of_mul_eq_one {B : Subalgebra k Ω} (π : B →ₐ[k] Ω) (hπ : ∀ f, ‖π f‖ ≤ 1) (e einv : B)
     (h : (e : Ω) * einv = 1) : ‖π e‖ = 1 := by
   have h1 : e * einv = 1 := Subtype.ext (by simpa using h)
@@ -28,6 +29,7 @@ theorem norm_map_eq_one_of_mul_eq_one {B : Subalgebra k Ω} (π : B →ₐ[k] Ω
       _ < 1 := by rw [mul_one]; exact hlt
   linarith
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem extendedPoint_apply_variables (Z : GaussExtension Y) (i : Fin (Z.m + 1)) (f : adjoinTuple (adjoinTuple K ![Y.u]) Z.b) (hf : (f : Ω) = allGaussVars Z i) :
     Z.Qb f = allGaussVars Z i := by
   refine Fin.cases (motive := fun i => (f : Ω) = allGaussVars Z i → Z.Qb f = allGaussVars Z i) (fun h => ?_) (fun j h => ?_) i hf

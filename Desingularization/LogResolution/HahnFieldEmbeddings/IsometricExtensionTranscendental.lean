@@ -9,6 +9,7 @@ section
 variable {k κ S : Type u} [Field k] [Field κ] [Algebra k κ] [NormedField S] [IsUltrametricDist S]
   [Algebra k S]
 
+omit [IsUltrametricDist S] in
 theorem norm_eval₂_eq_norm_aeval (L : IntermediateField k S) [IsAlgClosed L] (σ : L →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ)
     (hσ : ∀ z : L, ‖σ z‖ = ‖(z : S)‖) (x : S) (x' : Desingularization.AbsorbingWords.RealHahnSeries κ)
     (hx' : ∀ c : L, ‖x' - σ c‖ = ‖x - c‖) (g : L[X]) :

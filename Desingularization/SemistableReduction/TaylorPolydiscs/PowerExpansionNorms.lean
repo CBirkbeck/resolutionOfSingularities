@@ -8,12 +8,14 @@ section
 variable {H : Type u} [NormedField H] [IsUltrametricDist H] {Om : Subfield H} {j : ℕ}
   {x : Fin j → H} {l : ℝ} {p : ℕ} [Fact p.Prime] [CharP H p] [CharP Om p] {lam : H}
 
+omit [IsUltrametricDist H] [Fact (Nat.Prime p)] [CharP H p] in
 lemma prod_pow_expVectorOfFin_eq (hlam : lam ≠ 0) (I : Fin j → Fin p) :
     (expVectorOfFin I).prod (fun m e => x m ^ e) = (∏ m, (x m / lam) ^ (I m : ℕ)) * ∏ m, lam ^ (I m : ℕ) := by
   rw [Finsupp.prod_fintype _ _ (fun _ => pow_zero _), ← Finset.prod_mul_distrib]
   refine Finset.prod_congr rfl fun m _ => ?_
   rw [expVectorOfFin_apply, div_pow, div_mul_cancel₀ _ (pow_ne_zero _ hlam)]
 
+omit [Fact (Nat.Prime p)] in
 lemma degree_expVectorOfFin (I : Fin j → Fin p) : (expVectorOfFin I).degree = ∑ m, (I m : ℕ) := by
   rw [Finsupp.degree_eq_sum]; rfl
 
@@ -84,12 +86,14 @@ section
 variable {H : Type u} [NormedField H] [IsUltrametricDist H] {Om : Subfield H} {j : ℕ}
   {x : Fin j → H} {l : ℝ} {p : ℕ} [Fact p.Prime] [CharP H p] [CharP Om p] {lam : H}
 
+omit [IsUltrametricDist H] [Fact (Nat.Prime p)] [CharP H p] in
 lemma norm_prod_div_pow_eq_one (hx : ∀ m, ‖x m‖ = l) (hl : 0 < l) (hlaml : ‖lam‖ = l) (I : Fin j → Fin p) :
     ‖∏ m, (x m / lam) ^ (I m : ℕ)‖ = 1 := by
   rw [norm_prod]
   refine Finset.prod_eq_one fun m _ => ?_
   rw [norm_pow, norm_div, hx, hlaml, div_self hl.ne', one_pow]
 
+omit [IsUltrametricDist H] in
 lemma sum_mul_sub_pow_char (u : (Fin j → Fin p) → H) (a b : (Fin j → Fin p) → H) :
     ∑ I, u I * (a I - b I) ^ p = ∑ I, u I * a I ^ p - ∑ I, u I * b I ^ p := by
   rw [← Finset.sum_sub_distrib]

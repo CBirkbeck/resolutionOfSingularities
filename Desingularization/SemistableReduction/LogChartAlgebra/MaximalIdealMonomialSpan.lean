@@ -98,6 +98,7 @@ theorem maximalIdeal_eq_span_monomial : maximalIdeal Q.R = Ideal.span {x | ∃ p
       rw [coe_monomial _ (Q.isMonomialExponent_extendExponentByZero hp.1), laurentMonomial_extendExponentByZero]
       exact MonomialSpanIdeals.laurentMonomial_mem_nonUnits Q.L hp.1 hb
 
+omit [IsLocalRing ↥Q.R] in
 theorem exists_finset_closure_eq_isMonomialExponent : ∃ G : Finset (Q.TaylorVars → ℤ), (∀ g ∈ G, Q.IsMonomialExponent g ∧ g ≠ 0) ∧
     ∀ p, Q.IsMonomialExponent p → p ∈ AddSubmonoid.closure (G : Set (Q.TaylorVars → ℤ)) := by
   classical

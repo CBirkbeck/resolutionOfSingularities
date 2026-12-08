@@ -9,6 +9,7 @@ namespace Desingularization.SemistableReduction.AlgClosedValuedFields.GaussNormP
 
 variable {M : Type u} [NormedField M] [IsUltrametricDist M] {K' : Subfield M} {e : ℕ} {s : Fin e → M}
 
+omit [IsUltrametricDist M] in
 lemma totalDegree_monomial_exponentVector {B : ℕ} (J : Fin e → Fin B) :
     (monomial (exponentVector J) (1 : K')).totalDegree = ∑ a, (J a : ℕ) := by
   rw [totalDegree_monomial _ one_ne_zero, Finsupp.sum_fintype _ _ (by simp)]
@@ -46,6 +47,7 @@ lemma isBoundedDegreeQuotient_monomialQuotientCoord {N r t m₀ C m' δ : ℕ} (
       simp only [map_mul, map_pow]; ring
   · rw [ite_eq_right hok]; exact isBoundedDegreeQuotient_zero _ _
 
+omit [IsUltrametricDist M] in
 lemma hasIntegralCoeffs_monomial_exponentVector {B : ℕ} (J : Fin e → Fin B) : HasIntegralCoeffs K' (monomial (exponentVector J) (1 : K')) := by
   intro I; rw [coeff_monomial]; split_ifs <;> simp
 
@@ -129,6 +131,7 @@ lemma isBoundedDegreeQuotient_ite_monomial_div_pow_mul {t m' m m₀ δ : ℕ} (l
     · rw [map_mul, map_pow, div_pow, ← pow_mul, mul_comm m D]; ring
   · rw [ite_eq_right hok]; exact isBoundedDegreeQuotient_zero _ _
 
+omit [IsUltrametricDist M] in
 lemma exists_monomialQuotientCoord_eq_div {N r t m' : ℕ} (lt : Fin t → Fin (N * r) → MvPolynomial (Fin e) K') (lev : Fin t → ℕ)
     (Δt h : MvPolynomial (Fin e) K') (m : ℕ) (k : Fin t × (Fin e → Fin (m' + 1))) (l : Fin N)
     (i' : Fin r) : ∃ g : MvPolynomial (Fin e) K',

@@ -33,6 +33,7 @@ variable {Λ K : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [FaithfulSMul Λ
 theorem eq_of_spec_eq (hB : ChartAxioms Λ) {A B : Subalgebra Λ K} (h : spec A = spec B) : A = B := by
   ext x; rw [hB.mem_local, hB.mem_local, h]
 
+omit [FaithfulSMul Λ K] in
 theorem isStrictNormalCrossingsPrincipal_congr {π π' : IdealSheaf Λ K} {R : Subalgebra Λ K} (h : π R = π' R) (hs : IsStrictNormalCrossingsPrincipal π R) : IsStrictNormalCrossingsPrincipal π' R := by
   unfold IsStrictNormalCrossingsPrincipal IsSncAt at *
   rw [← h]; exact hs
@@ -42,12 +43,14 @@ section
 variable {Λ K K₁ : Type u} [CommRing Λ] [Field K] [Field K₁] [Algebra Λ K] [Algebra K K₁] [Algebra Λ K₁]
   [IsScalarTower Λ K K₁] [FaithfulSMul Λ K] [FaithfulSMul Λ K₁]
 
+omit [FaithfulSMul Λ K₁] in
 theorem mem_spec_of_dominates (hB : ChartAxioms Λ) (hV : VarietyProperties Λ) {X : PointSpace Λ K} (hX : IsNormalVariety X) {A R : Subalgebra Λ K}
     {R₁ : Subalgebra Λ K₁} (hAX : spec A ⊆ X) (hR : R ∈ X) (hR₁ : IsLocalSubalgebra R₁) (hd : Dominates (comapBase R₁) R)
     (hA : ∀ x ∈ A, algebraMap K K₁ x ∈ R₁) : R ∈ spec A := by
   obtain ⟨R₀, ⟨hR₀, hd₀⟩, _⟩ := hB.centre (isLocalSubalgebra_comapBase hR₁) (le_comapBase_iff.2 hA)
   rw [hV.dom_eq hX hR (hAX hR₀) (isLocalSubalgebra_comapBase hR₁) hd hd₀]; exact hR₀
 
+omit [FaithfulSMul Λ K₁] in
 theorem pullToExtension_pullback (hI : IdealSheafProperties Λ) {X : PointSpace Λ K} {π : IdealSheaf Λ K} (hX : IsNormalVariety X) (hπ : IsCoherentIdeal X π)
     (R₁ : Subalgebra Λ K₁) : pullToExtension X (pullback X π) R₁ = pullToExtension X π R₁ := by
   unfold pullToExtension

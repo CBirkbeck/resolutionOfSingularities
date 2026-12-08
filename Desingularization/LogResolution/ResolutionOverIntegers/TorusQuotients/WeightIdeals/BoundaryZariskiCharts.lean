@@ -22,6 +22,7 @@ section
 variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] [Field K'] [Algebra k K']
   [FaithfulSMul k K'] [Algebra K K'] [IsScalarTower k K K']
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem isLocalSubalgebra_comapBase {R : Subalgebra k K'} (h : IsLocalSubalgebra R) : IsLocalSubalgebra (comapBase (K := K) R) := by
   intro x hx
   have hx' : algebraMap K K' x ∈ R := hx
@@ -32,6 +33,7 @@ theorem isLocalSubalgebra_comapBase {R : Subalgebra k K'} (h : IsLocalSubalgebra
   · exact Or.inl (hU x h1)
   · exact Or.inr (hU (1 - x) (by rw [map_sub, map_one]; exact h1))
 
+omit [FaithfulSMul k K] in
 theorem one_mem_spanIn_of_isUnitIn {R : Subalgebra k K} {u : K} (hu : IsUnitIn R u) : (1 : K) ∈ spanIn R {u} := by
   have := mul_mem_spanIn hu.2.2 (subset_spanIn (Set.mem_singleton u) : u ∈ spanIn R {u})
   rwa [inv_mul_cancel₀ hu.2.1] at this

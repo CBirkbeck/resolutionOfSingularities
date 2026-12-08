@@ -13,6 +13,7 @@ lemma sum_eq_sum_equivFin_of_support_subset {M : Type*} [AddCommMonoid M] (S : F
   rw [Equiv.sum_comp S.equivFin.symm (fun x => g x), Finset.sum_coe_sort S g]
   exact (Finset.sum_subset (Finset.subset_univ S) (fun l _ h => hg l h)).symm
 
+omit [CharP κ p] in
 lemma hasAnisotropicNormalForm_of_anisotropic (d : Fin s → ℕ) (α : Fin s → ℕ → κ) (hnz : ∃ l, VariableOccurs d α l)
     (hAn : ∀ x : Fin s → κ, (∀ l, ¬ VariableOccurs d α l → x l = 0) →
       ∑ l, α l (d l) * x l ^ p ^ d l = 0 → x = 0) :

@@ -8,6 +8,7 @@ section
 variable {H : Type u} [NormedField H] [IsUltrametricDist H] [CompleteSpace H] {m : ℕ}
   {P : Subfield H} {w : Fin m → H}
 
+omit [IsUltrametricDist H] [CompleteSpace H] in
 lemma exists_isRestr_evalAt_eq_of_memTateAlgebra {ρ : ℝ} {y : H} (h : AffinoidFrames.MemTateAlgebra P w ρ y) :
     ∃ c : MvPowerSeries (Fin m) P, Desingularization.NonarchimedeanAnalysis.IsRestricted c ∧ (∀ I, ‖MvPowerSeries.coeff I c‖ ≤ ρ) ∧
       Desingularization.NonarchimedeanAnalysis.evalTsum w (MvPowerSeries.map P.subtype c) = y := by
@@ -20,6 +21,7 @@ lemma exists_isRestr_evalAt_eq_of_memTateAlgebra {ρ : ℝ} {y : H} (h : Affinoi
   refine ⟨c, fun δ hδ => ?_, fun I => (hP I).2, by rw [hc]⟩
   exact hc0 δ hδ
 
+omit [CompleteSpace H] in
 lemma memTateAlgebra_evalAt_of_isRestr {ρ : ℝ} (c : MvPowerSeries (Fin m) P) (hc : Desingularization.NonarchimedeanAnalysis.IsRestricted c)
     (hρ : ∀ I, ‖MvPowerSeries.coeff I c‖ ≤ ρ) :
     AffinoidFrames.MemTateAlgebra P w ρ (Desingularization.NonarchimedeanAnalysis.evalTsum w (MvPowerSeries.map P.subtype c)) :=

@@ -45,6 +45,7 @@ lemma SubfieldOrthonormalBasis.fiberAt_zero_seriesMap_eq_sum_coords_smul (hT : T
   refine Finset.sum_congr rfl fun l _ => ?_
   rw [fiberAtZero_mul_of_mem_coeffField Y hT _ _ (O.hB s l)]
 
+omit [IsUltrametricDist P] in
 lemma coeff_restrictToFiber (F : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P) (I : Desingularization.NonarchimedeanAnalysis.FrameIndex n j →₀ ℕ) :
     coeff I (restrictToFiber (j := j) F) = coeff (Finsupp.mapDomain Subtype.val I) F := rfl
 

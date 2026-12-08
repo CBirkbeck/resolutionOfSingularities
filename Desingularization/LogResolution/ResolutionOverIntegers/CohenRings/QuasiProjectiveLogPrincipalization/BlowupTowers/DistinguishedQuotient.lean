@@ -21,6 +21,7 @@ def ReadsThroughBallPoint {T : Type u} [CommRing T] (θ : T →+* MvPowerSeries 
 variable {T : Type u} [CommRing T] {θ : T →+* MvPowerSeries (Fin n) (WittVector p O) ⧸ Ideal.span {Φ}}
   {ψ : MvPowerSeries (Fin n) (WittVector p O) →ₐ[WittVector p O] WittVector p O} {Q : UntiltPoint Vp Λ K t}
 
+omit [CharP O p] [PerfectRing O p] in
 theorem mk_apply_eq_of_mk_eq {ξ : WittVector p O} (hΦ : ψ Φ ∈ Ideal.span {ξ}) {g g' : MvPowerSeries (Fin n) (WittVector p O)}
     (h : Ideal.Quotient.mk (Ideal.span {Φ}) g = Ideal.Quotient.mk _ g') :
     Ideal.Quotient.mk (Ideal.span {ξ}) (ψ g) = Ideal.Quotient.mk _ (ψ g') := by

@@ -10,13 +10,16 @@ section
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k] {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {ι : Type} [Fintype ι]
   {v : ι → B.K} {N : ι → ℕ}
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem dominates_refl (R : Subalgebra k A.K) : Dominates R R := ⟨le_rfl, subset_rfl⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isLocalSubalgebra_of_mem (L : CommutativeAlgebraHypotheses k) {K : Type u} [Field K] [Algebra k K] {X : BirationalSpace k K} (hX : IsNormalSeparatedVariety X) {R}
     (h : R ∈ X) : BirationalSubalgebras.IsLocalSubalgebra R := by
   obtain ⟨A, -, hA, -⟩ := L.var.pt hX h
   exact (L.base.spec_iff.1 hA).1
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isOpenIn_self (L : CommutativeAlgebraHypotheses k) {K : Type u} [Field K] [Algebra k K] {W : BirationalSpace k K} (hW : IsNormalSeparatedVariety W) :
     IsOpenIn W W := ⟨subset_rfl, fun _ hR => L.var.pt hW hR⟩
 
@@ -24,6 +27,7 @@ theorem apply_subset_of_isCoherentIdeal (L : CommutativeAlgebraHypotheses k) {K 
     (hJ : IsCoherentIdeal W J) {R} (h : R ∈ W) : J R ⊆ R :=
   (L.idls.at_pt (isOpenIn_self L hW) hJ h).1
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_dominates_map_of_isCube (hc : IsCube A B i v N) {R₁} (h₁ : R₁ ∈ B.space) : ∃ R₀ ∈ A.space, Dominates R₁ (R₀.map i) := by
   have h := h₁
   change R₁ ∈ B.F.X at h
@@ -74,6 +78,7 @@ theorem map_mem_monomials_of_isCube (L : CommutativeAlgebraHypotheses k) (hc : I
   refine ⟨hzy.1 ⟨p, hpR, rfl⟩, n, mem_spanIn_singleton_iff.2 ⟨i r, hzy.1 ⟨r, hr, rfl⟩, ?_⟩⟩
   rw [← map_pow, e, map_mul]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem var_mem_monomials (L : CommutativeAlgebraHypotheses k) (Fm : FamilyProperties k) (hc : IsCube A B i v N) {z : Subalgebra k B.K} (hz : BirationalSubalgebras.IsLocalSubalgebra z) {R₁}
     (h₁ : R₁ ∈ B.space) (hz1 : Dominates z R₁) (a : ι) : v a ∈ monomials B.boundaryIdeal z := by
   have hm := ((Fm.cubeProperties A B i ι v N hc).2.2.2.2.2.1 a).2 R₁ h₁
@@ -87,9 +92,11 @@ theorem prod_pow_vars_mem_monomials (L : CommutativeAlgebraHypotheses k) (Fm : F
   exact Finset.prod_induction _ (· ∈ monomials B.boundaryIdeal z) (fun _ _ => mul_mem_monomials) h1
     (fun t _ => pow_mem_monomials (var_mem_monomials L Fm hc hz h₁ hz1 t) h1 (e t))
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStable_principalIdeal_mul (C : OrderCalculus k) {a b : B.K} (ha : B.IsStable (principalIdeal a)) (hb : B.IsStable (principalIdeal b)) : B.IsStable (principalIdeal (a * b)) := by
   rw [principalIdeal_mul]; exact ((C.see.st B).2.2 _ _ ha hb).1
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStable_principalIdeal_one (C : OrderCalculus k) : B.IsStable (principalIdeal (1 : B.K)) := by
   rw [principalIdeal_one]; exact (C.see.st B).1
 

@@ -17,6 +17,7 @@ open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.Non
 section
 variable {p : ℕ} {m : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P]
 
+omit [IsUltrametricDist P] in
 private theorem charP_mvPowerSeries [CharP P p] : CharP (MvPowerSeries (Fin m) P) p :=
   charP_of_injective_ringHom (f := (C : P →+* MvPowerSeries (Fin m) P))
     (fun a b hab => by simpa using congrArg (coeff 0) hab) p
@@ -49,6 +50,7 @@ private theorem norm_coeff_mul_lt_one {f g : MvPowerSeries (Fin m) P} (hf : ∀ 
   rw [norm_mul]
   exact (mul_le_of_le_one_left (norm_nonneg _) (hf _)).trans_lt (hg _)
 
+omit [IsUltrametricDist P] in
 private theorem coeff_pow_eq_zero_of_degree_lt {δ : MvPowerSeries (Fin m) P} (h0 : constantCoeff δ = 0) :
     ∀ (n : ℕ) (J : Fin m →₀ ℕ), J.degree < n → coeff J (δ ^ n) = 0 := by
   intro n
@@ -200,6 +202,7 @@ private theorem norm_coeff_polynomialEval_le_one {ξ : Fin m → MvPowerSeries (
   exact norm_coeff_mul_le_one (fun J => by
     simpa only [AlgHom.toRingHom_eq_coe, RingHom.coe_coe] using norm_coeff_aeval_le hξ (Q.coeff n) zero_le_one (hQ n) J) (norm_coeff_pow_le_one hw n) J
 
+omit [IsUltrametricDist P] in
 private theorem aeval_fin_cons_eq_eval_finSuccEquiv (ξ : Fin m → MvPowerSeries (Fin m) P) (w : MvPowerSeries (Fin m) P)
     (G0 : MvPolynomial (Fin (m + 1)) P) :
     MvPolynomial.aeval (Fin.cons w ξ : Fin (m + 1) → MvPowerSeries (Fin m) P) G0 =
@@ -332,6 +335,7 @@ variable {k : Type u} [Field k] {p : ℕ} {L P : Type u} [Field L] [Algebra k L]
 
 noncomputable def hullBaseEmbedding : P →+* G.E := G.ψ.comp (algebraMap P G.O)
 
+omit [IsUltrametricDist P] in
 theorem coe_algebraMap (a : P) : ((algebraMap P G.O a : G.O) : MvPowerSeries (Fin m) P) = C a := by
   rw [Subalgebra.coe_algebraMap, MvPowerSeries.algebraMap_apply]; rfl
 
@@ -350,6 +354,7 @@ theorem isClosed_hullBaseRange [CompleteSpace P] : IsClosed (hullBaseRange G : S
 noncomputable def hullSeriesHom (Ψ : L →ₐ[k] MvPowerSeries (Fin m) P) (hO : ∀ h, Ψ h ∈ G.O) : L →+* G.E :=
   G.ψ.comp ((Ψ : L →+* MvPowerSeries (Fin m) P).codRestrict G.O hO)
 
+omit [IsUltrametricDist P] in
 theorem hullSeriesHom_apply (Ψ : L →ₐ[k] MvPowerSeries (Fin m) P) (hO : ∀ h, Ψ h ∈ G.O) (h : L) :
     hullSeriesHom G Ψ hO h = G.ψ ⟨Ψ h, hO h⟩ := rfl
 
@@ -854,6 +859,7 @@ private theorem sum_mul_mul_eq_sum_mul_sub_add_sum {R : Type*} [CommRing R] {r d
 
 variable {p m : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] (G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p m P)
 
+omit [IsUltrametricDist P] in
 theorem embedding_aeval {n : ℕ} (ξO : Fin n → G.O) (G0 : MvPolynomial (Fin n) P) :
     G.ψ (MvPolynomial.aeval ξO G0) = MvPolynomial.eval (fun i => G.ψ (ξO i)) (G0.map (hullBaseEmbedding G)) := by
   rw [MvPolynomial.eval_map, MvPolynomial.aeval_def, MvPolynomial.eval₂_comp_left]; rfl
@@ -863,6 +869,7 @@ theorem embedding_aeval_map_subtype {n : ℕ} (ξO : Fin n → G.O) (G0 : MvPoly
       MvPolynomial.eval (fun i => G.ψ (ξO i)) (G0.map ((hullBaseEmbedding G).comp (normValuationSubring P).subtype)) := by
   rw [embedding_aeval, MvPolynomial.map_map]
 
+omit [IsUltrametricDist P] in
 theorem coe_aeval {n : ℕ} (ξO : Fin n → G.O) (G0 : MvPolynomial (Fin n) P) :
     ((MvPolynomial.aeval ξO G0 : G.O) : MvPowerSeries (Fin m) P) =
       MvPolynomial.aeval (fun i => (ξO i : MvPowerSeries (Fin m) P)) G0 :=

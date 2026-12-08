@@ -13,6 +13,7 @@ abbrev HomogeneousDirectSum := ⨁ l, G.pc l
 
 def coeRingHom : HomogeneousDirectSum G →+* K := DirectSum.coeRingHom G.pc
 
+omit [FaithfulSMul k K] in
 theorem coeRingHom_of (l : Fin j → ℤ) (y : G.pc l) : coeRingHom G (of (fun l => G.pc l) l y) = y :=
   DirectSum.coeRingHom_of _ _ _
 
@@ -48,6 +49,7 @@ def twist (t : Fin j → kˣ) : HomogeneousDirectSum G →+* HomogeneousDirectSu
       simp only [SetLike.coe_gMul, SetLike.val_smul, character_apply, characterUnits_add, Units.val_mul]
       rw [smul_mul_smul_comm])
 
+omit [FaithfulSMul k K] in
 theorem twist_of (t : Fin j → kˣ) (l : Fin j → ℤ) (y : G.pc l) :
     twist G t (of (fun l => G.pc l) l y) = of (fun l => G.pc l) l (character l t • y) :=
   DirectSum.toSemiring_of _ _ _ _ _
@@ -71,6 +73,7 @@ instance instIsDomainHomogeneousDirectSum : IsDomain (HomogeneousDirectSum G) :=
 
 instance instAlgebraHomogeneousDirectSum : Algebra (HomogeneousDirectSum G) K := (coeRingHom G).toAlgebra
 
+omit [FaithfulSMul k K] in
 theorem algebraMap_eq : algebraMap (HomogeneousDirectSum G) K = coeRingHom G := rfl
 
 instance instIsFractionRingHomogeneousDirectSum : IsFractionRing (HomogeneousDirectSum G) K := by

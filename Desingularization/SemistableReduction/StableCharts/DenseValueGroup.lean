@@ -25,6 +25,7 @@ theorem normValuation_le_one_of_mem_localRing {K : IntermediateField k Ω} (C : 
   rw [map_div₀, h1, div_one]
   exact hB.2.1 g hg
 
+omit [IsUltrametricDist Ω] in
 theorem nnnorm_le_div_of_gap {K : IntermediateField k Ω} {a b : ℝ≥0} (hab : a < b) (hb : b ≤ 1)
     (h : ∀ r ∈ K, a < ‖r‖₊ → b ≤ ‖r‖₊) : ∀ r ∈ K, ‖r‖₊ < 1 → ‖r‖₊ ≤ a / b := by
   intro r hr hr1

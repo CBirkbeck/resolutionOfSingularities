@@ -10,6 +10,7 @@ variable {k K' K'' : Type u} [CommRing k] [Field K'] [Algebra k K'] [Field K''] 
 def homogeneousElemsOf (mm : Ideal E) : Set K'' :=
   {x | ∃ y : E, (y : K'') = x ∧ SetLike.IsHomogeneousElem (weightSubmodule (K' := K') T E) y ∧ y ∈ mm}
 
+omit [FaithfulSMul k K''] [GradedRing (weightSubmodule (K' := K') T E)] in
 theorem homogeneousElemsOf_subset (mm : Ideal E) : homogeneousElemsOf (K' := K') (T := T) mm ⊆ (E : Set K'') := by
   rintro _ ⟨y, rfl, -, -⟩
   exact y.2

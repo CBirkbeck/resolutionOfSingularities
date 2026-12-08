@@ -7,11 +7,14 @@ variable {A : Type*} [CommRing A] {ι : Type*} [Fintype ι] [DecidableEq ι] (x 
 def monomialIdeal (E : Set (ι → ℕ)) : Ideal A := Ideal.span (monomial x '' E)
 def IsUpperSet (E : Set (ι → ℕ)) : Prop := ∀ a ∈ E, ∀ b, a ≤ b → b ∈ E
 
+omit [DecidableEq ι] in
 theorem supportedIn_univ (a : ι → ℕ) : SupportedIn Finset.univ a := fun i hi => absurd (Finset.mem_univ i) hi
 
+omit [DecidableEq ι] in
 theorem monomialIdeal_mono {E F : Set (ι → ℕ)} (h : E ⊆ F) : monomialIdeal x E ≤ monomialIdeal x F :=
   Ideal.span_mono (Set.image_mono h)
 
+omit [DecidableEq ι] in
 theorem monomial_mem_monomialIdeal {E : Set (ι → ℕ)} {a : ι → ℕ} (ha : a ∈ E) : monomial x a ∈ monomialIdeal x E :=
   Ideal.subset_span ⟨a, ha, rfl⟩
 

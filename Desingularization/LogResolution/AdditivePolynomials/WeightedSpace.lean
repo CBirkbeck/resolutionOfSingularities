@@ -24,6 +24,7 @@ variable {σ : Type} {H : Type u} [NormedCommRing H] [IsUltrametricDist H]
 noncomputable def evalTerm (a : σ → H) (f : MvPowerSeries σ H) (I : σ →₀ ℕ) : H :=
   MvPowerSeries.coeff I f * I.prod fun m e => a m ^ e
 
+omit [IsUltrametricDist H] in
 lemma evalTsum_eq_tsum (a : σ → H) (f : MvPowerSeries σ H) : evalTsum a f = ∑' I, evalTerm a f I := rfl
 
 end
@@ -66,11 +67,13 @@ variable {E : Type u} [NormedField E] [IsUltrametricDist E]
 def MemWeightedSpace (R ε : ℝ) (f : MvPowerSeries (Fin m ⊕ Fin M1) E) : Prop :=
   ∀ δ : ℝ, 0 < δ → {I | δ ≤ ‖coeff I f‖ * weight R ε I}.Finite
 
+omit [IsUltrametricDist E] in
 lemma memWeightedTate_iff_memWeightedSpace (R ε : ℝ) (f : MvPowerSeries (Fin m ⊕ Fin M1) E) : MemWeightedTate R ε f ↔ MemWeightedSpace R ε f := by
   unfold MemWeightedTate MemWeightedSpace weight degreeX degreeY
   simp only [mul_assoc]
   exact Iff.rfl
 
+omit [IsUltrametricDist E] in
 lemma MemWeightedSpace.exists_bound {R ε : ℝ} (hR : 0 ≤ R) (hε : 0 ≤ ε) {f : MvPowerSeries (Fin m ⊕ Fin M1) E}
     (hf : MemWeightedSpace R ε f) : ∃ B : ℝ, 0 < B ∧ ∀ I, ‖coeff I f‖ * weight R ε I ≤ B := by
   classical
@@ -130,6 +133,7 @@ lemma MemWeightedSpace.mul {R ε : ℝ} (hR : 0 ≤ R) (hε : 0 ≤ ε) {f g : M
   · show δ / Bf ≤ b
     rw [div_le_iff₀ hBf]; linarith
 
+omit [IsUltrametricDist E] in
 lemma MemWeightedSpace.of_finite {R ε : ℝ} {f : MvPowerSeries (Fin m ⊕ Fin M1) E} (h : {I | coeff I f ≠ 0}.Finite) :
     MemWeightedSpace R ε f := by
   intro δ hδ
@@ -263,6 +267,7 @@ variable {m M1 : ℕ} {E : Type u} [NormedField E] [IsUltrametricDist E]
 lemma one_le_weight_inlExponent {R ε : ℝ} (h1R : 1 ≤ R) (J : Fin m →₀ ℕ) : 1 ≤ weight R ε (inlExponent (M1 := M1) J) := by
   unfold weight; rw [degreeY_inlExponent, pow_zero, mul_one]; exact one_le_pow₀ h1R
 
+omit [IsUltrametricDist E] in
 lemma isRestricted_setYZero_of_memWeightedSpace {R ε : ℝ} (h1R : 1 ≤ R) {f : MvPowerSeries (Fin m ⊕ Fin M1) E} (hf : MemWeightedSpace R ε f) :
     Desingularization.NonarchimedeanAnalysis.IsRestricted (setYZero f) := by
   intro δ hδ
@@ -272,6 +277,7 @@ lemma isRestricted_setYZero_of_memWeightedSpace {R ε : ℝ} (h1R : 1 ≤ R) {f 
   rw [coeff_setYZero] at hJ'
   exact hJ'.trans (le_mul_of_one_le_right (norm_nonneg _) (one_le_weight_inlExponent h1R J))
 
+omit [IsUltrametricDist E] in
 lemma isRestricted_one {σ : Type} : Desingularization.NonarchimedeanAnalysis.IsRestricted (1 : MvPowerSeries σ E) := by
   classical
   intro δ hδ

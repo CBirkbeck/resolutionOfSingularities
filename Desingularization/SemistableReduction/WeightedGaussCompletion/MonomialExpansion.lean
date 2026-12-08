@@ -37,6 +37,7 @@ theorem linearIndependent_evalMonomial_mul_basis_pow (hκ : ∀ c : κ, ∃ c', 
 section
 variable [IsDomain (M ⊗[κ] A)] (hR : Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.IsTrivialNormWithResidueField κ M)
 
+omit [Fact (Nat.Prime p)] in
 theorem charP_fractionField : CharP (Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.GaussField A hR) p :=
   charP_of_injective_ringHom (((Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.rightToGaussField hR).comp (algebraMap κ A)).injective) p
 
@@ -87,6 +88,7 @@ theorem norm_pow_le_norm_sum_evalMonomial_mul_pow (hκ : ∀ c : κ, ∃ c', c' 
         rw [norm_pow]; congr 1; unfold Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.gaussNorm; rw [hr0]; rfl
     _ ≤ _ := this
 
+omit [Fact (Nat.Prime p)] [CharP κ p] [DecidableEq σ] in
 theorem prod_rightEmbedding_pow_eq_evalMonomial (u : σ → A) (I : σ → Fin p) :
     ∏ m, Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.rightToGaussField hR (u m) ^ (I m : ℕ) = Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.rightToGaussField hR (evalMonomial u I) := by
   simp [evalMonomial, map_prod, map_pow]

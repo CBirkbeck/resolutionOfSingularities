@@ -6,6 +6,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_satisfiesJacobianCriterion_and_trdeg_eq_add (hS : SncLogCoordProperties k) (hJC : JacobianCriterionIffCut k) (hV : NormalVarietyProperties k) (hM : MonomialIdealProperties k) (A : LocalizedFrame k) {ξ : Subalgebra k A.K}
     (hξX : ξ ∈ A.space) (h1 : (1 : A.K) ∈ A.F.π ξ) (hξt : ξ ≠ ⊤) :
     ∃ c : ℕ, 0 < c ∧ SatisfiesJacobianCriterion ξ (closureIdeal ξ ξ) c ∧ ∃ (K' : Type u) (_ : Field K') (_ : Algebra k K') (ρ : ξ →ₐ[k] K'),

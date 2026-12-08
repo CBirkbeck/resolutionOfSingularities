@@ -25,6 +25,7 @@ theorem inj (φ : O →+* O') [IsLocalHom φ] (hf : φ.Flat) : Function.Injectiv
   rw [comap_map_eq_of_flat φ hf] at h
   simpa using h
 
+omit [IsLocalRing O] [IsLocalRing O'] in
 theorem map_mem_nonZeroDivisors_of_flat (φ : O →+* O') (hf : φ.Flat) {f : O} (h : f ∈ nonZeroDivisors O) : φ f ∈ nonZeroDivisors O' := by
   letI := φ.toAlgebra
   haveI : Module.Flat O O' := hf
@@ -38,6 +39,7 @@ theorem map_mem_nonZeroDivisors_of_flat (φ : O →+* O') (hf : φ.Flat) {f : O}
 theorem eq_of_map_eq_of_flat (φ : O →+* O') [IsLocalHom φ] (hf : φ.Flat) {I J : Ideal O} (h : I.map φ = J.map φ) : I = J := by
   rw [← comap_map_eq_of_flat φ hf I, h, comap_map_eq_of_flat φ hf J]
 
+omit [IsLocalRing O] [IsLocalRing O'] in
 theorem map_span_singleton (φ : O →+* O') (x : O) : (Ideal.span {x}).map φ = Ideal.span {φ x} := by
   rw [Ideal.map_span, Set.image_singleton]
 

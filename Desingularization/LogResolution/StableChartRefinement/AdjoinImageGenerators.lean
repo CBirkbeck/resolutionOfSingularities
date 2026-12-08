@@ -13,6 +13,7 @@ variable {κg : Subfield Ω}
 variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : Fin n → AutomorphismFamily κg K a}
   {ℓA : Fin nA → ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTower p K a FF ℓA} {Y : PushedValuationWithFamilies X}
 
+omit [IsUltrametricDist Ω] in
 theorem adjoin_image_eq_map {L : IntermediateField k Ω} (H₀ : Set L) (φ : L →ₐ[k] Ω) :
     Algebra.adjoin k ((fun f => φ f) '' H₀) = (Algebra.adjoin k H₀).map φ := by
   rw [AlgHom.map_adjoin]

@@ -105,6 +105,7 @@ variable {P : Type u} [NormedField P] [IsUltrametricDist P]
 
 noncomputable def lineThroughOrigin {σ : Type} : Option σ → PowerSeries P := fun o => Option.elim o PowerSeries.X fun _ => 0
 
+omit [IsUltrametricDist P] in
 lemma constantCoeff_lineThroughOrigin {σ : Type} (o : Option σ) : constantCoeff (lineThroughOrigin (P := P) o) = 0 := by
   cases o
   · exact PowerSeries.constantCoeff_X

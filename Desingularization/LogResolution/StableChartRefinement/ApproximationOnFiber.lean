@@ -17,6 +17,7 @@ def closedUnitBallOfSubfield (L : Subfield F) : Subring F where
   zero_mem' := ⟨L.zero_mem, by simp⟩
   neg_mem' := fun ha => ⟨L.neg_mem ha.1, by simpa using ha.2⟩
 
+omit [IsAlgClosed F] in
 theorem apply_mem_closure_of_isPresentedFunctionWithResidue {A : Type u} [CommRing A] {g : Subring A} {I : Ideal A} (hg : IsGround g) {f : (A →+* F) → F} {a : A}
     (hf : IsPresentedFunctionWithResidue g I f a) (π : A →+* F) (hπ : Desingularization.HenselianFunctions.IsAdmissible I π) (L : Subfield F) (hL : ∀ x, π x ∈ L) :
     f π ∈ closure (L : Set F) := by
@@ -37,6 +38,7 @@ theorem maximalIdealMvPolynomial_eq_map (R : Subring K) (e : ℕ) :
     Desingularization.HenselianFunctions.maximalIdealMvPolynomial v R e = (Ideal.span {r : R | v (r : K) < 1}).map (C : R →+* MvPolynomial (Fin e) R) := by
   rw [Desingularization.HenselianFunctions.maximalIdealMvPolynomial, Ideal.map_span]; congr 1; ext q; simp [eq_comm]
 
+omit [CompleteSpace F] [IsAlgClosed F] in
 theorem isAdmissible_span_lt_one (R : Subring K) (P : R →+* F) (h1 : ∀ r, ‖P r‖ ≤ 1) (h2 : ∀ r : R, v (r : K) < 1 → ‖P r‖ < 1) :
     Desingularization.HenselianFunctions.IsAdmissible (Ideal.span {r : R | v (r : K) < 1}) P := by
   refine ⟨h1, fun a ha => ?_⟩

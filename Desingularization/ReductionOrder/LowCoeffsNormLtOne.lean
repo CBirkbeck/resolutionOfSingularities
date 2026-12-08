@@ -19,6 +19,7 @@ lemma LowCoeffsNormLtOne.add {M : ℕ} {x y : PowerSeries P} (hx : LowCoeffsNorm
   rw [map_add]
   exact norm_add_lt_one (hx n hn) (hy n hn)
 
+omit [IsUltrametricDist P] in
 lemma lowCoeffsNormLtOne_zero (M : ℕ) : LowCoeffsNormLtOne M (0 : PowerSeries P) := fun n _ => by simp
 
 lemma LowCoeffsNormLtOne.sum {M : ℕ} {ι : Type*} (s : Finset ι) {x : ι → PowerSeries P}

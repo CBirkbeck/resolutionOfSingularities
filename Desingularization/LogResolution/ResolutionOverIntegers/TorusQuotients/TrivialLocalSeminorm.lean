@@ -10,6 +10,7 @@ universe u
 section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_mul_iff {R : Subalgebra k K} {x y : K} (hx : x ∈ R) (hy : y ∈ R) :
     IsUnitIn R (x * y) ↔ IsUnitIn R x ∧ IsUnitIn R y := by
   constructor

@@ -14,6 +14,7 @@ variable {k Ω : Type u} [Field k] [NormedField Ω] {κg : Subfield Ω} [IsUltra
 namespace ChartTower
 variable {S : ProductChartAtlas κg K a} {TH : ShiftLetterData k Ω p K a FF Θ Θi} {Lt : ExtendedLetters K a FF ℓA Θ Θi} (D : ChartTower S TH Lt)
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem ringHomOfAlgHom_mem_extendablePoints_of_mem_level {Q : centerSubalgebraSupAdjoin D.baseChart a →ₐ[k] Ω} {l : ℕ} (hQ : Q ∈ D.level l) {L : ℕ} (hL : L + 1 = 5 * l) :
     ringHomOfAlgHom D.hasSameElements_base Q ∈ S.𝒜.extendablePoints Ω (D.j 0) (D.j (L + 1)) := by
   have := hQ; simp only [level, Set.mem_ofPred_eq] at this; rw [hL]; exact this

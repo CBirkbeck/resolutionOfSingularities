@@ -19,11 +19,14 @@ include hγ
 
 noncomputable def extension : S.compositumClosure ≃+* S.compositumClosure := Classical.choose (exists_ringEquiv_topologicalClosure_extend S.compositum γ hγ.iso)
 
+omit [IsUltrametricDist K] in
 theorem continuous_extension : Continuous hγ.extension := (Classical.choose_spec (exists_ringEquiv_topologicalClosure_extend S.compositum γ hγ.iso)).1
 
+omit [IsUltrametricDist K] in
 theorem norm_extension : ∀ x, ‖(hγ.extension x : K)‖ = ‖(x : K)‖ :=
   (Classical.choose_spec (exists_ringEquiv_topologicalClosure_extend S.compositum γ hγ.iso)).2.1
 
+omit [IsUltrametricDist K] in
 theorem extension_inclusion : ∀ a : S.compositum, (hγ.extension (Subfield.inclusion (le_topologicalClosure S.compositum) a) : K) = γ a :=
   (Classical.choose_spec (exists_ringEquiv_topologicalClosure_extend S.compositum γ hγ.iso)).2.2
 

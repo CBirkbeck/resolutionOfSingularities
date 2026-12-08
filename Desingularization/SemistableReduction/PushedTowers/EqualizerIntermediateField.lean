@@ -16,6 +16,7 @@ private def equalizerIntermediateField (g₁ g₂ : Ω ≃ₐ[k] Ω) : Intermedi
       show g₁ x⁻¹ = g₂ x⁻¹
       rw [map_inv₀, map_inv₀, hx'] }
 
+omit [IsUltrametricDist Ω] in
 theorem eqOn_adjoinTuple {L : IntermediateField k Ω} {m : ℕ} {x : Fin m → Ω} (g₁ g₂ : Ω ≃ₐ[k] Ω)
     (hL : ∀ f ∈ L, g₁ f = g₂ f) (hx : ∀ i, g₁ (x i) = g₂ (x i)) : ∀ f ∈ adjoinTuple L x, g₁ f = g₂ f := by
   have hle : adjoinTuple L x ≤ equalizerIntermediateField g₁ g₂ := by
@@ -52,6 +53,7 @@ theorem adjoinTuple_adjoinTuple_eq_append (L : IntermediateField k Ω) {m s : �
     · rw [Fin.append_right]
       exact mem_adjoinTuple (adjoinTuple L b) u i
 
+omit [IsUltrametricDist Ω] in
 theorem essFiniteType_adjoinTuple {K : IntermediateField k Ω} (hK : Algebra.EssFiniteType k K) {m : ℕ} (x : Fin m → Ω) :
     Algebra.EssFiniteType k (adjoinTuple K x) := by
   classical
@@ -72,6 +74,7 @@ theorem isGaussTuple_append_head {L L₀ : IntermediateField k Ω} {e m : ℕ} {
   rw [e1, e2] at h0
   exact ProductChartPushforward.isGaussTuple_append h0 (Desingularization.SemistableReduction.EquivariantActions.GaussTupleAppend.isGaussTuple_of_le hle h2)
 
+omit [IsUltrametricDist Ω] in
 theorem sup_adjoin_range_le_sup_adjoinTuple {M P F E : IntermediateField k Ω} {m Nc : ℕ} {b : Fin m → Ω} (hF : adjoinTuple F b = E) (x : Fin Nc → Ω) :
     M ⊔ P ⊔ F ⊔ adjoin k (Set.range b) ≤ M ⊔ P ⊔ adjoinTuple E x ⊔ adjoinTuple E x := by
   have hE : E ≤ M ⊔ P ⊔ adjoinTuple E x ⊔ adjoinTuple E x := (le_sup_left : E ≤ adjoinTuple E x).trans le_sup_right

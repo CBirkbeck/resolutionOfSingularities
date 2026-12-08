@@ -9,6 +9,7 @@ variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
 namespace RoundIdealPullback
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isStable_of_isPrincipalAt (L : LocalAlgebraInputs k) (C : NormCalculus k) {K : Type u} [Field K] [Algebra k K] {j : ℕ} {F : Desingularization.LogRegularModels.TorusInvariantPair k K j}
     (hpp : IsPrincipalUniformizer F) (c : PresentationChain F F.X) {J : Desingularization.LogRegularModels.IdealSheaf k K} (hJ : F.IsAdmissibleIdeal F.X J) (hp : ∀ z ∈ F.X, IsPrincipalAt J z) :
     c.IsStable F.X J := by

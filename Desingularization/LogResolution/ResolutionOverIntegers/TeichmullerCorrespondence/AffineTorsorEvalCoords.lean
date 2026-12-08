@@ -15,9 +15,11 @@ def adjoinCoords (A : Subalgebra Λ K) (w : Fin M → K₁) : Subalgebra Λ K₁
 noncomputable def evalCoords (A : Subalgebra Λ K) (w : Fin M → K₁) : MvPolynomial (Fin M) A →+* K₁ :=
   eval₂Hom ((algebraMap K K₁).comp A.val.toRingHom) w
 
+omit [Algebra Λ K₁] [IsScalarTower Λ K K₁] in
 theorem evalCoords_C (A : Subalgebra Λ K) (w : Fin M → K₁) (a : A) : evalCoords A w (C a) = algebraMap K K₁ a := by
   simp [evalCoords]
 
+omit [Algebra Λ K₁] [IsScalarTower Λ K K₁] in
 theorem evalCoords_X (A : Subalgebra Λ K) (w : Fin M → K₁) (i : Fin M) : evalCoords A w (X i) = w i := by
   simp [evalCoords]
 
@@ -55,6 +57,7 @@ theorem exists_evalCoords_eq (A : Subalgebra Λ K) (w : Fin M → K₁) {b : K�
     obtain ⟨q, rfl⟩ := hy
     exact ⟨p * q, map_mul _ _ _⟩
 
+omit [Algebra Λ K₁] [IsScalarTower Λ K K₁] in
 theorem evalCoords_injective (A : Subalgebra Λ K) (w : Fin M → K₁) (hw : AlgebraicIndependent K w) :
     Function.Injective (evalCoords A w) := by
   have h : evalCoords A w = (aeval w : MvPolynomial (Fin M) K →ₐ[K] K₁).toRingHom.comp

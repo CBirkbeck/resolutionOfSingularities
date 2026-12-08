@@ -86,6 +86,7 @@ theorem invOfValuationEqOne_mul (r : v.integer) (hr : v (r : K) = 1) : invOfValu
 theorem C_mem_maximalIdealMvPolynomial {e : ℕ} (r : v.integer) (hr : v (r : K) < 1) : (C r : MvPolynomial (Fin e) v.integer) ∈ Desingularization.HenselianFunctions.maximalIdealMvPolynomial v v.integer e :=
   Ideal.subset_span ⟨r, hr, rfl⟩
 
+omit [IsUltrametricDist F] in
 theorem evalPoint_C {e : ℕ} (Q : v.integer →+* F) (s : Fin e → F) (r : v.integer) : Desingularization.HenselianFunctions.evalPoint Q s (C r) = Q r := by
   simp [Desingularization.HenselianFunctions.evalPoint]
 

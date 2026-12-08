@@ -223,6 +223,7 @@ lemma not_algebraicIndependent_succ_reductionSubalgebra (hR : RestrictionPropert
     (algebraicIndependent_of_isGaussVariables hG)
   omega
 
+omit [IsUltrametricDist P] in
 lemma charP_of_charP_base [CharP k p] : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
 
 lemma charP_residueField [hp : Fact p.Prime] [CharP P p] : CharP (Desingularization.NilpotentDerivations.Reduction.residueField P) p := by

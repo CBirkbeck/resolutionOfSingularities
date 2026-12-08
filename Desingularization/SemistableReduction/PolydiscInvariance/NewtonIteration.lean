@@ -97,6 +97,7 @@ theorem isLimitOf_root_of_norm_derivative_eq_one {F : IntermediateField k Ω} {G
   rw [norm_sub_rev]
   exact ((key n).2.trans (pow_le_pow_of_le_one hc0 hlt.le (Nat.lt_two_pow_self).le)).trans_lt hn
 
+omit [IsUltrametricDist Ω] in
 theorem isSeparable_of_root_of_derivative_ne_zero {F : IntermediateField k Ω} {G : Polynomial Ω} (hCoeffMem : ∀ i, G.coeff i ∈ F) {t : Ω}
     (hr : G.eval t = 0) (hd : (derivative G).eval t ≠ 0) : IsSeparable F t := by
   have hc : (G.coeffs : Set Ω) ⊆ F.toSubring := by

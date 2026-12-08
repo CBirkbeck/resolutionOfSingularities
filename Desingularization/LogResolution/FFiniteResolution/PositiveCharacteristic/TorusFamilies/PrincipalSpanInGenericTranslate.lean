@@ -9,6 +9,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem subset_of_spanIn_subset_of_isGenericTranslate (hB : SubalgebraSpecProperties k) (hS : PowerSeriesHomExtensionLaws k) : ∀ {K : Type u} [Field K] [Algebra k K] {σ : Type} [Finite σ] (τ : PowerSeriesHom k K σ)
     {z ξ : Subalgebra k K} {I I' : Set K}, IsConstantCoeffSection τ → IsPoint z →
     Preserves τ z → IsGenericTranslate τ z ξ → I ⊆ z → I' ⊆ z → spanIn z I = I → spanIn z I' = I' → Preserves τ I → Preserves τ I' →
@@ -32,6 +33,7 @@ theorem subset_of_spanIn_subset_of_isGenericTranslate (hB : SubalgebraSpecProper
   rw [hfe, ← hIs]
   exact mul_mem_spanIn huinv (by rw [hIs]; exact h3)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_eq_spanIn_singleton_of_mem_of_subset_spanIn (hB : SubalgebraSpecProperties k) (hS : PowerSeriesHomExtensionLaws k) {K : Type u} [Field K] [Algebra k K] {σ : Type} [Finite σ]
     (τ : PowerSeriesHom k K σ) {z ξ : Subalgebra k K} {I : Set K} {g : K} (hm : IsConstantCoeffSection τ) (hz : IsPoint z) (hzk : Preserves τ z)
     (hg : IsGenericTranslate τ z ξ) (hIz : I ⊆ z) (hIs : spanIn z I = I) (hIk : Preserves τ I) (hgI : g ∈ I) (hg0 : g ≠ 0)

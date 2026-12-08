@@ -14,7 +14,7 @@ noncomputable def mapToIntegerScaled {R : Subring K} (hR : R ≤ v.integer) {m :
   ((Desingularization.HenselianFunctions.scaleVars μ : MvPolynomial (Fin m) v.integer →ₐ[v.integer] _).toRingHom).comp
     (MvPolynomial.map (Subring.inclusion hR))
 
-omit [CompleteSpace F] [IsAlgClosed F] in
+omit [CompleteSpace F] [IsAlgClosed F] [IsUltrametricDist F] in
 theorem evalPoint_comp_mapToIntegerScaled {R : Subring K} (hR : R ≤ v.integer) {m : ℕ} (μ : v.integer) (Q : v.integer →+* F)
     (s : Fin m → F) : (Desingularization.HenselianFunctions.evalPoint Q s).comp (mapToIntegerScaled hR μ) = Desingularization.HenselianFunctions.evalPoint (Q.comp (Subring.inclusion hR)) fun i => Q μ * s i := by
   unfold mapToIntegerScaled

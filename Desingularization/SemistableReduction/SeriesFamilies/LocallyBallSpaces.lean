@@ -6,6 +6,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_isReparametrization_isBallPresentation (hLogChartBallPresentationProps : LogChartBallPresentationProperties k) {K K' : Type u} [Field K] [Algebra k K] [Field K'] [Algebra k K']
     (i : K →ₐ[k] K') {T : K'} (hv : IsPureTranscendentalBasis i ![T]) (π : Desingularization.LogRegularModels.IdealSheaf k K) {y : Subalgebra k K} (hgood : Desingularization.LogRegularModels.IsLogRegular π y)
     (hPt : IsPoint y) (hπ : π y ⊆ y) (hne : ∃ f ∈ π y, f ≠ 0) {z : Subalgebra k K'} (hle : y.map i ≤ z) (hT : T ∈ z)
@@ -22,16 +23,20 @@ section
 variable {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {T : B.K} {N : ℕ} {s : Desingularization.LogRegularModels.IdealSheaf k A.K} {V : Desingularization.LogRegularModels.Model k A.K}
   {C : Desingularization.LogRegularModels.TorusInvariantPair k B.K B.j} {c : PresentationChain C C.X} {J' : Desingularization.LogRegularModels.IdealSheaf k B.K}
 
+omit [Desingularization.PerfectBaseField k] in
 theorem adjoinedVar_mem (h : IsBallLocalization A B i T N s V C c J') (hCF : CubeProperties k) {z} (hz : z ∈ C.X) : T ∈ z := by
   obtain ⟨R, hR, -, -, -, -, -, -, hdom⟩ := h.loc.op.1 hz
   exact hdom.1 (((hCF A B i Unit (fun _ => T) (fun _ => N) h.cube).2.2.2.2.2.1 ()).2 R hR).1
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isNormalVariety_normalizedBlowup (h : IsBallLocalization A B i T N s V C c J') (hNormalizedBlowupChart : NormalizedBlowupChartDescription k) : Desingularization.LogRegularModels.IsNormalVariety (Desingularization.LogRegularModels.normalizedBlowup A.space s) :=
   (hNormalizedBlowupChart.var A.F.var h.st.1.1).1
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isOpenIn_self (h : IsBallLocalization A B i T N s V C c J') : Desingularization.LogRegularModels.IsOpenSubspace V V :=
   ⟨subset_rfl, fun R hR => let ⟨affineChart, h1, h2, h3⟩ := h.op.2 R hR; ⟨affineChart, h1, h2, h3⟩⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem liesOver_space (h : IsBallLocalization A B i T N s V C c J') : LiesOver V A.space := fun R hR => by
   obtain ⟨R0, hR0, -, -, -, -, -, -, hdom⟩ := h.op.1 hR
   exact ⟨R0, hR0, hdom⟩
@@ -48,6 +53,7 @@ theorem isPoint_uniformizerIdeal_le_and_ne_zero (h : IsBallLocalization A B i T 
   · rw [hT]
     exact Submodule.subset_span hf
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isLocalSubalgebra_of_mem_space (hB : SubalgebraSpectrumProperties k) (hVar : NormalVarietyProperties k) {z} (hz : z ∈ C.X) : BirationalAlgebra.IsLocalSubalgebra z := by
   obtain ⟨A1, -, hzA1, -⟩ := hVar.pt C.var hz
   exact isLocalSubalgebra_of_mem_spec hB hzA1

@@ -8,6 +8,7 @@ open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.Non
 section
 variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P]
 
+omit [IsUltrametricDist P] in
 lemma hasOrderAtLeast_pow_sub {D : ℕ} {a b : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hab : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast (D + 1) (a - b)) (ha : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast 1 a)
     (hb : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast 1 b) : ∀ k : ℕ, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast (D + k) (a ^ k - b ^ k)
   | 0 => by simp only [pow_zero, sub_self]; exact fun _ _ => by simp
@@ -49,6 +50,7 @@ lemma hasOrderAtLeast_prod_sub {D : ℕ} {ρ : Fin j → Desingularization.Nonar
     have k2 := ((hX a).pow (I a)).mul ih
     refine Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast.add (fun J hJ => k1 J (by omega)) (fun J hJ => k2 J (by simp at hJ ⊢; omega))
 
+omit [IsUltrametricDist P] in
 lemma monomialSubst_eq_prod (τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (I : Fin j →₀ ℕ) :
     Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst τ I = ∏ m, τ m ^ I m := by
   unfold Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst
@@ -93,6 +95,7 @@ lemma exists_eq_single_of_degree_eq_one {I : Fin j →₀ ℕ} (h : I.degree = 1
   · rw [Finsupp.single_apply, ite_eq_right (Ne.symm hm)]
     exact (Finset.sum_eq_zero_iff.1 hrest) m (Finset.mem_erase.2 ⟨hm, Finset.mem_univ _⟩)
 
+omit [IsUltrametricDist P] in
 lemma monomialSubst_single (τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (b : Fin j) : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst τ (Finsupp.single b 1) = τ b := by
   unfold Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst; simp
 

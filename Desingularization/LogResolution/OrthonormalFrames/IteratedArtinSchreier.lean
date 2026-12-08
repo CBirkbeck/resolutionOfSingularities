@@ -69,6 +69,7 @@ end
 section
 variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] {p : ℕ} [hp : Fact p.Prime] [CharP P p]
 
+omit [IsUltrametricDist P] in
 lemma charP_iteratedSeries : CharP (IteratedSeries j P) p :=
   charP_of_injective_ringHom (f := (C : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P →+* IteratedSeries j P).comp (C : P →+* Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P))
     (fun a b h => by simpa using congrArg (fun F => constantCoeff (constantCoeff F)) h) p
@@ -77,9 +78,11 @@ variable (p) in
 noncomputable def artinSchreierIterated (a : Fin j) (π : P) : Fin j → IteratedSeries j P :=
   fun b => if b = a then X b ^ p - C (C (π ^ (p - 1))) * X b else X b
 
+omit [IsUltrametricDist P] [CharP P p] in
 lemma constantCoeff_artinSchreierIterated (a : Fin j) (π : P) (b : Fin j) : constantCoeff (artinSchreierIterated p a π b) = 0 := by
   unfold artinSchreierIterated; split_ifs <;> simp [hp.out.ne_zero]
 
+omit [IsUltrametricDist P] [CharP P p] in
 lemma constantCoeff_artinSchreierSubst (a : Fin j) (π : P) (b : Fin j) : constantCoeff (FiberSystems.artinSchreierSubst p a π b : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = 0 := by
   unfold FiberSystems.artinSchreierSubst; split_ifs <;> simp [hp.out.ne_zero]
 
@@ -94,6 +97,7 @@ lemma taylor_artinSchreierSubst (a : Fin j) (π : P) (b : Fin j) :
     ring
   · rw [taylor_X]
 
+omit [CharP P p] in
 lemma map_substHom_artinSchreierIterated {B : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hB0 : ∀ a, constantCoeff (B a) = 0) (a : Fin j) (π : P) (b : Fin j) :
     map (substHom hB0) (artinSchreierIterated p a π b) = artinSchreierIterated p a π b := by
   unfold artinSchreierIterated; split_ifs <;> simp [map_sub, map_pow, map_mul, map_X, map_C, substHom_apply]

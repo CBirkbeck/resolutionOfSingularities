@@ -11,6 +11,7 @@ variable {Λ : Type u} [CommRing Λ] [IsLocalRing Λ] {p : ℕ} [Fact p.Prime] {
   {K : Type u} [Field K] [Algebra Λ K] [FaithfulSMul Λ K] {A : Subalgebra Λ K} {r : ℕ}
   {Q : AddSubmonoid (Fin r → ℤ)} {e : Fin r → Kˣ} {α : Fin r → ℤ}
 
+omit [IsLocalRing Λ] [Fact (Nat.Prime p)] [FaithfulSMul Λ K] in
 theorem unitMonomial_mem_of_mem_spec (T : SubalgebraToricChart p A Q e α) {S : Subalgebra Λ K} (hS : S ∈ spec A) {q : Fin r → ℤ} (hq : q ∈ Q) :
     unitMonomial e q ∈ S :=
   le_of_mem_spec hS (T.emem q hq)

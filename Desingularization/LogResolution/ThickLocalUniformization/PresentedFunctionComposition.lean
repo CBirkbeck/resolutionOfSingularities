@@ -93,7 +93,7 @@ theorem exists_isPresentedFunctionWithResidue_comap {B : Type u} [CommRing B] [A
       fun c => by show ‖y c - π (ev (y' c))‖ < 1; rw [hy']; exact hy.2 c⟩
     rw [key _ ⟨fun c => hπ.1 _, fun c hc' => hπ.2 _ hc'⟩ y hy2, hφ, ← eval₂_map, hz', hfz π hπ y hy]
 
-omit [CompleteSpace F] in
+omit [CompleteSpace F] [IsUltrametricDist F] in
 theorem exists_norm_le_lt_one {N : ℕ} (z : Fin N → F) (hz : ∀ i, ‖z i‖ < 1) : ∃ r : ℝ, 0 ≤ r ∧ r < 1 ∧ ∀ i, ‖z i‖ ≤ r := by
   refine ⟨((Finset.univ.sup fun b => ‖z b‖₊ : NNReal) : ℝ), NNReal.coe_nonneg _, ?_, fun i => ?_⟩
   · have : (Finset.univ.sup fun b => ‖z b‖₊ : NNReal) < 1 := by

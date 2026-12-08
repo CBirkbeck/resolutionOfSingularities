@@ -8,6 +8,7 @@ universe u
 variable {k : Type u} {Ω : Type u} [Field k] [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
   {K : IntermediateField k Ω} {N : ℕ} {a : Fin N → Ω} {m : ℕ} {b : Fin m → Ω}
 
+omit [IsUltrametricDist Ω] in
 theorem mem_sup_adjoin_range_of_mem (K : IntermediateField k Ω) {n : ℕ} (x : Fin n → Ω) {f : Ω} (hf : f ∈ K) :
     f ∈ K ⊔ adjoin k (range x) := (le_sup_left : K ≤ K ⊔ adjoin k (range x)) hf
 

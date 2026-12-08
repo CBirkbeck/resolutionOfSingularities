@@ -26,6 +26,7 @@ lemma isInBox_degree_add_one (p : ℕ) (hp : 2 ≤ p) (J : Fin n →₀ ℕ) : I
   have h2 : J.degree + 1 < p ^ (J.degree + 1) := Nat.lt_pow_self (by omega)
   omega
 
+omit [IsUltrametricDist P] in
 lemma constantCoeff_subst_of_constantCoeff_eq_zero {D : Fin n → MvPowerSeries (Fin n) P} (hD0 : ∀ i, constantCoeff (D i) = 0)
     (f : MvPowerSeries (Fin n) P) : constantCoeff (subst D f) = constantCoeff f := by
   classical
@@ -37,6 +38,7 @@ lemma constantCoeff_subst_of_constantCoeff_eq_zero {D : Fin n → MvPowerSeries 
     rw [finsupp_prod_pow_eq_prod, map_prod, Finset.prod_eq_zero (Finset.mem_univ i) (by rw [map_pow, hD0 i, zero_pow hi]),
       smul_zero]
 
+omit [IsUltrametricDist P] in
 lemma subst_sum_smul {D : Fin n → MvPowerSeries (Fin n) P} (hD0 : ∀ i, constantCoeff (D i) = 0)
     {r : ℕ} (a : Fin r → P) (f : Fin r → MvPowerSeries (Fin n) P) :
     subst D (∑ t, a t • f t) = ∑ t, a t • subst D (f t) := by

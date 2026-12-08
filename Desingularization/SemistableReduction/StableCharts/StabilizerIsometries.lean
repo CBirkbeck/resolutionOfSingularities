@@ -17,9 +17,11 @@ theorem normValuation_apply_eq_of_isometry {g : Ω ≃ₐ[k] Ω} (hg : ∀ z, �
   change ‖g z‖₊ = ‖z‖₊
   exact Subtype.ext (hg z)
 
+omit [IsUltrametricDist Ω] in
 theorem norm_symm_apply_eq {g : Ω ≃ₐ[k] Ω} (hg : ∀ z, ‖g z‖ = ‖z‖) : ∀ z, ‖g.symm z‖ = ‖z‖ := fun z => by
   rw [← hg (g.symm z), AlgEquiv.apply_symm_apply]
 
+omit [IsUltrametricDist Ω] in
 theorem norm_trans_apply_eq {g g' : Ω ≃ₐ[k] Ω} (hg : ∀ z, ‖g z‖ = ‖z‖) (hg' : ∀ z, ‖g' z‖ = ‖z‖) :
     ∀ z, ‖(g.trans g') z‖ = ‖z‖ := fun z => by rw [AlgEquiv.trans_apply, hg', hg]
 

@@ -23,6 +23,7 @@ theorem sum_piSingle_mul {n : ℕ} (f : Fin n → ℤ) (i : Fin n) (a : ℕ) :
   rw [Finset.sum_eq_single i (fun k _ hk => by rw [Pi.single_eq_of_ne hk]; simp) (by simp),
     Pi.single_eq_same]
 
+omit [Fact (Nat.Prime p)] in
 theorem exists_prod_pow_eq_mul_chartMap_monomial (D : NaturalChartAtPoint p F₀ N X' V R) (wX : D.S₁ → Fin (j + 1) → ℤ) (a : D.S₁ → ℕ) (s : Finset D.S₁)
     (hs : ∀ x ∈ s, (∃ i, x = D.G.ι₁ (D.c.C.coord i) ∧ wX x = D.𝒢.wt i) ∨ wX x = 0) :
     ∃ (A : Fin D.c.n → ℕ) (c : D.S₁), ∏ x ∈ s, x ^ a x = c * D.G.ι₁ (∏ i, D.c.C.coord i ^ A i) ∧

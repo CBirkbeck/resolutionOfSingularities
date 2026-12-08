@@ -15,6 +15,7 @@ theorem spanIn_spanIn_of_le {R R' : Subalgebra k K} (h : R ≤ R') (S : Set K) :
   · exact spanIn_subset_of_subset_spanIn (Domination.spanIn_mono h S)
   · exact spanIn_mono (subset_spanIn S)
 
+omit [FaithfulSMul k K] in
 theorem idealPow_eq_spanIn_pow {I : IdealSheaf k K} {R : Subalgebra k K} {g : K} (h : I R = spanIn R {g}) (n : ℕ) :
     idealPow I n R = spanIn R {g ^ n} := by
   show ((Submodule.span R (I R) ^ n : Submodule R K) : Set K) = (Submodule.span R {g ^ n} : Set K)

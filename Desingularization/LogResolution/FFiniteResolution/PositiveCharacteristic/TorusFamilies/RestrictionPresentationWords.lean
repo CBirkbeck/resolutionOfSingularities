@@ -8,6 +8,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations
 universe u
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem restrictionWordsExist : RestrictionWordsExist k := by
   intro A K' _ _ F' c' ξ ρ φ hR z' hz' z hB l hl
   obtain ⟨l₀, rfl, hl₀⟩ := hl

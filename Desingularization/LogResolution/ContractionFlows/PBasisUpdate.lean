@@ -11,6 +11,7 @@ namespace Desingularization.LogResolution.ArtinSchreierFlows.PBasisUpdate
 section
 variable {p : ℕ} [hp : Fact p.Prime] {R : Type u} [Field R] [CharP R p] {D : ℕ}
 
+omit [CharP R p] in
 theorem isPBasisPowUnique_of_isPBasis {t : Fin D → R} (h : Desingularization.LogResolution.ThickLocalUniformization.IsPBasis p t) : Desingularization.LogResolution.PBasisDerivation.IsPBasisPowUnique p t := by
   refine ⟨fun f => ?_, fun a ha I => ?_⟩
   · obtain ⟨a, ha, -⟩ := h f; exact ⟨a, ha⟩
@@ -208,6 +209,7 @@ theorem prod_update_pow_eq_mul_pow (τ : α → M) (a : α) (z : M') (J : α →
   rw [this, Function.update_self, Function.update_self]
   simp [zeroExponent]; ring
 
+omit [CharP M' p] in
 theorem prod_update_pow_mul_pow_char_eq (τ : α → M) (a : α) {z : M'} (hz : z ^ p = ι (τ a)) (J : α → Fin p) (d : Fin p) (w : M) :
     (∏ i, Function.update (fun i => ι (τ i)) a z i ^ (J i : ℕ)) * (z ^ (d : ℕ) * ι w) ^ p =
       z ^ (J a : ℕ) * ι ((∏ i, τ i ^ ((Function.update J a d i : Fin p) : ℕ)) * w ^ p) := by

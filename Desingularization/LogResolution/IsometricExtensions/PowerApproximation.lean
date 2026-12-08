@@ -101,6 +101,7 @@ lemma exists_approx_pow_div (hq : 0 < q) (hc0 : 0 ≤ c) (hc : c < 1) {A B : E} 
             _ = c * ‖A‖ ^ q * ‖B‖ ^ q := by ring
     _ = c * (‖A‖ ^ q / ‖B‖ ^ q) * (‖B‖ ^ q * ‖B‖ ^ q) := by field_simp
 
+omit [IsUltrametricDist E] in
 lemma exists_approx_pow_mul_char {p : ℕ} [Fact p.Prime] [CharP E p] (hc0 : 0 ≤ c) (hc1 : c ≤ 1)
     (h : ∀ z : E, ∃ s ∈ K, ‖z ^ q - s‖ ≤ c * ‖z‖ ^ q) (z : E) :
     ∃ s ∈ K, ‖z ^ (q * p) - s‖ ≤ c * ‖z‖ ^ (q * p) := by

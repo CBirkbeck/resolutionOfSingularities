@@ -31,6 +31,7 @@ end
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] {n j : ℕ}
 
+omit [IsUltrametricDist P] in
 lemma extendVars_C (hj : j ≤ n) (c : P) : extendVars hj (C c : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = C c := by
   classical
   ext I
@@ -42,13 +43,16 @@ lemma extendVars_C (hj : j ≤ n) (c : P) : extendVars hj (C c : Desingularizati
     · rw [ite_eq_right h0, ite_eq_right]; intro h; apply h0; rw [← mapDomain_castLE_restrictBase hj hI, h, Finsupp.mapDomain_zero]
   · rw [ite_eq_right hI, coeff_C, ite_eq_right]; rintro rfl; exact hI (fun m hm => by simp at hm)
 
+omit [IsUltrametricDist P] in
 lemma monomialSubst_single {k : ℕ} (τ : Fin k → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries k P) (s : Fin k) (e : ℕ) :
     Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst τ (Finsupp.single s e) = τ s ^ e := by
   unfold Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst; exact Finsupp.prod_single_index (by simp)
 
+omit [IsUltrametricDist P] in
 lemma extendVars_injective (hj : j ≤ n) : Function.Injective (extendVars (P := P) hj) := by
   intro f g h; ext d; rw [← coeff_mapDomain_castLE_extendVars hj f d, h, coeff_mapDomain_castLE_extendVars]
 
+omit [IsUltrametricDist P] in
 lemma map_extendVars (hj : j ≤ n) (g : P →+* P) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : map g (extendVars hj f) = extendVars hj (map g f) := by
   ext I; rw [coeff_map, coeff_extendVars, coeff_extendVars]; split_ifs <;> simp [coeff_map]
 
@@ -65,6 +69,7 @@ lemma monomialSubst_mapDomain_castLE (hj : j ≤ n) (A : Fin n → Desingulariza
 
 variable [CompleteSpace P]
 
+omit [CompleteSpace P] in
 lemma comp_extendVars (hj : j ≤ n) {A : Fin n → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P} {B : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P}
     (hA : ∀ m, A (Fin.castLE hj m) = extendVars hj (B m)) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :
     Desingularization.NonarchimedeanAnalysis.Polydisc.comp A (extendVars hj f) = extendVars hj (Desingularization.NonarchimedeanAnalysis.Polydisc.comp B f) := by
@@ -94,17 +99,21 @@ variable {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P] {n
 
 def extendByZero (c : Fin j → P) : Fin n → P := fun i => if h : (i : ℕ) < j then c ⟨i, h⟩ else 0
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma extendByZero_castLE (hj : j ≤ n) (c : Fin j → P) (m : Fin j) : extendByZero (n := n) c (Fin.castLE hj m) = c m := by
   simp [extendByZero, m.2]
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma norm_lt_one_extendByZero {c : Fin j → P} (hc : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc c) : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc (extendByZero (n := n) c) := by
   intro i; unfold extendByZero; split_ifs
   · exact hc _
   · simp
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma map_extendByZero (g : P →+* P) (c : Fin j → P) : (fun i => g (extendByZero (n := n) c i)) = extendByZero (fun m => g (c m)) := by
   funext i; unfold extendByZero; split_ifs <;> simp
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma map_monomialEval {σ : Type} (g : P →+* P) (b : σ → P) (I : σ →₀ ℕ) :
     g (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval b I) = Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval (fun i => g (b i)) I := by
   unfold Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval Finsupp.prod; rw [map_prod]; simp [map_pow]

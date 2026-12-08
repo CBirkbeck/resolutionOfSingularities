@@ -6,6 +6,7 @@ universe u
 
 variable {Λ : Type u} [CommRing Λ] [IsDomain Λ] {KY : Type u} [Field KY] [Algebra Λ KY] [FaithfulSMul Λ KY]
 
+omit [IsDomain Λ] in
 theorem exists_isRegularLocalRing_of_isRegularRing_quotient_span [IsNoetherianRing Λ] (C : Subalgebra Λ KY) [IsNoetherianRing C] (t : C) (ht0 : (t : KY) ≠ 0)
     (hr : IsRegularRing (C ⧸ Ideal.span {t})) {R : Subalgebra Λ KY} (hR : R ∈ spec C) (hu : ¬ IsUnitIn R (t : KY)) :
     ∃ _ : IsRegularLocalRing R, ∃ hT : (t : KY) ∈ R, Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.IsPartOfRegularSystemOfParameters ![(⟨_, hT⟩ : R)] := by
@@ -51,6 +52,7 @@ theorem exists_isRegularLocalRing_of_isRegularRing_quotient_span [IsNoetherianRi
   rw [hx_eq] at hpart
   exact ⟨hreg, hTR, hpart⟩
 
+omit [IsDomain Λ] [FaithfulSMul Λ KY] in
 theorem isNoetherianRing_affineBlowupTower (A : Subalgebra Λ KY) [IsNoetherianRing A] (x : KY) (g : ℕ → KY) :
     ∀ n, IsNoetherianRing (affineBlowupTower A x g n)
   | 0 => ‹IsNoetherianRing A›
@@ -58,6 +60,7 @@ theorem isNoetherianRing_affineBlowupTower (A : Subalgebra Λ KY) [IsNoetherianR
     have := isNoetherianRing_affineBlowupTower A x g n
     exact isNoetherianRing_of_surjective _ _ _ (eval₂RingHom_adjoinSingleton_surjective (affineBlowupTower A x g n) (g n / x))
 
+omit [IsDomain Λ] [FaithfulSMul Λ KY] in
 theorem affineBlowupTower_le_away [IsNoetherianRing Λ] (A : Subalgebra Λ KY) {x : KY} (hxA : x ∈ A) (g : ℕ → KY) (hg : ∀ i, g i ∈ A) :
     ∀ n, affineBlowupTower A x g n ≤ away A x
   | 0 => fun z hz => Algebra.subset_adjoin (Or.inl hz)

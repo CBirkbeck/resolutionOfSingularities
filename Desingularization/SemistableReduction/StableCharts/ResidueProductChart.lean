@@ -52,6 +52,7 @@ def optionSumEquiv (α : Type) (N : ℕ) : Option (α ⊕ Fin N) ≃ α ⊕ Fin 
     · rfl
     · refine Fin.cases ?_ (fun j => ?_) i <;> simp
 
+omit [Field Ω] in
 theorem exists_equiv_snoc_eq_sumElim {s₁ cs N : ℕ} {W₁ : Fin s₁ → Ω} {CW : Fin cs → Ω} {a : Fin (N + 1) → Ω}
     (e₁ : Fin s₁ ≃ Fin cs ⊕ Fin N) (he₁ : ∀ l, W₁ l = Sum.elim CW (Fin.tail a) (e₁ l)) :
     ∃ e : Fin (s₁ + 1) ≃ Fin cs ⊕ Fin (N + 1),

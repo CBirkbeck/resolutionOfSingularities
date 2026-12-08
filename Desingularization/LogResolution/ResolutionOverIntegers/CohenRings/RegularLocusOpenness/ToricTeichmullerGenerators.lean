@@ -31,6 +31,7 @@ theorem teichmuller_algebraMap_X_mem_frobeniusTeichmullerSubring {k : ℕ} (g : 
 
 variable [CharP (ToricPolynomialRing (ZMod p) Q c) p]
 
+omit [CharP (ToricPolynomialRing (ZMod p) Q c) p] in
 theorem isTeichmullerGeneratingSet_monomialSet {k : ℕ} (g : Fin k → Q) (hg : AddSubmonoid.closure (Set.range g) = ⊤) :
     IsTeichmullerGeneratingSet p B (toricGenerators (p := p) (c := c) g) (monomialSet Q c) where
   gen := closure_monomialSet_eq_top Q c

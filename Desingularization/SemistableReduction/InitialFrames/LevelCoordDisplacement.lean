@@ -11,6 +11,7 @@ variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [Alg
   [IsUltrametricDist P] {p : ℕ} {η : K →ₐ[k] P} {n : ℕ} {t : Fin n → K} {j : ℕ} {hj : j ≤ n}
   {κ : DiscQuotientKind} [CharP k p] [Fact p.Prime] {Y : LevelData p η t j hj κ}
 
+omit [CharP k p] [Fact (Nat.Prime p)] in
 lemma exists_algEquiv_eq_of_norm_sub_le (E : BigIsometricExtension k P) (ψ : Y.KKj →+* E.Q) {ρ : ℝ} (hρ1 : ρ < 1)
     (hψ : ∀ y, ‖ψ y - E.i y‖ ≤ ρ * ‖y‖)
     (hk : ∀ (c : k) (hc : algebraMap k P c ∈ Y.KKj), ψ ⟨_, hc⟩ = algebraMap k E.Q c) :
@@ -76,6 +77,7 @@ noncomputable def levelCoordDisplacement (m : Fin j) : E.Q := σ (E.i (Y.uj m)) 
 variable (hσ : IsIsometryFixing (E.i '' Y.T.K') σ)
 include D hσ
 
+omit [CompleteSpace E.Q] in
 lemma norm_levelCoordDisplacement_le_uniformConstant (m : Fin j) : ‖levelCoordDisplacement (Y := Y) E σ m‖ ≤ uniformConstant D :=
   (norm_sub_le_uniformConstant_mul_of_mem_levelField D E σ hσ (Y.uj m).2).trans (mul_le_of_le_one_right (uniformConstant_nonneg D) (norm_levelCoord_le_one m))
 

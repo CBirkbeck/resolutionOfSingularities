@@ -7,6 +7,7 @@ universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
 namespace GaussPointSubspace
+omit [Desingularization.PerfectBaseField k] in
 theorem isOpenSubspace_self {K : Type u} [Field K] [Algebra k K] {X : Desingularization.LogRegularModels.Model k K} (hX : Desingularization.LogRegularModels.IsNormalVariety X) : Desingularization.LogRegularModels.IsOpenSubspace X X := by
   obtain ⟨⟨s, -, -, hch, hXs⟩, -⟩ := hX
   refine ⟨le_rfl, fun R hR => ?_⟩

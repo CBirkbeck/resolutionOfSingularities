@@ -34,6 +34,7 @@ end
 section
 variable {P Q : Type u} [NormedField P] [NormedField Q] [IsUltrametricDist P] [IsUltrametricDist Q]
 
+omit [IsUltrametricDist P] [IsUltrametricDist Q] in
 theorem norm_coeff_map_le_of_isIsometric {i : P →+* Q} (hi : Desingularization.SemistableReduction.UniversalPolydiscs.IsIsometric i) {f : PowerSeries P} {B : ℝ}
     (hf : ∀ n, ‖PowerSeries.coeff n f‖ ≤ B) : ∀ n, ‖PowerSeries.coeff n (PowerSeries.map i f)‖ ≤ B := by
   intro n

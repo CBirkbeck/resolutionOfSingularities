@@ -18,6 +18,7 @@ structure ConeTruncationData (Q : AddSubmonoid (Fin r → ℤ)) (G : Finset (Fin
 variable {Q : AddSubmonoid (Fin r → ℤ)} {G : Finset (Fin r → ℤ)} {φ : ι → ((Fin r → ℤ) →+ ℤ)}
   {W : (Fin r → ℤ) →+ ℤ} {N : ℕ} {Γ : Set (Fin r → ℤ)} {j : Fin r → ℤ}
 
+omit [Fintype ι] in
 lemma ConeTruncationData.smul_sub_weight_smul_mem_closureAddTranslates (h : ConeTruncationData Q G φ W N Γ j) {a : Fin r → ℤ} (ha : a ∈ Q) :
     (N : ℤ) • a - W a • j ∈ closureAddTranslates Q Γ j := by
   rw [← h.hG] at ha
@@ -55,10 +56,12 @@ lemma ConeTruncationData.weight_eq_of_isFace (h : ConeTruncationData Q G φ W N 
   have : 0 < (W j - N) * W j := mul_pos (by linarith) (by linarith)
   linarith
 
+omit [Fintype ι] in
 lemma ConeTruncationData.weight_nonneg_of_mem_saturationAdjoin (h : ConeTruncationData Q G φ W N Γ j) (hWj : W j = N) {x : Fin r → ℤ}
     (hx : x ∈ saturationAdjoin Q Γ j) : 0 ≤ W x :=
   nonneg_int_of_mem_saturationAdjoin W h.hW (fun g hg => by rw [map_sub, hWj]; linarith [h.hΓN g hg]) hx
 
+omit [Fintype ι] in
 lemma ConeTruncationData.functional_nonneg_of_mem_saturationAdjoin (h : ConeTruncationData Q G φ W N Γ j) {i : ι} (hi : φ i j = 0) {x : Fin r → ℤ}
     (hx : x ∈ saturationAdjoin Q Γ j) : 0 ≤ φ i x :=
   nonneg_int_of_mem_saturationAdjoin (φ i) (fun a ha => (h.hQ a).1 ha i)

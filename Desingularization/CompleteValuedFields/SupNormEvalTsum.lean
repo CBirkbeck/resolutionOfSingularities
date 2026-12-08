@@ -24,6 +24,7 @@ theorem completeSpace_of_sphericallyComplete {F : Type*} [PseudoMetricSpace F] (
 section
 variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P]
 
+omit [IsUltrametricDist P] in
 lemma monomialEval_const_mul (π : P) (u' : Fin j → P) (I : Fin j →₀ ℕ) :
     monomialEval (fun m => π * u' m) I = π ^ I.degree * monomialEval u' I := by
   simp only [monomialEval, Finsupp.prod, mul_pow, Finset.prod_mul_distrib, Finset.prod_pow_eq_pow_sum,

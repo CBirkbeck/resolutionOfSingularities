@@ -72,6 +72,7 @@ theorem mem_stalkSubalgebra_of_isIntegral (hV : _root_.Desingularization.LogRegu
   have key : (t : K) * z * (t : K)⁻¹ ∈ _root_.Desingularization.LogRegularModels.localizationAt A p := Subalgebra.mul_mem _ (hAB htz) (hinv t ht)
   rwa [mul_comm (t : K) z, mul_assoc, mul_inv_cancel₀ (hne t ht), mul_one] at key
 
+omit [IsIntegral S] in
 theorem exists_isAffineOpen_mem (x : S) : ∃ U : S.Opens, IsAffineOpen U ∧ x ∈ U := by
   obtain ⟨W, hW, hxW, -⟩ := exists_isAffineOpen_mem_and_subset (show x ∈ (⊤ : S.Opens) from trivial)
   exact ⟨W, hW, hxW⟩

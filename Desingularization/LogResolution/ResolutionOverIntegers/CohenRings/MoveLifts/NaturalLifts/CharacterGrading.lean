@@ -70,6 +70,7 @@ theorem characterValue_add (c : Fin l → Tˣ) (a b : Fin l → ℤ) : character
 noncomputable def twistedComponent (c : Fin l → Tˣ) (φ : S →+* T) (v : Fin l → ℤ) : 𝒜 v →+ T :=
   (AddMonoidHom.mulLeft (characterValue c v : T)).comp ((φ : S →+ T).comp (AddSubmonoidClass.subtype (𝒜 v)))
 
+omit [GradedRing 𝒜] in
 theorem twistedComponent_apply (c : Fin l → Tˣ) (φ : S →+* T) (v : Fin l → ℤ) (x : 𝒜 v) :
     twistedComponent 𝒜 c φ v x = (characterValue c v : T) * φ x := rfl
 

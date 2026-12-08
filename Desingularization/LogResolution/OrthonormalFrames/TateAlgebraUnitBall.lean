@@ -43,6 +43,7 @@ variable {Q : Type u} [NormedField Q] [IsUltrametricDist Q] [CompleteSpace Q] {m
 abbrev TateAlgebra (m : ℕ) (Q : Type u) [NormedField Q] [IsUltrametricDist Q] :=
   ↥(FiberSystems.TranslationComposition.tateAlgebra (Fin m) Q)
 
+omit [CompleteSpace Q] in
 lemma coe_algebraMap (a : Q) : ((algebraMap Q (TateAlgebra m Q) a : TateAlgebra m Q) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m Q) = MvPowerSeries.C a := by
   show algebraMap Q (MvPowerSeries (Fin m) Q) a = _
   rw [MvPowerSeries.algebraMap_apply, Algebra.algebraMap_self, RingHom.id_apply]
@@ -147,6 +148,7 @@ theorem norm_apply_le_one_of_supNorm_le_one {s : ℕ} (b : Fin s → TateAlgebra
   rw [RingHom.comp_apply, halg, ← hce]
   exact hqc c hc
 
+omit [CompleteSpace Q] in
 lemma norm_sub_le_max (x y : Q) : ‖x - y‖ ≤ max ‖x‖ ‖y‖ := by
   rw [sub_eq_add_neg, ← norm_neg y]; exact IsUltrametricDist.norm_add_le_max _ _
 

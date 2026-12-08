@@ -36,6 +36,7 @@ lemma mvTaylorShiftSubConst_artinSchreierSubst {p : ℕ} [Fact p.Prime] [CharP P
     rw [this, zero_add, constantCoeff_C, add_sub_cancel_right]
   · exact (mvTaylorShiftSubConst_X hx n).1
 
+omit [CompleteSpace P] in
 lemma isArtinSchreierUniversal_sub_constantCoeff {p : ℕ} [Fact p.Prime] [CharP P p] {π : P} {H e y : PowerSeries P} (h : IsArtinSchreierUniversal p π H e y) :
     IsArtinSchreierUniversal p π (H - PowerSeries.C (PowerSeries.constantCoeff H)) e (y - PowerSeries.C (PowerSeries.constantCoeff y)) := by
   obtain ⟨he0, heI, heu, he1, hyI, hyeq, hU⟩ := h

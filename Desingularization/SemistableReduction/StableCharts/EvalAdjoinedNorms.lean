@@ -7,10 +7,12 @@ namespace LawPowerSeries
 open Desingularization.SemistableReduction.LocalMonomialization
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 
+omit [IsUltrametricDist Ω] in
 theorem powerSeriesCoeff_sum {E : IntermediateField k Ω} (τ : E →ₐ[k] PowerSeries E) {ι : Type*} (s : Finset ι) (f : ι → E) (e : ℕ) :
     powerSeriesCoeff τ e (∑ i ∈ s, f i) = ∑ i ∈ s, powerSeriesCoeff τ e (f i) := by
   simp only [powerSeriesCoeff, map_sum]; exact map_sum E.val _ _
 
+omit [IsUltrametricDist Ω] in
 theorem powerSeriesCoeff_mul_of_eq_C {E : IntermediateField k Ω} (τ : E →ₐ[k] PowerSeries E) {x y : E} (hy : τ y = PowerSeries.C y) (e : ℕ) :
     powerSeriesCoeff τ e (x * y) = powerSeriesCoeff τ e x * y := by
   simp [powerSeriesCoeff, map_mul, hy, PowerSeries.coeff_mul_C]

@@ -12,6 +12,7 @@ noncomputable def invertibleMonomial : Kh := ∏ s, if inv s then v s else 1
 
 noncomputable def invertibleMonomialPolynomial : MvPolynomial σ BaseRing := ∏ s, if inv s then X s else 1
 
+omit [DecidableEq σ] in
 theorem eval_invertibleMonomialPolynomial : eval₂ ιA v (invertibleMonomialPolynomial (BaseRing := BaseRing) inv) = invertibleMonomial v inv := by
   unfold invertibleMonomialPolynomial invertibleMonomial
   rw [eval₂_prod]
@@ -22,6 +23,7 @@ def IsLaurentPolynomial (b : Kh) : Prop := ∃ (N : ℕ) (f : MvPolynomial σ Ba
 
 variable {ιA v inv}
 
+omit [DecidableEq σ] in
 theorem isLaurentPolynomial_eval (f : MvPolynomial σ BaseRing) : IsLaurentPolynomial ιA v inv (eval₂ ιA v f) :=
   ⟨0, f, by rw [pow_zero, one_mul]⟩
 
@@ -33,6 +35,7 @@ theorem isLaurentPolynomial_add {b₁ b₂ : Kh} (h₁ : IsLaurentPolynomial ιA
   rw [eval₂_add, eval₂_mul, eval₂_mul, eval₂_pow, eval₂_pow, eval_invertibleMonomialPolynomial, ← e₁, ← e₂]
   ring
 
+omit [DecidableEq σ] in
 theorem isLaurentPolynomial_mul {b₁ b₂ : Kh} (h₁ : IsLaurentPolynomial ιA v inv b₁) (h₂ : IsLaurentPolynomial ιA v inv b₂) :
     IsLaurentPolynomial ιA v inv (b₁ * b₂) := by
   obtain ⟨N₁, f₁, e₁⟩ := h₁
@@ -50,6 +53,7 @@ theorem isLaurentPolynomial_inv {s : σ} (hs : inv s) (hv : v s ≠ 0) : IsLaure
   refine Finset.prod_congr rfl fun t _ => ?_
   split_ifs <;> simp
 
+omit [Fintype σ] [DecidableEq σ] in
 theorem coeff_mul_eq_of_algebraicIndependent {K : Type*} [Field K] (ιK : K →+* Kh) (jA : BaseRing →+* K) (hA : ιA = ιK.comp jA)
     (hind : ∀ P : MvPolynomial σ K, eval₂ ιK v P = 0 → P = 0) {F G : MvPolynomial σ BaseRing} {y : K}
     (h : eval₂ ιA v F * ιK y = eval₂ ιA v G) (μ : σ →₀ ℕ) : jA (coeff μ F) * y = jA (coeff μ G) := by
@@ -60,6 +64,7 @@ theorem coeff_mul_eq_of_algebraicIndependent {K : Type*} [Field K] (ιK : K →+
     mul_comm] at this
   exact this
 
+omit [Fintype σ] [DecidableEq σ] in
 theorem eval_mem_of_coeff_mem {R' : Type*} [CommRing R'] (ψ : MvPolynomial σ BaseRing →+* R') (q : Ideal R')
     (F : MvPolynomial σ BaseRing) (h : ∀ μ, ψ (C (coeff μ F)) ∈ q) : ψ F ∈ q := by
   rw [as_sum F, map_sum]

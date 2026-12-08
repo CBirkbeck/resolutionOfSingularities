@@ -8,6 +8,7 @@ namespace Desingularization.SemistableReduction.AdditivePolynomials.NearlyInvari
 section
 variable {K : Type u} [NormedField K] [IsUltrametricDist K]
 
+omit [IsUltrametricDist K] in
 theorem mul_mem_span_subfield (P L : Subfield K) {x y : K} (hx : x ∈ Submodule.span P (L : Set K))
     (hy : y ∈ Submodule.span P (L : Set K)) : x * y ∈ Submodule.span P (L : Set K) := by
   have h := Submodule.mul_mem_mul hx hy

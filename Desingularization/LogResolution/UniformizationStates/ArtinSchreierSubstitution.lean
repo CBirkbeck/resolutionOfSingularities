@@ -32,9 +32,11 @@ lemma coeff_comp_expandVar_eq_zero_of_not_dvd (hp : 1 ≤ p) (G : Desingularizat
 noncomputable def sectionModExponent (m : ℕ) (F : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P :=
   fun I => coeff (Desingularization.NonarchimedeanAnalysis.IntegralPerturbation.expandExponent p a I + Finsupp.single a m) F
 
+omit [IsUltrametricDist P] in
 lemma coeff_sectionModExponent (m : ℕ) (F : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (I : Fin j →₀ ℕ) :
     coeff I (sectionModExponent (p := p) a m F) = coeff (Desingularization.NonarchimedeanAnalysis.IntegralPerturbation.expandExponent p a I + Finsupp.single a m) F := rfl
 
+omit [IsUltrametricDist P] in
 lemma coeff_X_pow_mul_eq_ite (m : ℕ) (H : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (J : Fin j →₀ ℕ) :
     coeff J ((X a : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) ^ m * H) =
       if Finsupp.single a m ≤ J then coeff (J - Finsupp.single a m) H else 0 := by
@@ -86,6 +88,7 @@ end
 section
 variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] {p : ℕ} (a : Fin j)
 
+omit [IsUltrametricDist P] in
 lemma norm_coeff_sectionModExponent_le {F : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hF : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs F) (m : ℕ) (I : Fin j →₀ ℕ) :
     ‖coeff I (sectionModExponent (p := p) a m F)‖ ≤ Desingularization.NonarchimedeanAnalysis.supNorm F := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm hF _
 

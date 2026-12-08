@@ -13,9 +13,11 @@ variable {P : Type u} [NormedField P] [IsUltrametricDist P]
 
 def GaussBound (f : PowerSeries P) (r s : ℝ) : Prop := ∀ n, ‖PowerSeries.coeff n f‖ * r ^ n ≤ s
 
+omit [IsUltrametricDist P] in
 lemma norm_coeff_le_one_of_coeffsNormLeOne {f : PowerSeries P} (hf : CoeffsNormLeOne f) (n : ℕ) : ‖PowerSeries.coeff n f‖ ≤ 1 :=
   hf (Finsupp.single () n)
 
+omit [IsUltrametricDist P] in
 lemma coeffTendstoZeroOnClosedDisc_iff {f : PowerSeries P} {r : ℝ} (hr : 0 ≤ r) :
     CoeffTendstoZeroOnClosedDisc f r ↔ ∀ ε > 0, ∃ N, ∀ n ≥ N, ‖PowerSeries.coeff n f‖ * r ^ n ≤ ε := by
   unfold CoeffTendstoZeroOnClosedDisc
@@ -47,12 +49,14 @@ lemma norm_sum_mul_le {ι : Type*} (s : Finset ι) (t : ι → P) {c C : ℝ} (h
       _ = max (‖t a‖ * c) (‖∑ i ∈ s, t i‖ * c) := max_mul_of_nonneg _ _ hc
       _ ≤ C := max_le h1 h2
 
+omit [IsUltrametricDist P] in
 lemma norm_coeff_mul_coeff_mul_pow_eq_of_mem_antidiagonal (f g : PowerSeries P) {r : ℝ} {n : ℕ} (x : ℕ × ℕ) (hx : x ∈ Finset.HasAntidiagonal.antidiagonal n) :
     ‖PowerSeries.coeff x.1 f * PowerSeries.coeff x.2 g‖ * r ^ n =
       (‖PowerSeries.coeff x.1 f‖ * r ^ x.1) * (‖PowerSeries.coeff x.2 g‖ * r ^ x.2) := by
   rw [Finset.HasAntidiagonal.mem_antidiagonal] at hx
   rw [← hx, norm_mul, pow_add]; ring
 
+omit [IsUltrametricDist P] in
 lemma gaussBound_nonneg {f : PowerSeries P} {r s : ℝ} (hf : GaussBound f r s) : 0 ≤ s :=
   le_trans (by positivity) (hf 0)
 
@@ -66,6 +70,7 @@ lemma gaussBound_mul {f g : PowerSeries P} {r a b : ℝ} (hr : 0 ≤ r) (hf : Ga
   rw [norm_coeff_mul_coeff_mul_pow_eq_of_mem_antidiagonal f g x hx]
   exact mul_le_mul (hf _) (hg _) (by positivity) ha
 
+omit [IsUltrametricDist P] in
 lemma gaussBound_one {r : ℝ} : GaussBound (1 : PowerSeries P) r 1 := by
   intro n
   rw [PowerSeries.coeff_one]
@@ -77,6 +82,7 @@ lemma gaussBound_pow {f : PowerSeries P} {r a : ℝ} (hr : 0 ≤ r) (hf : GaussB
   | 0 => by simpa using (gaussBound_one (P := P) (r := r))
   | k + 1 => by rw [pow_succ, pow_succ]; exact gaussBound_mul hr (gaussBound_pow hr hf k) hf
 
+omit [IsUltrametricDist P] in
 lemma exists_gaussBound_of_coeffTendstoZeroOnClosedDisc {f : PowerSeries P} {r : ℝ} (h : CoeffTendstoZeroOnClosedDisc f r) : ∃ A, GaussBound f r A := by
   obtain ⟨C, hC⟩ := h.bddAbove_range
   exact ⟨C, fun n => hC ⟨n, rfl⟩⟩
@@ -142,6 +148,7 @@ lemma coeffTendstoZeroOnClosedDisc_of_coeffsNormLeOne {f : PowerSeries P} (hf : 
           mul_le_mul_of_nonneg_right (norm_coeff_le_one_of_coeffsNormLeOne hf n) (by positivity)
       _ = r ^ n := one_mul _) (tendsto_pow_atTop_nhds_zero_of_lt_one h0 h1)
 
+omit [IsUltrametricDist P] in
 lemma coeffTendstoZeroOnClosedDisc_map_of_norm_map_eq {g : P →+* P} (hg : ∀ x, ‖g x‖ = ‖x‖) {f : PowerSeries P} {r : ℝ}
     (h : CoeffTendstoZeroOnClosedDisc f r) : CoeffTendstoZeroOnClosedDisc (PowerSeries.map g f) r := by
   unfold CoeffTendstoZeroOnClosedDisc at *

@@ -20,6 +20,7 @@ instance instIsUltrametricDistCompletion : IsUltrametricDist (Completion F) :=
 
 abbrev toCompletion (F : Type u) [NormedField F] : F →+* Completion F := Completion.coeRingHom
 
+omit [IsUltrametricDist F] in
 lemma norm_toCompletion (x : F) : ‖toCompletion F x‖ = ‖x‖ := Completion.norm_coe x
 
 instance instCharPCompletion [CharP F p] : CharP (Completion F) p :=

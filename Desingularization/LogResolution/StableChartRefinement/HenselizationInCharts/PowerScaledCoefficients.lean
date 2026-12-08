@@ -9,6 +9,7 @@ variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDis
   [CompleteSpace Ω]
 variable {L : IntermediateField k Ω} (A : PowerSeriesFlow L) (C : ValuationChart (normValuation Ω) L) (z : C.R)
 
+omit [CompleteSpace Ω] in
 theorem pow_mul_coeff_mem_centerRing (hSg : (A.Sg : Set Ω) ⊆ C.R) (g : L) (hg : (g : Ω) ∈ A.Sg) (e : ℕ) :
     (z : Ω) ^ e * A.coeff e g ∈ C.R :=
   Subalgebra.mul_mem _ (Subalgebra.pow_mem _ z.2 e) (hSg (A.Sg_co g e hg))

@@ -22,6 +22,7 @@ section
 variable {k : Type u} [CommRing k] [IsLocalRing k] {p : ℕ} [Fact p.Prime] {κ : Type u} [Field κ] [CharP κ p]
   {red : k →+* κ} {e m : ℕ} {s : Fin e → k} {t : Fin m → k} {φ : k →+* k}
 
+omit [IsLocalRing k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.DescentDomains.idealCondition_of_stableOnTower {K : Type u} [Field K] [Algebra k K] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
     {V : PerfectCompleteValuation p O} {B : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.SncBase k K} {T : CubeTower B.F} {i : ℕ}
     {J : IdealSheaf k (T.Kf i)} (h : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.IsStableOnCube V t B T i J) : (T.X' i).F.IsAdmissibleIdeal (T.X' i).F.X J :=

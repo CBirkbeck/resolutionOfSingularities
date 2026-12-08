@@ -11,6 +11,7 @@ universe u
 
 variable {p : ℕ} [Fact p.Prime]
 
+omit [Fact (Nat.Prime p)] in
 theorem eq_of_sum_pMonomial_mul_pow_eq {Ω : Type u} [Field Ω] {κ : Subfield Ω} (S : Subalgebra κ Ω) {ι : Type} [Fintype ι]
     [DecidableEq ι] (t : ι → S) (ht : IsPBasis p t) (a b : (ι → Fin p) → Ω) (ha : ∀ I, a I ∈ S)
     (hb : ∀ I, b I ∈ S)

@@ -7,6 +7,7 @@ namespace Desingularization.SemistableReduction.UniversalPolydiscs.NewtonIterati
 section
 variable {σ : Type} [Fintype σ] [DecidableEq σ] {R : Type u} [CommRing R]
 
+omit [DecidableEq σ] in
 lemma newtonIterate_succ (E : σ → MvPowerSeries σ R) (A B : Matrix σ σ R) (k : ℕ) :
     newtonIterate E A B (k + 1) = newtonStep E A B (newtonIterate E A B k) := rfl
 
@@ -19,6 +20,7 @@ lemma sum_smul_sum_smul_eq_of_mul_eq_one {A B : Matrix σ σ R} (hAB : A * B = 1
   simp only [this, hAB, Matrix.one_apply, ite_smul, one_smul, zero_smul, Finset.sum_ite_eq,
     Finset.mem_univ, ite_true]
 
+omit [DecidableEq σ] in
 lemma subst_linear_add {τ : Type} {G : σ → MvPowerSeries τ R} (hG : ∀ i, VanishesBelowDegree 1 (G i))
     (c : σ → R) (f : MvPowerSeries σ R) :
     subst G (∑ l, c l • X l + f) = ∑ l, c l • G l + subst G f := by

@@ -14,6 +14,7 @@ def IsLocalizationOfHomogeneousMonomials : Prop := ∀ (A B : LocalizedFrame k) 
 
 variable {k}
 
+omit [Desingularization.PerfectBaseField k] in
 theorem pullback_boundaryIdeal_subset (L : LocalAlgebraInputs k) {K : Type u} [Field K] [Algebra k K] {j : ℕ} (F : Desingularization.LogRegularModels.TorusInvariantPair k K j) (R' : Subalgebra k K) :
     Desingularization.LogRegularModels.pullback F.X F.π R' ⊆ R' := by
   have hX : Desingularization.LogRegularModels.IsOpenSubspace F.X F.X := by

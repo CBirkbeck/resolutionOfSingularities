@@ -18,6 +18,7 @@ variable [Desingularization.LogResolution.IsPerfectPrimeField k]
 
 variable {Z : GaussExtension Y} {g : Ω ≃ₐ[k] Ω}
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem liesOver_compAutomorphism_thetaMap (hB : IsLargeHahnField k Ω) [CompleteSpace Ω] [IsAlgClosed Ω] [Desingularization.LogResolution.IsPerfectPrimeField k]
     (hGaussTupleAdjoin : IsGaussTuple (normValuation Ω) (adjoinTuple (adjoinTuple K ![Y.u]) Z.b).val a 1) (hGQ : IsGaussTuple (normValuation Ω) Z.Qb.fieldRange.val a 1)
     (hg : IsCompatibleAutomorphism Z g) (E : InvariantHenselization Z g) (σ : E.S →ₐ[k] Ω) (hσ : E.IsPoint σ)

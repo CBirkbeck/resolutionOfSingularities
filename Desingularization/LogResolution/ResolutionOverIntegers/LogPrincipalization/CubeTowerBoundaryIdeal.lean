@@ -25,6 +25,7 @@ theorem exists_pullback_eq_span_of_isPrincipalAt (hP : ValuativePointProperties 
     rintro x rfl
     exact mem_pullback_of_dominates hR0 hd (by rw [hg]; exact Submodule.subset_span rfl)
 
+omit [FaithfulSMul k K] in
 theorem isSeenMonomiallyAt_of_pullback_eq_span {j : ℕ} (F : EquivariantBoundaryVariety k K j) {s J : IdealSheaf k K} (hJX : ∀ R0 ∈ F.X, J R0 ⊆ R0)
     {w : LocalSeminorm k K} {R : Subalgebra k K} (hR : R ∈ blowupLogRegularLocus F s) (hc : w.IsCentredAt R) {g : K}
     (hg : pullback F.X J R = spanIn R {g}) (hg0 : g ≠ 0) (hrad : pullback F.X F.π R ⊆ radicalIn R {g}) : IsSeenMonomiallyAt F s J w := by

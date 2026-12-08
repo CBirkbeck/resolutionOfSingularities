@@ -14,6 +14,7 @@ namespace TubePoints
 
 variable {k}
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isFractionSubalgebra_support_of_mem_tube (A : LocalizedFrame k) (η : A.Point) (h : η ∈ A.F.tube A.space) : IsFractionSubalgebra η.R := by
   obtain ⟨⟨s, -, -, hch, hX⟩, -⟩ := A.F.var
   have hm : η.R ∈ A.F.X := h.1

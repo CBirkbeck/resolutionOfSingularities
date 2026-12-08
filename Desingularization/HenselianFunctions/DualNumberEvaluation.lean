@@ -8,7 +8,9 @@ section
 variable {k : Type u} [Field k] {Ω : Type u} [Field Ω] [Algebra k Ω]
 
 def dualNumber (a b : Ω) : TrivSqZeroExt Ω Ω := (a, b)
+omit [Field Ω] in
 @[simp] theorem dualNumber_fst (a b : Ω) : (dualNumber a b).fst = a := rfl
+omit [Field Ω] in
 @[simp] theorem dualNumber_snd (a b : Ω) : (dualNumber a b).snd = b := rfl
 
 def toDualNumber {F : IntermediateField k Ω} (D : Derivation k F Ω) : F →+* TrivSqZeroExt Ω Ω where

@@ -20,11 +20,13 @@ namespace ExtensionFieldLocalization
 variable {k : Type u} [CommRing k] [IsLocalRing k] {p : ℕ} [Fact p.Prime] {κ : Type u} [Field κ] [CharP κ p]
   {m : ℕ} {t : Fin m → k} {K : Type u} [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [IsLocalRing k] in
 theorem faithfulSMul_field (b : BaseGermData k p κ t K) : FaithfulSMul k (b.T.Kf 0) :=
   (faithfulSMul_iff_algebraMap_injective k _).2 (by
     rw [IsScalarTower.algebraMap_eq k K (b.T.Kf 0)]
     exact (algebraMap K (b.T.Kf 0)).injective.comp (FaithfulSMul.algebraMap_injective k K))
 
+omit [IsLocalRing k] in
 theorem isLocalSubalgebra_of_mem_isNormalVariety {W : PointSpace k K} (hW : IsNormalVariety W) {R : Subalgebra k K} (hR : R ∈ W) : IsLocalSubalgebra R := by
   obtain ⟨A, -, hA, -⟩ := exists_isNormalAffineChart_of_mem hW hR
   exact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.mem_spec_iff.1 hA).1

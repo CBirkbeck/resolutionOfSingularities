@@ -58,6 +58,7 @@ lemma cmp_deck_baseMap (m : Fin j) : Desingularization.NonarchimedeanAnalysis.Po
   rw [hzero x hx, norm_zero] at hgt
   linarith
 
+omit [Infinite (IsLocalRing.ResidueField ↥(ringOfIntegers P))] in
 lemma sameFiberNorm_evalTsum_deck (hρ : ∀ a₀ : Fin j → P, Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a₀ → ∃ ρ : P ≃+* P, (∀ x, ‖ρ x‖ = ‖x‖) ∧
       ∀ y, ρ (ι y) = Desingularization.NonarchimedeanAnalysis.evalTsum (extendBasePoint hj a₀) (map ι (T y)))
     {a₀ : Fin j → P} (ha₀ : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a₀) : HasSameFiberSupNorms S hj a₀ fun m => Desingularization.NonarchimedeanAnalysis.evalTsum a₀ (deck hj ι T a'H m) := by

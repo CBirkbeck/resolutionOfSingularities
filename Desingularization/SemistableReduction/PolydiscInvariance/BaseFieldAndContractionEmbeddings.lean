@@ -10,9 +10,11 @@ variable {k K : Type u} [Field k] [Field K] [Algebra k K] (hWeightedBoundPropert
   [Finite σ]
 include hWeightedBoundProperties hR
 
+omit [Finite σ] in
 theorem C_mem_boundedSeries (f : K) : (C f : MvPowerSeries σ K) ∈ boundedSeries hWeightedBoundProperties η hR σ :=
   ⟨_, (hWeightedBoundProperties.const (w := η) (ρ := fun _ : σ => (1 : ℝ)) (fun _ => zero_le_one)).1 f (by simp [hR])⟩
 
+omit [Finite σ] in
 theorem X_mem_boundedSeries (i : σ) : (X i : MvPowerSeries σ K) ∈ boundedSeries hWeightedBoundProperties η hR σ :=
   ⟨_, (hWeightedBoundProperties.const (w := η) (ρ := fun _ : σ => (1 : ℝ)) (fun _ => zero_le_one)).2 i⟩
 
@@ -25,9 +27,11 @@ noncomputable def contractionBounded (ω : SeriesAlgHom k K σ) (hfix : IsInvari
   (ω : K →+* MvPowerSeries σ K).codRestrict (boundedSeries hWeightedBoundProperties η hR σ).toSubring
     (fun f => ⟨_, hfix f (by simp [hR])⟩)
 
+omit [Finite σ] in
 theorem coe_contractionBounded (ω : SeriesAlgHom k K σ) (hfix : IsInvariantUnderUnitPolydisc η ω) (f : K) :
     ((contractionBounded hWeightedBoundProperties η hR ω hfix f : boundedSeries hWeightedBoundProperties η hR σ) : MvPowerSeries σ K) = ω f := rfl
 
+omit [Finite σ] in
 theorem gaussNorm_apply_of_isDeformation (ω : SeriesAlgHom k K σ) (hω : IsDeformation ω) (hfix : IsInvariantUnderUnitPolydisc η ω) (f : K) : Desingularization.SemistableReduction.BallPresentations.gaussNorm η (ω f) = η.v f := by
   apply le_antisymm
   · exact gaussNorm_le_of_isBoundedOnPolydisc hWeightedBoundProperties η hR (hfix f (by simp [hR]))

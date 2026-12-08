@@ -93,7 +93,7 @@ section
 variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsUltrametricDist P]
   [Algebra k P] [CompleteSpace P] {p n j : ℕ} {η : K →ₐ[k] P} {t : Fin n → K}
 
-omit [CompleteSpace P] in
+omit [CompleteSpace P] [IsUltrametricDist P] in
 lemma algEquiv_map_sum_mul (g : P ≃ₐ[k] P) {r : ℕ} (x e : Fin r → P) :
     g (∑ s, x s * e s) = ∑ s, g (x s) * g (e s) := by simp [map_sum, map_mul]
 

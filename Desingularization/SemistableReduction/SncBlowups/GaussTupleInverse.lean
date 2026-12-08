@@ -40,6 +40,7 @@ theorem norm_apply_eq_of_isPointOverValuation {P : K →ₐ[k] Ω} (hP : IsPoint
   rw [ExistsLetterExtension.restrict_normValuation_apply] at h
   exact congrArg (fun r : ℝ≥0 => (r : ℝ)) h
 
+omit [IsUltrametricDist Ω] in
 theorem isCentredPoint_algEquiv_comp_of_norm_eq (B : Subalgebra k Ω) {r : ℕ} (x : Fin r → Ω) (hB : IsCentredPoint B x B.val) (ι : Ω ≃ₐ[k] Ω)
     (hι : ∀ z, ‖ι z‖ = ‖z‖) : IsCentredPoint B x ((ι : Ω →ₐ[k] Ω).comp B.val) := by
   refine ⟨fun f => ?_, fun i f hf => ?_⟩

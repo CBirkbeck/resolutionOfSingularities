@@ -63,9 +63,11 @@ lemma norm_mul_apply_le {X Y : Matrix (Fin m) (Fin m) E} (a l : Fin m) {C : ℝ}
   rw [Matrix.mul_apply]
   exact IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg hC fun k _ => h k
 
+omit [IsUltrametricDist E] in
 lemma matrixDistLe_mono {A B : Matrix (Fin m) (Fin m) E} {ρ σ : ℝ} (h : MatrixDistLe A B ρ) (hle : ρ ≤ σ) :
     MatrixDistLe A B σ := fun a l => ⟨(h a l).1.trans hle, (h a l).2.trans hle⟩
 
+omit [IsUltrametricDist E] in
 lemma matrix_map_inv {F : Type u} [Field F] (ι : E →+* F) (X : Matrix (Fin m) (Fin m) E)
     (hX : IsUnit X.det) : (X.map ι)⁻¹ = X⁻¹.map ι := by
   apply Matrix.inv_eq_right_inv

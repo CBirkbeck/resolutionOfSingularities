@@ -38,6 +38,7 @@ theorem isOneUnit_inv {u : Ω} (hu : IsOneUnit u) : IsOneUnit u⁻¹ := by
   rw [e, norm_mul, norm_neg, norm_inv, hn, inv_one, mul_one]
   exact hu
 
+omit [IsUltrametricDist Ω] in
 theorem isOneUnit_one : IsOneUnit (1 : Ω) := by simp [IsOneUnit]
 
 theorem isOneUnit_pow {u : Ω} (hu : IsOneUnit u) (n : ℕ) : IsOneUnit (u ^ n) := by
@@ -48,6 +49,7 @@ theorem isOneUnit_pow {u : Ω} (hu : IsOneUnit u) (n : ℕ) : IsOneUnit (u ^ n) 
 theorem isOneUnit_prod {ι : Type*} (s : Finset ι) (f : ι → Ω) (h : ∀ i ∈ s, IsOneUnit (f i)) : IsOneUnit (∏ i ∈ s, f i) :=
   Finset.prod_induction f IsOneUnit (fun _ _ => isOneUnit_mul) isOneUnit_one h
 
+omit [IsUltrametricDist Ω] in
 theorem norm_sub_lt_iff_isOneUnit_div {f g : Ω} (hf : f ≠ 0) : ‖g - f‖ < ‖f‖ ↔ IsOneUnit (g / f) := by
   unfold IsOneUnit
   have e : g / f - 1 = (g - f) / f := by field_simp

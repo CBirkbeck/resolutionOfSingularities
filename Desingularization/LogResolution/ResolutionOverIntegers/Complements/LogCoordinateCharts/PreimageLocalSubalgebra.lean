@@ -16,6 +16,7 @@ def preimage (S : Subalgebra k L') : Subalgebra k L := (S.comap ρ).map η.val
 
 variable {η ρ}
 
+omit [FaithfulSMul k L] [FaithfulSMul k L'] in
 theorem mem_preimage_iff {S : Subalgebra k L'} {z : L} : z ∈ preimage η ρ S ↔ ∃ x : η, ρ x ∈ S ∧ (x : L) = z := by
   simp only [preimage, Subalgebra.mem_map, Subalgebra.mem_comap]; rfl
 
@@ -25,10 +26,12 @@ theorem mem_of_mem_preimage {S : Subalgebra k L'} {x : η} (h : (x : L) ∈ prei
   obtain ⟨x', hx', e'⟩ := mem_preimage_iff.1 h
   rwa [show x = x' from Subtype.ext e'.symm]
 
+omit [FaithfulSMul k L] [FaithfulSMul k L'] in
 theorem isUnitIn_of_ne_zero (hker : ∀ x : η, ρ x = 0 ↔ ¬ IsUnitIn η (x : L)) {x : η} (h : ρ x ≠ 0) : IsUnitIn η (x : L) := by
   by_contra h'
   exact h ((hker x).2 h')
 
+omit [FaithfulSMul k L] [FaithfulSMul k L'] in
 theorem map_inv_of_isUnitIn {x : η} (hu : IsUnitIn η (x : L)) : ρ ⟨(x : L)⁻¹, hu.2.2⟩ = (ρ x)⁻¹ := by
   have h1 : x * ⟨(x : L)⁻¹, hu.2.2⟩ = 1 := Subtype.ext (mul_inv_cancel₀ hu.2.1)
   have h2 := congrArg ρ h1
@@ -61,6 +64,7 @@ theorem not_isUnitIn_preimage {S : Subalgebra k L'} {x : η} (hx : (x : L) ∈ p
   have hx0 : ρ x ≠ 0 := left_ne_zero_of_mul_eq_one hxy
   exact hn ⟨mem_of_mem_preimage hx, hx0, by rw [inv_eq_of_mul_eq_one_right hxy]; exact hyS⟩
 
+omit [FaithfulSMul k L] [FaithfulSMul k L'] in
 theorem isUnitIn_of_isUnitIn_map (hker : ∀ x : η, ρ x = 0 ↔ ¬ IsUnitIn η (x : L)) {T : Subalgebra k L} (hT : T ≤ η) (hl : IsLocalSubalgebra T)
     (x : η) (hx : (x : L) ∈ T) (hu : IsUnitIn ((T.comap η.val).map ρ) (ρ x)) : IsUnitIn T (x : L) := by
   obtain ⟨y, hyT, hy⟩ := Subalgebra.mem_map.1 hu.2.2

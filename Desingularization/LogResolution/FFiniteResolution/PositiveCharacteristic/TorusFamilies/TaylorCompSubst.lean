@@ -9,6 +9,7 @@ universe u
 
 variable {k K K' : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k] [Field K] [Algebra k K] [Field K'] [Algebra k K']
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isLogCoordinateSystem_of_isLogTaylorTranslation (hBallTranslationProperties : BallTranslationProperties k) {L : Type u} [Field L] [Algebra k L] (π : IdealSheaf k L) (R : Subalgebra k L) (g : L)
     (hR : IsPoint R) (hg : g ∈ R) (hg0 : g ≠ 0) (hπ : π R = spanIn R {g}) (C₀ : LogCoordinates R (π R))
     (τ : L →ₐ[(⊥ : Subfield k)] MvPowerSeries (Fin C₀.r ⊕ Fin C₀.c ⊕ Fin C₀.d) L)

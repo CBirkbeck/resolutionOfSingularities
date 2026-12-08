@@ -185,6 +185,7 @@ end
 section
 variable {E : Type u} [NormedField E] [IsUltrametricDist E] {p : ℕ} [Fact p.Prime] [CharP E p]
 
+omit [IsUltrametricDist E] in
 lemma mem_iterateFrobeniusImage_one {L : Subfield E} {a : E} : a ∈ iterateFrobeniusImage p 1 L ↔ ∃ g ∈ L, g ^ p = a := by
   simp [iterateFrobeniusImage, Subfield.mem_map, frobenius_def]
 

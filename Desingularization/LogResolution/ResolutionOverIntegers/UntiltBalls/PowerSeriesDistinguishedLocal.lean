@@ -15,6 +15,7 @@ noncomputable def constantCoeffAlgHom (n : ℕ) : MvPowerSeries (Fin n) (WittVec
   { (MvPowerSeries.constantCoeff : MvPowerSeries (Fin n) (WittVector p O) →+* WittVector p O) with
     commutes' := fun a => by simp [← MvPowerSeries.c_eq_algebraMap] }
 
+omit [CharP O p] [PerfectRing O p] in
 theorem constantCoeffAlgHom_apply (n : ℕ) (f : MvPowerSeries (Fin n) (WittVector p O)) :
     constantCoeffAlgHom n f = MvPowerSeries.constantCoeff f := rfl
 
@@ -30,6 +31,7 @@ theorem ballRadius_lt_one (V : PerfectCompleteValuation p O) {n : ℕ} {ε : Fin
     ballRadius V ε < 1 :=
   (Finset.sup_lt_iff zero_lt_one).2 fun i _ => hε i
 
+omit [CharP O p] [PerfectRing O p] in
 theorem map_distinguishedPowerSeries {n : ℕ} (ψ : MvPowerSeries (Fin n) (WittVector p O) →ₐ[WittVector p O] WittVector p O)
     (π₀ : O) (h : MvPowerSeries (Fin n) (WittVector p O)) :
     ψ (distinguishedPowerSeries π₀ h) = (p : WittVector p O) - WittVector.teichmuller p π₀ * ψ h := by
@@ -41,6 +43,7 @@ theorem isDistinguished_map_distinguishedPowerSeries (V : PerfectCompleteValuati
     IsDistinguished V (ψ (distinguishedPowerSeries π₀ h)) := by
   rw [map_distinguishedPowerSeries]; exact hD _ _ hπ
 
+omit [PerfectRing O p] in
 theorem isUnit_iff_isUnit_coeff_zero (x : WittVector p O) : IsUnit x ↔ IsUnit (x.coeff 0) := by
   constructor
   · intro h
@@ -58,9 +61,11 @@ theorem isUnit_one_sub_mul_of_v_lt_one (V : PerfectCompleteValuation p O) (c t :
   have h2 : V.v (1 - c * t) = V.v 1 := Valuation.map_sub_eq_of_lt_left _ h1
   exact isUnit_of_dvd_one (V.dvd_of_le 1 (1 - c * t) (le_of_eq h2.symm))
 
+omit [PerfectRing O p] in
 theorem constantCoeff_p_eq_zero : WittVector.constantCoeff (p : WittVector p O) = 0 := by
   rw [map_natCast, CharP.cast_eq_zero]
 
+omit [CharP O p] [PerfectRing O p] in
 theorem constantCoeff_teichmuller (a : O) : WittVector.constantCoeff (WittVector.teichmuller p a) = a := by
   rw [WittVector.constantCoeff_apply, WittVector.teichmuller_coeff_zero]
 

@@ -67,6 +67,7 @@ theorem eval₂_eq_sum_eval₂_mul_basis {F : Type u} [CommRing F] {σ : Type*} 
 
 variable {F : Type u} [NormedField F] [IsUltrametricDist F] [CompleteSpace F]
 
+omit [IsUltrametricDist F] [CompleteSpace F] in
 theorem isHenselianFunctionWithResidue_const (I : Ideal A) (c a : A) (h : Ideal.Quotient.mk I a = Ideal.Quotient.mk I c) :
     IsHenselianFunctionWithResidue I (fun π : A →+* F => π c) a :=
   isHenselianFunctionWithResidue_of_sub_mem (isHenselianFunctionWithResidue_apply c) (Ideal.Quotient.eq.1 h.symm)

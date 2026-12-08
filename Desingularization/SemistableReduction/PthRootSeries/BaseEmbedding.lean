@@ -64,6 +64,7 @@ lemma norm_evalAt_eq_constantCoeff_of_constNorm [CompleteSpace P] {j : ℕ} {f :
   refine norm_eq_of_sub_lt (lt_of_le_of_lt this ?_)
   nlinarith
 
+omit [IsUltrametricDist P] in
 lemma constantCoeff_comp_eq_evalAt {j : ℕ} (τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :
     constantCoeff (Desingularization.NonarchimedeanAnalysis.Polydisc.comp τ f) = Desingularization.NonarchimedeanAnalysis.evalTsum (fun m => constantCoeff (τ m)) f := by
   rw [← coeff_zero_eq_constantCoeff_apply, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_comp, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_eq]

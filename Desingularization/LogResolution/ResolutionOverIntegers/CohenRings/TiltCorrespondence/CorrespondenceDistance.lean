@@ -16,6 +16,7 @@ variable {p : ℕ} [hp : Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [Pe
 
 variable {n : ℕ} {S : Type w} [CommRing S] (V : PerfectCompleteValuation p O)
 
+omit [CharP O p] [PerfectRing O p] in
 theorem definingEquation_eq_of_isTeichmullerLift {C : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S} {τ : S →+* O} {j : S →+* WittVector p O}
     (hT : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.IsTeichmullerLift C τ j) :
     j (C.definingEquation p) = (p : WittVector p O) - WittVector.teichmuller p (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.boundaryMonomialAt C τ) * j C.g := by

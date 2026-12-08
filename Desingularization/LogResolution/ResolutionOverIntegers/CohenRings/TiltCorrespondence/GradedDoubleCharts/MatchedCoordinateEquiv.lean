@@ -24,6 +24,7 @@ variable {Λ K K₁ K₂ K₃ : Type u} [CommRing Λ] [Field K] [Field K₁] [Fi
   {lam : Fin r → K₂} {σ₁ : Fin zc₁.n ≃ Fin zc.n ⊕ Fin (e₁ + e₂)}
   {σ₂ : Fin zc₂.n ≃ Fin r ⊕ {l // l ∉ J₁} ⊕ {i // i ∈ I}} {σ₃ : Fin zh.n ≃ Fin zc₂.n ⊕ Fin (e₃ + e₄)}
 
+omit [Fact (Nat.Prime p)] [Algebra K K₁] [IsScalarTower Λ K K₁] in
 theorem matchedCoords_subset_logCoords (hσ₁x : ∀ l, l ∈ zc₁.C.xs ↔ ∃ l', σ₁ l = Sum.inl l' ∧ l' ∈ zc.C.xs) (hJ₁ : J₁ ⊆ zc₁.C.xs) :
     matchedCoords J₁ σ₁ ⊆ zc.C.xs := by
   intro l hl
@@ -46,9 +47,11 @@ noncomputable def matchedCoordEquiv (hσ₁x : ∀ l, l ∈ zc₁.C.xs ↔ ∃ l
       refine ⟨⟨l', Finset.mem_filter.2 ⟨Finset.mem_univ _, by rw [hs]; exact hl₁⟩⟩, ?_⟩
       exact Subtype.ext hs)
 
+omit [Fact (Nat.Prime p)] [Algebra K K₁] [IsScalarTower Λ K K₁] in
 theorem matchedCoordEquiv_apply (hσ₁x : ∀ l, l ∈ zc₁.C.xs ↔ ∃ l', σ₁ l = Sum.inl l' ∧ l' ∈ zc.C.xs) (hJ₁ : J₁ ⊆ zc₁.C.xs)
     (l : {l // l ∈ matchedCoords J₁ σ₁}) : ((matchedCoordEquiv hσ₁x hJ₁ l : {l // l ∈ J₁}) : Fin zc₁.n) = σ₁.symm (Sum.inl l.1) := rfl
 
+omit [IsScalarTower Λ K₁ K₂] [IsScalarTower Λ K₂ K₃] in
 theorem exists_equiv_matchedCoords_of_lam (hι : ∀ x : K, ι x = algebraMap K₂ K₃ (algebraMap K₁ K₂ (algebraMap K K₁ x)))
     (hσ₁c : ∀ l l', σ₁ l = Sum.inl l' → l' ∈ zc.C.xs → Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.coordinateValue zc₁ l = algebraMap K K₁ (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.coordinateValue zc l'))
     (hσ₁x : ∀ l, l ∈ zc₁.C.xs ↔ ∃ l', σ₁ l = Sum.inl l' ∧ l' ∈ zc.C.xs) (hJ₁ : J₁ ⊆ zc₁.C.xs)

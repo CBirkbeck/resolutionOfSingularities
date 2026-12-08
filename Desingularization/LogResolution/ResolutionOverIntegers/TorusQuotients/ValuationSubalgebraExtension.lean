@@ -11,6 +11,7 @@ namespace FractionSubalgebraValuation
 section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_of_isUnitIn_mul {O : Subalgebra k K} {x y : K} (hx : x ∈ O) (hy : y ∈ O) (h : IsUnitIn O (x * y)) : IsUnitIn O x := by
   obtain ⟨-, h0, hinv⟩ := h
   refine ⟨hx, left_ne_zero_of_mul h0, ?_⟩
@@ -20,9 +21,11 @@ theorem isUnitIn_of_isUnitIn_mul {O : Subalgebra k K} {x y : K} (hx : x ∈ O) (
     field_simp
   rw [this]; exact mul_mem hy hinv
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_mul {O : Subalgebra k K} {x y : K} (hx : IsUnitIn O x) (hy : IsUnitIn O y) : IsUnitIn O (x * y) :=
   ⟨mul_mem hx.1 hy.1, mul_ne_zero hx.2.1 hy.2.1, by rw [mul_inv]; exact mul_mem hx.2.2 hy.2.2⟩
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_one (O : Subalgebra k K) : IsUnitIn O 1 := ⟨one_mem _, one_ne_zero, by rw [inv_one]; exact one_mem _⟩
 
 open Classical in
@@ -58,6 +61,7 @@ noncomputable def trivialPoint (hB : ChartAxioms k) (O : Subalgebra k K) (hO : I
   triv c := by split_ifs <;> norm_num
   supp x hx := by split_ifs with h <;> simp [h]
 
+omit [FaithfulSMul k K] in
 theorem isLocalSubalgebra_point (w : LocalSeminorm k K) : IsLocalSubalgebra w.R := by
   intro x hx
   by_cases h : IsUnitIn w.R x

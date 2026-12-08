@@ -7,6 +7,7 @@ section
 variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] [Field K'] [Algebra k K']
   [Algebra K K'] [IsScalarTower k K K']
 
+omit [FaithfulSMul k K] in
 theorem setOf_mem_of_dominates_eq_of_unique {X : PointSpace k K} {J : IdealSheaf k K} {D R1 : Subalgebra k K}
     (huniq : ∀ R2 ∈ X, Dominates D R2 → R2 = R1) (hR1 : R1 ∈ X) (hd : Dominates D R1) :
     {f | ∃ R2 ∈ X, Dominates D R2 ∧ f ∈ J R2} = J R1 := by

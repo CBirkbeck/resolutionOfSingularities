@@ -25,6 +25,7 @@ def combinationSubring : Subring P where
     refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun i' _ => ?_
     push_cast; ring
 
+omit [IsUltrametricDist P] in
 lemma combinationSubring_eq_closure : combinationSubring K' L = Subring.closure ((K' : Set P) ∪ (L : Set P)) := by
   apply le_antisymm
   · rintro _ ⟨ι, _, c, g, rfl⟩
@@ -43,6 +44,7 @@ def IsIsometricOnCombinations : Prop := ∀ (ι : Type) [Fintype ι] (c : ι →
 
 variable {d}
 
+omit [IsUltrametricDist P] in
 lemma sum_map_mul_eq_of_sum_mul_eq (hd : IsIsometricOnCombinations (L := L) d) {ι ι' : Type} [Fintype ι] [Fintype ι'] (c : ι → K') (g : ι → L)
     (c' : ι' → K') (g' : ι' → L) (h : ∑ i, (c i : P) * g i = ∑ i, (c' i : P) * g' i) :
     ∑ i, (d (c i) : P) * g i = ∑ i, (d (c' i) : P) * g' i := by

@@ -13,9 +13,11 @@ def AgreeOnGenericPoint (ym : EquivariantMapToProductAffineSpace S H) (xm : Towe
 def ambientLocalRingOverBall (ym : EquivariantMapToProductAffineSpace S H) (xm : TowerGenericPoint XT H) (w' : LocalSeminorm Λ (XT.KT j)) : Subalgebra Λ S.KY :=
   preimage ym.η ym.ρ (preimage xm.η xm.ρ (Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.LiftedSeminorms.unitBall w'))
 
+omit [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ] in
 theorem isLocalSubalgebra_imageLocalRing (ym : EquivariantMapToProductAffineSpace S H) (xm : TowerGenericPoint XT H) (w' : LocalSeminorm Λ (XT.KT j)) : IsLocalSubalgebra (ambientLocalRingOverBall ym xm w') :=
   isLocalSubalgebra_preimage ym.ker (isLocalSubalgebra_preimage xm.ker (Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.LiftedSeminorms.isLocalSubalgebra_unitBall w'))
 
+omit [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ] in
 theorem not_isUnitIn_ball_of_lt_one {L : Type u} [Field L] [Algebra Λ L] {w : LocalSeminorm Λ L} {g : L} (hg : g ∈ w.R) (hlt : w.v g < 1) :
     ¬ IsUnitIn (Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.LiftedSeminorms.unitBall w) g := by
   rintro ⟨-, h0, hi⟩
@@ -24,6 +26,7 @@ theorem not_isUnitIn_ball_of_lt_one {L : Type u} [Field L] [Algebra Λ L] {w : L
   rw [mul_inv_cancel₀ h0, w.one] at this
   nlinarith [w.nonneg g, w.nonneg g⁻¹]
 
+omit [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ] in
 theorem mem_imageLocalRing (ym : EquivariantMapToProductAffineSpace S H) (xm : TowerGenericPoint XT H) (w' : LocalSeminorm Λ (XT.KT j)) (zz : ym.η) (hy : ym.ρ zz ∈ xm.η)
     (hb : xm.ρ ⟨_, hy⟩ ∈ w'.R) (hv : w'.v (xm.ρ ⟨_, hy⟩) ≤ 1) : (zz : S.KY) ∈ ambientLocalRingOverBall ym xm w' :=
   mem_preimage_of_mem (x := zz) (mem_preimage_of_mem (x := ⟨_, hy⟩) (show xm.ρ ⟨_, hy⟩ ∈ Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.LiftedSeminorms.unitBall w' from ⟨hb, hv⟩))

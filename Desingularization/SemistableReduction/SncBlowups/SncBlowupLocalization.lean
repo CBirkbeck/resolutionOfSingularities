@@ -7,6 +7,7 @@ universe u
 
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isOpenSubspace_self (hV : BirationalAlgebra.NormalVarietyProperties k) {K : Type u} [Field K] [Algebra k K] {W : Desingularization.LogRegularModels.Model k K} (hW : Desingularization.LogRegularModels.IsNormalVariety W) :
     Desingularization.LogRegularModels.IsOpenSubspace W W := ⟨subset_rfl, fun _ hR => hV.pt hW hR⟩
 
@@ -40,6 +41,7 @@ theorem existsSncBlowupAboveRank_of_frameLocalization (hK : LocalizationPreserve
     have h := hResolved ξ r hsr ((hstr ξ r).2 ⟨hξX, hξ⟩) R hR hle
     exact (isRegularWithNormalCrossings_congr (hk.2.2.2.2.1 I' R hR hI'.1.1)).1 h
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isRegularWithNormalCrossings_of_isSncOffLocus (A : LocalizedFrame k) {N : ℕ} {φ : Desingularization.LogRegularModels.IdealSheaf k A.K} {E : Fin N → Desingularization.LogRegularModels.IdealSheaf k A.K} (hP : IsSncOffLocus A φ E) :
     ∀ R ∈ A.space, (1 : A.K) ∈ φ R → Desingularization.LogRegularModels.IsRegularWithNormalCrossings A.F.π R := by
   intro R hR h1

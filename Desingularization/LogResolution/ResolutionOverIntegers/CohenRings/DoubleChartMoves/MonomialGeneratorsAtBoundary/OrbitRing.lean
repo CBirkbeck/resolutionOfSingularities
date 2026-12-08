@@ -38,6 +38,7 @@ abbrev quotientLastWeightGrading : ℤ → AddSubgroup (QuotientAdicPow D M₀) 
 
 noncomputable instance instGradedRingLastWeightQuotient : GradedRing (quotientLastWeightGrading D M₀) := gradedRingCoarseGrading
 
+omit [Fact (Nat.Prime p)] in
 theorem mkQuotientAdicPow_mem {l : Fin (j + 1) → ℤ} {z : D.S₁} (hz : z ∈ D.𝒢₁.𝒜 l) : mkQuotientAdicPow D M₀ z ∈ quotientLastWeightGrading D M₀ (l (Fin.last j)) :=
   mem_coarseGrading_of_mem (f := lastWeight) (AddSubgroup.mem_map_of_mem _ hz)
 
@@ -94,14 +95,17 @@ instance instIsNoetherianRingOrbitRing : IsNoetherianRing (OrbitRing D M₀) := 
 theorem toOrbitRing_mem {l : Fin (j + 1) → ℤ} {z : D.S₁} (hz : z ∈ D.𝒢₁.𝒜 l) : toOrbitRing D M₀ z ∈ orbitRingGrading D M₀ (l (Fin.last j)) :=
   map_mem_imageGrading _ _ (toQuotientAway_mem D M₀ hz)
 
+omit [Fact (Nat.Prime p)] in
 theorem isUnit_toOrbitRing_inverted : IsUnit (toOrbitRing D M₀ D.G.g) :=
   (IsLocalization.Away.algebraMap_isUnit (mkQuotientAdicPow D M₀ D.G.g)).map (Ideal.Quotient.mk (truncationIdealAway D M₀))
 
+omit [Fact (Nat.Prime p)] in
 theorem toOrbitRing_eq_zero_of_mem_truncationIdeal {y : D.S₁} (hy : y ∈ truncationIdeal p D M₀) : toOrbitRing D M₀ y = 0 := by
   simp only [toOrbitRing, RingHom.comp_apply]
   rw [Ideal.Quotient.eq_zero_iff_mem]
   exact Ideal.mem_map_of_mem _ hy
 
+omit [Fact (Nat.Prime p)] in
 theorem exists_pow_mul_mem_sup_of_toOrbitRing_mem_map (hcc : extAdicIdeal D ^ M₀ ≤ truncationIdeal p D M₀) {I : Ideal D.S₁} {w : D.S₁}
     (h : toOrbitRing D M₀ w ∈ I.map (toOrbitRing D M₀)) : ∃ e : ℕ, D.G.g ^ e * w ∈ I ⊔ truncationIdeal p D M₀ := by
   have h1 : toQuotientAway D M₀ w ∈ (I ⊔ truncationIdeal p D M₀).map (toQuotientAway D M₀) := by
@@ -125,6 +129,7 @@ theorem exists_pow_mul_mem_sup_of_toOrbitRing_mem_map (hcc : extAdicIdeal D ^ M�
   have h3 := Ideal.mem_quotient_iff_mem_sup.1 h2
   exact (sup_le le_rfl (hcc.trans le_sup_right)) h3
 
+omit [Fact (Nat.Prime p)] in
 theorem exists_toOrbitRing_eq_mul_pow (a : OrbitRing D M₀) : ∃ (y : D.S₁) (n : ℕ), toOrbitRing D M₀ y = a * toOrbitRing D M₀ D.G.g ^ n := by
   obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective a
   obtain ⟨⟨b, ⟨_, n, rfl⟩⟩, hb⟩ := IsLocalization.surj (Submonoid.powers (mkQuotientAdicPow D M₀ D.G.g)) x

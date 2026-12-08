@@ -11,6 +11,7 @@ variable {p : ℕ} [Fact p.Prime] {KK : Type u} [NormedField KK] [IsUltrametricD
 namespace ResidueFieldFrameSetup
 variable (Z : ReductionSetup p KK)
 
+omit [Fact (Nat.Prime p)] [CompleteSpace KK] [CharP KK p] in
 theorem frameMatrix_sum_mul_generators_eq (M' : Matrix (Fin Z.F.m) (Fin Z.F.m) Z.K') (hdet : M'.det ≠ 0) (a : Fin Z.F.m) :
     ∑ l, ((Z.F.M a l : Z.K') : KK) * Z.h l =
       ∑ b, (((Z.F.M * M'⁻¹) a b : Z.K') : KK) * ∑ l, ((M' b l : Z.K') : KK) * Z.h l := by

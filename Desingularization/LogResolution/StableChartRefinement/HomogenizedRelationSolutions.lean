@@ -20,12 +20,14 @@ variable {k K : Type u} [Field k] [Field K] [Algebra k K] {v : Valuation K ℝ�
 variable {F : Type u} [NormedField F] [IsUltrametricDist F] [CompleteSpace F] [IsAlgClosed F] [Algebra k F]
 variable (𝒜 : ChartAtlas k K v)
 
+omit [IsUltrametricDist F] [CompleteSpace F] [IsAlgClosed F] in
 theorem isSeenByPoints_pow {j : 𝒜.ι} {ψ : K} (h : IsSeenByPoints F 𝒜 j ψ) (n : ℕ) : IsSeenByPoints F 𝒜 j (ψ ^ n) := by
   obtain ⟨hψ, hn⟩ := h
   refine ⟨pow_mem hψ n, fun π hπ => ?_⟩
   have e : (⟨ψ ^ n, pow_mem hψ n⟩ : 𝒜.R j) = ⟨ψ, hψ⟩ ^ n := rfl
   rw [e, map_pow, nnNorm_pow, hn π hπ, map_pow]
 
+omit [IsUltrametricDist F] [CompleteSpace F] [IsAlgClosed F] in
 theorem exists_solution_of_homogenize_relation {R : Subring K} {M M' : ℕ} (μ : R) {q : ℕ}
     (Lo : Fin M' → MvPolynomial (Fin M') (MvPolynomial (Fin M) R))
     (hd : ∀ l, ∀ d ∈ (Lo l).support, ∀ a ∈ ((Lo l).coeff d).support, a.degree + d.degree ≤ q)
@@ -38,6 +40,7 @@ theorem exists_solution_of_homogenize_relation {R : Subring K} {M M' : ℕ} (μ 
   rw [e1, eval₂Hom_homogenize_relation_scaled _ q Lo hd] at h
   exact (mul_eq_zero.1 h).resolve_left (pow_ne_zero _ hμπ)
 
+omit [IsUltrametricDist F] [CompleteSpace F] [IsAlgClosed F] in
 theorem eval_homogenize_relation_eq_zero_of_solution {R : Subring K} {M M' : ℕ} (μ : R) {q : ℕ}
     (Lo : Fin M' → MvPolynomial (Fin M') (MvPolynomial (Fin M) R))
     (hd : ∀ l, ∀ d ∈ (Lo l).support, ∀ a ∈ ((Lo l).coeff d).support, a.degree + d.degree ≤ q)
@@ -45,6 +48,7 @@ theorem eval_homogenize_relation_eq_zero_of_solution {R : Subring K} {M M' : ℕ
     ∀ l, eval₂Hom (Desingularization.HenselianFunctions.evalPoint π' fun i => π' μ * s i) (fun i => π' μ * s' i) (X l ^ q + homogenize μ q (Lo l)) = 0 :=
   fun l => by rw [eval₂Hom_homogenize_relation_scaled _ q Lo hd, h l, mul_zero]
 
+omit [IsUltrametricDist F] [CompleteSpace F] [IsAlgClosed F] in
 theorem apply_ne_zero_of_isIsometricPoint {P : K →ₐ[k] F} (hP : IsIsometricPoint v P) {μ : K} (hμ0 : μ ≠ 0) : P μ ≠ 0 := fun h => hμ0 (by
   have e := hP μ
   rw [h, nnNorm_zero] at e

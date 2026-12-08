@@ -42,6 +42,7 @@ theorem exists_hasPDegree_of_isAffineModel {κ : Subfield Ω} {K : IntermediateF
   obtain ⟨_, h⟩ := hA.1.2.1
   exact (hasUniquePDegreeOfFrobeniusFinite (ringExpChar Ω) κ h).1
 
+omit [CharP Ω (ringExpChar Ω)] in
 theorem hasPDegree_unique {F : Type u} [Field F] [CharP F (ringExpChar Ω)] {m n : ℕ}
     (h : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.HasPDegree (ringExpChar Ω) F m) (h' : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.HasPDegree (ringExpChar Ω) F n) : m = n :=
   (hasUniquePDegreeOfFrobeniusFinite (ringExpChar Ω) F (frobeniusFiniteOfHasPDegree (ringExpChar Ω) F m h)).2 m n h h'

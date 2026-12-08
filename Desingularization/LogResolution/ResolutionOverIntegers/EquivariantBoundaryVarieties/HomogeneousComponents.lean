@@ -5,6 +5,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Direct
 universe u
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] {j : ℕ} (G : TorusGrading k K j)
 
+omit [FaithfulSMul k K] in
 theorem mem_normalization_iff {A : Subalgebra k K} {x : K} : x ∈ Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.normalization A ↔ IsIntegral A x := by
   refine ⟨fun hx => ?_, fun hx => Algebra.subset_adjoin hx⟩
   induction hx using Algebra.adjoin_induction with
@@ -14,6 +15,7 @@ theorem mem_normalization_iff {A : Subalgebra k K} {x : K} : x ∈ Desingulariza
   | mul x y _ _ a b => exact a.mul b
 
 open Classical in
+omit [FaithfulSMul k K] in
 theorem pow_apply_nsmul_of_forall_toLex_le (r : HomogeneousDirectSum G) (L : Fin j → ℤ) (hL : ∀ a ∈ r.support, toLex a ≤ toLex L) :
     ∀ n : ℕ, (∀ a ∈ (r ^ n).support, toLex a ≤ toLex (n • L)) ∧
       (((r ^ n) (n • L) : G.pc (n • L)) : K) = ((r L : G.pc L) : K) ^ n := by
@@ -76,6 +78,7 @@ theorem pow_apply_nsmul_of_forall_toLex_le (r : HomogeneousDirectSum G) (L : Fin
         rw [DFinsupp.notMem_support_iff.1 hn]
         simp
 
+omit [FaithfulSMul k K] in
 theorem pow_mul_apply_nsmul_add {m : Fin j → ℤ} (H : G.pc m) (z : HomogeneousDirectSum G) (b : Fin j → ℤ) :
     ∀ n : ℕ, ((((of (fun l => G.pc l) m H) ^ n * z) (n • m + b) : G.pc (n • m + b)) : K) =
       (H : K) ^ n * ((z b : G.pc b) : K) := by

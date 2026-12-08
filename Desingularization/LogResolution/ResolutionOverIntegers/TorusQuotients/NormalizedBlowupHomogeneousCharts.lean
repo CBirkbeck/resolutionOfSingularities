@@ -13,6 +13,7 @@ variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k 
 variable {j : ℕ} {F : EquivariantBoundaryVariety k K j} {W V' : PointSpace k K} {Nn Dd : IdealSheaf k K} {r : ℕ} {T : K'}
   {F' : EquivariantBoundaryVariety k K' (j + 1)} {Wp Vp : PointSpace k K'}
 
+omit [FaithfulSMul k K] in
 theorem isLocalSubalgebra_and_exists_dominates_of_mem_normalizedBlowup (hB : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ChartAxioms k) (H : TorsorDescentHypotheses F W V' Nn Dd r T F' Wp Vp) {R' : Subalgebra k K'}
     (h : R' ∈ normalizedBlowup Vp (weightIdealProduct F'.G r)) : IsLocalSubalgebra R' ∧ ∃ R₀ ∈ F'.X, Dominates R' R₀ := by
   obtain ⟨R, hR, -, -, -, A, -, hR'A, hdom⟩ := h
@@ -35,6 +36,7 @@ theorem normalizedBlowup_isNormalVariety_isCoveredByHomogeneousCharts (hB : Desi
   obtain ⟨hv, hi, -⟩ := hN K' (j + 1) F' Vp (weightIdealProduct F'.G r) hVv hinv hc.1 hc.2
   exact ⟨hv, Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.PrincipalIdealNorm.isOpenSubspace_self hV hv, ⟨⊤, hV.top hv⟩, hi⟩
 
+omit [FaithfulSMul k K] in
 theorem exists_pullback_boundaryIdeal_eq_spanIn_singleton (hB : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ChartAxioms k) (hI : IdealSheafProperties k) (H : TorsorDescentHypotheses F W V' Nn Dd r T F' Wp Vp)
     (hsnc : ∀ R ∈ Vp, IsStrictNormalCrossingsPrincipal (pullback F'.X F'.π) R) :
     ∀ R' ∈ normalizedBlowup Vp (weightIdealProduct F'.G r), ∃ g, pullback F'.X F'.π R' = spanIn R' {g} := by

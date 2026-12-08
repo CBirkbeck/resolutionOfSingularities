@@ -88,6 +88,7 @@ theorem isSncAt_of_span_eq_nonUnitsIn {π : IdealSheaf k K} {R : Subalgebra k K}
     · rw [hrad, coe_prod_unitsOfNeZero_zpow_of_mem_nonnegOrthant x hx0 _ (fun i => zero_le_one)]
       simp [Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.LogRegularLocus.monomial]
 
+omit [IsNoetherianRing k] [FaithfulSMul k K] in
 theorem exists_isNormalAffineChart_mem_spec {W : PointSpace k K} (hW : IsNormalVariety W) {R : Subalgebra k K} (hR : R ∈ W) :
     ∃ A : Subalgebra k K, Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsNormalAffineChart A ∧ R ∈ spec A ∧ spec A ⊆ W := by
   obtain ⟨⟨s, -, -, hch, hWeq⟩, -⟩ := hW

@@ -46,6 +46,7 @@ noncomputable def closureConstAdjoinDiffQuotient : Subfield (extensionHomRange T
   (constField T G G' ⊔ Subfield.closure (Set.range (thetaDiffQuotient T G G' tay' htl z))).topologicalClosure
 
 include hte in
+omit [CharP P p] in
 lemma continuous_thetaCoeffField : Continuous (thetaCoeffField T G G' tay' htl) :=
   (AddMonoidHomClass.isometry_of_norm _ (norm_thetaCoeffField T G G' tay' htl hte)).continuous
 

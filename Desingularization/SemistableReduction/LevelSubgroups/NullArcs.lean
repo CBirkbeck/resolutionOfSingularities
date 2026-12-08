@@ -37,6 +37,7 @@ end
 section
 variable {k : Type u} [Field k] {P : Type u} [NormedField P] [IsUltrametricDist P] [Algebra k P]
 
+omit [IsUltrametricDist P] in
 lemma norm_coeff_mul_pow_le_norm_double_sum {N : Set P} {t t'' lam : P} (ht : IsGaussPointOver k N t)
     (ht'' : IsGaussPointOver k (N ∪ {t}) t'') (hlam : lam ∈ N) {n : ℕ} (c : Fin n → Fin n → P)
     (hc : ∀ m l, c m l ∈ N) (m l : Fin n) :

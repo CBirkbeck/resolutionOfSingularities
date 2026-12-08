@@ -39,6 +39,7 @@ theorem exists_chainState (hT : IsExtensionTower 𝒜 W j ν Ψe rm mm) {m : ℕ
     mm (fun a l hl => hT.hm a l (by omega)) S₀ hS₀ hμ w (D - w.length) (by omega)
   exact ⟨hμ, _, _, Pt, U, hS⟩
 
+omit [IsUltrametricDist F] [CompleteSpace F] [IsAlgClosed F] in
 theorem lastParameter_ne_zero_and_nnnorm_eq_valuation (hT : IsExtensionTower 𝒜 W j ν Ψe rm mm) (hμ : ν (D - 1) none ∈ 𝒜.R (j D)) :
     ν (D - 1) none ≠ 0 ∧ (∀ π ∈ 𝒜.centredPoints F (j D), ‖π ⟨_, hμ⟩‖₊ = v (ν (D - 1) none)) ∧ v (ν (D - 1) none) ≤ rm := by
   obtain ⟨-, h1, -, hS, -⟩ := hT.hlev (D - 1) (by have := hT.hD; omega)

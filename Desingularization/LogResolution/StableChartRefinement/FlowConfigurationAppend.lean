@@ -14,6 +14,7 @@ theorem adjoinTuple_le_adjoinTuple_append (K₀ : IntermediateField k Ω) {j m :
     adjoinTuple K₀ T ≤ adjoinTuple K₀ (Fin.append T u) :=
   le_trans le_sup_left (adjoinTuple_adjoinTuple_eq_append K₀ T u).le
 
+omit [IsUltrametricDist Ω] in
 theorem apply_mem_adjoinTuple (K₀ : IntermediateField k Ω) {j : ℕ} (T : Fin j → Ω) (i : Fin j) : T i ∈ adjoinTuple K₀ T := by
   have h : adjoin k (Set.range T) ≤ adjoinTuple K₀ T := le_sup_right
   exact h (IntermediateField.subset_adjoin k _ ⟨i, rfl⟩)

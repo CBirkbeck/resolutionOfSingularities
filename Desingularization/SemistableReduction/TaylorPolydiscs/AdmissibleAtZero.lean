@@ -7,9 +7,11 @@ namespace Desingularization.SemistableReduction.UniversalPolydiscs.AdmissibleSub
 section
 variable {j : ℕ} {Q : Type u} [NormedField Q] [IsUltrametricDist Q] [CompleteSpace Q]
 
+omit [IsUltrametricDist Q] [CompleteSpace Q] in
 lemma constantCoeff_eq_zero_of_admissible_zero {V : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q} (h : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst 0 V) (m : Fin j) : constantCoeff (V m) = 0 :=
   norm_le_zero_iff.1 (h m).2
 
+omit [IsUltrametricDist Q] [CompleteSpace Q] in
 lemma admissible_of_admissible_zero {ρ : ℝ} (hρ0 : 0 ≤ ρ) {V : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q} (h : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst 0 V) : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst ρ V :=
   fun m => ⟨(h m).1, (h m).2.trans hρ0⟩
 

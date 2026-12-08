@@ -38,7 +38,7 @@ lemma reduction_linearCombination_expansion {d : ℕ} (x : Fin d → P) (hx : �
 def unitBallReductions (S : RestrictedExpansionData k P η M m) : Set (MvPolynomial (Fin m) (Desingularization.NonarchimedeanAnalysis.NormResidueField P)) :=
   {q | ∃ ρ : S.CoeffFieldCombination, ‖ρ.value‖ ≤ 1 ∧ reduction ρ.expansion = q}
 
-omit hA in
+omit hA [CompleteSpace P] in
 lemma one_mem_unitBallReductions : (1 : MvPolynomial (Fin m) (Desingularization.NonarchimedeanAnalysis.NormResidueField P)) ∈ unitBallReductions S := by
   refine ⟨CoeffFieldCombination.one S, by rw [CoeffFieldCombination.one_value, norm_one], ?_⟩
   rw [CoeffFieldCombination.one_expansion, show (1 : MvPowerSeries (Fin m) P) = C 1 from rfl, reduction_C, residue_one, map_one]

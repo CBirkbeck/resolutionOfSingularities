@@ -146,6 +146,7 @@ end
 section
 variable {Q : Type u} [NormedField Q] [IsUltrametricDist Q]
 
+omit [IsUltrametricDist Q] in
 theorem exists_integral_matrix_of_matrixDistLe (g : Q ≃+* Q) (hg : ∀ a, ‖g a‖ = ‖a‖) {M : ℕ} (B : Matrix (Fin M) (Fin M) Q)
     (hB : B.det ≠ 0) (hW : UnipotentFrames.MatrixDistLe B (B.map g.symm) 1) :
     (∃ U : Matrix (Fin M) (Fin M) Q, (∀ a b, ‖U a b‖ ≤ 1) ∧ ∀ a l, g (B a l) = ∑ b, U a b * B b l) ∧

@@ -29,6 +29,7 @@ theorem adjoinTuple_adjoinTuple_parameter_eq_sup (Y : PushedValuation X) {m : �
     · exact (le_sup_left : adjoinTuple K ![Y.u] ≤ adjoinTuple (adjoinTuple K ![Y.u]) b) (parameter_mem_adjoinTuple Y)
     · exact mem_adjoinTuple _ b i
 
+omit [IsUltrametricDist Ω] in
 theorem map_comap_val_of_forall_mem {L : IntermediateField k Ω} {B : Subalgebra k Ω} (hB : ∀ x ∈ B, x ∈ L) :
     (B.comap L.val).map L.val = B := by
   ext x

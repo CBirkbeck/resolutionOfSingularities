@@ -58,6 +58,7 @@ end
 section
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 lemma exists_pullback_eq_spanIn_singleton_of_mem_quotientOpen (hB : SubalgebraSpecProperties k) (hI : IdealSheafProperties k) (hN : NormalizedBlowupProperties k) {A : LocalizedFrame k} {N M : ℕ} {a b : IdealSheaf k A.K}
     (hs : IsCoherentIdeal A.space (quotientCenterIdeal A N M a b)) {R₀ : Subalgebra k A.K} (hR₀ : R₀ ∈ quotientOpen A N M a b) :
     ∃ f₀ g₀ : A.K, f₀ ≠ 0 ∧ g₀ ≠ 0 ∧ pullback A.space a R₀ = spanIn R₀ {f₀} ∧ pullback A.space b R₀ = spanIn R₀ {g₀} := by

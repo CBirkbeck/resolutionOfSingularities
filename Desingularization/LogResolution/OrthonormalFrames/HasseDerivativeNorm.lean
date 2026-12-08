@@ -8,6 +8,7 @@ open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.Non
 variable {F Q : Type u} [NormedField F] [IsUltrametricDist F] [NormedField Q] [IsUltrametricDist Q]
   {σ : Type} [Fintype σ]
 
+omit [IsUltrametricDist Q] [Fintype σ] in
 lemma apply_sum_smul_eq_sum_map_mul (Z : {f : MvPowerSeries σ F // Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f} → Q)
     (hadd : ∀ f g h, h.1 = f.1 + g.1 → Z h = Z f + Z g)
     (hmul : ∀ f g h, h.1 = f.1 * g.1 → Z h = Z f * Z g)

@@ -26,6 +26,7 @@ theorem residueFun_eq_div (x : localizationAtResidueKernel η T ρ T₁ hT) (a b
   have := hx'.symm.trans hx
   rwa [div_eq_div_iff (evalAtT_ne_zero_of_residueEvalAtT_ne_zero η T ρ T₁ hT hb') (evalAtT_ne_zero_of_residueEvalAtT_ne_zero η T ρ T₁ hT hb)] at this
 
+omit [Algebra Λ L₁] [IsScalarTower Λ L L₁] in
 theorem residueEvalAtT_one_ne_zero : residueEvalAtT η ρ T₁ 1 ≠ 0 := by rw [map_one]; exact one_ne_zero
 
 noncomputable def residueAlgHom : localizationAtResidueKernel η T ρ T₁ hT →ₐ[Λ] L₁ where

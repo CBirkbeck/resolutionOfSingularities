@@ -34,6 +34,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   rw [UntiltFieldNorm.seminorm_eq_of_untiltFieldNorm_sub_lt (Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartDistanceProperties.untiltFieldIsValued Vp) (Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartDistanceProperties.untiltNormIsValuation Vp) _ hPb,
     UntiltFieldNorm.seminorm_eq_of_untiltFieldNorm_sub_lt (Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartDistanceProperties.untiltFieldIsValued Vp) (Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartDistanceProperties.untiltNormIsValuation Vp) _ hQb]
 
+omit [FaithfulSMul Λ K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.LogBlowupTower.untiltIdealNorm_eq_of_isPrincipalAt_of_dominates (F : EquivariantBoundaryVariety Λ K j) {V W : PointSpace Λ K} {J : IdealSheaf Λ K} (hWm : F.IsBlowupModel W) (hVW : IsOpenSubspace V W)
     (hVv : IsNormalVariety V) (hJQ : F.IsAdmissibleIdeal V J) {P Q : UntiltPoint Vp Λ K tb} {R R0 : Subalgebra Λ K} (hR0 : R0 ∈ V)
     (hd : Dominates R R0) (hsg : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.HasSameGeometricCenter P Q R)

@@ -31,6 +31,7 @@ def ResidueRelationsLift (K' : Subfield P) (x : Fin M → P) : Prop :=
     ‖MvPolynomial.eval₂ K'.subtype x G‖ < 1 → ∃ (r : ℕ) (Rs Hs : Fin r → MvPolynomial (Fin M) K'),
       (∀ s, MvPolynomial.eval₂ K'.subtype x (Rs s) = 0) ∧ ∀ I, ‖(G - ∑ s, Hs s * Rs s).coeff I‖ < 1
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma norm_subtype_le (c : K') : ‖(K'.subtype c)‖ ≤ ‖c‖ := le_rfl
 
 lemma exists_kernel_series_norm_coeff_le_lt_one (hx : ∀ a, ‖x a‖ ≤ 1) (hφ : ∀ c, ‖φ c‖ ≤ ‖c‖) (hz : ∀ a, ‖z a‖ ≤ 1)

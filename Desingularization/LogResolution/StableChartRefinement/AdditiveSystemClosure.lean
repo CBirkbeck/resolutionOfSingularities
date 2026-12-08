@@ -22,6 +22,7 @@ variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : 
 
 variable [CompleteSpace Ω]
 
+omit [CompleteSpace Ω] in
 theorem mem_closure_of_mem_henselizationOver {L : IntermediateField k Ω} {z : Ω} (hz : z ∈ Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.henselizationOver κg (normValuation Ω) L) :
     z ∈ closure (L : Set Ω) := LocalHenselization.henselizationOver_subset_closure _ L hz
 

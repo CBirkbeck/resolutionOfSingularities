@@ -14,6 +14,7 @@ section
 variable {k : Type u} [Field k] {Ω : Type u} [Field Ω] [Algebra k Ω] [IsAlgClosed Ω]
   {w : Valuation Ω ℝ≥0}
 
+omit [IsAlgClosed Ω] in
 theorem restr_apply (L : IntermediateField k Ω) (x : L) : Desingularization.restrict w L x = w (x : Ω) := rfl
 
 set_option maxHeartbeats 800000 in

@@ -35,9 +35,11 @@ open Desingularization.LogResolution.ExistenceOfResolution.Denominators Desingul
 
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 
+omit [CharP O p] [PerfectRing O p] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.BallPointReading.UntiltPointOfRingHom.constantCoeff_teichmuller (c : O) : WittVector.constantCoeff (WittVector.teichmuller p c) = c := by
   simp [WittVector.constantCoeff_apply, WittVector.teichmuller_coeff_zero]
 
+omit [PerfectRing O p] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.BallPointReading.UntiltPointOfRingHom.constantCoeff_p : WittVector.constantCoeff ((p : WittVector p O)) = 0 := by
   rw [map_natCast]
   exact CharP.cast_eq_zero O p
@@ -65,6 +67,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.BallPointReading.UntiltPointOfRingHom.isUnit_of_v_eq_one {Vp : PerfectCompleteValuation p O} {u : O} (hu : Vp.v u = 1) : IsUnit u :=
   isUnit_of_dvd_one (Vp.dvd_of_le 1 u (by rw [hu, Vp.v.map_one]))
 
+omit [CharP O p] [PerfectRing O p] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.BallPointReading.UntiltPointOfRingHom.apply_C {n : ℕ} (ψ : MvPowerSeries (Fin n) (WittVector p O) →ₐ[WittVector p O] WittVector p O)
     (x : WittVector p O) : ψ (MvPowerSeries.C x) = x := by
   simpa [MvPowerSeries.algebraMap_apply] using ψ.commutes x

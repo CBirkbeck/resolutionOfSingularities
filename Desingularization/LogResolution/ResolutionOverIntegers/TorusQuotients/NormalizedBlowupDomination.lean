@@ -8,6 +8,7 @@ theorem isChartPoint_of_mem (hV : VarietyProperties Λ) {W : PointSpace Λ K} (h
   obtain ⟨A, hA, hRA, -⟩ := hV.pt hW hR
   exact ⟨A, hA, hRA⟩
 
+omit [FaithfulSMul Λ K] in
 theorem dominates_trans {A B C : Subalgebra Λ K} (h1 : Dominates A B) (h2 : Dominates B C) : Dominates A C :=
   ⟨le_trans h2.1 h1.1, fun _ hx => h1.2 (h2.2 hx)⟩
 

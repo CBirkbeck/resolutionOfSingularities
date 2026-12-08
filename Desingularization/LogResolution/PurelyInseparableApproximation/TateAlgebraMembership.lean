@@ -11,10 +11,12 @@ section
 variable {E : Type u} [NormedField E] [IsUltrametricDist E] [CompleteSpace E] {K' : Subfield E}
   {m : ℕ} {w : Fin m → E}
 
+omit [IsUltrametricDist E] [CompleteSpace E] in
 lemma nonneg_of_memTateAlgebra {ρ : ℝ} {y : E} (h : MemTateAlgebra K' w ρ y) : 0 ≤ ρ := by
   obtain ⟨c, -, hc, -⟩ := h
   exact (norm_nonneg _).trans (hc 0).2
 
+omit [IsUltrametricDist E] [CompleteSpace E] in
 lemma memTateAlgebra_mono {ρ ρ' : ℝ} {y : E} (h : MemTateAlgebra K' w ρ y) (hρ : ρ ≤ ρ') : MemTateAlgebra K' w ρ' y := by
   obtain ⟨c, hr, hc, he⟩ := h
   exact ⟨c, hr, fun I => ⟨(hc I).1, (hc I).2.trans hρ⟩, he⟩
@@ -93,7 +95,7 @@ lemma norm_le_of_memTateAlgebra {ρ : ℝ} {y : E} (h : MemTateAlgebra K' w ρ y
   obtain ⟨c, hr, hc, rfl⟩ := h
   exact (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_evalTsum_le_supNorm hw c (hasBoundedCoeffs_of_isRestricted hr)).trans (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le h0 fun I => (hc I).2)
 
-omit hw in
+omit hw [IsUltrametricDist E] [CompleteSpace E] in
 lemma monomialEval_mem (S : Subring E) (hwS : ∀ i, w i ∈ S) (I : Fin m →₀ ℕ) : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval w I ∈ S := by
   unfold Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval Finsupp.prod
   exact S.prod_mem fun i _ => S.pow_mem (hwS i) _

@@ -9,6 +9,7 @@ section
 variable {Λ K : Type u} [CommRing Λ] [Field K] [Algebra Λ K] {mm : ℕ} {tt : Fin mm → Λ}
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p] {Vp : PerfectCompleteValuation p O}
 
+omit [CharP O p] [PerfectRing O p] in
 lemma constantCoeff_teichmuller (c : O) : WittVector.constantCoeff (WittVector.teichmuller p c) = c :=
   WittVector.teichmuller_coeff_zero p c
 

@@ -17,6 +17,7 @@ theorem gaussNorm_mul (h : DivisionHypotheses v θ ρ A W) {r : ℝ≥0} (hr0 : 
   exact gaussNorm_mul_of_convergesOnClosedBall ((h.conv a ha).mono hr) ((h.conv b hb).mono hr)
     (by rw [← map_mul]; exact (h.conv _ (A.mul_mem ha hb)).mono hr) hr0
 
+omit [CompleteSpace F] in
 theorem exists_nnnorm_sub_mul_sub_le_and_gaussNorm_le (hσ0 : ∀ x, ‖σ0 x‖₊ = v x) (O : IsResidueLift h σ0 ρ' jH) (g : A) {δ : ℝ≥0} (hδ : 0 < δ) :
     ∃ x : A, ‖σ0 ((g : K) - W * x) - jH (Ideal.Quotient.mk (residueZeroIdeal h) g)‖₊ ≤ δ ∧
       Desingularization.SemistableReduction.AlgClosedValuedFields.gaussNorm v θ ρ' (W * x) ≤ Desingularization.SemistableReduction.AlgClosedValuedFields.gaussNorm v θ ρ' g := by

@@ -25,11 +25,14 @@ lemma norm_sum_mul_le {ι : Type*} (s : Finset ι) (g : ι → H) {c θ : ℝ} (
 
 variable {w : τ → ℝ}
 
+omit [DecidableEq τ] in
 lemma monomialWeight_zero : monomialWeight w (0 : τ →₀ ℕ) = 1 := by simp [monomialWeight]
 
+omit [DecidableEq τ] in
 lemma monomialWeight_single (i : τ) (n : ℕ) : monomialWeight w (Finsupp.single i n) = w i ^ n := by
   unfold monomialWeight; rw [Finsupp.prod_single_index (by simp)]
 
+omit [DecidableEq τ] [IsUltrametricDist H] in
 lemma weightedCoeffBounded_zero {θ : ℝ} (hθ : 0 ≤ θ) : WeightedCoeffBounded w (0 : MvPowerSeries τ H) θ := fun e => by simp [hθ]
 
 lemma weightedCoeffBounded_add (hw : ∀ i, 0 ≤ w i) {f g : MvPowerSeries τ H} {θ : ℝ} (hf : WeightedCoeffBounded w f θ) (hg : WeightedCoeffBounded w g θ) :
@@ -56,6 +59,7 @@ lemma weightedCoeffBounded_mul (hw : ∀ i, 0 ≤ w i) {f g : MvPowerSeries τ H
       = (‖coeff q.1 f‖ * monomialWeight w q.1) * (‖coeff q.2 g‖ * monomialWeight w q.2) := by ring
     _ ≤ a * b := mul_le_mul (hf q.1) (hg q.2) (mul_nonneg (norm_nonneg _) (monomialWeight_nonneg hw _)) ha
 
+omit [IsUltrametricDist H] in
 lemma weightedCoeffBounded_one : WeightedCoeffBounded w (1 : MvPowerSeries τ H) 1 := fun e => by
   rw [coeff_one]
   split_ifs with h
@@ -85,18 +89,21 @@ lemma weightedCoeffBounded_monomialPow {σ : Type} [DecidableEq σ] (hw : ∀ i,
   rw [e1]
   exact weightedCoeffBounded_prod hw _ _ _ (fun i => pow_nonneg hθ _) fun i _ => weightedCoeffBounded_pow hw (hz i) hθ _
 
+omit [IsUltrametricDist H] in
 lemma weightedCoeffBounded_C_mul_X (hw : ∀ i, 0 ≤ w i) (c : H) (i : τ) : WeightedCoeffBounded w (C c * X i : MvPowerSeries τ H) (‖c‖ * w i) := fun e => by
   rw [coeff_C_mul, coeff_X]
   split_ifs with h
   · subst h; rw [mul_one, monomialWeight_single, pow_one]
   · rw [mul_zero, norm_zero, zero_mul]; exact mul_nonneg (norm_nonneg _) (hw i)
 
+omit [IsUltrametricDist H] in
 lemma weightedCoeffBounded_X (hw : ∀ i, 0 ≤ w i) (i : τ) : WeightedCoeffBounded w (X i : MvPowerSeries τ H) (w i) := fun e => by
   rw [coeff_X]
   split_ifs with h
   · subst h; rw [norm_one, one_mul, monomialWeight_single, pow_one]
   · rw [norm_zero, zero_mul]; exact hw i
 
+omit [DecidableEq τ] [IsUltrametricDist H] in
 lemma weightedCoeffBounded_mono {f : MvPowerSeries τ H} {a b : ℝ} (h : WeightedCoeffBounded w f a) (hab : a ≤ b) : WeightedCoeffBounded w f b :=
   fun e => (h e).trans hab
 
@@ -106,6 +113,7 @@ section
 variable {σ τ : Type} [Fintype σ] [DecidableEq σ] [DecidableEq τ] {H : Type u} [NormedField H]
   [IsUltrametricDist H]
 
+omit [Fintype σ] [DecidableEq σ] [DecidableEq τ] [IsUltrametricDist H] in
 lemma prod_pow_eq_monomialPow (Z : σ → MvPowerSeries τ H) (d : σ →₀ ℕ) : (d.prod fun s e => Z s ^ e) = monomialPow Z d := rfl
 
 lemma norm_coeff_subst_mul_monomialWeight_le (Z : σ → MvPowerSeries τ H) (hZ : HasSubst Z) {w : τ → ℝ} (hw : ∀ i, 0 ≤ w i)
@@ -123,6 +131,7 @@ lemma norm_coeff_subst_mul_monomialWeight_le (Z : σ → MvPowerSeries τ H) (hZ
       _ = θ ^ d.degree := one_mul _
       _ ≤ θ ^ e.degree := pow_le_pow_of_le_one hθ0 hθ1 hdeg
 
+omit [Fintype σ] [DecidableEq τ] [IsUltrametricDist H] in
 lemma coeff_zero_monomialPow (Z : σ → MvPowerSeries τ H) (hZ0 : ∀ s, constantCoeff (Z s) = 0) (d : σ →₀ ℕ) :
     coeff 0 (monomialPow Z d) = if d = 0 then 1 else 0 := by
   split_ifs with hd
@@ -167,6 +176,7 @@ lemma taylorMap_spec : (∀ i, taylorMap F (Sum.elim F.s0 F.ss i) =
   (Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.PBasisComponents.existsUniqueTaylorMap p κ (Sum.elim F.s0 F.ss)
     ((Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.isPBasis_iff_isPBasis p _).1 F.pbst)).exists.choose_spec
 
+omit [IsUltrametricDist M1] in
 lemma map_taylorMap_pBasis (al' : κ →+* M1) (i : Fin F.e0 ⊕ Fin F.e'') :
     MvPowerSeries.map al' (taylorMap F (Sum.elim F.s0 F.ss i)) = C (al' (Sum.elim F.s0 F.ss i)) + X i := by
   rw [(taylorMap_spec F).1 i, map_add, MvPowerSeries.map_X, MvPowerSeries.algebraMap_apply,
@@ -175,12 +185,14 @@ lemma map_taylorMap_pBasis (al' : κ →+* M1) (i : Fin F.e0 ⊕ Fin F.e'') :
 noncomputable def shiftPoint (ze' : Fin F.e'' → Fin F.m → M1) : Fin F.e0 ⊕ Fin F.e'' → M1 :=
   Sum.elim 0 (fun b => ze' b ⟨0, F.m_pos⟩)
 
+omit [CharP E p] [IsUltrametricDist M1] in
 lemma norm_shiftPoint_le {ze' : Fin F.e'' → Fin F.m → M1} {ρ' : ℝ} (hρ0 : 0 ≤ ρ') (hze : ∀ b l, ‖ze' b l‖ ≤ ρ')
     (s : Fin F.e0 ⊕ Fin F.e'') : ‖shiftPoint F ze' s‖ ≤ ρ' := by
   rcases s with i | b
   · simp [shiftPoint, hρ0]
   · exact hze b _
 
+omit [IsUltrametricDist M1] in
 lemma hasBoundedCoeffs_map_taylorMap (al' : κ →+* M1) (hal : ∀ c, ‖al' c‖ ≤ 1) (c : κ) :
     Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (MvPowerSeries.map al' (taylorMap F c)) :=
   Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_of_norm_coeff_le (C := 1) fun I => by rw [coeff_map]; exact hal _
@@ -237,6 +249,7 @@ noncomputable def substFamily (ze' : Fin F.e'' → Fin F.m → M1) :
 
 variable (ze' : Fin F.e'' → Fin F.m → M1)
 
+omit [IsUltrametricDist M1] in
 lemma constantCoeff_yPart (j : Fin F.m ⊕ Fin F.M1) : constantCoeff (yPart (M1 := M1) F j) = 0 := by
   rcases j with l | r <;> simp [yPart]
 
@@ -277,6 +290,7 @@ lemma weightedCoeffBounded_substFamily {w : Fin F.m ⊕ Fin F.M1 → ℝ} (hw : 
 
 variable {F}
 
+omit [IsUltrametricDist M1] in
 lemma vecMul_single_zero_eq (Bm : Matrix (Fin F.m) (Fin F.m) M1) (htri : ∀ a l, a < l → Bm a l = 0)
     (h00 : Bm ⟨0, F.m_pos⟩ ⟨0, F.m_pos⟩ = 1) :
     Matrix.vecMul (Pi.single ⟨0, F.m_pos⟩ 1 : Fin F.m → M1) Bm = Pi.single ⟨0, F.m_pos⟩ 1 := by
@@ -293,6 +307,7 @@ lemma vecMul_single_zero_inv_eq (Bm : Matrix (Fin F.m) (Fin F.m) M1) (hdet : IsU
   conv_lhs => rw [← vecMul_single_zero_eq Bm htri h00]
   rw [Matrix.vecMul_vecMul, Matrix.mul_nonsing_inv _ hdet, Matrix.vecMul_one]
 
+omit [IsUltrametricDist M1] in
 lemma vecMul_single_one_apply (Bm : Matrix (Fin F.m) (Fin F.m) M1) (l l' : Fin F.m) :
     Matrix.vecMul (Pi.single l 1 : Fin F.m → M1) Bm l' = Bm l l' := by
   simp [Matrix.vecMul, dotProduct, Pi.single_apply]
@@ -440,6 +455,7 @@ section
 variable {p : ℕ} [hp : Fact p.Prime] {E κ M1 : Type u} [NormedField E] [IsUltrametricDist E] [CharP E p]
   [Field κ] [NormedField M1] [IsUltrametricDist M1] [CompleteSpace M1] (F : FrobeniusFiniteFrame p E κ)
 
+omit [IsUltrametricDist M1] [CompleteSpace M1] in
 lemma isUnit_det_of_lowerTriangular {m : ℕ} (Bm : Matrix (Fin m) (Fin m) M1) (htri : ∀ a l, a < l → Bm a l = 0)
     (hd : ∀ a, Bm a a ≠ 0) : IsUnit Bm.det := by
   rw [isUnit_iff_ne_zero, Matrix.det_of_isLowerTriangular Bm (fun i j h => htri i j (OrderDual.toDual_lt_toDual.mp h))]

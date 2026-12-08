@@ -7,6 +7,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable {kb : Type u} [Field kb] [Desingularization.LogResolution.FFiniteCharPos kb]
 
+omit [Desingularization.LogResolution.FFiniteCharPos kb] in
 theorem hasCenter_of_dominates {K : Type u} [Field K] [Algebra kb K] {w : SeminormPoint kb K} {R S : Subalgebra kb K}
     (c : w.HasCenterOn S) (d : Dominates S R) : w.HasCenterOn R := by
   refine ⟨d.1.trans c.1, fun f hf => ⟨(c.2 f (d.1 hf)).1, ⟨fun h hu => ?_, fun h => ?_⟩⟩⟩

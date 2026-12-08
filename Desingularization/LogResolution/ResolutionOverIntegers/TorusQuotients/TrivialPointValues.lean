@@ -43,6 +43,7 @@ theorem algebraMap_mem_spanIn_pow_of_mem_span_pow {R₀ : Subalgebra k K} {Q : S
     · rw [map_add]
       exact Submodule.add_mem _ hy hz
 
+omit [Algebra k K] [IsScalarTower k K K'] in
 theorem mul_mem_spanIn_image {Q : Subalgebra k K'} {S₁ S₂ S₃ : Set K} (h : ∀ a ∈ S₁, ∀ b ∈ S₂, a * b ∈ S₃) {x y : K'}
     (hx : x ∈ spanIn Q (algebraMap K K' '' S₁)) (hy : y ∈ spanIn Q (algebraMap K K' '' S₂)) :
     x * y ∈ spanIn Q (algebraMap K K' '' S₃) := by

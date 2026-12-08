@@ -20,6 +20,7 @@ def MonomialNotNonUnitAtOtherFacets : Prop :=
     (∏ j : Fin b, ((e (Fin.natAdd r₁ j) : Kˣ) : K)) ∈ nonUnitsIn O →
     unitMonomial (fun i => e (Fin.castAdd b i)) β₁ ∉ nonUnitsIn O
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] in
 theorem chartRestrictsToSubBoundaryOfCentredNonunit_of_monomialNotNonUnitAtOtherFacets (h : MonomialNotNonUnitAtOtherFacets.{u} p) : ChartRestrictsToSubBoundaryOfCentredNonunit.{u} p := by
   intro K _ _ _ π m D S A r₁ b Q Q₁ e α₁ β₁ hQ T hB hR hcomp hspec hdisj hrest
   have : IsNoetherianRing (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) := Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.isNoetherianRing p

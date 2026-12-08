@@ -21,6 +21,7 @@ lemma exists_evalPoint_eq_of_isArtinSchreierTower (hT : TowerProperties.{u} p) (
   refine ⟨x, hx, funext fun m => ?_⟩
   simpa [map_id, evalPoint] using hx2 m
 
+omit [CompleteSpace Q] in
 lemma inOpenUnitPolydisc_single_add (a : Fin j) {π : Q} (hπ : ‖π‖ < 1) {b : Fin j → Q} (hb : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc b) :
     Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc fun m => (Pi.single a π : Fin j → Q) m + b m := fun m => by
   refine (IsUltrametricDist.norm_add_le_max _ _).trans_lt (max_lt ?_ (hb m))

@@ -34,6 +34,7 @@ theorem gaussBound_mul {Λ : ℝ} (hΛ : 0 ≤ Λ) {f g : PowerSeries P} {A B : 
     · exact (le_div_iff₀ hpos).1 h
   · rw [h, mul_zero]; positivity
 
+omit [IsUltrametricDist P] in
 theorem gaussBound_one {Λ : ℝ} : GaussBound Λ (1 : PowerSeries P) 1 := by
   intro m
   rw [PowerSeries.coeff_one]
@@ -57,6 +58,7 @@ theorem gaussBound_prod {Λ : ℝ} (hΛ : 0 ≤ Λ) {ι : Type*} (s : Finset ι)
     rw [Finset.prod_insert ha, Finset.prod_insert ha]
     exact gaussBound_mul hΛ (hA a) (Finset.prod_nonneg fun i _ => hA i) (hf a) ih
 
+omit [IsUltrametricDist P] in
 theorem gaussBound_mono {Λ : ℝ} {f : PowerSeries P} {A B : ℝ} (hf : GaussBound Λ f A) (h : A ≤ B) : GaussBound Λ f B :=
   fun m => (hf m).trans h
 

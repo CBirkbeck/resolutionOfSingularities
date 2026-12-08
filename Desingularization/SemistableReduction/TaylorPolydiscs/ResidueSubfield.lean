@@ -50,6 +50,7 @@ lemma residue_eq_isLocalRing_residue {x : P} (h : ‖x‖ ≤ 1) : residue x = I
 lemma norm_add_le_one {x y : P} (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1) : ‖x + y‖ ≤ 1 :=
   (IsUltrametricDist.norm_add_le_max _ _).trans (max_le hx hy)
 
+omit [IsUltrametricDist P] in
 lemma norm_mul_le_one {x y : P} (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1) : ‖x * y‖ ≤ 1 := by
   rw [norm_mul]; exact mul_le_one₀ hx (norm_nonneg _) hy
 

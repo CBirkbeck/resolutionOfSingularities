@@ -129,6 +129,7 @@ lemma hasCoeffNormLeOne_aeval {m : ℕ} {y : Fin m → MvPowerSeries σ F} (hy :
     · simp
   exact hasCoeffNormLeOne_mul h1 (hasCoeffNormLeOne_prod _ _ fun l => hasCoeffNormLeOne_pow (hy l) _) J
 
+omit [IsUltrametricDist F] in
 lemma exists_norm_coeff_eq_one {m : ℕ} {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m F} (hR : Desingularization.NonarchimedeanAnalysis.IsRestricted f) (hI : HasCoeffNormLeOne f)
     (h1 : 1 ≤ Desingularization.NonarchimedeanAnalysis.supNorm f) : ∃ J, ‖coeff J f‖ = 1 := by
   classical

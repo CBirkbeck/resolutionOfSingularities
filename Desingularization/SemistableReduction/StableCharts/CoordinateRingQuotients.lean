@@ -107,6 +107,7 @@ noncomputable def seriesQuotient (A : FormalFlow L) (P : L →ₐ[k] Ω) (x : Ω
 
 variable {A : FormalFlow L} {z' : L} [CompleteSpace Ω]
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 theorem coe_ne_zero {f : L} (h : f ≠ 0) : (f : Ω) ≠ 0 := fun h0 => h (Subtype.ext h0)
 
 theorem seriesQuotient_eq_div (H : RadiusHypotheses A z') {P : L →ₐ[k] Ω} (hP : IsOverValuation (normValuation Ω) P) {x : Ω} (hx : ‖x‖ ≤ ‖(z' : Ω)‖)

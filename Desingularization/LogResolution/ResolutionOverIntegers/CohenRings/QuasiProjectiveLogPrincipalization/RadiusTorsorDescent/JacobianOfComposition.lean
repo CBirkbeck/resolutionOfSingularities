@@ -9,6 +9,7 @@ universe u w w' w''
 
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 
+omit [CharP O p] [PerfectRing O p] in
 theorem jacobianDet_rfl {n : ℕ} (E : Fin n → MvPowerSeries (Fin n) (WittVector p O)) :
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.StablePrincipalization.jacobianDet rfl E = jacobianDet E := by
   unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.StablePrincipalization.jacobianDet jacobianDet
@@ -23,6 +24,7 @@ theorem jacobianDet_subst {n n' n'' : ℕ} (h : n = n') (h' : n' = n'')
   rw [jacobianDet_rfl, jacobianDet_rfl, jacobianDet_rfl]
   exact jacDetSubstEqMul _ E Θ hE hΘ
 
+omit [CharP O p] [PerfectRing O p] in
 theorem subst_algebraMap_add_mul {σ τ : Type} [Finite σ] {E : σ → MvPowerSeries τ (WittVector p O)} (hE : ∀ i, constantCoeff (E i) = 0)
     (a b : WittVector p O) (f : MvPowerSeries σ (WittVector p O)) :
     subst E (algebraMap _ _ a + algebraMap _ _ b * f) = algebraMap _ _ a + algebraMap _ _ b * subst E f := by
@@ -31,6 +33,7 @@ theorem subst_algebraMap_add_mul {σ τ : Type} [Finite σ] {E : σ → MvPowerS
 
 variable {n n' n'' : ℕ} {S : Type w} {S' : Type w'} {S'' : Type w''} [CommRing S] [CommRing S'] [CommRing S'']
 
+omit [Fact (Nat.Prime p)] in
 theorem map_coord_pow_eq_prod_mul_unit_pow {C' : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n' S'} {C'' : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n'' S''} (M : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.LogLift p C' C'')
     (l : Fin n') (e : ℕ) (he : e ≠ 0 → l ∈ C'.xs) :
     M.Φ (C'.coord l) ^ e = (∏ m, C''.coord m ^ (e * M.a l m)) * M.u l ^ e := by
@@ -80,6 +83,7 @@ variable {Λ K : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [FaithfulSMul Λ
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 variable (Vp : PerfectCompleteValuation p O) {m : ℕ} (t : Fin m → Λ) {j : ℕ} (F : EquivariantBoundaryVariety Λ K j)
 
+omit [FaithfulSMul Λ K] in
 theorem jacobianNorm_comp : JacobianNormMulOfLogLiftComp Vp t F := by
   intro _hAC U U' U'' c c' c'' h h' L M _hA _hL _hA' _hM
   refine ⟨JacobianComposition.comp L M, rfl, ?_⟩

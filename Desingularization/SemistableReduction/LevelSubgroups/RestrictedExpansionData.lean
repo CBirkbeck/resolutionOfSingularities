@@ -96,6 +96,7 @@ lemma near_evalAt_expansion_of_mem_openPolydisc {z : Fin m → P} (hz : ∀ l, �
 lemma exists_movesResiduePoint_of_mem_openPolydisc {z : Fin m → P} (hz : ∀ l, ‖z l‖ < 1) : ∃ δ ∈ S.Γ, MovesResiduePoint η S.ex S.K' δ 0 z :=
   S.cls1 z (fun l => (hz l).le) (S.near_evalAt_expansion_of_mem_openPolydisc hz)
 
+omit [CompleteSpace P] in
 lemma sum_automorphism_mul_eq {δ : S.AA ≃+* S.AA} (hδ : δ ∈ S.Γ) {r : ℕ} (c : Fin r → S.AA) (h : Fin r → M) :
     ∑ s, (δ (c s) : P) * η (h s) = (δ (∑ s, c s * ⟨η (h s), S.hL _⟩) : P) := by
   rw [map_sum]

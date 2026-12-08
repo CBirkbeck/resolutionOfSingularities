@@ -51,6 +51,7 @@ noncomputable def derivationCoeff (hD : DualDerivationsExistUnique k Ω (normVal
     {d : C.CoordinateIndex → Derivation k K Ω} (hd : C.IsDualDerivations d) (l : C.CoordinateIndex) (f : K) : K :=
   ⟨d l f, ((hD K C).2 d hd).2.2.1 l f⟩ / nuInField C l
 
+omit [Fact (Nat.Prime (ringExpChar Ω))] [CharP Ω (ringExpChar Ω)] in
 theorem coe_derivationCoeff (hD : DualDerivationsExistUnique k Ω (normValuation Ω)) {K : IntermediateField k Ω} (C : ValuationChart (normValuation Ω) K)
     {d : C.CoordinateIndex → Derivation k K Ω} (hd : C.IsDualDerivations d) (l : C.CoordinateIndex) (f : K) :
     ((derivationCoeff hD C hd l f : K) : Ω) = d l f / C.logNormalizer l := rfl

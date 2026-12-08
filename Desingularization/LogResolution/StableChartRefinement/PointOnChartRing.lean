@@ -81,6 +81,7 @@ variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : 
   {ℓA : Fin nA → ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTower p K a FF ℓA}
 variable [Desingularization.LogResolution.IsPerfectPrimeField k]
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem norm_embedding_sub_lt_one [CompleteSpace Ω] (Y : PushedValuationWithFamilies X) (b : centerSubring X.C₃) (f : adjoinTuple K ![Y.u])
     (hf : (f : Ω) = ((b : K) : Ω)) : ‖Y.Q f - f‖ < 1 := by
   have hb4 : ((b : K) : Ω) ∈ X.C₄.R := X.h₄.le.1.1 b.2
@@ -98,9 +99,11 @@ theorem norm_embedding_sub_lt_one [CompleteSpace Ω] (Y : PushedValuationWithFam
   rw [Y.Q_eq b f hf, hf]
   exact h
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem mem_adjoinTuple_gaussVariable_of_mem_secondChart (Y : PushedValuationWithFamilies X) {f : Ω} (hf : f ∈ X.C₂.R) : f ∈ adjoinTuple K ![Y.u] :=
   (le_sup_left : K ≤ adjoinTuple K ![Y.u]) (MonomialElements.mem_of_mem_centerRing X.C₂ hf)
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem mem_thirdChart_of_mem_secondChart {f : Ω} (hf : f ∈ X.C₂.R) : f ∈ X.C₃.R := (X.h₃ true).le.1.1 hf
 
 noncomputable def pointOnChartRing (Y : PushedValuationWithFamilies X) : X.C₂.R →ₐ[k] Ω where

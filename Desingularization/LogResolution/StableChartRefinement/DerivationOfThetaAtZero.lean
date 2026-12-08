@@ -12,6 +12,7 @@ variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : 
 
 noncomputable abbrev closureSubring (K : IntermediateField k Ω) : Subring Ω := K.toSubfield.topologicalClosure.toSubring
 
+omit [CompleteSpace Ω] in
 theorem fourthScale_mem_adjoinParameters (Y : PushedValuation X) : ((X.ν₄ : K) : Ω) ∈ adjoinParameters Y := (le_sup_left : K ≤ adjoinParameters Y) (X.ν₄ : K).2
 
 theorem scaledParams_div_gaussVariable_mem_closureAdjoinParameters (Y : PushedValuation X) (i : Fin X.e) : Y.s' i / Y.u ∈ closureAdjoinParameters Y :=

@@ -12,6 +12,7 @@ variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDis
 variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : Fin n → IsometricFamily K a}
   {ℓA : Fin nA → HenselianPointAction k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTowerData p K a FF ℓA} {Y : PushedValuation X}
 
+omit [IsUltrametricDist Ω] in
 theorem adjoin_image_eq_map {L : IntermediateField k Ω} (H₀ : Finset L) (φ : L →ₐ[k] Ω) :
     Algebra.adjoin k ((fun f => φ f) '' (H₀ : Set L)) = (Algebra.adjoin k (H₀ : Set L)).map φ := by
   rw [AlgHom.map_adjoin]

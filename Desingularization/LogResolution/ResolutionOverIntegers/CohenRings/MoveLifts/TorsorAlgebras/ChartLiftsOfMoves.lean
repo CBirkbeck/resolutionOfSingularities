@@ -19,8 +19,10 @@ variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [Perfect
   {Vp : PerfectCompleteValuation p O} {Λ kb : Type u} [CommRing Λ] [IsLocalRing Λ] [Field kb] [CharP kb p] [Desingularization.LogResolution.FFiniteCharPos kb] {red : Λ →+* kb} {mt : ℕ} {t : Fin mt → Λ} {KV : Type u} [Field KV] [Algebra Λ KV] {j : ℕ} {FV : EquivariantBoundaryVariety Λ KV j}
   {TD : TiltProductData Vp Λ kb red KV t j FV} {ek : IsSurjectiveReductionWithKernel p red t}
 
+omit [IsLocalRing Λ] [CharP kb p] [Desingularization.LogResolution.FFiniteCharPos kb] in
 theorem tiltCoord_mem_weightSpace (i : Fin TD.r) : TD.tiltCoord i ∈ TD.T.Fb.G.pc (torusWeight j TD.r i) := (TD.clauses.2.2.2.2.2.2.2.2.2.2.1 i).2
 
+omit [IsLocalRing Λ] [CharP kb p] [Desingularization.LogResolution.FFiniteCharPos kb] in
 theorem weight_natAdd (i i' : Fin TD.r) : torusWeight j TD.r i (Fin.natAdd j i') = if i = i' then 1 else 0 := by
   by_cases h : i = i'
   · subst h; simp [torusWeight]
@@ -34,6 +36,7 @@ variable {K₀ : Type u} [Field K₀] [Algebra Λ K₀] [Algebra K₀ KV] [IsSca
   {X' : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.FrameOverBase F₀.toEquivariantBoundaryVariety j KV} {V : PointSpace Λ KV} {r₀ : ℕ} {KY : Type u} [Field KY] [Algebra kb KY]
   (Y : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltChartAtlas.ChartGluingConditions.LinkedChartProductData TD ek F₀ N X' V r₀ KY) (At : TranslatedCoordinateAtlas Y.FY) (lk : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltChartAtlas.ChartGluingConditions.AtlasAgreement Y At) (c : Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.PresentationChain Y.FY Y.FY.X) (pp : Desingularization.LogResolution.FFiniteRings.PDegree.CubeVariables.ResolutionPredicates.BoundaryIdealPrincipal Y.FY)
 
+omit [IsLocalRing Λ] [CharP kb p] in
 theorem hasValue_tiltCoord_iff_hasValue_coord (i : At.ι) (ζ : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltPoint Vp kb KY) (ξ : Fin (Y.L (lk.e i)).doubleChart.zc.n → O)
     (ξe : Fin (Y.L (lk.e i)).doubleChart.P.numUnmatched → O) :
     (∀ a, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.MoveBallCorrespondence.HasValue Vp ζ (Y.ib (TD.tiltCoord a)) (Sum.elim (fun l => ξ l.1) ξe ((Y.L (lk.e i)).doubleChart.P.componentLabel a))) ↔

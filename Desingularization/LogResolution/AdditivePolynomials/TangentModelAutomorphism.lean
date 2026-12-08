@@ -13,12 +13,14 @@ open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.Non
 section
 variable {k : Type u} [Field k] {P : Type u} [NormedField P] [IsUltrametricDist P] [Algebra k P] {p n : ℕ}
 
+omit [IsUltrametricDist P] in
 lemma isContractingPolydisc_bot_of_isVirtualCoordinates {L : Type u} [Field L] [Algebra k L] {η : L →ₐ[k] P} {Φ : L →ₐ[k] MvPowerSeries (Fin n) P}
     (h : Desingularization.NonarchimedeanAnalysis.IsVirtualCoordinates p η Φ) : FiberSystems.IsContractingPolydisc (⊥ : IntermediateField k L) η Φ :=
   ⟨h.const, h.contr, fun b hb => by
     obtain ⟨c, rfl⟩ := IntermediateField.mem_bot.1 hb
     rw [AlgHom.commutes, AlgHom.commutes, MvPowerSeries.algebraMap_apply]⟩
 
+omit [IsUltrametricDist P] in
 lemma map_algHom_id (f : MvPowerSeries (Fin n) P) : map ((AlgHom.id k P : P →ₐ[k] P) : P →+* P) f = f := by
   ext I; simp
 
@@ -28,6 +30,7 @@ lemma hasIntegralCoeffs_det {ι : Type} [Fintype ι] [DecidableEq ι] (M : Matri
   have : M.det = (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.integralSeries n P).subtype M'.det := by rw [RingHom.map_det]; rfl
   rw [this]; exact (M'.det).2
 
+omit [IsUltrametricDist P] in
 lemma det_linearPart_ne_zero_of_hasConstantNorm {j : ℕ} {β : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (h : Desingularization.NonarchimedeanAnalysis.Polydisc.HasConstantNorm (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian β)) :
     (Matrix.of fun a b => coeff (Finsupp.single b 1) (β a)).det ≠ 0 := by
   have h1 := h.1
@@ -45,6 +48,7 @@ section
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k] {p : ℕ} [hp : Fact p.Prime] [CharP k p]
   {K P : Type u} [Field K] [Algebra k K] [NormedField P] [IsUltrametricDist P] [Algebra k P]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_isPolydiscAutomorphism_of_model_eq (hVC : FiberSystems.VirtualCoordinatesIsFiberSystem k p) (hFH : FiberSystems.FiberSystemHomogeneous k) (η : K →ₐ[k] P) (hsm : Desingularization.LogResolution.DeckTransformations.CardLtResidueField (Set.range η))
     {n : ℕ} (t : Fin n → K) (j : ℕ) (hj : j ≤ n) (hP : Desingularization.NonarchimedeanAnalysis.IsLargeValuedField k P) (ht : IsSeparatingBasis k t)
     (S S' : TangentModelData p η t j) (hM : S'.M = S.M) :

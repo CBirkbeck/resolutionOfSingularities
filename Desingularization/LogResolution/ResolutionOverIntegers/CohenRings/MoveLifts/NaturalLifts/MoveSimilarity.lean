@@ -33,6 +33,7 @@ theorem untiltNorm_le_of_mem_span (V : PerfectCompleteValuation p O) (ξ : WittV
   | add x y _ _ hx hy => exact (hadd x y).trans (max_le hx hy)
   | smul a x _ hx => rw [smul_eq_mul, hmul]; exact (mul_le_of_le_one_left zero_le (hle1 a)).trans hx
 
+omit [CharP O p] [PerfectRing O p] in
 theorem map_sub_map_prod_pow_mem_span_coord_sub {nB : ℕ} {SB : Type w'} [CommRing SB] (CB : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p nB SB)
     (j₁ j₂ : SB →+* WittVector p O) (N : ℕ) :
     j₂ (∏ l, CB.coord l ^ (N * CB.α l)) - j₁ (∏ l, CB.coord l ^ (N * CB.α l)) ∈

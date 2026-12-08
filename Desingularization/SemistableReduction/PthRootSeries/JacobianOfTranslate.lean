@@ -9,6 +9,7 @@ open Desingularization.SemistableReduction.AlgClosedValuedFields Desingularizati
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P] {j : ℕ}
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma partialDeriv_translate (x : Fin j → P) (a b : Fin j) :
     Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst x a) = if a = b then 1 else 0 := by
   classical
@@ -37,6 +38,7 @@ lemma partialDeriv_comp_translate {x : Fin j → P} (hx : Desingularization.Nona
   · intro a _ hab; rw [partialDeriv_translate, ite_eq_right hab, mul_zero]
   · intro h; exact absurd (Finset.mem_univ b) h
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma coeff_single_one_eq_constantCoeff_partialDeriv (b : Fin j) (G : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :
     coeff (Finsupp.single b 1) G = constantCoeff (Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b G) := by
   rw [← coeff_zero_eq_constantCoeff_apply, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_formalPartialDeriv]; simp
@@ -53,6 +55,7 @@ end
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P] {j : ℕ}
 
+omit [CompleteSpace P] in
 lemma exists_bdd_jacobian_eq_det (F : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (hF : ∀ m, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (F m)) :
     ∃ D : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.boundedSeries (Fin j) P, (D : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian F ∧
       D = (Matrix.of fun a b => (⟨Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b (F a), Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_formalPartialDeriv (hF a) b⟩ : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.boundedSeries (Fin j) P)).det := by

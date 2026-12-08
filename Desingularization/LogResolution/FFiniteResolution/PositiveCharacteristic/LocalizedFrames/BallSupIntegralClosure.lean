@@ -9,6 +9,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 lemma hasCenter_of_dominates {K : Type u} [Field K] [Algebra k K] {w : SeminormPoint k K} {R y : Subalgebra k K} (hw : w.HasCenterOn R)
     (hd : Dominates R y) : w.HasCenterOn y := by
   refine ⟨hd.1.trans hw.1, fun f hf => ⟨(hw.2 f (hd.1 hf)).1, ?_⟩⟩
@@ -19,6 +20,7 @@ lemma hasCenter_of_dominates {K : Type u} [Field K] [Algebra k K] {w : SeminormP
   · intro h
     exact (hd.2 ⟨hf, h⟩).2
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 lemma isOpenIn_self {K : Type u} [Field K] [Algebra k K] {X : BirationalSpace k K} (hX : IsNormalSeparatedVariety X) : IsOpenIn X X := by
   refine ⟨le_rfl, fun R hR => ?_⟩
   obtain ⟨⟨s, -, -, hch, hXe⟩, -⟩ := hX
@@ -30,12 +32,14 @@ lemma isOpenIn_self {K : Type u} [Field K] [Algebra k K] {X : BirationalSpace k 
   rw [hXe]
   exact Set.subset_biUnion_of_mem (u := fun A => spec A) hA
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 lemma idealNorm_mulIdeal_addIdeal_powIdeal_integralClosureIdeal (L : CommutativeAlgebraHypotheses k) {A : LocalizedFrame k} {I J : IdealSheaf k A.K} (hI : A.IsStable I) (hJ : A.IsStable J) {w : A.Point} (hw : w ∈ A.F.tube A.space) :
     A.idealNorm (mulIdeal I J) w = A.idealNorm I w * A.idealNorm J w ∧ A.idealNorm (addIdeal I J) w = max (A.idealNorm I w) (A.idealNorm J w) ∧
     (∀ n, A.idealNorm (powIdeal I n) w = A.idealNorm I w ^ n) ∧ A.idealNorm (Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.integralClosureIdeal I) w = A.idealNorm I w :=
   let h := L.valuation_point.norm_ops A.F.var hI.1.1 hJ.1.1 hw.2.2
   ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 lemma ballSup_eq_idealNorm_of_isDominatedAt (C : OrderCalculus k) {A : LocalizedFrame k} {s J : IdealSheaf k A.K} (hs : A.IsStable s) (hJ : A.IsStable J) {w : A.Point} (hw : w ∈ A.F.tube A.space)
     (hsee : A.IsDominatedAt s J w) {r : ℝ} (h0 : 0 ≤ r) (h1 : r ≤ 1) : ballSup A.F s J r w = A.idealNorm J w := by
   have N := C.num A.K A.j A.F s J hs.1 hJ.1 w hw
@@ -47,6 +51,7 @@ lemma ballSup_eq_idealNorm_of_isDominatedAt (C : OrderCalculus k) {A : Localized
     rw [← hB0]
     exact hmono 0 r le_rfl h0 h1
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 lemma exists_point_idealNorm_eq_ballSup (C : OrderCalculus k) {A : LocalizedFrame k} {s : IdealSheaf k A.K} (hs : A.IsStable s) {w : A.Point} (hw : w ∈ A.F.tube A.space) (hG : IsLogRegularAtCenter A.F s w)
     {r : ℝ} (h0 : 0 ≤ r) (h1 : r ≤ 1) : ∃ η ∈ A.F.tube A.space, IsLogRegularAtCenter A.F s η ∧ ∀ J, A.F.IsAdmissibleIdeal A.space J →
       A.idealNorm J η = ballSup A.F s J r w ∧ ∀ r', 0 ≤ r' → r' ≤ 1 → ballSup A.F s J r' η = ballSup A.F s J (max r r') w := by

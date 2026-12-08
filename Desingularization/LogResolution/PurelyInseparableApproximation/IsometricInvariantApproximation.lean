@@ -34,6 +34,7 @@ lemma exists_isometric_algHom_adjoin_gen_eq (hK : ∀ c : K, ‖algebraMap K P c
     rw [norm_eq_one_of_isIntegral_of_ne_zero hK1 _ (hzI.map σ) hσz,
       norm_eq_one_of_isIntegral_of_ne_zero hK1 (z : P) (hzI.map (K⟮α⟯.val)) hz']
 
+omit [IsUltrametricDist P] in
 lemma norm_multiset_prod_map_congr (s : Multiset P) (u v : P → P) (h : ∀ a ∈ s, ‖u a‖ = ‖v a‖) :
     ‖(s.map u).prod‖ = ‖(s.map v).prod‖ := by
   induction s using Multiset.induction_on with

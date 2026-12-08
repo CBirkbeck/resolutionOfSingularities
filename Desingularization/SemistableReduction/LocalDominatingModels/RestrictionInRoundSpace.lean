@@ -14,6 +14,7 @@ theorem degree_equivMapDomain {σ τ : Type*} (e : σ ≃ τ) (d : σ →₀ ℕ
     Finsupp.degree (Finsupp.equivMapDomain e d) = Finsupp.degree d := by
   rw [Finsupp.equivMapDomain_eq_mapDomain, Finsupp.degree_mapDomain]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem hasCenter_of_dominates {u : Desingularization.LogRegularModels.SeminormPoint k K} {z R : Subalgebra k K} (hu : u.HasCenter z) (hd : Desingularization.LogRegularModels.Dominates z R) : u.HasCenter R := by
   refine ⟨hd.1.trans hu.1, fun f hf => ⟨(hu.2 f (hd.1 hf)).1, ?_⟩⟩
   rw [(hu.2 f (hd.1 hf)).2]
@@ -23,6 +24,7 @@ theorem hasCenter_of_dominates {u : Desingularization.LogRegularModels.SeminormP
   · intro h hU
     exact (hd.2 ⟨hf, h⟩).2 hU
 
+omit [Desingularization.PerfectBaseField k] in
 theorem hasCenter_of_isRestriction {i : K →ₐ[k] K'} {u : Desingularization.LogRegularModels.SeminormPoint k K'} {w : Desingularization.LogRegularModels.SeminormPoint k K} (hr : IsRestriction i u w) {z : Subalgebra k K'}
     {y : Subalgebra k K} (hu : u.HasCenter z) (hyz : Desingularization.LogRegularModels.Dominates z (y.map i)) : w.HasCenter y := by
   refine ⟨?_, fun f hf => ?_⟩
@@ -42,11 +44,13 @@ theorem hasCenter_of_isRestriction {i : K →ₐ[k] K'} {u : Desingularization.L
       have : i f ∈ Desingularization.LogRegularModels.nonUnits (y.map i) := ⟨(apply_mem_map_iff (i := i)).2 hf, by rw [isUnitIn_map_iff]; exact h⟩
       exact (hyz.2 this).2 hU
 
+omit [Desingularization.PerfectBaseField k] in
 theorem toFun_pow (u : Desingularization.LogRegularModels.SeminormPoint k K) {x : K} (hx : x ∈ u.R) (n : ℕ) : u.v (x ^ n) = u.v x ^ n := by
   induction n with
   | zero => simp [u.one]
   | succ n ih => rw [pow_succ, u.mul _ (u.R.pow_mem hx n) _ hx, ih, pow_succ]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem idealNorm_eq_toFun_of_pullback_eq_spanIn (L : LocalAlgebraInputs k) {W : Desingularization.LogRegularModels.Model k K} (hW : Desingularization.LogRegularModels.IsNormalVariety W) {J X : Desingularization.LogRegularModels.IdealSheaf k K} (hJ : Desingularization.LogRegularModels.IsCoherentIdeal W J) (hX : Desingularization.LogRegularModels.IsCoherentIdeal W X)
     {z : Subalgebra k K} (hz : z ∈ Desingularization.LogRegularModels.normalizedBlowup W J) {u : Desingularization.LogRegularModels.SeminormPoint k K} (hu : u.HasCenter z) {g : K}
     (hpull : Desingularization.LogRegularModels.pullback W X z = Desingularization.LogRegularModels.spanIn z {g}) (hg : g ∈ z) : Desingularization.LogRegularModels.idealNorm W X u = u.v g := by
@@ -60,6 +64,7 @@ theorem idealNorm_eq_toFun_of_pullback_eq_spanIn (L : LocalAlgebraInputs k) {W :
     (Set.singleton_subset_iff.2 hg) hpull
   rw [h, Set.mem_singleton_iff.1 hg']
 
+omit [Desingularization.PerfectBaseField k] in
 theorem spanIn_subset_self {R : Subalgebra k K} {S : Set K} (h : S ⊆ R) : Desingularization.LogRegularModels.spanIn R S ⊆ R := by
   intro x hx
   induction hx using Submodule.span_induction with
@@ -68,6 +73,7 @@ theorem spanIn_subset_self {R : Subalgebra k K} {S : Set K} (h : S ⊆ R) : Desi
   | add x y _ _ hx hy => exact R.add_mem hx hy
   | smul r x _ hx => rw [smul_eq_coe_mul]; exact R.mul_mem r.2 hx
 
+omit [Desingularization.PerfectBaseField k] in
 theorem toFun_eq_one_of_isUnitIn {u : Desingularization.LogRegularModels.SeminormPoint k K} {z : Subalgebra k K} (hu : u.HasCenter z) {x : K} (hx : Desingularization.LogRegularModels.IsUnitIn z x) : u.v x = 1 := by
   have h := hu.2 x hx.1
   exact le_antisymm h.1 (not_lt.1 (fun hl => h.2.1 hl hx))

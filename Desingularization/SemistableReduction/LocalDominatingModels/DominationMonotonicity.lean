@@ -59,6 +59,7 @@ theorem exists_mem_right_of_forall₂ {α β : Type*} {P : α → β → Prop} {
 
 variable [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isLocalSubalgebra_of_mem_of_isNormalVariety (L : LocalAlgebraInputs k) {K : Type u} [Field K] [Algebra k K] {W : Desingularization.LogRegularModels.Model k K} (hW : Desingularization.LogRegularModels.IsNormalVariety W)
     {R : Subalgebra k K} (hR : R ∈ W) : BirationalAlgebra.IsLocalSubalgebra R := by
   obtain ⟨A, -, hRA, -⟩ := L.var.pt hW hR

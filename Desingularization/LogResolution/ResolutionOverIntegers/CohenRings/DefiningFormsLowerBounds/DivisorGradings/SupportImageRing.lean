@@ -8,6 +8,7 @@ variable {Λ : Type u} [CommRing Λ] [IsDomain Λ] [IsLocalRing Λ] [IsNoetheria
 variable {S : EmbeddedPointData.{u} Λ p e t} {XT : BlowupTorsorTower S} {j : ℕ} {H : BundledBoundaryVariety.{u} Λ p t j}
 variable {ym : EquivariantMapToProductAffineSpace S H} {xm : TowerGenericPoint XT H} {w₀ : LocalSeminorm Λ S.K} {w' : LocalSeminorm Λ (XT.KT j)} {wH : LocalSeminorm Λ H.K}
 
+omit [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ] in
 theorem toFun_eq_of_mem_lifts (hag : AgreeOnGenericPoint ym xm) (hw' : w' ∈ XT.lifts j w₀) (hov : Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.PointOverResidue xm.η xm.ρ wH w') (y : S.e.η) (z : ym.η)
     (hz : (z : S.KY) = y) (hm : ym.ρ z ∈ wH.R) : wH.v (ym.ρ z) = w₀.v (S.e.ρ y) := by
   obtain ⟨hx, hy, he⟩ := hag y
@@ -28,6 +29,7 @@ theorem imageCenter_eq_of_mem_lifts (hag : AgreeOnGenericPoint ym xm) (hw' : w' 
 def ambientLocalRingOverSupport (ym : EquivariantMapToProductAffineSpace S H) (xm : TowerGenericPoint XT H) (w' : LocalSeminorm Λ (XT.KT j)) : Subalgebra Λ S.KY :=
   preimage ym.η ym.ρ (preimage xm.η xm.ρ w'.R)
 
+omit [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ] in
 theorem mem_supportImageRing (zz : ym.η) (hy : ym.ρ zz ∈ xm.η) (hb : xm.ρ ⟨_, hy⟩ ∈ w'.R) : (zz : S.KY) ∈ ambientLocalRingOverSupport ym xm w' :=
   mem_preimage_of_mem (x := zz) (mem_preimage_of_mem (x := ⟨_, hy⟩) hb)
 

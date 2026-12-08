@@ -12,6 +12,7 @@ universe u
 section
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isIntegral_of_le (hL : CommutativeAlgebraHypotheses k) {K : Type u} [Field K] [Algebra k K] {A B : Subalgebra k K} (h : A ≤ B) {z : K}
     (hz : IsIntegral A z) : IsIntegral B z := by
   rw [hL.base.normal_val] at hz ⊢

@@ -9,11 +9,14 @@ variable {R : Type u} [NormedCommRing R] [IsUltrametricDist R]
 
 noncomputable def finsuppPow (z : σ → R) (I : σ →₀ ℕ) : R := I.prod fun m e => z m ^ e
 
+omit [DecidableEq σ] [IsUltrametricDist R] in
 lemma finsuppPow_add (z : σ → R) (J K : σ →₀ ℕ) : finsuppPow z (J + K) = finsuppPow z J * finsuppPow z K :=
   Finsupp.prod_add_index' (fun _ => pow_zero _) (fun _ _ _ => pow_add _ _ _)
 
+omit [DecidableEq σ] [IsUltrametricDist R] in
 lemma finsuppPow_zero (z : σ → R) : finsuppPow z 0 = 1 := Finsupp.prod_zero_index
 
+omit [DecidableEq σ] [IsUltrametricDist R] in
 lemma finsuppPow_single (z : σ → R) (m : σ) : finsuppPow z (Finsupp.single m 1) = z m := by
   simp [finsuppPow, Finsupp.prod_single_index]
 
@@ -25,6 +28,7 @@ variable [Fintype σ] (φ : E →+* R) (hφ : ∀ x, ‖φ x‖ ≤ ‖x‖) (u 
   (hz : ∀ m, ‖z m‖ ≤ c)
 
 include hφ hT hc0 hz in
+omit [DecidableEq σ] [Fintype σ] in
 lemma norm_evalTerm_le (x : E) (I : σ →₀ ℕ) : ‖evalTerm φ T z x I‖ ≤ ‖x‖ * c ^ I.degree := by
   have h1 : ‖(1 : R)‖ ≤ 1 := by simpa using hφ 1
   exact (norm_mul_le _ _).trans (mul_le_mul ((hφ _).trans (hT.le x I))
@@ -53,7 +57,7 @@ lemma summable_evalTerm_mul_evalTerm (x y : E) :
             (norm_nonneg _) (by positivity)
       _ = ‖x‖ * ‖y‖ * (c ^ kl.1.degree * c ^ kl.2.degree) := by ring
 
-omit [Fintype σ] in
+omit [Fintype σ] [CompleteSpace R] in
 lemma evalTerm_mul (x y : E) (I : σ →₀ ℕ) : evalTerm φ T z (x * y) I =
     ∑ kl ∈ Finset.HasAntidiagonal.antidiagonal I, evalTerm φ T z x kl.1 * evalTerm φ T z y kl.2 := by
   simp only [evalTerm, map_mul, coeff_mul, map_sum, Finset.sum_mul]

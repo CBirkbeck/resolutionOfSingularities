@@ -4,6 +4,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Submod
 universe u
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem exists_finite_subset_spanIn_eq {A : Subalgebra k K} {S : Set K} (hA : IsNoetherianRing A) (hS : S ⊆ A) :
     ∃ T ⊆ S, T.Finite ∧ spanIn A T = spanIn A S := by
   let φ := Algebra.linearMap A K
@@ -18,6 +19,7 @@ theorem exists_finite_subset_spanIn_eq {A : Subalgebra k K} {S : Set K} (hA : Is
   obtain ⟨s', hs', he⟩ := (fg_span_iff_fg_span_finset_subset S).1 hfg
   exact ⟨s', hs', s'.finite_toSet, by unfold spanIn; rw [he]⟩
 
+omit [FaithfulSMul k K] in
 theorem mem_range_algebraMap {A : Subalgebra k K} {y : K} (h : y ∈ A) : y ∈ Set.range (algebraMap A K) :=
   ⟨⟨y, h⟩, rfl⟩
 

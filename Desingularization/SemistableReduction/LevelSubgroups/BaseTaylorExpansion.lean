@@ -12,6 +12,7 @@ variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsU
 
 noncomputable def baseTaylor (x : Y.KKj) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P := frameCoeff hj (Y.tayj x) 0
 
+omit [Fact (Nat.Prime p)] [CharP P p] in
 lemma coeff_baseTaylor (x : Y.KKj) (J : Fin j →₀ ℕ) :
     coeff J (baseTaylor Y x) = coeff (Finsupp.mapDomain (Fin.castLE hj) J) (Y.tayj x) := by
   rw [baseTaylor, coeff_fiberCoeff, Finsupp.mapDomain_zero, add_zero]
@@ -31,16 +32,19 @@ lemma supNorm_baseTaylor (x : Y.KKj) : Desingularization.NonarchimedeanAnalysis.
   have h := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm (isBounded_baseTaylor Y x) 0
   rwa [coeff_zero_eq_constantCoeff_apply, constantCoeff_baseTaylor] at h
 
+omit [Fact (Nat.Prime p)] [CharP P p] in
 lemma baseTaylor_add (x y : Y.KKj) : baseTaylor Y (x + y) = baseTaylor Y x + baseTaylor Y y := by
   rw [baseTaylor, map_add, fiberCoeff_add]
   rfl
 
+omit [Fact (Nat.Prime p)] [CharP P p] in
 lemma baseTaylor_one : baseTaylor Y 1 = 1 := by
   rw [baseTaylor, map_one, ← map_one (C (σ := Fin n) (R := P)), fiberCoeff_C, map_one]
 
 variable (hSt : ∀ x : Y.KKj, (x : P) ∈ Y.Kj → Desingularization.NonarchimedeanAnalysis.VarsSubset {m : Fin n | (m : ℕ) < j} (Y.tayj x))
 include hSt
 
+omit [Fact (Nat.Prime p)] [CharP P p] in
 lemma extendVars_baseTaylor (x : Y.KKj) (hx : (x : P) ∈ Y.Kj) : extendVars hj (baseTaylor Y x) = Y.tayj x :=
   extendVars_fiberCoeff_zero hj (hSt x hx)
 

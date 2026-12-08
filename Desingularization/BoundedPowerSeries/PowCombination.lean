@@ -13,6 +13,7 @@ def IsPowCombination (p : ℕ) {s : ℕ} (z : Fin s → R) (A : Set R) (y : R) :
 
 variable [hp : Fact p.Prime] [CharP R p]
 
+omit [CharP R p] in
 lemma isPowCombination_zero {s : ℕ} (z : Fin s → R) (A : Subring R) : IsPowCombination p z A 0 :=
   ⟨fun _ => 0, fun _ => A.zero_mem, by simp [zero_pow hp.out.ne_zero]⟩
 
@@ -32,12 +33,14 @@ lemma isPowCombination_sum {s : ℕ} {z : Fin s → R} {A : Subring R} {ι : Typ
     rw [Finset.sum_insert ha]
     exact isPowCombination_add (h a (Finset.mem_insert_self _ _)) (ih fun i hi => h i (Finset.mem_insert_of_mem hi))
 
+omit [CharP R p] in
 lemma isPowCombination_mul_pow {s : ℕ} {z : Fin s → R} {A : Subring R} {y b : R} (h : IsPowCombination p z A y)
     (hb : b ∈ A) : IsPowCombination p z A (y * b ^ p) := by
   obtain ⟨c, hc, rfl⟩ := h
   refine ⟨fun I => c I * b, fun I => A.mul_mem (hc I) hb, ?_⟩
   simp only [Finset.sum_mul, mul_pow, mul_assoc]
 
+omit [CharP R p] in
 lemma isPowCombination_monomialProd_mul_pow {s : ℕ} (z : Fin s → R) {A : Subring R} (I : Fin s → Fin p) {b : R}
     (hb : b ∈ A) : IsPowCombination p z A (monomialProd z I * b ^ p) := by
   classical
@@ -52,10 +55,12 @@ lemma isPowCombination_neg {s : ℕ} {z : Fin s → R} {A : Subring R} {y : R} (
     rw [neg_pow, neg_one_pow_char R p]; ring
   simp only [h1, mul_neg, Finset.sum_neg_distrib]
 
+omit [CharP R p] in
 lemma monomialProd_zero {s : ℕ} (z : Fin s → R) : monomialProd z (0 : Fin s → Fin p) = 1 := by
   have : NeZero p := ⟨hp.out.ne_zero⟩
   simp [monomialProd]
 
+omit [CharP R p] in
 lemma monomialProd_mul {s : ℕ} (z : Fin s → R) (I J : Fin s → Fin p) :
     monomialProd z I * monomialProd z J = monomialProd z (fun i => (⟨((I i : ℕ) + J i) % p, Nat.mod_lt _ hp.out.pos⟩ : Fin p)) *
       (∏ i, z i ^ (((I i : ℕ) + J i) / p)) ^ p := by
@@ -105,6 +110,7 @@ lemma apply_mem_powCombinationSubring {s : ℕ} {z : Fin s → R} {A : Subring R
     · simp
   rwa [e, one_pow, mul_one] at h
 
+omit [CharP R p] in
 lemma mem_of_isPowCombination {s : ℕ} {z : Fin s → R} {A : Subring R} (hz : ∀ i, z i ∈ A) {y : R}
     (h : IsPowCombination p z A y) : y ∈ A := by
   obtain ⟨c, hc, rfl⟩ := h

@@ -34,6 +34,7 @@ theorem normLeIdeal_pow_le (S : Subring F) (hS : ∀ x ∈ S, ‖x‖ ≤ 1) (t 
     rw [Subring.coe_mul, norm_mul, pow_succ]
     exact mul_le_mul (mem_normLeIdeal.1 h1) h2 (norm_nonneg _) (pow_nonneg ht n)
 
+omit [IsUltrametricDist F] in
 theorem coe_aeval_subring {A : Type*} [CommRing A] (S : Subring F) [Algebra A S] (π : A →+* F)
     (h : ∀ a, ((algebraMap A S a : S) : F) = π a) {m : ℕ} (y : Fin m → S)
     (P : MvPolynomial (Fin m) A) : ((aeval y P : S) : F) = eval₂ π (fun i => (y i : F)) P := by

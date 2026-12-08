@@ -56,12 +56,14 @@ def restrictAway (i : C) : (C → ℤ) →+ ({j // j ≠ i} → ℤ) where
   map_zero' := rfl
   map_add' _ _ := rfl
 
+omit [Fintype C] in
 theorem restrictAway_surjective (i : C) : Function.Surjective (restrictAway i) := by
   intro y
   refine ⟨fun j => if h : j = i then 0 else y ⟨j, h⟩, ?_⟩
   ext j
   simp [restrictAway, dite_eq_right j.2]
 
+omit [Fintype C] in
 theorem range_single_eq_ker_restrictAway (i : C) :
     (AddMonoidHom.single (fun _ : C => ℤ) i).range = (restrictAway i).ker := by
   ext x
@@ -168,6 +170,7 @@ def starConeCoords {C' : Type} [DecidableEq C'] (o : C') (g : C' → C) (i : C) 
     simp only [Pi.add_apply]
     split_ifs <;> rfl
 
+omit [Fintype C] in
 theorem starConeCoords_surjective {C' : Type} [DecidableEq C'] (o : C') (g : C' → C) (i : C)
     (hinj : ∀ ξ ξ', ξ ≠ o → ξ' ≠ o → g ξ = g ξ' → ξ = ξ') (hgi : ∀ ξ, ξ ≠ o → g ξ ≠ i) :
     Function.Surjective (starConeCoords o g i) := by

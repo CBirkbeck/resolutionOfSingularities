@@ -8,11 +8,13 @@ open Desingularization.LogResolution.LocalMonomialization
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω] [Fact (ringExpChar Ω).Prime]
 variable {L : IntermediateField k Ω} {m : ℕ} {b : Fin m → Ω} {r : Fin m → ℝ≥0}
 
+omit [Fact (Nat.Prime (ringExpChar Ω))] in
 theorem isNormNonincreasingOnDisc_iff {K : IntermediateField k Ω} (A : PowerSeriesFlow K) (t : ℝ≥0) :
     A.IsNormNonincreasingOnDisc t ↔ ∀ f e, ‖expansionCoeff A.τ e f‖ * (t : ℝ) ^ e ≤ ‖(f : Ω)‖ := by
   unfold PowerSeriesFlow.IsNormNonincreasingOnDisc PowerSeriesFlow.coeff
   simp only [← NNReal.coe_le_coe, NNReal.coe_mul, NNReal.coe_pow, coe_nnNorm]
 
+omit [Fact (Nat.Prime (ringExpChar Ω))] in
 theorem isTightAt_iff {K : IntermediateField k Ω} (A : PowerSeriesFlow K) (t : ℝ≥0) :
     A.IsTightAt t ↔ ∃ (f : K) (e : ℕ), 0 < e ∧ (f : Ω) ≠ 0 ∧ ‖expansionCoeff A.τ e f‖ * (t : ℝ) ^ e = ‖(f : Ω)‖ := by
   unfold PowerSeriesFlow.IsTightAt PowerSeriesFlow.coeff

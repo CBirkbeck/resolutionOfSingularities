@@ -21,6 +21,7 @@ variable {Vp : PerfectCompleteValuation p O} {Λ kb : Type u} [CommRing Λ] [IsL
   {X' : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.FrameOverBase F₀.toEquivariantBoundaryVariety l KV} {V : PointSpace Λ KV}
 
 set_option maxHeartbeats 1600000 in
+omit [IsLocalRing Λ] [CharP kb p] in
 theorem formallyUnramified_atPrime_of_uniformizer_mem (hLC : LocalCoordinatesGenerate Vp Λ kb) (L : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltChartAtlas.ChartGluingConditions.LinkedChart TD ek F₀ N X' V)
     {KY : Type u} [Field KY] [Algebra kb KY] (ib : TD.Kb →ₐ[kb] KY) {N1 : ℕ} (β : Fin N1 → KY)
     (G : Matrix (Fin N1) (Fin N1) L.doubleChart.D.Rb) (bx : Fin L.tauData.cB.n → Fin N1)

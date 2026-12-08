@@ -7,6 +7,7 @@ universe u
 
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem imageDirectionExtendsToGaussExtension : ImageDirectionExtendsToGaussExtension k := by
   intro K K' _ _ _ _ Ω _ _ _ _ s i v P P' L L' h u α α' Ax hP hP' _ hPi hPv hAx hE
   refine ⟨TransportToImage.transportToImage P' L' hP' α', ⟨fun f a => ?_, fun b f hf => ?_⟩,

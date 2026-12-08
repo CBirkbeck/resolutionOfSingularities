@@ -71,6 +71,7 @@ theorem norm_le_max_of_norm_pow_sub_mul_le {p : ℕ} (hp : 2 ≤ p) {π y : H} {
       _ < ‖y‖ ^ p := pow_lt_pow_left₀ h2 (Real.rpow_nonneg hc _) hp0
   linarith
 
+omit [IsUltrametricDist H] in
 lemma max_norm_rpow_inv_lt_one {p : ℕ} (hp : 2 ≤ p) {π : H} (hπ : ‖π‖ < 1) {c : ℝ} (hc : 0 ≤ c) (hc1 : c < 1) :
     max ‖π‖ (c ^ ((p : ℝ)⁻¹)) < 1 :=
   max_lt hπ (Real.rpow_lt_one hc hc1 (inv_pos.2 (by exact_mod_cast (by omega : 0 < p))))
@@ -79,6 +80,7 @@ lemma norm_lt_one_of_pow_sub_mul_eq {p : ℕ} (hp : 2 ≤ p) {π y d : H} (hπ :
     (h : y ^ p - π ^ (p - 1) * y = d) : ‖y‖ < 1 :=
   (norm_le_max_of_norm_pow_sub_mul_le hp (norm_nonneg d) (h ▸ le_rfl)).trans_lt (max_norm_rpow_inv_lt_one hp hπ (norm_nonneg d) hd)
 
+omit [IsUltrametricDist H] in
 theorem norm_sub_eq_of_pow_sub_mul_eq {p : ℕ} [Fact p.Prime] [CharP H p] {π y y' : H}
     (h : y ^ p - π ^ (p - 1) * y = y' ^ p - π ^ (p - 1) * y') (hne : y ≠ y') : ‖y - y'‖ = ‖π‖ := by
   have hp := (Fact.out : p.Prime).two_le
@@ -95,9 +97,11 @@ theorem norm_sub_eq_of_pow_sub_mul_eq {p : ℕ} [Fact p.Prime] [CharP H p] {π y
 
 noncomputable def artinSchreierPoly (p : ℕ) (π d : H) : H[X] := X ^ p - C (π ^ (p - 1)) * X - C d
 
+omit [IsUltrametricDist H] in
 lemma eval_artinSchreierPoly (p : ℕ) (π d y : H) : (artinSchreierPoly p π d).eval y = y ^ p - π ^ (p - 1) * y - d := by
   simp [artinSchreierPoly]
 
+omit [IsUltrametricDist H] in
 lemma natDegree_artinSchreierPoly {p : ℕ} (hp : 2 ≤ p) (π d : H) : (artinSchreierPoly p π d).natDegree = p := by
   unfold artinSchreierPoly
   rw [sub_eq_add_neg, natDegree_add_eq_left_of_natDegree_lt, sub_eq_add_neg,
@@ -115,6 +119,7 @@ lemma artinSchreierPoly_ne_zero {p : ℕ} (hp : 2 ≤ p) (π d : H) : artinSchre
   have := natDegree_artinSchreierPoly hp π d
   rw [h, natDegree_zero] at this; omega
 
+omit [IsUltrametricDist H] in
 lemma separable_artinSchreierPoly {p : ℕ} [Fact p.Prime] [CharP H p] {π : H} (hπ : π ≠ 0) (d : H) :
     (artinSchreierPoly p π d).Separable := by
   rw [separable_def]

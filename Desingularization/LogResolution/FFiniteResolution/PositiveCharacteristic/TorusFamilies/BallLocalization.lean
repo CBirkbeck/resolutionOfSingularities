@@ -17,6 +17,7 @@ def RankCodimAtCenterOfNotIsUnitIn (k : Type u) [Field k] : Prop := ∀ (A B : L
       u.v (coeff d (p.τ (i f))) = B.idealNorm E u) →
   RankCodimAt c' z m
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem mem_tube_singleton_of_isLocalization (hlf : LocalizationProperties k) {B : LocalizedFrame k} {J' : IdealSheaf k B.K} {C : TorusVarietyWithBoundary k B.K B.j} {c : PresentationChain C C.X}
     (hloc : IsLocalization B.F C B.c c J') {u : SeminormPoint k B.K} (hu : u ∈ C.tube C.X) {z : Subalgebra k B.K} (hcz : u.HasCenterOn z) :
     u ∈ B.F.tube {z} := by
@@ -24,6 +25,7 @@ theorem mem_tube_singleton_of_isLocalization (hlf : LocalizationProperties k) {B
   rw [h] at hu
   exact ⟨hu.1, hu.2.1, z, rfl, hcz⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem mem_of_isBallLocalization (hb : BirationalSubalgebras.SubalgebraSpecProperties k) {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {T : B.K} {N : ℕ} {s : IdealSheaf k A.K} {V : BirationalSpace k A.K}
     {C : TorusVarietyWithBoundary k B.K B.j} {c : PresentationChain C C.X} {J' : IdealSheaf k B.K} (hset : IsBallLocalization A B i T N s V C c J')
     {z : Subalgebra k B.K} (hz : z ∈ C.X) : T ∈ z := by

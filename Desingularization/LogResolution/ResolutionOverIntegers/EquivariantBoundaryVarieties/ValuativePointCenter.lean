@@ -5,16 +5,20 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Desing
 universe u
 variable {k : Type u} [CommRing k] {K : Type u} [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem toFun_zero (w : LocalSeminorm k K) : w.v 0 = 0 :=
   (w.supp 0 (zero_mem _)).2 fun hu => hu.2.1 rfl
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_of_toFun_ne_zero {w : LocalSeminorm k K} {x : K} (hx : x ∈ w.R) (h : w.v x ≠ 0) : IsUnitIn w.R x := by
   by_contra hn
   exact h ((w.supp x hx).2 hn)
 
+omit [FaithfulSMul k K] in
 theorem toFun_mul_toFun_inv {w : LocalSeminorm k K} {x : K} (hx : IsUnitIn w.R x) : w.v x * w.v x⁻¹ = 1 := by
   rw [← w.mul _ hx.1 _ hx.2.2, mul_inv_cancel₀ hx.2.1, w.one]
 
+omit [FaithfulSMul k K] in
 theorem isLocalSubalgebra_point (w : LocalSeminorm k K) : IsLocalSubalgebra w.R := by
   intro x hx
   by_contra h
@@ -26,6 +30,7 @@ theorem isLocalSubalgebra_point (w : LocalSeminorm k K) : IsLocalSubalgebra w.R 
   rw [add_sub_cancel, w.one, h1, h2, max_self] at this
   linarith
 
+omit [FaithfulSMul k K] in
 theorem isLocalSubalgebra_of_isCentredAt {w : LocalSeminorm k K} {R : Subalgebra k K} (hc : w.IsCentredAt R) : IsLocalSubalgebra R := by
   intro x hx
   by_contra h
@@ -116,6 +121,7 @@ def integers (w : LocalSeminorm k K) : Subalgebra k K where
     exact ⟨add_mem ha hb, (w.add _ ha _ hb).trans (max_le ha' hb')⟩
   algebraMap_mem' := fun c => ⟨w.R.algebraMap_mem c, w.triv c⟩
 
+omit [FaithfulSMul k K] in
 theorem toFun_eq_one_of_isUnit {w : LocalSeminorm k K} {f : K} (hf : f ∈ integers w) (hu : IsUnit (⟨f, hf⟩ : (integers w).toSubring)) :
     w.v f = 1 := by
   obtain ⟨g, hg⟩ := isUnit_iff_exists_inv.1 hu

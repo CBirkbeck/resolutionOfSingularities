@@ -63,6 +63,7 @@ variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos 
 variable {A B : BallAppending.LocalizedFrame k} {i : A.K →ₐ[k] B.K} {T : B.K} {N : ℕ} {s : IdealSheaf k A.K} {V : BirationalSpace k A.K}
   {C : TorusVarietyWithBoundary k B.K B.j} {c : PresentationChain C C.X} {J' : IdealSheaf k B.K}
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_dominated_mem_monomials_of_pullback_eq_span (hb : BirationalSubalgebras.SubalgebraSpecProperties k) (hV : BirationalSubalgebras.VarietyProperties k) (hI : BirationalSubalgebras.IdealSheafProperties k)
     (hset : BallAppending.IsBallLocalization A B i T N s V C c J') {E : IdealSheaf k B.K} (hE : B.F.IsAdmissibleIdeal B.space E) {z : Subalgebra k B.K}
     (hz : z ∈ C.X) {g : B.K} (hg : pullback B.space E z = spanIn z {g}) :

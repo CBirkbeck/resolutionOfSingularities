@@ -11,6 +11,7 @@ open Desingularization.SemistableReduction.LocalMonomialization
 namespace FlowStabilizationCorankSucc
 variable {k Ω : Type u} [Field k] [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 
+omit [NormedField Ω] [IsUltrametricDist Ω] in
 theorem range_append {j m : ℕ} (T : Fin j → Ω) (u : Fin m → Ω) :
     Set.range (Fin.append T u) = Set.range T ∪ Set.range u := by
   ext x
@@ -28,6 +29,7 @@ theorem adjoinTuple_adjoinTuple (K₀ : IntermediateField k Ω) {j m : ℕ} (T :
   simp only [adjoinTuple]
   rw [sup_assoc, ← IntermediateField.adjoin_union, range_append]
 
+omit [IsUltrametricDist Ω] in
 theorem adjoinTuple_single (L : IntermediateField k Ω) (u : Ω) : adjoinTuple L ![u] = L ⊔ k⟮u⟯ := by
   simp only [adjoinTuple]
   congr 2

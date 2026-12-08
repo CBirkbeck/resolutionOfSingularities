@@ -7,6 +7,7 @@ universe u
 section
 variable {k L : Type u} [CommRing k] [Field L] [Algebra k L] [FaithfulSMul k L]
 
+omit [FaithfulSMul k L] in
 theorem localSeminorm_apply_zero (w : LocalSeminorm k L) : w.v 0 = 0 :=
   (w.supp 0 w.R.zero_mem).2 (fun h => h.2.1 rfl)
 

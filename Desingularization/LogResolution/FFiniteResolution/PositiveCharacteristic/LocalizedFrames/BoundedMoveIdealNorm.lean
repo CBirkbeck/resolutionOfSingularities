@@ -29,6 +29,7 @@ theorem isBoundedMove_max_of_mem_addIdeal (FC : FamilyHypotheses k) (hN : IsNoet
   · exact isBoundedMove_mono τ (le_max_left _ _) (hX x hx)
   · exact isBoundedMove_mono τ (le_max_right _ _) (hY x hx)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] [Finite σ] in
 theorem isBoundedMove_toFun_of_expansion_eq_C (hu : u.HasCenterOn z) {x t : K} (hx : x ∈ z) (h : τ t = C x) : IsBoundedMove z u τ (u.v x) t := by
   classical
   have hv0 : u.v 0 = 0 := (u.supp 0 u.R.zero_mem).2 (fun h => h.2.1 rfl)

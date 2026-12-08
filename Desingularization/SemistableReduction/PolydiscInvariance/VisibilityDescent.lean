@@ -7,8 +7,10 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem preservesCoeffsDescendsToSpecialization (hA : CoeffSpanProperties k) : PreservesCoeffsDescendsToSpecialization k := Desingularization.SemistableReduction.CubeTranslations.VisibilityDescendsToSpecialization.preservesCoeffsDescendsToSpecialization hA
 
+omit [Desingularization.PerfectBaseField k] in
 theorem visibilityDescendsToSpecialization (hA : CoeffSpanProperties k) (hB : SubalgebraSpectrumProperties k) (hCB : TranslationBallCommutes k) : VisibilityDescendsToSpecialization k := by
   intro K _ _ σ σ' _ _ q φ α₀ α x ε ι v Rs z ξ M h u u' hq hα₀ hsep hTr hqv hRs hhR hh hqk hα₀k hqh hqu hqu'
     hα₀u hα₀u' hu0 hφ hα hzpt hRsz huh hu'h hφz hαz hgen hM M' hM' hvis

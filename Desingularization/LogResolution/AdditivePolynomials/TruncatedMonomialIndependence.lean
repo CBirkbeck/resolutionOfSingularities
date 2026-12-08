@@ -18,6 +18,7 @@ theorem order_prod {ι : Type*} (s : Finset ι) (f : ι → E⟦X⟧) :
   | empty => simp
   | insert a s ha ih => rw [Finset.prod_insert ha, order_mul, ih, Finset.sum_insert ha]
 
+omit [CharP E p] in
 theorem eq_zero_of_sum_mul_truncMonomial_mem_xPowPPowSubalgebra (M : ℕ) {m : ℕ} (χ : Fin m → E⟦X⟧) (hχ : ∀ l, χ l ∈ xPowPPowSubalgebra (E := E) p M) {r : ℕ}
     (β : Fin r → E⟦X⟧) (ex : Fin r → ℕ) (hinj : Function.Injective ex) (hexM : ∀ j, ex j < M)
     (hlead : ∀ j, coeff (p ^ ex j) (β j) ≠ 0) (hlow : ∀ j n, n < p ^ ex j → coeff n (β j) = 0)

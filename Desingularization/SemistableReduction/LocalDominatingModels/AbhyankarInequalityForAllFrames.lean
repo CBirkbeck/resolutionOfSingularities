@@ -17,6 +17,7 @@ theorem exists_mem_ring_idealNorm_eq_of_isStable (L : LocalAlgebraInputs k) (A :
   have hpos := L.model.pos (L.model.self A.F).1 (NormalizedBlowup.isOpenSubspace_self L hv) hJ.1.1 hJ.1.2.2 ⟨hwX, h1, R, hR, c⟩
   exact ⟨g, c.1 (hTR hgT), hg, hg ▸ hpos⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem toFun_inv {K : Type u} [Field K] [Algebra k K] (w : Desingularization.LogRegularModels.SeminormPoint k K) {f : K} (hf : f ∈ w.R) (hp : 0 < w.v f) :
     w.v f⁻¹ = (w.v f)⁻¹ := by
   have hu : Desingularization.LogRegularModels.IsUnitIn w.R f := by

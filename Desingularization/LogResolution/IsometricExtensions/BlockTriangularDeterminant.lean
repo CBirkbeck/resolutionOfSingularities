@@ -81,6 +81,7 @@ end
 section
 variable {n j : ℕ} (hj : j ≤ n) {P : Type u} [NormedField P] [IsUltrametricDist P]
 
+omit [IsUltrametricDist P] in
 lemma hasBoundedCoeffs_rename {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (rename (baseEmbedding hj) f) := by
   obtain ⟨C, hC⟩ := hf
   refine ⟨max C 0, fun K => ?_⟩
@@ -90,6 +91,7 @@ lemma hasBoundedCoeffs_rename {f : Desingularization.NonarchimedeanAnalysis.Poly
   · rw [coeff_rename_of_not_isBaseExponent hj _ hK, norm_zero]
     exact le_max_right _ _
 
+omit [IsUltrametricDist P] in
 lemma constantCoeff_comp {m : ℕ} (τ : Fin m → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P) :
     constantCoeff (Desingularization.NonarchimedeanAnalysis.Polydisc.comp τ f) = Desingularization.NonarchimedeanAnalysis.evalTsum (fun l => constantCoeff (τ l)) f := by
   rw [← coeff_zero_eq_constantCoeff_apply, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_comp]
@@ -98,6 +100,7 @@ lemma constantCoeff_comp {m : ℕ} (τ : Fin m → Desingularization.Nonarchimed
   rw [coeff_zero_eq_constantCoeff_apply]
   simp [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst, Finsupp.prod, map_prod, map_pow]
 
+omit [IsUltrametricDist P] in
 lemma coeff_single_one_eq_constantCoeff_formalPartialDeriv {σ : Type} (b : σ) (g : MvPowerSeries σ P) :
     coeff (Finsupp.single b 1) g = constantCoeff (Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b g) := by
   rw [← coeff_zero_eq_constantCoeff_apply, coeff_formalPartialDeriv]

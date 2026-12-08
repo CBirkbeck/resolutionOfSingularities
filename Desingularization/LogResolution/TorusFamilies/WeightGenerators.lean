@@ -5,6 +5,7 @@ universe u
 variable {k K K' : Type u} [Field k] [Field K] [Algebra k K] [Field K'] [Algebra k K']
 variable {ι : Type*} [Fintype ι]
 
+omit [Fintype ι] in
 theorem prod_zpow_eq_zpow_sum {x : K'} (hx : x ≠ 0) (s : Finset ι) (e : ι → ℤ) :
     ∏ t ∈ s, x ^ e t = x ^ (∑ t ∈ s, e t) := by
   classical

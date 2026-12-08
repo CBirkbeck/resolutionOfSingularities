@@ -11,9 +11,11 @@ noncomputable def germGenerators (I : S.IdealSheafData) (y : S) : Set K :=
   ⋃ U : S.affineOpens, ⋃ h : y ∈ (U : S.Opens),
     (fun a => M.φ ((stalkToFunctionField y).hom ((S.presheaf.germ (U : S.Opens) y h).hom a))) '' (I.ideal U : Set Γ(S, U))
 
+omit [FaithfulSMul k K] in
 theorem mem_idealOfSheaf (I : S.IdealSheafData) (R : Subalgebra k K) (f : K) :
     f ∈ M.idealOfSheaf I R ↔ ∃ y, M.point y = R ∧ f ∈ spanIn R (germGenerators M I y) := Iff.rfl
 
+omit [FaithfulSMul k K] in
 theorem mem_germGenerators (I : S.IdealSheafData) (y : S) (z : K) :
     z ∈ germGenerators M I y ↔ ∃ U : S.affineOpens, ∃ h : y ∈ (U : S.Opens), ∃ a ∈ I.ideal U,
       stalkToField M y ((S.presheaf.germ (U : S.Opens) y h).hom a) = z := by

@@ -12,6 +12,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc (torusWe
 section
 variable {kb KY : Type u} [Field kb] [Field KY] [Algebra kb KY]
 
+omit [Field KY] in
 theorem mixedCoordinates_mk_cast {r : ℕ} (Q : MixedCoordinates KY r → Prop) {m m' e e' : ℕ} (h1 : m = m') (h2 : e = e') (X : Fin r → KY)
     (θ : Fin m → KY) (ω : Fin e → KY) (h : Q ⟨m, e, X, θ, ω⟩) :
     Q ⟨m', e', X, fun i => θ (Fin.cast h1.symm i), fun j => ω (Fin.cast h2.symm j)⟩ := by
@@ -92,6 +93,7 @@ end
 section
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 
+omit [Fact (Nat.Prime p)] in
 theorem isUnit_torsorVar {n : ℕ} {S : Type u} [CommRing S] (C : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S) (J : Finset (Fin n)) (r' : ℕ) (v : ↥J ⊕ Fin r') :
     IsUnit (torsorVar p C J r' v) := by
   classical
@@ -104,16 +106,19 @@ theorem isUnit_torsorVar {n : ℕ} {S : Type u} [CommRing S] (C : Desingularizat
 variable {Vp : PerfectCompleteValuation p O} {Λ kb : Type u} [CommRing Λ] [IsLocalRing Λ] [Field kb] [CharP kb p] [Desingularization.LogResolution.FFiniteCharPos kb] {red : Λ →+* kb} {mt : ℕ} {t : Fin mt → Λ} {KV : Type u} [Field KV] [Algebra Λ KV] {j : ℕ} {FV : EquivariantBoundaryVariety Λ KV j}
     {TD : TiltProductData Vp Λ kb red KV t j FV} {ek : IsSurjectiveReductionWithKernel p red t}
 
+omit [IsLocalRing Λ] [CharP kb p] [Desingularization.LogResolution.FFiniteCharPos kb] in
 theorem tiltDenominator_mem_tiltAffineRing (CD : TiltChart TD ek) : (CD.hb : TD.Kb) ∈ CD.D.Rb := by
   rw [CD.hRb]
   exact Algebra.subset_adjoin (Set.mem_union_left _ CD.hb.2)
 
+omit [IsLocalRing Λ] [CharP kb p] [Desingularization.LogResolution.FFiniteCharPos kb] in
 theorem isUnit_of_coe_eq_tiltDenominator (CD : TiltChart TD ek) (y : CD.D.Rb) (hy : (y : TD.Kb) = CD.hb) : IsUnit y := by
   have hi : (CD.hb : TD.Kb)⁻¹ ∈ CD.D.Rb := by
     rw [CD.hRb]
     exact Algebra.subset_adjoin (Set.mem_union_right _ rfl)
   exact IsUnit.of_mul_eq_one (b := (⟨_, hi⟩ : CD.D.Rb)) (Subtype.ext (by simp [hy, CD.hb_ne]))
 
+omit [IsLocalRing Λ] [CharP kb p] [Desingularization.LogResolution.FFiniteCharPos kb] in
 theorem coe_tiltUniformizer_eq_prod_pow (CD : TiltChart TD ek) : (CD.D.πRb : TD.Kb) = ∏ k, TD.tiltCoord k ^ TD.α k :=
   (ChartCoordinates.tie_of_mem_charts CD.mem).2.2.2.1
 
@@ -124,6 +129,7 @@ variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [Perfect
 variable {Vp : PerfectCompleteValuation p O} {Λ kb : Type u} [CommRing Λ] [IsLocalRing Λ] [Field kb] [CharP kb p] [Desingularization.LogResolution.FFiniteCharPos kb] {red : Λ →+* kb} {mt : ℕ} {t : Fin mt → Λ} {KV : Type u} [Field KV] [Algebra Λ KV] {j : ℕ} {FV : EquivariantBoundaryVariety Λ KV j}
     {TD : TiltProductData Vp Λ kb red KV t j FV} {ek : IsSurjectiveReductionWithKernel p red t}
 
+omit [IsLocalRing Λ] [CharP kb p] [Desingularization.LogResolution.FFiniteCharPos kb] in
 theorem coord_mem_tiltAffineRing (CD : TiltChart TD ek) (hX : ∀ a, CD.tiltCoord a = TD.tiltCoord a) (k : Fin TD.r) : TD.tiltCoord k ∈ CD.D.Rb := by
   rw [← hX k]
   exact (CD.xbD _).2

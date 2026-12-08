@@ -14,6 +14,7 @@ variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : 
   {ℓA : Fin nA → ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTower p K a FF ℓA} {Y : PushedValuationWithFamilies X}
 variable [Desingularization.LogResolution.IsPerfectPrimeField k]
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem symm_toAlgEquiv_mem_henselizationOver (Φ : AutomorphismFamily κg K a) {f : Ω} (hf : f ∈ Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.henselizationOver κg (normValuation Ω) (adjoinTuple K a)) :
     Φ.g.symm f ∈ Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.henselizationOver κg (normValuation Ω) (adjoinTuple K a) := by
   have hmem : f ∈ Φ.g '' Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.henselizationOver κg (normValuation Ω) (adjoinTuple K a) := by
@@ -22,18 +23,22 @@ theorem symm_toAlgEquiv_mem_henselizationOver (Φ : AutomorphismFamily κg K a) 
   obtain ⟨y, hy, rfl⟩ := hmem
   simpa using hy
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem toAlgEquiv_mem_henselizationOver (Φ : AutomorphismFamily κg K a) {f : Ω} (hf : f ∈ Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.henselizationOver κg (normValuation Ω) (adjoinTuple K a)) :
     Φ.g f ∈ Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.henselizationOver κg (normValuation Ω) (adjoinTuple K a) := by
   rw [← Φ.hens_eq]
   exact ⟨f, hf, rfl⟩
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem gaussTuple_mem_adjoinedField (Z : GaussExtension Y) (i : Fin N) : a i ∈ FamilyEquivariance.adjoinedField Z :=
   (le_sup_left.trans le_sup_left : adjoinTuple K a ≤ FamilyEquivariance.adjoinedField Z)
     ((le_sup_right : adjoin k (Set.range a) ≤ adjoinTuple K a) (subset_adjoin k _ ⟨i, rfl⟩))
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem gaussVariable_mem_adjoinedField (Z : GaussExtension Y) : Y.u ∈ FamilyEquivariance.adjoinedField Z := by
   simpa [ChartDynamics.allGaussVars] using FamilyEquivariance.variables_mem_adjoinedField Z 0
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem gaussVars_mem_adjoinedField (Z : GaussExtension Y) (i : Fin Z.m) : Z.b i ∈ FamilyEquivariance.adjoinedField Z := by
   simpa [ChartDynamics.allGaussVars] using FamilyEquivariance.variables_mem_adjoinedField Z i.succ
 

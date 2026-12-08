@@ -22,6 +22,7 @@ variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k 
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 variable {V : PerfectCompleteValuation p O} {m : ℕ} {t : Fin m → k}
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem seminorm_chartElement_eq_untiltNorm (hCy : UntiltFieldIsValued V) {π : IdealSheaf k K} {U : PointSpace k K} {c : ZariskiChart p π U} {Q : UntiltPoint V k K' t}
     {j : c.S →+* WittVector p O} {τ : Fin c.n → O} (hl : IsChartLift c (IsScalarTower.toAlgHom k K K') Q j τ)
     (a : c.A) (s : c.S) (hs : Ideal.Quotient.mk _ s = c.fch.ι a) :

@@ -16,6 +16,7 @@ variable [Desingularization.LogResolution.IsPerfectPrimeField k]
 def torusAct (Z : GaussExtension Y) (w : Fin (Z.m + 1) → centerSubalgebraSupAdjoin X.C₁ a) (P : ChartDynamics.Point Z) : ChartDynamics.Point Z :=
   (P.1, fun i => P.2 i * P.1 (w i))
 
+omit [IsUltrametricDist Ω] [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem norm_apply_eq_one_of_inv_mem {S : Subalgebra k Ω} (π : S →ₐ[k] Ω) (hπ : ∀ f, ‖π f‖ ≤ 1) (c : S)
     (hc : (c : Ω)⁻¹ ∈ S) (c0 : (c : Ω) ≠ 0) : ‖π c‖ = 1 := by
   let ci : S := ⟨(c : Ω)⁻¹, hc⟩

@@ -33,6 +33,7 @@ end
 section
 variable {E : Type*} [NormedField E] [IsUltrametricDist E] {j : ℕ}
 
+omit [IsUltrametricDist E] in
 theorem exists_mvPolynomial_coeff_approx (f : MvPowerSeries (Fin j) E) (hf : IsRestricted f) {ε : ℝ} (hε : 0 < ε) :
     ∃ g : MvPolynomial (Fin j) E, ∀ I, ‖MvPolynomial.coeff I g‖ ≤ ‖coeff I f‖ ∧
       ‖coeff I f - MvPolynomial.coeff I g‖ < ε := by

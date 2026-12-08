@@ -14,9 +14,11 @@ variable {p j : ℕ} [Fact p.Prime] {P : Type u} [NormedField P] [IsUltrametricD
 noncomputable def scaledDifference (S T : G.E →+* Q) (π : G.E) : Fin j → Q :=
   fun m => (T (G.ψ (G.u m)) - S (G.ψ (G.u m))) / S π
 
+omit [Fact (Nat.Prime p)] [IsUltrametricDist P] [CharP P p] [PerfectRing P p] [IsUltrametricDist Q] [CompleteSpace Q] [IsAlgClosed Q] in
 lemma apply_mem_subfieldAdjoin (S T : G.E →+* Q) (π : G.E) (x : G.E) : S x ∈ subfieldAdjoin S (scaledDifference S T π) :=
   Subfield.subset_closure (Or.inl ⟨x, rfl⟩)
 
+omit [Fact (Nat.Prime p)] [IsUltrametricDist P] [CharP P p] [PerfectRing P p] [IsUltrametricDist Q] [CompleteSpace Q] [IsAlgClosed Q] in
 lemma apply_coordinate_eq_add_scaledDifference {S T : G.E →+* Q} {π : G.E} (hSπ : S π ≠ 0) (m : Fin j) :
     T (G.ψ (G.u m)) = S (G.ψ (G.u m)) + S π * scaledDifference S T π m := by
   simp only [scaledDifference]

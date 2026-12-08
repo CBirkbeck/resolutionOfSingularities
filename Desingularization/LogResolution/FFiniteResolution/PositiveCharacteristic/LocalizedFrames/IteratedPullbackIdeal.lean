@@ -13,6 +13,7 @@ variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos 
 section
 variable {K K' : Type u} [Field K] [Algebra k K] [Field K'] [Algebra k K']
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isLocalSubalgebra_of_mem (L : CommutativeAlgebraHypotheses k) {X : BirationalSpace k K} (hX : IsNormalSeparatedVariety X) {R : Subalgebra k K} (hR : R ∈ X) :
     BirationalSubalgebras.IsLocalSubalgebra R := by
   obtain ⟨A, -, hA, -⟩ := L.var.pt hX hR
@@ -23,6 +24,7 @@ theorem eq_of_dominates_map (L : CommutativeAlgebraHypotheses k) (i : K →ₐ[k
     (h₂ : Dominates S (R₁.map i)) : R = R₁ :=
   L.var.dom_eq hX hR hR₁ (isLocalSubalgebra_comap i hS) (dominates_comap_of_dominates_map i h₁) (dominates_comap_of_dominates_map i h₂)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem spanIn_spanIn_of_le {R S : Subalgebra k K} (h : R ≤ S) (A : Set K) : spanIn S (spanIn R A) = spanIn S A :=
   congrArg (fun M : Submodule S K => (M : Set K)) (span_span_of_le h A)
 
@@ -45,6 +47,7 @@ theorem pullback_pullbackIdeal_eq_spanIn_image (L : CommutativeAlgebraHypotheses
     pullback X' (pullbackIdeal i X J) S = spanIn S (i '' J R) := by
   rw [L.idls.pull_at hX' hR' hS hSR', pullbackIdeal_apply_eq_spanIn_image L i hX hR (isLocalSubalgebra_of_mem L hX' hR') hR'd, spanIn_spanIn_of_le hSR'.1]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem map_mem_spanIn_image {x : Subalgebra k K} {S : Subalgebra k K'} (i : K →ₐ[k] K') (hxS : ∀ r ∈ x, i r ∈ S)
     {A : Set K} {f : K} (hf : f ∈ spanIn x A) : i f ∈ spanIn S (i '' A) := by
   have hf' : f ∈ Submodule.span x A := hf
@@ -59,6 +62,7 @@ theorem map_mem_spanIn_image {x : Subalgebra k K} {S : Subalgebra k K'} (i : K �
     rw [map_mul]
     exact Submodule.smul_mem _ (⟨i r, hxS r r.2⟩ : S) ha
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem spanIn_eq_singleton_of_subset {S : Subalgebra k K} {A : Set K} {g : K} (h1 : A ⊆ spanIn S {g}) (h2 : g ∈ spanIn S A) :
     spanIn S A = spanIn S {g} := by
   unfold spanIn

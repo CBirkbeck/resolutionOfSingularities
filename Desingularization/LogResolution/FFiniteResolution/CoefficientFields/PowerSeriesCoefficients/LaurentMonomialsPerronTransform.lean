@@ -21,6 +21,7 @@ theorem laurentMonomial_single (u : ι → Ω) (o : ι) : laurentMonomial u (Pi.
   · intro i _ hi; simp [hi]
   · simp
 
+omit [DecidableEq ι] in
 theorem laurentMonomial_sub {u : ι → Ω} (hu : ∀ i, u i ≠ 0) (a c : ι → ℤ) :
     laurentMonomial u (a - c) = laurentMonomial u a * (laurentMonomial u c)⁻¹ := by
   unfold laurentMonomial
@@ -28,6 +29,7 @@ theorem laurentMonomial_sub {u : ι → Ω} (hu : ∀ i, u i ≠ 0) (a c : ι �
   refine Finset.prod_congr rfl fun i _ => ?_
   rw [Pi.sub_apply, zpow_sub₀ (hu i), div_eq_mul_inv]
 
+omit [DecidableEq ι] in
 theorem laurentMonomial_zsmul (u : ι → Ω) (n : ℤ) (a : ι → ℤ) : laurentMonomial u (n • a) = laurentMonomial u a ^ n := by
   unfold laurentMonomial
   rw [← Finset.prod_zpow]
@@ -53,6 +55,7 @@ variable {p : ℕ} [Fact p.Prime]
 section
 variable {Ω : Type u} [Field Ω] [CharP Ω p] {w : Valuation Ω ℝ≥0}
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem restrict_localization_unit_eq_one {κ : Subfield Ω} {l : IntermediateField κ Ω} (S : CoordinateChart p w κ l) (e : S.Sˣ) :
     Desingularization.restrict w l ((e : S.S) : l) = 1 := by
   obtain ⟨_, _, _, hle, _, _, _⟩ := S.regm
@@ -69,6 +72,7 @@ theorem restrict_localization_unit_eq_one {κ : Subfield Ω} {l : IntermediateFi
   rw [h3] at this
   exact lt_irrefl _ this
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem multiplicativelyIndependentValues_boundary {κ : Subfield Ω} {l : IntermediateField κ Ω} (S : CoordinateChart p w κ l) :
     Desingularization.MultiplicativelyIndependentValues w (S.boundary p w) := by
   obtain ⟨-, hVI, -⟩ := S.chart
@@ -76,6 +80,7 @@ theorem multiplicativelyIndependentValues_boundary {κ : Subfield Ω} {l : Inter
   apply Subtype.ext
   exact h
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem valuation_boundary_lt_one {κ : Subfield Ω} {l : IntermediateField κ Ω} (S : CoordinateChart p w κ l) (i) :
     w (S.boundary p w i) < 1 := by
   obtain ⟨_, _, _, _, hmax, hspan, _⟩ := S.regm

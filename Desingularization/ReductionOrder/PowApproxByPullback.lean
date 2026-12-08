@@ -12,6 +12,7 @@ lemma hasIntegralCoeffs_add {f g : PolydiscSeries j P} (hf : Desingularization.N
     ((supNorm_add_le (hasBoundedCoeffs_of_hasIntegralCoeffs hf) (hasBoundedCoeffs_of_hasIntegralCoeffs hg)).trans
       (max_le (supNorm_le_one_of_hasIntegralCoeffs hf) (supNorm_le_one_of_hasIntegralCoeffs hg)))
 
+omit [IsUltrametricDist P] in
 lemma hasIntegralCoeffs_neg {f : PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs f) : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (-f) := fun I => by
   rw [map_neg, norm_neg]; exact hf I
 
@@ -23,6 +24,7 @@ lemma hasIntegralCoeffs_mul {f g : PolydiscSeries j P} (hf : Desingularization.N
     ((supNorm_mul_le (hasBoundedCoeffs_of_hasIntegralCoeffs hf) (hasBoundedCoeffs_of_hasIntegralCoeffs hg)).trans
       (mul_le_one₀ (supNorm_le_one_of_hasIntegralCoeffs hf) (supNorm_nonneg _) (supNorm_le_one_of_hasIntegralCoeffs hg)))
 
+omit [IsUltrametricDist P] in
 lemma hasIntegralCoeffs_one : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (1 : PolydiscSeries j P) := fun I => by
   rw [coeff_one]; split_ifs <;> simp
 
@@ -31,15 +33,19 @@ lemma hasIntegralCoeffs_pow {f : PolydiscSeries j P} (hf : Desingularization.Non
   | zero => simpa using hasIntegralCoeffs_one
   | succ n ih => rw [pow_succ]; exact hasIntegralCoeffs_mul ih hf
 
+omit [IsUltrametricDist P] in
 lemma hasIntegralCoeffs_X (m : Fin j) : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (X m : PolydiscSeries j P) := fun I => by
   rw [coeff_X]; split_ifs <;> simp
 
+omit [IsUltrametricDist P] in
 lemma hasIntegralCoeffs_C {a : P} (ha : ‖a‖ ≤ 1) : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (C a : PolydiscSeries j P) := fun I => by
   rw [coeff_C]; split_ifs <;> simp [ha]
 
+omit [IsUltrametricDist P] in
 lemma isCloseCoeffwise_iff_sub {x y : PowerSeries P} : IsCloseCoeffwise x y ↔ IsCloseCoeffwise (x - y) 0 := by
   simp [IsCloseCoeffwise]
 
+omit [IsUltrametricDist P] in
 lemma hasIntegralCoeffs_and_constantCoeff_eq_zero_of_isQuotientPolydisc {p : ℕ} {w : Fin j → PolydiscSeries j P} (hq : IsQuotientPolydisc p w) : ∀ m, Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (w m) ∧ constantCoeff (w m) = 0 :=
   hq.1
 
@@ -56,6 +62,7 @@ noncomputable def lineRestriction (f : PolydiscSeries j P) : PowerSeries P := su
 
 variable {w U q c}
 
+omit [IsUltrametricDist P] in
 lemma hasIntegralCoeffs_chosenPowApprox_and_supNorm_sub_le (hr : PowApproxByPullback w q c) {f : PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs f) :
     Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (chosenPowApprox w q c f) ∧ supNorm (f ^ q - subst w (chosenPowApprox w q c f)) ≤ c := by
   have h := hr f hf

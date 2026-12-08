@@ -7,6 +7,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.Principal
 universe u
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem wallIsBlowupOfPullback_of_wallIdealsPrincipal (hWP : WallIdealsPrincipal k) (hTP : WallPointIsTorsorLocalization k) (hCF : CubeProperties k) (hb : SubalgebraSpecProperties k)
     (hv : VarietyProperties k) (hI : IdealSheafProperties k) (hn : NormalizedBlowupProperties k) : WallIsBlowupOfPullback k := by
   intro A B i μ N M a b Ξ hcube hM ha hbS hΞ r hr hall R' hR'

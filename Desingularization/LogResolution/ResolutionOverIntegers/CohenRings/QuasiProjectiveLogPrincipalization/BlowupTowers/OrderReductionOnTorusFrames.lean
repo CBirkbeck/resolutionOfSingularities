@@ -42,6 +42,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   · rintro x ⟨Q, -, rfl⟩; exact hb Q
   · rintro x ⟨Q, -, rfl⟩; exact WindowHypotheses.untiltIdealNorm_nonneg _ _ _
 
+omit [FaithfulSMul Λ K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.TorusFrameOrderReduction.inBall_false_of_inBall_true {W : PointSpace Λ K} {P Q : UntiltPoint Vp Λ K t} {r : NNReal}
     (h : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.InBall (p := p) (π := frameBoundaryIdeal F) (U := W) (AlgHom.id Λ K) P Q r true) :
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.InBall (p := p) (π := frameBoundaryIdeal F) (U := W) (AlgHom.id Λ K) P Q r false := by
@@ -55,6 +56,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     0 ≤ Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.TorusTowerGrowth.supIdealNormOnBall F W A g P r b :=
   Real.sSup_nonneg (by rintro x ⟨Q, -, rfl⟩; exact WindowHypotheses.untiltIdealNorm_nonneg _ _ _)
 
+omit [FaithfulSMul Λ K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.TorusFrameOrderReduction.supIdealNormOnBall_le_one {W A : PointSpace Λ K} {g : IdealSheaf Λ K} {P : UntiltPoint Vp Λ K t} {r : ℝ} {b : Bool}
     (hb : ∀ Q : UntiltPoint Vp Λ K t, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.untiltIdealNorm A g Q ≤ 1) : supIdealNormOnBall F W A g P r b ≤ 1 :=
   Real.sSup_le (by rintro x ⟨Q, -, rfl⟩; exact hb Q) zero_le_one

@@ -5,6 +5,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Desing
 universe u
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem coe_mem_spanIn_of_mem_span {R : Subalgebra k K} {G : Set K} {x : R}
     (hx : x ∈ Ideal.span {x : R | (x : K) ∈ G}) : (x : K) ∈ spanIn R G := by
   unfold spanIn
@@ -14,6 +15,7 @@ theorem coe_mem_spanIn_of_mem_span {R : Subalgebra k K} {G : Set K} {x : R}
   | add y z _ _ hy hz => simpa using Submodule.add_mem _ hy hz
   | smul c y _ hy => simpa [Subalgebra.smul_def] using Submodule.smul_mem _ c hy
 
+omit [FaithfulSMul k K] in
 theorem mem_span_of_mem_spanIn {R : Subalgebra k K} {G : Set K} (hG : G ⊆ R) {y : K} (hy : y ∈ spanIn R G) :
     ∃ h : y ∈ R, (⟨y, h⟩ : R) ∈ Ideal.span {x : R | (x : K) ∈ G} := by
   unfold spanIn at hy

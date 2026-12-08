@@ -22,6 +22,7 @@ lemma isBounded_sum_smul {σ : Type} {r : ℕ} (c : Fin r → P) (f : Fin r → 
     (hf : ∀ s, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (f s)) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (∑ s, c s • f s) :=
   Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sum _ _ fun s _ => Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_smul _ (hf s)
 
+omit [IsUltrametricDist P] in
 lemma map_algHom_id {σ : Type} (f : MvPowerSeries σ P) :
     map ((AlgHom.id k P : P →ₐ[k] P) : P →+* P) f = f := by
   ext I; simp
@@ -56,10 +57,12 @@ lemma evalAt_det_of_isRestricted {n : ℕ} {b : Fin m → P} (hb : ∀ l, ‖b l
   have h2 : Desingularization.NonarchimedeanAnalysis.evalTsum b M.det = evalTateAlgebra b hb Mr.det := by rw [h1]; rfl
   rw [h2, RingHom.map_det]; rfl
 
+omit [CompleteSpace P] in
 lemma hasDerivativesInSpan_expansion (H : TateExpansionHull η Ψ) (hF : IsUniversalPolydiscFiber B y η Ψ) (hR : IsSeparatingTranscendenceBasisOver B y) (h : L) : HasDerivativesInSpan H.ex y h :=
   hasDerivativesInSpan_of_isSeparable (k := k) (P := P) (ex := H.ex) B hR.2
     (fun b hb j => by rw [(isContractiveFiberMap_expansion H hF).cst b hb, MvPowerSeries.pderiv_C]) h
 
+omit [CompleteSpace P] in
 lemma X_mem_span_range_expansion (H : TateExpansionHull η Ψ) (l : Fin m) :
     (X l : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P) ∈ Submodule.span P (Set.range H.ex) := by
   obtain ⟨τ, h0, -, hinv⟩ := exists_subst_inverse_coords H
@@ -88,6 +91,7 @@ theorem norm_jacobianAtOrigin_translateAlgHom (H : TateExpansionHull η Ψ) (hF 
     rw [← jacobianAtOrigin_subst H.zero]; simp only [H.eq]
   rw [e1, e2, norm_mul, H.jac, mul_one, norm_eval_eq_norm_constantCoeff_of_mul_eq_one hψ hφ h1 hb, constantCoeff_jacobian]
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma exists_lt_bound_norm_coeff_of_isRestricted {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P} (hf : Desingularization.NonarchimedeanAnalysis.IsRestricted f) {c : ℝ} (hc : 0 < c)
     (h : ∀ I, I ≠ 0 → ‖coeff I f‖ < c) : ∃ c' < c, 0 ≤ c' ∧ ∀ I, I ≠ 0 → ‖coeff I f‖ ≤ c' := by
   classical

@@ -55,7 +55,7 @@ lemma apply_le_degree (J : Fin n →₀ ℕ) (i : Fin n) : J i ≤ J.degree := b
   rw [Finsupp.degree_eq_sum]
   exact Finset.single_le_sum (fun _ _ => Nat.zero_le _) (Finset.mem_univ i)
 
-omit hX hp hP in
+omit hX hp hP [IsUltrametricDist P] in
 lemma coeff_sum_smul_X (x : Fin n → P) (J : Fin n →₀ ℕ) :
     coeff J (∑ l, x l • X l : MvPowerSeries (Fin n) P) =
       ∑ l, if J = Finsupp.single l 1 then x l else 0 := by

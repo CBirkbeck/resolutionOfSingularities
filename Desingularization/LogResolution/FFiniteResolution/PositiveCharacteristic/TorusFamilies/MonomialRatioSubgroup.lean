@@ -48,6 +48,7 @@ def monomialRatioSubgroup (π : IdealSheaf k K) (z : Subalgebra k K) (h : π z �
 section
 variable {σ : Type} [Finite σ] {τ : PowerSeriesHom k K σ} {z ξ : Subalgebra k K} {π : IdealSheaf k K}
 
+omit [Finite σ] in
 theorem DescentHypotheses.preserves_spanIn_singleton (hK : PreservationProperties k) (H : DescentHypotheses τ z ξ π) {n : K} (hn : n ∈ monomials π z) :
     Preserves τ (spanIn z {n}) := by
   refine fun f hf => hK.kspan τ H.keep (S := {n}) (T := {n}) ?_ f hf

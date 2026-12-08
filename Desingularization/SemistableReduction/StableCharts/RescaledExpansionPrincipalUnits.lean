@@ -21,11 +21,13 @@ theorem norm_sum_lt_one {ι : Type*} (s : Finset ι) (f : ι → Ω) (h : ∀ i 
     exact lt_of_le_of_lt (IsUltrametricDist.norm_add_le_max _ _)
       (max_lt (h a (by simp)) (ih fun i hi => h i (by simp [hi])))
 
+omit [IsUltrametricDist Ω] in
 theorem IsPrincipalUnit.norm_coeff_le_one {P : PowerSeries Ω} (hP : IsPrincipalUnit P) (n : ℕ) : ‖PowerSeries.coeff n P‖ ≤ 1 := by
   rcases Nat.eq_zero_or_pos n with rfl | hn
   · rw [PowerSeries.coeff_zero_eq_constantCoeff_apply, hP.1, norm_one]
   · exact (hP.2 n hn).le
 
+omit [IsUltrametricDist Ω] in
 theorem isPrincipalUnit_one : IsPrincipalUnit (1 : PowerSeries Ω) := by
   refine ⟨map_one _, fun n hn => ?_⟩
   rw [PowerSeries.coeff_one, ite_eq_right hn.ne']; simp
@@ -131,6 +133,7 @@ theorem isPrincipalUnit_normalizedRescaledExpansion {L : IntermediateField k Ω}
   · rw [coeff_normalizedRescaledExpansion, norm_mul, norm_inv, inv_mul_lt_iff₀ (norm_pos_iff.2 hg0), mul_one]
     exact hlt n hn
 
+omit [IsUltrametricDist Ω] in
 theorem zpow_mul_pow_neg_toNat {x : Ω} (hx : x ≠ 0) (a : ℤ) : x ^ a * x ^ (-a).toNat = x ^ a.toNat := by
   have h : x ^ a = x ^ a.toNat / x ^ (-a).toNat := by
     rw [← zpow_natCast, ← zpow_natCast, ← zpow_sub₀ hx, Int.toNat_sub_toNat_neg]

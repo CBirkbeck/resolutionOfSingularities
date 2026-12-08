@@ -15,9 +15,11 @@ variable {Λ : Type u} [CommRing Λ] [IsLocalRing Λ] {p : ℕ} [Fact p.Prime] {
 variable {K KY : Type u} [Field K] [Algebra Λ K] [FaithfulSMul Λ K] [Field KY] [Algebra Λ KY] [FaithfulSMul Λ KY]
   {F : EquivariantBoundaryVariety Λ K 0} {FY : EquivariantBoundaryVariety Λ KY 0}
 
+omit [IsLocalRing Λ] in
 theorem point_ext {L : Type u} [Field L] [Algebra Λ L] {w w' : LocalSeminorm Λ L} (hR : w.R = w'.R) (hv : w.v = w'.v) : w = w' := by
   cases w; cases w'; cases hR; cases hv; rfl
 
+omit [IsLocalRing Λ] in
 theorem image_genericPoint_eq_top (e : ClosedEmbedding F FY) : imageSubalgebra e e.η = ⊤ := by
   rw [eq_top_iff]; intro y _
   obtain ⟨x, rfl⟩ := e.surj y

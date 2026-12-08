@@ -37,6 +37,7 @@ theorem pullback_subset_self {X : PointSpace Λ K} {J : IdealSheaf Λ K} (hJ : �
 
 variable [FaithfulSMul Λ K]
 
+omit [FaithfulSMul Λ K] in
 theorem idealPow_zero (J : IdealSheaf Λ K) : idealPow J 0 = (unitIdeal : IdealSheaf Λ K) := by
   funext R; ext x
   simp only [idealPow, unitIdeal, pow_zero, SetLike.mem_coe, Submodule.mem_one]
@@ -46,6 +47,7 @@ theorem idealPow_zero (J : IdealSheaf Λ K) : idealPow J 0 = (unitIdeal : IdealS
 
 variable (F : EquivariantBoundaryVariety Λ K 0)
 
+omit [FaithfulSMul Λ K] in
 theorem isOpenSubspace_space : IsOpenSubspace F.X F.X := by
   obtain ⟨⟨s, -, -, hch, hXs⟩, -⟩ := F.var
   refine ⟨subset_rfl, fun R hR => ?_⟩
@@ -56,6 +58,7 @@ theorem isOpenSubspace_space : IsOpenSubspace F.X F.X := by
   exact ⟨A, hch A hA, hRA, by rw [hXs]; exact subset_biUnion_of_mem hA⟩
 
 variable {F}
+omit [FaithfulSMul Λ K] in
 theorem exists_isCentredAt (w : NormSphere F) : ∃ R ∈ F.X, w.1.IsCentredAt R := w.2.1.2.2
 
 variable (hP : ValuativePointProperties Λ) (hM : ModelProperties Λ)

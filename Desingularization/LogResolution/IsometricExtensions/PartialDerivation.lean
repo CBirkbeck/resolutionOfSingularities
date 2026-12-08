@@ -28,12 +28,14 @@ lemma norm_natCast_eq_one {i : ℕ} (h0 : 0 < i) (hi : i < p) : ‖(i : E)‖ = 
 
 variable {K : Subfield E} {δ : E →+ E} {u : E} {r : ℝ}
 
+omit [IsUltrametricDist E] in
 lemma apply_pow_succ_of_leibniz (hδm : ∀ x y, δ (x * y) = x * δ y + y * δ x) (hu : δ u = 1) (i : ℕ) :
     δ (u ^ (i + 1)) = ((i + 1 : ℕ) : E) * u ^ i := by
   induction i with
   | zero => simp [hu]
   | succ i ih => rw [pow_succ, hδm, ih, hu]; push_cast; ring
 
+omit [IsUltrametricDist E] in
 lemma apply_one_eq_zero_of_leibniz (hδm : ∀ x y, δ (x * y) = x * δ y + y * δ x) : δ 1 = 0 := by
   have := hδm 1 1; simp at this; exact this
 
@@ -133,6 +135,7 @@ noncomputable def partialDeriv (a : Fin j) : G.E →+ G.E where
   map_zero' := by simp
   map_add' x y := by simp
 
+omit [IsUltrametricDist P] [CharP P p] in
 lemma partialDeriv_apply (a : Fin j) (x : G.E) : partialDeriv G a x = coeff (Finsupp.single a 1) (G.taylor x) := rfl
 
 lemma partialDeriv_mul (a : Fin j) (x y : G.E) : partialDeriv G a (x * y) = x * partialDeriv G a y + y * partialDeriv G a x := by
@@ -142,6 +145,7 @@ lemma partialDeriv_embedding_coordinate (a : Fin j) : partialDeriv G a (G.ψ (G.
   rw [partialDeriv_apply, G.taylor_coordinate, map_add, coeff_C, ite_eq_right (Finsupp.single_ne_zero.2 one_ne_zero), zero_add,
     coeff_X, ite_eq_left rfl]
 
+omit [IsUltrametricDist P] [CharP P p] in
 lemma norm_partialDeriv_le (a : Fin j) (x : G.E) : ‖partialDeriv G a x‖ ≤ ‖x‖ := G.norm_coeff_taylor_le x _
 
 lemma constantCoeff_artinSchreierSubst (a : Fin j) {R : Type u} [NormedField R] (π : R) (m : Fin j) :

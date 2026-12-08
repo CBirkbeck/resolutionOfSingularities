@@ -8,6 +8,7 @@ open Desingularization.SemistableReduction.LocalMonomialization
 namespace FlowStabilizationCorankSucc
 variable {k Ω : Type u} [Field k] [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 
+omit [IsUltrametricDist Ω] in
 theorem mem_adjoinTuple_append_singleton (K₀ : IntermediateField k Ω) {j : ℕ} (T : Fin j → Ω) (u₀ : Ω) :
     u₀ ∈ adjoinTuple K₀ (Fin.append T ![u₀]) := by
   have e : Fin.append T ![u₀] (Fin.natAdd j 0) = u₀ := by simp

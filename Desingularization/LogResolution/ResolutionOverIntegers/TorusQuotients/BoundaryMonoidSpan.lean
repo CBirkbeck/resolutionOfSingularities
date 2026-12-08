@@ -19,6 +19,7 @@ theorem mem_boundaryMonoid_of_span_eq_span_singleton (hIs : IdealSheafProperties
   show f ^ n ∈ (span R {g} : Set K)
   rw [← hg]; exact this
 
+omit [FaithfulSMul k K] in
 theorem mul_mem_boundaryMonoid {π : IdealSheaf k K} {R : Subalgebra k K} {m m' : K} (h : m ∈ boundaryMonoid π R) (h' : m' ∈ boundaryMonoid π R) :
     m * m' ∈ boundaryMonoid π R := by
   refine ⟨mul_mem h.1 h'.1, mul_ne_zero h.2.1 h'.2.1, fun f hf => ?_⟩
@@ -36,9 +37,11 @@ theorem pow_succ_mem_boundaryMonoid {π : IdealSheaf k K} {R : Subalgebra k K} {
   | 0 => by rw [zero_add, pow_one]; exact h
   | n + 1 => by rw [pow_succ]; exact mul_mem_boundaryMonoid (pow_succ_mem_boundaryMonoid h n) h
 
+omit [FaithfulSMul k K] in
 theorem span_singleton_pow {R : Subalgebra k K} (g : K) (n : ℕ) : span R {g} ^ n = span R {g ^ n} := by
   rw [span_pow, Set.singleton_pow]
 
+omit [FaithfulSMul k K] in
 theorem span_singleton_mul_span_singleton {R : Subalgebra k K} (g g' : K) : span R {g} * span R {g'} = span R {g * g'} := by
   rw [span_mul_span, Set.singleton_mul_singleton]
 

@@ -47,6 +47,7 @@ lemma norm_le_norm_sum_of_isUnitDenominatorFraction (hβ : IsDenseOrthonormalFam
   rw [this, ha i, norm_div, norm_div, hh, div_one, div_one]
   exact norm_aeval_le_norm_sum_mul_aeval hβ H a i
 
+omit [IsUltrametricDist M] in
 lemma IsIntegralUnitDenominatorFraction.isUnitDenominatorFraction {x : M} (hx : IsIntegralUnitDenominatorFraction K' s x) : IsUnitDenominatorFraction K' s x := by
   obtain ⟨a, h, -, hh, rfl⟩ := hx; exact ⟨a, h, hh, rfl⟩
 

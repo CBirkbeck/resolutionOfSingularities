@@ -25,6 +25,7 @@ theorem exists_ringHom_of_isPBasisOfRing_comp_equiv {p : ℕ} [Fact p.Prime] [Ch
 def coordIndexEquiv {r : ℕ} (C : MixedCoordinates K r) : Fin (r + (C.m + C.e)) ≃ Fin r ⊕ Fin C.m ⊕ Fin C.e :=
   finSumFinEquiv.symm.trans (Equiv.sumCongr (Equiv.refl _) finSumFinEquiv.symm)
 
+omit [Field K] in
 theorem finCoords_eq_allCoords_comp {r : ℕ} (C : MixedCoordinates K r) : C.finCoords = C.allCoords ∘ coordIndexEquiv C := by
   funext i
   rfl

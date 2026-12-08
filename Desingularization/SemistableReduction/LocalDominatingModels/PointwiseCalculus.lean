@@ -6,6 +6,7 @@ namespace Desingularization.SemistableReduction.Cubes.LogNorm
 universe u
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem idealNorm_principalIdeal (L : LocalAlgebraInputs k) {A : LocalizedFrame k} {f : A.K} (hf : ∀ R ∈ A.space, f ∈ Desingularization.LogRegularModels.monomials A.F.π R) {w : A.Point}
     (hw : w ∈ A.F.tube A.space) : A.idealNorm (principalIdeal f) w = w.v f := by
   obtain ⟨R, hR, c⟩ := hw.2.2
@@ -22,6 +23,7 @@ def pullModel (Fm : CubeTorusBallProperties k) (Y : CubeSystem k) {S T : Finset 
 variable (L : LocalAlgebraInputs k) (Fm : CubeTorusBallProperties k) (C : NormCalculus k) (Y : CubeSystem k)
 include L Fm C
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isStable_principalIdeal_var_and_mem_monomials {S : Finset Desingularization.Patching.Variable} (v : Desingularization.Patching.Variable) (hv : v ∈ S) :
     (Y.A S).IsStable (principalIdeal (Y.μ v hv)) ∧ ∀ R ∈ (Y.A S).space, Y.μ v hv ∈ Desingularization.LogRegularModels.monomials (Y.A S).F.π R :=
   (Fm.cubeProperties _ _ _ _ _ _ (Y.cube (Finset.empty_subset S))).2.2.2.2.2.1

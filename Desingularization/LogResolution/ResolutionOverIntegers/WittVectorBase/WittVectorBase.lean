@@ -10,6 +10,7 @@ variable {Λ : Type u} [CommRing Λ] [IsDomain Λ] [IsDiscreteValuationRing Λ] 
 
 noncomputable def residueRingHom (toW : Λ →+* WittVector p kb) : Λ →+* kb := WittVector.constantCoeff.comp toW
 
+omit [IsDomain Λ] [IsDiscreteValuationRing Λ] [CharP kb p] [PerfectRing kb p] in
 theorem residueRingHom_apply (x : Λ) : residueRingHom toW x = (toW x).coeff 0 := rfl
 
 end DVRResidueMap

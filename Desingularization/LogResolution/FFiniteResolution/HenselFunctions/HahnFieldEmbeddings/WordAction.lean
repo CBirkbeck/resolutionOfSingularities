@@ -29,6 +29,7 @@ variable [CompleteSpace (Desingularization.AbsorbingWords.RealHahnSeries κ)] [I
       ⟨pointClass (normAbsoluteValue K) P hP gP, rfl⟩).1 = pointClass (normAbsoluteValue K) ((ℓ j).act P ![s]) hQ gQ)
 include hExt hα hΘ hstep
 
+omit [IsScalarTower k g ↥K] [CompleteSpace (Desingularization.AbsorbingWords.RealHahnSeries κ)] [IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ)] in
 theorem pointClass_foldr_act_eq {P : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ} (hP : P ∈ Desingularization.AbsorbingWords.pointsOver k κ (normAbsoluteValue K)) (gP : HasResidueMap ι₀ P) (s : Fin e → Desingularization.AbsorbingWords.RealHahnSeries κ)
     (hs : ∀ i, ‖s i‖ ≤ 1) : ∃ hQ gQ,
     pointClass (normAbsoluteValue K) ((List.finRange e).foldr (fun i Q => (ℓ i).act Q ![s i]) P) hQ gQ =

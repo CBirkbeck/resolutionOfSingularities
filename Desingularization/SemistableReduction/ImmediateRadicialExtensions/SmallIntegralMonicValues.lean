@@ -58,6 +58,7 @@ theorem norm_le_norm_sum_pow_of_minimal (hθ : ‖θ‖ ≤ 1) {r : ℕ} (hmin :
     · exact (le_max_right _ _).trans key
     · exact ((hIH j).trans (le_max_left _ _)).trans key
 
+omit [IsUltrametricDist M] in
 theorem norm_coeff_le_norm_eval {r : ℕ}
     (hon : ∀ b : Fin r → M, (∀ i, b i ∈ E) → ∀ i, ‖b i‖ ≤ ‖∑ j, b j * θ ^ (j : ℕ)‖)
     {f : M[X]} (hf : f.natDegree < r) (hfE : ∀ i, f.coeff i ∈ E) :

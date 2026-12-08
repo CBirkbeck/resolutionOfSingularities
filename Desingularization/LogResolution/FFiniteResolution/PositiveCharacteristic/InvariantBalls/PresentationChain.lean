@@ -56,6 +56,7 @@ end
 
 variable [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem normalizedBlowup_isNormalSeparatedVariety_isModification (hL : BallAppending.CommutativeAlgebraHypotheses k) (A : LocalizedFrame k) {s : IdealSheaf k A.K} (hs : A.IsStable s) :
     IsNormalSeparatedVariety A.space ∧ A.F.IsNormalizedBlowup A.space ∧ IsOpenIn A.space A.space ∧ A.F.IsNormalizedBlowup (normalizedBlowup A.space s) ∧ IsNormalSeparatedVariety (normalizedBlowup A.space s) ∧
     A.F.G.IsCoveredByGradedCharts (normalizedBlowup A.space s) ∧ IsModification (normalizedBlowup A.space s) A.space ∧ A.F.IsAdmissibleIdeal (normalizedBlowup A.space s) A.boundaryIdeal ∧

@@ -9,6 +9,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem forall_exists_isLogCoordSystem_and_iff_isLogTranslation (hTP : LogCharts.ExistsUniqueTaylorMapAtPoint k) (hLogCoordSepTranscBasis : LogCharts.LogCoordSeparatingTranscendenceBasis k) (hMonDivisorUnitTimesMonomial : LogCharts.MonomialDivisorUnitTimesMonomial k) :
     ∀ {K : Type u} [Field K] [Algebra k K] (π : Desingularization.LogRegularModels.IdealSheaf k K) (y : Subalgebra k K) (c : Desingularization.LogRegularModels.LogCoordinates y (π y)), IsPoint y → π y ⊆ y →
     (∃ f ∈ π y, f ≠ 0) → (∃ τ₀, IsLogCoordSystem π y (logChartCoords c.e c.y c.W) (logChartFlags c.r c.c c.d) τ₀) ∧
@@ -16,6 +17,7 @@ theorem forall_exists_isLogCoordSystem_and_iff_isLogTranslation (hTP : LogCharts
   intro K _ _ π y c hy hπ _
   exact exists_isLogCoordSystem_and_iff_isLogTranslation hTP hLogCoordSepTranscBasis hMonDivisorUnitTimesMonomial π y c hy hπ
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_preservesCoeffs_isLogCoordSystem_of_isEtaleLogChart (hLogChartTaylorExistsUnique : LogCharts.LogChartTaylorExistsUnique k) (hCG : LogCharts.LogChartPointHasLogCoord k) (hTP : LogCharts.ExistsUniqueTaylorMapAtPoint k) (hMonDivisorUnitTimesMonomial : LogCharts.MonomialDivisorUnitTimesMonomial k)
     (hB : SubalgebraSpectrumProperties k) (hK : CoeffPreservationProperties k) :
     ∀ {K : Type u} [Field K] [Algebra k K] (π : Desingularization.LogRegularModels.IdealSheaf k K) (A : Subalgebra k K) {r c d : ℕ} (e : Fin r → Kˣ) Q
@@ -24,6 +26,7 @@ theorem exists_preservesCoeffs_isLogCoordSystem_of_isEtaleLogChart (hLogChartTay
   intro K _ _ π A r c d e Q y W a₀ hL
   exact exists_preservesCoeffs_isLogCoordSystem_of_taylor_monomialDivisor hLogChartTaylorExistsUnique hCG hTP hMonDivisorUnitTimesMonomial hB hK π A e Q y W a₀ hL
 
+omit [Desingularization.PerfectBaseField k] in
 theorem forall_hasCoeffsIn_of_mem_spec_normalize (hK : CoeffPreservationProperties k) (hB : SubalgebraSpectrumProperties k) :
     ∀ {K : Type u} [Field K] [Algebra k K] {σ : Type} [Finite σ] (τ : SeriesAlgHom k K σ) (A R z : Subalgebra k K), IsDeformation τ →
     IsPoint z → SpansFractionField A → (∀ f ∈ A, HasCoeffsIn z (τ f)) → R ∈ Desingularization.LogRegularModels.spec (Desingularization.LogRegularModels.normalization A) → R ≤ z →
@@ -31,6 +34,7 @@ theorem forall_hasCoeffsIn_of_mem_spec_normalize (hK : CoeffPreservationProperti
   intro K _ _ σ _ τ A R z hτ hz hA hAz hR hRz
   exact hasCoeffsIn_of_mem_spec_normalize hK hB τ A R z hτ hz hA hAz hR hRz
 
+omit [Desingularization.PerfectBaseField k] in
 theorem forall_coeff_subst_mem_spanIn_lowerDegree :
     ∀ {K : Type u} [Field K] [Algebra k K] {σ σ' : Type} [Finite σ] {R : Subalgebra k K} (c : σ → MvPowerSeries σ' K)
     (F : MvPowerSeries σ K), HasZeroConstantCoeffIn R c → ∀ d', coeff d' (subst c F) ∈

@@ -46,6 +46,7 @@ variable (V : Desingularization.LogResolution.ExistenceOfResolution.UntiltLogCha
 variable [Fact (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.BoundaryContainsParameters B.F tt)]
 
 open Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.InterpolatingIdeals.GaussPoint  in
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.BoundaryContainsParameters B.F tt)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.isOpenInBlowupOfStableIdeal_of_chartAxioms (hB : ChartAxioms k) (hV : VarietyProperties k) (hM : ModelProperties k) (i : ℕ) [FaithfulSMul k (T.Kf (i+1))] :
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.IsOpenInBlowupOfStableIdeal V tt T i := by
   intro s' Vt V' hVt hs' hV'o _ hOv

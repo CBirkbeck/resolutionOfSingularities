@@ -79,6 +79,7 @@ section
 variable {U : S.Opens} (hU : IsAffineOpen U)
 include hU
 
+omit [IsIntegral S] in
 theorem fromSpec_mem (y : PrimeSpectrum Γ(S, U)) : hU.fromSpec y ∈ U :=
   hU.range_fromSpec.subset ⟨y, rfl⟩
 

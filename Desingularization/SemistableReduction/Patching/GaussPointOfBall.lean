@@ -7,6 +7,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem gaussPointOfBallExists_of_taylorNormNumericalProperties (L : LocalAlgebraInputs k) (FC : FamilyResults k) (T : TaylorMapComputesDerivNormAndBallSup k) (D : TaylorNormNumericalProperties k) : GaussPointOfBallExists k := by
   intro K _ _ j F s hPP hs w hw R hCn hGood r hr0 hr1
   classical

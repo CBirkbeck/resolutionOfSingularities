@@ -12,6 +12,7 @@ variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos 
 
 namespace IdealNormContinuity
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_isOpen_inter_eq_of_continuousOn_idealNorm {K : Type u} [Field K] [Algebra k K] {j j' : ℕ} (F₁ : TorusVarietyWithBoundary k K j) (F₂ : TorusVarietyWithBoundary k K j')
     (S : Set (SeminormPoint k K))
     (h : ∀ J : IdealSheaf k K, IsCoherentIdeal F₁.X J → IsCosupportedIn F₁.X J F₁.π → @ContinuousOn _ _ F₂.normTopology _ (idealNorm F₁.X J) S)

@@ -9,6 +9,7 @@ variable (p : ℕ) [Fact p.Prime] {κ A : Type u} [Field κ] [CharP κ p] [CommR
 
 noncomputable def complement (k : ℕ) : Submodule κ A := (Submodule.exists_isCompl (L (k + 2))).choose
 
+omit [FiniteDimensional κ A] in
 lemma isCompl_complement (k : ℕ) : IsCompl (L (k + 2)) (complement L k) := (Submodule.exists_isCompl (L (k + 2))).choose_spec
 
 noncomputable def gradedPiece (k : ℕ) : Submodule κ A := L (k + 1) ⊓ complement L k
@@ -114,6 +115,7 @@ lemma expProduct_injective (hL : IsNilpotentFiltration p L K) : Function.Injecti
     rw [sub_eq_add_neg, expProduct_add hL, h, ← expProduct_add hL, add_neg_cancel, expProduct_zero]
   exact sub_eq_zero.mp (eq_zero_of_expProduct_eq_one hL _ this)
 
+omit [Fact (Nat.Prime p)] [CharP κ p] in
 lemma exists_gradedPiece_sub_mem (k : ℕ) (x : A) (hx : x ∈ L (k + 1)) (hL : IsNilpotentFiltration p L K) :
     ∃ w : gradedPiece L k, x - w ∈ L (k + 2) := by
   have htop : x ∈ L (k + 2) ⊔ complement L k := by rw [(isCompl_complement L k).sup_eq_top]; trivial

@@ -13,6 +13,7 @@ namespace MonomialIdealPow
 section
 variable {Λ K : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [FaithfulSMul Λ K]
 
+omit [FaithfulSMul Λ K] in
 theorem isCentredAt_of_dominates {w : LocalSeminorm Λ K} {R R' : Subalgebra Λ K} (hc : w.IsCentredAt R) (hd : Dominates R R') :
     w.IsCentredAt R' := by
   refine ⟨le_trans hd.1 hc.1, fun f hf => ⟨(hc.2 f (hd.1 hf)).1, ?_⟩⟩

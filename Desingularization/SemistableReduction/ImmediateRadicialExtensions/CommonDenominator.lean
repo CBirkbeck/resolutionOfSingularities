@@ -52,11 +52,13 @@ lemma exists_one_lt_pow_mul_lt_one (D : ℕ) (hD : D ≠ 0) {θ : ℝ} (hθ : θ
     have : 1 / θ' ≤ 2 := by rw [div_le_iff₀ hpos]; linarith
     simp only [L]; linarith
 
+omit [IsUltrametricDist M] in
 lemma exists_mem_norm_sub_lt_of_distToSubfield_lt {a : M} {E : Subfield M} {r : ℝ} (h : distToSubfield a E < r) : ∃ c ∈ E, ‖a - c‖ < r := by
   unfold distToSubfield at h
   obtain ⟨c, hc⟩ := exists_lt_of_ciInf_lt h
   exact ⟨c, c.2, hc⟩
 
+omit [IsUltrametricDist M] in
 lemma aeval_mem_of_le {K1 : Subfield M} (hK : K' ≤ K1) (hsK : ∀ i, s i ∈ K1)
     (g : MvPolynomial (Fin e) K') : aeval s g ∈ K1 := by
   rw [aeval_def, eval₂_eq]

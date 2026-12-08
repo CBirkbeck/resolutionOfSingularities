@@ -52,6 +52,7 @@ variable {p : ℕ} {π : IdealSheaf k K} {U : PointSpace k K}
 noncomputable def _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.PolydiscEvaluation.LaurentExpansion.chartAlgebraMap (c : ZariskiChart p π U) : c.A →+* K' :=
   (algebraMap K K').comp c.A.val.toRingHom
 
+omit [Algebra k K'] [IsScalarTower k K K'] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.PolydiscEvaluation.LaurentExpansion.chartAlgebraMap_apply (c : ZariskiChart p π U) (a : c.A) : chartAlgebraMap (K' := K') c a = toExtensionField c a := rfl
 
 noncomputable def _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.PolydiscEvaluation.LaurentExpansion.liftFromChartRing (c : ZariskiChart p π U) (a : c.A) : c.S := by
@@ -73,21 +74,27 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
 noncomputable def _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.PolydiscEvaluation.LaurentExpansion.evalPolynomial (c : ZariskiChart p π U) {l : ℕ} (v : Fin l → K') : MvPolynomial (Fin l) c.A →+* K' :=
   MvPolynomial.eval₂Hom (chartAlgebraMap c) v
 
+omit [Algebra k K'] [IsScalarTower k K K'] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.PolydiscEvaluation.LaurentExpansion.evalPolynomial_C (c : ZariskiChart p π U) {l : ℕ} (v : Fin l → K') (a : c.A) :
     evalPolynomial c v (MvPolynomial.C a) = toExtensionField c a := by simp [evalPolynomial, chartAlgebraMap_apply]
 
+omit [Algebra k K'] [IsScalarTower k K K'] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.PolydiscEvaluation.LaurentExpansion.evalPolynomial_X (c : ZariskiChart p π U) {l : ℕ} (v : Fin l → K') (i : Fin l) :
     evalPolynomial c v (MvPolynomial.X i) = v i := by simp [evalPolynomial]
 
+omit [IsScalarTower k K K'] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.PolydiscEvaluation.LaurentExpansion.toExtensionField_mem_laurentSubalgebra (c : ZariskiChart p π U) {l : ℕ} (v : Fin l → K') (a : c.A) : toExtensionField c a ∈ laurentSubalgebra (k := k) c v :=
   Algebra.subset_adjoin (Or.inl (Or.inl (Or.inl ⟨a, rfl⟩)))
 
+omit [IsScalarTower k K K'] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.PolydiscEvaluation.LaurentExpansion.inv_boundaryMonomial_mem_laurentSubalgebra (c : ZariskiChart p π U) {l : ℕ} (v : Fin l → K') : (toExtensionField (K' := K') c (boundaryMonomial c))⁻¹ ∈ laurentSubalgebra (k := k) c v :=
   Algebra.subset_adjoin (Or.inl (Or.inl (Or.inr rfl)))
 
+omit [IsScalarTower k K K'] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.PolydiscEvaluation.LaurentExpansion.var_mem_laurentSubalgebra (c : ZariskiChart p π U) {l : ℕ} (v : Fin l → K') (i : Fin l) : v i ∈ laurentSubalgebra (k := k) c v :=
   Algebra.subset_adjoin (Or.inl (Or.inr ⟨i, rfl⟩))
 
+omit [IsScalarTower k K K'] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.PolydiscEvaluation.LaurentExpansion.inv_var_mem_laurentSubalgebra (c : ZariskiChart p π U) {l : ℕ} (v : Fin l → K') (i : Fin l) : (v i)⁻¹ ∈ laurentSubalgebra (k := k) c v :=
   Algebra.subset_adjoin (Or.inr ⟨i, rfl⟩)
 

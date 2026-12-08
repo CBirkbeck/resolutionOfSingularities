@@ -8,6 +8,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem cubePullbackStable_of_chainProperties (hUniqueCubeCenter : ExistsUniqueCenterOfMemMonomialCube k) (hQP : CubePullbackIdeals k) (hF : ChainProperties k) (hK : PreservationProperties k) (hB : SubalgebraSpecProperties k) (hId : IdealSheafProperties k)
     (hIc : IntegralClosureProperties k) : CubePullbackStable k := by
   intro A B i ι _ v N hc

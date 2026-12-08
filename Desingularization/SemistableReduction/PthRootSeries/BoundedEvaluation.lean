@@ -25,11 +25,14 @@ noncomputable def boundedEval : _root_.Desingularization.SemistableReduction.Art
     simpa using this
   map_add' f g := Z.add _ _ _ (by show map ι (f.1 + g.1) = _; rw [map_add])
 
+omit [IsUltrametricDist Q] in
 lemma boundedEval_apply (f : _root_.Desingularization.SemistableReduction.ArtinSchreierDiscs.BoundedFractionRing.boundedSeries A) : boundedEval Z ι hι f = Z.ζ ⟨map ι f.1, isBounded_map_of_isometry ι hι f.2⟩ := rfl
 
+omit [IsUltrametricDist Q] in
 lemma norm_boundedEval (f : _root_.Desingularization.SemistableReduction.ArtinSchreierDiscs.BoundedFractionRing.boundedSeries A) : ‖boundedEval Z ι hι f‖ = Desingularization.NonarchimedeanAnalysis.supNorm (f : PowerSeries A) :=
   (Z.iso _).trans (supNorm_map_of_isometry ι hι _)
 
+omit [IsUltrametricDist Q] in
 lemma boundedEval_boundedC (a : A) : boundedEval Z ι hι (boundedC A a) = ι a := Z.cst (ι a) _ (map_C ι a)
 
 noncomputable def boundedX (A : Type u) [NormedField A] [IsUltrametricDist A] : _root_.Desingularization.SemistableReduction.ArtinSchreierDiscs.BoundedFractionRing.boundedSeries A := ⟨X, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X _⟩
@@ -37,6 +40,7 @@ noncomputable def boundedX (A : Type u) [NormedField A] [IsUltrametricDist A] : 
 lemma boundedEval_boundedX : boundedEval Z ι hι (boundedX A) = Z.ζ ⟨X, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X _⟩ := by
   rw [boundedEval_apply]; congr 1; exact Subtype.ext (map_X ι ())
 
+omit [IsUltrametricDist Q] in
 lemma boundedEval_mem (f : _root_.Desingularization.SemistableReduction.ArtinSchreierDiscs.BoundedFractionRing.boundedSeries A) : boundedEval Z ι hι f ∈ N := Z.mem _
 
 variable {p : ℕ} [hp : Fact p.Prime] {σ : Type} [Fintype σ] [DecidableEq σ]
@@ -44,6 +48,7 @@ variable {p : ℕ} [hp : Fact p.Prime] {σ : Type} [Fintype σ] [DecidableEq σ]
 noncomputable def boundedMonomial (z : σ → A) (I : σ ⊕ Fin 1 → Fin p) : _root_.Desingularization.SemistableReduction.ArtinSchreierDiscs.BoundedFractionRing.boundedSeries A :=
   boundedC A (basisMonomial z fun i => I (Sum.inl i)) * boundedX A ^ (I (Sum.inr 0) : ℕ)
 
+omit [DecidableEq σ] in
 lemma coe_boundedMonomial (z : σ → A) (I : σ ⊕ Fin 1 → Fin p) : (boundedMonomial z I : PowerSeries A) = seriesMonomial z I := rfl
 
 lemma supNorm_boundedX : Desingularization.NonarchimedeanAnalysis.supNorm ((boundedX A : _root_.Desingularization.SemistableReduction.ArtinSchreierDiscs.BoundedFractionRing.boundedSeries A) : PowerSeries A) = 1 := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_X _

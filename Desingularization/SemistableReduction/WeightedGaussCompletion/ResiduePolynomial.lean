@@ -52,14 +52,17 @@ def CoeffNormLe (F : K[X]) (c : ℝ) : Prop := ∀ i, ‖F.coeff i‖ ≤ c
 theorem coeffNormLe_add {F G : K[X]} {c : ℝ} (hF : CoeffNormLe F c) (hG : CoeffNormLe G c) : CoeffNormLe (F + G) c := fun i => by
   rw [coeff_add]; exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le (hF i) (hG i))
 
+omit [IsUltrametricDist K] in
 theorem coeffNormLe_neg {F : K[X]} {c : ℝ} (hF : CoeffNormLe F c) : CoeffNormLe (-F) c := fun i => by
   rw [coeff_neg, norm_neg]; exact hF i
 
 theorem coeffNormLe_sub {F G : K[X]} {c : ℝ} (hF : CoeffNormLe F c) (hG : CoeffNormLe G c) : CoeffNormLe (F - G) c := by
   rw [sub_eq_add_neg]; exact coeffNormLe_add hF (coeffNormLe_neg hG)
 
+omit [IsUltrametricDist K] in
 theorem coeffNormLe_mono {F : K[X]} {c d : ℝ} (hF : CoeffNormLe F c) (h : c ≤ d) : CoeffNormLe F d := fun i => (hF i).trans h
 
+omit [IsUltrametricDist K] in
 theorem nonneg_of_coeffNormLe {F : K[X]} {c : ℝ} (hF : CoeffNormLe F c) : 0 ≤ c := (norm_nonneg _).trans (hF 0)
 
 theorem coeffNormLe_mul {F G : K[X]} {a b : ℝ} (hF : CoeffNormLe F a) (hG : CoeffNormLe G b) : CoeffNormLe (F * G) (a * b) := fun i => by
@@ -67,11 +70,14 @@ theorem coeffNormLe_mul {F G : K[X]} {a b : ℝ} (hF : CoeffNormLe F a) (hG : Co
   refine norm_sum_le_of_norm_le _ _ (mul_nonneg (nonneg_of_coeffNormLe hF) (nonneg_of_coeffNormLe hG)) fun x _ => ?_
   rw [norm_mul]; exact mul_le_mul (hF _) (hG _) (norm_nonneg _) (nonneg_of_coeffNormLe hF)
 
+omit [IsUltrametricDist K] in
 theorem coeffNormLe_C_mul {F : K[X]} {c : ℝ} (t : K) (hF : CoeffNormLe F c) : CoeffNormLe (C t * F) (‖t‖ * c) := fun i => by
   rw [coeff_C_mul, norm_mul]; exact mul_le_mul_of_nonneg_left (hF i) (norm_nonneg _)
 
+omit [IsUltrametricDist K] in
 theorem coeffNormLe_zero {c : ℝ} (hc : 0 ≤ c) : CoeffNormLe (0 : K[X]) c := fun i => by simp [hc]
 
+omit [IsUltrametricDist K] in
 theorem coeffNormLe_one : CoeffNormLe (1 : K[X]) 1 := fun i => by
   rw [coeff_one]; split_ifs <;> simp
 

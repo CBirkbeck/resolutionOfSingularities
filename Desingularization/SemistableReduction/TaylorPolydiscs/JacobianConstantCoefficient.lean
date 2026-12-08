@@ -42,6 +42,7 @@ lemma norm_apply_eq_of_inG {k : Type u} [Field k] [Algebra k P] {g : P ≃ₐ[k]
   · rw [hx, map_zero]
   · exact norm_eq_of_norm_sub_lt (hg x hx)
 
+omit [IsUltrametricDist P] in
 theorem big_comp_of_norm_eq {k Q : Type u} [Field k] [Algebra k P] [NormedField Q]
     (hP : Desingularization.NonarchimedeanAnalysis.IsLargeValuedField k P) (i : P →+* Q) (hi : ∀ x, ‖i x‖ = ‖x‖) (hac : IsAlgClosed Q)
     (hsph : Desingularization.AbsorbingWords.SphericallyComplete Q) (honto : ∀ r : ℝ, 0 ≤ r → ∃ a : Q, ‖a‖ = r) :

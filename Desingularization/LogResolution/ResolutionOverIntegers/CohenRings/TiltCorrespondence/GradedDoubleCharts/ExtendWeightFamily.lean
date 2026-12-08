@@ -55,6 +55,7 @@ theorem nonempty_gradedRing_familyAlongExtendWeight {S : Type*} [CommRing S] {jj
 
 variable {p : ℕ} [Fact p.Prime] {Λ K : Type u} [CommRing Λ] [Field K] [Algebra Λ K] {jj : ℕ} (r : ℕ)
 
+omit [Fact (Nat.Prime p)] in
 theorem isHomogeneousZariskiChart_boundaryVarietyExtendByZero (F : EquivariantBoundaryVariety Λ K jj) (zc : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ZariskiChart p (pullback F.X F.π) F.X) (h : IsHomogeneousZariskiChart F zc) :
     IsHomogeneousZariskiChart (boundaryVarietyExtendByZero (r := r) F) zc := by
   obtain ⟨hinv, 𝒢, hw, h1, h2⟩ := h

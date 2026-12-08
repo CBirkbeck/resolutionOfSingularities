@@ -183,6 +183,7 @@ theorem isLocalRing_of_mem_isNormalVariety (hB : Desingularization.LogResolution
   obtain ⟨A, -, hRA, -⟩ := ToricResolution.SimplicialReduction.exists_isNormalAffineChart_mem_spec_subset hW hR
   exact (hB.spec_iff.mp hRA).1
 
+omit [FaithfulSMul k K'] in
 theorem isGeneratedByBoundaryMonomial_self_of_principal {π : IdealSheaf k K'} {R : Subalgebra k K'} (hπ : π R ⊆ R) (hne : ∃ f ∈ π R, f ≠ 0)
     (h : IsPrincipalAt π R) : IsMonomialIdealAt π π R := by
   obtain ⟨g, hg⟩ := h

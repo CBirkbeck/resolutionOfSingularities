@@ -10,14 +10,17 @@ def IsTrueOnHomogeneousBasicOpenNhd (G : TorusGrading Λ K j) (A R : Subalgebra 
 section
 variable {G : TorusGrading Λ K j} {A R : Subalgebra Λ K}
 
+omit [FaithfulSMul Λ K] in
 theorem IsTrueOnHomogeneousBasicOpenNhd.mono {Φ Ψ : Subalgebra Λ K → Prop} (h : IsTrueOnHomogeneousBasicOpenNhd G A R Φ) (hΦ : ∀ R' ∈ spec A, Φ R' → Ψ R') :
     IsTrueOnHomogeneousBasicOpenNhd G A R Ψ := by
   obtain ⟨D, hD, hΦ'⟩ := h
   exact ⟨D, hD, fun R' hR' hu => hΦ R' hR' (hΦ' R' hR' hu)⟩
 
+omit [FaithfulSMul Λ K] in
 theorem IsTrueOnHomogeneousBasicOpenNhd.of_forall {Φ : Subalgebra Λ K → Prop} (h : ∀ R' ∈ spec A, Φ R') : IsTrueOnHomogeneousBasicOpenNhd G A R Φ :=
   ⟨∅, by simp, fun R' hR' _ => h R' hR'⟩
 
+omit [FaithfulSMul Λ K] in
 theorem IsTrueOnHomogeneousBasicOpenNhd.and {Φ Ψ : Subalgebra Λ K → Prop} (h1 : IsTrueOnHomogeneousBasicOpenNhd G A R Φ) (h2 : IsTrueOnHomogeneousBasicOpenNhd G A R Ψ) :
     IsTrueOnHomogeneousBasicOpenNhd G A R (fun R' => Φ R' ∧ Ψ R') := by
   classical
@@ -45,6 +48,7 @@ theorem IsTrueOnHomogeneousBasicOpenNhd.forall_of_fintype {ι : Type*} [Fintype 
     IsTrueOnHomogeneousBasicOpenNhd G A R (fun R' => ∀ i, Φ i R') :=
   (IsTrueOnHomogeneousBasicOpenNhd.forall_mem Finset.univ fun i _ => h i).mono fun _ _ hR i => hR i (Finset.mem_univ i)
 
+omit [FaithfulSMul Λ K] in
 theorem IsTrueOnHomogeneousBasicOpenNhd.isUnitIn {a : K} (ha : a ∈ A) (hh : IsHomogeneous G a) (hu : IsUnitIn R a) : IsTrueOnHomogeneousBasicOpenNhd G A R (fun R' => IsUnitIn R' a) :=
   ⟨{a}, by simpa using ⟨ha, hh, hu⟩, fun _ _ h => h a (Finset.mem_singleton_self a)⟩
 
@@ -57,10 +61,12 @@ theorem IsTrueOnHomogeneousBasicOpenNhd.mem_spanIn (hg : GradingProperties Λ) (
   have h2 := mul_mem_spanIn hdU'.2.2 h1
   rwa [inv_mul_cancel_left₀ hdU'.2.1] at h2
 
+omit [FaithfulSMul Λ K] in
 theorem isHomogeneous_prod (s : Finset K) (h : ∀ d ∈ s, IsHomogeneous G d) : IsHomogeneous G (∏ d ∈ s, d) :=
   Finset.prod_induction (fun d => d) (IsHomogeneous G) (fun _ _ ⟨l, hl⟩ ⟨l', hl'⟩ => ⟨l + l', G.mul l l' _ _ hl hl'⟩)
     ⟨0, G.one⟩ h
 
+omit [FaithfulSMul Λ K] in
 theorem isHomogeneous_pow {x : K} (h : IsHomogeneous G x) (n : ℕ) : IsHomogeneous G (x ^ n) := by
   induction n with
   | zero => exact ⟨0, by simpa using G.one⟩

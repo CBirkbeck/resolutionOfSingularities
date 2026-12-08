@@ -13,6 +13,7 @@ namespace TubePoints
 
 variable {k}
 
+omit [Desingularization.PerfectBaseField k] in
 theorem spansFractionField_ring_of_mem_tube (A : LocalizedFrame k) (η : A.Point) (h : η ∈ A.F.tube A.space) : SpansFractionField η.R := by
   obtain ⟨⟨s, -, -, hch, hX⟩, -⟩ := A.F.var
   have hm : η.R ∈ A.F.X := h.1

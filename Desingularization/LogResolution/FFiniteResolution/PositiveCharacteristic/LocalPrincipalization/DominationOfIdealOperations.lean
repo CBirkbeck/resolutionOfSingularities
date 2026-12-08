@@ -12,11 +12,13 @@ variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos 
 namespace IdealNormOfPowers
 variable {K : Type u} [Field K] [Algebra k K] {j : ℕ} {F : TorusVarietyWithBoundary k K j}
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isAdmissibleIdeal_mulIdeal_addIdeal_pow (L : CommutativeAlgebraHypotheses k) {I J : IdealSheaf k K} (hI : F.IsAdmissibleIdeal F.X I) (hJ : F.IsAdmissibleIdeal F.X J) :
     F.IsAdmissibleIdeal F.X (mulIdeal I J) ∧ F.IsAdmissibleIdeal F.X (addIdeal I J) ∧ ∀ n, F.IsAdmissibleIdeal F.X (powIdeal I n) := by
   obtain ⟨a, b, c, -, -⟩ := L.model.qops (L.model.self F).1 (isOpenIn_of_subset F.inv subset_rfl) hI hJ
   exact ⟨a, b, c⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem idealNorm_mulIdeal_addIdeal_pow (L : CommutativeAlgebraHypotheses k) {I J : IdealSheaf k K} (hI : F.IsAdmissibleIdeal F.X I) (hJ : F.IsAdmissibleIdeal F.X J) {w} (hw : w ∈ F.tube F.X) :
     idealNorm F.X (mulIdeal I J) w = idealNorm F.X I w * idealNorm F.X J w ∧
     idealNorm F.X (addIdeal I J) w = max (idealNorm F.X I w) (idealNorm F.X J w) ∧
@@ -24,6 +26,7 @@ theorem idealNorm_mulIdeal_addIdeal_pow (L : CommutativeAlgebraHypotheses k) {I 
   obtain ⟨a, b, c, -, d, -⟩ := L.valuation_point.norm_ops F.var hI.1 hJ.1 hw.2.2
   exact ⟨a, b, c, d⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem idealNorm_top (L : CommutativeAlgebraHypotheses k) {w} (hw : w ∈ F.tube F.X) : idealNorm F.X (fun R => (R : Set K)) w = 1 := by
   obtain ⟨R, hR, c⟩ := hw.2.2
   have hq : F.IsAdmissibleIdeal F.X (fun R => (R : Set K)) := isAdmissibleIdeal_top
@@ -41,6 +44,7 @@ theorem mul_eq_mul_iff_eq_and_eq_of_le {x y x' y' : ℝ} (hx : 0 < x) (hy : 0 < 
     linarith
   · rintro ⟨rfl, rfl⟩; rfl
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_gaussPoint_idealNorm_eq_iff (D : LogOrderNumericalProperties k) (Bp : ExistsGaussPointOfBall k) (hπ : BoundaryIdealPrincipal F) {s : IdealSheaf k K} (hs : F.IsAdmissibleIdeal F.X s)
     {w} (hw : w ∈ F.tube F.X) (hg : IsLogRegularAtCenter F s w) : ∃ η ∈ F.tube F.X, ∀ J, F.IsAdmissibleIdeal F.X J →
     (ModelControlsIdealAt F s J w ↔ idealNorm F.X J η = idealNorm F.X J w) ∧ idealNorm F.X J w ≤ idealNorm F.X J η ∧ 0 < idealNorm F.X J w := by
@@ -64,6 +68,7 @@ theorem isPrincipalAtCenter_boundaryIdeal (L : CommutativeAlgebraHypotheses k) (
   obtain ⟨R₀, C⟩ := exists_hasUniqueCenter L.localResolutionHypotheses hw
   exact ⟨R, hc, MonomialProductLists.isPrincipalAt_of_isPrincipalSubmodule C hc.2 (C.le_of_isCenterInBlowup (I := s) hc) (C.isPrincipalSubmodule_boundaryIdeal hπ (C.le_of_isCenterInBlowup (I := s) hc))⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem one_eq_pow_zero (A : LocalizedFrame k) : A.oneIdeal = powIdeal A.F.π 0 := by
   funext R; ext x
   show x ∈ (R : Set A.K) ↔ x ∈ ((Submodule.span R (A.F.π R) ^ 0 : Submodule R A.K) : Set A.K)
@@ -72,6 +77,7 @@ theorem one_eq_pow_zero (A : LocalizedFrame k) : A.oneIdeal = powIdeal A.F.π 0 
   rw [Submodule.mem_one]
   exact ⟨fun h => ⟨⟨x, h⟩, rfl⟩, fun ⟨y, e⟩ => by rw [← e]; exact y.2⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem restriction_unique {K' : Type u} [Field K'] [Algebra k K'] {i : K →ₐ[k] K'} {u : SeminormPoint k K'} {w w' : SeminormPoint k K}
     (h : IsRestriction i u w) (h' : IsRestriction i u w') : w = w' := by
   rcases w with ⟨R, v, _, _, _, _, _, _, _⟩

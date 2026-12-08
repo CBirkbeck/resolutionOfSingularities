@@ -8,6 +8,7 @@ open Desingularization.SemistableReduction.AlgClosedValuedFields Desingularizati
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] {j : ℕ}
 
+omit [IsUltrametricDist P] in
 lemma pd_C_add (k : Fin j) (c : P) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : Desingularization.NonarchimedeanAnalysis.formalPartialDeriv k (C c + f) = Desingularization.NonarchimedeanAnalysis.formalPartialDeriv k f := by
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.formalPartialDeriv_add, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.formalPartialDeriv_eq_pderiv, pderiv_C, zero_add]
 
@@ -16,6 +17,7 @@ lemma jacobian_C_add (c : Fin j → P) (σ : Fin j → Desingularization.Nonarch
   ext l k
   simp only [jacobian, Matrix.of_apply, pd_C_add]
 
+omit [IsUltrametricDist P] in
 lemma jacobian_X : Matrix.of (fun l k => Desingularization.NonarchimedeanAnalysis.formalPartialDeriv k (X l : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) = 1 := by
   classical
   ext l k

@@ -17,9 +17,11 @@ noncomputable def monomialValue (w : σ → R) (I : σ →₀ ℕ) : R := I.prod
 noncomputable def evalSeries (φ : F →+* R) (w : σ → R) (c : MvPowerSeries σ F) : R :=
   ∑' I, φ (coeff I c) * monomialValue w I
 
+omit [IsUltrametricDist R] in
 lemma monomialValue_add (w : σ → R) (I J : σ →₀ ℕ) : monomialValue w (I + J) = monomialValue w I * monomialValue w J :=
   Finsupp.prod_add_index' (fun _ => pow_zero _) (fun _ _ _ => pow_add _ _ _)
 
+omit [IsUltrametricDist R] in
 lemma norm_pow_le_one_of_norm_le_one (h1 : ‖(1 : R)‖ ≤ 1) {x : R} (hx : ‖x‖ ≤ 1) (n : ℕ) : ‖x ^ n‖ ≤ 1 := by
   induction n with
   | zero => simpa using h1
@@ -29,6 +31,7 @@ lemma norm_pow_le_one_of_norm_le_one (h1 : ‖(1 : R)‖ ≤ 1) {x : R} (hx : �
       _ ≤ 1 * 1 := mul_le_mul ih hx (norm_nonneg _) zero_le_one
       _ = 1 := one_mul 1
 
+omit [IsUltrametricDist R] in
 lemma norm_finset_prod_le_one (h1 : ‖(1 : R)‖ ≤ 1) {ι : Type*} (s : Finset ι) (f : ι → R)
     (hf : ∀ i ∈ s, ‖f i‖ ≤ 1) : ‖∏ i ∈ s, f i‖ ≤ 1 := by
   classical
@@ -64,6 +67,7 @@ lemma summable_of_finite_norm_ge [CompleteSpace R] {ι : Type*} {t : ι → R}
 
 variable {φ : F →+* R} {w : σ → R}
 
+omit [IsUltrametricDist F] [IsUltrametricDist R] in
 lemma evalSeries_coe (Q : MvPolynomial σ F) :
     evalSeries φ w (Q : MvPowerSeries σ F) = MvPolynomial.eval₂ φ w Q := by
   classical
@@ -73,6 +77,7 @@ lemma evalSeries_coe (Q : MvPolynomial σ F) :
   · intro I hI
     rw [MvPolynomial.coeff_coe, MvPolynomial.notMem_support_iff.1 hI, map_zero, zero_mul]
 
+omit [IsUltrametricDist F] in
 lemma isRestricted_coe (Q : MvPolynomial σ F) : Desingularization.NonarchimedeanAnalysis.IsRestricted (Q : MvPowerSeries σ F) := by
   intro ε hε
   apply Q.support.finite_toSet.subset
@@ -81,11 +86,13 @@ lemma isRestricted_coe (Q : MvPolynomial σ F) : Desingularization.Nonarchimedea
   rw [Finset.mem_coe, MvPolynomial.mem_support_iff]
   intro h0; rw [h0, norm_zero] at hI; linarith
 
+omit [IsUltrametricDist F] [IsUltrametricDist R] in
 lemma evalSeries_zero : evalSeries φ w (0 : MvPowerSeries σ F) = 0 := by simp [evalSeries]
 
 variable (hφ : ∀ c, ‖φ c‖ ≤ ‖c‖) (h1 : ‖(1 : R)‖ ≤ 1) (hw : ∀ a, ‖w a‖ ≤ 1)
 include hφ h1 hw
 
+omit [IsUltrametricDist F] in
 lemma norm_mul_monomialValue_le (c : F) (I : σ →₀ ℕ) : ‖φ c * monomialValue w I‖ ≤ ‖c‖ :=
   calc ‖φ c * monomialValue w I‖ ≤ ‖φ c‖ * ‖monomialValue w I‖ := norm_mul_le _ _
     _ ≤ ‖c‖ * 1 := mul_le_mul (hφ c) (norm_monomialValue_le_one h1 hw I) (norm_nonneg _) (norm_nonneg _)

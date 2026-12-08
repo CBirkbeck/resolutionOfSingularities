@@ -15,6 +15,7 @@ variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : 
   {ℓA : Fin nA → ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTower p K a FF ℓA} {Y : PushedValuationWithFamilies X}
 variable [Desingularization.LogResolution.IsPerfectPrimeField k]
 
+omit [IsUltrametricDist Ω] [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem apply_eq_self_of_mem_adjoin (j : Ω ≃ₐ[k] Ω) (ha : ∀ i, j (a i) = a i) : ∀ x ∈ Algebra.adjoin k (Set.range a), j x = x := by
   have : Algebra.adjoin k (Set.range a) ≤ AlgHom.equalizer (j : Ω →ₐ[k] Ω) (AlgHom.id k Ω) := by
     refine Algebra.adjoin_le ?_
@@ -26,6 +27,7 @@ theorem apply_eq_self_of_mem_centerOfAdjoin (j : Ω ≃ₐ[k] Ω) (ha : ∀ i, j
   rintro _ ⟨g, hg, h, hh, -, rfl⟩
   rw [map_div₀, apply_eq_self_of_mem_adjoin j ha g hg, apply_eq_self_of_mem_adjoin j ha h hh]
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem isUniformlyNearId_of_isTorusAction {Z : GaussExtension Y} {w : Fin (Z.m + 1) → centerSubalgebraSupAdjoin X.C₁ a} {g₁ : Ω ≃ₐ[k] Ω} (hg : IsTorusAction Z w g₁) : IsUniformlyNearId Y.pushedGround g₁ :=
   isUniformlyNearId_of_forall_eq (by rintro _ ⟨c, hc, rfl⟩; exact hg.fixes_baseField ⟨c, X.mem_of_mem_ground _ hc⟩)
 

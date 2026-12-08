@@ -82,6 +82,7 @@ theorem mem_wallValuations_iff (hB : SubalgebraSpectrumProperties k) {A B : Loca
     rw [ha, hb, spanIn_image_spanIn_singleton i i f hR (fun r => map_mul i r f), spanIn_image_spanIn_singleton i _ g hR hφ]
     rw [hwf, spanIn_unit_mul_singleton hwO]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_ne_zero_map_mem_integralClosure_pow (hIc : IntegralClosureProperties k) (hB : SubalgebraSpectrumProperties k) {K K' : Type u} [Field K] [Algebra k K] [Field K'] [Algebra k K']
     {i : K →ₐ[k] K'} {μ : K'} {G : Desingularization.LogRegularModels.TorusGrading k K' 1}
     (hG : ∀ l, (G.pc l : Set K') = {x | HasMuWeight i μ (l 0) x}) {D : Subalgebra k K} {M : ℕ} {c : K} (hc0 : c ≠ 0)

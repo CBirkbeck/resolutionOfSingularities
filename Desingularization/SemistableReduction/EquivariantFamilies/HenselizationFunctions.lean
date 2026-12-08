@@ -8,6 +8,7 @@ open Desingularization.SemistableReduction.LocalMonomialization Desingularizatio
 namespace HenselianRepresentableSubalgebra
 variable {k Ω : Type u} [Field k] [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 
+omit [IsUltrametricDist Ω] in
 theorem mem_of_mem_coeffs (A : Subalgebra k Ω) (Q : Polynomial Ω) (hQ : ∀ n, Q.coeff n ∈ A) :
     ∀ c ∈ Q.coeffs, c ∈ A := fun c hc => by
   obtain ⟨n, -, rfl⟩ := mem_coeffs_iff.1 hc

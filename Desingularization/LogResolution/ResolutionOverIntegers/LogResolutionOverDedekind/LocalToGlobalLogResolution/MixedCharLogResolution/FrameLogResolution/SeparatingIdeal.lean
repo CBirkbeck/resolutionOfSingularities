@@ -7,6 +7,7 @@ namespace Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModifi
 universe u
 variable {k K : Type u} [CommRing k] [IsNoetherianRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [IsNoetherianRing k] [FaithfulSMul k K] in
 theorem mem_spanIn_separatingIdeal {R O O' : Subalgebra k K} {b : K} (hbR : b ∈ R)
     (hb : (R ≤ O → b ∈ nonUnitsIn O) ∨ (R ≤ O' → b ∈ nonUnitsIn O')) : b ∈ spanIn R (separatingIdeal O O' R) := by
   apply Submodule.subset_span

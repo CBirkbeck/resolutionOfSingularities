@@ -103,6 +103,7 @@ theorem isAdicComplete_span_p [IsReduced R] (hK : ConstantCoeffZeroDivisibleByP 
 variable (p s) in
 noncomputable def constantCoeff : liftingSubring p s →+* R := (WittVector.constantCoeff).comp (liftingSubring p s).subtype
 
+omit [CharP R p] in
 theorem constantCoeff_apply (x : liftingSubring p s) : constantCoeff p s x = (x : WittVector p R).coeff 0 := by
   simp [constantCoeff, WittVector.constantCoeff_apply]
 

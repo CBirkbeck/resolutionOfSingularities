@@ -44,10 +44,12 @@ theorem untiltNorm_monomial_lt_sq_of_pow_le {n : ℕ} {S S' : Type u} [CommRing 
     _ = (untiltNorm V (j' (C'.definingEquation p)) (j' (L.Φ (∏ l, C.coord l ^ γ l))) ^ k) ^ 2 := by rw [← pow_mul, mul_comm]
     _ ≤ _ := pow_le_pow_left₀ (by positivity) hb 2
 
+omit [Fact (Nat.Prime p)] in
 theorem definingEquation_mem_of_mem {n : ℕ} {S' : Type u} [CommRing S'] (C' : StrictLogChart p n S') (z : Ideal S') (hpz : (p : S') ∈ z)
     (hxz : C'.monomial ∈ z) : C'.definingEquation p ∈ z :=
   z.sub_mem hpz (z.mul_mem_right _ hxz)
 
+omit [Fact (Nat.Prime p)] in
 theorem quotientPrime_isPrime {n : ℕ} {S' : Type u} [CommRing S'] (C' : StrictLogChart p n S') (z : Ideal S') [z.IsPrime]
     (hFF : C'.definingEquation p ∈ z) : (quotientPrime C' z).IsPrime :=
   Ideal.map_isPrime_of_surjective Ideal.Quotient.mk_surjective

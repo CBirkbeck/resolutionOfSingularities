@@ -52,6 +52,7 @@ variable {Λ K : Type u} [CommRing Λ] [Field K] [Algebra Λ K]
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 variable {Vp : PerfectCompleteValuation p O} [FaithfulSMul Λ K] {mt : ℕ} {t : Fin mt → Λ}
 
+omit [FaithfulSMul Λ K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.PointShadow.eval_ne_zero_iff_isUnitIn (Q : UntiltPoint Vp Λ K t) (x : Q.R) : Q.η x ≠ 0 ↔ IsUnitIn Q.R (x : K) := by
   rw [Ne, Q.ker]; exact not_not
 
@@ -76,6 +77,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
 
 noncomputable def _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.PointShadow.localizedSupport (Q : UntiltPoint Vp Λ K t) {R : Subalgebra Λ K} (h : R ≤ Q.R) : Subalgebra Λ K := localizationAt R (vanishingPrime Q h)
 
+omit [FaithfulSMul Λ K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.PointShadow.le_localizedSupport (Q : UntiltPoint Vp Λ K t) {R : Subalgebra Λ K} (h : R ≤ Q.R) : R ≤ localizedSupport Q h :=
   fun _ hx => Algebra.subset_adjoin (Or.inl hx)
 
@@ -136,6 +138,7 @@ variable {Λ K : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [FaithfulSMul Λ
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 variable {Vp : PerfectCompleteValuation p O} {mt : ℕ} {t : Fin mt → Λ}
 
+omit [FaithfulSMul Λ K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.PointShadow.isCenter_of_dominates {Q : UntiltPoint Vp Λ K t} {R R0 : Subalgebra Λ K} (hc : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsCenter Q R) (hd : Dominates R R0) :
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsCenter Q R0 := by
   refine ⟨hd.1.trans hc.1, fun f hf => ⟨(hc.2 f (hd.1 hf)).1, ?_⟩⟩
@@ -157,6 +160,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.PointShadow.exists_localSeminorm_eq (Q : UntiltPoint Vp Λ K t) : ∃ w : LocalSeminorm Λ K, w.R = Q.R ∧ ∀ f, w.v f = Q.seminorm f :=
   Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.untiltPointHasSeminorm Λ t K p O Vp (untiltFieldIsValued_of_untiltNormIsValuation Vp (ChartDistanceProperties.untiltNormIsValuation Vp)) Q
 
+omit [FaithfulSMul Λ K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.PointShadow.isCenteredAt_iff_isCenter {Q : UntiltPoint Vp Λ K t} {w : LocalSeminorm Λ K} (hw : w.R = Q.R ∧ ∀ f, w.v f = Q.seminorm f) (R0 : Subalgebra Λ K) :
     w.IsCentredAt R0 ↔ Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsCenter Q R0 := by
   unfold LocalSeminorm.IsCentredAt Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsCenter; rw [hw.1]; simp only [hw.2]
@@ -170,6 +174,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   obtain ⟨w, hw⟩ := exists_localSeminorm_eq Q
   exact hp.cen_uniq hW h0 h1 ((isCenteredAt_iff_isCenter hw R0).2 c0) ((isCenteredAt_iff_isCenter hw R1).2 c1)
 
+omit [FaithfulSMul Λ K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.PointShadow.exists_eval_ne_zero_of_isCloseToTeichmuller {Q : UntiltPoint Vp Λ K t} {m : K} {b : O} (hs : IsCloseToTeichmuller Q m b) :
     ∃ hm : m ∈ Q.R, Q.η ⟨m, hm⟩ ≠ 0 := by
   obtain ⟨hm, hlt⟩ := hs

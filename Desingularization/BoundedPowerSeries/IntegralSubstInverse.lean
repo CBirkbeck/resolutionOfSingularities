@@ -14,6 +14,7 @@ lemma subst_subst {a b : σ → MvPowerSeries σ R} (ha : ∀ i, constantCoeff (
     subst b (subst a f) = subst (fun s => subst b (a s)) f :=
   subst_comp_subst_apply (hasSubst_of_constantCoeff_eq_zero ha) (hasSubst_of_constantCoeff_eq_zero hb) f
 
+omit [Fintype σ] [DecidableEq σ] in
 lemma subst_X (f : MvPowerSeries σ R) : subst (fun s => (X s : MvPowerSeries σ R)) f = f := by
   have := subst_self (R := R) (σ := σ); exact congrFun this f
 
@@ -91,9 +92,11 @@ variable {P : Type u} [NormedField P] [IsUltrametricDist P] {σ : Type} [Fintype
 def liftIntegers (f : MvPowerSeries σ P) (hf : ∀ I, ‖coeff I f‖ ≤ 1) : MvPowerSeries σ (ringOfIntegers P) :=
   fun I => ⟨coeff I f, mem_ringOfIntegers.2 (hf I)⟩
 
+omit [Fintype σ] [DecidableEq σ] in
 lemma coeff_liftIntegers (f : MvPowerSeries σ P) (hf : ∀ I, ‖coeff I f‖ ≤ 1) (I : σ →₀ ℕ) :
     ((coeff I (liftIntegers f hf) : ringOfIntegers P) : P) = coeff I f := rfl
 
+omit [Fintype σ] [DecidableEq σ] in
 lemma map_subtype_liftIntegers (f : MvPowerSeries σ P) (hf : ∀ I, ‖coeff I f‖ ≤ 1) :
     map (ringOfIntegers P).subtype (liftIntegers f hf) = f := by
   ext I; rw [coeff_map]; rfl
@@ -162,6 +165,7 @@ end
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] {j : ℕ}
 
+omit [IsUltrametricDist P] in
 lemma isIntegralZeroConst_of_isPolydiscAutomorphism {σ' : Fin j → Polydisc.PolydiscSeries j P} (h : Polydisc.IsPolydiscAutomorphism σ') (h0 : ∀ i, constantCoeff (σ' i) = 0) :
     IsIntegralZeroConst σ' ∧ ‖(linearPartMatrix σ').det‖ = 1 := by
   refine ⟨⟨fun i I => (h.1 i).1 I, h0⟩, ?_⟩

@@ -16,8 +16,10 @@ def topologicalClosure (L : IntermediateField k Ω) : IntermediateField k Ω :=
     algebraMap_mem' := fun c => subset_closure (L.algebraMap_mem c)
     inv_mem' := fun _ hx => L.toSubfield.topologicalClosure.inv_mem hx }
 
+omit [IsUltrametricDist Ω] in
 theorem le_topologicalClosure (L : IntermediateField k Ω) : L ≤ topologicalClosure L := fun _ hx => subset_closure hx
 
+omit [IsUltrametricDist Ω] in
 theorem isClosed_topologicalClosure (L : IntermediateField k Ω) : IsClosed ((topologicalClosure L : IntermediateField k Ω) : Set Ω) :=
   isClosed_closure
 

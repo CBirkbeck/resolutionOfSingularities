@@ -69,6 +69,7 @@ theorem isFractionField_of_le {A : Subalgebra k K} (hA : IsFractionField A) {T :
 
 variable [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem normalization_laurentAdjoinWithVariable {A : Subalgebra k K} {m₁ m₂ : K} {r : ℕ} {T : K'} (h₁ : m₁ ≠ 0) (h₂ : m₂ ≠ 0) (hr : 0 < r)
     (hq : m₁ / m₂ ∈ A) : normalization (laurentAdjoinWithVariable A m₁ m₂ r T) = radiusTorsorChart A m₁ m₂ r T := by
   set C := Algebra.adjoin k (((mapToExtensionField (K' := K') A : Subalgebra k K') : Set K') ∪

@@ -9,13 +9,16 @@ section
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k] {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {ι : Type} [Fintype ι]
   {v : ι → B.K} {N : ι → ℕ}
 
+omit [Desingularization.PerfectBaseField k] in
 theorem dominates_refl (R : Subalgebra k A.K) : Desingularization.LogRegularModels.Dominates R R := ⟨le_rfl, subset_rfl⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isLocalSubalgebra_of_mem (L : LocalAlgebraInputs k) {K : Type u} [Field K] [Algebra k K] {X : Desingularization.LogRegularModels.Model k K} (hX : Desingularization.LogRegularModels.IsNormalVariety X) {R}
     (h : R ∈ X) : BirationalAlgebra.IsLocalSubalgebra R := by
   obtain ⟨A, -, hA, -⟩ := L.var.pt hX h
   exact (L.base.spec_iff.1 hA).1
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isOpenSubspace_self (L : LocalAlgebraInputs k) {K : Type u} [Field K] [Algebra k K] {W : Desingularization.LogRegularModels.Model k K} (hW : Desingularization.LogRegularModels.IsNormalVariety W) :
     Desingularization.LogRegularModels.IsOpenSubspace W W := ⟨subset_rfl, fun _ hR => L.var.pt hW hR⟩
 
@@ -23,6 +26,7 @@ theorem apply_subset_of_isCoherentIdeal (L : LocalAlgebraInputs k) {K : Type u} 
     (hJ : Desingularization.LogRegularModels.IsCoherentIdeal W J) {R} (h : R ∈ W) : J R ⊆ R :=
   (L.idls.at_pt (isOpenSubspace_self L hW) hJ h).1
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_dominates_map_of_isCube (hc : IsCube A B i v N) {R₁} (h₁ : R₁ ∈ B.space) : ∃ R₀ ∈ A.space, Desingularization.LogRegularModels.Dominates R₁ (R₀.map i) := by
   have h := h₁
   change R₁ ∈ B.F.X at h
@@ -73,6 +77,7 @@ theorem map_mem_monomials_of_isCube (L : LocalAlgebraInputs k) (hc : IsCube A B 
   refine ⟨hzy.1 ⟨p, hpR, rfl⟩, n, mem_spanIn_singleton_iff.2 ⟨i r, hzy.1 ⟨r, hr, rfl⟩, ?_⟩⟩
   rw [← map_pow, e, map_mul]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem var_mem_monomials (L : LocalAlgebraInputs k) (Fm : CubeTorusBallProperties k) (hc : IsCube A B i v N) {z : Subalgebra k B.K} (hz : BirationalAlgebra.IsLocalSubalgebra z) {R₁}
     (h₁ : R₁ ∈ B.space) (hz1 : Desingularization.LogRegularModels.Dominates z R₁) (a : ι) : v a ∈ Desingularization.LogRegularModels.monomials B.uniformizerIdeal z := by
   have hm := ((Fm.cubeProperties A B i ι v N hc).2.2.2.2.2.1 a).2 R₁ h₁
@@ -86,9 +91,11 @@ theorem prod_pow_mem_monomials (L : LocalAlgebraInputs k) (Fm : CubeTorusBallPro
   exact Finset.prod_induction _ (· ∈ Desingularization.LogRegularModels.monomials B.uniformizerIdeal z) (fun _ _ => mul_mem_monomials) h1
     (fun t _ => pow_mem_monomials (var_mem_monomials L Fm hc hz h₁ hz1 t) h1 (e t))
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isStable_principalIdeal_mul (C : NormCalculus k) {a b : B.K} (ha : B.IsStable (principalIdeal a)) (hb : B.IsStable (principalIdeal b)) : B.IsStable (principalIdeal (a * b)) := by
   rw [principalIdeal_mul]; exact ((C.see.st B).2.2 _ _ ha hb).1
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isStable_principalIdeal_one (C : NormCalculus k) : B.IsStable (principalIdeal (1 : B.K)) := by
   rw [principalIdeal_one]; exact (C.see.st B).1
 

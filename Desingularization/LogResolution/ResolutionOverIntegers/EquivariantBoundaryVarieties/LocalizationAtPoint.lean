@@ -5,6 +5,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Submod
 universe u
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_iff_isUnit {R : Subalgebra k K} (x : R) : IsUnitIn R (x : K) ↔ IsUnit x := by
   constructor
   · intro h
@@ -16,28 +17,36 @@ theorem isUnitIn_iff_isUnit {R : Subalgebra k K} (x : R) : IsUnitIn R (x : K) �
     refine ⟨(u : R).2, hne, ?_⟩
     rw [← eq_inv_of_mul_eq_one_right e]; exact ((u⁻¹ : Rˣ) : R).2
 
+omit [FaithfulSMul k K] in
 theorem IsUnitIn.mono {R S : Subalgebra k K} (hRS : R ≤ S) {x : K} (h : IsUnitIn R x) : IsUnitIn S x :=
   ⟨hRS h.1, h.2.1, hRS h.2.2⟩
 
+omit [FaithfulSMul k K] in
 theorem IsUnitIn.mul {R : Subalgebra k K} {x y : K} (hx : IsUnitIn R x) (hy : IsUnitIn R y) : IsUnitIn R (x * y) :=
   ⟨mul_mem hx.1 hy.1, mul_ne_zero hx.2.1 hy.2.1, by rw [mul_inv]; exact mul_mem hx.2.2 hy.2.2⟩
 
+omit [FaithfulSMul k K] in
 theorem IsUnitIn.inv {R : Subalgebra k K} {x : K} (h : IsUnitIn R x) : IsUnitIn R x⁻¹ :=
   ⟨h.2.2, inv_ne_zero h.2.1, by rw [inv_inv]; exact h.1⟩
 
+omit [FaithfulSMul k K] in
 @[simp] theorem isUnitIn_one (R : Subalgebra k K) : IsUnitIn R 1 :=
   ⟨one_mem _, one_ne_zero, by rw [inv_one]; exact one_mem _⟩
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_top {x : K} (h : x ≠ 0) : IsUnitIn (⊤ : Subalgebra k K) x := ⟨trivial, h, trivial⟩
 
+omit [FaithfulSMul k K] in
 theorem IsUnitIn.of_mul_left {R : Subalgebra k K} {x y : K} (hxy : IsUnitIn R (x * y)) (hx : x ∈ R) (hy : y ∈ R) :
     IsUnitIn R x := by
   have this : x⁻¹ = y * (x * y)⁻¹ := by
     field_simp [right_ne_zero_of_mul hxy.2.1, left_ne_zero_of_mul hxy.2.1]
   exact ⟨hx, left_ne_zero_of_mul hxy.2.1, by rw [this]; exact mul_mem hy hxy.2.2⟩
 
+omit [FaithfulSMul k K] in
 theorem dominates_refl (R : Subalgebra k K) : Dominates R R := ⟨le_rfl, fun _ h => h⟩
 
+omit [FaithfulSMul k K] in
 theorem dominates_trans {R R' R'' : Subalgebra k K} (h1 : Dominates R'' R') (h2 : Dominates R' R) :
     Dominates R'' R := ⟨h2.1.trans h1.1, h2.2.trans h1.2⟩
 
@@ -221,6 +230,7 @@ theorem top_mem_spec {A : Subalgebra k K} (hA : IsFractionField A) : (⊤ : Suba
   · obtain ⟨a, ha, b, hb, hb0, rfl⟩ := hA x
     exact ⟨a, ha, b, hb, isUnitIn_top hb0, rfl⟩
 
+omit [FaithfulSMul k K] in
 theorem mul_mem_span {A : Subalgebra k K} {S : Set K} {a y : K} (ha : a ∈ A) (hy : y ∈ span A S) :
     a * y ∈ span A S := Submodule.smul_mem _ (⟨a, ha⟩ : A) hy
 
@@ -286,11 +296,13 @@ theorem mem_iff_forall_mem_spec {A : Subalgebra k K} {x : K} : x ∈ A ↔ ∀ R
   simp only [spanIn_one, SetLike.mem_coe] at this
   exact this
 
+omit [FaithfulSMul k K] in
 theorem isFractionRing_of_isFractionField {A : Subalgebra k K} (h : IsFractionField A) : IsFractionRing A K :=
   IsFractionRing.of_field (R := A) (K := K) fun z => by
     obtain ⟨a, ha, b, hb, -, rfl⟩ := h z
     exact ⟨⟨a, ha⟩, ⟨b, hb⟩, rfl⟩
 
+omit [FaithfulSMul k K] in
 theorem isIntegrallyClosed_of_isNormal {A : Subalgebra k K} (hF : IsFractionRing A K) (hN : IsNormal A) : IsIntegrallyClosed A :=
   (isIntegrallyClosed_iff K).2 fun {x} hx => ⟨⟨x, hN x hx⟩, rfl⟩
 

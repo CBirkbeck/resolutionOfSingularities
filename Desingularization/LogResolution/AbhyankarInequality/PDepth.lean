@@ -72,6 +72,7 @@ noncomputable def pDepth (w : Valuation Ω ℝ≥0) (κ₀ : IntermediateField k
     (x : Fin r → Ω) (v : ℝ≥0) : ℕ :=
   sSup {j | ∃ s ∈ primeToPRootsOfTerms κ₀ p x, w s ^ p ^ j = v}
 
+omit [CharP k p] in
 theorem bddAbove_exponents_of_valuation_ne_one (hκ₀ : ∀ c ∈ κ₀, c ≠ 0 → w c = 1) (hx : Desingularization.MultiplicativelyIndependentValues w x) {t : Ω}
     (ht : t ∈ primeToPRootsOfTerms κ₀ p x) (h1 : w t ≠ 1) :
     BddAbove {j | ∃ s ∈ primeToPRootsOfTerms κ₀ p x, w s ^ p ^ j = w t} := by

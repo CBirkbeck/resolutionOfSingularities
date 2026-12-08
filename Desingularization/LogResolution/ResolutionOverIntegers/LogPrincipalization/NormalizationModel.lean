@@ -30,6 +30,7 @@ variable (M : FunctionFieldModel S k K) (hNF : Desingularization.LogResolution.E
 theorem fromNormalization_genericPoint : fromNormalization S (genericPoint (normalization S)) = genericPoint S := by
   rw [← genericImage_eq_genericPoint, fromNormalization_genericImage]
 
+omit [FaithfulSMul k K] in
 theorem stalkToField_germ {X : Scheme.{u}} [IsIntegral X] (M' : FunctionFieldModel X k K) {W : X.Opens} {x : X} (hx : x ∈ W) (b : Γ(X, W)) :
     stalkToField M' x ((X.presheaf.germ W x hx).hom b) = sectionsToField M' (genericPoint_mem hx) b :=
   congrArg M'.φ (stalkToFunctionField_germ hx b)

@@ -24,11 +24,14 @@ theorem idealMul_apply_eq_span_mul (I J : IdealSheaf k K) (R : Subalgebra k K) :
   unfold idealMul spanIn
   rw [span_eq]
 
+omit [FaithfulSMul k K] in
 theorem idealPow_apply_eq_span_pow (I : IdealSheaf k K) (n : ℕ) (R : Subalgebra k K) :
     idealPow I n R = ((span R (I R) ^ n : Submodule R K) : Set K) := rfl
 
+omit [FaithfulSMul k K] in
 theorem span_coe_eq (R : Subalgebra k K) (N : Submodule R K) : span R (N : Set K) = N := span_eq N
 
+omit [FaithfulSMul k K] in
 theorem idealMul_congr_right (I : IdealSheaf k K) {J₁ J₂ : IdealSheaf k K} {R : Subalgebra k K} (h : J₁ R = J₂ R) :
     idealMul I J₁ R = idealMul I J₂ R := by unfold idealMul; rw [h]
 
@@ -53,6 +56,7 @@ theorem isLocalSubalgebra_of_mem_of_isNormalVariety (hB : ChartAxioms k) (hV : V
 theorem isOpenSubspace_self (hV : VarietyProperties k) {W : PointSpace k K} (hW : IsNormalVariety W) : IsOpenSubspace W W :=
   ⟨subset_rfl, fun _ hR => hV.pt hW hR⟩
 
+omit [FaithfulSMul k K] in
 theorem dominates_refl (R : Subalgebra k K) : Dominates R R := ⟨le_rfl, subset_rfl⟩
 
 theorem mem_spanIn_of_le {R S : Subalgebra k K} (h : R ≤ S) {A : Set K} {x : K} (hx : x ∈ spanIn R A) :
@@ -61,6 +65,7 @@ theorem mem_spanIn_of_le {R S : Subalgebra k K} (h : R ≤ S) {A : Set K} {x : K
   rw [← span_span_of_le h A]
   exact subset_span hx
 
+omit [FaithfulSMul k K] in
 theorem span_singleton_pow (R : Subalgebra k K) (g : K) (n : ℕ) :
     (span R {g} : Submodule R K) ^ n = span R {g ^ n} := by
   rw [span_pow, Set.singleton_pow]

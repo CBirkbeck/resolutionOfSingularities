@@ -10,6 +10,7 @@ variable {K' : Subfield E} {j m : ℕ} (u : Fin j → K') (w : Fin m → E)
 noncomputable def exponentFinsupp {a : ℕ} (J : Fin m → Fin (p ^ a)) : Fin m →₀ ℕ :=
   Finsupp.equivFunOnFinite.symm fun l => (J l : ℕ)
 
+omit [Fact (Nat.Prime p)] in
 lemma exponentFinsupp_apply {a : ℕ} (J : Fin m → Fin (p ^ a)) (l : Fin m) : exponentFinsupp J l = J l := rfl
 
 lemma eq_and_eq_of_exponentFinsupp_add_smul_eq {a : ℕ} {J J0 : Fin m → Fin (p ^ a)} {L L0 : Fin m →₀ ℕ}

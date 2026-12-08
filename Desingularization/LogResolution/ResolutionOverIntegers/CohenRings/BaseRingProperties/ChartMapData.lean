@@ -12,6 +12,7 @@ theorem normAt_prod_pow {C : StrictLogChart p n S} {j : S →+* WittVector p O} 
     normAt V C j (∏ l, C.coord l ^ δ l) = ∏ l, normAt V C j (C.coord l) ^ δ l := by
   rw [normAt, map_prod, untiltNorm_prod V hj.isDistinguished_definingEquation_wittVector]; simp only [map_pow, untiltNorm_pow V hj.isDistinguished_definingEquation_wittVector]
 
+omit [CharP κ p] in
 theorem normAt_generators_max_eq_normAt_coord_pow (hAC : MonicPolynomialsHaveRoots V) (P : MatchedPair V b so ss) {sc : LogLiftChart ss Rs} (jd : JacobianData V b sc Co)
     (σ : so.T → S) (hσ : ∀ f : so.T, Ideal.Quotient.mk _ (σ f) = so.fch.ι ⟨f, so.hT f f.2⟩)
     {j : sc.S' →+* WittVector p O} (hj : LiesOnChart V (sc.twistedChart Co) j) :

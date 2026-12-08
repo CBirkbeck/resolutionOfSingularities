@@ -44,12 +44,15 @@ noncomputable def tateClosure : Subring H := (polynomialValues P w).topologicalC
 
 variable {P w}
 
+omit [IsUltrametricDist H] in
 lemma mem_polynomialValues_iff {x : H} : x ∈ polynomialValues P w ↔ ∃ A : MvPolynomial (Fin m) P, MvPolynomial.eval₂ P.subtype w A = x :=
   Iff.rfl
 
+omit [IsUltrametricDist H] in
 lemma mem_polynomialValues_of_mem {c : H} (hc : c ∈ P) : c ∈ polynomialValues P w :=
   ⟨MvPolynomial.C ⟨c, hc⟩, by simp⟩
 
+omit [IsUltrametricDist H] in
 lemma apply_mem_polynomialValues (i : Fin m) : w i ∈ polynomialValues P w := ⟨MvPolynomial.X i, by simp⟩
 
 lemma polynomialValues_le_tateClosure : polynomialValues P w ≤ tateClosure P w := Subring.le_topologicalClosure _
@@ -58,6 +61,7 @@ lemma coe_tateClosure_eq_closure : (tateClosure P w : Set H) = closure (polynomi
 
 lemma isClosed_tateClosure : IsClosed (tateClosure P w : Set H) := Subring.isClosed_topologicalClosure _
 
+omit [IsUltrametricDist H] in
 lemma eval_map_subtype (A : MvPolynomial (Fin m) P) :
     MvPolynomial.eval w (MvPolynomial.map P.subtype A) = MvPolynomial.eval₂ P.subtype w A :=
   MvPolynomial.eval_map _ _ _
@@ -68,12 +72,14 @@ lemma norm_coeff_le_norm_eval₂_of_isGaussVariables (hG : IsGaussVariables P w)
     (fun I => by rw [MvPolynomial.coeff_map]; exact (A.coeff I).2) I
   rwa [MvPolynomial.coeff_map, eval_map_subtype] at this
 
+omit [IsUltrametricDist H] in
 lemma eval₂_subtype_eq_tsum_coeff_mul_monomial (A : MvPolynomial (Fin m) P) :
     MvPolynomial.eval₂ P.subtype w A = ∑' I, ((A.coeff I : P) : H) * Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval w I := by
   rw [tsum_eq_sum (s := A.support) (fun I hI => by
     rw [MvPolynomial.notMem_support_iff.1 hI]; simp), MvPolynomial.eval₂_eq]
   rfl
 
+omit [IsUltrametricDist H] in
 lemma polynomialValues_subset_adjoinSubfield : (polynomialValues P w : Set H) ⊆ (adjoinSubfield P w : Set H) := by
   rintro _ ⟨A, rfl⟩
   exact MvPolynomial.eval₂_mem (fun I _ => (le_sup_left : P ≤ adjoinSubfield P w) (A.coeff I).2)
@@ -97,6 +103,7 @@ lemma exists_div_eq_of_mem_adjoinSubfield {r : H} (hr : r ∈ adjoinSubfield P w
 
 variable [CompleteSpace H]
 
+omit [IsUltrametricDist H] [CompleteSpace H] in
 lemma norm_monomial_eval_le_one (hw : ∀ i, ‖w i‖ ≤ 1) (I : Fin m →₀ ℕ) : ‖Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval w I‖ ≤ 1 := by
   simpa using Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_monomialEval_le_pow_degree zero_le_one hw I
 
@@ -210,6 +217,7 @@ lemma memTateAlgebra_norm_of_mem_tateClosure (hP : IsClosed (P : Set H)) (hG : I
         (fun n => by rw [dist_comm, dist_eq_norm]; exact hev n) hεlim
     exact tendsto_nhds_unique ht2 htend
 
+omit [IsUltrametricDist H] [CompleteSpace H] in
 lemma memTateAlgebra_mono {ρ ρ' : ℝ} {y : H} (h : MemTateAlgebra P w ρ y) (hρ : ρ ≤ ρ') : MemTateAlgebra P w ρ' y := by
   obtain ⟨c, hr, hc, hy⟩ := h
   exact ⟨c, hr, fun I => ⟨(hc I).1, (hc I).2.trans hρ⟩, hy⟩

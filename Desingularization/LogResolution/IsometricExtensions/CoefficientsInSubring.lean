@@ -103,6 +103,7 @@ variable {H : Type u} [NormedField H] [IsUltrametricDist H] {j : ℕ}
 
 def IsBoundedAtRadius (ν : ℝ) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j H) : Prop := ∃ C : ℝ, ∀ I, ‖coeff I f‖ * ν ^ I.degree ≤ C
 
+omit [IsUltrametricDist H] in
 lemma IsBoundedAtRadius.add {ν : ℝ} {f g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j H} (hf : IsBoundedAtRadius ν f) (hg : IsBoundedAtRadius ν g) (hν : 0 ≤ ν) :
     IsBoundedAtRadius ν (f + g) := by
   obtain ⟨C, hC⟩ := hf
@@ -131,6 +132,7 @@ lemma IsBoundedAtRadius.mul {ν : ℝ} {f g : Desingularization.NonarchimedeanAn
       = (‖coeff x.1 f‖ * ν ^ x.1.degree) * (‖coeff x.2 g‖ * ν ^ x.2.degree) := by ring
     _ ≤ C * D := mul_le_mul (hC _) (hD _) (by positivity) hC0
 
+omit [IsUltrametricDist H] in
 lemma isBoundedAtRadius_C (ν : ℝ) (c : H) : IsBoundedAtRadius ν (C c : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j H) := by
   classical
   refine ⟨‖c‖, fun I => ?_⟩
@@ -139,6 +141,7 @@ lemma isBoundedAtRadius_C (ν : ℝ) (c : H) : IsBoundedAtRadius ν (C c : Desin
   · subst h; simp
   · simp
 
+omit [IsUltrametricDist H] in
 lemma isBoundedAtRadius_X {ν : ℝ} (hν : 0 ≤ ν) (m : Fin j) : IsBoundedAtRadius ν (X m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j H) := by
   classical
   refine ⟨ν, fun I => ?_⟩

@@ -45,6 +45,7 @@ theorem mem_span_fractionRelations_of_sum_mul_eq_zero {s : ℕ} {κ : Type} [Fin
   rw [Subtype.dist_eq, dist_eq_norm, norm_sub_rev]
   exact hrγ j
 
+omit [CompleteSpace H] in
 theorem sum_retraction_mul_eq_zero_of_mem_span_fractionRelations {ι : Type} [Fintype ι] {Pc : Subfield H} (z : ι → H)
     (l : Pc →ₗ[fractionFieldTateInClosure P w Pc] fractionFieldTateInClosure P w Pc) (γ : ι → Pc)
     (hγ : γ ∈ Submodule.span Pc (fractionRelations P w Pc z)) :

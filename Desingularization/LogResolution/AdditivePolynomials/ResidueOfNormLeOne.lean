@@ -11,6 +11,7 @@ variable {F : Type u} [NormedField F] [IsUltrametricDist F]
 private lemma nlo_add {x y : F} (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1) : ‖x + y‖ ≤ 1 :=
   (IsUltrametricDist.norm_add_le_max x y).trans (max_le hx hy)
 
+omit [IsUltrametricDist F] in
 private lemma nlo_neg {x : F} (hx : ‖x‖ ≤ 1) : ‖-x‖ ≤ 1 := by
   rwa [norm_neg]
 
@@ -18,6 +19,7 @@ private lemma nlo_sub {x y : F} (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1) : ‖x
   rw [sub_eq_add_neg]
   exact nlo_add hx (nlo_neg hy)
 
+omit [IsUltrametricDist F] in
 private lemma nlo_mul {x y : F} (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1) : ‖x * y‖ ≤ 1 := by
   rw [norm_mul]
   nlinarith [norm_nonneg x, norm_nonneg y]
@@ -221,10 +223,12 @@ lemma norm_mul_le_one {x y : F} (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1) : ‖x
 lemma norm_pow_le_one {x : F} (hx : ‖x‖ ≤ 1) (n : ℕ) : ‖x ^ n‖ ≤ 1 := by
   exact nlo_pow hx n
 
+omit [IsUltrametricDist F] in
 lemma norm_mul_lt_one_of_lt_of_le {x y : F} (hx : ‖x‖ < 1) (hy : ‖y‖ ≤ 1) : ‖x * y‖ < 1 := by
   rw [norm_mul]
   nlinarith [norm_nonneg x, norm_nonneg y]
 
+omit [IsUltrametricDist F] in
 lemma norm_mul_lt_one_of_le_of_lt {x y : F} (hx : ‖x‖ ≤ 1) (hy : ‖y‖ < 1) : ‖x * y‖ < 1 := by
   rw [norm_mul]
   nlinarith [norm_nonneg x, norm_nonneg y]

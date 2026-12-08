@@ -102,6 +102,7 @@ section
 variable {p : ℕ} {E : Type u} [NormedField E] [IsUltrametricDist E] {κ : Type u} [Field κ]
   (F : FrobeniusFiniteFrame p E κ)
 
+omit [IsUltrametricDist E] in
 lemma isRestricted_zero {σ : Type} : Desingularization.NonarchimedeanAnalysis.IsRestricted (0 : MvPowerSeries σ E) := fun δ hδ =>
   Set.finite_empty.subset fun I hI => by
     have : δ ≤ ‖MvPowerSeries.coeff I (0 : MvPowerSeries σ E)‖ := hI
@@ -217,6 +218,7 @@ lemma isRestricted_sum {σ ι : Type} {H : Type u} [NormedField H] [IsUltrametri
     exact Desingularization.LogResolution.AnalyticFrames.CoefficientLiftOfAction.isRestricted_add (h a (Finset.mem_insert_self a s))
       (ih fun i hi => h i (Finset.mem_insert_of_mem hi))
 
+omit [IsUltrametricDist E] in
 lemma bddAbove_norm_coeff_of_isRestricted {σ : Type} {f : MvPowerSeries σ E} (hf : Desingularization.NonarchimedeanAnalysis.IsRestricted f) :
     BddAbove (Set.range fun I => ‖MvPowerSeries.coeff I f‖) := by
   classical
@@ -228,6 +230,7 @@ lemma bddAbove_norm_coeff_of_isRestricted {σ : Type} {f : MvPowerSeries σ E} (
     simpa using hI
   · exact le_max_of_le_left (le_of_not_ge hI)
 
+omit [IsUltrametricDist E] in
 lemma isRestricted_monomial {σ : Type} (a : σ →₀ ℕ) (c : E) : Desingularization.NonarchimedeanAnalysis.IsRestricted (MvPowerSeries.monomial a c) := by
   classical
   intro δ hδ
@@ -500,6 +503,7 @@ namespace ResidualIndependence.PivotBasisDehomogenization
 section
 variable {H : Type u} [NormedField H] [IsUltrametricDist H]
 
+omit [IsUltrametricDist H] in
 lemma coeff_evalSubst {σ τ : Type} (G : MvPowerSeries σ H) (z : σ → MvPowerSeries τ H) (J : τ →₀ ℕ) :
     MvPowerSeries.coeff J (evalSubst G z) =
       ∑' I : σ →₀ ℕ, MvPowerSeries.coeff I G * MvPowerSeries.coeff J (I.prod fun i k => z i ^ k) := rfl
@@ -603,6 +607,7 @@ lemma summable_evalSubst_coeff_terms {σ τ : Type} (g : MvPowerSeries σ H) (z 
   rw [norm_mul] at hI'
   exact hI'.trans (mul_le_mul_of_nonneg_left (norm_coeff_finsuppProd_pow_le z hr hz I J) (norm_nonneg _))
 
+omit [CompleteSpace H] in
 lemma evalSubst_sub {σ τ : Type} (f g : MvPowerSeries σ H) (z : σ → MvPowerSeries τ H)
     (hf : ∀ J, Summable fun I : σ →₀ ℕ => MvPowerSeries.coeff I f * MvPowerSeries.coeff J (I.prod fun i k => z i ^ k))
     (hg : ∀ J, Summable fun I : σ →₀ ℕ => MvPowerSeries.coeff I g * MvPowerSeries.coeff J (I.prod fun i k => z i ^ k)) :
@@ -678,6 +683,7 @@ variable {E : Type u} [NormedField E] [IsUltrametricDist E] {m : ℕ}
 def IsRestrictedRadius (R : ℝ) (g : MvPowerSeries (Fin m) E) : Prop :=
   ∀ δ : ℝ, 0 < δ → {I : Fin m →₀ ℕ | δ ≤ ‖g I‖ * R ^ I.degree}.Finite
 
+omit [IsUltrametricDist E] in
 lemma exists_bound_of_isRestrictedRadius {R : ℝ} {g : MvPowerSeries (Fin m) E} (hg : IsRestrictedRadius R g) :
     ∃ K : ℝ, 0 ≤ K ∧ ∀ I, ‖MvPowerSeries.coeff I g‖ * R ^ I.degree ≤ K := by
   classical
@@ -692,12 +698,14 @@ lemma exists_bound_of_isRestrictedRadius {R : ℝ} {g : MvPowerSeries (Fin m) E}
     linarith
   · exact le_max_of_le_left (le_of_not_ge hI)
 
+omit [IsUltrametricDist E] in
 lemma isRestricted_of_isRestrictedRadius {R : ℝ} (hR : 1 ≤ R) {g : MvPowerSeries (Fin m) E} (hg : IsRestrictedRadius R g) : Desingularization.NonarchimedeanAnalysis.IsRestricted g :=
   fun δ hδ => (hg δ hδ).subset fun I hI => by
     have : δ ≤ ‖MvPowerSeries.coeff I g‖ := hI
     show δ ≤ ‖g I‖ * R ^ I.degree
     exact this.trans (le_mul_of_one_le_right (norm_nonneg _) (one_le_pow₀ hR))
 
+omit [IsUltrametricDist E] in
 lemma isRestrictedRadius_of_le {R R' : ℝ} (h0 : 0 ≤ R') (hRR : R' ≤ R) {g : MvPowerSeries (Fin m) E}
     (hg : IsRestrictedRadius R g) : IsRestrictedRadius R' g :=
   fun δ hδ => (hg δ hδ).subset fun I hI => by
@@ -716,6 +724,7 @@ lemma radiusEpsWeight_inlMultiIndex (R ε : ℝ) (J : Fin m →₀ ℕ) :
     ResidualIndependence.WeightedTateMembership.radiusEpsWeight R ε (ResidualIndependence.WeightedTateMembership.inlMultiIndex (M1 := M1) J) = R ^ J.degree := by
   unfold ResidualIndependence.WeightedTateMembership.radiusEpsWeight; rw [degreeX_inlMultiIndex, ResidualIndependence.WeightedTateMembership.degreeY_inlMultiIndex, pow_zero, mul_one]
 
+omit [IsUltrametricDist E] in
 lemma memWeightedTate_ofXSeries {R ε : ℝ} {q : MvPowerSeries (Fin m) E} (hq : IsRestrictedRadius R q) :
     ResidualIndependence.WeightedTateMembership.MemWeightedTate R ε (ResidualIndependence.WeightedTateMembership.ofXSeries (M1 := M1) q) := by
   classical
@@ -729,6 +738,7 @@ lemma memWeightedTate_ofXSeries {R ε : ℝ} {q : MvPowerSeries (Fin m) E} (hq :
     exact ⟨ResidualIndependence.WeightedTateMembership.restrictX I, hI', ResidualIndependence.WeightedTateMembership.inlMultiIndex_restrictX_of_inr_eq_zero I hY⟩
   · rw [hc, ite_eq_right hY, norm_zero, zero_mul] at hI'; linarith
 
+omit [IsUltrametricDist E] in
 lemma isRestrictedRadius_restrictYZero {R ε : ℝ} {f : MvPowerSeries (Fin m ⊕ Fin M1) E} (hf : ResidualIndependence.WeightedTateMembership.MemWeightedTate R ε f) :
     IsRestrictedRadius R (restrictYZero f) := by
   intro δ hδ
@@ -769,6 +779,7 @@ section
 variable {p : ℕ} {E : Type u} [NormedField E] [IsUltrametricDist E] {κ : Type u} [Field κ]
   (F : FrobeniusFiniteFrame p E κ) {H : Type u} [NormedField H] [IsUltrametricDist H]
 
+omit [IsUltrametricDist H] in
 lemma supNorm_le {g : MvPowerSeries (Fin F.m) H} {s : ℝ} (h : ∀ J, ‖MvPowerSeries.coeff J g‖ ≤ s) :
     Desingularization.NonarchimedeanAnalysis.supNorm g ≤ s := ciSup_le h
 
@@ -780,6 +791,7 @@ lemma residueNormModXZeroSubOne_le (T : E →+* H) (g : MvPowerSeries (Fin F.m) 
     (⟨(q, q0), hq, hq0⟩ : {q : (Fin F.nf → MvPowerSeries (Fin F.m) H) × MvPowerSeries (Fin F.m) H //
       (∀ i, Desingularization.NonarchimedeanAnalysis.IsRestricted (q.1 i)) ∧ Desingularization.NonarchimedeanAnalysis.IsRestricted q.2})).trans (supNorm_le F h)
 
+omit [IsUltrametricDist H] in
 lemma exists_supNorm_lt_of_residueNormModXZeroSubOne_eq_zero (T : E →+* H) {g : MvPowerSeries (Fin F.m) H} (hg : F.residueNormModXZeroSubOne T g = 0) {δ : ℝ}
     (hδ : 0 < δ) : ∃ (q : Fin F.nf → MvPowerSeries (Fin F.m) H) (q0 : MvPowerSeries (Fin F.m) H),
       (∀ i, Desingularization.NonarchimedeanAnalysis.IsRestricted (q i)) ∧ Desingularization.NonarchimedeanAnalysis.IsRestricted q0 ∧ Desingularization.NonarchimedeanAnalysis.supNorm (g + ∑ i, q i * MvPowerSeries.map T (F.relationsAtZero i) +
@@ -897,11 +909,13 @@ section
 variable {E : Type u} [NormedField E] [IsUltrametricDist E] {m : ℕ}
   {H : Type u} [NormedField H] [IsUltrametricDist H]
 
+omit [IsUltrametricDist E] [IsUltrametricDist H] in
 lemma isRestricted_map (T : E →+* H) (hT : ∀ y, ‖T y‖ = ‖y‖) {σ : Type} {g : MvPowerSeries σ E} (hg : Desingularization.NonarchimedeanAnalysis.IsRestricted g) :
     Desingularization.NonarchimedeanAnalysis.IsRestricted (MvPowerSeries.map T g) := fun δ hδ => (hg δ hδ).subset fun I hI => by
   have : δ ≤ ‖MvPowerSeries.coeff I (MvPowerSeries.map T g)‖ := hI
   rw [MvPowerSeries.coeff_map, hT] at this; exact this
 
+omit [IsUltrametricDist E] in
 lemma isRestrictedRadius_coe_mvPolynomial (R : ℝ) (P : MvPolynomial (Fin m) E) : IsRestrictedRadius R (P : MvPowerSeries (Fin m) E) :=
   fun δ hδ => P.support.finite_toSet.subset fun I hI => by
     have hI' : δ ≤ ‖(P : MvPowerSeries (Fin m) E) I‖ * R ^ I.degree := hI
@@ -933,6 +947,7 @@ lemma isRestrictedRadius_sub {R : ℝ} {f g : MvPowerSeries (Fin m) E} (hf : IsR
   have := lt_of_le_of_lt this (max_lt hn.1 hn.2)
   linarith
 
+omit [IsUltrametricDist E] [IsUltrametricDist H] in
 lemma finite_setOf_le_norm_coeff_map_of_isRestrictedRadius (T : E →+* H) (hT : ∀ y, ‖T y‖ = ‖y‖) {r : ℝ} {g : MvPowerSeries (Fin m) E}
     (hg : IsRestrictedRadius r g) (δ : ℝ) (hδ : 0 < δ) :
     {I : Fin m →₀ ℕ | δ ≤ ‖MvPowerSeries.coeff I (MvPowerSeries.map T g)‖ * r ^ (I.sum fun _ e => e)}.Finite :=
@@ -940,6 +955,7 @@ lemma finite_setOf_le_norm_coeff_map_of_isRestrictedRadius (T : E →+* H) (hT :
     have : δ ≤ ‖MvPowerSeries.coeff I (MvPowerSeries.map T g)‖ * r ^ (I.sum fun _ e => e) := hI
     rw [MvPowerSeries.coeff_map, hT] at this; exact this
 
+omit [IsUltrametricDist E] [IsUltrametricDist H] in
 lemma coe_mvPolynomial_map (T : E →+* H) (P : MvPolynomial (Fin m) E) :
     ((MvPolynomial.map T P : MvPolynomial (Fin m) H) : MvPowerSeries (Fin m) H) =
       MvPowerSeries.map T (P : MvPowerSeries (Fin m) E) := by
@@ -1379,6 +1395,7 @@ variable {H : ℕ → Type u} [∀ n, NormedField (H n)] [∀ n, IsUltrametricDi
   {t : ℕ → ℝ} {U : Ultrafilter ℕ} {K : Type u} [NormedField K] [IsUltrametricDist K]
   {Rg : Subring (∀ n, H n)} {π : Rg →+* K}
 
+omit [∀ n, IsUltrametricDist (H n)] [IsUltrametricDist K] in
 lemma eq_zero_of_eventually_norm_le_lt_one (hc : ScaledUltralimitData H t U K Rg π) (x : Rg) (c : ℝ) (hc0 : 0 ≤ c) (hc1 : c < 1)
     (h : ∀ᶠ n in (U : Filter ℕ), ‖(x : ∀ n, H n) n‖ ≤ c) : π x = 0 := by
   have hct : Tendsto (fun n => c ^ (1 / t n)) U (𝓝 0) :=

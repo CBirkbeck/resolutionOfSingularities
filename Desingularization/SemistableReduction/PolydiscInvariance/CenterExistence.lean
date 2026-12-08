@@ -8,6 +8,7 @@ universe u
 
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem existsCenter_of_valuationPoint (hP : SeminormPointProperties k) : ExistsCenterOfBoundedSubalgebra k := by
   intro K _ _ w A hR _ h1
   refine hP.cen_ex ?_ h1

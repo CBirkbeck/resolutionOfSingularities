@@ -19,6 +19,7 @@ omit [CompleteSpace S.P] in
 lemma embedding_ne_zero (g : K) (hg : g ≠ 0) : S.η g ≠ 0 := (map_ne_zero S.η).2 hg
 
 variable (S) in
+omit [CompleteSpace S.P] in
 lemma exists_isGaussPointOver_universalField : ∃ u, IsGaussPointOver k (S.N : Set S.P) u :=
   exists_isGaussPointOver_of_hasGaussPoints S.bigN (mk_le_mk_add_alephZero _)
 

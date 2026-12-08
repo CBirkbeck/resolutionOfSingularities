@@ -16,6 +16,7 @@ lemma coeffNormLeOne_mul {f g : MvPowerSeries σ E} (hf : CoeffNormLeOne f) (hg 
   rw [norm_mul]
   exact mul_le_one₀ (hf _) (norm_nonneg _) (hg _)
 
+omit [IsUltrametricDist E] in
 lemma coeffNormLeOne_one : CoeffNormLeOne (1 : MvPowerSeries σ E) := by
   intro I
   rw [coeff_one]
@@ -47,6 +48,7 @@ end
 variable {E : Type u} [NormedField E] [IsUltrametricDist E] {σ : Type} [Fintype σ] [DecidableEq σ]
 variable {p : ℕ} [hp : Fact p.Prime] [CharP E p]
 
+omit [IsUltrametricDist E] in
 lemma coeff_mul_pow_char_pow (N : ℕ) (P Q : MvPowerSeries σ E) (J : σ →₀ ℕ)
     (hJ : ∀ i, J i < p ^ N) :
     coeff J (P * Q ^ p ^ N) = coeff J P * (constantCoeff Q) ^ p ^ N := by
@@ -77,6 +79,7 @@ lemma coeff_mul_pow_char_pow (N : ℕ) (P Q : MvPowerSeries σ E) (J : σ →₀
 
 variable (u : σ → E) (hu : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p u)
 
+omit [Fintype σ] [DecidableEq σ] in
 lemma lt_pow_degree_succ (J : σ →₀ ℕ) (m : σ) : J m < p ^ (J.degree + 1) :=
   lt_of_le_of_lt (Finsupp.le_degree m J)
     (lt_trans (Nat.lt_succ_self _) (Nat.lt_pow_self hp.out.one_lt))

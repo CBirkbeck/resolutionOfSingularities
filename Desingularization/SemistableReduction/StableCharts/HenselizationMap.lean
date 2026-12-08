@@ -13,6 +13,7 @@ namespace DominatingCharts
 
 variable {k Ω : Type u} [Field k] [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 
+omit [IsUltrametricDist Ω] in
 theorem isSeparable_map (j : Ω ≃ₐ[k] Ω) (F : IntermediateField k Ω) {x : Ω} (hx : IsSeparable F x) :
     IsSeparable (F.map (j : Ω →ₐ[k] Ω)) (j x) := by
   set e := F.equivMap (j : Ω →ₐ[k] Ω)

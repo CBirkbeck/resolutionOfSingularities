@@ -6,6 +6,7 @@ namespace Desingularization.SemistableReduction.SingularLocusIdeals.SncLogCoordI
 section
 variable {P B : Type*} [CommRing P] [IsDomain P] [CommRing B] [Algebra P B]
 
+omit [IsDomain P] in
 theorem exists_eq_one_tmul_of_isIntegralElem [IsIntegrallyClosed P] [Algebra.Smooth P B] (w : FractionRing P ⊗[P] B)
     (hw : (Algebra.TensorProduct.includeRight : B →ₐ[P] FractionRing P ⊗[P] B).toRingHom.IsIntegralElem w) :
     ∃ b : B, w = 1 ⊗ₜ b := by

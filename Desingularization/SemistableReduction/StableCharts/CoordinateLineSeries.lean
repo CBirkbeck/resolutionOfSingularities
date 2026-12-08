@@ -48,6 +48,7 @@ theorem axisSeries_mul (A : FormalFlow L) {t M₁ M₂ r : ℝ≥0} {β : Ω} {f
   rw [Finset.HasAntidiagonal.mem_antidiagonal] at hp
   rw [← hp, pow_add]; ring
 
+omit [CompleteSpace Ω] in
 theorem axisSeries_algebraMap (A : FormalFlow L) (β : Ω) (c : k) : axisSeries A β (algebraMap k L c) = algebraMap k Ω c := by
   unfold axisSeries
   rw [tsum_eq_single 0]

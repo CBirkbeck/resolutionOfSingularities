@@ -8,6 +8,7 @@ universe u
 section
 variable {p : ℕ} [Fact p.Prime]
 
+omit [Fact (Nat.Prime p)] in
 theorem productDoubleChartOfProductZariskiChart (Λ κ : Type u) [CommRing Λ] [Field κ] : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.ProductDoubleChartOfProductZariskiChart (p := p) Λ κ := by
   intro K Kh Kb _ _ _ _ _ _ jj r F Fh ι X α AA g D zc zh _hAA hX hg hg0 hDR hσ hP
   obtain ⟨σD, ΦD, hDxs, _hDα, hDt, hDX, hDι, hsp⟩ := hσ

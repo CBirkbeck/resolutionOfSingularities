@@ -40,10 +40,12 @@ variable {κ : Type u} [Field κ] [CharP κ p] {red : k →+* κ} {eb : ℕ} {sb
 variable (V : Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.PerfectCompleteValuation p O) {B : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.SncBase k K} (T : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.CubeTower B.F) (i : ℕ)
 variable [Fact (BoundaryContainsParameters B.F tt)]
 
+omit [IsDomain k] [IsLocalRing k] [IsNoetherianRing k] [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.NormalizedBlowupIdealSum.isHomogeneousIdeal_mono {K' : Type u} [Field K'] [Algebra k K'] {j : ℕ} {G : TorusGrading k K' j} {Y Y' : PointSpace k K'}
     {J : IdealSheaf k K'} (h : Y' ⊆ Y) (hJ : G.IsHomogeneousIdeal Y J) : G.IsHomogeneousIdeal Y' J :=
   fun A hA hG hAs => hJ A hA hG (hAs.trans h)
 
+omit [IsDomain k] [IsLocalRing k] [IsNoetherianRing k] [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.NormalizedBlowupIdealSum.isCosupportedIn_mono {K' : Type u} [Field K'] [Algebra k K'] {Y Y' : PointSpace k K'} {J π : IdealSheaf k K'} (h : Y' ⊆ Y)
     (hJ : IsCosupportedIn Y J π) : IsCosupportedIn Y' J π :=
   fun R hR => hJ R (h hR)

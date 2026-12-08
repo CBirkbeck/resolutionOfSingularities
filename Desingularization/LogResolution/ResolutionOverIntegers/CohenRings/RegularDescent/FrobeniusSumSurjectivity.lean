@@ -11,6 +11,7 @@ section
 
 variable (p : ℕ) [Fact p.Prime] {κ : Type*} [Field κ] [CharP κ p] {A : Type*} [CommRing A] [CharP A p] {e m : ℕ}
 
+omit [Fact (Nat.Prime p)] [CharP A p] in
 theorem exists_monomial_eq_pow_mul_and_update {m : ℕ} (t : Fin m → A) (b : Fin m → Fin p) (j : Fin m) (v : Fin p) :
     ∃ R : A, NilpotentLifting.monomial t b = t j ^ (b j : ℕ) * R ∧ NilpotentLifting.monomial t (Function.update b j v) = t j ^ (v : ℕ) * R := by
   refine ⟨∏ i ∈ Finset.univ.erase j, t i ^ (b i : ℕ), ?_, ?_⟩

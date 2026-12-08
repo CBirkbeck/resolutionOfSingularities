@@ -15,6 +15,7 @@ def IsGenericTuple {ι : Type*} [Fintype ι] (S : Set κ) (y : ι → κ) : Prop
   (AlgebraicIndependent.matroid L κ).eRk (S ∪ range y) =
     (AlgebraicIndependent.matroid L κ).eRk S + Fintype.card ι
 
+omit [IsAlgClosed κ] in
 lemma isGenericTuple_iff_isGenericTupleOver {N : ℕ} {B : Set κ} {α : Fin N → κ} : IsGenericTuple L B α ↔ IsGenericTupleOver L B α := by
   simp [IsGenericTuple, IsGenericTupleOver]
 
@@ -30,6 +31,7 @@ lemma eq_add_and_eq_add_of_add_eq {x y w : ℕ∞} {a b : ℕ} (hx : x ≠ ⊤) 
 
 variable {ι ι₁ ι₂ : Type*} [Fintype ι] [Fintype ι₁] [Fintype ι₂] {S T : Set κ}
 
+omit [IsAlgClosed κ] in
 lemma isGenericTuple_and_of_union_range (fS : (AlgebraicIndependent.matroid L κ).IsRkFinite S) {w : ι → κ}
     {y : ι₁ → κ} {z : ι₂ → κ}
     (hr : range w = range y ∪ range z)
@@ -47,11 +49,13 @@ lemma isGenericTuple_and_of_union_range (fS : (AlgebraicIndependent.matroid L κ
   obtain ⟨h1, h2⟩ := eq_add_and_eq_add_of_add_eq fS.eRk_lt_top.ne e1 e2 h
   exact ⟨h1, h2⟩
 
+omit [IsAlgClosed κ] in
 lemma isGenericTuple_of_union_range {w : ι → κ} {y : ι₁ → κ} {z : ι₂ → κ} (hr : range w = range y ∪ range z)
     (hc : Fintype.card ι = Fintype.card ι₁ + Fintype.card ι₂) (h1 : IsGenericTuple L S y)
     (h2 : IsGenericTuple L (S ∪ range y) z) : IsGenericTuple L S w := by
   rw [IsGenericTuple, hr, ← union_assoc, h2, h1, hc, Nat.cast_add, add_assoc]
 
+omit [IsAlgClosed κ] in
 lemma isGenericTuple_of_subset (fS : (AlgebraicIndependent.matroid L κ).IsRkFinite S)
     (fT : (AlgebraicIndependent.matroid L κ).IsRkFinite T) (hST : S ⊆ T) {z : ι → κ}
     (h : IsGenericTuple L T z) : IsGenericTuple L S z := by
@@ -85,6 +89,7 @@ lemma isGenericTuple_of_subset (fS : (AlgebraicIndependent.matroid L κ).IsRkFin
   norm_cast at *
   omega
 
+omit [IsAlgClosed κ] in
 lemma IsGenericTuple.algebraicIndependent (fS : (AlgebraicIndependent.matroid L κ).IsRkFinite S) {y : ι → κ}
     (h : IsGenericTuple L S y) :
     AlgebraicIndependent (closureField L S) y := by

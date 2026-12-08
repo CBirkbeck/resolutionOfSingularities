@@ -5,6 +5,7 @@ namespace Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.Face
 section
 variable {D B : Type*} [CommRing D] [IsDomain D] [CommRing B] [Algebra D B]
 
+omit [IsDomain D] in
 theorem exists_smul_eq_algebraMap_of_isIntegral [Algebra.Smooth D B] (q : Ideal B) [q.IsPrime]
     (hN : ∀ x : FractionRing D, IsIntegral D x → ∃ s : D, algebraMap D B s ∉ q ∧ ∃ d : D,
       algebraMap D (FractionRing D) s * x = algebraMap D (FractionRing D) d)

@@ -18,15 +18,19 @@ def OrdIsAdditiveAlong (π : IdealSheaf k K) (ξ : Subalgebra k K) : Prop :=
 section
 variable {π : IdealSheaf k K} {ξ : Subalgebra k K}
 
+omit [FaithfulSMul k K] in
 theorem ord_isUnitIn_mul (hO : OrdIsAdditiveAlong π ξ) {u : K} (hu : IsUnitIn ξ u) (x : K) : ord π ξ (u * x) = ord π ξ x :=
   hO.2 u hu x
 
+omit [FaithfulSMul k K] in
 theorem ord_div (hO : OrdIsAdditiveAlong π ξ) {m m' : K} (hm : m ∈ boundaryMonoid π ξ) (hm' : m' ∈ boundaryMonoid π ξ) :
     ord π ξ (m / m') = ord π ξ m - ord π ξ m' := (hO.1 m hm m' hm').2.1
 
+omit [FaithfulSMul k K] in
 theorem ord_nonneg (hO : OrdIsAdditiveAlong π ξ) {m : K} (hm : m ∈ boundaryMonoid π ξ) : 0 ≤ ord π ξ m :=
   (hO.1 m hm m hm).2.2.1
 
+omit [FaithfulSMul k K] in
 theorem ord_eq_zero_iff_isUnitIn (hO : OrdIsAdditiveAlong π ξ) {m : K} (hm : m ∈ boundaryMonoid π ξ) : ord π ξ m = 0 ↔ IsUnitIn ξ m :=
   (hO.1 m hm m hm).2.2.2
 
@@ -36,6 +40,7 @@ theorem ord_eq_of_isUnitIn_div (hO : OrdIsAdditiveAlong π ξ) {m m' : K} (hm : 
   rw [this, ord_isUnitIn_mul hO hu]
 end
 
+omit [FaithfulSMul k K] in
 theorem two_le_ncard_components_of_not_isSimplicial {V : PointSpace k K} {π : IdealSheaf k K} {η : Subalgebra k K} (hfin : (components V π η).Finite)
     (hprim : ∀ ξ : components V π η, ∃ l ∈ monomialLattice V π η, l ξ = 1) (hns : ¬ IsSimplicial V π η) :
     2 ≤ (components V π η).ncard := by
@@ -45,12 +50,14 @@ theorem two_le_ncard_components_of_not_isSimplicial {V : PointSpace k K} {π : I
   have : Subsingleton (components V π η) := hs.coe_sort
   exact hns (finiteIndex_of_subsingleton _ hprim)
 
+omit [FaithfulSMul k K] in
 theorem exists_weightedOrderSum_eq_intCast {V : PointSpace k K} {π : IdealSheaf k K} {η : Subalgebra k K} (hfin : (components V π η).Finite) (m : K) :
     ∃ z : ℤ, weightedOrderSum V π η (fun _ => 1) m = z := by
   let := hfin.fintype
   refine ⟨∑ ξ : components V π η, ord π ξ.1 m, ?_⟩
   rw [weightedOrderSum, finsum_eq_sum_of_fintype]; push_cast; simp
 
+omit [FaithfulSMul k K] in
 theorem isSimplicial_of_monomialLattice_eq_top {V : PointSpace k K} {π : IdealSheaf k K} {R η : Subalgebra k K} (hle : R ≤ η)
     (hmono : boundaryMonoid π R ⊆ boundaryMonoid π η) (htop : monomialLattice V π R = ⊤) : IsSimplicial V π η := by
   classical

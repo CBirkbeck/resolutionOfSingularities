@@ -9,6 +9,7 @@ variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos 
 
 namespace ThetaCubeExists
 variable {k}
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isFrac_of_mem_space {K : Type u} [Field K] [Algebra k K] {j : ℕ} (F : TorusVarietyWithBoundary k K j) {R : Subalgebra k K} (hR : R ∈ F.X) : IsFractionSubalgebra R := by
   obtain ⟨⟨s, -, -, hs, hX⟩, -⟩ := F.var
   rw [hX] at hR

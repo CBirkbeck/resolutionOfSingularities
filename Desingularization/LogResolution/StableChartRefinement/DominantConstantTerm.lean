@@ -10,6 +10,7 @@ variable {κg : Subfield Ω}
 variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : Fin n → AutomorphismFamily κg K a}
   {ℓA : Fin nA → ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTower p K a FF ℓA} {L : IntermediateField k Ω}
 
+omit [IsUltrametricDist Ω] in
 theorem hasSum_eval_zero {e : ℕ} (c : (Fin e →₀ ℕ) → Ω) :
     HasSum (fun d => c d * ∏ i, (0 : Fin e → Ω) i ^ d i) (c 0) := by
   have : (fun d => c d * ∏ i, (0 : Fin e → Ω) i ^ d i) = fun d => if d = 0 then c 0 else 0 := by

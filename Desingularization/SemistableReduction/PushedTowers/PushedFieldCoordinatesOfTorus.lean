@@ -18,10 +18,12 @@ theorem isGaussTuple_of_le {L L' : IntermediateField k Ω} (h : L ≤ L') {M : �
   have := hx.2 (q.map (IntermediateField.inclusion h : L →+* L')) d
   rwa [MvPolynomial.coeff_map, MvPolynomial.eval₂_map] at this
 
+omit [IsUltrametricDist Ω] in
 theorem mem_map_comap_of_map_mem {L : IntermediateField k Ω} (Q : L →ₐ[k] Ω) (M : IntermediateField k Ω) {y : Ω} (hy : y ∈ L)
     (hQ : Q ⟨y, hy⟩ ∈ M) : y ∈ (M.comap Q).map L.val :=
   ⟨⟨y, hy⟩, hQ, rfl⟩
 
+omit [IsUltrametricDist Ω] in
 theorem fieldRange_le_of_le_map_comap {L : IntermediateField k Ω} (Q : L →ₐ[k] Ω) (M : IntermediateField k Ω)
     (h : L ≤ (M.comap Q).map L.val) : Q.fieldRange ≤ M := by
   intro y hy

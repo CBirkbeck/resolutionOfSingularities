@@ -211,6 +211,7 @@ def ResidueTrdegFractionFieldLeOfEssFiniteType : Prop :=
 
 variable {p}
 
+omit [Fact (Nat.Prime p)] in
 theorem residueIndepCardBddAboveOfEssFiniteType : ResidueIndepCardBddAboveOfEssFiniteType.{u} p := by
   intro Ω _ _ _ w _ κ₀ K hE N τ d0 _ _ _
   have hle : ∀ c : κ₀, w (c : Ω) ≤ 1 := fun c => by

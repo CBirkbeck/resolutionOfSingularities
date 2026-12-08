@@ -7,6 +7,7 @@ section
 variable {k L : Type u} [CommRing k] [Field L] [Algebra k L] [FaithfulSMul k L]
 variable {ι : Type*} (t : ι → L) (B : ι → Subalgebra k L)
 
+omit [FaithfulSMul k L] in
 theorem exists_pow_ratio_mul_mem_normalization (hBt : ∀ i l, t l / t i ∈ B i)
     (hBx : ∀ a b, ∀ y ∈ B a, ∃ n : ℕ, (t a / t b) ^ n * y ∈ B b) (a b : ι) :
     ∀ y ∈ normalization (B a), ∃ n : ℕ, (t a / t b) ^ n * y ∈ normalization (B b) := by

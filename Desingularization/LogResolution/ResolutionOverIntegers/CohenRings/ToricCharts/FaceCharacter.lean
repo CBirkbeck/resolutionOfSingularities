@@ -63,6 +63,7 @@ variable (hA' : A' = Algebra.adjoin Λ ((A : Set K) ∪ {f | ∃ q ∈ Q', f = u
 variable (T : SubalgebraToricChart p A Q e α) (hQQ' : Q ≤ Q')
 
 include hA' hP' T hQQ' in
+omit [IsLocalRing Λ] [Fact (Nat.Prime p)] in
 theorem isUnitIn_unitMonomial_iff_mem_unitFace {q : Fin r → ℤ} (hq : q ∈ Q) :
     IsUnitIn (localizationAt A (contractIdeal (le_of_eq_adjoin_union_unitMonomial hA') P')) (unitMonomial e q) ↔ q ∈ unitFaceOfLocalization A' P' e Q' := by
   have := isUnitIn_localizationAt_contractIdeal_iff hA' hP' (a := ⟨unitMonomial e q, (T).emem _ hq⟩)

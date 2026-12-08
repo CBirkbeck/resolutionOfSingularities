@@ -23,6 +23,7 @@ def rationalIdealSup (a b : RationalIdeal F) : RationalIdeal F :=
 def rationalIdealPow (a : RationalIdeal F) (q : {q : ℚ // 0 < q}) : RationalIdeal F :=
   ⟨idealPow a.J q.1.num.toNat, a.D * q.1.den, (isAdmissibleIdeal_mul_add_pow hM a.hJ a.hJ).2.2 _, one_le_mul_of_one_le_of_one_le a.hD q.1.pos⟩
 
+omit [FaithfulSMul Λ K] in
 theorem denom_ne_zero (a : RationalIdeal F) : (a.D : ℝ) ≠ 0 := Nat.cast_ne_zero.2 (by have := a.hD; omega)
 
 theorem log_max {x y : ℝ} (hx : 0 < x) (hy : 0 < y) : Real.log (max x y) = max (Real.log x) (Real.log y) := by

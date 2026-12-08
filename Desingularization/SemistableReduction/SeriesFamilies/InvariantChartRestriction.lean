@@ -26,6 +26,7 @@ def logCoordOfRadicalEq {K : Type u} [Field K] [Algebra k K] {R : Subalgebra k K
 
 variable [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_invariant_chart_of_mem_restrictSpace (hB : SubalgebraSpectrumProperties k) (hG : GradingProperties k) (hI : CoherentIdealProperties k) (hNI : NormalizationInvariant k) (hRB : NormalizedClosureProperties k)
     (A : LocalizedFrame k) {ξ : Subalgebra k A.K} {ρ : ξ →ₐ[k] K'} {φ : Desingularization.LogRegularModels.IdealSheaf k A.K} (hξX : ξ ∈ A.space) (hρ : IsResidueMap ξ ρ)
     (hφ : A.IsStable φ) (h1 : (1 : A.K) ∈ φ ξ) {hind : iSupIndep (imageGradingPiece A.F.G ξ ρ)}

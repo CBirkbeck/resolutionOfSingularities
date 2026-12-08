@@ -42,6 +42,7 @@ open Desingularization.SemistableReduction.FormalFlows.PushedInductionDatum Desi
 section
 variable {k κ : Type u} [Field k] [Desingularization.PerfectBaseField k] [Field κ] [Algebra k κ] [IsAlgClosed κ]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem flowStabilizationCorankSucc_of_chartOfCorankInduction (hExistsChartOfCorankInduction : ExistsChartOfCorankInduction.{u}) (hTP : ExistsTowerOfNonTightLetters k κ) (hExistsInductionDatum : ExistsInductionDatumAtPushedValuation k (Desingularization.AbsorbingWords.RealHahnSeries κ))
     (hExistsLaterInductionDatum : ExistsLaterInductionDatum k (Desingularization.AbsorbingWords.RealHahnSeries κ)) (hStableChartAtExtendedField : StableChartAtExtendedField k (Desingularization.AbsorbingWords.RealHahnSeries κ)) (hTightTranslationRing : TightTranslationRingConditions k (Desingularization.AbsorbingWords.RealHahnSeries κ)) (hNonTightBallMoves : NonTightTranslationBallMoves k (Desingularization.AbsorbingWords.RealHahnSeries κ))
     (hTo : ExistsToricRefinementForAxes k (Desingularization.AbsorbingWords.RealHahnSeries κ)) (hPreservedByToricRefinements : PreservedByToricRefinements k (Desingularization.AbsorbingWords.RealHahnSeries κ)) (hBack : ExistsDescentChartOfLaterExtension.{u})

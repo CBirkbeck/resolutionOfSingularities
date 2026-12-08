@@ -55,6 +55,7 @@ end UnivariateSlices
 
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem gaussBoundOfTorusInvariant (hG : GaussExtensionProperties k) (hWeightedBoundProperties : WeightedBoundProperties k) : GaussBoundOfTorusInvariant k := by
   intro K _ _ j K₀ χ η A R₀ P hS F d
   have hT : ∀ i, ∃ q : LocalPresentation k K, IsInvariantUnderUnitPolydisc η q.τ ∧ IsCoordinateTorus K₀ χ i q := fun i => by

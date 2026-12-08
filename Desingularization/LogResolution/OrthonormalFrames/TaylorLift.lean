@@ -46,6 +46,7 @@ section
 variable {k : Type u} [Field k] {P : Type u} [NormedField P] [IsUltrametricDist P] [Algebra k P]
   {j : ℕ} (K' : Subfield P) (u : Fin j → K') (tay' : K' →+* Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)
 
+omit [IsUltrametricDist P] in
 lemma supNorm_taylorImmediate_eq_norm (hc : ∀ x, constantCoeff (tay' x) = x)
     (hle : ∀ x I, ‖coeff I (tay' x)‖ ≤ ‖(x : P)‖) (x : K') : Desingularization.NonarchimedeanAnalysis.supNorm (tay' x) = ‖(x : P)‖ := by
   apply le_antisymm (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le (norm_nonneg _) (hle x))

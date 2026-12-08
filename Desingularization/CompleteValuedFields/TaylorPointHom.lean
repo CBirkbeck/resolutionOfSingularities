@@ -57,6 +57,7 @@ variable {E : Type u} [NormedField E] [IsUltrametricDist E] {j : ℕ}
   {S : E →+* H} (hS : ∀ x, ‖S x‖ = ‖x‖)
 include htle hS
 
+omit [IsUltrametricDist E] [IsUltrametricDist H] [CompleteSpace H] in
 lemma hasBoundedCoeffs_map (x : E) : HasBoundedCoeffs (map S (tay x)) :=
   ⟨‖x‖, fun I => by rw [coeff_map, hS]; exact htle x I⟩
 

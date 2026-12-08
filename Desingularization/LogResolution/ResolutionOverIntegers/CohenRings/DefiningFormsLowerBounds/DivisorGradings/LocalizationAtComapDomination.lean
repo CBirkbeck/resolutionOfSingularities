@@ -79,6 +79,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
 
 variable [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ] [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum Λ]
 
+omit [IsDomain Λ] [IsNoetherianRing Λ] [CharZero Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.DivisorTorusCoordinates.localizationAt_comap_eq_of_isNormalVariety {K : Type u} [Field K] [Algebra Λ K] [FaithfulSMul Λ K] {W : PointSpace Λ K} (hW : IsNormalVariety W)
     {Q : Subalgebra Λ K} (I : Ideal Q) [I.IsPrime] {Ra Rb : Subalgebra Λ K} (ha : Ra ∈ W) (hb : Rb ∈ W)
     (haQ : Ra ≤ Q) (hbQ : Rb ≤ Q) :

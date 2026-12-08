@@ -116,12 +116,14 @@ def evalAlongAlgHom {B : Subalgebra k Ω} (φ : B →ₐ[k] Ω) (a : Fin N → �
 
 variable {B : Subalgebra k Ω}
 
+omit [IsUltrametricDist Ω] in
 theorem aevalOverSubalgebra_apply (p : MvPolynomial (Fin N) B) : aevalOverSubalgebra B a p = eval₂ (B.val : B →+* Ω) a p := rfl
 
 theorem aevalOverSubalgebra_eq_sum (p : MvPolynomial (Fin N) B) :
     aevalOverSubalgebra B a p = ∑ d ∈ p.support, ((p.coeff d : B) : Ω) * ∏ i ∈ d.support, a i ^ d i := by
   rw [aevalOverSubalgebra_apply, eval₂_eq]; rfl
 
+omit [IsUltrametricDist Ω] in
 theorem evalAlongAlgHom_eq_sum (φ : B →ₐ[k] Ω) (p : MvPolynomial (Fin N) B) :
     evalAlongAlgHom φ a p = ∑ d ∈ p.support, φ (p.coeff d) * ∏ i ∈ d.support, a i ^ d i := by
   rw [evalAlongAlgHom, coe_eval₂Hom, eval₂_eq]; rfl
@@ -130,11 +132,14 @@ theorem aevalOverSubalgebra_C (b : B) : aevalOverSubalgebra B a (C b) = b := by 
 
 theorem aevalOverSubalgebra_X (i : Fin N) : aevalOverSubalgebra B a (X i : MvPolynomial (Fin N) B) = a i := by rw [aevalOverSubalgebra_apply, eval₂_X]
 
+omit [IsUltrametricDist Ω] in
 theorem evalAlongAlgHom_C (φ : B →ₐ[k] Ω) (b : B) : evalAlongAlgHom φ a (C b) = φ b := by rw [evalAlongAlgHom, eval₂Hom_C]; rfl
 
+omit [IsUltrametricDist Ω] in
 theorem evalAlongAlgHom_X (φ : B →ₐ[k] Ω) (i : Fin N) : evalAlongAlgHom φ a (X i : MvPolynomial (Fin N) B) = a i := by
   rw [evalAlongAlgHom, eval₂Hom_X']
 
+omit [IsUltrametricDist Ω] in
 theorem norm_prod_pow_eq_one (ha1 : ∀ i, ‖a i‖ = 1) (d : Fin N →₀ ℕ) : ‖∏ i ∈ d.support, a i ^ d i‖ = 1 := by
   rw [norm_prod]; exact Finset.prod_eq_one fun i _ => by rw [norm_pow, ha1, one_pow]
 

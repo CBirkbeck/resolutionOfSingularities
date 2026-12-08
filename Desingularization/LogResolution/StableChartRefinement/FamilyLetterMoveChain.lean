@@ -12,13 +12,16 @@ variable {κg : Subfield Ω}
 variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : Fin n → AutomorphismFamily κg K a}
   {ℓA : Fin nA → ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTower p K a FF ℓA}
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem subalgebra_val_comp_inclusion {A B : Subalgebra k Ω} (h : A ≤ B) : B.val.comp (Subalgebra.inclusion h) = A.val :=
   AlgHom.ext fun _ => rfl
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem intermediateField_val_comp_inclusion {A : Subalgebra k Ω} {L : IntermediateField k Ω} (h : A ≤ L.toSubalgebra) :
     L.val.comp (Subalgebra.inclusion h) = A.val :=
   AlgHom.ext fun _ => rfl
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem algHom_eq_comp_inclusion_inclusion {A B : Subalgebra k Ω} {L : IntermediateField k Ω} (hAB : A ≤ B) (hBL : B ≤ L.toSubalgebra)
     (P : L →ₐ[k] Ω) (W : A →ₐ[k] Ω) (h : ∀ f : A, P ⟨f, hBL (hAB f.2)⟩ = W f) :
     W = (P.comp (Subalgebra.inclusion hBL)).comp (Subalgebra.inclusion hAB) :=
@@ -31,11 +34,13 @@ theorem val_comp_mem_pointLevel_six (hB : IsLargeHahnField k Ω) (ha : ∀ i, �
   rw [subalgebra_val_comp_inclusion] at h
   rw [subalgebra_val_comp_inclusion]; exact h
 
+omit [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem norm_apply_eq_of_norm_sub_lt {L : IntermediateField k Ω} {P Q : L →ₐ[k] Ω} (hP : ∀ x, ‖P x‖ = ‖(x : Ω)‖)
     (h : ∀ x : L, x ≠ 0 → ‖Q x - P x‖ < ‖P x‖) : ∀ x, ‖Q x‖ = ‖(x : Ω)‖ := by
   have hsg : Desingularization.AbsorbingWords.SameGraded P Q := h
   intro x; rw [hsg.norm_eq, hP]
 
+omit [IsAlgClosed Ω] in
 theorem familyMove_letterMove_chain_eq (X : ChartTower p K a FF ℓA) (t : Fin n) (P0 : centerSubalgebraSupAdjoin X.C₁ a →ₐ[k] Ω) (hP6 : P0 ∈ X.Lev 6)
     (s z : Fin X.e → Ω) (hs : ∀ i, ‖s i‖₊ ≤ X.ρ) (hz : ∀ i, ‖z i‖₊ ≤ X.ρ) :
     X.mφ true t (X.mΘ true z (X.mΘ false z (X.mφ false t (X.mΘ true s (X.mφ true t P0))))) =

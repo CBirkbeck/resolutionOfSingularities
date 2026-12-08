@@ -95,7 +95,7 @@ theorem HenselizationSubalgebra.map_mem_localHenselization_self (H : Henselizati
     (hB : ∀ f ∈ B, g f ∈ H.S) {f : Ω} (hf : f ∈ localHenselization κg (normValuation Ω) B) : g f ∈ localHenselization κg (normValuation Ω) B :=
   H.map_mem_localHenselization g hg hl hB hf
 
-omit [CompleteSpace Ω] in
+omit [CompleteSpace Ω] [IsUltrametricDist Ω] in
 theorem henselizationOver_subset_closure (w : Valuation Ω ℝ≥0) (F : IntermediateField k Ω) : henselizationOver κg w F ⊆ closure (F : Set Ω) := by
   rintro x ⟨S, y, j, hy, rfl⟩
   exact hy.1 j

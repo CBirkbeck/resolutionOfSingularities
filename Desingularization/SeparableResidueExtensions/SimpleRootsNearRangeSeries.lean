@@ -12,6 +12,7 @@ section
 variable {Q : Type u} [NormedField Q] [IsUltrametricDist Q] [CompleteSpace Q]
   {σ : Type} [Fintype σ] [LinearOrder σ] {A : Type*} [Field A]
 
+omit [CompleteSpace Q] in
 lemma norm_sub_le_max (a b : Q) : ‖a - b‖ ≤ max ‖a‖ ‖b‖ := by
   rw [sub_eq_add_neg, ← norm_neg b]; exact IsUltrametricDist.norm_add_le_max _ _
 

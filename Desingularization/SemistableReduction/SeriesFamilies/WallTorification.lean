@@ -38,6 +38,7 @@ end MulIdeal
 
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem existsWallTorification_of_extendStrictlyStableIdeal (hExtUp : ExtendStrictlyStableIdeal k) (hWO : WallIsInvariantOpen k) (hTS : TorusIdealStrictlyStableOnWall k) (hTG : TorificationBlowupPreservesGoodOnWall k)
     (hB : SubalgebraSpectrumProperties k) (hV : BirationalAlgebra.NormalVarietyProperties k) (hN : NormalizedBlowupChartDescription k) (hCG : ClosureExtensionProperties k) : Desingularization.SemistableReduction.Cubes.ExistsWallTorification k := by
   intro A B i μ N M a b Ξ hc hM ha hb hΞ

@@ -44,6 +44,7 @@ end
 section
 variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P]
 
+omit [IsUltrametricDist P] in
 lemma isBdd_coe (p : MvPolynomial (Fin j) P) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (p : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := by
   classical
   refine ⟨∑ I ∈ p.support, ‖p.coeff I‖, fun I => ?_⟩

@@ -22,6 +22,7 @@ lemma cmp_map_eq_map_cmp {Q : Type u} [NormedField Q] [IsUltrametricDist Q] (i :
   congr 1; funext I
   simp [coeff_map, hmono]
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma pd_recentre (a : Fin j → P) (b a' : Fin j) :
     Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst a a') = if a' = b then 1 else 0 := by
   have : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst a a' = ((MvPolynomial.C (a a') + MvPolynomial.X a' : MvPolynomial (Fin j) P) :
@@ -32,6 +33,7 @@ lemma pd_recentre (a : Fin j → P) (b a' : Fin j) :
   · subst h; simp
   · rw [ite_eq_right h, Pi.single_apply, ite_eq_right h]; simp
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma mono_zero_of_ne_zero (I : Fin j →₀ ℕ) (hI : I ≠ 0) : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval (0 : Fin j → P) I = 0 := by
   obtain ⟨m, hm⟩ := Finsupp.ne_iff.1 hI
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval, Finsupp.prod]

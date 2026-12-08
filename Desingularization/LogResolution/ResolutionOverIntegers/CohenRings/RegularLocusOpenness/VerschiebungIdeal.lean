@@ -14,9 +14,11 @@ variable {p : ℕ} [hp : Fact p.Prime] {R : Type*} [CommRing R] [CharP R p]
 variable (p R) in
 noncomputable def verschiebungIdeal (n : ℕ) : Ideal (WittVector p R) := RingHom.ker (WittVector.truncate (p := p) (R := R) n)
 
+omit [CharP R p] in
 theorem mem_verschiebungIdeal_iff {n : ℕ} {x : WittVector p R} : x ∈ verschiebungIdeal p R n ↔ ∀ i < n, x.coeff i = 0 :=
   WittVector.mem_ker_truncate n x
 
+omit [CharP R p] in
 theorem sub_mem_verschiebungIdeal_iff {n : ℕ} {x y : WittVector p R} :
     x - y ∈ verschiebungIdeal p R n ↔ ∀ i < n, x.coeff i = y.coeff i := by
   rw [verschiebungIdeal, RingHom.sub_mem_ker_iff, TruncatedWittVector.ext_iff]

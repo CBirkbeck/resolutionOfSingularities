@@ -27,6 +27,7 @@ theorem norm_pow_sub_pow_le {a a' : Ω} {R θ : ℝ} (hθ : 0 ≤ θ) (hR : 1 �
     refine norm_mul_sub_mul_le hθ (one_le_pow₀ hR) hR ?_ ha' ih (h.trans (le_mul_of_one_le_left hθ hR))
     rw [norm_pow]; exact pow_le_pow_left₀ (norm_nonneg _) ha n
 
+omit [Fintype ι] in
 theorem norm_prod_pow_le_and_norm_prod_pow_sub_le {y y' : ι → Ω} {R θ : ℝ} (hθ : 0 ≤ θ) (hR : 1 ≤ R) (hy : ∀ i, ‖y i‖ ≤ R) (hy' : ∀ i, ‖y' i‖ ≤ R)
     (h : ∀ i, ‖y i - y' i‖ ≤ θ) (d : ι → ℕ) (S : Finset ι) :
     ‖∏ i ∈ S, y' i ^ d i‖ ≤ R ^ (∑ i ∈ S, d i) ∧
@@ -71,6 +72,7 @@ noncomputable def approxPoly : ℕ → κ → MvPolynomial ι Ω
 
 variable {p s σ f Q}
 
+omit [Fintype ι] [CommRing κ] in
 theorem norm_eval_approxPoly_le_one (hQ : ∀ c, ‖Q c‖ ≤ 1) (y : ι → Ω) (hy : ∀ u ∈ s, ‖y (σ u)‖ ≤ 1) (n : ℕ) (c : κ) :
     ‖MvPolynomial.eval y (approxPoly p s σ f Q n c)‖ ≤ 1 := by
   induction n generalizing c with
@@ -96,6 +98,7 @@ theorem norm_eval_approxPoly_sub_eval_le (hQ : ∀ c, ‖Q c‖ ≤ 1) (y y' : �
       rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (norm_eval_approxPoly_le_one hQ y hy n _)
     simpa using norm_mul_sub_mul_le hθ le_rfl le_rfl h0 (hy' u hu) (by simpa using h1) (by simpa using h (σ u))
 
+omit [Fintype ι] in
 theorem norm_sub_eval_approxPoly_le_pow [Fact p.Prime] [CharP Ω p] (hf : ∀ c, c = ∑ u ∈ s, f c u ^ p * u) (χ : κ →+* Ω) {ρ : ℝ}
     (hρ0 : 0 ≤ ρ) (hρ : ρ ≤ 1) (hχ : ∀ c, ‖χ c - Q c‖ ≤ ρ) (y : ι → Ω) (hy : ∀ u ∈ s, y (σ u) = χ u)
     (hy1 : ∀ u ∈ s, ‖y (σ u)‖ ≤ 1) (n : ℕ) (c : κ) :

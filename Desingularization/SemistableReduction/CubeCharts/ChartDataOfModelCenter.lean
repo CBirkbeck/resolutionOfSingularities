@@ -11,11 +11,13 @@ universe u
 section
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_dominated_of_mem_normalizedBlowup {K : Type u} [Field K] [Algebra k K] {W : Desingularization.LogRegularModels.Model k K} {J : Desingularization.LogRegularModels.IdealSheaf k K} {S : Subalgebra k K}
     (hS : S ∈ Desingularization.LogRegularModels.normalizedBlowup W J) : ∃ R ∈ W, Desingularization.LogRegularModels.Dominates S R := by
   obtain ⟨R, hR, -, -, -, -, -, -, hd⟩ := hS
   exact ⟨R, hR, hd⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem le_of_mem_spec {K : Type u} [Field K] [Algebra k K] {A R : Subalgebra k K} (h : R ∈ Desingularization.LogRegularModels.spec A) : A ≤ R := by
   obtain ⟨p, -, rfl⟩ := h
   intro x hx

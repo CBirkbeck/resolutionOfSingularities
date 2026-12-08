@@ -140,6 +140,7 @@ variable {σ : Type*}
 noncomputable def translate (c : σ → κ) : MvPolynomial σ κ →ₐ[κ] MvPolynomial σ κ :=
   MvPolynomial.aeval fun i => MvPolynomial.X i + MvPolynomial.C (c i)
 
+omit [IsAlgClosed κ] in
 lemma eval_translate (c z : σ → κ) (P : MvPolynomial σ κ) :
     MvPolynomial.eval z (translate c P) = MvPolynomial.eval (z + c) P := by
   induction P using MvPolynomial.induction_on with
@@ -147,6 +148,7 @@ lemma eval_translate (c z : σ → κ) (P : MvPolynomial σ κ) :
   | add a b ha hb => simp only [map_add, ha, hb]
   | mul_X a j ha => simp only [map_mul, ha]; simp [translate]
 
+omit [IsAlgClosed κ] in
 lemma totalDegree_translate_prod_X (c : σ → κ) (m : Multiset σ) :
     (m.map MvPolynomial.X : Multiset (MvPolynomial σ κ)).prod.totalDegree ≤ m.card ∧
     (translate c (m.map MvPolynomial.X).prod).totalDegree ≤ m.card ∧

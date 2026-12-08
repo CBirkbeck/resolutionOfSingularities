@@ -9,6 +9,7 @@ section
 variable {κ R : Type u} [Field κ] [CommRing R] [IsDomain R] [Algebra κ R] {p : ℕ} [hp : Fact p.Prime]
   [CharP R p]
 
+omit [IsDomain R] in
 lemma coeff_sum_monomialProd_mul_X_pow_mul_pow {s : ℕ} (w : Fin s → R) (P : (Fin (s + 1) → Fin p) → R[X]) (l0 : Fin p) (m : ℕ) :
     (∑ l : Fin p, ∑ J : Fin s → Fin p, C (monomialProd w J) * X ^ (l : ℕ) * P (Fin.cons l J) ^ p).coeff
       ((l0 : ℕ) + p * m) = ∑ J : Fin s → Fin p, monomialProd w J * ((P (Fin.cons l0 J)).coeff m) ^ p := by

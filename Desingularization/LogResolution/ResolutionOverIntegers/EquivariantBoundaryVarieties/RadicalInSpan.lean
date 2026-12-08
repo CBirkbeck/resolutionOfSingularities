@@ -8,6 +8,7 @@ variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
 def idealOfSpan (R : Subalgebra k K) (S : Set K) : Ideal R := (Submodule.span R S).comap (Algebra.linearMap R K)
 
+omit [FaithfulSMul k K] in
 theorem mem_idealOfSpan_iff {R : Subalgebra k K} {S : Set K} (x : R) : x ∈ idealOfSpan R S ↔ (x : K) ∈ spanIn R S := Iff.rfl
 
 theorem mem_radicalIn_iff {R : Subalgebra k K} {S : Set K} {f : K} :
@@ -50,14 +51,18 @@ theorem spanIn_radicalIn_subset (R : Subalgebra k K) (S : Set K) : spanIn R (rad
 theorem spanIn_radicalIn (R : Subalgebra k K) (S : Set K) : spanIn R (radicalIn R S) = radicalIn R S :=
   Set.Subset.antisymm (spanIn_radicalIn_subset R S) (fun _ hx => Submodule.subset_span hx)
 
+omit [FaithfulSMul k K] in
 theorem radicalIn_subset {R : Subalgebra k K} {S : Set K} : radicalIn R S ⊆ R := fun _ hf => hf.1
 
+omit [FaithfulSMul k K] in
 theorem radicalIn_mono {R : Subalgebra k K} {S T : Set K} (h : S ⊆ T) : radicalIn R S ⊆ radicalIn R T :=
   fun _ ⟨hf, n, hn⟩ => ⟨hf, n, Submodule.span_mono h hn⟩
 
+omit [FaithfulSMul k K] in
 theorem subset_radicalIn {R : Subalgebra k K} {S : Set K} (h : S ⊆ R) : S ⊆ radicalIn R S :=
   fun f hf => ⟨h hf, 1, by rw [pow_one]; exact Submodule.subset_span hf⟩
 
+omit [FaithfulSMul k K] in
 theorem radicalIn_spanIn (R : Subalgebra k K) (S : Set K) : radicalIn R (spanIn R S) = radicalIn R S := by
   have e : spanIn R (spanIn R S) = spanIn R S := by
     unfold spanIn

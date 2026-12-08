@@ -14,6 +14,7 @@ variable {KY HK M : Type u} [Field KY] [Algebra Λ KY] [FaithfulSMul Λ KY] [Fie
 
 def compositeValuationRing : Subalgebra Λ KY := (xη.comap ρ).map yη.val
 
+omit [FaithfulSMul Λ KY] in
 theorem mem_compositeValuationRing {z : KY} : z ∈ compositeValuationRing ρ (xη := xη) ↔ ∃ hz : z ∈ yη, ρ ⟨z, hz⟩ ∈ xη := by
   constructor
   · rintro ⟨w, hw, rfl⟩

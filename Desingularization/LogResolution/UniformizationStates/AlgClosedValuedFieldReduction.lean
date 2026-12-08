@@ -15,6 +15,7 @@ open Desingularization.LogResolution.LocalMonomialization Desingularization.LogR
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k] {Ω : Type u} [Field Ω] [Algebra k Ω] [IsAlgClosed Ω]
   {w : Valuation Ω ℝ≥0} {p : ℕ} [Fact p.Prime] [CharP k p]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem purelyInsepDistBound_of_henselization (hHBasic : HenselizationBasicProperties k Ω w) (hHIso : HenselizationHasIsometricConjugates k Ω w) :
     LocalMonomialization.PurelyInsepDistBound k Ω w p := by
   classical

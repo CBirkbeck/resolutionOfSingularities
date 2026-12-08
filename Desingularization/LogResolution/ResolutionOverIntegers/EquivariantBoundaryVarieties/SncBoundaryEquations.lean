@@ -9,6 +9,7 @@ universe u
 namespace LogRegularLocus
 variable {k K : Type u} [CommRing k] [IsNoetherianRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [IsNoetherianRing k] in
 theorem radicalIn_mul_isUnitIn {R : Subalgebra k K} (g w : K) (hw : IsUnitIn R w) : radicalIn R {g * w} = radicalIn R {g} := by
   have hspan : spanIn R {g * w} = spanIn R {g} := by
     unfold spanIn

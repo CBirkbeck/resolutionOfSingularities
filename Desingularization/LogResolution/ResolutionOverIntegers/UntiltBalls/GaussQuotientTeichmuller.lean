@@ -21,9 +21,11 @@ theorem isDomain_of_perfectCompleteValuation (V : PerfectCompleteValuation p O) 
     · exact Or.inr (V.eq_zero _ h)⟩
   exact NoZeroDivisors.to_isDomain O
 
+omit [CharP O p] [PerfectRing O p] in
 theorem constantCoeff_teichmuller (a : O) : constantCoeff (WittVector.teichmuller p a) = a := by
   rw [constantCoeff_apply, teichmuller_coeff_zero]
 
+omit [PerfectRing O p] in
 theorem constantCoeff_p_eq_zero : constantCoeff (p : WittVector p O) = 0 := by
   rw [map_natCast, CharP.cast_eq_zero]
 
@@ -46,12 +48,14 @@ theorem teichmuller_ne_zero {a : O} (ha : a ≠ 0) : (WittVector.teichmuller p a
   apply ha
   rw [← constantCoeff_teichmuller (p := p) a, h, map_zero]
 
+omit [CharP O p] [PerfectRing O p] in
 theorem distinguishedPowerSeries_eq_of_eq_mul {n : ℕ} (π₀ ϖ c : O) (hc : π₀ = ϖ * c)
     (h : MvPowerSeries (Fin n) (WittVector p O)) :
     distinguishedPowerSeries π₀ h = C (p : WittVector p O) - C (WittVector.teichmuller p ϖ) *
       C (WittVector.teichmuller p c) * h := by
   simp only [distinguishedPowerSeries, hc, map_mul, ← c_eq_algebraMap]
 
+omit [CharP O p] [PerfectRing O p] in
 theorem map_constantCoeff_C {n : ℕ} (a : WittVector p O) :
     MvPowerSeries.map (σ := Fin n) (WittVector.constantCoeff : WittVector p O →+* O) (C a) =
       C (WittVector.constantCoeff a) :=

@@ -96,6 +96,7 @@ theorem DoubleChartSide.uniformizer_dvd_algebraMap_of_not_isUnit (sd : DoubleCha
     (x := algebraMap k K c)).2 fun R hR => sd.hFπ R ▸ sd.nn R (sd.hFX ▸ hR) c hc)
   exact ⟨y, Subtype.ext (by rw [mul_comm]; exact hy.symm)⟩
 
+omit [FaithfulSMul k K] in
 theorem LogLiftChart.exists_surjective_map_chartQuotient_monomial (g : sc.S') : ∃ f : sc.A' →+* (ChartQuotient ({ sc.C' with g := g } : StrictLogChart p n sc.S') ⧸
       Ideal.span {(Ideal.Quotient.mk (Ideal.span {({ sc.C' with g := g } : StrictLogChart p n sc.S').definingEquation p}) sc.C'.monomial)}),
     Function.Surjective f ∧ f (Subalgebra.inclusion sc.le sd.π) = 0 ∧ ∀ (a : sc.A') (s : sc.S'),

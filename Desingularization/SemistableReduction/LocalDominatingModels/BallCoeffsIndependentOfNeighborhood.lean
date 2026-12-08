@@ -13,6 +13,7 @@ def BallCoeffsIndependentOfNeighborhood : Prop := ∀ (A B : LocalizedFrame k) (
   IsBallPresentationAt i A.uniformizerIdeal V₂ ![T] T z p₂ → ∀ S : Submodule z B.K, (∀ f ∈ S, HasCoeffsIn S (p₁.τ f)) → ∀ f ∈ S, HasCoeffsIn S (p₂.τ f)
 
 variable {k}
+omit [Desingularization.PerfectBaseField k] in
 theorem ballCoeffsIndependentOfNeighborhood_of_familyResults (L : LocalAlgebraInputs k) (FC : FamilyResults k) : BallCoeffsIndependentOfNeighborhood k := by
   intro A B i T N s₁ s₂ V₁ V₂ z p₁ p₂ hc hs₁ hs₂ hV₁ hV₂ hTz hz ⟨y, ⟨hy₁, hy₂⟩, hyz⟩ hb₁ hb₂ S hS f hf
   obtain ⟨-, R₁, hR₁, hd₁, q₁, hq₁, c₁, hrc₁, he₁⟩ := hb₁

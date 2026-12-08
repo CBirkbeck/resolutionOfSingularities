@@ -55,10 +55,12 @@ variable [FaithfulSMul k K] [FaithfulSMul k K']
 theorem le_localizationAt {L : Type u} [Field L] [Algebra k L] (B : Subalgebra k L) (q : Ideal B) : B ≤ localizationAt B q :=
   fun _ hx => Algebra.subset_adjoin (Or.inl hx)
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem isUnitIn_localizationAt_adjoinPrime_iff [p₀.IsPrime] (b : polynomialChart A v) :
     IsUnitIn (localizationAt (polynomialChart A v) (adjoinPrime A hind p₀)) (b : K') ↔ b ∉ adjoinPrime A hind p₀ :=
   Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.UnitFace.isUnitIn_localizationAt_iff (adjoinPrime_isPrime A hind p₀) b
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem localizationAt_adjoinPrime_mem_spec [p₀.IsPrime] : localizationAt (polynomialChart A v) (adjoinPrime A hind p₀) ∈ spec (polynomialChart A v) := ⟨_, adjoinPrime_isPrime A hind p₀, rfl⟩
 
 theorem isUnitIn_localizationAt_adjoinPrime_algebraMap_iff [p₀.IsPrime] (a : A) :

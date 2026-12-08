@@ -64,6 +64,7 @@ variable {n p : ℕ} [hp : Fact p.Prime] {Ω : Type u} [NormedField Ω] [IsUltra
 noncomputable def pthRootPart (rt : Ω → Ω) (f : MvPowerSeries (Fin n) Ω) (K : Fin n → Fin p) :
     MvPowerSeries (Fin n) Ω := fun L => rt (coeff (reducedExponent K + p • L) f)
 
+omit [IsUltrametricDist Ω] [CharP Ω p] in
 lemma coeff_pthRootPart (rt : Ω → Ω) (f : MvPowerSeries (Fin n) Ω) (K : Fin n → Fin p) (L : Fin n →₀ ℕ) :
     coeff L (pthRootPart rt f K) = rt (coeff (reducedExponent K + p • L) f) := rfl
 
@@ -83,9 +84,11 @@ lemma hasBoundedCoeffs_pthRootPart (rt : Ω → Ω) (hrt : ∀ c, rt c ^ p = c) 
   · exact le_max_of_le_left h
   · exact le_max_of_le_right ((le_self_pow₀ (not_le.1 h).le hp.out.ne_zero).trans (h1 ▸ hC _))
 
+omit [IsUltrametricDist Ω] in
 lemma hasBoundedCoeffs_monomial (e : Fin n →₀ ℕ) : HasBoundedCoeffs (monomial e (1 : Ω)) :=
   ⟨1, fun I => by rw [coeff_monomial]; split_ifs <;> simp⟩
 
+omit [CharP Ω p] in
 lemma hasBoundedCoeffs_sum_monomial_mul_pow (g : (Fin n → Fin p) → MvPowerSeries (Fin n) Ω) (hg : ∀ J, HasBoundedCoeffs (g J)) :
     HasBoundedCoeffs (∑ J, monomial (reducedExponent J) (1 : Ω) * g J ^ p) :=
   hasBoundedCoeffs_sum _ _ fun J _ => hasBoundedCoeffs_mul (hasBoundedCoeffs_monomial _) (hasBoundedCoeffs_pow (hg J) _)

@@ -115,6 +115,7 @@ theorem essFiniteType_of_affine [IsScalarTower k κg K] (hgK : ∀ c : κg, ((al
     rw [this]
     exact ha'
 
+omit [Algebra k ↥κg] [Algebra ↥κg ↥K] in
 theorem frobenius_finite_of_affine (p : ℕ) [Fact p.Prime] [CharP (Desingularization.AbsorbingWords.RealHahnSeries κ) p] [CharP κg p] {A : Subalgebra k (Desingularization.AbsorbingWords.RealHahnSeries κ)}
     (hA : Desingularization.LogResolution.LocalMonomialization.IsAffineModel κg (normValuation (Desingularization.AbsorbingWords.RealHahnSeries κ)) K A) : (frobenius κg p).Finite := by
   obtain ⟨⟨-, ⟨_, hf⟩, -⟩, -⟩ := hA
@@ -166,6 +167,7 @@ section
 variable {k κ : Type u} [Field k] [Field κ] [Algebra k κ] {κg : Subfield (Desingularization.AbsorbingWords.RealHahnSeries κ)} {K : IntermediateField k (Desingularization.AbsorbingWords.RealHahnSeries κ)}
   {N : ℕ} {a : Fin N → Desingularization.AbsorbingWords.RealHahnSeries κ} [CompleteSpace (Desingularization.AbsorbingWords.RealHahnSeries κ)]
 
+omit [CompleteSpace (Desingularization.AbsorbingWords.RealHahnSeries κ)] in
 theorem coe_henselianField_eq : ((RelativeHenselization.sharpClosureIntermediateField κg (adjoinTuple K a) : IntermediateField k (Desingularization.AbsorbingWords.RealHahnSeries κ)) : Set (Desingularization.AbsorbingWords.RealHahnSeries κ)) =
     Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.henselizationOver κg (normValuation (Desingularization.AbsorbingWords.RealHahnSeries κ)) (adjoinTuple K a) := Set.ext fun _ => Iff.rfl
 

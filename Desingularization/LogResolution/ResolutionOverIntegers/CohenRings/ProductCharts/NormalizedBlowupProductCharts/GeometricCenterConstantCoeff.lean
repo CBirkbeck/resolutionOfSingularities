@@ -67,6 +67,7 @@ section
 variable {Λ K kb Kb : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [CommRing kb] [Field Kb] [Algebra kb Kb]
   {mt : ℕ} {t : Fin mt → Λ}
 
+omit [CharP O p] [PerfectRing O p] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.GeometricCenterFiber.constantCoeff_teichmuller (c : O) : WittVector.constantCoeff (WittVector.teichmuller p c) = c := by
   rw [WittVector.constantCoeff_apply, WittVector.teichmuller_coeff_zero]
 

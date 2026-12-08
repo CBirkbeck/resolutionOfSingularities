@@ -14,6 +14,7 @@ variable {C B K N' : Type u} [NormedField C] [NormedField B] [NormedField K] [No
   {pb : PowerBasis B K} {x : B ⊗[C] N' → ℝ} {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω]
   [CompleteSpace Ω] {ψ : B ⊗[C] N' →+* Ω} {ρ : Fin pb.dim → Ω} {φ : Fin pb.dim → (K ⊗[C] N' →+* Ω)}
 
+omit [IsUltrametricDist B] [IsUltrametricDist K] [IsUltrametricDist N'] in
 theorem exists_separating_of_isFiberPoints (hB : ∃ c : B, c ≠ 0 ∧ ‖c‖ < 1) (hx : x ∈ tensorSpectrum C B N') (hP : IsFiberPoints pb x ψ ρ φ)
     (j₀ : Fin pb.dim) : ∃ (h : K ⊗[C] N') (δ : ℝ), ‖φ j₀ h‖ < δ ∧
       ∀ j, ‖φ j h‖ ≤ δ → (fun t => ‖φ j t‖) = fun t => ‖φ j₀ t‖ := by

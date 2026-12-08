@@ -58,10 +58,12 @@ lemma norm_evalCoeffField_map_subtype_le_one (hx : ∀ a, ‖x a‖ ≤ 1) (G0 :
     coe_nnNorm, NNReal.coe_one] at this
   exact this
 
+omit [IsUltrametricDist P] in
 lemma evalCoeffField_mul (G H : MvPolynomial (Fin M) K') : evalCoeffField K' x (G * H) = evalCoeffField K' x G * evalCoeffField K' x H := by
   unfold evalCoeffField
   rw [MvPolynomial.eval₂_mul]
 
+omit [IsUltrametricDist P] in
 lemma evalCoeffField_add (G H : MvPolynomial (Fin M) K') : evalCoeffField K' x (G + H) = evalCoeffField K' x G + evalCoeffField K' x H := by
   unfold evalCoeffField
   rw [MvPolynomial.eval₂_add]

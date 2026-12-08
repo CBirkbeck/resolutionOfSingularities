@@ -17,6 +17,7 @@ variable {Λ K : Type u} [CommRing Λ] [Field K] [Algebra Λ K]
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 variable {Vp : PerfectCompleteValuation p O} {m : ℕ} {t : Fin m → Λ} {π : IdealSheaf Λ K} {U : PointSpace Λ K}
 
+omit [Fact (Nat.Prime p)] in
 theorem exists_toQuotient_eq_mk (c : ZariskiChart p π U) (a : c.A) : ∃ s : c.S, Ideal.Quotient.mk _ s = c.fch.ι a :=
   Ideal.Quotient.mk_surjective _
 

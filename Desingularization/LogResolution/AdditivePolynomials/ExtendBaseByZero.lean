@@ -13,9 +13,11 @@ variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsU
 def extendBaseByZero (_hj : j ≤ n) (a : Fin j → P) : Fin n → P :=
   fun i => if h : (i : ℕ) < j then a ⟨i, h⟩ else 0
 
+omit [IsUltrametricDist P] in
 lemma extendBaseByZero_castLE (hj : j ≤ n) (a : Fin j → P) (m : Fin j) : extendBaseByZero hj a (Fin.castLE hj m) = a m := by
   simp [extendBaseByZero, Fin.castLE]
 
+omit [IsUltrametricDist P] in
 lemma extendBaseByZero_of_not_mem_range (hj : j ≤ n) (a : Fin j → P) (i : Fin n) (hi : i ∉ Set.range (Fin.castLE hj)) :
     extendBaseByZero hj a i = 0 := by
   unfold extendBaseByZero
@@ -33,6 +35,7 @@ lemma evalTsum_extendBaseByZero (hj : j ≤ n) (a : Fin j → P) (f : Desingular
   funext J
   simp [fiberCoeff]
 
+omit [IsUltrametricDist P] in
 lemma norm_extendBaseByZero_lt_one (hj : j ≤ n) {a : Fin j → P} (ha : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a) (i : Fin n) : ‖extendBaseByZero hj a i‖ < 1 := by
   unfold extendBaseByZero; split_ifs
   · exact ha _
@@ -40,6 +43,7 @@ lemma norm_extendBaseByZero_lt_one (hj : j ≤ n) {a : Fin j → P} (ha : Desing
 
 variable (S : TangentModelData p ι t j) (hj : j ≤ n)
 
+omit [IsUltrametricDist P] in
 lemma hasBoundedCoeffs_fiberCoeff_seriesMap (h : S.M) (I : Desingularization.NonarchimedeanAnalysis.FrameIndex n j →₀ ℕ) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (fiberCoeff hj (S.Φ h) I) :=
   ⟨‖ι h‖, fun _ => S.vc.contr h _⟩
 
@@ -49,6 +53,7 @@ lemma hasBoundedCoeffs_fiberAt {a : Fin j → P} (ha : ∀ m, ‖a m‖ ≤ 1) (
   ⟨‖ι h‖, fun I => (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_evalTsum_le_supNorm ha _ (hasBoundedCoeffs_fiberCoeff_seriesMap S hj h I)).trans
     (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le (norm_nonneg _) fun _ => S.vc.contr h _)⟩
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma fiberAt_zero (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P) : restrictToFiberAt hj (0 : Fin j → P) f = restrictToFiber (j := j) f := by
   funext I
   show Desingularization.NonarchimedeanAnalysis.evalTsum (0 : Fin j → P) (fiberCoeff hj f I) = coeff (Finsupp.mapDomain Subtype.val I) f
@@ -56,6 +61,7 @@ lemma fiberAt_zero (f : Desingularization.NonarchimedeanAnalysis.Polydisc.Polydi
   show coeff (Finsupp.mapDomain (Fin.castLE hj) 0 + Finsupp.mapDomain Subtype.val I) f = _
   simp
 
+omit [CompleteSpace P] in
 lemma hasBoundedCoeffs_sum_smul {σ : Type} {r : ℕ} (c : Fin r → P) (F : Fin r → MvPowerSeries σ P)
     (hF : ∀ s, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (F s)) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (∑ s, c s • F s) :=
   Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sum _ _ fun s _ => Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_smul _ (hF s)
@@ -82,6 +88,7 @@ variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsU
   [Algebra k P] [CompleteSpace P] {p n j : ℕ} {η : K →ₐ[k] P} {t : Fin n → K}
   {B₀ : IntermediateField k K}
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma supNorm_eq_of_coeff_eq_mapDomain {σ τ : Type} (e : σ ≃ τ) (F : MvPowerSeries τ P) (G : MvPowerSeries σ P)
     (h : ∀ I, coeff I G = coeff (Finsupp.mapDomain e I) F) : Desingularization.NonarchimedeanAnalysis.supNorm G = Desingularization.NonarchimedeanAnalysis.supNorm F := by
   unfold Desingularization.NonarchimedeanAnalysis.supNorm

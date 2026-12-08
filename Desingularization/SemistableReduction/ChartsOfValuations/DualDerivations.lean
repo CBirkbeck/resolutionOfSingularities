@@ -28,6 +28,7 @@ noncomputable def pderivDerivation (i : ι) (c : Ω) : Derivation k (Algebra.adj
         hind.aeval_repr, Subalgebra.smul_def, smul_eq_mul]
       ring)
 
+omit [DecidableEq ι] in
 theorem repr_generator_eq_X (j : ι) (h : t j ∈ Algebra.adjoin k (Set.range t)) : hind.repr ⟨t j, h⟩ = MvPolynomial.X j := by
   show hind.aevalEquiv.symm _ = _
   rw [AlgEquiv.symm_apply_eq]

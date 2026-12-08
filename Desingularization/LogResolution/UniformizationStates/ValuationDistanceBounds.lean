@@ -43,6 +43,7 @@ lemma valuation_coeff_prod_X_sub_C_mul_pow_le (z : Ω) : ∀ s : Multiset Ω, �
 
 variable {k : Type u} [Field k] [Algebra k Ω] [IsAlgClosed Ω] {p : ℕ}
 
+omit [IsAlgClosed Ω] in
 lemma max_le_of_valDist_le (E : IntermediateField k Ω) (z r : Ω) (c' : ℝ≥0) (hc : 1 ≤ c')
     (hρ : w z ≤ c' * LocalMonomialization.valDist w z E) (hd : LocalMonomialization.valDist w z E ≤ w (z - r)) :
     max (w z) (w r) ≤ c' * w (z - r) := by

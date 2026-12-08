@@ -40,6 +40,7 @@ theorem idealNorm_nonneg {k K : Type u} [CommRing k] [Field K] [Algebra k K] {i 
     0 ≤ idealNorm F.X F.π w :=
   Real.sSup_nonneg fun _ ⟨_, _, _, f, _, ht⟩ => ht ▸ w.nonneg f
 
+omit [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ] in
 theorem toFun_zero {L : Type u} [Field L] [Algebra Λ L] (w : LocalSeminorm Λ L) : w.v 0 = 0 :=
   (w.supp 0 (zero_mem _)).2 fun h => h.2.1 rfl
 

@@ -92,6 +92,7 @@ theorem monomialHom_ofAdd_mem_maximalIdeal (H : KatoForm R e Q y) (q : Q) (hq : 
   rw [H.maxl]
   exact Submodule.subset_span (Or.inl ⟨q, q.2, fun h => hq (Subtype.ext h), rfl⟩)
 
+omit [IsLocalRing ↥R] in
 theorem weightFiltration_ideal_one_eq_nonUnitMonomialIdeal (H : KatoForm R e Q y) (l : (Fin r → ℤ) →+ ℤ) (hl : ∀ a ∈ Q, a ≠ 0 → 0 < l a) :
     (weightFiltration (monomialHom e Q H.mem) (weightToNat Q l hl)).F 1 = nonUnitMonomialIdeal R e Q := by
   change weightIdeal _ _ 1 = _
@@ -171,6 +172,7 @@ theorem isRegularLocalRing_quotient_nonUnitMonomialIdeal [IsNoetherianRing R] (H
     exact (Set.ncard_image_le Set.finite_univ).trans (by simp [Set.ncard_univ])
   exact_mod_cast h1.trans h2
 
+omit [IsLocalRing ↥R] in
 theorem spanFinrank_eq (H : KatoForm R e Q y) : MonoidAlgebraDimension.spanFinrank Q = r := by
   have h : Submodule.span ℤ (Q : Set (Fin r → ℤ)) = ⊤ := by
     apply Submodule.toAddSubgroup_injective

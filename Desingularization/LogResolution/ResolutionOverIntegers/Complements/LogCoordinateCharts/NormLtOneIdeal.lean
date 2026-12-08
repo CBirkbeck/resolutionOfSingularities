@@ -40,6 +40,7 @@ def normLtOneIdeal : Ideal R where
     rw [map_mul, untiltRingNorm_mul hCy hd]
     exact lt_of_le_of_lt (mul_le_of_le_one_left (by positivity) (untiltRingNorm_le_one hCy hd _)) ha
 
+omit [Algebra Λ (WittVector p O)] in
 theorem mem_normLtOneIdeal_iff (a : R) : a ∈ normLtOneIdeal hCy hd R e0 ↔ untiltRingNorm V ξ (e0 a) < 1 := Iff.rfl
 
 instance instIsPrimeNormLtOneIdeal : (normLtOneIdeal hCy hd R e0).IsPrime where

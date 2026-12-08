@@ -270,6 +270,7 @@ private noncomputable def localizationEquivAmbientSubring {κ : Subfield Ω} {l 
       obtain ⟨y, hy, hyf⟩ := Subalgebra.mem_map.1 f.2
       exact ⟨⟨y, hy⟩, Subtype.ext hyf⟩⟩
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 private theorem valuation_le_one_and_mem_span_coords_iff_lt_one {κ : Subfield Ω} {l : IntermediateField κ Ω} (S : CoordinateChart p w κ l) :
     (∀ f : S.ambientSubring, w (f : Ω) ≤ 1) ∧
       ∀ f : S.ambientSubring, f ∈ Ideal.span (Set.range (localizationEquivAmbientSubring S ∘ Fin.append S.x S.y)) ↔ w (f : Ω) < 1 := by

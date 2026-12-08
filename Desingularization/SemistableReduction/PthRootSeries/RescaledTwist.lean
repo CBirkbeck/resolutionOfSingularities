@@ -63,6 +63,7 @@ lemma isBounded_twist_and_supNorm_le (φ : A →+* PowerSeries A) (hφ : ∀ a l
       fun i _ => (hφ _ _).trans (_root_.Desingularization.SemistableReduction.ArtinSchreierDiscs.BoundedFractionRing.norm_coeff_le_supNorm hf i)
   exact ⟨isBounded_of_norm_coeff_le h, supNorm_le_of_norm_coeff_le (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg _) h⟩
 
+omit [IsUltrametricDist A] in
 lemma norm_coeff_rescaledMap_le (ψ : A →+* PowerSeries A) (hle : ∀ x m, ‖coeff m (ψ x)‖ ≤ ‖x‖) {s : A} (hs1 : ‖s‖ ≤ 1)
     (a : A) (l : ℕ) : ‖coeff l (rescaledMap ψ s a)‖ ≤ ‖a‖ := by
   rw [coeff_rescaledMap, norm_mul, norm_pow]

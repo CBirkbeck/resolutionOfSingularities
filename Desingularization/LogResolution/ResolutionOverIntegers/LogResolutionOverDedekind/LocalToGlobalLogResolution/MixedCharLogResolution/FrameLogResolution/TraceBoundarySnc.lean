@@ -31,6 +31,7 @@ def TraceBoundaryIsSncOffBoundary : Prop :=
     IsResidueMap O ρ → ∀ FH : EquivariantBoundaryVariety (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) KH 0, IsComponentFrame F W O ρ FH →
     ∀ R ∈ F.X, (1 : K) ∈ F.π R → R ≤ O → IsSncAt (Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors FH.π (traceDivisors F D O ρ)) (residueSubalgebra O ρ R)
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] in
 theorem traceDivisorsSncOffBoundary_of_traceBoundaryIsSnc (hSub : TraceComponentThroughResidueSubsingleton.{u} p) (hB : TraceBoundaryIsSncOffBoundary.{u} p) : TraceDivisorsSncOffBoundary.{u} p := by
   intro K _ _ _ F hF m D hD hS W hW O hO KH _ _ _ ρ hρ FH hH R hRX hR1 hRO
   exact ⟨hB K F hF D hD hS W hW O hO KH ρ hρ FH hH R hRX hR1 hRO, hSub K F hF D hD hS O hO KH ρ hρ R hRX hR1 hRO⟩

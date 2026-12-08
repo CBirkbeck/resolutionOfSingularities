@@ -10,11 +10,14 @@ variable {Λ : Type u} [CommRing Λ] {K K' : Type u} [Field K] [Field K'] [Algeb
 
 noncomputable def evalAtT : η[X] →+* K' := eval₂RingHom ((algebraMap K K').comp η.val.toRingHom) T
 
+omit [Algebra Λ K'] [IsScalarTower Λ K K'] in
 theorem evalAtT_eq_aeval (g : η[X]) : evalAtT η T g = aeval T (g.map η.val.toRingHom) := by
   rw [aeval_def, eval₂_map]; rfl
 
+omit [Algebra Λ K'] [IsScalarTower Λ K K'] in
 theorem evalAtT_C (a : η) : evalAtT η T (C a) = algebraMap K K' a := by simp [evalAtT]
 
+omit [Algebra Λ K'] [IsScalarTower Λ K K'] in
 theorem evalAtT_X : evalAtT η T X = T := by simp [evalAtT]
 
 theorem evalAtT_injective (hT : Transcendental K T) : Function.Injective (evalAtT η T) := by

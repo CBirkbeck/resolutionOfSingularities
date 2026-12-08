@@ -11,8 +11,10 @@ variable {k K' K'' : Type u} [CommRing k] [Field K'] [Algebra k K'] [Field K''] 
 def weightIdealProduct (T : K'') (L : List ℕ) : IdealSheaf k K'' :=
   L.foldr (fun l J => idealMul (weightIdeal (K' := K') T l) J) (fun R => spanIn R {1})
 
+omit [Algebra k K'] [IsScalarTower k K' K''] [FaithfulSMul k K''] in
 theorem weightIdealRangeProduct_eq_weightIdealProduct_range (T : K'') (r : ℕ) : (weightIdealRangeProduct (K' := K') T r : IdealSheaf k K'') = weightIdealProduct (K' := K') T (List.range r) := rfl
 
+omit [Algebra k K'] [IsScalarTower k K' K''] [FaithfulSMul k K''] in
 theorem weightIdealProduct_cons (T : K'') (l : ℕ) (L : List ℕ) (R : Subalgebra k K'') :
     weightIdealProduct (K' := K') T (l :: L) R =
       spanIn R {f | ∃ a ∈ weightIdeal (K' := K') T l R, ∃ b ∈ weightIdealProduct (K' := K') T L R, f = a * b} := rfl

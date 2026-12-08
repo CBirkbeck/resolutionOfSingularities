@@ -11,6 +11,7 @@ variable (R : Subalgebra k K)
 noncomputable def evalPolynomial : MvPolynomial (Fin j) R →+* RationalFunctionField K j :=
   eval₂Hom ((algebraMap K (RationalFunctionField K j)).comp (algebraMap R K)) torusVar
 
+omit [FaithfulSMul k K] in
 theorem evalPolynomial_eq_algebraMap_map (a : MvPolynomial (Fin j) R) :
     evalPolynomial R a = algebraMap _ (RationalFunctionField K j) (MvPolynomial.map (algebraMap R K) a) := by
   have : evalPolynomial (j := j) R = (algebraMap (MvPolynomial (Fin j) K) (RationalFunctionField K j)).comp
@@ -26,9 +27,11 @@ theorem evalPolynomial_injective : Function.Injective (evalPolynomial (j := j) R
   exact MvPolynomial.map_injective _ Subtype.val_injective
     (IsFractionRing.injective (MvPolynomial (Fin j) K) (RationalFunctionField K j) h)
 
+omit [FaithfulSMul k K] in
 theorem evalPolynomial_C (r : R) : evalPolynomial (j := j) R (C r) = algebraMap K (RationalFunctionField K j) (r : K) := by
   rw [evalPolynomial, eval₂Hom_C]; rfl
 
+omit [FaithfulSMul k K] in
 theorem evalPolynomial_X (i : Fin j) : evalPolynomial (j := j) R (X i) = torusVar i := by rw [evalPolynomial, eval₂Hom_X']
 
 variable [IsLocalRing R]
@@ -84,13 +87,16 @@ theorem isLocalSubalgebra_gaussPoint : IsLocalSubalgebra (gaussPoint (j := j) R)
     rw [e]; exact isUnitIn_gaussPoint_div R (by rw [map_sub, ha, sub_zero]; exact hb) hb
   · left; exact isUnitIn_gaussPoint_div R ha hb
 
+omit [FaithfulSMul k K] in
 theorem reduction_C_ne_zero {r : R} (hr : IsUnit r) : reduction (j := j) R (C r) ≠ 0 := by
   rw [reduction, map_C, Ne, C_eq_zero]
   exact (residue_ne_zero_iff_isUnit r).2 hr
 
+omit [FaithfulSMul k K] in
 theorem reduction_X_ne_zero (i : Fin j) : reduction (j := j) R (X i) ≠ 0 := by
   rw [reduction, map_X]; exact X_ne_zero i
 
+omit [FaithfulSMul k K] in
 theorem reduction_one_ne_zero : reduction (j := j) R 1 ≠ 0 := by rw [map_one]; exact one_ne_zero
 
 end

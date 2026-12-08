@@ -6,6 +6,7 @@ namespace Desingularization.SemistableReduction.AlgClosedValuedFields.Orthonorma
 
 variable {M : Type u} [NormedField M] [IsUltrametricDist M] {p : ℕ} [hp : Fact p.Prime] [CharP M p]
 
+omit [IsUltrametricDist M] in
 lemma distToSubfield_nonneg (a : M) (E : Subfield M) : 0 ≤ distToSubfield a E :=
   le_ciInf fun _ => norm_nonneg _
 

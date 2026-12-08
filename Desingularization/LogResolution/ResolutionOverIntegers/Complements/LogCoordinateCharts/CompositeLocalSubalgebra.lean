@@ -8,6 +8,7 @@ section
 variable {Λ : Type u} [CommRing Λ] {L L' : Type u} [Field L] [Algebra Λ L] [FaithfulSMul Λ L] [Field L'] [Algebra Λ L'] [FaithfulSMul Λ L']
   (η : Subalgebra Λ L) (ρ : η →ₐ[Λ] L')
 
+omit [FaithfulSMul Λ L] [FaithfulSMul Λ L'] in
 theorem apply_inv {x : η} (hx : IsUnitIn η (x : L)) : ρ ⟨(x : L)⁻¹, hx.2.2⟩ = (ρ x)⁻¹ := by
   have hxy : x * ⟨(x : L)⁻¹, hx.2.2⟩ = 1 := Subtype.ext (by simp [mul_inv_cancel₀ hx.2.1])
   have hρ : ρ x * ρ ⟨(x : L)⁻¹, hx.2.2⟩ = 1 := by rw [← map_mul, hxy, map_one]

@@ -25,12 +25,14 @@ variable {H : Type u} [NormedField H] [IsUltrametricDist H] [CompleteSpace H] {m
 
 noncomputable def monomialValue (w : Fin m → H) (I : Fin m →₀ ℕ) : H := I.prod fun j e => w j ^ e
 
+omit [IsUltrametricDist H] [CompleteSpace H] in
 lemma norm_monomialValue_le_one {w : Fin m → H} (hw : ∀ j, ‖w j‖ ≤ 1) (I : Fin m →₀ ℕ) : ‖monomialValue w I‖ ≤ 1 := by
   unfold monomialValue Finsupp.prod
   rw [norm_prod]
   exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun j _ => by
     rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hw j)
 
+omit [IsUltrametricDist H] [CompleteSpace H] in
 lemma evalTsum_eq_tsum (w : Fin m → H) (c : MvPowerSeries (Fin m) H) :
     Desingularization.NonarchimedeanAnalysis.evalTsum w c = ∑' I, coeff I c * monomialValue w I := rfl
 
@@ -45,6 +47,7 @@ lemma summable_coeff_mul_monomialValue {w : Fin m → H} (hw : ∀ j, ‖w j‖ 
 noncomputable def truncFinset (S : Finset (Fin m →₀ ℕ)) (c : MvPowerSeries (Fin m) H) :
     MvPolynomial (Fin m) H := ∑ I ∈ S, MvPolynomial.monomial I (coeff I c)
 
+omit [IsUltrametricDist H] [CompleteSpace H] in
 lemma coeff_truncFinset (S : Finset (Fin m →₀ ℕ)) (c : MvPowerSeries (Fin m) H) (J : Fin m →₀ ℕ) :
     (truncFinset S c).coeff J = if J ∈ S then coeff J c else 0 := by
   classical
@@ -53,6 +56,7 @@ lemma coeff_truncFinset (S : Finset (Fin m →₀ ℕ)) (c : MvPowerSeries (Fin 
   simp only [MvPolynomial.coeff_monomial]
   rw [Finset.sum_ite_eq']
 
+omit [IsUltrametricDist H] [CompleteSpace H] in
 lemma eval_truncFinset (w : Fin m → H) (S : Finset (Fin m →₀ ℕ)) (c : MvPowerSeries (Fin m) H) :
     MvPolynomial.eval w (truncFinset S c) = ∑ I ∈ S, coeff I c * monomialValue w I := by
   unfold truncFinset

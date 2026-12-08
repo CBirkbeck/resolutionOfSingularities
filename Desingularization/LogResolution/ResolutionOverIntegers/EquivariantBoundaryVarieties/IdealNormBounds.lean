@@ -5,6 +5,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension
 universe u
 variable {k : Type u} [CommRing k] {K : Type u} [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem coe_ne_zero_of_notMem {A : Subalgebra k K} {p : Ideal A} {b : A} (hb : b ∉ p) : (b : K) ≠ 0 :=
   fun h => hb (by rw [show b = 0 from Subtype.ext h]; exact zero_mem _)
 
@@ -44,11 +45,14 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension
 universe u
 variable {k : Type u} [CommRing k] {K : Type u} [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem isOpenSubspace_self_of_isOpenSubspace {V W : PointSpace k K} (h : IsOpenSubspace V W) : IsOpenSubspace V V := ⟨subset_rfl, h.2⟩
 
+omit [FaithfulSMul k K] in
 theorem isOpenSubspace_spec {A : Subalgebra k K} (hA : IsNormalAffineChart A) : IsOpenSubspace (spec A) (spec A) :=
   ⟨subset_rfl, fun _ hR => ⟨A, hA, hR, subset_rfl⟩⟩
 
+omit [FaithfulSMul k K] in
 theorem isCoherentIdeal_mono {V W : PointSpace k K} {J : IdealSheaf k K} (h : IsCoherentIdeal W J) (hVW : V ⊆ W) : IsCoherentIdeal V J :=
   fun A hA hAV => h A hA (hAV.trans hVW)
 
@@ -56,6 +60,7 @@ theorem le_of_mem_spec {A R : Subalgebra k K} (h : R ∈ spec A) : A ≤ R := by
   obtain ⟨p, -, rfl⟩ := h
   exact le_localizationAt A p
 
+omit [FaithfulSMul k K] in
 theorem idealNorm_congr {W : PointSpace k K} {I J : IdealSheaf k K} (h : ∀ R ∈ W, I R = J R) (w : LocalSeminorm k K) :
     idealNorm W I w = idealNorm W J w := by
   unfold idealNorm

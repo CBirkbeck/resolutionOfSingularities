@@ -39,6 +39,7 @@ theorem eval₂_symbolResidueHom_mk_rename {m : ℕ} (I : Ideal (MvPolynomial (F
   | add p q hp hq => simp only [eval₂_add, map_add, hp, hq]
   | mul_X p l hp => simp only [eval₂_mul, eval₂_X, map_mul, map_X, aeval_X, hp]
 
+omit [IsUltrametricDist F] in
 theorem isHenselianFunctionWithResidue_intCast [CompleteSpace F] (I : Ideal (MvPolynomial (Fin n) R)) (z : ℤ)
     (a0 : MvPolynomial (Fin n) R) (ha : Ideal.Quotient.mk I a0 = Int.castRingHom _ z) :
     Desingularization.HenselianFunctions.IsHenselianFunctionWithResidue I (fun π => Int.castRingHom F z) a0 := by

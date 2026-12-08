@@ -15,6 +15,7 @@ abbrev baseFieldEmbedding : Z.K' →+* KK := Z.K'.subtype
 abbrev mapPerfectSubfield : Subfield KK := Z.F.P.map (baseFieldEmbedding Z)
 abbrev extensionBasisAmbient (i : Fin Z.e) : KK := (Z.s i : KK)
 
+omit [Fact (Nat.Prime p)] [CompleteSpace KK] [CharP KK p] in
 theorem isClosed_baseField : IsClosed (Z.K' : Set KK) := Z.cpl.isClosed
 
 theorem isClosedEmbedding_baseFieldEmbedding : Topology.IsClosedEmbedding (baseFieldEmbedding Z) :=
@@ -22,6 +23,7 @@ theorem isClosedEmbedding_baseFieldEmbedding : Topology.IsClosedEmbedding (baseF
 
 noncomputable def perfectAdjoinExtensionBasis : Subfield KK := (Z.F.P ⊔ Subfield.closure (Set.range Z.s)).map (baseFieldEmbedding Z)
 
+omit [Fact (Nat.Prime p)] [CompleteSpace KK] [CharP KK p] in
 theorem perfectAdjoinExtensionBasis_eq_closure : perfectAdjoinExtensionBasis Z = Subfield.closure ((mapPerfectSubfield Z : Set KK) ∪ Set.range (extensionBasisAmbient Z)) := by
   rw [perfectAdjoinExtensionBasis, ← Subfield.closure_eq Z.F.P, ← Subfield.closure_union, RingHom.map_field_closure,
     Set.image_union]
@@ -47,13 +49,16 @@ variable (Z : ReductionSetup p KK)
 
 noncomputable def mapPolynomial (g : Polynomial Z.Kc) : KK[X] := (g.map Z.Kc.subtype).map (baseFieldEmbedding Z)
 
+omit [Fact (Nat.Prime p)] [CompleteSpace KK] [CharP KK p] in
 theorem coeff_mapPolynomial (g : Polynomial Z.Kc) (i : ℕ) : (mapPolynomial Z g).coeff i = ((g.coeff i : Z.K') : KK) := by
   simp [mapPolynomial, coeff_map]
 
+omit [Fact (Nat.Prime p)] [CompleteSpace KK] [CharP KK p] in
 theorem eval_mapPolynomial (g : Polynomial Z.Kc) (θ : Z.K') :
     (mapPolynomial Z g).eval (θ : KK) = ((aeval θ g : Z.K') : KK) := by
   rw [mapPolynomial, eval_map, show ((θ : KK)) = baseFieldEmbedding Z θ from rfl, eval₂_at_apply, eval_map]; rfl
 
+omit [Fact (Nat.Prime p)] [CompleteSpace KK] [CharP KK p] in
 theorem derivative_mapPolynomial (g : Polynomial Z.Kc) : derivative (mapPolynomial Z g) = mapPolynomial Z (derivative g) := by
   simp only [mapPolynomial, derivative_map]
 

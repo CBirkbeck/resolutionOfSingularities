@@ -36,6 +36,7 @@ theorem isHenselianFunctionWithResidue_apply_mem_of_isClosed {A : Type u} [CommR
 
 variable {k : Type u} [Field k] [Algebra k Ω]
 
+omit [CompleteSpace Ω] in
 theorem norm_le_one_of_mem_localRing {K : IntermediateField k Ω} (C : MonomialChart (normValuation Ω) K) {f : Ω} (hf : f ∈ C.R) : ‖f‖ ≤ 1 := by
   obtain ⟨B, hB, hR⟩ := C.aff
   have hf' : f ∈ localizationSetAtCenter (normValuation Ω) B := by rw [← hR]; exact hf
@@ -48,6 +49,7 @@ theorem norm_le_one_of_mem_localRing {K : IntermediateField k Ω} (C : MonomialC
     simpa [normValuation, NormedField.valuation_apply] using this
   rw [norm_div, h1, div_one]; exact h2
 
+omit [CompleteSpace Ω] in
 theorem nnnorm_pushedEmbedding_variables {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : Fin n → IsometricFamily K a}
     {ℓA : Fin nA → HenselianPointAction k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTowerData p K a FF ℓA} (Y : PushedEmbedding X) :
     ‖Y.u‖₊ = Y.ru ∧ (∀ i, ‖Y.s' i‖₊ = 1) ∧ ∀ i, ‖Y.c i‖₊ = 1 := by

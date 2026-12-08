@@ -89,6 +89,7 @@ theorem exists_dvr_mem_spec_not_isUnitIn [IsNoetherianRing k] {R : Subalgebra k 
       (fun e => hf0 (by rw [e, Ideal.mem_bot] at hfP; exact congrArg Subtype.val hfP)),
     (NormalAffineChart.mem_iff_not_isUnitIn_localizationAt hPp f').1 hfP⟩
 
+omit [FaithfulSMul k K] in
 theorem isValuationSubalgebra_of_isDiscreteValuationRing {ξ : Subalgebra k K} (hF : IsFractionField ξ) (hD : IsDiscreteValuationRing ξ) : IsValuationSubalgebra ξ := by
   have hV : ValuationRing ξ :=
     ((IsDiscreteValuationRing.TFAE ξ (IsDiscreteValuationRing.not_isField ξ)).out 1 2).1 hD

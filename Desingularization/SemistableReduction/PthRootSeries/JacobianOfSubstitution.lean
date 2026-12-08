@@ -37,6 +37,7 @@ lemma isBounded_jacobian {σ' : Fin j → Desingularization.NonarchimedeanAnalys
     rw [AlgHom.map_det]; rfl
   rw [h1]; exact (M.det).2
 
+omit [IsUltrametricDist P] in
 lemma supNorm_eq_norm_constantCoeff {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.Polydisc.HasConstantNorm f) : Desingularization.NonarchimedeanAnalysis.supNorm f = ‖constantCoeff f‖ :=
   le_antisymm (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le (norm_nonneg _) hf.2) (by
     rw [← coeff_zero_eq_constantCoeff_apply]; exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm ⟨_, hf.2⟩ 0)

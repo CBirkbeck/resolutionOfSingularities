@@ -47,6 +47,7 @@ theorem isIntegrallyClosed_gaussPointRing [IsIntegrallyClosed w.R] : IsIntegrall
   exact isIntegrallyClosed_of_isLocalization (R := (w.R)[X]) (gaussPointRing w T hT hρ) (gaussDenominators w hρ)
     (fun Q hQ => mem_nonZeroDivisors_of_ne_zero (ne_zero_of_gaussNorm_ne_zero hQ))
 
+omit [IsLocalRing ↥w.R] in
 theorem exists_aeval_eq_evalAtT_div [IsFractionRing w.R K] (r : K[X]) :
     ∃ P : (w.R)[X], ∃ b : w.R, b ≠ 0 ∧ aeval T r = evalAtT w T P / evalAtT w T (C b) := by
   obtain ⟨b, hb, hP⟩ := IsLocalization.integerNormalization_spec (nonZeroDivisors w.R) r

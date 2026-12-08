@@ -11,12 +11,14 @@ def homogeneousElements {j : ℕ} (G : TorusGrading Λ K j) {A : Subalgebra Λ K
 def IsHomogeneousIdeal {j : ℕ} (G : TorusGrading Λ K j) {A : Subalgebra Λ K} (P : Ideal A) : Prop :=
   ∀ a ∈ P, (a : K) ∈ spanIn A (homogeneousElements G P)
 
+omit [FaithfulSMul Λ K] in
 theorem mem_idealOfSet {A : Subalgebra Λ K} {S : Set K} (hS : S ⊆ A) {s : K} (hs : s ∈ S) :
     (⟨s, hS hs⟩ : A) ∈ idealOfSet A S := Ideal.subset_span hs
 
 theorem subset_idealSet_of_idealOfSet_le {A : Subalgebra Λ K} {S : Set K} (hS : S ⊆ A) {P : Ideal A} (hP : idealOfSet A S ≤ P) : S ⊆ idealSet P :=
   fun s hs => ⟨⟨s, hS hs⟩, hP (mem_idealOfSet hS hs), rfl⟩
 
+omit [FaithfulSMul Λ K] in
 theorem idealOfSet_le {A : Subalgebra Λ K} {S : Set K} {P : Ideal A} (h : ∀ a : A, (a : K) ∈ S → a ∈ P) :
     idealOfSet A S ≤ P := Ideal.span_le.2 fun a ha => h a ha
 

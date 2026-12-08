@@ -9,13 +9,16 @@ variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos 
 
 namespace ExistsSliceAtWallPoint
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isLogRegularAtCenter_of_isDominatedAt (C : OrderCalculus k) {A : LocalizedFrame k} {s a : IdealSheaf k A.K} {w : A.Point} (hs : A.IsStable s) (ha : A.IsStable a)
     (hw : w ∈ A.F.tube A.space) (h : A.IsDominatedAt s a w) : IsLogRegularAtCenter A.F s w :=
   (C.see.ops A s a a hs.1 ha.1 ha.1 w hw).2.2.2.2.1 h
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isEquivalentAt_symm {A : LocalizedFrame k} {s t : IdealSheaf k A.K} {w : A.Point} (h : A.IsEquivalentAt s t w) : A.IsEquivalentAt t s w :=
   ⟨h.2, h.1⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isEquivalentAt_trans (C : OrderCalculus k) {A : LocalizedFrame k} {r s t : IdealSheaf k A.K} {w : A.Point} (hr : A.IsStable r) (hs : A.IsStable s)
     (ht : A.IsStable t) (hw : w ∈ A.F.tube A.space) (h1 : A.IsEquivalentAt r s w) (h2 : A.IsEquivalentAt s t w) : A.IsEquivalentAt r t w :=
   ⟨C.see.trans A r s t hr hs ht w hw h1.1 h2.1, C.see.trans A t s r ht hs hr w hw h2.2 h1.2⟩

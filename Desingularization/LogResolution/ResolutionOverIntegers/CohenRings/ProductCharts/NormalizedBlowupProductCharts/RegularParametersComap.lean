@@ -40,6 +40,7 @@ theorem comap_maximalIdeal_eq_of_comap_maximalIdeal_eq (hloc : (maximalIdeal B).
     exact not_congr (isUnit_map_iff φ y)
   rw [hf, ← Ideal.comap_comap, h1, hloc]
 
+omit [IsLocalRing R] [IsLocalRing B] [IsLocalRing C] in
 theorem isPrime_map_of_isPrime_map (hprime : ∀ Q : Ideal R, Q.IsPrime → (Q.map f0).IsPrime) :
     ∀ Q : Ideal R, Q.IsPrime → (Q.map f).IsPrime := by
   intro Q hQ
@@ -47,10 +48,12 @@ theorem isPrime_map_of_isPrime_map (hprime : ∀ Q : Ideal R, Q.IsPrime → (Q.m
   rw [hf, ← Ideal.map_map]
   exact Ideal.map_isPrime_of_equiv φ
 
+omit [IsLocalRing R] [IsLocalRing B] [IsLocalRing C] in
 theorem comap_map_eq_of_comap_map_eq (hcm : ∀ I : Ideal R, (I.map f0).comap f0 = I) : ∀ I : Ideal R, (I.map f).comap f = I := by
   intro I
   rw [hf, ← Ideal.map_map, ← Ideal.comap_comap, Ideal.comap_map_of_bijective (φ : B →+* C) φ.bijective, hcm]
 
+omit [IsLocalRing R] [IsLocalRing B] [IsLocalRing C] in
 theorem isPrincipal_of_map_isPrincipal_of_forall (hprinc : ∀ I : Ideal R, (I.map f0).IsPrincipal → I.IsPrincipal) :
     ∀ I : Ideal R, (I.map f).IsPrincipal → I.IsPrincipal := by
   intro I hI

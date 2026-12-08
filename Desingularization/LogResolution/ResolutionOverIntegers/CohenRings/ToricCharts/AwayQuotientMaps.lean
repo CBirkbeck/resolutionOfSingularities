@@ -39,6 +39,7 @@ noncomputable def awayQuotientMapOfLe (A : Subalgebra Λ K) {s t e : K} (hle : a
     rw [Ideal.span_le, Set.singleton_subset_iff]
     exact Ideal.mem_comap.mpr (Ideal.subset_span rfl))
 
+omit [FaithfulSMul Λ K] in
 theorem awayQuotientMapOfLe_mk (A : Subalgebra Λ K) {s t e : K} (hle : away A s ≤ away A t) (he : e ∈ away A s) (x : away A s) :
     awayQuotientMapOfLe A hle he (Ideal.Quotient.mk _ x) = Ideal.Quotient.mk _ (Subalgebra.inclusion hle x) :=
   Ideal.quotientMap_mk

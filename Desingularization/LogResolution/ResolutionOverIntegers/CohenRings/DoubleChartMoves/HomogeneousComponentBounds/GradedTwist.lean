@@ -25,6 +25,7 @@ theorem exists_gradedTwist_ringHom {S B : Type*} [CommRing S] [CommRing B] {J : 
 
 variable {p : ℕ} [Fact p.Prime] {n J : ℕ} {S : Type u} [CommRing S] {C : StrictLogChart p n S} (𝒢 : GradedChart C J)
 
+omit [Fact (Nat.Prime p)] in
 theorem induction_homogeneous_of_mem_completionIdeal_pow (M : ℕ) (Q : S → Prop) (hc : ∀ s ∈ C.completionIdeal ^ M, Q s) (hh : ∀ u, ∀ s ∈ 𝒢.𝒜 u, Q s)
     (ha : ∀ a b, Q a → Q b → Q (a + b)) (s : S) : Q s := by
   letI := 𝒢.graded M
@@ -76,6 +77,7 @@ theorem exists_gradedTwist_ringHom_of_isAdicComplete {B : Type*} [CommRing B] (I
 
 variable {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 
+omit [Fact (Nat.Prime p)] [CharP O p] [PerfectRing O p] in
 theorem apply_monomial_eq_boundaryMonomialAt (τ : S →+* O) : τ C.monomial = boundaryMonomialAt C τ := by simp [boundaryMonomialAt, StrictLogChart.monomial, map_prod, map_pow]
 
 theorem monomial_mem_span_and_natCast_mem_span {V : PerfectCompleteValuation p O} {j : S →+* WittVector p O} {τ : S →+* O} (hC : Corresponds V C j τ) :

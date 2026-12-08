@@ -18,6 +18,7 @@ section
 variable {k K KH : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] [Field KH] [Algebra k KH]
   {O : Subalgebra k K} {ρ : O →ₐ[k] KH}
 
+omit [FaithfulSMul k K] in
 theorem isValuationSubalgebra_preimageResidueSubalgebra (hρ : IsResidueMap O ρ) (hO : IsValuationSubalgebra O) {V : Subalgebra k KH} (hV : IsValuationSubalgebra V) :
     IsValuationSubalgebra (preimageResidueSubalgebra O ρ V) := by
   intro z
@@ -36,6 +37,7 @@ theorem isValuationSubalgebra_preimageResidueSubalgebra (hρ : IsResidueMap O ρ
     right
     exact mem_preimageResidueSubalgebra_of_apply_mem (x := ⟨z⁻¹, hzi⟩) (by rw [h0]; exact zero_mem V)
 
+omit [FaithfulSMul k K] in
 theorem preimageResidueSubalgebra_mono {S V : Subalgebra k KH} (h : S ≤ V) : preimageResidueSubalgebra O ρ S ≤ preimageResidueSubalgebra O ρ V := by
   intro z hz
   obtain ⟨x, hx, rfl⟩ := mem_preimageResidueSubalgebra.1 hz
@@ -61,6 +63,7 @@ end
 section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem isLocalSubalgebra_of_isValuationSubalgebra {V : Subalgebra k K} (hV : IsValuationSubalgebra V) : IsLocalSubalgebra V := by
   intro x hx
   by_cases h0 : x = 0
@@ -100,9 +103,11 @@ section
 variable {k K KH : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] [Field KH] [Algebra k KH]
   {O : Subalgebra k K} {ρ : O →ₐ[k] KH}
 
+omit [FaithfulSMul k K] in
 theorem dominates_trans {A B C : Subalgebra k K} (h1 : Dominates C B) (h2 : Dominates B A) : Dominates C A :=
   ⟨h2.1.trans h1.1, h2.2.trans h1.2⟩
 
+omit [FaithfulSMul k K] in
 theorem apply_mem_residueSubalgebra {R : Subalgebra k K} (hRO : R ≤ O) {z : K} (hz : z ∈ R) :
     ρ ⟨z, hRO hz⟩ ∈ residueSubalgebra O ρ R :=
   Subalgebra.mem_map.2 ⟨⟨z, hRO hz⟩, hz, rfl⟩

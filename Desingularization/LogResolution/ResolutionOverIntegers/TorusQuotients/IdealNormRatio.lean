@@ -9,6 +9,7 @@ universe u
 section
 variable {k : Type u} [CommRing k] {K : Type u} [Field K] [Algebra k K] [FaithfulSMul k K] {j : ℕ}
 
+omit [FaithfulSMul k K] in
 theorem exists_isCenteredAt_of_mem_normSphere {F : EquivariantBoundaryVariety k K j} {x : LocalSeminorm k K} (hx : x ∈ F.normSphere) : ∃ R ∈ F.X, x.IsCentredAt R := hx.1.2.2
 
 end

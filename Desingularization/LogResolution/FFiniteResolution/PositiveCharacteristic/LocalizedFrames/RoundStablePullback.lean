@@ -9,6 +9,7 @@ universe u
 namespace PointwiseLogOrderReductionSucc
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStableIdeal_pullback_of_isRound (Fm : FamilyProperties k) (Cc : OrderCalculus k) (h4 : RoundTubeProperties k) {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {T : B.K} {N : ℕ}
     {s V H aG bG cG M e C c₀ c₁} (hcube : IsCubeOneVariable A B i T N)
     (round : IsBallRound A B i T N s V H aG bG cG M e C c₀ c₁) (hs : A.IsStable s) {a b : IdealSheaf k A.K} (ha : A.IsStable a)

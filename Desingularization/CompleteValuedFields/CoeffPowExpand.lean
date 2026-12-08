@@ -10,6 +10,7 @@ open Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition
 section
 variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] {p : ℕ} [Fact p.Prime] [CharP P p]
 
+omit [IsUltrametricDist P] [Fact (Nat.Prime p)] [CharP P p] in
 lemma mvPolynomial_coeff_expand_of_not_dvd (t : MvPolynomial (Fin j) P) (K : Fin j →₀ ℕ)
     (hK : ∀ L : Fin j →₀ ℕ, K ≠ p • L) : (MvPolynomial.expand p t).coeff K = 0 := by
   classical
@@ -18,6 +19,7 @@ lemma mvPolynomial_coeff_expand_of_not_dvd (t : MvPolynomial (Fin j) P) (K : Fin
     rw [MvPolynomial.expand_monomial, MvPolynomial.coeff_monomial, ite_eq_right (Ne.symm (hK d))]
   | add a b ha hb => rw [map_add, MvPolynomial.coeff_add_apply, ha, hb, add_zero]
 
+omit [IsUltrametricDist P] in
 lemma mvPolynomial_coeff_pow_smul (t : MvPolynomial (Fin j) P) (L : Fin j →₀ ℕ) :
     (t ^ p).coeff (p • L) = t.coeff L ^ p := by
   have : ExpChar P p := ExpChar.prime (Fact.out)

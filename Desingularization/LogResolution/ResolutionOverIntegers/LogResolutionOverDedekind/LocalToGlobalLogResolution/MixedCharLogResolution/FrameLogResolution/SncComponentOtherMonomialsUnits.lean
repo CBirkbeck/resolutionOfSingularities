@@ -25,6 +25,7 @@ def SncComponentOtherMonomialsUnits : Prop := ∀ (K : Type u) [Field K] [Algebr
     (∀ i, t i ∈ Q) → (∀ i, IsUnitIn R ((C.e i : K) / unitMonomial e (t i))) → (∀ a, a ∈ C.Q ↔ ∀ i, 0 ≤ a i) →
     ∀ j, ∀ O ∈ D j, R ≤ O → ∀ i, unitMonomial e (t i) ∈ nonUnitsIn O → ∀ l, l ≠ i → IsUnitIn O (unitMonomial e (t l))
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] in
 theorem unitPointsOfLargerMonoidChartMemSpec_of_dvr_of_snc (hW : ExistsDvrLocalizationWithNonUnit.{u} p) (hS : SncComponentOtherMonomialsUnits.{u} p) : UnitPointsOfLargerMonoidChartMemSpec.{u} p := by
   classical
   intro K _ _ _ F m D A r Q Q' e α β hFOK hDD hOver hA hQT hβ T hB hU hPts hQ'T hQQ' hA'c hrad R' hR' hu

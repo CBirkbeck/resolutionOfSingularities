@@ -8,6 +8,7 @@ universe u
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 variable {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {μ : B.K} {N M : ℕ} {a b r : IdealSheaf k A.K} {Ξ X₁ X₂ X₃ : IdealSheaf k B.K} {d : ℕ}
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem weightIdeal_subset (R : Subalgebra k B.K) (l : ℕ) : weightIdeal i μ l R ⊆ R :=
   fun f hf => mem_of_mem_span_of_subset (fun g (h : g ∈ {f : B.K | f ∈ R ∧ ∃ x, f = i x * μ ^ l}) => h.1) f hf
 

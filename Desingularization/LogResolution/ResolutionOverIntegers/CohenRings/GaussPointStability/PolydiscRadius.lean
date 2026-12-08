@@ -67,6 +67,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
       (UntiltChartLift.untiltNorm_map_prod_coord_pow_exponent V S.c.C P.dist S.j S.τ (fun i hi => UntiltChartLift.untiltNorm_lift_coord V S.lift.2.1 P.dist i hi))
   rw [hu, S.ρval, ← NNReal.coe_pow, Real.toNNReal_coe]
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.SameWittValue.polydiscData_radius_lt_one {F₀ : EquivariantBoundaryVariety k K 0} {N l : ℕ} {X' : FrameOverBase F₀ l K'} {P : UntiltPoint V k K' tB} (S : PolydiscEvaluation.PolydiscData V F₀ N X' P) (hN : 1 ≤ N) : V.v S.ρ < 1 := by
   rw [S.ρval]
   exact pow_lt_one₀ (by positivity) S.lift.2.1.2.2 (by omega)

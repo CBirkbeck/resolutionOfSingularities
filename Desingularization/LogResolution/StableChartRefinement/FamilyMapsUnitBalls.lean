@@ -28,6 +28,7 @@ def FamilyMapsUnitBalls : Prop := ∀ (Z : GaussExtension Y) (D : Desingularizat
   ∀ t ∈ J, ∀ g, IsIsometricExtensionOfFamily Z t g → ∀ Q Q', ChartDynamics.IsConjugateOverChartPoint Z Q → ChartDynamics.SameChartBall Z Q Q' →
     ChartDynamics.SameChartBall Z (mapByFamily Z true t Q) (mapByFamily Z true t Q') ∧ ChartDynamics.SameChartBall Z (mapByFamily Z false t Q) (mapByFamily Z false t Q')
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem familyPreservesPointsAndBalls_of_familyMapsUnitBalls (h1 : FamilyPreservesGenericPoints (X := X) (Y := Y)) (h2 : FamilyMapsUnitBalls (X := X) (Y := Y)) : FamilyPreservesPointsAndBalls (X := X) (Y := Y) :=
   fun Z D J R₀ A₀ hH t ht g hG => ⟨h1 Z D J R₀ A₀ hH t ht g hG, h2 Z D J R₀ A₀ hH t ht g hG⟩
 

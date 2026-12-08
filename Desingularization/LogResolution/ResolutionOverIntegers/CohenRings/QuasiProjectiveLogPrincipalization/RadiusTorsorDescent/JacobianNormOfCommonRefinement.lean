@@ -80,6 +80,7 @@ theorem untiltNorm_isChartLift_map_logLift {π : IdealSheaf Λ K} {U U' : PointS
     (fun a ha ha'' s hs => hM a ha ha'' s hs) hj''
   rw [untiltNorm_isChartLift_eq h₀ hj' D, RingHom.comp_apply, RingHom.comp_apply, untiltNorm_logLift_definingEquation]
 
+omit [Fact (Nat.Prime p)] in
 theorem logLift_compatible_comp {π : IdealSheaf Λ K} {U U' U'' : PointSpace Λ K} {c : ZariskiChart p π U} {c' : ZariskiChart p π U'}
     {c'' : ZariskiChart p π U''} {L : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.LogLift p c.C c'.C} {M : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.LogLift p c'.C c''.C}
     {N : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.LogLift p c.C c''.C} (hN : N.Φ = M.Φ.comp L.Φ) (hA : c.A ≤ c'.A)

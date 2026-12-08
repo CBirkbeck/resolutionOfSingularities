@@ -9,14 +9,17 @@ variable {M : Type u} [NormedField M] [IsUltrametricDist M] {ι : Type u}
 
 noncomputable def supNorm (c : ι →₀ M) : NNReal := c.support.sup fun i => ‖c i‖₊
 
+omit [IsUltrametricDist M] in
 theorem nnnorm_le_supNorm (c : ι →₀ M) (i : ι) : ‖c i‖₊ ≤ supNorm c := by
   by_cases hi : i ∈ c.support
   · exact Finset.le_sup (f := fun i => ‖c i‖₊) hi
   · rw [Finsupp.notMem_support_iff.mp hi, nnNorm_zero]; exact zero_le
 
+omit [IsUltrametricDist M] in
 theorem supNorm_le {c : ι →₀ M} {r : NNReal} (h : ∀ i, ‖c i‖₊ ≤ r) : supNorm c ≤ r :=
   Finset.sup_le fun i _ => h i
 
+omit [IsUltrametricDist M] in
 theorem supNorm_zero : supNorm (0 : ι →₀ M) = 0 := by simp [supNorm]
 
 theorem supNorm_add_le_max (c d : ι →₀ M) : supNorm (c + d) ≤ max (supNorm c) (supNorm d) :=
@@ -24,6 +27,7 @@ theorem supNorm_add_le_max (c d : ι →₀ M) : supNorm (c + d) ≤ max (supNor
     rw [Finsupp.add_apply]
     exact (IsUltrametricDist.nnNorm_add_le_max _ _).trans (max_le_max (nnnorm_le_supNorm _ _) (nnnorm_le_supNorm _ _))
 
+omit [IsUltrametricDist M] in
 theorem exists_supNorm_eq_nnnorm (c : ι →₀ M) (hc : c ≠ 0) : ∃ i, supNorm c = ‖c i‖₊ := by
   obtain ⟨i, _, hi⟩ := Finset.exists_mem_eq_sup c.support (Finsupp.support_nonempty_iff.mpr hc)
     (fun i => ‖c i‖₊)
@@ -72,6 +76,7 @@ theorem gaussNorm_neg (x : M ⊗[κ] A) : gaussNorm b (-x) = gaussNorm b x := by
 theorem gaussNorm_sub_le_max (x y : M ⊗[κ] A) : gaussNorm b (x - y) ≤ max (gaussNorm b x) (gaussNorm b y) := by
   rw [sub_eq_add_neg, ← gaussNorm_neg b y]; exact gaussNorm_add_le_max b _ _
 
+omit [IsUltrametricDist M] in
 theorem baseChangeBasis_repr_one_tmul (a : A) (i : ι) :
     (baseChangeBasis b).repr ((1 : M) ⊗ₜ[κ] a) i = algebraMap κ M (b.repr a i) := by
   simp [baseChangeBasis]
@@ -79,6 +84,7 @@ theorem baseChangeBasis_repr_one_tmul (a : A) (i : ι) :
 variable (htriv : ∀ c : κ, c ≠ 0 → ‖algebraMap κ M c‖₊ = 1)
 include htriv
 
+omit [IsUltrametricDist M] in
 theorem nnnorm_algebraMap_le (c : κ) : ‖algebraMap κ M c‖₊ ≤ 1 := by
   by_cases hc : c = 0
   · simp [hc]

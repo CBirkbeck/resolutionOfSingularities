@@ -11,6 +11,7 @@ variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDis
 variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : Fin n → IsometricFamily K a}
   {ℓA : Fin nA → HenselianPointAction k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTowerData p K a FF ℓA} {L : IntermediateField k Ω}
 
+omit [IsUltrametricDist Ω] in
 theorem essFiniteType_adjoinTuple (hK : Algebra.EssFiniteType k K) {m : ℕ} (b : Fin m → Ω) : Algebra.EssFiniteType k (adjoinTuple K b) :=
   essFiniteType_iff.2 (fg_sup (essFiniteType_iff.1 hK) (fg_adjoin_of_finite (finite_range b)))
 

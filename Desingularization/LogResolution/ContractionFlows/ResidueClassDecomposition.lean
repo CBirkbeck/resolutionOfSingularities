@@ -16,6 +16,7 @@ structure ResidueClassDecomposition {j : ℕ} (c : P) (G : Fin j → P[X]) (H Q�
   eqG : ∀ m, G m = G₁ m * H₂ + G₂ m * Q₁
   deg : ∀ m, (G₁ m).degree < Q₁.degree
 
+omit [IsUltrametricDist P] in
 theorem residueClassDecomposition_exists [IsAlgClosed P] {j : ℕ} (c : P) (G : Fin j → P[X]) (H : P[X]) (hH : H ≠ 0) :
     ∃ Q₁ H₂ G₁ G₂, ResidueClassDecomposition c G H Q₁ H₂ G₁ G₂ := by
   classical
@@ -65,9 +66,11 @@ lemma norm_sub_le_max_in_extension (a b : Q) : ‖a - b‖ ≤ max ‖a‖ ‖b�
 
 variable {j : ℕ}
 
+omit [IsUltrametricDist P] in
 lemma class_denominator_ne_zero {c : P} {G : Fin j → P[X]} {H Q₁ H₂ : P[X]} {G₁ G₂ : Fin j → P[X]}
     (d : ResidueClassDecomposition c G H Q₁ H₂ G₁ G₂) : Q₁ ≠ 0 := d.monic.ne_zero
 
+omit [IsUltrametricDist P] in
 lemma rest_denominator_ne_zero {c : P} {G : Fin j → P[X]} {H Q₁ H₂ : P[X]} {G₁ G₂ : Fin j → P[X]}
     (d : ResidueClassDecomposition c G H Q₁ H₂ G₁ G₂) (hH : H ≠ 0) : H₂ ≠ 0 := right_ne_zero_of_mul (d.eqH ▸ hH)
 
@@ -145,7 +148,7 @@ lemma residueClassPartsBounded_rest {δ : ℝ} {c : P} {G : Fin j → P[X]} {H Q
     rw [e2]; exact (norm_sub_le_max_in_extension _ _).trans (max_le hs h0)
   · exact hpc c' hc' _ _ _ _ (residueClassDecomposition_of_one_le_norm_sub d hH d' h) m
 
-omit hι hT in
+omit hι hT [IsAlgClosed P] in
 lemma card_roots_filter_norm_le_one_lt {c : P} {G : Fin j → P[X]} {H Q₁ H₂ : P[X]} {G₁ G₂ : Fin j → P[X]}
     (d : ResidueClassDecomposition c G H Q₁ H₂ G₁ G₂) (hH : H ≠ 0) (hcH : c ∈ H.roots) (hc : ‖c‖ ≤ 1) :
     Multiset.card (H₂.roots.filter fun z => ‖z‖ ≤ 1) <

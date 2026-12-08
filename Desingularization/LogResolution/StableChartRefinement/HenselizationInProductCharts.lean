@@ -20,6 +20,7 @@ theorem isInUnitBall_iff {S : Subalgebra k Ω} {r : ℕ} {x : Fin r → Ω} {π 
 theorem IsInUnitBall.normValuation_sub_lt_one {S : Subalgebra k Ω} {r : ℕ} {x : Fin r → Ω} {π : S →ₐ[k] Ω} (h : IsInUnitBall (normValuation Ω) S x π) (f : S) :
     normValuation Ω (π f - f) < 1 := let ⟨_, h1, h2⟩ := h.1; (h2 f).trans_lt h1
 
+omit [IsUltrametricDist Ω] in
 theorem mem_henselizationOver {κ : Subfield Ω} {w : Valuation Ω ℝ≥0} {F : IntermediateField k Ω} {f : Ω} (hf : f ∈ F) :
     f ∈ Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.henselizationOver κ w F := Desingularization.LogResolution.ThickLocalUniformization.NondegenerateZeros.mem_sharpClosure_of_mem hf
 

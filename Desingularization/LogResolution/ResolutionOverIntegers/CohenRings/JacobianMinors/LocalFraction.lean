@@ -11,9 +11,11 @@ def IsLocalFraction (r : K) : Prop := ∃ s t : A, s ∈ B ∧ t ∈ B ∧ s ∉
 
 variable {q B}
 
+omit [FaithfulSMul Λ K] in
 theorem isLocalFraction_coe (hq : q.IsPrime) {z : A} (hz : z ∈ B) : IsLocalFraction q B (z : K) :=
   ⟨1, z, B.one_mem, hz, fun h => hq.ne_top ((Ideal.eq_top_iff_one q).2 h), by simp⟩
 
+omit [FaithfulSMul Λ K] in
 theorem isLocalFraction_add {r r' : K} (hq : q.IsPrime) (h : IsLocalFraction q B r) (h' : IsLocalFraction q B r') : IsLocalFraction q B (r + r') := by
   obtain ⟨s, t, hs, ht, hsq, e⟩ := h
   obtain ⟨s', t', hs', ht', hsq', e'⟩ := h'
@@ -22,6 +24,7 @@ theorem isLocalFraction_add {r r' : K} (hq : q.IsPrime) (h : IsLocalFraction q B
   push_cast
   linear_combination (s' : K) * e + (s : K) * e'
 
+omit [FaithfulSMul Λ K] in
 theorem isLocalFraction_mul {r r' : K} (hq : q.IsPrime) (h : IsLocalFraction q B r) (h' : IsLocalFraction q B r') : IsLocalFraction q B (r * r') := by
   obtain ⟨s, t, hs, ht, hsq, e⟩ := h
   obtain ⟨s', t', hs', ht', hsq', e'⟩ := h'

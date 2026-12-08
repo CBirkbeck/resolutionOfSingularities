@@ -19,6 +19,7 @@ theorem isNearlyInvariant_mul {γ : F ≃+* F} (hγ : ∀ x, ‖γ x‖ = ‖x�
   · rw [norm_mul, hγ]; exact mul_lt_mul_of_pos_right ha (norm_pos_iff.2 (by rintro rfl; simp at hb))
   · rw [norm_mul]; exact mul_lt_mul_of_pos_left hb (norm_pos_iff.2 (by rintro rfl; simp at ha))
 
+omit [IsUltrametricDist F] in
 theorem isNearlyInvariant_inv {γ : F ≃+* F} (hγ : ∀ x, ‖γ x‖ = ‖x‖) {a : F} (ha : IsNearlyInvariant γ a) : IsNearlyInvariant γ a⁻¹ := by
   rcases ha with rfl | ha; · left; simp
   right
@@ -73,6 +74,7 @@ theorem isNearlyInvariant_eval {γ : F ≃+* F} (hγ : ∀ x, ‖γ x‖ = ‖x�
   · rw [hz]; simp only [MvPolynomial.support_zero, Finset.sum_empty, norm_zero]
     exact norm_pos_iff.2 h0
 
+omit [IsUltrametricDist F] in
 theorem exists_mvPolynomial_eval_eq_of_mem_closure {e : ℕ} (s : Fin e → F) (P' : Subfield F) {y : F}
     (hy : y ∈ Subring.closure ((P' : Set F) ∪ Set.range s)) :
     ∃ G : MvPolynomial (Fin e) F, (∀ I, G.coeff I ∈ P') ∧ MvPolynomial.eval s G = y := by
@@ -109,6 +111,7 @@ theorem isNearlyInvariant_of_mem_closure {γ : F ≃+* F} (hγ : ∀ x, ‖γ x�
   exact isNearlyInvariant_mul hγ (isNearlyInvariant_eval hγ s hs hs1 P' hP hG G hGP)
     (isNearlyInvariant_inv hγ (isNearlyInvariant_eval hγ s hs hs1 P' hP hG G' hGP'))
 
+omit [IsUltrametricDist F] in
 theorem map_mem_closure_union_range {γ : F ≃+* F} {e : ℕ} (s : Fin e → F) (hs : ∀ i, γ (s i) = s i)
     (P' : Subfield F) (hP : ∀ c ∈ P', γ c ∈ P') :
     ∀ y ∈ Subfield.closure ((P' : Set F) ∪ Set.range s),

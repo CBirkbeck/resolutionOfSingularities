@@ -146,6 +146,7 @@ end AdicExtension
 section
 variable {n : ℕ} {S : Type u} [CommRing S]
 
+omit [Fact (Nat.Prime p)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.DoubleChartLocalization.exists_sub_monomial_pow_mul_mem_of_mem_completionIdeal_pow (C : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S) (Q : Ideal S) (c : S) (hc : (p : S) - C.monomial * c ∈ Q) (M : ℕ)
     (e : S) (he : e ∈ C.completionIdeal ^ M) : ∃ y : S, e - C.monomial ^ M * y ∈ Q := by
   have hmap : Ideal.map (Ideal.Quotient.mk Q) C.completionIdeal ≤ Ideal.span {Ideal.Quotient.mk Q C.monomial} := by
@@ -166,6 +167,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   refine ⟨y, ?_⟩
   rw [← Ideal.Quotient.eq, map_mul, map_pow, mul_comm, hz]
 
+omit [Fact (Nat.Prime p)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.DoubleChartLocalization.isUnit_add_monomial_mul (C : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S) {u : S} (hu : IsUnit u) (y : S) : IsUnit (u + C.monomial * y) := by
   have hc : IsAdicComplete (Ideal.span {(p : S), ∏ i, C.τ (MvPolynomial.X i) ^ C.α i}) S := C.complete
   have hmem : C.monomial * y ∈ Ideal.span {(p : S), ∏ i, C.τ (MvPolynomial.X i) ^ C.α i} :=

@@ -53,6 +53,7 @@ variable (H : FlatToricBoundaryHypotheses ULiftInt.{u} Q pz S z FF) (R : Subalge
   (hchi : ∀ q : Q, φ ⟨unitMonomial e q, hQR q q.2⟩ = Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.monomial ULiftInt.{u} Q (LocalizationQuotient z FF) q)
 
 include H hchi in
+omit [IsLocalRing ↥R] in
 theorem isAntichainModFace_of_isMonomialAntichain {s : Finset (Fin r → ℤ)} (hsQ : ↑s ⊆ (Q : Set (Fin r → ℤ))) (hs : IsMonomialAntichain R e s) :
     IsAntichainModFace Q (unitFace ULiftInt.{u} Q S z) s := by
   rintro q hq q' hq' ⟨b, hb, f, hf, hqf⟩
@@ -98,6 +99,7 @@ theorem unitMonomial_mem_monomialSpanOfSet_iff_at_boundary : ∀ E, IsMonoidIdea
   · rintro ⟨b, hb, hu, hqb⟩
     exact ⟨b, (isUnitIn_unitMonomial_iff_mem_unitFace H R e φ hQR hchi ⟨b, hb⟩).1 hu, hqb⟩
 
+omit [IsLocalRing ↥R] in
 theorem mem_of_mem_monomialSpanOfSet (hQR : ∀ q ∈ Q, unitMonomial e q ∈ R) {E : Set (Fin r → ℤ)} (hE : E ⊆ Q) {x : K}
     (hx : x ∈ monomialSpanOfSet R e E) : x ∈ R := by
   rw [monomialSpanOfSet_eq_image_val_monomialIdeal R e hQR hE] at hx

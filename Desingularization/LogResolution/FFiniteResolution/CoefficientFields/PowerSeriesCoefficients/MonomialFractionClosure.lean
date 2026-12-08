@@ -323,13 +323,17 @@ section
 variable {p : ℕ} [Fact p.Prime] {Ω : Type u} [Field Ω] [CharP Ω p] {w : Valuation Ω ℝ≥0}
   {κ : Subfield Ω} {n : ℕ} {τ : Fin n → Ω}
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem regularLocalChartData_valuation_le_one (d : RegularLocalChartData p w κ τ) : ∀ y : d.R.toSubring, w (y : Ω) ≤ 1 :=
   fun y => (d.dom ⟨y, y.2⟩).1
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem regularLocalChartData_boundaryCoord_ne_zero (d : RegularLocalChartData p w κ τ) : ∀ i, ((d.x i : d.R) : Ω) ≠ 0 := d.val.1
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem regularLocalChartData_boundaryCoord_mem (d : RegularLocalChartData p w κ τ) : ∀ i, ((d.x i : d.R) : Ω) ∈ d.R.toSubring := fun i => (d.x i).2
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem regularLocalChartData_inv_mem_of_valuation_eq_one (d : RegularLocalChartData p w κ τ) :
     ∀ y : d.R.toSubring, w (y : Ω) = 1 → (y : Ω)⁻¹ ∈ d.R.toSubring := by
   intro y hy
@@ -347,6 +351,7 @@ theorem regularLocalChartData_inv_mem_of_valuation_eq_one (d : RegularLocalChart
   rw [inv_eq_of_mul_eq_one_right h1]
   exact (((u⁻¹ : d.Rˣ) : d.R)).2
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem regularLocalChartData_valuation_prod_lt_one (d : RegularLocalChartData p w κ τ) : w (∏ i, ((d.x i : d.R) : Ω)) < 1 := by
   have : IsLocalRing d.R := d.reg.toIsLocalRing
   let i0 : Fin d.r := ⟨0, d.rpos⟩

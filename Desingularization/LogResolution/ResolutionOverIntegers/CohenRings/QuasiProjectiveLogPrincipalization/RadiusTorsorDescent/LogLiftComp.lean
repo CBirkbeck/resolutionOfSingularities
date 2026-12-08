@@ -11,6 +11,7 @@ variable {p : ℕ} [Fact p.Prime]
 variable {n₁ n₂ n₃ : ℕ} {S₁ : Type w₁} {S₂ : Type w₂} {S₃ : Type w₃} [CommRing S₁] [CommRing S₂] [CommRing S₃]
   {C₁ : StrictLogChart p n₁ S₁} {C₂ : StrictLogChart p n₂ S₂} {C₃ : StrictLogChart p n₃ S₃}
 
+omit [Fact (Nat.Prime p)] in
 theorem logLift_comp_coord_eq_of_mem_logCoords (L₁ : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.LogLift p C₁ C₂) (L₂ : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.LogLift p C₂ C₃) (i : Fin n₁)
     (hi : i ∈ C₁.xs) :
     L₂.Φ (L₁.Φ (C₁.coord i)) = (∏ m, C₃.coord m ^ (∑ l, L₁.a i l * L₂.a l m)) *
@@ -56,6 +57,7 @@ variable {Λ K : Type u} [CommRing Λ] [Field K] [Algebra Λ K]
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 variable (Vp : PerfectCompleteValuation p O) {n₀ : ℕ} (t : Fin n₀ → Λ) {j : ℕ} (F : EquivariantBoundaryVariety Λ K j)
 
+omit [CharP O p] [PerfectRing O p] in
 theorem subst_algebraMap {n n' : ℕ} (E₂ : Fin n → MvPowerSeries (Fin n') (WittVector p O))
     (hE₂ : ∀ l, constantCoeff (E₂ l) = 0) (x : WittVector p O) :
     subst E₂ (algebraMap (WittVector p O) (MvPowerSeries (Fin n) (WittVector p O)) x) =

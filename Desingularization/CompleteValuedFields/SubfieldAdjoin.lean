@@ -15,6 +15,7 @@ variable {E : Type u} [NontriviallyNormedField E] [CompleteSpace E] [IsUltrametr
 
 include hS
 
+omit [IsUltrametricDist E] in
 lemma isClosed_and_isIntegral_subfieldAdjoin (hz : ∀ m, @IsIntegral E H _ _ S.toAlgebra (z m)) :
     IsClosed (subfieldAdjoin S z : Set H) ∧ ∀ y ∈ subfieldAdjoin S z, @IsIntegral E H _ _ S.toAlgebra y := by
   letI : Algebra E H := S.toAlgebra
@@ -38,6 +39,7 @@ lemma isClosed_and_isIntegral_subfieldAdjoin (hz : ∀ m, @IsIntegral E H _ _ S.
   · have := (Algebra.IsAlgebraic.isAlgebraic (R := E) (⟨y, hy⟩ : K)).isIntegral
     exact this.map (IsScalarTower.toAlgHom E K H)
 
+omit [IsUltrametricDist H] in
 lemma exists_isometric_lift_subfieldAdjoin {Q : Type u} [NormedField Q] [IsAlgClosed Q] (ξ : E →+* Q) (hξ : ∀ x, ‖ξ x‖ = ‖x‖)
     (hz : ∀ m, @IsIntegral E H _ _ S.toAlgebra (z m)) :
     ∃ σ : subfieldAdjoin S z →+* Q, (∀ y, ‖σ y‖ = ‖(y : H)‖) ∧

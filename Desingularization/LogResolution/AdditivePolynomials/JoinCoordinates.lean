@@ -10,6 +10,7 @@ section
 variable {k P : Type u} [Field k] [NormedField P] [Algebra k P] [IsUltrametricDist P] [CompleteSpace P]
   {σ : Type} [LinearOrder σ] [Finite σ]
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma continuous_of_norm_map_eq (g : P ≃ₐ[k] P) (hg : ∀ x, ‖g x‖ = ‖x‖) : Continuous g :=
   (AddMonoidHomClass.isometry_of_norm g hg).continuous
 
@@ -56,15 +57,18 @@ lemma evalTsum_baseToAll (hj : j ≤ n) (b : Fin n → P) (f : Desingularization
 noncomputable def joinCoords (hj : j ≤ n) (y : Fin j → P) (w : Desingularization.NonarchimedeanAnalysis.FrameIndex n j → P) : Fin n → P :=
   fun i => if h : (i : ℕ) < j then y ⟨i, h⟩ else w ⟨i, not_lt.1 h⟩
 
+omit [NormedField P] in
 lemma joinCoords_castLE (hj : j ≤ n) (y : Fin j → P) (w : Desingularization.NonarchimedeanAnalysis.FrameIndex n j → P) (m : Fin j) :
     joinCoords hj y w (Fin.castLE hj m) = y m := by
   simp [joinCoords, m.2]
 
+omit [NormedField P] in
 lemma joinCoords_val (hj : j ≤ n) (y : Fin j → P) (w : Desingularization.NonarchimedeanAnalysis.FrameIndex n j → P) (v : Desingularization.NonarchimedeanAnalysis.FrameIndex n j) :
     joinCoords hj y w v.1 = w v := by
   have : ¬ ((v.1 : ℕ) < j) := not_lt.2 v.2
   simp [joinCoords, this]
 
+omit [NormedField P] in
 lemma joinCoords_self (hj : j ≤ n) (c : Fin n → P) :
     joinCoords hj (fun m => c (Fin.castLE hj m)) (fun v => c v.1) = c := by
   funext i

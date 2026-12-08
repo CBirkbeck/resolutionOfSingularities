@@ -23,7 +23,7 @@ theorem relativeAlgebraicClosure_mono {C : Type u} [NormedField C] [NormedAlgebr
   rw [mem_relativeAlgebraicClosure_iff, isAlgebraic_iff_isAlgebraic_toSubfield] at hx ⊢
   exact isAlgebraic_of_subfield_le (fun y hy => h hy) hx
 
-omit [CompleteSpace M] [IsAlgClosed M] in
+omit [CompleteSpace M] [IsAlgClosed M] [IsUltrametricDist M] in
 theorem mem_adjoin_of_mem_intermediateField {C : Type u} [NormedField C] [NormedAlgebra C M] (C₁ : IntermediateField C M)
     (T : Set M) {y : M} (hy : y ∈ C₁) :
     y ∈ IntermediateField.adjoin C₁ T :=
@@ -63,6 +63,7 @@ def inclusionOfSubset {C : Type u} [NormedField C] [NormedAlgebra C M] (C₁ : I
       rw [IsScalarTower.algebraMap_apply C C₁ E]
       rfl) }
 
+omit [CompleteSpace M] [IsAlgClosed M] in
 theorem tensorSpectrumConnected_of_subset_tower (hAm : Desingularization.NonarchimedeanAnalysis.AmalgamationProperty.{u}) {C : Type u} [NormedField C] [NormedAlgebra C M]
     (C₁ : IntermediateField C M) (K : IntermediateField C M) (E : IntermediateField C₁ M)
     (h : ∀ x ∈ K, x ∈ E) (hE : letI := normedAlgebraIntermediateFieldTower C₁ E; TensorSpectrumConnected C E) : TensorSpectrumConnected C K := by

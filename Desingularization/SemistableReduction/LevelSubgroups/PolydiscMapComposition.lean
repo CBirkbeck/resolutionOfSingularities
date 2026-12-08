@@ -61,6 +61,7 @@ theorem jac_cmp_of_isBdd {ρ : ℝ} {τ : Fin j → Desingularization.Nonarchime
   show _ = Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.substAlgHom hτ hρ0 hρ1 M0.det
   rw [AlgHom.map_det]; rfl
 
+omit [CompleteSpace P] in
 lemma isBdd_jac {σ' : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hσ : ∀ a, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (σ' a)) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian σ') := by
   unfold Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian; rw [Matrix.det_apply]
   exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sum _ _ fun s _ => by
@@ -72,10 +73,12 @@ end
 
 section
 variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P]
+omit [IsUltrametricDist P] in
 lemma isInt_X (m : Fin j) : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (X m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := fun I => by
   classical
   rw [coeff_X]; split_ifs <;> simp
 
+omit [IsUltrametricDist P] in
 lemma isInt_C_of_norm_le_one {c : P} (hc : ‖c‖ ≤ 1) : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (C c : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := fun I => by
   classical
   rw [coeff_C]; split_ifs
@@ -86,6 +89,7 @@ lemma isInt_sub {f g : Desingularization.NonarchimedeanAnalysis.Polydisc.Polydis
   rw [map_sub, sub_eq_add_neg]
   exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le (hf I) (by rw [norm_neg]; exact hg I))
 
+omit [IsUltrametricDist P] in
 lemma fil_one_one_of_constantCoeff_eq_zero {h : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hh : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs h) (h0 : constantCoeff h = 0) {ρ : ℝ} (hρ0 : 0 ≤ ρ) :
     Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsCoeffBoundedPow ρ 1 1 h := fun J => by
   by_cases hJ : J = 0

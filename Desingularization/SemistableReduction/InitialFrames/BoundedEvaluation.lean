@@ -43,26 +43,33 @@ noncomputable def constHom : Q →+* O :=
 noncomputable def constEmbedding : Q →+* H := ζ.comp (constHom hO)
 
 include hζ in
+omit [IsUltrametricDist Q] [CompleteSpace Q] [IsUltrametricDist H] [CompleteSpace H] in
 lemma norm_constEmbedding (a : Q) : ‖constEmbedding hO ζ a‖ = ‖a‖ := by
   rw [constEmbedding, RingHom.comp_apply, hζ]; exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_C a
 
 include hζ in
+omit [IsUltrametricDist Q] [CompleteSpace Q] [IsUltrametricDist H] [CompleteSpace H] in
 lemma norm_evalBounded (f : MvPowerSeries (Fin m) Q) (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) : ‖evalBounded hO ζ f hf‖ = Desingularization.NonarchimedeanAnalysis.supNorm f := hζ _
 
+omit [CompleteSpace Q] [IsUltrametricDist H] [CompleteSpace H] in
 lemma evalBounded_add {f g : MvPowerSeries (Fin m) Q} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (hg : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g) :
     evalBounded hO ζ (f + g) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_add hf hg) = evalBounded hO ζ f hf + evalBounded hO ζ g hg := by
   rw [evalBounded, evalBounded, evalBounded, ← map_add]; rfl
 
+omit [CompleteSpace Q] [IsUltrametricDist H] [CompleteSpace H] in
 lemma evalBounded_sub {f g : MvPowerSeries (Fin m) Q} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (hg : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g) :
     evalBounded hO ζ (f - g) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sub hf hg) = evalBounded hO ζ f hf - evalBounded hO ζ g hg := by
   rw [evalBounded, evalBounded, evalBounded, ← map_sub]; rfl
 
+omit [CompleteSpace Q] [IsUltrametricDist H] [CompleteSpace H] in
 lemma evalBounded_mul {f g : MvPowerSeries (Fin m) Q} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (hg : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g) :
     evalBounded hO ζ (f * g) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_mul hf hg) = evalBounded hO ζ f hf * evalBounded hO ζ g hg := by
   rw [evalBounded, evalBounded, evalBounded, ← map_mul]; rfl
 
+omit [IsUltrametricDist Q] [CompleteSpace Q] [IsUltrametricDist H] [CompleteSpace H] in
 lemma evalBounded_C (a : Q) : evalBounded hO ζ (MvPowerSeries.C a) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_C a) = constEmbedding hO ζ a := rfl
 
+omit [IsUltrametricDist Q] [CompleteSpace Q] [IsUltrametricDist H] [CompleteSpace H] in
 lemma evalBounded_congr {f g : MvPowerSeries (Fin m) Q} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (h : f = g) :
     evalBounded hO ζ f hf = evalBounded hO ζ g (h ▸ hf) := by subst h; rfl
 

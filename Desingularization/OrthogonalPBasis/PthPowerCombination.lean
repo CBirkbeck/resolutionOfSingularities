@@ -25,6 +25,7 @@ lemma isPthPowerCombination_neg {u : Fin n → E} {x : E} (hx : IsPthPowerCombin
 lemma isPthPowerCombination_basisMonomial_mul_pow (u : Fin n → E) (K : Fin n → Fin p) (c : E) : IsPthPowerCombination (p := p) u (basisMonomial u K * c ^ p) :=
   ⟨Pi.single K c, (sum_single_basisMonomial K c).symm⟩
 
+omit [CharP E p] in
 lemma isPthPowerCombination_zero (u : Fin n → E) : IsPthPowerCombination (p := p) u 0 := ⟨0, by simp [zero_pow hp.out.ne_zero]⟩
 
 lemma isPthPowerCombination_sum (u : Fin n → E) {ι : Type*} (s : Finset ι) (x : ι → E)
@@ -68,6 +69,7 @@ end
 section
 variable {n p : ℕ} [hp : Fact p.Prime] {E : Type u} [NormedField E] [IsUltrametricDist E] [CharP E p]
 
+omit [CharP E p] in
 lemma norm_add_pow_le {r : ℝ} {w w' : E} (h : ‖w‖ ^ p ≤ r) (h' : ‖w'‖ ^ p ≤ r) : ‖w + w'‖ ^ p ≤ r := by
   refine (pow_le_pow_left₀ (norm_nonneg _) (IsUltrametricDist.norm_add_le_max w w') p).trans ?_
   rcases le_total ‖w‖ ‖w'‖ with h1 | h1
@@ -83,10 +85,12 @@ lemma norm_sum_pow_le {r : ℝ} (hr : 0 ≤ r) {ι : Type*} (s : Finset ι) (w :
     rw [Finset.sum_insert ha]
     exact norm_add_pow_le (h a (Finset.mem_insert_self a s)) (ih fun i hi => h i (Finset.mem_insert_of_mem hi))
 
+omit [IsUltrametricDist E] [CharP E p] in
 lemma norm_mul_pow_le {r : ℝ} {c w : E} (hc : ‖c‖ ≤ 1) (h : ‖w‖ ^ p ≤ r) : ‖c * w‖ ^ p ≤ r := by
   rw [norm_mul, mul_pow]
   exact le_trans (mul_le_of_le_one_left (by positivity) (pow_le_one₀ (norm_nonneg _) hc)) h
 
+omit [IsUltrametricDist E] in
 lemma natCast_pow_char_eq_self (k : ℕ) : (k : E) ^ p = k := by
   have := map_natCast (frobenius E p) k
   rwa [frobenius_def] at this
@@ -118,8 +122,10 @@ end
 section
 variable {n p : ℕ} [hp : Fact p.Prime] {E : Type u} [NormedField E] [IsUltrametricDist E] [CharP E p]
 
+omit [IsUltrametricDist E] [CharP E p] in
 lemma binomialChangeOfBasisCoeff_self (y : Fin n → E) (J : Fin n → Fin p) : binomialChangeOfBasisCoeff y J J = 1 := by simp [binomialChangeOfBasisCoeff]
 
+omit [CharP E p] in
 lemma norm_binomialChangeOfBasisCoeff_le_one (y : Fin n → E) (hy : ∀ m, ‖y m‖ ≤ 1) (I J : Fin n → Fin p) : ‖binomialChangeOfBasisCoeff y I J‖ ≤ 1 := by
   unfold binomialChangeOfBasisCoeff
   rw [norm_prod]
@@ -128,6 +134,7 @@ lemma norm_binomialChangeOfBasisCoeff_le_one (y : Fin n → E) (hy : ∀ m, ‖y
   exact mul_le_one₀ (IsUltrametricDist.norm_natCast_le_one E _) (by positivity)
     (pow_le_one₀ (norm_nonneg _) (hy m))
 
+omit [IsUltrametricDist E] [CharP E p] in
 lemma le_of_binomialChangeOfBasisCoeff_ne_zero {y : Fin n → E} {I J : Fin n → Fin p} (h : binomialChangeOfBasisCoeff y I J ≠ 0) (m : Fin n) :
     (J m : ℕ) ≤ I m := by
   by_contra hlt

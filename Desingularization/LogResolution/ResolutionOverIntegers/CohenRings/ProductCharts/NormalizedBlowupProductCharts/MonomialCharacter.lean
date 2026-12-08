@@ -45,6 +45,7 @@ variable [IsDomain O]
 
 def IsOneUnit (x : FractionRing O) : Prop := fractionNorm Vp (x - 1) < 1
 
+omit [IsDomain O] in
 theorem IsOneUnit.fractionNorm_eq_one {x : FractionRing O} (h : IsOneUnit Vp x) : fractionNorm Vp x = 1 := by
   rw [← fractionNorm_one Vp]
   apply fractionNorm_eq_of_sub_lt

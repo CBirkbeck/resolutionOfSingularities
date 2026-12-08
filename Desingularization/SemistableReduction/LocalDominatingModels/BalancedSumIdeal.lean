@@ -7,6 +7,7 @@ universe u
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 variable {A : LocalizedFrame k} {s W' g₁ g₂ : Desingularization.LogRegularModels.IdealSheaf k A.K} {ν : ℕ} {D : ℕ → Desingularization.LogRegularModels.IdealSheaf k A.K} {d : ℕ → ℕ}
 
+omit [Desingularization.PerfectBaseField k] in
 lemma idealNorm_pos (C : NormCalculus k) {J : Desingularization.LogRegularModels.IdealSheaf k A.K} (hs : A.IsStable s) (hJ : A.IsStable J) {x : A.Point} (hx : x ∈ A.F.tube A.space)
     (hG : IsLogRegularAtCenterOnBlowup A.F s x) : 0 < A.idealNorm J x :=
   ((C.num A.K A.j A.F s J hs.1 hJ.1 x hx).2 hG).2.1

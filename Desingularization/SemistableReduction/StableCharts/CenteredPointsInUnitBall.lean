@@ -48,6 +48,7 @@ theorem inUnitBallOf_trans {π π' π'' : B →ₐ[k] Ω} (h : InUnitBallOf x π
 
 end
 
+omit [IsUltrametricDist Ω] in
 theorem apply_ne_zero_of_inv_mem {B : Subalgebra k Ω} (π : B →ₐ[k] Ω) (e : B) (hi : (e : Ω)⁻¹ ∈ B) (he : (e : Ω) ≠ 0) :
     π e ≠ 0 := by
   have hm : e * ⟨_, hi⟩ = 1 := Subtype.ext (by simp [he])

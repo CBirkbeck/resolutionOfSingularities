@@ -13,6 +13,7 @@ namespace AdjoinTupleMonomialization
 variable {k Ω : Type u} [Field k] [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω] [CompleteSpace Ω]
   [IsAlgClosed Ω] [Desingularization.PerfectBaseField k]
 
+omit [NormedField Ω] [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem coe_image_univ_eq_range [DecidableEq Ω] {N : ℕ} (b : Fin N → Ω) : ((Finset.univ.image b : Finset Ω) : Set Ω) = Set.range b := by
   simp
 

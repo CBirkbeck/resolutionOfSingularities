@@ -7,6 +7,7 @@ open Desingularization.SemistableReduction.AlgClosedValuedFields Desingularizati
 section
 variable {E : Type*} [NormedField E] [IsUltrametricDist E]
 
+omit [IsUltrametricDist E] in
 lemma map_mem_topologicalClosure_subfieldClosure (e : E ≃+* E) (hiso : ∀ x, ‖e x‖ = ‖x‖) (R : Subring E) (heR : ∀ x ∈ R, e x ∈ R)
     (x : E) (hx : x ∈ (Subfield.closure (R : Set E)).topologicalClosure) :
     e x ∈ (Subfield.closure (R : Set E)).topologicalClosure := by

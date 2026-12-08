@@ -17,10 +17,12 @@ def IsOrthonormal (N : (Fin j → P) → ℝ) {k : ℕ} (ω : Fin k → Fin j �
 
 variable {N : (Fin j → P) → ℝ}
 
+omit [IsUltrametricDist P] in
 lemma IsUltrametricNorm.map_zero (hN : IsUltrametricNorm N) : N 0 = 0 := by
   have := hN.smul 0 0
   rwa [zero_smul, norm_zero, zero_mul] at this
 
+omit [IsUltrametricDist P] in
 lemma IsUltrametricNorm.map_neg (hN : IsUltrametricNorm N) (x : Fin j → P) : N (-x) = N x := by
   have := hN.smul (-1) x
   rwa [neg_one_smul, norm_neg, norm_one, one_mul] at this
@@ -33,6 +35,7 @@ lemma IsUltrametricNorm.nonneg (hN : IsUltrametricNorm N) (x : Fin j → P) : 0 
 lemma IsUltrametricNorm.map_sub_le_max (hN : IsUltrametricNorm N) (x y : Fin j → P) : N (x - y) ≤ max (N x) (N y) := by
   rw [sub_eq_add_neg, ← hN.map_neg y]; exact hN.add _ _
 
+omit [IsUltrametricDist P] in
 lemma sum_sub_smul_eq_sum_sub_sum {k : ℕ} (ω : Fin k → Fin j → P) (c c' : Fin k → P) :
     ∑ i, (c i - c' i) • ω i = ∑ i, c i • ω i - ∑ i, c' i • ω i := by
   rw [← Finset.sum_sub_distrib]; simp only [sub_smul]
@@ -73,6 +76,7 @@ lemma exists_best_approximation_of_isOrthonormal (hN : IsUltrametricNorm N) (hsp
   refine (hN.map_sub_le_max _ _).trans (max_le le_rfl ?_)
   rw [hω]; exact h1
 
+omit [IsUltrametricDist P] in
 lemma norm_eq_max_norm_init_norm_last {k : ℕ} (c : Fin (k + 1) → P) :
     ‖c‖ = max ‖(Fin.init c : Fin k → P)‖ ‖c (Fin.last k)‖ := by
   apply le_antisymm

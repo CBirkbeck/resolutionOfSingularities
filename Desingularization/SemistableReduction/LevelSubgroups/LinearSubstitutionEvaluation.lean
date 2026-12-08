@@ -42,6 +42,7 @@ lemma aeval_linearSubst {M m : ℕ} (Θ : Matrix (Fin m) (Fin m) R) (x : Fin m �
   refine congrArg (fun f => aeval f P) (funext fun a => ?_)
   simp [map_sum, algebraMap_eq]
 
+omit [Module κ R] in
 lemma aeval_linearSubst_map_map {M m : ℕ} (φ₂ : κ →+* R) (g : Matrix (Fin M) (Fin M) R)
     (y : Fin m → MvPolynomial (Fin M) κ) (Q : MvPolynomial (Fin m) κ) :
     aeval (fun i => linearSubst g (map φ₂ (y i))) (map φ₂ Q) = linearSubst g (map φ₂ (aeval y Q)) := by

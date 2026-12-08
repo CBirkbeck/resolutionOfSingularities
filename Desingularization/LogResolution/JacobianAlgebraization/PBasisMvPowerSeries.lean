@@ -32,17 +32,22 @@ section
 variable {ι σ : Type} [Fintype ι] [DecidableEq ι] [Fintype σ] [DecidableEq σ]
 
 noncomputable def exponent (J : σ → Fin p) : σ →₀ ℕ := Finsupp.equivFunOnFinite.symm fun i => (J i : ℕ)
+omit [DecidableEq σ] in
 @[simp] theorem exponent_apply (J : σ → Fin p) (i : σ) : exponent J i = J i := rfl
 noncomputable def exponentMod (e : σ →₀ ℕ) : σ → Fin p := fun i => ⟨e i % p, Nat.mod_lt _ hp.out.pos⟩
 noncomputable def exponentDiv (p : ℕ) (e : σ →₀ ℕ) : σ →₀ ℕ := Finsupp.equivFunOnFinite.symm fun i => e i / p
+omit [DecidableEq σ] in
 theorem exponent_exponentMod_add_smul_exponentDiv (e : σ →₀ ℕ) : e = exponent (exponentMod (p := p) e) + p • exponentDiv p e := by
   ext i; simp [exponentMod, exponentDiv, Nat.mod_add_div]
+omit [DecidableEq σ] in
 theorem exponentMod_exponent_add_smul (J : σ → Fin p) (d : σ →₀ ℕ) : exponentMod (p := p) (exponent J + p • d) = J := by
   funext i; ext; simp [exponentMod, Nat.mod_eq_of_lt (J i).2]
+omit [DecidableEq σ] in
 theorem exponentDiv_exponent_add_smul (J : σ → Fin p) (d : σ →₀ ℕ) : exponentDiv p (exponent J + p • d) = d := by
   ext i; simp [exponentDiv, Nat.add_mul_div_left _ _ hp.out.pos, Nat.div_eq_of_lt (J i).2]
 
 open MvPowerSeries in
+omit [CharP A p] in
 theorem pMonomial_mvPowerSeries_eq_monomial (t : ι → A) (K : ι ⊕ σ → Fin p) :
     pMonomial p (Sum.elim (fun i => (C (t i) : MvPowerSeries σ A)) X) K =
       monomial (exponent fun j => K (Sum.inr j)) (pMonomial p t fun i => K (Sum.inl i)) := by

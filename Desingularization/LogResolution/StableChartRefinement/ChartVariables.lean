@@ -35,6 +35,7 @@ theorem norm_variables_lt_one (Z : GaussExtension Y) (i : Fin (Z.m + 1)) : ‖al
     rw [← coe_nnNorm, h]
     exact_mod_cast (Z.r_mem j).2
 
+omit [IsUltrametricDist Ω] in
 theorem comp_inclusion_comp_inclusion {A B C : Subalgebra k Ω} (h₁ : A ≤ B) (h₂ : B ≤ C) (π : C →ₐ[k] Ω) :
     (π.comp (Subalgebra.inclusion h₂)).comp (Subalgebra.inclusion h₁) = π.comp (Subalgebra.inclusion (h₁.trans h₂)) :=
   AlgHom.ext fun x => by

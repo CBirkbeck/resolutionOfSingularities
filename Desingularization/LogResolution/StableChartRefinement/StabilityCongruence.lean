@@ -36,6 +36,7 @@ theorem isStableAt_congr {K : IntermediateField k Ω} (C : ValuationChart (normV
 
 end
 
+omit [IsUltrametricDist Ω] in
 theorem mem_adjoinTuple (K : IntermediateField k Ω) {N : ℕ} (a : Fin N → Ω) (i : Fin N) : a i ∈ adjoinTuple K a :=
   (le_sup_right : adjoin k (Set.range a) ≤ adjoinTuple K a) (subset_adjoin k _ ⟨i, rfl⟩)
 

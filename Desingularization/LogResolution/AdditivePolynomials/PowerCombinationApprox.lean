@@ -51,6 +51,7 @@ lemma isPowerCombinationApprox_of_mem (K' : Subfield P) (C : Subring P) {r : ℕ
   exact isPowerCombinationApprox_add (isPowerCombinationApprox_of_norm_le hxF) (isPowerCombinationApprox_sum hε.le _ _ fun K _ =>
     isPowerCombinationApprox_mul_monomialEval K' C a haff u hopb A hCA z hε.le hgen (c K) (hc K).1 ((hc K).2.trans hx1) K)
 
+omit [CompleteSpace P] in
 lemma isPowerCombinationApprox_of_mem_closureLocalization (C : Subring P) (f : C) (hf1 : ‖(f : P)‖ = 1) (hf : (f : P) ≠ 0) {s : ℕ}
     (z : Fin s → P) {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1)
     (happ : ∀ x ∈ C, ‖x‖ ≤ 1 → IsPowerCombinationApprox p (closureLocalization C f hf) z ε x)

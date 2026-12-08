@@ -24,6 +24,7 @@ def coarseGrading (k : ι') : AddSubgroup A where
 
 variable {𝒜 f}
 
+omit [DecidableEq ι'] in
 theorem mem_coarseGrading_of_mem {i : ι} {x : A} (h : x ∈ 𝒜 i) : x ∈ coarseGrading 𝒜 f (f i) := by
   intro i' hi'
   have : i ≠ i' := fun e => hi' (e ▸ rfl)

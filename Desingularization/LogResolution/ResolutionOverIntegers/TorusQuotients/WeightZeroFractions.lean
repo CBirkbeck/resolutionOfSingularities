@@ -55,6 +55,7 @@ theorem weightZeroInBase_of_adjoin_transcendental {j : ℕ} (G : TorusGrading k 
 noncomputable def evalAt (C : Subalgebra k K) (T : K') : Polynomial C →+* K' :=
   Polynomial.eval₂RingHom ((algebraMap K K').comp (algebraMap C K)) T
 
+omit [FaithfulSMul k K'] in
 theorem exists_evalAt_eq_of_mem_adjoin (C : Subalgebra k K) (T : K') {z : K'}
     (hz : z ∈ Algebra.adjoin k ((algebraMap K K') '' (C : Set K) ∪ {T})) : ∃ p : Polynomial C, z = evalAt C T p := by
   induction hz using Algebra.adjoin_induction with
@@ -70,6 +71,7 @@ theorem exists_evalAt_eq_of_mem_adjoin (C : Subalgebra k K) (T : K') {z : K'}
   | mul x y _ _ hx hy =>
     obtain ⟨p, rfl⟩ := hx; obtain ⟨q, rfl⟩ := hy; exact ⟨p * q, (map_mul _ _ _).symm⟩
 
+omit [Algebra k K'] [FaithfulSMul k K'] [IsScalarTower k K K'] in
 theorem mem_fractionSubalgebra_of_evalAt_div (C : Subalgebra k K) {T : K'} (hT : Transcendental K T) {x : K} (p q : Polynomial C)
     (hq : evalAt C T q ≠ 0) (h : algebraMap K K' x = evalAt C T p / evalAt C T q) : x ∈ FractionSubalgebraValuation.fractionSubalgebra C := by
   classical

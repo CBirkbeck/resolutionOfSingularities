@@ -18,6 +18,7 @@ lemma norm_sum_lt_of_forall_lt {ι : Type*} [Fintype ι] [Nonempty ι] (t : ι �
   obtain ⟨i, -, hi⟩ := IsUltrametricDist.exists_norm_finsetSum_le (Finset.univ : Finset ι) t
   exact hi.trans_lt (h i)
 
+omit [IsUltrametricDist P] in
 lemma norm_basisMonomial_le_one {s N : ℕ} (z : Fin s → P) (hz : ∀ i, ‖z i‖ ≤ 1) (I : Fin s → Fin N) :
     ‖basisMonomial z I‖ ≤ 1 := by
   rw [basisMonomial, norm_prod]

@@ -9,6 +9,7 @@ universe u
 
 variable {p : ℕ} [Fact p.Prime]
 
+omit [Fact (Nat.Prime p)] in
 theorem exists_quotient_lift_of_isAdicComplete {Λ K : Type u} [CommRing Λ] [Field K] [Algebra Λ K] {π : IdealSheaf Λ K} {U : PointSpace Λ K}
     (c : ZariskiChart p π U) {B : Type u} [CommRing B] (π' : B) [IsAdicComplete (Ideal.span {π'}) B]
     (g : c.A →+* B) (hπ : g (∏ i, c.xA i ^ c.C.α i) = π') :

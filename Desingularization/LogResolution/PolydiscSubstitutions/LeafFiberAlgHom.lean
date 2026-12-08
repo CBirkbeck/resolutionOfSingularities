@@ -21,6 +21,7 @@ noncomputable def leafSubst (hj : j + 1 ≤ n) (u : Fin (j + 1) → PowerSeries 
     Fin n → MvPowerSeries (Fin (n - j)) P :=
   fun m => if h : (m : ℕ) < j + 1 then toMvPowerSeriesAt (leafCoord hj) (u ⟨m, h⟩) else X ⟨m - j, by omega⟩
 
+omit [IsUltrametricDist P] in
 lemma constantCoeff_leafSubst (hj : j + 1 ≤ n) {u : Fin (j + 1) → PowerSeries P}
     (hu : ∀ m, PowerSeries.constantCoeff (u m) = 0) (m : Fin n) : constantCoeff (leafSubst hj u m) = 0 := by
   unfold leafSubst; split_ifs
@@ -33,6 +34,7 @@ lemma coeffNormLeOne_leafSubst (hj : j + 1 ≤ n) {u : Fin (j + 1) → PowerSeri
   · exact coeffNormLeOne_subst (fun _ => constantCoeff_X _) (fun _ => coeffNormLeOne_X _) (hu _)
   · exact coeffNormLeOne_X _
 
+omit [IsUltrametricDist P] in
 lemma subst_toMvPowerSeriesAt {N : ℕ} (z : Fin N) {α : Type} [Finite α] {v : α → PowerSeries P}
     (hv : ∀ l, PowerSeries.constantCoeff (v l) = 0) (g : MvPowerSeries α P) :
     subst (fun l => toMvPowerSeriesAt z (v l)) g = toMvPowerSeriesAt z (subst v g) := by

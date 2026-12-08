@@ -8,6 +8,7 @@ universe u
 
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem idealNorm_eq_of_integralClosureIdeal_eq (hL : Cubes.LocalAlgebraInputs k) {K : Type u} [Field K] [Algebra k K] {W : Desingularization.LogRegularModels.Model k K} (hW : Desingularization.LogRegularModels.IsNormalVariety W)
     {I J : Desingularization.LogRegularModels.IdealSheaf k K} (hI : Desingularization.LogRegularModels.IsCoherentIdeal W I) (hJ : Desingularization.LogRegularModels.IsCoherentIdeal W J) (h : ∀ R ∈ W, Desingularization.LogRegularModels.integralClosureIdeal R (I R) = Desingularization.LogRegularModels.integralClosureIdeal R (J R)) (w : Desingularization.LogRegularModels.SeminormPoint k K)
     (hw : ∃ R ∈ W, w.HasCenter R) : Desingularization.LogRegularModels.idealNorm W I w = Desingularization.LogRegularModels.idealNorm W J w := by
@@ -30,6 +31,7 @@ theorem modelBoundsTaylorNorm_iff_of_integralClosureIdeal_eq (hL : Cubes.LocalAl
   rw [(hC.num A.K A.j A.F s I hs hI w hw).1, (hC.num A.K A.j A.F s J hs hJ w hw).1, e2]
   rw [e1]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isAdmissibleIdeal_principalIdeal_monomial (hF : Cubes.CubeTorusBallProperties k) (hC : Cubes.NormCalculus k) {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {ι : Type} [Fintype ι]
     {v : ι → B.K} {N : ι → ℕ} (hc : IsCube A B i v N) (d : ι → ℕ) : B.F.IsAdmissibleIdeal B.space (principalIdeal (monomial v d)) := by
   have hc0 := isCube_extendedFrame hc

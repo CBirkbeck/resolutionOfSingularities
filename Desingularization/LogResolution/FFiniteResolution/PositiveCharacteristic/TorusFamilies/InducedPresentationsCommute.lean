@@ -25,6 +25,7 @@ end InducedPresentationsCommute
 
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem inducedPresentationsCommute (hA : PowerSeriesMapProperties k) (hB : PowerSeriesHomExtensionLaws k) : InducedPresentationsCommute k := by
   intro K K' _ _ _ _ i ι _ v N R R' p q p' q' hQ hR hC hp hq
   rcases p' with ⟨Np, τp, _, _, _, _⟩

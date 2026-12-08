@@ -8,6 +8,7 @@ universe u
 section
 variable {k : Type u} [Field k] {ι : Type} [Fintype ι] [DecidableEq ι]
 
+omit [Fintype ι] [DecidableEq ι] in
 theorem isUnit_one_add_X (i : ι) : IsUnit (1 + X i : MvPowerSeries ι k) := by
   rw [MvPowerSeries.isUnit_iff_constantCoeff]; simp
 

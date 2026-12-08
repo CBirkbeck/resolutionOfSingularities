@@ -9,6 +9,7 @@ section
 variable {k K : Type u} [Field k] [Field K] [Algebra k K] {v : Valuation K ℝ≥0}
 variable {F : Type u} [NormedField F] [IsUltrametricDist F] [CompleteSpace F] [IsAlgClosed F] [Algebra k F]
 
+omit [IsUltrametricDist F] [CompleteSpace F] [IsAlgClosed F] in
 theorem eval₂_restrictPoint_map_inclusion (P : K →ₐ[k] F) {R : Subring K} (hR : R ≤ v.integer) {M M' : ℕ}
     (LoA : MvPolynomial (Fin M') (MvPolynomial (Fin M) R))
     (z : Fin M → F) (z' : Fin M' → F) :

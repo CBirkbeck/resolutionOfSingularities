@@ -18,6 +18,7 @@ variable {k K' K'' : Type u} [CommRing k] [Field K'] [Algebra k K'] [FaithfulSMu
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 variable {V : PerfectCompleteValuation p O} {mtΛ : ℕ} {tΛ : Fin mtΛ → k}
 
+omit [FaithfulSMul k K'] [FaithfulSMul k K''] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.CubeExtensionSubalgebra.evalAtElement_mem_adjoinElement (P : UntiltPoint V k K' tΛ) [IsDomain (UntiltRing V P.ξ)] (T : K'') (g : P.R[X]) : evalAtElement P T g ∈ adjoinElement P.R T :=
   CubeVariety.eval₂_mem_adjoinElement P.R T g
 

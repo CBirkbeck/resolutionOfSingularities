@@ -41,6 +41,7 @@ variable {p}
 section
 variable {Ω : Type u} [Field Ω] [CharP Ω p] {w : Valuation Ω ℝ≥0}
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 private theorem mem_baseField_and_le_one_of_mem_ambientSubring {κ : Subfield Ω} {l : IntermediateField κ Ω} (S : CoordinateChart p w κ l) {x : Ω}
     (hx : x ∈ S.ambientSubring) : x ∈ l ∧ w x ≤ 1 := by
   obtain ⟨y, hy, rfl⟩ := Subalgebra.mem_map.1 hx

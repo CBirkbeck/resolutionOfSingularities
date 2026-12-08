@@ -16,10 +16,12 @@ def HasOrderAtLeast (n : ℕ) (g : MvPowerSeries σ P) : Prop := ∀ J : σ →�
 
 variable {ρ C D : ℝ} {n m : ℕ} {g h : MvPowerSeries σ P}
 
+omit [IsUltrametricDist P] in
 lemma IsCoeffBoundedPow.antitone_exponent (hg : IsCoeffBoundedPow ρ C n g) (hρ0 : 0 ≤ ρ) (hρ1 : ρ ≤ 1) (hC : 0 ≤ C) (hm : m ≤ n) :
     IsCoeffBoundedPow ρ C m g := fun J => (hg J).trans (mul_le_mul_of_nonneg_left
   (pow_le_pow_of_le_one hρ0 hρ1 (by omega)) hC)
 
+omit [IsUltrametricDist P] in
 lemma IsCoeffBoundedPow.mono_const (hg : IsCoeffBoundedPow ρ C n g) (hρ0 : 0 ≤ ρ) (hCD : C ≤ D) : IsCoeffBoundedPow ρ D n g := fun J =>
   (hg J).trans (mul_le_mul_of_nonneg_right hCD (pow_nonneg hρ0 _))
 
@@ -27,6 +29,7 @@ lemma IsCoeffBoundedPow.add (hg : IsCoeffBoundedPow ρ C n g) (hh : IsCoeffBound
   rw [map_add]
   exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le (hg J) (hh J))
 
+omit [IsUltrametricDist P] in
 lemma IsCoeffBoundedPow.neg (hg : IsCoeffBoundedPow ρ C n g) : IsCoeffBoundedPow ρ C n (-g) := fun J => by
   rw [map_neg, norm_neg]
   exact hg J
@@ -60,10 +63,12 @@ lemma IsCoeffBoundedPow.pow [DecidableEq σ] (hg : IsCoeffBoundedPow ρ C n g) (
     rw [pow_succ, pow_succ, Nat.mul_succ]
     exact ih.mul hg hρ0 hρ1 (pow_nonneg hC _) hC
 
+omit [IsUltrametricDist P] in
 lemma isCoeffBoundedPow_exponent_zero_iff : IsCoeffBoundedPow ρ C 0 g ↔ ∀ J, ‖coeff J g‖ ≤ C := by simp [IsCoeffBoundedPow]
 
 lemma isCoeffBoundedPow_exponent_zero_of_norm_coeff_le {A : ℝ} (hb : ∀ J, ‖coeff J g‖ ≤ A) : IsCoeffBoundedPow ρ A 0 g := isCoeffBoundedPow_exponent_zero_iff.2 hb
 
+omit [IsUltrametricDist P] in
 lemma isCoeffBoundedPow_of_hasOrderAtLeast (hb : ∀ J, ‖coeff J g‖ ≤ C) (hs : HasOrderAtLeast n g) (hρ0 : 0 ≤ ρ) : IsCoeffBoundedPow ρ C n g :=
     fun J => by
   by_cases hJ : J.degree < n
@@ -72,6 +77,7 @@ lemma isCoeffBoundedPow_of_hasOrderAtLeast (hb : ∀ J, ‖coeff J g‖ ≤ C) (
   · rw [show n - J.degree = 0 by omega, pow_zero, mul_one]
     exact hb J
 
+omit [IsUltrametricDist P] in
 lemma HasOrderAtLeast.mul_left [DecidableEq σ] (hh : HasOrderAtLeast n h) (g : MvPowerSeries σ P) : HasOrderAtLeast n (g * h) :=
   fun J hJ => by
     rw [coeff_mul]
@@ -80,6 +86,7 @@ lemma HasOrderAtLeast.mul_left [DecidableEq σ] (hh : HasOrderAtLeast n h) (g : 
     have : x.2.degree ≤ J.degree := by rw [← hx', map_add]; omega
     rw [hh x.2 (by omega), mul_zero]
 
+omit [IsUltrametricDist P] in
 lemma eq_zero_of_forall_isCoeffBoundedPow (h : ∀ N, IsCoeffBoundedPow ρ C N g) (hρ0 : 0 ≤ ρ) (hρ1 : ρ < 1) : g = 0 := by
   ext J
   rw [map_zero, ← norm_le_zero_iff]

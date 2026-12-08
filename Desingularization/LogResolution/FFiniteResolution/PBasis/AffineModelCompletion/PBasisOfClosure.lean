@@ -33,6 +33,7 @@ variable {Ω : Type u} [Field Ω] [CharP Ω p] (w : Valuation Ω ℝ≥0) {κ : 
 
 theorem restrict_apply (y : L) : Desingularization.restrict w L y = w (y : Ω) := rfl
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem coe_pMonomial {ι : Type} [Fintype ι] [DecidableEq ι] (t : ι → L) (I : ι → Fin p) :
     ((pMonomial p t I : L) : Ω) = pMonomial p (fun i => (t i : Ω)) I := by
   simp [pMonomial]

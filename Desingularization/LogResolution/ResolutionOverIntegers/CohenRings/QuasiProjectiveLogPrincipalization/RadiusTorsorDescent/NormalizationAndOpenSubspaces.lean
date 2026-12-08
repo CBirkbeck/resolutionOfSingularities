@@ -39,14 +39,18 @@ variable {mm : ℕ} {tt : Fin mm → k}
 def _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.SeparatedNormalizedBlowup.IsSeparated (W : PointSpace k K) : Prop :=
   ∀ R ∈ W, ∀ R' ∈ W, ∀ O : Subalgebra k K, (∀ x : K, x ∈ O ∨ x⁻¹ ∈ O) → Dominates O R → Dominates O R' → R = R'
 
+omit [FaithfulSMul k K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.SeparatedNormalizedBlowup.dominates_refl (R : Subalgebra k K) : Dominates R R := ⟨le_rfl, fun _ h => h⟩
 
+omit [FaithfulSMul k K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.SeparatedNormalizedBlowup.dominates_trans {R R' R'' : Subalgebra k K} (h1 : Dominates R'' R') (h2 : Dominates R' R) : Dominates R'' R :=
   ⟨h2.1.trans h1.1, fun _ h => h1.2 (h2.2 h)⟩
 
+omit [FaithfulSMul k K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.SeparatedNormalizedBlowup.isOpenIn_trans {A B C : PointSpace k K} (hAB : IsOpenSubspace A B) (hBC : IsOpenSubspace B C) : IsOpenSubspace A C :=
   ⟨hAB.1.trans hBC.1, hAB.2⟩
 
+omit [FaithfulSMul k K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.SeparatedNormalizedBlowup.isOpenIn_of_subset {A B C : PointSpace k K} (hAC : IsOpenSubspace A C) (hAB : A ⊆ B) : IsOpenSubspace A B := ⟨hAB, hAC.2⟩
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.SeparatedNormalizedBlowup.mem_normalize_of_mem {C : Subalgebra k K} {x : K} (hx : x ∈ C) : x ∈ Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.normalization C :=

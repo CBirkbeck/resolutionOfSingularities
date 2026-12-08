@@ -11,6 +11,7 @@ theorem torusSplitsHomogeneousCharacters_of_gaussBoundRules (hGaussBoundRules : 
   intro K _ _ j G tor hT
   exact TorusCharacters.exists_torusFamily_of_isTorusPresentation hGaussBoundRules hA hB G tor hT
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem torusPreservesSpanOfWeightBasis_of_powerSeriesLaws (hA : PowerSeriesMapProperties k) (hB : PowerSeriesHomExtensionLaws k) : TorusPreservesSpanOfWeightBasis k := by
   intro K _ _ j r G tor K₀ χ σ _ t x hT hV hK₀ hχ ht
   exact TorusCharacters.expansion_preserves_spanIn_of_forall_preserves hA hB G tor K₀ χ t x hT hV hK₀ hχ ht

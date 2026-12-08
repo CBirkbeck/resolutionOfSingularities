@@ -7,6 +7,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_isBallPresentation_isReparametrization (hBallTranslationProperties : BallTranslationProperties k) {K K' : Type u} [Field K] [Algebra k K] [Field K'] [Algebra k K']
     (i : K →ₐ[k] K') {T : K'} (hv : IsAlgIndepGenerators i ![T]) (π : IdealSheaf k K) {y : Subalgebra k K} (hgood : IsLogRegular π y)
     (hPt : IsPoint y) (hπ : π y ⊆ y) (hne : ∃ f ∈ π y, f ≠ 0) {z : Subalgebra k K'} (hle : y.map i ≤ z) (hT : T ∈ z)
@@ -23,16 +24,20 @@ section
 variable {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {T : B.K} {N : ℕ} {s : IdealSheaf k A.K} {V : BirationalSpace k A.K}
   {C : TorusVarietyWithBoundary k B.K B.j} {c : PresentationChain C C.X} {J' : IdealSheaf k B.K}
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem T_mem_of_mem_space (h : IsBallLocalization A B i T N s V C c J') (hCF : CubeProperties k) {z} (hz : z ∈ C.X) : T ∈ z := by
   obtain ⟨R, hR, -, -, -, -, -, -, hdom⟩ := h.loc.op.1 hz
   exact hdom.1 (((hCF A B i Unit (fun _ => T) (fun _ => N) h.cube).2.2.2.2.2.1 ()).2 R hR).1
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isNormalSeparatedVariety_normalizedBlowup (h : IsBallLocalization A B i T N s V C c J') (hNormalizedBlowupProperties : NormalizedBlowupProperties k) : IsNormalSeparatedVariety (normalizedBlowup A.space s) :=
   (hNormalizedBlowupProperties.var A.F.var h.st.1.1).1
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isOpenIn_self (h : IsBallLocalization A B i T N s V C c J') : IsOpenIn V V :=
   ⟨subset_rfl, fun R hR => let ⟨affineChart, h1, h2, h3⟩ := h.op.2 R hR; ⟨affineChart, h1, h2, h3⟩⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem liesOver_space (h : IsBallLocalization A B i T N s V C c J') : LiesOver V A.space := fun R hR => by
   obtain ⟨R0, hR0, -, -, -, -, -, -, hdom⟩ := h.op.1 hR
   exact ⟨R0, hR0, hdom⟩
@@ -49,6 +54,7 @@ theorem isPoint_and_boundaryIdeal_nontrivial_of_mem (h : IsBallLocalization A B 
   · rw [hT]
     exact Submodule.subset_span hf
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isLocalSubalgebra_of_mem_space (hB : SubalgebraSpecProperties k) (hVar : VarietyProperties k) {z} (hz : z ∈ C.X) : BirationalSubalgebras.IsLocalSubalgebra z := by
   obtain ⟨A1, -, hzA1, -⟩ := hVar.pt C.var hz
   exact isLocalSubalgebra_of_mem_spec hB hzA1

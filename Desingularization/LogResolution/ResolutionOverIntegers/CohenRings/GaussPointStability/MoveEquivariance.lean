@@ -27,6 +27,7 @@ variable {k K' : Type u} [CommRing k] [Field K'] [Algebra k K'] [FaithfulSMul k 
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 variable {V : PerfectCompleteValuation p O} {m : ℕ} {t : Fin m → k}
 
+omit [FaithfulSMul k K'] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.MoveEquivariance.seminorm_one_of_isCenter {P : UntiltPoint V k K' t} {R : Subalgebra k K'} (h : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsCenter P R) : P.seminorm 1 = 1 := by
   have h1 := h.2 1 R.one_mem
   have hu : IsUnitIn R (1 : K') := ⟨R.one_mem, one_ne_zero, by rw [inv_one]; exact R.one_mem⟩

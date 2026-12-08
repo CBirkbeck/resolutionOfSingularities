@@ -10,6 +10,7 @@ variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos 
 
 namespace PullbackIdeals
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStableIdeal_of_isPrincipalAt (L : CommutativeAlgebraHypotheses k) (C : OrderCalculus k) {K : Type u} [Field K] [Algebra k K] {j : ℕ} {F : TorusVarietyWithBoundary k K j}
     (hpp : BoundaryIdealPrincipal F) (c : PresentationChain F F.X) {J : IdealSheaf k K} (hJ : F.IsAdmissibleIdeal F.X J) (hp : ∀ z ∈ F.X, IsPrincipalAt J z) :
     c.IsStableIdeal F.X J := by

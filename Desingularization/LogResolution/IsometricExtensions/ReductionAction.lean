@@ -23,6 +23,7 @@ lemma norm_apply_of_trivialOnGraded {g : P ≃ₐ[k] P} (hG : Desingularization.
     rw [norm_sub_rev] at this
     rcases le_max_iff.1 this with h | h <;> linarith
 
+omit [IsUltrametricDist P] in
 lemma trivialOnGraded_one : Desingularization.NonarchimedeanAnalysis.TrivialOnGraded (1 : P ≃ₐ[k] P) := fun a ha => by simpa using norm_pos_iff.2 ha
 
 lemma trivialOnGraded_mul {g₁ g₂ : P ≃ₐ[k] P} (h₁ : Desingularization.NonarchimedeanAnalysis.TrivialOnGraded g₁) (h₂ : Desingularization.NonarchimedeanAnalysis.TrivialOnGraded g₂) : Desingularization.NonarchimedeanAnalysis.TrivialOnGraded (g₁ * g₂) := by
@@ -81,6 +82,7 @@ lemma coeffNormLeOne_spanAction (hb : ∀ h, Desingularization.NonarchimedeanAna
   rw [coeffNormLeOne_iff_supNorm_le_one (hasBoundedCoeffs_of_mem_spanRange Ψ hb (spanAction_mem_spanRange x)), supNorm_spanAction hb hg hx]
   exact (coeffNormLeOne_iff_supNorm_le_one (hasBoundedCoeffs_of_coeffNormLeOne hxi)).1 hxi
 
+omit [IsUltrametricDist P] in
 lemma supNorm_lt_one_of_forall_norm_coeff_lt_one (hAtt : SupNormAttained Ψ) {x : MvPowerSeries (Fin m) P} (hx : x ∈ spanRange Ψ)
     (h : ∀ I, ‖coeff I x‖ < 1) : Desingularization.NonarchimedeanAnalysis.supNorm x < 1 := by
   obtain ⟨I, hI⟩ := hAtt x hx; rw [← hI]; exact h I

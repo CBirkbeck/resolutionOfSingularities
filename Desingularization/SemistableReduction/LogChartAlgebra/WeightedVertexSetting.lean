@@ -18,6 +18,7 @@ structure IsWeightedVertexSetting (Q : AddSubmonoid (Fin r → ℤ)) (G : Finset
 variable {Q : AddSubmonoid (Fin r → ℤ)} {G : Finset (Fin r → ℤ)} {φ : ι → ((Fin r → ℤ) →+ ℤ)}
   {W : (Fin r → ℤ) →+ ℤ} {N : ℕ} {Γ : Set (Fin r → ℤ)} {j : Fin r → ℤ}
 
+omit [Fintype ι] in
 lemma IsWeightedVertexSetting.nsmul_sub_weight_smul_mem_closureUnionTranslate (h : IsWeightedVertexSetting Q G φ W N Γ j) {a : Fin r → ℤ} (ha : a ∈ Q) :
     (N : ℤ) • a - W a • j ∈ closureUnionTranslate Q Γ j := by
   rw [← h.hG] at ha
@@ -54,10 +55,12 @@ lemma IsWeightedVertexSetting.weight_eq_of_isFace (h : IsWeightedVertexSetting Q
   have : 0 < (W j - N) * W j := mul_pos (by linarith) (by linarith)
   linarith
 
+omit [Fintype ι] in
 lemma IsWeightedVertexSetting.weight_nonneg_of_mem_saturationAddDifferences (h : IsWeightedVertexSetting Q G φ W N Γ j) (hWj : W j = N) {x : Fin r → ℤ} (hx : x ∈ saturationAddDifferences Q Γ j) :
     0 ≤ W x :=
   intHom_nonneg_of_mem_saturationAddDifferences W h.hW (fun g hg => by rw [map_sub, hWj]; linarith [h.hΓN g hg]) hx
 
+omit [Fintype ι] in
 lemma IsWeightedVertexSetting.functional_nonneg_of_mem_saturationAddDifferences (h : IsWeightedVertexSetting Q G φ W N Γ j) {i : ι} (hi : φ i j = 0) {x : Fin r → ℤ}
     (hx : x ∈ saturationAddDifferences Q Γ j) : 0 ≤ φ i x :=
   intHom_nonneg_of_mem_saturationAddDifferences (φ i) (fun a ha => (h.hQ a).1 ha i)

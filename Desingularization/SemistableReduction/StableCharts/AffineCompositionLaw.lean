@@ -33,6 +33,7 @@ theorem single_zero_add_single_one_eq_iff (n e2 a b : ℕ) :
     exact ⟨h0, h1⟩
   · rintro ⟨rfl, rfl⟩; rfl
 
+omit [IsUltrametricDist Ω] in
 theorem groupLawCoeff_zero (c : Ω) (n e2 : ℕ) : groupLawCoeff c 0 n e2 = if n = 0 ∧ e2 = 0 then 1 else 0 := by
   simp only [groupLawCoeff, pow_zero, MvPolynomial.coeff_one]
   have : (0 : Fin 2 →₀ ℕ) = Finsupp.single 0 0 + Finsupp.single 1 0 := by simp
@@ -41,6 +42,7 @@ theorem groupLawCoeff_zero (c : Ω) (n e2 : ℕ) : groupLawCoeff c 0 n e2 = if n
   · rw [ite_eq_left ((single_zero_add_single_one_eq_iff _ _ _ _).2 ⟨h.1.symm, h.2.symm⟩), ite_eq_left h]
   · rw [ite_eq_right (fun h' => h (by have := (single_zero_add_single_one_eq_iff _ _ _ _).1 h'; omega)), ite_eq_right h]
 
+omit [IsUltrametricDist Ω] in
 theorem groupLawCoeff_one (c : Ω) (n e2 : ℕ) : groupLawCoeff c 1 n e2 =
     (if n = 1 ∧ e2 = 0 then 1 else 0) + (if n = 0 ∧ e2 = 1 then 1 else 0) + c * (if n = 1 ∧ e2 = 1 then 1 else 0) := by
   have hX0 : (MvPolynomial.X 0 : MvPolynomial (Fin 2) Ω) = MvPolynomial.monomial (Finsupp.single 0 1 + Finsupp.single 1 0) 1 := by
@@ -65,6 +67,7 @@ theorem groupLawCoeff_one (c : Ω) (n e2 : ℕ) : groupLawCoeff c 1 n e2 =
     · rw [ite_eq_left ⟨h.1.symm, h.2.symm⟩, ite_eq_left h]
     · rw [ite_eq_right (fun h' => h ⟨h'.1.symm, h'.2.symm⟩), ite_eq_right h]
 
+omit [IsUltrametricDist Ω] in
 theorem coeff_C_add_C_mul_X (f ν : K) (n : ℕ) :
     PowerSeries.coeff n (PowerSeries.C f + PowerSeries.C ν * PowerSeries.X) =
       if n = 0 then f else if n = 1 then ν else 0 := by

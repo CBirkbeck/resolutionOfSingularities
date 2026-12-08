@@ -8,11 +8,13 @@ section
 variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] [Field K'] [Algebra k K']
   [FaithfulSMul k K'] [Algebra K K'] [IsScalarTower k K K']
 
+omit [FaithfulSMul k K'] in
 theorem isNormalVariety_of_torsorDescentHypotheses (hV : VarietyProperties k) (hN : NormalizedBlowupProperties k) {j : ℕ} {F : EquivariantBoundaryVariety k K j} {W V' : PointSpace k K} {Nn Dd : IdealSheaf k K} {r : ℕ}
     {T : K'} {F' : EquivariantBoundaryVariety k K' (j + 1)} {Jp : IdealSheaf k K'} (H : TorsorDescentHypotheses F W V' Nn Dd r T F' Jp) : IsNormalVariety V' := by
   obtain ⟨⟨J, hJ0, rfl⟩, hV', hne, -⟩ := H
   exact hV.openVar K V' _ (hN.var F.var hJ0.1).1 hV' hne
 
+omit [FaithfulSMul k K] in
 theorem isNormalVariety_normalizedBlowup_and_isModification (hN : NormalizedBlowupProperties k) {j : ℕ} {F : EquivariantBoundaryVariety k K j} {W V' : PointSpace k K} {Nn Dd : IdealSheaf k K} {r : ℕ}
     {T : K'} {F' : EquivariantBoundaryVariety k K' (j + 1)} {Jp : IdealSheaf k K'} (H : TorsorDescentHypotheses F W V' Nn Dd r T F' Jp) :
     IsNormalVariety (normalizedBlowup F'.X Jp) ∧ IsModification (normalizedBlowup F'.X Jp) F'.X :=

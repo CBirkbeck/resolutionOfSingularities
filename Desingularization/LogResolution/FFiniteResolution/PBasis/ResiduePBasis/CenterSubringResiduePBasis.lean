@@ -13,6 +13,7 @@ variable {Ω : Type u} [Field Ω] (w : Valuation Ω ℝ≥0) {κ : Subfield Ω} 
   [Algebra κ (Desingularization.restrict w L).valuationSubring] [IsScalarTower κ (Desingularization.restrict w L).valuationSubring L]
   (D : Subalgebra κ Ω) (hD : ∀ x ∈ D, x ∈ L ∧ w x ≤ 1)
 
+omit [IsScalarTower ↥κ ↥(restrict w L).valuationSubring ↥L] in
 theorem coe_sum_pMonomial_mul_pow_intermediateField {ι : Type} [Fintype ι] [DecidableEq ι]
     (k1 : IntermediateField κ (ResidueField (Desingularization.restrict w L).valuationSubring)) (u : ι → k1)
     (c : (ι → Fin p) → k1) :
@@ -77,6 +78,7 @@ variable {Ω : Type u} [Field Ω] (w : Valuation Ω ℝ≥0) {κ : Subfield Ω} 
   [Algebra κ (Desingularization.restrict w L).valuationSubring] [IsScalarTower κ (Desingularization.restrict w L).valuationSubring L]
   (D : Subalgebra κ Ω) (hD : ∀ x ∈ D, x ∈ L ∧ w x ≤ 1)
 
+omit [IsScalarTower ↥κ ↥(restrict w L).valuationSubring ↥L] in
 theorem exists_mvPolynomial_valuation_lt_one_of_isAlgebraic (k1 : IntermediateField κ (ResidueField (Desingularization.restrict w L).valuationSubring))
     (hon : ∀ y ∈ k1, ∃ x : centerLocalizationSubring w D, centerLocalizationToResidueField w L D hD x = y)
     (halg : ∀ y : ResidueField (Desingularization.restrict w L).valuationSubring, IsAlgebraic k1 y) (W : Fin 0 → L) :

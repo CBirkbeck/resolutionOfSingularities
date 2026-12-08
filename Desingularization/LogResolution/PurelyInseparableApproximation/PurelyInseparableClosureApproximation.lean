@@ -187,7 +187,7 @@ end
 section
 variable {F : Type u} [NormedField F] [IsUltrametricDist F] {p : ℕ} [Fact p.Prime] [CharP F p]
 
-omit [Fact p.Prime] [CharP F p] in
+omit [Fact p.Prime] [CharP F p] [IsUltrametricDist F] in
 lemma norm_natCast_eq_one_of_ne_zero (p : ℕ) [Fact p.Prime] [CharP F p] {n : ℕ} (hn : (n : F) ≠ 0) :
     ‖(n : F)‖ = 1 := by
   have hp := (Fact.out : p.Prime)

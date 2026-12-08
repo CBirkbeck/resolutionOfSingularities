@@ -10,6 +10,7 @@ open Desingularization.LogResolution.LocalMonomialization
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 variable {L : IntermediateField k Ω} {m : ℕ} {b : Fin m → Ω} {r : Fin m → ℝ≥0}
 
+omit [IsUltrametricDist Ω] in
 theorem charP_ringExpChar [hq : Fact (ringExpChar Ω).Prime] : CharP Ω (ringExpChar Ω) := by
   have h : ExpChar Ω (ringExpChar Ω) := inferInstance
   generalize ringExpChar Ω = q at h hq
@@ -17,6 +18,7 @@ theorem charP_ringExpChar [hq : Fact (ringExpChar Ω).Prime] : CharP Ω (ringExp
   | zero => exact absurd hq.out Nat.not_prime_one
   | prime => assumption
 
+omit [IsUltrametricDist Ω] in
 theorem fact_ringExpChar_prime (p : ℕ) [hp : Fact p.Prime] [CharP Ω p] : Fact (ringExpChar Ω).Prime := by
   rw [ringExpChar.eq Ω p]; exact hp
 
@@ -28,6 +30,7 @@ theorem pSpansWithin_axisRing_coords (A : PowerSeriesFlow L) : PSpansWithin (rin
   simpa [pMonomial] using this
 
 open Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness in
+omit [IsUltrametricDist Ω] in
 theorem exists_eq_sum_pow_of_pSpansWithin {E : IntermediateField k Ω} {S : Subalgebra k Ω} (hS : (S : Set Ω) ⊆ E) {D : ℕ} (t : Fin D → E)
     (h : PSpansWithin (ringExpChar Ω) (S : Set Ω) (fun i => ((t i : E) : Ω))) (f : E) (hf : (f : Ω) ∈ S) :
     ∃ c : (Fin D → Fin (ringExpChar Ω)) → E, (∀ I, ((c I : E) : Ω) ∈ S) ∧

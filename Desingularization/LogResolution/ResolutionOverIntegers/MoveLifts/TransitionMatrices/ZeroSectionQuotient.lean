@@ -24,6 +24,7 @@ noncomputable def evalZeroQuotient (B : BaseChartLift p CB l C) (N : ℕ) :
 noncomputable def zeroSection (G : EtaleDeformationData p B N S₁) : S₁ →+* S ⧸ Ideal.span {C.equation p} :=
   (Ideal.Quotient.mk _).comp ((evalZeroQuotient B N).comp G.r)
 
+omit [Fact (Nat.Prime p)] in
 theorem quotientInverse_eval₂Hom (G : EtaleDeformationData p B N S₁) (y : MvPolynomial (Fin nB) S) :
     G.r (MvPolynomial.eval₂Hom G.ι₁ G.bv y) = Ideal.Quotient.mk _ y := by
   have h := RingHom.congr_fun G.hr y

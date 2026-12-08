@@ -37,6 +37,7 @@ universe u
 variable (Λ : Type u) [CommRing Λ] [IsLocalRing Λ] (p : ℕ) [Fact p.Prime] (κ : Type u) [Field κ] [CharP κ p]
   (red : Λ →+* κ) {e m : ℕ} (s : Fin e → Λ) (t : Fin m → Λ) (φ : Λ →+* Λ)
 
+omit [IsLocalRing Λ] [Fact (Nat.Prime p)] in
 lemma _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.DivisorSlice.isValuationSubalgebra_divisorPoint [IsNoetherianRing Λ] [IsDomain Λ] (hM : ModelProperties Λ) {D : DivisorConstructionData Λ p e t} (P : DivisorPointData D) : IsValuationSubalgebra P.η := by
   have hmod : D.Hp.F.IsBlowupModel D.blowupSpace := hM.isModel_blowup (hM.self D.Hp.F).1 D.q
   have hV : IsNormalVariety D.blowupSpace := (hM.var hmod).1

@@ -10,6 +10,7 @@ variable {κ : Type*} [Field κ] [IsAlgClosed κ] (p : ℕ) [hp : Fact p.Prime] 
 
 noncomputable def sumSkewComp {e : ℕ} (χ Q : Fin e → κ[X]) : κ[X] := ∑ l, additiveComp p (χ l) (Q l)
 
+omit [IsAlgClosed κ] in
 lemma additivePolyEval_sumSkewComp {e : ℕ} (χ Q : Fin e → κ[X]) (t : κ) :
     additivePolyEval p (sumSkewComp p χ Q) t = characterEval p χ (fun l => additivePolyEval p (Q l) t) := by
   simp [sumSkewComp, characterEval, additivePolyEval_sum_left, additivePolyEval_additiveComp]
@@ -36,6 +37,7 @@ lemma coeff_additiveComp (a b : κ[X]) {D d : ℕ} (ha : a.natDegree ≤ D) (hb 
     · rw [coeff_eq_zero_of_natDegree_lt h2, zero_mul]
     · rw [coeff_eq_zero_of_natDegree_lt (by omega : b.natDegree < d), zero_pow pD, mul_zero]
 
+omit [IsAlgClosed κ] in
 lemma natDegree_le_characterDegree {e : ℕ} (χ : Fin e → κ[X]) (l : Fin e) : (χ l).natDegree ≤ characterDegree χ :=
   Finset.le_sup (f := fun i => (χ i).natDegree) (Finset.mem_univ l)
 
@@ -116,6 +118,7 @@ def IsPolynomialParametrization (f : κ → G) (Θ : (Fin e → κ) → G) (P : 
 
 variable {p} {Θ : (Fin e → κ) → G}
 
+omit [IsAlgClosed κ] [CharP κ p] in
 lemma eq_of_forall_additivePolyEval_eq (hΘ : IsAdditiveToMul Θ) (hN : NoPolynomialLineInKer p Θ) {R R' : Fin e → κ[X]}
     (h : ∀ t, Θ (fun l => additivePolyEval p (R l) t) = Θ (fun l => additivePolyEval p (R' l) t)) : R = R' := by
   have := hN (R - R') fun t => by
@@ -125,6 +128,7 @@ lemma eq_of_forall_additivePolyEval_eq (hΘ : IsAdditiveToMul Θ) (hN : NoPolyno
     simp [additivePolyEval_sub_left]
   exact sub_eq_zero.1 this
 
+omit [IsAlgClosed κ] in
 lemma mem_top_subfield (x : κ) : x ∈ ((⊤ : Subfield κ) : Set κ) := Subfield.mem_top x
 
 lemma sumSkewComp_eq_zero_iff_and_natDegree_add_eq (hΘ : IsAdditiveToMul Θ) (hN : NoPolynomialLineInKer p Θ) {f : κ → G} {P P' : κ[X]} {Q Q' : Fin e → κ[X]}
@@ -168,6 +172,7 @@ lemma natDegree_le_of_isPolynomialParametrization_swap (hΘ : IsAdditiveToMul Θ
   have := h4 hq
   omega
 
+omit [IsAlgClosed κ] in
 lemma isAdditiveToMul_ext {F F' : (Fin e → κ) → G} (hF : IsAdditiveToMul F) (hF' : IsAdditiveToMul F')
     (h : ∀ i s, F (Pi.single i s) = F' (Pi.single i s)) (z : Fin e → κ) : F z = F' z := by
   classical

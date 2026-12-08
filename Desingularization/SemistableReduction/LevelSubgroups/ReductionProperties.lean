@@ -49,6 +49,7 @@ theorem approxSubringNullArcsOfCountable : ApproxSubringNullArcsOfCountable k p 
 
 theorem existsFrameSettingOfTangentSetting : ExistsFrameSettingOfTangentSetting k p := existsFrameSettingOfTangentSetting_of_existsUniqueTaylorMap UniversalPolydiscs.existsUniqueTaylorMap
 
+omit [Desingularization.PerfectBaseField k] [CharP k p] in
 theorem residuePointsCountableOfHull : ResiduePointsCountableOfHull k p := residuePointsCountableOfHull_of_taylorMapUniqueness UniversalPolydiscs.taylorMapUniquenessDisplacement Desingularization.AbsorbingWords.smallEmbeddingExtendsToRingEquiv
 
 theorem polyActOfNotWound_of_residueConstant_of_forallFrameBall (hK : AffinoidFrames.ResidueConstant k p) (hB : AffinoidFrames.ForallFrameBall k p) : AffinoidFrames.PolyActOfNotWound k p :=

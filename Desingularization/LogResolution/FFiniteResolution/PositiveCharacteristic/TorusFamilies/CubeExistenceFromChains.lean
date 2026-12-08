@@ -8,6 +8,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem cubeProperties_of_cubeGradingCharacterization (hG : CubeGradingCharacterization k) (hcod : CodimLEOnCube k) (hS : CubePullbackStable k) (hP : CubePointRestriction k) (hE : CubeGaussExtensionExists k)
     (hO : CubePreimageOpenInvariant k) : BallAppending.CubeProperties k := by
   intro A B i ι _ v N h
@@ -18,12 +19,14 @@ theorem cubeProperties_of_cubeGradingCharacterization (hG : CubeGradingCharacter
   exact ⟨by simp only [LocalizedFrame.effectiveDim, he], by simp only [LocalizedFrame.rank, hr], hcod A B i ι v N h, hS'.1,
     hS'.2.1, hS'.2.2, hP A B i ι v N h, hE A B i ι v N h, hO A B i ι v N h⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem cubePreservesLogRegular_of_cubeTubeGoodOfGood (hGd : CubeTubeGoodOfGood k) (hDn : CubeHasseNormBallSupEq k) : BallAppending.CubePreservesLogRegular k := by
   intro A B i ι _ v N h s hs u hu w hw hg
   refine ⟨hGd A B i ι v N h s hs u hu w hw hg, ?_⟩
   intro J hJ
   exact hDn A B i ι v N h s hs u hu w hw hg J hJ
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem existsCube_of_cubeChainLifts (hGE : CubeGradingExists k) (hF : CubeFrameExists k) (hC : CubeChainLifts k) : BallAppending.ExistsCube k := by
   intro A K' _ _ i ι _ v N hN hind hgen
   have hV : IsCubeVariables i v N := ⟨hN, hind, hgen⟩

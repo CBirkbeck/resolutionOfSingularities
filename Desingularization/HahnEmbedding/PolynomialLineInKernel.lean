@@ -8,10 +8,12 @@ universe u v
 
 variable {L : Type u} {κ : Type v} [Field L] [Field κ] [Algebra L κ] [IsAlgClosed κ]
 
+omit [IsAlgClosed κ] in
 lemma mem_closureField {D : Set κ} {x : κ} :
     x ∈ closureField L D ↔ x ∈ (AlgebraicIndependent.matroid L κ).closure D := by
   rw [← SetLike.mem_coe, coe_closureField]
 
+omit [IsAlgClosed κ] in
 lemma eq_zero_of_eval_eq_zero_of_not_mem_closure {D : Set κ} {F : κ[X]}
     (hF : ∀ k, F.coeff k ∈ (AlgebraicIndependent.matroid L κ).closure D) {t : κ}
     (ht : t ∉ (AlgebraicIndependent.matroid L κ).closure D) (h0 : F.eval t = 0) : F = 0 := by

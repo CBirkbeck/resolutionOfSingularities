@@ -11,6 +11,7 @@ namespace FormallyEtaleTargets
 
 variable {p : ℕ} [hp : Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 
+omit [CharP O p] [PerfectRing O p] in
 theorem mk_mem_span_singleton_iff_mem_sup_span (ξ x b : WittVector p O) :
     Ideal.Quotient.mk (Ideal.span {ξ}) x ∈ Ideal.span {Ideal.Quotient.mk (Ideal.span {ξ}) b} ↔
       x ∈ Ideal.span {b} ⊔ Ideal.span {ξ} := by

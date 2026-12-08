@@ -34,6 +34,7 @@ noncomputable def transitionMatrix (Mx : Matrix (Fin m) (Fin m) M) (Q : Isometri
     Matrix (Fin m) (Fin m) Q.Ω :=
   Mx.map Q.ι₁ * (Mx.map Q.ι₂)⁻¹
 
+omit [IsUltrametricDist M] in
 lemma norm_map_apply {Ω : Type u} [NormedField Ω] (ι : M →+* Ω) (hι : ∀ x, ‖ι x‖ = ‖x‖)
     (X : Matrix (Fin m) (Fin m) M) (a l : Fin m) : ‖(X.map ι) a l‖ = ‖X a l‖ := hι _
 

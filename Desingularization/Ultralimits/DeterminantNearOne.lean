@@ -8,9 +8,11 @@ namespace Desingularization.Ultralimits.UltralimitNorm
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] {j : ℕ}
 variable {A B : ℕ → Matrix (Fin j) (Fin j) P} {c : ℝ}
 
+omit [IsUltrametricDist P] in
 lemma vecMul_eq_mul_apply (M M' : Matrix (Fin j) (Fin j) P) (i : Fin j) : M i ᵥ* M' = (M * M') i := by
   ext b; simp [Matrix.mul_apply, Matrix.vecMul, dotProduct]
 
+omit [IsUltrametricDist P] in
 lemma norm_pi_single_one (a : Fin j) : ‖(Pi.single a (1 : P) : Fin j → P)‖ = 1 := by
   apply le_antisymm
   · refine (pi_norm_le_iff_of_nonneg zero_le_one).2 fun i => ?_

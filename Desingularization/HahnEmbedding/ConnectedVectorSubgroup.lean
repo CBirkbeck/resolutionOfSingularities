@@ -13,6 +13,7 @@ variable {L : Type u} {κ : Type v} [Field L] [Field κ] [Algebra L κ] [IsAlgCl
 noncomputable def elementaryMatrix (i j : ι) (q : κ[X]) : ι → ι → κ[X] :=
   fun l => Pi.single l 1 + if l = i then Pi.single j q else 0
 
+omit [IsAlgClosed κ] in
 lemma additivePolyMatrixHom_elementaryMatrix_apply (i j : ι) (q : κ[X]) (z : Multiplicative (ι → κ)) :
     (additivePolyMatrixHom p (elementaryMatrix i j q) z).toAdd = z.toAdd + Pi.single i (additivePolyEval p q (z.toAdd j)) := by
   funext l

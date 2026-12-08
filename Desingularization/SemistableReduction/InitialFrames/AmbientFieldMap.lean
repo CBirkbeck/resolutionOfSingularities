@@ -9,21 +9,25 @@ variable {k P Q : Type u} [Field k] [NormedField P] [IsUltrametricDist P] [Norme
   [IsUltrametricDist Q] {m : ℕ} (i : P →+* Q) (hi : ∀ x, ‖i x‖ = ‖x‖)
 include hi
 
+omit [IsUltrametricDist P] [IsUltrametricDist Q] in
 lemma supNorm_map (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P) : Desingularization.NonarchimedeanAnalysis.supNorm (map i f) = Desingularization.NonarchimedeanAnalysis.supNorm f := by
   unfold Desingularization.NonarchimedeanAnalysis.supNorm
   congr 1
   ext I
   rw [coeff_map, hi]
 
+omit [IsUltrametricDist P] [IsUltrametricDist Q] in
 lemma isBounded_map {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (map i f) := by
   obtain ⟨C, hC⟩ := hf
   refine ⟨C, fun I => ?_⟩
   rw [coeff_map, hi]
   exact hC I
 
+omit [IsUltrametricDist P] [IsUltrametricDist Q] in
 lemma isRestricted_map {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P} (hf : Desingularization.NonarchimedeanAnalysis.IsRestricted f) : Desingularization.NonarchimedeanAnalysis.IsRestricted (map i f) := fun ε hε =>
   (hf ε hε).subset fun I hI => by simpa [coeff_map, hi] using hI
 
+omit [IsUltrametricDist P] [IsUltrametricDist Q] in
 lemma coeffsNormLeOne_map {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P} (hf : CoeffsNormLeOne f) : CoeffsNormLeOne (map i f) := fun I => by
   rw [coeff_map, hi]
   exact hf I

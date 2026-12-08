@@ -17,6 +17,7 @@ variable {B : Subalgebra k Ω} (π π' : B →ₐ[k] Ω)
 
 def equalizerSubalgebra : Subalgebra k Ω := (AlgHom.equalizer π π').map B.val
 
+omit [IsUltrametricDist Ω] in
 theorem mem_equalizerSubalgebra {z : Ω} : z ∈ equalizerSubalgebra π π' ↔ ∃ hz : z ∈ B, π ⟨z, hz⟩ = π' ⟨z, hz⟩ := by
   constructor
   · rintro ⟨y, hy, rfl⟩

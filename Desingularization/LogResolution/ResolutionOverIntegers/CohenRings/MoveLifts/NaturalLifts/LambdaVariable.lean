@@ -19,14 +19,17 @@ variable {p : ℕ} [Fact p.Prime] {n : ℕ} {S : Type u} [CommRing S] {j : ℕ} 
 noncomputable abbrev lambdaVar (v : Fin n ⊕ Fin r') : TorsorCoordRing p C r' :=
   algebraMap _ _ (X v : MvPolynomial (Fin n ⊕ Fin r') (QuotientPMonomial p C))
 
+omit [Fact (Nat.Prime p)] in
 theorem algebraMap_quotientPMonomial_mk (s : S) :
     algebraMap (QuotientPMonomial p C) (TorsorCoordRing p C r') (Ideal.Quotient.mk _ s) = ofChartRing (p := p) (r' := r') C s := by
   rw [IsScalarTower.algebraMap_apply (QuotientPMonomial p C) (MvPolynomial (Fin n ⊕ Fin r') (QuotientPMonomial p C)) (TorsorCoordRing p C r'),
     MvPolynomial.algebraMap_eq]
 
+omit [Fact (Nat.Prime p)] [SetLike.GradedMonoid 𝒜] in
 theorem ofChartRing_mem_homogeneousSubgroup {l : Fin j → ℤ} {s : S} (hs : s ∈ 𝒜 l) : ofChartRing (p := p) (r' := r') C s ∈ homogeneousSubgroup p C r' 𝒜 wS wL (wS l) :=
   AddSubgroup.subset_closure ⟨l, s, 0, 0, hs, fun _ _ => rfl, by simp, by simp⟩
 
+omit [Fact (Nat.Prime p)] in
 theorem lambdaVar_mem_homogeneousSubgroup (v : Fin n ⊕ Fin r') : lambdaVar (p := p) C r' v ∈ homogeneousSubgroup p C r' 𝒜 wS wL (wL v) := by
   classical
   refine AddSubgroup.subset_closure ⟨0, 1, Pi.single v 1, 0, SetLike.GradedOne.one_mem, fun _ _ => rfl, ?_, ?_⟩
@@ -37,6 +40,7 @@ theorem lambdaVar_mem_homogeneousSubgroup (v : Fin n ⊕ Fin r') : lambdaVar (p 
     rw [Finset.prod_eq_single v (fun b _ hb => by simp [hb]) (fun h => absurd (Finset.mem_univ v) h)]
     simp
 
+omit [Fact (Nat.Prime p)] in
 theorem mem_homogeneousSubgroup_neg_of_lambdaVar_mul_eq_one (v : Fin n ⊕ Fin r') (hv : ∀ i, v = Sum.inl i → i ∈ C.xs) {μ : TorsorCoordRing p C r'}
     (hμ : lambdaVar (p := p) C r' v * μ = 1) : μ ∈ homogeneousSubgroup p C r' 𝒜 wS wL (-wL v) := by
   classical
@@ -49,6 +53,7 @@ theorem mem_homogeneousSubgroup_neg_of_lambdaVar_mul_eq_one (v : Fin n ⊕ Fin r
     rw [Finset.prod_eq_single v (fun b _ hb => by simp [hb]) (fun h => absurd (Finset.mem_univ v) h)]
     simp only [Pi.single_eq_same, pow_one]; rw [mul_comm]; exact hμ
 
+omit [Fact (Nat.Prime p)] in
 theorem isUnit_lambdaVar (v : Fin n ⊕ Fin r') (hv : ∀ i, v = Sum.inl i → i ∈ C.xs) : IsUnit (lambdaVar (p := p) C r' v) := by
   refine isUnit_of_dvd_unit (map_dvd _ ?_) (IsLocalization.Away.algebraMap_isUnit (S := TorsorCoordRing p C r')
     ((∏ i ∈ C.xs, MvPolynomial.X (Sum.inl i)) * ∏ e : Fin r', MvPolynomial.X (Sum.inr e) :

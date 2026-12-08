@@ -16,12 +16,14 @@ def MonomialValuationBound : Prop := ∀ (A : LocalizedFrame k), A.HasCodimLE 0 
   ∀ μ ∈ MI R ∩ monomials A.boundaryIdeal R, w.v μ ≤ A.idealNorm J w
 
 variable {k}
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem hasTaylor_mono {K : Type u} [Field K] [Algebra k K] {π : IdealSheaf k K} {R : Subalgebra k K}
     {P Q : ∀ σ : Type, (K → MvPowerSeries σ K) → Prop} (h : HasTaylorFamily π R P)
     (hPQ : ∀ σ τ, P σ τ → Q σ τ) : HasTaylorFamily π R Q := by
   obtain ⟨c, τ, h0, hT, hP⟩ := h
   exact ⟨c, τ, h0, hT, hPQ _ _ hP⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem apply_subset_apply_of_isLogDerivativeClosure {K : Type u} [Field K] [Algebra k K] {π I MI : IdealSheaf k K} {R : Subalgebra k K}
     (h : Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.IsTaylorCoeffIdeal π I MI R) : I R ⊆ MI R := by
   obtain ⟨c, τ, h0, -, hM⟩ := h
@@ -31,6 +33,7 @@ theorem apply_subset_apply_of_isLogDerivativeClosure {K : Type u} [Field K] [Alg
   refine ⟨f, hf, 0, ?_⟩
   rw [coeff_zero_eq_constantCoeff_apply, h0]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem idealNorm_nonneg {K : Type u} [Field K] [Algebra k K] (W : BirationalSpace k K) (J : IdealSheaf k K) (w : SeminormPoint k K) :
     0 ≤ idealNorm W J w := by
   unfold idealNorm

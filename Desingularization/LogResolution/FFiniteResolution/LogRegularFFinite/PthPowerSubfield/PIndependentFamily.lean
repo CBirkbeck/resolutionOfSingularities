@@ -12,6 +12,7 @@ def pMonomialSumSet (p : ℕ) {ι : Type} [Fintype ι] [DecidableEq ι] (t : ι 
 
 variable [hp : Fact p.Prime] [CharP A p] {ι : Type} [Fintype ι] [DecidableEq ι] (t : ι → A)
 
+omit [CharP A p] in
 theorem zero_mem_pMonomialSumSet : (0 : A) ∈ pMonomialSumSet p t :=
   ⟨0, by simp [zero_pow hp.out.ne_zero]⟩
 
@@ -28,6 +29,7 @@ theorem neg_mem_pMonomialSumSet {x : A} (hx : x ∈ pMonomialSumSet p t) : -x �
     rw [neg_pow, neg_one_pow_char A p, neg_one_mul]
   simp only [Pi.neg_apply, hneg, mul_neg, Finset.sum_neg_distrib]
 
+omit [CharP A p] in
 theorem mul_pow_mem_pMonomialSumSet {x : A} (hx : x ∈ pMonomialSumSet p t) (c : A) : x * c ^ p ∈ pMonomialSumSet p t := by
   obtain ⟨a, rfl⟩ := hx
   refine ⟨fun I => a I * c, ?_⟩
@@ -35,6 +37,7 @@ theorem mul_pow_mem_pMonomialSumSet {x : A} (hx : x ∈ pMonomialSumSet p t) (c 
   refine Finset.sum_congr rfl fun I _ => ?_
   rw [mul_pow]; ring
 
+omit [CharP A p] in
 theorem pMonomial_zero : pMonomial p t 0 = 1 := by simp [pMonomial]
 
 theorem pow_char_mem_pMonomialSumSet (c : A) : c ^ p ∈ pMonomialSumSet p t := by
@@ -46,6 +49,7 @@ theorem pow_char_mem_pMonomialSumSet (c : A) : c ^ p ∈ pMonomialSumSet p t := 
 
 theorem one_mem_pMonomialSumSet : (1 : A) ∈ pMonomialSumSet p t := by simpa using pow_char_mem_pMonomialSumSet t (1 : A)
 
+omit [CharP A p] in
 theorem family_mul_mem_pMonomialSumSet (i : ι) {x : A} (hx : x ∈ pMonomialSumSet p t) : t i * x ∈ pMonomialSumSet p t := by
   have : NeZero p := ⟨hp.out.ne_zero⟩
   obtain ⟨a, rfl⟩ := hx
@@ -124,6 +128,7 @@ theorem subring_closure_subset_pMonomialSumSet :
   | neg x _ hx => exact neg_mem_pMonomialSumSet t hx
   | mul x y _ _ hx hy => exact mul_mem_pMonomialSumSet t hx hy
 
+omit [CharP A p] in
 theorem pMonomial_mem_subring (S : Subring A) (ht : ∀ i, t i ∈ S) (I : ι → Fin p) : pMonomial p t I ∈ S :=
   Subring.prod_mem _ fun i _ => Subring.pow_mem _ (ht i) _
 
@@ -287,6 +292,7 @@ def optionEquivInsert {ι : Type} [DecidableEq ι] (s : Finset ι) (j : ι) (hj 
     · simp only [h, dite_true, Option.elim]; exact Subtype.ext h.symm
     · simp [h]
 
+omit [CharP κ p] in
 theorem isPIndependent_empty {ι : Type} [Fintype ι] [DecidableEq ι] (z : ι → κ) :
     IsPIndependent p (fun i : (∅ : Finset ι) => z i) := by
   intro a ha I

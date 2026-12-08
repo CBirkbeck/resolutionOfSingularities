@@ -9,6 +9,7 @@ variable {k : Type u} [Field k] {K P : Type u} [Field K] [Algebra k K] [NormedFi
   [IsUltrametricDist P] [Algebra k P] {p : ℕ} [Fact p.Prime] [CharP P p] {η : K →ₐ[k] P} {j : ℕ}
   {U : FramedSeriesSetting k p η j} (B : FormalFlowData U)
 
+omit [IsUltrametricDist P] [Fact (Nat.Prime p)] [CharP P p] in
 lemma exists_pow_char_pow_eq_of_isPerfectWithFullValueGroup {P₀ : Subfield P} (h : IsPerfectWithFullValueGroup p P₀) : ∀ e : ℕ, ∀ z ∈ P₀, ∃ w ∈ P₀, w ^ p ^ e = z := by
   intro e
   induction e with

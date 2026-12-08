@@ -23,6 +23,7 @@ theorem hasWeight_of_mem_piece_snoc [FaithfulSMul k K] {j : ℕ} {F : Equivarian
 
 variable {j : ℕ} {G : TorusGrading k K' (j + 1)} {T : K'}
 
+omit [Algebra k K] [IsScalarTower k K K'] in
 theorem hasWeight_last_of_mem_piece (hpc : ∀ d l x, x ∈ G.pc (Fin.snoc d l) → HasWeight (K' := K) T l x) {a : Fin (j + 1) → ℤ} {x : K'}
     (hx : x ∈ G.pc a) : HasWeight (K' := K) T (a (Fin.last j)) x := by
   rw [← Fin.snoc_init_self a] at hx

@@ -29,6 +29,7 @@ theorem exists_basis_multiplicativelyIndependentValues_laurentMonomial (ι : Typ
 variable [hq : Fact (ringExpChar Ω).Prime] [CharP Ω (ringExpChar Ω)]
 
 open Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.PBasisComponents in
+omit [CharP Ω (ringExpChar Ω)] in
 theorem exists_isPBasis_coords {K : IntermediateField k Ω} (C : ValuationChart w K) :
     ∃ t : Fin (Fintype.card C.CoordinateIndex) → K, Desingularization.LogResolution.ThickLocalUniformization.IsPBasis (ringExpChar Ω) t ∧ ∀ i, ∃ j, (t i : Ω) = C.coords j := by
   classical

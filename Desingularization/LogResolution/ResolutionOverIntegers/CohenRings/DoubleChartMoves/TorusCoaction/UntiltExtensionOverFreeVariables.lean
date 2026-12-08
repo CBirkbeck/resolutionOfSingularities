@@ -101,6 +101,7 @@ omit hy in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.PointsOverCharts.UntiltPointCenter.LiftedPoint.mem_liftedSupport_iff {f : K₂} : f ∈ liftedSupport Q cT ι y ↔
     ∃ a b : MvPolynomial σ Q.R, evalInUntilt Q cT b ≠ 0 ∧ f * evalInExtension ι y Q.R b = evalInExtension ι y Q.R a := Iff.rfl
 
+omit [IsDomain (UntiltRing Vp Q.ξ)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.PointsOverCharts.UntiltPointCenter.LiftedPoint.evalInUntilt_cross_mul_eq {f : K₂} {a b a' b' : MvPolynomial σ Q.R}
     (h : f * evalInExtension ι y Q.R b = evalInExtension ι y Q.R a) (h' : f * evalInExtension ι y Q.R b' = evalInExtension ι y Q.R a') :
     evalInUntilt Q cT a * evalInUntilt Q cT b' = evalInUntilt Q cT a' * evalInUntilt Q cT b := by
@@ -156,6 +157,7 @@ end
 section
 variable {Q : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltPoint Vp Λ K t} {cT : σ → UntiltField Vp Q.ξ} [IsDomain (UntiltRing Vp Q.ξ)]
 
+omit [IsDomain (UntiltRing Vp Q.ξ)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.PointsOverCharts.UntiltPointCenter.LiftedPoint.evalInExtension_ne_zero {b : MvPolynomial σ Q.R} (hb : evalInUntilt Q cT b ≠ 0) : evalInExtension ι y Q.R b ≠ 0 := by
   intro h0; apply hb
   have : b = 0 := evalInExtension_injective hy Q.R (by rw [h0, map_zero])

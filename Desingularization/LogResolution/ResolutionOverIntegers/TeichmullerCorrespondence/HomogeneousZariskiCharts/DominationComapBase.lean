@@ -45,6 +45,7 @@ theorem eq_of_dominates_comapBase {X : PointSpace k K} (hX : IsNormalVariety X) 
 noncomputable def subalgebraMapRingHom {A : Subalgebra k K} {B : Subalgebra k K'} (hAB : ∀ a ∈ A, algebraMap K K' a ∈ B) : A →+* B :=
   ((algebraMap K K').comp (A.val : A →ₐ[k] K).toRingHom).codRestrict B (fun a => hAB a a.2)
 
+omit [IsScalarTower k K K'] in
 theorem coe_subalgebraMapRingHom {A : Subalgebra k K} {B : Subalgebra k K'} (hAB : ∀ a ∈ A, algebraMap K K' a ∈ B) (a : A) :
     (subalgebraMapRingHom hAB a : K') = algebraMap K K' (a : K) := rfl
 

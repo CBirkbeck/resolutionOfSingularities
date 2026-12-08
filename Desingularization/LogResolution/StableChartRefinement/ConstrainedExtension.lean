@@ -11,6 +11,7 @@ variable {k Ω : Type u} [Field k] [NormedField Ω] {κg : Subfield Ω} [IsUltra
   {nA : ℕ} {ℓA : Fin nA → ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω 1} {e : ℕ} {Θ Θi : ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω e} {p : ℕ}
   [Desingularization.LogResolution.IsPerfectPrimeField k] [CompleteSpace Ω] [IsAlgClosed Ω]
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem ProductChartAtlas.centerSubalgebraAdjoin_mono (_S : ProductChartAtlas κg K a) {C C' : ValuationChart (normValuation Ω) K} (h : C.IsDominatedBy C') : centerSubalgebraSupAdjoin C a ≤ centerSubalgebraSupAdjoin C' a :=
   centerSubalgebra_mono (sup_le_sup_right h.centerRing_le _)
 

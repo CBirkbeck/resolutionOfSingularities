@@ -88,12 +88,14 @@ theorem normValuation_apply (z : Ω) : ((normValuation Ω z : ℝ≥0) : ℝ) = 
 
 noncomputable def partialInv (P : K →ₐ[k] Ω) (z : Ω) : K := Function.invFun P z
 
+omit [IsUltrametricDist Ω] in
 theorem apply_partialInv_of_exists (P : K →ₐ[k] Ω) {z : Ω} (hz : ∃ f, P f = z) : P (partialInv P z) = z :=
   Function.invFun_eq hz
 
 theorem toFun_eq_normValuation (hP : IsIsometricEmbedding η P) (f : K) : η.v f = ((normValuation Ω (P f) : ℝ≥0) : ℝ) := by
   rw [normValuation_apply, hP.2]
 
+omit [IsUltrametricDist Ω] in
 theorem eq_of_algHom_apply_eq (P : K →ₐ[k] Ω) {f g : K} (h : P f = P g) : f = g := (P : K →+* Ω).injective h
 
 theorem algebraMap_mem_centerRing {C' : ValuationChart (normValuation Ω) L} (hG : C'.IsCenterOfFiniteType (groundField k Ω)) (c : k) : algebraMap k Ω c ∈ C'.R := by
@@ -432,6 +434,7 @@ theorem isAdaptedMonomial_pullbackChart (f : K) (h : C'.IsAdaptedMonomial (P f))
     show P (f / ∏ i, pullbackX P C' i) ∈ C'.R
     rw [map_div₀, map_prod]; simp only [apply_pullbackX hL]; exact this
 
+omit [IsUltrametricDist Ω] [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem mem_imageSubalgebra_iff {A : Subalgebra k K} {z : Ω} : z ∈ imageSubalgebra P A ↔ ∃ x ∈ A, P x = z := Iff.rfl
 
 theorem hasMonomialDenominators_pullbackChart (A : Subalgebra k K) (h : C'.HasMonomialDenominators (imageSubalgebra P A)) : (pullbackChart hP hL C' hG).HasMonomialDenominators A := by

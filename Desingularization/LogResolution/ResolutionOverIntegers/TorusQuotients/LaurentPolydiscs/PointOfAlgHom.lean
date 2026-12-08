@@ -22,6 +22,7 @@ section
 variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] [Field K'] [Algebra k K']
   [FaithfulSMul k K'] [Algebra K K'] [IsScalarTower k K K']
 
+omit [FaithfulSMul k K'] in
 theorem comp_inclusion_apply {A A' : Subalgebra k K'} (hRL : A ≤ A') {L : Type u} [Semiring L] [Algebra k L]
     (e : A' →ₐ[k] L) (a : A) : (e.comp (Subalgebra.inclusion hRL)) a = e ⟨a, hRL a.2⟩ := rfl
 
@@ -29,6 +30,7 @@ noncomputable def mapToSubalgebra (A₀ : Subalgebra k K) (B : Subalgebra k K') 
     A₀ →ₐ[k] B :=
   ((IsScalarTower.toAlgHom k K K').comp A₀.val).codRestrict B (fun a => h a a.2)
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem coe_mapToSubalgebra (A₀ : Subalgebra k K) (B : Subalgebra k K') (h : ∀ a ∈ A₀, algebraMap K K' a ∈ B) (a : A₀) :
     (mapToSubalgebra A₀ B h a : K') = algebraMap K K' a := rfl
 

@@ -9,10 +9,12 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem hasLogTaylorExpansion_congr {K : Type u} [Field K] [Algebra k K] {π π' : Desingularization.LogRegularModels.IdealSheaf k K} {R : Subalgebra k K}
     (h : π R = π' R) (P : ∀ σ : Type, (K → MvPowerSeries σ K) → Prop) : HasLogTaylorExpansion π R P ↔ HasLogTaylorExpansion π' R P := by
   unfold HasLogTaylorExpansion; rw [h]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem powIdeal_zero {K : Type u} [Field K] [Algebra k K] (I : Desingularization.LogRegularModels.IdealSheaf k K) : powIdeal I 0 = fun (R : Subalgebra k K) => (R : Set K) := by
   funext R
   ext x
@@ -41,12 +43,14 @@ theorem modelBoundsTaylorNorm_iff_of_isFrameLocalization (L : LocalAlgebraInputs
     have hh := (hc R).2 ⟨h1, h2⟩
     exact ⟨R, hh.1, h2, (key R hh).2 h3⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isModelCenter_iff_of_isModelCenter (C : NormCalculus k) {K : Type u} [Field K] [Algebra k K] {j j' : ℕ} {F₁ : Desingularization.LogRegularModels.TorusInvariantPair k K j} {F₂ : Desingularization.LogRegularModels.TorusInvariantPair k K j'}
     {s₁ s₂ : Desingularization.LogRegularModels.IdealSheaf k K} {w : Desingularization.LogRegularModels.SeminormPoint k K} {R : Subalgebra k K} (h₁ : F₁.IsAdmissibleIdeal F₁.X s₁) (hw₁ : w ∈ F₁.tube F₁.X)
     (h₂ : F₂.IsAdmissibleIdeal F₂.X s₂) (hw₂ : w ∈ F₂.tube F₂.X) (c₁ : IsCenterOnNormalizedBlowup F₁ s₁ w R) (c₂ : IsCenterOnNormalizedBlowup F₂ s₂ w R) :
     ∀ R', IsCenterOnNormalizedBlowup F₁ s₁ w R' ↔ IsCenterOnNormalizedBlowup F₂ s₂ w R' := fun R' =>
   ⟨fun h => (C.cn.ex h₁ hw₁).unique c₁ h ▸ c₂, fun h => (C.cn.ex h₂ hw₂).unique c₂ h ▸ c₁⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isPrincipalAt_pullback_of_mem_normalizedBlowup (L : LocalAlgebraInputs k) {A : LocalizedFrame k} {s : Desingularization.LogRegularModels.IdealSheaf k A.K} (hs : A.F.IsAdmissibleIdeal A.space s) {R} (hR : R ∈ Desingularization.LogRegularModels.normalizedBlowup A.space s) :
     IsPrincipalAt (Desingularization.LogRegularModels.pullback A.space s) R :=
   (L.normalizedBlowupChartDescription.var A.F.var hs.1).2.2.1 R hR
@@ -75,6 +79,7 @@ theorem exists_isModelCenter_isLogRegular_isPrincipalAt (L : LocalAlgebraInputs 
   obtain ⟨g₁, eq, -⟩ := C.lb.good A.pp h₀.1 h₁.1 hw c₀ c₁ g₀ lb
   exact ⟨R₁, c₂, c₁, g₁, pE, pe, eq⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem idealNorm_powMulPowUniformizer (L : LocalAlgebraInputs k) {A : LocalizedFrame k} {a : Desingularization.LogRegularModels.IdealSheaf k A.K} (ha : Desingularization.LogRegularModels.IsCoherentIdeal A.space a) {w : A.Point} (hw : w ∈ A.F.link) (N U : ℕ) :
     A.idealNorm (powMulPowUniformizer A.F a N U) w = A.idealNorm a w ^ N * Real.exp (-1) ^ U := by
   have ce := hw.1.2.2

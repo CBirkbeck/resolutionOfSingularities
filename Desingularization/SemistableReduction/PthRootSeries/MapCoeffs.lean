@@ -8,6 +8,7 @@ namespace Desingularization.SemistableReduction.ArtinSchreierDiscs.MonomialPower
 section
 variable {P Q : Type u} [NormedField P] [NormedField Q] [IsUltrametricDist Q]
 
+omit [IsUltrametricDist Q] in
 lemma sphericallyComplete_fieldRange_of_isometry (i : P →+* Q) (hi : ∀ x, ‖i x‖ = ‖x‖) (hP : Desingularization.AbsorbingWords.SphericallyComplete P) :
     Desingularization.AbsorbingWords.SphericallyComplete i.fieldRange := by
   intro S hne hpair
@@ -138,6 +139,7 @@ section
 variable {P Q : Type u} [NormedField P] [IsUltrametricDist P] [NormedField Q]
   [IsUltrametricDist Q] {j d : ℕ}
 
+omit [IsUltrametricDist P] in
 theorem supN_le_supN_sum_subst_map (i : P →+* Q) (hi : ∀ x, ‖i x‖ = ‖x‖) (hP : Desingularization.AbsorbingWords.SphericallyComplete P)
     (honto : ∀ r : ℝ, 0 ≤ r → ∃ a : P, ‖a‖ = r) {w : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} {bas : Fin d → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P}
     (hw : ∀ m, Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (w m) ∧ constantCoeff (w m) = 0) (hbas : ∀ k, Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (bas k))

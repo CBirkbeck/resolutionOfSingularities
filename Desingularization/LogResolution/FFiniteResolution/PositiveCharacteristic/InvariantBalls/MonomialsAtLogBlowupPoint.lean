@@ -13,9 +13,11 @@ variable {K : Type u} [Field K] [Algebra k K]
 
 def IsMonomialFor (R : Subalgebra k K) (p m : K) : Prop := m ∈ R ∧ m ≠ 0 ∧ p ∈ radicalIn R {m}
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isMonomialFor_one {R : Subalgebra k K} {p : K} (hp : p ∈ R) : IsMonomialFor R p 1 :=
   ⟨one_mem R, one_ne_zero, hp, 1, by rw [pow_one, mem_spanIn_singleton]; exact ⟨p, hp, by ring⟩⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isMonomialFor_mul {R : Subalgebra k K} {p m m' : K} (h : IsMonomialFor R p m) (h' : IsMonomialFor R p m') : IsMonomialFor R p (m * m') :=
   ⟨mul_mem h.1 h'.1, mul_ne_zero h.2.1 h'.2.1, mem_radicalIn_mul h.2.2 h'.2.2⟩
 
@@ -23,6 +25,7 @@ theorem isMonomialFor_prod {R : Subalgebra k K} {p : K} (hp : p ∈ R) (s : Fins
     IsMonomialFor R p (∏ e ∈ s, f e) :=
   Finset.prod_induction _ (IsMonomialFor R p) (fun _ _ h h' => isMonomialFor_mul h h') (isMonomialFor_one hp) h
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isUnitIn_of_mem_radicalIn {w : SeminormPoint k K} {R : Subalgebra k K} (hR : R ≤ w.R) {p m : K} (hp : IsUnitIn w.R p)
     (h : p ∈ radicalIn R {m}) (hm : m ∈ w.R) : IsUnitIn w.R m := by
   obtain ⟨-, n, hn⟩ := h

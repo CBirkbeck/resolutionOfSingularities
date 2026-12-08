@@ -13,12 +13,14 @@ def equivFieldRange (Qb : L →ₐ[k] Ω) : L ≃ₐ[k] Qb.fieldRange := AlgEqui
 
 def compSymmFieldRange (Qb ϑ : L →ₐ[k] Ω) : Qb.fieldRange →ₐ[k] Ω := ϑ.comp (equivFieldRange Qb).symm.toAlgHom
 
+omit [IsUltrametricDist Ω] in
 theorem compSymmFieldRange_apply (Qb ϑ : L →ₐ[k] Ω) (x : Qb.fieldRange) (y : L) (h : (x : Ω) = Qb y) :
     compSymmFieldRange Qb ϑ x = ϑ y := by
   have e : x = equivFieldRange Qb y := Subtype.ext (by rw [h]; rfl)
   show ϑ ((equivFieldRange Qb).symm x) = ϑ y
   rw [e, AlgEquiv.symm_apply_apply]
 
+omit [IsUltrametricDist Ω] in
 theorem mem_adjoin_image_iff (φ : L →ₐ[k] Ω) (s : Set L) {x : Ω} :
     x ∈ Algebra.adjoin k ((fun f => φ f) '' s) ↔ ∃ y ∈ Algebra.adjoin k s, φ y = x := by
   rw [show (fun f => φ f) = (φ : L → Ω) from rfl, ← AlgHom.map_adjoin]
@@ -27,6 +29,7 @@ theorem mem_adjoin_image_iff (φ : L →ₐ[k] Ω) (s : Set L) {x : Ω} :
 theorem mem_centerLocalization_of_mem {B : Subalgebra k Ω} {x : Ω} (hx : x ∈ B) : x ∈ centerLocalization (normValuation Ω) B :=
   ⟨x, hx, 1, one_mem _, map_one _, (div_one x).symm⟩
 
+omit [IsUltrametricDist Ω] in
 theorem compSymmFieldRange_mem_fieldRange (Qb ϑ : L →ₐ[k] Ω) (x : Qb.fieldRange) : compSymmFieldRange Qb ϑ x ∈ ϑ.fieldRange :=
   AlgHom.mem_fieldRange.2 ⟨_, rfl⟩
 

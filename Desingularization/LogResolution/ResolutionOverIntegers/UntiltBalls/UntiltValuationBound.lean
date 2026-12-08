@@ -28,6 +28,7 @@ theorem v_le_of_dvd (V : PerfectCompleteValuation p O) {c d : O} (h : d ∣ c) :
   rw [map_mul]
   exact mul_le_of_le_one_right zero_le (V.le_one k)
 
+omit [CharP O p] [PerfectRing O p] in
 theorem isUnit_coeff_zero {w : WittVector p O} (h : IsUnit w) : IsUnit (w.coeff 0) := by
   simpa [WittVector.constantCoeff_apply] using
     (WittVector.constantCoeff : WittVector p O →+* O).isUnit_map h

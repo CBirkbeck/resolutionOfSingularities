@@ -10,11 +10,13 @@ open Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.Mixed
 section
 variable (p : ℕ) [Fact p.Prime]
 
+omit [Fact (Nat.Prime p)] in
 theorem ofChartRing_mem_weightSubgroup {n j : ℕ} {S : Type u} [CommRing S] {W : Type} [AddCommGroup W] (C : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S) (Jx : Finset (Fin n))
     (r' : ℕ) (𝒜 : (Fin j → ℤ) → AddSubgroup S) (wS : (Fin j → ℤ) →+ W) (wL : ↥Jx ⊕ Fin r' → W) (l : Fin j → ℤ) (s : S)
     (hs : s ∈ 𝒜 l) : ofChartRing p C Jx r' s ∈ weightSubgroup p C Jx r' 𝒜 wS wL (wS l) :=
   AddSubgroup.subset_closure ⟨l, s, 0, 0, hs, by simp, by simp⟩
 
+omit [Fact (Nat.Prime p)] in
 theorem torsorVar_mem_weightSubgroup {n j : ℕ} {S : Type u} [CommRing S] {W : Type} [AddCommGroup W] (C : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S) (Jx : Finset (Fin n))
     (r' : ℕ) (𝒜 : (Fin j → ℤ) → AddSubgroup S) (wS : (Fin j → ℤ) →+ W) (wL : ↥Jx ⊕ Fin r' → W) (h1 : (1 : S) ∈ 𝒜 0)
     (v : ↥Jx ⊕ Fin r') : torsorVar p C Jx r' v ∈ weightSubgroup p C Jx r' 𝒜 wS wL (wL v) :=
@@ -23,6 +25,7 @@ theorem torsorVar_mem_weightSubgroup {n j : ℕ} {S : Type u} [CommRing S] {W : 
       rw [show ofChartRing p C Jx r' 1 = 1 by rw [ofChartRing, map_one, MvPolynomial.C_1, map_one], one_mul]
       simp [pow_ite, Finset.prod_ite_eq']⟩
 
+omit [Fact (Nat.Prime p)] in
 theorem map_mem_weightSubgroup {n₁ n₂ j r' : ℕ} {S₁ S₂ : Type u} [CommRing S₁] [CommRing S₂] {W : Type} [AddCommGroup W]
     (C₁ : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n₁ S₁) (C₂ : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n₂ S₂) (J₁ : Finset (Fin n₁)) (J₂ : Finset (Fin n₂)) (eS : S₁ ≃+* S₂)
     (ε : TorsorAlgebra p C₁ J₁ r' →+* TorsorAlgebra p C₂ J₂ r') (φ : ↥J₁ ⊕ Fin r' ≃ ↥J₂ ⊕ Fin r')

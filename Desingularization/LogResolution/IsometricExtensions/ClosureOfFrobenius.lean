@@ -25,6 +25,7 @@ section
 variable {P E : Type u} [NormedField P] [NormedField E] [IsUltrametricDist E] [NormedAlgebra P E]
   {p : ℕ} [Fact p.Prime] [CharP P p] {m : ℕ} (y : Fin m → E)
 
+omit [IsUltrametricDist E] in
 lemma exists_eq_aeval_div_aeval {f : E} (hf : f ∈ IntermediateField.adjoin P (Set.range y)) :
     ∃ A Q : MvPolynomial (Fin m) P, MvPolynomial.aeval y Q ≠ 0 ∧
     f = MvPolynomial.aeval y A / MvPolynomial.aeval y Q := by
@@ -33,6 +34,7 @@ lemma exists_eq_aeval_div_aeval {f : E} (hf : f ∈ IntermediateField.adjoin P (
   · exact ⟨0, 1, by simp, by simp [hs]⟩
   · exact ⟨r, s, hs, rfl⟩
 
+omit [IsUltrametricDist E] in
 lemma aeval_mem (A : MvPolynomial (Fin m) P) :
     MvPolynomial.aeval y A ∈ IntermediateField.adjoin P (Set.range y) := by
   rw [MvPolynomial.aeval_def]

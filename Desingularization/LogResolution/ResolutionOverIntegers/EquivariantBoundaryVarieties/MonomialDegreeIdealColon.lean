@@ -4,6 +4,7 @@ namespace Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.M
 
 variable {A : Type*} [CommRing A] {ι : Type*} [Fintype ι] [DecidableEq ι] (x : ι → A)
 
+omit [DecidableEq ι] in
 theorem nonZeroDivisorCondition_of_subset {J : Ideal A} {V V' : Finset ι} (h : NonZeroDivisorCondition x J V) (hV : V' ⊆ V) : NonZeroDivisorCondition x J V' :=
   fun S hS i hi hiS g hg => h S (hS.trans hV) i (hV hi) hiS g hg
 

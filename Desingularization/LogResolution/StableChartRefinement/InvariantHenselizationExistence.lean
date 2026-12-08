@@ -19,11 +19,13 @@ variable [Desingularization.LogResolution.IsPerfectPrimeField k]
 
 variable {Z : GaussExtension Y} {g : Ω ≃ₐ[k] Ω}
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem normValuation_algebraMap_eq_one (hB : IsLargeHahnField k Ω) : ∀ c : k, c ≠ 0 → normValuation Ω (algebraMap k Ω c) = 1 := fun c hc => by
   show ‖algebraMap k Ω c‖₊ = 1
   rw [← NNReal.coe_eq_one, coe_nnNorm]
   exact hB.triv c hc
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem apply_append_eq_of_isCompatibleAutomorphism (hg : IsCompatibleAutomorphism Z g) (i : Fin (N + X.e)) : g (Fin.append a Y.c i) = Fin.append a Y.c i := by
   have hm : Fin.append a Y.c i ∈ adjoinTuple Y.Q.fieldRange (Fin.append a Y.c) :=
     (le_sup_right : _ ≤ adjoinTuple Y.Q.fieldRange (Fin.append a Y.c))
@@ -31,6 +33,7 @@ theorem apply_append_eq_of_isCompatibleAutomorphism (hg : IsCompatibleAutomorphi
   rw [hg.2.1 _ hm]
   exact Y.Θp.apply_param_eq i
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem isGaussTuple_append_over_extendedPoint (Z : GaussExtension Y) : IsGaussTuple (normValuation Ω) Z.Qb.fieldRange.val (Fin.append a Y.c) 1 := by
   have hle : adjoinTuple Y.Q.fieldRange (Fin.append a Y.c) ≤
       adjoinTuple (adjoinTuple K a) (Fin.append ![Y.u] (Fin.append Y.s' Y.c)) ⊔ Y.Q.fieldRange := by
@@ -52,6 +55,7 @@ theorem isGaussTuple_append_over_extendedPoint (Z : GaussExtension Y) : IsGaussT
   exact MonomialElements.isGaussTuple_of_le (MonomialElements.fieldRange_le_adjoinTuple Z.Qb Y.Q Z.Qb_Q Z.Qb_b)
     (MonomialElements.isGaussTuple_adjoinTuple_swap Y.gauss₁ (MonomialElements.isGaussTuple_of_le hle Z.gauss))
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem map_mem_subalgebra_of_isUniformlyNearId [CompleteSpace Ω] [IsAlgClosed Ω] (H : LocalHenselization.HenselizationSubalgebra Y.pushedGround (normValuation Ω) (centerSubalgebraSupAdjoin Z.R₁ (Fin.append a Y.c))) (h : Ω ≃ₐ[k] Ω)
     (hn : ∀ y, ‖h y‖ = ‖y‖) (hl : IsUniformlyNearId Y.pushedGround h) (hfix : ∀ i, h (Fin.append a Y.c i) = Fin.append a Y.c i)
     (hR : ∀ f ∈ Z.R₁.R, h f ∈ localHenselization Y.pushedGround (normValuation Ω) (centerSubalgebraSupAdjoin Z.R₁ (Fin.append a Y.c))) :
@@ -72,6 +76,7 @@ theorem map_mem_subalgebra_of_isUniformlyNearId [CompleteSpace Ω] [IsAlgClosed 
   intro f hf
   exact H.mem_subalgebra_iff.2 (H.map_mem_localHenselization_self h hgw hl (fun z hz => H.map_mem_of_mem_centerLocalization h hgw hB0 hz) (H.mem_subalgebra_iff.1 hf))
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem nonempty_invariantHenselization (hB : IsLargeHahnField k Ω) [CompleteSpace Ω] [IsAlgClosed Ω] [Desingularization.LogResolution.IsPerfectPrimeField k] (Z : GaussExtension Y)
     (g : Ω ≃ₐ[k] Ω) (hg : IsCompatibleAutomorphism Z g) : Nonempty (InvariantHenselization Z g) := by
   have hw := normValuation_algebraMap_eq_one hB

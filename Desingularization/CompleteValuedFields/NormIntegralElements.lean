@@ -116,6 +116,7 @@ end
 section
 variable {P : Type*} [NormedField P] [IsUltrametricDist P]
 
+omit [IsUltrametricDist P] in
 theorem norm_prod_le_one {ι : Type*} (s : Finset ι) (f : ι → P) (h : ∀ i ∈ s, ‖f i‖ ≤ 1) :
     ‖∏ i ∈ s, f i‖ ≤ 1 := by
   rw [norm_prod]; exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) h

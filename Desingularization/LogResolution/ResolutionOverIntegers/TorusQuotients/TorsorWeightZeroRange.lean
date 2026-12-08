@@ -8,6 +8,7 @@ section
 variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [Field K'] [Algebra k K'] [FaithfulSMul k K']
   [Algebra K K'] [IsScalarTower k K K']
 
+omit [IsScalarTower k K K'] in
 theorem exists_eq_algebraMap_of_weight_zero_of_sum_mul_eq {j : ℕ} (G : TorusGrading k K j) (G' : TorusGrading k K' (j + 1)) {T : K'}
     (hK : ∀ l f, f ∈ G.pc l → algebraMap K K' f ∈ G'.pc (Fin.snoc l 0))
     (hT : T ∈ G'.pc (Fin.snoc 0 1)) (hT0 : T ≠ 0)

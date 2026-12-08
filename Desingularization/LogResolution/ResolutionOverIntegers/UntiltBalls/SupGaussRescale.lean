@@ -34,6 +34,7 @@ theorem finite_setOf_totalDegree_lt (n N : ℕ) : {I : Fin n →₀ ℕ | totalD
     rw [Set.mem_Iic, le_boxIndex_iff]
     exact fun i => (le_totalDegree I i).trans hI.le
 
+omit [CharP O p] [PerfectRing O p] in
 theorem coeff_rescaleByTeichmuller {n : ℕ} (σ : O) (G : MvPowerSeries (Fin n) (WittVector p O))
     (I : Fin n →₀ ℕ) :
     MvPowerSeries.coeff I (rescaleByTeichmuller σ G)

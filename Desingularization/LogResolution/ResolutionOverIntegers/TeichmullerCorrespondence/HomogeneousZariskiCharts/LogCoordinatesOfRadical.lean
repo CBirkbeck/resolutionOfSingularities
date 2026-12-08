@@ -103,6 +103,7 @@ section
 variable {Λ K K₁ : Type u} [CommRing Λ] [Field K] [Field K₁] [Algebra Λ K] [Algebra K K₁] [Algebra Λ K₁]
   [IsScalarTower Λ K K₁]
 
+omit [IsScalarTower Λ K K₁] in
 theorem spanIn_image_spanIn_singleton (R : Subalgebra Λ K) (R₁ : Subalgebra Λ K₁) (hRR : ∀ a ∈ R, algebraMap K K₁ a ∈ R₁) (g : K) :
     spanIn R₁ (algebraMap K K₁ '' spanIn R {g}) = spanIn R₁ {algebraMap K K₁ g} := by
   show ((Submodule.span R₁ (algebraMap K K₁ '' spanIn R {g}) : Submodule R₁ K₁) : Set K₁) =

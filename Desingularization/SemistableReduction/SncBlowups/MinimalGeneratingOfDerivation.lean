@@ -67,6 +67,7 @@ theorem derivation_mem_of_mem_spec (hξ : ξ ∈ Desingularization.LogRegularMod
   rw [e]
   exact ξ.mul_mem hsu.2.2 (ξ.sub_mem (hRξ (hDR a ha)) (ξ.mul_mem hg (hRξ (hDR s hs))))
 
+omit [Field K] in
 theorem range_append {m n : ℕ} (x : Fin m → K) (y : Fin n → K) :
     Set.range (Fin.append x y) = Set.range x ∪ Set.range y := by
   ext w

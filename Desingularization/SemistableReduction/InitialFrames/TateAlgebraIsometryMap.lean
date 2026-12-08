@@ -11,10 +11,12 @@ section
 variable {P H : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P]
     [NormedField H] [IsUltrametricDist H] [CompleteSpace H]
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma memTateAlgebra_zero (K' : Subfield P) {m : ℕ} (w : Fin m → P) : MemTateAlgebra K' w 1 (0 : P) :=
   ⟨0, fun ε hε => by simp [(not_le.2 hε)],
     fun I => by simp [zero_mem], by simp [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_eq]⟩
 
+omit [CompleteSpace H] in
 lemma memTateAlgebra_of_isometry_map (KK : Subfield P) (hKK : IsClosed (KK : Set P)) (K' : Subfield P)
     {m : ℕ} (w : Fin m → P) (hwKK : ∀ i, w i ∈ KK) (hw1 : ∀ i, ‖w i‖ ≤ 1)
     (φ : KK →+* H) (hφ : ∀ x, ‖φ x‖ = ‖(x : P)‖)

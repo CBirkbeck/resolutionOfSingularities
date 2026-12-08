@@ -10,6 +10,7 @@ variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos 
 variable {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {T : B.K} {N : ℕ} {s : IdealSheaf k A.K} {V : BirationalSpace k A.K}
   {H a b c : IdealSheaf k A.K} {M e : ℕ} {C : TorusVarietyWithBoundary k B.K B.j} {c₀ c₁ : PresentationChain C C.X}
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem pullback_roundIdeal_eq_spanIn (L : CommutativeAlgebraHypotheses k) {y' : Subalgebra k B.K} (hl : BirationalSubalgebras.IsLocalSubalgebra y') (hd : ∃ R ∈ B.space, Dominates y' R)
     {ms mc m1 ma : B.K} (hS : pullback B.space (pullbackIdeal i A.space s) y' = spanIn y' {ms})
     (hC : pullback B.space (pullbackIdeal i A.space (mulIdeal a (mulIdeal b c))) y' = spanIn y' {mc})

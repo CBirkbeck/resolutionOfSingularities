@@ -9,6 +9,7 @@ universe w w'
 variable {p : ℕ} [Fact p.Prime] {n nB l : ℕ} {S : Type w} [CommRing S] {SB : Type w'} [CommRing SB]
   {C : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S} {CB : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p nB SB} {B : BaseLogLift p CB l C} {N : ℕ} {S₁ : Type w} [CommRing S₁]
 
+omit [Fact (Nat.Prime p)] in
 theorem constantCoeff_mk_eq_of_eval₂Hom_sub_mem_pow (G : NaturalPolydiscAlgebra p B N S₁) (M : ℕ) (y y' : MvPolynomial (Fin nB) S)
     (h : MvPolynomial.eval₂Hom G.ι₁ G.bv y - MvPolynomial.eval₂Hom G.ι₁ G.bv y' ∈
       Ideal.span {(p : S₁), G.ι₁ C.monomial} ^ M) :
@@ -97,6 +98,7 @@ theorem mk_zeroSection (G : NaturalPolydiscAlgebra p B N S₁) (M : ℕ) (z : S�
   have : IsAdicComplete (Ideal.span {(p : S), C.monomial}) S := C.complete
   exact IsAdicComplete.mk_liftRingHom _ _ _ M z
 
+omit [Fact (Nat.Prime p)] in
 theorem eq_of_forall_mk_pow_eq (a b : S)
     (h : ∀ M, Ideal.Quotient.mk (Ideal.span {(p : S), C.monomial} ^ M) a = Ideal.Quotient.mk (Ideal.span {(p : S), C.monomial} ^ M) b) :
     a = b := by

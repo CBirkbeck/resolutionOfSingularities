@@ -36,6 +36,7 @@ noncomputable def frobeniusTwistLocalizationIncludeRight : A →+* FrobeniusTwis
 
 variable {A C z}
 
+omit [CharP C p] in
 theorem frobeniusTwistLocalizationIncludeLeft_algebraMap (c : C) : frobeniusTwistLocalizationIncludeLeft (p := p) A C z (algebraMap C _ c) = algebraMap _ (FrobeniusTwistLocalization (p := p) A C z) (frobeniusTwistIncludeLeft (p := p) A C c) :=
   IsLocalization.lift_eq _ c
 

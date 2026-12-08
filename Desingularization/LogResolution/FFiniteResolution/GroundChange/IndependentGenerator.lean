@@ -39,9 +39,11 @@ lemma isPIndependentOverClosure_enlarge {F : FrobeniusFiniteFrame p E κ} {m' M1
   rw [← hsum]
   exact Finset.sum_congr rfl fun I _ => Finset.sum_congr rfl fun J _ => by simp only [hxi]; rfl
 
+omit [IsUltrametricDist E] [IsUltrametricDist Pf] [CompleteSpace Pf] in
 lemma map_mem_closedSubring {m : ℕ} (ι : E →+* Pf) (x : Fin m → Pf) (z : E) : ι z ∈ closedSubring ι x := by
   rw [mem_closedSubring_iff]; exact subset_closure (Subring.subset_closure (Or.inl ⟨z, rfl⟩))
 
+omit [IsUltrametricDist E] [IsUltrametricDist Pf] [CompleteSpace Pf] in
 lemma apply_mem_closedSubring {m : ℕ} (ι : E →+* Pf) (x : Fin m → Pf) (l : Fin m) : x l ∈ closedSubring ι x := by
   rw [mem_closedSubring_iff]; exact subset_closure (Subring.subset_closure (Or.inr ⟨l, rfl⟩))
 

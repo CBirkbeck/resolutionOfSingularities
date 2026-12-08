@@ -10,6 +10,7 @@ namespace CenteredPointExtension
 noncomputable section
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 
+omit [IsUltrametricDist Ω] in
 theorem mul_prod_pow_negPart_eq_prod_pow_posPart {S : Subalgebra k Ω} {r : ℕ} (x : Fin r → Ω) (hxS : ∀ j, x j ∈ S) (hx0 : ∀ j, x j ≠ 0)
     (c : Fin r → ℤ) (f : S) (hf : (f : Ω) = ∏ j, x j ^ c j) :
     f * ∏ j, (⟨x j, hxS j⟩ : S) ^ (-c j).toNat = ∏ j, (⟨x j, hxS j⟩ : S) ^ (c j).toNat := by
@@ -46,6 +47,7 @@ theorem norm_sub_lt_norm_of_eq_prod_zpow {S : Subalgebra k Ω} {r : ℕ} (x : Fi
   · rw [map_prod, map_prod]
     exact norm_prod_sub_prod_lt_norm_prod _ _ _ fun j _ => by rw [map_pow, map_pow]; exact norm_pow_sub_pow_lt_norm_pow (hrc j) _
 
+omit [IsUltrametricDist Ω] in
 theorem norm_apply_eq_one_of_inv_mem {S : Subalgebra k Ω} (π : S →ₐ[k] Ω) (hb : ∀ f, ‖π f‖ ≤ 1) (e : S) (he : (e : Ω) ≠ 0)
     (hinv : (e : Ω)⁻¹ ∈ S) : ‖π e‖ = 1 := by
   have hm : e * ⟨(e : Ω)⁻¹, hinv⟩ = 1 := Subtype.ext (by simp [he])

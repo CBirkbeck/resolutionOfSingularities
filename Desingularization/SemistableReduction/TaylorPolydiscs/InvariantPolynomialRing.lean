@@ -7,6 +7,7 @@ open Polynomial
 section
 variable {κ A : Type u} [Field κ] [CommRing A] [IsDomain A] [Algebra κ A] {γ : A →ₐ[κ] A[X]}
 
+omit [IsDomain A] in
 theorem algebraicIndependent_cons_of_algebraicIndependent {S : A} (htr : ∀ P : (invariants γ)[X], aeval S P = 0 → P = 0) {m : ℕ} {x₀ : Fin m → invariants γ}
     (hx : AlgebraicIndependent κ x₀) :
     AlgebraicIndependent κ (fun i : Fin (m + 1) => (finSuccEquiv m i).elim S fun j => (x₀ j : A)) := by

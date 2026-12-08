@@ -51,6 +51,7 @@ theorem norm_prod_pow_le_one {s : Fin e → Ω} (hs : ∀ i, ‖s i‖ ≤ 1) (I
   unfold Finsupp.prod
   exact norm_prod_le_one _ _ fun i _ => by rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hs i)
 
+omit [IsUltrametricDist Ω] in
 theorem aeval_eq_sum_support (s : Fin e → Ω) (a : MvPolynomial (Fin e) K₀) :
     aeval s a = ∑ I ∈ a.support, ((a.coeff I : K₀) : Ω) * I.prod fun i k => s i ^ k := by
   conv_lhs => rw [a.as_sum]

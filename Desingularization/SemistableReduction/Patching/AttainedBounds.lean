@@ -58,6 +58,7 @@ theorem le_of_forall_mul_pow_le {a t : ℝ} (N : ℕ) (h : ∀ r : ℝ, 0 ≤ r 
   filter_upwards [Ioo_mem_nhdsLT (zero_lt_one' ℝ)] with r hr
   exact h r hr.1.le hr.2
 
+omit [Field K] in
 theorem monotone_and_sup_of_attained_bounds {σ : Type} (P : Set K) (a : K → (σ →₀ ℕ) → ℝ) (ha : ∀ f d, 0 ≤ a f d) (D : ℕ → ℝ) (B : ℝ → ℝ)
     (hD : ∀ n, (∀ f ∈ P, ∀ d, Finsupp.degree d ≤ n → a f d ≤ D n) ∧
       ∃ f ∈ P, ∃ d, Finsupp.degree d ≤ n ∧ a f d = D n)

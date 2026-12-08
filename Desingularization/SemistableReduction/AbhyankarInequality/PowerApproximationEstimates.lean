@@ -87,10 +87,12 @@ lemma choose_pow_mul_eq_cast (p : ℕ) [Fact p.Prime] [CharP k p] (j m' : ℕ) :
   rw [← h1, h2, coeff_expand hq, ite_eq_left dvd_rfl, Nat.div_self hq, coeff_X_add_one_pow,
     Nat.choose_one_right]
 
+omit [IsAlgClosed Ω] in
 lemma infDist_le (E : IntermediateField k Ω) (T c : Ω) (hc : c ∈ E) : LocalMonomialization.infDist w T E ≤ w (T - c) := by
   unfold LocalMonomialization.infDist
   exact ciInf_le (f := fun c : E => w (T - c)) (OrderBot.bddBelow _) ⟨c, hc⟩
 
+omit [IsAlgClosed Ω] in
 lemma isIntegral_and_natDegree_minpoly_le (F : IntermediateField k Ω) (G : Polynomial Ω) (hG : G ≠ 0)
     (hc : ∀ i, G.coeff i ∈ F) (τ : Ω) (hr : G.eval τ = 0) :
     IsIntegral F τ ∧ (minpoly F τ).natDegree ≤ G.natDegree := by

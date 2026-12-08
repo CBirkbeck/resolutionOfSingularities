@@ -9,6 +9,7 @@ variable {K : Type u} [NormedField K] [IsUltrametricDist K]
 
 theorem coeffsMem_map_subfield_subtype (H : Subfield K) (P : H[X]) : CoeffsMem H (P.map H.subtype) := coeffsMem_map_subtype H P
 
+omit [IsUltrametricDist K] in
 theorem eval_map_subtype_eq_aeval (H : Subfield K) (P : H[X]) (x : K) : (P.map H.subtype).eval x = aeval x P := by
   rw [eval_map, aeval_def]; rfl
 

@@ -9,11 +9,13 @@ variable {σ : Type} [Fintype σ] [DecidableEq σ] {P : Type u} [CommRing P]
 
 noncomputable def substPowVariable (i : σ) (p : ℕ) : σ → MvPowerSeries σ P := fun m => if m = i then X m ^ p else X m
 
+omit [Fintype σ] in
 lemma constantCoeff_substPowVariable {i : σ} {p : ℕ} (hp : p ≠ 0) : ∀ m, constantCoeff (substPowVariable (P := P) i p m) = 0 := by
   intro m
   unfold substPowVariable
   split_ifs <;> simp [hp]
 
+omit [Fintype σ] in
 lemma prod_X_pow_eq_monomial (S : Finset σ) (E : σ → ℕ) :
     ∏ s ∈ S, (X s : MvPowerSeries σ P) ^ E s = monomial (∑ s ∈ S, Finsupp.single s (E s)) 1 := by
   induction S using Finset.induction_on with

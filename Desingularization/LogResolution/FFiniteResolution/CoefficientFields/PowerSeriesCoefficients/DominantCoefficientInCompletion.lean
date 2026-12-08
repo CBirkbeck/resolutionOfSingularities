@@ -29,6 +29,7 @@ private noncomputable def localizationEquivAmbientSubring {κ : Subfield Ω} {l 
       obtain ⟨y, hy, hyf⟩ := Subalgebra.mem_map.1 f.2
       exact ⟨⟨y, hy⟩, Subtype.ext hyf⟩⟩
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 private theorem ambientSubring_isRegularLocalRing_and_dominated {κ : Subfield Ω} {l : IntermediateField κ Ω} (S : CoordinateChart p w κ l) :
     ∃ (_ : IsRegularLocalRing S.ambientSubring) (_ : ∀ f : S.ambientSubring, w (f : Ω) ≤ 1),
       (∀ f : S.ambientSubring, f ∈ maximalIdeal S.ambientSubring ↔ w (f : Ω) < 1) ∧
@@ -84,6 +85,7 @@ theorem exists_eq_sum_mul_of_isNoetherianRing {H : Type*} [CommRing H] [IsNoethe
   obtain ⟨c, hc⟩ := (Submodule.mem_span_range_iff_exists_fun H).1 hk
   exact ⟨c, by rw [← hc]; simp [smul_eq_mul]⟩
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 private theorem prod_boundaryCoord_zpow_ne_zero {κ : Subfield Ω} {l : IntermediateField κ Ω} (S : CoordinateChart p w κ l)
     (a : Fin (Desingularization.rationalRank (Desingularization.restrict w l)) → ℤ) : (∏ i, ((S.x i : S.S) : l) ^ a i) ≠ 0 := by
   have hCH : RegularChartData.IsRegularChartData (Desingularization.restrict w l) S.S S.x := ⟨S.chart.1, S.chart.2.1⟩

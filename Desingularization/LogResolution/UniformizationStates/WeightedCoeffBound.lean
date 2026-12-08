@@ -5,6 +5,7 @@ open MvPowerSeries
 
 variable {P : Type u} [NormedField P] [IsUltrametricDist P]
 
+omit [IsUltrametricDist P] in
 lemma norm_sign_zsmul {ι : Type*} [Fintype ι] [DecidableEq ι] (σ : Equiv.Perm ι) (x : P) :
     ‖(Equiv.Perm.sign σ : ℤ) • x‖ = ‖x‖ := by
   rcases Int.units_eq_one_or (Equiv.Perm.sign σ) with h | h <;> simp [h]
@@ -93,6 +94,7 @@ lemma _root_.Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm.HasWeig
   rw [map_add]
   exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le (hf K' hK') (hg K' hK'))
 
+omit [IsUltrametricDist P] in
 lemma _root_.Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm.HasWeightedCoeffBound.hasWeightedCoeffBound_X (K : Fin n →₀ ℕ) (i : Fin n) : Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm.HasWeightedCoeffBound (X i : MvPowerSeries (Fin n) P) 1 1 K :=
   fun K' _ => by
   classical

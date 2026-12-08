@@ -17,9 +17,11 @@ noncomputable def coords {κ : Subfield Ω} {l : IntermediateField κ Ω} (S : C
     Fin (Desingularization.rationalRank (Desingularization.restrict w l) + S.c) → Ω :=
   fun k => (((Fin.append S.x S.y k : S.S) : l) : Ω)
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem coords_mem_ambientSubring {κ : Subfield Ω} {l : IntermediateField κ Ω} (S : CoordinateChart p w κ l) (k) : coords S k ∈ S.ambientSubring :=
   ⟨_, (Fin.append S.x S.y k).2, rfl⟩
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem coords_mem_adjoin_boundary_param {κ : Subfield Ω} {l : IntermediateField κ Ω} (S : CoordinateChart p w κ l) (κS : Subfield Ω) (k) :
     coords S k ∈ Algebra.adjoin κS (Set.range (S.boundary p w) ∪ Set.range (fun i => ((S.y i : S.S) : Ω))) := by
   refine Algebra.subset_adjoin ?_
@@ -229,6 +231,7 @@ end
 section
 variable {p : ℕ} [Fact p.Prime] {Ω : Type u} [Field Ω] [CharP Ω p] {w : Valuation Ω ℝ≥0}
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem coords_eq_append {κ : Subfield Ω} {l : IntermediateField κ Ω} (S : CoordinateChart p w κ l) :
     coords S = Fin.append (S.boundary p w) (fun i => ((S.y i : S.S) : Ω)) := by
   funext k

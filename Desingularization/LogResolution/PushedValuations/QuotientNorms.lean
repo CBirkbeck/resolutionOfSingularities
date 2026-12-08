@@ -19,6 +19,7 @@ theorem ne_zero_of_isMonomial {L : IntermediateField k Ω} (C : ValuationChart (
     exact zero_ne_one hE1
   exact mul_ne_zero he0 (Finset.prod_ne_zero_iff.2 (fun i _ => zpow_ne_zero _ (hx0 i)))
 
+omit [IsUltrametricDist Ω] in
 theorem nnnorm_mul_div_le_of_nnnorm_le {c'' a b pa pb : Ω} (ρ : ℝ≥0) (hc : ‖c''‖ ≤ 1) (ha : ‖pa‖ = ‖a‖) (hb : ‖pb‖ = ‖b‖) (hb0 : b ≠ 0)
     (h : ‖a‖₊ ≤ ‖b‖₊ * ρ) : ‖c'' * pa / pb‖₊ ≤ ρ := by
   have hb' : 0 < ‖b‖ := norm_pos_iff.2 hb0
@@ -29,6 +30,7 @@ theorem nnnorm_mul_div_le_of_nnnorm_le {c'' a b pa pb : Ω} (ρ : ℝ≥0) (hc :
     _ ≤ ‖b‖ * ρ := h'
     _ = (ρ : ℝ) * ‖b‖ := mul_comm _ _
 
+omit [IsUltrametricDist Ω] in
 theorem norm_mul_div_eq_of_norm_eq_of_denom_ne_zero {c'' pq pz : Ω} (h : ‖pq‖ = ‖pz‖) (hz : pz ≠ 0) : ‖c'' * pq / pz‖ = ‖c''‖ := by
   rw [norm_div, norm_mul, h, mul_div_assoc, div_self (norm_ne_zero_iff.2 hz), mul_one]
 
@@ -66,6 +68,7 @@ theorem norm_mul_div_sub_eq_one_of_near {c'' s z q pz pq : Ω} (hz : z ≠ 0) (h
   rw [e, IsUltrametricDist.norm_add_eq_max_of_norm_ne_norm (by rw [n1]; exact (ne_of_lt n2).symm), n1]
   exact max_eq_left n2.le
 
+omit [IsUltrametricDist Ω] in
 theorem norm_mul_div_eq_of_norm_eq_of_num_ne_zero {s z q : Ω} (hz : z ≠ 0) (hq : ‖q‖ = ‖z‖) : ‖s * z / q‖ = ‖s‖ := by
   rw [norm_div, norm_mul, hq, mul_div_assoc, div_self (norm_ne_zero_iff.2 hz), mul_one]
 

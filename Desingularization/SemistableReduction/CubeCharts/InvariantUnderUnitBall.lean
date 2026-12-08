@@ -35,6 +35,7 @@ end
 
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isInvariantUnderUnitBall_of_isLogRefinement (hC : Cubes.NormCalculus k) (A : LocalizedFrame k) {s s' : Desingularization.LogRegularModels.IdealSheaf k A.K} {ζ : A.Point} (hs : A.F.IsAdmissibleIdeal A.space s)
     (hs' : A.F.IsAdmissibleIdeal A.space s') (hz : ζ ∈ A.F.tube A.space) (href : IsLogRefinement A.F s s') (h : IsInvariantUnderUnitBall A s ζ) :
     IsInvariantUnderUnitBall A s' ζ := by

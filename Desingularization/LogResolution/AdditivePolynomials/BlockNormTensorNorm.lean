@@ -12,8 +12,10 @@ variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [Alg
 noncomputable def liftCombination {r : ℕ} (c : Fin r → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (h : Fin r → S.M) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P :=
   ∑ s, baseToAll hj (c s) * S.Φ (h s)
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma tensorNorm_eq_supNorm_liftCombination {r : ℕ} (c : Fin r → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (h : Fin r → S.M) : tensorNorm S hj c h = Desingularization.NonarchimedeanAnalysis.supNorm (liftCombination S hj c h) := rfl
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma hasBoundedCoeffs_seriesMap (h : S.M) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (S.Φ h) := ⟨_, S.vc.contr h⟩
 
 variable {S hj}
@@ -35,6 +37,7 @@ lemma blockNorm_evalTsum_le_tensorNorm {x : Fin j → P} (hx : Desingularization
     (h : Fin r → S.M) : blockNorm S hj x (fun s => Desingularization.NonarchimedeanAnalysis.evalTsum x (c s)) h ≤ tensorNorm S hj c h := by
   rw [blockNorm_evalTsum_eq_supNorm_fiberAt hx hc, tensorNorm_eq_supNorm_liftCombination]; exact supNorm_fiberAt_le hj hx (hasBoundedCoeffs_liftCombination hc h)
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma blockNorm_nonneg (x : Fin j → P) {r : ℕ} (c : Fin r → P) (h : Fin r → S.M) : 0 ≤ blockNorm S hj x c h :=
   Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg _
 

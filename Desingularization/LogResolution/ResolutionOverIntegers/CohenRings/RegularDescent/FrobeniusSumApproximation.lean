@@ -116,6 +116,7 @@ noncomputable def approxSeq (F : (ι → A) →+ A) (J : ℕ → Ideal A) (n : I
       have h := (Classical.choose_spec (hstep k _ (approxSeq F J n hJ0 hstep y k).2)).2
       rw [map_add, ← sub_sub]; exact h⟩
 
+omit [Fintype ι] in
 theorem approxSeq_succ_sub_mem_pow (F : (ι → A) →+ A) (J : ℕ → Ideal A) (n : Ideal A) (hJ0 : J 0 = ⊤)
     (hstep : ∀ k z, z ∈ J k → ∃ c : ι → A, (∀ i, c i ∈ n ^ k) ∧ z - F c ∈ J (k + 1)) (y : A) (k : ℕ) (i : ι) :
     (approxSeq F J n hJ0 hstep y (k + 1)).1 i - (approxSeq F J n hJ0 hstep y k).1 i ∈ n ^ k := by

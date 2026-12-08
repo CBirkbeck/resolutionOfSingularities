@@ -16,6 +16,7 @@ def equalizerField (g g' : Ω →ₐ[k] Ω) : IntermediateField k Ω where
   algebraMap_mem' := by intro c; simp only [Set.mem_ofPred_eq, AlgHom.commutes]
   inv_mem' := by intro x hx; simp only [Set.mem_ofPred_eq] at *; rw [map_inv₀, map_inv₀, hx]
 
+omit [IsUltrametricDist Ω] in
 theorem eqOn_adjoinTuple_of_algHom (g g' : Ω →ₐ[k] Ω) (K : IntermediateField k Ω) (u : Ω) {m : ℕ} (b : Fin m → Ω)
     (hK : ∀ f ∈ K, g f = g' f) (hu : g u = g' u) (hb : ∀ i, g (b i) = g' (b i)) :
     ∀ f ∈ adjoinTuple (adjoinTuple K ![u]) b, g f = g' f := by
@@ -62,8 +63,10 @@ theorem isStableInHenselization_congr {K' : IntermediateField k Ω} (C : Monomia
 section
 variable (w : Valuation Ω ℝ≥0)
 
+omit [IsUltrametricDist Ω] in
 theorem le_centerSubalgebra (B : Subalgebra k Ω) : B ≤ localizationAtCenterSubalgebra w B := fun b hb => ⟨b, hb, 1, one_mem _, map_one w, (div_one b).symm⟩
 
+omit [IsUltrametricDist Ω] in
 theorem localizationAtCenter_mono {B B' : Subalgebra k Ω} (h : B ≤ B') : localizationSetAtCenter w B ⊆ localizationSetAtCenter w B' := by
   rintro f ⟨g, hg, h', hh, h1, rfl⟩; exact ⟨g, h hg, h', h hh, h1, rfl⟩
 
@@ -126,6 +129,7 @@ theorem eq_and_symm_eq_of_isometricFamily {K : IntermediateField k Ω} {N : ℕ}
   · rw [(AlgEquiv.symm_apply_eq _).mpr gu.symm, (AlgEquiv.symm_apply_eq _).mpr gu'.symm]
   · intro i; rw [(AlgEquiv.symm_apply_eq _).mpr (gb i).symm, (AlgEquiv.symm_apply_eq _).mpr (gb' i).symm]
 
+omit [IsUltrametricDist Ω] in
 theorem symm_eq_of_isTorusAction {L z : Set Ω} {N : ℕ} {a : Fin N → Ω} (g g' : Ω ≃ₐ[k] Ω) (hg : IsTorusAction L z a g)
     (hg' : IsTorusAction L z a g') (v : Ω) (hv : v ∈ z) (he : g v = g' v) : g.symm v = g'.symm v := by
   rcases hg.2.2.2 v hv with h0 | ⟨l, hl⟩

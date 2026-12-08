@@ -11,6 +11,7 @@ variable {k Ω : Type u} [Field k] [NormedField Ω] {κg : Subfield Ω} [IsUltra
   {nA : ℕ} {ℓA : Fin nA → ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω 1} {e : ℕ} {Θ Θi : ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω e} {p : ℕ}
   [Desingularization.LogResolution.IsPerfectPrimeField k] [CompleteSpace Ω] [IsAlgClosed Ω]
 
+omit [IsUltrametricDist Ω] [Desingularization.LogResolution.IsPerfectPrimeField k] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem algHom_comp_inclusion_eq_comp_comp {A : Type u} [CommRing A] [Algebra k A] {B₀ B S' : Subalgebra k Ω} (π : S' →ₐ[k] A)
     (h₁ : B₀ ≤ B) (h₂ : B ≤ S') (h : B₀ ≤ S') :
     π.comp (Subalgebra.inclusion h) = (π.comp (Subalgebra.inclusion h₂)).comp (Subalgebra.inclusion h₁) := by
@@ -23,12 +24,14 @@ theorem ringHom_comp_inclusion_comp_inclusion {L A : Type u} [Field L] [CommRing
   ext x
   rfl
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem centerSubalgebraAdjoin_le_of_eq_localHenselization {C : ValuationChart (normValuation Ω) K} [hCG : Fact (C.IsCenterOfFiniteType κg)] (S' : Subalgebra k Ω) (hS' : (S' : Set Ω) = localHenselization κg (normValuation Ω) (centerSubalgebraSupAdjoin C a)) :
     centerSubalgebraSupAdjoin C a ≤ S' := fun x hx => by
   change x ∈ (S' : Set Ω)
   rw [hS']
   exact LocalHenselization.mem_localHenselization (fun c hc => centerRing_le_centerSubalgebraAdjoin C (mem_centerRing_of_isCenterOfFiniteType hCG.out c hc)) hx
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem ProductChartAtlas.ringHomOfAlgHom_mem_centredPoints (S : ProductChartAtlas κg K a) {C : ValuationChart (normValuation Ω) K} [Fact (C.IsCenterOfFiniteType κg)] (S' : Subalgebra k Ω) (hCS : centerSubalgebraSupAdjoin C a ≤ S') (π : S' →ₐ[k] Ω)
     (hπ : IsCentredPoint S' C.x π) : ringHomOfAlgHom (S.chartRing_index_eq_centerSubalgebraAdjoin C) (π.comp (Subalgebra.inclusion hCS)) ∈ S.𝒜.centredPoints Ω (S.index C) :=
   (S.mem_points_iff_isPoint_of_range_eq _ (S.chartRing_index_eq_centerSubalgebraAdjoin C) C.x (S.mem_coordSet_index_iff C) _).2 ⟨fun _ => hπ.1 _, fun l _ hg => hπ.2 l _ hg⟩
@@ -36,6 +39,7 @@ theorem ProductChartAtlas.ringHomOfAlgHom_mem_centredPoints (S : ProductChartAtl
 namespace ChartTower
 variable {S : ProductChartAtlas κg K a} {TH : ShiftLetterData k Ω p K a FF Θ Θi} {Lt : ExtendedLetters K a FF ℓA Θ Θi} (D : ChartTower S TH Lt)
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem chartIndex_le_index_of_isDominatedBy {C : ValuationChart (normValuation Ω) K} [Fact (C.IsCenterOfFiniteType κg)] (hC : D.Ctop.IsDominatedBy C) {l : ℕ} (hl : l ≤ 31) : S.𝒜.le (D.j l) (S.index C) := by
   refine S.𝒜.le_trans _ _ _ (D.le_index_of_le hl) (S.le_of_isDominatedBy ?_)
   rw [S.chart_index]

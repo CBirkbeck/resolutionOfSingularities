@@ -72,6 +72,7 @@ theorem exists_laurentMonomials_span_eq_localizationAt [IsNoetherianRing k] (hB 
         exact ⟨hu m hm', he m hm'⟩)
     rw [this, Finset.coe_image, Set.Finite.coe_toFinset]
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] [IsScalarTower k K K'] in
 theorem isUnitIn_of_isUnitIn_prod (A : Subalgebra k K) {R : Subalgebra k K'}
     (hR : ∀ a : A, algebraMap K K' (a : K) ∈ R) {ι : Type*} [DecidableEq ι] (s : Finset ι) (g : ι → A)
     {i : ι} (hi : i ∈ s) (h : IsUnitIn R (algebraMap K K' (((∏ x ∈ s, g x : A)) : K))) :

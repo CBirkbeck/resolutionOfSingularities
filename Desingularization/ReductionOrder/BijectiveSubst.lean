@@ -7,6 +7,7 @@ namespace Desingularization.NilpotentDerivations.OrderFiltration
 
 variable {R : Type*} [CommRing R] {σ : Type*} [Fintype σ] [DecidableEq σ]
 
+omit [DecidableEq σ] in
 lemma subst_subst_eq_self_of_subst_eq_X {a b : σ → MvPowerSeries σ R} (ha : ∀ k, HasOrderGE 1 (a k)) (hb : ∀ k, HasOrderGE 1 (b k))
     (hab : ∀ k, subst b (a k) = X k) (f : MvPowerSeries σ R) : subst b (subst a f) = f := by
   rw [subst_comp_subst_apply (hasSubst_of_hasOrderGE_one ha) (hasSubst_of_hasOrderGE_one hb)]

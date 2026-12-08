@@ -7,6 +7,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem modelBoundsTaylorNorm_congr_of_isModelCenter_iff {K : Type u} [Field K] [Algebra k K] {j : ℕ} {F : Desingularization.LogRegularModels.TorusInvariantPair k K j} {s s' J : Desingularization.LogRegularModels.IdealSheaf k K} {w : Desingularization.LogRegularModels.SeminormPoint k K}
     (h : ∀ R, IsCenterOnNormalizedBlowup F s w R ↔ IsCenterOnNormalizedBlowup F s' w R) : ModelBoundsTaylorNorm F s J w ↔ ModelBoundsTaylorNorm F s' J w := by
   constructor
@@ -15,6 +16,7 @@ theorem modelBoundsTaylorNorm_congr_of_isModelCenter_iff {K : Type u} [Field K] 
   · rintro ⟨R, h1, h2, h3⟩
     exact ⟨R, ((h R).2 ⟨h1, h2⟩).1, h2, h3⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isModelCenter_one_of_hasCenter (L : LocalAlgebraInputs k) {K : Type u} [Field K] [Algebra k K] {j : ℕ} {F : Desingularization.LogRegularModels.TorusInvariantPair k K j} {w : Desingularization.LogRegularModels.SeminormPoint k K}
     {R : Subalgebra k K} (hR : R ∈ F.X) (c : w.HasCenter R) : IsCenterOnNormalizedBlowup F (fun R => (R : Set K)) w R :=
   ⟨(L.normalizedBlowupChartDescription.of_princ F.var (isAdmissibleIdeal_top (F := F)).1 hR).2 ⟨1, (spanIn_singleton_one R).symm⟩, c⟩

@@ -16,6 +16,7 @@ theorem isFrobeniusMonomialExpansion_add (s : ℕ) {c d : B} (hc : IsFrobeniusMo
   refine ⟨x + y, ?_⟩
   simp only [Pi.add_apply, add_pow_char_pow, add_mul, Finset.sum_add_distrib]
 
+omit [CharP B p] in
 theorem isFrobeniusMonomialExpansion_zero (s : ℕ) : IsFrobeniusMonomialExpansion p s t 0 :=
   ⟨0, by simp [zero_pow (pow_ne_zero s hp.out.ne_zero)]⟩
 
@@ -23,6 +24,7 @@ theorem isFrobeniusMonomialExpansion_sum (s : ℕ) {ι : Type*} (F : Finset ι) 
     IsFrobeniusMonomialExpansion p s t (∑ i ∈ F, f i) :=
   Finset.sum_induction f (IsFrobeniusMonomialExpansion p s t) (fun _ _ => isFrobeniusMonomialExpansion_add p t s) (isFrobeniusMonomialExpansion_zero p t s) h
 
+omit [CharP B p] in
 theorem isFrobeniusMonomialExpansion_pow_mul_prod (s : ℕ) (y : B) (e : Fin n → ℕ) : IsFrobeniusMonomialExpansion p s t (y ^ (p ^ s) * ∏ i, t i ^ e i) := by
   classical
   have hq : 0 < p ^ s := pow_pos hp.out.pos s

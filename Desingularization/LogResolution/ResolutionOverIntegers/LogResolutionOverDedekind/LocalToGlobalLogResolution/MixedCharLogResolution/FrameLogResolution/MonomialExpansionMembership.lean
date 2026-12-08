@@ -29,6 +29,7 @@ def MonomialExpansionMemIffMonomialsMem : Prop := ∀ (K : Type u) [Field K] [Al
   ∀ E' : Set (Fin r → ℤ), IsMonoidIdeal Q' E' → (∑ q ∈ s, unitMonomial e q * h q) ∈ monomialSpanOfSet R' e E' →
     ∀ q ∈ s, unitMonomial e q ∈ monomialSpanOfSet R' e E'
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] in
 theorem monomialExpansionMemIffMonomialsMem_of_classSumNotMem (hU : ClassSumNotMemNonunitMonomialIdeal.{u} p) (hM : ChartMonomialExpansionProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p))
     (hpu : ¬ IsUnit ((p : ℕ) : Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p)) : MonomialExpansionMemIffMonomialsMem.{u} p := by
   intro K _ _ _ A A' r Q Q' e α β T T' hQQ' hA' R hR R' hR' hRR' hαR' s h hexp E' hE' hmem

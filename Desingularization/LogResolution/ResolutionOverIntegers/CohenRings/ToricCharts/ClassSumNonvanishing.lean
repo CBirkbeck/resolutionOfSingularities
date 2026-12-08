@@ -14,6 +14,7 @@ variable {Λ K : Type u} [CommRing Λ] [IsLocalRing Λ] [Field K] [Algebra Λ K]
   (hker : ∀ g, κ g = 0 ↔ (g : Fin r → ℤ) ∈ Submodule.span ℤ {q | q ∈ Q ∧ q ∈ unitFaceOfLocalization A' P' e Q'})
   (hκs : ∀ v, κ (sec v) = v)
 
+omit [IsLocalRing Λ] in
 theorem faceExponentMap_eq_of_mem {x : Fin r → ℤ} (h : x ∈ unitFaceOfLocalization A' P' e Q') : faceExponentMap κ x = κ (toSpan h) := by
   simp [faceExponentMap, h]
 

@@ -10,6 +10,7 @@ variable {κg : Subfield Ω}
 variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : Fin n → AutomorphismFamily κg K a}
   {ℓA : Fin nA → ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTower p K a FF ℓA} {L : IntermediateField k Ω}
 
+omit [IsUltrametricDist Ω] in
 theorem prod_mul_pow_eq_pow_degree_mul_prod {e : ℕ} (x : Ω) (t : Fin e → Ω) (d : Fin e →₀ ℕ) :
     ∏ i, (x * t i) ^ d i = x ^ d.degree * ∏ i, t i ^ d i := by
   rw [Finset.prod_congr rfl fun i _ => mul_pow x (t i) (d i), Finset.prod_mul_distrib,

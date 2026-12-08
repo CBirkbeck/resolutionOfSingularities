@@ -130,6 +130,7 @@ variable {m : ℕ} {L Q : Type u} [CommRing L] [NormedField Q] [IsUltrametricDis
 
 noncomputable def frameSeries (a : Fin M) : MvPowerSeries (Fin m) Q := ∑ l, B a l • ex (hfam l)
 
+omit [IsUltrametricDist Q] in
 lemma isFiniteCombination_frameSeries (a : Fin M) : IsFiniteCombination ex (frameSeries (ex := ex) hfam B a) := ⟨M, B a, hfam, rfl⟩
 
 include hr in

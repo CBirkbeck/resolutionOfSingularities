@@ -12,6 +12,7 @@ universe u
 section
 variable {p : ℕ} [Fact p.Prime] {Ω : Type u} [Field Ω] [CharP Ω p] (w : Valuation Ω ℝ≥0)
 
+omit [Fact (Nat.Prime p)] in
 theorem isPBasis_comp_ringEquiv {R R' : Type u} [CommRing R] [CommRing R'] (φ : R ≃+* R') {ι : Type} [Fintype ι]
     [DecidableEq ι] (t : ι → R) (ht : IsPBasis p t) : IsPBasis p (φ ∘ t) := by
   have hm : ∀ I, φ (pMonomial p t I) = pMonomial p (φ ∘ t) I := fun I => by

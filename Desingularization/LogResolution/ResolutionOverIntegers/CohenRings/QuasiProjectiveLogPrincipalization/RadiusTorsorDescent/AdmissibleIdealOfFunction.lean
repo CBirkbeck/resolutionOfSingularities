@@ -62,6 +62,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
 
 variable [IsDomain k] [IsLocalRing k] [IsNoetherianRing k] [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] [FaithfulSMul k L]
 
+omit [IsLocalRing k] [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.RankZeroPieces.isCoherentIdeal_spanIn {A : Subalgebra k L} {T : Finset L} (hT : ∀ f ∈ T, f ∈ A)
     (hT0 : ∃ f ∈ T, f ≠ 0) : IsCoherentIdeal (spec A) (fun R => spanIn R (T : Set L)) := by
   intro A' _ hsub

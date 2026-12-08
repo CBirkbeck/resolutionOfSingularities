@@ -10,6 +10,7 @@ variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDis
   [CompleteSpace Ω]
 variable {L : IntermediateField k Ω} (A : FormalFlow L) (C : MonomialChart (normValuation Ω) L) (z : C.R)
 
+omit [CompleteSpace Ω] in
 theorem normValuation_algebraMap_eq_one_of_largeField (hB : LargeField k Ω) : ∀ c : k, c ≠ 0 → normValuation Ω (algebraMap k Ω c) = 1 := fun c hc => by
   rw [normValuation_apply]
   exact NNReal.coe_injective (by rw [coe_nnNorm, hB.triv c hc, NNReal.coe_one])

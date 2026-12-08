@@ -21,6 +21,7 @@ end
 section
 variable {σ : Type} {P : Type u} [NormedField P] [IsUltrametricDist P]
 
+omit [IsUltrametricDist P] in
 lemma isRestricted_zero : Desingularization.NonarchimedeanAnalysis.IsRestricted (0 : MvPowerSeries σ P) := fun ε hε => by
   convert Set.finite_empty using 1; ext I; simp [not_le.2 hε]
 
@@ -40,6 +41,7 @@ lemma isRestricted_smul (c : P) {f : MvPowerSeries σ P} (hf : Desingularization
   simp only [Set.mem_ofPred_eq, map_smul, smul_eq_mul, norm_mul] at hI ⊢
   rw [div_le_iff₀ hc']; linarith
 
+omit [IsUltrametricDist P] in
 lemma isRestricted_sub_C {f : MvPowerSeries σ P} (hf : Desingularization.NonarchimedeanAnalysis.IsRestricted f) (c : P) : Desingularization.NonarchimedeanAnalysis.IsRestricted (f - C c) := by
   classical
   intro ε hε
@@ -50,6 +52,7 @@ lemma isRestricted_sub_C {f : MvPowerSeries σ P} (hf : Desingularization.Nonarc
     have hI' : ε ≤ ‖coeff I f - coeff I (C c)‖ := hI
     rwa [coeff_C, ite_eq_right h0, sub_zero] at hI'
 
+omit [IsUltrametricDist P] in
 lemma supNorm_lt_one_of_isRestricted {f : MvPowerSeries σ P} (hf : Desingularization.NonarchimedeanAnalysis.IsRestricted f) (h : ∀ I, ‖coeff I f‖ < 1) : Desingularization.NonarchimedeanAnalysis.supNorm f < 1 := by
   classical
   set S := (hf (1 / 2) (by norm_num)).toFinset

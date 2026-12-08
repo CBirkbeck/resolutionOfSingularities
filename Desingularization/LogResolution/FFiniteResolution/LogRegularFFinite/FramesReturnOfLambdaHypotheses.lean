@@ -76,6 +76,7 @@ end
 
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem scalesOnChartRings_of_isNullFrameOver {e : ℕ} {s : Fin e → k} {δ : Fin e → Derivation ℤ k k} {D : ℕ} {B : LocalizedFrame k} {M M₀ N₁ : ℕ}
     {C : LocalizedFrame k} {i : B.K →ₐ[k] C.K} {lam : C.K} {F' : TorusVarietyWithBoundary k C.K C.j} {c'' : PresentationChain F' F'.X}
     (hne : IsNullFrameOver k s δ D B M M₀ N₁ C i lam F' c'') : ScalesOnChartRings c'' lam := by

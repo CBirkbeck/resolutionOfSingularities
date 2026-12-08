@@ -55,6 +55,7 @@ theorem isAdicComplete_span_natCast_adicCompletion {p : ℕ} (hpc : (p : R) ∈ 
     simpa using this
   exact Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.AdicLimitCongruence.isAdicComplete_of_le_of_fg _ hcS' _ (Submodule.fg_span_singleton _) hle
 
+omit [IsNoetherianRing R] in
 theorem map_map_quotientNatCastToAdicCompletion (p : ℕ) : (cc.map (Ideal.Quotient.mk (Ideal.span {((p : ℕ) : R)}))).map (quotientNatCastToAdicCompletion cc p) =
     (cc.map (algebraMap R (AdicCompletion cc R))).map (Ideal.Quotient.mk _) := by
   rw [quotientNatCastToAdicCompletion, Ideal.map_map, Ideal.map_map, Ideal.quotientMap_comp_mk]
@@ -184,6 +185,7 @@ theorem formallyEtale_mod_prime_pow {p : ℕ} (hFL : FormallyEtaleOfFormallyEtal
     (hq _ (by rw [Algebra.algebraMap_self, Ideal.map_id]))
   exact RingHom.formallyEtale_algebraMap.mpr key
 
+omit [IsNoetherianRing R] in
 theorem isToricPolynomialCompatible_comp_adicCompletion {r c : ℕ} {Q : AddSubmonoid (Fin r → ℤ)} (N : ℕ) (χ : Multiplicative Q →* R) (y : Fin c → R)
     (φ : ToricPolynomialRing (ZMod N) Q c →+* R ⧸ Ideal.span {((N : ℕ) : R)}) (h : IsToricPolynomialCompatible Q c N χ y φ) :
     IsToricPolynomialCompatible Q c N ((algebraMap R (AdicCompletion cc R) : R →* AdicCompletion cc R).comp χ)

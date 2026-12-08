@@ -33,6 +33,7 @@ theorem substSeriesZeroLocusHasDim_of_isCoefficientField (hF : IsCoefficientFiel
     (noetherianOfBase_of_isCoefficientField F₁ hF) (hasDimensionPropertiesOfNoetherian_of_isCoefficientField F₁ hF) (maximalIdealsOfHasDimension_of_isCoefficientField hF) (integrallyClosedOfBase_of_isCoefficientField hF) (integralOfBoundedByOneOfBase_of_isCoefficientField hF) (zeroLocusPropertiesOfRingProperties_of_isCoefficientField hF)
     (isolatedZerosFiniteOfRingProperties_of_isCoefficientField hF) (hasDimTwoCutNoIsolatedZeroOfRingProperties_of_isCoefficientField hF) (hasDimOneLogRatioBoundedOfRingProperties_of_isCoefficientField hF)
 
+omit [CompleteSpace Ω] in
 theorem triviallyValuedLeCoefficientField : TriviallyValuedLeCoefficientField (Ω := Ω) := triviallyValuedLeCoefficientField_of_isAlgClosed
 end
 

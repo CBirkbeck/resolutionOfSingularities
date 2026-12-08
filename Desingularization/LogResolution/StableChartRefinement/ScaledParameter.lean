@@ -19,6 +19,7 @@ noncomputable def scaledParameter (Y : PushedValuation X) : Fin X.e → Ω := fu
 
 noncomputable def radius (Y : PushedValuation X) : ℝ≥0 := Y.ru⁻¹ * ‖((X.ν₄ : K) : Ω)‖₊
 
+omit [CompleteSpace Ω] in
 theorem isGaussTuple_gaussVariable_append_scaledParams (Y : PushedValuation X) : IsGaussTuple (normValuation Ω) K.val (Fin.append ![Y.u] Y.s') (Fin.append ![Y.ru] 1) := by
   have h3 : IsGaussTuple (normValuation Ω) (adjoinTuple K a).val (Fin.append (Fin.append ![Y.u] Y.s') Y.c)
       (Fin.append (Fin.append ![Y.ru] 1) 1) := by
@@ -32,12 +33,14 @@ theorem isGaussTuple_gaussVariable_append_scaledParams (Y : PushedValuation X) :
 
 theorem nnnorm_gaussVariable (Y : PushedValuation X) : ‖Y.u‖₊ = Y.ru := (PushedFamilies.nnnorm_gaussVariable_scaledParams_familyParams Y).1
 
+omit [CompleteSpace Ω] in
 theorem nnnorm_fourthScale_lt_gaussRadius (Y : PushedValuation X) : ‖((X.ν₄ : K) : Ω)‖₊ < Y.ru := by
   by_contra hcon
   push Not at hcon
   have : X.ρ * Y.ru ≤ X.ρ * ‖((X.ν₄ : K) : Ω)‖₊ := mul_le_mul_of_nonneg_left hcon X.ρ.2
   exact absurd (lt_of_lt_of_le Y.ru_gt (this.trans X.ν_le.2.2)) (lt_irrefl _)
 
+omit [CompleteSpace Ω] in
 theorem radius_pos (Y : PushedValuation X) : 0 < radius Y := mul_pos (inv_pos.2 Y.ru_pos) (nnNorm_pos.2 (PushedPoint.fourthScale_ne_zero X))
 
 theorem radius_le_one (Y : PushedValuation X) : radius Y ≤ 1 := by

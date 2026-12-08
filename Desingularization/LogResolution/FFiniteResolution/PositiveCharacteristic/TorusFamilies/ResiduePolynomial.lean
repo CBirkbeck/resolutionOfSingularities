@@ -16,6 +16,7 @@ theorem residueSeries_monomialProduct {ρ D : ℕ} {F G : Fin ρ → MvPowerSeri
   refine Finset.prod_congr rfl fun i _ => ?_
   rw [residueSeries_mul z (hasCoeffsIn_pow z (hF i) _) (hasCoeffsIn_pow z (hG i) _), residueSeries_pow z (hF i), residueSeries_pow z (hG i)]
 
+omit [IsLocalRing ↥z] in
 theorem hasCoeffsIn_monomialProduct {ρ D : ℕ} {F G : Fin ρ → MvPowerSeries σ K} (hF : ∀ i, HasCoeffsIn (z : Set K) (F i))
     (hG : ∀ i, HasCoeffsIn (z : Set K) (G i)) (α : Fin ρ →₀ ℕ) : HasCoeffsIn (z : Set K) (monomialProduct D F G α) :=
   hasCoeffsIn_prod z _ _ fun i _ => hasCoeffsIn_mul z (hasCoeffsIn_pow z (hF i) _) (hasCoeffsIn_pow z (hG i) _)

@@ -20,6 +20,7 @@ variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : 
   {ℓA : Fin nA → ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTower p K a FF ℓA} {Y : PushedValuationWithFamilies X}
 variable [Desingularization.LogResolution.IsPerfectPrimeField k]
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem preservesBallNorms_congr {K' : IntermediateField k Ω} (R₀ : ValuationChart (normValuation Ω) K') (A₀ S S₀ : Subalgebra k Ω)
     (h h' : Ω ≃ₐ[k] Ω) (hA : ∀ f ∈ A₀, h f = h' f) (H : PreservesBallNorms R₀ A₀ S S₀ h') : PreservesBallNorms R₀ A₀ S S₀ h := by
   intro π hπ

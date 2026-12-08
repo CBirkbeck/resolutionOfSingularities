@@ -12,11 +12,14 @@ variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos 
 section
 variable {K K' : Type u} [Field K] [Algebra k K] [Field K'] [Algebra k K']
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem dominates_trans {a b c : Subalgebra k K} (h1 : Dominates a b) (h2 : Dominates b c) : Dominates a c :=
   ⟨h2.1.trans h1.1, h2.2.trans h1.2⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem dominates_refl (a : Subalgebra k K) : Dominates a a := ⟨le_rfl, le_rfl⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isUnitIn_map_iff (i : K →ₐ[k] K') (R : Subalgebra k K) (f : K) : IsUnitIn (R.map i) (i f) ↔ IsUnitIn R f := by
   have inj : Function.Injective i := i.toRingHom.injective
   have mem : ∀ g, i g ∈ R.map i ↔ g ∈ R := fun g =>
@@ -26,6 +29,7 @@ theorem isUnitIn_map_iff (i : K →ₐ[k] K') (R : Subalgebra k K) (f : K) : IsU
   rw [mem, ← map_inv₀, mem]
   simp only [ne_eq, map_eq_zero_iff i inj]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isUnitIn_comap_iff (i : K →ₐ[k] K') (R : Subalgebra k K') {f : K} (hf : f ∈ R.comap i) :
     IsUnitIn (R.comap i) f ↔ IsUnitIn R (i f) := by
   have inj : Function.Injective i := i.toRingHom.injective

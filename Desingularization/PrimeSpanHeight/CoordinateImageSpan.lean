@@ -19,9 +19,11 @@ theorem exists_natCast_eq_of_nonneg_of_le {d : WithBot ℕ∞} {N : ℕ} (h0 : 0
 section
 variable {R : Type u} [CommRing R] [IsLocalRing R] [IsNoetherianRing R] {n : ℕ} {z : Fin n → R}
 
+omit [IsNoetherianRing R] in
 theorem apply_mem_maximalIdeal (hspan : Ideal.span (Set.range z) = maximalIdeal R) (j : Fin n) : z j ∈ maximalIdeal R :=
   hspan ▸ Ideal.subset_span ⟨j, rfl⟩
 
+omit [CommRing R] [IsLocalRing R] [IsNoetherianRing R] in
 theorem ncard_image_finset_le_card (z : Fin n → R) (S : Finset (Fin n)) : (z '' (S : Set (Fin n))).ncard ≤ S.card := by
   calc (z '' (S : Set (Fin n))).ncard ≤ (S : Set (Fin n)).ncard := Set.ncard_image_le S.finite_toSet
     _ = S.card := Set.ncard_coe_finset S

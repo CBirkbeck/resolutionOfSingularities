@@ -34,6 +34,7 @@ lemma isBdd_of_isRestr {f : MvPowerSeries σ E} (hf : Desingularization.Nonarchi
   obtain ⟨A, -, hA⟩ := exists_norm_le_of_tendsToZeroCofinite (t := fun I => coeff I f) hf
   exact ⟨A, hA⟩
 
+omit [IsUltrametricDist E] in
 lemma isRestr_zero : Desingularization.NonarchimedeanAnalysis.IsRestricted (0 : MvPowerSeries σ E) := by
   intro δ hδ
   convert Set.finite_empty using 1
@@ -54,6 +55,7 @@ lemma isRestr_sum {ι : Type*} (s : Finset ι) (F : ι → MvPowerSeries σ E)
 variable [CompleteSpace E] {q : σ → Polynomial E} (hq : ∀ ν, CoeffNormLeOne (q ν))
 include hq
 
+omit [IsUltrametricDist E] [CompleteSpace E] in
 lemma substPowerSeriesCoeff_zero (m : ℕ) : substPowerSeriesCoeff q (0 : MvPowerSeries σ E) m = 0 := by simp [substPowerSeriesCoeff]
 
 lemma substPowerSeriesCoeff_sum {ι : Type*} (s : Finset ι) (F : ι → MvPowerSeries σ E)

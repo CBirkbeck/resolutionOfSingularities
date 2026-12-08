@@ -14,6 +14,7 @@ lemma exists_isSeparable_pow (R : Subfield E) (x : E) (hx : IsIntegral R x) : �
   have hroot : aeval (x ^ p ^ n) g = 0 := by rw [← expand_aeval, hgn, minpoly.aeval]
   exact hg.of_dvd (minpoly.dvd R _ hroot)
 
+omit [Fact (Nat.Prime p)] [CharP E p] in
 lemma isSeparable_pow_of_le (R : Subfield E) (x : E) {n a : ℕ} (hna : n ≤ a) (h : IsSeparable R (x ^ p ^ n)) :
     IsSeparable R (x ^ p ^ a) := by
   have h1 : x ^ p ^ n ∈ separableClosure R E := (mem_separableClosure_iff).2 h

@@ -26,6 +26,7 @@ def HasPivotBasis {σ : Type*} (V : Submodule E (MvPolynomial σ E)) : Prop :=
     (∀ s s', coeff (β s') (G s) = if s = s' then 1 else 0) ∧
     ∀ Q ∈ V, Q = ∑ s, coeff (β s) Q • G s
 
+omit [IsUltrametricDist E] in
 lemma hasPivotBasis_bot {σ : Type*} : HasPivotBasis (⊥ : Submodule E (MvPolynomial σ E)) :=
   ⟨0, Fin.elim0, Fin.elim0, fun s => s.elim0, fun s => s.elim0, fun s => s.elim0,
     fun Q hQ => by rw [Submodule.mem_bot] at hQ; simp [hQ]⟩

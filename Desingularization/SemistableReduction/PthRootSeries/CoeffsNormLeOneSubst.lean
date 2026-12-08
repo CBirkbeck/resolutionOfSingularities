@@ -7,6 +7,7 @@ namespace Desingularization.SemistableReduction.ArtinSchreierDiscs.CoeffsNormLeO
 
 variable {σ τ : Type} {P : Type u} [NormedField P] [IsUltrametricDist P]
 
+omit [IsUltrametricDist P] in
 lemma coeffsNormLeOne_one : CoeffsNormLeOne (1 : MvPowerSeries σ P) := by
   classical
   intro I

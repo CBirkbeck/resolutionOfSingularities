@@ -26,6 +26,7 @@ theorem exists_polynomial_map_eq (y : localizedPolynomialRing n S) : ∃ Q : MvP
   rw [hs1, map_one, mul_one] at e
   exact e.symm
 
+omit [PerfectRing O p] in
 theorem adicIdeal_le_comap_span_of_dvd (C : StrictLogChart p n S) (γ : Fin n → ℕ) (τ : S →+* O) (β : Fin n → O) (ϖ : O)
     (hα : ϖ ∣ τ C.monomial) (hg : ϖ ∣ τ (logMonomial C γ)) : completionIdeal C γ ≤ (Ideal.span {ϖ}).comap (localizationEval τ β) := by
   rw [completionIdeal, Ideal.span_le]
@@ -49,6 +50,7 @@ variable (C : StrictLogChart p n S) (γ : Fin n → ℕ) (τ : S →+* O) (β : 
   (h : completionIdeal C γ ≤ (Ideal.span {ϖ}).comap (localizationEval τ β))
 include h
 
+omit [CharP O p] [PerfectRing O p] in
 theorem adicIdeal_pow_le_comap_span_pow (m : ℕ) : completionIdeal C γ ^ m ≤ ((Ideal.span {ϖ}) ^ m).comap (localizationEval τ β) := by
   rw [← Ideal.map_le_iff_le_comap, Ideal.map_pow]
   exact Ideal.pow_right_mono (Ideal.map_le_iff_le_comap.2 h) m

@@ -47,6 +47,7 @@ theorem exists_hasSum_evalPoint_of_isMonomialActionExtension (hT : HenselianFunc
   exact ProductChartPushforward.isHenselianFunctionWithResidue_apply_mem_of_isClosed (hc d) E (Subfield.isClosed_topologicalClosure _) _ hπ₀
     (fun z => Subfield.le_topologicalClosure _ (z : K).2)
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 theorem prod_const_mul_pow_eq_pow_degree_mul {e : ℕ} (ν : Ω) (s : Fin e → Ω) (d : Fin e →₀ ℕ) :
     ∏ i, (ν * s i) ^ d i = ν ^ d.degree * ∏ i, s i ^ d i := by
   rw [Finsupp.degree_eq_sum]

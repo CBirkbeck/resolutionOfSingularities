@@ -21,6 +21,7 @@ lemma norm_le_one_of_isIntegralPolyCombination (hb : ∀ i, ‖b i‖ ≤ 1) {l 
   refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one fun i _ => ?_
   rw [norm_mul]; exact mul_le_one₀ (hg i).2 (norm_nonneg _) (hb i)
 
+omit [IsUltrametricDist H] in
 lemma isIntegralPolyCombination_zero : IsIntegralPolyCombination P w b 0 := ⟨0, fun _ => ⟨(polynomialValues P w).zero_mem, by simp⟩, by simp⟩
 
 lemma isIntegralPolyCombination_add {l l' : H} (hl : IsIntegralPolyCombination P w b l) (hl' : IsIntegralPolyCombination P w b l') : IsIntegralPolyCombination P w b (l + l') := by
@@ -30,12 +31,14 @@ lemma isIntegralPolyCombination_add {l l' : H} (hl : IsIntegralPolyCombination P
   · exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le (hg i).2 (hg' i).2)
   · simp only [Pi.add_apply, add_mul, Finset.sum_add_distrib]
 
+omit [IsUltrametricDist H] in
 lemma isIntegralPolyCombination_mul_left {c l : H} (hc : c ∈ polynomialValues P w) (hc1 : ‖c‖ ≤ 1) (hl : IsIntegralPolyCombination P w b l) : IsIntegralPolyCombination P w b (c * l) := by
   obtain ⟨g, hg, rfl⟩ := hl
   refine ⟨fun i => c * g i, fun i => ⟨(polynomialValues P w).mul_mem hc (hg i).1, ?_⟩, ?_⟩
   · rw [norm_mul]; exact mul_le_one₀ hc1 (norm_nonneg _) (hg i).2
   · rw [Finset.mul_sum]; simp only [mul_assoc]
 
+omit [IsUltrametricDist H] in
 lemma isApproxByIntegralCombination_of_isIntegralPoly (hδ : 0 ≤ δ) {l : H} (hl : IsIntegralPolyCombination P w b l) : IsApproxByIntegralCombination P w b δ l := ⟨l, hl, by simpa using hδ⟩
 
 lemma isApproxByIntegralCombination_add {z z' : H} (h : IsApproxByIntegralCombination P w b δ z) (h' : IsApproxByIntegralCombination P w b δ z') : IsApproxByIntegralCombination P w b δ (z + z') := by

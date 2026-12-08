@@ -82,9 +82,11 @@ noncomputable def evalPointInvDenominator (Q₀ : v'.integer →+* F) (c : Fin N
 
 variable {v'} {Q₀ : v'.integer →+* F} {c : Fin N → F} {U : MvPolynomial (Fin N) v'.integer}
 
+omit [IsUltrametricDist F] in
 theorem evalPointInvDenominator_rename_some (Q : MvPolynomial (Fin N) v'.integer) : evalPointInvDenominator v' Q₀ c U (rename some Q) = eval₂ Q₀ c Q := by
   simp only [evalPointInvDenominator, coe_eval₂Hom, eval₂_rename]; rfl
 
+omit [IsUltrametricDist F] in
 theorem evalPointInvDenominator_X_none : evalPointInvDenominator v' Q₀ c U (X none) = (eval₂ Q₀ c U)⁻¹ := by simp [evalPointInvDenominator]
 
 theorem evalPointInvDenominator_X_none_mul_sub_one (hu : eval₂ Q₀ c U ≠ 0) : evalPointInvDenominator v' Q₀ c U (X none * rename some U - 1) = 0 := by
@@ -158,6 +160,7 @@ noncomputable def liftCoeffs {σ : Type*} (G : MvPolynomial σ B) : MvPolynomial
 
 variable {ψ lift}
 
+omit [IsUltrametricDist Ω] in
 theorem map_liftCoeffs_of_apply_lift_coeff {σ : Type*} (G : MvPolynomial σ B) (h : ∀ d ∈ G.support, ψ (lift ((G.coeff d : B) : Ω)) = ((G.coeff d : B) : Ω)) :
     map ψ (liftCoeffs lift G) = map B.subtype G := by
   classical
@@ -165,6 +168,7 @@ theorem map_liftCoeffs_of_apply_lift_coeff {σ : Type*} (G : MvPolynomial σ B) 
   simp only [liftCoeffs, map_sum, map_monomial]
   exact Finset.sum_congr rfl fun d hd => by rw [h d hd]; rfl
 
+omit [IsUltrametricDist Ω] in
 theorem eval₂_eq_eval₂_subtype_of_map_eq {σ : Type*} {G' : MvPolynomial σ A} {G : MvPolynomial σ B} (hG : map ψ G' = map B.subtype G)
     (v : σ → Ω) : eval₂ ψ v G' = eval₂ B.subtype v G := by
   have h1 : eval₂ ψ v G' = eval₂ (RingHom.id Ω) v (map ψ G') := by rw [eval₂_map]; rfl
@@ -180,6 +184,7 @@ theorem apply_aeval_eq_aeval_of_map_eq {σ : Type*} {G' : MvPolynomial σ A} {G 
   rw [h1, h2, eval₂_eq_eval₂_subtype_of_map_eq hG]
   congr 1; funext s; exact hx s
 
+omit [IsUltrametricDist Ω] in
 theorem map_pderiv_eq_of_map_eq {σ : Type*} {G' : MvPolynomial σ A} {G : MvPolynomial σ B} (hG : map ψ G' = map B.subtype G)
     (s : σ) : map ψ (pderiv s G') = map B.subtype (pderiv s G) := by
   rw [← pderiv_map, ← pderiv_map, hG]
@@ -197,6 +202,7 @@ noncomputable def presentationCoeffs (P : ImplicitPresentation κ₀ (Desingular
     (Finset.univ.biUnion fun j => (P.G j).support.image fun d => (((P.G j).coeff d : B) : Ω)) ∪
     w.support.image fun d => ((w.coeff d : B) : Ω))
 
+omit [IsUltrametricDist Ω] in
 theorem presentationCoeffs_mem (P : ImplicitPresentation κ₀ (Desingularization.LogResolution.ThickLocalUniformization.normLtOneIdeal B)) (w : MvPolynomial (Fin P.m ⊕ Fin P.r) B) :
     ∀ b ∈ presentationCoeffs P w, b ∈ B := by
   classical
@@ -219,9 +225,11 @@ namespace IsPresentationLift
 variable (h : IsPresentationLift P w J ψ lift θ)
 include h
 
+omit [IsUltrametricDist Ω] in
 theorem apply_lift_jacobianUnitWitness : ψ (lift ((P.hJ.choose : B) : Ω)) = ((P.hJ.choose : B) : Ω) :=
   h.hl _ (Finset.mem_insert_self _ _)
 
+omit [IsUltrametricDist Ω] in
 theorem apply_lift_initialValue (a : Fin P.m) : ψ (lift ((P.y₀ a : B) : Ω)) = ((P.y₀ a : B) : Ω) :=
   h.hl _ (Finset.mem_insert_of_mem (Finset.mem_union_left _ (Finset.mem_union_left _
     (Finset.mem_image_of_mem _ (Finset.mem_univ a)))))
@@ -279,6 +287,7 @@ variable {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] {κ₀ : Subfield
   {P : ImplicitPresentation κ₀ (Desingularization.LogResolution.ThickLocalUniformization.normLtOneIdeal B)} {w : MvPolynomial (Fin P.m ⊕ Fin P.r) B} {ψ : A →+* Ω} {lift : Ω → A}
   {θ : κ₀ → κ'}
 
+omit [IsUltrametricDist Ω] in
 theorem exists_uniform_bound_lt_one {n : ℕ} (z : Fin n → Ω) (hz : ∀ i, ‖z i‖ < 1) : ∃ ρ : ℝ, 0 ≤ ρ ∧ ρ < 1 ∧ ∀ i, ‖z i‖ ≤ ρ := by
   refine ⟨((Finset.univ.sup fun i => ‖z i‖₊ : ℝ≥0) : ℝ), NNReal.coe_nonneg _, ?_, fun i => ?_⟩
   · have : (Finset.univ.sup fun i => ‖z i‖₊) < 1 :=
@@ -294,6 +303,7 @@ variable (h : IsPresentationLift P w J ψ lift θ) [CompleteSpace Ω] {E F' : Ty
   (ΦE : Fin P.r → E) (hΦE : ∀ l, e (ΦE l) = P.seriesValue B.subtype y l)
 include h he hψ hj hy hyE hΦE
 
+omit [CompleteSpace F'] in
 theorem liftPresentation_seriesValue_eq (l : Fin P.r) :
     (liftPresentation h).seriesValue (j.comp ψE) (fun a => j (yE a)) l = j (ΦE l) := by
   have hc : ∀ c : κ₀, ‖(c : Ω)‖ ≤ 1 := fun c => by rw [← h.halg]; exact h.hB1 _ (Subtype.prop _)
@@ -395,6 +405,7 @@ variable {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] {K : Type u} [Fie
 
 noncomputable def restrictToInteger : v'.integer →+* Ω := ι.comp v'.integer.subtype
 
+omit [IsUltrametricDist Ω] in
 theorem exists_eval₂_eq_of_mem_closure (t : Ω) (ht : t ∈ Subring.closure (((restrictToInteger v' ι).range : Set Ω) ∪ Set.range a)) :
     ∃ G : MvPolynomial (Fin N) v'.integer, eval₂ (restrictToInteger v' ι) a G = t := by
   have : Subring.closure (((restrictToInteger v' ι).range : Set Ω) ∪ Set.range a) ≤ (eval₂Hom (restrictToInteger v' ι) a).range := by

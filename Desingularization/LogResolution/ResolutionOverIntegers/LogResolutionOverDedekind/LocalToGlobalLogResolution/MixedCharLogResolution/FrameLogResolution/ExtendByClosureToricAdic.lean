@@ -9,6 +9,7 @@ universe u
 
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem mul_mem_of_spanIn_eq {R' : Subalgebra k K} {I : Set K} (hI : spanIn R' I = I) {c x : K} (hc : c ∈ R') (hx : x ∈ I) :
     c * x ∈ I := by
   rw [← hI]
@@ -16,11 +17,13 @@ theorem mul_mem_of_spanIn_eq {R' : Subalgebra k K} {I : Set K} (hI : spanIn R' I
   rw [this]
   exact Submodule.smul_mem _ _ (Submodule.subset_span hx)
 
+omit [FaithfulSMul k K] in
 theorem add_mem_of_spanIn_eq {R' : Subalgebra k K} {I : Set K} (hI : spanIn R' I = I) {x y : K} (hx : x ∈ I) (hy : y ∈ I) :
     x + y ∈ I := by
   rw [← hI] at hx hy ⊢
   exact Submodule.add_mem _ hx hy
 
+omit [FaithfulSMul k K] in
 theorem zero_mem_of_spanIn_eq {R' : Subalgebra k K} {I : Set K} (hI : spanIn R' I = I) : (0 : K) ∈ I := by
   rw [← hI]; exact Submodule.zero_mem _
 

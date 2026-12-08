@@ -13,6 +13,7 @@ variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : 
   {ℓA : Fin nA → ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTower p K a FF ℓA} {Y : PushedValuationWithFamilies X}
 variable [Desingularization.LogResolution.IsPerfectPrimeField k]
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem torusAct_thetaMap (Z : GaussExtension Y) (w : Fin (Z.m + 1) → centerSubalgebraSupAdjoin X.C₁ a) (hw : ∀ i, (w i : Ω) ∈ centerSubalgebraAdjoin k a) (b : Bool)
     (s : Fin X.e → Ω) (hs : ∀ i, ‖s i‖₊ ≤ X.ρ) (Q : ChartDynamics.Point Z) (hQ : Q.1 ∈ X.Lev 1) :
     torusAct Z w (ChartDynamics.thetaMap Z b s Q) = ChartDynamics.thetaMap Z b s (torusAct Z w Q) := by

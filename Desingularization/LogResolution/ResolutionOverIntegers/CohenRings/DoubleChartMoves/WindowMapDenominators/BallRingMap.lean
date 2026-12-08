@@ -25,6 +25,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.Denominators.Normaliz
 
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 
+omit [CharP O p] [PerfectRing O p] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.BallPointReading.rescaleEmbedding_distinguishedPowerSeries (nB l : ℕ) (c π₀ : O) (h : MvPowerSeries (Fin nB) (WittVector p O)) :
     rescaleEmbedding nB l (WittVector.teichmuller p c) (distinguishedPowerSeries π₀ h) =
       distinguishedPowerSeries π₀ (rescaleEmbedding nB l (WittVector.teichmuller p c) h) := by

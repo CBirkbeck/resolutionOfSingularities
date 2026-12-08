@@ -20,6 +20,7 @@ noncomputable def fiberCoeffComp (S : PowerSeriesModel p ι t j) (hj : j ≤ n) 
     (h₀ : Fin r → S.M) (I : Desingularization.NonarchimedeanAnalysis.FrameIndex n j →₀ ℕ) (s : Fin r) : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.boundedSeries (Fin j) P :=
   ⟨Desingularization.NonarchimedeanAnalysis.Polydisc.comp δ (fiberCoeffBounded S hj h₀ I s).1, isBounded_comp hδ (fiberCoeffBounded S hj h₀ I s).2⟩
 
+omit [CompleteSpace P] in
 lemma norm_sum_mul_evalExtendVarsRingHom_mul_norm {r : ℕ} (c : Fin r → E'.Q) (d : E'.Q) (g W : Fin r → Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.boundedSeries (Fin j) P)
     (hg : ∀ s, evalExtendVarsRingHom Y E' ha (g s) = d * c s) :
     ‖∑ s, c s * evalExtendVarsRingHom Y E' ha (W s)‖ * ‖d‖ = Desingularization.NonarchimedeanAnalysis.supNorm (∑ s, (g s).1 * (W s).1) := by

@@ -41,10 +41,12 @@ variable {p : ℕ} [hp : Fact p.Prime] {j : ℕ} {P : Type u} [NormedField P] [I
 section
 variable {W : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} {σ : G.E →+* G.E}
 
+omit [IsUltrametricDist P] [CharP P p] in
 lemma isClosed_fieldRange (hσ : IsIsometricSubstitution G W σ) : IsClosed (σ.fieldRange : Set G.E) := by
   rw [RingHom.coe_fieldRange]
   exact (AddMonoidHomClass.isometry_of_norm σ hσ.1).isUniformInducing.isComplete_range.isClosed
 
+omit [CharP P p] in
 lemma exists_one_lt_norm_mem_fieldRange (hσ : IsIsometricSubstitution G W σ) (hon : ∀ r : ℝ, 0 ≤ r → ∃ a : P, ‖a‖ = r) :
     ∃ x ∈ σ.fieldRange, 1 < ‖x‖ := by
   obtain ⟨l, hl⟩ := hon 2 (by norm_num)

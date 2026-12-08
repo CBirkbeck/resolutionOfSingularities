@@ -29,6 +29,7 @@ theorem mem_henselization_of_mem {F : IntermediateField k Ω} {x : Ω} (hx : x �
 
 theorem le_henselization (F : IntermediateField k Ω) : F ≤ henselization F := fun _ hx => mem_henselization.2 (mem_henselization_of_mem hx)
 
+omit [IsUltrametricDist Ω] in
 theorem isSeparable_of_forall_mem {K₀ : Type u} [Field K₀] [Algebra K₀ Ω] {F' : IntermediateField k Ω} {E : IntermediateField K₀ Ω}
     (hFE : ∀ y ∈ F', y ∈ E) {x : Ω} (hx : IsSeparable F' x) : IsSeparable E x := by
   set q : Polynomial Ω := (minpoly F' x).map (algebraMap F' Ω) with hq

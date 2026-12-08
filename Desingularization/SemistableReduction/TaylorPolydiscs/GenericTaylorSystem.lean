@@ -17,11 +17,14 @@ noncomputable def taylorCoeffHom (ξ : G.E →+* Q) : boundedSubring G →+* Des
     { toFun := fun x => ⟨x.1, x.2⟩, map_one' := rfl, map_mul' := fun _ _ => rfl,
       map_zero' := rfl, map_add' := fun _ _ => rfl })
 
+omit [Fact (Nat.Prime p)] [IsUltrametricDist P] [CharP P p] in
 lemma taylorCoeffHom_apply (ξ : G.E →+* Q) (x : boundedSubring G) : taylorCoeffHom G ξ x = map ξ (G.taylor (G.ψ ⟨x.1, x.2⟩)) := rfl
 
+omit [IsUltrametricDist P] in
 lemma hasBoundedCoeffs_fiberCoeff {f : MvPowerSeries (Fin n) P} {C : ℝ} (hf : ∀ I, ‖coeff I f‖ ≤ C)
     (I : Desingularization.NonarchimedeanAnalysis.FrameIndex n j →₀ ℕ) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (AffinoidFrames.frameCoeff hj f I) := ⟨C, fun J => by rw [coeff_fiberCoeff]; exact hf _⟩
 
+omit [IsUltrametricDist P] in
 lemma supNorm_fiberCoeff_le {f : MvPowerSeries (Fin n) P} {C : ℝ} (hC : 0 ≤ C) (hf : ∀ I, ‖coeff I f‖ ≤ C)
     (I : Desingularization.NonarchimedeanAnalysis.FrameIndex n j →₀ ℕ) : Desingularization.NonarchimedeanAnalysis.supNorm (AffinoidFrames.frameCoeff hj f I) ≤ C :=
   Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le hC fun J => by rw [coeff_fiberCoeff]; exact hf _
@@ -29,6 +32,7 @@ lemma supNorm_fiberCoeff_le {f : MvPowerSeries (Fin n) P} {C : ℝ} (hC : 0 ≤ 
 variable (η : L →ₐ[k] P) (Φ : L →ₐ[k] MvPowerSeries (Fin n) P) (hctr : IsContractivePolydiscMap ⊥ η Φ)
 include hctr
 
+omit [Fact (Nat.Prime p)] [CharP P p] in
 lemma mem_fiberCoeffSubring (h : L) : Φ h ∈ fiberCoeffSubring hj (boundedSubring G) := fun I =>
   (G.O_eq _).2 (hasBoundedCoeffs_fiberCoeff hj (hctr.contr h) I)
 
@@ -90,7 +94,7 @@ lemma norm_constantCoeff_genericTaylorSystem (hac : IsAlgClosed P) (h : L) :
   rw [h0] at this
   exact this
 
-omit hξ in
+omit hξ [Fact (Nat.Prime p)] [CharP P p] in
 lemma killCompl_pd_mem (h : L) (c : Fin n) : killCompl (baseEmbedding hj) (Desingularization.NonarchimedeanAnalysis.formalPartialDeriv c (Φ h)) ∈ G.O := by
   refine (G.O_eq _).2 ⟨‖η h‖, fun J => ?_⟩
   rw [coeff_killCompl, coeff_pd, norm_mul]

@@ -47,10 +47,12 @@ lemma isIntegralMatrix_mul {M M' : Matrix (Fin j) (Fin j) P} (h : IsIntegralMatr
   rw [norm_mul]
   exact mul_le_one₀ (h _ _) (norm_nonneg _) (h' _ _)
 
+omit [IsUltrametricDist P] in
 lemma isIntegralMatrix_one : IsIntegralMatrix (1 : Matrix (Fin j) (Fin j) P) := by
   intro a b
   rw [Matrix.one_apply]; split_ifs <;> simp
 
+omit [IsUltrametricDist P] in
 lemma inv_eq_det_inv_smul_adjugate (M : Matrix (Fin j) (Fin j) P) : M⁻¹ = M.det⁻¹ • M.adjugate := by
   rw [inv_def, Ring.inverse_eq_inv']
 

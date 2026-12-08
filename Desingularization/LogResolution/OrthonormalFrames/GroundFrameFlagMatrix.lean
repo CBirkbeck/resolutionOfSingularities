@@ -431,6 +431,7 @@ noncomputable def groundTaylorHom : T.an.kst →+* MvPowerSeries (Fin F.M ⊕ Fi
   Desingularization.LogResolution.DeckTransformations.GroundTaylorHom.groundTaylorHom T.an.s0 T.an.ss T.an.pbst (numGenerators_pos F) (varPBasisIndex F) T.an.al (fun c => T.an.al_le c) (coeffFieldVarPBasisCoords F)
     (le_max_right T.an.ρ 0) (max_lt T.an.ρ_lt zero_lt_one) (norm_coeffFieldVarPBasisCoords_le F)
 
+omit [Fact (Nat.Prime p)] [CharP P p] in
 lemma max_movingRadius_zero_mul_lt_one {R : ℝ} (hR : 1 ≤ R) (h : T.an.ρ * R < 1) : max T.an.ρ 0 * R < 1 := by
   rcases le_total T.an.ρ 0 with h0 | h0
   · rw [max_eq_right h0, zero_mul]; exact zero_lt_one

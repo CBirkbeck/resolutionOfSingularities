@@ -9,6 +9,7 @@ section
 variable {k K K' : Type u} [CommRing k] [Field K] [Field K'] [Algebra k K] [Algebra K K'] [Algebra k K']
   [IsScalarTower k K K'] [FaithfulSMul k K] [FaithfulSMul k K']
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem spanIn_image_spanIn_eq_spanIn_image {R₀ : Subalgebra k K} {R' : Subalgebra k K'} (hle : R₀ ≤ comapBase (K := K) R') (S : Set K) :
     spanIn R' (algebraMap K K' '' spanIn R₀ S) = spanIn R' (algebraMap K K' '' S) := by
   apply Set.Subset.antisymm
@@ -19,6 +20,7 @@ theorem spanIn_image_spanIn_eq_spanIn_image {R₀ : Subalgebra k K} {R' : Subalg
 
 variable {j : ℕ} {F : EquivariantBoundaryVariety k K j} {μ : K'} {U : PointSpace k K}
 
+omit [FaithfulSMul k K'] in
 theorem image_boundaryIdeal_subset_spanIn_of_dominates_cube (hv : VarietyProperties k) (hUX : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.LiesOver U F.X)
     (hCU : ∀ Rc ∈ cube U (pullback F.X F.π) 1 μ, ∃ Ru ∈ U, Dominates (comapBase (K := K) Rc) Ru)
     {R Rc : Subalgebra k K'} (hRc : Rc ∈ cube U (pullback F.X F.π) 1 μ) (hlc : IsLocalSubalgebra Rc) (hd : Dominates R Rc)

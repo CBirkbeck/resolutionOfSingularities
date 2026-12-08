@@ -8,14 +8,17 @@ noncomputable def evalOrZero (v : A → ℝ) (t : K) : ℝ := by
   classical
   exact if h : t ∈ A then v ⟨t, h⟩ else 0
 
+omit [FaithfulSMul k K] in
 theorem evalOrZero_of_mem (v : A → ℝ) {t : K} (ht : t ∈ A) : evalOrZero v t = v ⟨t, ht⟩ := by
   unfold evalOrZero; rw [dite_eq_left ht]
 
+omit [FaithfulSMul k K] in
 theorem continuous_evalOrZero (t : K) : Continuous fun v : A → ℝ => evalOrZero v t := by
   unfold evalOrZero; split_ifs
   · exact continuous_apply _
   · exact continuous_const
 
+omit [FaithfulSMul k K] in
 theorem isClosed_setOf_isBoundedNonarchAbsValue : IsClosed {v : A → ℝ | IsBoundedNonarchAbsValue v} := by
   have e : {v : A → ℝ | IsBoundedNonarchAbsValue v} = {v | v 1 = 1} ∩ {v | v 0 = 0} ∩ (⋂ a, ⋂ b, {v | v (a * b) = v a * v b}) ∩
       (⋂ a, ⋂ b, {v | v (a + b) ≤ max (v a) (v b)}) ∩ (⋂ a, {v | 0 ≤ v a}) ∩ (⋂ a, {v | v a ≤ 1}) := by
@@ -81,6 +84,7 @@ theorem exists_finite_pullback_eq_spanIn (hv : VarietyProperties k) (hi : IdealS
   obtain ⟨T, hT, hTA, ⟨f, hf, -⟩, hTe⟩ := (hi.pull_idl hXv hWW hOver hJ).1 A hA hAW
   exact ⟨T, hT, hTA, ⟨f, hf⟩, hTe⟩
 
+omit [FaithfulSMul k K] in
 theorem one_mem_spanIn_of_isUnitIn {R : Subalgebra k K} {S : Set K} {s : K} (hs : s ∈ S) (hu : IsUnitIn R s) :
     (1 : K) ∈ spanIn R S := by
   have := Submodule.smul_mem (Submodule.span R S) (⟨s⁻¹, hu.2.2⟩ : R) (Submodule.subset_span hs)

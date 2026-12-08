@@ -23,6 +23,7 @@ lemma mapPoint_X [CompleteSpace P] (a : Fin j → P) : mapPoint (fun m => (X m :
 lemma zero_mem_fib [CompleteSpace P] (β : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : (0 : Fin j → P) ∈ Desingularization.NonarchimedeanAnalysis.Polydisc.fiberThroughOrigin β :=
   ⟨fun m => by simp, fun m => eval_zero _⟩
 
+omit [IsUltrametricDist P] in
 lemma norm_lt_one_of_inD {a : Fin j → P} (ha : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a) : ‖a‖ < 1 :=
   (pi_norm_lt_iff one_pos).2 ha
 

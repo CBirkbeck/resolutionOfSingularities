@@ -8,6 +8,7 @@ open Desingularization.SemistableReduction.LocalMonomialization
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 variable {L : IntermediateField k Ω} [CompleteSpace Ω]
 
+omit [CompleteSpace Ω] in
 theorem mem_henselization_of_hasSum {F : IntermediateField k Ω} {x : Ω} (hsep : IsSeparable F x) {s : ℕ → Ω}
     (hs : ∀ n, ∑ e ∈ Finset.range n, s e ∈ F) (hx : HasSum s x) : x ∈ Desingularization.henselization (normValuation Ω) F := by
   refine ⟨hsep, fun ε hε => ?_⟩
@@ -20,12 +21,14 @@ theorem mem_henselization_of_hasSum {F : IntermediateField k Ω} {x : Ω} (hsep 
   show ‖x - _‖₊ < ε
   rw [← NNReal.coe_lt_coe, coe_nnNorm, norm_sub_rev]; exact this
 
+omit [CompleteSpace Ω] in
 theorem axisSeries_zero (A : FormalFlow L) (f : L) : axisSeries A 0 f = f := by
   unfold axisSeries
   rw [tsum_eq_single 0]
   · simp [coeff_zero_eq_self]
   · intro e he; simp [zero_pow he]
 
+omit [CompleteSpace Ω] in
 theorem axisSeries_eq_sum_range (A : FormalFlow L) (β : Ω) {f : L} {d : ℕ} (hd : ∀ e, d < e → A.coeff e f = 0) :
     axisSeries A β f = ∑ e ∈ Finset.range (d + 1), A.coeff e f * β ^ e := by
   unfold axisSeries
@@ -33,6 +36,7 @@ theorem axisSeries_eq_sum_range (A : FormalFlow L) (β : Ω) {f : L} {d : ℕ} (
   rw [Finset.mem_range, not_lt] at he
   rw [hd e (by omega), zero_mul]
 
+omit [CompleteSpace Ω] in
 theorem mem_of_hasSum_of_eventually_zero {F : IntermediateField k Ω} {s : ℕ → Ω} {x : Ω} (hx : HasSum s x) {d : ℕ}
     (hd : ∀ e, d < e → s e = 0) (hs : ∀ e, s e ∈ F) : x ∈ F := by
   have h2 : HasSum s (∑ e ∈ Finset.range (d + 1), s e) := hasSum_sum_of_ne_finset_zero fun e he => by

@@ -11,6 +11,7 @@ variable {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] {k : Type u} [Fie
 variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : Fin n → IsometricFamily K a}
   {ℓA : Fin nA → HenselianPointAction k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTowerData p K a FF ℓA}
 
+omit [IsUltrametricDist Ω] in
 theorem adjoinTuple_adjoinTuple_empty_le (K : IntermediateField k Ω) (u : Ω) : adjoinTuple (adjoinTuple K ![u]) (![] : Fin 0 → Ω) ≤ adjoinTuple K ![u] := by
   intro x hx
   have h : IntermediateField.adjoin k (Set.range (![] : Fin 0 → Ω)) = ⊥ := by
@@ -53,6 +54,7 @@ theorem isGaussTuple_empty {L : IntermediateField k Ω} (φ : L →ₐ[k] Ω) (r
   conv_rhs => rw [MvPolynomial.eq_C_of_isEmpty p]
   simp
 
+omit [IsUltrametricDist Ω] in
 theorem map_val_comap_val_of_forall_mem {L : IntermediateField k Ω} {B : Subalgebra k Ω} (hB : ∀ x ∈ B, x ∈ L) :
     (B.comap L.val).map L.val = B := by
   ext x

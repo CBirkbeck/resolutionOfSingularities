@@ -9,6 +9,7 @@ variable {R : Type*} [CommRing R] [IsLocalRing R] [IsNoetherianRing R]
 noncomputable def cotangentImageOfIdeal (J : Ideal R) : Submodule (ResidueField R) (CotangentSpace R) :=
   Submodule.span (ResidueField R) ((maximalIdeal R).toCotangent '' {y | (y : R) ∈ J})
 
+omit [IsNoetherianRing R] in
 lemma span_eq_top_of_maximalIdeal_le (s : Set (maximalIdeal R))
     (h : maximalIdeal R ≤ Submodule.span R (Subtype.val '' s)) :
     Submodule.span R s = ⊤ := by
@@ -23,6 +24,7 @@ lemma span_eq_top_of_maximalIdeal_le (s : Set (maximalIdeal R))
   have : y = ⟨x, hx⟩ := Subtype.ext hyx
   rwa [← this]
 
+omit [IsNoetherianRing R] in
 lemma maximalIdeal_le_span_image_of_span_eq_top (s : Set (maximalIdeal R)) (h : Submodule.span R s = ⊤) :
     maximalIdeal R ≤ Submodule.span R (Subtype.val '' s) := by
   intro x hx

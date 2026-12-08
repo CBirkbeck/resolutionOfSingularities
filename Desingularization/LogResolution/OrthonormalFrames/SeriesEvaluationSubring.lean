@@ -18,6 +18,7 @@ lemma hasSum_evalTsum {a : Fin m → E} (ha : ∀ l, ‖a l‖ ≤ 1) {c : MvPow
     (hc : Desingularization.NonarchimedeanAnalysis.IsRestricted c) : HasSum (fun I => coeff I c * Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval a I) (Desingularization.NonarchimedeanAnalysis.evalTsum a c) :=
   (TateFractionField.summable_coeff_mul_monomialEval_of_isRestricted ha hc).hasSum
 
+omit [IsUltrametricDist E] [CompleteSpace E] in
 lemma monomialEval_mem {S : Subring E} {a : Fin m → E} (haS : ∀ l, a l ∈ S) (I : Fin m →₀ ℕ) :
     Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval a I ∈ S := by
   unfold Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval Finsupp.prod
@@ -32,6 +33,7 @@ lemma evalTsum_mem_of_isClosed {S : Subring E} (hS : IsClosed (S : Set E)) {a : 
 noncomputable def mapSubringCoeffs {S : Subring E} (f : S →+* F) (c : MvPowerSeries (Fin m) E)
     (hcS : ∀ I, coeff I c ∈ S) : MvPowerSeries (Fin m) F := fun I => f ⟨coeff I c, hcS I⟩
 
+omit [IsUltrametricDist E] [CompleteSpace E] in
 lemma coeff_mapSubringCoeffs {S : Subring E} (f : S →+* F) (c : MvPowerSeries (Fin m) E)
     (hcS : ∀ I, coeff I c ∈ S) (I : Fin m →₀ ℕ) : coeff I (mapSubringCoeffs f c hcS) = f ⟨coeff I c, hcS I⟩ := rfl
 

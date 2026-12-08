@@ -9,6 +9,7 @@ universe u
 section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 lemma spanIn_subset {R : Subalgebra k K} {S : Set K} (hS : S ⊆ R) : spanIn R S ⊆ R := by
   suffices H : ∀ x, x ∈ Submodule.span R S → x ∈ R from fun x hx => H x hx
   intro x hx

@@ -8,6 +8,7 @@ open Desingularization.SemistableReduction.LocalMonomialization
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 variable {L : IntermediateField k Ω} [CompleteSpace Ω]
 
+omit [CompleteSpace Ω] in
 theorem nnnorm_lawConst_le_one (A : FormalFlow L) : ‖(A.lawc : Ω)‖₊ ≤ 1 := by
   have h := A.law_le
   rw [← NNReal.coe_le_coe]
@@ -24,11 +25,13 @@ theorem summable_norm_lawTripleFamily (A : FormalFlow L) {f : L} (hf : (f : Ω) 
   rw [← NNReal.coe_le_coe] at h
   simpa using h
 
+omit [CompleteSpace Ω] in
 theorem hasSum_lawTripleFamily_sum_exponents (A : FormalFlow L) (f : L) (c X Y : Ω) (n : ℕ) :
     HasSum (fun ee : ℕ × ℕ => lawTripleFamily A f c X Y (n, ee)) (A.coeff n f * (Y + X + c * Y * X) ^ n) := by
   have h := (hasSum_groupLawCoeff_mul_pow c Y X n).mul_left (A.coeff n f)
   exact h
 
+omit [CompleteSpace Ω] in
 theorem hasSum_lawTripleFamily_sum_degree (A : FormalFlow L) (f : L) (X Y : Ω) (ee : ℕ × ℕ) :
     HasSum (fun n : ℕ => lawTripleFamily A f (A.lawc : Ω) X Y (n, ee)) (A.coeff ee.2 (axisCoeff A ee.1 f) * Y ^ ee.1 * X ^ ee.2) := by
   have hz : ∀ n ∉ Finset.range (ee.1 + ee.2 + 1), lawTripleFamily A f (A.lawc : Ω) X Y (n, ee) = 0 := by

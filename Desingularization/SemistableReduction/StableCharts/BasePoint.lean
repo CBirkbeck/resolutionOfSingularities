@@ -46,9 +46,11 @@ theorem secondExtensionMap_eq_fourthExtensionMap (hB : LargeField k Ω) [Complet
     (restrictPoint K.val (chartSubring X.C₄)) TowerExtensions.UnitBallLifting.AdmissibleSpan.isAdmissible_span_norm_lt_one (restrictPoint K.val (chartSubring X.C₂))
     (fun b b' h => by simp only [restrictPoint, RingHom.comp_apply, Subring.coe_subtype, h]) s hs hs1 b b₃ hb
 
+omit [IsUltrametricDist Ω] in
 theorem subalgebra_val_comp_inclusion_apply {A B : Subalgebra k Ω} (h : A ≤ B) (f : A) :
     B.val.comp (Subalgebra.inclusion h) f = (f : Ω) := rfl
 
+omit [IsUltrametricDist Ω] in
 theorem comp_inclusion_apply {A B : Subalgebra k Ω} (h : A ≤ B) (π : B →ₐ[k] Ω) (f : A) :
     π.comp (Subalgebra.inclusion h) f = π ⟨(f : Ω), h f.2⟩ := rfl
 

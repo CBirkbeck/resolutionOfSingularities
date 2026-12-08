@@ -13,10 +13,12 @@ variable {p : ℕ} [Fact p.Prime] {j : ℕ} {P : Type u} [NormedField P] [IsUltr
 noncomputable def taylorSubConstTuple (G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p j P) (δ : Fin j → G.O) : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j G.E :=
   fun m => G.taylor (G.ψ (δ m)) - C (G.ψ (G.u m))
 
+omit [Fact (Nat.Prime p)] [IsUltrametricDist P] in
 lemma taylorSubConstTuple_sub_X (G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p j P) (δ : Fin j → G.O) (m : Fin j) :
     taylorSubConstTuple G δ m - X m = G.taylor (G.ψ (δ m - G.u m)) := by
   rw [taylorSubConstTuple, map_sub, map_sub, G.taylor_coordinate]; ring
 
+omit [Fact (Nat.Prime p)] [IsUltrametricDist P] in
 lemma norm_embedding_sub_coordinate (G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p j P) (δ : Fin j → G.O) (m : Fin j) :
     ‖G.ψ (δ m - G.u m)‖ = Desingularization.NonarchimedeanAnalysis.supNorm ((δ m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) - X m) := by
   rw [G.iso]
@@ -40,6 +42,7 @@ lemma comp_taylorSubConstTuple_taylor_eq [CompleteSpace P] [CharP P p] [PerfectR
 
 variable {Q : Type u} [NormedField Q] [IsUltrametricDist Q]
 
+omit [Fact (Nat.Prime p)] [IsUltrametricDist P] [IsUltrametricDist Q] in
 lemma map_taylorSubConstTuple (G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p j P) (δ : Fin j → G.O) (ξ : G.E →+* Q) (m : Fin j) :
     map ξ (taylorSubConstTuple G δ m) = map ξ (G.taylor (G.ψ (δ m))) - C (ξ (G.ψ (G.u m))) := by
   rw [taylorSubConstTuple, map_sub, map_C]
@@ -61,6 +64,7 @@ lemma comp_map_taylorSubConstTuple_map_taylor_eq [CompleteSpace P] [CharP P p] [
     (isPolydiscAutomorphism_of_supNorm_sub_X_le hρ1 (fun m => (taylorSubConstTuple_sub_X_supNorm_le G δ hdisp m).1) fun m => (taylorSubConstTuple_sub_X_supNorm_le G δ hdisp m).2).2
   rw [← map_comp ξ hξ hA hρ0 hρ1 (hasBoundedCoeffs_taylor G _), comp_taylorSubConstTuple_taylor_eq G δ hρ0 hρ1 hint hdisp f hf]
 
+omit [Fact (Nat.Prime p)] [IsUltrametricDist P] in
 lemma embedding_injective (G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p j P) {a b : G.O} (h : G.ψ a = G.ψ b) : a = b := by
   have h1 : ‖G.ψ (a - b)‖ = 0 := by rw [map_sub, h, sub_self, norm_zero]
   rw [G.iso] at h1
@@ -68,6 +72,7 @@ lemma embedding_injective (G : Desingularization.NonarchimedeanAnalysis.Polydisc
   have := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.eq_zero_of_supNorm_eq_zero hb h1
   exact sub_eq_zero.1 (Subtype.ext (by simpa using this))
 
+omit [IsUltrametricDist Q] in
 lemma eq_of_map_taylorSubConstTuple_eq (G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p j P) (ξ : G.E →+* Q) {δ δ' : Fin j → G.O}
     (h : ∀ m, map ξ (taylorSubConstTuple G δ m) = map ξ (taylorSubConstTuple G δ' m)) : δ = δ' := by
   funext m

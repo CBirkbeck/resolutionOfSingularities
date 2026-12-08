@@ -77,6 +77,7 @@ noncomputable def taylorSumFinZero (tay : E →+* MvPowerSeries (Fin m) E) :
     E →+* MvPowerSeries (Fin m ⊕ Fin 0) E :=
   (rename (R := E) (Sum.inl : Fin m → Fin m ⊕ Fin 0)).toRingHom.comp tay
 
+omit [IsUltrametricDist E] in
 lemma coeff_mapDomain_inl_taylorSumFinZero (tay : E →+* MvPowerSeries (Fin m) E) (x : E) (I : Fin m →₀ ℕ) :
     coeff (Finsupp.mapDomain Sum.inl I) (taylorSumFinZero tay x) = coeff I (tay x) := by
   have := coeff_embDomain_rename (R := E)

@@ -146,6 +146,7 @@ theorem exists_small_subfield_isometry_extension [Finite σ] (hg : IsGaussPoint 
     show l2 (e.symm (e _)) = _
     rw [RingEquiv.symm_apply_apply, hl2]
 
+omit [IsUltrametricDist Ω] in
 theorem IsBoundedConstantCoeffSection.coeffsBoundedBy_mapCoeffsToSumHom {σ₂ : Type} (h : IsBoundedConstantCoeffSection P τ) (F : MvPowerSeries σ₂ K) (t : ℝ) (hF : CoeffsBoundedBy P F t) : CoeffsBoundedBy P (mapCoeffsToSumHom τ F) t :=
   fun d => by rw [mapCoeffsToSumHom_apply, coeff_mapCoeffsToSumFun]; exact (h.bounded_apply _ _).trans (hF _)
 
