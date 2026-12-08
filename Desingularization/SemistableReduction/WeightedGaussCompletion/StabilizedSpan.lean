@@ -142,7 +142,7 @@ theorem norm_le_one_of_root_of_stabilized_span (hUnitriangularNormLeOneOfWound :
   set zv : Fin m → Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.GaussField L hR := fun a => Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.rightToGaussField hR (xb a) with hzvdef
   have hy : ∀ a, ‖yv a‖ ≤ 1 := fun a =>
     IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one (fun l _ => by
-      rw [norm_mul, norm_fractionFieldMap]; exact mul_le_one₀ (hint a l) (norm_nonneg _) (Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.norm_rightToGaussField_le hR _))
+      rw [norm_mul, norm_fractionFieldMap]; exact (mul_le_of_le_one_left (norm_nonneg _) (hint a l)).trans (Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.norm_rightToGaussField_le hR _))
   have hz : ∀ a, ‖zv a‖ ≤ 1 := fun a => Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.norm_rightToGaussField_le hR _
   have hyz : ∀ a, ‖yv a - zv a‖ < 1 := by
     intro a

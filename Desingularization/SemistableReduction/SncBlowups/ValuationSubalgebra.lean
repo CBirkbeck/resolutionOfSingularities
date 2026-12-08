@@ -27,7 +27,7 @@ def valuationSubalgebra : Subalgebra k K where
   carrier := {x | η.v x ≤ 1}
   mul_mem' {a b} ha hb := by
     simp only [Set.mem_ofPred_eq] at *; rw [map_mul η h]
-    exact mul_le_one₀ ha (η.nonneg _) hb
+    exact (mul_le_of_le_one_left (η.nonneg _) ha).trans hb
   one_mem' := by simp [η.one]
   add_mem' {a b} ha hb := (map_add_le_max η h a b).trans (max_le ha hb)
   zero_mem' := by simp [map_zero η h]

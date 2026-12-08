@@ -60,8 +60,8 @@ theorem norm_eval₂_sub_eval₂_le_of_close {A Ω : Type u} [CommRing A] [Norme
   | mul_X P i hP =>
     simp only [eval₂_mul, eval₂_X]
     have hxi := near _ _ (hx' i) (hxx i)
-    refine ⟨by rw [norm_mul]; exact mul_le_one₀ hP.1 (norm_nonneg _) hxi,
-      by rw [norm_mul]; exact mul_le_one₀ hP.2.1 (norm_nonneg _) (hx' i), ?_⟩
+    refine ⟨by rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) hP.1).trans hxi,
+      by rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) hP.2.1).trans (hx' i), ?_⟩
     rw [show eval₂ φ x P * x i - eval₂ φ' x' P * x' i =
       (eval₂ φ x P - eval₂ φ' x' P) * x i + eval₂ φ' x' P * (x i - x' i) by ring]
     refine (IsUltrametricDist.norm_add_le_max _ _).trans (max_le ?_ ?_)

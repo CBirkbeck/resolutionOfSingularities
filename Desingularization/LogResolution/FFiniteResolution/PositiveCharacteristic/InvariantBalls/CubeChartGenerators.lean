@@ -25,7 +25,7 @@ theorem apply_le_one_of_mem_adjoin (w : SeminormPoint k K) {S : Set K} (hS : ∀
   | mul x y _ _ a b =>
     refine ⟨w.R.mul_mem a.1 b.1, ?_⟩
     rw [w.mul x a.1 y b.1]
-    exact mul_le_one₀ a.2 (w.nonneg y) b.2
+    exact (mul_le_of_le_one_left (w.nonneg y) a.2).trans b.2
 
 theorem apply_le_one_of_isIntegral (hB : SubalgebraSpecProperties k) (hI : IntegralClosureProperties k) {w : SeminormPoint k K} {R : Subalgebra k K} (hc : w.HasCenterOn R) {x : K}
     (hxw : x ∈ w.R) (hx : IsIntegral R x) : w.v x ≤ 1 := by

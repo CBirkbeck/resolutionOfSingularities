@@ -28,7 +28,7 @@ theorem exists_pow_char_pow_sub_lt_one_of_mem_levelField (Y : LevelData p η t j
     Y.T.K'.sum_mem fun l _ => Y.T.K'.mul_mem (Y.T.K'.pow_mem (hcK l) _) (hc'K l),
     Desingularization.NilpotentDerivations.PrimitiveElements.norm_sum_le_one _ _ fun l _ => ?_, ?_⟩
   · rw [norm_mul, norm_pow]
-    exact mul_le_one₀ (pow_le_one₀ (norm_nonneg _) (hc1 l)) (norm_nonneg _) (hc'1 l)
+    exact (mul_le_of_le_one_left (norm_nonneg _) (pow_le_one₀ (norm_nonneg _) (hc1 l))).trans (hc'1 l)
   · have hfr : (∑ l, c l * E l) ^ p ^ e = ∑ l, c l ^ p ^ e * E l ^ p ^ e := by
       rw [← iterateFrobenius_def (R := P) p e, map_sum]
       simp only [map_mul, iterateFrobenius_def]

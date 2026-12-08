@@ -53,7 +53,7 @@ lemma isFlowResidue_add_comp (hφ : IsPowerSeriesLift K' N CC D φ₀) (hga : Is
       simp only [hT]; ring
     rw [e, norm_mul]
     refine lt_of_le_of_lt (mul_le_of_le_one_right (norm_nonneg _) ?_) hi'
-    rw [norm_mul]; exact mul_le_one₀ (norm_pow_le_one ht l) (norm_nonneg _) (norm_pow_le_one ht'' m)
+    rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (norm_pow_le_one ht l)).trans (norm_pow_le_one ht'' m)
   have e4 : ∑ m ∈ Finset.range M1, ∑ l ∈ Finset.range L, T (l, m) =
       ∑ q ∈ (Finset.range L ×ˢ Finset.range M1) with q.1 + q.2 ≤ F, T q +
       ∑ q ∈ (Finset.range L ×ˢ Finset.range M1) with ¬ (q.1 + q.2 ≤ F), T q := by

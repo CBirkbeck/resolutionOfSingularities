@@ -36,7 +36,7 @@ theorem additivePolynomialDistReductionOfOrthonormal_of_bestApprox {p : ℕ} [Fa
     intro ib j
     have hx : ‖α ib.2.2.1 ib.1 ib.2.1 * β ib.2.2.2 ^ p ^ (ib.1 : ℕ)‖ ≤ 1 := by
       rw [norm_mul, norm_pow]
-      exact mul_le_one₀ (hα1 _ _ _) (by positivity) (pow_le_one₀ (norm_nonneg _) (hβ.1 _).2)
+      exact (mul_le_of_le_one_left (by positivity) (hα1 _ _ _)).trans (pow_le_one₀ (norm_nonneg _) (hβ.1 _).2)
     have hS : ‖∑ j, β j * (aeval s (γn (ib, j)) / aeval s h0)‖ ≤ 1 := by
       rw [show ∑ j, β j * (aeval s (γn (ib, j)) / aeval s h0) =
         α ib.2.2.1 ib.1 ib.2.1 * β ib.2.2.2 ^ p ^ (ib.1 : ℕ) -

@@ -29,8 +29,7 @@ theorem isOrthonormalPBasis_closureAway (P₀ K' : Subfield P) (C : Subring P) {
     fun I J => ⟨C.mul_mem (C.prod_mem fun m _ => C.pow_mem (hKC _ (u m).2) _)
       (C.prod_mem fun ν _ => C.pow_mem (haff.1 ν).1 _), by
         rw [norm_mul]
-        exact mul_le_one₀ (norm_basisMonomial_le_one _ hu1 I) (norm_nonneg _)
-          (norm_basisMonomial_le_one a (fun ν => (haff.1 ν).2) J)⟩
+        exact (mul_le_of_le_one_left (norm_nonneg _) (norm_basisMonomial_le_one _ hu1 I)).trans (norm_basisMonomial_le_one a (fun ν => (haff.1 ν).2) J)⟩
   have hgen1 : ∀ g : (Fin j → Fin p) × (Fin r → Fin p), ∃ ρ : ℝ, ρ < 1 ∧ ∀ ε, ρ ≤ ε →
       IsPowerCombinationApprox p A z ε (basisMonomial (fun m => (u m : P)) g.1 * basisMonomial a g.2) := by
     rintro ⟨I, J⟩

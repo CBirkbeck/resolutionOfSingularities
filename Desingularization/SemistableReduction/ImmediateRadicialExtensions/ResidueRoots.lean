@@ -99,7 +99,7 @@ theorem mem_adjoin_and_residue_isRoot_of_norm_eq_one [CompleteSpace Ω] [IsAlgCl
   have hyp : ∀ k : ℕ, ‖y ^ k‖ ≤ 1 := fun k => by rw [norm_pow, hy1, one_pow]
   have hφ1 : ∀ i, ‖φ (χ.coeff i)‖ ≤ 1 := fun i => norm_aeval_le_one_of_hasCoeffsNormLeOne K₀ hs1 (hχ1 i)
   have hterm : ∀ i : Fin n, ‖φ (χ.coeff i) * y ^ (i : ℕ)‖ ≤ 1 := fun i => by
-    rw [norm_mul]; exact mul_le_one₀ (hφ1 i) (norm_nonneg _) (hyp i)
+    rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (hφ1 i)).trans (hyp i)
   refine ⟨hymem, X ^ n + ∑ i : Fin n, C (reduction K₀ (χ.coeff i)) * X ^ (i : ℕ), monic_X_pow_add_sum_C_mul_X_pow n _, ?_, ?_⟩
   · rw [eval₂_eq_eval_map, eval_map_X_pow_add_sum_C_mul_X_pow]
     have h1 := congrArg residue hev

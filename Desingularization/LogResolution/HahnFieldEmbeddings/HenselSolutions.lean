@@ -381,7 +381,7 @@ theorem isAdmissible_pointAway (hv : ∀ f, v f = v' f) (hU : U = map v'.integer
       rw [map_add]; exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le hp hq)
     | mul_X p o hp =>
       rw [map_mul, norm_mul]
-      refine mul_le_one₀ hp (norm_nonneg _) ?_
+      refine (mul_le_of_le_one_left (norm_nonneg _) hp).trans ?_
       cases o with
       | none => rw [pointAway_X_none, hE, norm_inv, h.norm_U, inv_one]
       | some i => rw [pointAway_X_some]; exact h.norm_c i

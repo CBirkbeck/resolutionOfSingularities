@@ -97,7 +97,7 @@ theorem exists_norm_det_coeffMinor_eq_one : ∀ (d : ℕ) (w : Fin d → MvPower
       simp only [w', map_sub, coeff_smul]
       rw [sub_eq_add_neg]
       refine (IsUltrametricDist.norm_add_le_max _ _).trans (max_le (hw1 _ _) ?_)
-      rw [norm_neg, norm_mul]; exact mul_le_one₀ (hr b) (norm_nonneg _) (hw1 _ _)
+      rw [norm_neg, norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (hr b)).trans (hw1 _ _)
     have hw' : ∀ (c : Fin d → F) (b : Fin d), ∃ J, ‖c b‖ ≤ ‖coeff J (∑ b', c b' • w' b')‖ := by
       intro c b
       set c'' : Fin (d + 1) → F := Fin.cons (-∑ b', c b' * r b') c with hc''

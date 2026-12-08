@@ -87,7 +87,7 @@ theorem henselianFunctionValuesMemHenselization (_ : ∀ c : k, c ≠ 0 → norm
       | mem x hx => obtain ⟨y, hy, rfl⟩ := hx; exact hI y hy
       | zero => simp
       | add x y _ _ hx hy => rw [map_add]; exact (IsUltrametricDist.norm_add_le_max _ _).trans_lt (max_lt hx hy)
-      | smul c x _ hx => rw [smul_eq_mul, map_mul, norm_mul]; exact mul_lt_one_of_nonneg_of_lt_one_right (hle1 c) (norm_nonneg _) hx
+      | smul c x _ hx => rw [smul_eq_mul, map_mul, norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (hle1 c)).trans_lt hx
     obtain ⟨h1, h2⟩ := Desingularization.LogResolution.ThickLocalUniformization.ToricMonomialization.presentedFunctionMemHenselization p κ K C hG S.toSubring (I.map φ) _ (φ a₀) S.toSubring.subtype
       ((IsPresentedFunction.groundIn_iff_overField (isFFiniteSubfield_of_isCenterOfFiniteType hG) hκ fun _ => rfl).1 hF') hm' hsm ⟨0, one_pos, fun c => by
         show ‖(c : Ω) - c‖ ≤ 0; simp⟩

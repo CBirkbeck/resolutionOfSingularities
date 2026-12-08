@@ -144,9 +144,9 @@ theorem exists_not_linearIndependent_of_residueFieldFiniteOverGauss [Fact p.Prim
         MvPowerSeries (Fin m) (Desingularization.NilpotentDerivations.Reduction.residueField P)) * β i := by
     intro k
     have hx1 : ‖((MvPolynomial.eval wK (Q k) * z k : T.KK) : P)‖ ≤ 1 := by
-      rw [Subfield.coe_mul, norm_mul]; exact mul_le_one₀ (hQn k) (norm_nonneg _) (hz1 k)
+      rw [Subfield.coe_mul, norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (hQn k)).trans (hz1 k)
     have hterm : ∀ i, ‖((MvPolynomial.eval wK (Pp k i) * b i : T.KK) : P)‖ ≤ 1 := fun i => by
-      rw [Subfield.coe_mul, norm_mul]; exact mul_le_one₀ (hPn k i) (norm_nonneg _) (hbF i).2
+      rw [Subfield.coe_mul, norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (hPn k i)).trans (hbF i).2
     have hy1 : ‖((∑ i, MvPolynomial.eval wK (Pp k i) * b i : T.KK) : P)‖ ≤ 1 := by
       have e : ((∑ i, MvPolynomial.eval wK (Pp k i) * b i : T.KK) : P) =
           ∑ i, ((MvPolynomial.eval wK (Pp k i) * b i : T.KK) : P) := map_sum T.KK.subtype _ _

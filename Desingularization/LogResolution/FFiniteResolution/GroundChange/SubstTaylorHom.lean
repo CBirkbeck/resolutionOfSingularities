@@ -521,7 +521,7 @@ theorem noLowerTriangularFrameNearOfGaussCompositumClosure (k : Type u) [Field k
     rw [hx''x]
     show ‖∑ a, (A'' * F.A⁻¹) m a * F.x a‖ ≤ 1
     exact norm_sum_le_one_of_forall_norm_le_one _ fun a => by
-      rw [norm_mul]; exact mul_le_one₀ (hW m a).1 (norm_nonneg _) (F.x_le a)
+      rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (hW m a).1).trans (F.x_le a)
   have hsub := hA
   have hgood'' : ∀ m I, I ≠ 0 → ‖coeff I (substTaylorExtByZero Y (x'' m))‖ < 1 := fun m I hI =>
     norm_coeff_substTaylorExtByZero_sum_lt_one_of_mem_closure Y F.h K₂ π hK₂ hK₂L hπ hNormMaxOfInjective (fun l => A'' m l) (hsub m) (hx''1 m) I hI
@@ -546,7 +546,7 @@ theorem noLowerTriangularFrameNearOfGaussCompositumClosure (k : Type u) [Field k
     refine norm_sum_lt_of_forall_norm_lt _ one_pos fun m => ?_
     rw [substTaylorExtByZero_mul Y (hQK _ (hNQ a m)) (hx''K m), substTaylorExtByZero_of_mem_closure Y ((hQc _).1 (hNQ a m)) (hQK _ (hNQ a m)),
       coeff_C_mul, norm_mul]
-    exact mul_lt_one_of_nonneg_of_lt_one_right (hW a m).2 (norm_nonneg _) (hgood'' m I hI)
+    exact (mul_le_of_le_one_left (norm_nonneg _) (hW a m).2).trans_lt (hgood'' m I hI)
   have hxO : ∀ a', F.x a' ∈ unitBallSubring Y.T.KK := fun a' =>
     ⟨by rw [F.x_eq]; exact Y.T.KK.sum_mem fun l _ => Y.T.KK.mul_mem (Y.T.le₂ (F.A_mem a' l)) (hηK l),
       F.x_le a'⟩

@@ -68,7 +68,7 @@ theorem isAffineModel_map_extension [CompleteSpace Ω] (hw : ∀ c : k, c ≠ 0 
         rintro x y ⟨hx, nx⟩ ⟨hy, ny⟩
         refine ⟨(adjoinTuple (adjoinTuple K ![Y.u]) b).mul_mem hx hy, ?_⟩
         show ‖Qb (⟨x, hx⟩ * ⟨y, hy⟩)‖ ≤ 1
-        rw [map_mul, norm_mul]; exact mul_le_one₀ nx (norm_nonneg _) ny
+        rw [map_mul, norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) nx).trans ny
       add_mem' := by
         rintro x y ⟨hx, nx⟩ ⟨hy, ny⟩
         refine ⟨(adjoinTuple (adjoinTuple K ![Y.u]) b).add_mem hx hy, ?_⟩

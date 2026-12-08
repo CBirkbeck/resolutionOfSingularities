@@ -40,7 +40,7 @@ def integersSubalgebra (w : _root_.Desingularization.LogRegularModels.SeminormPo
   mul_mem' {x y} hx hy := by
     change w.v (x * y) ≤ 1
     rw [w.mul x (mem_R_of_R_eq_top hw x) y (mem_R_of_R_eq_top hw y)]
-    exact mul_le_one₀ hx (w.nonneg y) hy
+    exact (mul_le_of_le_one_left (w.nonneg y) hx).trans hy
   add_mem' {x y} hx hy := (w.add x (mem_R_of_R_eq_top hw x) y (mem_R_of_R_eq_top hw y)).trans (max_le hx hy)
   algebraMap_mem' c := w.triv c
 

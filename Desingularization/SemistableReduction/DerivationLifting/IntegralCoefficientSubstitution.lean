@@ -85,7 +85,7 @@ lemma coeffsNormLeOne_mul {f g : MvPowerSeries σ P} (hf : CoeffsNormLeOne f) (h
   intro I
   rw [coeff_mul]
   exact IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one fun x _ => by
-    rw [norm_mul]; exact mul_le_one₀ (hf _) (norm_nonneg _) (hg _)
+    rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (hf _)).trans (hg _)
 
 omit [IsUltrametricDist P] in
 lemma coeffsNormLeOne_one : CoeffsNormLeOne (1 : MvPowerSeries σ P) := fun I => by

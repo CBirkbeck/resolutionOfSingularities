@@ -87,7 +87,7 @@ theorem isAdmissible_evalPoint_restrictPoint (Y : PushedEmbedding X) (hF : Pushe
     rw [eval₂_eq']
     refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one fun d _ => ?_
     rw [norm_mul, norm_prod]
-    refine mul_le_one₀ (hR _).1 (Finset.prod_nonneg fun _ _ => norm_nonneg _) ?_
+    refine (mul_le_of_le_one_left (Finset.prod_nonneg fun _ _ => norm_nonneg _) (hR _).1).trans ?_
     refine Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun i _ => ?_
     rw [norm_pow]
     exact pow_le_one₀ (norm_nonneg _) (hσ i)

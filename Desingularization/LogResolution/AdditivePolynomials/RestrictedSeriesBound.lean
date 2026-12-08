@@ -147,7 +147,7 @@ lemma isRestrictedSeriesLE_inv {F : PowerSeries P} (hF : IsRestrictedSeriesLE N 
           refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one fun q hq => ?_
           split_ifs with hq2
           · rw [norm_mul]
-            exact mul_le_one₀ (hF.1 _).2 (norm_nonneg _) (ih _ hq2).2
+            exact (mul_le_of_le_one_left (norm_nonneg _) (hF.1 _).2).trans (ih _ hq2).2
           · simp
   refine ⟨hA, ?_⟩
   obtain ⟨θ, hθ0, hθ1, hθ⟩ := exists_norm_coeff_le_lt_one hF hlt

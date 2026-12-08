@@ -65,7 +65,7 @@ lemma approximatesLiftCoeffs_mul {x y : C} {p p' : Polynomial P} (h : Approximat
     ApproximatesLiftCoeffs D (x * y) (p * p') := by
   obtain ⟨hx, hp, hxp⟩ := h
   obtain ⟨hy, hp', hyp⟩ := h'
-  refine ⟨by rw [Subring.coe_mul, norm_mul]; exact mul_le_one₀ hx (norm_nonneg _) hy,
+  refine ⟨by rw [Subring.coe_mul, norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) hx).trans hy,
     coeffNormLeOne_mul hp hp', fun m => ?_⟩
   have h1 := hD.mul m x y hx hy
   push_cast at h1
@@ -116,8 +116,7 @@ lemma norm_map_const_mul_sub_mul_lt_one (m : ℕ) (g x : C) (hg : (g : P) ∈ K'
   rw [Finset.sum_range_succ', hD.zero, Nat.sub_zero, add_sub_cancel_right]
   exact norm_sum_lt_one _ _ fun i _ => by
     rw [norm_mul]
-    exact mul_lt_one_of_nonneg_of_lt_one_left (norm_nonneg _)
-      (hD.base (i + 1) g (Nat.succ_pos i) hg hg1) (hD.le _ _ hx).1
+    exact (mul_le_of_le_one_right (norm_nonneg _) (hD.le _ _ hx).1).trans_lt (hD.base (i + 1) g (Nat.succ_pos i) hg hg1)
 
 end
 

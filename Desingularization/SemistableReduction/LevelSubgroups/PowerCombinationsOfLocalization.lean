@@ -39,7 +39,7 @@ lemma isPowerCombinationApprox_mul_monomial (K' : Subfield P) (C : Subring P) {r
       (basisMonomial (fun m => (u m : P)) I * basisMonomial a (fun ν => (⟨K ν % p, Nat.mod_lt _ hp⟩ : Fin p))) *
         ((b I : P) * W) ^ p by ring]
   refine isPowerCombinationApprox_mul_pow hε (hgen I _) _ (hCA _ (C.mul_mem (hKC _ (b I).2) hW)) ?_
-  rw [norm_mul]; exact mul_le_one₀ (hb1 I) (norm_nonneg _) hW1
+  rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (hb1 I)).trans hW1
 
 lemma isPowerCombinationApprox_of_basisMonomial (K' : Subfield P) (C : Subring P) {r : ℕ} (a : Fin r → P) (haff : IsAffinoidPresentation K' C a)
     {j : ℕ} (u : Fin j → K') (hopb : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p u) (A : Subring P) (hCA : ∀ x ∈ C, x ∈ A)

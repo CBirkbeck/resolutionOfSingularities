@@ -38,7 +38,7 @@ theorem eq_zero_of_sum_residueFieldMap_mul_residue_eq_zero {d : ℕ} {v : Fin d 
   have hsum1 : ‖∑ s, c s • v s‖ ≤ 1 := norm_sum_smul_le_of_norm_le hE hv.1 c zero_le_one hc1
   have hres : residue (∑ s, c s • v s) = 0 := by
     rw [residue_sum _ _ (fun s _ => by
-      rw [norm_smul_eq_mul_norm hE]; exact mul_le_one₀ (hc1 s) (norm_nonneg _) (hv.1 s))]
+      rw [norm_smul_eq_mul_norm hE]; exact (mul_le_of_le_one_left (norm_nonneg _) (hc1 s)).trans (hv.1 s))]
     rw [← hg]
     exact Finset.sum_congr rfl fun s _ => by
       rw [Algebra.smul_def, residue_algebraMap_mul hE (hc1 s) (hv.1 s), hc2]
@@ -55,7 +55,7 @@ theorem residue_tmul_eq_zero_of_norm_sum_smul_lt_one {ι : Type*} [Fintype ι] {
   let := (residueFieldMap hE).toAlgebra; let := (residueFieldMap hN).toAlgebra
   have h1 : ∀ k, residue (∑ j, A k j • U j) = ∑ j, residue (A k j) • residue (U j) := fun k => by
     rw [residue_sum _ _ (fun j _ => by
-      rw [norm_smul_eq_mul_norm hE]; exact mul_le_one₀ (hA k j) (norm_nonneg _) (hU j))]
+      rw [norm_smul_eq_mul_norm hE]; exact (mul_le_of_le_one_left (norm_nonneg _) (hA k j)).trans (hU j))]
     refine Finset.sum_congr rfl fun j _ => ?_
     rw [Algebra.smul_def, residue_algebraMap_mul hE (hA k j) (hU j), Algebra.smul_def,
       RingHom.algebraMap_toAlgebra]
@@ -64,7 +64,7 @@ theorem residue_tmul_eq_zero_of_norm_sum_smul_lt_one {ι : Type*} [Fintype ι] {
   refine Finset.sum_eq_zero fun j _ => ?_
   have h2 : ∑ k, residue (A k j) • residue (Mt k) = residue (∑ k, A k j • Mt k) := by
     rw [residue_sum _ _ (fun k _ => by
-      rw [norm_smul_eq_mul_norm hN]; exact mul_le_one₀ (hA k j) (norm_nonneg _) (hM k))]
+      rw [norm_smul_eq_mul_norm hN]; exact (mul_le_of_le_one_left (norm_nonneg _) (hA k j)).trans (hM k))]
     refine Finset.sum_congr rfl fun k _ => ?_
     rw [Algebra.smul_def, RingHom.algebraMap_toAlgebra, Algebra.smul_def,
       residue_algebraMap_mul hN (hA k j) (hM k)]
@@ -171,7 +171,7 @@ theorem le_projectiveTensorNorm_mul [IsAlgClosed P] (z z' : E ⊗[P] N) : projec
   have hside := residue_tmul_eq_zero_of_norm_sum_smul_lt_one hE hN (Sum.elim Fin.elim0 w) hw.1 A hAle
     (fun k => (algebraMap P N l⁻¹ * mm (finProdFinEquiv.symm k).1) *
       (algebraMap P N l'⁻¹ * mm' (finProdFinEquiv.symm k).2))
-    (fun k => by rw [norm_mul]; exact mul_le_one₀ (hnt _) (norm_nonneg _) (hnt' _)) hsmall
+    (fun k => by rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (hnt _)).trans (hnt' _)) hsmall
   rw [← hside]
   refine Finset.sum_congr rfl fun k _ => ?_
   rw [hA k, residue_mul (hv.1 _) (hv'.1 _), residue_mul (hnt _) (hnt' _)]

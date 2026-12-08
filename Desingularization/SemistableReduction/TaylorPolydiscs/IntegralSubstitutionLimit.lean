@@ -13,7 +13,7 @@ lemma isInt_add {f g : Desingularization.NonarchimedeanAnalysis.Polydisc.Polydis
 omit [IsUltrametricDist P] in
 lemma isInt_smul_of_norm_le_one {c : P} (hc : ‖c‖ ≤ 1) {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs f) : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (c • f) := fun I => by
   rw [map_smul, smul_eq_mul, norm_mul]
-  exact mul_le_one₀ hc (norm_nonneg _) (hf I)
+  exact (mul_le_of_le_one_left (norm_nonneg _) hc).trans (hf I)
 
 lemma isInt_sum {ι : Type} (s : Finset ι) (f : ι → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (h : ∀ i ∈ s, Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (f i)) :
     Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (∑ i ∈ s, f i) := by
@@ -77,7 +77,7 @@ theorem exists_integral_limit_of_subst_sequence (hLI : ExistsIntersectionLattice
     set M := Ω * (linearPartMatrix (W n))⁻¹
     refine ⟨_, ∑ c, C (M i c) * X c, isInt_sum _ _ fun c _ => ?_, by simp, rfl, fun b => ?_⟩
     · intro I; rw [coeff_C_mul, norm_mul]
-      exact mul_le_one₀ (hΩ1 n i c) (norm_nonneg _) (isInt_X c I)
+      exact (mul_le_of_le_one_left (norm_nonneg _) (hΩ1 n i c)).trans (isInt_X c I)
     · rw [coeff_single_subst (h0 n), show Ω i b = (M * linearPartMatrix (W n)) i b by
         rw [Matrix.mul_assoc, Matrix.nonsing_inv_mul _ (hunit n), Matrix.mul_one]]
       rw [Matrix.mul_apply]

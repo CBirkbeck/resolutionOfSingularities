@@ -102,7 +102,7 @@ lemma coeffNormLeOne_sub {f g : MvPowerSeries τ K} (hf : CoeffNormLeOne f) (hg 
 
 omit [IsUltrametricDist K] in
 lemma coeffNormLeOne_smul {a : K} (ha : ‖a‖ ≤ 1) {f : MvPowerSeries τ K} (hf : CoeffNormLeOne f) : CoeffNormLeOne (a • f) :=
-  fun I => by rw [coeff_smul, norm_mul]; exact mul_le_one₀ ha (norm_nonneg _) (hf I)
+  fun I => by rw [coeff_smul, norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) ha).trans (hf I)
 
 lemma coeffNormLeOne_sum {ι : Type*} (s : Finset ι) (f : ι → MvPowerSeries τ K) (h : ∀ i ∈ s, CoeffNormLeOne (f i)) :
     CoeffNormLeOne (∑ i ∈ s, f i) := fun I => by
@@ -113,7 +113,7 @@ lemma coeffNormLeOne_mul {f g : MvPowerSeries τ K} (hf : CoeffNormLeOne f) (hg 
   classical
   intro J; rw [coeff_mul]
   exact IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one fun x _ => by
-    rw [norm_mul]; exact mul_le_one₀ (hf _) (norm_nonneg _) (hg _)
+    rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (hf _)).trans (hg _)
 
 lemma coeffNormLeOne_multiset_prod {ι : Type*} (a : ι → MvPowerSeries τ K) (ha : ∀ i, CoeffNormLeOne (a i))
     (s : Multiset ι) : CoeffNormLeOne (s.map a).prod := by
@@ -128,7 +128,7 @@ lemma coeffNormLeOne_subst {σ : Type} [Finite σ] {a : σ → MvPowerSeries τ 
   rw [coeff_subst has, finsum_eq_sum _ (coeff_subst_finite has f J)]
   refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one fun I _ => ?_
   rw [smul_eq_mul, norm_mul, finsupp_prod_pow_eq_multiset_prod]
-  exact mul_le_one₀ (hf I) (norm_nonneg _) (coeffNormLeOne_multiset_prod a ha _ J)
+  exact (mul_le_of_le_one_left (norm_nonneg _) (hf I)).trans (coeffNormLeOne_multiset_prod a ha _ J)
 
 variable {σ : Type} [Fintype σ] [DecidableEq σ]
 
@@ -136,7 +136,7 @@ lemma norm_det_le_one (M : Matrix σ σ K) (h : ∀ i j, ‖M i j‖ ≤ 1) : �
   rw [Matrix.det_apply]
   refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one fun s _ => ?_
   rw [Units.smul_def, zsmul_eq_mul, norm_mul]
-  refine mul_le_one₀ (IsUltrametricDist.norm_intCast_le_one K _) (norm_nonneg _) ?_
+  refine (mul_le_of_le_one_left (norm_nonneg _) (IsUltrametricDist.norm_intCast_le_one K _)).trans ?_
   rw [norm_prod]; exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) (fun i _ => h _ _)
 
 lemma norm_inv_apply_le_one (M : Matrix σ σ K) (h : ∀ i j, ‖M i j‖ ≤ 1) (hd : ‖M.det‖ = 1) (i j : σ) :

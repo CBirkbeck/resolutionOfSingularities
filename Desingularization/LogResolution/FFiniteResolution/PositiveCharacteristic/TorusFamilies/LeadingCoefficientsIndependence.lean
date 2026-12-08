@@ -92,7 +92,7 @@ theorem leadingCoeffsAlgIndependent_of_ratiosAlgIndependent {σ : Type} {w : Sem
     rw [coeff_sum_support_eq_sum_boxExponent F G D q hdeg d]
     exact sum_mem_support_and_apply_le _ _ 1 zero_le_one fun b _ => ⟨w.R.mul_mem (hq _).1 (hc.1 (hHz _ _)), by
       rw [w.mul _ (hq _).1 _ (hc.1 (hHz _ _))]
-      exact mul_le_one₀ (hq _).2 (w.nonneg _) (apply_le_one_of_hasCenter hc (hHz _ _))⟩
+      exact (mul_le_of_le_one_left (w.nonneg _) (hq _).2).trans (apply_le_one_of_hasCenter hc (hHz _ _))⟩
   by_contra hne
   have hlt : ∀ d, w.v (coeff d (∑ α ∈ q.support, C (q.coeff α) * monomialProduct F G D α)) < 1 := by
     intro d

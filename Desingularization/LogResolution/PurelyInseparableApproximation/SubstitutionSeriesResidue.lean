@@ -47,7 +47,7 @@ lemma norm_add_le_one {x y : P} (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1) : ‖x
 
 omit [IsUltrametricDist P] in
 lemma norm_mul_le_one {x y : P} (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1) : ‖x * y‖ ≤ 1 := by
-  rw [norm_mul]; exact mul_le_one₀ hx (norm_nonneg _) hy
+  rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) hx).trans hy
 
 omit [LinearOrder (Fin n ⊕ Fin n')] in
 lemma residue_add {x y : T.KK} (hx : ‖(x : P)‖ ≤ 1) (hy : ‖(y : P)‖ ≤ 1) :

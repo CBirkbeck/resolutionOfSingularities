@@ -75,7 +75,7 @@ def integerSubalgebra (hCy : UntiltFieldIsValued V) (P : UntiltPoint V k K) : Su
   carrier := {x | x ∈ P.R ∧ P.seminorm x ≤ 1}
   mul_mem' := fun {x y} hx hy => ⟨P.R.mul_mem hx.1 hy.1, by
     rw [seminorm_mul hCy P hx.1 hy.1]
-    exact mul_le_one₀ hx.2 (seminorm_nonneg P y) hy.2⟩
+    exact (mul_le_of_le_one_left (seminorm_nonneg P y) hx.2).trans hy.2⟩
   add_mem' := fun {x y} hx hy => ⟨P.R.add_mem hx.1 hy.1, (seminorm_add_le_max hCy P hx.1 hy.1).trans (max_le hx.2 hy.2)⟩
   algebraMap_mem' := fun a => ⟨P.R.algebraMap_mem a, by
     unfold UntiltPoint.seminorm

@@ -33,7 +33,7 @@ theorem exists_algHom_eq_secondPointMapAtIdentity [CompleteSpace Ω] [IsAlgClose
   have hσ : ∀ i, ‖((X.ν₂ : K) : Ω) * (constantsAtRatio Z j c i / Y.u)‖ ≤ 1 := fun i => by
     have e : ((X.ν₂ : K) : Ω) * (constantsAtRatio Z j c i / Y.u) = constantsAtRatio Z j c i * secondScaleRatio Y := by simp only [secondScaleRatio]; ring
     rw [e, norm_mul]
-    exact mul_le_one₀ (norm_constantsAtRatio_le_one hw Z hj c i) (norm_nonneg _) (norm_secondScaleRatio_le_one Y)
+    exact (mul_le_of_le_one_left (norm_nonneg _) (norm_constantsAtRatio_le_one hw Z hj c i)).trans (norm_secondScaleRatio_le_one Y)
   have h1 := hf ⟨_, hm⟩
   have h2 := (X.h₂ true).const _ (isAdmissible_evalPoint X.C₂ hσ) c' ⟨_, hm⟩ (firstToSecondCenterSubring X ⟨_, hm⟩) rfl rfl
   change f (algebraMap k K c') = algebraMap k Ω c'

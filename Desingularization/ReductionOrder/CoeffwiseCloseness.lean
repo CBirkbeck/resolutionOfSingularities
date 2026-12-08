@@ -49,7 +49,7 @@ lemma HasIntegralCoeffs.mul {x y : PowerSeries P} (hx : HasIntegralCoeffs x) (hy
   rw [coeff_mul]
   refine norm_sum_le_one _ _ fun i _ => ?_
   rw [norm_mul]
-  exact mul_le_one₀ (hx _) (norm_nonneg _) (hy _)
+  exact (mul_le_of_le_one_left (norm_nonneg _) (hx _)).trans (hy _)
 
 omit [IsUltrametricDist P] in
 lemma hasIntegralCoeffs_powerSeries_one : HasIntegralCoeffs (1 : PowerSeries P) := fun n => by

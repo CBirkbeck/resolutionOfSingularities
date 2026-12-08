@@ -171,7 +171,7 @@ theorem exists_norm_sum_mul_pow_eq_iSup (K' : Subfield P) (hK : Cardinal.mk K' <
       have hle : ‖∑ i, ((h i : K') : P) * z ^ (i : ℕ)‖ ≤ 1 := by
         refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one fun i _ => ?_
         rw [norm_mul, norm_pow]
-        exact mul_le_one₀ (hh1 i) (pow_nonneg (norm_nonneg _) _) (pow_le_one₀ (norm_nonneg _) hz1)
+        exact (mul_le_of_le_one_left (pow_nonneg (norm_nonneg _) _) (hh1 i)).trans (pow_le_one₀ (norm_nonneg _) hz1)
       refine le_antisymm hle (not_lt.1 fun hlt1 => hr ?_)
       have e := residue_sum_mul_pow (fun i => ((h i : K') : P)) hh1 z hz1
       rw [(residue_eq_zero_iff hle).2 hlt1, hrz] at e

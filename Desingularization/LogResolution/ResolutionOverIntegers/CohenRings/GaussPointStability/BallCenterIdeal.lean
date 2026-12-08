@@ -89,7 +89,7 @@ theorem norm_lt_one_iff_valuation_constantCoeff_lt_one {ξ : WittVector p O} (h�
     rw [hx]
     refine lt_of_le_of_lt (hadd _ _) (max_lt ?_ ?_)
     · rw [htm]; exact h
-    · rw [hmul]; exact lt_of_lt_of_le (mul_lt_one_of_nonneg_of_lt_one_left (zero_le) hp (hle1 y)) le_rfl
+    · rw [hmul]; exact lt_of_lt_of_le ((mul_le_of_le_one_right (zero_le) (hle1 y)).trans_lt hp) le_rfl
 
 end
 

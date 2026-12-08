@@ -100,7 +100,7 @@ theorem exists_coeffEqOnBox_X_sum_smul_prod_pow {p N : ℕ} (_ : 1 ≤ p) (Y : F
   · simp only [σ, Matrix.mulVec, dotProduct]
     refine Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm.norm_sum_le_of_forall_norm_le _ _ zero_le_one fun K _ => ?_
     rw [norm_mul]
-    refine mul_le_one₀ (hinv J K) (norm_nonneg _) ?_
+    refine (mul_le_of_le_one_left (norm_nonneg _) (hinv J K)).trans ?_
     simp only [e, coeff_X]; split_ifs <;> simp
   · set K' : ι := ⟨K, (Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm.mem_boxExponents K).2 hK⟩
     have h1 : coeff K (∑ J, σ J • ∏ i, Y i ^ J.1 i) = (Matrix.mulVec Ψ σ) K' := by

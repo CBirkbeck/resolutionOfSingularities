@@ -29,7 +29,7 @@ theorem norm_eval₂_sub_eval₂_lt_one (R : Subalgebra k Ω) (hR : ∀ f ∈ R,
       have : v i = (v i - a i) + a i := by ring
       rw [this]; exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le (hv i).le (ha i))
     refine ⟨?_, ?_⟩
-    · rw [norm_mul]; exact mul_le_one₀ hp.1 (norm_nonneg _) (ha i)
+    · rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) hp.1).trans (ha i)
     · rw [show ∀ A A' : Ω, A * v i - A' * a i = (A - A') * v i + A' * (v i - a i) from fun _ _ => by ring]
       refine (IsUltrametricDist.norm_add_le_max _ _).trans_lt (max_lt ?_ ?_)
       · rw [norm_mul]; exact (mul_le_of_le_one_right (norm_nonneg _) hvi).trans_lt hp.2

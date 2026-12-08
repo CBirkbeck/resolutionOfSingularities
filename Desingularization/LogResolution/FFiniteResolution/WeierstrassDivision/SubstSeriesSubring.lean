@@ -657,7 +657,7 @@ theorem norm_aeval_le_one {x : Ω} (hx : ‖x‖ ≤ 1) (r : F[X]) : ‖aeval x 
   rw [aeval_eq_sum_range_coeff F hF]
   refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one fun i _ => ?_
   rw [norm_mul, norm_pow]
-  exact mul_le_one₀ (norm_coe_coeff_le_one F hF r i) (pow_nonneg (norm_nonneg _) _) (pow_le_one₀ (norm_nonneg _) hx)
+  exact (mul_le_of_le_one_left (pow_nonneg (norm_nonneg _) _) (norm_coe_coeff_le_one F hF r i)).trans (pow_le_one₀ (norm_nonneg _) hx)
 
 theorem norm_aeval_sub_aeval_le {x x' : Ω} (hx : ‖x‖ ≤ 1) (hx' : ‖x'‖ ≤ 1) (r : F[X]) :
     ‖aeval x r - aeval x' r‖ ≤ ‖x - x'‖ := by

@@ -64,7 +64,7 @@ lemma norm_det_eq_one_of_near_shearMatrix {n : ℕ} (M : Matrix (Fin n) (Fin n) 
     simp only [shearMatrix, Matrix.of_apply]
     refine (Desingularization.NonarchimedeanAnalysis.DividedDifferenceEstimates.norm_sub_le_max _ _).trans (max_le (by split_ifs <;> simp) ?_)
     rw [norm_mul]
-    refine mul_le_one₀ (by split_ifs <;> simp [hlam]) (norm_nonneg _) (by split_ifs <;> simp)
+    refine (mul_le_of_le_one_left (norm_nonneg _) (by split_ifs <;> simp [hlam])).trans (by split_ifs <;> simp)
   have h := norm_det_sub_le M (shearMatrix a₀ lam) hε0 hM hN hMN
   rw [det_shearMatrix] at h
   have hlt : ‖M.det - 1‖ < ‖(1 : P)‖ := by rw [norm_one]; exact h.trans_lt hε

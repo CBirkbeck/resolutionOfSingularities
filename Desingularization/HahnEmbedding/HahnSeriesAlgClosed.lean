@@ -41,8 +41,7 @@ theorem norm_eval₂_lt_one_of_norm_coeff_lt_one {F L : Type*} [NormedField F] [
     (t := Finset.range (p.natDegree + 1)) (by simp) fun i => φ (p.coeff i) * y ^ i
   refine hi.trans_lt ?_
   rw [norm_mul, hφ, norm_pow]
-  exact mul_lt_one_of_nonneg_of_lt_one_left (norm_nonneg _) (hp i)
-    (pow_le_one₀ (norm_nonneg _) hy)
+  exact (mul_le_of_le_one_right (norm_nonneg _) (pow_le_one₀ (norm_nonneg _) hy)).trans_lt (hp i)
 
 theorem one_le_norm_prod {L : Type*} [NormedField L] (s : Multiset L) (h : ∀ a ∈ s, 1 ≤ ‖a‖) :
     1 ≤ ‖s.prod‖ := by

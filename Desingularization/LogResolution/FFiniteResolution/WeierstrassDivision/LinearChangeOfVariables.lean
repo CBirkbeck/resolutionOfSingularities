@@ -234,7 +234,7 @@ lemma linearSubst_substInl (hF : IsCoefficientField F₁) {ι : Type*} [Fintype 
     have := summable_mul_monomialValue_of_norm_le y hy
       (fun n => ((coeff (Finsupp.sumFinsuppEquivProdFinsupp.symm (n, d)) G : F₁) : Ω) *
         ((MvPolynomial.coeff m (prodLinearFormsPow A d) : F₁) : Ω)) (C := 1)
-      (fun n => by rw [norm_mul]; exact mul_le_one₀ (norm_coe_le_one hF _) (norm_nonneg _) (norm_coe_le_one hF _))
+      (fun n => by rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (norm_coe_le_one hF _)).trans (norm_coe_le_one hF _))
     refine this.congr (fun n => ?_)
     ring
 
@@ -309,8 +309,7 @@ lemma norm_coeff_substInl_le_one (hF : IsCoefficientField F₁) {ι : Type*} [Fi
   rw [coeff_substInl]
   refine IsUltrametricDist.norm_tsum_le_of_forall_le_of_nonneg zero_le_one (fun n => ?_)
   rw [norm_mul]
-  exact mul_le_one₀ (norm_coe_le_one hF _) (norm_nonneg _)
-    ((norm_monomialValue_le_pow_degree y h0 hle n).trans (pow_le_one₀ h0 h1.le))
+  exact (mul_le_of_le_one_left (norm_nonneg _) (norm_coe_le_one hF _)).trans ((norm_monomialValue_le_pow_degree y h0 hle n).trans (pow_le_one₀ h0 h1.le))
 
 end
 

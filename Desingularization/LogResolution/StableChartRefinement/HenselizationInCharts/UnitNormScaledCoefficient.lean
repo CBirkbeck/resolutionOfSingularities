@@ -52,7 +52,7 @@ theorem exists_norm_eq_one_norm_sub_eq_one [IsAlgClosed Ω] (S : Finset Ω) (hS 
     have h2 : ∏ x ∈ T.erase s, ‖c - x‖ ≤ 1 :=
       Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) (fun x hx => hle x (Finset.mem_of_mem_erase hx))
     have : ‖c - s‖ * ∏ x ∈ T.erase s, ‖c - x‖ < 1 :=
-      mul_lt_one_of_nonneg_of_lt_one_left (norm_nonneg _) hlt h2
+      (mul_le_of_le_one_right (norm_nonneg _) h2).trans_lt hlt
     exact absurd hprod this.ne
   exact ⟨c, by simpa using heq 0 (Finset.mem_insert_self _ _), fun s hs => heq s (Finset.mem_insert_of_mem hs)⟩
 

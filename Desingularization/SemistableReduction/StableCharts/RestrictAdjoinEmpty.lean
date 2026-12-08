@@ -112,7 +112,7 @@ theorem isAffineModel_map_restrictAdjoinEmpty (hw : ∀ c : k, c ≠ 0 → normV
         refine ⟨L₀.mul_mem hx hy, ?_⟩
         show ‖restrictAdjoinEmpty Y (⟨x, hx⟩ * ⟨y, hy⟩)‖ ≤ 1
         rw [map_mul, norm_mul]
-        exact mul_le_one₀ nx (norm_nonneg _) ny
+        exact (mul_le_of_le_one_left (norm_nonneg _) nx).trans ny
       add_mem' := by
         rintro x y ⟨hx, nx⟩ ⟨hy, ny⟩
         refine ⟨L₀.add_mem hx hy, ?_⟩

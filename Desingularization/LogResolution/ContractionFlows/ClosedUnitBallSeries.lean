@@ -12,7 +12,7 @@ def closedUnitBall (P : Type u) [NormedField P] [IsUltrametricDist P] : Subring 
   carrier := {x | ‖x‖ ≤ 1}
   mul_mem' {a b} ha hb := by
     simp only [Set.mem_ofPred_eq, norm_mul] at *
-    exact mul_le_one₀ ha (norm_nonneg _) hb
+    exact (mul_le_of_le_one_left (norm_nonneg _) ha).trans hb
   one_mem' := by simp
   add_mem' {a b} ha hb := (IsUltrametricDist.norm_add_le_max a b).trans (max_le ha hb)
   zero_mem' := by simp
@@ -209,7 +209,7 @@ lemma coeffNormLeOne_mul {f g : MvPowerSeries τ K} (hf : CoeffNormLeOne f) (hg 
   classical
   intro J; rw [coeff_mul]
   exact IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one fun x _ => by
-    rw [norm_mul]; exact mul_le_one₀ (hf _) (norm_nonneg _) (hg _)
+    rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (hf _)).trans (hg _)
 
 lemma coeffNormLeOne_pow {f : MvPowerSeries τ K} (hf : CoeffNormLeOne f) (n : ℕ) : CoeffNormLeOne (f ^ n) := by
   induction n with

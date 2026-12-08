@@ -36,8 +36,7 @@ lemma norm_pow_sub_pow_le {y w : Q} (hy : ‖y‖ ≤ 1) (hw : ‖w‖ ≤ 1) (i
   have : ‖∑ k ∈ Finset.range i, y ^ k * w ^ (i - 1 - k)‖ ≤ 1 :=
     norm_sum_le_of_forall_le _ _ zero_le_one fun k _ => by
       rw [norm_mul, norm_pow, norm_pow]
-      exact mul_le_one₀ (pow_le_one₀ (norm_nonneg _) hy) (by positivity)
-        (pow_le_one₀ (norm_nonneg _) hw)
+      exact (mul_le_of_le_one_left (by positivity) (pow_le_one₀ (norm_nonneg _) hy)).trans (pow_le_one₀ (norm_nonneg _) hw)
   calc _ ≤ 1 * ‖y - w‖ := by gcongr
     _ = _ := one_mul _
 

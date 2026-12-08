@@ -51,7 +51,7 @@ theorem isGroupLaw_of_toAlgEquiv_eq_translateAlgHom (hzfix : A.τ z' = PowerSeri
       have h1 : ‖(z' : Ω)‖ ≤ 1 := by
         have : ‖(z' : Ω)‖₊ ≤ 1 := hz1.le
         exact_mod_cast this
-      exact mul_le_one₀ h1 (norm_nonneg _) A.law_le
+      exact (mul_le_of_le_one_left (norm_nonneg _) h1).trans A.law_le
     · simp
   intro a' a'' hG2 Q₁ Q₂ Q₃ h1 h2 h3
   obtain ⟨j₁, hj₁, hP₁, ha₁, hQ₁⟩ := h1

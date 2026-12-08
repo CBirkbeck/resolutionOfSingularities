@@ -20,7 +20,7 @@ lemma residue_sum_monomial_mul_pow {u : Fin j → F} (hu : ∀ m, ‖u m‖ ≤ 
   have hap : ∀ I, ‖a I ^ p‖ ≤ 1 := fun I => by
     rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (ha I)
   rw [residue_sum _ _ fun I _ => by
-    rw [norm_mul]; exact mul_le_one₀ (norm_prod_pow_le_one hu I) (norm_nonneg _) (hap I)]
+    rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (norm_prod_pow_le_one hu I)).trans (hap I)]
   refine Finset.sum_congr rfl fun I _ => ?_
   rw [residue_mul (norm_prod_pow_le_one hu I) (hap I), residue_pow (ha I),
     residue_prod _ _ fun m _ => by rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hu m)]
@@ -52,7 +52,7 @@ lemma isPBasis_residue {u : Fin j → F} (h : Desingularization.NonarchimedeanAn
   have hb'z : ‖∑ I, (∏ m, u m ^ (I m : ℕ)) * b' I ^ p‖ ≤ 1 :=
     norm_sum_le_one _ _ fun I _ => by
       rw [norm_mul, norm_pow]
-      exact mul_le_one₀ (norm_prod_pow_le_one hu I) (by positivity) (pow_le_one₀ (norm_nonneg _) (hb'1 I))
+      exact (mul_le_of_le_one_left (by positivity) (norm_prod_pow_le_one hu I)).trans (pow_le_one₀ (norm_nonneg _) (hb'1 I))
   have hw1 : ‖w‖ ≤ 1 := by
     rw [hw', sub_eq_add_neg]
     exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le hz (by rw [norm_neg]; exact hb'z))

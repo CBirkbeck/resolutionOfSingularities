@@ -14,7 +14,7 @@ variable {k : Type u} [Field k] {K P : Type u} [Field K] [Algebra k K] [NormedFi
 
 def unitBall : Subring P where
   carrier := {y | y ∈ U.AA ∧ ‖y‖ ≤ 1}
-  mul_mem' {a b} ha hb := ⟨U.AA.mul_mem ha.1 hb.1, by rw [norm_mul]; exact mul_le_one₀ ha.2 (norm_nonneg _) hb.2⟩
+  mul_mem' {a b} ha hb := ⟨U.AA.mul_mem ha.1 hb.1, by rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) ha.2).trans hb.2⟩
   one_mem' := ⟨U.AA.one_mem, by simp⟩
   add_mem' {a b} ha hb := ⟨U.AA.add_mem ha.1 hb.1, (IsUltrametricDist.norm_add_le_max _ _).trans (max_le ha.2 hb.2)⟩
   zero_mem' := ⟨U.AA.zero_mem, by simp⟩

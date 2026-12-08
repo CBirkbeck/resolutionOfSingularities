@@ -68,7 +68,7 @@ theorem restrict_localization_unit_eq_one {κ : Subfield Ω} {l : IntermediateFi
     rw [this, map_one]
   by_contra hne
   have hlt : Desingularization.restrict w l ((e : S.S) : l) < 1 := lt_of_le_of_ne h1 hne
-  have := mul_lt_one_of_nonneg_of_lt_one_left zero_le hlt h2
+  have := (mul_le_of_le_one_right zero_le h2).trans_lt hlt
   rw [h3] at this
   exact lt_irrefl _ this
 

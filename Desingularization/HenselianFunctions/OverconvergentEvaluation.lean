@@ -112,7 +112,7 @@ theorem norm_eval₂_le_one {A : Type u} {σ : Type*} [CommRing A] (π : A →+*
   | add p q hp hq =>
     rw [eval₂_add]; exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le hp hq)
   | mul_X p k hp =>
-    rw [eval₂_mul, eval₂_X, norm_mul]; exact mul_le_one₀ hp (norm_nonneg _) (hw k)
+    rw [eval₂_mul, eval₂_X, norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) hp).trans (hw k)
 
 theorem isAdmissible_evalPoint (R : Subring K) (hR : R ≤ v.integer) {e : ℕ} (Q : R →+* F)
     (hQ : ∀ r : R, ‖Q r‖₊ = v (r : K)) (s : Fin e → F) (hs : ∀ i, ‖s i‖ ≤ 1) :
@@ -131,7 +131,7 @@ theorem isAdmissible_evalPoint (R : Subring K) (hR : R ≤ v.integer) {e : ℕ} 
     rw [map_add]; exact (IsUltrametricDist.norm_add_le_max _ _).trans_lt (max_lt hx hy)
   | smul a x _ hx =>
     rw [smul_eq_mul, map_mul, norm_mul]
-    exact mul_lt_one_of_nonneg_of_lt_one_right (h1 a) (norm_nonneg _) hx
+    exact (mul_le_of_le_one_left (norm_nonneg _) (h1 a)).trans_lt hx
 
 omit [IsUltrametricDist F] in
 theorem evalPoint_comp_scaleVars {V : Type u} [CommRing V] {e : ℕ} (P : V →+* F) (s : Fin e → F) (ν : V) :
@@ -184,7 +184,7 @@ theorem isHenselSolution_add_mul_of_adjugate {A : Type u} [CommRing A] {I : Idea
       have h2 := hπ.2 _ hd
       rw [map_sub, h, zero_sub, norm_neg] at h2
       obtain ⟨u, hu⟩ := hc.exists_left_inv
-      have h3 := mul_lt_one_of_nonneg_of_lt_one_right (hπ.1 u) (norm_nonneg _) h2
+      have h3 := (mul_le_of_le_one_left (norm_nonneg _) (hπ.1 u)).trans_lt h2
       rw [← norm_mul, ← map_mul, hu] at h3
       simp at h3
     let g : Fin p.m → F := fun j => eval₂ π (fun l => π (y₁ l) + π t * w l) (p.G j)
@@ -205,6 +205,6 @@ theorem isHenselSolution_add_mul_of_adjugate {A : Type u} [CommRing A] {I : Idea
     simp only [this]
     refine (IsUltrametricDist.norm_add_le_max _ _).trans_lt (max_lt (hπ.2 _ (h1 i)) ?_)
     rw [norm_mul]
-    exact mul_lt_one_of_nonneg_of_lt_one_left (norm_nonneg _) (hπ.2 _ ht) (hw i)
+    exact (mul_le_of_le_one_right (norm_nonneg _) (hw i)).trans_lt (hπ.2 _ ht)
 
 end Desingularization.HenselianFunctions.Overconvergence

@@ -67,7 +67,7 @@ theorem norm_pointOnChartSup_le_one_and_lt_one (P : Z.R₁.R →ₐ[k] Ω) (hP :
     exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) (fun l _ => by
       rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hv l))
   refine ⟨SecondChartExtension.norm_sum_le_one _ _ fun d _ => ?_, fun hf => MonomialElements.norm_sum_lt_one _ _ fun d _ => ?_⟩
-  · rw [norm_mul]; exact mul_le_one₀ (hP _).1 (norm_nonneg _) (hvp d)
+  · rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (hP _).1).trans (hvp d)
   · have hc : ‖((Pg.coeff d : Z.R₁.R) : Ω)‖ < 1 := by
       have h := MonomialElements.nnnorm_coeff_le_of_isGaussTuple Z.R₁.R (mem_fieldRange_extendedPoint_of_mem_chart Z) (isGaussTuple_append_of_gaussExtension Z) Pg d
       rw [← hPg] at h

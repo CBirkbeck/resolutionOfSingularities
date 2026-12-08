@@ -77,7 +77,7 @@ theorem exists_gaussPoint_of_card_lt (N : Subfield P) (hN : #N < #(Desingulariza
     rw [eval_eq, Finset.mul_sum]; refine Finset.sum_congr rfl fun J _ => ?_
     simp only [a, Finsupp.prod]; ring
   have hterm : ∀ J ∈ G.support, ‖a J * J.prod fun l e => z l ^ e‖ ≤ 1 := fun J _ => by
-    rw [norm_mul]; exact mul_le_one₀ (ha1 J) (norm_nonneg _) (hmono J)
+    rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (ha1 J)).trans (hmono J)
   let q : (Fin m →₀ ℕ) → F :=
     fun J => ⟨residue (a J), Subfield.subset_closure ⟨a J, ⟨haN J, ha1 J⟩, rfl⟩⟩
   let Q : MvPolynomial (Fin m) F := ∑ J ∈ G.support, monomial J (q J)

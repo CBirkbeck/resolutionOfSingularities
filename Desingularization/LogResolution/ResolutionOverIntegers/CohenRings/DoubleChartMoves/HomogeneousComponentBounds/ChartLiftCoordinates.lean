@@ -29,7 +29,7 @@ theorem v_constantCoeff_lt_one_of_mem_span (V : PerfectCompleteValuation p O) {�
 theorem v_eq_one_of_mul_eq_one (V : PerfectCompleteValuation p O) {a b : O} (h : V.v a * V.v b = 1) : V.v a = 1 := by
   refine le_antisymm (V.le_one _) ?_
   by_contra hc
-  exact absurd h (ne_of_lt (mul_lt_one_of_nonneg_of_lt_one_left (by positivity) (not_le.1 hc) (V.le_one _)))
+  exact absurd h (ne_of_lt ((mul_le_of_le_one_right (by positivity) (V.le_one _)).trans_lt (not_le.1 hc)))
 
 theorem v_eq_one_of_isUnit (V : PerfectCompleteValuation p O) {a : O} (ha : IsUnit a) : V.v a = 1 := by
   obtain ⟨u, rfl⟩ := ha

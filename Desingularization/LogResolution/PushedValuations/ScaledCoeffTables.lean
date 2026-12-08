@@ -13,7 +13,7 @@ theorem norm_additiveSystemEval_le_one (p D : ℕ) {e : ℕ} (A : Fin e → Fin 
     (x : Fin e → Ω) (hx : ∀ j, ‖x j‖ ≤ 1) (l : Fin e) : ‖additiveSystemEval p D A x l‖ ≤ 1 :=
   norm_sum_le_of_forall_le _ _ zero_le_one fun j _ => norm_sum_le_of_forall_le _ _ zero_le_one fun i _ => by
     rw [norm_mul, norm_pow]
-    exact mul_le_one₀ (hA l j i) (pow_nonneg (norm_nonneg _) _) (pow_le_one₀ (norm_nonneg _) (hx j))
+    exact (mul_le_of_le_one_left (pow_nonneg (norm_nonneg _) _) (hA l j i)).trans (pow_le_one₀ (norm_nonneg _) (hx j))
 
 theorem norm_le_one_of_additiveSystemEval_add_eq_zero (p D : ℕ) (hp : 2 ≤ p) {e : ℕ} (A B : Fin e → Fin e → ℕ → Ω) (hA : ∀ l j i, ‖A l j i‖ ≤ 1)
     (hB : ∀ l j i, ‖B l j i‖ ≤ 1) (hdet : ‖(Matrix.of fun l j => B l j D).det‖ = 1) (x y : Fin e → Ω)
@@ -62,15 +62,13 @@ omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem norm_scaledSourceCoeffTable_le_one (hGK : IsGaussTuple (normValuation Ω) K.val a 1) (t : Fin n) : ∀ l j i, ‖scaledSourceCoeffTable X Y t l j i‖ ≤ 1 := fun l j i => by
   unfold scaledSourceCoeffTable sourceCoeffTable
   rw [norm_mul, norm_pow]
-  exact mul_le_one₀ (norm_coeff_additiveSystem_le_one hGK t l _ i) (pow_nonneg (norm_nonneg _) _)
-    (pow_le_one₀ (norm_nonneg _) norm_gaussVariable_lt_one.le)
+  exact (mul_le_of_le_one_left (pow_nonneg (norm_nonneg _) _) (norm_coeff_additiveSystem_le_one hGK t l _ i)).trans (pow_le_one₀ (norm_nonneg _) norm_gaussVariable_lt_one.le)
 
 omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem norm_scaledTargetCoeffTable_le_one (hGK : IsGaussTuple (normValuation Ω) K.val a 1) (t : Fin n) : ∀ l j i, ‖scaledTargetCoeffTable X Y t l j i‖ ≤ 1 := fun l j i => by
   unfold scaledTargetCoeffTable targetCoeffTable
   rw [norm_mul, norm_pow]
-  exact mul_le_one₀ (norm_coeff_additiveSystem_le_one hGK t l _ i) (pow_nonneg (norm_nonneg _) _)
-    (pow_le_one₀ (norm_nonneg _) norm_gaussVariable_lt_one.le)
+  exact (mul_le_of_le_one_left (pow_nonneg (norm_nonneg _) _) (norm_coeff_additiveSystem_le_one hGK t l _ i)).trans (pow_le_one₀ (norm_nonneg _) norm_gaussVariable_lt_one.le)
 
 omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem scaledSourceCoeffTable_leading (t : Fin n) : (Matrix.of fun l j => scaledSourceCoeffTable X Y t l j X.D) = leadingCoeffMatrix X t := by

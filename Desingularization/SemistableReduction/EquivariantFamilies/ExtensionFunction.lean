@@ -78,7 +78,7 @@ theorem secondExtensionFunction_eq_fourthExtensionFunction (hB : Desingularizati
     rw [norm_mul]
     have hu : ‖Y.u‖ ≤ 1 := by
       have := (mem_restrictedValuation_integer_iff Z _).1 (parameterInteger Z).2; exact this
-    exact mul_le_one₀ hu (norm_nonneg _) ((isGaussPoint_identityPoint Z).1 i)
+    exact (mul_le_of_le_one_left (norm_nonneg _) hu).trans ((isGaussPoint_identityPoint Z).1 i)
   refine isHenselianFunction_ext_of_injective (restrictedValuation Z) hB _ _ (isHenselianFunction_secondExtensionFunction hB Z b) (isHenselianFunction_fourthExtensionFunction hB Z b₃) _
     (Desingularization.HenselianFunctions.Overconvergence.isAdmissible_evalPoint (restrictedValuation Z) _ le_rfl (identityPoint Z) (nnnorm_identityPoint Z) _ hs) (evalPoint_parameter_mul_pushVariables_injective Z) ?_
   rw [secondExtensionFunction_apply_evalPoint, fourthExtensionFunction_apply_evalPoint, hb]

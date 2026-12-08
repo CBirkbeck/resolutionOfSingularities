@@ -96,7 +96,7 @@ theorem mem_spanSmallConstants_iff (R : Subring K) (hR : R ≤ v.integer) {e : �
     push_cast
     refine v.map_sum_lt one_ne_zero fun y _ => ?_
     rw [map_mul]
-    exact mul_lt_one_of_nonneg_of_lt_one_right (hR (a.coeff y.1).2) bot_le (hx y.2)
+    exact (mul_le_of_le_one_left bot_le (hR (a.coeff y.1).2)).trans_lt (hx y.2)
 
 section
 variable {κ A : Type u} [Field κ] [CommRing A] [Algebra κ A] {I : Ideal A}
@@ -298,7 +298,7 @@ def integerMaximalIdeal : Ideal v.integer where
   zero_mem' := by simp
   smul_mem' c x hx := by
     simp only [Set.mem_ofPred_eq, smul_eq_mul, Subring.coe_mul, map_mul] at *
-    exact mul_lt_one_of_nonneg_of_lt_one_right c.2 bot_le hx
+    exact (mul_le_of_le_one_left bot_le c.2).trans_lt hx
 
 theorem exists_isUnit_valuation_coeff_sub_C_lt_one {e : ℕ} (D u : MvPolynomial (Fin e) v.integer)
     (h : ∀ d, v (((u * D - 1).coeff d : v.integer) : K) < 1) :

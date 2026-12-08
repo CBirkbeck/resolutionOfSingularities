@@ -53,7 +53,7 @@ lemma isIntegralPolyOver_mul {p q : MvPolynomial σ P} (hp : IsIntegralPolyOver 
     refine ⟨E.sum_mem fun x _ => E.mul_mem (hp _).1 (hq _).1,
       IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one fun x _ => ?_⟩
     rw [norm_mul]
-    exact mul_le_one₀ (hp _).2 (norm_nonneg _) (hq _).2
+    exact (mul_le_of_le_one_left (norm_nonneg _) (hp _).2).trans (hq _).2
 
 end
 

@@ -57,7 +57,7 @@ theorem cubeGaussExtensionExists_of_gaussNormProperties (hB : SubalgebraSpecProp
     let T1 : Subalgebra k B.K :=
       { carrier := {x | MemLaurentRing i w v x ∧ gaussSeminorm i w v r x ≤ 1}
         mul_mem' := fun {x y} hx hy => ⟨memLaurentRing_mul hx.1 hy.1, by
-          rw [gaussSeminorm_mul hv hrpos hx.1 hy.1]; exact mul_le_one₀ hx.2 (gaussSeminorm_nonneg hv hrpos y) hy.2⟩
+          rw [gaussSeminorm_mul hv hrpos hx.1 hy.1]; exact (mul_le_of_le_one_left (gaussSeminorm_nonneg hv hrpos y) hx.2).trans hy.2⟩
         add_mem' := fun {x y} hx hy => ⟨add_mem hx.1 hy.1, (gaussSeminorm_add_le_max hv hrpos hx.1 hy.1).trans (max_le hx.2 hy.2)⟩
         algebraMap_mem' := fun c => by
           show MemLaurentRing i w v (algebraMap k B.K c) ∧ gaussSeminorm i w v r (algebraMap k B.K c) ≤ 1

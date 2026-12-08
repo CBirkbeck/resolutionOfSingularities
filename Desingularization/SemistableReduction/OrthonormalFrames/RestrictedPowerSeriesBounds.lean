@@ -22,7 +22,7 @@ lemma coeffsNormLeOne_mul {f g : MvPowerSeries σ P} (hf : CoeffsNormLeOne f) (h
   apply IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one
   intro x _
   rw [norm_mul]
-  exact mul_le_one₀ (hf _) (norm_nonneg _) (hg _)
+  exact (mul_le_of_le_one_left (norm_nonneg _) (hf _)).trans (hg _)
 
 lemma coeffsNormLeOne_pow {f : MvPowerSeries σ P} (hf : CoeffsNormLeOne f) (e : ℕ) : CoeffsNormLeOne (f ^ e) := by
   induction e with

@@ -52,7 +52,7 @@ theorem residue_add {x y : F} (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1) : residu
   rw [residue_eq_isLocalRing_residue hx, residue_eq_isLocalRing_residue hy, residue_eq_isLocalRing_residue hxy, ← map_add]; rfl
 
 theorem residue_mul {x y : F} (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1) : residue (x * y) = residue x * residue y := by
-  have hxy : ‖x * y‖ ≤ 1 := by rw [norm_mul]; exact mul_le_one₀ hx (norm_nonneg _) hy
+  have hxy : ‖x * y‖ ≤ 1 := by rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) hx).trans hy
   rw [residue_eq_isLocalRing_residue hx, residue_eq_isLocalRing_residue hy, residue_eq_isLocalRing_residue hxy, ← map_mul]; rfl
 
 theorem residue_one : residue (1 : F) = 1 := by
@@ -164,7 +164,7 @@ theorem isAlgClosed_residueField [IsAlgClosed F] : IsAlgClosed (Desingularizatio
     linarith
   have hterm : ∀ i : Fin n, ‖lf (q.coeff i) * α ^ (i : ℕ)‖ ≤ 1 := fun i => by
     rw [norm_mul, norm_pow]
-    exact mul_le_one₀ (hlf1 _) (by positivity) (pow_le_one₀ (norm_nonneg _) hα1)
+    exact (mul_le_of_le_one_left (by positivity) (hlf1 _)).trans (pow_le_one₀ (norm_nonneg _) hα1)
   have hS1 : ‖∑ i : Fin n, lf (q.coeff i) * α ^ (i : ℕ)‖ ≤ 1 :=
     norm_sum_le_of_norm_le _ _ zero_le_one fun i _ => hterm i
   refine ⟨residue α, ?_⟩

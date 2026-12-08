@@ -16,7 +16,7 @@ theorem isIntegral_of_le {D E : Subalgebra k L} (h : D ≤ E) {x : L} (hx : IsIn
 def subalgebraValuationLeOne (η : Desingularization.LogRegularModels.SeminormPoint k L) : Subalgebra k L where
   carrier := {x | x ∈ η.R ∧ η.v x ≤ 1}
   mul_mem' := fun {x y} hx hy => ⟨mul_mem hx.1 hy.1, by
-    rw [η.mul x hx.1 y hy.1]; exact mul_le_one₀ hx.2 (η.nonneg y) hy.2⟩
+    rw [η.mul x hx.1 y hy.1]; exact (mul_le_of_le_one_left (η.nonneg y) hx.2).trans hy.2⟩
   add_mem' := fun {x y} hx hy => ⟨add_mem hx.1 hy.1, (η.add x hx.1 y hy.1).trans (max_le hx.2 hy.2)⟩
   algebraMap_mem' c := ⟨Subalgebra.algebraMap_mem _ c, η.triv c⟩
 end CubeGaussExtension

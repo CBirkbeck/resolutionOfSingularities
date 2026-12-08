@@ -107,7 +107,7 @@ theorem gaussNorm_mul [IsDomain A] (x y : M ⊗[κ] A) : gaussNorm b (x * y) = g
               mul_le_mul_of_nonneg_left (gaussNorm_one_tmul_le b htriv a') zero_le
           _ < 1 := by rw [mul_one]; exact hw)
     have h3 : gaussNorm b (w * w') < 1 :=
-      (gaussNorm_mul_le b htriv _ _).trans_lt (mul_lt_one_of_nonneg_of_lt_one_left zero_le hw hw'.le)
+      (gaussNorm_mul_le b htriv _ _).trans_lt ((mul_le_of_le_one_right zero_le hw'.le).trans_lt hw)
     exact (gaussNorm_add_le_max b _ _).trans_lt (max_lt h1 ((gaussNorm_add_le_max b _ _).trans_lt (max_lt h2 h3)))
   rw [hexp, gaussNorm_one_tmul_add_of_lt_one b htriv (mul_ne_zero ha ha') hr]
   simp

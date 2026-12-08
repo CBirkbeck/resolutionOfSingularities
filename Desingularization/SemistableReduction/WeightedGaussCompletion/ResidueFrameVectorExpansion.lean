@@ -93,7 +93,7 @@ theorem residue_frameVector_eq_sum {K : Type u} [NormedField K] [IsUltrametricDi
   have hθ := S.norm_root_le_one
   have hpow : ∀ i : ℕ, ‖S.θ ^ i‖ ≤ 1 := fun i => by rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) hθ
   rw [← hFe, eval_eq_sum_range_of_degree_lt hFd, residue_sum _ _ fun i _ => by
-    rw [norm_mul]; exact mul_le_one₀ (hco i) (norm_nonneg _) (hpow i)]
+    rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (hco i)).trans (hpow i)]
   rw [← Fin.sum_univ_eq_sum_range (fun i => residue (Fp.coeff i * S.θ ^ i))]
   refine Finset.sum_congr rfl fun j _ => ?_
   rw [residue_mul (hco j) (hpow j), residue_pow hθ, (hn j).2.2.2.2]

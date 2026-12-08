@@ -29,7 +29,7 @@ variable {P : Type u} [NormedField P] [IsUltrametricDist P]
 def unitBall (K' : Subfield P) : Subring P where
   carrier := {c | c ∈ K' ∧ ‖c‖ ≤ 1}
   mul_mem' {a b} ha hb := ⟨K'.mul_mem ha.1 hb.1, by
-    rw [norm_mul]; exact mul_le_one₀ ha.2 (norm_nonneg _) hb.2⟩
+    rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) ha.2).trans hb.2⟩
   one_mem' := ⟨K'.one_mem, by rw [norm_one]⟩
   add_mem' {a b} ha hb := ⟨K'.add_mem ha.1 hb.1,
     (IsUltrametricDist.norm_add_le_max a b).trans (max_le ha.2 hb.2)⟩

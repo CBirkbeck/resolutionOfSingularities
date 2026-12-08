@@ -100,7 +100,7 @@ theorem isAdmissible_scaledPoint (j : 𝒜.ι) (ν : 𝒜.R j) {P : K →ₐ[k] 
     (hσ : ∀ l, ‖σ l‖ ≤ 1) : Desingularization.HenselianFunctions.IsAdmissible (Desingularization.HenselianFunctions.maximalIdealMvPolynomial v (𝒜.R j) e) (scaledPoint 𝒜 j ν P σ) := by
   refine isAdmissible_evalPoint_of_mem_centredPoints 𝒜 (restrictPoint_mem_centredPoints 𝒜 hP j) _ fun l => ?_
   rw [norm_mul]
-  exact mul_le_one₀ (norm_restrictPoint_le_one hP (𝒜.R j) (𝒜.R_le j) ν) (norm_nonneg _) (hσ l)
+  exact (mul_le_of_le_one_left (norm_nonneg _) (norm_restrictPoint_le_one hP (𝒜.R j) (𝒜.R_le j) ν)).trans (hσ l)
 
 theorem evalValues_eq_zero_of_aevalGenerators_eq_zero (hL : HasGaussPointsOverValuation k v F) {ℓ : HenselianPointAction k v F e} {i j : 𝒜.ι} (D : ExtensionData 𝒜 ℓ i j)
     (p : MvPolynomial D.s k) (hp : aevalGenerators D.s p = 0) (π : MvPolynomial (Fin e) (𝒜.R j) →+* F)

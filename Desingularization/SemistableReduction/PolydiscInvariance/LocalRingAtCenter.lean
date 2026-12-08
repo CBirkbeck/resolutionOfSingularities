@@ -52,7 +52,7 @@ lemma mem_ring_and_toFun_le_one_of_mem_adjoinVars (hres : IsRestriction i η' η
   | mul x y _ _ hx hy =>
     refine ⟨η'.R.mul_mem hx.1 hy.1, ?_⟩
     rw [η'.mul x hx.1 y hy.1]
-    exact mul_le_one₀ hx.2 (η'.nonneg y) hy.2
+    exact (mul_le_of_le_one_left (η'.nonneg y) hx.2).trans hy.2
 
 variable (hres : IsRestriction i η' η) (hv : ∀ a, Desingularization.LogRegularModels.IsUnitIn η'.R (v a) ∧ η'.v (v a) < 1)
 include hres hv
@@ -117,7 +117,7 @@ lemma mem_ring_and_toFun_le_one_of_mem_localRingAtCenter : ∀ f ∈ localRingAt
   | mul x y _ _ hx hy =>
     refine ⟨η'.R.mul_mem hx.1 hy.1, ?_⟩
     rw [η'.mul x hx.1 y hy.1]
-    exact mul_le_one₀ hx.2 (η'.nonneg y) hy.2
+    exact (mul_le_of_le_one_left (η'.nonneg y) hx.2).trans hy.2
 
 lemma isUnitIn_localRingAtCenter_of_toFun_eq_one {b : K'} (hb : b ∈ adjoinVars C i v) (h1 : η'.v b = 1) : Desingularization.LogRegularModels.IsUnitIn (localRingAtCenter C hres hv) b := by
   have hb0 : b ≠ 0 := by rintro rfl; rw [seminormPoint_zero] at h1; norm_num at h1

@@ -18,7 +18,7 @@ theorem norm_aeval_le_one (htriv : ∀ c : k, ‖algebraMap k Ω c‖ ≤ 1) {σ
     exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le hp hq)
   | mul_X p n hp =>
     rw [map_mul, MvPolynomial.aeval_X, norm_mul]
-    exact mul_le_one₀ hp (norm_nonneg _) (hW n)
+    exact (mul_le_of_le_one_left (norm_nonneg _) hp).trans (hW n)
 
 omit [IsUltrametricDist Ω] in
 theorem coeffsMem_sum {R : Subalgebra k Ω} {ι : Type*} (s : Finset ι) {F : ι → Polynomial Ω}

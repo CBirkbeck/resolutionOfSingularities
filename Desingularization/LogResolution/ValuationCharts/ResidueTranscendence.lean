@@ -32,7 +32,7 @@ theorem exists_surjective_residue_algHom (hw : ∀ c : k, c ≠ 0 → w (algebra
       zero_mem' := by simp
       smul_mem' := fun c x hx => by
         show w ((c : Ω) * x) < 1
-        rw [map_mul]; exact mul_lt_one_of_nonneg_of_lt_one_right c.2 (by positivity) hx }
+        rw [map_mul]; exact (mul_le_of_le_one_left (by positivity) c.2).trans_lt hx }
   have hI : I.IsMaximal := by
     rw [Ideal.isMaximal_iff]
     refine ⟨fun h => ?_, fun J x hLe hx hxJ => ?_⟩

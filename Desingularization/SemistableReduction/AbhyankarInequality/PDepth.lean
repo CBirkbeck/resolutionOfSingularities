@@ -64,7 +64,7 @@ theorem exists_mem_near_simple_root_of_leading_terms [IsAlgClosed Ω] (hκ₀ : 
     have h2 : w ((i : Ω) + 1) ≤ 1 := by
       have : ((i : Ω) + 1) = ((i + 1 : ℕ) : Ω) := by push_cast; ring
       rw [this]; exact hnat _
-    exact mul_lt_one_of_nonneg_of_lt_one_left zero_le (hdiff _) h2
+    exact (mul_le_of_le_one_right zero_le h2).trans_lt (hdiff _)
   obtain ⟨c, hc', hwc⟩ := GaloisPGroup.exists_mem_val_sub_lt_one_of_val_derivative_eval_eq_one (separableClosureField κ₀) hnat exists_mem_separableClosureField_near_simple_root G₀ hm₀ hcoef₀ θ hθ1 hev hD0
   exact ⟨c, hkE hc', hwc⟩
 

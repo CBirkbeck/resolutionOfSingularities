@@ -43,8 +43,7 @@ theorem isAdmissible_secondChartPolyEval (X : ChartTowerData p K a FF ℓA) (S :
     rw [coe_secondChartPolyEval_apply, MvPolynomial.eval₂_eq']
     refine norm_sum_le_one _ _ fun d _ => ?_
     rw [norm_mul, norm_prod]
-    refine mul_le_one₀ (norm_chartSubring_le_one X _) (Finset.prod_nonneg fun _ _ => norm_nonneg _)
-      (Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun i _ => ?_)
+    refine (mul_le_of_le_one_left (Finset.prod_nonneg fun _ _ => norm_nonneg _) (norm_chartSubring_le_one X _)).trans (Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun i _ => ?_)
     rw [norm_pow]
     exact pow_le_one₀ (norm_nonneg _) (ht i).le
   refine ⟨hle, fun q hq => ?_⟩

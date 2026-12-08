@@ -51,7 +51,7 @@ lemma hasIntegralCoeffs_mul {f g : Desingularization.NonarchimedeanAnalysis.Poly
   classical
   rw [MvPowerSeries.coeff_mul]
   refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one fun x _ => ?_
-  rw [norm_mul]; exact mul_le_one₀ (hf _) (norm_nonneg _) (hg _)
+  rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (hf _)).trans (hg _)
 
 end
 

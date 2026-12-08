@@ -61,7 +61,7 @@ theorem weightedCoeff_nonneg (hr : 0 ≤ r) (φ : Polynomial Ω) (i : ℕ) : 0 �
 theorem IsWeightedCoeffBoundedAbove.mul (hr : 0 < r) {φ ψ : Polynomial Ω} {a b : ℕ} (hφ : IsWeightedCoeffBoundedAbove φ r a) (hψ : IsWeightedCoeffBoundedAbove ψ r b) :
     IsWeightedCoeffBoundedAbove (φ * ψ) r (a + b) := by
   refine ⟨fun n => weightedCoeff_mul_le hr n zero_le_one fun x _ =>
-      mul_le_one₀ (hφ.1 _) (weightedCoeff_nonneg hr.le _ _) (hψ.1 _), fun n hn => weightedCoeff_mul_lt_one hr n fun x hx => ?_⟩
+      (mul_le_of_le_one_left (weightedCoeff_nonneg hr.le _ _) (hφ.1 _)).trans (hψ.1 _), fun n hn => weightedCoeff_mul_lt_one hr n fun x hx => ?_⟩
   have hx' := Finset.HasAntidiagonal.mem_antidiagonal.1 hx
   by_cases h1 : a < x.1
   · exact (mul_le_of_le_one_right (weightedCoeff_nonneg hr.le _ _) (hψ.1 _)).trans_lt (hφ.2 _ h1)

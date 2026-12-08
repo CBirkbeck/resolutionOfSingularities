@@ -16,7 +16,7 @@ theorem norm_aeval_le_one (htriv : ∀ c : k, ‖algebraMap k (Desingularization
   | add p q hp hq =>
     rw [map_add]; exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le hp hq)
   | mul_X p i hp =>
-    rw [map_mul, aeval_X, norm_mul]; exact mul_le_one₀ hp (norm_nonneg _) (hY i)
+    rw [map_mul, aeval_X, norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) hp).trans (hY i)
 
 theorem aeval_mem_intermediateField {K₀ : IntermediateField k (Desingularization.AbsorbingWords.RealHahnSeries κ)} {ι : Type*} {Y : ι → Desingularization.AbsorbingWords.RealHahnSeries κ}
     (hY : ∀ i, Y i ∈ K₀) (P : MvPolynomial ι k) : aeval Y P ∈ K₀ := by

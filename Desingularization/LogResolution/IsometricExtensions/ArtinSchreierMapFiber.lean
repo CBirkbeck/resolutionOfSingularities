@@ -147,8 +147,7 @@ lemma inOpenUnitPolydisc_artinSchreierMap {p : ℕ} (hp : 2 ≤ p) {a : Fin j} {
     refine (IsUltrametricDist.norm_add_le_max _ _).trans_lt (max_lt ?_ ?_)
     · rw [norm_pow]; exact pow_lt_one₀ (norm_nonneg _) (hy a) (by omega)
     · rw [norm_neg, norm_mul, norm_pow]
-      exact mul_lt_one_of_nonneg_of_lt_one_left (pow_nonneg (norm_nonneg _) _)
-        (pow_lt_one₀ (norm_nonneg _) hπ (by omega)) (hy a).le
+      exact (mul_le_of_le_one_right (pow_nonneg (norm_nonneg _) _) (hy a).le).trans_lt (pow_lt_one₀ (norm_nonneg _) hπ (by omega))
   · exact hy m
 
 omit [IsUltrametricDist H] in

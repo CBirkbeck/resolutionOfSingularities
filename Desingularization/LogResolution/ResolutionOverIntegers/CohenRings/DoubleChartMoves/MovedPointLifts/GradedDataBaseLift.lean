@@ -34,7 +34,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   by_contra h
   have hlt : Vp.v (w : O) < 1 := lt_of_le_of_ne a h
   have hc : Vp.v (w : O) * Vp.v ((w⁻¹ : Oˣ) : O) < 1 :=
-    mul_lt_one_of_nonneg_of_lt_one_left zero_le hlt b
+    (mul_le_of_le_one_right zero_le b).trans_lt hlt
   rw [h1] at hc
   exact lt_irrefl _ hc
 

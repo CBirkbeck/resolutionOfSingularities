@@ -53,7 +53,7 @@ theorem mem_ring_and_le_one_of_mem_adjoin {G : Set K} (hG : ∀ g ∈ G, g ∈ w
   | mul x y _ _ hx hy =>
     refine ⟨w.R.mul_mem hx.1 hy.1, ?_⟩
     rw [w.mul _ hx.1 _ hy.1]
-    exact mul_le_one₀ hx.2 (w.nonneg _) hy.2
+    exact (mul_le_of_le_one_left (w.nonneg _) hx.2).trans hy.2
 
 end
 

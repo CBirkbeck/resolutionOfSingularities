@@ -42,7 +42,7 @@ omit [IsUltrametricDist K] in
 theorem norm_mul_le_one {z w : H1} (hz : ‖(z : K)‖ ≤ 1) (hw : ‖(w : K)‖ ≤ 1) :
     ‖((z * w : H1) : K)‖ ≤ 1 := by
   rw [Subfield.coe_mul, norm_mul]
-  exact mul_le_one₀ hz (norm_nonneg _) hw
+  exact (mul_le_of_le_one_left (norm_nonneg _) hz).trans hw
 
 theorem norm_add_le_one {z w : H1} (hz : ‖(z : K)‖ ≤ 1) (hw : ‖(w : K)‖ ≤ 1) :
     ‖((z + w : H1) : K)‖ ≤ 1 := by

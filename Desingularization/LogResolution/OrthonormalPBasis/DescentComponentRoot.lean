@@ -9,7 +9,7 @@ lemma IsUltrametricAbsValue.pBasisMonomial_le_one {p : ℕ} {E : Type u} [Field 
   unfold pBasisMonomial
   refine Finset.prod_induction _ (fun x => N x ≤ 1) (fun a b ha hb => ?_) (by simp [h.one])
     (fun s _ => ?_)
-  · rw [h.mul]; exact mul_le_one₀ ha (h.nonneg b) hb
+  · rw [h.mul]; exact (mul_le_of_le_one_left (h.nonneg b) ha).trans hb
   · rw [h.map_pow]; exact pow_le_one₀ (h.nonneg _) (hw s)
 
 lemma sum_eq_sum_sum_elim {R : Type u} [AddCommMonoid R] {p j e : ℕ} (F : (Fin j ⊕ Fin e → Fin p) → R) :

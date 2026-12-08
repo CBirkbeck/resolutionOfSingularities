@@ -16,7 +16,7 @@ lemma coeff_mul_pow_degree_nonneg (h : IsNonarchimedeanMulSeminorm R ν) (hr0 : 
 
 lemma coeff_mul_pow_degree_le_one {F : MvPowerSeries σ K} (h : IsNonarchimedeanMulSeminorm R ν) (hF : HasCoeffsIn R F) (hr0 : 0 ≤ r) (hr1 : r ≤ 1) (d : σ →₀ ℕ) :
     ν (coeff d F) * r ^ d.degree ≤ 1 :=
-  mul_le_one₀ (h.le_one _ (hF d)) (pow_nonneg hr0 _) (pow_le_one₀ hr0 hr1)
+  (mul_le_of_le_one_left (pow_nonneg hr0 _) (h.le_one _ (hF d))).trans (pow_le_one₀ hr0 hr1)
 
 lemma coeff_mul_pow_degree_le_pow_degree {F : MvPowerSeries σ K} (h : IsNonarchimedeanMulSeminorm R ν) (hF : HasCoeffsIn R F) (hr0 : 0 ≤ r) (d : σ →₀ ℕ) :
     ν (coeff d F) * r ^ d.degree ≤ r ^ d.degree := by

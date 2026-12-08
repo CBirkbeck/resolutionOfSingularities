@@ -1014,7 +1014,7 @@ noncomputable def residueLiftHom : liftableResidues ξ hξ F₁ hF →+* Desingu
   map_mul' x y := by
     have hx := norm_residueLift_le_one D ξ hξ F₁ hF x; have hy := norm_residueLift_le_one D ξ hξ F₁ hF y
     rw [← residueOfNormLeOne_mul (by rw [D.emb_iso]; exact hx) (by rw [D.emb_iso]; exact hy), ← map_mul]
-    refine residueOfNormLeOne_emb_eq_of_eq D ξ hξ (norm_residueLift_le_one D ξ hξ F₁ hF _) (by rw [norm_mul]; exact mul_le_one₀ hx (norm_nonneg _) hy) ?_
+    refine residueOfNormLeOne_emb_eq_of_eq D ξ hξ (norm_residueLift_le_one D ξ hξ F₁ hF _) (by rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) hx).trans hy) ?_
     rw [residueOfNormLeOne_map_residueLift, map_mul, residueOfNormLeOne_mul (by rw [hξ]; exact hx) (by rw [hξ]; exact hy), residueOfNormLeOne_map_residueLift, residueOfNormLeOne_map_residueLift,
       ← residueOfNormLeOne_mul (norm_le_one_of_mem F₁ hF (x : F₁).2) (norm_le_one_of_mem F₁ hF (y : F₁).2)]
     simp

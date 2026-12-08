@@ -135,8 +135,7 @@ lemma norm_binomialChangeOfBasisCoeff_le_one (y : Fin n → E) (hy : ∀ m, ‖y
   rw [norm_prod]
   refine Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun m _ => ?_
   rw [norm_mul, norm_pow]
-  exact mul_le_one₀ (IsUltrametricDist.norm_natCast_le_one E _) (by positivity)
-    (pow_le_one₀ (norm_nonneg _) (hy m))
+  exact (mul_le_of_le_one_left (by positivity) (IsUltrametricDist.norm_natCast_le_one E _)).trans (pow_le_one₀ (norm_nonneg _) (hy m))
 
 omit [IsUltrametricDist E] [CharP E p] in
 lemma le_of_binomialChangeOfBasisCoeff_ne_zero {y : Fin n → E} {I J : Fin n → Fin p} (h : binomialChangeOfBasisCoeff y I J ≠ 0) (m : Fin n) :

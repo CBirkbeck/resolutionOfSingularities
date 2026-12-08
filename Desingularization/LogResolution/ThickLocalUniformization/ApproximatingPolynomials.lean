@@ -81,7 +81,7 @@ theorem norm_eval_approxPoly_le_one (hQ : ∀ c, ‖Q c‖ ≤ 1) (y : ι → Ω
     rw [approxPoly, map_sum]
     refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one fun u hu => ?_
     rw [map_mul, map_pow, MvPolynomial.eval_X, norm_mul, norm_pow]
-    exact mul_le_one₀ (pow_le_one₀ (norm_nonneg _) (ih _)) (norm_nonneg _) (hy u hu)
+    exact (mul_le_of_le_one_left (norm_nonneg _) (pow_le_one₀ (norm_nonneg _) (ih _))).trans (hy u hu)
 
 omit [Fintype ι] [CommRing κ] in
 theorem norm_eval_approxPoly_sub_eval_le (hQ : ∀ c, ‖Q c‖ ≤ 1) (y y' : ι → Ω) (hy : ∀ u ∈ s, ‖y (σ u)‖ ≤ 1) (hy' : ∀ u ∈ s, ‖y' (σ u)‖ ≤ 1)

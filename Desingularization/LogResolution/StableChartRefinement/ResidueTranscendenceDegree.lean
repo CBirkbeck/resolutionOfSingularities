@@ -27,8 +27,8 @@ theorem norm_eval₂_sub_lt_one {A : Type u} [CommRing A] (φ φ' : A →+* Ω) 
     exact (IsUltrametricDist.norm_add_le_max _ _).trans_lt (max_lt hP.2.2 hQ.2.2)
   | mul_X P i hP =>
     simp only [eval₂_mul, eval₂_X]
-    refine ⟨by rw [norm_mul]; exact mul_le_one₀ hP.1 (norm_nonneg _) (hx i),
-      by rw [norm_mul]; exact mul_le_one₀ hP.2.1 (norm_nonneg _) (hx' i), ?_⟩
+    refine ⟨by rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) hP.1).trans (hx i),
+      by rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) hP.2.1).trans (hx' i), ?_⟩
     rw [show eval₂ φ x P * x i - eval₂ φ' x' P * x' i =
       (eval₂ φ x P - eval₂ φ' x' P) * x i + eval₂ φ' x' P * (x i - x' i) by ring]
     refine (IsUltrametricDist.norm_add_le_max _ _).trans_lt (max_lt ?_ ?_)

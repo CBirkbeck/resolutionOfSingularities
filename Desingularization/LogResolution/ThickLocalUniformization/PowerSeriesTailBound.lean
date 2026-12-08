@@ -51,7 +51,7 @@ theorem summable_coeff_mul_prod_pow_sub_single {θ : ℝ} (h0 : 0 < θ) (h1 : θ
   refine summable_of_norm_le_mul_pow_degree (C := θ⁻¹) h0.le h1 _ fun d => ?_
   have h2 : ‖c d * (d i : Ω)‖ ≤ 1 := by
     rw [norm_mul]
-    exact mul_le_one₀ (hc d) (norm_nonneg _) (IsUltrametricDist.norm_natCast_le_one Ω _)
+    exact (mul_le_of_le_one_left (norm_nonneg _) (hc d)).trans (IsUltrametricDist.norm_natCast_le_one Ω _)
   have h3 := norm_prod_pow_le_pow_sum z hz (d - Finsupp.single i 1)
   have h4 : ∑ b, d b ≤ (∑ b, (d - Finsupp.single i 1 : Fin n →₀ ℕ) b) + 1 := by
     have : ∑ b, (Finsupp.single i 1 : Fin n →₀ ℕ) b = 1 := by

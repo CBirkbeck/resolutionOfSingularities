@@ -69,7 +69,7 @@ def normLeOneSubring (m : ℕ) (Q : Type u) [NormedField Q] [IsUltrametricDist Q
   mul_mem' {a b} ha hb := by
     show Desingularization.NonarchimedeanAnalysis.supNorm ((a : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m Q) * (b : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m Q)) ≤ 1
     exact (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_mul_le (UniversalPolydiscs.TateAlgebraEvaluation.IsRestricted.isBounded a.2) (UniversalPolydiscs.TateAlgebraEvaluation.IsRestricted.isBounded b.2)).trans
-      (mul_le_one₀ ha (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg _) hb)
+      ((mul_le_of_le_one_left (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg _) ha).trans hb)
   zero_mem' := by show Desingularization.NonarchimedeanAnalysis.supNorm (0 : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m Q) ≤ 1; rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_zero]; exact zero_le_one
   add_mem' {a b} ha hb := by
     show Desingularization.NonarchimedeanAnalysis.supNorm ((a : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m Q) + (b : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m Q)) ≤ 1
@@ -139,7 +139,7 @@ theorem norm_le_one_of_supNorm_le_one {s : ℕ} (b : Fin s → TateAlgebra m Q) 
     exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨i, rfl⟩)
   obtain ⟨p, hpm, hz⟩ := exists_monic_aeval_eq_zero_of_mul_mem_span b f (hspanMo 1 (by show Desingularization.NonarchimedeanAnalysis.supNorm (1 : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m Q) ≤ 1; rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_one]))
     fun i => hspanMo _ ((Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_mul_le (UniversalPolydiscs.TateAlgebraEvaluation.IsRestricted.isBounded f.2)
-        (UniversalPolydiscs.TateAlgebraEvaluation.IsRestricted.isBounded (b i).2)).trans (mul_le_one₀ hf (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg _) (hb i)))
+        (UniversalPolydiscs.TateAlgebraEvaluation.IsRestricted.isBounded (b i).2)).trans ((mul_le_of_le_one_left (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg _) hf).trans (hb i)))
   have hq0 : (p.map (q.comp (algebraMap Bo (TateAlgebra m Q)))).eval (q f) = 0 := by
     rw [eval_map, ← hom_eval₂, ← aeval_def, hz, map_zero]
   refine norm_le_one_of_monic_eval_eq_zero _ (hpm.map _) (fun i => ?_) hq0

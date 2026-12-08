@@ -26,7 +26,7 @@ noncomputable def residueSubfield (K' : Subfield N) : Subfield (Desingularizatio
       residue_add ha1 hb1⟩
   mul_mem' := by
     rintro _ _ ⟨a, ⟨ha, ha1⟩, rfl⟩ ⟨b, ⟨hb, hb1⟩, rfl⟩
-    exact ⟨a * b, ⟨K'.mul_mem ha hb, by rw [norm_mul]; exact mul_le_one₀ ha1 (norm_nonneg _) hb1⟩,
+    exact ⟨a * b, ⟨K'.mul_mem ha hb, by rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) ha1).trans hb1⟩,
       residue_mul ha1 hb1⟩
   neg_mem' := by
     rintro _ ⟨a, ⟨ha, ha1⟩, rfl⟩
@@ -56,7 +56,7 @@ theorem isAlgebraic_residue_of_norm_sum_lt_one {A : Type*} [Field A] [Algebra A 
     rw [this, map_zero] at h2
     exact ((residue_ne_zero_iff (hu j₀)).2 hu1) h2.symm
   · have hle : ∀ j ∈ Finset.range n, ‖u j * x ^ j‖ ≤ 1 := fun j _ => by
-      rw [norm_mul, norm_pow]; exact mul_le_one₀ (hu j) (by positivity) (pow_le_one₀ (norm_nonneg _) hx)
+      rw [norm_mul, norm_pow]; exact (mul_le_of_le_one_left (by positivity) (hu j)).trans (pow_le_one₀ (norm_nonneg _) hx)
     have hs0 := (residue_eq_zero_iff (hs.le)).2 hs
     rw [residue_sum _ _ hle] at hs0
     rw [map_sum]
@@ -128,7 +128,7 @@ theorem transcendental_residue_of_not_exists_monic (K : Subfield N) {t : N} (ht 
     · simp only [zero_add]; exact ⟨haK i, ha1 i⟩
     · simp
   · have hle : ∀ k ∈ Finset.range d, ‖a k * t ^ k‖ ≤ 1 := fun k _ => by
-      rw [norm_mul, norm_pow]; exact mul_le_one₀ (ha1 k) (by positivity) (pow_le_one₀ (norm_nonneg _) ht)
+      rw [norm_mul, norm_pow]; exact (mul_le_of_le_one_left (by positivity) (ha1 k)).trans (pow_le_one₀ (norm_nonneg _) ht)
     have hs1 : ‖∑ k ∈ Finset.range d, a k * t ^ k‖ ≤ 1 := Desingularization.LogResolution.FiberSystems.ProjectiveTensorNorm.norm_sum_le_of_forall_norm_le _ _ zero_le_one hle
     have htd : ‖t ^ d‖ ≤ 1 := by rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) ht
     have hev : (Polynomial.X ^ d + g).eval t = t ^ d + ∑ k ∈ Finset.range d, a k * t ^ k := by

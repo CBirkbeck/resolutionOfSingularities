@@ -60,7 +60,7 @@ theorem weightedGaussNorm_weightedGaussNorm_eq_max {R : Subalgebra k K} {w : Des
   have hm0 : 0 ≤ max r r' := le_max_of_le_left hr0
   have hm1 : max r r' ≤ 1 := max_le hr1 hr1'
   have hb : ∀ d, weightedGaussNorm w.v r (τ (coeff d (τ f))) * r' ^ d.degree ≤ 1 := fun d =>
-    mul_le_one₀ (weightedGaussNorm_le_one h (hk _ (hk f hf d)) hr0 hr1) (pow_nonneg hr0' _) (pow_le_one₀ hr0' hr1')
+    (mul_le_of_le_one_left (pow_nonneg hr0' _) (weightedGaussNorm_le_one h (hk _ (hk f hf d)) hr0 hr1)).trans (pow_le_one₀ hr0' hr1')
   apply le_antisymm
   · apply weightedGaussNorm_le_of_forall_le
     intro d

@@ -13,7 +13,7 @@ def valuationSubalgebra (η : SeminormPoint k K) (hR : η.R = ⊤) : Subalgebra 
   mul_mem' := fun {a b} ha hb => by
     simp only [Set.mem_ofPred_eq] at *
     rw [η.mul a (by rw [hR]; trivial) b (by rw [hR]; trivial)]
-    exact mul_le_one₀ ha (η.nonneg b) hb
+    exact (mul_le_of_le_one_left (η.nonneg b) ha).trans hb
   one_mem' := by simp [η.one]
   add_mem' := fun {a b} ha hb => (η.add a (by rw [hR]; trivial) b (by rw [hR]; trivial)).trans (max_le ha hb)
   zero_mem' := by

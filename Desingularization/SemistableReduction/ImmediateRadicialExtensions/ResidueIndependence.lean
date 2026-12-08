@@ -60,7 +60,7 @@ theorem norm_coeff_le_norm_sum_mul_aeval {f : ℕ} (y : Fin f → Ω) (hy1 : ∀
     exact one_ne_zero this
   set S := ∑ j, y j * MvPolynomial.aeval s (a' j)
   have hterm : ∀ j, ‖y j * MvPolynomial.aeval s (a' j)‖ ≤ 1 := fun j => by
-    rw [norm_mul]; exact mul_le_one₀ (hy1 j) (norm_nonneg _) (norm_aeval_le_one_of_hasCoeffsNormLeOne K₀ hs1 (ha'1 j))
+    rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (hy1 j)).trans (norm_aeval_le_one_of_hasCoeffsNormLeOne K₀ hs1 (ha'1 j))
   have hS1 : ‖S‖ ≤ 1 := norm_sum_le_one _ _ fun j _ => hterm j
   have hresS : residue S = ∑ j, MvPolynomial.aeval (residueVector s) (reduction K₀ (a' j)) * residue (y j) := by
     rw [residue_sum _ _ fun j _ => hterm j]
@@ -115,7 +115,7 @@ theorem linearIndependent_adjoinClosure_of_residue {f : ℕ} (y : Fin f → Ω) 
     rw [this, hg, mul_zero]
   choose a h ha hh hhn hrel using fun i => exists_residue_mul_eq_of_mem_adjoinClosure hG hs1 (hcK i) (hc1 i)
   have hterm : ∀ i, ‖c i * y i‖ ≤ 1 := fun i => by
-    rw [norm_mul]; exact mul_le_one₀ (hc1 i) (norm_nonneg _) (hy1 i)
+    rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (hc1 i)).trans (hy1 i)
   have hres0 : ∑ i, residue (c i) * residue (y i) = 0 := by
     have := congrArg residue hsum
     rw [residue_sum _ _ fun i _ => hterm i, residue_zero] at this

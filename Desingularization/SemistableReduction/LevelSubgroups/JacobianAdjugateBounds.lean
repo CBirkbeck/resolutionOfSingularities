@@ -11,7 +11,7 @@ variable {P : Type u} [NormedField P] [IsUltrametricDist P]
 def closedUnitBall : Subring P where
   carrier := {x | ‖x‖ ≤ 1}
   mul_mem' {a b} ha hb := by
-    simp only [Set.mem_ofPred_eq, norm_mul] at *; exact mul_le_one₀ ha (norm_nonneg _) hb
+    simp only [Set.mem_ofPred_eq, norm_mul] at *; exact (mul_le_of_le_one_left (norm_nonneg _) ha).trans hb
   one_mem' := by simp
   add_mem' {a b} ha hb := by
     simp only [Set.mem_ofPred_eq] at *

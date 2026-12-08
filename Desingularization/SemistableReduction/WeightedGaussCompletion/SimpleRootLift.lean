@@ -10,7 +10,7 @@ variable {K : Type u} [NormedField K] [IsUltrametricDist K]
 theorem norm_eval_le_one {G : K[X]} (hG : CoeffNormLe G 1) {r : K} (hr : ‖r‖ ≤ 1) : ‖G.eval r‖ ≤ 1 := by
   rw [eval_eq_sum_range]
   exact norm_sum_le_of_norm_le _ _ zero_le_one fun i _ => by
-    rw [norm_mul, norm_pow]; exact mul_le_one₀ (hG i) (by positivity) (pow_le_one₀ (norm_nonneg _) hr)
+    rw [norm_mul, norm_pow]; exact (mul_le_of_le_one_left (by positivity) (hG i)).trans (pow_le_one₀ (norm_nonneg _) hr)
 
 theorem residue_eval {G : K[X]} (hG : CoeffNormLe G 1) {r : K} (hr : ‖r‖ ≤ 1) :
     residue (G.eval r) = (residuePolynomial G).eval (residue r) := by
@@ -20,7 +20,7 @@ theorem residue_eval {G : K[X]} (hG : CoeffNormLe G 1) {r : K} (hr : ‖r‖ ≤
       intro n hn; rw [coeff_residuePolynomial, coeff_eq_zero_of_natDegree_lt (by exact_mod_cast hn), residue_zero]
     omega
   rw [eval_eq_sum_range, eval_eq_sum_range' hle, residue_sum _ _ fun i _ => by
-    rw [norm_mul, norm_pow]; exact mul_le_one₀ (hG i) (by positivity) (pow_le_one₀ (norm_nonneg _) hr)]
+    rw [norm_mul, norm_pow]; exact (mul_le_of_le_one_left (by positivity) (hG i)).trans (pow_le_one₀ (norm_nonneg _) hr)]
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [residue_mul (hG i) (by rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) hr), residue_pow hr, coeff_residuePolynomial]
 

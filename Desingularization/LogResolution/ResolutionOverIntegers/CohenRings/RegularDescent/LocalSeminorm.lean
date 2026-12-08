@@ -49,7 +49,7 @@ theorem isCenter_of_dominates {P : UntiltPoint Vp Λ K t} {R R₀ : Subalgebra �
 def unitBallSubalgebra (P : UntiltPoint Vp Λ K t) : Subalgebra Λ K where
   carrier := {x | x ∈ P.R ∧ P.seminorm x ≤ 1}
   mul_mem' := fun {a b} ha hb => ⟨P.R.mul_mem ha.1 hb.1, by
-    rw [seminorm_mul P ha.1 hb.1]; exact mul_le_one₀ ha.2 (seminorm_nonneg P _) hb.2⟩
+    rw [seminorm_mul P ha.1 hb.1]; exact (mul_le_of_le_one_left (seminorm_nonneg P _) ha.2).trans hb.2⟩
   add_mem' := fun {a b} ha hb => ⟨P.R.add_mem ha.1 hb.1, (seminorm_add_le_max P ha.1 hb.1).trans (max_le ha.2 hb.2)⟩
   algebraMap_mem' := fun c => ⟨P.R.algebraMap_mem c, seminorm_algebraMap_le_one P c⟩
 

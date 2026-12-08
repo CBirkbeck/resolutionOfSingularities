@@ -82,7 +82,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   · intro f g hf hg; rw [map_add]
     exact (w.add _ (eval_mem w b hb f) _ (eval_mem w b hb g)).trans (max_le hf hg)
   · intro f i hf; rw [map_mul, eval_X, w.mul _ (eval_mem w b hb f) _ (hb i)]
-    exact mul_le_one₀ hf (w.nonneg _) (hb1 i)
+    exact (mul_le_of_le_one_left (w.nonneg _) hf).trans (hb1 i)
 
 def _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.ExistsTiltPointOfTubePoint.HasFractionRepresentation (w : LocalSeminorm kb Kb) {N : ℕ} (b : Fin N → Kb) (x : Kb) : Prop :=
   ∃ f g : MvPolynomial (Fin N) kb, w.v (eval b g) ≠ 0 ∧ x = eval b f / eval b g

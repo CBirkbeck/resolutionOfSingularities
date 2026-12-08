@@ -75,7 +75,7 @@ def unitBallSubalgebra (hCy : UntiltFieldIsValued V) (P : Desingularization.LogR
   carrier := {x | x ∈ P.R ∧ P.seminorm x ≤ 1}
   mul_mem' := fun {x y} hx hy => ⟨P.R.mul_mem hx.1 hy.1, by
     rw [valuation_mul hCy P hx.1 hy.1]
-    exact mul_le_one₀ hx.2 (valuation_nonneg P y) hy.2⟩
+    exact (mul_le_of_le_one_left (valuation_nonneg P y) hx.2).trans hy.2⟩
   add_mem' := fun {x y} hx hy => ⟨P.R.add_mem hx.1 hy.1, (valuation_add_le_max hCy P hx.1 hy.1).trans (max_le hx.2 hy.2)⟩
   algebraMap_mem' := fun a => ⟨P.R.algebraMap_mem a, by
     unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltPoint.seminorm

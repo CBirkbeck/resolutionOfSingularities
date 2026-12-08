@@ -55,7 +55,7 @@ theorem exists_henselian_monic_relation_of_letterChainState (hS₁ : LetterChain
   have hadmP : ∀ P : K →ₐ[k] F, IsPointOverValuation v P → ∀ z : Fin M → F, (∀ l, ‖z l‖ ≤ 1) →
       Desingularization.HenselianFunctions.IsAdmissible (Desingularization.HenselianFunctions.maximalIdealMvPolynomial v (𝒜.R jt) M) (Desingularization.HenselianFunctions.evalPoint (restrictPoint P (𝒜.R jt)) fun l => P μ * z l) := fun P hP z hz =>
     HenselianExtensionMap.isAdmissible_evalPoint_of_mem_centredPoints 𝒜 (HenselianExtensionMap.restrictPoint_mem_centredPoints 𝒜 hP jt) _ fun l => by
-      rw [norm_mul]; exact mul_le_one₀ (HenselianExtensionMap.norm_restrictPoint_le_one hP _ (𝒜.R_le jt) ⟨μ, hμ⟩) (norm_nonneg _) (hz l)
+      rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (HenselianExtensionMap.norm_restrictPoint_le_one hP _ (𝒜.R_le jt) ⟨μ, hμ⟩)).trans (hz l)
   have hsolV : ∀ (P : K →ₐ[k] F) (z : Fin M → F) (z' : Fin M' → F),
       (∀ l, z' l ^ q + eval₂ (Desingularization.HenselianFunctions.evalPoint (restrictPoint P v.integer) z) z' (LoV l) = 0) ↔
         ∀ l, z' l ^ q + eval₂ (Desingularization.HenselianFunctions.evalPoint (restrictPoint P (𝒜.R jt)) z) z' (LoA l) = 0 := by

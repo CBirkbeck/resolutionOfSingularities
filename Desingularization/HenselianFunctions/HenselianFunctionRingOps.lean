@@ -93,7 +93,7 @@ theorem norm_eval₂_le_one_and_sub_lt_one {σ : Type*} (π : A →+* F) (hπ : 
     exact lt_of_le_of_lt (IsUltrametricDist.norm_add_le_max _ _) (max_lt hp.2 hq.2)
   | mul_X p i hp =>
     simp only [eval₂_mul, eval₂_X]
-    refine ⟨by rw [norm_mul]; exact mul_le_one₀ hp.1 (norm_nonneg _) (ht i), ?_⟩
+    refine ⟨by rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) hp.1).trans (ht i), ?_⟩
     have e : eval₂ π t p * t i - eval₂ π t' p * t' i =
       (eval₂ π t p - eval₂ π t' p) * t' i + eval₂ π t p * (t i - t' i) := by ring
     rw [e]

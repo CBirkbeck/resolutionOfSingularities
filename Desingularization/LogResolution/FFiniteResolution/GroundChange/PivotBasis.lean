@@ -173,7 +173,7 @@ lemma mem_reducedIdeal_of_mem_span (h : F.ReducedIdealEqWithUnit) {Q : MvPolynom
       memIdealRelationsAtZeroWithUnit_C_mul F _ fGx, isReduction_C_mul redx c'⟩
     rw [MvPowerSeries.coeff_C_mul, norm_mul]
     have hc : ‖(c' : E)‖ ≤ 1 := (Desingularization.LogResolution.AdditivePolynomials.PivotBasis.mem_normValuationSubring_iff).1 c'.2
-    exact mul_le_one₀ hc (norm_nonneg _) (iGx I)
+    exact (mul_le_of_le_one_left (norm_nonneg _) hc).trans (iGx I)
 
 theorem exists_pivotBasis_reducedIdeal (h : F.ReducedIdealEqWithUnit) : ∃ (d : ℕ) (Gb : Fin d → MvPolynomial (Fin F.m) (Desingularization.NonarchimedeanAnalysis.NormResidueField E))
     (β : Fin d → Fin F.m →₀ ℕ), (∀ s, Gb s ∈ F.Ibar) ∧

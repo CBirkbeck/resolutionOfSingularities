@@ -82,7 +82,7 @@ theorem thirdExtensionMap_evalPoint_eq_of_inverseLaw (hInv : Desingularization.S
       exact_mod_cast this
     · rw [norm_mul]
       have : ‖P (X.ν₄ : K)‖₊ ≤ 1 := (hP _).trans_le (chartSubring_le_integer X.C₄ X.ν₄.2)
-      exact mul_le_one₀ (by exact_mod_cast this) (norm_nonneg _) (hs₀.1 l)
+      exact (mul_le_of_le_one_left (norm_nonneg _) (by exact_mod_cast this)).trans (hs₀.1 l)
   have hinj : Function.Injective π₀ := evalPoint_injective hs₀ (chartSubring X.C₄) (chartSubring_le_integer X.C₄) X.ν₄ hν4K
   have hzT : ∀ (ρ₀ : chartSubring X.C₄ →+* Ω) (σ : Fin X.e → Ω), Desingularization.HenselianFunctions.IsAdmissible I (Desingularization.HenselianFunctions.evalPoint ρ₀ fun i => ρ₀ X.ν₄ * σ i) →
       z (Desingularization.HenselianFunctions.evalPoint ρ₀ fun i => ρ₀ X.ν₄ * σ i) = fun i => X.T₄ (Desingularization.HenselianFunctions.evalPoint ρ₀ fun i => ρ₀ X.ν₄ * σ i) X.ν₃ * σ i := by

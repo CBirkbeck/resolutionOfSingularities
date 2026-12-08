@@ -48,7 +48,7 @@ theorem coeff_mul_mem_and_toFun_mul_pow_le {σ : Type} {w : SeminormPoint k K} {
   have h7 : 0 ≤ r ^ Finsupp.degree p.2 := pow_nonneg hr0 _
   calc w.v (coeff p.1 P) * w.v (coeff p.2 U) * (r ^ Finsupp.degree p.1 * r ^ Finsupp.degree p.2)
       = (w.v (coeff p.1 P) * r ^ Finsupp.degree p.1) * (w.v (coeff p.2 U) * r ^ Finsupp.degree p.2) := by ring
-    _ ≤ B * 1 := mul_le_mul h1 (mul_le_one₀ h2 h7 h3) (mul_nonneg h4 h7) hB
+    _ ≤ B * 1 := mul_le_mul h1 ((mul_le_of_le_one_left h7 h2).trans h3) (mul_nonneg h4 h7) hB
     _ = B := mul_one B
 
 theorem le_of_forall_mul_pow_le {a t : ℝ} (N : ℕ) (h : ∀ r : ℝ, 0 ≤ r → r < 1 → a * r ^ N ≤ t) : a ≤ t := by

@@ -31,7 +31,7 @@ lemma hasIntegralCoeffs_neg {f : Desingularization.NonarchimedeanAnalysis.Polydi
 lemma hasIntegralCoeffs_mul_of_hasIntegralCoeffs {f g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs f) (hg : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs g) : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (f * g) :=
   hasIntegralCoeffs_of_supNorm_le_one (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_mul (hasBoundedCoeffs_of_hasIntegralCoeffs hf) (hasBoundedCoeffs_of_hasIntegralCoeffs hg))
     ((Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_mul_le (hasBoundedCoeffs_of_hasIntegralCoeffs hf) (hasBoundedCoeffs_of_hasIntegralCoeffs hg)).trans
-      (mul_le_one₀ (supNorm_le_one_of_hasIntegralCoeffs hf) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg _) (supNorm_le_one_of_hasIntegralCoeffs hg)))
+      ((mul_le_of_le_one_left (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg _) (supNorm_le_one_of_hasIntegralCoeffs hf)).trans (supNorm_le_one_of_hasIntegralCoeffs hg)))
 
 omit [IsUltrametricDist P] in
 lemma hasIntegralCoeffs_C {c : P} (hc : ‖c‖ ≤ 1) : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (C c : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :=
@@ -63,7 +63,7 @@ lemma hasIntegralCoeffs_inv {f : Desingularization.NonarchimedeanAnalysis.Polydi
       refine norm_sum_le_one _ _ fun x hx => ?_
       split_ifs with hlt
       · rw [norm_mul]
-        exact mul_le_one₀ (hf _) (norm_nonneg _) (ih _ hlt)
+        exact (mul_le_of_le_one_left (norm_nonneg _) (hf _)).trans (ih _ hlt)
       · simp
 
 lemma norm_natCast_eq_one {p : ℕ} [hp : Fact p.Prime] [CharP P p] {n : ℕ} (h0 : 0 < n) (hlt : n < p) :

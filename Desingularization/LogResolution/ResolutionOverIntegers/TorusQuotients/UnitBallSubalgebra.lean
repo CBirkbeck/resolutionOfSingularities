@@ -14,7 +14,7 @@ def unitBallSubalgebra (X : UntiltPoint V k K') (ι : K →ₐ[k] K') : Subalgeb
   mul_mem' {a b} ha hb := by
     refine ⟨by rw [map_mul]; exact mul_mem ha.1 hb.1, ?_⟩
     rw [map_mul, seminorm_mul hCy X ha.1 hb.1]
-    exact mul_le_one₀ ha.2 (seminorm_nonneg X _) hb.2
+    exact (mul_le_of_le_one_left (seminorm_nonneg X _) ha.2).trans hb.2
   add_mem' {a b} ha hb := by
     refine ⟨by rw [map_add]; exact add_mem ha.1 hb.1, ?_⟩
     rw [map_add]; exact (seminorm_add_le_max hCy X ha.1 hb.1).trans (max_le ha.2 hb.2)

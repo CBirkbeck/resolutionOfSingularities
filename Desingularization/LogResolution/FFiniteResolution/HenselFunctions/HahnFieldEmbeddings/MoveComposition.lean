@@ -167,11 +167,10 @@ theorem movesCompose_of_hasGroupLaw (hC : IsAttachedSystem T S) (t : I) {κg : S
     refine (IsUltrametricDist.norm_add_le_max _ _).trans (max_le ((IsUltrametricDist.norm_add_le_max
       _ _).trans (max_le (Desingularization.AbsorbingWords.RealHahnSeries.norm_C_le_one _) (Desingularization.AbsorbingWords.RealHahnSeries.norm_C_le_one _))) ?_)
     rw [norm_mul, norm_mul]
-    exact mul_le_one₀ (mul_le_one₀ (hQc i) (norm_nonneg _) (Desingularization.AbsorbingWords.RealHahnSeries.norm_C_le_one _)) (norm_nonneg _)
-      (Desingularization.AbsorbingWords.RealHahnSeries.norm_C_le_one _)
+    exact (mul_le_of_le_one_left (norm_nonneg _) (mul_le_one₀ (hQc i) (norm_nonneg _) (Desingularization.AbsorbingWords.RealHahnSeries.norm_C_le_one _))).trans (Desingularization.AbsorbingWords.RealHahnSeries.norm_C_le_one _)
   have cM : (fun j => (M j).coeff 0) = m := funext fun i => by
     simp only [hM, Desingularization.AbsorbingWords.RealHahnSeries.coeff_add]
-    rw [Desingularization.AbsorbingWords.GaussPointIsometries.coeff_zero_mul (by rw [norm_mul]; exact mul_le_one₀ (hQc i) (norm_nonneg _) (Desingularization.AbsorbingWords.RealHahnSeries.norm_C_le_one _))
+    rw [Desingularization.AbsorbingWords.GaussPointIsometries.coeff_zero_mul (by rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (hQc i)).trans (Desingularization.AbsorbingWords.RealHahnSeries.norm_C_le_one _))
       (Desingularization.AbsorbingWords.RealHahnSeries.norm_C_le_one _), Desingularization.AbsorbingWords.GaussPointIsometries.coeff_zero_mul (hQc i) (Desingularization.AbsorbingWords.RealHahnSeries.norm_C_le_one _)]
     simp [hA', hA'', hm, hcb]
   have hl3 : S.IsLegal (pointClass (normAbsoluteValue K) Q hQ gQ) (fun j => (M j).coeff 0) := by

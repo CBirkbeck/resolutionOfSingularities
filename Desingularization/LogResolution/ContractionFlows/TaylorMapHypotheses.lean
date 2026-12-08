@@ -79,7 +79,7 @@ theorem exists_norm_hasseDerivAlong_le_of_isIntegralCoordinates (H : TaylorMapHy
     rw [map_mul, constantCoeff_subst_of_constantCoeff_eq_zero hc0, norm_mul]
     have h1 : ‖constantCoeff (MvPowerSeries.pderiv (R := P) m G)‖ ≤ 1 := by
       rw [← coeff_zero_eq_constantCoeff_apply, coeff_pderiv, norm_mul]
-      exact mul_le_one₀ (by simpa using hG _) (norm_nonneg _) (by simp)
+      exact (mul_le_of_le_one_left (norm_nonneg _) (by simpa using hG _)).trans (by simp)
     calc ‖constantCoeff (MvPowerSeries.pderiv (R := P) m G)‖ * ‖constantCoeff (hasseDerivAlong T i (p ^ N) (c m))‖
         ≤ 1 * ‖κ‖ := mul_le_mul h1 (hm₀ m (Finset.mem_univ _)) (norm_nonneg _) zero_le_one
       _ = ‖κ‖ := one_mul _

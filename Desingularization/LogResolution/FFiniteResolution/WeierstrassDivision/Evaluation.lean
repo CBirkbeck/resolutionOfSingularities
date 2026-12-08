@@ -125,7 +125,7 @@ theorem norm_coeff_substPoint_le_one (hF : IsCoefficientField F₁) {k a : ℕ} 
   rw [coeff_substPoint]
   refine norm_tsum_le_of_norm_le _ 1 zero_le_one (fun n => ?_)
   rw [norm_mul]
-  exact mul_le_one₀ (norm_coe_le_one hF _) (norm_nonneg _) (norm_prod_pow_le_one y (fun i => (hy i).le) n)
+  exact (mul_le_of_le_one_left (norm_nonneg _) (norm_coe_le_one hF _)).trans (norm_prod_pow_le_one y (fun i => (hy i).le) n)
 
 omit [CompleteSpace Ω] in
 theorem exists_norm_coeff_le_of_memSubstSeries (hF : IsCoefficientField F₁) {a : ℕ} (f : MvPowerSeries (Fin a) Ω) (hf : MemSubstSeries F₁ f) :
@@ -221,7 +221,7 @@ theorem evalLipschitzBoundNonneg (hF : IsCoefficientField F₁) : EvalLipschitzB
   refine ⟨?_, ?_⟩
   · unfold eval
     refine norm_tsum_le_of_norm_le _ 1 zero_le_one (fun m => ?_)
-    rw [norm_mul]; exact mul_le_one₀ (hc m) (norm_nonneg _) (norm_prod_pow_le_one z hz1 m)
+    rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (hc m)).trans (norm_prod_pow_le_one z hz1 m)
   · intro z' hz' δ hδ hzz
     have hzl' : ∀ i, ‖z' i‖ < 1 := hz'
     unfold eval

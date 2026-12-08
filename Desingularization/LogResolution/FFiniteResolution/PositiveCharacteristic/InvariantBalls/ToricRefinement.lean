@@ -123,7 +123,7 @@ theorem toFun_lt_one_of_mem_spanIn {η : SeminormPoint k K} (w : Valuation K ℝ
     rw [← hw] at hx ⊢
     rw [map_mul]; push_cast
     have ha : (w a : ℝ) ≤ 1 := by rw [hw]; exact (hc.2 a a.2).1
-    exact mul_lt_one_of_nonneg_of_lt_one_right ha (NNReal.coe_nonneg _) hx
+    exact (mul_le_of_le_one_left (NNReal.coe_nonneg _) ha).trans_lt hx
 
 variable {η : SeminormPoint k K} (w : Valuation K ℝ≥0) (hw : ∀ f, (w f : ℝ) = η.v f) (C : LogRegularLocalRing η) {R' : Subalgebra k K}
   {n : ℕ} (x' : Fin n → K)

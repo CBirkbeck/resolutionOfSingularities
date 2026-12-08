@@ -34,7 +34,7 @@ theorem norm_chain_sub_lt_one_of_norm_sub_lt_one (hS₁ : LetterChainState (F :=
     Desingularization.HenselianFunctions.IsHenselianFunction.isHenselianFunctionWithResidue_congr (Desingularization.HenselianFunctions.IsHenselianFunction.isHenselianFunctionWithResidue_add hc₁ (Desingularization.HenselianFunctions.IsHenselianFunction.isHenselianFunctionWithResidue_neg hc₂)) (fun _ _ => by simp only [chainDiff, RingHom.id_apply]; ring)
   have hadm0 : Desingularization.HenselianFunctions.IsAdmissible (Desingularization.HenselianFunctions.maximalIdealMvPolynomial v (𝒜.R jt) m) (Desingularization.HenselianFunctions.evalPoint (restrictPoint P₀ (𝒜.R jt)) fun l => P₀ μ * S₀ l) :=
     HenselianExtensionMap.isAdmissible_evalPoint_of_mem_centredPoints 𝒜 (HenselianExtensionMap.restrictPoint_mem_centredPoints 𝒜 hP₀ jt) _ fun l => by
-      rw [norm_mul]; exact mul_le_one₀ (HenselianExtensionMap.norm_restrictPoint_le_one hP₀ _ (𝒜.R_le jt) ⟨μ, hμ⟩) (norm_nonneg _) (hS₀ l)
+      rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (HenselianExtensionMap.norm_restrictPoint_le_one hP₀ _ (𝒜.R_le jt) ⟨μ, hμ⟩)).trans (hS₀ l)
   have h1 := (Desingularization.HenselianFunctions.IsHenselianFunction.norm_sub_lt_one_and_norm_le_one hh _ hadm0).1
   rw [chainDiff_restrictPoint_eq_sub 𝒜 hS₁ hS₂ b P₀ hP₀ S₀ hS₀] at h1
   have h2 : ‖(Desingularization.HenselianFunctions.evalPoint (restrictPoint P₀ (𝒜.R jt)) fun l => P₀ μ * S₀ l) (C c₁ + -C c₂)‖ < 1 := by

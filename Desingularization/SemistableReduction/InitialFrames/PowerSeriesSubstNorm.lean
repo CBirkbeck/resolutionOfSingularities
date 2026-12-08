@@ -19,7 +19,7 @@ lemma norm_coeff_prod_pow_le_one (a : σ → MvPowerSeries τ E) (ha : ∀ s I, 
     rw [coeff_mul]
     refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one fun p _ => ?_
     rw [norm_mul]
-    exact mul_le_one₀ (hf _) (norm_nonneg _) (hg _)
+    exact (mul_le_of_le_one_left (norm_nonneg _) (hf _)).trans (hg _)
   have one_le : ∀ I, ‖coeff I (1 : MvPowerSeries τ E)‖ ≤ 1 := by
     intro I
     rw [coeff_one]

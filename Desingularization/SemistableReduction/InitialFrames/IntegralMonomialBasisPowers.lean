@@ -40,7 +40,7 @@ lemma supN_monomialMulPow_le_one (hξ : ∀ f : O, ‖ξ f‖ = Desingularizatio
   have h2 : ‖frobeniusRootRingHom hO hc e hroot ξ (bas i)‖ ≤ 1 := by
     rw [norm_frobeniusRootRingHom hO hc e hroot ξ hξ]
     exact hint i
-  exact mul_le_one₀ h1 (by positivity) (pow_le_one₀ (norm_nonneg _) h2)
+  exact (mul_le_of_le_one_left (by positivity) h1).trans (pow_le_one₀ (norm_nonneg _) h2)
 
 include hc in
 omit [IsUltrametricDist Q] in

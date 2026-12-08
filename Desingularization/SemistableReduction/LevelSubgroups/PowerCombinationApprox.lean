@@ -67,7 +67,7 @@ lemma isPowerCombinationApprox_mul_pow (hε : 0 ≤ ε) {x : P} (hx : IsPowerCom
     IsPowerCombinationApprox p A z ε (x * w ^ p) := by
   obtain ⟨d, hd, hdx⟩ := hx
   refine ⟨fun I => d I * w, fun I => ⟨A.mul_mem (hd I).1 hw, by
-    rw [norm_mul]; exact mul_le_one₀ (hd I).2 (norm_nonneg _) hw1⟩, ?_⟩
+    rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (hd I).2).trans hw1⟩, ?_⟩
   have : x * w ^ p - ∑ I, basisMonomial z I * (d I * w) ^ p = (x - ∑ I, basisMonomial z I * d I ^ p) * w ^ p := by
     rw [sub_mul, Finset.sum_mul]; congr 1
     refine Finset.sum_congr rfl fun I _ => ?_; ring

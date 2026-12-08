@@ -91,8 +91,7 @@ lemma norm_coeff_substPoint_le_one (hF : IsCoefficientField F₁) {k a : ℕ} (y
   rw [coeff_substPoint]
   refine IsUltrametricDist.norm_tsum_le_of_forall_le_of_nonneg zero_le_one (fun n => ?_)
   rw [norm_mul]
-  exact mul_le_one₀ (norm_le_one_of_isCoefficientField hF _) (norm_nonneg _)
-    ((norm_evalMonomial_le_pow_degree y h0 hle n).trans (pow_le_one₀ h0 h1.le))
+  exact (mul_le_of_le_one_left (norm_nonneg _) (norm_le_one_of_isCoefficientField hF _)).trans ((norm_evalMonomial_le_pow_degree y h0 hle n).trans (pow_le_one₀ h0 h1.le))
 
 lemma norm_coeff_substPoint_sub_le (hF : IsCoefficientField F₁) {k a : ℕ} (y : Fin k → Ω) (hy : ∀ i, ‖y i‖ < 1)
     {ρ : ℝ} (h0 : 0 ≤ ρ) (h1 : ρ ≤ 1) (hle : ∀ i, ‖y i‖ ≤ ρ)

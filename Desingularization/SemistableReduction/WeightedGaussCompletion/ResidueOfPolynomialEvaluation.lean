@@ -15,7 +15,7 @@ theorem residue_prod {K : Type u} [NormedField K] [IsUltrametricDist K] {ι : Ty
     obtain ⟨h1, h2⟩ := ih fun j hj => h j (Finset.mem_insert_of_mem hj)
     have ha' := h a (Finset.mem_insert_self a s)
     rw [Finset.prod_insert ha, Finset.prod_insert ha, norm_mul, residue_mul ha' h1, h2]
-    exact ⟨mul_le_one₀ ha' (norm_nonneg _) h1, rfl⟩
+    exact ⟨(mul_le_of_le_one_left (norm_nonneg _) ha').trans h1, rfl⟩
 
 theorem residue_eval₂_eq_aeval_residue {K : Type u} [NormedField K] [IsUltrametricDist K] (K' : Subfield K)
     {σ : Type*} [Fintype σ] (G : MvPolynomial σ K') (Gb : MvPolynomial σ (residueSubfield K')) (z : σ → K)
@@ -35,7 +35,7 @@ theorem residue_eval₂_eq_aeval_residue {K : Type u} [NormedField K] [IsUltrame
     exact Finset.prod_congr rfl fun s _ => residue_pow (hz s) _
   have hterm : ∀ d, ‖((G.coeff d : K') : K) * ∏ s, z s ^ d s‖ ≤ 1 := fun d => by
     rw [norm_mul]
-    exact mul_le_one₀ (hG d) (norm_nonneg _) (hmon d).1
+    exact (mul_le_of_le_one_left (norm_nonneg _) (hG d)).trans (hmon d).1
   have e1 : MvPolynomial.eval₂ K'.subtype z G =
       ∑ d ∈ S, ((G.coeff d : K') : K) * ∏ s, z s ^ d s := by
     rw [MvPolynomial.eval₂_eq']

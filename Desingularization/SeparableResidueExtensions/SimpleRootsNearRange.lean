@@ -43,7 +43,7 @@ lemma norm_eval_le_one (g : A[X]) (hg : ∀ i, ‖ι (g.coeff i)‖ ≤ 1) {y : 
 lemma norm_coeff_derivative_le_one (g : A[X]) (hg : ∀ i, ‖ι (g.coeff i)‖ ≤ 1) (i : ℕ) :
     ‖ι ((derivative g).coeff i)‖ ≤ 1 := by
   rw [coeff_derivative, map_mul, norm_mul]
-  refine mul_le_one₀ (hg _) (norm_nonneg _) ?_
+  refine (mul_le_of_le_one_left (norm_nonneg _) (hg _)).trans ?_
   rw [map_add, map_natCast, map_one]
   exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le (IsUltrametricDist.norm_natCast_le_one _ _) (by simp))
 

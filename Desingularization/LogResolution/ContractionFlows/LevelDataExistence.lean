@@ -154,7 +154,7 @@ theorem isIntegralCoordinates_succ (H : TaylorMapHypotheses β T p) (i : Fin j) 
       rw [coeff_pderiv, norm_mul]
       have h1 := IsUltrametricDist.norm_natCast_le_one P (I L.m₀ + 1)
       push_cast at h1
-      exact mul_le_one₀ (hG _) (norm_nonneg _) h1
+      exact (mul_le_of_le_one_left (norm_nonneg _) (hG _)).trans h1
     have hpd0 := eq_zero_of_subst_eq_zero_of_isCoeffwiseInjectiveSubst L.crd.1 (hasBoundedCoeffs_of_coeffNormLeOne hpdi) hpd
     let g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P := fun K => coeff (Finsupp.update K L.m₀ (p * K L.m₀)) G
     have hgc : ∀ K, coeff K g = coeff (Finsupp.update K L.m₀ (p * K L.m₀)) G := fun K => rfl

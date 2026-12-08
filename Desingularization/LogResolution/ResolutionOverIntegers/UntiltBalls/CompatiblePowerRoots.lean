@@ -11,7 +11,7 @@ def closedUnitBall (F : Type u) [NormedField F] [IsUltrametricDist F] : Subring 
   carrier := {z | ‖z‖ ≤ 1}
   mul_mem' := fun {a b} ha hb => by
     simp only [Set.mem_ofPred_eq, norm_mul] at *
-    exact mul_le_one₀ ha (norm_nonneg _) hb
+    exact (mul_le_of_le_one_left (norm_nonneg _) ha).trans hb
   one_mem' := by simp
   add_mem' := fun {a b} ha hb => (IsUltrametricDist.norm_add_le_max a b).trans (max_le ha hb)
   zero_mem' := by simp

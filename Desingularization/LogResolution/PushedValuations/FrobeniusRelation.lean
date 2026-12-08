@@ -88,7 +88,7 @@ theorem isGaussPointRadiusOne_of_frobenius_relation {p : ℕ} [hp : Fact p.Prime
   have hb : 1 ≤ ‖eval (fun l => ∑ j, N l j * σ j ^ p ^ D) P‖ := hd₁.trans hG1
   have hy : ∀ l, ‖∑ j, N l j * σ j ^ p ^ D‖ ≤ 1 := fun l => norm_sum_le_of_forall_le _ _ zero_le_one fun j _ => by
     rw [norm_mul, norm_pow]
-    exact mul_le_one₀ (hN l j).2 (pow_nonneg (norm_nonneg _) _) (pow_le_one₀ (norm_nonneg _) (hσ j))
+    exact (mul_le_of_le_one_left (pow_nonneg (norm_nonneg _) _) (hN l j).2).trans (pow_le_one₀ (norm_nonneg _) (hσ j))
   have hy' : ∀ l, ‖θ l ^ p ^ D‖ ≤ 1 := fun l => by
     rw [hrel l]; exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le (hy l) (hε l).le)
   have hL := norm_eval_sub_eval_lt_one P (fun d => (hPA d).2) (fun l => θ l ^ p ^ D) (fun l => ∑ j, N l j * σ j ^ p ^ D) hy' hy

@@ -67,7 +67,7 @@ lemma coeffNormLeOneDegreeLe_mono {n n' : ℕ} {p : Polynomial P} (hp : CoeffNor
 lemma coeffNormLeOneDegreeLe_mul {n k : ℕ} {p c : Polynomial P} (hp : CoeffNormLeOneDegreeLe n p) (hc : CoeffNormLeOneDegreeLe k c) : CoeffNormLeOneDegreeLe (n + k) (p * c) := fun j => by
   rw [coeff_mul]
   refine ⟨IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one fun x _ => ?_, fun hj => ?_⟩
-  · rw [norm_mul]; exact mul_le_one₀ (hp x.1).1 (norm_nonneg _) (hc x.2).1
+  · rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (hp x.1).1).trans (hc x.2).1
   · refine Finset.sum_eq_zero fun x hx => ?_
     rw [Finset.HasAntidiagonal.mem_antidiagonal] at hx
     by_cases h1 : n < x.1
@@ -118,7 +118,7 @@ lemma norm_eval_le_one_of_coeffNormLeOneDegreeLe {p : Polynomial P} {n : ℕ} (h
     ‖p.eval b‖ ≤ 1 := by
   rw [eval_eq_sum_range]
   refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one fun i _ => ?_
-  rw [norm_mul, norm_pow]; exact mul_le_one₀ (hp i).1 (by positivity) (pow_le_one₀ (norm_nonneg _) hb)
+  rw [norm_mul, norm_pow]; exact (mul_le_of_le_one_left (by positivity) (hp i).1).trans (pow_le_one₀ (norm_nonneg _) hb)
 
 end
 

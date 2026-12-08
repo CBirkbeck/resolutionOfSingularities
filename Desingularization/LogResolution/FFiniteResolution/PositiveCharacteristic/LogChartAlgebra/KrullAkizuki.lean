@@ -174,7 +174,7 @@ theorem exists_dvr_valuation_lt_one_of_finset {K : Type u} [Field K] (R : Subrin
   have : t / x ∈ V := h2 (Algebra.subset_adjoin (by
     simp only [Finset.coe_insert, Finset.coe_image]; exact Or.inr ⟨t, ht, rfl⟩))
   rw [← div_mul_cancel₀ t hx0, map_mul]
-  exact mul_lt_one_of_nonneg_of_lt_one_right ((V.valuation_le_one_iff _).2 this) zero_le h3
+  exact (mul_le_of_le_one_left zero_le ((V.valuation_le_one_iff _).2 this)).trans_lt h3
 
 theorem exists_dvr_dominating_not_mem {K : Type u} [Field K] (R : Subring K) [IsLocalRing R] [IsNoetherianRing R] [IsFractionRing R K]
     [IsIntegrallyClosed R] (f : K) (hf : f ∉ R) :

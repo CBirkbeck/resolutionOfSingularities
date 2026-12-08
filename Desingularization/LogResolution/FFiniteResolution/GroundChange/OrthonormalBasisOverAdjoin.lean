@@ -284,7 +284,7 @@ omit [IsUltrametricDist E] [CompleteSpace E] [CharP E p] in
 lemma norm_basisVarMonomial_le_one (hO : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p u) (hw : ∀ k, ‖w k‖ ≤ 1) (α : (Fin j → Fin p) × (Fin m → Fin p)) :
     ‖basisVarMonomial u w α‖ ≤ 1 := by
   unfold basisVarMonomial; rw [norm_mul]
-  refine mul_le_one₀ (norm_basisMonomial_le_one u hO α.1) (norm_nonneg _) ?_
+  refine (mul_le_of_le_one_left (norm_nonneg _) (norm_basisMonomial_le_one u hO α.1)).trans ?_
   rw [norm_prod]
   exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun k _ => by
     rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hw k)
@@ -882,8 +882,7 @@ theorem exists_orthonormal_family_dense_of_sphericallyComplete {p : ℕ} [hp : F
   have hg1 : ∀ k, ‖g k‖ ≤ 1 := by
     intro k
     simp only [g, gx, norm_mul]
-    exact mul_le_one₀ (hBD.1 _).2 (by positivity)
-      (mul_le_one₀ (norm_digitMonomial_le_one hu _) (norm_nonneg _) (norm_wMonomial_le_one hw.1 _))
+    exact (mul_le_of_le_one_left (by positivity) (hBD.1 _).2).trans (mul_le_one₀ (norm_digitMonomial_le_one hu _) (norm_nonneg _) (norm_wMonomial_le_one hw.1 _))
   have hsum : ∀ c : Fin N → E, ∑ k, c k * g k = ∑ x : ι, c (eq x) * gx x := by
     intro c
     rw [← eq.sum_comp]

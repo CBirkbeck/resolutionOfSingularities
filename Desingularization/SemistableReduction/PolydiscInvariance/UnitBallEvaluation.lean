@@ -13,7 +13,7 @@ def unitBall (hP : IsIsometricEmbedding η P) (ι : boundedAlgebraicSeriesAlgebr
   carrier := {x | ‖ι x‖ ≤ 1}
   mul_mem' {x y} hx hy := by
     simp only [Set.mem_ofPred_eq, map_mul, norm_mul] at *
-    exact mul_le_one₀ hx (norm_nonneg _) hy
+    exact (mul_le_of_le_one_left (norm_nonneg _) hx).trans hy
   one_mem' := by simp
   add_mem' {x y} hx hy := by
     simp only [Set.mem_ofPred_eq, map_add] at *

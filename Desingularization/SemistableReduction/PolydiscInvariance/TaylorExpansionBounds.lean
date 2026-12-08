@@ -8,14 +8,14 @@ theorem norm_eval_le_one {F : Polynomial Ω} (hc : ∀ i, ‖F.coeff i‖ ≤ 1)
   rw [Polynomial.eval_eq_sum_range]
   refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one fun i _ => ?_
   rw [norm_mul, norm_pow]
-  exact mul_le_one₀ (hc i) (by positivity) (pow_le_one₀ (norm_nonneg _) ht)
+  exact (mul_le_of_le_one_left (by positivity) (hc i)).trans (pow_le_one₀ (norm_nonneg _) ht)
 
 theorem norm_taylor_coeff_le_one {F : Polynomial Ω} (hc : ∀ i, ‖F.coeff i‖ ≤ 1) {t : Ω} (ht : ‖t‖ ≤ 1) (n : ℕ) :
     ‖(Polynomial.taylor t F).coeff n‖ ≤ 1 := by
   rw [Polynomial.taylor_coeff]
   refine norm_eval_le_one (fun i => ?_) ht
   rw [Polynomial.hasseDeriv_coeff, norm_mul]
-  exact mul_le_one₀ (IsUltrametricDist.norm_natCast_le_one Ω _) (norm_nonneg _) (hc _)
+  exact (mul_le_of_le_one_left (norm_nonneg _) (IsUltrametricDist.norm_natCast_le_one Ω _)).trans (hc _)
 
 theorem eq_of_eval_eq_zero_of_norm_sub_lt_one {F : Polynomial Ω} (hc : ∀ i, ‖F.coeff i‖ ≤ 1) {t₁ t₂ : Ω} (h1 : ‖t₁‖ ≤ 1)
     (hr1 : F.eval t₁ = 0) (hr2 : F.eval t₂ = 0) (hd : ‖(Polynomial.derivative F).eval t₁‖ = 1)

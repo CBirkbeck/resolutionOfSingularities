@@ -157,8 +157,8 @@ theorem existsSncCoordsWithEqualNorms_of_existsLocalIsoAtCenters (hAC : MonicPol
     obtain ⟨-, hmul, hadd, -, -, h1', -, -, -, -, hp⟩ := ChartDistanceProperties.untiltNormIsValuation V _ a1.isDistinguished_definingEquation
     have h3 : normAt V sc.C' js' (s' - y) < 1 := by
       rw [← hcd, normAt, map_add, map_mul, map_mul, map_natCast]
-      exact (hadd _ _).trans_lt (max_lt (by rw [hmul]; exact mul_lt_one_of_nonneg_of_lt_one_right (h1' _) zero_le hp)
-        (by rw [hmul]; exact mul_lt_one_of_nonneg_of_lt_one_right (h1' _) zero_le a1.normAt_monomial_lt_one))
+      exact (hadd _ _).trans_lt (max_lt (by rw [hmul]; exact (mul_le_of_le_one_left zero_le (h1' _)).trans_lt hp)
+        (by rw [hmul]; exact (mul_le_of_le_one_left zero_le (h1' _)).trans_lt a1.normAt_monomial_lt_one))
     have h4 := untiltNorm_sub_le V a1.isDistinguished_definingEquation (js' s') (js' (s' - y))
     rw [← map_sub, sub_sub_cancel] at h4
     exact absurd (h4.trans_lt (max_lt ((b3.normAt_lt_one_iff jd.tilt' s').1 hlt) h3)) (by rw [show untiltNorm V _ (js' y) = 1 from h2]; simp)

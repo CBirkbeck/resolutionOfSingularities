@@ -102,8 +102,7 @@ lemma norm_binomialShiftMatrix_le_one (e : σ → H) (he : ∀ m, ‖e m‖ ≤ 
   rw [norm_prod]
   refine Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun m _ => ?_
   rw [norm_mul, norm_pow]
-  exact mul_le_one₀ (IsUltrametricDist.norm_natCast_le_one H _) (pow_nonneg (norm_nonneg _) _)
-    (pow_le_one₀ (norm_nonneg _) (he m))
+  exact (mul_le_of_le_one_left (pow_nonneg (norm_nonneg _) _) (IsUltrametricDist.norm_natCast_le_one H _)).trans (pow_le_one₀ (norm_nonneg _) (he m))
 
 omit [IsUltrametricDist H] in
 lemma pBasisExpansion_add_pow_eq_mulVec (w e : σ → H) (a : (σ → Fin p) → H) :

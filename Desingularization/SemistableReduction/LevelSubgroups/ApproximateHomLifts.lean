@@ -81,7 +81,7 @@ theorem existsApproximateHomLift_of_tateDivisionWithBounds (hT : TateDivisionWit
     have hs1 : ‖y + y'‖ ≤ 1 :=
       (IsUltrametricDist.norm_add_le_max _ _).trans (max_le hy1 hy1')
     have hm := mul_mem hy hy'
-    have hm1 : ‖y * y'‖ ≤ 1 := by rw [norm_mul]; exact mul_le_one₀ hy1 (norm_nonneg _) hy1'
+    have hm1 : ‖y * y'‖ ≤ 1 := by rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) hy1).trans hy1'
     obtain ⟨r1, k1, e1⟩ := hG1 y hy hy1
     obtain ⟨r2, k2, e2⟩ := hG1 y' hy' hy1'
     obtain ⟨r3, k3, e3⟩ := hG1 _ hs hs1

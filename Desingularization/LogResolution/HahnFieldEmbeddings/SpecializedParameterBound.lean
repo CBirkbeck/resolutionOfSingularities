@@ -126,7 +126,7 @@ theorem isLiftedPoint_thetaMap [CompleteSpace Ω] [IsAlgClosed Ω] [Desingulariz
     have hc : ‖constantsAtRatio Z j c i‖ ≤ 1 := norm_constantsAtRatio_le_one hB.triv Z hj c i
     have e : restrictPoint K.val (centerSubring X.C₂) X.ν₂ * (constantsAtRatio Z j c i / Y.u) =
         ((X.ν₂ : K) : Ω) / Y.u * constantsAtRatio Z j c i := by simp [restrictPoint]; ring
-    rw [e, norm_mul]; exact mul_le_one₀ h1 (norm_nonneg _) hc
+    rw [e, norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) h1).trans hc
   have hF := (X.h₂ true).hf bK ⟨(bK : K), (X.h₂ true).le.1.1 hf⟩ rfl
   obtain ⟨z', hz1, hz2⟩ := isPresentedFunctionWithResidue_comm_algHom C' hOK.2.2 hOK.2.1 S hS _ (fun σ => X.T₂ true σ bK) _ hF σS hadm (fun _ =>
     LocalHenselizationNorms.exists_surjective_groundPolynomial_norm_sub_lt_one _ _ (fun c hc => (X.h₂ true).le.1.1 ((X.h₂ true).gr_le c hc)) _ _

@@ -15,7 +15,7 @@ theorem norm_sub_le_max (x y : M) : ‖x - y‖ ≤ max ‖x‖ ‖y‖ := by
 def integerRing (E : Subfield M) : Subring M where
   carrier := {x | x ∈ E ∧ ‖x‖ ≤ 1}
   mul_mem' {a b} ha hb := ⟨E.mul_mem ha.1 hb.1, by
-    rw [norm_mul]; exact mul_le_one₀ ha.2 (norm_nonneg _) hb.2⟩
+    rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) ha.2).trans hb.2⟩
   one_mem' := ⟨E.one_mem, by rw [norm_one]⟩
   add_mem' {a b} ha hb := ⟨E.add_mem ha.1 hb.1, (norm_add_le_max a b).trans (max_le ha.2 hb.2)⟩
   zero_mem' := ⟨E.zero_mem, by rw [norm_zero]; exact zero_le_one⟩

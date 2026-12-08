@@ -58,8 +58,7 @@ theorem stabilityOverMaximal_of_existsDenseOrthonormalFamily {p : ℕ} [Fact p.P
     intro k
     have h1 : ‖g k‖ ^ q ≤ 1 ^ q := by
       rw [← norm_pow, mul_pow, hρβ, hg0, one_pow, norm_mul, norm_mul]
-      exact mul_le_one₀ (hBD.1 _).2 (by positivity)
-        (mul_le_one₀ (norm_digitMonomial_le_one hu _) (norm_nonneg _) (norm_powerProduct_le_one hw.1 _))
+      exact (mul_le_of_le_one_left (by positivity) (hBD.1 _).2).trans (mul_le_one₀ (norm_digitMonomial_le_one hu _) (norm_nonneg _) (norm_powerProduct_le_one hw.1 _))
     exact (pow_le_pow_iff_left₀ (norm_nonneg _) zero_le_one hq.ne').1 h1
   have hsum : ∀ c : Fin N → E, ∑ k, c k * g k = ∑ x : ι, c (eq x) * (ρβ x.1 * g0 x.2) := by
     intro c

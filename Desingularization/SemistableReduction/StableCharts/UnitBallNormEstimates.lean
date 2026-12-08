@@ -75,8 +75,7 @@ theorem norm_le_one_of_mem_sup_adjoin (C : MonomialChart (normValuation Ω) L) {
   have hc : ‖((Q.coeff d : C.R) : Ω)‖ ≤ 1 := by
     have := MonomialElements.nnnorm_le_one_of_mem_localRing C (Q.coeff d).2
     rw [← coe_nnNorm]; exact_mod_cast this
-  refine mul_le_one₀ hc (Finset.prod_nonneg fun _ _ => norm_nonneg _)
-    (Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun i _ => ?_)
+  refine (mul_le_of_le_one_left (Finset.prod_nonneg fun _ _ => norm_nonneg _) hc).trans (Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun i _ => ?_)
   rw [norm_pow, norm_eq_one_of_isGaussTuple hG i, one_pow]
 
 theorem exists_productChartRing_point_of_near (C : MonomialChart (normValuation Ω) L) {N : ℕ} {a : Fin N → Ω} (hG : IsGaussTuple (normValuation Ω) L.val a 1)

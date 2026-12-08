@@ -17,7 +17,7 @@ noncomputable def residueSubfield (S : Subfield K) : Subfield (Desingularization
   carrier := {a | ∃ z ∈ S, ‖z‖ ≤ 1 ∧ residue z = a}
   mul_mem' := by
     rintro _ _ ⟨x, hx, hx1, rfl⟩ ⟨y, hy, hy1, rfl⟩
-    exact ⟨x * y, S.mul_mem hx hy, by rw [norm_mul]; exact mul_le_one₀ hx1 (norm_nonneg _) hy1,
+    exact ⟨x * y, S.mul_mem hx hy, by rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) hx1).trans hy1,
       residue_mul hx1 hy1⟩
   one_mem' := ⟨1, S.one_mem, by rw [norm_one], residue_one⟩
   add_mem' := by
@@ -114,7 +114,7 @@ theorem residuePolynomial_sub {F G : K[X]} (hF : CoeffNormLe F 1) (hG : CoeffNor
 theorem residuePolynomial_mul {F G : K[X]} (hF : CoeffNormLe F 1) (hG : CoeffNormLe G 1) : residuePolynomial (F * G) = residuePolynomial F * residuePolynomial G := by
   ext i
   rw [coeff_residuePolynomial, coeff_mul, coeff_mul,
-    residue_sum _ _ fun x _ => by rw [norm_mul]; exact mul_le_one₀ (hF _) (norm_nonneg _) (hG _)]
+    residue_sum _ _ fun x _ => by rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (hF _)).trans (hG _)]
   refine Finset.sum_congr rfl fun x _ => ?_
   rw [residue_mul (hF _) (hG _), coeff_residuePolynomial, coeff_residuePolynomial]
 

@@ -155,7 +155,7 @@ theorem isAdmissible_evalPoint_of_norm_le_one [IsUltrametricDist F] (R : Subring
     rw [map_add]; exact (IsUltrametricDist.norm_add_le_max _ _).trans_lt (max_lt hx hy)
   | smul a x _ hx =>
     rw [smul_eq_mul, map_mul, norm_mul]
-    exact mul_lt_one_of_nonneg_of_lt_one_right (h1 a) (norm_nonneg _) hx
+    exact (mul_le_of_le_one_left (norm_nonneg _) (h1 a)).trans_lt hx
 
 theorem isAdmissible_evalPoint_of_mem_centredPoints [IsUltrametricDist F] {j : 𝒜.ι} {π : 𝒜.R j →+* F} (hπ : π ∈ 𝒜.centredPoints F j) {e : ℕ}
     (σ : Fin e → F) (hσ : ∀ l, ‖σ l‖ ≤ 1) : Desingularization.HenselianFunctions.IsAdmissible (Desingularization.HenselianFunctions.maximalIdealMvPolynomial v (𝒜.R j) e) (Desingularization.HenselianFunctions.evalPoint π σ) :=
@@ -251,7 +251,7 @@ theorem isAdmissible_and_injective_evalPoint_of_isGaussPoint [IsUltrametricDist 
       Function.Injective (Desingularization.HenselianFunctions.evalPoint (restrictPoint P (𝒜.R j)) fun l => P (ν : K) * s l) := by
   refine ⟨isAdmissible_evalPoint_of_mem_centredPoints 𝒜 (restrictPoint_mem_centredPoints 𝒜 hP j) _ fun l => ?_, injective_evalPoint_of_isGaussPoint 𝒜 hs j ν hν⟩
   rw [norm_mul]
-  exact mul_le_one₀ (norm_restrictPoint_le_one hP (𝒜.R j) (𝒜.R_le j) ν) (norm_nonneg _) (hs.1 l)
+  exact (mul_le_of_le_one_left (norm_nonneg _) (norm_restrictPoint_le_one hP (𝒜.R j) (𝒜.R_le j) ν)).trans (hs.1 l)
 
 end
 end Desingularization.SemistableReduction.FormalFlows.HenselianExtensionMap

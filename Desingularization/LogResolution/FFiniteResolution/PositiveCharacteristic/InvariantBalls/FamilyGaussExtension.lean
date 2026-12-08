@@ -53,8 +53,7 @@ theorem le_one_of_mem_adjoin (hGE : IsGaussExtension i v c η η') (hc : ∀ a, 
   have hvc : (fun a => η'.v (v a)) = c := funext hGE.2.2.1
   refine toFun_eval₂_le hR' i v P 1 zero_le_one fun d => ?_
   rw [← hGE.1.2, hvc]
-  exact mul_le_one₀ (hcen.2 _ (hP d)).1 (radiusPow_nonneg (fun a => (hc a).1.le) d)
-    (radiusPow_le_one (fun a => (hc a).1.le) (fun a => (hc a).2) d)
+  exact (mul_le_of_le_one_left (radiusPow_nonneg (fun a => (hc a).1.le) d) (hcen.2 _ (hP d)).1).trans (radiusPow_le_one (fun a => (hc a).1.le) (fun a => (hc a).2) d)
 
 theorem exists_le_of_lt_one_of_mem_adjoin (hGE : IsGaussExtension i v c η η') (hc : ∀ a, 0 < c a ∧ c a ≤ 1) (hη : η.R = ⊤) (hR' : η'.R = ⊤)
     (hcen : η.HasCenterOn R₀) (hM : MaximalIdealNormBounded η R₀) : ∃ c' < 1, ∀ g ∈ Algebra.adjoin k (i '' (R₀ : Set K) ∪ Set.range v),

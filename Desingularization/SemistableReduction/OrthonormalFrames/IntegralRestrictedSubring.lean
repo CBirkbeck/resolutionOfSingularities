@@ -162,7 +162,7 @@ lemma reduction_mul {f g : MvPowerSeries σ E} (hf : f ∈ integralRestrictedSub
   classical
   ext I
   rw [MvPolynomial.coeff_mul, coeff_reduction ((integralRestrictedSubring σ E).mul_mem hf hg).2, coeff_mul,
-    residueOrZero_sum _ _ fun x _ => by rw [norm_mul]; exact mul_le_one₀ (hf.1 _) (norm_nonneg _) (hg.1 _)]
+    residueOrZero_sum _ _ fun x _ => by rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (hf.1 _)).trans (hg.1 _)]
   refine Finset.sum_congr rfl fun x _ => ?_
   rw [residueOrZero_mul (hf.1 _) (hg.1 _), coeff_reduction hf.2, coeff_reduction hg.2]
 

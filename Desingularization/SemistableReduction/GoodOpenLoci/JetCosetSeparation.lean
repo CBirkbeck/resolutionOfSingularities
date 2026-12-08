@@ -112,8 +112,7 @@ theorem exists_jet_coset_separating_points [Finite k] (hw : ∀ c : k, c ≠ 0 �
       w (aeval Q (F Q)) < 1 → w (aeval Q (∏ x ∈ T, F x)) < 1 := by
     intro F Q hQ hF
     rw [← Finset.mul_prod_erase T F hQ, map_mul, map_mul]
-    exact mul_lt_one_of_nonneg_of_lt_one_left (by positivity) hF
-      (valuation_aeval_le_one_of_forall_le_one w hw Q (hT Q hQ).1 _)
+    exact (mul_le_of_le_one_right (by positivity) (valuation_aeval_le_one_of_forall_le_one w hw Q (hT Q hQ).1 _)).trans_lt hF
   have he'Q : ∀ Q ∈ T, w (aeval Q e') < 1 := fun Q hQ => hprodQ E Q hQ (hEQ Q hQ)
   obtain ⟨c, hc⟩ := Ideal.Quotient.mk_surjective (Ideal.Quotient.mk m₀ e')⁻¹
   set e := e' * c with hedef
@@ -147,8 +146,7 @@ theorem exists_jet_coset_separating_points [Finite k] (hw : ∀ c : k, c ≠ 0 �
     · refine (hJ _).2 ?_
       intro Q hQ
       rw [map_mul, map_prod, map_mul, map_mul]
-      refine mul_lt_one_of_nonneg_of_lt_one_right (valuation_aeval_le_one_of_forall_le_one w hw Q (hT Q hQ).1 _)
-        (by positivity) ?_
+      refine (mul_le_of_le_one_left (by positivity) (valuation_aeval_le_one_of_forall_le_one w hw Q (hT Q hQ).1 _)).trans_lt ?_
       refine hprodQ (fun x => Polynomial.aeval (X i) (FQ x i)) Q hQ ?_
       rw [hevA, aeval_X]
       exact hFQw Q hQ i

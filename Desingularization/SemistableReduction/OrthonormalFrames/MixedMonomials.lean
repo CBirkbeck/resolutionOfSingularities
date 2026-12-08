@@ -33,7 +33,7 @@ lemma norm_mixedMonomial_le_one (u : Fin j → K') (hO : Desingularization.Nonar
     (α : (Fin j → Fin p) × (Fin m → Fin p)) : ‖mixedMonomial u w α‖ ≤ 1 := by
   unfold mixedMonomial
   rw [norm_mul, norm_prod]
-  refine mul_le_one₀ (norm_subfieldMonomial_le_one u hO _) (by positivity) ?_
+  refine (mul_le_of_le_one_left (by positivity) (norm_subfieldMonomial_le_one u hO _)).trans ?_
   refine Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) ?_
   intro k _
   rw [norm_pow]

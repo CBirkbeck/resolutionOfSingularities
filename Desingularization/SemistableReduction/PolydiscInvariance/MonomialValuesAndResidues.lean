@@ -14,7 +14,7 @@ theorem apply_algebraMap_eq_one_of_le_one (hk : ∀ c : k, w (algebraMap k Ω c)
   by_contra hne
   have hlt : w (algebraMap k Ω c) < 1 := lt_of_le_of_ne (hk c) hne
   have h2 : w (algebraMap k Ω c) * w (algebraMap k Ω c⁻¹) < 1 :=
-    mul_lt_one_of_nonneg_of_lt_one_left (by positivity) hlt (hk _)
+    (mul_le_of_le_one_right (by positivity) (hk _)).trans_lt hlt
   rw [h1] at h2
   exact lt_irrefl _ h2
 

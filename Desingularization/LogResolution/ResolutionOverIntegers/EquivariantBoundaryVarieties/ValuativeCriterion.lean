@@ -115,8 +115,7 @@ theorem mem_idealIntegralClosure_iff_forall_toFun_le [IsNoetherianRing k] (hB : 
       obtain ⟨t, ht, rfl⟩ := ht
       obtain ⟨o, ho, rfl⟩ := memsp t ht
       rw [mul_div_assoc, map_mul]
-      exact mul_lt_one_of_nonneg_of_lt_one_right ((V₀.valuation_le_one_iff _).2 ho) zero_le
-        (valuation_lt_one_of_inv_not_mem hgf (by rw [inv_div]; exact hfg))
+      exact (mul_le_of_le_one_left zero_le ((V₀.valuation_le_one_iff _).2 ho)).trans_lt (valuation_lt_one_of_inv_not_mem hgf (by rw [inv_div]; exact hfg))
     obtain ⟨h1, h2, h3, h4⟩ := isLocalRing_isNoetherianRing_of_isChartPoint hR
     obtain ⟨V, a1, a2, a3, a4⟩ := exists_dvr_dominating_valuation_lt_one R.toSubring V₀ (fun x hx => hdom.1 hx)
       (fun x hx => valuation_lt_one_of_mem_nonUnitsIn hO (hdom.2 ⟨x.2, fun hu => (mem_maximalIdeal _).1 hx ((NormalAffineChart.isUnitIn_iff_isUnit (⟨x, x.2⟩ : R)).1 hu)⟩))

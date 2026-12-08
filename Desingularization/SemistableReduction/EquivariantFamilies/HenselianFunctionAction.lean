@@ -47,7 +47,7 @@ theorem ActsThroughHenselianFunction.mul {x y : Desingularization.AbsorbingWords
     ActsThroughHenselianFunction Ch j r u e (x * y) := by
   obtain ⟨hx1, hx2, f, hf, hf'⟩ := hx
   obtain ⟨hy1, hy2, g, hg, hg'⟩ := hy
-  have hv : ‖x * y‖ ≤ 1 := by rw [norm_mul]; exact mul_le_one₀ hx2 (norm_nonneg _) hy2
+  have hv : ‖x * y‖ ≤ 1 := by rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) hx2).trans hy2
   refine ⟨mul_mem hx1 hy1, hv, fun π => f π * g π, ?_, fun P s hP hs => ?_⟩
   · have e1 : (C (toInteger (x * y) (mul_mem hx1 hy1) hv) : ValuationIntegerPolynomialRing K u) = C (toInteger x hx1 hx2) * C (toInteger y hy1 hy2) := by
       rw [← map_mul]; rfl

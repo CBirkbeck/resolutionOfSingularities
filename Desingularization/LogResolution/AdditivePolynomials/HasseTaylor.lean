@@ -37,7 +37,7 @@ lemma HasBoundedCoeffs.mul {ρ : ℝ} {N : ℕ} (hρ0 : 0 ≤ ρ) (_ : ρ ≤ 1)
   constructor
   · refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one fun x _ => ?_
     rw [norm_mul]
-    exact mul_le_one₀ (hF _).1 (norm_nonneg _) (hG _).1
+    exact (mul_le_of_le_one_left (norm_nonneg _) (hF _).1).trans (hG _).1
   · intro h0 hN
     refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg hρ0 fun x hx => ?_
     rw [Finset.HasAntidiagonal.mem_antidiagonal] at hx

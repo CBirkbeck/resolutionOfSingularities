@@ -61,7 +61,7 @@ lemma exists_memTateAlgebra_norm_sub_sum_lt_one [CompleteSpace P] (wb : Fin m �
     exact (adjoinRangeClosureSubring T.toUltrametricSetting).sub_mem hy (Subring.sum_mem _ fun i _ => (adjoinRangeClosureSubring T.toUltrametricSetting).mul_mem
       (evalAmbient_mem_adjoinRangeClosure _ _ _ hwA) (hbA i))
   have hterm1 : ∀ i, ‖(cK i : P) * (yb i : P)‖ ≤ 1 := fun i => by
-    rw [norm_mul]; exact mul_le_one₀ (hcK1 i) (norm_nonneg _) (hb1 i)
+    rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (hcK1 i)).trans (hb1 i)
   have hd1 : ‖(d : P)‖ ≤ 1 := by
     rw [hdc, sub_eq_add_neg]
     refine (IsUltrametricDist.norm_add_le_max _ _).trans (max_le hy1 ?_)

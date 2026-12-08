@@ -103,7 +103,7 @@ theorem exists_act_eq_isPresentedFunctionWithResidue {a n : ℕ} (ℓA : Paramet
     refine Ideal.subset_span ⟨c * c' - c, ?_, rfl⟩
     have e : ((c * c' - c : v.integer) : K) = (c : K) * ((c' : K) - 1) := by push_cast; ring
     rw [e, map_mul]
-    exact mul_lt_one_of_nonneg_of_lt_one_right c.2 (zero_le) hc1
+    exact (mul_le_of_le_one_left (zero_le) c.2).trans_lt hc1
   · intro P s hP hs
     rw [hact P _ hP (fun i => hs (σA i))]
     show _ = (Desingularization.HenselianFunctions.evalPoint (restrictPoint P v.integer) s) (C c) * g ((Desingularization.HenselianFunctions.evalPoint (restrictPoint P v.integer) s).comp _)

@@ -18,7 +18,7 @@ def closedUnitBall (P : UntiltPoint Vp k K t) (A : Subalgebra k K) (hA : ∀ a �
     rintro a b ⟨ha, ha'⟩ ⟨hb, hb'⟩
     refine ⟨P.R.mul_mem ha hb, ?_⟩
     rw [seminorm_mul (ChartDistanceProperties.untiltFieldIsValued Vp) P ha hb]
-    exact mul_le_one₀ ha' (seminorm_nonneg P _) hb'
+    exact (mul_le_of_le_one_left (seminorm_nonneg P _) ha').trans hb'
   add_mem' := by
     rintro a b ⟨ha, ha'⟩ ⟨hb, hb'⟩
     exact ⟨P.R.add_mem ha hb, (seminorm_add_le_max (ChartDistanceProperties.untiltFieldIsValued Vp) P ha hb).trans (max_le ha' hb')⟩

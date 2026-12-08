@@ -163,7 +163,7 @@ theorem isAdmissible_evalPoint_map_C {A : Type u} [CommRing A] (m : Ideal A) (Q 
     | add a b ha hb => rw [map_add]; exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le ha hb)
     | mul_X a i ha =>
       rw [map_mul, norm_mul]
-      exact mul_le_one₀ ha (norm_nonneg _) (by simpa [Desingularization.HenselianFunctions.evalPoint] using hs i)
+      exact (mul_le_of_le_one_left (norm_nonneg _) ha).trans (by simpa [Desingularization.HenselianFunctions.evalPoint] using hs i)
   refine ⟨h1, fun q hq => ?_⟩
   refine Submodule.span_induction (p := fun q _ => ‖Desingularization.HenselianFunctions.evalPoint Q s q‖ < 1) ?_ ?_ ?_ ?_ hq
   · rintro _ ⟨a, ha, rfl⟩; simpa [Desingularization.HenselianFunctions.evalPoint] using hQ.2 a ha
@@ -221,6 +221,6 @@ theorem henselFunctionIdentityPrinciple : HenselFunctionIdentityPrinciple.{u} :=
   · refine H2 e _ _ (fun _ => norm_pos_iff.2 (by simpa using hν0)) (fun i => ?_) (isGaussWithRadii_mul_of_isGaussPoint h.le P s₀ ν hν hG)
     rw [norm_mul]
     have : ‖P ν‖₊ ≤ 1 := by rw [hP]; exact hν
-    exact mul_le_one₀ (by exact_mod_cast this) (norm_nonneg _) (hG.1 i)
+    exact (mul_le_of_le_one_left (norm_nonneg _) (by exact_mod_cast this)).trans (hG.1 i)
 
 end Desingularization.LogResolution.ThickLocalUniformization

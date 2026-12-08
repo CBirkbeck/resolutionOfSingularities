@@ -57,7 +57,7 @@ def unitBall (hP : IsIsometricEmbedding η P) : Subalgebra k K where
     have hy' : η.v y ≤ 1 := hy
     show η.v (x * y) ≤ 1
     rw [toFun_eq_norm hP] at *
-    rw [map_mul, norm_mul]; exact mul_le_one₀ hx' (norm_nonneg _) hy'
+    rw [map_mul, norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) hx').trans hy'
   one_mem' := by show η.v 1 ≤ 1; rw [toFun_eq_norm hP, map_one, norm_one]
   add_mem' {x y} hx hy := by
     have hx' : η.v x ≤ 1 := hx

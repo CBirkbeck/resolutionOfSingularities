@@ -45,10 +45,9 @@ theorem norm_aeval_sub_aeval_lt_one (htriv : ∀ c : k, ‖algebraMap k Ω c‖ 
     rw [e]
     refine (IsUltrametricDist.norm_add_le_max _ _).trans_lt (max_lt ?_ ?_)
     · rw [norm_mul]
-      exact mul_lt_one_of_nonneg_of_lt_one_left (norm_nonneg _) hp (hW i)
+      exact (mul_le_of_le_one_right (norm_nonneg _) (hW i)).trans_lt hp
     · rw [norm_mul]
-      exact mul_lt_one_of_nonneg_of_lt_one_right
-        (MonomialRefinement.norm_aeval_le_one htriv hF p) (norm_nonneg _) (hn i)
+      exact (mul_le_of_le_one_left (norm_nonneg _) (MonomialRefinement.norm_aeval_le_one htriv hF p)).trans_lt (hn i)
 
 theorem algebraicIndependentResidues_of_near (htriv : ∀ c : k, ‖algebraMap k Ω c‖ ≤ 1) {m : ℕ} {F W : Fin m → Ω}
     (hF : Desingularization.AlgebraicIndependentResidues k (normValuation Ω) F) (hn : ∀ l, ‖W l - F l‖ < 1) : Desingularization.AlgebraicIndependentResidues k (normValuation Ω) W := by

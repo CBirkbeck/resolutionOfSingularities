@@ -88,7 +88,7 @@ theorem hasPivotBasis_of_finrank_le {σ : Type*} : ∀ (n : ℕ) (V : Submodule 
       rw [norm_neg]
       refine norm_sum_le_one _ _ fun s _ => ?_
       rw [norm_mul]
-      exact mul_le_one₀ (hv₀le _) (norm_nonneg _) (hGle s α)
+      exact (mul_le_of_le_one_left (norm_nonneg _) (hv₀le _)).trans (hGle s α)
     refine ⟨d + 1, Fin.cons v₁ G, Fin.cons β β', ?_, ?_, ?_, ?_⟩
     · intro s; refine Fin.cases ?_ (fun s => ?_) s
       · simpa using hv₁V

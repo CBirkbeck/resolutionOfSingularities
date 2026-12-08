@@ -22,7 +22,7 @@ private noncomputable def residueSubfield (K' : Subfield P) : Subfield (Desingul
       residue_add ha1 hb1⟩
   mul_mem' := by
     rintro _ _ ⟨a, ⟨ha, ha1⟩, rfl⟩ ⟨b, ⟨hb, hb1⟩, rfl⟩
-    exact ⟨a * b, ⟨K'.mul_mem ha hb, by rw [norm_mul]; exact mul_le_one₀ ha1 (norm_nonneg _) hb1⟩,
+    exact ⟨a * b, ⟨K'.mul_mem ha hb, by rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) ha1).trans hb1⟩,
       residue_mul ha1 hb1⟩
   neg_mem' := by
     rintro _ ⟨a, ⟨ha, ha1⟩, rfl⟩
@@ -58,7 +58,7 @@ private theorem isAlgebraic_residue_of_norm_sum_lt_one {A : Type*} [Field A] [Al
     rw [this, map_zero] at h2
     exact ((residue_ne_zero_iff (hu j₀)).2 hu1) h2.symm
   · have hle : ∀ j ∈ Finset.range n, ‖u j * x ^ j‖ ≤ 1 := fun j _ => by
-      rw [norm_mul, norm_pow]; exact mul_le_one₀ (hu j) (by positivity) (pow_le_one₀ (norm_nonneg _) hx)
+      rw [norm_mul, norm_pow]; exact (mul_le_of_le_one_left (by positivity) (hu j)).trans (pow_le_one₀ (norm_nonneg _) hx)
     have hs0 := (residue_eq_zero_iff (hs.le)).2 hs
     rw [residue_sum _ _ hle] at hs0
     rw [map_sum]

@@ -32,7 +32,7 @@ theorem residueOf_mem_adjoin_residueBasis (hPK1 : S.P ≤ S.baseClosureAdjoinRoo
     apply Subtype.ext
     rw [SimpleRootSetup.coe_sum_residueIntermediateField, SimpleRootSetup.coe_residueOf]
     conv_lhs => rw [hve]
-    rw [residue_sum _ _ fun k _ => by rw [norm_mul]; exact mul_le_one₀ (he1 k) (norm_nonneg _) (W.norm_basis_le_one k)]
+    rw [residue_sum _ _ fun k _ => by rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (he1 k)).trans (W.norm_basis_le_one k)]
     refine Finset.sum_congr rfl fun k _ => ?_
     rw [SimpleRootSetup.coe_smul_intermediateResidueField, residue_mul (he1 k) (W.norm_basis_le_one k)]
     rfl

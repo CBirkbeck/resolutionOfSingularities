@@ -45,8 +45,8 @@ theorem isPoint_apply_eq_presentedFunction_of_isChartRing {κ : Subfield Ω} {R 
           push_cast; ring
         rw [this]
         refine (IsUltrametricDist.norm_add_le_max _ _).trans_lt (max_lt ?_ ?_) <;> rw [norm_mul]
-        · exact mul_lt_one_of_nonneg_of_lt_one_left (norm_nonneg _) (hr0 x) (hS1 y)
-        · exact mul_lt_one_of_nonneg_of_lt_one_right (hR _ (r0 x).2) (norm_nonneg _) (hr0 y)
+        · exact (mul_le_of_le_one_right (norm_nonneg _) (hS1 y)).trans_lt (hr0 x)
+        · exact (mul_le_of_le_one_left (norm_nonneg _) (hR _ (r0 x).2)).trans_lt (hr0 y)
       map_add' := fun x y => by
         rw [← map_add]; refine hq _ _ ?_
         have : ((x + y : S) : Ω) - ((r0 x + r0 y : R) : Ω) = ((x : Ω) - r0 x) + ((y : Ω) - r0 y) := by push_cast; ring

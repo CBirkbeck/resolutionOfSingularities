@@ -40,7 +40,7 @@ lemma isUnit_integers_iff_norm_eq_one (x : integers P) : IsUnit x ↔ ‖(x : P)
     rw [norm_mul, norm_one] at h4
     by_contra hne
     have : ‖((u : integers P) : P)‖ < 1 := lt_of_le_of_ne h1 hne
-    have := mul_lt_one_of_nonneg_of_lt_one_left (norm_nonneg _) this h2
+    have := (mul_le_of_le_one_right (norm_nonneg _) h2).trans_lt this
     linarith
   · intro h
     have hx0 : (x : P) ≠ 0 := by intro h0; rw [h0, norm_zero] at h; exact zero_ne_one h

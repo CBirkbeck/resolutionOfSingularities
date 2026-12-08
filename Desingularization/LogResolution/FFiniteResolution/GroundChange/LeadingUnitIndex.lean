@@ -28,7 +28,7 @@ lemma norm_coeff_mul_le_one {f g : MvPowerSeries σ Q} (hf : ∀ I, ‖coeff I f
   classical
   rw [coeff_mul]
   exact norm_sum_le_one _ _ fun x _ => by
-    rw [norm_mul]; exact mul_le_one₀ (hf _) (norm_nonneg _) (hg _)
+    rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (hf _)).trans (hg _)
 
 lemma norm_coeff_pow_le_one {f : MvPowerSeries σ Q} (hf : ∀ I, ‖coeff I f‖ ≤ 1) :
     ∀ (n : ℕ) (I : σ →₀ ℕ), ‖coeff I (f ^ n)‖ ≤ 1 := by

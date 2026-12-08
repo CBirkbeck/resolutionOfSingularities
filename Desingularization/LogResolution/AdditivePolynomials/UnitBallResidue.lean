@@ -52,7 +52,7 @@ lemma residue_add {x y : F} (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1) : residue 
   rw [residue_of_norm_le_one hx, residue_of_norm_le_one hy, residue_of_norm_le_one hxy, ← map_add]; rfl
 
 lemma residue_mul {x y : F} (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1) : residue (x * y) = residue x * residue y := by
-  have hxy : ‖x * y‖ ≤ 1 := by rw [norm_mul]; exact mul_le_one₀ hx (norm_nonneg _) hy
+  have hxy : ‖x * y‖ ≤ 1 := by rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) hx).trans hy
   rw [residue_of_norm_le_one hx, residue_of_norm_le_one hy, residue_of_norm_le_one hxy, ← map_mul]; rfl
 
 lemma residue_neg {x : F} (hx : ‖x‖ ≤ 1) : residue (-x) = -residue x := by

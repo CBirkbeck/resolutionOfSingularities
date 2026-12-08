@@ -38,7 +38,7 @@ theorem residue_frame_mem_adjoin_frameVector (θ : Z.K') (g : Polynomial Z.Kc) (
   rw [frameMatrix_sum_mul_generators_eq Z M' hdet a]
   have hD1 : ∀ b, ‖(((Z.F.M * M'⁻¹) a b : Z.K') : KK)‖ ≤ 1 := fun b => (hWi a b).2
   have hx1 : ∀ b, ‖∑ l, ((M' b l : Z.K') : KK) * Z.h l‖ ≤ 1 := fun b => norm_sum_le_one_of_matrixDistLe Z M' hWi b
-  rw [residue_sum _ _ fun b _ => by rw [norm_mul]; exact mul_le_one₀ (hD1 b) (norm_nonneg _) (hx1 b)]
+  rw [residue_sum _ _ fun b _ => by rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (hD1 b)).trans (hx1 b)]
   refine Subalgebra.sum_mem _ fun b _ => ?_
   rw [residue_mul (hD1 b) (hx1 b)]
   refine Subalgebra.mul_mem _ ?_ (Algebra.subset_adjoin ⟨b, rfl⟩)

@@ -60,7 +60,7 @@ theorem valuation_coeff_prod_one_add_mul_lt (t : Ω) (s : Multiset Ω) (hs : ∀
             by gcongr; exact w.map_add _ _
         _ = max (w (P.coeff (k + 1)) * w t ^ (k + 1)) ((w a * w t) * (w (P.coeff k) * w t ^ k)) := by
             rw [max_mul_of_nonneg _ _ (by positivity), map_mul]; congr 1; ring
-        _ < 1 := max_lt (ih' _ (by omega)) (mul_lt_one_of_nonneg_of_lt_one_left (by positivity) ha (hle k))
+        _ < 1 := max_lt (ih' _ (by omega)) ((mul_le_of_le_one_right (by positivity) (hle k)).trans_lt ha)
 
 theorem X_sub_C_eq_C_neg_mul_one_add {z : Ω} (hz : z ≠ 0) : X - C z = C (-z) * (1 + C (-z⁻¹) * X) := by
   rw [mul_add, mul_one, ← mul_assoc, ← C_mul, neg_mul_neg, mul_inv_cancel₀ hz, C_1, one_mul, C_neg]; ring

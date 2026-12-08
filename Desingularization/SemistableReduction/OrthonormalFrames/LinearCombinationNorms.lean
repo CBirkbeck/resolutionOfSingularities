@@ -67,7 +67,7 @@ lemma mul_row_eq_vecMul {a b c : ℕ} (T : Matrix (Fin a) (Fin b) Kc) (B : Matri
 lemma norm_linearCombination_le_one {n : ℕ} (c : Fin n → Kc) (v : Fin n → E) (hc : ∀ i, ‖(c i : E)‖ ≤ 1)
     (hv : ∀ i, ‖v i‖ ≤ 1) : ‖linearCombination Kc c v‖ ≤ 1 :=
   norm_sum_le_of_forall_norm_le _ _ zero_le_one fun i _ => by
-    rw [norm_mul]; exact mul_le_one₀ (hc i) (norm_nonneg _) (hv i)
+    rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (hc i)).trans (hv i)
 
 lemma norm_le_norm_linearCombination_add_of_norm_lt_one {d : ℕ} (e' Δ : Fin d → E) (he' : ∀ c : Fin d → Kc, ∀ l, ‖(c l : E)‖ ≤ ‖linearCombination Kc c e'‖)
     (hΔ : ∀ i, ‖Δ i‖ < 1) : ∀ c : Fin d → Kc, ∀ l, ‖(c l : E)‖ ≤ ‖linearCombination Kc c (e' + Δ)‖ := by

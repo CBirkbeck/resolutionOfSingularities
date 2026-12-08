@@ -32,7 +32,7 @@ theorem isCenter_twistedPoint (hC : UntiltFieldIsValued Vp) (hQA : Q.R ∈ spec 
   have e' : twistedSpecialization G A hA Q hAQ γ ⟨x, h₀⟩ - (Q.η : Q.R →+* UntiltField Vp Q.ξ) ⟨x, h₁⟩ =
       ((characterValue (teichmullerUnits Q γ) v : UntiltField Vp Q.ξ) - 1) * Q.η ⟨x, h₁⟩ := by rw [e]; ring
   rw [e', (hC Q.ξ Q.dist).2.2.1]
-  exact mul_lt_one_of_nonneg_of_lt_one_left zero_le (untiltFieldNorm_characterValue_sub_one_lt_one hC Q γ hγ v) hb
+  exact (mul_le_of_le_one_right zero_le hb).trans_lt (untiltFieldNorm_characterValue_sub_one_lt_one hC Q γ hγ v)
 
 theorem isCenter_of_isCenter_twistedPoint (hC : UntiltFieldIsValued Vp) (hQA : Q.R ∈ spec A) (hγ : ∀ i, Vp.v ((γ i : O) - 1) < 1)
     {Asp : PointSpace k K'} (hInv : G.IsCoveredByHomogeneousCharts Asp) {R : Subalgebra k K'} (hR : R ∈ Asp)
@@ -52,7 +52,7 @@ theorem isCenter_of_isCenter_twistedPoint (hC : UntiltFieldIsValued Vp) (hQA : Q
   have e' : (Q.η : Q.R →+* UntiltField Vp Q.ξ) ⟨x, h₁⟩ - twistedSpecialization G A hA Q hAQ γ ⟨x, h₀⟩ =
       -(((characterValue (teichmullerUnits Q γ) v : UntiltField Vp Q.ξ) - 1) * Q.η ⟨x, h₁⟩) := by rw [e]; ring
   rw [e', untiltFieldNorm_neg hC Q.dist, (hC Q.ξ Q.dist).2.2.1]
-  exact mul_lt_one_of_nonneg_of_lt_one_left zero_le (untiltFieldNorm_characterValue_sub_one_lt_one hC Q γ hγ v) hb
+  exact (mul_le_of_le_one_right zero_le hb).trans_lt (untiltFieldNorm_characterValue_sub_one_lt_one hC Q γ hγ v)
 
 end
 

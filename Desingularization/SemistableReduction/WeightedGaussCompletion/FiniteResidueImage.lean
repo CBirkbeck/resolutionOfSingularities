@@ -39,7 +39,7 @@ theorem finite_residue_image_of_mem_span (hfin : ∀ i, {r : Desingularization.N
   rw [hyH, map_sum, AddSubmonoidClass.coe_finsetSum,
     residue_sum _ _ fun k _ => by
       rw [map_mul, Subfield.coe_mul, norm_mul, hσ'.iso, hσ'.iso]
-      exact mul_le_one₀ (he1 k) (norm_nonneg _) (W.norm_basis_le_one k)]
+      exact (mul_le_of_le_one_left (norm_nonneg _) (he1 k)).trans (W.norm_basis_le_one k)]
   refine Finset.sum_congr rfl fun k _ => ?_
   rw [map_mul, Subfield.coe_mul, residue_mul (by rw [hσ'.iso]; exact he1 k) (by rw [hσ'.iso]; exact W.norm_basis_le_one k),
     hres]

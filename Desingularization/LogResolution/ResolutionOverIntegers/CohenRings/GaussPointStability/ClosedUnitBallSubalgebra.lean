@@ -46,7 +46,7 @@ def _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis
     rintro a b ⟨ha, ha'⟩ ⟨hb, hb'⟩
     refine ⟨by rw [map_mul]; exact P.R.mul_mem ha hb, ?_⟩
     rw [map_mul, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.MoveSeminorm.seminorm_mul (Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartDistanceProperties.untiltFieldIsValued V) P ha hb]
-    exact mul_le_one₀ ha' (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.MoveSeminorm.seminorm_nonneg P _) hb'
+    exact (mul_le_of_le_one_left (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.MoveSeminorm.seminorm_nonneg P _) ha').trans hb'
   add_mem' := by
     rintro a b ⟨ha, ha'⟩ ⟨hb, hb'⟩
     refine ⟨by rw [map_add]; exact P.R.add_mem ha hb, ?_⟩

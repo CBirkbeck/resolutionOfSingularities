@@ -98,7 +98,7 @@ theorem norm_eval₂_le_one {A : Type u} {σ : Type*} [CommRing A] (π : A →+*
   | add p q hp hq =>
     rw [eval₂_add]; exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le hp hq)
   | mul_X p k hp =>
-    rw [eval₂_mul, eval₂_X, norm_mul]; exact mul_le_one₀ hp (norm_nonneg _) (hw k)
+    rw [eval₂_mul, eval₂_X, norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) hp).trans (hw k)
 
 theorem isAdmissible_evalPoint (R : Subring K) (hR : R ≤ v.integer) {e : ℕ} (Q : R →+* F)
     (hQ : ∀ r : R, ‖Q r‖₊ = v (r : K)) (s : Fin e → F) (hs : ∀ i, ‖s i‖ ≤ 1) :
@@ -117,7 +117,7 @@ theorem isAdmissible_evalPoint (R : Subring K) (hR : R ≤ v.integer) {e : ℕ} 
     rw [map_add]; exact (IsUltrametricDist.norm_add_le_max _ _).trans_lt (max_lt hx hy)
   | smul a x _ hx =>
     rw [smul_eq_mul, map_mul, norm_mul]
-    exact mul_lt_one_of_nonneg_of_lt_one_right (h1 a) (norm_nonneg _) hx
+    exact (mul_le_of_le_one_left (norm_nonneg _) (h1 a)).trans_lt hx
 
 omit [IsUltrametricDist F] in
 theorem evalPoint_scaleVariables {V : Type u} [CommRing V] {e : ℕ} (P : V →+* F) (s : Fin e → F) (ν : V)

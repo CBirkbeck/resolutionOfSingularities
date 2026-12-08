@@ -159,7 +159,7 @@ theorem exists_finset_valuationChart_of_norm_eq (p : ℕ) [Fact p.Prime] [CharP 
         exact (R₁.valuation_le_one (mem_centerRing_of_mem_adjoin Qb R₁ H₀ hG (Algebra.subset_adjoin (Or.inr hx))) : ‖Qb x‖₊ ≤ 1)
     | algebraMap c => exact hκ1 _ ((bot_le : (⊥ : Subfield Ω) ≤ κ) (hk c))
     | add x y _ _ hx hy => rw [map_add]; exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le hx hy)
-    | mul x y _ _ hx hy => rw [map_mul, norm_mul]; exact mul_le_one₀ hx (norm_nonneg _) hy
+    | mul x y _ _ hx hy => rw [map_mul, norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) hx).trans hy
   obtain ⟨c', s', y', W', -, hC⟩ := hA Ω (normValuation Ω) (ϑ : L →+* Ω) (fun f hf => (h1 f ((mem_groundAdjoin_iff hk H₀ f).1 hf) : ‖ϑ f‖₊ ≤ 1))
     (NNReal.eq ((hK h₀ (by simp)).trans (congrArg NNReal.toReal hv))) fun i => (hx i).trans_lt (R₁.x_mem i).2
   rw [image_groundAdjoin hk] at hC

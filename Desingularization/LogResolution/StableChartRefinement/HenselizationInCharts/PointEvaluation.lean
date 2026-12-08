@@ -98,7 +98,7 @@ theorem norm_aeval_le_one (hB : IsLargeHahnField k Ω) {ω : Ω} (hω : ‖ω‖
   rw [Polynomial.aeval_eq_sum_range]
   refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one fun i _ => ?_
   rw [Algebra.smul_def, norm_mul, norm_pow]
-  exact mul_le_one₀ (norm_algebraMap_le_one hB _) (by positivity) (pow_le_one₀ (norm_nonneg _) hω)
+  exact (mul_le_of_le_one_left (by positivity) (norm_algebraMap_le_one hB _)).trans (pow_le_one₀ (norm_nonneg _) hω)
 
 theorem norm_constantsAtRatio_le_one (hB : IsLargeHahnField k Ω) (Z : GaussExtension Y) {j : Fin Z.m} (hj : Z.r j = Y.ru) (c : Fin X.e → Polynomial k)
     (i : Fin X.e) : ‖constantsAtRatio Z j c i‖ ≤ 1 := by

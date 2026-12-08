@@ -38,7 +38,7 @@ theorem norm_substPowerSeriesCoeff_sub_lt_one (hD : IsLiftOfGaAction K' C D) (hK
     simp only [T]; push_cast
     exact Finset.sum_congr rfl fun I _ => by rw [hmono]
   have hgm : ∀ I, ‖coeff I G * Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval (fun ν => (aC ν : P)) I‖ ≤ 1 := fun I => by
-    rw [norm_mul]; exact mul_le_one₀ (hGK I).2 (norm_nonneg _) (hmle I)
+    rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (hGK I).2).trans (hmle I)
   have h1 : ‖(y : P) - T‖ ≤ 1 / 2 := by
     rw [hy, hT, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_eq]
     refine norm_tsum_sub_sum_le (summable_of_tendsToZeroCofinite (tendsToZeroCofinite_mul_of_bounded hG hmle)) S (by norm_num) ?_

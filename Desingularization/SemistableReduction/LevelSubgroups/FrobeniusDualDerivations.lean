@@ -52,8 +52,7 @@ theorem isPBasis_residue_psi (hbig : ∀ r : ℝ, 0 ≤ r → ∃ a : P, ‖a‖
     rw [hQ, map_sum]
     refine norm_sum_le_one _ _ fun I _ => ?_
     rw [map_mul, map_pow, map_prod, norm_mul, norm_pow]
-    refine mul_le_one₀ (norm_prod_le_one _ _ fun m _ => ?_) (by positivity)
-      (pow_le_one₀ (norm_nonneg _) (hαn I))
+    refine (mul_le_of_le_one_left (by positivity) (norm_prod_le_one _ _ fun m _ => ?_)).trans (pow_le_one₀ (norm_nonneg _) (hαn I))
     rw [map_pow, norm_pow]; exact pow_le_one₀ (norm_nonneg _) (htn m)
   have hQ0 : residue (G.ψ Q) = 0 := by
     have e : G.ψ Q = ∑ I, (∏ m, G.ψ (t m) ^ (I m : ℕ)) * G.ψ (α I) ^ p := by

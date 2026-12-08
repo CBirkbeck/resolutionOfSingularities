@@ -67,8 +67,7 @@ lemma norm_binomialMatrix_le_one {β : Fin n → H} (hβ : ∀ s, ‖β s‖ ≤
   rw [binomialMatrix, norm_prod]
   refine Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun s _ => ?_
   rw [norm_mul, norm_pow]
-  exact mul_le_one₀ (IsUltrametricDist.norm_natCast_le_one H _) (pow_nonneg (norm_nonneg _) _)
-    (pow_le_one₀ (norm_nonneg _) (hβ s))
+  exact (mul_le_of_le_one_left (pow_nonneg (norm_nonneg _) _) (IsUltrametricDist.norm_natCast_le_one H _)).trans (pow_le_one₀ (norm_nonneg _) (hβ s))
 
 def reducedDegree (J : Fin n → Fin p) : ℕ := ∑ s, (J s : ℕ)
 

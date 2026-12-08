@@ -113,7 +113,7 @@ omit [PerfectField k] [CompleteSpace Ω] in
 theorem preservesValuation_of_isIsometricPolydiscPoint {P : L →+* Ω} {s : Fin 1 → Ω} (g : IsIsometricPolydiscPoint (Desingularization.restrict (normValuation Ω) L) P s) :
     PreservesValuation (normValuation Ω) (algHomOfRingHom hk P) ∧ ‖(σ : Ω) * s 0‖ ≤ 1 :=
   ⟨fun f => NNReal.eq (g.1 f), by
-    rw [norm_mul]; exact mul_le_one₀ (IsUltrametricDist.norm_intCast_le_one Ω σ) (norm_nonneg _) (g.2 0)⟩
+    rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (IsUltrametricDist.norm_intCast_le_one Ω σ)).trans (g.2 0)⟩
 
 include p hR h0 hr hG hB hK in
 theorem isUniformPolynomialLimit_inclusion_and_gradedTrivial (f : K) : IsUniformPolynomialLimit (Desingularization.restrict (normValuation Ω) L) (shiftActionRingHom hk C j r hL i₀ σ) (inclusion (le_of_eq_adjoinTuple hL) f) ∧

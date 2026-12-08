@@ -64,14 +64,14 @@ theorem norm_eval₂_le_one_and_norm_sub_lt_one (π : A →+* F) (hπ : ∀ a, �
     rw [this]; exact (IsUltrametricDist.norm_add_le_max _ _).trans_lt (max_lt hp.2.2 hq.2.2)
   | mul_X p s hp =>
     simp only [eval₂_mul, eval₂_X]
-    refine ⟨by rw [norm_mul]; exact mul_le_one₀ hp.1 (norm_nonneg _) (hx s),
-      by rw [norm_mul]; exact mul_le_one₀ hp.2.1 (norm_nonneg _) (hx' s), ?_⟩
+    refine ⟨by rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) hp.1).trans (hx s),
+      by rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) hp.2.1).trans (hx' s), ?_⟩
     have : eval₂ π x p * x s - eval₂ π x' p * x' s =
         (eval₂ π x p - eval₂ π x' p) * x s + eval₂ π x' p * (x s - x' s) := by ring
     rw [this]
     refine (IsUltrametricDist.norm_add_le_max _ _).trans_lt (max_lt ?_ ?_)
-    · rw [norm_mul]; exact mul_lt_one_of_nonneg_of_lt_one_left (norm_nonneg _) hp.2.2 (hx s)
-    · rw [norm_mul]; exact mul_lt_one_of_nonneg_of_lt_one_right hp.2.1 (norm_nonneg _) (hd s)
+    · rw [norm_mul]; exact (mul_le_of_le_one_right (norm_nonneg _) (hx s)).trans_lt hp.2.2
+    · rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) hp.2.1).trans_lt (hd s)
 
 theorem norm_add_lt_one {u w : F} (hu : ‖u‖ < 1) (hw : ‖w‖ < 1) : ‖u + w‖ < 1 :=
   (IsUltrametricDist.norm_add_le_max _ _).trans_lt (max_lt hu hw)

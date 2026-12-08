@@ -34,7 +34,7 @@ lemma IsOrthonormalPowBasis.mul_pow_pow {n m : ℕ} {T T' : Type} [Fintype T] [F
     rw [mul_pow, ← pow_mul, ← pow_add]; ring
   refine ⟨fun tt => ?_, fun tt => ?_, fun x => ?_, fun c tt => ?_, fun x hx c hc tt => ?_⟩
   · rw [norm_mul, norm_pow]
-    exact mul_le_one₀ (hβ.le1 _) (by positivity) (pow_le_one₀ (norm_nonneg _) (hγ.le1 _))
+    exact (mul_le_of_le_one_left (by positivity) (hβ.le1 _)).trans (pow_le_one₀ (norm_nonneg _) (hγ.le1 _))
   · exact F.mul_mem (hβ.mem _) (F.pow_mem (hγ.mem _) _)
   · obtain ⟨a, ha⟩ := hβ.span x
     choose b hb using fun t => hγ.span (a t)

@@ -58,7 +58,7 @@ theorem norm_eval₂_le_one_of_norm_coeff_le_one {L : IntermediateField k Ω} (�
   rw [Desingularization.SemistableReduction.EquivariantActions.ShiftAction.eval₂_eq_sum_support]
   refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one fun d _ => ?_
   rw [norm_mul, norm_prod]
-  exact mul_le_one₀ (hp d) (Finset.prod_nonneg fun _ _ => norm_nonneg _) (Finset.prod_le_one₀ (fun _ _ => norm_nonneg _)
+  exact (mul_le_of_le_one_left (Finset.prod_nonneg fun _ _ => norm_nonneg _) (hp d)).trans (Finset.prod_le_one₀ (fun _ _ => norm_nonneg _)
     fun i _ => by rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (ha i))
 
 theorem norm_eval₂_lt_one_of_norm_coeff_lt_one {L : IntermediateField k Ω} (φ : L →ₐ[k] Ω) {N : ℕ} {a : Fin N → Ω} (ha : ∀ i, ‖a i‖ ≤ 1)

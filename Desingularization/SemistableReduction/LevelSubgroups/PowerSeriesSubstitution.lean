@@ -32,7 +32,7 @@ lemma coeffNormLeOne_mul {p p' : Polynomial P} (h : CoeffNormLeOne p) (h' : Coef
   rw [Polynomial.coeff_mul]
   exact IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one fun x _ => by
     rw [norm_mul]
-    exact mul_le_one₀ (h _) (norm_nonneg _) (h' _)
+    exact (mul_le_of_le_one_left (norm_nonneg _) (h _)).trans (h' _)
 
 lemma coeffNormLeOne_pow {p : Polynomial P} (h : CoeffNormLeOne p) (e : ℕ) : CoeffNormLeOne (p ^ e) := by
   induction e with

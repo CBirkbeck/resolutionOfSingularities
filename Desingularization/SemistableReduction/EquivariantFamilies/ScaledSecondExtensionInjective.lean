@@ -34,7 +34,7 @@ theorem exists_algHom_eq_scaledSecondExtension [CompleteSpace Ω] (hL : Henselia
     have e : ((X.ν₂ : K) : Ω) * (polynomialConstants Z j c i / Y.u) = polynomialConstants Z j c i * secondNormalizerRatio Y := by
       simp only [secondNormalizerRatio]; ring
     rw [e, norm_mul]
-    exact mul_le_one₀ (norm_polynomialConstants_le_one hw Z hj c i) (norm_nonneg _) (norm_secondNormalizerRatio_le_one Y)
+    exact (mul_le_of_le_one_left (norm_nonneg _) (norm_polynomialConstants_le_one hw Z hj c i)).trans (norm_secondNormalizerRatio_le_one Y)
   have h1 := hf ⟨_, hm⟩
   have h2 := (X.h₂ true).const _ (isAdmissible_evalPoint_restrictPoint X.C₂ hσ) c' ⟨_, hm⟩ (toSecondChart X ⟨_, hm⟩) rfl rfl
   change f (algebraMap k K c') = algebraMap k Ω c'

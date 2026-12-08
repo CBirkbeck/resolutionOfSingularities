@@ -185,7 +185,7 @@ theorem simpleRootsNearRange_of_series (B : Subfield Q) (N : Set Q) (ζ : MvPowe
     Polynomial.C (⟨residue (ι (f₀.coeff i)), hιmem i⟩ : residueSubfield B.subtype) * Polynomial.X ^ i with hPolBdef
   have hPolB : Polynomial.aeval (residue y) PolB = residue ((f₀.map ι).eval y) := by
     rw [hev, residue_sum _ _ (fun i _ => by
-      rw [norm_mul, norm_pow]; exact mul_le_one₀ (hfι i) (pow_nonneg (norm_nonneg _) _) (pow_le_one₀ (norm_nonneg _) hyle))]
+      rw [norm_mul, norm_pow]; exact (mul_le_of_le_one_left (pow_nonneg (norm_nonneg _) _) (hfι i)).trans (pow_le_one₀ (norm_nonneg _) hyle))]
     simp only [PolB, map_sum, map_mul, Polynomial.aeval_C, map_pow, Polynomial.aeval_X]
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [residue_mul (hfι i) (by rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) hyle), residue_pow hyle]; rfl

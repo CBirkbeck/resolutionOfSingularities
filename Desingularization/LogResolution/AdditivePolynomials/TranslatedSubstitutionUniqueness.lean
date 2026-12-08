@@ -180,8 +180,7 @@ theorem eq_of_comp_eq_self_of_constantCoeff_eq {k : Type u} [Field k] {P : Type 
   have hsc : ∀ I, coeff I s = coeff I f * π ^ I.degree := fun I => rfl
   have hsb : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs s := ⟨1, fun I => by
     rw [hsc, norm_mul, norm_pow, hπ]
-    exact mul_le_one₀ (hfi I) (pow_nonneg hρ0.le _)
-      (pow_le_one₀ hρ0.le ((min_le_right _ _).trans (by norm_num)))⟩
+    exact (mul_le_of_le_one_left (pow_nonneg hρ0.le _) (hfi I)).trans (pow_le_one₀ hρ0.le ((min_le_right _ _).trans (by norm_num)))⟩
   have hs0 : s = 0 := by
     refine Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.eq_zero_of_forall_evalTsum_eq_zero_of_isLargeValuedField hP hsb fun w hw => ?_
     have hzD : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc (fun i => π * w i) := fun i => by

@@ -163,7 +163,7 @@ theorem dvd_coeff_of_forall_approximation [IsNoetherianRing A] [IsLocalRing A] {
     · rw [norm_mul]
       refine (mul_le_of_le_one_right (norm_nonneg _) ?_).trans_lt hB
       rw [norm_mul, norm_mul, hH, mul_one]
-      exact mul_le_one₀ (hle b) (norm_nonneg _) hQ1
+      exact (mul_le_of_le_one_left (norm_nonneg _) (hle b)).trans hQ1
     · rw [norm_mul, hH, mul_one]; exact hv'
   obtain ⟨d₀, hd₀⟩ := exists_not_norm_coeff_lt_one ψ a ha H hH
   have hP : ∀ c, (rename e P).coeff c ∈ I := coeff_mem_of_coeff_mul_mem_of_coeff_notMem m I hu n le_sup_right H _ d₀ (fun h => hd₀ ((hm _).1 h)) fun c => by

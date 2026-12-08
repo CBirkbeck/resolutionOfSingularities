@@ -15,7 +15,7 @@ theorem norm_le_one_of_mem_adjoin (hk : ∀ c : k, ‖algebraMap k Ω c‖ ≤ 1
   | mem x hx => exact hs x hx
   | algebraMap r => rw [AlgHom.commutes]; exact hk r
   | add x y _ _ hx hy => rw [map_add]; exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le hx hy)
-  | mul x y _ _ hx hy => rw [map_mul, norm_mul]; exact mul_le_one₀ hx (norm_nonneg _) hy
+  | mul x y _ _ hx hy => rw [map_mul, norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) hx).trans hy
 
 def normLtOneIdeal {L : IntermediateField k Ω} (φ : L →ₐ[k] Ω) (B : Subalgebra k L) (hB : ∀ y ∈ B, ‖φ y‖ ≤ 1) : Ideal B where
   carrier := {x | ‖φ (x : L)‖ < 1}

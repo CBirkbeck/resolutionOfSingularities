@@ -9,7 +9,7 @@ variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDis
 
 theorem norm_derivative_coeff_le_one {G : Polynomial Ω} (hc : ∀ i, ‖G.coeff i‖ ≤ 1) (i : ℕ) : ‖(derivative G).coeff i‖ ≤ 1 := by
   rw [coeff_derivative, norm_mul]
-  exact mul_le_one₀ (hc _) (norm_nonneg _) (by exact_mod_cast IsUltrametricDist.norm_natCast_le_one Ω (i + 1))
+  exact (mul_le_of_le_one_left (norm_nonneg _) (hc _)).trans (by exact_mod_cast IsUltrametricDist.norm_natCast_le_one Ω (i + 1))
 
 theorem norm_eval_add_sub_eval_le {H : Polynomial Ω} (hc : ∀ i, ‖H.coeff i‖ ≤ 1) {x h : Ω} (hx : ‖x‖ ≤ 1)
     (hh : ‖h‖ ≤ 1) : ‖H.eval (x + h) - H.eval x‖ ≤ ‖h‖ := by

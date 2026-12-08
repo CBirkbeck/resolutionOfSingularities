@@ -46,7 +46,7 @@ lemma IsSmallPeriodicSubstitution.isIntegral_b (H : IsSmallPeriodicSubstitution 
     rw [map_neg, norm_neg]
     refine Desingularization.NonarchimedeanAnalysis.IntegralPerturbation.hasIntegralCoeffs_C ?_ I
     rw [norm_mul]
-    exact mul_le_one₀ (norm_natCast_le_one k) (norm_nonneg _) H.lt.le
+    exact (mul_le_of_le_one_left (norm_nonneg _) (norm_natCast_le_one k)).trans H.lt.le
   · rw [norm_inv, Desingularization.NonarchimedeanAnalysis.DividedDifferenceEstimates.norm_natCast_eq_one (Desingularization.NonarchimedeanAnalysis.DividedDifferenceStructure.DividedDifferenceData.isUnit_factorial_of_lt (A := P) (p := p) hm).ne_zero, inv_one]
 
 omit [CharP P p] in

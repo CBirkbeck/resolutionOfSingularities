@@ -52,7 +52,7 @@ theorem valuation_inv_sub_one_lt_one (c : Oˣ) (hc : Vp.v ((c : O) - 1) < 1) : V
   have h1 : Vp.v (c : O) * Vp.v ((c⁻¹ : Oˣ) : O) = 1 := by rw [← map_mul, Units.mul_inv, map_one]
   have hv1 : Vp.v (c : O) = 1 := by
     refine le_antisymm (Vp.le_one _) (not_lt.1 fun hlt => ?_)
-    have := mul_lt_one_of_nonneg_of_lt_one_left zero_le hlt (Vp.le_one ((c⁻¹ : Oˣ) : O))
+    have := (mul_le_of_le_one_right zero_le (Vp.le_one ((c⁻¹ : Oˣ) : O))).trans_lt hlt
     rw [h1] at this; exact lt_irrefl _ this
   have e : ((c⁻¹ : Oˣ) : O) - 1 = -(((c⁻¹ : Oˣ) : O) * ((c : O) - 1)) := by
     rw [mul_sub, Units.inv_mul, mul_one]; ring

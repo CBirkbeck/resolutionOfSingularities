@@ -25,7 +25,7 @@ theorem residueAlgEquiv_residueFrameVector_eq_sum (hPK1 : S.P ≤ S.baseClosureA
   apply Subtype.ext
   unfold residueFrameVector
   rw [SimpleRootSetup.residueAlgEquiv_residueOf, hx a, SimpleRootSetup.coe_sum_residueIntermediateField,
-    residue_sum _ _ fun b _ => by rw [norm_mul]; exact mul_le_one₀ (hA1 a b) (norm_nonneg _) (F.norm_frameVector_le_one b)]
+    residue_sum _ _ fun b _ => by rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (hA1 a b)).trans (F.norm_frameVector_le_one b)]
   refine Finset.sum_congr rfl fun b _ => ?_
   rw [SimpleRootSetup.coe_smul_intermediateResidueField, residue_mul (hA1 a b) (F.norm_frameVector_le_one b)]; rfl
 

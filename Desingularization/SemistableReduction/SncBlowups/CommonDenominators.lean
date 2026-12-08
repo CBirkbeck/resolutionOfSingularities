@@ -22,7 +22,7 @@ def valuationSubalgebra (η : Desingularization.LogRegularModels.SeminormPoint k
   mul_mem' := fun {a b} ha hb => by
     show η.v (a * b) ≤ 1
     rw [η.mul a (mem_ring_of_eq_top hR a) b (mem_ring_of_eq_top hR b)]
-    exact mul_le_one₀ ha (η.nonneg b) hb
+    exact (mul_le_of_le_one_left (η.nonneg b) ha).trans hb
   add_mem' := fun {a b} ha hb => (η.add a (mem_ring_of_eq_top hR a) b (mem_ring_of_eq_top hR b)).trans (max_le ha hb)
   algebraMap_mem' := fun c => η.triv c
 

@@ -18,7 +18,7 @@ def valuationSubalgebra (w : LocalSeminorm k K) (hw : w.R = ⊤) : Subalgebra k 
   mul_mem' {x y} hx hy := by
     show w.v (x * y) ≤ 1
     rw [w.mul x (mem_point_of_eq_top hw x) y (mem_point_of_eq_top hw y)]
-    exact mul_le_one₀ hx (w.nonneg y) hy
+    exact (mul_le_of_le_one_left (w.nonneg y) hx).trans hy
   one_mem' := by show w.v 1 ≤ 1; rw [w.one]
   add_mem' {x y} hx hy := (w.add x (mem_point_of_eq_top hw x) y (mem_point_of_eq_top hw y)).trans (max_le hx hy)
   zero_mem' := by show w.v 0 ≤ 1; rw [apply_zero hw]; exact zero_le_one

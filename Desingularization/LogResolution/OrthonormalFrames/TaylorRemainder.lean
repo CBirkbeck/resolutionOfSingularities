@@ -16,7 +16,7 @@ lemma hasIntegralCoeffs_subst {B : Fin j → Desingularization.NonarchimedeanAna
 
 lemma hasIntegralCoeffs_hasseDeriv (I : Fin j →₀ ℕ) {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs f) : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (hasseDeriv I f) := fun J => by
   rw [coeff_hasseDeriv, norm_mul, norm_prod]
-  refine mul_le_one₀ ?_ (norm_nonneg _) (hf _)
+  refine (mul_le_of_le_one_left (norm_nonneg _) ?_).trans (hf _)
   exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun _ _ => IsUltrametricDist.norm_natCast_le_one P _
 
 omit [IsUltrametricDist P] in

@@ -67,7 +67,7 @@ theorem norm_sum_le_one_of_matrixDistLe (M' : Matrix (Fin Z.F.m) (Fin Z.F.m) Z.K
   rw [sum_mul_generators_eq_of_frameMatrix]
   refine norm_sum_le_of_norm_le _ _ zero_le_one fun b _ => ?_
   rw [norm_mul]
-  exact mul_le_one₀ (hWi a b).1 (norm_nonneg _) (Z.x_le b)
+  exact (mul_le_of_le_one_left (norm_nonneg _) (hWi a b).1).trans (Z.x_le b)
 
 omit [Fact (Nat.Prime p)] [CompleteSpace KK] [CharP KK p] in
 theorem norm_coeff_le_norm_sum_frame (M' : Matrix (Fin Z.F.m) (Fin Z.F.m) Z.K') (K1 : Subfield Z.K')

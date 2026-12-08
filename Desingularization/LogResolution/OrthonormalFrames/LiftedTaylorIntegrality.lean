@@ -70,7 +70,7 @@ theorem isAlgebraic_reduction_liftedTaylor (Z : Y.OriginHull) {s : ℕ} (y : Fin
   let Ev : L.KK := ∑ i ∈ Finset.range (N + 1), (⟨MvPolynomial.eval y (G i), hwK i⟩ : L.KK) * v ^ i
   have hterm : ∀ i, ‖MvPolynomial.eval y (G i) * (v : E.Q) ^ i‖ ≤ 1 := fun i => by
     rw [norm_mul, norm_pow]
-    exact mul_le_one₀ (hwr i).1 (pow_nonneg (norm_nonneg _) _) (pow_le_one₀ (norm_nonneg _) hv1)
+    exact (mul_le_of_le_one_left (pow_nonneg (norm_nonneg _) _) (hwr i).1).trans (pow_le_one₀ (norm_nonneg _) hv1)
   have hEvc : (Ev : E.Q) = ∑ i ∈ Finset.range (N + 1), MvPolynomial.eval y (G i) * (v : E.Q) ^ i := by
     simp [Ev]
   have hEv1 : ‖(Ev : E.Q)‖ ≤ 1 := by

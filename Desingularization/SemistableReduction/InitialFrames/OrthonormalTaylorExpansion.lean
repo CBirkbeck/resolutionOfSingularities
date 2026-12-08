@@ -137,7 +137,7 @@ lemma constantCoeff_hasseDeriv (I : σ →₀ ℕ) (f : MvPowerSeries σ E) :
 lemma norm_coeff_hasseDeriv_le_one (I J : σ →₀ ℕ) {f : MvPowerSeries σ E} (h : ∀ I, ‖coeff I f‖ ≤ 1) :
     ‖coeff J (hasseDeriv I f)‖ ≤ 1 := by
   rw [coeff_hasseDeriv, norm_mul, norm_prod]
-  refine mul_le_one₀ ?_ (norm_nonneg _) (h _)
+  refine (mul_le_of_le_one_left (norm_nonneg _) ?_).trans (h _)
   exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun _ _ => IsUltrametricDist.norm_natCast_le_one E _
 
 def boundedSubring (E : Type u) [NormedField E] [IsUltrametricDist E] (σ : Type) :

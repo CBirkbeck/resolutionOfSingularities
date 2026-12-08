@@ -96,7 +96,7 @@ theorem exists_norm_le_norm_sum_map_of_rowsOrthonormal [DecidableEq ι] [IsUltra
       intro β hβ I
       have hβs := Finset.mem_of_mem_erase hβ
       refine (norm_sub_le_max _ _).trans (max_le (hint β hβs I) ?_)
-      rw [norm_mul]; exact mul_le_one₀ (hq β hβs) (norm_nonneg _) (hint α₀ hα I)
+      rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (hq β hβs)).trans (hint α₀ hα I)
     have hsplit : ∀ (R : Type u) [CommRing R] (g : ι → R), ∑ β ∈ s, g β = g α₀ + ∑ β ∈ s', g β :=
       fun R _ g => (Finset.add_sum_erase s g hα).symm
     have horth' : RowsOrthonormal s' f' := by
@@ -256,7 +256,7 @@ lemma coeffNormLeOne_mul {G H : MvPolynomial σ Q} (hG : CoeffNormLeOne G) (hH :
   classical
   rw [MvPolynomial.coeff_mul]
   refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one fun x _ => ?_
-  rw [norm_mul]; exact mul_le_one₀ (hG _) (norm_nonneg _) (hH _)
+  rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (hG _)).trans (hH _)
 
 omit [IsUltrametricDist Q] in
 lemma coeffNormLeOne_C {c : Q} (hc : ‖c‖ ≤ 1) : CoeffNormLeOne (MvPolynomial.C c : MvPolynomial σ Q) := fun I => by

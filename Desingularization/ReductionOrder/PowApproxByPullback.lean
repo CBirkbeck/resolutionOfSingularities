@@ -22,7 +22,7 @@ lemma hasIntegralCoeffs_sub {f g : PolydiscSeries j P} (hf : Desingularization.N
 lemma hasIntegralCoeffs_mul {f g : PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs f) (hg : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs g) : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (f * g) :=
   hasIntegralCoeffs_of_supNorm_le_one (hasBoundedCoeffs_mul (hasBoundedCoeffs_of_hasIntegralCoeffs hf) (hasBoundedCoeffs_of_hasIntegralCoeffs hg))
     ((supNorm_mul_le (hasBoundedCoeffs_of_hasIntegralCoeffs hf) (hasBoundedCoeffs_of_hasIntegralCoeffs hg)).trans
-      (mul_le_one₀ (supNorm_le_one_of_hasIntegralCoeffs hf) (supNorm_nonneg _) (supNorm_le_one_of_hasIntegralCoeffs hg)))
+      ((mul_le_of_le_one_left (supNorm_nonneg _) (supNorm_le_one_of_hasIntegralCoeffs hf)).trans (supNorm_le_one_of_hasIntegralCoeffs hg)))
 
 omit [IsUltrametricDist P] in
 lemma hasIntegralCoeffs_one : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (1 : PolydiscSeries j P) := fun I => by

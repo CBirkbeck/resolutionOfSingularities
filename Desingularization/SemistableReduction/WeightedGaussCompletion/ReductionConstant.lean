@@ -26,7 +26,7 @@ theorem reductionConstant_of_existsFrameOverEtaleExtension {p : ℕ} [Fact p.Pri
     rw [e]
     refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one fun c _ => ?_
     rw [norm_mul]
-    exact mul_le_one₀ (hWM b c).1 (norm_nonneg _) (Z.x_le c)
+    exact (mul_le_of_le_one_left (norm_nonneg _) (hWM b c).1).trans (Z.x_le c)
   have hxN : ∀ b, x' b ∈ N := fun b =>
     N.sum_mem fun l _ => N.mul_mem (hKN (M' b l).2) (hLN (Z.h_mem l))
   have hFEN : Z.compositum ≤ N := by

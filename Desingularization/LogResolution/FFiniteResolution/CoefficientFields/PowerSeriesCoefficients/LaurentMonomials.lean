@@ -139,7 +139,7 @@ theorem valuation_aeval_lt_one_of_constantCoeff_eq_zero {r : ℕ} (y : Fin r →
   rw [map_sum]
   refine Valuation.map_sum_lt _ one_ne_zero fun i _ => ?_
   rw [smul_eq_mul, map_mul, MvPolynomial.aeval_X, map_mul]
-  exact mul_lt_one_of_nonneg_of_lt_one_right (valuation_aeval_le_one y hk hy1 _) zero_le (hy1 i)
+  exact (mul_le_of_le_one_left zero_le (valuation_aeval_le_one y hk hy1 _)).trans_lt (hy1 i)
 
 theorem valuation_aeval_eq_one_of_constantCoeff_ne_zero {r : ℕ} (y : Fin r → K) (hk : ∀ c : k, c ≠ 0 → v (algebraMap k K c) = 1)
     (hy1 : ∀ j, v (y j) < 1) (G : MvPolynomial (Fin r) k) (hG : MvPolynomial.constantCoeff G ≠ 0) :
@@ -187,7 +187,7 @@ theorem exists_isRegularLocalRing_centerSubalgebra_adjoin {r : ℕ} (y : Fin r �
       rw [hu] at h1
       have h2 := hRle ((u⁻¹ : Rˣ) : R)
       have : v (f : K) * v (((u⁻¹ : Rˣ) : R) : K) < 1 :=
-        mul_lt_one_of_nonneg_of_lt_one_left zero_le h h2
+        (mul_le_of_le_one_right zero_le h2).trans_lt h
       exact this.ne h1
   let : Algebra (MvPolynomial (Fin r) k) R := phi.toRingHom.toAlgebra
   have halg : ∀ G, algebraMap (MvPolynomial (Fin r) k) R G = phi G := fun _ => rfl

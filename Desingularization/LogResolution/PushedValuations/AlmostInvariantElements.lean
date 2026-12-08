@@ -60,11 +60,11 @@ theorem isAlmostInvariantInUnitBall_mul (Y : PushedValuationWithFamilies X) {x y
   obtain ⟨g, rfl, hg1, hgq⟩ := hy
   have hQg : ‖Y.Q g‖ ≤ 1 := norm_le_one_of_norm_sub_lt_one hgq hg1
   refine ⟨f * g, by simp, ?_, ?_⟩
-  · rw [norm_mul]; exact mul_le_one₀ hf1 (norm_nonneg _) hg1
+  · rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) hf1).trans hg1
   · rw [map_mul, show Y.Q f * Y.Q g - ((f : Ω) * g) = (Y.Q f - f) * Y.Q g + (f : Ω) * (Y.Q g - g) by ring]
     refine (IsUltrametricDist.norm_add_le_max _ _).trans_lt (max_lt ?_ ?_)
-    · rw [norm_mul]; exact mul_lt_one_of_nonneg_of_lt_one_left (norm_nonneg _) hfq hQg
-    · rw [norm_mul]; exact mul_lt_one_of_nonneg_of_lt_one_right hf1 (norm_nonneg _) hgq
+    · rw [norm_mul]; exact (mul_le_of_le_one_right (norm_nonneg _) hQg).trans_lt hfq
+    · rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) hf1).trans_lt hgq
 
 theorem isAlmostInvariantInUnitBall_algebraMap (Y : PushedValuationWithFamilies X) (c : k) : IsAlmostInvariantInUnitBall Y (algebraMap k Ω c) := by
   refine ⟨algebraMap k (adjoinTuple K ![Y.u]) c, rfl, ?_, ?_⟩
@@ -102,7 +102,7 @@ theorem isAlmostInvariantInUnitBall_div (Y : PushedValuationWithFamilies X) {x y
     rw [sub_eq_add_neg]
     refine (IsUltrametricDist.norm_add_le_max _ _).trans_lt (max_lt ?_ ?_)
     · rw [norm_mul, hy1, mul_one]; exact hfq
-    · rw [norm_neg, norm_mul]; exact mul_lt_one_of_nonneg_of_lt_one_right hf1 (norm_nonneg _) hgq
+    · rw [norm_neg, norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) hf1).trans_lt hgq
 
 def almostInvariantSubalgebra (Y : PushedValuationWithFamilies X) : Subalgebra k Ω where
   carrier := {x | IsAlmostInvariantInUnitBall Y x}

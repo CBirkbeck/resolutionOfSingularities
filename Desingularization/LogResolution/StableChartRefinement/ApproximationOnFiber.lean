@@ -11,7 +11,7 @@ variable {F : Type u} [NormedField F] [IsUltrametricDist F] [CompleteSpace F] [I
 
 def closedUnitBallOfSubfield (L : Subfield F) : Subring F where
   carrier := {x | x ∈ L ∧ ‖x‖ ≤ 1}
-  mul_mem' := fun ha hb => ⟨L.mul_mem ha.1 hb.1, by rw [norm_mul]; exact mul_le_one₀ ha.2 (norm_nonneg _) hb.2⟩
+  mul_mem' := fun ha hb => ⟨L.mul_mem ha.1 hb.1, by rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) ha.2).trans hb.2⟩
   add_mem' := fun ha hb => ⟨L.add_mem ha.1 hb.1, (IsUltrametricDist.norm_add_le_max _ _).trans (max_le ha.2 hb.2)⟩
   one_mem' := ⟨L.one_mem, by simp⟩
   zero_mem' := ⟨L.zero_mem, by simp⟩

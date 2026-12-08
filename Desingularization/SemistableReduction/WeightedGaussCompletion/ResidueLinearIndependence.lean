@@ -62,11 +62,11 @@ theorem linearIndependent_residueOf_of_orthogonal {N : ℕ} (w : Fin N → K) (h
   have h0 := congrArg (fun y : S.residueIntermediateField => (y : Desingularization.NonarchimedeanAnalysis.NormResidueField K)) hg
   simp only [coe_sum_residueIntermediateField, coe_smul_residueIntermediateField, coe_residueOf, ZeroMemClass.coe_zero] at h0
   have hsum : residue (∑ l, c l * w l) = 0 := by
-    rw [residue_sum _ _ fun l _ => by rw [norm_mul]; exact mul_le_one₀ (hc1 l) (norm_nonneg _) (hw1 l)]
+    rw [residue_sum _ _ fun l _ => by rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (hc1 l)).trans (hw1 l)]
     rw [← h0]; refine Finset.sum_congr rfl fun l _ => ?_
     rw [residue_mul (hc1 l) (hw1 l), hcr]
   have hlt := (residue_eq_zero_iff (norm_sum_le_of_norm_le _ _ zero_le_one fun l _ => by
-    rw [norm_mul]; exact mul_le_one₀ (hc1 l) (norm_nonneg _) (hw1 l))).1 hsum
+    rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (hc1 l)).trans (hw1 l))).1 hsum
   have := hworth (fun l => ⟨c l, hcP l⟩) i
   simp only at this
   have hci : residue (c i) = 0 := (residue_eq_zero_iff (hc1 i)).2 (lt_of_le_of_lt this hlt)
@@ -92,11 +92,11 @@ theorem linearIndependent_residueOf_frameVector (hPK1 : S.P ≤ S.baseClosureAdj
   have h0 := congrArg (fun y : S.residueIntermediateField => (y : Desingularization.NonarchimedeanAnalysis.NormResidueField K)) hg
   simp only [coe_sum_residueIntermediateField, coe_smul_intermediateResidueField, coe_residueOf, ZeroMemClass.coe_zero] at h0
   have hsum : residue (∑ l, c l * F.frameVector l) = 0 := by
-    rw [residue_sum _ _ fun l _ => by rw [norm_mul]; exact mul_le_one₀ (hc1 l) (norm_nonneg _) (F.norm_frameVector_le_one l)]
+    rw [residue_sum _ _ fun l _ => by rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (hc1 l)).trans (F.norm_frameVector_le_one l)]
     rw [← h0]; refine Finset.sum_congr rfl fun l _ => ?_
     rw [residue_mul (hc1 l) (F.norm_frameVector_le_one l), hcr]
   have hlt := (residue_eq_zero_iff (norm_sum_le_of_norm_le _ _ zero_le_one fun l _ => by
-    rw [norm_mul]; exact mul_le_one₀ (hc1 l) (norm_nonneg _) (F.norm_frameVector_le_one l))).1 hsum
+    rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (hc1 l)).trans (F.norm_frameVector_le_one l))).1 hsum
   have := F.orth c hcK i
   have hci : residue (c i) = 0 := (residue_eq_zero_iff (hc1 i)).2 (lt_of_le_of_lt this hlt)
   apply Subtype.ext; apply Subtype.ext; rw [← hcr, hci]; rfl

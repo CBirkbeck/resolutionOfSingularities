@@ -44,7 +44,7 @@ theorem exists_valuationChart_localHenselization_eq [CompleteSpace Ω] [IsAlgClo
         { carrier := {f | ‖f‖ ≤ 1 ∧ ∃ g ∈ C₀.R, ‖f - g‖ < 1}
           mul_mem' := by
             rintro a b ⟨a1, g, hg, a2⟩ ⟨b1, g', hg', b2⟩
-            refine ⟨by rw [norm_mul]; exact mul_le_one₀ a1 (norm_nonneg _) b1, g * g', mul_mem hg hg', ?_⟩
+            refine ⟨by rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) a1).trans b1, g * g', mul_mem hg hg', ?_⟩
             rw [show a * b - g * g' = a * (b - g') + (a - g) * g' by ring]
             refine (IsUltrametricDist.norm_add_le_max _ _).trans_lt (max_lt ?_ ?_) <;> rw [norm_mul]
             exacts [(mul_le_of_le_one_left (norm_nonneg _) a1).trans_lt b2,

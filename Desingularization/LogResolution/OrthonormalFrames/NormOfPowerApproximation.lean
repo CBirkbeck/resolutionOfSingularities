@@ -113,8 +113,7 @@ theorem one_le_norm_eval_of_pow_approx (K' Kj : Subfield Q) (e : ℕ)
     apply norm_sum_lt_one
     intro J _
     rw [← sub_mul, norm_mul, norm_pow]
-    exact mul_lt_one_of_nonneg_of_lt_one_left (norm_nonneg _) (hcf J)
-      (pow_le_one₀ (norm_nonneg _) (hmon1 J))
+    exact (mul_le_of_le_one_right (norm_nonneg _) (pow_le_one₀ (norm_nonneg _) (hmon1 J))).trans_lt (hcf J)
   have h2 := one_le_norm_of_norm_sub_lt_one h1 hdiff
   rw [norm_pow] at h2
   by_contra hlt

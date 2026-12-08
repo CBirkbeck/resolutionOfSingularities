@@ -405,7 +405,7 @@ theorem doubleCoeffSmall_mul_left {τ σ : Type*} (p : MvPolynomial τ (MvPolyno
   push_cast
   refine v.map_sum_lt one_ne_zero fun y _ => ?_
   rw [map_mul]
-  exact mul_lt_one_of_nonneg_of_lt_one_right ((p.coeff x.1).coeff y.1).2 bot_le (hq x.2 y.2)
+  exact (mul_le_of_le_one_left bot_le ((p.coeff x.1).coeff y.1).2).trans_lt (hq x.2 y.2)
 
 theorem doubleCoeffSmall_C {τ σ : Type*} (p : MvPolynomial σ v.integer) (hp : ∀ d, v ((p.coeff d : v.integer) : K) < 1) :
     DoubleCoeffSmall v (C p : MvPolynomial τ (MvPolynomial σ v.integer)) := fun d d' => by
@@ -583,7 +583,7 @@ theorem hasCaptureDecomposition : HasCaptureDecomposition.{u} := by
     rw [norm_mul]
     have : ‖PV ν‖ ≤ 1 := by
       have h := hP ν; have : ‖PV ν‖₊ ≤ 1 := h ▸ ν.2; exact this
-    exact mul_le_one₀ this (norm_nonneg _) (hs i)
+    exact (mul_le_of_le_one_left (norm_nonneg _) this).trans (hs i)
   set π := evalPoint (PV.comp (Subring.inclusion hR)) fun i => PV ν * s i with hπdef
   have hπ : IsAdmissible (spanSmallConstants v R e) π := isAdmissible_evalPoint v R hR _ (fun r => hP _) _ hνs
   have hsl := hsolS π hπ

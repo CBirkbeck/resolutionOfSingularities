@@ -50,8 +50,7 @@ lemma norm_evalCoeffField_map_subtype_le_one (hx : ∀ a, ‖x a‖ ≤ 1) (G0 :
   rw [MvPolynomial.eval₂_map, MvPolynomial.eval₂_eq]
   refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one fun d _ => ?_
   rw [norm_mul, norm_prod]
-  refine mul_le_one₀ ?_ (Finset.prod_nonneg fun _ _ => norm_nonneg _)
-    (Finset.prod_le_one₀ (fun _ _ => norm_nonneg _)
+  refine (mul_le_of_le_one_left (Finset.prod_nonneg fun _ _ => norm_nonneg _) ?_).trans (Finset.prod_le_one₀ (fun _ _ => norm_nonneg _)
       fun i _ => by rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hx i))
   have := (G0.coeff d).2
   rw [Valuation.mem_valuationSubring_iff, NormedField.valuation_apply, ← NNReal.coe_le_coe,

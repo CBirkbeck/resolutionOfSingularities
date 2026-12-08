@@ -16,8 +16,7 @@ theorem toFun_le_one_of_mem_adjoin (hGE : IsGaussExtension i v c η η') (hc : �
   refine toFun_eval₂_le hR' i v P 1 zero_le_one fun d => ?_
   rw [← hGE.1.2, hvc]
   have h0 : ∀ a, 0 ≤ c a := fun a => (hc a).1.le
-  exact mul_le_one₀ (hcen.2 _ (hP d)).1 (radiusPow_nonneg h0 d)
-    (radiusPow_le_one h0 (fun a => (hc a).2) d)
+  exact (mul_le_of_le_one_left (radiusPow_nonneg h0 d) (hcen.2 _ (hP d)).1).trans (radiusPow_le_one h0 (fun a => (hc a).2) d)
 
 theorem exists_lt_one_toFun_le_of_mem_adjoin (hGE : IsGaussExtension i v c η η') (hc : ∀ a, 0 < c a ∧ c a ≤ 1) (hη : η.R = ⊤) (hR' : η'.R = ⊤)
     (hcen : η.HasCenter R₀) (hM : MaximalIdealNormBounded η R₀) : ∃ c' < 1, ∀ g ∈ Algebra.adjoin k (i '' (R₀ : Set K) ∪ Set.range v),

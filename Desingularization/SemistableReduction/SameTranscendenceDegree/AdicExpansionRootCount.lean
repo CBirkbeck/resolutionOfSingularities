@@ -15,7 +15,7 @@ theorem valuation_coeff_eval₂_le_one {k : Type u} [Field k] {Ω : Type u} [Fie
   rw [eval₂_eq_sum_range, map_sum]
   refine w.map_sum_le fun i _ => ?_
   rw [← map_pow, PowerSeries.coeff_mul_C, map_mul, map_pow]
-  exact mul_le_one₀ (hΘ1 _ _) zero_le (pow_le_one₀ zero_le hT1)
+  exact (mul_le_of_le_one_left zero_le (hΘ1 _ _)).trans (pow_le_one₀ zero_le hT1)
 
 end Desingularization.SemistableReduction.GoodCharts.AdicExpansion
 

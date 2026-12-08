@@ -76,7 +76,7 @@ theorem norm_le_one_of_familyLowerTerms_eq_zero (hp : 2 ≤ p) (TH : ShiftLetter
     refine (IsUltrametricDist.norm_add_le_max _ _).trans (max_le ?_ ?_)
     · rw [norm_mul, norm_pow]
       refine le_trans ?_ hT1
-      exact mul_le_one₀ (TH.ψ_mem t l _ i).2 (by positivity) (pow_le_one₀ (norm_nonneg _) (hs j))
+      exact (mul_le_of_le_one_left (by positivity) (TH.ψ_mem t l _ i).2).trans (pow_le_one₀ (norm_nonneg _) (hs j))
     · split_ifs with h
       · simp; exact le_trans zero_le_one hT1
       · rcases lt_or_eq_of_le hi' with hlt | heq

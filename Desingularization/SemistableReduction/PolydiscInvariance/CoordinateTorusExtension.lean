@@ -77,7 +77,7 @@ def normLeOne (w : Desingularization.LogRegularModels.SeminormPoint k K) (hw : w
   carrier := {f | w.v f ≤ 1}
   mul_mem' := fun {a b} ha hb => by
     show w.v (a * b) ≤ 1
-    rw [PureTranscendentalExtension.toFun_mul w hw]; exact mul_le_one₀ ha (w.nonneg b) hb
+    rw [PureTranscendentalExtension.toFun_mul w hw]; exact (mul_le_of_le_one_left (w.nonneg b) ha).trans hb
   add_mem' := fun {a b} ha hb => by
     show w.v (a + b) ≤ 1
     exact le_trans (PureTranscendentalExtension.toFun_add_le_max w hw a b) (max_le ha hb)

@@ -64,14 +64,14 @@ theorem norm_aeval_le_one_of_hasCoeffsNormLeOne {s : Fin e → Ω} (hs : ∀ i, 
     (ha : HasCoeffsNormLeOne K₀ a) : ‖aeval s a‖ ≤ 1 := by
   rw [aeval_eq_sum_coeff_mul_prod]
   refine norm_sum_le_one _ _ fun I _ => ?_
-  rw [norm_mul]; exact mul_le_one₀ (ha I) (norm_nonneg _) (norm_prod_pow_le_one hs I)
+  rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (ha I)).trans (norm_prod_pow_le_one hs I)
 
 theorem residue_aeval {s : Fin e → Ω} (hs : ∀ i, ‖s i‖ ≤ 1) {a : MvPolynomial (Fin e) K₀}
     (ha : HasCoeffsNormLeOne K₀ a) : residue (aeval s a) = aeval (fun i => residue (s i)) (reduction K₀ a) := by
   classical
   have hred : reduction K₀ a = ∑ I ∈ a.support, monomial I (subfieldResidue K₀ (a.coeff I)) := rfl
   rw [aeval_eq_sum_coeff_mul_prod, residue_sum _ _ fun I _ => by
-      rw [norm_mul]; exact mul_le_one₀ (ha I) (norm_nonneg _) (norm_prod_pow_le_one hs I),
+      rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (ha I)).trans (norm_prod_pow_le_one hs I),
     hred, map_sum]
   refine Finset.sum_congr rfl fun I _ => ?_
   rw [aeval_monomial, residue_mul (ha I) (norm_prod_pow_le_one hs I)]

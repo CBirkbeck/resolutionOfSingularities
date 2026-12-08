@@ -105,7 +105,7 @@ theorem exists_eq_eval_div_eval_of_separable (F : IntermediateField k L) {G : L[
     rw [hH, finsetSum_coeff]
     refine norm_sum_le_one _ _ fun r hr => ?_
     rw [coeff_C_mul, norm_mul]
-    exact mul_le_one₀ (hR1 r hr) (norm_nonneg _) (coeffsNormLeOne_divByMonic hGi (hr1 r hr) i)
+    exact (mul_le_of_le_one_left (norm_nonneg _) (hR1 r hr)).trans (coeffsNormLeOne_divByMonic hGi (hr1 r hr) i)
   set pF := p
   set HF := ((qF ^ Nn * pF) * derivative GF) %ₘ GF with hHF
   have hHFmap : HF.map (algebraMap F L) = (R * derivative G) %ₘ G := by

@@ -109,7 +109,7 @@ noncomputable def reductionSubalgebra : Subalgebra (residueSubfield T.K') (MvPol
     rintro G G' ⟨y, hy, hy1, hG⟩ ⟨y', hy', hy1', hG'⟩
     refine ⟨y * y', (adjoinRangeClosureSubring T.toUltrametricSetting).mul_mem hy hy', ?_, ?_⟩
     · show ‖(y : P) * y'‖ ≤ 1
-      rw [norm_mul]; exact mul_le_one₀ hy1 (norm_nonneg _) hy1'
+      rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) hy1).trans hy1'
     · rw [MvPolynomial.coe_mul, hG, hG', (hR.add y y').2, Desingularization.NilpotentDerivations.Reduction.reduction_mul (hasIntegralCoeffs_restrictTaylor hR hy1) (hasIntegralCoeffs_restrictTaylor hR hy1')]
   add_mem' := by
     rintro G G' ⟨y, hy, hy1, hG⟩ ⟨y', hy', hy1', hG'⟩

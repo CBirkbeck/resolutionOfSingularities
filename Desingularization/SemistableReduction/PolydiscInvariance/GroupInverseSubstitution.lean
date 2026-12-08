@@ -11,7 +11,7 @@ def unitBall (η : Desingularization.LogRegularModels.SeminormPoint k K) (hR : �
   mul_mem' {x y} hx hy := by
     simp only [Set.mem_ofPred_eq] at *
     rw [η.mul x (by rw [hR]; trivial) y (by rw [hR]; trivial)]
-    exact mul_le_one₀ hx (η.nonneg _) hy
+    exact (mul_le_of_le_one_left (η.nonneg _) hx).trans hy
   one_mem' := by simp only [Set.mem_ofPred_eq]; rw [η.one]
   add_mem' {x y} hx hy := (η.add x (by rw [hR]; trivial) y (by rw [hR]; trivial)).trans (max_le hx hy)
   zero_mem' := by simp only [Set.mem_ofPred_eq]; rw [toFun_zero]; exact zero_le_one

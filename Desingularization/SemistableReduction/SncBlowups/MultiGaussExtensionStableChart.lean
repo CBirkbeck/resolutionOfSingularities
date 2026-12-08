@@ -121,8 +121,7 @@ theorem existsStableChartAtMultiGaussExtension {k : Type u} [Field k] [Desingula
   have hvps : η₁''.v ps < 1 := by
     rw [← toMonoidWithZeroHom_apply η₁'' htop1'', hps, map_mul, toMonoidWithZeroHom_apply, hV1, hT, map_prod]
     simp only [toMonoidWithZeroHom_apply, hVt]
-    exact mul_lt_one_of_nonneg_of_lt_one_left (η₁'.nonneg _) hvz
-      (Finset.prod_le_one₀ (fun b _ => (hc0 b).1.le) (fun b _ => (hc0 b).2.le))
+    exact (mul_le_of_le_one_right (η₁'.nonneg _) (Finset.prod_le_one₀ (fun b _ => (hc0 b).1.le) (fun b _ => (hc0 b).2.le))).trans_lt hvz
   have hvΦ : ∀ a, η₁''.v (i p ^ N / v a) < 1 := by
     intro a
     rw [← toMonoidWithZeroHom_apply η₁'' htop1'', map_div₀, map_pow, toMonoidWithZeroHom_apply, toMonoidWithZeroHom_apply, ← hi'f, hV1, hvpη, hva]

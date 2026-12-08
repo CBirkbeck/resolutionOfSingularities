@@ -48,7 +48,7 @@ theorem norm_chain_sub_lt_one_on_integral_solutions (hS₁ : LetterChainState (F
   by_cases hN : N = 0
   · subst hN; simp at hzr
   have hσ₀ : ∀ l, ‖P₀ μ * z₀ l‖ ≤ 1 := fun l => by
-    rw [norm_mul]; exact mul_le_one₀ (HenselianExtensionMap.norm_restrictPoint_le_one hP₀ _ (𝒜.R_le jt) ⟨μ, hμ⟩) (norm_nonneg _) (hz₀ l)
+    rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (HenselianExtensionMap.norm_restrictPoint_le_one hP₀ _ (𝒜.R_le jt) ⟨μ, hμ⟩)).trans (hz₀ l)
   have hadm0 : Desingularization.HenselianFunctions.IsAdmissible (Desingularization.HenselianFunctions.maximalIdealMvPolynomial v (𝒜.R jt) M) (Desingularization.HenselianFunctions.evalPoint (restrictPoint P₀ (𝒜.R jt)) fun l => P₀ μ * z₀ l) :=
     HenselianExtensionMap.isAdmissible_evalPoint_of_mem_centredPoints 𝒜 (HenselianExtensionMap.restrictPoint_mem_centredPoints 𝒜 hP₀ jt) _ hσ₀
   obtain ⟨w₀, hw₀⟩ := IsAlgClosed.exists_root

@@ -46,7 +46,7 @@ def unitBall : Subalgebra k K where
   carrier := {x | w.v x ≤ 1}
   mul_mem' := fun {a b} ha hb => by
     simp only [Set.mem_ofPred_eq] at *
-    rw [toFun_mul w h]; exact mul_le_one₀ ha (w.nonneg b) hb
+    rw [toFun_mul w h]; exact (mul_le_of_le_one_left (w.nonneg b) ha).trans hb
   add_mem' := fun ha hb => (toFun_add_le_max w h _ _).trans (max_le ha hb)
   algebraMap_mem' := fun c => w.triv c
 

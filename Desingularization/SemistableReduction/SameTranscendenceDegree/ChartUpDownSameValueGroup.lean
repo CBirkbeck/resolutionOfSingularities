@@ -346,7 +346,7 @@ theorem chartUpDownSameValueGroup_of_descendChart_toricRefinement {k : Type u} [
     rw [e]
     refine ⟨hM.mul_left (pow_mem hv4 _), ?_⟩
     rw [map_mul, map_pow]
-    exact mul_lt_one_of_nonneg_of_lt_one_right (pow_le_one₀ zero_le (C4.valuation_le_one hv4)) zero_le hMw
+    exact (mul_le_of_le_one_left zero_le (pow_le_one₀ zero_le (C4.valuation_le_one hv4))).trans_lt hMw
   have hΨ4 : ∀ a ∈ Ψ, a ∈ K ∧ C4.IsMonomial a := fun a ha => ⟨hlK (hΨ a ha).1, hSmono4 _ (hΨ a ha).2⟩
   obtain ⟨C, hCden, hCsees, hCtr, hCβ⟩ := hD l K ((l' ⊔ k⟮U'⟯) ⊔ k⟮θ⟯) S T (A ⊔ Algebra.adjoin k {T}) f
     τ c' C4 Ψ hK hT hKK' hDK hDR hDenD hfco hτ hfar.1 hDenE
@@ -367,8 +367,7 @@ theorem chartUpDownSameValueGroup_of_descendChart_toricRefinement {k : Type u} [
     refine hMonomial4.of_valuation_sub_div_lt_one (by rw [e]; exact mul_mem (sees4 _ inΨ3a hlt) (mul_mem (pow_mem hu4 N) (hRp4 hr'Rp)))
       (by
         rw [e, map_mul]
-        exact mul_lt_one_of_nonneg_of_lt_one_left zero_le hlt
-          (C4.valuation_le_one (mul_mem (pow_mem hu4 N) (hRp4 hr'Rp))))
+        exact (mul_le_of_le_one_right zero_le (C4.valuation_le_one (mul_mem (pow_mem hu4 N) (hRp4 hr'Rp)))).trans_lt hlt)
   obtain ⟨r', hr'Rp, hgr⟩ := hg
   have hb : w (β'' / a₁) < 1 := by
     have ha₁pos : 0 < w a₁ := lt_of_le_of_lt zero_le ha₁U

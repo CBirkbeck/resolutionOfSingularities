@@ -23,7 +23,7 @@ lemma weightedNorm_C (hr0 : 0 < r) (hr1 : r ≤ 1) (c : E) : Desingularization.P
 omit [IsUltrametricDist E] in
 lemma weightedNorm_le_one_of_norm_coeff_le_one {f : MvPowerSeries (Fin n) E} (hr0 : 0 ≤ r) (hr1 : r ≤ 1)
     (h : ∀ I, ‖coeff I f‖ ≤ 1) : Desingularization.PowerSeriesHomomorphisms.WeightedSupNorm.weightedSupNorm r f ≤ 1 :=
-  Desingularization.PowerSeriesHomomorphisms.WeightedSupNorm.weightedSupNorm_le fun I => mul_le_one₀ (h I) (pow_nonneg hr0 _) (pow_le_one₀ hr0 hr1)
+  Desingularization.PowerSeriesHomomorphisms.WeightedSupNorm.weightedSupNorm_le fun I => (mul_le_of_le_one_left (pow_nonneg hr0 _) (h I)).trans (pow_le_one₀ hr0 hr1)
 
 lemma weightedNorm_C_add_X_le_one (hr0 : 0 ≤ r) (hr1 : r ≤ 1) {c : E} (hc : ‖c‖ ≤ 1) (s : Fin n) :
     Desingularization.PowerSeriesHomomorphisms.WeightedSupNorm.weightedSupNorm r (C c + X s : MvPowerSeries (Fin n) E) ≤ 1 := by

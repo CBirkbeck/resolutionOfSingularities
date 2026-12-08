@@ -176,7 +176,7 @@ lemma exists_bound_not_linearIndependent_reductionSubalgebra [Algebra.EssFiniteT
       (hA''m i) (hA''r i)
   have hint : ∀ i, Desingularization.NilpotentDerivations.Reduction.HasIntegralCoeffs (T.restriction (E' i * z i)) := fun i => isIntegralSeries_restriction hR (by
     show ‖(E' i : P) * (z i : P)‖ ≤ 1
-    rw [norm_mul]; exact mul_le_one₀ (hE1 i) (norm_nonneg _) (hz1 i))
+    rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (hE1 i)).trans (hz1 i))
   have h0 : Desingularization.NilpotentDerivations.Reduction.reduction (T.restriction (∑ i, E' i * z i)) = Desingularization.NilpotentDerivations.Reduction.reduction (T.restriction 0) := by rw [hrel]
   rw [← restrictionRingHom_apply hR, map_sum, ← restrictionRingHom_apply hR, map_zero, reduction_zero] at h0
   rw [(reduction_sum_of_integral Finset.univ _ fun i => by rw [restrictionRingHom_apply]; exact hint i).1] at h0

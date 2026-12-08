@@ -34,7 +34,7 @@ lemma residue_add {x y : Q} (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1) : residue 
   rw [residue_eq_isLocalRing_residue _ hxy, residue_eq_isLocalRing_residue _ hx, residue_eq_isLocalRing_residue _ hy, ← map_add]; rfl
 
 lemma residue_mul {x y : Q} (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1) : residue (x * y) = residue x * residue y := by
-  have hxy : ‖x * y‖ ≤ 1 := by rw [norm_mul]; exact mul_le_one₀ hx (norm_nonneg _) hy
+  have hxy : ‖x * y‖ ≤ 1 := by rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) hx).trans hy
   rw [residue_eq_isLocalRing_residue _ hxy, residue_eq_isLocalRing_residue _ hx, residue_eq_isLocalRing_residue _ hy, ← map_mul]; rfl
 
 lemma residue_neg {x : Q} (hx : ‖x‖ ≤ 1) : residue (-x) = - residue x := by

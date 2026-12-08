@@ -17,7 +17,7 @@ lemma norm_det_le_one {ι : Type} [Fintype ι] [DecidableEq ι] (M : Matrix ι �
   rw [norm_mul]
   have hs : ‖((Equiv.Perm.sign σ : ℤ) : Q)‖ ≤ 1 := by
     rcases Int.units_eq_one_or (Equiv.Perm.sign σ) with h1 | h1 <;> simp [h1]
-  refine mul_le_one₀ hs (norm_nonneg _) ?_
+  refine (mul_le_of_le_one_left (norm_nonneg _) hs).trans ?_
   rw [norm_prod]
   exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun i _ => h _ _
 

@@ -138,7 +138,7 @@ theorem exists_isPrime_mem_iff_normAt_lt_one {n : ℕ} {S : Type u} [CommRing S]
               rw [map_zero, (h0 0).2 (zero_mem _)]; exact zero_lt_one
             smul_mem' := fun c x hx => by
               show untiltNorm V _ (j (c * x)) < 1
-              rw [map_mul, hmul]; exact mul_lt_one_of_nonneg_of_lt_one_right (h1 _) zero_le hx }, ⟨fun h => ?_, fun {a b} h => ?_⟩,
+              rw [map_mul, hmul]; exact (mul_le_of_le_one_left zero_le (h1 _)).trans_lt hx }, ⟨fun h => ?_, fun {a b} h => ?_⟩,
     fun _ => Iff.rfl⟩
   · have : untiltNorm V _ (j 1) < 1 := (Ideal.eq_top_iff_one _).1 h
     rw [map_one, hu 1 isUnit_one] at this; exact lt_irrefl _ this

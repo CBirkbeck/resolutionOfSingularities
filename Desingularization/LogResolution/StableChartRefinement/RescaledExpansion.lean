@@ -42,8 +42,8 @@ theorem IsPrincipalUnit.mul {P Q : PowerSeries Ω} (hP : IsPrincipalUnit P) (hQ 
   rcases Nat.eq_zero_or_pos p.1 with h0 | h0
   · have : 0 < p.2 := by omega
     rw [mul_comm]
-    exact mul_lt_one_of_nonneg_of_lt_one_left (norm_nonneg _) (hQ.2 _ this) (hP.norm_coeff_le_one _)
-  · exact mul_lt_one_of_nonneg_of_lt_one_left (norm_nonneg _) (hP.2 _ h0) (hQ.norm_coeff_le_one _)
+    exact (mul_le_of_le_one_right (norm_nonneg _) (hP.norm_coeff_le_one _)).trans_lt (hQ.2 _ this)
+  · exact (mul_le_of_le_one_right (norm_nonneg _) (hQ.norm_coeff_le_one _)).trans_lt (hP.2 _ h0)
 
 def principalUnitSubmonoid : Submonoid (PowerSeries Ω) where
   carrier := {P | IsPrincipalUnit P}
@@ -71,7 +71,7 @@ theorem IsPrincipalUnit.of_mul {F A : PowerSeries Ω} (hFA : IsPrincipalUnit (F 
         · rw [PowerSeries.coeff_zero_eq_constantCoeff_apply, h0, norm_one]
         · exact (ih i hi hi0).le
       rw [mul_comm]
-      exact mul_lt_one_of_nonneg_of_lt_one_left (norm_nonneg _) (hA.2 _ (by omega)) hFi
+      exact (mul_le_of_le_one_right (norm_nonneg _) hFi).trans_lt (hA.2 _ (by omega))
     have : PowerSeries.coeff n F = PowerSeries.coeff n (F * A) +
         -(∑ i ∈ Finset.range n, PowerSeries.coeff i F * PowerSeries.coeff (n - i) A) := by
       rw [hc]; ring

@@ -185,7 +185,7 @@ private theorem norm_coeff_substPoint_le_one (hF : IsCoefficientField F₁) {k a
   show ‖∑' n : Fin k →₀ ℕ, _‖ ≤ 1
   refine norm_tsum_le_of_forall_norm_le _ 1 zero_le_one (fun n => ?_)
   rw [norm_mul]
-  exact mul_le_one₀ (norm_coe_le_one_of_isCoefficientField hF _) (norm_nonneg _) (norm_prod_pow_le_one y (fun i => (hy i).le) n)
+  exact (mul_le_of_le_one_left (norm_nonneg _) (norm_coe_le_one_of_isCoefficientField hF _)).trans (norm_prod_pow_le_one y (fun i => (hy i).le) n)
 
 omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 private theorem exists_nonneg_lt_one_forall_norm_le {k : ℕ} (y : Fin k → Ω) (hy : ∀ i, ‖y i‖ < 1) :

@@ -220,7 +220,7 @@ theorem nonUnitsIn_preimageSubalgebra_eq_spanIn : nonUnitsIn (preimageSubalgebra
       rw [Subalgebra.smul_def, smul_eq_mul]
       refine ⟨mul_mem a.2 hx.1, ?_⟩
       rw [map_mul, map_mul]
-      exact mul_lt_one_of_nonneg_of_lt_one_right (le_one_of_mem_centerRing C' _ ((mem_preimageSubalgebra_iff C' hG).1 a.2)) (by positivity) hx.2
+      exact (mul_le_of_le_one_left (by positivity) (le_one_of_mem_centerRing C' _ ((mem_preimageSubalgebra_iff C' hG).1 a.2))).trans_lt hx.2
 
 theorem isResiduePBasisLift_pullbackW : IsResiduePBasisLift (preimageSubalgebra P C' hG) (pullbackW P C') := by
   have hp : ringExpChar K = ringExpChar Ω := ringExpChar_eq_of_algebra k K Ω

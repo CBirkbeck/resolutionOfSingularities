@@ -130,7 +130,7 @@ noncomputable def tateIntegralSubring (P : Subfield H) (w : Fin m → H) (hw : �
     refine ⟨P.sum_mem fun x _ => P.mul_mem (hcP _).1 (hcP' _).1,
       norm_sum_le_of_forall_le _ _ zero_le_one fun x _ => ?_⟩
     rw [norm_mul]
-    exact mul_le_one₀ (hcP _).2 (norm_nonneg _) (hcP' _).2
+    exact (mul_le_of_le_one_left (norm_nonneg _) (hcP _).2).trans (hcP' _).2
   zero_mem' := by
     refine ⟨0, fun δ hδ => by simp [not_le.2 hδ], fun I => ⟨by simp [P.zero_mem], by simp⟩,
       Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_zero w⟩

@@ -35,8 +35,8 @@ theorem aeval_le_one_and_aeval_sub_lt_one (hw : ∀ c : k, c ≠ 0 → w (algebr
             MvPolynomial.aeval W p * (W1 n - W n) := by ring
       rw [this]
       refine (w.map_add _ _).trans_lt (max_lt ?_ ?_)
-      · rw [map_mul]; exact mul_lt_one_of_nonneg_of_lt_one_left zero_le hp.2 h1
-      · rw [map_mul]; exact mul_lt_one_of_nonneg_of_lt_one_right hp.1 zero_le (hc n)
+      · rw [map_mul]; exact (mul_le_of_le_one_right zero_le h1).trans_lt hp.2
+      · rw [map_mul]; exact (mul_le_of_le_one_left zero_le hp.1).trans_lt (hc n)
 
 theorem algebraicIndependentResidues_of_sub_lt_one (hw : ∀ c : k, c ≠ 0 → w (algebraMap k Ω c) = 1) {s : ℕ} {W W1 : Fin s → Ω}
     (hW : ∀ l, w (W l) ≤ 1) (hc : ∀ l, w (W1 l - W l) < 1) (h : Desingularization.AlgebraicIndependentResidues k w W) :

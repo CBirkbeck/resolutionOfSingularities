@@ -45,7 +45,7 @@ theorem norm_eval₂_sub_lt_one_of_norm_sub_lt_one {K₀ : Type u} [CommRing K�
     exact (IsUltrametricDist.norm_add_le_max _ _).trans_lt (max_lt hF.2.2 hG.2.2)
   | mul_X F i hF =>
     simp only [MvPolynomial.eval₂_mul, MvPolynomial.eval₂_X, norm_mul]
-    refine ⟨mul_le_one₀ hF.1 (norm_nonneg _) (hy i), mul_le_one₀ hF.2.1 (norm_nonneg _) (hz i), ?_⟩
+    refine ⟨(mul_le_of_le_one_left (norm_nonneg _) hF.1).trans (hy i), (mul_le_of_le_one_left (norm_nonneg _) hF.2.1).trans (hz i), ?_⟩
     have e : MvPolynomial.eval₂ φ y F * y i - MvPolynomial.eval₂ φ z F * z i =
         MvPolynomial.eval₂ φ y F * (y i - z i) +
           (MvPolynomial.eval₂ φ y F - MvPolynomial.eval₂ φ z F) * z i := by ring

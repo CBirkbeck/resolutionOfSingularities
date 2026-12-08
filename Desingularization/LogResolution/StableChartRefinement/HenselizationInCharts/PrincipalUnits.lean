@@ -41,7 +41,7 @@ theorem norm_le_one_on_adjoin_groundUnionSet {H₀ : Finset L} (hk : ∀ c : k, 
   | mem x hx => exact hx.elim (hκ1 x) (h0 x)
   | algebraMap c => exact hκ1 _ ((bot_le : (⊥ : Subfield Ω) ≤ κ) (hk c))
   | add x y _ _ hx hy => rw [map_add]; exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le hx hy)
-  | mul x y _ _ hx hy => rw [map_mul, norm_mul]; exact mul_le_one₀ hx (norm_nonneg _) hy
+  | mul x y _ _ hx hy => rw [map_mul, norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) hx).trans hy
 
 theorem div_mem_centerSubalgebra_of_norm_eq_one {H₀ : Finset L} (ϑ : L →ₐ[k] Ω) {a b : L} (ha : a ∈ Algebra.adjoin k (groundUnionSet κ H₀))
     (hb : b ∈ Algebra.adjoin k (groundUnionSet κ H₀)) (h1 : ‖ϑ b‖ = 1) :

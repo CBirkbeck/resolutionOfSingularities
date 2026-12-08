@@ -89,7 +89,7 @@ theorem not_algebraicIndependent_residue_of_not_algebraicIndependent {K : Type u
   push Not
   refine ⟨Qb, ?_, ?_⟩
   · rw [map_sum, Finset.sum_congr rfl fun m _ => hterm m,
-      ← residue_sum _ _ fun m _ => by rw [norm_mul]; exact mul_le_one₀ (hc1 m) (norm_nonneg _) (hP m),
+      ← residue_sum _ _ fun m _ => by rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (hc1 m)).trans (hP m),
       hsum, hQ, mul_zero, residue_zero]
   · intro h
     have h' := congrArg (MvPolynomial.coeff m0) h

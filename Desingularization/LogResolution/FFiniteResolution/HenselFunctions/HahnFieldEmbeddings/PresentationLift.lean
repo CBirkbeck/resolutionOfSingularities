@@ -108,7 +108,7 @@ theorem norm_evalPointInvDenominator_le_one (p : MvPolynomial (Option (Fin N)) v
   | add p q hp hq => rw [map_add]; exact UniqueSolutionOnBall.norm_add_le_of_le hp hq
   | mul_X p o hp =>
     rw [map_mul]
-    refine (norm_mul_le _ _).trans (mul_le_one₀ hp (norm_nonneg _) ?_)
+    refine (norm_mul_le _ _).trans ((mul_le_of_le_one_left (norm_nonneg _) hp).trans ?_)
     cases o with
     | none => rw [evalPointInvDenominator_X_none, norm_inv, hu, inv_one]
     | some i => simp only [evalPointInvDenominator, coe_eval₂Hom, eval₂_X]; exact hc i

@@ -199,7 +199,7 @@ lemma norm_coeff_mul_le_one {f g : MvPowerSeries σ Q} (hf : ∀ I, ‖coeff I f
   rw [coeff_mul]
   refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one fun x _ => ?_
   rw [norm_mul]
-  exact mul_le_one₀ (hf _) (norm_nonneg _) (hg _)
+  exact (mul_le_of_le_one_left (norm_nonneg _) (hf _)).trans (hg _)
 
 omit [IsUltrametricDist Q] in
 lemma norm_coeff_one_le_one : ∀ I, ‖coeff I (1 : MvPowerSeries σ Q)‖ ≤ 1 := by

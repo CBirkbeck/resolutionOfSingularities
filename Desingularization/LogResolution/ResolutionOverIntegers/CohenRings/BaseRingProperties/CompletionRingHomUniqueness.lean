@@ -105,8 +105,7 @@ theorem ringHom_ext_of_completion {R A' : Type u} [CommRing R] [IsLocalRing R] [
     obtain ⟨v, hv⟩ := IsUnit.exists_right_inv hu
     have e := congrArg (untiltRingNorm V ξ) hv
     rw [UntiltFieldNorm.untiltRingNorm_mul V ξ hN hξ] at e
-    have := mul_lt_one_of_nonneg_of_lt_one_left zero_le (h₁ _ (map_nonunit (algebraMap R A') r hr))
-      (UntiltFieldNorm.untiltRingNorm_le_one V ξ hN hξ v)
+    have := (mul_le_of_le_one_right zero_le (UntiltFieldNorm.untiltRingNorm_le_one V ξ hN hξ v)).trans_lt (h₁ _ (map_nonunit (algebraMap R A') r hr))
     exact this.ne (e.trans (UntiltFieldNorm.untiltRingNorm_one V ξ hN hξ))
   have hg1 : untiltRingNorm V ξ g < 1 := by
     by_contra hn

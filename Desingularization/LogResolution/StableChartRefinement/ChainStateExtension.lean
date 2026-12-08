@@ -47,7 +47,7 @@ theorem exists_chainState_cons {j0 jt : 𝒜.ι} {m : ℕ} {μ : K} {hμ : μ �
   have hadmP : ∀ P, IsIsometricPoint v P → ∀ s : Fin m → F, (∀ l, ‖s l‖ ≤ 1) →
       Desingularization.HenselianFunctions.IsAdmissible (Desingularization.HenselianFunctions.maximalIdealMvPolynomial v (𝒜.R jt) m) (Desingularization.HenselianFunctions.evalPoint (restrictPoint P (𝒜.R jt)) fun l => P μ * s l) := fun P hP s hs =>
     PointExtension.isAdmissible_evalPoint_of_mem_centredPoints 𝒜 (PointExtension.restrictPoint_mem_centredPoints 𝒜 hP jt) _ fun l => by
-      rw [norm_mul]; exact mul_le_one₀ (PointExtension.norm_restrictPoint_le_one hP _ (𝒜.R_le jt) ⟨μ, hμ⟩) (norm_nonneg _) (hs l)
+      rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (PointExtension.norm_restrictPoint_le_one hP _ (𝒜.R_le jt) ⟨μ, hμ⟩)).trans (hs l)
   have hlin : ∀ s : Fin m → F, (∀ l, ‖s l‖ ≤ 1) → ∀ i, ‖∑ l, ((w i l : ℤ) : F) * s l‖ ≤ 1 :=
     fun s hs i => norm_sum_intCast_mul_le_one w s hs i
   have hisoP : ∀ P s, IsIsometricPoint v P → (∀ l, ‖s l‖ ≤ 1) →
@@ -76,7 +76,7 @@ theorem exists_chainState_cons {j0 jt : 𝒜.ι} {m : ℕ} {μ : K} {hμ : μ �
       refine hT.2.1 _ (hS.pts π hπ σ hσ) _ fun i => ?_
       simp only [hpdef, nextLetterParameter]
       rw [norm_mul, norm_mul]
-      refine mul_le_one₀ (mul_le_one₀ ?_ (norm_nonneg _) (norm_sub_lt_one_and_norm_le_one haU _ hadm).2) (norm_nonneg _) ?_
+      refine (mul_le_of_le_one_left (norm_nonneg _) (mul_le_one₀ ?_ (norm_nonneg _) (norm_sub_lt_one_and_norm_le_one haU _ hadm).2)).trans ?_
       · simpa [Desingularization.HenselianFunctions.evalPoint] using (hπ.2.1 r).1
       · have : (Desingularization.HenselianFunctions.evalPoint π σ) (∑ l, ((w i l : ℤ) : MvPolynomial (Fin m) (𝒜.R jt)) * X l) =
             ∑ l, ((w i l : ℤ) : F) * σ l := by

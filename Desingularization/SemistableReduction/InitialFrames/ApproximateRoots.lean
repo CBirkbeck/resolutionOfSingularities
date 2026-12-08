@@ -75,7 +75,7 @@ theorem exists_mem_norm_sub_lt_one_of_norm_eval_lt_one : ∀ (d : ℕ) (F : Poly
         rw [hGdef, Polynomial.coeff_divByMonic_X_sub_C]
         refine norm_sum_le_of_forall_le _ _ zero_le_one fun l _ => ?_
         rw [norm_mul, norm_pow]
-        exact mul_le_one₀ (pow_le_one₀ (norm_nonneg _) hc1) (norm_nonneg _) (hF l)
+        exact (mul_le_of_le_one_left (norm_nonneg _) (pow_le_one₀ (norm_nonneg _) hc1)).trans (hF l)
       have hdec : F = (Polynomial.X - Polynomial.C c) * G + Polynomial.C (F.eval c) := by
         have := Polynomial.modByMonic_add_div F (Polynomial.X - Polynomial.C c)
         rw [Polynomial.modByMonic_X_sub_C_eq_C_eval, ← hGdef] at this

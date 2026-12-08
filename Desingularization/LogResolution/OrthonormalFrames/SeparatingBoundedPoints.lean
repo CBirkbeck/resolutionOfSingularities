@@ -60,7 +60,7 @@ theorem exists_mem_unitBall_separating_boundedPoints {P Q : Type u} [NormedField
   · apply IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one
     intro j _
     rw [norm_mul, norm_pow]
-    exact mul_le_one₀ (pow_le_one₀ (norm_nonneg _) ht1) (norm_nonneg _) (hb j)
+    exact (mul_le_of_le_one_left (norm_nonneg _) (pow_le_one₀ (norm_nonneg _) ht1)).trans (hb j)
   · intro χ₁ χ₂ a1 a2 k1 k2 w1 w2 hy
     have g1 : IsBoundedPointExtending i K' A hKA w hwA ω χ₁ := ⟨a1, k1, w1⟩
     have g2 : IsBoundedPointExtending i K' A hKA w hwA ω χ₂ := ⟨a2, k2, w2⟩

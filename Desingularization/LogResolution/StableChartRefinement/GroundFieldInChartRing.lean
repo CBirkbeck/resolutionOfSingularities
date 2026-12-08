@@ -116,7 +116,7 @@ theorem exists_uniform_bound_of_groundField_bound (i : 𝒜.ι) (Q Q' : 𝒜.R i
       rw [map_mul, map_one] at e1 e2
       linear_combination (-Q' ⟨b⁻¹, hi⟩) * e1 + Q ⟨b⁻¹, hi⟩ * e2
     rw [e, norm_mul, norm_mul, norm_sub_rev]
-    exact (mul_le_of_le_one_left (norm_nonneg _) (mul_le_one₀ (hQ' _) (norm_nonneg _) (hQ _))).trans eb
+    exact (mul_le_of_le_one_left (norm_nonneg _) ((mul_le_of_le_one_left (norm_nonneg _) (hQ' _)).trans (hQ _))).trans eb
   have : f = ⟨a, ha'⟩ * ⟨b⁻¹, hi⟩ := Subtype.ext (by simp [hf, div_eq_mul_inv])
   rw [this]
   exact hmul _ _ ea ei

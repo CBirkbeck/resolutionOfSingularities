@@ -64,7 +64,7 @@ theorem exists_near_of_simple_root_of_leading_terms [IsAlgClosed Ω] (hκ₀ : �
     have h2 : w ((i : Ω) + 1) ≤ 1 := by
       have : ((i : Ω) + 1) = ((i + 1 : ℕ) : Ω) := by push_cast; ring
       rw [this]; exact hnat _
-    exact mul_lt_one_of_nonneg_of_lt_one_left zero_le (hdiff _) h2
+    exact (mul_le_of_le_one_right zero_le h2).trans_lt (hdiff _)
   obtain ⟨c, hc', hwc⟩ := PGroupGalois.exists_mem_valuation_sub_lt_one_of_approx_root (separableClosureRestrictScalars κ₀) hnat exists_near_separableClosureRestrictScalars_of_simple_root G₀ hm₀ hcoef₀ θ hθ1 hev hD0
   exact ⟨c, hkE hc', hwc⟩
 

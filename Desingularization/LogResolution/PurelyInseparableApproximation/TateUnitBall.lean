@@ -18,7 +18,7 @@ noncomputable def tateUnitBallInClosure (P : Subfield H) (w : Fin m → H) (Pc :
   neg_mem' := fun ha => ⟨by push_cast; exact (tateAlgebra P w).neg_mem ha.1, by
     push_cast; rw [norm_neg]; exact ha.2⟩
   mul_mem' := fun ha hb => ⟨by push_cast; exact (tateAlgebra P w).mul_mem ha.1 hb.1, by
-    push_cast; rw [norm_mul]; exact mul_le_one₀ ha.2 (norm_nonneg _) hb.2⟩
+    push_cast; rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) ha.2).trans hb.2⟩
 
 noncomputable abbrev algebraTateUnitBall (P : Subfield H) (w : Fin m → H) (Pc : Subfield H) : Algebra (tateUnitBallInClosure P w Pc) H :=
   ((algebraMap Pc H).comp (tateUnitBallInClosure P w Pc).subtype).toAlgebra

@@ -27,7 +27,7 @@ theorem InUnitBall.add {A : Subring P} {y y' : P} (h : InUnitBall A y) (h' : InU
 
 omit [IsUltrametricDist P] in
 theorem InUnitBall.mul {A : Subring P} {y y' : P} (h : InUnitBall A y) (h' : InUnitBall A y') : InUnitBall A (y * y') :=
-  ⟨A.mul_mem h.1 h'.1, by rw [norm_mul]; exact mul_le_one₀ h.2 (norm_nonneg _) h'.2⟩
+  ⟨A.mul_mem h.1 h'.1, by rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) h.2).trans h'.2⟩
 
 omit [IsUltrametricDist P] in
 theorem InUnitBall.one {A : Subring P} : InUnitBall A 1 := ⟨A.one_mem, by simp⟩
