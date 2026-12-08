@@ -53,7 +53,7 @@ omit [Desingularization.PerfectBaseField k] in
 theorem dominatedLocus_oneQIdeal_subset_muQIdeal {S : Finset Desingularization.Patching.Variable} (s : StableModel (Y.A S)) (v : Desingularization.Patching.Variable) (hv : v ∈ S) :
     dominatedLocus s (oneQIdeal C) ⊆ dominatedLocus s (muQIdeal L Fm C Y v hv) := by
   intro w hw
-  have gd := isGoodAtCenter_of_mem_dominatedLocus_oneQIdeal L C hw
+  have gd := isGoodAtCenter_of_mem_dominatedLocus_oneQIdeal C hw
   obtain ⟨R, c, -⟩ := id gd
   obtain ⟨R₀, X⟩ := exists_hasUniqueCenter L.resolutionHypotheses_of_logRegularChartProperties w.2.1
   refine C.cn.pr_see (Y.A S).pp (isAdmissibleIdeal_stableModel s) (isStable_principalIdeal_var_and_mem_monomials Fm Y v hv).1.1 w.2.1 gd ⟨R, c, Y.μ v hv, ?_⟩
@@ -62,7 +62,7 @@ theorem dominatedLocus_oneQIdeal_subset_muQIdeal {S : Finset Desingularization.P
   unfold Desingularization.LogRegularModels.spanIn
   rw [span_coe_span_of_le (X.le_of_isCenterInBlowup c)]
 
-omit [Desingularization.PerfectBaseField k] in
+omit [Desingularization.PerfectBaseField k] L in
 theorem preimage_restrictPoint_dominatedLocus_subset {S T : Finset Desingularization.Patching.Variable} (h : S ⊆ T) (s : StableModel (Y.A S)) (J : StableQIdeal (Y.A S)) :
     restrictPoint Fm Y h ⁻¹' dominatedLocus s J ⊆ dominatedLocus (pullModel Fm Y h s) (pullQIdeal Fm Y h J) := fun u hu =>
   (C.see.up _ _ _ _ _ _ (Y.cube h) s.1 J.1.1 (isAdmissibleIdeal_stableModel s) (isAdmissibleIdeal_stableQIdeal J) u.1 u.2.1 (restrictPoint Fm Y h u).1
@@ -104,18 +104,18 @@ noncomputable def pointwiseCalculus (L : LocalAlgebraInputs k) (Fm : CubeTorusBa
   mod_ne _ := ⟨trivialModel C⟩
   idl := qIdealOfModel
   PS := dominatedLocus
-  ps_sub := dominatedLocus_subset_oneQIdeal L C
+  ps_sub := dominatedLocus_subset_oneQIdeal C
   ps_idl := dominatedLocus_oneQIdeal_subset_qIdealOfModel L C
   ps_pi := dominatedLocus_oneQIdeal_subset_uniformizerQIdeal L C
   ps_mu s v hv := dominatedLocus_oneQIdeal_subset_muQIdeal L Fm C Y s v hv
   ps_trans := dominatedLocus_trans L C
-  ps_mul := dominatedLocus_mulQIdeal L C
-  ps_sup := inter_dominatedLocus_subset_supQIdeal L C
-  ps_pow := dominatedLocus_ratPowQIdeal L C
+  ps_mul := dominatedLocus_mulQIdeal C
+  ps_sup := inter_dominatedLocus_subset_supQIdeal C
+  ps_pow := dominatedLocus_ratPowQIdeal C
   ps_loc := mem_dominatedLocus_of_logNorm_sub_eq L C
   up h := pullModel Fm Y h
   idl_up _ _ := rfl
-  ps_up h s J := preimage_restrictPoint_dominatedLocus_subset L Fm C Y h s J
+  ps_up h s J := preimage_restrictPoint_dominatedLocus_subset Fm C Y h s J
   Princ _ _ _ _ := False
   Ext _ _ _ _ _ := False
   Rho t W z := (Y.A _).HasTaylorRadiusFormula t.1 W.1 z.1

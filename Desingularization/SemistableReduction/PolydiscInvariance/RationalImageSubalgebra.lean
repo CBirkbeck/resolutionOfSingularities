@@ -44,7 +44,7 @@ theorem toFinOne_mem_boundedAlgebraicSeriesAlgebra {η' : Desingularization.LogR
   refine mem_of_adjoin_eq_top hV.2 (rationalImageSubalgebra (toFinOne τ')) (inv_mem_rationalImageSubalgebra _) (fun f => ?_) (fun b' => ?_) f
   · exact ⟨toFinOne τ' (i f), by rw [toFinOne_map_eq_C hi]; exact C_mem_polynomialSubalgebra trivial, 1, Subalgebra.one_mem _,
       one_ne_zero, one_mul _⟩
-  · exact ⟨toFinOne τ' (v b'), toFinOne_var_mem_polynomialSubalgebra_top hi hv b', 1, Subalgebra.one_mem _, one_ne_zero, one_mul _⟩
+  · exact ⟨toFinOne τ' (v b'), toFinOne_var_mem_polynomialSubalgebra_top hv b', 1, Subalgebra.one_mem _, one_ne_zero, one_mul _⟩
 
 theorem represents_toFinOne {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω] {N : ℕ} {η' : Desingularization.LogRegularModels.SeminormPoint k K'}
     (hR' : η'.R = ⊤) (hV : IsPureTranscendentalExtension i v) (hfix : IsInvariantUnderUnitPolydisc η' (toFinOne τ')) (P' : K' →ₐ[k] Ω) (a : Fin N → Ω) (l : Fin N)

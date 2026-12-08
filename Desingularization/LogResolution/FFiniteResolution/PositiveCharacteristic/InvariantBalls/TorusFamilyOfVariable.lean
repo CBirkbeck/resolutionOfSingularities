@@ -127,6 +127,7 @@ theorem constantCoeff_compRenameFinOne (hV : IsPureTranscendentalBy i v) (f : K'
     rw [compRenameFinOne_apply_variable hv]
     split_ifs <;> simp
 
+omit hi in
 theorem isUnitMultiple_bot_compRenameFinOne (a : Fin s) : IsUnitMultiple (⊥ : Subalgebra (Desingularization.LogResolution.primeSubfield k) K') (compRenameFinOne τ') (v a) := by
   classical
   have ht := compRenameFinOne_apply_variable hv a
@@ -359,7 +360,7 @@ theorem torusOfVariableIsFamily (k : Type u) [Field k] [Desingularization.LogRes
   have hid : ∀ f, constantCoeff (compRenameFinOne τ' f) = f := constantCoeff_compRenameFinOne hi hv hV
   have hT : compRenameFinOne τ' 1 = C 1 := by rw [map_one, map_one]
   have hfix : IsInvariantUnderUnitPolydisc η' (compRenameFinOne τ') :=
-    hG.tor (compRenameFinOne τ') hV hg (fun a => (hc a).1.le) (compRenameFinOne_algHom_apply hi) (isUnitMultiple_bot_compRenameFinOne hi hv)
+    hG.tor (compRenameFinOne τ') hV hg (fun a => (hc a).1.le) (compRenameFinOne_algHom_apply hi) (isUnitMultiple_bot_compRenameFinOne hv)
   have hS'B : Algebra.adjoin k (i '' (S₀ : Set K) ∪ Set.range v) ≤
       Algebra.adjoin k (i '' (R₀ : Set K) ∪ Set.range v) :=
     Algebra.adjoin_mono (Set.union_subset_union_left _ (Set.image_mono hSR))

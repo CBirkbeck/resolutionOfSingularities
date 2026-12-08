@@ -569,6 +569,7 @@ theorem exists_weighted_norm_groundTaylorHomOfNormLt_sub_C_le (R ε : ℝ) (hR :
       exact fun h0 => hI ((Finsupp.degree_eq_zero_iff I).1 h0)
     · exact absurd h (not_lt.2 hθ1.le)
 
+omit hρ0 hρ1 in
 theorem memWeightedTate_groundTaylorHomOfNormLt (R ε : ℝ) (hR : 1 ≤ R) (hε : 0 ≤ ε) (hε1 : ε < 1) (hρR : ρ' * R < 1) (c : κ) :
     MemWeightedTate R ε (groundTaylorHomOfNormLt s0 ss pbst al hal m_pos ssIdx ze hpt c) := by
   set θ := max (ρ' * R) ε with hθ
@@ -622,7 +623,7 @@ theorem exists_weighted_norm_groundTaylorHom_sub_C_le : ∀ R ε : ℝ, 1 ≤ R 
 
 theorem memWeightedTate_groundTaylorHom : ∀ R ε : ℝ, 1 ≤ R → 0 ≤ ε → ε < 1 → ρ' * R < 1 →
     ∀ c, MemWeightedTate R ε (groundTaylorHom s0 ss pbst m_pos ssIdx al hal ze hρ0 hρ1 hze c) :=
-  fun R ε hR hε hε1 hρR c => memWeightedTate_groundTaylorHomOfNormLt s0 ss pbst al hal m_pos ssIdx ze _ hρ0 hρ1 hze R ε hR hε hε1 hρR c
+  fun R ε hR hε hε1 hρR c => memWeightedTate_groundTaylorHomOfNormLt s0 ss pbst al hal m_pos ssIdx ze _ hze R ε hR hε hε1 hρR c
 
 end
 

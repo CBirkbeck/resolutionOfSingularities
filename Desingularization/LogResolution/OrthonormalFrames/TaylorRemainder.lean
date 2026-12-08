@@ -115,11 +115,11 @@ omit [CharP P p] [IsUltrametricDist P] hp in
 lemma map_inclusionHom_artinSchreierOverSubring (a : Fin j) (π : P) (b : Fin j) : map (inclusionHom O) (artinSchreierOverSubring O p a π b) = artinSchreierIterated p a π b := by
   unfold artinSchreierOverSubring artinSchreierIterated; split_ifs <;> simp [map_sub, map_pow, map_mul, map_X, map_C, inclusionHom_apply, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.algebraMap_mvPowerSeries_eq_C]
 
-omit [CharP P p] in
+omit [CharP P p] [IsUltrametricDist P] hp in
 lemma coeffsMem_artinSchreierIterated (a : Fin j) (π : P) (b : Fin j) : CoeffsMem O (artinSchreierIterated p a π b) := fun I => by
   rw [← map_inclusionHom_artinSchreierOverSubring O, coeff_map, inclusionHom_apply]; exact (coeff I (artinSchreierOverSubring O p a π b)).2
 
-omit [CharP P p] in
+omit [CharP P p] [IsUltrametricDist P] hp in
 lemma pushCoeffs_artinSchreierIterated {Q : Type u} [NormedField Q] (ξ : O →+* Q) (a : Fin j) (π : P) (b : Fin j) :
     pushCoeffs O ξ (artinSchreierIterated p a π b) = FiberSystems.artinSchreierSubst p a (ξ (algebraMap P O π)) b := by
   rw [← map_inclusionHom_artinSchreierOverSubring O, pushCoeffs, liftCoeffs_map_inclusionHom]

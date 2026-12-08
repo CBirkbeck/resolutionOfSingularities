@@ -53,7 +53,7 @@ lemma monomial_reducedExponent_eq_prod (J : Fin n → Fin p) :
   rw [monomial_one_eq, Finsupp.prod_fintype _ _ (fun _ => pow_zero _)]
   simp [Desingularization.PowerSeriesHomomorphisms.WeightedSupNorm.reducedExponent_apply]
 
-omit [IsUltrametricDist H] [CharP H p] [CharP Ω p] in
+omit [IsUltrametricDist H] [CharP H p] [CharP Ω p] hp [IsUltrametricDist Ω] in
 lemma apply_monomial_reducedExponent_eq_prod (hO : ∀ f, f ∈ O ↔ Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (J : Fin n → Fin p) :
     ψ ⟨monomial (Desingularization.PowerSeriesHomomorphisms.WeightedSupNorm.reducedExponent J) (1 : Ω), monomial_reducedExponent_mem hO J⟩ = ∏ s, ψ ⟨X s, X_mem hO s⟩ ^ (J s : ℕ) := by
   have : (⟨monomial (Desingularization.PowerSeriesHomomorphisms.WeightedSupNorm.reducedExponent J) (1 : Ω), monomial_reducedExponent_mem hO J⟩ : O) = ∏ s, (⟨X s, X_mem hO s⟩ : O) ^ (J s : ℕ) := by

@@ -62,6 +62,7 @@ theorem gammaMonomial_mem_map_adicIdeal (C : StrictLogChart p n S) (γ : Fin n �
 section
 variable [hp : Fact p.Prime]
 
+omit hp in
 theorem ker_map_mk_span_natCast_eq_span : RingHom.ker (MvPolynomial.map (σ := Fin n) (Ideal.Quotient.mk (Ideal.span {(p : S)}))) =
     Ideal.span {((p : ℕ) : MvPolynomial (Fin n) S)} := by
   refine Ideal.ext fun r => ?_

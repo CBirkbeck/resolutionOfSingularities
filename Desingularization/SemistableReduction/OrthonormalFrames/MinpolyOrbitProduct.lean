@@ -80,6 +80,7 @@ lemma coeff_mem_tateIntegralSubring_of_mem_minpolyOrbit (q : Pc[X]) (hq : q ∈ 
   rw [MvPowerSeries.coeff_map]
   exact (hg.1 _).le.trans ((hfc i).2.1 I)
 
+omit hK'P hKc hy in
 lemma orbitProd_coeff_mem_tateIntegralSubring (i : ℕ) :
     (((orbitProd hG hPc hle y (K' := K')).coeff i : Pc) : H) ∈ tateIntegralSubring P w hG.1 :=
   coeff_prod_mem_of_forall _ _ _ (fun q hq j => coeff_mem_tateIntegralSubring_of_mem_minpolyOrbit hG hPc hle y fc hfc q hq j) i

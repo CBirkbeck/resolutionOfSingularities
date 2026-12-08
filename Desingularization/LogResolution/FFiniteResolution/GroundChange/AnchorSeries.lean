@@ -443,6 +443,7 @@ lemma exists_weighted_norm_coeff_anchorSeries_sub_lt_one (R ε : ℝ) (hR : 1 �
       exact fun h0 => hI ((Finsupp.degree_eq_zero_iff I).1 h0)
     · exact absurd h (not_lt.2 hθ1.le)
 
+omit hρ0 hρ1 in
 lemma isWeightedRestricted_anchorSeries (R ε : ℝ) (hR : 1 ≤ R) (hε : 0 ≤ ε) (hε1 : ε < 1) (hρR : ρ' * R < 1) (c : κ) :
     IsWeightedRestricted R ε (anchorSeries F al' hal ze' hpt c) := by
   set θ := max (ρ' * R) ε with hθ
@@ -524,7 +525,7 @@ noncomputable def shiftedFrame (P' : Subfield M1) (hperf : ∀ x ∈ P', ∃ y �
   pbA := F.pbA
   dg := dg
   Ibar := Ibar
-  alT_in := fun R ε hR hε hε1 hρR c => isWeightedRestricted_anchorSeries F al' hal ze' _ hρ0 hρ1 hze R ε hR hε hε1 hρR c
+  alT_in := fun R ε hR hε hε1 hρR c => isWeightedRestricted_anchorSeries F al' hal ze' _ hze R ε hR hε hε1 hρR c
   M00 := h00
 
 end

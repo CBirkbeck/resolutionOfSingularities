@@ -56,6 +56,7 @@ theorem toFinOne_mem_polynomialSubalgebra_adjoin (S₀ : Subalgebra k K) :
       · exact C_mem_polynomialSubalgebra hvS
   exact fun f hf => key hf
 
+omit hi in
 theorem toFinOne_var_mem_polynomialSubalgebra_top (b' : Fin s) : toFinOne τ' (v b') ∈ polynomialSubalgebra (⊤ : Subalgebra k K') (Fin 1) := by
   rw [toFinOne_var hv]
   split_ifs

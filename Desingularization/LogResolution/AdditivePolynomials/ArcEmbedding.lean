@@ -27,11 +27,11 @@ include hφ
 
 lemma lift_algebraMap_eq_C (c : k) : φ₀ ⟨_, algebraMap_mem_affinoidRing S c⟩ = PowerSeries.C (algebraMap k S.P c) := by
   obtain ⟨u, hu⟩ := exists_isGaussPointOver_ambientSubfield S
-  exact lift_eq_C_of_mem_perfect_subfield hφ S.le₂ (coefficientField_le_affinoidRing S) hu S.scal.1 S.le₁ _ (S.P₀_k c)
+  exact lift_eq_C_of_mem_perfect_subfield hφ (coefficientField_le_affinoidRing S) hu S.scal.1 S.le₁ _ (S.P₀_k c)
 
 lemma lift_scalar_eq_C : φ₀ ⟨_, scalar_mem_affinoidRing S⟩ = PowerSeries.C S.lam := by
   obtain ⟨u, hu⟩ := exists_isGaussPointOver_ambientSubfield S
-  exact lift_eq_C_of_mem_perfect_subfield hφ S.le₂ (coefficientField_le_affinoidRing S) hu S.scal.1 S.le₁ _ S.lam_mem.1
+  exact lift_eq_C_of_mem_perfect_subfield hφ (coefficientField_le_affinoidRing S) hu S.scal.1 S.le₁ _ S.lam_mem.1
 
 lemma norm_coeff_lt_norm_embedding (g : K) (hg : g ≠ 0) (m : ℕ) (hm : 0 < m) :
     ‖PowerSeries.coeff m (φ₀ (codRestrictEmbedding S g))‖ < ‖S.η g‖ := by

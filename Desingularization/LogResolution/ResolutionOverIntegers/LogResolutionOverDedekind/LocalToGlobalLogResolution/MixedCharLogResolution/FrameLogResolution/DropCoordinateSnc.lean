@@ -48,6 +48,7 @@ end
 section
 variable {k K : Type u} [CommRing k] [IsNoetherianRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem isSncAt_of_radicalIn_eq_dropCoordinate {π : IdealSheaf k K} {R : Subalgebra k K} (hpt : IsChartPoint R) {πR : Set K} (C : LogCoordinates R πR)
     (hS : IsPositiveOrthant C) (j : Fin C.r) (hrad : radicalIn R (π R) = radicalIn R {∏ i, dropCoordinate C.boundaryEquation j i}) : IsSncAt π R := by
   have hxR : ∀ i, C.boundaryEquation i ∈ R := MonomialDegreeIdeal.boundaryEquation_mem C hS

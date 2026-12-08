@@ -55,7 +55,7 @@ omit [DecidableEq G] hp in
 theorem algebraMap_mem_definingIdealIterated (M : ℕ) {x : QuotientPowGroupAlgebra C G M} (hx : x ∈ definingIdealGroupAlgebra C G M) : algebraMap (QuotientPowGroupAlgebra C G M) (IteratedGroupAlgebra C G M) x ∈ definingIdealIterated C G M := by
   rw [← map_definingIdealGroupAlgebra_eq_definingIdealIterated]; exact Ideal.mem_map_of_mem _ hx
 
-omit [DecidableEq G] in
+omit [DecidableEq G] hp in
 theorem single_mem_definingIdealIterated (M : ℕ) (l : G) {x : QuotientPowGroupAlgebra C G M} (hx : x ∈ definingIdealGroupAlgebra C G M) : (single l x : IteratedGroupAlgebra C G M) ∈ definingIdealIterated C G M := by
   have : (single l x : IteratedGroupAlgebra C G M) = algebraMap (QuotientPowGroupAlgebra C G M) (IteratedGroupAlgebra C G M) x * single l 1 := by
     rw [AddMonoidAlgebra.coe_algebraMap, Function.comp_apply, single_mul_single, zero_add, mul_one]; rfl

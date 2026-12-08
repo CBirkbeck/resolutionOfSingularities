@@ -54,11 +54,11 @@ theorem natCast_mem_chartIdeal (M : ℕ) : (p : QuotientPow C M) ∈ chartIdeal 
   rw [chartIdeal]
   simpa using this
 
-omit [DecidableEq G] in
+omit [DecidableEq G] hp in
 theorem formalEtaleTarget_chartIdealGroupAlgebra (M : ℕ) : FormalEtaleTarget p (chartIdealGroupAlgebra C G M) (definingIdealGroupAlgebra C G M) :=
   formalEtaleTarget_map_of_pow_eq_bot p (chartIdeal C M) (definingIdeal C M) M ((completionIdeal_fg C).map _) (chartIdeal_pow_eq_bot C M) (natCast_mem_chartIdeal C M) (definingIdeal_le_chartIdeal C M)
 
-omit [DecidableEq G] in
+omit [DecidableEq G] hp in
 theorem definingIdealGroupAlgebra_le_chartIdealGroupAlgebra (M : ℕ) : definingIdealGroupAlgebra C G M ≤ chartIdealGroupAlgebra C G M := Ideal.map_mono (definingIdeal_le_chartIdeal C M)
 
 omit hp in
@@ -165,6 +165,7 @@ def toGroupAlgebraQuotient (M : ℕ) : S →+* QuotientPowGroupAlgebra C G M ⧸
     (RingHom.quotientKerEquivOfSurjective (toQuotientMonomialPow_surjective E M)).symm.toRingHom).comp
     ((Ideal.Quotient.mk _).comp (Ideal.Quotient.mk _))
 
+omit hp in
 theorem toGroupAlgebraQuotient_eq_coactionQuotient (M : ℕ) (r : R) (s : S) (hs : Ideal.Quotient.mk _ (Ideal.Quotient.mk _ s) = toQuotientMonomialPow C E M r) :
     toGroupAlgebraQuotient E G 𝒜 hπ M s = coactionQuotient E G 𝒜 M r := by
   simp only [toGroupAlgebraQuotient, RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom, hs]
@@ -179,6 +180,7 @@ theorem toGroupAlgebraQuotient_of_homogeneous (M : ℕ) {l : G} {a : R} (ha : a 
   have : toQuotientMonomialPow C E M a = Ideal.Quotient.mk _ (Ideal.Quotient.mk _ s) := by simp only [toQuotientMonomialPow, RingHom.comp_apply, hs]
   rw [this, groupAlgebraLift_single_mk]
 
+omit hp in
 theorem toGroupAlgebraQuotient_definingEquation (M : ℕ) : toGroupAlgebraQuotient E G 𝒜 hπ M (C.definingEquation p) = 0 := by
   simp only [toGroupAlgebraQuotient, RingHom.comp_apply]
   rw [Ideal.Quotient.eq_zero_iff_mem.2 (Ideal.mem_span_singleton_self _), map_zero, map_zero, map_zero]

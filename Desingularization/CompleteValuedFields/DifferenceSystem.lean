@@ -71,7 +71,7 @@ lemma formalPartialDeriv_differenceSystem (π : G.E) (i m : Fin j) :
   rw [formalPartialDeriv_eq_pderiv, differenceSystem, pderiv_rescale, map_sub, pderiv_C, sub_zero,
     pderiv_taylor_eq_taylor_firstHasseDeriv G.constantCoeff_taylor (u := fun m => G.ψ (G.u m)) G.taylor_coordinate G.opb]
 
-omit [IsUltrametricDist Q] [CompleteSpace Q] [IsUltrametricDist P] [PerfectRing P p] in
+omit [IsUltrametricDist Q] [CompleteSpace Q] [IsUltrametricDist P] [PerfectRing P p] hS in
 lemma evalTsum_map_formalPartialDeriv_differenceSystem (π : G.E) {z : Fin j → Q} (i m : Fin j) :
     evalTsum z (map S (formalPartialDeriv m (differenceSystem G β π i))) =
       S π * evalTsum (fun m => S π * z m) (map S (G.taylor (firstHasseDeriv G.taylor m (G.ψ (β i))))) := by
@@ -115,7 +115,7 @@ lemma zeros_differenceSystem_finite_and_isSeparable (hFZ : FiniteSeparableCommon
       ext i m
       rw [Matrix.smul_apply, RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.of_apply,
         Matrix.of_apply, smul_eq_mul, taylorPointHom_apply]
-      exact evalTsum_map_formalPartialDeriv_differenceSystem β hS π i m
+      exact evalTsum_map_formalPartialDeriv_differenceSystem β π i m
     rw [e1, Matrix.det_smul, ← RingHom.map_det, Fintype.card_fin, norm_mul, norm_pow, hS]
     refine mul_le_mul_of_nonneg_left ?_ (by positivity)
     have h1 := norm_taylorPointHom_sub_le G.norm_coeff_taylor_le hS hz G.constantCoeff_taylor hπ0.le hπ1.le hzρ δ

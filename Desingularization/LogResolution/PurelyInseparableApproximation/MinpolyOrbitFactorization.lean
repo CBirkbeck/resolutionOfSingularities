@@ -32,7 +32,7 @@ lemma exists_minpolyOrbitProd_coeff_pow_mem (i : ℕ) :
     ∃ e : ℕ, (((minpolyOrbitProd hG hPc hle y (K' := K')).coeff i : Pc) : H) ^ p ^ e ∈ Kc := by
   set z := (minpolyOrbitProd hG hPc hle y (K' := K')).coeff i
   have happ := exists_mem_purelyInseparableClosure_dist_lt_of_forall_eq (p := p) hU hmaxi hK'P hsph hcard1 hcard2 hG hKc hPc z
-    (minpolyOrbitProd_coeff_mem_integralTateSubring hG hK'P hKc hPc hle y hy fc hfc i)
+    (minpolyOrbitProd_coeff_mem_integralTateSubring hG hPc hle y fc hfc i)
     (fun τ hτ => closureExtensionEquiv_coeff_minpolyOrbitProd hG hK'P hKc hPc hle y hy fc hfc τ hτ i)
   let _ : Algebra Kc Pc := (Subfield.inclusion hle).toAlgebra
   have hint : IsIntegral Kc z :=

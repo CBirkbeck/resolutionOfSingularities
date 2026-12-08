@@ -12,6 +12,7 @@ variable {p : ℕ} [hp : Fact p.Prime] {n : ℕ} {S : Type u} [CommRing S] {C : 
 
 namespace MonomialUniformizer
 
+omit hp in
 theorem exists_isPrime_completionIdeal_le_mem_iff_not_isUnitIn {A R : Subalgebra k K} {x : A} (fc : ChartOfAffine C A (Ideal.span {x}))
     (hx : fc.ι x = Ideal.Quotient.mk _ C.monomial) (hR : R ∈ spec A) (hu : ¬ IsUnitIn R (x : K)) :
     ∃ z : Ideal S, z.IsPrime ∧ C.completionIdeal ≤ z ∧ ∀ (a : A) (s : S), Ideal.Quotient.mk _ s = fc.ι a → (s ∈ z ↔ ¬ IsUnitIn R (a : K)) := by

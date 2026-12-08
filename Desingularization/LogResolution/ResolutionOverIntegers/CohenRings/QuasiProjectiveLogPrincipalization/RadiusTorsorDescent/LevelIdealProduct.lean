@@ -69,7 +69,7 @@ variable [FaithfulSMul k D.K₂] {S : Subalgebra k D.K₂} (hS : ∃ R₀ ∈ D.
   (hg : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.CubeTorsorLogResolution.boundaryIdeal D S = spanIn S {g})
 include hS hg
 
-omit [IsLocalRing k] [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] in
+omit [IsLocalRing k] [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] [IsDomain k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.LogBlowupTube.HomogeneousCoherentIdeals.levelIdealProduct_eq_spanIn : levelIdealProduct D S = spanIn S ({cubeVariableImage D ^ 16, g ^ 6} * {cubeVariableImage D ^ 16, g ^ 10} * {cubeVariableImage D ^ 32, g ^ 16}) :=
   Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.LogBlowupTube.HomogeneousCoherentIdeals.idealMul_idealMul_apply_eq_spanIn_mul
     (levelIdeal_apply_eq_spanIn_pair (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.LambdaIdeal.lambdaIdeal_eq_spanIn_torsorMu D hS) hg 6)

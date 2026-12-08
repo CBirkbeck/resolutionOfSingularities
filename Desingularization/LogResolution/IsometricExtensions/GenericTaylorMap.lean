@@ -78,6 +78,7 @@ lemma genericTaylorMap_rename (hac : IsAlgClosed P) (h : L) (β : Desingularizat
 variable (hξ : ∀ x, ‖ξ x‖ = ‖x‖)
 include hξ
 
+omit [IsUltrametricDist P] in
 lemma norm_coeff_genericTaylorMap_le (hac : IsAlgClosed P) (h : L) (K : Fin n →₀ ℕ) :
     ‖coeff K (genericTaylorMap hj G η Φ hctr ξ hξk hac h)‖ ≤ ‖η h‖ := by
   rw [coeff_genericTaylorMap, hξ]
@@ -85,6 +86,7 @@ lemma norm_coeff_genericTaylorMap_le (hac : IsAlgClosed P) (h : L) (K : Fin n �
   rw [G.iso]
   exact supNorm_fiberCoeff_le hj (norm_nonneg _) (hctr.contr h) _
 
+omit [IsUltrametricDist P] in
 lemma norm_constantCoeff_genericTaylorMap (hac : IsAlgClosed P) (h : L) :
     ‖constantCoeff (genericTaylorMap hj G η Φ hctr ξ hξk hac h)‖ = ‖η h‖ := by
   rw [← coeff_zero_eq_constantCoeff_apply, coeff_genericTaylorMap, hξ, baseExponent_zero, coeff_zero_eq_constantCoeff_apply,

@@ -49,11 +49,12 @@ lemma norm_coeff_hasseDerivAlong_le_normalizingConstant_pow (l : ℕ) (f : Desin
     ‖coeff I (hasseDerivAlong T i (p ^ (N₀ + l)) f)‖ ≤ ‖L.κ ^ p ^ l‖ := by
   rw [norm_pow]; exact hst l f hf I
 
-omit [IsUltrametricDist P] [Infinite P] in
+omit [IsUltrametricDist P] [Infinite P] H hst in
 lemma normalizedIterDeriv_distinguished_coord_pow (l : ℕ) : normalizedIterDeriv T i p (N₀ + l) (L.κ ^ p ^ l) (L.e L.m₀ ^ p ^ l) = 1 := by
   rw [normalizedIterDeriv_apply, hasseDerivAlong_distinguished_coord_pow i N₀ L, smul_eq_C_mul, ← map_mul, inv_mul_cancel₀ (normalizingConstant_pow_ne_zero i N₀ L l),
     map_one]
 
+omit hst in
 lemma mem_integralLevelSubring_succ_of_normalizedIterDeriv_eq_zero (l : ℕ) (x : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (hx : x ∈ integralLevelSubring T i p (N₀ + l))
     (hd : normalizedIterDeriv T i p (N₀ + l) (L.κ ^ p ^ l) x = 0) : x ∈ integralLevelSubring T i p (N₀ + (l + 1)) := by
   refine ⟨hx.1, ?_⟩
@@ -62,7 +63,7 @@ lemma mem_integralLevelSubring_succ_of_normalizedIterDeriv_eq_zero (l : ℕ) (x 
   rw [normalizedIterDeriv_apply] at hd
   exact (smul_eq_zero.1 hd).resolve_left (inv_ne_zero (normalizingConstant_pow_ne_zero i N₀ L l))
 
-omit [CharP P p] [Infinite P] hst in
+omit [CharP P p] [Infinite P] hst H in
 lemma normalizedIterDeriv_eq_zero_of_mem_succ (l : ℕ) (x : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (hx : x ∈ integralLevelSubring T i p (N₀ + (l + 1))) :
     normalizedIterDeriv T i p (N₀ + l) (L.κ ^ p ^ l) x = 0 := by
   rw [normalizedIterDeriv_apply, ← add_assoc] at *
@@ -84,11 +85,11 @@ theorem eq_zero_of_forall_level_of_eq_distinguished_coord_mul (F s : Desingulari
     | succ l ih =>
       obtain ⟨s', hs', hF'⟩ := ih
       have hd : normalizedIterDeriv T i p (N₀ + l) (L.κ ^ p ^ l) (L.e L.m₀ ^ p ^ l * s') = 0 := by
-        rw [← hF']; exact normalizedIterDeriv_eq_zero_of_mem_succ H i N₀ L l F (hF (l + 1))
+        rw [← hF']; exact normalizedIterDeriv_eq_zero_of_mem_succ i N₀ L l F (hF (l + 1))
       obtain ⟨x', hx', hdx', heq⟩ := exists_mul_eq_pow_mul_of_deriv_mul_eq_zero (integralLevelSubring T i p (N₀ + l)) (normalizedIterDeriv T i p (N₀ + l) (L.κ ^ p ^ l))
         (normalizedIterDeriv_mem_integralLevelSubring _ _ H.isTaylor H.uniq (norm_coeff_hasseDerivAlong_le_normalizingConstant_pow i N₀ L hst l)) (fun x hx y hy => normalizedIterDeriv_mul _ _ H.isTaylor x y hx hy)
-        (fun x _ => normalizedIterDeriv_iterate_p_eq_zero _ _ H.isTaylor H.uniq x) _ (distinguished_coord_pow_mem_integralLevelSubring i N₀ L l) (normalizedIterDeriv_distinguished_coord_pow H i N₀ L hst l) s' hs' hd
-      refine ⟨x', mem_integralLevelSubring_succ_of_normalizedIterDeriv_eq_zero H i N₀ L hst l x' hx' hdx', ?_⟩
+        (fun x _ => normalizedIterDeriv_iterate_p_eq_zero _ _ H.isTaylor H.uniq x) _ (distinguished_coord_pow_mem_integralLevelSubring i N₀ L l) (normalizedIterDeriv_distinguished_coord_pow i N₀ L l) s' hs' hd
+      refine ⟨x', mem_integralLevelSubring_succ_of_normalizedIterDeriv_eq_zero H i N₀ L l x' hx' hdx', ?_⟩
       rw [hF', heq, ← pow_mul, ← pow_succ]
   ext I
   obtain ⟨s', -, hF'⟩ := key (I.degree + 1)

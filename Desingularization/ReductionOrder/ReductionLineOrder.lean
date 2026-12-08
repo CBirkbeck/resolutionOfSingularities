@@ -75,7 +75,7 @@ theorem min_reductionLineOrder_le_add {f h : PolydiscSeries j P} (hf : Desingula
   rw [reductionOrder_eq_of_isCloseCoeffwise (lineRestriction_add hq hU0 hU hr hc hqk hf hh)]
   exact reductionOrder_add _ _
 
-omit [CharP P p] in
+omit [CharP P p] hU in
 theorem reductionLineOrder_eq_zero_iff {f : PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs f) : reductionLineOrder w U q c f = 0 ↔ ‖constantCoeff f‖ = 1 := by
   unfold reductionLineOrder
   rw [reductionOrder_eq_zero_iff, one_le_norm_constantCoeff_lineRestriction_iff hq hU0 hr hc (one_le_q hqk) hf]

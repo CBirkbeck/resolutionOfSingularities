@@ -83,7 +83,7 @@ theorem jacobian_taylor_eq_taylor_det [CharP P p] (hu : SpansOverPthPowers p u) 
   simp only [Matrix.of_apply, RingHom.mapMatrix_apply, Matrix.map_apply]
   exact formalPartialDeriv_taylor (p := p) K' u tay' hu h5 hc hu' b (xs a)
 
-omit [IsUltrametricDist P] in
+omit [IsUltrametricDist P] hp in
 theorem hasConstantNorm_jacobian_of_constantCoeff_ne_zero [CharP P p] (hu : SpansOverPthPowers p u) (h5 : ∀ x I, coeff I (tay' x) ∈ K')
     (hc : ∀ x, constantCoeff (tay' x) = x) (hu' : ∀ m, tay' (u m) = C (u m : P) + X m)
     (hle : ∀ x I, ‖coeff I (tay' x)‖ ≤ ‖(x : P)‖) (xs : Fin j → K')

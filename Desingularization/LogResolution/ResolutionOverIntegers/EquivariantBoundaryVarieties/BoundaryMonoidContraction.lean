@@ -17,6 +17,7 @@ variable {π : IdealSheaf k K} {R R' : Subalgebra k K} (C : LogCoordinates R (π
     ∀ f ∈ R', ∀ g ∈ R', f * g ∈ boundaryStratumIdeal R' C'.boundaryEquation {j} → f ∈ boundaryStratumIdeal R' C'.boundaryEquation {j} ∨ g ∈ boundaryStratumIdeal R' C'.boundaryEquation {j})
 include hs hs' hπR hπR' hπ' hle hloc hspan hnonU hp hp'
 
+omit hπR in
 theorem exists_eq_unit_mul_monomial_of_mem_boundaryMonoid : ∀ m ∈ boundaryMonoid π R', ∃ b : Fin C.r → ℕ, ∃ u, IsUnitIn R' u ∧ m = u * monomial C.boundaryEquation b := by
   choose σ v hv he using exists_boundaryEquation_eq_unit_mul C C' hs hs' hπR' hπ' hle hloc hspan hnonU hp hp'
   intro m hm
@@ -48,7 +49,7 @@ theorem contraction_eq_spanIn_boundaryMonoid
         (∀ a ∈ s, c a ∈ R) → f = ∑ a ∈ s, monomial C.boundaryEquation a * c a → ∀ a ∈ s, c a ∉ boundaryStratumIdeal R C.boundaryEquation Set.univ)
     {N : Set K} (hN : N = spanIn R' (N ∩ boundaryMonoid π R')) :
     {f | f ∈ R ∧ f ∈ N} = spanIn R ({f | f ∈ R ∧ f ∈ N} ∩ boundaryMonoid π R) := by
-  have hform := exists_eq_unit_mul_monomial_of_mem_boundaryMonoid C C' hs hs' hπR hπR' hπ' hle hloc hspan hnonU hp hp'
+  have hform := exists_eq_unit_mul_monomial_of_mem_boundaryMonoid C C' hs hs' hπR' hπ' hle hloc hspan hnonU hp hp'
   apply subset_antisymm
   · rintro f ⟨hfR, hfN⟩
     by_cases h0 : f = 0

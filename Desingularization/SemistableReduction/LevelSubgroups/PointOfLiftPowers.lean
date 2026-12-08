@@ -19,6 +19,7 @@ lemma pointOfLift_pow_sub (y : CC) (e : ℕ) :
     pointOfLift hφ u hu.1.le (y ^ p ^ e) - ((y ^ p ^ e : CC) : P) = (pointOfLift hφ u hu.1.le y - y) ^ p ^ e := by
   rw [map_pow, sub_pow_char_pow]; push_cast; rfl
 
+omit hCN in
 lemma eq_C_of_mem_of_forall_exists_pow_eq {P₀ : Subfield P} (hP₀ : ∀ x ∈ P₀, ∃ y ∈ P₀, y ^ p = x) (hle : P₀ ≤ K') (y : CC)
     (hy : (y : P) ∈ P₀) : φ₀ y = PowerSeries.C (y : P) := by
   obtain ⟨c, hc1, hc⟩ := hφ.2.2

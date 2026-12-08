@@ -410,7 +410,7 @@ theorem isField_substSeries_zero : IsField (substSeries F₁ hS 0) := by
     show (x : MvPowerSeries (Fin 0) Ω) * C c⁻¹ = 1
     rw [hC x, ← map_mul, mul_inv_cancel₀ hc, map_one]
 
-omit [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω] in
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω] hLin in
 theorem primeChainLengthLE_substSeries_zero : PrimeChainLengthLE (substSeries F₁ hS 0) 0 := primeChainLengthLE_zero_of_isField (isField_substSeries_zero hS)
 
 omit [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω] in
@@ -571,7 +571,7 @@ theorem primeChainLengthLE_substSeries (hC : ContainsConstantsAndVariables F₁)
     ∀ d, PrimeChainLengthLE (substSeries F₁ hS d) d := by
   intro d
   induction d with
-  | zero => exact primeChainLengthLE_substSeries_zero hS hLin
+  | zero => exact primeChainLengthLE_substSeries_zero hS
   | succ d ih =>
     refine primeChainLengthLE_succ fun f hf => ?_
     obtain ⟨ψ, hψ⟩ := exists_ringHom_finite_quotient_span_singleton hS hLin hC hDiv hPrep f hf
@@ -590,7 +590,7 @@ theorem mem_primeKerZeroLastVars {d i : ℕ} (hi : i ≤ d) (x : substSeries F�
     x ∈ (primeKerZeroLastVars hS d i hi).asIdeal ↔ killCompl (R := Ω) (Fin.castLEEmb hi) x.1 = 0 := by
   simp [primeKerZeroLastVars]
 
-omit [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω] in
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω] hLin in
 theorem primeKerZeroLastVars_succ_lt (hC : ContainsConstantsAndVariables F₁) {d i : ℕ} (hi : i < d) :
     primeKerZeroLastVars hS d (i + 1) hi < primeKerZeroLastVars hS d i hi.le := by
   classical
@@ -629,7 +629,7 @@ theorem exists_ltSeries_substSeries_length_eq (hC : ContainsConstantsAndVariable
   rw [Fin.strictMono_iff_lt_succ]
   intro j
   have h1 : d - (j.succ : ℕ) < d := by have := j.2; simp; omega
-  have := primeKerZeroLastVars_succ_lt hS hLin hC (d := d) (i := d - (j.succ : ℕ)) h1
+  have := primeKerZeroLastVars_succ_lt hS hC (d := d) (i := d - (j.succ : ℕ)) h1
   convert this using 2
   have := j.2
   simp
@@ -655,7 +655,7 @@ theorem hasDimension_unique (hC : ContainsConstantsAndVariables F₁) (hDiv : We
     omega
   exact le_antisymm (key2 _ _ h2 h1) (key2 _ _ h1 h2)
 
-omit [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω] in
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω] hLin in
 theorem eq_bot_of_isPrime_substSeries_zero (q : Ideal (substSeries F₁ hS 0)) (hq : q.IsPrime) : q = ⊥ := by
   by_contra hq0
   obtain ⟨x, hx, hx0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hq0
@@ -677,7 +677,7 @@ theorem exists_hasDimension_of_isPrime (hC : ContainsConstantsAndVariables F₁)
   induction a with
   | zero =>
     intro q hq
-    exact ⟨0, hbot 0 q (eq_bot_of_isPrime_substSeries_zero hS hLin q hq)⟩
+    exact ⟨0, hbot 0 q (eq_bot_of_isPrime_substSeries_zero hS q hq)⟩
   | succ a ih =>
     intro q hq
     by_cases hq0 : q = ⊥

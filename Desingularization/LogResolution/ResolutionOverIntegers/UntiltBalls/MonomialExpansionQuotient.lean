@@ -23,7 +23,7 @@ variable {L : Type*} [CommRing L] [IsRegularLocalRing L] (F : L) {k : ℕ} (y : 
     (fun j => (maximalIdeal L).toCotangent ⟨(Fin.cases F y : Fin (k + 1) → L) j, hf j⟩))
 include hf hli
 
-omit hf hli in
+omit hf hli [IsRegularLocalRing L] in
 theorem mk_mem_monomialDegreeIdeal_iff_mem_span (S' : Finset (Fin k)) (g : L) :
     Ideal.Quotient.mk (Ideal.span {F}) g ∈ monomialDegreeIdeal (fun i => Ideal.Quotient.mk (Ideal.span {F}) (y i)) S' 1 ↔
       g ∈ Ideal.span ((Fin.cases F y : Fin (k + 1) → L) '' (insert 0 (Fin.succ '' (S' : Set (Fin k))))) := by

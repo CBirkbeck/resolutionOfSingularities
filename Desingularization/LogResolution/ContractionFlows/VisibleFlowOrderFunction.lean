@@ -43,7 +43,7 @@ theorem existsOrderFunctionOfVisibleFlow_of_perfectBaseField {k : Type u} [Field
   have hUi : ∀ m, Desingularization.NilpotentDerivations.OrderIdeals.HasIntegralCoeffs (U m) := fun m => (hU m).2
   have hqk : p ^ (e + d) = p ^ (e + d) := rfl
   refine ⟨Desingularization.NilpotentDerivations.OrderIdeals.reductionLineOrder w U (p ^ (e + d)) c, fun f g hf hg => ⟨Desingularization.NilpotentDerivations.OrderIdeals.reductionLineOrder_mul hq hU0 hUi hr hc1 hf hg,
-    Desingularization.NilpotentDerivations.OrderIdeals.min_reductionLineOrder_le_add hq hU0 hUi hr hc1 hqk hf hg⟩, fun f hf => Desingularization.NilpotentDerivations.OrderIdeals.reductionLineOrder_eq_zero_iff hq hU0 hUi hr hc1 hqk hf,
+    Desingularization.NilpotentDerivations.OrderIdeals.min_reductionLineOrder_le_add hq hU0 hUi hr hc1 hqk hf hg⟩, fun f hf => Desingularization.NilpotentDerivations.OrderIdeals.reductionLineOrder_eq_zero_iff hq hU0 hr hc1 hqk hf,
     fun f hf hs => Desingularization.NilpotentDerivations.OrderIdeals.reductionLineOrder_eq_top_of_forall_norm_coeff_lt_one hq hU0 hUi hr hc1 hqk hf hs, ?_, Desingularization.NilpotentDerivations.OrderIdeals.exists_reductionLineOrder_X_ne_top hq hU0 hUi hr hc1 hqk hUn⟩
   intro N f hf hk m hm
   have hkN := isKilledByHasseDerivatives_subst_relNorm hQ i hT.1 hTb hT'b hcomp (Desingularization.NilpotentDerivations.OrderIdeals.hasBoundedCoeffs_of_hasIntegralCoeffs hf) hk

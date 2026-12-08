@@ -49,11 +49,12 @@ lemma norm_coeff_hasseDerivAlong_le_normalizingConst_pow (l : ℕ) (f : Desingul
     ‖coeff I (hasseDerivAlong T i (p ^ (N₀ + l)) f)‖ ≤ ‖L.κ ^ p ^ l‖ := by
   rw [norm_pow]; exact hst l f hf I
 
-omit [IsUltrametricDist P] [Infinite P] in
+omit [IsUltrametricDist P] [Infinite P] H hst in
 lemma normalizedHasseDerivPrimePow_coord_pow_charPow (l : ℕ) : normalizedHasseDerivPrimePow T i p (N₀ + l) (L.κ ^ p ^ l) (L.e L.m₀ ^ p ^ l) = 1 := by
   rw [normalizedHasseDerivPrimePow_apply, hasseDerivAlong_coord_pow_charPow i N₀ L, smul_eq_C_mul, ← map_mul, inv_mul_cancel₀ (normalizingConst_pow_ne_zero i N₀ L l),
     map_one]
 
+omit hst in
 lemma mem_succ_of_normalizedHasseDerivPrimePow_eq_zero (l : ℕ) (x : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (hx : x ∈ integralOfLevelSubring T i p (N₀ + l))
     (hd : normalizedHasseDerivPrimePow T i p (N₀ + l) (L.κ ^ p ^ l) x = 0) : x ∈ integralOfLevelSubring T i p (N₀ + (l + 1)) := by
   refine ⟨hx.1, ?_⟩
@@ -62,7 +63,7 @@ lemma mem_succ_of_normalizedHasseDerivPrimePow_eq_zero (l : ℕ) (x : Desingular
   rw [normalizedHasseDerivPrimePow_apply] at hd
   exact (smul_eq_zero.1 hd).resolve_left (inv_ne_zero (normalizingConst_pow_ne_zero i N₀ L l))
 
-omit [CharP P p] [Infinite P] hst in
+omit [CharP P p] [Infinite P] hst H in
 lemma normalizedHasseDerivPrimePow_eq_zero_of_mem_succ (l : ℕ) (x : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (hx : x ∈ integralOfLevelSubring T i p (N₀ + (l + 1))) :
     normalizedHasseDerivPrimePow T i p (N₀ + l) (L.κ ^ p ^ l) x = 0 := by
   rw [normalizedHasseDerivPrimePow_apply, ← add_assoc] at *
@@ -84,11 +85,11 @@ theorem eq_zero_of_isIntegralOfLevel_forall_of_eq_coord_mul (F s : Desingulariza
     | succ l ih =>
       obtain ⟨s', hs', hF'⟩ := ih
       have hd : normalizedHasseDerivPrimePow T i p (N₀ + l) (L.κ ^ p ^ l) (L.e L.m₀ ^ p ^ l * s') = 0 := by
-        rw [← hF']; exact normalizedHasseDerivPrimePow_eq_zero_of_mem_succ H i N₀ L l F (hF (l + 1))
+        rw [← hF']; exact normalizedHasseDerivPrimePow_eq_zero_of_mem_succ i N₀ L l F (hF (l + 1))
       obtain ⟨x', hx', hdx', heq⟩ := exists_mul_eq_pow_mul_of_apply_mul_eq_zero (integralOfLevelSubring T i p (N₀ + l)) (normalizedHasseDerivPrimePow T i p (N₀ + l) (L.κ ^ p ^ l))
         (normalizedHasseDerivPrimePow_mem _ _ H.isTaylorMap H.uniq (norm_coeff_hasseDerivAlong_le_normalizingConst_pow i N₀ L hst l)) (fun x hx y hy => normalizedHasseDerivPrimePow_mul _ _ H.isTaylorMap x y hx hy)
-        (fun x _ => iterate_char_normalizedHasseDerivPrimePow_eq_zero _ _ H.isTaylorMap H.uniq x) _ (coord_pow_charPow_mem_integralOfLevelSubring i N₀ L l) (normalizedHasseDerivPrimePow_coord_pow_charPow H i N₀ L hst l) s' hs' hd
-      refine ⟨x', mem_succ_of_normalizedHasseDerivPrimePow_eq_zero H i N₀ L hst l x' hx' hdx', ?_⟩
+        (fun x _ => iterate_char_normalizedHasseDerivPrimePow_eq_zero _ _ H.isTaylorMap H.uniq x) _ (coord_pow_charPow_mem_integralOfLevelSubring i N₀ L l) (normalizedHasseDerivPrimePow_coord_pow_charPow i N₀ L l) s' hs' hd
+      refine ⟨x', mem_succ_of_normalizedHasseDerivPrimePow_eq_zero H i N₀ L l x' hx' hdx', ?_⟩
       rw [hF', heq, ← pow_mul, ← pow_succ]
   ext I
   obtain ⟨s', -, hF'⟩ := key (I.degree + 1)

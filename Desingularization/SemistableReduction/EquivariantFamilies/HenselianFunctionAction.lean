@@ -112,6 +112,7 @@ theorem norm_mul_le_one_of_norm_le_one {s : Desingularization.AbsorbingWords.Rea
   have h1 : ‖e‖ = 1 := by rcases he with rfl | rfl <;> simp
   rwa [norm_mul, h1, one_mul]
 
+omit H in
 theorem apply_mul_adjoined (P : (K ⊔ k⟮u⟯ : IntermediateField k (Desingularization.AbsorbingWords.RealHahnSeries κ)) →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ) :
     P ⟨e * u, mul_mem_sup_adjoin he⟩ = e * P ⟨u, mem_sup_adjoin u⟩ := by
   rcases he with rfl | rfl
@@ -139,7 +140,7 @@ theorem shiftAction_coordinates (l : Ch.CoordinateIndex) {P : (K ⊔ k⟮u⟯ : 
       P (coordinatesInInteger Ch u l).1 := rfl
   simp only [shiftedCoordinates, RingHom.map_add]
   split_ifs
-  · rw [map_mul, evalPoint_restrictPoint_C, evalPoint_restrictPoint_X, evalPoint_restrictPoint_C, toInteger_val, apply_mul_adjoined H he, e2]; ring
+  · rw [map_mul, evalPoint_restrictPoint_C, evalPoint_restrictPoint_X, evalPoint_restrictPoint_C, toInteger_val, apply_mul_adjoined he, e2]; ring
   · rw [map_zero, add_zero, add_zero, evalPoint_restrictPoint_C, e2]
 
 theorem ActsThroughHenselianFunction.coordinates (l : Ch.CoordinateIndex) : ActsThroughHenselianFunction Ch j r u e (Ch.coordinates l) := by

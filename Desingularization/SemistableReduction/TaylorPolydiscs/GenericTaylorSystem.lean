@@ -78,6 +78,7 @@ lemma genericTaylorSystem_of_eq_rename (hac : IsAlgClosed P) (h : L) (β : Desin
 variable (hξ : ∀ x, ‖ξ x‖ = ‖x‖)
 include hξ
 
+omit [IsUltrametricDist P] in
 lemma norm_coeff_genericTaylorSystem_le (hac : IsAlgClosed P) (h : L) (K : Fin n →₀ ℕ) :
     ‖coeff K (genericTaylorSystem hj G η Φ hctr ξ hξk hac h)‖ ≤ ‖η h‖ := by
   rw [coeff_genericTaylorSystem, hξ]
@@ -85,6 +86,7 @@ lemma norm_coeff_genericTaylorSystem_le (hac : IsAlgClosed P) (h : L) (K : Fin n
   rw [G.iso]
   exact supNorm_fiberCoeff_le hj (norm_nonneg _) (hctr.contr h) _
 
+omit [IsUltrametricDist P] in
 lemma norm_constantCoeff_genericTaylorSystem (hac : IsAlgClosed P) (h : L) :
     ‖constantCoeff (genericTaylorSystem hj G η Φ hctr ξ hξk hac h)‖ = ‖η h‖ := by
   rw [← coeff_zero_eq_constantCoeff_apply, coeff_genericTaylorSystem, hξ, baseExponent_zero, coeff_zero_eq_constantCoeff_apply,

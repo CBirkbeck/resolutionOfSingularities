@@ -81,7 +81,7 @@ theorem valuation_prod_pow_sub_prod_pow_le {V V' : γ ⊕ β → E} {B d : ℝ�
 variable (Dm : ℕ) (hdeg : ∀ j I, ∀ m ∈ (P j I).support, ∑ i ∈ m.support, m i ≤ Dm)
 include hdeg
 
-omit [Fintype γ] [DecidableEq γ] [Fintype J] in
+omit [Fintype γ] [DecidableEq γ] [Fintype J] [DecidableEq α] [DecidableEq β] in
 theorem valuation_aeval_expandedPolynomial_sub_le (h1 : ∀ c, w (alK c : E) ≤ 1) (h0 : ∀ i, w (c0 i : E) ≤ 1) {V V' : γ ⊕ β → E} {B d : ℝ≥0}
     (hB : 1 ≤ B) (hVX : ∀ i, w (V (Sum.inl i)) ≤ B) (hVU : ∀ k, w (V (Sum.inr k)) ≤ 1)
     (hVX' : ∀ i, w (V' (Sum.inl i)) ≤ B) (hVU' : ∀ k, w (V' (Sum.inr k)) ≤ 1) (hd : ∀ l, w (V l - V' l) ≤ d)

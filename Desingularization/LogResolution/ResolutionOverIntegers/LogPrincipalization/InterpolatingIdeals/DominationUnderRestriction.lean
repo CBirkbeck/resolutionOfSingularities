@@ -69,7 +69,7 @@ omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem algebraMap_mem_mapToExtensionField {A : Subalgebra k K} {a : K} (ha : a ∈ A) : algebraMap K K' a ∈ mapToExtensionField (K' := K') A :=
   Subalgebra.mem_map.2 ⟨a, ha, by rw [IsScalarTower.coe_toAlgHom']⟩
 
-omit [FaithfulSMul k K] in
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem exists_mem_dominates_comapBase_of_mem_prodAffineSpace {X : PointSpace k K} {l : ℕ} {v : Fin l → K'} {Rt : Subalgebra k K'} (h : Rt ∈ prodAffineSpace X v) :
     ∃ R ∈ X, Dominates (comapBase (K := K) Rt) R := by
   obtain ⟨A, -, hAX, P, hP, rfl⟩ := h

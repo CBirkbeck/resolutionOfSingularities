@@ -116,38 +116,38 @@ theorem isDominatedAt_powIdeal_iff {s : StableIdeal A} {a : IdealSheaf k A.K} (h
     A.IsDominatedAt s.1 (powIdeal a n) w.1 ↔ A.IsDominatedAt s.1 a w.1 :=
   (C.see.ops A s.1 a a (isAdmissibleIdeal_stableIdeal s) ha.1 ha.1 w.1 w.2.1).2.2.1 n hn
 
-omit [Desingularization.LogResolution.FFiniteCharPos k] in
+omit [Desingularization.LogResolution.FFiniteCharPos k] L in
 theorem dominatedLocus_subset_one (s : StableIdeal A) (J : StableRationalIdeal A) : dominatedLocus s J ⊆ dominatedLocus s (rationalIdealOne C) := fun w h =>
   (C.see.ops A s.1 A.oneIdeal A.oneIdeal (isAdmissibleIdeal_stableIdeal s) (isAdmissibleIdeal_stableRationalIdeal (rationalIdealOne C)) (isAdmissibleIdeal_stableRationalIdeal (rationalIdealOne C)) w.1 w.2.1).2.2.2.1.2 (isLogRegularAtCenter_of_mem_dominatedLocus C h)
 
-omit [Desingularization.LogResolution.FFiniteCharPos k] in
+omit [Desingularization.LogResolution.FFiniteCharPos k] L in
 theorem isLogRegularAtCenter_of_mem_dominatedLocus_one {s : StableIdeal A} {w : NormalizedTube A} (h : w ∈ dominatedLocus s (rationalIdealOne C)) : IsLogRegularAtCenter A.F s.1 w.1 := isLogRegularAtCenter_of_mem_dominatedLocus C h
 
 omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem dominatedLocus_one_subset_toRationalIdeal (s : StableIdeal A) : dominatedLocus s (rationalIdealOne C) ⊆ dominatedLocus s (toRationalIdeal s) := fun w h =>
-  ((C.see.ops A s.1 A.oneIdeal A.oneIdeal (isAdmissibleIdeal_stableIdeal s) (isAdmissibleIdeal_stableRationalIdeal (rationalIdealOne C)) (isAdmissibleIdeal_stableRationalIdeal (rationalIdealOne C)) w.1 w.2.1).2.2.2.2.2 (isLogRegularAtCenter_of_mem_dominatedLocus_one L C h)).1
+  ((C.see.ops A s.1 A.oneIdeal A.oneIdeal (isAdmissibleIdeal_stableIdeal s) (isAdmissibleIdeal_stableRationalIdeal (rationalIdealOne C)) (isAdmissibleIdeal_stableRationalIdeal (rationalIdealOne C)) w.1 w.2.1).2.2.2.2.2 (isLogRegularAtCenter_of_mem_dominatedLocus_one C h)).1
 
 omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem dominatedLocus_one_subset_boundary (s : StableIdeal A) : dominatedLocus s (rationalIdealOne C) ⊆ dominatedLocus s (rationalIdealBoundary C) := fun w h =>
-  ((C.see.ops A s.1 A.oneIdeal A.oneIdeal (isAdmissibleIdeal_stableIdeal s) (isAdmissibleIdeal_stableRationalIdeal (rationalIdealOne C)) (isAdmissibleIdeal_stableRationalIdeal (rationalIdealOne C)) w.1 w.2.1).2.2.2.2.2 (isLogRegularAtCenter_of_mem_dominatedLocus_one L C h)).2
+  ((C.see.ops A s.1 A.oneIdeal A.oneIdeal (isAdmissibleIdeal_stableIdeal s) (isAdmissibleIdeal_stableRationalIdeal (rationalIdealOne C)) (isAdmissibleIdeal_stableRationalIdeal (rationalIdealOne C)) w.1 w.2.1).2.2.2.2.2 (isLogRegularAtCenter_of_mem_dominatedLocus_one C h)).2
 
 omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem dominatedLocus_trans (t s : StableIdeal A) (J : StableRationalIdeal A) : dominatedLocus t (toRationalIdeal s) ∩ dominatedLocus s J ⊆ dominatedLocus t J := fun w h =>
   C.see.trans A t.1 s.1 J.1.1 t.2 s.2 J.2.1 w.1 w.2.1 h.1 h.2
 
-omit [Desingularization.LogResolution.FFiniteCharPos k] in
+omit [Desingularization.LogResolution.FFiniteCharPos k] L in
 theorem dominatedLocus_rationalIdealMul (s : StableIdeal A) (a b : StableRationalIdeal A) : dominatedLocus s (rationalIdealMul C a b) = dominatedLocus s a ∩ dominatedLocus s b := by
   ext w
   show A.IsDominatedAt s.1 (mulIdeal (powIdeal a.1.1 b.1.2) (powIdeal b.1.1 a.1.2)) w.1 ↔ A.IsDominatedAt s.1 a.1.1 w.1 ∧ A.IsDominatedAt s.1 b.1.1 w.1
   rw [(C.see.ops A s.1 _ _ (isAdmissibleIdeal_stableIdeal s) (isStable_powIdeal C a.2.1 _).1 (isStable_powIdeal C b.2.1 _).1 w.1 w.2.1).1,
     isDominatedAt_powIdeal_iff C a.2.1 b.2.2, isDominatedAt_powIdeal_iff C b.2.1 a.2.2]
 
-omit [Desingularization.LogResolution.FFiniteCharPos k] in
+omit [Desingularization.LogResolution.FFiniteCharPos k] L in
 theorem inter_dominatedLocus_subset_sup (s : StableIdeal A) (a b : StableRationalIdeal A) : dominatedLocus s a ∩ dominatedLocus s b ⊆ dominatedLocus s (rationalIdealSup C a b) := fun w h =>
   (C.see.ops A s.1 _ _ (isAdmissibleIdeal_stableIdeal s) (isStable_powIdeal C a.2.1 b.1.2).1 (isStable_powIdeal C b.2.1 a.1.2).1 w.1 w.2.1).2.1
     ((isDominatedAt_powIdeal_iff C a.2.1 b.2.2).2 h.1) ((isDominatedAt_powIdeal_iff C b.2.1 a.2.2).2 h.2)
 
-omit [Desingularization.LogResolution.FFiniteCharPos k] in
+omit [Desingularization.LogResolution.FFiniteCharPos k] L in
 theorem dominatedLocus_rationalIdealPow (s : StableIdeal A) (a : StableRationalIdeal A) (q : {q : ℚ // 0 < q}) : dominatedLocus s (rationalIdealPow C a q) = dominatedLocus s a := by
   ext w
   exact isDominatedAt_powIdeal_iff C a.2.1 (Int.lt_toNat.2 (Rat.num_pos.2 q.2))

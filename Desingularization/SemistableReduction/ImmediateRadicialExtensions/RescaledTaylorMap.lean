@@ -71,6 +71,7 @@ lemma norm_coeff_rescaledTaylorMap_le {v : Valuation K ℝ≥0} (hη : ∀ g, �
     _ ≤ ((c ^ (2 * I.degree) * v g : ℝ≥0) : ℝ) := by exact_mod_cast this
     _ = (c : ℝ) ^ (2 * I.degree) * v g := by push_cast; ring
 
+omit hT0 in
 include hT1 in
 lemma representsCoordinates_rescaledTaylorMap [IsUltrametricDist P] {v : Valuation K ℝ≥0} (hη : ∀ g, ‖η g‖ = v g)
     (hτ0 : ∀ i, τ i ≠ 0) : Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm.HasUnitCostCoordinatePresentation v (rescaledTaylorMap η T τ) := by

@@ -57,7 +57,7 @@ omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem dominatedLocus_one_subset_variable {S : Finset Variable} (s : StableIdeal (Y.A S)) (v : Variable) (hv : v ∈ S) :
     dominatedLocus s (rationalIdealOne C) ⊆ dominatedLocus s (variableRationalIdeal L Fm C Y v hv) := by
   intro w hw
-  have gd := isLogRegularAtCenter_of_mem_dominatedLocus_one L C hw
+  have gd := isLogRegularAtCenter_of_mem_dominatedLocus_one C hw
   obtain ⟨R, c, -⟩ := id gd
   obtain ⟨R₀, X⟩ := exists_hasUniqueCenter L.localResolutionHypotheses w.2.1
   refine C.cn.pr_see (Y.A S).pp (isAdmissibleIdeal_stableIdeal s) (isStable_principalIdeal_variable_and_mem_monomials Fm Y v hv).1.1 w.2.1 gd ⟨R, c, Y.μ v hv, ?_⟩
@@ -66,7 +66,7 @@ theorem dominatedLocus_one_subset_variable {S : Finset Variable} (s : StableIdea
   unfold spanIn
   rw [span_span_of_le (X.le_of_isCenterInBlowup c)]
 
-omit [Desingularization.LogResolution.FFiniteCharPos k] in
+omit [Desingularization.LogResolution.FFiniteCharPos k] L in
 theorem preimage_dominatedLocus_subset_pullback {S T : Finset Variable} (h : S ⊆ T) (s : StableIdeal (Y.A S)) (J : StableRationalIdeal (Y.A S)) :
     restrictPoint Fm Y h ⁻¹' dominatedLocus s J ⊆ dominatedLocus (pullbackStableIdeal Fm Y h s) (pullbackRationalIdeal Fm Y h J) := fun u hu =>
   (C.see.up _ _ _ _ _ _ (Y.cube h) s.1 J.1.1 (isAdmissibleIdeal_stableIdeal s) (isAdmissibleIdeal_stableRationalIdeal J) u.1 u.2.1 (restrictPoint Fm Y h u).1
@@ -108,18 +108,18 @@ noncomputable def toPointwiseCalculus (L : CommutativeAlgebraHypotheses k) (Fm :
   mod_ne _ := ⟨stableIdealOne C⟩
   idl := toRationalIdeal
   PS := dominatedLocus
-  ps_sub := dominatedLocus_subset_one L C
+  ps_sub := dominatedLocus_subset_one C
   ps_idl := dominatedLocus_one_subset_toRationalIdeal L C
   ps_pi := dominatedLocus_one_subset_boundary L C
   ps_mu s v hv := dominatedLocus_one_subset_variable L Fm C Y s v hv
   ps_trans := dominatedLocus_trans L C
-  ps_mul := dominatedLocus_rationalIdealMul L C
-  ps_sup := inter_dominatedLocus_subset_sup L C
-  ps_pow := dominatedLocus_rationalIdealPow L C
+  ps_mul := dominatedLocus_rationalIdealMul C
+  ps_sup := inter_dominatedLocus_subset_sup C
+  ps_pow := dominatedLocus_rationalIdealPow C
   ps_loc := mem_dominatedLocus_of_logNorm_eq L C
   up h := pullbackStableIdeal Fm Y h
   idl_up _ _ := rfl
-  ps_up h s J := preimage_dominatedLocus_subset_pullback L Fm C Y h s J
+  ps_up h s J := preimage_dominatedLocus_subset_pullback Fm C Y h s J
   Princ _ _ _ _ := False
   Ext _ _ _ _ _ := False
   Rho t W z := (Y.A _).HasBallRadius t.1 W.1 z.1

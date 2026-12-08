@@ -45,7 +45,7 @@ variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsU
 variable (hX : HasUnitCostCoordinatePresentation v Θ) (hp : 2 ≤ p) (hP : Desingularization.AbsorbingWords.SphericallyComplete P)
 include hX hp hP
 
-omit hp in
+omit hp [IsUltrametricDist P] in
 lemma exists_best_approx_monomialSpan (N : ℕ) (S : Finset (Fin n →₀ ℕ)) (x0 : MvPowerSeries (Fin n) P) :
     ∃ s₀ ∈ monomialSpan S, ∀ s ∈ monomialSpan S, truncTensorSeminorm v Θ p N (x0 - s₀) ≤ truncTensorSeminorm v Θ p N (x0 - s) :=
   exists_mem_forall_le_of_isSphericallyCompleteOn (isUltrametricSeminorm_truncTensorSeminorm hX N) _ (isSphericallyCompleteOn_span hP (isUltrametricSeminorm_truncTensorSeminorm hX N) _ _) x0

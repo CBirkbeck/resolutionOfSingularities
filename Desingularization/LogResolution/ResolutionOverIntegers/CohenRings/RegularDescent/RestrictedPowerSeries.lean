@@ -61,6 +61,7 @@ def restrictedPowerSeriesModP (N : ℕ) (S : Type*) [CommRing S] :
       (MvPolynomial.map (Ideal.Quotient.mk (Ideal.span {(p : S)}))) (map_quotientMk_eq_zero_of_mem_span_natCast (p := p)))
     (AdicCompletion.evalOneₐ (Ideal.span {((p : ℕ) : MvPolynomial (Fin N) S)})).toRingHom
 
+omit hp in
 theorem restrictedPowerSeriesModP_apply (x : RestrictedPowerSeries p N S) :
     restrictedPowerSeriesModP (p := p) N S x = Ideal.Quotient.lift (Ideal.span {((p : ℕ) : MvPolynomial (Fin N) S)})
       (MvPolynomial.map (Ideal.Quotient.mk (Ideal.span {(p : S)}))) (map_quotientMk_eq_zero_of_mem_span_natCast (p := p))

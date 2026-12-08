@@ -65,7 +65,7 @@ def coeffQuotient (M : ℕ) : QuotientPowGroupAlgebra C G M ⧸ definingIdealGro
     simp only [coeff_mapRingHom, coeff_zero, Finsupp.coe_zero, Pi.zero_apply]
     exact Ideal.Quotient.eq_zero_iff_mem.2 (coeff_mem_definingIdeal M hx k))
 
-omit [DecidableEq G] in
+omit [DecidableEq G] hp in
 theorem coeffQuotient_groupAlgebraLift (M : ℕ) (x : AddMonoidAlgebra (QuotientDefiningMonomialPow C M) G) : coeffQuotient C G M (groupAlgebraLift C G M x) = mapRingHom G (quotientToDefiningQuotient C M) x := by
   induction x using AddMonoidAlgebra.induction_linear with
   | zero => simp

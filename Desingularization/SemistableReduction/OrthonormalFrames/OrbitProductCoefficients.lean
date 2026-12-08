@@ -32,7 +32,7 @@ lemma exists_orbitProd_coeff_pow_mem (i : ℕ) :
     ∃ e : ℕ, (((orbitProd hG hPc hle y (K' := K')).coeff i : Pc) : H) ^ p ^ e ∈ Kc := by
   set z := (orbitProd hG hPc hle y (K' := K')).coeff i
   have happ := exists_mem_perfectClosureIn_norm_sub_lt_of_forall_eq (p := p) hU hmaxi hK'P hsph hcard1 hcard2 hG hKc hPc z
-    (orbitProd_coeff_mem_tateIntegralSubring hG hK'P hKc hPc hle y hy fc hfc i)
+    (orbitProd_coeff_mem_tateIntegralSubring hG hPc hle y fc hfc i)
     (fun τ hτ => closureRingEquiv_orbitProd_coeff hG hK'P hKc hPc hle y hy fc hfc τ hτ i)
   let _ : Algebra Kc Pc := (Subfield.inclusion hle).toAlgebra
   have hint : IsIntegral Kc z :=

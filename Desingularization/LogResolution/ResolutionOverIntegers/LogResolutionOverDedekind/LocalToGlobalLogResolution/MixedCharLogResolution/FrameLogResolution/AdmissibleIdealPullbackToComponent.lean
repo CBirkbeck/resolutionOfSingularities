@@ -71,6 +71,7 @@ theorem admissibleIdealPullbackToComponent_of_imagePointNormalOffBoundary (hN : 
     exact hw'.1.2
   · rw [hnorm a ha, hnorm b hb]; exact hw'.2
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] in
 theorem admissibleIdealPullbackToComponent : AdmissibleIdealPullbackToComponent.{u} p := admissibleIdealPullbackToComponent_of_imagePointNormalOffBoundary p (imagePointNormalOffBoundary p)
 
 end Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.BoundedMonomialCoordinates.NormalizedBlowupProperties

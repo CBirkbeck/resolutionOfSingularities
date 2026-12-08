@@ -54,7 +54,7 @@ variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [Field K'] [Alge
   [IsScalarTower k K K'] [FaithfulSMul k K] [FaithfulSMul k K']
 variable {mm : ℕ} {tt : Fin mm → k}
 
-omit [FaithfulSMul k K] in
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.DominatingPoints.exists_dominates_of_mem_radiusTorsorOfIdeals {j : ℕ} {G : TorusGrading k K j} {V : PointSpace k K} {N D : IdealSheaf k K} {r : ℕ} {T : K'}
     {R₁ : Subalgebra k K'} (h : R₁ ∈ radiusTorsorOfIdeals G V N D r T) : ∃ R ∈ V, Dominates (comapBase (K := K) R₁) R := by
   obtain ⟨A, m₁, m₂, hTorsorData, P, hP, rfl⟩ := h
@@ -63,7 +63,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
       (Algebra.subset_adjoin (Or.inl (Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.InterpolatingIdeals.RadiusTorsorConstruction.DominatingRestriction.algebraMap_mem_mapToExtensionField ha)))) P hP
   exact ⟨R, hTorsorData.2.2.1 hR, hd⟩
 
-omit [FaithfulSMul k K] in
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.DominatingPoints.exists_dominates_of_mem_cube {X : PointSpace k K} {π : IdealSheaf k K} {c₀ : ℕ} {μ : K'} {Rq : Subalgebra k K'}
     (h : Rq ∈ cube X π c₀ μ) : ∃ R ∈ X, Dominates (comapBase (K := K) Rq) R := by
   obtain ⟨Rt, hRt, hd⟩ := Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.InterpolatingIdeals.RadiusTorsorConstruction.DominatingRestriction.exists_dominates_of_mem_normalizedBlowup h.1

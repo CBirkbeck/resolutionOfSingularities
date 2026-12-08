@@ -27,8 +27,8 @@ lemma exists_eq_add_distinguished_coord_pow_mul (l : ℕ) (x : Desingularization
   obtain ⟨c, r, hc, hdc, hr, hx'⟩ := exists_eq_add_mul_of_deriv_eq_one (integralLevelSubring T i p (N₀ + l))
     (normalizedIterDeriv T i p (N₀ + l) (L.κ ^ p ^ l)) (normalizedIterDeriv_mem_integralLevelSubring _ _ H.isTaylor H.uniq (norm_coeff_hasseDerivAlong_le_normalizingConstant_pow i N₀ L hst l))
     (fun x hx y hy => normalizedIterDeriv_mul _ _ H.isTaylor x y hx hy) (fun x _ => normalizedIterDeriv_iterate_p_eq_zero _ _ H.isTaylor H.uniq x) _
-    (distinguished_coord_pow_mem_integralLevelSubring i N₀ L l) (normalizedIterDeriv_distinguished_coord_pow H i N₀ L hst l) x hx
-  exact ⟨c, r, mem_integralLevelSubring_succ_of_normalizedIterDeriv_eq_zero H i N₀ L hst l c hc hdc, hr, hx'⟩
+    (distinguished_coord_pow_mem_integralLevelSubring i N₀ L l) (normalizedIterDeriv_distinguished_coord_pow i N₀ L l) x hx
+  exact ⟨c, r, mem_integralLevelSubring_succ_of_normalizedIterDeriv_eq_zero H i N₀ L l c hc hdc, hr, hx'⟩
 
 theorem exists_add_distinguished_coord_mul_mem_forall_level (W : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (hW : W ∈ integralLevelSubring T i p (N₀ + 1)) :
     ∃ t : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P, t ∈ integralLevelSubring T i p N₀ ∧ ∀ l, W + L.e L.m₀ * t ∈ integralLevelSubring T i p (N₀ + l) := by

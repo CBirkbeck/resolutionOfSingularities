@@ -66,6 +66,7 @@ theorem comap_map_toQuotient : (q.map fch.ι).comap fch.ι = q := by
   rw [← RingHom.comap_ker, Ideal.mk_ker] at h
   exact h
 
+omit hp in
 theorem height_map_toQuotient [IsNoetherianRing A] : (q.map fch.ι).height = q.height := by
   let := fch.ι.toAlgebra
   have := flat_quotient_definingEquation fch hxι

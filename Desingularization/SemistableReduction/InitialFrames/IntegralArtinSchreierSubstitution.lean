@@ -115,11 +115,11 @@ omit [CharP P p] [IsUltrametricDist P] hp in
 lemma map_subringValHom_artinSchreierSubstSubring (a : Fin j) (π : P) (b : Fin j) : map (subringValHom O) (artinSchreierSubstSubring O p a π b) = artinSchreierSubstSeries p a π b := by
   unfold artinSchreierSubstSubring artinSchreierSubstSeries; split_ifs <;> simp [map_sub, map_pow, map_mul, map_X, map_C, subringValHom_apply, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.algebraMap_mvPowerSeries_eq_C]
 
-omit [CharP P p] in
+omit [CharP P p] [IsUltrametricDist P] hp in
 lemma coeffsMemSubring_artinSchreierSubstSeries (a : Fin j) (π : P) (b : Fin j) : CoeffsMemSubring O (artinSchreierSubstSeries p a π b) := fun I => by
   rw [← map_subringValHom_artinSchreierSubstSubring O, coeff_map, subringValHom_apply]; exact (coeff I (artinSchreierSubstSubring O p a π b)).2
 
-omit [CharP P p] in
+omit [CharP P p] [IsUltrametricDist P] hp in
 lemma mapEvaluation_artinSchreierSubstSeries {Q : Type u} [NormedField Q] (ξ : O →+* Q) (a : Fin j) (π : P) (b : Fin j) :
     mapEvaluation O ξ (artinSchreierSubstSeries p a π b) = UniversalPolydiscs.artinSchreierSubst p a (ξ (algebraMap P O π)) b := by
   rw [← map_subringValHom_artinSchreierSubstSubring O, mapEvaluation, liftCoeffs_map_subringValHom]

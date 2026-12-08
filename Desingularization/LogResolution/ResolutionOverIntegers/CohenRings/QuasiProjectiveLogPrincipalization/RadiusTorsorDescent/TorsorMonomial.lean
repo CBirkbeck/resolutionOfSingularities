@@ -142,7 +142,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     refine Submodule.subset_span ⟨R₀, hR₀, hd, Submodule.subset_span ⟨T.μ (i+1), ⟨Rc, hRc, hdc, ?_⟩, rfl⟩⟩
     exact mem_spanIn_singleton_self Rc _
 
-omit [IsLocalRing k] [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] in
+omit [IsLocalRing k] [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] [IsDomain k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.LambdaIdeal.lambdaIdeal_isCoherent_and_invariant [FaithfulSMul k D.K₂] {Y : PointSpace k D.K₂} (hY : ∀ R ∈ Y, ∃ R₀ ∈ D.X2.F.X, Dominates R R₀) :
     IsCoherentIdeal Y (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.CubeTorsorLogResolution.cubeVariableIdeal D) ∧ D.X2.F.G.IsHomogeneousIdeal Y (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.CubeTorsorLogResolution.cubeVariableIdeal D) := by
   have hμR : ∀ R ∈ Y, cubeVariableImage D ∈ R := fun R hR => by

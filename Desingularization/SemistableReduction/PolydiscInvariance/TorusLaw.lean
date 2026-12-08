@@ -63,6 +63,7 @@ theorem constantCoeff_toFinOne (hV : IsPureTranscendentalExtension i v) (f : K')
     rw [toFinOne_var hv]
     split_ifs <;> simp
 
+omit hi in
 theorem mapsToUnitMultiple_bot_toFinOne (a : Fin s) : MapsToUnitMultiple (⊥ : Subalgebra k K') (toFinOne τ') (v a) := by
   classical
   have ht := toFinOne_var hv a

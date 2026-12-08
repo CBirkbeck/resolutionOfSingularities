@@ -38,7 +38,7 @@ theorem exists_isVirtualCoordinates (hP : Desingularization.AbsorbingWords.Spher
   have hp2 : 2 ≤ p := (Fact.out : p.Prime).two_le
   obtain ⟨τ₀, T₀, hT0, hT1, hτ0, -, hTb⟩ := hch 2 (by norm_num)
   set Θ := rescaledTaylor η T₀ τ₀
-  have hX : Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm.HasUnitCostCoordinatePresentation v Θ := hasUnitCostCoordinatePresentation_rescaledTaylor hT0 hT1 hη hτ0
+  have hX : Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm.HasUnitCostCoordinatePresentation v Θ := hasUnitCostCoordinatePresentation_rescaledTaylor hT1 hη hτ0
   have hΘc : ∀ g, constantCoeff (Θ g) = η g := constantCoeff_rescaledTaylor hT0
   have hΘb : ∀ g I, ‖coeff I (Θ g)‖ ≤ (4 : ℝ) ^ I.degree * v g := fun g I => by
     have := norm_coeff_rescaledTaylor_le hη hTb g I; norm_num at this; exact this
