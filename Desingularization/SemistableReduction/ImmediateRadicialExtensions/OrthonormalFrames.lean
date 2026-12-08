@@ -184,7 +184,7 @@ theorem exists_hull_extension (k : Type u) [iF : Field k] [iA : Desingularizatio
 theorem exists_gauss_frame (k : Type u) [iF : Field k] [iA : Desingularization.PerfectBaseField k] (p : ℕ) [iP : Fact p.Prime] [iC : CharP k p] :
     @Desingularization.NonarchimedeanAnalysis.Polydisc.GaussFieldExists.{u} k iF p :=
   @Desingularization.SemistableReduction.AlgClosedValuedFields.SeparableLocus.exists_gaussField_taylorMap.{u} k iF iA p iP iC
-theorem exists_automorphism_extension (k : Type u) [iF : Field k] [iA : Desingularization.PerfectBaseField k] (p : ℕ) [iP : Fact p.Prime] [iC : CharP k p] :
+theorem exists_automorphism_extension (k : Type u) [iF : Field k] (p : ℕ) [iP : Fact p.Prime] [iC : CharP k p] :
     @Desingularization.SemistableReduction.UniversalPolydiscs.ExistsTowerFieldMap.{u} k iF p :=
   @Desingularization.SemistableReduction.UniversalPolydiscs.FlatLevelCriteria.existsTowerFieldMap.{u} k iF p iP iC
 theorem towerProperties (k : Type u) [Field k] [Desingularization.PerfectBaseField k] (p : ℕ) [iP : Fact p.Prime] [CharP k p] :
@@ -214,7 +214,7 @@ theorem fiberSystem_baseChange_volume (k : Type u) [iF : Field k] [Desingulariza
 theorem exists_pthRootChart (k : Type u) [iF : Field k] [iA : Desingularization.PerfectBaseField k] (p : ℕ) [iP : Fact p.Prime] [iC : CharP k p] :
     @Desingularization.SemistableReduction.AlgClosedValuedFields.ExistsPthRootChart.{u} k iF p :=
   @Desingularization.SemistableReduction.ArtinSchreierDiscs.existsPthRootChart.{u} k iF iA p iP iC
-theorem fiberSystem_homogeneous (k : Type u) [iF : Field k] [iA : Desingularization.PerfectBaseField k] (p : ℕ) [iP : Fact p.Prime] [iC : CharP k p] :
+theorem fiberSystem_homogeneous (k : Type u) [iF : Field k] (p : ℕ) [iP : Fact p.Prime] :
     @Desingularization.SemistableReduction.UniversalPolydiscs.UniversalPolydiscFiberIsHomogeneous.{u} k iF :=
   @Desingularization.SemistableReduction.UniversalPolydiscs.FlatLevelCriteria.fiberSystemHomogeneous.{u} k iF p iP
 theorem exists_radicialFiberExtension_of_pthRoot (k : Type u) [iF : Field k] [iA : Desingularization.PerfectBaseField k] (p : ℕ) [iP : Fact p.Prime] [iC : CharP k p] :
@@ -232,7 +232,7 @@ theorem exists_layerFieldData (k : Type u) [iF : Field k] [iA : Desingularizatio
 theorem existsUnique_taylorMap (k : Type u) [Field k] [Desingularization.PerfectBaseField k] (p : ℕ) [iP : Fact p.Prime] [CharP k p] :
     Desingularization.SemistableReduction.UniversalPolydiscs.ExistsUniqueTaylorMap.{u} p :=
   @Desingularization.SemistableReduction.UniversalPolydiscs.existsUniqueTaylorMap.{u} p iP
-theorem taylorPolydiscGeneric_isFiberSystem (k : Type u) [iF : Field k] [iA : Desingularization.PerfectBaseField k] (p : ℕ) [iP : Fact p.Prime] [iC : CharP k p] :
+theorem taylorPolydiscGeneric_isFiberSystem (k : Type u) [iF : Field k] (p : ℕ) [iP : Fact p.Prime] [iC : CharP k p] :
     @Desingularization.SemistableReduction.UniversalPolydiscs.GenericTaylorPolydiscIsFiber.{u} k iF p :=
   @Desingularization.SemistableReduction.UniversalPolydiscs.FlatLevelCriteria.taylorPolydiscGenericIsFiberSystem.{u} k iF p iP iC
 theorem isometry_extends (k : Type u) [Field k] [Desingularization.PerfectBaseField k] (p : ℕ) [Fact p.Prime] [CharP k p] :
@@ -439,7 +439,7 @@ theorem integral_inverse_function (k : Type u) [Field k] [Desingularization.Perf
 theorem finite_fiber_or_tower_levels (k : Type u) [iF : Field k] [iA : Desingularization.PerfectBaseField k] (p : ℕ) [iP : Fact p.Prime] [iC : CharP k p] :
     @Desingularization.SemistableReduction.UniversalPolydiscs.FiniteFiberOrClosedSubfieldTower.{u} k iF p :=
   @Desingularization.SemistableReduction.UniversalPolydiscs.finiteFiberOrTowerLevels_of_towerProperties.{u} k iF iA p iP iC (deck_of_break.{u} k p) (exists_tower_quotient.{u} k p) (quotient_homogeneous.{u} k p) (fibers_over_extensions.{u} k p) (towerProperties.{u} k p) (exists_automorphism_extension.{u} k p) (exists_intersection_lattice.{u} k p) (linearly_compact.{u} k p) (integral_inverse_function.{u} k p)
-theorem graph_points_finite_separated (k : Type u) [iF : Field k] [iA : Desingularization.PerfectBaseField k] (p : ℕ) [iP : Fact p.Prime] [iC : CharP k p] :
+theorem graph_points_finite_separated (k : Type u) [iF : Field k] (p : ℕ) [iP : Fact p.Prime] [iC : CharP k p] :
     @Desingularization.SemistableReduction.UniversalPolydiscs.GraphPointsFiniteSeparated.{u} k iF p :=
   @Desingularization.SemistableReduction.UniversalPolydiscs.FlatLevelCriteria.graphPointsFiniteSeparated.{u} k iF p iP iC
 theorem almostOrthonormal_pBasis_of_taylor_bound (k : Type u) [Field k] [Desingularization.PerfectBaseField k] (p : ℕ) [iP : Fact p.Prime] [CharP k p] :

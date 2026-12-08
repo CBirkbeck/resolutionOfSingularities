@@ -50,7 +50,7 @@ theorem gaussFieldExists (k : Type u) [iF : Field k] [iA : Desingularization.Per
     Desingularization.NonarchimedeanAnalysis.Polydisc.GaussFieldExists.{u} k p :=
   @Desingularization.LogResolution.AlgClosedValuedFields.LinearCompactness.gaussFieldExists_of_perfectBaseField.{u} k iF iA p iP iC
 
-theorem existsTowerFieldMap (k : Type u) [iF : Field k] [iA : Desingularization.PerfectBaseField k] (p : ℕ) [iP : Fact p.Prime] [iC : CharP k p] (_ : Desingularization.LogResolution.FFiniteRings.GroundFieldChange.PrimeFieldInstances.ValuationTrivialOnConstants.{u} k) :
+theorem existsTowerFieldMap (k : Type u) [iF : Field k] (p : ℕ) [iP : Fact p.Prime] [iC : CharP k p] (_ : Desingularization.LogResolution.FFiniteRings.GroundFieldChange.PrimeFieldInstances.ValuationTrivialOnConstants.{u} k) :
     Desingularization.LogResolution.FiberSystems.ExistsTowerFieldMap.{u} k p :=
   Desingularization.LogResolution.FiberSystems.FlatDescentAndHulls.existsTowerFieldMap k p
 
@@ -66,7 +66,7 @@ theorem fiberSystemBaseChangeAndVolume (k : Type u) [iF : Field k] [Desingulariz
     Desingularization.LogResolution.FiberSystems.FiberSystemBaseChangeAndVolume.{u} k p :=
   Desingularization.LogResolution.FiberSystems.fiberSystemBaseChangeAndVolume (k := k) (p := p)
 
-theorem fiberSystemHomogeneous (k : Type u) [iF : Field k] [iA : Desingularization.PerfectBaseField k] (p : ℕ) [iP : Fact p.Prime] [iC : CharP k p] (_ : Desingularization.LogResolution.FFiniteRings.GroundFieldChange.PrimeFieldInstances.ValuationTrivialOnConstants.{u} k) :
+theorem fiberSystemHomogeneous (k : Type u) [iF : Field k] (p : ℕ) [iP : Fact p.Prime] [iC : CharP k p] (_ : Desingularization.LogResolution.FFiniteRings.GroundFieldChange.PrimeFieldInstances.ValuationTrivialOnConstants.{u} k) :
     Desingularization.LogResolution.FiberSystems.FiberSystemHomogeneous.{u} k :=
   Desingularization.LogResolution.FiberSystems.FlatDescentAndHulls.fiberSystemHomogeneous k p
 
