@@ -401,7 +401,7 @@ theorem exists_toRingHom_monomial_eq_monomial_mul_unit {n : ℕ} {S S' : Type u}
   rw [Finset.prod_mul_distrib, h2]
 
 omit [Fact (Nat.Prime p)] in
-theorem eq_unit_mul_monomial_of_pow_mem_span {n : ℕ} {S S' R' : Type u} [CommRing S] [CommRing S'] [CommRing R'] [IsLocalRing R']
+theorem eq_unit_mul_monomial_of_pow_mem_span {n : ℕ} {S S' R' : Type u} [CommRing S] [CommRing S'] [CommRing R']
     [IsRegularLocalRing R'] (C : StrictLogChart p n S) (C' : StrictLogChart p n S') (L : LogLift p C C') (Del : S') (γ : Fin n → ℕ)
     (k : ℕ) (hγ : ∀ i, i ∉ C.xs → γ i = 0) (ι : S' →+* R') (Lz : Finset (Fin n))
     (hunit : ∀ l ∈ C'.xs, l ∉ Lz → IsUnit (ι (C'.coord l)))

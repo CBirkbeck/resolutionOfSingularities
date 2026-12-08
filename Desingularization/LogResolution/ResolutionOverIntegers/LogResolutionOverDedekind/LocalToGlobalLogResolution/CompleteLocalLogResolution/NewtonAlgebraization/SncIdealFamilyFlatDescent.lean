@@ -121,7 +121,7 @@ theorem isRegularLocalRing_of_isRegularParameterSystem {R : Type u} [CommRing R]
   have h2 := ncard_range_le z
   exact_mod_cast h1.trans h2
 
-theorem ne_zero_of_isRegularParameterSystem {R : Type u} [CommRing R] [IsLocalRing R] [IsNoetherianRing R] [IsRegularLocalRing R] {n : ℕ}
+theorem ne_zero_of_isRegularParameterSystem {R : Type u} [CommRing R] [IsRegularLocalRing R] {n : ℕ}
     {z : Fin n → R} (hz : Desingularization.LogResolution.CharZeroEmbeddedResolution.IsRegularParameterSystem R n z) (k : Fin n) : z k ≠ 0 := by
   intro h0
   have hfin : (Set.range z).Finite := Set.finite_range z
@@ -138,7 +138,7 @@ theorem ne_zero_of_isRegularParameterSystem {R : Type u} [CommRing R] [IsLocalRi
   have h4 : (maximalIdeal R).spanFinrank = n := by exact_mod_cast h3
   omega
 
-theorem prod_pow_ne_zero_of_isRegularParameterSystem {R : Type u} [CommRing R] [IsLocalRing R] [IsNoetherianRing R] [IsRegularLocalRing R] {n : ℕ}
+theorem prod_pow_ne_zero_of_isRegularParameterSystem {R : Type u} [CommRing R] [IsRegularLocalRing R] {n : ℕ}
     {z : Fin n → R} (hz : Desingularization.LogResolution.CharZeroEmbeddedResolution.IsRegularParameterSystem R n z) (e : Fin n → ℕ) : ∏ k, z k ^ e k ≠ 0 := by
   have : IsDomain R := Desingularization.RegularLocalRings.Normality.IsRegularLocalRing.isDomain R
   exact Finset.prod_ne_zero_iff.mpr fun k _ => pow_ne_zero _ (ne_zero_of_isRegularParameterSystem hz k)

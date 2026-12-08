@@ -50,7 +50,7 @@ theorem independentInCotangent_of_unit_mul_add_mul {A : Type u} [CommRing A] [Is
       exact Ideal.sub_mem _ h1 hS
     · exact hne i hi
 
-theorem independentInCotangent_of_isPartOfRegularSystemOfParameters {A : Type u} [CommRing A] [IsLocalRing A] [IsRegularLocalRing A] {m : ℕ}
+theorem independentInCotangent_of_isPartOfRegularSystemOfParameters {A : Type u} [CommRing A] [IsRegularLocalRing A] {m : ℕ}
     (z : Fin m → A) (h : IsPartOfRegularSystemOfParameters A z) : IndependentInCotangent z := by
   obtain ⟨n, t, ht⟩ := h
   have h1 := independentInCotangent_comp_injective _ (independentInCotangent_of_isRegularParameterSystem _ ht) (Fin.castAdd n) (Fin.castAdd_injective m n)

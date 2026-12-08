@@ -8,7 +8,7 @@ universe u
 namespace AmbientProjectiveLift
 open Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.ExistsClosedEmbeddingIntoAmbient Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PolydiscFrobeniusLift.AmbientProjectiveLift
 
-variable {Λ : Type u} [CommRing Λ] [IsDomain Λ] [IsRegularLocalRing Λ] {N : ℕ} {K : Type u} [Field K]
+variable {Λ : Type u} [CommRing Λ] [IsRegularLocalRing Λ] {N : ℕ} {K : Type u} [Field K]
   [Algebra Λ K] [FaithfulSMul Λ K] {s : Fin (N + 1) → K}
 
 omit [FaithfulSMul Λ K] in
