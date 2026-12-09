@@ -24,7 +24,7 @@ theorem isConnected_restrictScalars {L₀ : IntermediateField k κ} (fL₀ : (De
     · rintro ⟨σ, hσ, rfl⟩
       exact ⟨σ.restrictScalars k, Desingularization.AbsorbingWords.mem_fixingSubgroup_iff.2 fun a ha => Desingularization.AbsorbingWords.mem_fixingSubgroup_iff.1 hσ a ha, rfl⟩
     · rintro ⟨τ, hτ, rfl⟩
-      refine ⟨AlgEquiv.ofRingEquiv (f := τ.toRingEquiv) fun x => Desingularization.AbsorbingWords.mem_fixingSubgroup_iff.1 hτ x (hL₀A x.2),
+      refine ⟨AlgEquiv.ofCommutes τ.toRingEquiv fun x => Desingularization.AbsorbingWords.mem_fixingSubgroup_iff.1 hτ x (hL₀A x.2),
         Desingularization.AbsorbingWords.mem_fixingSubgroup_iff.2 fun a ha => Desingularization.AbsorbingWords.mem_fixingSubgroup_iff.1 hτ a ha, rfl⟩
   simp only [Desingularization.AbsorbingWords.typeRatioSubgroup, horb]
 

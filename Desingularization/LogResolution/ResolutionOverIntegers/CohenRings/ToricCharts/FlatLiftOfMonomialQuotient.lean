@@ -40,7 +40,7 @@ theorem isRegularLocalRing_closedFiber (hs : IsSharp Q) {n : ℕ} (z : Ideal (Mv
       (Localization.AtPrime z ⧸ aaT.map (algebraMap T (Localization.AtPrime z))) := by
     rw [← hsub]; infer_instance
   exact IsRegularLocalRing.of_ringEquiv
-    (IsLocalization.algEquiv z'.primeCompl (Localization.AtPrime z') _).toRingEquiv
+    (IsLocalization.ringEquivOfRingEquiv (Localization.AtPrime z') _ (RingEquiv.refl _) z'.primeCompl.map_id)
 
 end
 

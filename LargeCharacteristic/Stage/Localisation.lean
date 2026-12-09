@@ -352,7 +352,7 @@ private theorem pointCorr_comap (f : X ⟶ Spec (CommRingCat.of k)) (st : Stage 
     simp only [AffineStage.tauElem, Laurent.tau, Laurent.monomial, AddMonoidAlgebra.coeff_single,
       Finsupp.single_apply]
     split_ifs <;> first | rfl | exact map_zero _ | exact map_one _
-  refine ⟨AlgEquiv.ofRingEquiv (f := e.toRingEquiv) ?_, ?_⟩
+  refine ⟨AlgEquiv.ofCommutes (@AlgEquiv.toRingEquiv _ _ _ _ _ _ _ Algebra.toSMul Algebra.toSMul e) ?_, ?_⟩
   · intro c
     show e (algebraMap k (Localization.AtPrime (q'.comap φ)) c) = _
     rw [IsScalarTower.algebraMap_apply k (st.affine V).algebra (Localization.AtPrime (q'.comap φ)),

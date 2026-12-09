@@ -32,7 +32,7 @@ theorem free_kaehlerDifferential [IsDomain O] : Module.Free O Ω[O⁄k] := by
   have : IsScalarTower k (Localization.AtPrime p) O := IsScalarTower.of_algebraMap_eq fun c => by
     rw [IsScalarTower.algebraMap_apply k A O, IsScalarTower.algebraMap_apply k A (Localization.AtPrime p)]
     exact (e.commutes _).symm
-  let e' : Localization.AtPrime p ≃ₐ[Localization.AtPrime p] O := { e.toRingEquiv with commutes' := fun _ => rfl }
+  let e' : Localization.AtPrime p ≃ₐ[Localization.AtPrime p] O := AlgEquiv.ofCommutes e.toRingEquiv (fun _ => rfl)
   have : Algebra.FormallyEtale (Localization.AtPrime p) O := Algebra.FormallyEtale.of_equiv e'
   exact Module.Free.of_equiv (tensorKaehlerEquivOfFormallyEtale k (Localization.AtPrime p) O)
 

@@ -47,7 +47,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   have hr : IsRegularRing (projectiveChart (k := Λ) (homogeneousCoordinates Λ N) a) := IsRegularRing.of_ringEquiv (chartEquivMvPolynomial a).toRingEquiv
   have hl : IsRegularLocalRing (Localization.AtPrime p) := hr.isRegularLocalRing_localization p
   exact IsRegularLocalRing.of_ringEquiv (R := Localization.AtPrime p)
-    (IsLocalization.algEquiv p.primeCompl (Localization.AtPrime p) R).toRingEquiv
+    (IsLocalization.ringEquivOfRingEquiv (Localization.AtPrime p) R (RingEquiv.refl _) p.primeCompl.map_id)
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.ProjectiveSpaceCharts.isNormalVariety_projectiveClosure : IsNormalVariety (projectiveClosure (k := Λ) (homogeneousCoordinates Λ N)) := by
   have hB := chartAxioms_of_isNoetherianRing Λ

@@ -399,7 +399,7 @@ theorem normalization_sections {S X : Scheme.{u}} [IsLocallyNoetherian S] [IsRed
   let e : Γ(π.normalization, π.fromNormalization ⁻¹ᵁ U.1) ≃+*
       integralClosure Γ(S, U.1) Γ(X, π ⁻¹ᵁ U.1) :=
     (π.normalizationObjIso U.2).commRingCatIsoToRingEquiv
-  refine ⟨(AlgEquiv.ofRingEquiv (f := e) ?_).trans e₁⟩
+  refine ⟨(AlgEquiv.ofCommutes e ?_).trans e₁⟩
   intro x
   show (π.normalizationObjIso U.2).hom.hom ((π.fromNormalization.app U.1).hom x) = _
   rw [Scheme.Hom.fromNormalization_app π U.2]

@@ -114,7 +114,7 @@ theorem isNoetherianRing_localizationAt_integralClosureSubalgebra (M : Ideal (in
   letI iA : Algebra (integralClosureSubalgebra y E) (Desingularization.LogRegularModels.localizationAt (integralClosureSubalgebra y E) M) := (Subalgebra.inclusion hle).toRingHom.toAlgebra
   haveI := hlocA
   haveI : FiniteDimensional K (⊤ : IntermediateField K E) :=
-    IntermediateField.topEquiv.symm.toLinearEquiv.finiteDimensional
+    (IntermediateField.topEquiv (F := K) (E := E)).symm.toLinearEquiv.finiteDimensional
   have hfin := Algebra.integralClosureFiniteCharZero y K E ⊤
   haveI : IsNoetherianRing (Algebra.integralClosureIn y (⊤ : IntermediateField K E)) := IsNoetherianRing.of_finite y _
   let eqv : integralClosureSubalgebra y E ≃+* Algebra.integralClosureIn y (⊤ : IntermediateField K E) :=

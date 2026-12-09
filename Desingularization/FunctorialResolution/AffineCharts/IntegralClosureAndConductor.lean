@@ -144,7 +144,7 @@ theorem finite_integralClosure_of_ringEquiv (h2 : Desingularization.FunctorialRe
     Module.Finite R' (integralClosure R' (FractionRing R')) := by
   letI : Algebra k R' := (e.symm.toRingHom.comp (algebraMap k R)).toAlgebra
   have : IsReduced R' := isReduced_of_injective e e.injective
-  let e' : R ≃ₐ[k] R' := { e.symm with commutes' := fun r => rfl }
+  let e' : R ≃ₐ[k] R' := AlgEquiv.ofCommutes e.symm (fun r => rfl)
   have : Algebra.FiniteType k R' := Algebra.FiniteType.equiv inferInstance e'
   exact h2 k R'
 

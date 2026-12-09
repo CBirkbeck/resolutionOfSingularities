@@ -35,7 +35,7 @@ theorem residueField_algebraic_of_localIndEtale (P St R : Subalgebra k E) (hPS :
     haveI := hval
     haveI : IsLocalRing (Rα i) := by
       obtain ⟨E', _, _, -, q, _, ⟨e⟩⟩ := hess
-      exact IsLocalRing.of_surjective' e.toRingEquiv.toRingHom e.surjective
+      exact IsLocalRing.of_surjective' (@AlgEquiv.toRingEquiv _ _ _ _ _ _ _ Algebra.toSMul Algebra.toSMul e).toRingHom (@AlgEquiv.toRingEquiv _ _ _ _ _ _ _ Algebra.toSMul Algebra.toSMul e).surjective
     letI : CommRing (Rα i) := (Rα i).toCommRing
     letI aPα : Algebra P (Rα i) := (Rα i).algebra
     letI aαR : Algebra (Rα i) R := (Rα i).toAlgebra

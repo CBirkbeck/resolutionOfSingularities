@@ -28,37 +28,38 @@ theorem symm_mem_decompositionGroup (hσ : σ ∈ decompositionGroup K) : σ.sym
 
 noncomputable def restrictStable (σ : algClosureInCompletion K ≃ₐ[k] algClosureInCompletion K) (L : IntermediateField k Ω) (hle : L ≤ algClosureInCompletion K)
     (hs : ∀ a : algClosureInCompletion K, (a : Ω) ∈ L → ((σ a : algClosureInCompletion K) : Ω) ∈ L)
-    (hs' : ∀ a : algClosureInCompletion K, (a : Ω) ∈ L → ((σ.symm a : algClosureInCompletion K) : Ω) ∈ L) : L ≃ₐ[k] L where
-  toFun a := ⟨σ ⟨a, hle a.2⟩, hs _ a.2⟩
-  invFun a := ⟨σ.symm ⟨a, hle a.2⟩, hs' _ a.2⟩
-  left_inv a := by
-    apply Subtype.ext
-    show ((σ.symm ⟨((σ ⟨a, hle a.2⟩ : algClosureInCompletion K) : Ω), _⟩ : algClosureInCompletion K) : Ω) = a
-    rw [show (⟨((σ ⟨a, hle a.2⟩ : algClosureInCompletion K) : Ω), hle (hs _ a.2)⟩ : algClosureInCompletion K) = σ ⟨a, hle a.2⟩ from rfl,
-      σ.symm_apply_apply]
-  right_inv a := by
-    apply Subtype.ext
-    show ((σ ⟨((σ.symm ⟨a, hle a.2⟩ : algClosureInCompletion K) : Ω), _⟩ : algClosureInCompletion K) : Ω) = a
-    rw [show (⟨((σ.symm ⟨a, hle a.2⟩ : algClosureInCompletion K) : Ω), hle (hs' _ a.2)⟩ : algClosureInCompletion K) = σ.symm ⟨a, hle a.2⟩
-      from rfl, σ.apply_symm_apply]
-  map_mul' a b := by
-    apply Subtype.ext
-    show ((σ ⟨((a * b : L) : Ω), _⟩ : algClosureInCompletion K) : Ω) = ((σ ⟨a, _⟩ : algClosureInCompletion K) : Ω) * ((σ ⟨b, _⟩ : algClosureInCompletion K) : Ω)
-    rw [show (⟨((a * b : L) : Ω), hle (a * b).2⟩ : algClosureInCompletion K) = ⟨a, hle a.2⟩ * ⟨b, hle b.2⟩ from rfl,
-      map_mul]
-    rfl
-  map_add' a b := by
-    apply Subtype.ext
-    show ((σ ⟨((a + b : L) : Ω), _⟩ : algClosureInCompletion K) : Ω) = ((σ ⟨a, _⟩ : algClosureInCompletion K) : Ω) + ((σ ⟨b, _⟩ : algClosureInCompletion K) : Ω)
-    rw [show (⟨((a + b : L) : Ω), hle (a + b).2⟩ : algClosureInCompletion K) = ⟨a, hle a.2⟩ + ⟨b, hle b.2⟩ from rfl,
-      map_add]
-    rfl
-  commutes' r := by
-    apply Subtype.ext
-    show ((σ ⟨algebraMap k Ω r, _⟩ : algClosureInCompletion K) : Ω) = algebraMap k Ω r
-    rw [show (⟨algebraMap k Ω r, hle (L.algebraMap_mem r)⟩ : algClosureInCompletion K) = algebraMap k (algClosureInCompletion K) r from rfl,
-      AlgEquiv.commutes]
-    rfl
+    (hs' : ∀ a : algClosureInCompletion K, (a : Ω) ∈ L → ((σ.symm a : algClosureInCompletion K) : Ω) ∈ L) : L ≃ₐ[k] L :=
+  AlgEquiv.ofCommutes
+    { toFun a := ⟨σ ⟨a, hle a.2⟩, hs _ a.2⟩
+      invFun a := ⟨σ.symm ⟨a, hle a.2⟩, hs' _ a.2⟩
+      left_inv a := by
+        apply Subtype.ext
+        show ((σ.symm ⟨((σ ⟨a, hle a.2⟩ : algClosureInCompletion K) : Ω), _⟩ : algClosureInCompletion K) : Ω) = a
+        rw [show (⟨((σ ⟨a, hle a.2⟩ : algClosureInCompletion K) : Ω), hle (hs _ a.2)⟩ : algClosureInCompletion K) = σ ⟨a, hle a.2⟩ from rfl,
+          σ.symm_apply_apply]
+      right_inv a := by
+        apply Subtype.ext
+        show ((σ ⟨((σ.symm ⟨a, hle a.2⟩ : algClosureInCompletion K) : Ω), _⟩ : algClosureInCompletion K) : Ω) = a
+        rw [show (⟨((σ.symm ⟨a, hle a.2⟩ : algClosureInCompletion K) : Ω), hle (hs' _ a.2)⟩ : algClosureInCompletion K) = σ.symm ⟨a, hle a.2⟩
+          from rfl, σ.apply_symm_apply]
+      map_mul' a b := by
+        apply Subtype.ext
+        show ((σ ⟨((a * b : L) : Ω), _⟩ : algClosureInCompletion K) : Ω) = ((σ ⟨a, _⟩ : algClosureInCompletion K) : Ω) * ((σ ⟨b, _⟩ : algClosureInCompletion K) : Ω)
+        rw [show (⟨((a * b : L) : Ω), hle (a * b).2⟩ : algClosureInCompletion K) = ⟨a, hle a.2⟩ * ⟨b, hle b.2⟩ from rfl,
+          map_mul]
+        rfl
+      map_add' a b := by
+        apply Subtype.ext
+        show ((σ ⟨((a + b : L) : Ω), _⟩ : algClosureInCompletion K) : Ω) = ((σ ⟨a, _⟩ : algClosureInCompletion K) : Ω) + ((σ ⟨b, _⟩ : algClosureInCompletion K) : Ω)
+        rw [show (⟨((a + b : L) : Ω), hle (a + b).2⟩ : algClosureInCompletion K) = ⟨a, hle a.2⟩ + ⟨b, hle b.2⟩ from rfl,
+          map_add]
+        rfl }
+    (fun r => by
+      apply Subtype.ext
+      show ((σ ⟨algebraMap k Ω r, _⟩ : algClosureInCompletion K) : Ω) = algebraMap k Ω r
+      rw [show (⟨algebraMap k Ω r, hle (L.algebraMap_mem r)⟩ : algClosureInCompletion K) = algebraMap k (algClosureInCompletion K) r from rfl,
+        AlgEquiv.commutes]
+      rfl)
 
 theorem restrictStable_apply (L : IntermediateField k Ω) (hle : L ≤ algClosureInCompletion K) (hs) (hs') (a : L) :
     ((restrictStable σ L hle hs hs' a : L) : Ω) = ((σ ⟨a, hle a.2⟩ : algClosureInCompletion K) : Ω) := rfl

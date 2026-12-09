@@ -87,10 +87,9 @@ theorem _root_.Foliation.AllRanks.Local.TowerCharts.IsLocalizedIntegralClosure.e
     IsLocalizedIntegralClosure.isLocalization_S_of_integralClosureKtil_le h T ψ (fun _ => rfl) q hq hBT
   let e0 := @IsLocalization.algEquiv T _ q.primeCompl (Localization.AtPrime q) _ _ _ C.S _ ψ.toAlgebra hloc
   let e : Localization.AtPrime q ≃ₐ[C.Sn] C.S :=
-    { e0.toRingEquiv with
-      commutes' := fun z => by
+    AlgEquiv.ofCommutes e0.toRingEquiv (fun z => by
         show e0 (algebraMap C.Sn (Localization.AtPrime q) z) = algebraMap C.Sn C.S z
-        rw [IsScalarTower.algebraMap_apply C.Sn T (Localization.AtPrime q), e0.commutes, hψ] }
+        rw [IsScalarTower.algebraMap_apply C.Sn T (Localization.AtPrime q), e0.commutes, hψ])
   haveI : Algebra.EssFiniteType C.Sn (Localization.AtPrime q) := Algebra.EssFiniteType.comp C.Sn T _
   have hinjS : Function.Injective (algebraMap C.Sn C.S) := Subalgebra.inclusion_injective _
   have hlocalS : IsLocalHom (algebraMap C.Sn C.S) := by

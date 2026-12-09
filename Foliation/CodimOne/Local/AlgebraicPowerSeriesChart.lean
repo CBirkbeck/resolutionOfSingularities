@@ -138,7 +138,7 @@ theorem algebraicPowerSeriesChart_of_trdeg_eq (hN : ExternalFacts.AlgebraicPower
     exact hepow N _ (coeffSubstHom_mem_varsIdeal_pow σ' N hg)
   clear_value Ψ
   obtain ⟨Ψk, hΨkapp⟩ : ∃ Ψk : MvPowerSeries V κ ≃ₐ[k] MvPowerSeries V κ, ∀ g, Ψk g = Ψ g :=
-    ⟨AlgEquiv.ofRingEquiv (f := Ψ) hΨk, fun g => rfl⟩
+    ⟨AlgEquiv.ofCommutes Ψ hΨk, fun g => rfl⟩
 
   set S : Subalgebra k (MvPowerSeries V κ) := Algebra.adjoin k (Set.range t ∪ Set.range z) with hSdef
   let A' : Subalgebra S (MvPowerSeries V κ) := Subalgebra.algebraicClosure S (MvPowerSeries V κ)
@@ -378,7 +378,7 @@ theorem algebraicPowerSeriesChart_of_trdeg_eq (hN : ExternalFacts.AlgebraicPower
   haveI towR' : IsScalarTower k κ R' := IsScalarTower.of_algebraMap_eq (fun a => by
     apply Subtype.ext
     rw [halgR', σ.commutes]; rfl)
-  let e0 : algebraicPowerSeriesSubalgebra κ V ≃ₐ[κ] R' := AlgEquiv.ofRingEquiv (f := e12) (fun c => by
+  let e0 : algebraicPowerSeriesSubalgebra κ V ≃ₐ[κ] R' := AlgEquiv.ofCommutes e12 (fun c => by
     apply Subtype.ext
     rw [he12, halgR']
     show Ψ (algebraMap κ (MvPowerSeries V κ) c) = σ c

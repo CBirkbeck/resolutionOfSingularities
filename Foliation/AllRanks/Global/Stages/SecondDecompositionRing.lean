@@ -108,7 +108,7 @@ theorem exists_secondDecompositionRing (hD : DecompositionRingEtaleLocally k E) 
   haveI : Algebra.IsAlgebraic F E := Algebra.IsAlgebraic.tower_top (K := K) (L := F) (A := E)
   haveI : IsAlgClosure F E := ⟨hE, inferInstance⟩
   let toK : (E ≃ₐ[F] E) → (E ≃ₐ[K] E) := fun τ =>
-    AlgEquiv.ofRingEquiv (f := τ.toRingEquiv) (fun c => τ.commutes (⟨c, hKF c.2⟩ : F))
+    AlgEquiv.ofCommutes τ.toRingEquiv (fun c => τ.commutes (⟨c, hKF c.2⟩ : F))
   have htoK : ∀ τ : E ≃ₐ[F] E, ∀ y, toK τ y = τ y := fun _ _ => rfl
   have hσΩ : ∀ σ : E ≃ₐ[K] E, ∀ y ∈ Ω, σ y ∈ Ω := fun σ y hy => algEquiv_apply_mem_of_normal σ hy
   haveI hnormΩ' : Normal F Ω' := by
@@ -181,11 +181,11 @@ theorem exists_secondDecompositionRing (hD : DecompositionRingEtaleLocally k E) 
     rw [he, map_div₀, hτ a ha, hτ b hb]
   have hσR' : ∀ τ : E ≃ₐ[F] E, ∀ y ∈ R', τ y ∈ R' := fun τ y hy => algEquiv_apply_mem_integralClosureInField hBF τ hy
   have hGdec : ∀ τ : E ≃ₐ[K] E, ∀ (_ : τ ∈ decompositionSet K (integralClosureInField A Ω) (idealSet P)) (hτB : ∀ b ∈ B, τ b = b),
-      (AlgEquiv.ofRingEquiv (f := τ.toRingEquiv) (hfixF τ hτB) : E ≃ₐ[F] E) ∈ decompositionSet F R' (idealSet P') := by
+      (AlgEquiv.ofCommutes τ.toRingEquiv (hfixF τ hτB) : E ≃ₐ[F] E) ∈ decompositionSet F R' (idealSet P') := by
     intro τ hτ hτB y hy
     show τ y ∈ idealSet P' ↔ y ∈ idealSet P'
     rw [memP', memP']
-    have hτy : τ y ∈ R' := hσR' (AlgEquiv.ofRingEquiv (f := τ.toRingEquiv) (hfixF τ hτB)) y hy
+    have hτy : τ y ∈ R' := hσR' (AlgEquiv.ofCommutes τ.toRingEquiv (hfixF τ hτB)) y hy
     rw [aut_apply_mem_nonUnits_of_mem_decompositionSet hP hσR hτ (hR'V hy)]
     exact ⟨fun h => ⟨hy, h.2⟩, fun h => ⟨hτy, h.2⟩⟩
   have hfixU : ∀ u ∈ U', ∀ τ ∈ decompositionSet K (integralClosureInField A Ω) (idealSet P), (∀ b ∈ B, τ b = b) → τ u = u := by

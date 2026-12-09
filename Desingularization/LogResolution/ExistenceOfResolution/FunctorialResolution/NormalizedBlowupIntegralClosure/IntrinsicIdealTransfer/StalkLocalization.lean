@@ -16,7 +16,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
   letI : Algebra C T := h.toAlgebra
   letI : Algebra C T' := ((e₂ : T →+* T').comp h).toAlgebra
   haveI : IsLocalization M T := hM
-  exact IsLocalization.isLocalization_of_algEquiv M (AlgEquiv.ofRingEquiv (f := e₂) (fun c => rfl))
+  exact IsLocalization.isLocalization_of_algEquiv M (AlgEquiv.ofCommutes e₂ (fun c => rfl))
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.NormalizedBlowupIntegralClosure.IntrinsicIdealTransfer.isLocalizationOfSmooth_of_atPrime {R₀ T₀ O O' : Type u} [CommRing R₀] [CommRing T₀] [CommRing O] [CommRing O']
     [Algebra R₀ T₀] [Algebra.Smooth R₀ T₀] [Algebra R₀ O] [Algebra T₀ O'] (p : Ideal R₀) [p.IsPrime]

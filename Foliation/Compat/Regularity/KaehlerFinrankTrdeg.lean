@@ -13,7 +13,7 @@ theorem finrank_kaehler_and_free_of_mvPolynomial_equiv (k : Type u) [Field k] {�
     IsScalarTower.of_algebraMap_eq (fun x => (e.commutes x).symm)
   haveI : Algebra.FormallyEtale (MvPolynomial ι k) P :=
     Algebra.FormallyEtale.of_equiv (R := MvPolynomial ι k) (A := MvPolynomial ι k)
-      { e.toRingEquiv with commutes' := fun _ => rfl }
+      (AlgEquiv.ofCommutes e.toRingEquiv fun _ => rfl)
   haveI : Nontrivial P := e.symm.toEquiv.nontrivial
   let b : Basis ι P Ω[P⁄k] :=
     (Algebra.TensorProduct.basis P (mvPolynomialBasis k ι)).map

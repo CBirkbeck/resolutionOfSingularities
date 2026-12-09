@@ -69,7 +69,7 @@ theorem isLocalization_away_algebraMap_of_mul (f f' : R₀) (D : Type u) [CommRi
       simp only [RingHom.comp_apply, RingHom.coe_coe]
       rw [← IsScalarTower.algebraMap_apply, AlgEquiv.commutes, ← IsScalarTower.algebraMap_apply]
     exact congrArg (fun g : Localization.Away f →+* D => g a) hext
-  let e' : T ≃ₐ[Localization.Away f] D := { e.toRingEquiv with commutes' := h }
+  let e' : T ≃ₐ[Localization.Away f] D := AlgEquiv.ofCommutes e.toRingEquiv h
   exact IsLocalization.isLocalization_of_algEquiv _ e'
 
 private theorem isIntegral_algebraMap_mul_of_mul_aeval_eq_zero {A S : Type*} [CommRing A]

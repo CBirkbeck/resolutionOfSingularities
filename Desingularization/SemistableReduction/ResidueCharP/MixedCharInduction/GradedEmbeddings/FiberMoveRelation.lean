@@ -202,7 +202,7 @@ theorem moveSystem_connectedSubgroupsNilpotent [Algebra.EssFiniteType k K] (p : 
   have h6 : ∀ z ∈ typeOrbit ((moveSystem T hn hinf).Stabilizer y₀) B x,
       fiberGroupEmbedding h z ∈ typeOrbit (κ ≃ₐ[matroidClosureField (hT.residueFieldOfClass (Desingularization.SemistableReduction.MixedCharacteristicReduction.LetterWord.MovesAndTwists.gradedClass y₀)) D] κ) B (fiberGroupEmbedding h x) := by
     rintro _ ⟨g, hg, rfl⟩
-    let σ : κ ≃ₐ[matroidClosureField (hT.residueFieldOfClass (Desingularization.SemistableReduction.MixedCharacteristicReduction.LetterWord.MovesAndTwists.gradedClass y₀)) D] κ := AlgEquiv.ofRingEquiv (f := (hT.residueAut g.val).toRingEquiv)
+    let σ : κ ≃ₐ[matroidClosureField (hT.residueFieldOfClass (Desingularization.SemistableReduction.MixedCharacteristicReduction.LetterWord.MovesAndTwists.gradedClass y₀)) D] κ := AlgEquiv.ofCommutes ((hT.residueAut g.val).toRingEquiv)
       fun c => Desingularization.SemistableReduction.TerminalPresentations.AbsorbingWords.mem_fixingSubgroup_iff.1 hg c (hDB ((coe_matroidClosureField D).le c.2))
     exact ⟨σ, Desingularization.SemistableReduction.TerminalPresentations.AbsorbingWords.mem_fixingSubgroup_iff.2 ((Desingularization.SemistableReduction.TerminalPresentations.AbsorbingWords.mem_fixingSubgroup_iff (σ := g)).1 hg), (fiberGroupEmbedding_smul h hρ (hT.coeffAutOfPoint P hc σ) (hs σ) g
       (AlgEquiv.ext fun c => (hT.residueAut_coeffAut σ c).symm) x).symm⟩

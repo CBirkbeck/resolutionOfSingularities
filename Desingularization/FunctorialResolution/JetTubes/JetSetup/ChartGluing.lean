@@ -80,7 +80,7 @@ private theorem exists_injective_local_lift {B C D : Type u} [CommRing B] [CommR
   let : Algebra B L := (β.comp ψ).toAlgebra
   have : Module.Flat B C := hφ.flat
   let θ : TensorProduct B D C →ₐ[B] L :=
-    Algebra.TensorProduct.lift (⟨β, fun _ => rfl⟩ : D →ₐ[B] L) (⟨α, fun r => hαβ r⟩ : C →ₐ[B] L)
+    Algebra.TensorProduct.lift ({ toRingHom := β, commutes' := fun _ => rfl } : D →ₐ[B] L) ({ toRingHom := α, commutes' := fun r => hαβ r } : C →ₐ[B] L)
       (fun _ _ => Commute.all _ _)
   let P : Ideal (TensorProduct B D C) := RingHom.ker θ
   have : P.IsPrime := RingHom.ker_isPrime θ

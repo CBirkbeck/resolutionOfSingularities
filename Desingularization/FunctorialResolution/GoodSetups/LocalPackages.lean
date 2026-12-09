@@ -273,7 +273,7 @@ theorem _root_.Desingularization.FunctorialResolution.GoodSetups.good_setup_exis
   haveI : IsScalarTower k B Γ(W'.variety.X, ⊤) := IsScalarTower.of_algebraMap_eq (fun c => by
     show _ = e (algebraMap B C0 (algebraMap k B c))
     rw [← IsScalarTower.algebraMap_apply k B C0, AlgEquiv.commutes])
-  let eA : C0 ≃ₐ[B] Γ(W'.variety.X, ⊤) := { e.toRingEquiv with commutes' := fun _ => rfl }
+  let eA : C0 ≃ₐ[B] Γ(W'.variety.X, ⊤) := AlgEquiv.ofCommutes e.toRingEquiv (fun _ => rfl)
   haveI : IsLocalization.Away h Γ(W'.variety.X, ⊤) := IsLocalization.isLocalization_of_algEquiv (Submonoid.powers h) eA
   haveI := _root_.Desingularization.FunctorialResolution.GoodSetups.finiteType_global_sections W' hW'
   haveI hdom : IsDomain Γ(W'.variety.X, ⊤) := e.symm.toMulEquiv.isDomain C0

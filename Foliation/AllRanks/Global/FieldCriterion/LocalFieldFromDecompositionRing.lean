@@ -155,7 +155,7 @@ theorem exists_isEtaleOverAt_normal_containing_awayE_decompositionRing (hD : Dec
   haveI : Algebra.IsAlgebraic F E := Algebra.IsAlgebraic.tower_top (K := K) (L := F) (A := E)
   haveI : IsAlgClosure F E := ⟨hE, inferInstance⟩
   let toK : (E ≃ₐ[F] E) → (E ≃ₐ[K] E) := fun τ =>
-    AlgEquiv.ofRingEquiv (f := τ.toRingEquiv) (fun c => τ.commutes (⟨c, hKF c.2⟩ : F))
+    AlgEquiv.ofCommutes τ.toRingEquiv (fun c => τ.commutes (⟨c, hKF c.2⟩ : F))
   have htoK : ∀ τ : E ≃ₐ[F] E, ∀ y, toK τ y = τ y := fun _ _ => rfl
   have hnormΩ' : Normal F Ω' := by
     refine (IntermediateField.normal_iff_forall_map_le' (K := Ω')).2 (fun τ => ?_)

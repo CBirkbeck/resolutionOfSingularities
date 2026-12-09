@@ -135,7 +135,7 @@ theorem mixedCharAmbientFields_satisfyAxioms_of_isometricEquiv (h2a : ExistsIsom
       have h1 := hT2 ⟨algebraMap g.Eb (TeichmullerSeries p e κ) c, L.algebraMap_mem c⟩
       rw [h1]
       exact hfix _ ⟨c, rfl⟩
-    exact ⟨AlgEquiv.ofRingEquiv (f := T) hTc, fun z => hT1 z, fun z => hT2 ⟨z.1, z.2⟩⟩
+    exact ⟨AlgEquiv.ofCommutes T hTc, fun z => hT1 z, fun z => hT2 ⟨z.1, z.2⟩⟩
   · intro L hL n r hr
     obtain ⟨κ₁, t, hk, -, hlc, halg⟩ := hLc p e he κ (algebraMap kk κ).fieldRange ratSubgroup (algebraMap g.Eb (TeichmullerSeries p e κ)).fieldRange
       L.toSubfield (mem_sub_ratGrp_of_mem_fieldRange g p e κ hW) (exists_mem_fieldRange_ord_eq g p e κ he hW) exists_mem_ratGrp_natCast_mul_eq (fieldRange_le_toSubfield g p e κ L) (exists_finset_isAlgebraic_over_fieldRange g p e κ L hL)

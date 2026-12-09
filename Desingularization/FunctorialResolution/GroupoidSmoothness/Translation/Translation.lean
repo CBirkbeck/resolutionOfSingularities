@@ -158,10 +158,10 @@ theorem formallySmooth_transport (e : B ≃+* B') (φ : L ≃+* L')
   haveI : IsScalarTower B' B L := IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
   haveI := H
   haveI : Algebra.FormallySmooth B' B :=
-    Algebra.FormallySmooth.of_equiv (AlgEquiv.ofRingEquiv (f := e.symm) (fun _ ↦ rfl) : B' ≃ₐ[B'] B)
+    Algebra.FormallySmooth.of_equiv (AlgEquiv.ofCommutes e.symm (fun _ ↦ rfl) : B' ≃ₐ[B'] B)
   haveI : Algebra.FormallySmooth B' L := Algebra.FormallySmooth.comp B' B L
   exact Algebra.FormallySmooth.of_equiv
-    (AlgEquiv.ofRingEquiv (f := φ) (fun x ↦ (h (e.symm x)).trans (by simp)) : L ≃ₐ[B'] L')
+    (AlgEquiv.ofCommutes φ (fun x ↦ (h (e.symm x)).trans (by simp)) : L ≃ₐ[B'] L')
 
 variable {C C' : Type*} [CommRing C] [CommRing C'] [Algebra B C] [Algebra B' C']
 

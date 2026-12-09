@@ -94,11 +94,11 @@ theorem isEtaleOver_map (σ : E ≃ₐ[k] E) {C C' : Subalgebra k E} (h : IsEtal
   letI iAB : Algebra (C.map σ.toAlgHom) (C'.map σ.toAlgHom) :=
     (Subalgebra.inclusion (Subalgebra.map_mono hle)).toRingHom.toAlgebra
   let e1 : (C.map σ.toAlgHom) ≃ₐ[C.map σ.toAlgHom] C :=
-    AlgEquiv.ofRingEquiv (f := eC.symm.toRingEquiv) (fun _ => rfl)
+    AlgEquiv.ofCommutes eC.symm.toRingEquiv (fun _ => rfl)
   haveI : Algebra.Etale (C.map σ.toAlgHom) C := Algebra.Etale.of_equiv e1
   haveI : Algebra.Etale (C.map σ.toAlgHom) C' := Algebra.Etale.comp (C.map σ.toAlgHom) C C'
   let e2 : C' ≃ₐ[C.map σ.toAlgHom] (C'.map σ.toAlgHom) :=
-    AlgEquiv.ofRingEquiv (f := eC'.toRingEquiv) (fun a => by
+    AlgEquiv.ofCommutes eC'.toRingEquiv (fun a => by
       apply Subtype.ext
       show σ ((eC.symm a : C) : E) = (a : E)
       show σ (σ.symm (a : E)) = (a : E)

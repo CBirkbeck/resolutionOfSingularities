@@ -191,6 +191,6 @@ theorem regularOverNormalizedCharts_of_idempotents {R : Type u} [CommRing R] (J 
     rw [← hsub]; exact hl
   let iso := IsLocalization.algEquiv Qp.asIdeal.primeCompl (Localization.AtPrime Qp.asIdeal)
     (Localization.AtPrime Q')
-  exact IsRegularLocalRing.of_ringEquiv iso.symm.toRingEquiv
+  exact IsRegularLocalRing.of_ringEquiv (@AlgEquiv.toRingEquiv _ _ _ _ _ _ _ Algebra.toSMul Algebra.toSMul iso).symm
 
 end Desingularization.FunctorialResolution.FormalTubes.ChartRegularity

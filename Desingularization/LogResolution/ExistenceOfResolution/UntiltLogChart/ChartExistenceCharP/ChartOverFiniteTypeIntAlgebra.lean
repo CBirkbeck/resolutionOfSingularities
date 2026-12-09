@@ -24,7 +24,7 @@ section
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartExistenceCharP.formallyEtale_ringEquiv {S S' : Type*} [CommRing S] [CommRing S'] (e : S ≃+* S') : (e : S →+* S').FormallyEtale := by
   letI := (e : S →+* S').toAlgebra
-  exact Algebra.FormallyEtale.of_equiv (AlgEquiv.ofRingEquiv (f := e) (fun _ => rfl))
+  exact Algebra.FormallyEtale.of_equiv (AlgEquiv.ofCommutes e (fun _ => rfl))
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartExistenceCharP.finitePresentation_ringEquiv {S S' : Type*} [CommRing S] [CommRing S'] (e : S ≃+* S') : (e : S →+* S').FinitePresentation :=
   RingHom.FinitePresentation.of_surjective _ e.surjective (by

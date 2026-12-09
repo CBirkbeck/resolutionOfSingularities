@@ -99,7 +99,7 @@ theorem exists_algEquiv_extending_ringHom (K : IntermediateField k E) (hE : IsAl
     have := IsAlgClosure.equivOfEquiv_algebraMap E E ψ.rangeRestrictFieldEquiv x
     exact this
   have hfixFR : ∀ z ∈ FR, σ₀ z = z := fun z hz => (hσ₀ ⟨z, hRFS z hz⟩).trans (hψR z hz)
-  let τ : E ≃ₐ[K] E := AlgEquiv.ofRingEquiv (f := σ₀) (fun a => hfixFR _ (hKFR a))
+  let τ : E ≃ₐ[K] E := AlgEquiv.ofCommutes σ₀ (fun a => hfixFR _ (hKFR a))
   refine ⟨τ, fun z hz => hfixFR z hz, fun s => ?_⟩
   show σ₀ (s : E) = j s
   rw [← hψ s]

@@ -83,8 +83,7 @@ theorem inertiaRestrictionSurjective : InertiaRestrictionSurjective.{u} := by
 
   let e : integralClosure P N ≃+* integralClosure P N := MulSemiringAction.toRingEquiv _ _ σ1
   have he : NN = NN.map (e : integralClosure P N →+* integralClosure P N) := hσ1NN.symm
-  let f : (integralClosure P N ⧸ NN) ≃ₐ[A1 ⧸ NN.under A1] (integralClosure P N ⧸ NN) :=
-    AlgEquiv.ofRingEquiv (f := Ideal.quotientEquiv NN NN e he) (fun x => by
+  let f := AlgEquiv.ofCommutes (R := A1 ⧸ NN.under A1) (Ideal.quotientEquiv NN NN e he) (fun x => by
       obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective x
       show Ideal.Quotient.mk NN (σ1 • (a : integralClosure P N)) = Ideal.Quotient.mk NN (a : integralClosure P N)
       rw [Ideal.Quotient.eq]

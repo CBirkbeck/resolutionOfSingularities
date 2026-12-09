@@ -34,7 +34,7 @@ theorem essFiniteType_subalgebra {k K : Type u} [Field k] [Field K] [Algebra k K
         (IntermediateField.adjoin L0 (s : Set K)).restrictScalars k) hx
   rw [htop] at hfd
   have : FiniteDimensional L0 K :=
-    IntermediateField.topEquiv.toLinearEquiv.finiteDimensional
+    (IntermediateField.topEquiv (F := L0) (E := K)).toLinearEquiv.finiteDimensional
   obtain ⟨t, ht⟩ := (IntermediateField.extendScalars hL0M).fg_of_noetherian
   have hMeq : M = IntermediateField.adjoin k ((s0 ∪ t : Finset K) : Set K) := by
     rw [Finset.coe_union, ← IntermediateField.adjoin_adjoin_left, ← hL0, ht]

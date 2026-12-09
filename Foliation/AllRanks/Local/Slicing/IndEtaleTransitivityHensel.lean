@@ -74,14 +74,14 @@ theorem isLocalIndEtaleOver_trans_of_valuation (hac : IsAlgClosed E) (htriv : �
   have hess : ∀ i, letI := (Subalgebra.inclusion (hBQk i)).toRingHom.toAlgebra; EssentiallyEtale B (Qk i) := by
     intro i
     letI := (Subalgebra.inclusion (hBQk i)).toRingHom.toAlgebra
-    let e : Qα i ≃ₐ[B] Qk i :=
-      { toFun := fun q => ⟨((q : Q) : E), (q : Q).2, by simpa using q.2⟩
-        invFun := fun z => ⟨⟨z, z.2.1⟩, z.2.2⟩
-        left_inv := fun _ => rfl
-        right_inv := fun _ => rfl
-        map_mul' := fun _ _ => rfl
-        map_add' := fun _ _ => rfl
-        commutes' := fun _ => rfl }
+    let e :=
+      AlgEquiv.ofCommutes (R := B) (A₁ := Qα i) (A₂ := Qk i)
+        { toFun := fun q => ⟨((q : Q) : E), (q : Q).2, by simpa using q.2⟩
+          invFun := fun z => ⟨⟨z, z.2.1⟩, z.2.2⟩
+          left_inv := fun _ => rfl
+          right_inv := fun _ => rfl
+          map_mul' := fun _ _ => rfl
+          map_add' := fun _ _ => rfl } (fun _ => rfl)
     exact Curves.Local.Uniformization.essentiallyEtale_of_algEquiv (hα i).2 e
   have hnorm : ∀ i, IsIntegrallyClosed (Qk i) := by
     intro i
@@ -226,14 +226,14 @@ theorem isLocalIndEtaleOver_trans_of_valuation (hac : IsAlgClosed E) (htriv : �
   ·
     letI := (Subalgebra.inclusion (hBPc p.1.1 p.1.2)).toRingHom.toAlgebra
     have h := hessP p.1.1 p.1.2 (hHRs p.1.1 p.1.2 p.2.2.1 p.2.2.2)
-    let e : Pc p.1.1 p.1.2 ≃ₐ[B] Rα p :=
-      { toFun := fun z => ⟨⟨z, hPcT _ _ p.2.1 z.2⟩, z.2⟩
-        invFun := fun r => ⟨((r : T) : E), r.2⟩
-        left_inv := fun _ => rfl
-        right_inv := fun _ => rfl
-        map_mul' := fun _ _ => rfl
-        map_add' := fun _ _ => rfl
-        commutes' := fun _ => rfl }
+    let e :=
+      AlgEquiv.ofCommutes (R := B) (A₁ := Pc p.1.1 p.1.2) (A₂ := Rα p)
+        { toFun := fun z => ⟨⟨z, hPcT _ _ p.2.1 z.2⟩, z.2⟩
+          invFun := fun r => ⟨((r : T) : E), r.2⟩
+          left_inv := fun _ => rfl
+          right_inv := fun _ => rfl
+          map_mul' := fun _ _ => rfl
+          map_add' := fun _ _ => rfl } (fun _ => rfl)
     exact Curves.Local.Uniformization.essentiallyEtale_of_algEquiv h e
 
 end Trans

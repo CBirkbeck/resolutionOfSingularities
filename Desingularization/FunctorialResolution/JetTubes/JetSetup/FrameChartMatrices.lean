@@ -154,7 +154,8 @@ theorem _root_.Desingularization.FunctorialResolution.JetTubes.JetSetup.coordina
 lemma _root_.Desingularization.FunctorialResolution.JetTubes.JetSetup.subalgebraToLocalization_spec (R : Subalgebra k S.AmbientFunctionField) {s : S.FrameChartAlgebra TA g Jm} (hs : s ≠ 0)
     (hR : ∀ x ∈ R, S.coordinateFieldMap TA g Jm hu hinj x ∈ (S.awayToFractionField TA g Jm hs).range) (x : R) :
     S.awayToFractionField TA g Jm hs (S.subalgebraToLocalization TA g Jm hu hinj R hs hR x) = S.coordinateFieldMap TA g Jm hu hinj x := by
-  have h := (AlgEquiv.ofInjective (S.awayToFractionField TA g Jm hs) (S.awayToFractionField_injective TA g Jm hs)).apply_symm_apply
+  have h := @AlgEquiv.apply_symm_apply _ _ _ _ _ _ _ Algebra.toSMul Algebra.toSMul
+    (AlgEquiv.ofInjective (S.awayToFractionField TA g Jm hs) (S.awayToFractionField_injective TA g Jm hs))
     ((((S.coordinateFieldMap TA g Jm hu hinj).comp R.val).codRestrict _ (fun x => hR x x.2)) x)
   have h2 := congrArg Subtype.val h
   exact (AlgEquiv.ofInjective_apply (S.awayToFractionField TA g Jm hs) (S.awayToFractionField_injective TA g Jm hs) _).symm.trans h2

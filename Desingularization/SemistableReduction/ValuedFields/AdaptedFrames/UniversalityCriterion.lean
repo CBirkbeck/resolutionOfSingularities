@@ -31,7 +31,7 @@ theorem isUniversal_of {k : Type u} [Field k] {P : Type u} [NormedField P] [IsUl
   have hcard : Cardinal.mk M < Cardinal.mk (residue P) :=
     lt_of_le_of_lt (Cardinal.mk_le_mk_of_subset (fun z hz => hMN hz)) small.2
   obtain ⟨g, hg, hgx⟩ := hUE P hmax M x hx (Or.inl ⟨small.1, hcard⟩)
-  refine ⟨AlgEquiv.ofRingEquiv (f := g) fun c => ?_, hg, fun z => hgx z⟩
+  refine ⟨AlgEquiv.ofCommutes g fun c => ?_, hg, fun z => hgx z⟩
   have hc := hgx ⟨_, hk c⟩
   rw [hxk c (hk c)] at hc
   exact hc

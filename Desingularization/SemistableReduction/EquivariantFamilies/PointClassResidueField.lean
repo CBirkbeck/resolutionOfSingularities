@@ -28,7 +28,7 @@ theorem exists_isFlat_eRk_le_of_mulAction [IsAlgClosed κ] {𝒜 Y : Type*} [Gro
   let Γ := MulAction.stabilizer 𝒜 y₀
   let : MulAction Γ κ := MulAction.compHom κ (r.comp (MulAction.stabilizer 𝒜 y₀).subtype)
   let rL : Γ → κ ≃ₐ[L] κ := fun g =>
-    AlgEquiv.ofRingEquiv (f := (r g).toRingEquiv) fun x => hfix g g.2 x x.2
+    AlgEquiv.ofCommutes ((r g).toRingEquiv) fun x => hfix g g.2 x x.2
   have hl : ∀ τ : κ ≃ₐ[L] κ, ∃ g : Γ, ∀ c, g • c = τ c := fun τ =>
     let ⟨g, h1, h2⟩ := hlift τ
     ⟨⟨g, h1⟩, h2⟩
@@ -175,7 +175,7 @@ theorem exists_isFlat_eRk_le_trdeg_fixing [IsAlgClosed κ] (hn : Algebra.trdeg k
       exact Subtype.ext (congrArg Desingularization.AbsorbingWords.embeddingClass (AlgHom.ext hf)))) fun c => by
         rw [residueAut_conj hρ, Desingularization.AbsorbingWords.GaussPointIsometries.residueAut_eq_one_of_mem_grTrivialAut hg]; rfl))
   refine ⟨A, h1, h2, fun g hg hA => ?_⟩
-  let σ : κ ≃ₐ[Desingularization.AbsorbingWords.AlgebraicClosureMatroid.closureField (residueFieldOfClass (pointClass y₀)) D] κ := AlgEquiv.ofRingEquiv (f := (Desingularization.AbsorbingWords.GaussPointIsometries.residueAut g).toRingEquiv)
+  let σ : κ ≃ₐ[Desingularization.AbsorbingWords.AlgebraicClosureMatroid.closureField (residueFieldOfClass (pointClass y₀)) D] κ := AlgEquiv.ofCommutes ((Desingularization.AbsorbingWords.GaussPointIsometries.residueAut g).toRingEquiv)
     fun x => hA _ (h1.closure ▸ Desingularization.AbsorbingWords.FixingPairSubgroups.algebraMap_mem_algebraicMatroid_closure A x)
   have h4 : (ρ⁻¹ * Desingularization.AbsorbingWords.RealHahnSeries.coeffAutHom k σ * ρ) • y = y := conj_smul_eq_iff.2 (Subtype.ext (h3 σ hA))
   have h5 : (ρ⁻¹ * Desingularization.AbsorbingWords.RealHahnSeries.coeffAutHom k σ * ρ) • y₀ = y₀ := conj_smul_eq_iff.2 (by

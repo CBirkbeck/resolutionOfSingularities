@@ -66,17 +66,21 @@ theorem exists_algHom_extending_of_constantCoeff_eq_zero (hA : PowerSeriesMapPro
       have := iR.commutes x
       rwa [MvPowerSeries.algebraMap_apply, MvPowerSeries.algebraMap_apply, Algebra.algebraMap_self,
         RingHom.id_apply] at this
-    simp only [AlgHom.comp_apply, AlgHom.restrictScalars_apply, AlgEquiv.coe_toAlgHom, h1, hθC]
+    simp only [AlgHom.comp_apply, AlgHom.restrictScalars_apply, h1]
+    change ev (θ (C x)) = φ x
+    rw [hθC]
     change ev (iL (φ x)) = φ x
     rw [hev, hiL, subst_comp_subst_apply hasSubst_X_inl (hasSubst_sumElim_X_of_constantCoeff_eq_zero c hc)]
     have : (fun _ : Unit => subst (Sum.elim (fun _ : Unit => (X () : MvPowerSeries Unit L)) (fun _ : Unit => c) :
       Unit ⊕ Unit → MvPowerSeries Unit L) (X (Sum.inl ()) : MvPowerSeries (Unit ⊕ Unit) L)) = X := by
       funext s; rw [subst_X (hasSubst_sumElim_X_of_constantCoeff_eq_zero c hc)]; rfl
     rw [this, subst_self]; rfl
-  · simp only [AlgHom.comp_apply, AlgHom.restrictScalars_apply, AlgEquiv.coe_toAlgHom]
+  · simp only [AlgHom.comp_apply, AlgHom.restrictScalars_apply]
+    change ev (θ (iR (X ()))) = c
     rw [hiR, subst_X hasSubst_X_inr, hθX, hev, subst_X (hasSubst_sumElim_X_of_constantCoeff_eq_zero c hc)]; rfl
   · intro F
-    simp only [AlgHom.comp_apply, AlgHom.restrictScalars_apply, AlgEquiv.coe_toAlgHom]
+    simp only [AlgHom.comp_apply, AlgHom.restrictScalars_apply]
+    change constantCoeff (ev (θ (iR F))) = constantCoeff F
     rw [hev, constantCoeff_subst hA () _ (fun s => by cases s <;> simp [hc]), hθc, hiR,
       constantCoeff_subst hA (Sum.inr ()) _ (fun _ => by simp)]
   · intro z hz hcz F hF

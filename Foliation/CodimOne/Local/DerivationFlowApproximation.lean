@@ -29,9 +29,9 @@ theorem isHenselizationAtOrigin_factorization_unique {κ R : Type u} [Field κ] 
   obtain ⟨_, _, _, hUP⟩ := h
   let alg : Algebra κ B := (f.comp (algebraMap κ R)).toAlgebra
   obtain ⟨φ, -, huniq⟩ := @hUP B _ _ alg (fun v => f (y v)) hm
-  let φf : @AlgHom κ R B _ _ _ _ alg := @AlgHom.mk κ R B _ _ _ _ alg f (fun c => rfl)
+  let φf : @AlgHom κ R B _ _ _ _ alg := { toRingHom := f, commutes' := fun c => rfl }
   let φg : @AlgHom κ R B _ _ _ _ alg :=
-    @AlgHom.mk κ R B _ _ _ _ alg g (fun c => (congrArg (fun q : κ →+* B => q c) hfg).symm)
+    { toRingHom := g, commutes' := fun c => (congrArg (fun q : κ →+* B => q c) hfg).symm }
   have e1 := huniq φf (fun v => rfl)
   have e2 := huniq φg (fun v => (hy v).symm)
   have e3 := e1.trans e2.symm

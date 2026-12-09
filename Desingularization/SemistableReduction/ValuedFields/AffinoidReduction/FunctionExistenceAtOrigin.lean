@@ -44,7 +44,7 @@ theorem exists_function (hDenseOrbitProperty : Desingularization.SemistableReduc
         hρ2 (⟨η' (algebraMap k K a), ⟨algebraMap k K a, rfl⟩⟩ : Lf)
       _ = Q' (algebraMap k K a) := hσ _
       _ = algebraMap k E'.Q a := Q'.commutes a
-  let g : E'.Q ≃ₐ[k] E'.Q := AlgEquiv.ofRingEquiv (f := ρ) hρk
+  let g : E'.Q ≃ₐ[k] E'.Q := AlgEquiv.ofCommutes ρ hρk
   have hgi : ∀ y, y ≠ 0 → ‖g y - y‖ < ‖y‖ := hρ1
   refine ⟨g, hgi, fun y => ?_, fun h => ?_⟩
   · by_cases hy : y = 0

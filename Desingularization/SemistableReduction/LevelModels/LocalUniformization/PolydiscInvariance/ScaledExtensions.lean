@@ -20,6 +20,7 @@ theorem aevalEquivField_C (L : IntermediateField k K') (v : K') (hv : AlgebraicI
 theorem ringHom_ext_of_adjoin_eq_top (L : IntermediateField k K') (v : K') (hv : AlgebraicIndependent L ![v])
     (htop : IntermediateField.adjoin L (Set.range ![v]) = ⊤) {R : Type*} [CommRing R] (ρ₁ ρ₂ : K' →+* R)
     (h1 : ∀ a : L, ρ₁ a = ρ₂ a) (h2 : ρ₁ v = ρ₂ v) : ρ₁ = ρ₂ := by
+  letI : SMul L (FractionRing (MvPolynomial (Fin 1) L)) := Algebra.toSMul
   ext y
   have hy : y ∈ IntermediateField.adjoin L (Set.range ![v]) := by rw [htop]; trivial
   obtain ⟨z, hz⟩ := hv.aevalEquivField.surjective ⟨y, hy⟩
@@ -48,6 +49,7 @@ theorem exists_ringHom_extension_of_isUnit_eval (L : IntermediateField k K') (v 
     (hu : ∀ p : MvPolynomial (Fin 1) L, p ≠ 0 → IsUnit (MvPolynomial.eval₂ ψL (fun _ => w) p)) :
     ∃ ψ : K' →+* R, (∀ a : L, ψ a = ψL a) ∧ ψ v = w := by
   classical
+  letI : SMul L (FractionRing (MvPolynomial (Fin 1) L)) := Algebra.toSMul
   set Adj := IntermediateField.adjoin L (Set.range ![v])
   let φ := MvPolynomial.eval₂Hom ψL (fun _ : Fin 1 => w)
   have hU : ∀ y : nonZeroDivisors (MvPolynomial (Fin 1) L), IsUnit (φ y) :=

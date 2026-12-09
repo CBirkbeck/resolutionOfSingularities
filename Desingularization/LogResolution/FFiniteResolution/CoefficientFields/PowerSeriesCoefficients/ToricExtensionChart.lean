@@ -167,13 +167,13 @@ theorem existsToricExtensionChart : ExistsToricExtensionChart.{u} p := by
   have hBfg : Bx.FG := ⟨Gz, by rw [hGzc]⟩
   set R' : Subalgebra κ L := R2.comap L.val with hR'
   let e2 : R' ≃ₐ[κ] R2 :=
-    { toFun := fun x => ⟨((x : L) : Ω), x.2⟩
-      invFun := fun f => ⟨⟨f, hR2l _ f.2⟩, f.2⟩
-      left_inv := fun _ => rfl
-      right_inv := fun _ => rfl
-      map_mul' := fun _ _ => rfl
-      map_add' := fun _ _ => rfl
-      commutes' := fun _ => rfl }
+    AlgEquiv.ofCommutes
+      { toFun := fun x => ⟨((x : L) : Ω), x.2⟩
+        invFun := fun f => ⟨⟨f, hR2l _ f.2⟩, f.2⟩
+        left_inv := fun _ => rfl
+        right_inv := fun _ => rfl
+        map_mul' := fun _ _ => rfl
+        map_add' := fun _ _ => rfl } (fun _ => rfl)
   have hEss2 : Algebra.EssFiniteType κ R2 := Desingularization.LogResolution.LocalUniformizationCharts.CenterSubalgebraMonomials.essFiniteType_centerSubalgebra hBfg
   have hEss : Algebra.EssFiniteType κ R' := (Algebra.EssFiniteType.iff_of_algEquiv e2).2 hEss2
   have hle' : ∀ f : R', Desingularization.restrict w L (f : L) ≤ 1 := fun f => h1 _ f.2

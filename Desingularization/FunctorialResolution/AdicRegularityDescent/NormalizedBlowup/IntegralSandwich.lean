@@ -92,7 +92,8 @@ theorem isRegularLocalRing_of_integral_sandwich (R' R₂ N' : Subalgebra A (Frac
   have : IsLocalization.AtPrime U 𝔭 := hUloc
   have : IsLocalRing U := IsLocalization.AtPrime.isLocalRing U 𝔭
   have hUreg : IsRegularLocalRing U :=
-    IsRegularLocalRing.of_ringEquiv (R := Localization.AtPrime 𝔭) (IsLocalization.algEquiv 𝔭.primeCompl (Localization.AtPrime 𝔭) U).toRingEquiv
+    IsRegularLocalRing.of_ringEquiv (R := Localization.AtPrime 𝔭)
+      (IsLocalization.ringEquivOfRingEquiv (Localization.AtPrime 𝔭) U (RingEquiv.refl _) 𝔭.primeCompl.map_id)
   have : IsIntegrallyClosed U :=
     Desingularization.SemistableReduction.SchemeModels.IntegrallyClosedOfRegular.isIntegrallyClosed_of_isRegularLocalRing U
   have hRU : ∀ r ∈ R', r ∈ U := fun r hr => U.algebraMap_mem (⟨r, hr⟩ : R')
@@ -183,7 +184,8 @@ theorem isRegularLocalRing_of_integral_sandwich (R' R₂ N' : Subalgebra A (Frac
     rw [hx']
     exact U.mul_mem (hNU n n.2) hsinvU
   let e1 : Localization.AtPrime Q ≃+* T :=
-    (IsLocalization.algEquiv Q.primeCompl (Localization.AtPrime Q) T).toRingEquiv
+    @AlgEquiv.toRingEquiv _ _ _ _ _ _ _ Algebra.toSMul Algebra.toSMul
+      (IsLocalization.algEquiv Q.primeCompl (Localization.AtPrime Q) T)
   let e2 : T ≃+* U := subalgebraEquivOfMem T U (fun z => ⟨hTU z, hUT z⟩)
   have : IsRegularLocalRing T := IsRegularLocalRing.of_ringEquiv (R := U) e2.symm
   exact IsRegularLocalRing.of_ringEquiv (R := T) e1.symm

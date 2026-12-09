@@ -34,19 +34,20 @@ theorem exists_isometricAut_coeff_eq_mul {c : ℝ → κ} (h0 : c 0 = 1) (hc : �
   have h1 : ∀ a, c (-a) * c a = 1 := fun a => by rw [← hc, neg_add_cancel, h0]
   have h : ∀ a, c a ≠ 0 := fun a => right_ne_zero_of_mul_eq_one (h1 a)
   let e : RealHahnSeries κ ≃ₐ[k] RealHahnSeries κ :=
-    { toFun := twistByCoeff c
-      invFun := twistByCoeff fun γ => c (-γ)
-      left_inv := fun x => RealHahnSeries.ext fun γ => by
-        rw [twistByCoeff_coeff, twistByCoeff_coeff, ← mul_assoc, h1, one_mul]
-      right_inv := fun x => RealHahnSeries.ext fun γ => by
-        rw [twistByCoeff_coeff, twistByCoeff_coeff, ← mul_assoc, mul_comm (c γ), h1, one_mul]
-      map_mul' := twistByCoeff_mul hc h
-      map_add' := fun x y => RealHahnSeries.ext fun γ => by simp only [twistByCoeff_coeff, RealHahnSeries.coeff_add, mul_add]
-      commutes' := fun a => RealHahnSeries.ext fun γ => by
+    AlgEquiv.ofCommutes
+      { toFun := twistByCoeff c
+        invFun := twistByCoeff fun γ => c (-γ)
+        left_inv := fun x => RealHahnSeries.ext fun γ => by
+          rw [twistByCoeff_coeff, twistByCoeff_coeff, ← mul_assoc, h1, one_mul]
+        right_inv := fun x => RealHahnSeries.ext fun γ => by
+          rw [twistByCoeff_coeff, twistByCoeff_coeff, ← mul_assoc, mul_comm (c γ), h1, one_mul]
+        map_mul' := twistByCoeff_mul hc h
+        map_add' := fun x y => RealHahnSeries.ext fun γ => by simp only [twistByCoeff_coeff, RealHahnSeries.coeff_add, mul_add] } (fun a => RealHahnSeries.ext fun γ => by
+        dsimp only [RingEquiv.coe_mk, Equiv.coe_fn_mk]
         rw [twistByCoeff_coeff, RealHahnSeries.algebraMap_eq_C]
         by_cases hγ : γ = 0
         · rw [hγ, h0, one_mul]
-        · rw [RealHahnSeries.coeff_C_of_ne_zero hγ, mul_zero] }
+        · rw [RealHahnSeries.coeff_C_of_ne_zero hγ, mul_zero])
   refine ⟨⟨e, fun x => le_antisymm (RealHahnSeries.norm_le_norm_of_support_subset fun γ hγ => ?_)
     (RealHahnSeries.norm_le_norm_of_support_subset fun γ hγ => ?_)⟩, fun _ _ => rfl⟩
   · change c γ * x.coeff γ = 0

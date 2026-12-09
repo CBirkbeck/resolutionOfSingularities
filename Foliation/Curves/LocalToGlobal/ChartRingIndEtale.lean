@@ -90,13 +90,13 @@ theorem R_localIndEtale_over_chartPolynomialLocalization (hS : S.IsStandard) (hL
   have heq := R_eq_henselizationIn_kapChartGenerators hS h7 hc hM
   letI iPR : Algebra (S.chartPolynomialLocalization c M) (S.chartScaledHenselization c M) := (Subalgebra.inclusion hle).toRingHom.toAlgebra
   let e : henselizationIn S.strictHenselization S.positiveValuationSet (kapChartGenerators hS h7 hc M) ≃ₐ[S.chartPolynomialLocalization c M] S.chartScaledHenselization c M :=
-    { toFun := fun x => ⟨x, by rw [heq]; exact x.2⟩
-      invFun := fun x => ⟨x, by rw [← heq]; exact x.2⟩
-      left_inv := fun _ => rfl
-      right_inv := fun _ => rfl
-      map_mul' := fun _ _ => rfl
-      map_add' := fun _ _ => rfl
-      commutes' := fun _ => rfl }
+    AlgEquiv.ofCommutes
+      { toFun := fun x => ⟨x, by rw [heq]; exact x.2⟩
+        invFun := fun x => ⟨x, by rw [← heq]; exact x.2⟩
+        left_inv := fun _ => rfl
+        right_inv := fun _ => rfl
+        map_mul' := fun _ _ => rfl
+        map_add' := fun _ _ => rfl } (fun _ => rfl)
   exact Local.Uniformization.localIndEtale_of_algEquiv hPH e
 
 theorem R_isIntegrallyClosed (hD5 : ChartScaledHenselizationIsRegular S) {c : TowerChart S.frame S.extendedTower} (hc : c.IsTowerChart) {M : Fin S.dim → ℝ}

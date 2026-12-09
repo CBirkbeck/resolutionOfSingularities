@@ -89,7 +89,7 @@ theorem exists_isometric_embedding_baseField {k : Type u} [Field k] (hBE : Fiber
     simp only at this
     rw [this, hσf (algebraMap k K c) ⟨_, hmem⟩ (by simp [f])]
     simp
-  let Ga : Q ≃ₐ[k] Q := AlgEquiv.ofRingEquiv (f := G) hGk
+  let Ga : Q ≃ₐ[k] Q := AlgEquiv.ofCommutes G hGk
   refine ⟨⟨Q, hbig, i, hiso⟩, (Ga.toAlgHom.comp (i.comp Y.i₀)), ?_, ?_⟩
   · intro x
     show ‖G (i (Y.i₀ x))‖ = ‖x‖

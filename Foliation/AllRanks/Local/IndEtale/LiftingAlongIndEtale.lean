@@ -202,7 +202,7 @@ theorem _root_.Foliation.AllRanks.Local.IndEtale.injective_of_indEtale_of_inject
   obtain ⟨E, _, _, hE, q, _, ⟨e⟩⟩ := (hR i).2
   let θ : Localization.AtPrime q →+* B := ψ.comp ((Rα i).val.comp e.toAlgHom).toRingHom
   have : IsDomain (Rα i) := inferInstance
-  have : IsDomain (Localization.AtPrime q) := e.toMulEquiv.isDomain
+  have : IsDomain (Localization.AtPrime q) := (@AlgEquiv.toRingEquiv _ _ _ _ _ _ _ Algebra.toSMul Algebra.toSMul e).toMulEquiv.isDomain
   have : (RingHom.ker θ).IsPrime := RingHom.ker_isPrime θ
   have : (⊥ : Ideal (Localization.AtPrime q)).IsPrime := Ideal.isPrime_bot
   have halg : ∀ s : S, θ (algebraMap S (Localization.AtPrime q) s) = ψ (Subalgebra.inclusion hST s) := by

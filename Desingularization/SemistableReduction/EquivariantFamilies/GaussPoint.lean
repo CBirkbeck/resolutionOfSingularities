@@ -37,7 +37,7 @@ theorem exists_extension_of_injective (Q : C.R →ₐ[k] Ω) (hQ : Function.Inje
   let L : K →+* Ω := IsFractionRing.lift (K := K) (g := (Q : C.R →+* Ω)) hQ
   have hL : ∀ f : C.R, L ⟨f, mem_of_mem_localRing C f.2⟩ = Q f := fun f =>
     IsFractionRing.lift_algebraMap (K := K) (g := (Q : C.R →+* Ω)) hQ f
-  refine ⟨⟨L, fun c => ?_⟩, hL⟩
+  refine ⟨{ toRingHom := L, commutes' := fun c => ?_ }, hL⟩
   have := hL (algebraMap k C.R c)
   rw [AlgHom.commutes] at this
   exact this

@@ -97,7 +97,7 @@ theorem exists_algEquiv_apply_eq_evalAt (hL : Desingularization.AbsorbingWords.S
     have h3 := hr2 (e h)
     rw [key] at h3
     exact h3
-  refine ⟨AlgEquiv.ofRingEquiv (f := r) (fun c => ?_), hr1, hrη⟩
+  refine ⟨AlgEquiv.ofCommutes r (fun c => ?_), hr1, hrη⟩
   have h1 := hrη (algebraMap k L c)
   rw [AlgHom.commutes] at h1
   rw [h1, ← evalAlgHom_apply hΨ ha, AlgHom.commutes]

@@ -90,7 +90,7 @@ theorem isIntegral_sectionsToField_normalizationModel (hU : IsAffineOpen U) (b :
   letI := ((fromSpecFunctionField S).app U).hom.toAlgebra
   letI := (sectionsToField M hne).toAlgebra
   let e : Γ(Spec S.functionField, fromSpecFunctionField S ⁻¹ᵁ U) ≃ₐ[Γ(S, U)] K :=
-    AlgEquiv.ofRingEquiv (f := sectionsPreimageEquivField M hne) (fun a => sectionsPreimageEquivField_app_eq_sectionsToField M hne a)
+    AlgEquiv.ofCommutes (sectionsPreimageEquivField M hne) (fun a => sectionsPreimageEquivField_app_eq_sectionsToField M hne a)
   rw [sectionsToField_normalizationModel_eq M hNF hU hne b]
   exact ((mem_integralClosure_iff _ _).1 (((fromSpecFunctionField S).normalizationObjIso hU).hom.hom b).2).map e.toAlgHom
 
@@ -99,7 +99,7 @@ theorem exists_sectionsToField_normalizationModel_eq_of_isIntegral (hU : IsAffin
   letI := ((fromSpecFunctionField S).app U).hom.toAlgebra
   letI := (sectionsToField M hne).toAlgebra
   let e : Γ(Spec S.functionField, fromSpecFunctionField S ⁻¹ᵁ U) ≃ₐ[Γ(S, U)] K :=
-    AlgEquiv.ofRingEquiv (f := sectionsPreimageEquivField M hne) (fun a => sectionsPreimageEquivField_app_eq_sectionsToField M hne a)
+    AlgEquiv.ofCommutes (sectionsPreimageEquivField M hne) (fun a => sectionsPreimageEquivField_app_eq_sectionsToField M hne a)
   have hw : IsIntegral Γ(S, U) (e.symm z) := hz.map e.symm.toAlgHom
   refine ⟨((fromSpecFunctionField S).normalizationObjIso hU).inv.hom ⟨e.symm z, (mem_integralClosure_iff _ _).2 hw⟩, ?_⟩
   rw [sectionsToField_normalizationModel_eq M hNF hU hne]
@@ -113,7 +113,7 @@ theorem fromNormalization_app_bijective_of_isIntegrallyClosed (M : FunctionField
   letI := (sectionsToField M hne).toAlgebra
   have := isFractionRing_sectionsToField M hne hU
   let e : Γ(Spec S.functionField, fromSpecFunctionField S ⁻¹ᵁ U) ≃ₐ[Γ(S, U)] K :=
-    AlgEquiv.ofRingEquiv (f := sectionsPreimageEquivField M hne) (fun a => sectionsPreimageEquivField_app_eq_sectionsToField M hne a)
+    AlgEquiv.ofCommutes (sectionsPreimageEquivField M hne) (fun a => sectionsPreimageEquivField_app_eq_sectionsToField M hne a)
   rw [Scheme.Hom.fromNormalization_app (fromSpecFunctionField S) hU, CommRingCat.hom_comp]
   refine ((fromSpecFunctionField S).normalizationObjIso hU).commRingCatIsoToRingEquiv.symm.bijective.comp ⟨fun a b h => ?_, ?_⟩
   · apply sectionsToField_injective M hne

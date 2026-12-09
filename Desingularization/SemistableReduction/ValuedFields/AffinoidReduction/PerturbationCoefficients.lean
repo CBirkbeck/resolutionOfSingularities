@@ -53,7 +53,7 @@ lemma ext_generator (E : FieldExtensionData k P) (ψ : Y.KKj →+* E.Q) {ρ : �
     rw [hk c (hkm c)] at h
     calc r (algebraMap k E.Q c) = r (E.i (algebraMap k P c)) := by rw [E.i.commutes]
       _ = _ := h
-  refine ⟨AlgEquiv.ofRingEquiv (f := r) hf, fun a ha => hr a ha, fun y => hri y⟩
+  refine ⟨AlgEquiv.ofCommutes r hf, fun a ha => hr a ha, fun y => hri y⟩
 
 section
 variable (D : NearbyDatum Y) (E : FieldExtensionData k P) [CompleteSpace E.Q] (σ : E.Q ≃ₐ[k] E.Q)

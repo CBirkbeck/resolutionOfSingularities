@@ -2084,7 +2084,7 @@ theorem plus_point_of_T_notMem {M j : ℕ} (hM : 1 ≤ M) (hl : D.Link M j hM)
           ((IsLocalRing.maximalIdeal (Localization.AtPrime (Q.comap D.includeBase))).map Polynomial.C)) c := by
       intro c
       exact (congrArg e₀ (h1 c)).trans ((hxe _).trans (h2 c).symm)
-    exact ⟨AlgEquiv.ofRingEquiv hcomm, hxe, hTe⟩
+    exact ⟨AlgEquiv.ofCommutes _ hcomm, hxe, hTe⟩
 
 theorem plus_point_of_T_mem {M j : ℕ} (hM : 1 ≤ M) (hl : D.Link M j hM)
     (Q : Ideal D.plus) [Q.IsPrime] (hQ : (D.plusStage M j hM).IsPoint Q) (hT : D.plusT ∈ Q) :

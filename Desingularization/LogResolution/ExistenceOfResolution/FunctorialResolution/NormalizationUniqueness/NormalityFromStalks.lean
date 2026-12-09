@@ -163,7 +163,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
       rfl
     change (π.normalizationObjIso U.2).hom.hom ((π.fromNormalization.app U.1).hom x) = _
     rw [h2, ← CommRingCat.comp_apply, Iso.inv_hom_id, CommRingCat.id_apply]
-  exact ⟨(AlgEquiv.ofRingEquiv (f := f) hf).trans e⟩
+  exact ⟨(AlgEquiv.ofCommutes f hf).trans e⟩
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.NormalizationUniqueness.finite_normal_sections_integralClosure {S X : Scheme.{u}} [IsLocallyNoetherian S] [IsReduced S] (π : X ⟶ S)
     [IsFinite π] (hX : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.IsNormalScheme X) (S' : S.Opens) (hS'd : Dense (S' : Set S))

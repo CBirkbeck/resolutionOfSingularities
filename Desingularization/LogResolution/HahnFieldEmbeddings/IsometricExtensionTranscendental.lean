@@ -52,6 +52,7 @@ theorem exists_isometric_extension_adjoin_of_transcendental [IsAlgClosed κ] (hi
     exact norm_eq_zero.1 this.symm
   haveI : IsScalarTower k L (Desingularization.AbsorbingWords.RealHahnSeries κ) :=
     IsScalarTower.of_algebraMap_eq (fun c => (σ.commutes c).symm)
+  letI : SMul L (RatFunc L) := Algebra.toSMul
   let e₁ := RatFunc.algEquivOfTranscendental x hxt
   let e₂ := RatFunc.algEquivOfTranscendental x' hx't
   let τ₀ : L⟮x⟯ →ₐ[L] Desingularization.AbsorbingWords.RealHahnSeries κ :=

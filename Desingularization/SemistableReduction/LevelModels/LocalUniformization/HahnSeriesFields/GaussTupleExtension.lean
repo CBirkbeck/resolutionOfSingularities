@@ -83,7 +83,7 @@ theorem exists_isometric_extension_of_isGaussTuple {L M : IntermediateField k F}
     rw [coe_evalTupleHom]
     exact le_antisymm (norm_eval₂_le_of_norm_eq (norm_le_norm_eval₂_of_isGaussTuple hG').1 hG (fun c => hφ c) p)
       (norm_eval₂_le_of_norm_eq (norm_le_norm_eval₂_of_isGaussTuple hG).1 hG' (fun c => (hφ c).symm) p)
-  refine ⟨⟨ψ0, fun c => ?_⟩, hincl, fun i => ?_, fun x => ?_⟩
+  refine ⟨{ toRingHom := ψ0, commutes' := fun c => ?_ }, hincl, fun i => ?_, fun x => ?_⟩
   · change ψ0 (algebraMap k M c) = algebraMap k F c
     have : algebraMap k M c = IntermediateField.inclusion hM1 (algebraMap k L c) := by
       ext; simp

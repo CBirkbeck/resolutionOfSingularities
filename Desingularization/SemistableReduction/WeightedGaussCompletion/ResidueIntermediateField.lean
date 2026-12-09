@@ -37,37 +37,38 @@ variable (S : SimpleRootSetup K)
 
 theorem mem_residueIntermediateField {x : Desingularization.NonarchimedeanAnalysis.NormResidueField K} : x ∈ S.residueIntermediateField ↔ x ∈ residueSubfield S.compositumClosureAdjoinRoot := Iff.rfl
 
-noncomputable def residueAlgEquiv (σ : S.compositumClosureAdjoinRoot ≃+* S.compositumClosureAdjoinRoot) (hσ : IsImageFixingIsometry S σ) : S.residueIntermediateField ≃ₐ[S.perfectResidueField] S.residueIntermediateField where
-  toFun u := ⟨(residueEquiv σ hσ.iso ⟨u.1, u.2⟩ : Desingularization.NonarchimedeanAnalysis.NormResidueField K), (residueEquiv σ hσ.iso ⟨u.1, u.2⟩).2⟩
-  invFun u := ⟨((residueEquiv σ hσ.iso).symm ⟨u.1, u.2⟩ : Desingularization.NonarchimedeanAnalysis.NormResidueField K), ((residueEquiv σ hσ.iso).symm ⟨u.1, u.2⟩).2⟩
-  left_inv u := by
-    apply Subtype.ext
-    show ((residueEquiv σ hσ.iso).symm (residueEquiv σ hσ.iso ⟨u.1, u.2⟩) : Desingularization.NonarchimedeanAnalysis.NormResidueField K) = u.1
-    rw [RingEquiv.symm_apply_apply]
-  right_inv u := by
-    apply Subtype.ext
-    show ((residueEquiv σ hσ.iso) ((residueEquiv σ hσ.iso).symm ⟨u.1, u.2⟩) : Desingularization.NonarchimedeanAnalysis.NormResidueField K) = u.1
-    rw [RingEquiv.apply_symm_apply]
-  map_mul' u v := by
-    apply Subtype.ext
-    change ((residueEquiv σ hσ.iso (⟨u.1, u.2⟩ * ⟨v.1, v.2⟩)) : Desingularization.NonarchimedeanAnalysis.NormResidueField K) = _
-    rw [map_mul]; rfl
-  map_add' u v := by
-    apply Subtype.ext
-    change ((residueEquiv σ hσ.iso (⟨u.1, u.2⟩ + ⟨v.1, v.2⟩)) : Desingularization.NonarchimedeanAnalysis.NormResidueField K) = _
-    rw [map_add]; rfl
-  commutes' r := by
-    apply Subtype.ext
-    obtain ⟨c, hc, hc1, hcr⟩ := r.2
-    change (residueEquiv σ hσ.iso ⟨(r : Desingularization.NonarchimedeanAnalysis.NormResidueField K), _⟩ : Desingularization.NonarchimedeanAnalysis.NormResidueField K) = (r : Desingularization.NonarchimedeanAnalysis.NormResidueField K)
-    have hcH : c ∈ S.compositumClosureAdjoinRoot := S.perfectSubfield_le_compositumClosureAdjoinRoot hc
-    rw [residueEquiv_residue σ hσ.iso _ ⟨c, hcH⟩ hc1 hcr, ← hcr]
-    by_cases h0 : c = 0
-    · have : (⟨c, hcH⟩ : S.compositumClosureAdjoinRoot) = 0 := Subtype.ext (by show c = ((0 : S.compositumClosureAdjoinRoot) : K); rw [h0]; simp)
-      rw [this, map_zero]; simp [h0]
-    · have hne : (⟨c, hcH⟩ : S.compositumClosureAdjoinRoot) ≠ 0 := fun h => h0 (by have := congrArg Subtype.val h; simpa using this)
-      have hp := hσ.pfix ⟨c, hcH⟩ hc hne
-      exact (residue_eq_residue_iff (by rw [hσ.iso]; exact hc1) hc1).2 (lt_of_lt_of_le hp hc1)
+noncomputable def residueAlgEquiv (σ : S.compositumClosureAdjoinRoot ≃+* S.compositumClosureAdjoinRoot) (hσ : IsImageFixingIsometry S σ) : S.residueIntermediateField ≃ₐ[S.perfectResidueField] S.residueIntermediateField :=
+  AlgEquiv.ofCommutes
+    { toFun u := ⟨(residueEquiv σ hσ.iso ⟨u.1, u.2⟩ : Desingularization.NonarchimedeanAnalysis.NormResidueField K), (residueEquiv σ hσ.iso ⟨u.1, u.2⟩).2⟩
+      invFun u := ⟨((residueEquiv σ hσ.iso).symm ⟨u.1, u.2⟩ : Desingularization.NonarchimedeanAnalysis.NormResidueField K), ((residueEquiv σ hσ.iso).symm ⟨u.1, u.2⟩).2⟩
+      left_inv u := by
+        apply Subtype.ext
+        show ((residueEquiv σ hσ.iso).symm (residueEquiv σ hσ.iso ⟨u.1, u.2⟩) : Desingularization.NonarchimedeanAnalysis.NormResidueField K) = u.1
+        rw [RingEquiv.symm_apply_apply]
+      right_inv u := by
+        apply Subtype.ext
+        show ((residueEquiv σ hσ.iso) ((residueEquiv σ hσ.iso).symm ⟨u.1, u.2⟩) : Desingularization.NonarchimedeanAnalysis.NormResidueField K) = u.1
+        rw [RingEquiv.apply_symm_apply]
+      map_mul' u v := by
+        apply Subtype.ext
+        change ((residueEquiv σ hσ.iso (⟨u.1, u.2⟩ * ⟨v.1, v.2⟩)) : Desingularization.NonarchimedeanAnalysis.NormResidueField K) = _
+        rw [map_mul]; rfl
+      map_add' u v := by
+        apply Subtype.ext
+        change ((residueEquiv σ hσ.iso (⟨u.1, u.2⟩ + ⟨v.1, v.2⟩)) : Desingularization.NonarchimedeanAnalysis.NormResidueField K) = _
+        rw [map_add]; rfl }
+    (fun r => by
+      apply Subtype.ext
+      obtain ⟨c, hc, hc1, hcr⟩ := r.2
+      change (residueEquiv σ hσ.iso ⟨(r : Desingularization.NonarchimedeanAnalysis.NormResidueField K), _⟩ : Desingularization.NonarchimedeanAnalysis.NormResidueField K) = (r : Desingularization.NonarchimedeanAnalysis.NormResidueField K)
+      have hcH : c ∈ S.compositumClosureAdjoinRoot := S.perfectSubfield_le_compositumClosureAdjoinRoot hc
+      rw [residueEquiv_residue σ hσ.iso _ ⟨c, hcH⟩ hc1 hcr, ← hcr]
+      by_cases h0 : c = 0
+      · have : (⟨c, hcH⟩ : S.compositumClosureAdjoinRoot) = 0 := Subtype.ext (by show c = ((0 : S.compositumClosureAdjoinRoot) : K); rw [h0]; simp)
+        rw [this, map_zero]; simp [h0]
+      · have hne : (⟨c, hcH⟩ : S.compositumClosureAdjoinRoot) ≠ 0 := fun h => h0 (by have := congrArg Subtype.val h; simpa using this)
+        have hp := hσ.pfix ⟨c, hcH⟩ hc hne
+        exact (residue_eq_residue_iff (by rw [hσ.iso]; exact hc1) hc1).2 (lt_of_lt_of_le hp hc1))
 
 theorem residueAlgEquiv_apply_residue (σ : S.compositumClosureAdjoinRoot ≃+* S.compositumClosureAdjoinRoot) (hσ : IsImageFixingIsometry S σ) (z : S.compositumClosureAdjoinRoot) (hz : ‖(z : K)‖ ≤ 1) :
     (S.residueAlgEquiv σ hσ ⟨residue (z : K), residue_mem_residueSubfield z.2 hz⟩ : Desingularization.NonarchimedeanAnalysis.NormResidueField K) = residue (σ z : K) :=

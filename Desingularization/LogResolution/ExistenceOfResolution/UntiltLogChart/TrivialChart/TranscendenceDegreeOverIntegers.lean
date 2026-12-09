@@ -51,7 +51,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.UntiltLogCh
     erw [RingHom.kerLift_mk, RingHom.kerLift_mk, hs', ht']
     rfl
   let e : P.ResidueField ≃ₐ[S ⧸ P] K := IsLocalization.algEquiv (nonZeroDivisors (S ⧸ P)) _ _
-  let e' : P.ResidueField ≃ₐ[ℤ] K := AlgEquiv.ofRingEquiv (f := e.toRingEquiv) (fun x => by simp)
+  let e' := AlgEquiv.ofCommutes (R := ℤ) e.toRingEquiv (fun x => by simp)
   exact e'.trdeg_eq.symm
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.TrivialChart.trdeg_int_eq_of_isAlgebraic_of_eq {B : Type v} {C : Type w} [CommRing B] [CommRing C] [NoZeroDivisors C] [Algebra B C]

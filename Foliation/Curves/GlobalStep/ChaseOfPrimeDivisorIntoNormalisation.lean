@@ -283,7 +283,7 @@ theorem ratioAlgebraHasCentreAtPrimeDivisor : RatioAlgebraHasCentreAtPrimeDiviso
   haveI : FiniteDimensional K L := by
     have h := IntermediateField.finiteDimensional_adjoin hgint
     rw [d.chart.adjoin_eq_top] at h
-    exact IntermediateField.topEquiv.toLinearEquiv.finiteDimensional
+    exact (IntermediateField.topEquiv (F := K) (E := L)).toLinearEquiv.finiteDimensional
   have hA'c : IsAffineChart d.chart.A' := isChart_integralClosure_of_finite d.chart.A d.chart.isChart (insert d.chart.g (Set.range d.chart.t))
     ((Set.finite_range _).insert _) (fun z hz => (hgint z hz).isAlgebraic) d.chart.adjoin_eq_top d.chart.A' d.chart.A'_eq
   obtain ⟨hA'n, -, -, -⟩ := Localizations.isNoetherian_isNormal_finiteType_of_isChart hA'c

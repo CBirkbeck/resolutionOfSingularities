@@ -34,19 +34,20 @@ theorem exists_isometry_coeff_eq_mul_character {c : ℝ → κ} (h0 : c 0 = 1) (
     rw [hd] at h2
     exact hk d _ h2
   let e : OfResidueField κ ≃ₐ[k] OfResidueField κ :=
-    { toFun := MovesAndTwists.twist c
-      invFun := MovesAndTwists.twist fun γ => c (-γ)
-      left_inv := fun x => TeichmullerSeries.ext fun γ => by
-        rw [MovesAndTwists.coeff_twist, MovesAndTwists.coeff_twist, ← mul_assoc, h1, one_mul]
-      right_inv := fun x => TeichmullerSeries.ext fun γ => by
-        rw [MovesAndTwists.coeff_twist, MovesAndTwists.coeff_twist, ← mul_assoc, mul_comm (c γ), h1, one_mul]
-      map_mul' := MovesAndTwists.twist_mul hc h he
-      map_add' := MovesAndTwists.twist_add hc h he
-      commutes' := fun a => TeichmullerSeries.ext fun γ => by
+    AlgEquiv.ofCommutes
+      { toFun := MovesAndTwists.twist c
+        invFun := MovesAndTwists.twist fun γ => c (-γ)
+        left_inv := fun x => TeichmullerSeries.ext fun γ => by
+          rw [MovesAndTwists.coeff_twist, MovesAndTwists.coeff_twist, ← mul_assoc, h1, one_mul]
+        right_inv := fun x => TeichmullerSeries.ext fun γ => by
+          rw [MovesAndTwists.coeff_twist, MovesAndTwists.coeff_twist, ← mul_assoc, mul_comm (c γ), h1, one_mul]
+        map_mul' := MovesAndTwists.twist_mul hc h he
+        map_add' := MovesAndTwists.twist_add hc h he } (fun a => TeichmullerSeries.ext fun γ => by
+        dsimp only [RingEquiv.coe_mk, Equiv.coe_fn_mk]
         rw [MovesAndTwists.coeff_twist]
         by_cases h' : (algebraMap k (OfResidueField κ) a).coeff γ = 0
         · rw [h', mul_zero]
-        · rw [hk a γ h', one_mul] }
+        · rw [hk a γ h', one_mul])
   refine ⟨⟨e, fun x => le_antisymm (TeichmullerSeries.norm_le_of_support_subset fun γ hγ => ?_)
     (TeichmullerSeries.norm_le_of_support_subset fun γ hγ => ?_)⟩, fun _ _ => rfl⟩
   · change c γ * x.coeff γ = 0

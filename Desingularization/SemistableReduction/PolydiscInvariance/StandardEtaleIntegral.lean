@@ -98,7 +98,7 @@ theorem exists_isStandardEtale_integral_extension {σ : Type} [Fintype σ] (x : 
     have := IntermediateField.finiteDimensional_adjoin (K := F) (S := (s : Set K))
       (fun z _ => (Algebra.IsSeparable.isSeparable F z).isIntegral)
     rw [htop] at this
-    exact IntermediateField.topEquiv.toLinearEquiv.finiteDimensional
+    exact (IntermediateField.topEquiv (F := F) (E := K)).toLinearEquiv.finiteDimensional
   obtain ⟨α, hα⟩ := Field.exists_primitive_element F K
   have hαi : IsIntegral F α := (Algebra.IsSeparable.isSeparable F α).isIntegral
   set μ := minpoly F α with hμ

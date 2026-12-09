@@ -118,7 +118,7 @@ private theorem formallySmooth_of_ringEquiv (k : Type u) [CommRing k] (R : Type 
     [CommRing R] [Algebra k R] (e : k ≃+* R) (he : ∀ x : k, e x = algebraMap k R x) :
     Algebra.FormallySmooth k R := by
   have : Algebra.FormallySmooth k k := inferInstance
-  exact Algebra.FormallySmooth.of_equiv (AlgEquiv.ofRingEquiv (f := e) (fun x => he x))
+  exact Algebra.FormallySmooth.of_equiv (AlgEquiv.ofCommutes e (fun x => he x))
 
 theorem formallySmooth_sections (k : Type u) [Field k] {X : Scheme.{u}}
     (p : X ⟶ Spec (CommRingCat.of k)) [AlgebraicGeometry.Smooth p] (U : X.Opens)

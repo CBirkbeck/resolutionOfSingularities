@@ -131,7 +131,7 @@ theorem exists_arc_on_cover_chart (yP : HahnArc k κ A T) (ξX : X →+* HahnRin
     have := SmoothCoverDescent.cover_isScalarTower (R := R) (X := X) k T u
     rw [IsScalarTower.algebraMap_apply k A (SmoothCoverDescent.CoverProduct T u), hA]
     exact yP.toAlgHom.commutes c
-  refine ⟨⟨AlgHom.mk ψ hk, ?_, ?_⟩, ?_, ?_⟩
+  refine ⟨⟨{ toRingHom := ψ, commutes' := hk }, ?_, ?_⟩, ?_, ?_⟩
   · show ψ (algebraMap A _ T) ≠ 0
     rw [hA]
     exact yP.parameter_ne_zero

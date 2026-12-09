@@ -184,7 +184,7 @@ theorem _root_.Foliation.CodimOne.CurvesInputs.Osh_eq_henselizationAlongValuatio
         map_mul' := fun _ _ => rfl
         map_add' := fun _ _ => rfl }
     have hess : Algebra.EssentiallyEtale S.kummerNormalization Bi :=
-      Local.Uniformization.essentiallyEtale_of_algEquiv (hR i).2 (AlgEquiv.ofRingEquiv (f := f0) fun a => rfl)
+      Local.Uniformization.essentiallyEtale_of_algEquiv (hR i).2 (AlgEquiv.ofCommutes f0 fun a => rfl)
     have hBN : Bi ≤ N := le_of_essentiallyEtale_of_simpleRootClosed hOB hON hess (hunitv _ hBO)
       (fun F hF hc y hy hr hd => hroot F hF hc y (hBO hy) hr hd) hNinv
     exact hBN ⟨hr, hi⟩

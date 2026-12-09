@@ -114,7 +114,7 @@ theorem isRegularAlgebra_of_ringEquiv {A A' B B' : Type u} [CommRing A] [CommRin
     (hc : ∀ a, f (algebraMap A B a) = algebraMap A' B' (e a)) (h : IsRegularAlgebra A B) :
     IsRegularAlgebra A' B' := by
   letI : Algebra A B' := ((algebraMap A' B').comp e.toRingHom).toAlgebra
-  let fA : B ≃ₐ[A] B' := { f with commutes' := hc }
+  let fA : B ≃ₐ[A] B' := AlgEquiv.ofCommutes f hc
   exact isRegularAlgebra_of_ringEquiv_base e rfl (isRegularAlgebra_of_algEquiv fA h)
 
 end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.CohenStructureAndGRings.ExistsBlowupRegularAtCharZeroPoints

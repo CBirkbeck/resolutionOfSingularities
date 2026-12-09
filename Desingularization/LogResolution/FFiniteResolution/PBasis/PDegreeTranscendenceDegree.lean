@@ -59,7 +59,7 @@ theorem hasPDegree_add_trdeg_of_adjoin_finset_eq_top (n : ℕ) : ∀ (K M : Type
     subst hs
     have hfd : FiniteDimensional K (⊤ : IntermediateField K M) := by
       rw [← htop]; exact IntermediateField.finiteDimensional_adjoin (by simp)
-    have : FiniteDimensional K M := IntermediateField.topEquiv.toLinearEquiv.finiteDimensional
+    have : FiniteDimensional K M := (IntermediateField.topEquiv (F := K) (E := M)).toLinearEquiv.finiteDimensional
     have : d = 0 := by
       have := (trdeg_eq_zero : Algebra.trdeg K M = 0)
       rw [hd] at this; exact_mod_cast this

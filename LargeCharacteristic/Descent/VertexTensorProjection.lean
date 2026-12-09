@@ -210,7 +210,7 @@ theorem projection_of_completedTensor {R E D : Type*} [CommRing R] [IsDomain R]
   have htower : IsScalarTower (AdicCompletion I R) (MvPowerSeries τ (ResidueField D)) D :=
     IsScalarTower.of_algebraMap_eq fun _ => rfl
   let β : (AdicCompletion I R ⊗[R] E) ≃ₐ[AdicCompletion I R] D :=
-    AlgEquiv.ofRingEquiv (f := Ψ) fun a => by
+    AlgEquiv.ofCommutes Ψ fun a => by
       rw [Algebra.TensorProduct.algebraMap_apply, Algebra.algebraMap_self, RingHom.id_apply]
       exact (hφα a).symm
   have hfin : Module.Finite (MvPowerSeries τ (ResidueField D)) D := hφfin

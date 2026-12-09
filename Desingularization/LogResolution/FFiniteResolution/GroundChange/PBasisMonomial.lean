@@ -506,13 +506,13 @@ variable {Ω : Type u} [Field Ω]
 theorem trdeg_restrictScalars (κ : Subfield Ω) (l : IntermediateField κ Ω) (A : IntermediateField l Ω) :
     Algebra.trdeg κ (A.restrictScalars κ) = Algebra.trdeg κ A := by
   let e : (A.restrictScalars κ) ≃ₐ[κ] A :=
-    { toFun := fun x => ⟨x.1, x.2⟩
-      invFun := fun x => ⟨x.1, x.2⟩
-      left_inv := fun _ => rfl
-      right_inv := fun _ => rfl
-      map_mul' := fun _ _ => rfl
-      map_add' := fun _ _ => rfl
-      commutes' := fun _ => rfl }
+    AlgEquiv.ofCommutes
+      { toFun := fun x => ⟨x.1, x.2⟩
+        invFun := fun x => ⟨x.1, x.2⟩
+        left_inv := fun _ => rfl
+        right_inv := fun _ => rfl
+        map_mul' := fun _ _ => rfl
+        map_add' := fun _ _ => rfl } (fun _ => rfl)
   exact e.trdeg_eq
 
 theorem trdeg_sup_adjoin_simple (κ : Subfield Ω) (l : IntermediateField κ Ω) (T : Ω) :

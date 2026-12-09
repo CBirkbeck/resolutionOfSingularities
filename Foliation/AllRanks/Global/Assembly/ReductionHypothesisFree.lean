@@ -410,7 +410,7 @@ theorem ggStalk_foliationTransport_of_isIso_of_isLocallyGeneratedByNonZeroDiviso
   letI := stalkAlgebra f (π1 y)
   letI := stalkAlgebra (π1 ≫ f) y
   let φA : X.presheaf.stalk (π1 y) ≃ₐ[k] Y.presheaf.stalk y :=
-    AlgEquiv.ofRingEquiv (f := stalkEquivOfIsIsoRestrict π1 S hS y hy) (stalkEquivOfIsIsoRestrict_algebraMap_base f π1 S hS e he y hy)
+    AlgEquiv.ofCommutes (stalkEquivOfIsIsoRestrict π1 S hS y hy) (stalkEquivOfIsIsoRestrict_algebraMap_base f π1 S hS e he y hy)
   have key : ∀ θ, Local.GoodLocus.conjDerivation φA θ = transportDerivation' (stalkEquivOfIsIsoRestrict π1 S hS y hy) (stalkEquivOfIsIsoRestrict_algebraMap_base f π1 S hS e he y hy) θ := by
     intro θ; ext b; rw [Local.GoodLocus.conjDerivation_apply, transportDerivation_apply']; rfl
   have hT := foliationStalk_foliationTransport_of_isIso_of_isLocallyGeneratedByNonZeroDivisor_restrict f π1 F S hS e he y hy

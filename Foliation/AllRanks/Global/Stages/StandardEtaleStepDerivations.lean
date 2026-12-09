@@ -22,7 +22,7 @@ theorem mvPolynomialPresentationDatum_isLieDatum (hN : IsNoetherianRing A₂) (h
   refine ⟨inferInstance, ?_, Presentation.anchor_of_commutator _ (Presentation.presentationAction_commutator hbrk (isPresentationAction_canonicalPresentationAction δ₂))⟩
   intro k hk
   have := (hrat k hk).map (C : A₂ →+* MvPolynomial (Fin n) A₂)
-  simpa using this
+  rwa [map_natCast] at this
 
 def standardEtaleAwayAction (R : Ideal (MvPolynomial (Fin n) A₂)) (h : Polynomial (MvPolynomial (Fin n) A₂)) :
     Fin (ρ + n + 1) → IntDerivation (AwayDerivative h) :=

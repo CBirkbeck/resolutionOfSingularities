@@ -266,7 +266,7 @@ theorem inf_subfield_isLocalisation_in_extension [CharZero k] (hA5 : ExistsGaloi
     have _ : IsAlgClosure Kf E := ⟨hE, hEalg⟩
     have hjalg : ∀ r : Kf, j (algebraMap Kf Kt r) = algebraMap K Ktk (e.symm r) := fun r =>
       Subtype.ext (by show (r : E) = ι (e.symm r); rw [← he, RingEquiv.apply_symm_apply])
-    let σ₁ : Kt ≃ₐ[Kf] Kt := AlgEquiv.ofRingEquiv (f := (j.trans σ.toRingEquiv).trans j.symm) (fun r => by
+    let σ₁ : Kt ≃ₐ[Kf] Kt := AlgEquiv.ofCommutes ((j.trans σ.toRingEquiv).trans j.symm) (fun r => by
       apply Subtype.ext
       show ((σ (j (algebraMap Kf Kt r)) : Ktk) : E) = (r : E)
       rw [hjalg, σ.commutes, hφ, ← he, RingEquiv.apply_symm_apply])

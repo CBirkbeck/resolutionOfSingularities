@@ -1267,7 +1267,7 @@ theorem coneStratumL7_isCharSystem {S' : Type*} [CommRing S'] [IsLocalRing S'] (
   have hcomm : ∀ a, φ' (coneStratumL7Coeff E σ a) = E (φ a) := fun a => by
     simp [hφ']
   let β : S ≃ₐ[MvPowerSeries σ (ResidueField S)] S' :=
-    { E with commutes' := fun a => (hcomm a).symm }
+    AlgEquiv.ofCommutes E (fun a => (hcomm a).symm)
   have hbij : Function.Bijective (algebraMap (MvPowerSeries σ (ResidueField S))
       (MvPowerSeries σ (ResidueField S'))) := (coneStratumL7Coeff E σ).bijective
   refine ⟨?_, fun i => ?_⟩

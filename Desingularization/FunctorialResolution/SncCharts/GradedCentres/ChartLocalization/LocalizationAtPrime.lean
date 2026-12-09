@@ -89,8 +89,7 @@ theorem _root_.Desingularization.FunctorialResolution.SncCharts.GradedCentres.lo
       ∀ x : R, e (algebraMap R _ x) = algebraMap (_root_.Desingularization.FunctorialResolution.SncCharts.GradedCentres.monomialChart R Z c n) _ (_root_.Desingularization.FunctorialResolution.SncCharts.GradedCentres.monomialChartInclusion R Z c n x) := by
   letI := _root_.Desingularization.FunctorialResolution.SncCharts.GradedCentres.ChartLocalization.algebraAtPrime R Z c n Q
   haveI := _root_.Desingularization.FunctorialResolution.SncCharts.GradedCentres.ChartLocalization.isLocalization_atPrime_comap R Z n hc hg hgZ Q hgQ
-  exact ⟨(IsLocalization.algEquiv (Q.comap (_root_.Desingularization.FunctorialResolution.SncCharts.GradedCentres.monomialChartInclusion R Z c n)).primeCompl
-    (Localization.AtPrime (Q.comap (_root_.Desingularization.FunctorialResolution.SncCharts.GradedCentres.monomialChartInclusion R Z c n))) (Localization.AtPrime Q)).toRingEquiv,
+  exact ⟨(IsLocalization.ringEquivOfRingEquiv (Localization.AtPrime (Q.comap (_root_.Desingularization.FunctorialResolution.SncCharts.GradedCentres.monomialChartInclusion R Z c n))) (Localization.AtPrime Q) (RingEquiv.refl _) (Q.comap (_root_.Desingularization.FunctorialResolution.SncCharts.GradedCentres.monomialChartInclusion R Z c n)).primeCompl.map_id),
     fun x => (IsLocalization.algEquiv (Q.comap (_root_.Desingularization.FunctorialResolution.SncCharts.GradedCentres.monomialChartInclusion R Z c n)).primeCompl
       (Localization.AtPrime (Q.comap (_root_.Desingularization.FunctorialResolution.SncCharts.GradedCentres.monomialChartInclusion R Z c n))) (Localization.AtPrime Q)).commutes x⟩
 

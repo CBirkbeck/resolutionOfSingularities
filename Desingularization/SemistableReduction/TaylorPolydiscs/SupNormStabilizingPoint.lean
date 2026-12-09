@@ -39,7 +39,7 @@ theorem exists_algEquiv_apply_eq_evalAt_expansion (hL : Desingularization.Absorb
     have := hρη (algebraMap k L c)
     rw [η.commutes, ← evalAlgHom_apply H.ex H.restr b hb, AlgHom.commutes] at this
     exact this
-  refine ⟨AlgEquiv.ofRingEquiv (f := ρ) hk, fun a ha => hρ a ha, fun h => hρη h⟩
+  refine ⟨AlgEquiv.ofCommutes ρ hk, fun a ha => hρ a ha, fun h => hρη h⟩
 
 lemma sum_eq_sum_equivFin {α M : Type*} [AddCommMonoid M] (s : Finset α) (F : α → M) :
     ∑ x ∈ s, F x = ∑ i : Fin s.card, F (s.equivFin.symm i) := by

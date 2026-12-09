@@ -67,7 +67,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
       intro r
       change σ.hom (φ.hom r) = _
       rw [← CommRingCat.comp_apply, hφσ]; rfl
-    let σA : Γ(P, ⊤) →ₐ[R] FractionRing R := AlgHom.mk σ.hom hc
+    let σA : Γ(P, ⊤) →ₐ[R] FractionRing R := { toRingHom := σ.hom, commutes' := hc }
     have h3 : IsIntegral R (σA a) := ha.map σA
     exact IsIntegrallyClosed.isIntegral_iff.mp h3
   have hinj : Function.Injective (algebraMap R (FractionRing R)) := IsFractionRing.injective R (FractionRing R)

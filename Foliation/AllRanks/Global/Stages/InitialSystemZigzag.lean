@@ -135,7 +135,8 @@ theorem exists_pair_of_generators [CharZero k] {A₂ B₂ : Subalgebra k E} (hAB
     hbrk, hlog, hind⟩
   · intro m' hm'
     have h : IsUnit ((m' : k)) := (Nat.cast_ne_zero.2 hm').isUnit
-    simpa using h.map (algebraMap k A₂)
+    rw [← map_natCast (algebraMap k A₂)]
+    exact h.map _
   · intro x y h
     exact Subalgebra.inclusion_injective _ h
   · refine ⟨fun y => ?_⟩
@@ -368,7 +369,7 @@ theorem etale_of_isEtaleOver_autImage (K : IntermediateField k E) (σ : E ≃ₐ
       map_add' := fun x y => Subtype.ext (map_add σ (x : E) (y : E)) }
   letI iCσ : Algebra C (autImage K σ C) := e.toRingHom.toAlgebra
   haveI : Algebra.Etale C (autImage K σ C) :=
-    Algebra.Etale.of_equiv (AlgEquiv.ofRingEquiv (f := e) (fun x => rfl) : C ≃ₐ[C] autImage K σ C)
+    Algebra.Etale.of_equiv (AlgEquiv.ofCommutes e (fun x => rfl) : C ≃ₐ[C] autImage K σ C)
   letI iσD : Algebra (autImage K σ C) D := (Subalgebra.inclusion hle).toRingHom.toAlgebra
   haveI : Algebra.Etale (autImage K σ C) D := het
   letI := (algEquivRestrictHomOfMapLE K σ C hle).toAlgebra

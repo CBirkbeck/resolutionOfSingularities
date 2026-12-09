@@ -63,17 +63,17 @@ theorem isLocalIndEtaleOver_localizationAt_primeBelow {P R : Subalgebra k E} (hP
   have hES : ∀ i, @EssentiallyEtale P (Sα i) _ _ (Subalgebra.inclusion (hPS i)).toRingHom.toAlgebra := by
     intro i
     letI : Algebra P (Sα i) := (Subalgebra.inclusion (hPS i)).toRingHom.toAlgebra
-    have e : Rα i ≃ₐ[P] Sα i :=
-      { toFun := fun x => ⟨((x : R) : E), hmemS i x x.2⟩
-        invFun := fun y => ⟨⟨y, hSR i y.2⟩, by
-          obtain ⟨z, hz, hzy⟩ := Subalgebra.mem_map.1 y.2
-          have : (⟨(y : E), hSR i y.2⟩ : R) = z := Subtype.ext hzy.symm
-          rw [this]; exact hz⟩
-        left_inv := fun _ => rfl
-        right_inv := fun _ => rfl
-        map_mul' := fun _ _ => rfl
-        map_add' := fun _ _ => rfl
-        commutes' := fun _ => rfl }
+    have e :=
+      AlgEquiv.ofCommutes (R := P) (A₁ := Rα i) (A₂ := Sα i)
+        { toFun := fun x => ⟨((x : R) : E), hmemS i x x.2⟩
+          invFun := fun y => ⟨⟨y, hSR i y.2⟩, by
+            obtain ⟨z, hz, hzy⟩ := Subalgebra.mem_map.1 y.2
+            have : (⟨(y : E), hSR i y.2⟩ : R) = z := Subtype.ext hzy.symm
+            rw [this]; exact hz⟩
+          left_inv := fun _ => rfl
+          right_inv := fun _ => rfl
+          map_mul' := fun _ _ => rfl
+          map_add' := fun _ _ => rfl } (fun _ => rfl)
     exact Curves.Local.Uniformization.essentiallyEtale_of_algEquiv (hR i).2 e
   have hq : (primeBelow hPR Q).IsPrime := Ideal.comap_isPrime _ _
   have hqi : ∀ i, (primeBelow (hSR i) Q).IsPrime := fun i => Ideal.comap_isPrime _ _
@@ -129,14 +129,14 @@ theorem isLocalIndEtaleOver_localizationAt_primeBelow {P R : Subalgebra k E} (hP
     have hinv := inv_mem_localizationAt_primeBelow (hSR i) Q hQ x.2 hi
     exact IsUnit.of_mul_eq_one (⟨⟨_, hTR i hinv⟩, hinv⟩ : Rα' i) (Subtype.ext (Subtype.ext (mul_inv_cancel₀ h0)))
   · letI ilT : Algebra (Statement.RationalCharts.localizationAt P (primeBelow hPR Q)) (T i) := (Subalgebra.inclusion (hPT i)).toRingHom.toAlgebra
-    have e : T i ≃ₐ[Statement.RationalCharts.localizationAt P (primeBelow hPR Q)] Rα' i :=
-      { toFun := fun t => ⟨⟨t, hTR i t.2⟩, t.2⟩
-        invFun := fun x => ⟨x, x.2⟩
-        left_inv := fun _ => rfl
-        right_inv := fun _ => rfl
-        map_mul' := fun _ _ => rfl
-        map_add' := fun _ _ => rfl
-        commutes' := fun _ => rfl }
+    have e :=
+      AlgEquiv.ofCommutes (R := Statement.RationalCharts.localizationAt P (primeBelow hPR Q)) (A₁ := T i) (A₂ := Rα' i)
+        { toFun := fun t => ⟨⟨t, hTR i t.2⟩, t.2⟩
+          invFun := fun x => ⟨x, x.2⟩
+          left_inv := fun _ => rfl
+          right_inv := fun _ => rfl
+          map_mul' := fun _ _ => rfl
+          map_add' := fun _ _ => rfl } (fun _ => rfl)
     exact Curves.Local.Uniformization.essentiallyEtale_of_algEquiv (hET i) e
 
 theorem isRegularLocalRing_localizationAt (A : Subalgebra k E) [IsRegularLocalRing A] (q : Ideal A) (hq : q.IsPrime) :

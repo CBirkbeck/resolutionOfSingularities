@@ -86,7 +86,8 @@ theorem isIntegrallyClosed_sup_adjoin_of_isGaussTuple {K : IntermediateField k Î
     | succ e ih => haveI := ih; exact IsIntegrallyClosed.of_equiv (MvPolynomial.finSuccEquiv C.R e).symm.toRingEquiv
   haveI := hmv N
   haveI : IsIntegrallyClosed (Algebra.adjoin C.R (Set.range a)) :=
-    IsIntegrallyClosed.of_equiv (algebraicIndependent_of_isGaussTuple C hG).aevalEquiv.toRingEquiv
+    IsIntegrallyClosed.of_equiv
+      (@AlgEquiv.toRingEquiv _ _ _ _ _ _ _ Algebra.toSMul Algebra.toSMul (algebraicIndependent_of_isGaussTuple C hG).aevalEquiv)
   exact IsIntegrallyClosed.of_equiv (ringEquivOfMemIff _ _ (mem_adjoin_range_iff_mem_sup_adjoin C.R a))
 
 theorem centerSubalgebra_isIntegrallyClosed (P : Subalgebra (Desingularization.SemistableReduction.TerminalPresentations.ValuationChartsAndHenselization.groundValuationRing k w) Î©) [IsIntegrallyClosed P] :

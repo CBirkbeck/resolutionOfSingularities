@@ -24,7 +24,8 @@ theorem etale_adjoin_roots_of_isUnit {R L : Type u} [CommRing R] [IsDomain R] [I
     obtain ⟨n, hn, u, hu, hxu⟩ := hS x (Finset.mem_insert_self x S)
     let R1 := Algebra.adjoin R (S : Set L)
     let R2 : Subalgebra R1 L := Algebra.adjoin R1 {x}
-    have hn1 : IsUnit (n : R1) := by simpa using (hunit n hn).map (algebraMap R R1)
+    have hn1 : IsUnit (n : R1) := by
+      rw [← map_natCast (algebraMap R R1)]; exact (hunit n hn).map _
     have hu1 : IsUnit (algebraMap R R1 u) := hu.map _
     have hst : Algebra.IsStandardEtale R1 R2 :=
       Curves.GaloisCharts.adjoinRootOfUnitStandardEtale R1 L Subtype.val_injective n hn1 (algebraMap R R1 u) hu1 x
@@ -103,19 +104,19 @@ theorem isFiniteEtaleOver_of_forall_mem_iff {R C2 : Subalgebra k E} (hRC : R ≤
     (hfin : Module.Finite R T) (het : Algebra.Etale R T) : IsFiniteEtaleOver hRC := by
   letI := algebraOfLE hRC
   let e : T ≃ₐ[R] C2 :=
-    { toFun := fun x => ⟨x, (hT x).1 x.2⟩
-      invFun := fun x => ⟨x, (hT x).2 x.2⟩
-      left_inv := fun _ => rfl
-      right_inv := fun _ => rfl
-      map_mul' := fun _ _ => rfl
-      map_add' := fun _ _ => rfl
-      commutes' := fun _ => rfl }
+    AlgEquiv.ofCommutes
+      { toFun := fun x => ⟨x, (hT x).1 x.2⟩
+        invFun := fun x => ⟨x, (hT x).2 x.2⟩
+        left_inv := fun _ => rfl
+        right_inv := fun _ => rfl
+        map_mul' := fun _ _ => rfl
+        map_add' := fun _ _ => rfl } (fun _ => rfl)
   exact ⟨Module.Finite.equiv e.toLinearEquiv, Algebra.Etale.of_equiv e⟩
 
 theorem isUnit_natCast_subalgebra [CharZero k] (R : Subalgebra k E) (n : ℕ) (hn : 0 < n) : IsUnit (n : R) := by
   have hnk : (n : k) ≠ 0 := Nat.cast_ne_zero.2 hn.ne'
   have := (isUnit_iff_ne_zero.2 hnk).map (algebraMap k R)
-  simpa using this
+  rwa [map_natCast] at this
 
 theorem isFiniteEtaleOver_kummerChart_adjoin_roots_of_units (K : IntermediateField k E) (A : Subalgebra k E) (piA : Ideal A) {r' t t2 : ℕ}
     (G : Fin r' → E) (m : ℕ) (h : Fin t → E) (e : Fin t → ℕ) (h2 : Fin t2 → E) (e2 : Fin t2 → ℕ)

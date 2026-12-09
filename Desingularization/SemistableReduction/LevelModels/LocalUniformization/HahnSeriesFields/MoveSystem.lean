@@ -189,7 +189,7 @@ theorem moveSystem_connectedSubgroupsNilpotent [Algebra.EssFiniteType k K] (p : 
   have h6 : ∀ z ∈ typeOrbit ((moveSystem T hn hinf).Stabilizer y₀) B x,
       embedFiniteRankSupportSubgroup h z ∈ typeOrbit (κ ≃ₐ[matroidClosureField (hT.gradedEmbeddingResidueField (gradedClass y₀)) D] κ) B (embedFiniteRankSupportSubgroup h x) := by
     rintro _ ⟨g, hg, rfl⟩
-    let σ : κ ≃ₐ[matroidClosureField (hT.gradedEmbeddingResidueField (gradedClass y₀)) D] κ := AlgEquiv.ofRingEquiv (f := (hT.residueAutHom g.val).toRingEquiv)
+    let σ : κ ≃ₐ[matroidClosureField (hT.gradedEmbeddingResidueField (gradedClass y₀)) D] κ := AlgEquiv.ofCommutes ((hT.residueAutHom g.val).toRingEquiv)
       fun c => mem_fixingSubgroup_iff.1 hg c (hDB ((coe_matroidClosureField D).le c.2))
     exact ⟨σ, mem_fixingSubgroup_iff.2 ((mem_fixingSubgroup_iff (σ := g)).1 hg), (embedFiniteRankSupportSubgroup_smul h hρ (hT.coeffActionRestrict P hc σ) (hs σ) g
       (AlgEquiv.ext fun c => (hT.residueAutHom_coeffAction σ c).symm) x).symm⟩

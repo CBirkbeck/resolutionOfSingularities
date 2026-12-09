@@ -140,7 +140,8 @@ theorem hasseDerivRing_mem_small_zero {M : Ideal (Oint S)} {F : S.BB} (hF : F �
   rw [mem_small_iff] at hF ⊢
   intro c
   obtain ⟨z, -, ez⟩ := hF (c + μ)
-  refine ⟨(∏ s, (((c s + μ s).choose (μ s) : ℕ) : Oint S)) * z, by simp, ?_⟩
+  refine ⟨(∏ s, (((c s + μ s).choose (μ s) : ℕ) : Oint S)) * z,
+    by rw [zero_tsub, pow_zero, Ideal.one_eq_top]; exact Submodule.mem_top, ?_⟩
   rw [HasseRing.coeff_hasseDerivRing, ← ez]
   simp only [MulMemClass.coe_mul, SubmonoidClass.coe_finsetProd, SubringClass.coe_natCast]
 

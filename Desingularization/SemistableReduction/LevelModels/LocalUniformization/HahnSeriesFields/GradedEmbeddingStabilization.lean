@@ -76,7 +76,7 @@ theorem exists_isFlat_eRk_le_of_fixing_smul_eq [SupportInValueGroup k κ] [IsAlg
       exact Subtype.ext (congrArg toNearQuotient (AlgHom.ext hf)))) fun c => by
         rw [residueAutHom_conj_of_mem_gradedTrivial hρ, hT.residueAutHom_eq_one_of_mem_gradedTrivial hg]; rfl))
   refine ⟨A, h1, h2, fun g hg hA => ?_⟩
-  let σ : κ ≃ₐ[matroidClosureField (hT.gradedEmbeddingResidueField (gradedClass y₀)) D] κ := AlgEquiv.ofRingEquiv (f := (hT.residueAutHom g).toRingEquiv)
+  let σ : κ ≃ₐ[matroidClosureField (hT.gradedEmbeddingResidueField (gradedClass y₀)) D] κ := AlgEquiv.ofCommutes ((hT.residueAutHom g).toRingEquiv)
     fun x => hA _ (h1.closure ▸ BasePointStabilizer.algebraMap_mem_closure A x)
   have h4 : (ρ⁻¹ * hT.coeffAction σ * ρ) • y = y := inv_mul_mul_smul_eq_iff.2 (Subtype.ext (h3 σ hA))
   have h5 : (ρ⁻¹ * hT.coeffAction σ * ρ) • y₀ = y₀ := inv_mul_mul_smul_eq_iff.2 (by

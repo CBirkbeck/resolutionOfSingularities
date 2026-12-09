@@ -77,7 +77,7 @@ theorem _root_.Desingularization.FunctorialResolution.SncCharts.SmoothBaseChange
   let E : C ⊗[A] B ≃ₐ[A] C' :=
     (Algebra.TensorProduct.comm A C B).trans ((_root_.Desingularization.FunctorialResolution.JetTubes.SmoothCovers.blowupChartBaseChangeEquiv (B := B) K j).restrictScalars A)
   let _ : Algebra C C' := (E.toRingHom.comp (algebraMap C (C ⊗[A] B))).toAlgebra
-  let E' : C ⊗[A] B ≃ₐ[C] C' := AlgEquiv.ofRingEquiv (f := E.toRingEquiv) (fun _ => rfl)
+  let E' : C ⊗[A] B ≃ₐ[C] C' := AlgEquiv.ofCommutes E.toRingEquiv (fun _ => rfl)
   have hsm : Algebra.Smooth C C' := Algebra.Smooth.of_equiv E'
   have hψ : ∀ a : A, algebraMap C C' (algebraMap A C a) = algebraMap B C' (algebraMap A B a) := by
     intro a

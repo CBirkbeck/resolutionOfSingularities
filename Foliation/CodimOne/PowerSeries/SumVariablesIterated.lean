@@ -98,14 +98,15 @@ lemma splitVariables_algebraMap (c : K) :
     · simp [he, hd, MvPowerSeries.algebraMap_apply, coeff_C]
   · simp [he]
 
-noncomputable def iteratedPowerSeriesEquiv : MvPowerSeries (σ ⊕ τ) K ≃ₐ[K] MvPowerSeries τ (MvPowerSeries σ K) where
-  toFun := splitVariables
-  invFun := ofIteratedPowerSeries
-  left_inv := ofIteratedPowerSeries_splitVariables
-  right_inv := splitVariables_ofIteratedPowerSeries
-  map_mul' := splitVariables_mul
-  map_add' := splitVariables_add
-  commutes' := splitVariables_algebraMap
+noncomputable def iteratedPowerSeriesEquiv : MvPowerSeries (σ ⊕ τ) K ≃ₐ[K] MvPowerSeries τ (MvPowerSeries σ K) :=
+  AlgEquiv.ofCommutes
+    { toFun := splitVariables
+      invFun := ofIteratedPowerSeries
+      left_inv := ofIteratedPowerSeries_splitVariables
+      right_inv := splitVariables_ofIteratedPowerSeries
+      map_mul' := splitVariables_mul
+      map_add' := splitVariables_add }
+    splitVariables_algebraMap
 
 end Foliation.CodimOne.PowerSeries
 

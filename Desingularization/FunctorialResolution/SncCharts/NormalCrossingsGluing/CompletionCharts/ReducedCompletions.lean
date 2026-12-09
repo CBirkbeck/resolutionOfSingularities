@@ -70,6 +70,8 @@ theorem _root_.Desingularization.FunctorialResolution.SncCharts.NormalCrossingsG
     ext x; simp only [Ideal.primeCompl, hcomap]
   have hl' : IsLocalization Qp.asIdeal.primeCompl (Localization.AtPrime Q') := by
     rw [← hsub]; exact hl
+  letI : SMul N (Localization.AtPrime Qp.asIdeal) := Algebra.toSMul
+  letI : SMul N (Localization.AtPrime Q') := Algebra.toSMul
   let iso := IsLocalization.algEquiv Qp.asIdeal.primeCompl (Localization.AtPrime Qp.asIdeal)
     (Localization.AtPrime Q')
   refine _root_.Desingularization.FunctorialResolution.SncCharts.ChartTransfer.isSimpleNormalCrossing_of_ringEquiv iso.symm.toRingEquiv _ _ ?_ hsnc

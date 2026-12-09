@@ -25,7 +25,7 @@ theorem isLocalization_away_right {R' Z₁ Z : Type u} [CommRing R'] [CommRing Z
     simp only [RingHom.comp_apply, RingHom.coe_coe]
     rw [← IsScalarTower.algebraMap_apply, ← IsScalarTower.algebraMap_apply, AlgEquiv.commutes]
   let e' : Localization.Away (algebraMap R' Z₁ y) ≃ₐ[Z₁] Z :=
-    { e with commutes' := fun z => by simpa using congrArg (fun φ => φ z) hext }
+    AlgEquiv.ofCommutes e (fun z => by simpa using congrArg (fun φ => φ z) hext)
   exact IsLocalization.isLocalization_of_algEquiv (Submonoid.powers (algebraMap R' Z₁ y)) e'
 
 theorem isLocalization_away_one (Z : Type u) [CommRing Z] :
@@ -197,7 +197,7 @@ theorem overlap_isLocalization_away {R₀ : Type u} [CommRing R₀] {A₁ A₂ :
     IsLocalization.Away x (Localization.Away x') := by
   letI := ((Φ : Localization.Away x →+* Localization.Away x').comp (algebraMap A₁ (Localization.Away x))).toAlgebra
   let e : Localization.Away x ≃ₐ[A₁] Localization.Away x' :=
-    AlgEquiv.ofRingEquiv (f := Φ.toRingEquiv) (fun r => rfl)
+    AlgEquiv.ofCommutes Φ.toRingEquiv (fun r => rfl)
   exact IsLocalization.isLocalization_of_algEquiv (Submonoid.powers x) e
 
 theorem mem_blowupChart_of_mem {R₀ : Type u} [CommRing R₀] (I : Ideal R₀) (j : R₀) {z : R₀} (hz : z ∈ I) :

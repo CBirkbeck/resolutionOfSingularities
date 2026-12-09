@@ -75,31 +75,32 @@ theorem closureAut_apply_mem_Ka (K : IntermediateField k Ω) (ρ : closureAlgClo
   simp only [RingEquiv.toRingHom_eq_coe, AlgEquiv.toRingEquiv_toRingHom, RingHom.coe_coe] at h2
   rw [← h2]; rfl
 
-noncomputable def restrictClosureAut (K : IntermediateField k Ω) (ρ : closureAlgClosure K ≃ₐ[closureSubfield K] closureAlgClosure K) : algClosureInCompletion K ≃ₐ[k] algClosureInCompletion K where
-  toFun x := ⟨(ρ ⟨x.1, mem_closureAlgClosure x.2⟩ : Ω), closureAut_apply_mem_Ka K ρ _ x.2⟩
-  invFun x := ⟨(ρ.symm ⟨x.1, mem_closureAlgClosure x.2⟩ : Ω), closureAut_apply_mem_Ka K ρ.symm _ x.2⟩
-  left_inv x := by
-    apply Subtype.ext
-    show ((ρ.symm (ρ ⟨x.1, mem_closureAlgClosure x.2⟩) : closureAlgClosure K) : Ω) = x.1
-    rw [AlgEquiv.symm_apply_apply]
-  right_inv x := by
-    apply Subtype.ext
-    show ((ρ (ρ.symm ⟨x.1, mem_closureAlgClosure x.2⟩) : closureAlgClosure K) : Ω) = x.1
-    rw [AlgEquiv.apply_symm_apply]
-  map_mul' x y := by
-    apply Subtype.ext
-    show ((ρ (⟨x.1, mem_closureAlgClosure x.2⟩ * ⟨y.1, mem_closureAlgClosure y.2⟩) : closureAlgClosure K) : Ω) = _
-    rw [_root_.map_mul]; rfl
-  map_add' x y := by
-    apply Subtype.ext
-    show ((ρ (⟨x.1, mem_closureAlgClosure x.2⟩ + ⟨y.1, mem_closureAlgClosure y.2⟩) : closureAlgClosure K) : Ω) = _
-    rw [_root_.map_add]; rfl
-  commutes' c := by
-    apply Subtype.ext
-    have hz : (⟨((algebraMap k (algClosureInCompletion K) c : algClosureInCompletion K) : Ω), mem_closureAlgClosure (algebraMap k (algClosureInCompletion K) c).2⟩ : closureAlgClosure K) =
-        algebraMap (closureSubfield K) (closureAlgClosure K) ⟨algebraMap k Ω c, mem_closureSubfield_of_mem (K.algebraMap_mem c)⟩ := rfl
-    show ((ρ ⟨((algebraMap k (algClosureInCompletion K) c : algClosureInCompletion K) : Ω), mem_closureAlgClosure (algebraMap k (algClosureInCompletion K) c).2⟩ : closureAlgClosure K) : Ω) = _
-    rw [hz, ρ.commutes]; rfl
+noncomputable def restrictClosureAut (K : IntermediateField k Ω) (ρ : closureAlgClosure K ≃ₐ[closureSubfield K] closureAlgClosure K) : algClosureInCompletion K ≃ₐ[k] algClosureInCompletion K :=
+  AlgEquiv.ofCommutes
+    { toFun x := ⟨(ρ ⟨x.1, mem_closureAlgClosure x.2⟩ : Ω), closureAut_apply_mem_Ka K ρ _ x.2⟩
+      invFun x := ⟨(ρ.symm ⟨x.1, mem_closureAlgClosure x.2⟩ : Ω), closureAut_apply_mem_Ka K ρ.symm _ x.2⟩
+      left_inv x := by
+        apply Subtype.ext
+        show ((ρ.symm (ρ ⟨x.1, mem_closureAlgClosure x.2⟩) : closureAlgClosure K) : Ω) = x.1
+        rw [AlgEquiv.symm_apply_apply]
+      right_inv x := by
+        apply Subtype.ext
+        show ((ρ (ρ.symm ⟨x.1, mem_closureAlgClosure x.2⟩) : closureAlgClosure K) : Ω) = x.1
+        rw [AlgEquiv.apply_symm_apply]
+      map_mul' x y := by
+        apply Subtype.ext
+        show ((ρ (⟨x.1, mem_closureAlgClosure x.2⟩ * ⟨y.1, mem_closureAlgClosure y.2⟩) : closureAlgClosure K) : Ω) = _
+        rw [_root_.map_mul]; rfl
+      map_add' x y := by
+        apply Subtype.ext
+        show ((ρ (⟨x.1, mem_closureAlgClosure x.2⟩ + ⟨y.1, mem_closureAlgClosure y.2⟩) : closureAlgClosure K) : Ω) = _
+        rw [_root_.map_add]; rfl }
+    (fun c => by
+      apply Subtype.ext
+      have hz : (⟨((algebraMap k (algClosureInCompletion K) c : algClosureInCompletion K) : Ω), mem_closureAlgClosure (algebraMap k (algClosureInCompletion K) c).2⟩ : closureAlgClosure K) =
+          algebraMap (closureSubfield K) (closureAlgClosure K) ⟨algebraMap k Ω c, mem_closureSubfield_of_mem (K.algebraMap_mem c)⟩ := rfl
+      show ((ρ ⟨((algebraMap k (algClosureInCompletion K) c : algClosureInCompletion K) : Ω), mem_closureAlgClosure (algebraMap k (algClosureInCompletion K) c).2⟩ : closureAlgClosure K) : Ω) = _
+      rw [hz, ρ.commutes]; rfl)
 
 theorem restrictClosureAut_apply (K : IntermediateField k Ω) (ρ : closureAlgClosure K ≃ₐ[closureSubfield K] closureAlgClosure K) (x : algClosureInCompletion K) :
     ((restrictClosureAut K ρ x : algClosureInCompletion K) : Ω) = ((ρ ⟨x.1, mem_closureAlgClosure x.2⟩ : closureAlgClosure K) : Ω) := rfl

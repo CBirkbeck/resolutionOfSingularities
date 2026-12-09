@@ -139,7 +139,7 @@ theorem limitLemmaSetting_transport {p n : ℕ} (S : Setting.{u} p n)
     have h2 : φ (C (e c)) = C (e c) := φ.commutes (e c)
     rw [h2, RingEquiv.symm_apply_eq, h1]
   let φ' : MvPowerSeries (Fin n) (LaurentSeries S.k) ≃ₐ[LaurentSeries S.k]
-      MvPowerSeries (Fin n) (LaurentSeries S.k) := AlgEquiv.ofRingEquiv hψC
+      MvPowerSeries (Fin n) (LaurentSeries S.k) := AlgEquiv.ofCommutes _ hψC
   let Y' : Fin n → MvPowerSeries (Fin n) (LaurentSeries S.k) := fun i => Φ.symm (S.centre.Y i)
   have hY' : ∀ i, φ' (Y' i) = X i := by
     intro i

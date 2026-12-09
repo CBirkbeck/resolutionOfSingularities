@@ -642,8 +642,7 @@ private theorem phaseOneSupport_qsup_quot_regular (hS : IsGradedSubalgebra S) (n
   have inst' : IsLocalization Y.primeCompl (Localization.AtPrime P) := by
     rw [← e]
     exact inst
-  exact IsRegularLocalRing.of_ringEquiv (IsLocalization.algEquiv Y.primeCompl
-    (Localization.AtPrime P) (Localization.AtPrime Y)).toRingEquiv
+  exact IsRegularLocalRing.of_ringEquiv (IsLocalization.ringEquivOfRingEquiv (Localization.AtPrime P) (Localization.AtPrime Y) (RingEquiv.refl _) Y.primeCompl.map_id)
 
 end Final
 

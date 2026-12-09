@@ -171,8 +171,9 @@ theorem blowupChart_isLocalization (h : MvPolynomial (Fin S.L) k) (𝔞 : Ideal 
   SmoothCoverDescent.isLocalization_of_subalgebra b (S.chartParameter h) (S.adjoinedChart h 𝔞 b) (Algebra.subset_adjoin (Or.inl rfl))
 
 def normalizationAlgEquiv (h : MvPolynomial (Fin S.L) k) (𝔞 : Ideal (S.DilatationPolynomialRing h)) (b : S.DilatationPolynomialRing h) :
-    integralClosure (S.adjoinedChart h 𝔞 b) (S.ParameterAwayLocalization h b) ≃ₐ[k] S.normalizedChart h 𝔞 b :=
-  { S.normalizationEquiv h 𝔞 b with commutes' := fun _ => rfl }
+    @AlgEquiv k (integralClosure (S.adjoinedChart h 𝔞 b) (S.ParameterAwayLocalization h b))
+      (S.normalizedChart h 𝔞 b) _ _ _ _ Algebra.toSMul Algebra.toSMul :=
+  AlgEquiv.ofCommutes (S.normalizationEquiv h 𝔞 b) (fun _ => rfl)
 
 theorem normalization_finiteType (h : MvPolynomial (Fin S.L) k) (𝔞 : Ideal (S.DilatationPolynomialRing h)) (b : S.DilatationPolynomialRing h) :
     Algebra.FiniteType k (S.normalizedChart h 𝔞 b) := by

@@ -59,7 +59,7 @@ theorem aeval_inclusion_eq_zero (A S : Subalgebra k E) (hAS : A ≤ S) (s : S) (
     letI : Algebra A S := (Subalgebra.inclusion hAS).toRingHom.toAlgebra
     aeval s p = 0 := by
   letI : Algebra A S := (Subalgebra.inclusion hAS).toRingHom.toAlgebra
-  let f : S →ₐ[A] E := { S.val with commutes' := fun _ => rfl }
+  let f : S →ₐ[A] E := { S.val.toRingHom with commutes' := fun _ => rfl }
   apply Subtype.val_injective
   have h := aeval_algHom_apply f s p
   show f (aeval s p) = (0 : S).1

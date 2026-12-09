@@ -80,13 +80,13 @@ theorem _root_.Foliation.AllRanks.Global.Stages.QuotientChartReduction.apply_mem
   rw [e, ← hst σ hσ]; exact Subalgebra.mem_map.2 ⟨b, hb, rfl⟩
 
 def _root_.Foliation.AllRanks.Global.Stages.QuotientChartReduction.autOverFixedField (K F : IntermediateField k E) (σ : E ≃ₐ[K] E) (h : ∀ y ∈ F, σ y = y) : E ≃ₐ[F] E :=
-  AlgEquiv.ofRingEquiv (f := σ.toRingEquiv) (fun x => h x x.2)
+  AlgEquiv.ofCommutes σ.toRingEquiv (fun x => h x x.2)
 
 theorem _root_.Foliation.AllRanks.Global.Stages.QuotientChartReduction.autOverFixedField_apply (K F : IntermediateField k E) (σ : E ≃ₐ[K] E) (h : ∀ y ∈ F, σ y = y) (y : E) :
     QuotientChartReduction.autOverFixedField K F σ h y = σ y := rfl
 
 def _root_.Foliation.AllRanks.Global.Stages.QuotientChartReduction.autRestrictScalars (K F : IntermediateField k E) (hKF : ∀ y ∈ K, y ∈ F) (τ : E ≃ₐ[F] E) : E ≃ₐ[K] E :=
-  AlgEquiv.ofRingEquiv (f := τ.toRingEquiv) (fun x => τ.commutes ⟨(x : E), hKF x x.2⟩)
+  AlgEquiv.ofCommutes τ.toRingEquiv (fun x => τ.commutes ⟨(x : E), hKF x x.2⟩)
 
 theorem _root_.Foliation.AllRanks.Global.Stages.QuotientChartReduction.autRestrictScalars_apply (K F : IntermediateField k E) (hKF : ∀ y ∈ K, y ∈ F) (τ : E ≃ₐ[F] E) (y : E) :
     QuotientChartReduction.autRestrictScalars K F hKF τ y = τ y := rfl

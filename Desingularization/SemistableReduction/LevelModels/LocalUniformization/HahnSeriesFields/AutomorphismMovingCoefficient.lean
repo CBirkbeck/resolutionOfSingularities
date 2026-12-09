@@ -25,7 +25,7 @@ theorem existsAutMovingCoeffTwoGrounds_of_extendsNearIdentity (hExtendsNearIdent
     obtain ⟨h1, h2⟩ := hc c'
     rw [← e]
     exact (hρσ ⟨_, h1⟩).trans h2
-  refine ⟨AlgEquiv.ofRingEquiv (f := ρ) fun a => hfix _ fun δ => ?_, hρ,
+  refine ⟨AlgEquiv.ofCommutes ρ fun a => hfix _ fun δ => ?_, hρ,
     (hρσ ⟨b, hb⟩).trans hσb, hfix⟩
   obtain ⟨c, hc⟩ := hT.coef a δ
   rw [← hc]

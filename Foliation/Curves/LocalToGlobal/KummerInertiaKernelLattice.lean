@@ -236,7 +236,7 @@ theorem exists_inertiaKernelBasis_and_prod_zpow_eq_unit_mul (hRad : EssEtaleOver
 
   have hinert : ∀ σ ∈ galInertiaSubgroup Kf O hOK mt, ∃ τ ∈ IL, ∀ x, τ x = σ x := by
     intro σ hσ
-    let τ : L ≃ₐ[K] L := AlgEquiv.ofRingEquiv (f := σ.toRingEquiv) (fun c => by
+    let τ : L ≃ₐ[K] L := AlgEquiv.ofCommutes σ.toRingEquiv (fun c => by
       have := σ.commutes ⟨algebraMap K L c, ⟨c, rfl⟩⟩
       exact this)
     refine ⟨τ, ?_, fun x => rfl⟩

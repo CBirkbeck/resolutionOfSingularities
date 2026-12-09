@@ -214,7 +214,7 @@ theorem excFormalFibreAux_gSelf (hG : IsGRing O) (P : Ideal O) [P.IsPrime]
   have t2 : IsScalarTower O Om L := IsScalarTower.of_algebraMap_eq fun x => by
     rw [RingHom.algebraMap_toAlgebra, RingHom.comp_apply, ← hf, RingEquiv.coe_toRingHom,
       RingEquiv.symm_apply_apply]
-  let eDa : D ≃ₐ[Om] D' := AlgEquiv.ofRingEquiv (f := eD) fun z => by
+  let eDa : D ≃ₐ[Om] D' := AlgEquiv.ofCommutes eD fun z => by
     obtain ⟨x, rfl⟩ := f.surjective z
     rw [RingHom.algebraMap_toAlgebra, RingHom.comp_apply, RingEquiv.coe_toRingHom,
       RingEquiv.symm_apply_apply, heD]

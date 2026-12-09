@@ -190,7 +190,7 @@ theorem legalMoveSystem_connectedNilpotent [Algebra.EssFiniteType k K] (p : ℕ)
   have h6 : ∀ z ∈ Desingularization.AbsorbingWords.fixingOrbit ((legalMoveSystem T hn hinf).Stabilizer y₀) B x,
       fiberGroupEmbedding h z ∈ Desingularization.AbsorbingWords.fixingOrbit (κ ≃ₐ[Desingularization.AbsorbingWords.AlgebraicClosureMatroid.closureField (residueFieldOfClass (pointClass y₀)) D] κ) B (fiberGroupEmbedding h x) := by
     rintro _ ⟨g, hg, rfl⟩
-    let σ : κ ≃ₐ[Desingularization.AbsorbingWords.AlgebraicClosureMatroid.closureField (residueFieldOfClass (pointClass y₀)) D] κ := AlgEquiv.ofRingEquiv (f := (Desingularization.AbsorbingWords.GaussPointIsometries.residueAut g.val).toRingEquiv)
+    let σ : κ ≃ₐ[Desingularization.AbsorbingWords.AlgebraicClosureMatroid.closureField (residueFieldOfClass (pointClass y₀)) D] κ := AlgEquiv.ofCommutes ((Desingularization.AbsorbingWords.GaussPointIsometries.residueAut g.val).toRingEquiv)
       fun c => Desingularization.AbsorbingWords.mem_fixingSubgroup_iff.1 hg c (hDB ((Desingularization.AbsorbingWords.AlgebraicClosureMatroid.coe_closureField D).le c.2))
     exact ⟨σ, Desingularization.AbsorbingWords.mem_fixingSubgroup_iff.2 ((Desingularization.AbsorbingWords.mem_fixingSubgroup_iff (σ := g)).1 hg), (fiberGroupEmbedding_smul h hρ (Desingularization.AbsorbingWords.RealHahnSeries.coeffAutHomToStabilizer P hc σ) (hs σ) g
       (AlgEquiv.ext fun c => (Desingularization.AbsorbingWords.GaussPointIsometries.residueAut_coeffAutHom σ c).symm) x).symm⟩

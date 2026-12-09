@@ -101,7 +101,7 @@ theorem isEtaleAt_of_dim {R S : Type u} [CommRing R] [CommRing S] [Algebra R S] 
         obtain ⟨c, rfl⟩ := Ideal.mem_span_singleton'.1 ha; rw [map_mul, hx, mul_zero])) (by
         intro z; obtain ⟨y, rfl⟩ := hsurj z; exact ⟨Ideal.Quotient.mk _ y, rfl⟩)
     exact Desingularization.SemistableModelConstruction.ToricModels.KummerCovers.false_of_add_one_le_of_le ((add_le_add_left h2 1).trans (h1.trans hle)) hd
-  let e : E' ≃ₐ[R] L := AlgEquiv.ofRingEquiv (f := RingEquiv.ofBijective ψ' ⟨hinj, hsurj⟩) (fun r => by
+  let e : E' ≃ₐ[R] L := AlgEquiv.ofCommutes (RingEquiv.ofBijective ψ' ⟨hinj, hsurj⟩) (fun r => by
     show ψ' (algebraMap R E' r) = algebraMap R L r
     rw [IsScalarTower.algebraMap_apply R P.Ring E', hψ', hψR])
   have : Algebra.FormallyEtale R E' := by

@@ -448,13 +448,13 @@ theorem localizedPolynomialChart : LocalizedPolynomialChart.{u} p := by
       rw [map_mul, map_one] at h3
       exact absurd h3 (ne_of_lt (lt_of_le_of_lt (mul_le_of_le_one_right' (hle2 g)) hlt))
   let e2 : S2 ≃ₐ[κ] centerSubalgebra w BT :=
-    { toFun := fun s => ⟨((s : L) : Ω), s.2⟩
-      invFun := fun f => ⟨⟨f, hctrL _ f.2⟩, f.2⟩
-      left_inv := fun _ => rfl
-      right_inv := fun _ => rfl
-      map_mul' := fun _ _ => rfl
-      map_add' := fun _ _ => rfl
-      commutes' := fun _ => rfl }
+    AlgEquiv.ofCommutes
+      { toFun := fun s => ⟨((s : L) : Ω), s.2⟩
+        invFun := fun f => ⟨⟨f, hctrL _ f.2⟩, f.2⟩
+        left_inv := fun _ => rfl
+        right_inv := fun _ => rfl
+        map_mul' := fun _ _ => rfl
+        map_add' := fun _ _ => rfl } (fun _ => rfl)
   have hBTfg : BT.FG := ⟨Gz, hBT.symm⟩
   have hEss : Algebra.EssFiniteType κ S2 :=
     (Algebra.EssFiniteType.iff_of_algEquiv e2).2 (Desingularization.LogResolution.LocalUniformizationCharts.CenterSubalgebraMonomials.essFiniteType_centerSubalgebra hBTfg)

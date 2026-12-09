@@ -183,7 +183,7 @@ theorem exists_residue_generator_inertia_lift [FiniteDimensional K0 L] :
         Ideal.Quotient.algebraMap_mk_of_liesOver]
       rfl
     rw [map_div₀, map_div₀, key, key, hψS, hψS]
-  let ψ' : L ≃ₐ[K] L := AlgEquiv.ofRingEquiv (f := (ψ : L ≃+* L)) hcomm
+  let ψ' : L ≃ₐ[K] L := AlgEquiv.ofCommutes (ψ : L ≃+* L) hcomm
   obtain ⟨⟨h, hhS⟩, hh⟩ := IsFractionRing.stabilizerHom_surjective H q Q K L ψ'
   refine ⟨h, ?_, fun x => ?_⟩
   · exact MulAction.mem_stabilizer_iff.1 hhS

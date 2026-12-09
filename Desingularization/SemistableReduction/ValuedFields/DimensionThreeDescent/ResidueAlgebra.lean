@@ -37,37 +37,38 @@ variable (S : IntermediateFieldData K)
 
 theorem mem_of_linearIndependent {x : residue K} : x ∈ S.fieldIdeal ↔ x ∈ residueSet S.subgroup := Iff.rfl
 
-noncomputable def residueAlgebra (σ : S.subgroup ≃+* S.subgroup) (hσ : GaloisData S σ) : S.fieldIdeal ≃ₐ[S.residueMap] S.fieldIdeal where
-  toFun u := ⟨(residueEquiv σ hσ.iso ⟨u.1, u.2⟩ : residue K), (residueEquiv σ hσ.iso ⟨u.1, u.2⟩).2⟩
-  invFun u := ⟨((residueEquiv σ hσ.iso).symm ⟨u.1, u.2⟩ : residue K), ((residueEquiv σ hσ.iso).symm ⟨u.1, u.2⟩).2⟩
-  left_inv u := by
-    apply Subtype.ext
-    show ((residueEquiv σ hσ.iso).symm (residueEquiv σ hσ.iso ⟨u.1, u.2⟩) : residue K) = u.1
-    rw [RingEquiv.symm_apply_apply]
-  right_inv u := by
-    apply Subtype.ext
-    show ((residueEquiv σ hσ.iso) ((residueEquiv σ hσ.iso).symm ⟨u.1, u.2⟩) : residue K) = u.1
-    rw [RingEquiv.apply_symm_apply]
-  map_mul' u v := by
-    apply Subtype.ext
-    change ((residueEquiv σ hσ.iso (⟨u.1, u.2⟩ * ⟨v.1, v.2⟩)) : residue K) = _
-    rw [map_mul]; rfl
-  map_add' u v := by
-    apply Subtype.ext
-    change ((residueEquiv σ hσ.iso (⟨u.1, u.2⟩ + ⟨v.1, v.2⟩)) : residue K) = _
-    rw [map_add]; rfl
-  commutes' r := by
-    apply Subtype.ext
-    obtain ⟨c, hc, hc1, hcr⟩ := r.2
-    change (residueEquiv σ hσ.iso ⟨(r : residue K), _⟩ : residue K) = (r : residue K)
-    have hcH : c ∈ S.subgroup := S.p_le_subgroup hc
-    rw [reducedExtension_spec σ hσ.iso _ ⟨c, hcH⟩ hc1 hcr, ← hcr]
-    by_cases h0 : c = 0
-    · have : (⟨c, hcH⟩ : S.subgroup) = 0 := Subtype.ext (by show c = ((0 : S.subgroup) : K); rw [h0]; simp)
-      rw [this, map_zero]; simp [h0]
-    · have hne : (⟨c, hcH⟩ : S.subgroup) ≠ 0 := fun h => h0 (by have := congrArg Subtype.val h; simpa using this)
-      have hp := hσ.pfix ⟨c, hcH⟩ hc hne
-      exact (residue_eq_residue_iff (by rw [hσ.iso]; exact hc1) hc1).2 (lt_of_lt_of_le hp hc1)
+noncomputable def residueAlgebra (σ : S.subgroup ≃+* S.subgroup) (hσ : GaloisData S σ) : S.fieldIdeal ≃ₐ[S.residueMap] S.fieldIdeal :=
+  AlgEquiv.ofCommutes
+    { toFun u := ⟨(residueEquiv σ hσ.iso ⟨u.1, u.2⟩ : residue K), (residueEquiv σ hσ.iso ⟨u.1, u.2⟩).2⟩
+      invFun u := ⟨((residueEquiv σ hσ.iso).symm ⟨u.1, u.2⟩ : residue K), ((residueEquiv σ hσ.iso).symm ⟨u.1, u.2⟩).2⟩
+      left_inv u := by
+        apply Subtype.ext
+        show ((residueEquiv σ hσ.iso).symm (residueEquiv σ hσ.iso ⟨u.1, u.2⟩) : residue K) = u.1
+        rw [RingEquiv.symm_apply_apply]
+      right_inv u := by
+        apply Subtype.ext
+        show ((residueEquiv σ hσ.iso) ((residueEquiv σ hσ.iso).symm ⟨u.1, u.2⟩) : residue K) = u.1
+        rw [RingEquiv.apply_symm_apply]
+      map_mul' u v := by
+        apply Subtype.ext
+        change ((residueEquiv σ hσ.iso (⟨u.1, u.2⟩ * ⟨v.1, v.2⟩)) : residue K) = _
+        rw [map_mul]; rfl
+      map_add' u v := by
+        apply Subtype.ext
+        change ((residueEquiv σ hσ.iso (⟨u.1, u.2⟩ + ⟨v.1, v.2⟩)) : residue K) = _
+        rw [map_add]; rfl }
+    (fun r => by
+      apply Subtype.ext
+      obtain ⟨c, hc, hc1, hcr⟩ := r.2
+      change (residueEquiv σ hσ.iso ⟨(r : residue K), _⟩ : residue K) = (r : residue K)
+      have hcH : c ∈ S.subgroup := S.p_le_subgroup hc
+      rw [reducedExtension_spec σ hσ.iso _ ⟨c, hcH⟩ hc1 hcr, ← hcr]
+      by_cases h0 : c = 0
+      · have : (⟨c, hcH⟩ : S.subgroup) = 0 := Subtype.ext (by show c = ((0 : S.subgroup) : K); rw [h0]; simp)
+        rw [this, map_zero]; simp [h0]
+      · have hne : (⟨c, hcH⟩ : S.subgroup) ≠ 0 := fun h => h0 (by have := congrArg Subtype.val h; simpa using this)
+        have hp := hσ.pfix ⟨c, hcH⟩ hc hne
+        exact (residue_eq_residue_iff (by rw [hσ.iso]; exact hc1) hc1).2 (lt_of_lt_of_le hp hc1))
 
 theorem residue_spec (σ : S.subgroup ≃+* S.subgroup) (hσ : GaloisData S σ) (z : S.subgroup) (hz : ‖(z : K)‖ ≤ 1) :
     (S.residueAlgebra σ hσ ⟨Desingularization.SemistableReduction.RegularModels.HullDynamics.TensorValuation.restriction (z : K), residue_mem_subring z.2 hz⟩ : residue K) = Desingularization.SemistableReduction.RegularModels.HullDynamics.TensorValuation.restriction (σ z : K) :=

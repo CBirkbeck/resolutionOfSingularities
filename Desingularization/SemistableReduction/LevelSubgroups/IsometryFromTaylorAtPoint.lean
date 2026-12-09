@@ -91,7 +91,7 @@ theorem exists_isometry_algEquiv_eq_evalTaylorAtPoint (hUE : UniversalPolydiscs.
     have e1 := hg0x ⟨η h, hm⟩
     rw [← hh, e1, evalTaylorAtPoint_apply, hT.taylor_eq_embedding h _ rfl, AlgHom.commutes, MvPowerSeries.algebraMap_apply, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_C]
     exact hh.symm
-  refine ⟨AlgEquiv.ofRingEquiv (f := g0) hk, hg0, fun x => ?_⟩
+  refine ⟨AlgEquiv.ofCommutes g0 hk, hg0, fun x => ?_⟩
   exact hg0x x
 end
 end Desingularization.SemistableReduction.AnalyticFrames.FiberAtZeroTaylorSeries

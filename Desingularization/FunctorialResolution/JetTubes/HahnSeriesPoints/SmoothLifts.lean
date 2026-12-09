@@ -250,7 +250,7 @@ theorem exists_lift_of_smooth (hSL : SmoothLiftingModPow.{u}) (hL62 : S.SmoothCh
         = ξ' (φ (algebraMap k (S.DilatationPolynomialRing h) c)) := congrArg ξ' e1
       _ = y (algebraMap k (S.DilatationPolynomialRing h) c) := RingHom.congr_fun hξ' _
       _ = algebraMap k (HahnRing κ) c := y.commutes c
-  let ξ : S.ParameterRing →ₐ[k] HahnRing κ := ⟨ξ₀, hcomm⟩
+  let ξ : S.ParameterRing →ₐ[k] HahnRing κ := { toRingHom := ξ₀, commutes' := hcomm }
   have hu : IsUnit (ξ (S.parameterSubstitution (MvPolynomial.rename Sum.inl h))) :=
     (IsLocalization.Away.algebraMap_isUnit _).map ξ'
   refine ⟨ξ, hu, ?_⟩

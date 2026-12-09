@@ -127,7 +127,7 @@ theorem exists_point_affinoid {k : Type u} [Field k] [Desingularization.Semistab
     intro c
     have h1 : algebraMap k E.Q c = i (algebraMap k P c) := (E.i.commutes c).symm
     rw [h1, hσK _ (T.le₁ (T.P₀_k c))]
-  refine ⟨AlgEquiv.ofRingEquiv (f := σ₀) hk, ⟨fun x => hσn x, ?_⟩, z, hz1, ?_⟩
+  refine ⟨AlgEquiv.ofCommutes σ₀ hk, ⟨fun x => hσn x, ?_⟩, z, hz1, ?_⟩
   · rintro _ ⟨x, hx, rfl⟩
     exact hσK x hx
   · intro y x hxy

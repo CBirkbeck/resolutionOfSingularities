@@ -62,7 +62,7 @@ lemma exists_trivialOnGraded_extension (E : BigIsometricExtension k P) (ψ : Y.K
     rw [hk c (hkm c)] at h
     calc r (algebraMap k E.Q c) = r (E.i (algebraMap k P c)) := by rw [E.i.commutes]
       _ = _ := h
-  exact ⟨AlgEquiv.ofRingEquiv (f := r) hf, fun a ha => hr a ha, fun y => hri y⟩
+  exact ⟨AlgEquiv.ofCommutes r hf, fun a ha => hr a ha, fun y => hri y⟩
 
 section
 variable (D : BaseQuotientData Y) (E : BigIsometricExtension k P) [CompleteSpace E.Q] (σ : E.Q ≃ₐ[k] E.Q)

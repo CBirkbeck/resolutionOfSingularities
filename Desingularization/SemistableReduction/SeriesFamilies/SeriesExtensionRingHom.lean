@@ -77,7 +77,7 @@ theorem toRationalFunctions_aeval (p : MvPolynomial ι i.fieldRange) (y : K') (h
     Subtype.ext (by rw [AlgebraicIndependent.aevalEquivField_algebraMap_apply_coe, hy])
   change hv.reprField _ = _
   rw [this]
-  exact hv.aevalEquivField.symm_apply_apply _
+  exact (@AlgEquiv.toRingEquiv _ _ _ _ _ _ _ Algebra.toSMul Algebra.toSMul hv.aevalEquivField).symm_apply_apply _
 
 theorem seriesExtensionRingHom_aeval (p : MvPolynomial ι i.fieldRange) (y : K') (hy : y = MvPolynomial.aeval v p) :
     seriesExtensionRingHom hv htop hψ hw y = polynomialEvalRingHom i ψ w p := by

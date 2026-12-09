@@ -23,7 +23,7 @@ noncomputable def compTranslations (θ : Fin r → (MvPowerSeries (Fin r) K ≃�
 variable (θ : Fin r → (MvPowerSeries (Fin r) K ≃ₐ[(⊥ : Subfield k)] MvPowerSeries (Fin r) K))
 
 lemma compTranslations_succ (m : ℕ) (h : m < r) (f : K) : compTranslations θ (m + 1) f = θ ⟨m, h⟩ (compTranslations θ m f) := by
-  simp [compTranslations, h]
+  simp [compTranslations, h]; rfl
 
 lemma hasCoeffsIn_compTranslations (S : AddSubgroup K) (hθ : ∀ a F, HasCoeffsIn (S : Set K) (θ a F) ↔ HasCoeffsIn (S : Set K) F) :
     ∀ m, ∀ f ∈ S, HasCoeffsIn (S : Set K) (compTranslations θ m f) := by

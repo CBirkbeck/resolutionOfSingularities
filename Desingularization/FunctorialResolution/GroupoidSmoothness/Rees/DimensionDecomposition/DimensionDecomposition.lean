@@ -456,7 +456,7 @@ private lemma ge_finrank_transport {R B B' : Type u} [CommRing R] [CommRing B] [
         ((PrimeSpectrum.comap θ.toRingHom P').asIdeal.ResidueField ⊗[B] Ω[B⁄R]) := by
   letI : Algebra B B' := θ.toRingHom.toAlgebra
   haveI : IsScalarTower R B B' := IsScalarTower.of_algebraMap_eq (fun r => (θ.commutes r).symm)
-  let θ' : B ≃ₐ[B] B' := { θ.toRingEquiv with commutes' := fun b => rfl }
+  let θ' : B ≃ₐ[B] B' := AlgEquiv.ofCommutes θ.toRingEquiv (fun b => rfl)
   haveI : Algebra.FormallyEtale B B' := Algebra.FormallyEtale.of_equiv θ'
   set P := PrimeSpectrum.comap θ.toRingHom P'
   let e1 : P'.asIdeal.ResidueField ⊗[B'] Ω[B'⁄R] ≃ₗ[P'.asIdeal.ResidueField] P'.asIdeal.ResidueField ⊗[B] Ω[B⁄R] :=
@@ -782,7 +782,7 @@ lemma chartSmoothOfDimension_restrict_iff (hy : y₁ * e = y₁) (k : Type u) [F
     show chartRestriction Q e Qe hR h₁ h₂ g₁ g₂ hm₁ hm₂ (algebraMap A _ (algebraMap k A c')) = algebraMap A _ (algebraMap k A c')
     exact chartRestriction_algebraMap_base Q e Qe hR h₁ h₂ g₁ g₂ hm₁ hm₂ _
   let θ : Localization.Away (Q.chartParameter h₁ h₂) ≃ₐ[k[X]] Localization.Away (Qe.chartParameter g₁ g₂) :=
-    AlgEquiv.ofRingEquiv (f := chartLocalizationEquiv Q e he Qe hR h₁ h₂ g₁ g₂ hm₁ hm₂ hy) (by
+    AlgEquiv.ofCommutes (chartLocalizationEquiv Q e he Qe hR h₁ h₂ g₁ g₂ hm₁ hm₂ hy) (by
       intro p
       rw [IsScalarTower.algebraMap_apply k[X] (Q.Chart h₁ h₂) (Localization.Away (Q.chartParameter h₁ h₂)) p,
         IsScalarTower.algebraMap_apply k[X] (Qe.Chart g₁ g₂) (Localization.Away (Qe.chartParameter g₁ g₂)) p,

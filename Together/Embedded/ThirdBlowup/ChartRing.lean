@@ -46,6 +46,9 @@ theorem algebraMap_mem_nonZeroDivisors_affineBlowupAlgebra {m : ℕ} (g : Fin m 
 
 section Chart
 
+-- The `R`-action on the chart is the one of `AffineBlowup.instAlgebraChart`.
+attribute [-instance] HomogeneousLocalization.instSMul
+
 variable {m : ℕ} (g : Fin m → R) (I : Ideal R) (hg : Ideal.span (Set.range g) = I) (i : Fin m)
 
 theorem chartFrac_mul_algebraMap (j : Fin m) :

@@ -173,7 +173,7 @@ theorem pushedBallLemmaOfMemAt_of_isTrivialOn {k : Type u} [Field k] [Desingular
   have hJ0 : 0 < ‖P J‖ := by
     refine norm_pos_iff.2 fun h0 => ?_
     rw [h0] at hδ; simp at hδ
-  refine ⟨⟨Q', fun c => ?_⟩, fun f g g' hg hg' => ?_, fun j G hG => ?_, ⟨δ / ‖P J‖, ?_, fun f => ?_⟩, fun i f n hf hn => ?_⟩
+  refine ⟨{ toRingHom := Q', commutes' := fun c => ?_ }, fun f g g' hg hg' => ?_, fun j G hG => ?_, ⟨δ / ‖P J‖, ?_, fun f => ?_⟩, fun i f n hf hn => ?_⟩
   · have := hC (algebraMap k _ c)
     rw [ιR.commutes, π.commutes] at this; exact this
   · have e3 : g' = ιR f := Subtype.ext (by rw [hg']; exact congrArg Qb (Subtype.ext hg))

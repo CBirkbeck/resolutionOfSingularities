@@ -39,7 +39,7 @@ theorem exists_isometric_algEquiv_extension_of_trdeg_lt [IsAlgClosed κ] (L : In
     rw [hσ']
     exact hS z (by simpa using hx)
   have h3 : ∀ z, ρ (P z) = σ z := fun z => (h2 (e z)).trans (hσ' z)
-  let ρ' : Desingularization.AbsorbingWords.RealHahnSeries κ ≃ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ := AlgEquiv.ofRingEquiv (f := ρ) fun a => by
+  let ρ' : Desingularization.AbsorbingWords.RealHahnSeries κ ≃ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ := AlgEquiv.ofCommutes ρ fun a => by
     rw [← P.commutes, h3, P.commutes, σ.commutes]
   refine ⟨(g : Desingularization.AbsorbingWords.RealHahnSeries κ ≃ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ).trans ρ', fun z => ?_, fun z => h3 z⟩
   change ‖ρ ((g : Desingularization.AbsorbingWords.RealHahnSeries κ ≃ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ) z)‖ = ‖z‖

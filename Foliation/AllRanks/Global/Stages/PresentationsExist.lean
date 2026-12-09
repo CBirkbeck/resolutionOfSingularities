@@ -279,7 +279,8 @@ theorem presentationSystemExists_holds {k E : Type u} [Field k] [Field E] [Algeb
     hbrk c, hlog c, hind c⟩
   · intro m' hm'
     have h : IsUnit ((m' : k)) := (Nat.cast_ne_zero.2 hm').isUnit
-    simpa using h.map (algebraMap k (CS.admissibleCover c))
+    rw [← map_natCast (algebraMap k (CS.admissibleCover c))]
+    exact h.map _
   · intro x y h
     exact Subalgebra.inclusion_injective _ h
   · refine ⟨fun y => ?_⟩

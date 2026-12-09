@@ -66,7 +66,7 @@ theorem exists_isometric_algEquiv_extending {c : Cardinal.{u}} (hB : IsCardinalS
     have h1 := hjψ (ExpansionCoefficients.evalFamily a (MvPolynomial.C f))
     rw [hψ, ExpansionCoefficients.coe_evalFamily] at h1
     simpa using h1
-  refine ⟨AlgEquiv.ofRingEquiv (f := j) fun x => ?_, hj, hjL, fun i => ?_⟩
+  refine ⟨AlgEquiv.ofCommutes j fun x => ?_, hj, hjL, fun i => ?_⟩
   · have := hjL (algebraMap k L x)
     rw [AlgHom.commutes] at this; exact this
   · have h1 := hjψ (ExpansionCoefficients.evalFamily a (MvPolynomial.X i))

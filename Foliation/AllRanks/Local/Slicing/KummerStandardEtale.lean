@@ -115,13 +115,13 @@ theorem localIndEtale_essentiallyEtale_trans_of_isLocalHom_total {A T B : Type u
     exact ⟨fun x hx => (this.map_nonunit (⟨x.1, x.2⟩ : Bα i) hx)⟩
   · have h2 : EssentiallyEtale A (Bα i) := essentiallyEtaleTrans A T (Bα i) hAT (hα i).2
     exact essentiallyEtale_of_algEquiv h2
-      { toFun := fun x => ⟨x.1, x.2⟩
-        invFun := fun x => ⟨x.1, x.2⟩
-        left_inv := fun _ => rfl
-        right_inv := fun _ => rfl
-        map_mul' := fun _ _ => rfl
-        map_add' := fun _ _ => rfl
-        commutes' := fun _ => rfl }
+      (AlgEquiv.ofCommutes
+          { toFun := fun x => ⟨x.1, x.2⟩
+            invFun := fun x => ⟨x.1, x.2⟩
+            left_inv := fun _ => rfl
+            right_inv := fun _ => rfl
+            map_mul' := fun _ _ => rfl
+            map_add' := fun _ _ => rfl } (fun _ => rfl))
 
 theorem map_maximalIdeal_of_localIndEtale {P R : Type u} [CommRing P] [CommRing R] [IsLocalRing P] [IsLocalRing R]
     [Algebra P R] (h : LocalIndEtale P R) : (maximalIdeal P).map (algebraMap P R) = maximalIdeal R := by

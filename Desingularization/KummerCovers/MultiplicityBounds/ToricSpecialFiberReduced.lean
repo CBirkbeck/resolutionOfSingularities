@@ -172,8 +172,8 @@ theorem toricSpecialFiber_reduced : ToricSpecialFiberReduced.{u} := by
     have e := (MvPolynomial.quotientEquivQuotientMvPolynomial (σ := Fin s) (m.map (algebraMap O' R))).symm
     exact isReduced_of_injective e.toRingEquiv.toRingHom e.injective
   have e4 := Algebra.TensorProduct.quotIdealMapEquivTensorQuot T m
-  refine ⟨isReduced_of_injective (e4.symm.toRingEquiv.toRingHom :
-    T ⊗[O'] IsLocalRing.ResidueField O' →+* T ⧸ m.map (algebraMap O' T)) e4.symm.injective, ?_⟩
+  refine ⟨isReduced_of_injective ((@AlgEquiv.toRingEquiv _ _ _ _ _ _ _ Algebra.toSMul Algebra.toSMul e4).symm.toRingHom :
+    T ⊗[O'] IsLocalRing.ResidueField O' →+* T ⧸ m.map (algebraMap O' T)) (@AlgEquiv.toRingEquiv _ _ _ _ _ _ _ Algebra.toSMul Algebra.toSMul e4).symm.injective, ?_⟩
 
   have : AddMonoid.FG (monomialCone nr) := fg_monomialCone nr hsh
   have : Algebra.FiniteType O' R := inferInstance

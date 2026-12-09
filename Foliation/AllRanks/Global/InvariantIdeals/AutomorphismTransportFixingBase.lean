@@ -98,14 +98,15 @@ theorem symm_mem_fractionFieldIn_of_mem_fractionFieldIn_map (σ : E ≃ₐ[k] E)
   show σ.symm (σ z) ∈ fractionFieldIn C
   rw [σ.symm_apply_apply]; exact hz
 
-def fractionFieldMapEquiv (σ : E ≃ₐ[k] E) (C : Subalgebra k E) : fractionFieldIn C ≃ₐ[k] fractionFieldIn (C.map σ.toAlgHom) where
-  toFun x := ⟨σ x, map_mem_fractionFieldIn_map σ C x.2⟩
-  invFun y := ⟨σ.symm y, symm_mem_fractionFieldIn_of_mem_fractionFieldIn_map σ C y.2⟩
-  left_inv x := Subtype.ext (σ.symm_apply_apply (x : E))
-  right_inv y := Subtype.ext (σ.apply_symm_apply (y : E))
-  map_mul' x y := Subtype.ext (map_mul σ (x : E) (y : E))
-  map_add' x y := Subtype.ext (map_add σ (x : E) (y : E))
-  commutes' c := Subtype.ext (σ.commutes c)
+def fractionFieldMapEquiv (σ : E ≃ₐ[k] E) (C : Subalgebra k E) : fractionFieldIn C ≃ₐ[k] fractionFieldIn (C.map σ.toAlgHom) :=
+  AlgEquiv.ofCommutes
+    { toFun x := ⟨σ x, map_mem_fractionFieldIn_map σ C x.2⟩
+      invFun y := ⟨σ.symm y, symm_mem_fractionFieldIn_of_mem_fractionFieldIn_map σ C y.2⟩
+      left_inv x := Subtype.ext (σ.symm_apply_apply (x : E))
+      right_inv y := Subtype.ext (σ.apply_symm_apply (y : E))
+      map_mul' x y := Subtype.ext (map_mul σ (x : E) (y : E))
+      map_add' x y := Subtype.ext (map_add σ (x : E) (y : E)) }
+    (fun c => Subtype.ext (σ.commutes c))
 
 theorem fractionFieldMapEquiv_apply (σ : E ≃ₐ[k] E) (C : Subalgebra k E) (x : fractionFieldIn C) :
     (fractionFieldMapEquiv σ C x : E) = σ x := rfl

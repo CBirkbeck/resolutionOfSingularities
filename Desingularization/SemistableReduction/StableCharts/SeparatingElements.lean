@@ -23,7 +23,7 @@ theorem algHom_trace_eq_sum_extensions {F L M E : Type*} [Field F] [Field L] [Fi
       show τ (algebraMap L M l) = σ l
       rw [τ.commutes]; rfl
     · intro hρ
-      refine ⟨{ ρ with commutes' := fun l => congrArg (fun f => f l) hρ }, ?_⟩
+      refine ⟨{ ρ.toRingHom with commutes' := fun l => congrArg (fun f => f l) hρ }, ?_⟩
       ext; rfl
   · rw [Finset.sum_image (fun τ₁ _ τ₂ _ h => AlgHom.restrictScalars_injective F h)]
     exact h

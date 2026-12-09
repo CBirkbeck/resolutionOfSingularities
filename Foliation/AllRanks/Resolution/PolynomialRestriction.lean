@@ -86,7 +86,7 @@ theorem polynomialDatum_isLieDatum (hΔ : Δ.IsLieDatum) : (polynomialDatum Δ g
   refine ⟨inferInstance, ?_, act_brk_of_commutators _ (polynomialDatum_derivation_commutator Δ g hΔ)⟩
   intro n hn
   have := (hΔ.2.1 n hn).map (Polynomial.C : M →+* M[X])
-  simpa using this
+  rwa [map_natCast] at this
 
 theorem polynomialDatum_act_X_sub_C (η : Fin (polynomialDatum Δ g).rank → M[X]) :
     (polynomialDatum Δ g).action η (X - C g) =

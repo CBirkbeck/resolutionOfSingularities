@@ -179,7 +179,7 @@ theorem le_bound {B : IntermediateField k L} {η : L →ₐ[k] P} {y : Fin m →
     IntermediateField.finiteDimensional_adjoin (fun x _ => (hF0.isAlgebraic x).isIntegral)
   rw [htop] at fd
   have fdE : FiniteDimensional F0 E :=
-    LinearEquiv.finiteDimensional IntermediateField.topEquiv.toLinearEquiv
+    LinearEquiv.finiteDimensional (IntermediateField.topEquiv (F := F0) (E := E)).toLinearEquiv
   refine ⟨Module.finrank F0 E, fun r z hz hind => ?_⟩
   let zE : Fin r → E := fun i => ⟨j (z i), hspan E hGE (z i) (hz i)⟩
   suffices hli : LinearIndependent F0 zE by simpa using hli.fintype_card_le_finrank

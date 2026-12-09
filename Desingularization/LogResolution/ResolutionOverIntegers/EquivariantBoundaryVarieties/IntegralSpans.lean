@@ -118,7 +118,7 @@ theorem exists_finset_integral_span_of_charZero {P K : Type*} [CommRing P] [IsDo
     have : FiniteDimensional (FractionRing P) (IntermediateField.adjoin (FractionRing P) (Z : Set K)) :=
       IntermediateField.finiteDimensional_adjoin (fun z hz => (hZ z hz).tower_top)
     rw [hE] at this
-    exact IntermediateField.topEquiv.toLinearEquiv.finiteDimensional
+    exact (IntermediateField.topEquiv (F := FractionRing P) (E := K)).toLinearEquiv.finiteDimensional
   have : CharZero (FractionRing P) :=
     RingHom.charZero (algebraMap (FractionRing P) K)
   have : Algebra.IsSeparable (FractionRing P) K := inferInstance

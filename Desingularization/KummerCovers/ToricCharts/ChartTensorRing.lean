@@ -18,7 +18,7 @@ variable {R S₁ S₂ X : Type*} [CommRing R] [CommRing S₁] [CommRing S₂] [C
 noncomputable def tensorLift (f : S₁ →+* X) (g : S₂ →+* X) (h : ∀ r, f (algebraMap R S₁ r) = g (algebraMap R S₂ r)) :
     S₁ ⊗[R] S₂ →+* X :=
   letI : Algebra R X := (f.comp (algebraMap R S₁)).toAlgebra
-  (Algebra.TensorProduct.lift (S := R) (⟨f, fun _ => rfl⟩ : S₁ →ₐ[R] X) (⟨g, fun r => (h r).symm⟩ : S₂ →ₐ[R] X)
+  (Algebra.TensorProduct.lift (S := R) ({ toRingHom := f, commutes' := fun _ => rfl } : S₁ →ₐ[R] X) ({ toRingHom := g, commutes' := fun r => (h r).symm } : S₂ →ₐ[R] X)
     (fun _ _ => Commute.all _ _)).toRingHom
 
 theorem tensorLift_tmul (f : S₁ →+* X) (g : S₂ →+* X) (h : ∀ r, f (algebraMap R S₁ r) = g (algebraMap R S₂ r))

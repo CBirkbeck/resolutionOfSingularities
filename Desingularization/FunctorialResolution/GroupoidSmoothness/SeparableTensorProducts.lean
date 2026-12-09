@@ -216,7 +216,7 @@ theorem separable_tensor_of_pairs_general (sL tL : R →+* L) (sL' tL' : R →+*
   · letI : Algebra L' (L ⊗[F] L') :=
       (Algebra.TensorProduct.includeRight : L' →ₐ[F] L ⊗[F] L').toRingHom.toAlgebra
     let e : (L ⊗[F] L') ≃ₐ[L'] L' ⊗[F] L :=
-      AlgEquiv.ofRingEquiv (f := (Algebra.TensorProduct.comm F L L').toRingEquiv) fun x => by
+      AlgEquiv.ofCommutes ((Algebra.TensorProduct.comm F L L').toRingEquiv) fun x => by
         show Algebra.TensorProduct.comm F L L' (1 ⊗ₜ x) = x ⊗ₜ 1
         simp
     haveI : Algebra.EssFiniteType L' (L ⊗[F] L') :=

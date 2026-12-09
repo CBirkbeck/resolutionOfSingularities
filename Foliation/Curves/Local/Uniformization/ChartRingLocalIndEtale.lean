@@ -17,13 +17,13 @@ theorem localIndEtale_comp (hComp : EssentiallyEtaleTrans.{u}) [Algebra P Q] [Al
     (hQH : LocalIndEtale Q H) : LocalIndEtale P H := by
   obtain ⟨hl, ι, Rα, hdir, hcov, hR⟩ := hQH
   let e : ∀ i, Rα i ≃ₐ[P] (Rα i).restrictScalars P := fun i =>
-    { toFun := fun x => ⟨x.1, x.2⟩
-      invFun := fun x => ⟨x.1, x.2⟩
-      left_inv := fun _ => rfl
-      right_inv := fun _ => rfl
-      map_mul' := fun _ _ => rfl
-      map_add' := fun _ _ => rfl
-      commutes' := fun _ => rfl }
+    AlgEquiv.ofCommutes
+      { toFun := fun x => ⟨x.1, x.2⟩
+        invFun := fun x => ⟨x.1, x.2⟩
+        left_inv := fun _ => rfl
+        right_inv := fun _ => rfl
+        map_mul' := fun _ _ => rfl
+        map_add' := fun _ _ => rfl } (fun _ => rfl)
   refine ⟨?_, ι, fun i => (Rα i).restrictScalars P, ?_, hcov, fun i => ⟨?_, ?_⟩⟩
   · rw [IsScalarTower.algebraMap_eq P Q H]
     exact RingHom.isLocalHom_comp _ _
@@ -79,13 +79,13 @@ theorem localIndEtale_of_le_of_le (hComp : EssentiallyEtaleTrans.{u}) {P Q H : S
   have hmem : ∀ x : Ω, x ∈ H ↔ x ∈ R' := fun x => by
     rw [← SetLike.mem_coe, ← hR', SetLike.mem_coe]
   let e : H ≃ₐ[P] R' :=
-    { toFun := fun x => ⟨x, (hmem x).1 x.2⟩
-      invFun := fun x => ⟨x, (hmem x).2 x.2⟩
-      left_inv := fun _ => rfl
-      right_inv := fun _ => rfl
-      map_mul' := fun _ _ => rfl
-      map_add' := fun _ _ => rfl
-      commutes' := fun _ => rfl }
+    AlgEquiv.ofCommutes
+      { toFun := fun x => ⟨x, (hmem x).1 x.2⟩
+        invFun := fun x => ⟨x, (hmem x).2 x.2⟩
+        left_inv := fun _ => rfl
+        right_inv := fun _ => rfl
+        map_mul' := fun _ _ => rfl
+        map_add' := fun _ _ => rfl } (fun _ => rfl)
   exact localIndEtale_of_algEquiv hPH e
 
 end Chain

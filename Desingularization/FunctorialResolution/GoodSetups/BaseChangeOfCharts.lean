@@ -177,12 +177,12 @@ theorem _root_.Desingularization.FunctorialResolution.GoodSetups.jet_embedding_g
       _root_.Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.ChartEmbedding.exists_polynomial_sub_mem hJ σ.toRingHom (fun c => hσ c) (algebraMap Q.bigradedAlgebra (Q.Chart h₁ h₂)) (_root_.Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.chartPolynomialEval Q σ.toRingHom w J.degree hJ.1 h₁ h₂)
         (fun c => by rw [_root_.Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.ChartEmbedding.chartPolynomialEval_C, ← IsScalarTower.algebraMap_apply]) (fun l => _root_.Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.ChartEmbedding.chartPolynomialEval_X_some _ _ _ _ _ _ l) _ hIS hpres
     let Eφ : Localization.Away xf →ₐ[k] Q.Chart h₁ h₂ :=
-      AlgHom.mk (_root_.Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.ChartEmbedding.chartPolynomialMapAway σ.toRingHom w J.degree hJ.1 h₁ h₂ hi hj) (fun c => by
+      { toRingHom := _root_.Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.ChartEmbedding.chartPolynomialMapAway σ.toRingHom w J.degree hJ.1 h₁ h₂ hi hj, commutes' := (fun c => by
           show _root_.Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.ChartEmbedding.chartPolynomialMapAway σ.toRingHom w J.degree hJ.1 h₁ h₂ hi hj (algebraMap (_root_.Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.ChartPolynomialRing k Q.baseIdeal (p ^ e) J.rank) _
             (MvPolynomial.C (algebraMap k (_root_.Desingularization.FunctorialResolution.GroupoidSmoothness.powerSubalgebra k Q.baseIdeal (p ^ e)) c))) = algebraMap A (Q.Chart h₁ h₂) (algebraMap k A c)
           rw [_root_.Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.ChartEmbedding.chartPolynomialMapAway_algebraMap, _root_.Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.ChartEmbedding.chartPolynomialEval_C]
           congr 1
-          exact σ.commutes c)
+          exact σ.commutes c) }
     have hT : Eφ (algebraMap (_root_.Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.ChartPolynomialRing k Q.baseIdeal (p ^ e) J.rank) (Localization.Away xf) (MvPolynomial.X none)) = Q.chartParameter h₁ h₂ := by
       show _root_.Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.ChartEmbedding.chartPolynomialMapAway σ.toRingHom w J.degree hJ.1 h₁ h₂ hi hj (algebraMap (_root_.Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.ChartPolynomialRing k Q.baseIdeal (p ^ e) J.rank) (Localization.Away xf) (MvPolynomial.X none)) = Q.chartParameter h₁ h₂
       rw [_root_.Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.ChartEmbedding.chartPolynomialMapAway_algebraMap, _root_.Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.ChartEmbedding.chartPolynomialEval_X_none]

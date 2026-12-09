@@ -334,8 +334,7 @@ theorem exists_chart_ideal_eq_span_coord {X : Scheme.{u}} {k : Type u} [Field k]
     · intro i
       simp only [RingHom.comp_apply, MvPolynomial.eval₂Hom_X']
       exact e.commutes _
-  let E : Localization.Away g ≃ₐ[MvPolynomial (ULift.{u} (Fin m)) k] Γ(X, X.basicOpen g) :=
-    AlgEquiv.ofRingEquiv (f := e.toRingEquiv)
+  let E := AlgEquiv.ofCommutes (R := MvPolynomial (ULift.{u} (Fin m)) k) e.toRingEquiv
       (fun z => congrArg
         (fun φ : MvPolynomial (ULift.{u} (Fin m)) k →+* Γ(X, X.basicOpen g) => φ z) hcomm)
   have : Algebra.FormallyEtale (MvPolynomial (ULift.{u} (Fin m)) k) Γ(X, X.basicOpen g) :=

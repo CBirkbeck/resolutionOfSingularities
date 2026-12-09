@@ -1170,7 +1170,7 @@ theorem regularGeneralisation_normalisation (p : ℕ) [Fact p.Prime] (D : Type u
       obtain ⟨a, b, hb, rfl⟩ := IsFractionRing.div_surjective (A := D) x
       exact div_mem (hD a) (hD b)
     rw [htop] at hfdS
-    exact IntermediateField.topEquiv.toLinearEquiv.finiteDimensional
+    exact (IntermediateField.topEquiv (F := K) (E := L)).toLinearEquiv.finiteDimensional
   have : CharZero L := charZero_of_injective_algebraMap (IsFractionRing.injective D L)
   have : CharZero K := (algebraMap K L).charZero
   have : Algebra.IsSeparable K L := Algebra.IsAlgebraic.isSeparable_of_perfectField

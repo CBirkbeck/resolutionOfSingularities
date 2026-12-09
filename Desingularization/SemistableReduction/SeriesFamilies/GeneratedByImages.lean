@@ -24,8 +24,8 @@ theorem formallyUnramified_of_comp_eq_of_isGeneratedByImages (hc : β.comp s = s
   have c₂ : ∀ r, g₂.toRingHom.comp β (algebraMap R B r) = algebraMap R C r := fun r => by
     show g₂ (β (s r)) = algebraMap R' C (m r)
     rw [hcr]; exact g₂.commutes (m r)
-  let h₁ : B →ₐ[R] C := AlgHom.mk (g₁.toRingHom.comp β) c₁
-  let h₂ : B →ₐ[R] C := AlgHom.mk (g₂.toRingHom.comp β) c₂
+  let h₁ : B →ₐ[R] C := { toRingHom := g₁.toRingHom.comp β, commutes' := c₁ }
+  let h₂ : B →ₐ[R] C := { toRingHom := g₂.toRingHom.comp β, commutes' := c₂ }
   have hh : h₁ = h₂ := by
     apply Algebra.FormallyUnramified.comp_injective I hI
     ext b

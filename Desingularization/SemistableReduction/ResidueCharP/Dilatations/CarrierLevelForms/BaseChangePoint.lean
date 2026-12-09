@@ -84,7 +84,7 @@ theorem IsInducedPresentation.exists_of_expansion_coeff_mem_range (hι : Functio
     rw [← hc, hτR, h2, map_C, hc]
     simp [MvPowerSeries.algebraMap_apply]
   obtain ⟨t, ht⟩ := hT
-  refine ⟨⟨p.N, AlgHom.mk τR hcomm, ?_, r t, p.ε, ?_⟩, ?_⟩
+  refine ⟨⟨p.N, { toRingHom := τR, commutes' := hcomm }, ?_, r t, p.ε, ?_⟩, ?_⟩
   · intro x
     obtain ⟨f, rfl⟩ := hr x
     show constantCoeff (τR (r f)) = r f

@@ -26,22 +26,23 @@ theorem mem_of_adjoinTuple_le {E : IntermediateField k (Desingularization.Absorb
   hKE ((le_sup_right : adjoin k (range a) ≤ adjoinTuple K a) (subset_adjoin k _ ⟨i, rfl⟩))
 
 noncomputable def restrictAlgEquiv (E : IntermediateField k (Desingularization.AbsorbingWords.RealHahnSeries κ))
-    (hE : (E : Set (Desingularization.AbsorbingWords.RealHahnSeries κ)) = Desingularization.henselization (normValuation (Desingularization.AbsorbingWords.RealHahnSeries κ)) (adjoinTuple K a)) (Φ : IsometricFamily K a) : E ≃ₐ[k] E where
-  toFun x := ⟨Φ.g x, by
-    have : (Φ.g x) ∈ Φ.g '' Desingularization.henselization (normValuation (Desingularization.AbsorbingWords.RealHahnSeries κ)) (adjoinTuple K a) := ⟨x, by rw [← hE]; exact x.2, rfl⟩
-    rw [Φ.hens_eq, ← hE] at this
-    exact this⟩
-  invFun x := ⟨Φ.g.symm x, by
-    have : (x : Desingularization.AbsorbingWords.RealHahnSeries κ) ∈ Φ.g '' Desingularization.henselization (normValuation (Desingularization.AbsorbingWords.RealHahnSeries κ)) (adjoinTuple K a) := by rw [Φ.hens_eq, ← hE]; exact x.2
-    obtain ⟨y, hy, e⟩ := this
-    rw [← e, AlgEquiv.symm_apply_apply]
-    rw [← hE] at hy
-    exact hy⟩
-  left_inv x := Subtype.ext (Φ.g.symm_apply_apply x)
-  right_inv x := Subtype.ext (Φ.g.apply_symm_apply x)
-  map_mul' x y := Subtype.ext (map_mul Φ.g (x : Desingularization.AbsorbingWords.RealHahnSeries κ) (y : Desingularization.AbsorbingWords.RealHahnSeries κ))
-  map_add' x y := Subtype.ext (map_add Φ.g (x : Desingularization.AbsorbingWords.RealHahnSeries κ) (y : Desingularization.AbsorbingWords.RealHahnSeries κ))
-  commutes' c := Subtype.ext (Φ.g.commutes c)
+    (hE : (E : Set (Desingularization.AbsorbingWords.RealHahnSeries κ)) = Desingularization.henselization (normValuation (Desingularization.AbsorbingWords.RealHahnSeries κ)) (adjoinTuple K a)) (Φ : IsometricFamily K a) : E ≃ₐ[k] E :=
+  AlgEquiv.ofCommutes
+    { toFun x := ⟨Φ.g x, by
+        have : (Φ.g x) ∈ Φ.g '' Desingularization.henselization (normValuation (Desingularization.AbsorbingWords.RealHahnSeries κ)) (adjoinTuple K a) := ⟨x, by rw [← hE]; exact x.2, rfl⟩
+        rw [Φ.hens_eq, ← hE] at this
+        exact this⟩
+      invFun x := ⟨Φ.g.symm x, by
+        have : (x : Desingularization.AbsorbingWords.RealHahnSeries κ) ∈ Φ.g '' Desingularization.henselization (normValuation (Desingularization.AbsorbingWords.RealHahnSeries κ)) (adjoinTuple K a) := by rw [Φ.hens_eq, ← hE]; exact x.2
+        obtain ⟨y, hy, e⟩ := this
+        rw [← e, AlgEquiv.symm_apply_apply]
+        rw [← hE] at hy
+        exact hy⟩
+      left_inv x := Subtype.ext (Φ.g.symm_apply_apply x)
+      right_inv x := Subtype.ext (Φ.g.apply_symm_apply x)
+      map_mul' x y := Subtype.ext (map_mul Φ.g (x : Desingularization.AbsorbingWords.RealHahnSeries κ) (y : Desingularization.AbsorbingWords.RealHahnSeries κ))
+      map_add' x y := Subtype.ext (map_add Φ.g (x : Desingularization.AbsorbingWords.RealHahnSeries κ) (y : Desingularization.AbsorbingWords.RealHahnSeries κ)) }
+    (fun c => Subtype.ext (Φ.g.commutes c))
 
 theorem restrictAlgEquiv_apply (E : IntermediateField k (Desingularization.AbsorbingWords.RealHahnSeries κ))
     (hE : (E : Set (Desingularization.AbsorbingWords.RealHahnSeries κ)) = Desingularization.henselization (normValuation (Desingularization.AbsorbingWords.RealHahnSeries κ)) (adjoinTuple K a)) (Φ : IsometricFamily K a) (x : E) :

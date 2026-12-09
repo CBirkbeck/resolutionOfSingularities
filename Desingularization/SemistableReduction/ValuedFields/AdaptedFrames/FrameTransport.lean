@@ -82,7 +82,7 @@ theorem exists_transport {k : Type u} [Field k] [Desingularization.SemistableRed
         rw [Y.Kj_eq]; exact le_sup_left (a := Y.T.K') (Y.T.le₁ hy))
       exact ⟨⟨y, hyK⟩, Subtype.ext (by simp [hyN, z₀])⟩
     rw [hC, map_C, SeriesComposition.eval_C, Y.tayj_c]; rfl
-  refine ⟨AlgEquiv.ofRingEquiv (f := ρg) hcomm, fun x => ?_, fun x => ?_⟩
+  refine ⟨AlgEquiv.ofCommutes ρg hcomm, fun x => ?_, fun x => ?_⟩
   · show ‖ρg x‖ = ‖x‖
     by_cases hx : x = 0
     · rw [hx, map_zero]

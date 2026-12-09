@@ -574,7 +574,7 @@ theorem regularityField_finitelyGenerated {p : ℕ} [Fact p.Prime] {k S K : Type
       rw [← hm'']
       exact hm'
     rw [htop] at hfd
-    exact IntermediateField.topEquiv.toLinearEquiv.finiteDimensional
+    exact (IntermediateField.topEquiv (F := K) (E := M)).toLinearEquiv.finiteDimensional
   have hKS := regularityField_descent (p := p) (L := K) (L' := M) (S := S) hMS
   exact IsRegularRing.of_ringEquiv (Algebra.TensorProduct.comm k K S).toRingEquiv
 

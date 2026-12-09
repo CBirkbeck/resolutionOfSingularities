@@ -81,7 +81,7 @@ theorem exists_isometry_evalTsum_taylorCompleted {k : Type u} [Field k] [Desingu
         rw [Y.Kj_eq]; exact le_sup_left (a := Y.T.K') (Y.T.le₁ hy))
       exact ⟨⟨y, hyK⟩, Subtype.ext (by simp [hyN, z₀])⟩
     rw [hC, map_C, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_C, Y.tayj_c]; rfl
-  refine ⟨AlgEquiv.ofRingEquiv (f := ρg) hcomm, fun x => ?_, fun x => ?_⟩
+  refine ⟨AlgEquiv.ofCommutes ρg hcomm, fun x => ?_, fun x => ?_⟩
   · show ‖ρg x‖ = ‖x‖
     by_cases hx : x = 0
     · rw [hx, map_zero]

@@ -124,7 +124,7 @@ theorem isRegularLocalRing_of_mem_spec_torusChart {R₀ : Subalgebra k S.Ambient
       (IsFractionRing.injective _ _)).toRingEquiv
   have hL : IsRegularLocalRing (Localization.AtPrime p) := hPr.isRegularLocalRing_localization p
   exact IsRegularLocalRing.of_ringEquiv
-    (IsLocalization.algEquiv p.primeCompl (Localization.AtPrime p) R₀).toRingEquiv
+    (IsLocalization.ringEquivOfRingEquiv (Localization.AtPrime p) R₀ (RingEquiv.refl _) p.primeCompl.map_id)
 
 end ParameterChart
 

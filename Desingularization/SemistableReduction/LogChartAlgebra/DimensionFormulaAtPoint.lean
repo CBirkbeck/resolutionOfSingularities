@@ -19,7 +19,7 @@ theorem trdeg_residueField_eq_trdeg_fractionRing_quotient (A R : Subalgebra k K)
   let e1 : R ≃ₐ[k] Localization.AtPrime p :=
     (IsLocalization.algEquiv p.primeCompl R (Localization.AtPrime p)).restrictScalars k
   let e2 := IsLocalRing.ResidueField.mapAlgEquiv e1
-  let e3 : FractionRing (A ⧸ p) ≃ₐ[k] p.ResidueField :=
+  let e3 :=
     (FractionRing.algEquiv (A ⧸ p) p.ResidueField).restrictScalars k
   rw [e2.trdeg_eq, ← e3.trdeg_eq]
 

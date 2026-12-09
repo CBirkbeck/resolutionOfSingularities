@@ -406,7 +406,8 @@ theorem smooth_of_dvd (f₀ f : R) (hd : f₀ ∣ f) (hom : R →+* FrameGroupoi
     simp only [ha₀, hb, map_mul]; ring
   haveI h2 : IsLocalization.Away (Ideal.Quotient.mk (separablePart k R r I)
       (sourceMap k R r (f₀ * c) * targetMap k R r (f₀ * c))) T := hab ▸ h1
-  let e : T ≃ₐ[A] SeparablePartAway k R r I (f₀ * c) :=
+  letI : DistribMulAction A A := Semiring.toModule.toDistribMulAction
+  let e :=
     IsLocalization.algEquiv (Submonoid.powers (Ideal.Quotient.mk (separablePart k R r I)
       (sourceMap k R r (f₀ * c) * targetMap k R r (f₀ * c)))) T (SeparablePartAway k R r I (f₀ * c))
   have hT : (algebraMap (Localization.Away a₀) T).Smooth :=

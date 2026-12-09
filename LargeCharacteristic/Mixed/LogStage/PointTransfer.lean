@@ -87,6 +87,8 @@ theorem pointTransfer_comap (st : Stage X) (V : X.affineOpens) (g : Γ(X, V))
     IsLocalization.isLocalization_isLocalization_atPrime_isLocalization
       (Submonoid.powers (algebraMap Γ(X, V) (st.affine V).algebra g))
       (T := Localization.AtPrime q') q'
+  letI : SMul (st.affine V).algebra (Localization.AtPrime (q'.comap φ)) := Algebra.toSMul
+  letI : SMul (st.affine V).algebra (Localization.AtPrime q') := Algebra.toSMul
   let e := IsLocalization.algEquiv (q'.comap φ).primeCompl (Localization.AtPrime (q'.comap φ))
     (Localization.AtPrime q')
   have hφτ : ∀ j, φ ((st.affine V).tauElem j) = (st.affine (X.affineBasicOpen g)).tauElem j := by

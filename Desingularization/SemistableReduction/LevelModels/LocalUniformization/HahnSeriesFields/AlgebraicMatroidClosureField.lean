@@ -124,7 +124,7 @@ theorem algebraicMatroidIsHomogeneous : AlgebraicMatroidIsHomogeneous.{u, v} := 
       rw [coe_matroidClosureField]; exact (algebraicMatroid κ₀ κ).subset_closure _ (subset_univ _) hy
     exact σ.commutes ⟨y, this⟩
   · have hA' : (matroidClosureField κ₀ A : Set κ) = A := (coe_matroidClosureField A).trans hA.1.closure
-    let σ' : κ ≃ₐ[matroidClosureField κ₀ A] κ := AlgEquiv.ofRingEquiv (f := σ.toRingEquiv) fun x =>
+    let σ' : κ ≃ₐ[matroidClosureField κ₀ A] κ := AlgEquiv.ofCommutes σ.toRingEquiv fun x =>
       (mem_fixingSubgroup_iff _).mp hσ x (hA'.le x.2)
     rw [isIndepOver_iff_eRk_union_eq_add hA.2, union_comm, add_comm] at i1 i2
     obtain ⟨τ, h1, h2⟩ := exists_algEquiv_eqOn_of_eRk_union_eq_add σ' ((isRkFinite_matroidClosureField_iff hA.2).mpr (hA.2.union fB))

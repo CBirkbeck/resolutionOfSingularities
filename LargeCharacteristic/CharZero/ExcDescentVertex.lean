@@ -913,7 +913,7 @@ theorem vertex_lift_projection (g : Gauge (d + 2)) (hg : GoodLarge g) (hO : Exce
     have hA : Module.Finite (MvPowerSeries (Fin e ⊕ Fin f) κ) (Completion O) := hproj'.finite
     have hA' : Module.Finite (MvPowerSeries (Fin F.n) κ) (Completion O) := F.isProjection.finite
     let β : Completion O ≃ₐ[MvPowerSeries (Fin e ⊕ Fin f) κ] Completion O :=
-      { RingEquiv.refl (Completion O) with commutes' := fun _ => rfl }
+      AlgEquiv.ofCommutes (RingEquiv.refl (Completion O)) (fun _ => rfl)
     refine ⟨ClassDDTransport.genericRank_eq_of_bijective hbijρ β, fun z => ?_⟩
     rw [projectionCharpoly, projectionCharpoly, dif_pos hA', dif_pos hA]
     exact ClassDDTransport.genericCharpoly_eq_of_bijective hbijρ β z

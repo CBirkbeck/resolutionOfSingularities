@@ -17,14 +17,15 @@ inductive IsEtaleKummerTower (E : Subfield Ω) : IntermediateField E Ω → Prop
 variable {E : Subfield Ω}
 
 def restrictScalarsAlgEquiv {M : IntermediateField E Ω} (N : IntermediateField M Ω) :
-    N ≃ₐ[E] N.restrictScalars E where
-  toFun x := ⟨x, x.2⟩
-  invFun x := ⟨x, x.2⟩
-  left_inv _ := rfl
-  right_inv _ := rfl
-  map_mul' _ _ := rfl
-  map_add' _ _ := rfl
-  commutes' _ := rfl
+    N ≃ₐ[E] N.restrictScalars E :=
+  AlgEquiv.ofCommutes
+    { toFun x := ⟨x, x.2⟩
+      invFun x := ⟨x, x.2⟩
+      left_inv _ := rfl
+      right_inv _ := rfl
+      map_mul' _ _ := rfl
+      map_add' _ _ := rfl }
+    (fun _ => rfl)
 
 theorem finiteDimensional_hasBoundedTraceFrame_of_isEtaleKummerTower [CharZero Ω] (hres : ∀ n : ℕ, n ≠ 0 → ‖(n : Ω)‖ = 1) {M : IntermediateField E Ω}
     (h : IsEtaleKummerTower E M) : FiniteDimensional E M ∧ HasBoundedTraceFrame E M (algebraMap M Ω) := by

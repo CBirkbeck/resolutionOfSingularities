@@ -50,7 +50,7 @@ theorem formallyEtale_quotient_of_formallyEtale {A₁ : Type u} {A : Type v} {B 
   haveI : IsScalarTower A₁ (A ⧸ J) (B ⧸ J.map (algebraMap A B)) := IsScalarTower.of_algebraMap_eq' hc
   haveI : Algebra.FormallyEtale A₁ B₁ := he
   haveI : Algebra.FormallyEtale A₁ (B ⧸ J.map (algebraMap A B)) :=
-    Algebra.FormallyEtale.of_equiv (AlgEquiv.ofRingEquiv (f := e) fun _ => rfl)
+    Algebra.FormallyEtale.of_equiv (AlgEquiv.ofCommutes e fun _ => rfl)
   haveI : Algebra.FormallyUnramified A₁ (A ⧸ J) :=
     Algebra.FormallyUnramified.of_surjective (Algebra.ofId A₁ (A ⧸ J)) hg
   exact Algebra.FormallyEtale.of_restrictScalars (R := A₁)

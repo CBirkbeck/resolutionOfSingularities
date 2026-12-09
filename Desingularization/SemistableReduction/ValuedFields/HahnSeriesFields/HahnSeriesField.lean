@@ -202,16 +202,18 @@ theorem HahnSeriesField.algebraMap_eq {k : Type*} [Field k] [Algebra k κ] (a : 
     | (rw [HahnSeries.algebraMap_apply', PowerSeries.algebraMap_apply, HahnSeries.ofPowerSeries_C])
 
 noncomputable def HahnSeriesField.actionEquiv (k : Type*) {κ₀ : Type*} [Field k] [Field κ₀] [Algebra k κ₀]
-    [Algebra κ₀ κ] [Algebra k κ] [IsScalarTower k κ₀ κ] (σ : κ ≃ₐ[κ₀] κ) : HahnSeriesField κ ≃ₐ[k] HahnSeriesField κ where
-  toFun := HahnSeriesField.map (σ : κ →+* κ)
-  invFun := HahnSeriesField.map (σ.symm : κ →+* κ)
-  left_inv x := HahnSeriesField.ext fun γ => σ.symm_apply_apply _
-  right_inv x := HahnSeriesField.ext fun γ => σ.apply_symm_apply _
-  map_mul' := map_mul _
-  map_add' := map_add _
-  commutes' a := by
-    rw [HahnSeriesField.algebraMap_eq, HahnSeriesField.map_C, IsScalarTower.algebraMap_apply k κ₀ κ]
-    exact congrArg HahnSeriesField.CoefficientField (σ.commutes _)
+    [Algebra κ₀ κ] [Algebra k κ] [IsScalarTower k κ₀ κ] (σ : κ ≃ₐ[κ₀] κ) : HahnSeriesField κ ≃ₐ[k] HahnSeriesField κ :=
+  AlgEquiv.ofCommutes
+    { toFun := HahnSeriesField.map (σ : κ →+* κ)
+      invFun := HahnSeriesField.map (σ.symm : κ →+* κ)
+      left_inv x := HahnSeriesField.ext fun γ => σ.symm_apply_apply _
+      right_inv x := HahnSeriesField.ext fun γ => σ.apply_symm_apply _
+      map_mul' := map_mul _
+      map_add' := map_add _ }
+    (fun a => by
+      dsimp only [RingEquiv.coe_mk, Equiv.coe_fn_mk]
+      rw [HahnSeriesField.algebraMap_eq, HahnSeriesField.map_C, IsScalarTower.algebraMap_apply k κ₀ κ]
+      exact congrArg HahnSeriesField.CoefficientField (σ.commutes _))
 
 noncomputable def HahnSeriesField.action (k : Type*) {κ₀ : Type*} [Field k] [Field κ₀] [Algebra k κ₀]
     [Algebra κ₀ κ] [Algebra k κ] [IsScalarTower k κ₀ κ] : (κ ≃ₐ[κ₀] κ) →* IsIsometric k (HahnSeriesField κ) where

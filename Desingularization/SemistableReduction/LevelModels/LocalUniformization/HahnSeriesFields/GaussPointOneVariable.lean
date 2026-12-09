@@ -44,7 +44,7 @@ theorem exists_algHom_extend_of_injective (Q : C.R →ₐ[Desingularization.Semi
     have := hL (algebraMap (Desingularization.SemistableReduction.TerminalPresentations.ValuationChartsAndHenselization.groundValuationRing k (ValuationAtlases.normValuation Ω)) C.R c)
     rw [AlgHom.commutes] at this
     exact this
-  refine ⟨⟨L, fun c => ?_⟩, hL⟩
+  refine ⟨{ toRingHom := L, commutes' := fun c => ?_ }, hL⟩
   by_cases hc : ValuationAtlases.normValuation Ω (algebraMap k Ω c) ≤ 1
   · exact hO ⟨c, hc⟩
   · have hci : ValuationAtlases.normValuation Ω (algebraMap k Ω c⁻¹) ≤ 1 := by

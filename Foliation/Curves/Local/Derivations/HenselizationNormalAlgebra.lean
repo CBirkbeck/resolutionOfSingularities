@@ -56,9 +56,9 @@ theorem isFractionRing_fractionFieldIn (R : Subalgebra k Ω) :
   rfl
 
 def fractionFieldInInclusion (R : Subalgebra k Ω) : @AlgHom R (fractionFieldIn R) Ω _ _ _ (toFractionFieldIn R).toAlgebra _ :=
-  @AlgHom.mk R (fractionFieldIn R) Ω _ _ _ (toFractionFieldIn R).toAlgebra _
-    { toFun := fun z => (z : Ω), map_one' := rfl, map_mul' := fun _ _ => rfl,
-      map_zero' := rfl, map_add' := fun _ _ => rfl } (fun _ => rfl)
+  letI := (toFractionFieldIn R).toAlgebra
+  { toFun := fun z => (z : Ω), map_one' := rfl, map_mul' := fun _ _ => rfl,
+    map_zero' := rfl, map_add' := fun _ _ => rfl, commutes' := fun _ => rfl }
 
 theorem fractionFieldInInclusion_apply (R : Subalgebra k Ω) (z : fractionFieldIn R) : fractionFieldInInclusion R z = (z : Ω) := rfl
 

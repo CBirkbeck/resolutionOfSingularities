@@ -21,7 +21,9 @@ private theorem finiteType_of_integralClosure_ringEquiv {A C L D : Type u} [Comm
     (hfin : Module.Finite C (integralClosure C (FractionRing C))) (Φ : integralClosure C L ≃+* D)
     (j : A →+* D) (hj : ∀ r, Φ (algebraMap C (integralClosure C L) (i r)) = j r) : j.FiniteType := by
   have hfin' : Module.Finite C (integralClosure C L) :=
-    Module.Finite.equiv (integralClosureAlgEquivFractionRing C L).symm.toLinearEquiv
+    Module.Finite.equiv
+      (@AlgEquiv.symm _ _ _ _ _ _ _ Algebra.toSMul Algebra.toSMul
+        (integralClosureAlgEquivFractionRing C L)).toLinearEquiv
   have h2 : (algebraMap C (integralClosure C L)).FiniteType :=
     RingHom.Finite.finiteType (by rw [RingHom.finite_algebraMap]; exact hfin')
   have heq : j = (Φ.toRingHom.comp (algebraMap C (integralClosure C L))).comp i := by

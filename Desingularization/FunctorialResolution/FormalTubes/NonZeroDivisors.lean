@@ -140,8 +140,8 @@ theorem eq_of_isTheta (E : EtaleCoordinateChart F A) (N M₄ M : ℕ) (g : Fin E
     letI instkC : Algebra k (E.completedChartPolynomials g J) :=
       (((algebraMap (E.chartPolynomials g J) (ParameterCompletion (E.chartPolynomials g J)
         (E.chartParameter g J))).comp (E.constantMap g J)).comp (algebraMap k A)).toAlgebra
-    let φ₁ : A →ₐ[k] E.completedChartPolynomials g J := ⟨θ.comp (algebraMap A _), hk⟩
-    let φ₂ : A →ₐ[k] E.completedChartPolynomials g J := ⟨θ'.comp (algebraMap A _), hk'⟩
+    let φ₁ : A →ₐ[k] E.completedChartPolynomials g J := { toRingHom := θ.comp (algebraMap A _), commutes' := hk }
+    let φ₂ : A →ₐ[k] E.completedChartPolynomials g J := { toRingHom := θ'.comp (algebraMap A _), commutes' := hk' }
     have hU : @Algebra.FormallyUnramified (MvPolynomial (Fin (E.numCoords + 1)) k) A _ _
         (MvPolynomial.aeval (R := k) (Fin.cons E.parameter E.coord : Fin (E.numCoords + 1) → A)).toRingHom.toAlgebra := by
       letI := (MvPolynomial.aeval (R := k) (Fin.cons E.parameter E.coord : Fin (E.numCoords + 1) → A)).toRingHom.toAlgebra

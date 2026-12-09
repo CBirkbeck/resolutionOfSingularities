@@ -93,7 +93,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.AdmissibleM
     exact div_mem (hAF a ha) (hAF b hb)
   haveI : FiniteDimensional K (⊤ : IntermediateField K L) := htop ▸ inferInstance
   haveI : FiniteDimensional K L :=
-    LinearEquiv.finiteDimensional IntermediateField.topEquiv.toLinearEquiv
+    LinearEquiv.finiteDimensional (IntermediateField.topEquiv (F := K) (E := L)).toLinearEquiv
   haveI : Algebra.IsAlgebraic K L := Algebra.IsAlgebraic.of_finite K L
   haveI : Algebra.IsSeparable K L := Algebra.IsAlgebraic.isSeparable_of_perfectField
   exact IsIntegralClosure.finite P K L (integralClosure P L)

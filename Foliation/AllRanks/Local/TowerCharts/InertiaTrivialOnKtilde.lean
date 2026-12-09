@@ -155,24 +155,24 @@ theorem inertiaFixingBoundaryTrivial_of_localEtaleStructure [CharZero k] {n ρ :
     rw [this, minpoly.aeval, map_zero]
 
   let σ : (C.chartGaloisExtension.restrictScalars k) ≃ₐ[k] (C.chartGaloisExtension.restrictScalars k) :=
-    { toFun := fun x => ⟨τ x, hmap τ x x.2⟩
-      invFun := fun x => ⟨τ.symm x, hmap τ.symm x x.2⟩
-      left_inv := fun x => Subtype.ext (τ.symm_apply_apply (x : E))
-      right_inv := fun x => Subtype.ext (τ.apply_symm_apply (x : E))
-      map_mul' := fun x y => Subtype.ext (map_mul τ (x : E) (y : E))
-      map_add' := fun x y => Subtype.ext (map_add τ (x : E) (y : E))
-      commutes' := fun c => Subtype.ext (by
+    AlgEquiv.ofCommutes
+      { toFun := fun x => ⟨τ x, hmap τ x x.2⟩
+        invFun := fun x => ⟨τ.symm x, hmap τ.symm x x.2⟩
+        left_inv := fun x => Subtype.ext (τ.symm_apply_apply (x : E))
+        right_inv := fun x => Subtype.ext (τ.apply_symm_apply (x : E))
+        map_mul' := fun x y => Subtype.ext (map_mul τ (x : E) (y : E))
+        map_add' := fun x y => Subtype.ext (map_add τ (x : E) (y : E)) } (fun c => Subtype.ext (by
         show τ (algebraMap k E c) = algebraMap k E c
         rw [IsScalarTower.algebraMap_apply k D.K E]
-        exact τ.commutes _) }
+        exact τ.commutes _))
   let τ' : C.chartGaloisExtension ≃ₐ[D.K] C.chartGaloisExtension :=
-    { toFun := fun x => ⟨τ x, hmap τ x x.2⟩
-      invFun := fun x => ⟨τ.symm x, hmap τ.symm x x.2⟩
-      left_inv := fun x => Subtype.ext (τ.symm_apply_apply (x : E))
-      right_inv := fun x => Subtype.ext (τ.apply_symm_apply (x : E))
-      map_mul' := fun x y => Subtype.ext (map_mul τ (x : E) (y : E))
-      map_add' := fun x y => Subtype.ext (map_add τ (x : E) (y : E))
-      commutes' := fun c => Subtype.ext (τ.commutes c) }
+    AlgEquiv.ofCommutes
+      { toFun := fun x => ⟨τ x, hmap τ x x.2⟩
+        invFun := fun x => ⟨τ.symm x, hmap τ.symm x x.2⟩
+        left_inv := fun x => Subtype.ext (τ.symm_apply_apply (x : E))
+        right_inv := fun x => Subtype.ext (τ.apply_symm_apply (x : E))
+        map_mul' := fun x y => Subtype.ext (map_mul τ (x : E) (y : E))
+        map_add' := fun x y => Subtype.ext (map_add τ (x : E) (y : E)) } (fun c => Subtype.ext (τ.commutes c))
   have hσpow : ∀ (m : ℕ) (x : C.chartGaloisExtension.restrictScalars k), (((σ ^ m) x : C.chartGaloisExtension.restrictScalars k) : E) = (τ ^ m) x := by
     intro m
     induction m with

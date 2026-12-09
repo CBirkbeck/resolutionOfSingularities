@@ -50,7 +50,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydis
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.SupBallNormPowerEqTiltNorm.toIteratedPolynomial_formallyEtale (n : ℕ) : (_root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.SupBallNormPowerEqTiltNorm.toIteratedPolynomial n).FormallyEtale := by
   let _ := (_root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.SupBallNormPowerEqTiltNorm.toIteratedPolynomial n).toAlgebra
   let e : MvPolynomial (Fin (n + n)) ℤ ≃ₐ[MvPolynomial (Fin (n + n)) ℤ] _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.SupBallNormPowerEqTiltNorm.IteratedPolynomial n :=
-    { RingEquiv.ofBijective (_root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.SupBallNormPowerEqTiltNorm.toIteratedPolynomial n) (_root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.SupBallNormPowerEqTiltNorm.toIteratedPolynomial_bijective n) with commutes' := fun _ => rfl }
+    AlgEquiv.ofCommutes (RingEquiv.ofBijective (_root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.SupBallNormPowerEqTiltNorm.toIteratedPolynomial n) (_root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.SupBallNormPowerEqTiltNorm.toIteratedPolynomial_bijective n)) (fun _ => rfl)
   exact Algebra.FormallyEtale.of_equiv e
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.SupBallNormPowerEqTiltNorm.toIteratedPolynomial_essFiniteType (n : ℕ) : (_root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.SupBallNormPowerEqTiltNorm.toIteratedPolynomial n).EssFiniteType :=

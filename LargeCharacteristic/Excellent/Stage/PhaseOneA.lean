@@ -324,9 +324,8 @@ theorem phaseOne_epAt_eq_of_centre_le [IsNoetherianRing R] (hS1 : st.S1) (hS5 : 
       ext x
       simp only [Ideal.mem_primeCompl_iff, hcomap]
     exact hM ▸ h0
-  let φ₀ : Localization.AtPrime y ≃ₐ[st.algebra]
-      Localization.AtPrime (y.map (algebraMap st.algebra (Localization.AtPrime q))) :=
-    IsLocalization.algEquiv y.primeCompl _ _
+  let φ₀ := IsLocalization.algEquiv y.primeCompl (Localization.AtPrime y)
+      (Localization.AtPrime (y.map (algebraMap st.algebra (Localization.AtPrime q))))
   let φ := φ₀.restrictScalars k
   obtain ⟨hmu, hinv, hid, -⟩ := I.map_algEquiv _ _ φ hEy
   obtain ⟨-, hio, hmap⟩ := I.delta _ hEq (y.map (algebraMap st.algebra (Localization.AtPrime q)))

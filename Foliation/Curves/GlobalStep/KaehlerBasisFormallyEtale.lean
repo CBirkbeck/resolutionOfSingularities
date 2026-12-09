@@ -35,7 +35,7 @@ theorem exists_kaehler_basis_of_etale_over_polynomial (P A : Subalgebra k K) (h 
   have : IsScalarTower k (MvPolynomial ι k) P :=
     IsScalarTower.of_algebraMap_eq (fun c => (e.commutes c).symm)
   let e' : MvPolynomial ι k ≃ₐ[MvPolynomial ι k] P :=
-    { e.toRingEquiv with commutes' := fun _ => rfl }
+    AlgEquiv.ofCommutes e.toRingEquiv (fun _ => rfl)
   have : Algebra.FormallyEtale (MvPolynomial ι k) P := Algebra.FormallyEtale.of_equiv e'
   obtain ⟨b1, hb1⟩ := exists_kaehler_basis_of_formallyEtale k (MvPolynomial ι k) P (fun i => MvPolynomial.X i)
     (mvPolynomialBasis k ι) (fun i => mvPolynomialBasis_eq_D_X k ι i)

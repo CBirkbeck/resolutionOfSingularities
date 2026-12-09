@@ -75,13 +75,13 @@ theorem exists_algEquiv_eq_linearExtension_of_isDeformationMap (τ : PowerSeries
   classical
   let T0 := evalCoeffsRingHom (τ : K →+* MvPowerSeries σ K)
   let θa : MvPowerSeries σ K →ₐ[k] MvPowerSeries σ K :=
-    AlgHom.mk T0 (by
+    { toRingHom := T0, commutes' := (by
       intro r
       show T0 (algebraMap k _ r) = algebraMap k _ r
       have := τ.commutes r
       rw [MvPowerSeries.algebraMap_apply] at this ⊢
       rw [evalCoeffsRingHom_C]
-      exact this)
+      exact this) }
   let t : (σ →₀ ℕ) → Finset ((σ →₀ ℕ) × (σ →₀ ℕ)) := fun d =>
     (Finset.HasAntidiagonal.antidiagonal d).erase (0, d)
   let φ : (σ →₀ ℕ) → ((σ →₀ ℕ) × (σ →₀ ℕ)) → K →+ K := fun _ p =>

@@ -35,7 +35,9 @@ private lemma chartSubalgebra_isLocallyNormal (h1 : Ingredients.TotalFractionRin
   haveI := isFractionRing_chartSubalgebra h1 c i
   have h := isLocallyNormal_integralClosure_of_ringEquiv h3 (RingEquiv.refl (chartSubalgebra c i))
   exact IsLocallyNormal.of_ringEquiv
-    (integralClosureAlgEquivFractionRing (chartSubalgebra c i) (FractionRing (Localization.Away (c i)))).symm.toRingEquiv h
+    (@AlgEquiv.toRingEquiv _ _ _ _ _ _ _ Algebra.toSMul Algebra.toSMul
+      (integralClosureAlgEquivFractionRing (chartSubalgebra c i)
+        (FractionRing (Localization.Away (c i))))).symm h
 
 private lemma chart_integralClosure_nonempty_iso (h1 : Ingredients.TotalFractionRingArtinianReduced.{u})
     {A : Type u} [CommRing A] [_root_.IsReduced A] [IsNoetherianRing A] {m : ℕ} (c : Fin m → A)
@@ -91,7 +93,9 @@ theorem normalizedBlowup_affine_charts_of_finite_normalization (h1 : Desingulari
     have hfin := finite_integralClosure_of_ringEquiv h2 k (R := chartSubalgebra c i) eR
     letI := (f.app (spanChartOpen c i)).hom.toAlgebra
     haveI := isFractionRing_sections_spanChartOpen h1 c hs i
-    exact Module.Finite.equiv (integralClosureAlgEquivFractionRing _ _).symm.toLinearEquiv
+    exact Module.Finite.equiv
+      (@AlgEquiv.symm _ _ _ _ _ _ _ Algebra.toSMul Algebra.toSMul
+        (integralClosureAlgEquivFractionRing _ _)).toLinearEquiv
   · intro x
     have hx : x ∈ ⋃ i, Set.range (ι i) := hcov ▸ Set.mem_univ x
     obtain ⟨i, hi⟩ := Set.mem_iUnion.mp hx

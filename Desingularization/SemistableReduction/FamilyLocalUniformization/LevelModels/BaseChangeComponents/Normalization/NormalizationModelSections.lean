@@ -78,7 +78,7 @@ theorem isIntegral_sections_normalization (hU : IsAffineOpen U) (b : Γ(Desingul
   letI := ((Desingularization.SemistableReduction.FamilyLocalUniformization.SemistableCharts.NormalizationModel.fromSpecFunctionField S).app U).hom.toAlgebra
   letI := (Desingularization.SemistableReduction.FamilyLocalUniformization.SemistableCharts.NormalizationModel.sectionsToField M hne).toAlgebra
   let e : Γ(Spec S.functionField, Desingularization.SemistableReduction.FamilyLocalUniformization.SemistableCharts.NormalizationModel.fromSpecFunctionField S ⁻¹ᵁ U) ≃ₐ[Γ(S, U)] K :=
-    AlgEquiv.ofRingEquiv (f := Desingularization.SemistableReduction.FamilyLocalUniformization.SemistableCharts.NormalizationModel.sectionsPreimageRingEquiv M hne) (fun a => Desingularization.SemistableReduction.FamilyLocalUniformization.SemistableCharts.NormalizationModel.sectionsPreimageRingEquiv_fromSpecFunctionField_app M hne a)
+    AlgEquiv.ofCommutes (Desingularization.SemistableReduction.FamilyLocalUniformization.SemistableCharts.NormalizationModel.sectionsPreimageRingEquiv M hne) (fun a => Desingularization.SemistableReduction.FamilyLocalUniformization.SemistableCharts.NormalizationModel.sectionsPreimageRingEquiv_fromSpecFunctionField_app M hne a)
   rw [Desingularization.SemistableReduction.FamilyLocalUniformization.SemistableCharts.NormalizationModel.sectionsToField_normalizationModel_eq M hNF hU hne b]
   exact ((mem_integralClosure_iff _ _).1 (((Desingularization.SemistableReduction.FamilyLocalUniformization.SemistableCharts.NormalizationModel.fromSpecFunctionField S).normalizationObjIso hU).hom.hom b).2).map e.toAlgHom
 
@@ -87,7 +87,7 @@ theorem exists_sectionsToField_normalizationModel_eq_of_isIntegral (hU : IsAffin
   letI := ((Desingularization.SemistableReduction.FamilyLocalUniformization.SemistableCharts.NormalizationModel.fromSpecFunctionField S).app U).hom.toAlgebra
   letI := (Desingularization.SemistableReduction.FamilyLocalUniformization.SemistableCharts.NormalizationModel.sectionsToField M hne).toAlgebra
   let e : Γ(Spec S.functionField, Desingularization.SemistableReduction.FamilyLocalUniformization.SemistableCharts.NormalizationModel.fromSpecFunctionField S ⁻¹ᵁ U) ≃ₐ[Γ(S, U)] K :=
-    AlgEquiv.ofRingEquiv (f := Desingularization.SemistableReduction.FamilyLocalUniformization.SemistableCharts.NormalizationModel.sectionsPreimageRingEquiv M hne) (fun a => Desingularization.SemistableReduction.FamilyLocalUniformization.SemistableCharts.NormalizationModel.sectionsPreimageRingEquiv_fromSpecFunctionField_app M hne a)
+    AlgEquiv.ofCommutes (Desingularization.SemistableReduction.FamilyLocalUniformization.SemistableCharts.NormalizationModel.sectionsPreimageRingEquiv M hne) (fun a => Desingularization.SemistableReduction.FamilyLocalUniformization.SemistableCharts.NormalizationModel.sectionsPreimageRingEquiv_fromSpecFunctionField_app M hne a)
   have hw : IsIntegral Γ(S, U) (e.symm z) := hz.map e.symm.toAlgHom
   refine ⟨((Desingularization.SemistableReduction.FamilyLocalUniformization.SemistableCharts.NormalizationModel.fromSpecFunctionField S).normalizationObjIso hU).inv.hom ⟨e.symm z, (mem_integralClosure_iff _ _).2 hw⟩, ?_⟩
   rw [Desingularization.SemistableReduction.FamilyLocalUniformization.SemistableCharts.NormalizationModel.sectionsToField_normalizationModel_eq M hNF hU hne]
@@ -101,7 +101,7 @@ theorem fromNormalization_app_bijective_of_isIntegrallyClosed (M : Desingulariza
   letI := (Desingularization.SemistableReduction.FamilyLocalUniformization.SemistableCharts.NormalizationModel.sectionsToField M hne).toAlgebra
   have := Desingularization.SemistableReduction.FamilyLocalUniformization.SemistableCharts.NormalizationModel.isFractionRing_sectionsToField M hne hU
   let e : Γ(Spec S.functionField, Desingularization.SemistableReduction.FamilyLocalUniformization.SemistableCharts.NormalizationModel.fromSpecFunctionField S ⁻¹ᵁ U) ≃ₐ[Γ(S, U)] K :=
-    AlgEquiv.ofRingEquiv (f := Desingularization.SemistableReduction.FamilyLocalUniformization.SemistableCharts.NormalizationModel.sectionsPreimageRingEquiv M hne) (fun a => Desingularization.SemistableReduction.FamilyLocalUniformization.SemistableCharts.NormalizationModel.sectionsPreimageRingEquiv_fromSpecFunctionField_app M hne a)
+    AlgEquiv.ofCommutes (Desingularization.SemistableReduction.FamilyLocalUniformization.SemistableCharts.NormalizationModel.sectionsPreimageRingEquiv M hne) (fun a => Desingularization.SemistableReduction.FamilyLocalUniformization.SemistableCharts.NormalizationModel.sectionsPreimageRingEquiv_fromSpecFunctionField_app M hne a)
   rw [Scheme.Hom.fromNormalization_app (Desingularization.SemistableReduction.FamilyLocalUniformization.SemistableCharts.NormalizationModel.fromSpecFunctionField S) hU, CommRingCat.hom_comp]
   refine ((Desingularization.SemistableReduction.FamilyLocalUniformization.SemistableCharts.NormalizationModel.fromSpecFunctionField S).normalizationObjIso hU).commRingCatIsoToRingEquiv.symm.bijective.comp ⟨fun a b h => ?_, ?_⟩
   · apply Desingularization.SemistableReduction.FamilyLocalUniformization.SemistableCharts.NormalizationModel.sectionsToField_injective M hne

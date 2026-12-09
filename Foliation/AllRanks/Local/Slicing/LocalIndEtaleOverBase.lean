@@ -201,7 +201,8 @@ theorem exists_essentiallyEtale_localization_adjoin_units {n ρ : ℕ} (hD : D.I
     · rfl
   have hmA : IsUnit ((C.chartRootOrder : ℕ) : scaledBoundaryNormalization C ep) := by
     have : IsUnit ((C.chartRootOrder : k)) := isUnit_iff_ne_zero.2 (Nat.cast_ne_zero.2 hA.2.1.ne')
-    simpa using this.map (algebraMap k (scaledBoundaryNormalization C ep))
+    rw [← map_natCast (algebraMap k (scaledBoundaryNormalization C ep))]
+    exact this.map _
   have hinj : Function.Injective (algebraMap (scaledBoundaryNormalization C ep) C.R) :=
     fun x y h => Subtype.ext (by have := congrArg (fun w : C.R => (w : E)) h; exact this)
   obtain ⟨T, hTe, hTinv, hgT⟩ := exists_essentiallyEtale_localization_adjoin_roots_of_units hinj C.chartRootOrder hA.2.1 hmA a ha g hg
@@ -214,16 +215,17 @@ theorem exists_essentiallyEtale_localization_adjoin_units {n ρ : ℕ} (hD : D.I
   have hmemT : ∀ x : E, x ∈ Tk ↔ ∃ h : x ∈ C.R, (⟨x, h⟩ : C.R) ∈ T := fun _ => Iff.rfl
   have hO : scaledBoundaryNormalization C ep ≤ Tk := fun z hz => ⟨hle hz, T.algebraMap_mem (⟨z, hz⟩ : scaledBoundaryNormalization C ep)⟩
   letI : Algebra (scaledBoundaryNormalization C ep) Tk := (Subalgebra.inclusion hO).toRingHom.toAlgebra
-  let e : T ≃ₐ[scaledBoundaryNormalization C ep] Tk :=
-    { toFun := fun t => ⟨((t : C.R) : E), ⟨(t : C.R).2, t.2⟩⟩
-      invFun := fun x => ⟨⟨x, x.2.1⟩, x.2.2⟩
-      left_inv := fun _ => rfl
-      right_inv := fun _ => rfl
-      map_mul' := fun _ _ => rfl
-      map_add' := fun _ _ => rfl
-      commutes' := fun _ => rfl }
+  let e :=
+    AlgEquiv.ofCommutes (R := scaledBoundaryNormalization C ep) (A₁ := T) (A₂ := Tk)
+      { toFun := fun t => ⟨((t : C.R) : E), ⟨(t : C.R).2, t.2⟩⟩
+        invFun := fun x => ⟨⟨x, x.2.1⟩, x.2.2⟩
+        left_inv := fun _ => rfl
+        right_inv := fun _ => rfl
+        map_mul' := fun _ _ => rfl
+        map_add' := fun _ _ => rfl } (fun _ => rfl)
   haveI : IsIntegrallyClosed T := essentiallyEtaleOverNormalIsNormal (scaledBoundaryNormalization C ep) T hTe
-  refine ⟨Tk, hO, essentiallyEtale_of_algEquiv hTe e, fun x hx => hx.1, IsIntegrallyClosed.of_equiv e.toRingEquiv,
+  refine ⟨Tk, hO, essentiallyEtale_of_algEquiv hTe e, fun x hx => hx.1, IsIntegrallyClosed.of_equiv
+      (@AlgEquiv.toRingEquiv _ _ _ _ _ _ _ Algebra.toSMul Algebra.toSMul e),
     fun x hx hxi => ?_, fun b => ⟨hR b, hgT (some b)⟩, fun z hz => ?_⟩
   · by_cases h0 : x = 0
     · rw [h0, inv_zero]; exact Tk.zero_mem

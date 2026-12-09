@@ -231,7 +231,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydis
         (Localization.AtPrime (_root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.idealAtOrigin O f))]; rfl
     rw [h0, he, _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.UniquePrimeOver.quotientSpanAeval_mk, aeval_C, ← IsScalarTower.algebraMap_apply]
   let E : Localization.AtPrime (_root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.idealAtOrigin O f) ≃ₐ[O] Localization.AtPrime q :=
-    AlgEquiv.ofRingEquiv (f := e) hcomm
+    AlgEquiv.ofCommutes e hcomm
   have hder' : Ideal.Quotient.mk _ (derivative f) ∉ _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.idealAtOrigin O f := by
     rw [hPq, Ideal.mem_comap, _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.UniquePrimeOver.quotientSpanAeval_mk]; exact hE
   have hunr := _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.LocalizationAtUniquePrimeIsEtale.formallyUnramified_localization_of_derivative_not_mem f (_root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.idealAtOrigin O f) hder'

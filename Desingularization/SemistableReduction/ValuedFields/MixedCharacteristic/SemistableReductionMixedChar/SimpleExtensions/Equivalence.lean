@@ -18,7 +18,7 @@ theorem good_iff_of_equiv : CohomologicallyFlatOfEquiv.{u} := by
     exact isUnit_one)
   have l1 : IsLocalization (⊥ : Submonoid B') B'' :=
     IsLocalization.isLocalization_of_algEquiv (⊥ : Submonoid B')
-      (AlgEquiv.ofRingEquiv (f := e.toRingEquiv) fun _ => rfl)
+      (AlgEquiv.ofCommutes e.toRingEquiv fun _ => rfl)
   exact isCohomologicallyFlat_comp A B B' B'' h (good_localization A B' B'' (⊥ : Submonoid B'))
 
 theorem flat_of_cover (B B' : Type u) [CommRing B] [CommRing B'] [Algebra B B']

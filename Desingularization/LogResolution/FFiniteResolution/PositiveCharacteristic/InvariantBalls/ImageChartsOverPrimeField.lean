@@ -40,7 +40,7 @@ section
 variable {Ω : Type u} [NormedField Ω]
 
 def primeSubfieldAlgEquiv (g : Ω ≃+* Ω) : Ω ≃ₐ[(⊥ : Subfield Ω)] Ω :=
-  AlgEquiv.ofRingEquiv (f := g) fun x =>
+  AlgEquiv.ofCommutes g fun x =>
     (bot_le : (⊥ : Subfield Ω) ≤ (g : Ω →+* Ω).eqLocusField (RingHom.id Ω)) x.2
 end
 

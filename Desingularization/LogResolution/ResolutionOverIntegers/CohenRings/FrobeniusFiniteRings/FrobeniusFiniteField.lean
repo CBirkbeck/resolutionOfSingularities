@@ -70,7 +70,7 @@ theorem isFrobeniusFinite_of_fg : FrobeniusFiniteStableUnderFiniteType.{u} := by
     have : x ∈ E' := hE'top ▸ IntermediateField.mem_top
     exact this
   haveI : FiniteDimensional (pthPowerSubfield p K) (⊤ : IntermediateField (pthPowerSubfield p K) K) := hEtop ▸ hfd
-  haveI : FiniteDimensional (pthPowerSubfield p K) K := IntermediateField.topEquiv.toLinearEquiv.finiteDimensional
+  haveI : FiniteDimensional (pthPowerSubfield p K) K := (IntermediateField.topEquiv (F := pthPowerSubfield p K) (E := K)).toLinearEquiv.finiteDimensional
   exact isFrobeniusFinite_of_finiteDimensional
 
 end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusFiniteFiniteType

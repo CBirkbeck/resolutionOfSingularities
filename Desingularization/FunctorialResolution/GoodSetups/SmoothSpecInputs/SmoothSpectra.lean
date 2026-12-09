@@ -78,7 +78,7 @@ noncomputable def _root_.Desingularization.FunctorialResolution.GoodSetups.Smoot
 
 noncomputable def _root_.Desingularization.FunctorialResolution.GoodSetups.SmoothSpecInputs.smoothAlgebraInputSectionsEquiv (p : ℕ) [PerfectField k] [Fact p.Prime] [CharP k p] (f : Γ(W.variety.X, ⊤) →ₐ[k] B)
     (hf : (f : Γ(W.variety.X, ⊤) →+* B).Smooth) : B ≃ₐ[k] Γ((_root_.Desingularization.FunctorialResolution.GoodSetups.SmoothSpecInputs.smoothAlgebraInput W B p f hf).variety.X, ⊤) :=
-  AlgEquiv.ofRingEquiv (f := (Scheme.ΓSpecIso (CommRingCat.of B)).commRingCatIsoToRingEquiv.symm) (fun x => by
+  AlgEquiv.ofCommutes ((Scheme.ΓSpecIso (CommRingCat.of B)).commRingCatIsoToRingEquiv.symm) (fun x => by
     show (Scheme.ΓSpecIso (CommRingCat.of B)).inv.hom (algebraMap k B x) =
       ((Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ (Spec.map (CommRingCat.ofHom (algebraMap k B))).appTop).hom x
     rw [← Scheme.ΓSpecIso_inv_naturality]

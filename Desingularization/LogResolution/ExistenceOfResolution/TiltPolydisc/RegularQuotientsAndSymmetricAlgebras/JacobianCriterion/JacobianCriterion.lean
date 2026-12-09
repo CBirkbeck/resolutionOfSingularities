@@ -105,10 +105,12 @@ noncomputable def _root_.Desingularization.LogResolution.ExistenceOfResolution.T
 
 noncomputable def _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.RegularQuotientsAndSymmetricAlgebras.JacobianCriterion.quotientAlgEquiv (g : Fin k → MvPolynomial (Fin m ⊕ Fin k) R₀) :
     letI := _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.RegularQuotientsAndSymmetricAlgebras.JacobianCriterion.quotientAlgebra g
+    letI : SMul (MvPolynomial (Fin m) R₀) (MvPolynomial (Fin m ⊕ Fin k) R₀ ⧸ Ideal.span (Set.range g)) :=
+      Algebra.toSMul
     (MvPolynomial (Fin k) (MvPolynomial (Fin m) R₀) ⧸ Ideal.span (Set.range fun i => _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.RegularQuotientsAndSymmetricAlgebras.JacobianCriterion.sumPolynomialEquiv R₀ m k (g i))) ≃ₐ[MvPolynomial (Fin m) R₀]
       (MvPolynomial (Fin m ⊕ Fin k) R₀ ⧸ Ideal.span (Set.range g)) :=
   letI := _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.RegularQuotientsAndSymmetricAlgebras.JacobianCriterion.quotientAlgebra g
-  AlgEquiv.ofRingEquiv (f := _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.RegularQuotientsAndSymmetricAlgebras.JacobianCriterion.quotientEquiv g) (fun x => by
+  AlgEquiv.ofCommutes (_root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.RegularQuotientsAndSymmetricAlgebras.JacobianCriterion.quotientEquiv g) (fun x => by
     show _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.RegularQuotientsAndSymmetricAlgebras.JacobianCriterion.quotientEquiv g (Ideal.Quotient.mk _ (C x)) = Ideal.Quotient.mk _ (rename Sum.inl x)
     rw [_root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.RegularQuotientsAndSymmetricAlgebras.JacobianCriterion.quotientEquiv_mk]
     congr 1

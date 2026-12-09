@@ -134,7 +134,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
   have hcomm : ∀ r : MvPolynomial (Fin n) ℤ, g0 (algebraMap (MvPolynomial (Fin n) ℤ) S r) =
       algebraMap (MvPolynomial (Fin n) ℤ) (E ⧸ I) r := fun r =>
     congrArg (fun f : MvPolynomial (Fin n) ℤ →+* E ⧸ I => f r) hg0
-  let g : S →ₐ[MvPolynomial (Fin n) ℤ] E ⧸ I := AlgHom.mk g0 hcomm
+  let g : S →ₐ[MvPolynomial (Fin n) ℤ] E ⧸ I := { toRingHom := g0, commutes' := hcomm }
   let L := Algebra.FormallySmooth.lift I hI g
   have h1 : L (C.coord i) = φ (MvPolynomial.X i) := L.commutes (MvPolynomial.X i)
   have hp : ((p : ℕ) : E) = 0 := by

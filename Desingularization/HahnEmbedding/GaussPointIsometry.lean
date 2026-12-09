@@ -116,7 +116,7 @@ theorem exists_isometry_extension_of_isGaussPoint [IsUltrametricDist E] [IsUltra
     rw [← hα, ← hβ, ← hσ, ← hj]
     rfl
   have h1 : ∀ f, j (T.ι f) = Q f := fun f => by simpa [R] using hp (C f)
-  refine ⟨⟨j, fun c => ?_⟩, fun x => ?_, h1, fun i => by simpa [R] using hp (X i)⟩
+  refine ⟨{ toRingHom := j, commutes' := fun c => ?_ }, fun x => ?_, h1, fun i => by simpa [R] using hp (X i)⟩
   · change j _ = _
     rw [← T.ι.commutes, h1, Q.commutes]
   · refine hd.induction_on (p := fun x => ‖j x‖ = ‖x‖) x

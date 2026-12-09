@@ -111,7 +111,8 @@ theorem exists_smooth_awaySubalgebra_integralClosureIn_of_lcLocus [CharZero k] {
     intro x y h; rw [hA₀L, hA₀L] at h; exact Subtype.ext ((algebraMap K L).injective h)
   have hmu : IsUnit (m : A₀) := by
     have hmk : (m : k) ≠ 0 := Nat.cast_ne_zero.2 hm.ne'
-    simpa using (isUnit_iff_ne_zero.2 hmk).map (algebraMap k A₀)
+    rw [← map_natCast (algebraMap k A₀)]
+    exact (isUnit_iff_ne_zero.2 hmk).map _
   have hGu : IsUnit (⟨G, hGA₀⟩ : A₀) := by
     refine isUnit_iff_exists_inv.2 ⟨⟨G⁻¹, hGiA₀⟩, Subtype.ext ?_⟩
     show G * G⁻¹ = 1

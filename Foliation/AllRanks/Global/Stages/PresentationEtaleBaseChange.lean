@@ -56,7 +56,7 @@ theorem presentationBaseChange_ok {B₂ : Type v} [CommRing B₂] [Algebra A₂ 
   refine ⟨⟨(inferInstance : IsNoetherianRing (MvPolynomial (Fin n) A₂)), ?_, Presentation.anchor_of_commutator _ (Presentation.presentationAction_commutator hP2.lie_eq_sum hD2)⟩, hR⟩
   intro k hk
   have := (hP2.natCast_isUnit k hk).map (C : A₂ →+* MvPolynomial (Fin n) A₂)
-  simpa using this
+  rwa [map_natCast] at this
 
 end et
 

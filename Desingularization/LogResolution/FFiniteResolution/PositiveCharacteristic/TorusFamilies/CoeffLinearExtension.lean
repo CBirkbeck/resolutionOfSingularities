@@ -73,7 +73,7 @@ theorem exists_algEquiv_eq_coeffLinearExtension_of_isConstantCoeffSection (τ : 
   classical
   let T0 := evalCoeffsHom (τ : K →+* MvPowerSeries σ K)
   let θa : MvPowerSeries σ K →ₐ[(⊥ : Subfield k)] MvPowerSeries σ K :=
-    AlgHom.mk T0 (Desingularization.LogResolution.FFiniteRings.PDegree.map_algebraMap_bot T0)
+    { toRingHom := T0, commutes' := Desingularization.LogResolution.FFiniteRings.PDegree.map_algebraMap_bot T0 }
   let t : (σ →₀ ℕ) → Finset ((σ →₀ ℕ) × (σ →₀ ℕ)) := fun d =>
     (Finset.HasAntidiagonal.antidiagonal d).erase (0, d)
   let φ : (σ →₀ ℕ) → ((σ →₀ ℕ) × (σ →₀ ℕ)) → K →+ K := fun _ p =>

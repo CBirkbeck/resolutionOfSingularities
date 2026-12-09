@@ -49,7 +49,7 @@ theorem exists_near_algebraic {k : Type u} [Field k] {P : Type u} [NormedField P
       have := (algebraicClosure M P).algebraMap_mem (⟨x, hx⟩ : M)
       simpa using this
     exact hρC ⟨x, this⟩
-  let h : P ≃ₐ[k] P := AlgEquiv.ofRingEquiv (f := ρ) (fun x => hρM _ (M.algebraMap_mem x))
+  let h : P ≃ₐ[k] P := AlgEquiv.ofCommutes ρ (fun x => hρM _ (M.algebraMap_mem x))
   have hiso : IsIsoOver (M : Set P) h := by
     refine ⟨fun x => ?_, fun x hx => hρM x hx⟩
     by_cases hx : x = 0
@@ -58,7 +58,7 @@ theorem exists_near_algebraic {k : Type u} [Field k] {P : Type u} [NormedField P
   have h1 := hyp h hiso
   have h2 : h τ = τ + b := by
     have := hρσ ⟨τ, hτL⟩
-    simp only [h, AlgEquiv.ofRingEquiv_apply]
+    simp only [h, AlgEquiv.ofCommutes_apply]
     rw [this, hστ]
   rw [h2, add_sub_cancel_left, hb] at h1
   linarith

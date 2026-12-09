@@ -114,8 +114,8 @@ theorem attachedSystem_connectedNilpotent (p : ℕ) [Fact p.Prime] [CharP k p] (
   have h6 : ∀ z ∈ Desingularization.AbsorbingWords.fixingOrbit ((attachedSystem T hlink hN hinf hfib).Stabilizer y₀) B x,
       finiteRankSupportSubgroupToEquivariantPerm h z ∈ Desingularization.AbsorbingWords.fixingOrbit (κ ≃ₐ[Desingularization.AbsorbingWords.AlgebraicClosureMatroid.closureField (residueIntermediateField (gradedClass y₀)) D] κ) B (finiteRankSupportSubgroupToEquivariantPerm h x) := by
     rintro _ ⟨g', hg, rfl⟩
-    let σ : κ ≃ₐ[Desingularization.AbsorbingWords.AlgebraicClosureMatroid.closureField (residueIntermediateField (gradedClass y₀)) D] κ := AlgEquiv.ofRingEquiv
-      (f := (residueAction ι₀ g'.val).toRingEquiv) fun c => Desingularization.AbsorbingWords.mem_fixingSubgroup_iff.1 hg c (hDB ((Desingularization.AbsorbingWords.AlgebraicClosureMatroid.coe_closureField D).le c.2))
+    let σ : κ ≃ₐ[Desingularization.AbsorbingWords.AlgebraicClosureMatroid.closureField (residueIntermediateField (gradedClass y₀)) D] κ := AlgEquiv.ofCommutes
+      ((residueAction ι₀ g'.val).toRingEquiv) fun c => Desingularization.AbsorbingWords.mem_fixingSubgroup_iff.1 hg c (hDB ((Desingularization.AbsorbingWords.AlgebraicClosureMatroid.coe_closureField D).le c.2))
     exact ⟨σ, Desingularization.AbsorbingWords.mem_fixingSubgroup_iff.2 ((Desingularization.AbsorbingWords.mem_fixingSubgroup_iff (σ := g')).1 hg), (fiberGroupEmbedding_smul h hρ (Desingularization.AbsorbingWords.RealHahnSeries.coeffAutHomToStabilizer P hc σ) (hsI σ) (hs σ) g'
       (AlgEquiv.ext fun c => (Desingularization.AbsorbingWords.GaussPointIsometries.residueAut_coeffAutHom (k := k) σ c).symm) x).symm⟩
   have h7 : Desingularization.AbsorbingWords.typeRatioSubgroup ((attachedSystem T hlink hN hinf hfib).Stabilizer y₀) B x ≤

@@ -56,8 +56,7 @@ theorem evalCoeffsHom_torusActionPrimeField_neg (G : TorusGrading k K j) (y : K)
       (Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.TorusPresentationProperties.torusActionPrimeField (neg G) y) = C y := by
   set τ : K →+* MvPowerSeries (Fin j) K := (Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.TorusPresentationProperties.torusActionPrimeField G : K →+* MvPowerSeries (Fin j) K) with hτdef
   let φ : K →ₐ[(⊥ : Subfield k)] MvPowerSeries (Fin j) K :=
-    AlgHom.mk ((Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.InverseSubstitution.evalCoeffsHom τ).comp (Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.TorusPresentationProperties.torusActionPrimeField (neg G) : K →+* MvPowerSeries (Fin j) K))
-      (Desingularization.LogResolution.FFiniteRings.PDegree.map_algebraMap_bot _)
+    { toRingHom := (Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.InverseSubstitution.evalCoeffsHom τ).comp (Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.TorusPresentationProperties.torusActionPrimeField (neg G) : K →+* MvPowerSeries (Fin j) K), commutes' := Desingularization.LogResolution.FFiniteRings.PDegree.map_algebraMap_bot _ }
   let ψ : K →ₐ[(⊥ : Subfield k)] MvPowerSeries (Fin j) K := (Algebra.ofId K (MvPowerSeries (Fin j) K)).restrictScalars (⊥ : Subfield k)
   have hψ : ∀ f, ψ f = C f := fun f => by
     simp only [ψ, AlgHom.restrictScalars_apply, Algebra.ofId_apply]

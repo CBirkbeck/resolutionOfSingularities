@@ -251,7 +251,7 @@ theorem presentationDatum_isLieDatum {A B : Type v} [CommRing A] [CommRing B] [A
   refine ⟨inferInstance, ?_, anchor_of_commutator _ (presentationAction_commutator hP.lie_eq_sum hD)⟩
   intro m hm
   have := (hP.natCast_isUnit m hm).map (C : A →+* MvPolynomial (Fin n) A)
-  simpa using this
+  rwa [map_natCast] at this
 
 theorem presentationAction_mapsTo_map_pi {A B : Type v} [CommRing A] [CommRing B] [Algebra A B] {ρ n : ℕ}
     {δ : Fin ρ → IntDerivation A} {cT : Fin ρ → Fin ρ → Fin ρ → A} {pi : Ideal A} {b : Fin n → B}

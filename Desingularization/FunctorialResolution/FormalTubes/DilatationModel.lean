@@ -37,7 +37,7 @@ theorem smooth_dilatation_of_etale_map (R A : Type u) [CommRing R] [CommRing A] 
     rw [MvPolynomial.aeval_C]
   haveI etQA : Algebra.Etale Q A := he
   haveI etPQ : Algebra.Etale P Q := by
-    let ρ : P ≃ₐ[P] Q := { MvPolynomial.renameEquiv R e with commutes' := fun _ => rfl }
+    let ρ : P ≃ₐ[P] Q := AlgEquiv.ofCommutes (MvPolynomial.renameEquiv R e) (fun _ => rfl)
     exact Algebra.Etale.of_equiv ρ
   have etPA : Algebra.Etale P A := Algebra.Etale.comp P Q A
   have key := @Desingularization.FunctorialResolution.DilatationSmoothness.dilatation_smooth_of_etale

@@ -511,7 +511,7 @@ theorem phaseOneSuccessorVertex_io_lt (hone : 1 < ioMu io₀)
       IsScalarTower.algebraMap_apply k st.algebra (Localization.AtPrime q) c,
       IsScalarTower.algebraMap_apply k R st.algebra c]
   let e' : Localization.AtPrime q' ≃ₐ[k] Localization.AtPrime q₁ :=
-    AlgEquiv.ofRingEquiv (f := e0.toRingEquiv) hk
+    AlgEquiv.ofCommutes e0.toRingEquiv hk
   obtain ⟨hmuE, hinvE, -, -⟩ := I.map_algEquiv _ _ e' hE
   have hv := I.vertex (Localization.AtPrime q) hEq hd hmu m₀ e₀ f₀ x Y u N n hN hlift' q₁ hq₁hom hT₁
     hm₁ hnot

@@ -42,7 +42,7 @@ theorem exists_grTrivialAut_map_eq_C [IsAlgClosed κ] (Q : K →ₐ[k] Desingula
     exact Desingularization.AbsorbingWords.GaussPointIsometries.norm_sub_lt_one_of_coeff_zero_eq (hg c).1 (Desingularization.AbsorbingWords.RealHahnSeries.norm_C_le_one _) (by rw [Desingularization.AbsorbingWords.RealHahnSeries.coeff_C_zero]; exact (hg c).2)
   obtain ⟨ρ, hρ, hext⟩ := Desingularization.AbsorbingWords.smallEmbeddingExtendsToRingEquiv (Desingularization.AbsorbingWords.RealHahnSeries κ) (Desingularization.AbsorbingWords.hahnSeriesSphericallyComplete κ) φ.fieldRange σ hσ
   have hφ : ∀ c, ρ (φ c) = Desingularization.AbsorbingWords.RealHahnSeries.C (ι₀ c) := fun c => by rw [← he, hext, hσe]
-  let ρk : Desingularization.AbsorbingWords.RealHahnSeries κ ≃ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ := AlgEquiv.ofRingEquiv (f := ρ) fun a => by
+  let ρk : Desingularization.AbsorbingWords.RealHahnSeries κ ≃ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ := AlgEquiv.ofCommutes ρ fun a => by
     have : algebraMap k (Desingularization.AbsorbingWords.RealHahnSeries κ) a = φ (algebraMap k g a) := by
       change _ = Q (algebraMap g K (algebraMap k g a))
       rw [← IsScalarTower.algebraMap_apply k g K a, AlgHom.commutes]
@@ -84,7 +84,7 @@ theorem exists_grTrivialAut_coeff_mem_closure_of_map_eq_C [IsAlgClosed κ] [Alge
     congr 1
     change ((e (e.symm c) : ι₀.fieldRange) : κ) = (c : κ)
     rw [e.apply_symm_apply]
-  let ρk : Desingularization.AbsorbingWords.RealHahnSeries κ ≃ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ := AlgEquiv.ofRingEquiv (f := ρ) fun a => by
+  let ρk : Desingularization.AbsorbingWords.RealHahnSeries κ ≃ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ := AlgEquiv.ofCommutes ρ fun a => by
     have := hfix (algebraMap k ι₀.fieldRange a)
     rw [← IsScalarTower.algebraMap_apply] at this
     rw [Desingularization.AbsorbingWords.RealHahnSeries.algebraMap_eq_C]

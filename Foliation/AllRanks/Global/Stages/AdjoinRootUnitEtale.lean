@@ -53,7 +53,7 @@ theorem isEtaleOver_of_same_elements {R : Subalgebra k E} (S : Subalgebra k E) (
     (hT : Algebra.Etale R T) : IsEtaleOver R S := by
   refine ⟨base_le_of_same_elements S T h, ?_⟩
   letI : Algebra R S := (Subalgebra.inclusion (base_le_of_same_elements S T h)).toRingHom.toAlgebra
-  exact Algebra.Etale.of_equiv (AlgEquiv.ofRingEquiv (f := (ringEquivOfSameElements S T h).symm) (fun r => rfl))
+  exact Algebra.Etale.of_equiv (AlgEquiv.ofCommutes ((ringEquivOfSameElements S T h).symm) (fun r => rfl))
 
 theorem isIntegral_of_same_elements {R : Subalgebra k E} (S : Subalgebra k E) (T : Subalgebra R E) (h : ∀ x, x ∈ S ↔ x ∈ T)
     (z : E) (hzi : IsIntegral S z) : IsIntegral T z := by

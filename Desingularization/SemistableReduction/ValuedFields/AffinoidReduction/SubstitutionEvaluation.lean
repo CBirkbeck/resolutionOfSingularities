@@ -60,7 +60,7 @@ lemma aut_ext (hU : HullDynamics.universalExtension.{u}) {k A B : Type u} [Field
         rw [hσ, RingEquiv.symm_apply_apply, AlgEquiv.apply_symm_apply]; rfl))
   have hcomm : ∀ x, g'' (i x) = i (g x) := fun x => by
     have := hg''σ (e x); rw [he', hσ, RingEquiv.symm_apply_apply] at this; exact this
-  refine ⟨AlgEquiv.ofRingEquiv (f := g'') (fun c => ?_), hg'', fun x => hcomm x⟩
+  refine ⟨AlgEquiv.ofCommutes g'' (fun c => ?_), hg'', fun x => hcomm x⟩
   rw [← i.commutes, hcomm, AlgEquiv.commutes]
 
 end Desingularization.SemistableReduction.RegularModels.AffineSemistableModels.BlockFibers

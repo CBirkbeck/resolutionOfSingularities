@@ -86,9 +86,9 @@ private theorem algebraEtale_comp_equiv {R R' S S' : Type u} [CommRing R] [CommR
   have : IsScalarTower R' R S' := IsScalarTower.of_algebraMap_eq fun _ => rfl
   have : Algebra.Etale R' R' := inferInstance
   have : Algebra.Etale R' R :=
-    Algebra.Etale.of_equiv (R := R') (A := R') (AlgEquiv.ofRingEquiv (f := eR) fun _ => rfl)
+    Algebra.Etale.of_equiv (R := R') (A := R') (AlgEquiv.ofCommutes eR fun _ => rfl)
   have : Algebra.Etale R S' :=
-    Algebra.Etale.of_equiv (R := R) (A := S) (AlgEquiv.ofRingEquiv (f := eS) fun _ => rfl)
+    Algebra.Etale.of_equiv (R := R) (A := S) (AlgEquiv.ofCommutes eS fun _ => rfl)
   exact Algebra.Etale.comp R' R S'
 
 private theorem comp_appTop_apply {A B C : Scheme.{u}} (f : A ⟶ B) (k : B ⟶ C) (z : Γ(C, ⊤)) :

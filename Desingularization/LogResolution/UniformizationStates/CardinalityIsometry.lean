@@ -103,7 +103,7 @@ theorem exists_isIsometryFixing_of_norm_eval_eq (hX : Desingularization.LogResol
   have hM' : ∀ m ∈ M, g m = m := fun m hm => by
     have := key' (MvPolynomial.C ⟨m, hm⟩)
     simpa [evA, evY, ψ] using this
-  let h : P ≃ₐ[k] P := AlgEquiv.ofRingEquiv (f := g) (fun c => hM' _ (M.algebraMap_mem c))
+  let h : P ≃ₐ[k] P := AlgEquiv.ofCommutes g (fun c => hM' _ (M.algebraMap_mem c))
   refine ⟨h, ⟨fun x => hgi x, fun x hx => hM' x hx⟩, fun j => ?_⟩
   show g (a j) = y j
   have := key' (MvPolynomial.X j)

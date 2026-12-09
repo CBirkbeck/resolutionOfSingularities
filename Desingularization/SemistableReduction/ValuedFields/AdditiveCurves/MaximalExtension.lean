@@ -74,7 +74,7 @@ theorem conj_isometry_of (hU : universalExtension.{u}) (hBig : LargeAction k P) 
     have := hgσ ⟨e, hmem⟩
     rw [this]
     exact hφE e he
-  let h : P ≃ₐ[k] P := AlgEquiv.ofRingEquiv (f := g) (fun r => hgE _ (E.algebraMap_mem r))
+  let h : P ≃ₐ[k] P := AlgEquiv.ofCommutes g (fun r => hgE _ (E.algebraMap_mem r))
   refine ⟨h, ⟨fun t => hgiso t, fun t ht => hgE t ht⟩, ?_⟩
   show g c = c'
   rw [hgσ ⟨c, hcC⟩]

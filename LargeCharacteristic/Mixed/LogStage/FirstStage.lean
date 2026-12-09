@@ -1459,6 +1459,8 @@ variable {R : Type*} [CommRing R] {r : ℕ} {A : Type*} [CommRing A] [Algebra R 
 
 open Classical in
 
+-- `rw [map_sum]` on an `AlgEquiv` searches `AddMonoidHomClass` slightly above the default.
+set_option synthInstance.maxHeartbeats 40000 in
 theorem logFirstStage_S6_of_chart {I : Fin r → Ideal R} {st : AffineStage R r}
     (hJ : ∀ l, st.J l = ∏ i, I i ^ logFirstStageExp (l i)) (hlam : ∀ i, st.lam i = -2)
     (q : Ideal st.algebra) [hqp : q.IsPrime] (hq : st.IsPoint q)

@@ -144,6 +144,8 @@ theorem _root_.Desingularization.FunctorialResolution.LaurentCharts.HomogeneousS
   have : IsScalarTower X Rg (Localization.AtPrime Q) := IsScalarTower.of_algebraMap_eq' rfl
   have := IsLocalization.isLocalization_isLocalization_atPrime_isLocalization
     (Submonoid.powers (⟨h, hX⟩ : X)) (Localization.AtPrime Q) Q
+  letI : SMul X (Localization.AtPrime (Q.comap (algebraMap X Rg))) := Algebra.toSMul
+  letI : SMul X (Localization.AtPrime Q) := Algebra.toSMul
   let φ := IsLocalization.algEquiv (Q.comap (algebraMap X Rg)).primeCompl
     (Localization.AtPrime (Q.comap (algebraMap X Rg))) (Localization.AtPrime Q)
   have hψA : ∀ a : A, ((ψ (algebraMap A X a) : Rg) : _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.LaurentAlgebra (FractionRing A) r) =

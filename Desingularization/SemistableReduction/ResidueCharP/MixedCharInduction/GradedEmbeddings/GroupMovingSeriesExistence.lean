@@ -14,7 +14,7 @@ theorem existsGroupElementMovingSeries_of_extendsNearIdentityEmbedding (hExtends
     (inferInstanceAs (IsAlgClosed A)) hγ hlt hb'
   have hfix' : ∀ c : OfResidueField κ, (∀ δ, c.coeff δ ∈ A) → ρ c = c :=
     fun c hc => hfix c fun g => ⟨hc g, fun _ => trivial⟩
-  refine ⟨AlgEquiv.ofRingEquiv (f := ρ) fun a => hfix' _ fun δ => ?_, hρ, hb, hfix'⟩
+  refine ⟨AlgEquiv.ofCommutes ρ fun a => hfix' _ fun δ => ?_, hρ, hb, hfix'⟩
   obtain ⟨c, hc⟩ := hT.coef a δ
   rw [← hc]
   exact A.algebraMap_mem c

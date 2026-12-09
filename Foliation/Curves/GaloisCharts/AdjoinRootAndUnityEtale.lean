@@ -32,7 +32,8 @@ theorem adjoinRootAndUnityEtaleIntegralClosure : AdjoinRootAndUnityEtaleIntegral
   have hic1 : IsIntegrallyClosed R1 := isIntegrallyClosed_of_etale_of_normal hinj1
 
   let R2 : Subalgebra R1 L := Algebra.adjoin R1 {ζ}
-  have hm1 : IsUnit (m : R1) := by simpa using hm.map (algebraMap R R1)
+  have hm1 : IsUnit (m : R1) := by
+    rw [← map_natCast (algebraMap R R1)]; exact hm.map _
   have hst2 : Algebra.IsStandardEtale R1 R2 :=
     adjoinRootOfUnitStandardEtale R1 L Subtype.val_injective m hm1 1 isUnit_one ζ (by simp [hζ])
   have het : Algebra.Etale R R2 := Algebra.Etale.comp R R1 R2

@@ -50,14 +50,15 @@ theorem _root_.Foliation.AllRanks.Local.LieAndTame.nu_nonneg_of_norm_le_one {a :
   simpa using this
 
 def _root_.Foliation.AllRanks.Local.LieAndTame.extendScalarsAlgEquiv {E : Subfield Ω} {K M : IntermediateField E Ω} (h : K ≤ M) :
-    M ≃ₐ[E] IntermediateField.extendScalars h where
-  toFun x := ⟨x, x.2⟩
-  invFun x := ⟨x, x.2⟩
-  left_inv _ := rfl
-  right_inv _ := rfl
-  map_mul' _ _ := rfl
-  map_add' _ _ := rfl
-  commutes' _ := rfl
+    M ≃ₐ[E] IntermediateField.extendScalars h :=
+  AlgEquiv.ofCommutes
+    { toFun x := ⟨x, x.2⟩
+      invFun x := ⟨x, x.2⟩
+      left_inv _ := rfl
+      right_inv _ := rfl
+      map_mul' _ _ := rfl
+      map_add' _ _ := rfl }
+    (fun _ => rfl)
 
 set_option maxHeartbeats 1200000 in
 theorem _root_.Foliation.AllRanks.Local.LieAndTame.hasBoundedTraceFrame_of_finiteDimensional [IsUltrametricDist Ω] [IsAlgClosed Ω] (E : Subfield Ω) (hH : IsHenselianInside E)

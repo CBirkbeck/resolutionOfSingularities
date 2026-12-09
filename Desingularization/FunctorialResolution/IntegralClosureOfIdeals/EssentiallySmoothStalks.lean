@@ -16,7 +16,7 @@ theorem IsEssentiallySmooth.comp_equiv {R R' T T' : Type u} [CommRing R] [CommRi
   · let : Algebra C T := h.toAlgebra
     let : Algebra C T' := ((e₂ : T →+* T').comp h).toAlgebra
     exact IsLocalization.isLocalization_of_algEquiv M
-      (AlgEquiv.ofRingEquiv (f := e₂) (fun _ => rfl))
+      (AlgEquiv.ofCommutes e₂ (fun _ => rfl))
   · rfl
 
 theorem isEssentiallySmooth_of_atPrime {R₀ T₀ O O' : Type u} [CommRing R₀] [CommRing T₀] [CommRing O] [CommRing O']

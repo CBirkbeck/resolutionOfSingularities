@@ -46,7 +46,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
     (e : A →+* B).FormallyEtale := by
   algebraize [(e : A →+* B)]
   exact Algebra.FormallyEtale.of_equiv (R := A) (A := A)
-    { e with commutes' := fun _ => rfl }
+    (AlgEquiv.ofCommutes e (fun _ => rfl))
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.PolynomialChartExtension.essFiniteType_ringEquiv {A B : Type*} [CommRing A] [CommRing B] (e : A ≃+* B) :
     (e : A →+* B).EssFiniteType := by
