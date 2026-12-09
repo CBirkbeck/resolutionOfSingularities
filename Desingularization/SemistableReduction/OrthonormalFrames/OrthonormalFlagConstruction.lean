@@ -106,7 +106,7 @@ lemma hasOrthonormalFlag_succ (hsph : Desingularization.AbsorbingWords.Spherical
           simp only [sub_mul, Finset.sum_sub_distrib, mul_sub, Finset.mul_sum]
           have : ∀ i, γ * π * (c₀ i / (γ * π) * x i) = c₀ i * x i := fun i => by
             field_simp
-          simp only [this]; ring
+          simp only [this]; ring_nf
         rw [e, norm_mul, norm_mul, hπn]
         calc ‖γ‖ = ‖γ‖ * d⁻¹ * d := by field_simp
           _ ≤ ‖γ‖ * d⁻¹ * ‖z - ∑ i, ((cs i : P) - c₀ i / (γ * π)) * x i‖ := by gcongr

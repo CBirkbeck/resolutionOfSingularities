@@ -70,7 +70,7 @@ noncomputable def splitMonoidHom : Multiplicative Q →* ToricPolynomialRing k Q
         (x.toAdd.1 (Fin.natAdd r₁ j)).toNat + (y.toAdd.1 (Fin.natAdd r₁ j)).toNat := fun j => by
       rw [AddMemClass.coe_add, Pi.add_apply, Int.toNat_add (apply_natAdd_nonneg hQ _ j) (apply_natAdd_nonneg hQ _ j)]
     simp only [h, pow_add, Finset.prod_mul_distrib]
-    ring
+    ring_nf
 
 noncomputable def splitHom : ToricPolynomialRing k Q c →+* ToricPolynomialRing k Q₁ (c + b) :=
   eval₂Hom (AddMonoidAlgebra.lift k (ToricPolynomialRing k Q₁ (c + b)) Q (splitMonoidHom hQ c)).toRingHom (fun i => X (Fin.castAdd b i))

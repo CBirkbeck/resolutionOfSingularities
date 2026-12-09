@@ -561,7 +561,7 @@ lemma pow_orthogonal_normalizedCoord_evalAlongSection (hπ : ∀ a, ‖((π a : 
         pow_le_pow_left₀ (norm_nonneg _) hγ p
     _ = ‖monomial p (fun a => (t a : NT)) J‖ * ‖((f J γ : N) : NT)‖ ^ p * Real.exp δ := by
         rw [norm_monomial_eq_exp_logNormMonomial p t ht0, mul_pow, ← Real.exp_natCast_mul, hδ]
-        rw [show ((p : ℕ) : ℝ) * γ = logNormMonomial p t J + ((p : ℝ) * γ - logNormMonomial p t J) by ring, Real.exp_add]; ring
+        rw [show ((p : ℕ) : ℝ) * γ = logNormMonomial p t J + ((p : ℝ) * γ - logNormMonomial p t J) by ring, Real.exp_add]; ring_nf
     _ ≤ ‖((Fs δ : N) : NT)‖ * Real.exp δ := mul_le_mul_of_nonneg_right h1 (Real.exp_pos _).le
     _ ≤ _ := h2
 

@@ -355,7 +355,7 @@ theorem simpleRootMemMonomialFractionClosure_of_hasseDerivBound (hRB : HasseDeri
       simp only
       rw [hU'eq, Nat.add_sub_cancel]
       field_simp
-      ring
+      ring_nf
   obtain ⟨hinv1, hne1⟩ := inv_one_add_mul_mem_adicCompletion w _ hw hunit hS1H ⟨μ, hμR⟩ hμ1
   set s := (derivative f).eval U with hsdef
   have hsD : s ∈ Ds := by
@@ -398,7 +398,7 @@ theorem simpleRootMemMonomialFractionClosure_of_hasseDerivBound (hRB : HasseDeri
             rw [show m + 2 - 1 = m + 1 by omega]
             rw [hY']
             field_simp
-            ring
+            ring_nf
           · have : j = 0 := by omega
             subst this
             simp [hfc]

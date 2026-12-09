@@ -34,7 +34,7 @@ lemma memSpanTeichmullerAdd_of_dvd_coeff_zero {π₀ c : O} {h' g : MvPowerSerie
       algebraMap (WittVector p O) _ (p : WittVector p O) * Y := by
     ext I
     rw [map_add, coeff_algebraMap_mul, coeff_algebraMap_mul, hG, hY, ← hy I, hq I, map_mul]
-    ring
+    ring_nf
   have hgK := isRestrictedMod_of_isRestricted V hg
   have hGr : IsRestricted V G := isRestricted_of_isRestrictedMod V (fun ϖ hϖ hv m => by
     have hcϖ : c * ϖ ≠ 0 := mul_ne_zero hc0 hϖ

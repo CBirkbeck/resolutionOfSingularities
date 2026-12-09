@@ -137,7 +137,7 @@ theorem monomialNormLeSupOnBall_of_existsChartWithBallPoints (Λ : Type u) [Comm
       apply ht'
       have e2 : WittVector.constantCoeff (jj t') =
           WittVector.constantCoeff (jj s') + WittVector.constantCoeff (jj (t' - s')) := by
-        rw [← map_add, ← map_add]; congr 1; ring
+        rw [← map_add, ← map_add]; congr 1; ring_nf
       rw [e2]
       exact lt_of_le_of_lt (Valuation.map_add _ _ _) (max_lt hlt (v_constantCoeff_lt_one_of_mem_vanishingLogCoordinateIdeal Vp c.C jj τ hL.2.1 hts'))
     have hUat : IsUnitIn R (at' : K) := isUnitIn_of_not_v_constantCoeff_lt_one Vp hL hPR hAR at' s' hs' hs'1

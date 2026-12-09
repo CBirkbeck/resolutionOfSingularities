@@ -66,7 +66,7 @@ lemma memSpanTeichmullerAdd_of_teichmuller_mul_eq {Φ' x u w : MvPowerSeries (Fi
   have hwW : w = algebraMap (WittVector p O) _ (WittVector.teichmuller p e) * W := by
     ext I
     rw [coeff_algebraMap_mul, hW, ← hw'' I]
-    ring
+    ring_nf
   have hwK := isRestrictedMod_of_isRestricted V hw
   have hWr : IsRestricted V W := isRestricted_of_isRestrictedMod V (fun ϖ hϖ hv m => by
     have hϖe : ϖ * e ≠ 0 := mul_ne_zero hϖ he

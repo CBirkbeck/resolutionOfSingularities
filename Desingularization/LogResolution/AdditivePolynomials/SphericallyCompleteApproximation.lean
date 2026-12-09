@@ -97,7 +97,7 @@ lemma exists_orthogonal_normOne_family_spanning : ∀ (t : ℕ) (w : Fin t → M
               intro l
               field_simp
             simp only [hx]
-            ring
+            ring_nf
           have hmem : ∀ l, c l - c' (Fin.castSucc l) / (e * lam) ∈ K' := fun l =>
             K'.sub_mem (hcK l) (K'.div_mem (hc' _) (K'.mul_mem (hc' _) hlK))
           rw [hrw, norm_mul, norm_mul]

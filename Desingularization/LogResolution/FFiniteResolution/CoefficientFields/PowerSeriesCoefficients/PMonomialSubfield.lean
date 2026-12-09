@@ -503,7 +503,7 @@ theorem purelyInseparableShiftBound : PurelyInseparableShiftBound.{u} p := by
   · intro i k
     rw [← hGe i w]
     have ht : taylor h (G i) = taylor (-(w - h)) (taylor w (G i)) := by
-      rw [taylor_taylor]; congr 1; ring
+      rw [taylor_taylor]; congr 1; ring_nf
     show v ((taylor h (G i)).coeff k) * v (w - h) ^ (k : ℕ) ≤ C * v ((G i).eval w)
     rw [ht]
     exact DistanceToSubfield.valuation_taylor_neg_coeff_mul_pow_le v _ (w - h) _ (hb i) k

@@ -72,7 +72,7 @@ lemma hasDiagonalLeadingTerm_mul {g : Matrix (Fin M) (Fin M) R} {N : ℕ} {β β
   have e : f * h - C (diagProd g (β + β')) * monomial (β + β') 1 =
       f * (h - C (diagProd g β') * monomial β' 1) + (f - C (diagProd g β) * monomial β 1) *
         (C (diagProd g β') * monomial β' 1) := by
-    rw [diagProd_add, ← mul_one (1 : R), ← monomial_mul_monomial, C_mul]; ring
+    rw [diagProd_add, ← mul_one (1 : R), ← monomial_mul_monomial, C_mul]; ring_nf
   rw [e] at hγ
   have hd : (β + β').degree = β.degree + β'.degree := map_add _ _ _
   rw [hd, weight_add]

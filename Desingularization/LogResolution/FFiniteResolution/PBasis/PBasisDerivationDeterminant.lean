@@ -394,7 +394,7 @@ lemma mul_derivation_finset_prod_pow {t : Fin D → R} (d : Fin D → Derivation
       simp [hi]
       ring
     · simp [hji]
-      ring
+      ring_nf
 
 lemma exists_eq_pow_of_forall_derivation_eq_zero {t : Fin D → R} (hB : IsPBasisPowUnique p t) (d : Fin D → Derivation (ZMod p) R R)
     (hdt : ∀ i j, d j (t i) = if i = j then 1 else 0) {f : R} (hf : ∀ j, d j f = 0) :
