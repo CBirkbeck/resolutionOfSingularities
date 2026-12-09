@@ -1,4 +1,4 @@
-import Desingularization.Main
+import Desingularization.LogResolution.ResolutionOverIntegers.ResolutionInt
 import Desingularization.ResolutionOverPerfectFields
 import Desingularization.SemistableReduction.LocalRefinement.ResolutionOverPerfectFields
 import Desingularization.FunctorialResolution.SmoothnessOfRegularAlgebras.OverPerfectFields
