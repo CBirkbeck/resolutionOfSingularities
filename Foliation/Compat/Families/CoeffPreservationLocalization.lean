@@ -1,9 +1,0 @@
-import Foliation.Compat.Resolution.PerfectBaseField
-import Foliation.Compat.Families.IsUnitInRadical
-import Desingularization.SemistableReduction.SeriesFamilies.CoeffPreservationLocalization
-import Batteries.Tactic.Alias
-
-set_option autoImplicit false
-noncomputable section
-
-end

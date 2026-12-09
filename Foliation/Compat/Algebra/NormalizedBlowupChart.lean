@@ -1,9 +1,0 @@
-import Foliation.Compat.Algebra.IdealSheafAndBlowupProperties
-import Foliation.Compat.Patching.NormalizedBlowupIntegrallyClosed
-import Desingularization.SemistableReduction.LogChartAlgebra.NormalizedBlowupChart
-import Batteries.Tactic.Alias
-
-set_option autoImplicit false
-noncomputable section
-
-end

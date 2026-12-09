@@ -26,7 +26,7 @@ statement in positive characteristic and its arithmetic analogue over
 
 ## Source provenance
 
-The eight `Resolution_partNof8.tar.gz` archives were downloaded from the announcement and unpacked into this directory. `source-archives.json` records their byte counts, file counts, and SHA-256 checksums. Commit `f9d0f3ea` preserves the original Lean sources and Lake configuration. The build below uses the updated Lean and mathlib versions.
+The eight `Resolution_partNof8.tar.gz` archives were downloaded from the announcement and unpacked into this directory. `source-archives.json` records their byte counts, file counts, and SHA-256 checksums. Commit `f9d0f3ea` preserves the original Lean sources and Lake configuration. The build below uses the updated Lean and mathlib versions. Lean files not imported, directly or indirectly, by the results above, `Verification/` or the comparator have since been removed, and `Desingularization.lean` and `lakefile.toml` were trimmed to match.
 
 ## Build
 
@@ -40,7 +40,7 @@ lake exe cache get
 LEAN_NUM_THREADS=8 lake build
 ```
 
-The default Lake targets include Desingularization, LargeCharacteristic, Together, WeakFactorizationAndEmbedded, WeakFactorisation, FunctorialOverPerfectFields, FunctorialOverIntegers, Foliation, and ResolutionCharZero.
+The default Lake targets are Desingularization, Foliation, and ResolutionCharZero.
 
 For a logged build that stops before available disk space falls below 5 GiB:
 
