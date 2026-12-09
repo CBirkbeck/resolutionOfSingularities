@@ -1,8 +1,0 @@
-import Foliation.Compat.Algebra.NonUnitMonomialsInRadical
-import Desingularization.SemistableReduction.LogChartAlgebra.NoFreeParametersOnStratum
-import Batteries.Tactic.Alias
-
-set_option autoImplicit false
-noncomputable section
-
-end

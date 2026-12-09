@@ -1,8 +1,0 @@
-import Foliation.Compat.Algebra.VarietyFiniteCovers
-import Desingularization.SemistableReduction.LogChartAlgebra.OpenSubsetsNoetherian
-import Batteries.Tactic.Alias
-
-set_option autoImplicit false
-noncomputable section
-
-end

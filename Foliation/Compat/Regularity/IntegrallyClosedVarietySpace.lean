@@ -1,9 +1,0 @@
-import Foliation.Compat.Regularity.ChartSubalgebraSpectrum
-import Foliation.Compat.Regularity.ValuativeSeparatedness
-import Desingularization.SemistableReduction.FunctionFieldModels.IntegrallyClosedVarietySpace
-import Batteries.Tactic.Alias
-
-set_option autoImplicit false
-noncomputable section
-
-end

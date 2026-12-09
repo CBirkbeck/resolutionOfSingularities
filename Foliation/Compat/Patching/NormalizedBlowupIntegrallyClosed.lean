@@ -1,8 +1,0 @@
-import Foliation.Compat.Patching.NormalizedBlowupCenter
-import Desingularization.SemistableReduction.Patching.NormalizedBlowupIntegrallyClosed
-import Batteries.Tactic.Alias
-
-set_option autoImplicit false
-noncomputable section
-
-end

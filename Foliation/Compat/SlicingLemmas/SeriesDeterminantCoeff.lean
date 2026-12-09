@@ -1,8 +1,0 @@
-import Foliation.Compat.SlicingLemmas.JacobianCriterionDefs
-import Desingularization.SemistableReduction.SncBlowups.SeriesDeterminantCoeff
-import Batteries.Tactic.Alias
-
-set_option autoImplicit false
-noncomputable section
-
-end

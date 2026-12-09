@@ -1,8 +1,0 @@
-import Mathlib
-import Desingularization.SemistableReduction.LogChartAlgebra.FormallyEtalePowerSeriesLift
-import Batteries.Tactic.Alias
-
-set_option autoImplicit false
-noncomputable section
-
-end

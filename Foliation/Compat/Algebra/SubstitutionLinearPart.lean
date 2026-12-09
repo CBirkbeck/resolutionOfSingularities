@@ -1,8 +1,0 @@
-import Foliation.Compat.Algebra.LogTranslationSubstitution
-import Desingularization.SemistableReduction.LogChartAlgebra.SubstitutionLinearPart
-import Batteries.Tactic.Alias
-
-set_option autoImplicit false
-noncomputable section
-
-end

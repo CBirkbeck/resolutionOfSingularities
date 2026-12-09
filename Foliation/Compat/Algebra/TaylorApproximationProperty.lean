@@ -1,8 +1,0 @@
-import Foliation.Compat.Algebra.NewtonApproximateRoot
-import Desingularization.SemistableReduction.LogChartAlgebra.TaylorApproximationProperty
-import Batteries.Tactic.Alias
-
-set_option autoImplicit false
-noncomputable section
-
-end

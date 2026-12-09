@@ -1,8 +1,0 @@
-import Foliation.Compat.Monomialization.LocalMonomializationProperties
-import Desingularization.SemistableReduction.ChartsOfValuations.PerronAlgorithm
-import Batteries.Tactic.Alias
-
-set_option autoImplicit false
-noncomputable section
-
-end

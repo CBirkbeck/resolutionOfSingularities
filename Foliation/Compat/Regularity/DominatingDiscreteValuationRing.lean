@@ -1,8 +1,0 @@
-import Mathlib
-import Desingularization.SemistableReduction.FunctionFieldModels.DominatingDiscreteValuationRing
-import Batteries.Tactic.Alias
-
-set_option autoImplicit false
-noncomputable section
-
-end
