@@ -1,8 +1,0 @@
-import Foliation.Compat.Families.HasCoeffsInAdjoin
-import Desingularization.SemistableReduction.SeriesFamilies.CoeffPreservationRadical
-import Batteries.Tactic.Alias
-
-set_option autoImplicit false
-noncomputable section
-
-end

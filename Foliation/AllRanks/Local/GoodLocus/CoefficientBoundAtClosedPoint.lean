@@ -1,8 +1,0 @@
-import Foliation.AllRanks.Local.GoodLocus.CohenChartAtClosedPoint
-import Foliation.AllRanks.Local.GoodLocus.IzumiBoundAtClosedPoint
-
-namespace Foliation.AllRanks.Local.GoodLocus
-
-theorem preservingDerivationsInValuationSpan_of_isStronglyGood_closedPoint : StronglyGoodImpliesValuationSpan := preservingDerivationsInValuationSpan_of_isStronglyGood_closedPoint_of_izumiLinearBound izumi_linear_bound_divisorial
-
-end Foliation.AllRanks.Local.GoodLocus

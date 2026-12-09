@@ -1,9 +1,0 @@
-import Foliation.Compat.Algebra.SncRegularLocalRing
-import Desingularization.SemistableReduction.LogChartAlgebra.NonnegOrthant
-import Desingularization.Statements
-import Batteries.Tactic.Alias
-
-set_option autoImplicit false
-noncomputable section
-
-end

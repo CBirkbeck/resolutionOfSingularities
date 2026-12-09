@@ -1,8 +1,0 @@
-import Foliation.Compat.Algebra.LocallyPrincipalIdeals
-import Desingularization.SemistableReduction.LogChartAlgebra.NormalizedBlowupUniversalProperty
-import Batteries.Tactic.Alias
-
-set_option autoImplicit false
-noncomputable section
-
-end

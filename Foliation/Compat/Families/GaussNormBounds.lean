@@ -1,8 +1,0 @@
-import Foliation.Compat.Families.NonarchimedeanSeminorm
-import Desingularization.SemistableReduction.SeriesFamilies.GaussNormBounds
-import Batteries.Tactic.Alias
-
-set_option autoImplicit false
-noncomputable section
-
-end

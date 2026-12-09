@@ -1,9 +1,0 @@
-import Foliation.Compat.Algebra.HomogeneousComponents
-import Foliation.Compat.Finiteness.SaturatedSubalgebra
-import Desingularization.SemistableReduction.LogChartAlgebra.SaturatedMonomialNormal
-import Batteries.Tactic.Alias
-
-set_option autoImplicit false
-noncomputable section
-
-end

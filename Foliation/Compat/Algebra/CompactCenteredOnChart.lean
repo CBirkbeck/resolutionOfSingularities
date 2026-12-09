@@ -1,8 +1,0 @@
-import Foliation.Compat.Algebra.NormalizedSeminormSpace
-import Desingularization.SemistableReduction.LogChartAlgebra.CompactCenteredOnChart
-import Batteries.Tactic.Alias
-
-set_option autoImplicit false
-noncomputable section
-
-end

@@ -1,9 +1,0 @@
-import Foliation.Compat.Resolution.PerfectBaseField
-import Foliation.Compat.Algebra.MonomialIdealBoundsTaylor
-import Desingularization.SemistableReduction.LogChartAlgebra.MonomialDivisorUnitTimesMonomial
-import Batteries.Tactic.Alias
-
-set_option autoImplicit false
-noncomputable section
-
-end

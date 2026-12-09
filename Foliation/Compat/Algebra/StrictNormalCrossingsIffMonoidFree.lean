@@ -1,9 +1,0 @@
-import Foliation.Compat.Resolution.PerfectBaseField
-import Foliation.Compat.Algebra.MonoidOrthantEquiv
-import Desingularization.SemistableReduction.LogChartAlgebra.StrictNormalCrossingsIffMonoidFree
-import Batteries.Tactic.Alias
-
-set_option autoImplicit false
-noncomputable section
-
-end
