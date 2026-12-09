@@ -53,6 +53,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
   rw [e]
   simp
 
+set_option synthInstance.maxHeartbeats 400000 in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.ChartModelRing.exists_chartModelRing_of (h1 : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.ChartModelRing.InjectiveModuloDefiningElement.{u} p) (h2 : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.ChartModelRing.SncModuloDefiningElement.{u} p) (h3 : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.ChartModelRing.SncModuloPrime.{u} p) : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TubeChartModels.ChartModelRingExists.{u} p := by
   intro s T Θ X J K W ν χ L γ tb Jb _ hCH _
   obtain ⟨_, _, hAdmW, hWin, _, hSt, _, hAdm⟩ := hCH

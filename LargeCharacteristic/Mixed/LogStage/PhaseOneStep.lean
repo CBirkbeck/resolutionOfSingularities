@@ -133,6 +133,7 @@ private theorem logPhaseOneQs1_comap_le (q : Ideal st.algebra) [q.IsPrime]
     (IsLocalRing.le_maximalIdeal hp.ne_top hx)
 
 set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 400000 in
 private theorem logPhaseOneQs1_transfer (q : Ideal st.algebra) [q.IsPrime]
     (p : Ideal (Localization.AtPrime q)) [p.IsPrime] (y : Ideal st.algebra) [y.IsPrime]
     (hpy : p.comap (algebraMap st.algebra (Localization.AtPrime q)) = y)
@@ -173,8 +174,8 @@ private theorem logPhaseOneQs1_transfer (q : Ideal st.algebra) [q.IsPrime]
       ∀ x : st.algebra, φ (algebraMap st.algebra (Localization.AtPrime y) x) =
         algebraMap (Localization.AtPrime q) (Localization.AtPrime p)
           (algebraMap st.algebra (Localization.AtPrime q) x) :=
-    ⟨(IsLocalization.algEquiv y.primeCompl (Localization.AtPrime y)
-      (Localization.AtPrime p)).toRingEquiv, fun x =>
+    ⟨(@AlgEquiv.toRingEquiv _ _ _ _ _ _ _ Algebra.toSMul Algebra.toSMul (IsLocalization.algEquiv y.primeCompl (Localization.AtPrime y)
+      (Localization.AtPrime p))), fun x =>
       ((IsLocalization.algEquiv y.primeCompl (Localization.AtPrime y)
         (Localization.AtPrime p)).commutes x).trans
         (IsScalarTower.algebraMap_apply st.algebra (Localization.AtPrime q)
