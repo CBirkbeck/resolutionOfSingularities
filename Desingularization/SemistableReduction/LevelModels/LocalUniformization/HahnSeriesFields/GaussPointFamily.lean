@@ -33,22 +33,23 @@ theorem param_mem_of_adjoinParams_le {E : IntermediateField k (RealHahnSeriesFie
   hKE ((le_sup_right : adjoin k (range a) ≤ adjoinParams K a) (subset_adjoin k _ ⟨i, rfl⟩))
 
 noncomputable def autRestrict (E : IntermediateField k (RealHahnSeriesField κ))
-    (hE : (E : Set (RealHahnSeriesField κ)) = henselization (normValuation (RealHahnSeriesField κ)) (adjoinParams K a)) (Φ : ParameterFamily K a) : E ≃ₐ[k] E where
-  toFun x := ⟨Φ.g x, by
-    have : (Φ.g x) ∈ Φ.g '' henselization (normValuation (RealHahnSeriesField κ)) (adjoinParams K a) := ⟨x, by rw [← hE]; exact x.2, rfl⟩
-    rw [Φ.hens_eq, ← hE] at this
-    exact this⟩
-  invFun x := ⟨Φ.g.symm x, by
-    have : (x : RealHahnSeriesField κ) ∈ Φ.g '' henselization (normValuation (RealHahnSeriesField κ)) (adjoinParams K a) := by rw [Φ.hens_eq, ← hE]; exact x.2
-    obtain ⟨y, hy, e⟩ := this
-    rw [← e, AlgEquiv.symm_apply_apply]
-    rw [← hE] at hy
-    exact hy⟩
-  left_inv x := Subtype.ext (Φ.g.symm_apply_apply x)
-  right_inv x := Subtype.ext (Φ.g.apply_symm_apply x)
-  map_mul' x y := Subtype.ext (map_mul Φ.g (x : RealHahnSeriesField κ) (y : RealHahnSeriesField κ))
-  map_add' x y := Subtype.ext (map_add Φ.g (x : RealHahnSeriesField κ) (y : RealHahnSeriesField κ))
-  commutes' c := Subtype.ext (Φ.g.commutes c)
+    (hE : (E : Set (RealHahnSeriesField κ)) = henselization (normValuation (RealHahnSeriesField κ)) (adjoinParams K a)) (Φ : ParameterFamily K a) : E ≃ₐ[k] E :=
+  AlgEquiv.ofCommutes
+    { toFun x := ⟨Φ.g x, by
+        have : (Φ.g x) ∈ Φ.g '' henselization (normValuation (RealHahnSeriesField κ)) (adjoinParams K a) := ⟨x, by rw [← hE]; exact x.2, rfl⟩
+        rw [Φ.hens_eq, ← hE] at this
+        exact this⟩
+      invFun x := ⟨Φ.g.symm x, by
+        have : (x : RealHahnSeriesField κ) ∈ Φ.g '' henselization (normValuation (RealHahnSeriesField κ)) (adjoinParams K a) := by rw [Φ.hens_eq, ← hE]; exact x.2
+        obtain ⟨y, hy, e⟩ := this
+        rw [← e, AlgEquiv.symm_apply_apply]
+        rw [← hE] at hy
+        exact hy⟩
+      left_inv x := Subtype.ext (Φ.g.symm_apply_apply x)
+      right_inv x := Subtype.ext (Φ.g.apply_symm_apply x)
+      map_mul' x y := Subtype.ext (map_mul Φ.g (x : RealHahnSeriesField κ) (y : RealHahnSeriesField κ))
+      map_add' x y := Subtype.ext (map_add Φ.g (x : RealHahnSeriesField κ) (y : RealHahnSeriesField κ)) }
+    (fun c => Subtype.ext (Φ.g.commutes c))
 
 theorem autRestrict_apply (E : IntermediateField k (RealHahnSeriesField κ))
     (hE : (E : Set (RealHahnSeriesField κ)) = henselization (normValuation (RealHahnSeriesField κ)) (adjoinParams K a)) (Φ : ParameterFamily K a) (x : E) :

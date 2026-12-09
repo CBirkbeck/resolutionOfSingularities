@@ -183,7 +183,7 @@ theorem essentiallyEtale_adjoinLocalization_over_localizationAtContraction (S : 
   let e : Localization.AtPrime q ≃ₐ[P.Ring] R := IsLocalization.algEquiv q.primeCompl _ R
   haveI : IsScalarTower (localizationAtContraction S) P.Ring R := IsScalarTower.of_algebraMap_eq fun a => (ψ.commutes a).symm
   refine ⟨P.Ring, inferInstance, inferInstance, inferInstance, q, inferInstance,
-    ⟨AlgEquiv.ofRingEquiv (f := e.toRingEquiv) fun a => ?_⟩⟩
+    ⟨AlgEquiv.ofCommutes e.toRingEquiv fun a => ?_⟩⟩
   rw [IsScalarTower.algebraMap_apply (localizationAtContraction S) P.Ring (Localization.AtPrime q)]
   show e (algebraMap P.Ring _ _) = _
   rw [AlgEquiv.commutes]

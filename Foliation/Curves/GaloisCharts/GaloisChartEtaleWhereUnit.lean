@@ -82,7 +82,7 @@ theorem integralClosureEtaleWhereEquationUnit : IntegralClosureEtaleWhereEquatio
   have hmAf : IsUnit (m : Localization.Away f) := by
     have h1 : IsUnit (algebraMap A (Localization.Away f) (algebraMap k A (m : k))) :=
       ((isUnit_iff_ne_zero.2 hmk).map (algebraMap k A)).map _
-    simpa using h1
+    rwa [map_natCast, map_natCast] at h1
 
   have hfU : IsUnit (algebraMap A (Localization.Away f) f) := IsLocalization.Away.algebraMap_isUnit f
   have hbU : IsUnit (algebraMap A (Localization.Away f) b) :=

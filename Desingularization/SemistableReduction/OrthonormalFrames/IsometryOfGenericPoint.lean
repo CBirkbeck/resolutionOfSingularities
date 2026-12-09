@@ -50,7 +50,7 @@ theorem exists_isometry_of_isGenericPoint (hUE : UniversalPolydiscs.IsometryExte
     intro c
     rw [← E.i.commutes c]
     exact hσK _ (T.le₁ (T.P₀_k c))
-  let σ' : E.Q ≃ₐ[k] E.Q := AlgEquiv.ofRingEquiv (f := σ) hcomm
+  let σ' : E.Q ≃ₐ[k] E.Q := AlgEquiv.ofCommutes σ hcomm
   let τ : E.Q ≃ₐ[k] E.Q := σ'.trans g.symm
   have hgs : ∀ y, ‖g.symm y‖ = ‖y‖ := fun y => norm_map_of_preservesSupNormOfCombinations hGd.symm y
   have hτ : IsIsometryFixing (Set.range fun h' => E.i (η h')) τ := by

@@ -73,7 +73,7 @@ theorem exists_isFiberSystem_restrictToFiber [CharP k p] (hVC : Desingularizatio
     · exact linearDerivation_eq_zero_of_eq_C Ψ c (eq_C_of_mem_bot Ψ η hbot)
     · rw [hi]; exact linearDerivation_eq_zero_of_eq_C Ψ c (hΨb i)
   let Ck : P →ₐ[k] MvPowerSeries (Desingularization.NonarchimedeanAnalysis.FrameIndex n j) P :=
-    AlgHom.mk (C : P →+* MvPowerSeries (Desingularization.NonarchimedeanAnalysis.FrameIndex n j) P) (fun c => (MvPowerSeries.algebraMap_apply).symm)
+    { toRingHom := (C : P →+* MvPowerSeries (Desingularization.NonarchimedeanAnalysis.FrameIndex n j) P), commutes' := fun c => (MvPowerSeries.algebraMap_apply).symm }
   have hcst : ∀ x ∈ IntermediateField.adjoin k (Set.range b), Ψ x = C (η x) := by
     intro x hx
     exact eq_on_adjoin_of_eq_on Ψ (Ck.comp η) (Set.range b) (by rintro _ ⟨i, rfl⟩; exact hΨb i) x hx

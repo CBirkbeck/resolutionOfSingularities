@@ -141,8 +141,8 @@ private theorem formallyEtaleMapAux (R : Type u) [CommRing R] (A : Type v) [Comm
   have : Algebra.FormallyEtale (MvPolynomial σ R)
       (TensorProduct R (MvPolynomial σ R) A) := inferInstance
   have e : TensorProduct R (MvPolynomial σ R) A ≃ₐ[MvPolynomial σ R] MvPolynomial σ A :=
-    AlgEquiv.ofRingEquiv
-      (f := (Algebra.TensorProduct.comm R (MvPolynomial σ R) A).toRingEquiv.trans
+    AlgEquiv.ofCommutes
+      ((Algebra.TensorProduct.comm R (MvPolynomial σ R) A).toRingEquiv.trans
         (MvPolynomial.algebraTensorAlgEquiv R A).toRingEquiv)
       (fun p => by
         have hp : algebraMap (MvPolynomial σ R) (TensorProduct R (MvPolynomial σ R) A) p

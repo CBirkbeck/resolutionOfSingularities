@@ -149,7 +149,7 @@ private theorem nil_charpoly_transport {A A' D : Type*} [CommRing A] [IsDomain A
   have hD' : Module.Finite A' D := hψ
   have hD : Module.Finite A D :=
     (hψ.comp (RingHom.Finite.of_surjective _ s.surjective) : (ψ.comp s.toRingHom).Finite)
-  let β : D ≃ₐ[A] D := { RingEquiv.refl D with commutes' := fun _ => rfl }
+  let β : D ≃ₐ[A] D := AlgEquiv.ofCommutes (RingEquiv.refl D) (fun _ => rfl)
   have hb : Function.Bijective (algebraMap A A') := s.bijective
   have key := ClassDDTransport.genericCharpoly_eq_of_bijective hb β x
   have hfrac : (algebraMap A' (FractionRing A')).comp s.toRingHom =

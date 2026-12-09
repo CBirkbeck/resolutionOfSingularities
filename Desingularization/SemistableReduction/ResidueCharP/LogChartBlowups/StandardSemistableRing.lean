@@ -206,6 +206,6 @@ theorem logChartEtaleOverStandardModel : LogChartEtaleOverStandardModel.{u} := b
         algebraMap vk.integer K a
       rw [h0, h1, hC]
       rfl
-    exact ⟨0, c + d, AlgHom.mk Φ hcomm, hΦ⟩
+    exact ⟨0, c + d, { toRingHom := Φ, commutes' := hcomm }, hΦ⟩
 
 end Desingularization.SemistableReduction.LevelIdeals

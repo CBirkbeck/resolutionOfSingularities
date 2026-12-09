@@ -133,7 +133,8 @@ theorem awayToFractionField_injective [IsDomain (S.FrameChartAlgebra TA g Jm)] {
 def subalgebraToLocalization [IsDomain (S.FrameChartAlgebra TA g Jm)] (hu : S.FrameDenominatorIsUnit TA g Jm) (hinj : Function.Injective (S.coordinatePolyMap TA g Jm hu))
     (R : Subalgebra k S.AmbientFunctionField) {s : S.FrameChartAlgebra TA g Jm} (hs : s ≠ 0)
     (hR : ∀ x ∈ R, S.coordinateFieldMap TA g Jm hu hinj x ∈ (S.awayToFractionField TA g Jm hs).range) : R →ₐ[k] Localization.Away s :=
-  ((AlgEquiv.ofInjective (S.awayToFractionField TA g Jm hs) (S.awayToFractionField_injective TA g Jm hs)).symm.toAlgHom).comp
+  ((@AlgEquiv.symm _ _ _ _ _ _ _ Algebra.toSMul Algebra.toSMul
+      (AlgEquiv.ofInjective (S.awayToFractionField TA g Jm hs) (S.awayToFractionField_injective TA g Jm hs))).toAlgHom).comp
     (((S.coordinateFieldMap TA g Jm hu hinj).comp R.val).codRestrict _ (fun x => hR x x.2))
 
 end JetSetup

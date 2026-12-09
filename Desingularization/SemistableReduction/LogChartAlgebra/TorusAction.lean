@@ -149,7 +149,7 @@ theorem torusActsByAutomorphisms_of_infinite_perfect (k : Type u) [Field k] [Des
   let σr : K ≃+* K := IsFractionRing.ringEquivOfRingEquiv e.toRingEquiv
   have key : ∀ x : gradedSubalgebra G, σr (x : K) = scaleFun G (character t) x := fun x =>
     IsFractionRing.ringEquivOfRingEquiv_algebraMap (K := K) (L := K) e.toRingEquiv x
-  refine ⟨{ σr with commutes' := fun c => ?_ }, fun l f hf => ?_⟩
+  refine ⟨AlgEquiv.ofCommutes σr (fun c => ?_), fun l f hf => ?_⟩
   · have hc := key (algebraMap k (gradedSubalgebra G) c)
     exact hc.trans (scaleFun_algebraMap G _ (character_zero t) c)
   · have hfB : f ∈ gradedSubalgebra G := Submodule.mem_iSup_of_mem l hf

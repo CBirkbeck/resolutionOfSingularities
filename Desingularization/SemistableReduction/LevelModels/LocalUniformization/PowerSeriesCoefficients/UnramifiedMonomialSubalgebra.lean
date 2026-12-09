@@ -23,7 +23,7 @@ theorem exists_isUnramifiedOver_away_of_formallyUnramified {k K : Type u} [Field
   have : Algebra.FiniteType vk.integer A := hAFT
   have : Algebra.FiniteType P A := Algebra.FiniteType.of_restrictScalars_finiteType vk.integer P A
   have : IsLocalization.AtPrime R p := hIsLoc
-  let e : Localization.AtPrime p ≃ₐ[P] R :=
+  let e :=
     (IsLocalization.algEquiv p.primeCompl (Localization.AtPrime p) R).restrictScalars P
   have : Algebra.IsUnramifiedAt P p := Algebra.FormallyUnramified.of_equiv e.symm
   obtain ⟨f, hfp, hfU⟩ := Algebra.exists_formallyUnramified_of_isUnramifiedAt (R := P) p
@@ -34,7 +34,7 @@ theorem exists_isUnramifiedOver_away_of_formallyUnramified {k K : Type u} [Field
   let _ : Algebra P (away A (f : K)) := (Subalgebra.inclusion (h.trans (LogCharts.LogChartsNearGoodPoints.le_away A (f : K)))).toRingHom.toAlgebra
   have : IsScalarTower P A (away A (f : K)) := IsScalarTower.of_algebraMap_eq fun x => rfl
   have : IsLocalization.Away f (away A (f : K)) := LogCharts.LogChartsNearGoodPoints.isLocalization_away hB f hf0
-  let e2 : Localization.Away f ≃ₐ[P] (away A (f : K)) :=
+  let e2 :=
     (IsLocalization.algEquiv (Submonoid.powers f) (Localization.Away f) (away A (f : K))).restrictScalars P
   have hfin : Algebra.FormallyUnramified P (away A (f : K)) := Algebra.FormallyUnramified.of_equiv e2
   exact ⟨f, f.2, hfR, h.trans (LogCharts.LogChartsNearGoodPoints.le_away A (f : K)), hfin⟩

@@ -39,7 +39,7 @@ theorem exists_isometry (hL : Desingularization.SemistableReduction.RegularModel
     have := hρη (algebraMap k L c)
     rw [η.commutes, ← evalHom_apply H.ex H.restr b hb, AlgHom.commutes] at this
     exact this
-  refine ⟨AlgEquiv.ofRingEquiv (f := ρ) hk, fun a ha => hρ a ha, fun h => hρη h⟩
+  refine ⟨AlgEquiv.ofCommutes ρ hk, fun a ha => hρ a ha, fun h => hρη h⟩
 
 lemma sum_fin_eq {α M : Type*} [AddCommMonoid M] (s : Finset α) (F : α → M) :
     ∑ x ∈ s, F x = ∑ i : Fin s.card, F (s.equivFin.symm i) := by

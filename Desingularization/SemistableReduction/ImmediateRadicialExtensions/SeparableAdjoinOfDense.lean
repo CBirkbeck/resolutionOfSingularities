@@ -70,9 +70,9 @@ theorem isSeparable_sup_adjoin_of_dense {k : Type u} [Field k] [Desingularizatio
     exact this
   have : Algebra.EssFiniteType k ML := Algebra.EssFiniteType.comp k L ML
   let e : ML ≃ₐ[k] M' :=
-    { toFun := fun a => ⟨a.1, a.2⟩, invFun := fun a => ⟨a.1, a.2⟩, left_inv := fun _ => rfl,
-      right_inv := fun _ => rfl, map_mul' := fun _ _ => rfl, map_add' := fun _ _ => rfl,
-      commutes' := fun _ => rfl }
+    AlgEquiv.ofCommutes
+      { toFun := fun a => ⟨a.1, a.2⟩, invFun := fun a => ⟨a.1, a.2⟩, left_inv := fun _ => rfl,
+        right_inv := fun _ => rfl, map_mul' := fun _ _ => rfl, map_add' := fun _ _ => rfl } (fun _ => rfl)
   have : Algebra.EssFiniteType k M' := (Algebra.EssFiniteType.iff_of_algEquiv e).mp inferInstance
   have : Algebra.EssFiniteType F0 M' := Algebra.EssFiniteType.of_comp k F0 M'
   have hsep : Algebra.IsSeparable F0 M' := isSeparable_of_derivation_eq_zero hD

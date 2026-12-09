@@ -262,7 +262,7 @@ private theorem genericFibre_qgf_loc (V : X.affineOpens) :
     eI.commRingCatIsoToRingEquiv
   let _ : Algebra Γ(X, V.1) Γ(genericFibre_qgf_XQ X, ι ⁻¹ᵁ V.1) := (ι.app V.1).hom.toAlgebra
   let E : (Γ(X, V.1) ⊗[ULift.{u} ℤ] ULift.{u} ℚ) ≃ₐ[Γ(X, V.1)]
-      Γ(genericFibre_qgf_XQ X, ι ⁻¹ᵁ V.1) := AlgEquiv.ofRingEquiv (f := Er) (fun x => by
+      Γ(genericFibre_qgf_XQ X, ι ⁻¹ᵁ V.1) := AlgEquiv.ofCommutes Er (fun x => by
     change ψ.hom (x ⊗ₜ 1) = (ι.app V.1).hom x
     rw [Scheme.Hom.app_eq_appLE, ← hcomp]
     rfl)

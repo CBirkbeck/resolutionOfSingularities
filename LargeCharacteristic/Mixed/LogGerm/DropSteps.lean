@@ -1274,6 +1274,7 @@ private theorem logDropNd1_ker (hx : ∀ i, x i ∈ maximalIdeal O)
     rw [RingHom.mem_ker, RingHom.comp_apply, Ideal.Quotient.eq_zero_iff_mem]
     exact Ideal.mem_sup_left (Ideal.mem_map_of_mem _ hc)
 
+set_option synthInstance.maxHeartbeats 400000 in
 private theorem logDropNd1_residue (hx : ∀ i, x i ∈ maximalIdeal O)
     (hY : ∀ j, Y j ∈ maximalIdeal O) (he : ∀ j, e j ∈ maximalIdeal O)
     [(logVertexIdeal x Y e N nY nE).IsPrime]

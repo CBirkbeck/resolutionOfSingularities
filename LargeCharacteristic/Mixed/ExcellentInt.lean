@@ -451,7 +451,7 @@ private theorem excellentInt_formallySmooth_of_charZero (K : Type u) [Field K] [
       rw [algebraMap_int_eq, eq_intCast, algebraMap_int_eq, eq_intCast, map_intCast]
   have : Algebra.FormallySmooth (ULift.{u} ℤ) ℤ :=
     Algebra.FormallySmooth.of_equiv
-      (AlgEquiv.ofRingEquiv (f := eZ) (fun x => rfl) : ULift.{u} ℤ ≃ₐ[ULift.{u} ℤ] ℤ)
+      (AlgEquiv.ofCommutes eZ (fun x => rfl) : ULift.{u} ℤ ≃ₐ[ULift.{u} ℤ] ℤ)
   have : Algebra.FormallyEtale ℤ ℚ := Algebra.FormallyEtale.of_isLocalization (nonZeroDivisors ℤ)
   have : Algebra.EssFiniteType ℤ K := by
     have : Algebra.EssFiniteType ℤ (ULift.{u} ℤ) :=

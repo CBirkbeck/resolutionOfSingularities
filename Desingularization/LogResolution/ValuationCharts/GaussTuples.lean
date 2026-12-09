@@ -70,6 +70,7 @@ theorem mem_adjoin_iff_mem_sup_adjoin (R : Subalgebra k Ω) {N : ℕ} (a : Fin N
       rw [SetLike.mem_coe, Subalgebra.mem_restrictScalars]
       exact Algebra.subset_adjoin (R := R) hy
 
+set_option synthInstance.maxHeartbeats 400000 in
 theorem isIntegrallyClosed_sup_adjoin_of_isGaussTuple {K : IntermediateField k Ω} (C : ValuationChart w K)
     (hN : ∀ f ∈ K, IsIntegral C.R f → f ∈ C.R) {N : ℕ} {a : Fin N → Ω} (hG : IsGaussTuple w K.val a 1) :
     IsIntegrallyClosed (C.R ⊔ Algebra.adjoin k (Set.range a) : Subalgebra k Ω) := by

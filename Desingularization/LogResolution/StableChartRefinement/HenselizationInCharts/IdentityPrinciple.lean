@@ -94,7 +94,7 @@ theorem exists_algHom_adjoin_eq_restrict [Desingularization.LogResolution.IsPerf
       map_mul' := fun x y => Γ.map_mul ⟨x, mem_adjoin_subfield_of_mem_adjoin κ Hs x x.2⟩ ⟨y, mem_adjoin_subfield_of_mem_adjoin κ Hs y y.2⟩
       map_zero' := Γ.map_zero
       map_add' := fun x y => Γ.map_add ⟨x, mem_adjoin_subfield_of_mem_adjoin κ Hs x x.2⟩ ⟨y, mem_adjoin_subfield_of_mem_adjoin κ Hs y y.2⟩ }
-  exact ⟨⟨φ, map_algebraMap_of_isPerfectPrimeField φ⟩, fun _ => rfl⟩
+  exact ⟨{ toRingHom := φ, commutes' := map_algebraMap_of_isPerfectPrimeField φ }, fun _ => rfl⟩
 
 theorem exists_algHom_adjoin_of_eval_eq_zero [hk : Desingularization.LogResolution.IsPerfectPrimeField k] (κ : Subfield Ω) (A : Subalgebra k Ω) (hA : ∀ f ∈ A, ‖f‖ ≤ 1) (hκA : ∀ c ∈ κ, c ∈ A)
     (hκ : IsFFiniteSubfield κ) (hid : ∀ F : (A →+* Ω) → Ω, IsPresentedFunction (groundSubalgebra κ A) (normLtOneIdeal A) F → F (A.val : A →+* Ω) = 0 →

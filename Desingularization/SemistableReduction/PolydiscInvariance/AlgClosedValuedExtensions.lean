@@ -80,7 +80,7 @@ theorem nonempty_algClosedValuedExtension (hnt : ∃ f : K, η.v f ≠ 0 ∧ η.
       rw [Subalgebra.coe_algebraMap, MvPowerSeries.algebraMap_apply]
     rw [this, gaussNorm_C hWeightedBoundProperties η hR]
     exact η.triv c
-  exact ⟨⟨Ω, inferInstance, inferInstance, alg, ofValuation w htriv, rfl, AlgHom.mk ιr (fun c => rfl),
+  exact ⟨⟨Ω, inferInstance, inferInstance, alg, ofValuation w htriv, rfl, { toRingHom := ιr, commutes' := fun c => rfl },
     fun x => by simp [ofValuation, hw]⟩⟩
 
 end

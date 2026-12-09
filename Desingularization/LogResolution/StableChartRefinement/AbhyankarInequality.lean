@@ -110,7 +110,7 @@ theorem trdeg_adjoinOverGround_movedGround (h : IsSmallFiniteTypeOverGround κ K
   letI : Algebra κ (adjoinOverGround (movedGround κ Q) Q.fieldRange) := ((algebraMap (movedGround κ Q) _).comp (groundEquivMap Q h.mem_of_mem_ground).toRingHom).toAlgebra
   haveI : IsScalarTower κ (movedGround κ Q) (adjoinOverGround (movedGround κ Q) Q.fieldRange) := IsScalarTower.of_algebraMap_eq fun _ => rfl
   let e : adjoinOverGround κ K ≃ₐ[κ] adjoinOverGround (movedGround κ Q) Q.fieldRange :=
-    AlgEquiv.ofRingEquiv (f := RingEquiv.ofBijective φ hφ) fun c => Subtype.ext rfl
+    AlgEquiv.ofCommutes (RingEquiv.ofBijective φ hφ) fun c => Subtype.ext rfl
   have h0 : Algebra.trdeg κ (movedGround κ Q) = 0 := by
     haveI : Algebra.IsAlgebraic κ (movedGround κ Q) := ⟨fun x => by
       obtain ⟨c, rfl⟩ := (groundEquivMap Q h.mem_of_mem_ground).surjective x; exact isAlgebraic_algebraMap c⟩

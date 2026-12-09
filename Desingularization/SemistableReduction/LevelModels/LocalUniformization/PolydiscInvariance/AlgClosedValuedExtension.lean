@@ -91,7 +91,7 @@ theorem nonempty_algClosedValuedExtension_of_exists_ne (hnt : ∃ f : K, η.v f 
     rcases η.triv with h | h
     · exact Or.inl fun c => NNReal.coe_injective ((hval c).trans (h c))
     · exact Or.inr fun c hc => NNReal.coe_injective ((hval c).trans (h c hc))
-  exact ⟨⟨Ω, inferInstance, inferInstance, alg, ofValuation w htriv, rfl, AlgHom.mk ιr (fun c => rfl),
+  exact ⟨⟨Ω, inferInstance, inferInstance, alg, ofValuation w htriv, rfl, { toRingHom := ιr, commutes' := fun c => rfl },
     fun x => by simp [ofValuation, hw]⟩⟩
 
 end

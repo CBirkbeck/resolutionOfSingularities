@@ -15,19 +15,20 @@ theorem exists_isometry_coeff_eq_mul {c : ℝ → κ} (h0 : c 0 = 1) (hc : ∀ a
   have h1 : ∀ a, c (-a) * c a = 1 := fun a => by rw [← hc, neg_add_cancel, h0]
   have h : ∀ a, c a ≠ 0 := fun a => right_ne_zero_of_mul_eq_one (h1 a)
   let e : RealHahnSeriesField κ ≃ₐ[k] RealHahnSeriesField κ :=
-    { toFun := ResidueFieldOfClass.twistCoeff c
-      invFun := ResidueFieldOfClass.twistCoeff fun γ => c (-γ)
-      left_inv := fun x => RealHahnSeriesField.ext fun γ => by
-        rw [ResidueFieldOfClass.twistCoeff_coeff, ResidueFieldOfClass.twistCoeff_coeff, ← mul_assoc, h1, one_mul]
-      right_inv := fun x => RealHahnSeriesField.ext fun γ => by
-        rw [ResidueFieldOfClass.twistCoeff_coeff, ResidueFieldOfClass.twistCoeff_coeff, ← mul_assoc, mul_comm (c γ), h1, one_mul]
-      map_mul' := ResidueFieldOfClass.twistCoeff_mul hc h
-      map_add' := fun x y => RealHahnSeriesField.ext fun γ => by simp only [ResidueFieldOfClass.twistCoeff_coeff, RealHahnSeriesField.coeff_add, mul_add]
-      commutes' := fun a => RealHahnSeriesField.ext fun γ => by
+    AlgEquiv.ofCommutes
+      { toFun := ResidueFieldOfClass.twistCoeff c
+        invFun := ResidueFieldOfClass.twistCoeff fun γ => c (-γ)
+        left_inv := fun x => RealHahnSeriesField.ext fun γ => by
+          rw [ResidueFieldOfClass.twistCoeff_coeff, ResidueFieldOfClass.twistCoeff_coeff, ← mul_assoc, h1, one_mul]
+        right_inv := fun x => RealHahnSeriesField.ext fun γ => by
+          rw [ResidueFieldOfClass.twistCoeff_coeff, ResidueFieldOfClass.twistCoeff_coeff, ← mul_assoc, mul_comm (c γ), h1, one_mul]
+        map_mul' := ResidueFieldOfClass.twistCoeff_mul hc h
+        map_add' := fun x y => RealHahnSeriesField.ext fun γ => by simp only [ResidueFieldOfClass.twistCoeff_coeff, RealHahnSeriesField.coeff_add, mul_add] } (fun a => RealHahnSeriesField.ext fun γ => by
+        dsimp only [RingEquiv.coe_mk, Equiv.coe_fn_mk]
         rw [ResidueFieldOfClass.twistCoeff_coeff]
         by_cases h' : (algebraMap k (RealHahnSeriesField κ) a).coeff γ = 0
         · rw [h', mul_zero]
-        · rw [hk a γ h', one_mul] }
+        · rw [hk a γ h', one_mul])
   refine ⟨⟨e, fun x => le_antisymm (RealHahnSeriesField.norm_le_norm_of_support_subset fun γ hγ => ?_)
     (RealHahnSeriesField.norm_le_norm_of_support_subset fun γ hγ => ?_)⟩, fun _ _ => rfl⟩
   · change c γ * x.coeff γ = 0

@@ -94,7 +94,7 @@ theorem kummerChart_isEtaleAt_off (K : IntermediateField k E) (A : Subalgebra k 
     intro n hn
     have hnk : (n : k) ≠ 0 := Nat.cast_ne_zero.2 hn.ne'
     have := ((isUnit_iff_ne_zero.2 hnk).map (algebraMap k A)).map (algebraMap A Af)
-    simpa using this
+    rwa [map_natCast, map_natCast] at this
   have hcore := etale_adjoin_roots_of_isUnit (R := Af) (L := E) hAfinj hunitAf hrfin.toFinset (by
     intro x hx
     rw [Set.Finite.mem_toFinset] at hx

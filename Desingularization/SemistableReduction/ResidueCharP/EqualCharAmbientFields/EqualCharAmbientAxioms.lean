@@ -173,7 +173,7 @@ theorem equalCharAmbientFieldsSatisfyAxioms_of_isometryExtends (h2a : IsometricH
       have h1 := hT2 ⟨algebraMap g.Eb (RealHahnSeriesField κ) c, L.algebraMap_mem c⟩
       rw [h1]
       exact hfix _ ⟨c, rfl⟩
-    exact ⟨AlgEquiv.ofRingEquiv (f := T) hTc, fun z => hT1 z, fun z => hT2 ⟨z.1, z.2⟩⟩
+    exact ⟨AlgEquiv.ofCommutes T hTc, fun z => hT1 z, fun z => hT2 ⟨z.1, z.2⟩⟩
   · intro L hL n r hr
     obtain ⟨κ₁, t, hk, -, hlc, halg⟩ := hLc κ (algebraMap kk κ).fieldRange MixedCharHahnEmbedding.ratSubgroup (algebraMap g.Eb (RealHahnSeriesField κ)).fieldRange
       L.toSubfield (mem_restrictedSeries_of_mem_fieldRange g s κ hW) (exists_mem_fieldRange_order_eq g s κ hW) MixedCharHahnEmbedding.exists_mem_ratGrp_natCast_mul_eq (fieldRange_algebraMap_le_toSubfield g κ L) (exists_finset_isAlgebraic_adjoin_of_trdeg_finite g κ L hL)

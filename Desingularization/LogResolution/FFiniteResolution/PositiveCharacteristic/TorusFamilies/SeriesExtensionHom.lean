@@ -71,6 +71,7 @@ noncomputable def seriesExtensionHom : K' →+* MvPowerSeries σ K' :=
   (IsLocalization.lift (M := nonZeroDivisors (MvPolynomial ι i.fieldRange))
     (S := FractionRing (MvPolynomial ι i.fieldRange)) (isUnit_polynomialEvalHom hv hψ hw)).comp (toRationalFunctions hv htop)
 
+set_option synthInstance.maxHeartbeats 400000 in
 theorem toRationalFunctions_eq_algebraMap_of_eq_aeval (p : MvPolynomial ι i.fieldRange) (y : K') (hy : y = MvPolynomial.aeval v p) :
     toRationalFunctions hv htop y = algebraMap _ _ p := by
   have : (⟨y, mem_adjoin_fieldRange_of_adjoin_eq_top htop y⟩ : IntermediateField.adjoin i.fieldRange (Set.range v)) =

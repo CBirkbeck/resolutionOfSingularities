@@ -36,7 +36,7 @@ variable {k g K κ : Type*} [Field k] [Field g] [Field K] [Field κ] [Algebra k 
 
 variable (ι₀) in
 noncomputable def residueAction : isometriesFixingResidue k κ ι₀.fieldRange →* (κ ≃ₐ[ι₀.fieldRange] κ) where
-  toFun σ := AlgEquiv.ofRingEquiv (f := (Desingularization.AbsorbingWords.GaussPointIsometries.residueAut (σ : Desingularization.AbsorbingWords.isometricAut k (Desingularization.AbsorbingWords.RealHahnSeries κ))).toRingEquiv) fun c => σ.2 c c.2
+  toFun σ := AlgEquiv.ofCommutes ((Desingularization.AbsorbingWords.GaussPointIsometries.residueAut (σ : Desingularization.AbsorbingWords.isometricAut k (Desingularization.AbsorbingWords.RealHahnSeries κ))).toRingEquiv) fun c => σ.2 c c.2
   map_one' := AlgEquiv.ext fun c => by
     change Desingularization.AbsorbingWords.GaussPointIsometries.residueAut ((1 : isometriesFixingResidue k κ ι₀.fieldRange) : Desingularization.AbsorbingWords.isometricAut k (Desingularization.AbsorbingWords.RealHahnSeries κ)) c = c
     rw [Subgroup.coe_one, map_one]

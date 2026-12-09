@@ -91,7 +91,7 @@ theorem exists_isometric_algEquiv_eq_evalTaylorAtBasePoint (hUE : FiberSystems.I
     have e1 := hg0x ⟨η h, hm⟩
     rw [← hh, e1, evalTaylorAtBasePoint_apply, hT.taylor_eq_seriesMap h _ rfl, AlgHom.commutes, MvPowerSeries.algebraMap_apply, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_C]
     exact hh.symm
-  refine ⟨AlgEquiv.ofRingEquiv (f := g0) hk, hg0, fun x => ?_⟩
+  refine ⟨AlgEquiv.ofCommutes g0 hk, hg0, fun x => ?_⟩
   exact hg0x x
 end
 end Desingularization.LogResolution.AnalyticFrames.FiberAtZero

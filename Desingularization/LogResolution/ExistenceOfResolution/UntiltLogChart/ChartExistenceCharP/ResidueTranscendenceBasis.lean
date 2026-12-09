@@ -97,7 +97,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.UntiltLogCh
     have : (eκ : ResidueField Rl →+* q.ResidueField).comp (algebraMap (ZMod p) _) =
       algebraMap (ZMod p) q.ResidueField := Subsingleton.elim _ _
     exact DFunLike.congr_fun this r
-  let eA : ResidueField Rl ≃ₐ[ZMod p] q.ResidueField := AlgEquiv.ofRingEquiv (f := eκ) hcomm
+  let eA : ResidueField Rl ≃ₐ[ZMod p] q.ResidueField := AlgEquiv.ofCommutes eκ hcomm
   have hw : AlgebraicIndependent (ZMod p) (fun j => algebraMap A q.ResidueField (w j)) := by
     have := hw0.map' (f := eA.toAlgHom) eA.injective
     convert this using 1

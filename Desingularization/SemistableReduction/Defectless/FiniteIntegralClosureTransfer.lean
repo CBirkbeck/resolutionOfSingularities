@@ -154,7 +154,7 @@ theorem exists_finiteDimensional_galois_extension {C : Type u} [Field C] {K : Ty
       rw [hAdjoinRangeMap] at hw
       obtain ⟨x, hx, rfl⟩ := hw
       exact τ.commutes ⟨x, hx⟩
-    exact hz { τ with commutes' := fun r => hτ r r.2 }
+    exact hz (AlgEquiv.ofCommutes τ (fun r => hτ r r.2))
   rw [← IsGalois.mem_bot_iff_fixed, IntermediateField.mem_bot] at hz'
   obtain ⟨w, rfl⟩ := hz'
   exact hmap w w.2

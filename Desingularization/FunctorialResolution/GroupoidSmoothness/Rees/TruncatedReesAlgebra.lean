@@ -363,10 +363,10 @@ noncomputable def truncatedToPresented (hJ : Q.IsJetBasis q m κ J w) (hpres : Q
 noncomputable def truncatedToPresentedAlgHom (hJ : Q.IsJetBasis q m κ J w) (hpres : Q.IsPresentedInDegree J.degreeBound)
     (hS : algebraMap (powerSubalgebra k Q.baseIdeal q) (Q.TruncatedReesAlgebra m) = Q.toTruncatedReesAlgebra κ) :
     Q.TruncatedReesAlgebra m →ₐ[powerSubalgebra k Q.baseIdeal q] J.PresentedAlgebra (algebraMap (powerSubalgebra k Q.baseIdeal q) Λ) :=
-  AlgHom.mk (truncatedToPresented hJ hpres) (fun x => by
+  { toRingHom := truncatedToPresented hJ hpres, commutes' := (fun x => by
     show truncatedToPresented hJ hpres (algebraMap (powerSubalgebra k Q.baseIdeal q) (Q.TruncatedReesAlgebra m) x) = _
     rw [hS, toTruncatedReesAlgebra_eq_mk]
-    exact reesToPoint_lift hJ hpres _ _ presented_unit_relation presented_mul_relation x)
+    exact reesToPoint_lift hJ hpres _ _ presented_unit_relation presented_mul_relation x) }
 
 noncomputable def tensorToPresented (hJ : Q.IsJetBasis q m κ J w) (hpres : Q.IsPresentedInDegree J.degreeBound)
     (hS : algebraMap (powerSubalgebra k Q.baseIdeal q) (Q.TruncatedReesAlgebra m) = Q.toTruncatedReesAlgebra κ) :

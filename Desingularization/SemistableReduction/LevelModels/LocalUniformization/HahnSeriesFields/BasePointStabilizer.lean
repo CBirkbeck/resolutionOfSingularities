@@ -35,7 +35,7 @@ theorem exists_gradedTrivial_smul_basePoint_eq [IsAlgClosed F] (hS : Spherically
     rw [hσ]
     exact hQ z (by simpa using hx)
   have h3 : ∀ z, ρ (P z) = Q z := fun z => (h2 (e z)).trans (hσ z)
-  let ρ' : F ≃ₐ[k] F := AlgEquiv.ofRingEquiv (f := ρ) fun a => by
+  let ρ' : F ≃ₐ[k] F := AlgEquiv.ofCommutes ρ fun a => by
     rw [← P.commutes, h3, P.commutes, Q.commutes]
   exact ⟨ofMemSubgroup P (ρ := ρ') h1, h1, Subtype.ext (congrArg toNearQuotient (AlgHom.ext h3))⟩
 

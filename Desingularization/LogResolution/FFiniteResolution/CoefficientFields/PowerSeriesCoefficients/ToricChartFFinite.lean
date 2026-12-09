@@ -346,13 +346,13 @@ theorem existsToricChartSameCoordsOfEssFiniteFFinite_of_residueTrdegLe (hRs : Re
       map_mul' := fun _ _ => rfl
       map_add' := fun _ _ => rfl }
   let e2 : R' ≃ₐ[d0.κ''] R2 :=
-    { toFun := fun x => ⟨((x : (chartField d0)) : Ω), x.2⟩
-      invFun := fun f => ⟨⟨f, hR2l _ f.2⟩, f.2⟩
-      left_inv := fun _ => rfl
-      right_inv := fun _ => rfl
-      map_mul' := fun _ _ => rfl
-      map_add' := fun _ _ => rfl
-      commutes' := fun _ => rfl }
+    AlgEquiv.ofCommutes
+      { toFun := fun x => ⟨((x : (chartField d0)) : Ω), x.2⟩
+        invFun := fun f => ⟨⟨f, hR2l _ f.2⟩, f.2⟩
+        left_inv := fun _ => rfl
+        right_inv := fun _ => rfl
+        map_mul' := fun _ _ => rfl
+        map_add' := fun _ _ => rfl } (fun _ => rfl)
   have hEss2 : Algebra.EssFiniteType d0.κ'' R2 := Desingularization.LogResolution.LocalUniformizationCharts.CenterSubalgebraMonomials.essFiniteType_centerSubalgebra hBfg
   have hEss : Algebra.EssFiniteType d0.κ'' R' := (Algebra.EssFiniteType.iff_of_algEquiv e2).2 hEss2
   have hle' : ∀ f : R', Desingularization.restrict w (chartField d0) (f : (chartField d0)) ≤ 1 := fun f => h1 _ f.2

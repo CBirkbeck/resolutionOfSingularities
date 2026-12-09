@@ -69,8 +69,8 @@ theorem isEtaleOver_autImage (σ : E ≃ₐ[K] E) {A D : Subalgebra k E} (h : St
   letI iA2 : Algebra A (Stages.autImage K σ D) := ((Subalgebra.inclusion hle).toRingHom.comp eA.toRingEquiv.toRingHom).toAlgebra
   haveI : IsScalarTower A (Stages.autImage K σ A) (Stages.autImage K σ D) := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   haveI : Algebra.Etale A D := he
-  let e1 : A ≃ₐ[A] Stages.autImage K σ A := AlgEquiv.ofRingEquiv (f := eA.toRingEquiv) (fun _ => rfl)
-  let e2 : D ≃ₐ[A] Stages.autImage K σ D := AlgEquiv.ofRingEquiv (f := eD.toRingEquiv) (fun _ => rfl)
+  let e1 : A ≃ₐ[A] Stages.autImage K σ A := AlgEquiv.ofCommutes eA.toRingEquiv (fun _ => rfl)
+  let e2 : D ≃ₐ[A] Stages.autImage K σ D := AlgEquiv.ofCommutes eD.toRingEquiv (fun _ => rfl)
   haveI : Algebra.Etale A (Stages.autImage K σ A) := Algebra.Etale.of_equiv e1
   haveI : Algebra.Etale A (Stages.autImage K σ D) := Algebra.Etale.of_equiv e2
   exact Algebra.Etale.of_restrictScalars A (Stages.autImage K σ A) (Stages.autImage K σ D)

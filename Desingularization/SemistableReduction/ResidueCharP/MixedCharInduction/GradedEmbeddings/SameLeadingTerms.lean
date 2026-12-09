@@ -113,7 +113,7 @@ theorem exists_gradedTrivial_map_eq_of_hasSameLeadingTerms [IsAlgClosed κ] {m :
       (FractionRing (MvPolynomial (Fin m) K)) (X i)) = c i := fun i => by
     refine ⟨?_, ?_⟩ <;> simp [P₁, W₁, eP, eW, IsFractionRing.lift_algebraMap]
   have hk : ∀ f, ρ (P₀ f) = W₀ f := fun f => by rw [← (hC f).1, h3, (hC f).2]
-  let ρ' : OfResidueField κ ≃ₐ[k] OfResidueField κ := AlgEquiv.ofRingEquiv (f := ρ) fun a => by
+  let ρ' : OfResidueField κ ≃ₐ[k] OfResidueField κ := AlgEquiv.ofCommutes ρ fun a => by
     have := hk (algebraMap k K a); rwa [P₀.commutes, W₀.commutes] at this
   exact ⟨ρ', h1, hk, fun i => by
     show ρ (c i) = c i

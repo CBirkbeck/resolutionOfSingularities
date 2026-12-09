@@ -127,13 +127,13 @@ theorem kummerCover_etale_offCentre : NormalizationEtaleOffZ K F X π := by
   refine ⟨hle, ?_⟩
   letI : Algebra (Statement.mapToExtension K R) (kummerNormalization K (Statement.mapToExtension K R) ff.roots ff.rootDegree) := (Subalgebra.inclusion hle).toRingHom.toAlgebra
   let e : Algebra.adjoin (Statement.mapToExtension K R) (S : Set E) ≃ₐ[Statement.mapToExtension K R] kummerNormalization K (Statement.mapToExtension K R) ff.roots ff.rootDegree :=
-    { toFun := fun x => ⟨x, (hsub x).1 x.2⟩
-      invFun := fun x => ⟨x, (hsub x).2 x.2⟩
-      left_inv := fun _ => rfl
-      right_inv := fun _ => rfl
-      map_mul' := fun _ _ => rfl
-      map_add' := fun _ _ => rfl
-      commutes' := fun _ => rfl }
+    AlgEquiv.ofCommutes
+      { toFun := fun x => ⟨x, (hsub x).1 x.2⟩
+        invFun := fun x => ⟨x, (hsub x).2 x.2⟩
+        left_inv := fun _ => rfl
+        right_inv := fun _ => rfl
+        map_mul' := fun _ _ => rfl
+        map_add' := fun _ _ => rfl } (fun _ => rfl)
   exact Algebra.Etale.of_equiv e
 
 end Foliation.AllRanks.Global.EtaleSpreading

@@ -45,7 +45,7 @@ theorem localizedPresentationPointedDatum_ok (hN : IsNoetherianRing A₂) (hrat 
     refine ⟨inferInstance, ?_, Presentation.anchor_of_commutator _ (Presentation.presentationAction_commutator hbrk (isPresentationAction_canonicalPresentationAction δ₂))⟩
     intro k hk
     have := (hrat k hk).map (C : A₂ →+* MvPolynomial (Fin m) A₂)
-    simpa using this
+    rwa [map_natCast] at this
   have h1 := isLieDatum_baseChange_localization (L := Localization.Away s) (Submonoid.powers s) _ h0
     (fun i => extendDerivationFormallyEtale (canonicalPresentationAction δ₂ i)) (fun i f => extendDerivationFormallyEtale_algebraMap _ _) (RingHom.ker (localizedPresentationEval v s hu))
   refine ⟨h1, ?_⟩

@@ -136,13 +136,13 @@ theorem exists_ringKrullDim_add_trdeg_eq (hB : SpecLocalizationProperties vk) (R
   haveI : IsScalarTower k (B'.restrictScalars vk.integer) K := IsScalarTower.of_algebraMap_eq fun _ => rfl
   haveI : Algebra.FiniteType k B' := (Subalgebra.fg_iff_finiteType B').1 hfg
   let eBB : B' ≃ₐ[k] (B'.restrictScalars vk.integer) :=
-    { toFun := fun x => ⟨x.1, x.2⟩
-      invFun := fun x => ⟨x.1, x.2⟩
-      left_inv := fun _ => rfl
-      right_inv := fun _ => rfl
-      map_mul' := fun _ _ => rfl
-      map_add' := fun _ _ => rfl
-      commutes' := fun _ => rfl }
+    AlgEquiv.ofCommutes
+      { toFun := fun x => ⟨x.1, x.2⟩
+        invFun := fun x => ⟨x.1, x.2⟩
+        left_inv := fun _ => rfl
+        right_inv := fun _ => rfl
+        map_mul' := fun _ _ => rfl
+        map_add' := fun _ _ => rfl } (fun _ => rfl)
   haveI : Algebra.FiniteType k (B'.restrictScalars vk.integer) := Algebra.FiniteType.equiv inferInstance eBB
   haveI : IsFractionRing (B'.restrictScalars vk.integer) K :=
     IsFractionRing.of_field (B'.restrictScalars vk.integer) K fun z => by

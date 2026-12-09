@@ -72,13 +72,13 @@ theorem localIndEtale_essentiallyEtale_trans_of_isLocalHom_first {P Q H : Type u
     (hQH : LocalIndEtale Q H) : LocalIndEtale P H := by
   obtain ⟨hl, ι, Rα, hdir, hcov, hR⟩ := hQH
   let e : ∀ i, Rα i ≃ₐ[P] (Rα i).restrictScalars P := fun i =>
-    { toFun := fun x => ⟨x.1, x.2⟩
-      invFun := fun x => ⟨x.1, x.2⟩
-      left_inv := fun _ => rfl
-      right_inv := fun _ => rfl
-      map_mul' := fun _ _ => rfl
-      map_add' := fun _ _ => rfl
-      commutes' := fun _ => rfl }
+    AlgEquiv.ofCommutes
+      { toFun := fun x => ⟨x.1, x.2⟩
+        invFun := fun x => ⟨x.1, x.2⟩
+        left_inv := fun _ => rfl
+        right_inv := fun _ => rfl
+        map_mul' := fun _ _ => rfl
+        map_add' := fun _ _ => rfl } (fun _ => rfl)
   refine ⟨?_, ι, fun i => (Rα i).restrictScalars P, ?_, hcov, fun i => ⟨?_, ?_⟩⟩
   · rw [IsScalarTower.algebraMap_eq P Q H]
     exact RingHom.isLocalHom_comp _ _

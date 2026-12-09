@@ -17,7 +17,7 @@ theorem formallyEtale_of_separable {k K : Type u} [Field k] [Field K] [Algebra k
   have : IsLocalization (nonZeroDivisors (MvPolynomial (Fin d) k))
       (IntermediateField.adjoin k (Set.range v)) :=
     IsLocalization.isLocalization_of_algEquiv (S := FractionRing (MvPolynomial (Fin d) k)) _
-      (AlgEquiv.ofRingEquiv (f := e.toRingEquiv) (fun _ => rfl))
+      (AlgEquiv.ofCommutes e.toRingEquiv (fun _ => rfl))
   have : Algebra.FormallyEtale (MvPolynomial (Fin d) k) (IntermediateField.adjoin k (Set.range v)) :=
     Algebra.FormallyEtale.of_isLocalization (nonZeroDivisors (MvPolynomial (Fin d) k))
   have : IsScalarTower (MvPolynomial (Fin d) k) (IntermediateField.adjoin k (Set.range v)) K := by

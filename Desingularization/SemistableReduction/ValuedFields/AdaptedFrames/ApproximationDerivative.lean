@@ -91,7 +91,7 @@ theorem exists_generator (hUE : HullDynamics.universalExtension.{u}) (hT : Taylo
     have e1 := hg0x ⟨η h, hm⟩
     rw [← hh, e1, approximationMap_apply, hT.hasTaylorExpansion h _ rfl, AlgHom.commutes, MvPowerSeries.algebraMap_apply, Desingularization.SemistableReduction.RegularModels.AdditiveCurves.SeriesComposition.eval_C]
     exact hh.symm
-  refine ⟨AlgEquiv.ofRingEquiv (f := g0) hk, hg0, fun x => ?_⟩
+  refine ⟨AlgEquiv.ofCommutes g0 hk, hg0, fun x => ?_⟩
   exact hg0x x
 end
 end Desingularization.SemistableReduction.RegularModels.AnalyticFrame.CompositionOperator

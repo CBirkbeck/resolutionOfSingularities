@@ -81,13 +81,13 @@ theorem isEtaleInclusion_of_forall_mem_iff {R C2 : Subalgebra k E} (hRC : R ≤ 
     (het : Algebra.Etale R T) : InvariantIdeals.IsEtaleInclusion hRC := by
   letI := (Subalgebra.inclusion hRC).toRingHom.toAlgebra
   let e : T ≃ₐ[R] C2 :=
-    { toFun := fun x => ⟨x, (hT x).1 x.2⟩
-      invFun := fun x => ⟨x, (hT x).2 x.2⟩
-      left_inv := fun _ => rfl
-      right_inv := fun _ => rfl
-      map_mul' := fun _ _ => rfl
-      map_add' := fun _ _ => rfl
-      commutes' := fun _ => rfl }
+    AlgEquiv.ofCommutes
+      { toFun := fun x => ⟨x, (hT x).1 x.2⟩
+        invFun := fun x => ⟨x, (hT x).2 x.2⟩
+        left_inv := fun _ => rfl
+        right_inv := fun _ => rfl
+        map_mul' := fun _ _ => rfl
+        map_add' := fun _ _ => rfl } (fun _ => rfl)
   exact Algebra.Etale.of_equiv e
 
 set_option maxHeartbeats 1600000 in

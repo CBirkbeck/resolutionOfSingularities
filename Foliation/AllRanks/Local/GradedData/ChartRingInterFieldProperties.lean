@@ -16,6 +16,7 @@ variable {k E : Type u} [Field k] [CharZero k] [Field E] [Algebra k E] {R : Suba
 include hPm
 
 set_option maxHeartbeats 800000 in
+set_option synthInstance.maxHeartbeats 400000 in
 theorem chartRingInterField_spec_of_localIndEtale (P : Subalgebra k E) [IsRegularLocalRing P] [IsIntegrallyClosed P] (hPR : P ≤ R)
     {N : ℕ} (z : Fin N → E) (hzP : ∀ j, z j ∈ P) (hzPm : ∀ j, z j ∈ Pm)
     (hPmax : ∀ x : P, (x : E) ∈ Pm → x ∈ Ideal.span {y : P | ∃ j, (y : E) = z j})
@@ -81,13 +82,13 @@ theorem chartRingInterField_spec_of_localIndEtale (P : Subalgebra k E) [IsRegula
   let RP : Subalgebra P E := { R.toSubsemiring with algebraMap_mem' := fun p => hPR p.2 }
   letI iPR : Algebra P R := (Subalgebra.inclusion hPR).toRingHom.toAlgebra
   let eR : RP ≃ₐ[P] R :=
-    { toFun := fun x => ⟨x.1, x.2⟩
-      invFun := fun x => ⟨x.1, x.2⟩
-      left_inv := fun _ => rfl
-      right_inv := fun _ => rfl
-      map_mul' := fun _ _ => rfl
-      map_add' := fun _ _ => rfl
-      commutes' := fun _ => rfl }
+    AlgEquiv.ofCommutes
+      { toFun := fun x => ⟨x.1, x.2⟩
+        invFun := fun x => ⟨x.1, x.2⟩
+        left_inv := fun _ => rfl
+        right_inv := fun _ => rfl
+        map_mul' := fun _ _ => rfl
+        map_add' := fun _ _ => rfl } (fun _ => rfl)
   haveI iRPl : IsLocalRing RP := IsLocalRing.of_surjective' (eR.symm : R →+* RP) eR.symm.surjective
   haveI iRPn : IsIntegrallyClosed RP := IsIntegrallyClosed.of_equiv eR.symm.toRingEquiv
   have hRPind : LocalIndEtale P RP := Foliation.AllRanks.Local.GradedData.localIndEtale_of_algEquiv hind eR.symm
@@ -107,13 +108,13 @@ theorem chartRingInterField_spec_of_localIndEtale (P : Subalgebra k E) [IsRegula
   have hPS : P ≤ chartRingInterField R Kt := fun x hx => ⟨hPR hx, hPKt x hx⟩
   letI iPS : Algebra P (chartRingInterField R Kt) := (Subalgebra.inclusion hPS).toRingHom.toAlgebra
   let eS : subalgebraInterField RP Kt' ≃ₐ[P] chartRingInterField R Kt :=
-    { toFun := fun x => ⟨x.1, x.2⟩
-      invFun := fun x => ⟨x.1, x.2⟩
-      left_inv := fun _ => rfl
-      right_inv := fun _ => rfl
-      map_mul' := fun _ _ => rfl
-      map_add' := fun _ _ => rfl
-      commutes' := fun _ => rfl }
+    AlgEquiv.ofCommutes
+      { toFun := fun x => ⟨x.1, x.2⟩
+        invFun := fun x => ⟨x.1, x.2⟩
+        left_inv := fun _ => rfl
+        right_inv := fun _ => rfl
+        map_mul' := fun _ _ => rfl
+        map_add' := fun _ _ => rfl } (fun _ => rfl)
   have hStilmax : ∀ y : subalgebraInterField RP Kt', y ∈ maximalIdeal (subalgebraInterField RP Kt') ↔ (y : E) ∈ Pm := by
     intro y
     rw [mem_maximalIdeal, mem_nonunits_iff, ← isUnit_map_iff eS y, subalgebra_isUnit_iff_not_mem_Pm hPm hSR hSinv, not_not]

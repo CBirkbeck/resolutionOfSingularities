@@ -272,7 +272,7 @@ private lemma etale_of_tensor_equiv {R S B₀ B₁ : Type u} [CommRing R] [CommR
   have he : ∀ b : B₀, e (algebraMap B₀ (B₀ ⊗[R] S) b) = algebraMap B₀ B₁ b := by
     intro b
     rfl
-  exact Algebra.Etale.of_equiv (AlgEquiv.ofRingEquiv (f := e) he)
+  exact Algebra.Etale.of_equiv (AlgEquiv.ofCommutes e he)
 
 set_option synthInstance.maxHeartbeats 400000 in
 set_option maxHeartbeats 4000000 in

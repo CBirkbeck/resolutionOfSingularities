@@ -2400,7 +2400,7 @@ private theorem logConeNc2_charpoly_semilinear {R E : Type*} [CommRing R] [IsDom
     (iRR' := σ.toAlgebra) (iRE' := ((algebraMap R E).comp σ).toAlgebra)
     (iT := @IsScalarTower.of_algebraMap_eq R R E _ _ _ σ.toAlgebra _
       ((algebraMap R E).comp σ).toAlgebra (fun _ => rfl)) hσ
-    (@AlgEquiv.ofRingEquiv R E E _ _ _ _ ((algebraMap R E).comp σ).toAlgebra θ hθ) z
+    (@AlgEquiv.ofCommutes R E E _ _ _ _ ((algebraMap R E).comp σ).toAlgebra θ hθ) z
   have hcomp := logConeNc2_fracMap_comp (R := R) (R' := R) (iRR' := σ.toAlgebra) hσ.1
   change genericCharpoly R E (θ z) = _ at hT
   rw [hT, ← hP, Polynomial.map_map, hcomp, ← Polynomial.map_map]

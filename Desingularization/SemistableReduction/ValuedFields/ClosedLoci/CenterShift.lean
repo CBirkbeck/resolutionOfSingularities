@@ -92,7 +92,7 @@ theorem exists_series (hL : Desingularization.SemistableReduction.RegularModels.
       _ < ‖η h‖ := by nlinarith)
   have hrη : ∀ h, r (η h) = evalAt a (Ψ h) := fun h => by
     have := hr2 (e h); rw [key] at this; exact this
-  refine ⟨AlgEquiv.ofRingEquiv (f := r) (fun c => ?_), hr1, hrη⟩
+  refine ⟨AlgEquiv.ofCommutes r (fun c => ?_), hr1, hrη⟩
   have h1 := hrη (algebraMap k L c)
   rw [AlgHom.commutes] at h1
   rw [h1, ← evalAtPoint_apply hΨ ha, AlgHom.commutes]

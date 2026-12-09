@@ -128,7 +128,7 @@ theorem exists_chartData_localizationAway [IsDomain O] [IsDiscreteValuationRing 
   letI : Algebra (ModelRing O r (t + e) d a' ϖ) (KummerCover d u') :=
     (ψ.comp (chartHom a' ϖ u x (Fin.append yp z) v hφ)).toAlgebra
   let e' : AdjoinRoot (f.map (algebraMap B B')) ≃ₐ[ModelRing O r (t + e) d a' ϖ] KummerCover d u' :=
-    AlgEquiv.ofRingEquiv (f := E.toRingEquiv) fun _ => rfl
+    AlgEquiv.ofCommutes E.toRingEquiv fun _ => rfl
   have : Algebra.FormallyEtale (ModelRing O r (t + e) d a' ϖ) (KummerCover d u') := Algebra.FormallyEtale.of_equiv e'
   have : Algebra.FinitePresentation (ModelRing O r (t + e) d a' ϖ) (KummerCover d u') :=
     Algebra.FinitePresentation.equiv e'

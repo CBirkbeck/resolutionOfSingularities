@@ -30,7 +30,7 @@ theorem exists_algEquiv_extend_isometry (hκ : ℵ₀ < Cardinal.mk κ) (L : Int
     (hσ : ∀ z : L, ‖σ z‖ = ‖(z : Desingularization.AbsorbingWords.RealHahnSeries κ)‖) :
     ∃ j : Desingularization.AbsorbingWords.RealHahnSeries κ ≃ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ, (∀ z, ‖j z‖ = ‖z‖) ∧ ∀ z : L, j z = σ z := by
   obtain ⟨j, h1, h2⟩ := exists_ringEquiv_extend_isometry hκ L.toSubfield hL (σ : L →+* Desingularization.AbsorbingWords.RealHahnSeries κ) hσ
-  refine ⟨AlgEquiv.ofRingEquiv (f := j) fun a => ?_, h1, h2⟩
+  refine ⟨AlgEquiv.ofCommutes j fun a => ?_, h1, h2⟩
   exact (h2 (algebraMap k L a)).trans (σ.commutes a)
 
 theorem exists_algebraicIndependent (hκ : ℵ₀ < Cardinal.mk κ) (A : IntermediateField k κ)

@@ -119,7 +119,7 @@ theorem pointLiftsToChart : PointLiftsToChart.{u} := by
   letI : Algebra k (_root_.Desingularization.FunctorialResolution.normalizedBlowupChart (weightedFittingIdeal k Q hc hc' s e) (ρ g)) :=
     ((algebraMap (Q.Chart hc hc') (_root_.Desingularization.FunctorialResolution.normalizedBlowupChart (weightedFittingIdeal k Q hc hc' s e) (ρ g))).comp
       (algebraMap k (Q.Chart hc hc'))).toAlgebra
-  refine ⟨⟨η, fun r => ?_⟩, fun x => ?_⟩
+  refine ⟨{ toRingHom := η, commutes' := fun r => ?_ }, fun x => ?_⟩
   · show η (algebraMap (Q.Chart hc hc') _ (algebraMap k (Q.Chart hc hc') r)) = _
     rw [hη]
     exact y.commutes r

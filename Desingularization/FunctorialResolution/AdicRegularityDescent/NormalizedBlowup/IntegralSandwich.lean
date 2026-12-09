@@ -19,6 +19,7 @@ theorem isIntegral_of_algebraMap_comp {K B C : Type*} [CommRing K] [CommRing B] 
 
 variable {A : Type u} [CommRing A] [IsDomain A]
 
+set_option synthInstance.maxHeartbeats 400000 in
 theorem isRegularLocalRing_of_integral_sandwich (R' R₂ N' : Subalgebra A (FractionRing A)) (Q : Ideal N') [Q.IsPrime] (t : A)
     (u v : FractionRing A) (hu : u ∈ N') (huQ : (⟨u, hu⟩ : N') ∉ Q) (huv : u * v = 1)
     (h1 : ∀ r ∈ R', ∃ n ∈ N', ∃ k : ℕ, r * u ^ k = n)
@@ -92,7 +93,9 @@ theorem isRegularLocalRing_of_integral_sandwich (R' R₂ N' : Subalgebra A (Frac
   have : IsLocalization.AtPrime U 𝔭 := hUloc
   have : IsLocalRing U := IsLocalization.AtPrime.isLocalRing U 𝔭
   have hUreg : IsRegularLocalRing U :=
-    IsRegularLocalRing.of_ringEquiv (R := Localization.AtPrime 𝔭) (IsLocalization.algEquiv 𝔭.primeCompl (Localization.AtPrime 𝔭) U).toRingEquiv
+    IsRegularLocalRing.of_ringEquiv (R := Localization.AtPrime 𝔭)
+      (@AlgEquiv.toRingEquiv _ _ _ _ _ _ _ Algebra.toSMul Algebra.toSMul
+        (IsLocalization.algEquiv 𝔭.primeCompl (Localization.AtPrime 𝔭) U))
   have : IsIntegrallyClosed U :=
     Desingularization.SemistableReduction.SchemeModels.IntegrallyClosedOfRegular.isIntegrallyClosed_of_isRegularLocalRing U
   have hRU : ∀ r ∈ R', r ∈ U := fun r hr => U.algebraMap_mem (⟨r, hr⟩ : R')
@@ -183,7 +186,8 @@ theorem isRegularLocalRing_of_integral_sandwich (R' R₂ N' : Subalgebra A (Frac
     rw [hx']
     exact U.mul_mem (hNU n n.2) hsinvU
   let e1 : Localization.AtPrime Q ≃+* T :=
-    (IsLocalization.algEquiv Q.primeCompl (Localization.AtPrime Q) T).toRingEquiv
+    @AlgEquiv.toRingEquiv _ _ _ _ _ _ _ Algebra.toSMul Algebra.toSMul
+      (IsLocalization.algEquiv Q.primeCompl (Localization.AtPrime Q) T)
   let e2 : T ≃+* U := subalgebraEquivOfMem T U (fun z => ⟨hTU z, hUT z⟩)
   have : IsRegularLocalRing T := IsRegularLocalRing.of_ringEquiv (R := U) e2.symm
   exact IsRegularLocalRing.of_ringEquiv (R := T) e1.symm

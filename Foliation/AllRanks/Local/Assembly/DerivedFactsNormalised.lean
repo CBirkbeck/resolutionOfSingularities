@@ -53,9 +53,9 @@ theorem essentiallyEtale_of_ringEquiv {A B A' B' : Type u} [CommRing A] [CommRin
   letI : Algebra A' X := ((algebraMap A X).comp eA.symm.toRingHom).toAlgebra
   haveI : IsScalarTower A' A X := IsScalarTower.of_algebraMap_eq fun _ => rfl
   haveI : Algebra.Etale A' A :=
-    Algebra.Etale.of_equiv (AlgEquiv.ofRingEquiv (f := eA.symm) (fun _ => rfl) : A' ≃ₐ[A'] A)
+    Algebra.Etale.of_equiv (AlgEquiv.ofCommutes eA.symm (fun _ => rfl) : A' ≃ₐ[A'] A)
   haveI : Algebra.Etale A' X := Algebra.Etale.comp A' A X
-  refine ⟨X, iX, inferInstance, inferInstance, q, hq, ⟨AlgEquiv.ofRingEquiv (f := g.toRingEquiv.trans eB) ?_⟩⟩
+  refine ⟨X, iX, inferInstance, inferInstance, q, hq, ⟨AlgEquiv.ofCommutes (g.toRingEquiv.trans eB) ?_⟩⟩
   intro a'
   have h1 : algebraMap A' (Localization.AtPrime q) a' = algebraMap A (Localization.AtPrime q) (eA.symm a') := by
     rw [IsScalarTower.algebraMap_apply A' X, IsScalarTower.algebraMap_apply A X (Localization.AtPrime q)]; rfl

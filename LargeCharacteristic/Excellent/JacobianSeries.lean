@@ -643,7 +643,7 @@ theorem jacobianSeries_exists {p : ℕ} [Fact p.Prime] {κ : Type u} [Field κ] 
       obtain ⟨a, c, rfl⟩ := hπfrac x
       exact IntermediateField.div_mem _ (hmem a) (hmem c)
     rw [htop] at hfdE
-    exact IntermediateField.topEquiv.toLinearEquiv.finiteDimensional
+    exact (IntermediateField.topEquiv (F := FractionRing (MvPolynomial (Fin e) (MvPowerSeries (Fin n') κ))) (E := FractionRing (jacobianSeriesRing κ n m ⧸ r))).toLinearEquiv.finiteDimensional
 
   set L : Finset B → Subfield (FractionRing (MvPolynomial (Fin e) (MvPowerSeries (Fin n') κ))) :=
     fun Γ => Subfield.closure (algebraMap (MvPolynomial (Fin e) (MvPowerSeries (Fin n') κ))

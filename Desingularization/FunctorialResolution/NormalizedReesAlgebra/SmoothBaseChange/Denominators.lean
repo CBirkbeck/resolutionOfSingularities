@@ -27,7 +27,7 @@ theorem _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.Smoo
       algebraMap (MvPolynomial (Fin r) A) (MvPolynomial (Fin r) B) p := by
     intro p
     simp [e₀, Algebra.TensorProduct.algebraMap_apply, _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothBaseChange.algebraMap_polynomial_eq_map]
-  exact Algebra.Smooth.of_equiv (AlgEquiv.ofRingEquiv (f := e₀) he)
+  exact Algebra.Smooth.of_equiv (AlgEquiv.ofCommutes e₀ he)
 
 variable (φK : _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.MonomialFractionField A r →+* _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.MonomialFractionField B r)
   (hφ : φK.comp (algebraMap (MvPolynomial (Fin r) A) (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.MonomialFractionField A r)) =

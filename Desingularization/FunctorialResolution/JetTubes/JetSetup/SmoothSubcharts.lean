@@ -43,7 +43,7 @@ theorem mem_away_range_iff_lift (χ : R →ₐ[k] L) (s : R) (hs : IsUnit (χ s)
     intro r
     rw [IsScalarTower.algebraMap_apply k R (Localization.Away s)]
     exact (IsLocalization.Away.lift_eq _ _ _).trans (χ.commutes r)
-  have e := AwayCovers.range_eq_away χ hs.ne_zero (AlgHom.mk β hcomm) (fun x => IsLocalization.Away.lift_eq s hs x)
+  have e := AwayCovers.range_eq_away χ hs.ne_zero ({ toRingHom := β, commutes' := hcomm }) (fun x => IsLocalization.Away.lift_eq s hs x)
   exact ⟨fun hy => (SetLike.ext_iff.1 e y).2 hy, fun hc => (SetLike.ext_iff.1 e y).1 hc⟩
 
 variable {K' : Type u} [Field K'] [Algebra k K']

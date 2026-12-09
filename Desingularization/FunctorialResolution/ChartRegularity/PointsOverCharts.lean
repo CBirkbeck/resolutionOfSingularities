@@ -97,7 +97,7 @@ private theorem isLocalization_comp_ringEquiv {S T : Type u} [CommRing S] [CommR
       rw [Ideal.mem_comap, RingEquiv.apply_symm_apply]
       exact hy
   exact IsLocalization.isLocalization_of_algEquiv (𝔓.comap Φ).primeCompl
-    (AlgEquiv.ofRingEquiv (f := IsLocalization.ringEquivOfRingEquiv (Localization.AtPrime (𝔓.comap Φ))
+    (AlgEquiv.ofCommutes (IsLocalization.ringEquivOfRingEquiv (Localization.AtPrime (𝔓.comap Φ))
       (Localization.AtPrime 𝔓) Φ hmapQ) fun x => IsLocalization.ringEquivOfRingEquiv_eq hmapQ x)
 
 private theorem map_ideal_eq_pow_mul_vanishingIdeal {N Y X : Scheme.{u}} [IsAffine X] (ν : N ⟶ Y) (p : Y ⟶ X) {V' : N.Opens}

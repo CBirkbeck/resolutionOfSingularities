@@ -11,6 +11,7 @@ universe u
 
 section
 
+set_option synthInstance.maxHeartbeats 400000 in
 theorem _root_.Desingularization.FunctorialResolution.SncCharts.NormalCrossingsGluing.CompletionCharts.hasNormalCrossingsOnNormalizedBlowup_of_idempotents {R : Type u} [CommRing R] (J : Ideal R) (t : R)
     (h : ∀ p : Ideal R, p.IsPrime → t ∈ p → ∃ e : R, IsIdempotentElem e ∧ e ∉ p ∧
       _root_.Desingularization.FunctorialResolution.SncCharts.Ingredients.HasNormalCrossingsOnNormalizedBlowup (J.map (algebraMap R (Localization.Away e))) (algebraMap R (Localization.Away e) t)) :

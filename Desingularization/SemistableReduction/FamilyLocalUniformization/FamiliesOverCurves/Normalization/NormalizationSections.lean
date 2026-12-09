@@ -60,7 +60,7 @@ noncomputable def specSectionsAlgEquiv (U : S.Opens) [Nonempty U] :
     Γ(Spec (CommRingCat.of E'), Desingularization.SemistableReduction.FamilyLocalUniformization.SemistableModelsOverDvr.specExtensionToGenericPoint S E' ⁻¹ᵁ U) ≃ₐ[Γ(S, U)] E' :=
   letI := ((Desingularization.SemistableReduction.FamilyLocalUniformization.SemistableModelsOverDvr.specExtensionToGenericPoint S E').app U).hom.toAlgebra
   letI := Desingularization.SemistableReduction.FamilyLocalUniformization.SemistableModelsOverDvr.NormalizationIsFiniteSurjective.sectionsAlgebra S E' U
-  AlgEquiv.ofRingEquiv (f := (Desingularization.SemistableReduction.FamilyLocalUniformization.SemistableModelsOverDvr.NormalizationIsFiniteSurjective.specSectionsIso S E' U (Set.nonempty_coe_sort.mp ‹_›)).commRingCatIsoToRingEquiv)
+  AlgEquiv.ofCommutes ((Desingularization.SemistableReduction.FamilyLocalUniformization.SemistableModelsOverDvr.NormalizationIsFiniteSurjective.specSectionsIso S E' U (Set.nonempty_coe_sort.mp ‹_›)).commRingCatIsoToRingEquiv)
     (fun a => Desingularization.SemistableReduction.FamilyLocalUniformization.SemistableModelsOverDvr.NormalizationIsFiniteSurjective.specSectionsIso_app S E' U (Set.nonempty_coe_sort.mp ‹_›) a)
 
 theorem specSectionsAlgEquiv_apply (U : S.Opens) [Nonempty U] (x : Γ(Spec (CommRingCat.of E'), Desingularization.SemistableReduction.FamilyLocalUniformization.SemistableModelsOverDvr.specExtensionToGenericPoint S E' ⁻¹ᵁ U)) :

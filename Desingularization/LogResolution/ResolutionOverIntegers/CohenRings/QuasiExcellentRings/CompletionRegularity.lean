@@ -129,7 +129,7 @@ theorem isRegularAlgebra_of_ringEquiv {A A' B B' : Type u} [CommRing A] [CommRin
   refine ⟨flat_of_ringEquiv e f hc h.1, ?_⟩
   let : Algebra A B' := ((algebraMap A' B').comp (e : A →+* A')).toAlgebra
   have h1 : HasNoetherianGeometricallyRegularFibers A B' :=
-    hasGeometricallyRegularFibers_of_algEquiv (AlgEquiv.ofRingEquiv (f := f) (fun a => by rw [hc]; rfl)) h.2
+    hasGeometricallyRegularFibers_of_algEquiv (AlgEquiv.ofCommutes f (fun a => by rw [hc]; rfl)) h.2
   exact hasGeometricallyRegularFibers_of_ringEquiv_base e (fun a => rfl) h1
 
 lemma factorPow_evalAlgHom {A : Type u} [CommRing A] (I : Ideal A) {m n : ℕ} (hle : m ≤ n)

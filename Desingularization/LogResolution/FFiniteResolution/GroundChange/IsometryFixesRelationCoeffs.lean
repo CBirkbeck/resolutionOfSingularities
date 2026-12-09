@@ -279,7 +279,7 @@ theorem restrictedPairsOfAmbientFieldSatisfyCondition [CharP k p] : RestrictedPa
     rw [← hψk, hgψ]
     show jr (φ₂ (kK c)) = jr (φ₁ (kK c))
     rw [hφk]
-  let g : Q ≃ₐ[k] Q := AlgEquiv.ofRingEquiv (f := g0) hgk
+  let g : Q ≃ₐ[k] Q := AlgEquiv.ofCommutes g0 hgk
   have hιψ : ∀ x : Y.T.KK, ι x = ψ₁ x := fun x => hι x
   have hg : IsIsometryFixing (Set.range fun h => E.i (η h)) g := by
     refine ⟨fun x => hg0iso x, ?_⟩

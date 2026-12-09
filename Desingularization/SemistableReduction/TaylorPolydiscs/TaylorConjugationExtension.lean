@@ -88,7 +88,7 @@ theorem exists_extension_conj_taylor_of_det_ne_zero [Desingularization.PerfectBa
       rw [AlgHom.commutes]; exact (hξk c).symm
     conv_lhs => rw [h1]
     rw [hgη, AlgHom.commutes]
-  let gA : Q ≃ₐ[k] Q := { g with commutes' := hgk }
+  let gA : Q ≃ₐ[k] Q := AlgEquiv.ofCommutes g hgk
   let i' : P →ₐ[k] Q := (gA : Q →ₐ[k] Q).comp iA
   have hi' : IsIsometric (i' : P → Q) := fun x => by
     show ‖g (i x)‖ = ‖x‖

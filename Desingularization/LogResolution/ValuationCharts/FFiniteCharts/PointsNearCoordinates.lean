@@ -38,7 +38,7 @@ theorem existsUniquePointOfCoords_of_chartCoordsSpanPBasis [PerfectField k] (p :
     have hc : σ.comp (algebraMap k C.R) = (P : C.R →+* F).comp (algebraMap k C.R) :=
       DualDerivations.eq_of_coordinates_eq (ringExpChar Ω) hk (fun c => hPr _) (fun c => h2 _) (θ := δ) (by exact_mod_cast hδ1) (fun c => h3 _)
         (fun i => i.elim0)
-    refine ⟨⟨σ, fun c => ?_⟩, h1, fun f => ?_⟩
+    refine ⟨{ toRingHom := σ, commutes' := fun c => ?_ }, h1, fun f => ?_⟩
     · exact (RingHom.congr_fun hc c).trans (P.commutes c)
     · exact_mod_cast (show ((v (σ f - P f) : ℝ≥0) : ℝ) ≤ δ from h3 f)
   obtain ⟨σ, h1, h2⟩ := ex
@@ -201,7 +201,7 @@ theorem existsExtendNearOfLE_of_chartCoordsSpanPBasis (p : ℕ) [Fact p.Prime] [
         δ * (v (P (nuInRing C' j)) : ℝ≥0) from h4 j)
   obtain ⟨Q', h1, h3, h4⟩ := ex
   have hJ0 : 0 < v (P J) := pos_iff_ne_zero.2 fun h0 => by rw [h0] at hδ; simp at hδ
-  refine ⟨⟨Q', fun c => ?_⟩, fun f => RingHom.congr_fun h1 f, ⟨δ / v (P J), ?_, fun f => ?_⟩, fun i f n hf hn => ?_⟩
+  refine ⟨{ toRingHom := Q', commutes' := fun c => ?_ }, fun f => RingHom.congr_fun h1 f, ⟨δ / v (P J), ?_, fun f => ?_⟩, fun i f n hf hn => ?_⟩
   · exact (RingHom.congr_fun h1 (algebraMap k C.R c)).trans (Q.commutes c)
   · rw [div_lt_one₀ hJ0]
     exact lt_of_lt_of_le hδ ((pow_le_pow_of_le_one zero_le (hP1 J) (by norm_num : 1 ≤ 2)).trans (pow_one _).le)

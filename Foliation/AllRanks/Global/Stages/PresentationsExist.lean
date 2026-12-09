@@ -240,6 +240,7 @@ end
 
 open Stages in
 
+set_option synthInstance.maxHeartbeats 400000 in
 theorem presentationSystemExists_holds {k E : Type u} [Field k] [Field E] [Algebra k E] :
     PresentationSystemExists (k := k) (E := E) goodFnOfIsGood := by
   classical

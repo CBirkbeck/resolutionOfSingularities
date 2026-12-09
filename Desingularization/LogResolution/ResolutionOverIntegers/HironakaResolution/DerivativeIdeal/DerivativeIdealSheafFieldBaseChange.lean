@@ -171,7 +171,7 @@ private theorem exists_affineOpen_derivIdealSheaf_comap_eq {k L : Type u} [Field
     rw [sectionsAlgebraMap_appLE_apply k p f U V hVU a, ← hsq.w,
       sectionsAlgebraMap_comp_specMap k L q φ V]
     rfl
-  let ψ : Γ(X, U) →ₐ[k] Γ(Y, V) := AlgHom.mk (f.appLE U V hVU).hom hcommutes
+  let ψ : Γ(X, U) →ₐ[k] Γ(Y, V) := { toRingHom := (f.appLE U V hVU).hom, commutes' := hcommutes }
   have hψ : ∀ i : ULift.{u} (Fin m),
       ψ (EtaleCoordinates.coord k (ULift.{u} (Fin m)) Γ(X, U) i)
         = EtaleCoordinates.coord L (ULift.{u} (Fin m)) Γ(Y, V) i := by

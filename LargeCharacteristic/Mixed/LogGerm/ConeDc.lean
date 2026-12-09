@@ -265,7 +265,7 @@ theorem coneDc_system_roots {D : Type u} [CommRing D] [IsLocalRing D] {s : ℕ} 
     · simp only [RingHom.comp_apply, logConeMap, MvPolynomial.eval₂Hom_X', AlgHom.toRingHom_eq_coe,
         RingHom.coe_coe, logGrRedConeMap, MvPolynomial.aeval_X]
   let σE : (E ⧸ nilradical E) ≃ₐ[R] logGrRed x Y e N nY nE :=
-    AlgEquiv.ofRingEquiv (f := RingEquiv.refl (E ⧸ nilradical E)) fun r => hc r
+    AlgEquiv.ofCommutes (RingEquiv.refl (E ⧸ nilradical E)) fun r => hc r
   have h : genericCharpoly R (logGrRed x Y e N nY nE)
       (logGrRedMk x Y e N nY nE (logConeX x Y e N nY nE i)) =
       genericCharpoly R (E ⧸ nilradical E) (Ideal.Quotient.mk _ (logConeX x Y e N nY nE i)) :=

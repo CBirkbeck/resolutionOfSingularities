@@ -526,7 +526,7 @@ theorem phaseOneTwist_theta_algebraMap (φ : (Fin r → ℤ) →+ ℤ) (c : k) :
 
 def phaseOneTwist_algEquiv (hq : IsHomogeneousIdealOf q) (φ : (Fin r → ℤ) →+ ℤ) :
     phaseOneTwist_ring q ≃ₐ[k] phaseOneTwist_ring q :=
-  AlgEquiv.ofRingEquiv (f := RingEquiv.ofRingHom (phaseOneTwist_psiRing hS q hq φ)
+  AlgEquiv.ofCommutes (RingEquiv.ofRingHom (phaseOneTwist_psiRing hS q hq φ)
       (phaseOneTwist_psiRing hS q hq (-φ))
       (RingHom.ext fun y => by
         have := phaseOneTwist_psiRing_psiRing hS q hq (-φ) y

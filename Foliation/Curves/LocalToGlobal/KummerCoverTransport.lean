@@ -53,7 +53,7 @@ theorem essentiallyEtale_inf_of_Stil (hPS : P ≤ R ⊓ (KT.restrictScalars k).t
       (Subalgebra.inclusion hPS).toRingHom.toAlgebra := by
   letI : Algebra P ↥(R ⊓ (KT.restrictScalars k).toSubalgebra) := (Subalgebra.inclusion hPS).toRingHom.toAlgebra
   obtain ⟨E', i1, i2, het, q, hq, ⟨φ⟩⟩ := h
-  exact ⟨E', i1, i2, het, q, hq, ⟨φ.trans (AlgEquiv.ofRingEquiv (f := subalgebraInterFieldEquivInf P R hle KT F hFK)
+  exact ⟨E', i1, i2, het, q, hq, ⟨φ.trans (AlgEquiv.ofCommutes (subalgebraInterFieldEquivInf P R hle KT F hFK)
     (fun p => Subtype.ext rfl))⟩⟩
 
 theorem faithfullyFlat_inf_of_Stil (h : Module.FaithfullyFlat (Local.Uniformization.subalgebraInterField (subalgebraOver P R hle) (intermediateFieldOver KT F hFK)) (subalgebraOver P R hle)) :

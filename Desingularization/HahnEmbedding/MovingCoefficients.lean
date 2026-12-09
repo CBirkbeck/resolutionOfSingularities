@@ -106,7 +106,7 @@ theorem existsAutMovingCoeffNotMem_of_smallEmbeddingExtends (hSmallEmbeddingExte
     obtain ⟨h1, h2⟩ := hc c'
     rw [← e]
     exact (hρσ ⟨_, h1⟩).trans h2
-  refine ⟨AlgEquiv.ofRingEquiv (f := ρ) fun a => hfix _ fun δ => ?_, hρ,
+  refine ⟨AlgEquiv.ofCommutes ρ fun a => hfix _ fun δ => ?_, hρ,
     (hρσ ⟨b, hb⟩).trans hσb, hfix⟩
   rw [RealHahnSeries.algebraMap_eq_C]
   by_cases hδ : δ = 0

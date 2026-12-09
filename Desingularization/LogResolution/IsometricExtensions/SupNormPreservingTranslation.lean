@@ -39,7 +39,7 @@ theorem exists_trivialOnGraded_apply_eq_evalTsum (hL : Desingularization.Absorbi
     have := hρη (algebraMap k L c)
     rw [η.commutes, ← evalAlgHom_apply H.ex H.restr b hb, AlgHom.commutes] at this
     exact this
-  refine ⟨AlgEquiv.ofRingEquiv (f := ρ) hk, fun a ha => hρ a ha, fun h => hρη h⟩
+  refine ⟨AlgEquiv.ofCommutes ρ hk, fun a ha => hρ a ha, fun h => hρη h⟩
 
 lemma sum_eq_sum_equivFin_symm {α M : Type*} [AddCommMonoid M] (s : Finset α) (F : α → M) :
     ∑ x ∈ s, F x = ∑ i : Fin s.card, F (s.equivFin.symm i) := by

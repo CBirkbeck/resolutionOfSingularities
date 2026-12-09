@@ -92,7 +92,7 @@ def relativeGaloisGroup : Subgroup (L ≃ₐ[k] L) where
     rw [AlgEquiv.aut_inv]
     exact (σ.symm_apply_eq).2 (hσ a).symm
 
-def toAlgEquivOver (σ : relativeGaloisGroup k K L) : L ≃ₐ[K] L := AlgEquiv.ofRingEquiv (f := σ.1.toRingEquiv) σ.2
+def toAlgEquivOver (σ : relativeGaloisGroup k K L) : L ≃ₐ[K] L := AlgEquiv.ofCommutes σ.1.toRingEquiv σ.2
 
 theorem toAlgEquivOver_restrictScalars (σ : relativeGaloisGroup k K L) : (toAlgEquivOver k K L σ).restrictScalars k = σ.1 :=
   AlgEquiv.ext fun _ => rfl

@@ -66,7 +66,7 @@ theorem exists_restrictFiber_isUniversalPolydiscFiber (hVC : Desingularization.N
     · exact tangentDerivation_eq_zero_of_eq_C Ψ c (eq_C_of_mem_bot Ψ η hbot)
     · exact tangentDerivation_eq_zero_of_eq_C Ψ c (hΨb i)
   let Ck : P →ₐ[k] MvPowerSeries (Desingularization.NonarchimedeanAnalysis.FrameIndex n j) P :=
-    AlgHom.mk (C : P →+* MvPowerSeries (Desingularization.NonarchimedeanAnalysis.FrameIndex n j) P) (fun c => (MvPowerSeries.algebraMap_apply).symm)
+    { toRingHom := (C : P →+* MvPowerSeries (Desingularization.NonarchimedeanAnalysis.FrameIndex n j) P), commutes' := fun c => (MvPowerSeries.algebraMap_apply).symm }
   have hcst : ∀ x ∈ IntermediateField.adjoin k (Set.range b), Ψ x = C (η x) := by
     intro x hx
     exact algHom_eq_on_adjoin Ψ (Ck.comp η) (Set.range b) (by rintro _ ⟨i, rfl⟩; exact hΨb i) x hx

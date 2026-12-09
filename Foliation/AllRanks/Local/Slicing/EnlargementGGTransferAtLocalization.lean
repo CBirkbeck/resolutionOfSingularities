@@ -25,13 +25,13 @@ theorem isLocalIndEtaleOver_self_of_isLocalRing (S : Subalgebra k E) [IsLocalRin
     refine ⟨⟨⟨(u : S), trivial⟩, ⟨((u⁻¹ : Sˣ) : S), trivial⟩, Subtype.ext u.mul_inv, Subtype.ext u.inv_mul⟩, ?_⟩
     exact Subtype.ext hu
   · have e : S ≃ₐ[S] (⊤ : Subalgebra S S) :=
-      { toFun := fun z => ⟨z, trivial⟩
-        invFun := fun z => z.1
-        left_inv := fun _ => rfl
-        right_inv := fun _ => rfl
-        map_mul' := fun _ _ => rfl
-        map_add' := fun _ _ => rfl
-        commutes' := fun c => Subtype.ext rfl }
+      AlgEquiv.ofCommutes
+        { toFun := fun z => ⟨z, trivial⟩
+          invFun := fun z => z.1
+          left_inv := fun _ => rfl
+          right_inv := fun _ => rfl
+          map_mul' := fun _ _ => rfl
+          map_add' := fun _ _ => rfl } (fun c => Subtype.ext rfl)
     exact Curves.Local.Uniformization.essentiallyEtale_of_algEquiv (essentiallyEtale_refl_of_isLocalRing S) e
 
 end Self

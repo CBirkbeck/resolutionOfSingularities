@@ -31,18 +31,19 @@ theorem norm_algebraMap_residueLift_sub_teichmullerHom_lt_one (a : k₀) : ‖al
 
 variable {κ₀ : Type*} [Field κ₀] [Algebra k₀ κ₀] [Algebra κ₀ κ] [IsScalarTower k₀ κ₀ κ]
 
-noncomputable def coeffAlgEquiv (σ : κ ≃ₐ[κ₀] κ) : OfResidueField κ ≃ₐ[k] OfResidueField κ where
-  toFun := TeichmullerSeries.mapOfResidueField (σ : κ →+* κ)
-  invFun := TeichmullerSeries.mapOfResidueField (σ.symm : κ →+* κ)
-  left_inv _ := TeichmullerSeries.ext fun _ => σ.symm_apply_apply _
-  right_inv _ := TeichmullerSeries.ext fun _ => σ.apply_symm_apply _
-  map_mul' := map_mul _
-  map_add' := map_add _
-  commutes' a := TeichmullerSeries.ext fun γ => by
-    obtain ⟨b, hb⟩ := hT.coef a γ
-    change σ ((algebraMap k (OfResidueField κ) a).coeff γ) = (algebraMap k (OfResidueField κ) a).coeff γ
-    rw [← hb, IsScalarTower.algebraMap_apply k₀ κ₀ κ]
-    exact σ.commutes _
+noncomputable def coeffAlgEquiv (σ : κ ≃ₐ[κ₀] κ) : OfResidueField κ ≃ₐ[k] OfResidueField κ :=
+  AlgEquiv.ofCommutes
+    { toFun := TeichmullerSeries.mapOfResidueField (σ : κ →+* κ)
+      invFun := TeichmullerSeries.mapOfResidueField (σ.symm : κ →+* κ)
+      left_inv _ := TeichmullerSeries.ext fun _ => σ.symm_apply_apply _
+      right_inv _ := TeichmullerSeries.ext fun _ => σ.apply_symm_apply _
+      map_mul' := map_mul _
+      map_add' := map_add _ }
+    (fun a => TeichmullerSeries.ext fun γ => by
+      obtain ⟨b, hb⟩ := hT.coef a γ
+      change σ ((algebraMap k (OfResidueField κ) a).coeff γ) = (algebraMap k (OfResidueField κ) a).coeff γ
+      rw [← hb, IsScalarTower.algebraMap_apply k₀ κ₀ κ]
+      exact σ.commutes _)
 
 noncomputable def coeffAut : (κ ≃ₐ[κ₀] κ) →* isometries k (OfResidueField κ) where
   toFun σ := ⟨hT.coeffAlgEquiv σ, fun x => TeichmullerSeries.norm_mapOfResidueField _ x⟩

@@ -135,6 +135,7 @@ theorem fg_monomialCone (hsh : ∀ a, (∀ i, nr i a = 0) → a = 0) : AddMonoid
 
 end
 
+set_option synthInstance.maxHeartbeats 400000 in
 theorem toricSpecialFiber_reduced : ToricSpecialFiberReduced.{u} := by
   intro O' _ _ _ n k s nr q₀ hq ϖ hsh hϖ
   set A := AddMonoidAlgebra O' (monomialCone nr)

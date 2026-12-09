@@ -68,9 +68,9 @@ theorem integralClosure_restrictScalars_fg_of_isAffineChart [Desingularization.P
   have : Module.Finite A C := IsIntegralClosure.finite A K L C
   have h2 : Algebra.FiniteType k (integralClosure A L) := Algebra.FiniteType.trans hft inferInstance
   let eq : (integralClosure A L) ≃ₐ[k] ((integralClosure A L).restrictScalars k) :=
-    { toFun := fun x => ⟨x.1, x.2⟩, invFun := fun x => ⟨x.1, x.2⟩, left_inv := fun _ => rfl,
-      right_inv := fun _ => rfl, map_mul' := fun _ _ => rfl, map_add' := fun _ _ => rfl,
-      commutes' := fun _ => rfl }
+    AlgEquiv.ofCommutes
+      { toFun := fun x => ⟨x.1, x.2⟩, invFun := fun x => ⟨x.1, x.2⟩, left_inv := fun _ => rfl,
+        right_inv := fun _ => rfl, map_mul' := fun _ _ => rfl, map_add' := fun _ _ => rfl } (fun _ => rfl)
   exact (Subalgebra.fg_iff_finiteType _).2 (Algebra.FiniteType.equiv h2 eq)
 
 theorem isIntegral_mul_algebraMap_of_pow_eq_div {L : Type u} [Field L] [Algebra K L] {A : Subalgebra k K} {m : ℕ} (hm : 0 < m) {y : L} {a b : K}

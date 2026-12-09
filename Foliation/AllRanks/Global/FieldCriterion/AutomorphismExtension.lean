@@ -38,7 +38,7 @@ theorem exists_algEquiv_extending {K E : Type*} [Field K] [Field E] [Algebra K E
     rfl
   let σ₁ : E ≃+* E := σ₀
   have key1 : ∀ x : L, σ₁ (algebraMap L E x) = τ x := key
-  refine ⟨AlgEquiv.ofRingEquiv (f := σ₁) (fun c => ?_), fun x => key1 x⟩
+  refine ⟨AlgEquiv.ofCommutes σ₁ (fun c => ?_), fun x => key1 x⟩
   rw [IsScalarTower.algebraMap_apply K L E, key1]
   exact τ.commutes c
 

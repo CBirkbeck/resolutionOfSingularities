@@ -38,8 +38,8 @@ theorem isLogChart_of_character {K : Type u} [Field K] [Algebra k K] {Λ : Type}
 end
 
 theorem top_addSubmonoid_fg (c : ℕ) : (⊤ : AddSubmonoid (Fin c → ℤ)).FG := by
-  rw [← AddMonoid.fg_def, ← AddGroup.fg_iff_addMonoid_fg, ← Module.Finite.iff_addGroup_fg]
-  infer_instance
+  rw [← AddMonoid.fg_def]
+  exact Module.Finite.iff_addGroup_fg.mp inferInstance
 
 section
 variable {k K : Type u} [Field k] [Field K] [Algebra k K] {X : ToricChart k K} (T : ToricBasis X)

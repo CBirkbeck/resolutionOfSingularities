@@ -66,7 +66,7 @@ lemma exists_isIsometric_algEquiv_extending (hU : UniversalPolydiscs.IsometryExt
     have := hg''σ (e x)
     rw [he', hσ, RingEquiv.symm_apply_apply] at this
     exact this
-  refine ⟨AlgEquiv.ofRingEquiv (f := g'') (fun c => ?_), hg'', fun x => hcomm x⟩
+  refine ⟨AlgEquiv.ofCommutes g'' (fun c => ?_), hg'', fun x => hcomm x⟩
   rw [← i.commutes, hcomm, AlgEquiv.commutes]
 
 end Desingularization.SemistableReduction.AffinoidFrames.FiberNorms

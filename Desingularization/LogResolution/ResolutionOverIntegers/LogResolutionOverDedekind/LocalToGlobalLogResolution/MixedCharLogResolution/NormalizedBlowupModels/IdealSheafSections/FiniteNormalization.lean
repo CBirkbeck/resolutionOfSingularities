@@ -120,7 +120,7 @@ theorem fromNormalization_app_finite (M : FunctionFieldModel S k K) (hne : gener
   letI := ((fromSpecFunctionField S).app U).hom.toAlgebra
   letI := (sectionsToField M hne).toAlgebra
   let e : Γ(Spec S.functionField, fromSpecFunctionField S ⁻¹ᵁ U) ≃ₐ[Γ(S, U)] K :=
-    AlgEquiv.ofRingEquiv (f := preimageSectionsEquivField M hne) (fun a => preimageSectionsEquivField_app_eq_sectionsToField M hne a)
+    AlgEquiv.ofCommutes (preimageSectionsEquivField M hne) (fun a => preimageSectionsEquivField_app_eq_sectionsToField M hne a)
   have := moduleFinite_sections M hne hNF hU
   have : Module.Finite Γ(S, U) (integralClosure Γ(S, U) Γ(Spec S.functionField, fromSpecFunctionField S ⁻¹ᵁ U)) :=
     Module.Finite.equiv e.mapIntegralClosure.symm.toLinearEquiv

@@ -135,6 +135,7 @@ theorem C_mem_small_zero (M : Ideal (Oint S)) (z : Oint S) :
   · exact (mem_integralClosure_iff _ _).1 z.2
   · exact isIntegral_zero
 
+set_option synthInstance.maxHeartbeats 400000 in
 theorem hasseDerivRing_mem_small_zero {M : Ideal (Oint S)} {F : S.BB} (hF : F ∈ Small S M 0)
     (μ : Fin n →₀ ℕ) : hasseDerivRing μ F ∈ Small S M 0 := by
   rw [mem_small_iff] at hF ⊢

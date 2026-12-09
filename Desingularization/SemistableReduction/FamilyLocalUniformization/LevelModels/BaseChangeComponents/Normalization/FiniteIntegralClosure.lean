@@ -80,7 +80,7 @@ theorem fromNormalization_app_finite (M : Desingularization.SemistableReduction.
   letI := ((Desingularization.SemistableReduction.FamilyLocalUniformization.SemistableCharts.NormalizationModel.fromSpecFunctionField S).app U).hom.toAlgebra
   letI := (Desingularization.SemistableReduction.FamilyLocalUniformization.SemistableCharts.NormalizationModel.sectionsToField M hne).toAlgebra
   let e : Γ(Spec S.functionField, Desingularization.SemistableReduction.FamilyLocalUniformization.SemistableCharts.NormalizationModel.fromSpecFunctionField S ⁻¹ᵁ U) ≃ₐ[Γ(S, U)] K :=
-    AlgEquiv.ofRingEquiv (f := Desingularization.SemistableReduction.FamilyLocalUniformization.SemistableCharts.NormalizationModel.sectionsPreimageRingEquiv M hne) (fun a => Desingularization.SemistableReduction.FamilyLocalUniformization.SemistableCharts.NormalizationModel.sectionsPreimageRingEquiv_fromSpecFunctionField_app M hne a)
+    AlgEquiv.ofCommutes (Desingularization.SemistableReduction.FamilyLocalUniformization.SemistableCharts.NormalizationModel.sectionsPreimageRingEquiv M hne) (fun a => Desingularization.SemistableReduction.FamilyLocalUniformization.SemistableCharts.NormalizationModel.sectionsPreimageRingEquiv_fromSpecFunctionField_app M hne a)
   have := Desingularization.SemistableReduction.FamilyLocalUniformization.SemistableCharts.NormalizationModel.moduleFinite_sectionsPreimage M hne hNF hU
   have : Module.Finite Γ(S, U) (integralClosure Γ(S, U) Γ(Spec S.functionField, Desingularization.SemistableReduction.FamilyLocalUniformization.SemistableCharts.NormalizationModel.fromSpecFunctionField S ⁻¹ᵁ U)) :=
     Module.Finite.equiv e.mapIntegralClosure.symm.toLinearEquiv

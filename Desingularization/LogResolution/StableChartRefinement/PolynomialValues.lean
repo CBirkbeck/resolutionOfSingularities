@@ -58,7 +58,7 @@ theorem exists_extension_adjoinTuple_of_isGaussTuple (P : K →ₐ[k] Ω) (hK : 
     have : ι (C x) = IntermediateField.inclusion hM1 x := by simp [ι, evalTupleHom]
     rw [← this, hψι, eval₂_C]
     rfl
-  refine ⟨⟨ψ0, fun c => ?_⟩, hincl, fun i => ?_⟩
+  refine ⟨{ toRingHom := ψ0, commutes' := fun c => ?_ }, hincl, fun i => ?_⟩
   · change ψ0 (algebraMap k (adjoinTuple K a) c) = algebraMap k Ω c
     have : algebraMap k (adjoinTuple K a) c = IntermediateField.inclusion hM1 (algebraMap k K c) := by
       ext; simp

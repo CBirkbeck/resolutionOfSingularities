@@ -14,7 +14,7 @@ theorem essentiallyEtaleOverNormalIsNormal : EssentiallyEtaleOverNormalIsNormal.
   obtain ⟨E, _, _, hE, q, _, ⟨e⟩⟩ := hB
 
   let _ : Algebra E B := (e.toRingHom.comp (algebraMap E (Localization.AtPrime q))).toAlgebra
-  let e' : Localization.AtPrime q ≃ₐ[E] B := { e.toRingEquiv with commutes' := fun _ => rfl }
+  let e' : Localization.AtPrime q ≃ₐ[E] B := AlgEquiv.ofCommutes e.toRingEquiv (fun _ => rfl)
   have : IsLocalization q.primeCompl B := IsLocalization.isLocalization_of_algEquiv q.primeCompl e'
   have hPEB : IsScalarTower P E B := IsScalarTower.of_algebraMap_eq fun p => by
     change algebraMap P B p = e (algebraMap E (Localization.AtPrime q) (algebraMap P E p))

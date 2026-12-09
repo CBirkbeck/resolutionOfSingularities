@@ -15,6 +15,7 @@ theorem aevalEquivField_C (L : IntermediateField k K') (v : K') (hv : AlgebraicI
     (hv.aevalEquivField (algebraMap (MvPolynomial (Fin 1) L) _ (MvPolynomial.C a)) : K') = a := by
   simp
 
+set_option synthInstance.maxHeartbeats 400000 in
 theorem ringHom_ext_of_adjoin_eq_top (L : IntermediateField k K') (v : K') (hv : AlgebraicIndependent L ![v])
     (htop : IntermediateField.adjoin L (Set.range ![v]) = ⊤) {R : Type*} [CommRing R] (ρ₁ ρ₂ : K' →+* R)
     (h1 : ∀ a : L, ρ₁ a = ρ₂ a) (h2 : ρ₁ v = ρ₂ v) : ρ₁ = ρ₂ := by
@@ -41,6 +42,7 @@ theorem ringHom_ext_of_adjoin_eq_top (L : IntermediateField k K') (v : K') (hv :
   rw [hy']
   exact congrArg (fun F => F z) this
 
+set_option synthInstance.maxHeartbeats 400000 in
 theorem exists_ringHom_extend_of_isUnit_eval (L : IntermediateField k K') (v : K') (hv : AlgebraicIndependent L ![v])
     (htop : IntermediateField.adjoin L (Set.range ![v]) = ⊤) {R : Type*} [CommRing R] (ψL : L →+* R) (w : R)
     (hu : ∀ p : MvPolynomial (Fin 1) L, p ≠ 0 → IsUnit (MvPolynomial.eval₂ ψL (fun _ => w) p)) :

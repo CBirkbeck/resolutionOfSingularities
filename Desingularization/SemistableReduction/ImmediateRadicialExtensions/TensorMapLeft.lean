@@ -14,8 +14,8 @@ variable {C A B T : Type u} [CommRing C] [CommRing A] [CommRing B] [CommRing T] 
 noncomputable def tensorLiftRingHom (α : A →+* T) (β : B →+* T)
     (h : α.comp (algebraMap C A) = β.comp (algebraMap C B)) : A ⊗[C] B →+* T :=
   letI : Algebra C T := (α.comp (algebraMap C A)).toAlgebra
-  (Algebra.TensorProduct.productMap (⟨α, fun _ => rfl⟩ : A →ₐ[C] T)
-    (⟨β, fun c => (RingHom.congr_fun h c).symm⟩ : B →ₐ[C] T)).toRingHom
+  (Algebra.TensorProduct.productMap ({ toRingHom := α, commutes' := fun _ => rfl } : A →ₐ[C] T)
+    ({ toRingHom := β, commutes' := fun c => (RingHom.congr_fun h c).symm } : B →ₐ[C] T)).toRingHom
 
 theorem tensorLiftRingHom_tmul (α : A →+* T) (β : B →+* T) (h : α.comp (algebraMap C A) = β.comp (algebraMap C B))
     (a : A) (b : B) : tensorLiftRingHom α β h (a ⊗ₜ b) = α a * β b := by

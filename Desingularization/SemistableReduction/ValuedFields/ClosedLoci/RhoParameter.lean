@@ -40,7 +40,7 @@ theorem exists_rho {k L Q : Type u} [Field k] [Field L] [Algebra k L] [NormedFie
     rw [h2, hσ]
     show η₁ (e.symm (e h)) = η₁ h
     rw [RingEquiv.symm_apply_apply]
-  let g : Q ≃ₐ[k] Q := AlgEquiv.ofRingEquiv (f := ρ) fun c => by
+  let g : Q ≃ₐ[k] Q := AlgEquiv.ofCommutes ρ fun c => by
     rw [← η₀.commutes c, hρη, η₁.commutes]
     exact (η₀.commutes c).symm
   exact ⟨g, fun a ha => hρ1 a ha, hρη⟩

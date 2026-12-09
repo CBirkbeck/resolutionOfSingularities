@@ -191,6 +191,7 @@ theorem _root_.Foliation.AllRanks.Local.IndEtale.existsUnique_lift_indEtale_hens
   refine ⟨ψ, ⟨hloc, hres⟩, fun ψ' hψ' => ?_⟩
   exact lift_unique_of_residue_local S T B hT' ψ' ψ hψ'.1 hloc (fun t => by rw [hψ'.2, hres])
 
+set_option synthInstance.maxHeartbeats 400000 in
 theorem _root_.Foliation.AllRanks.Local.IndEtale.injective_of_indEtale_of_injective_base (k : Type u) [Field k] [CharZero k] : IndEtaleMapInjective k := by
   intro EH _ _ S T hST hind B _ _ ψ hinj
   letI : Algebra S T := (Subalgebra.inclusion hST).toRingHom.toAlgebra

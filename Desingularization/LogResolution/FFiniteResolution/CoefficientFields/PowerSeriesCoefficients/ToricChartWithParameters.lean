@@ -82,13 +82,13 @@ theorem existsToricChartWithParams : ExistsToricChartWithParams.{u} p := by
       map_mul' := fun _ _ => rfl
       map_add' := fun _ _ => rfl }
   let e2 : R' ≃ₐ[κ1] R2 :=
-    { toFun := fun x => ⟨((x : l1) : Ω), x.2⟩
-      invFun := fun f => ⟨⟨f, hR2l _ f.2⟩, f.2⟩
-      left_inv := fun _ => rfl
-      right_inv := fun _ => rfl
-      map_mul' := fun _ _ => rfl
-      map_add' := fun _ _ => rfl
-      commutes' := fun _ => rfl }
+    AlgEquiv.ofCommutes
+      { toFun := fun x => ⟨((x : l1) : Ω), x.2⟩
+        invFun := fun f => ⟨⟨f, hR2l _ f.2⟩, f.2⟩
+        left_inv := fun _ => rfl
+        right_inv := fun _ => rfl
+        map_mul' := fun _ _ => rfl
+        map_add' := fun _ _ => rfl } (fun _ => rfl)
   have hreg' : IsRegularLocalRing R' := IsRegularLocalRing.of_ringEquiv e.symm
   haveI : IsLocalRing R' := inferInstance
   set Gz : Finset Ω := G ∪ Finset.univ.image z with hGz

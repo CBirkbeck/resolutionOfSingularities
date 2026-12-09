@@ -93,7 +93,7 @@ theorem izumiDivisorial_fractionRingValuation [CharZero k] (S : Subalgebra k L) 
     letI : Algebra (ResidueField S) (ResidueField (localizationAt A' P')) :=
       (σ.toRingHom.comp (Algebra.residueFieldMapToValuation (fractionRingValuation S μ) h1 hm)).toAlgebra
     let eA : ResidueField (fractionRingValuation S μ).valuationSubring ≃ₐ[ResidueField S] ResidueField (localizationAt A' P') :=
-      AlgEquiv.ofRingEquiv (f := σ) (fun x => rfl)
+      AlgEquiv.ofCommutes σ (fun x => rfl)
     have key : ∀ r : S, algebraMap (ResidueField S) (ResidueField (localizationAt A' P')) (residue S r) =
         residue (localizationAt A' P') (⟨(r : L), (hO1 _).2 (hdom r r.2).1⟩ : localizationAt A' P') := by
       intro r

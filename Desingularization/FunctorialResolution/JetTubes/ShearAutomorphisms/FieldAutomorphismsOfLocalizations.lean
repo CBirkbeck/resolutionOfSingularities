@@ -41,7 +41,7 @@ def fieldAutOfAwayAut (d : P) (hd : d ≠ 0) (e : Localization.Away d ≃ₐ[k] 
     IsScalarTower.of_algebraMap_eq (fun p => (awayToField_algebraMap j hj d hd p).symm)
   haveI : IsFractionRing (Localization.Away d) K :=
     IsFractionRing.isFractionRing_of_isDomain_of_isLocalization (Submonoid.powers d) (Localization.Away d) K
-  AlgEquiv.ofRingEquiv (f := IsFractionRing.ringEquivOfRingEquiv e.toRingEquiv) (fun c => by
+  AlgEquiv.ofCommutes (IsFractionRing.ringEquivOfRingEquiv e.toRingEquiv) (fun c => by
     have h1 : algebraMap k K c = algebraMap (Localization.Away d) K (algebraMap k (Localization.Away d) c) :=
       ((awayToField j hj d hd).commutes c).symm
     rw [h1, IsFractionRing.ringEquivOfRingEquiv_algebraMap]

@@ -28,6 +28,7 @@ theorem norm_eval₂_eq_norm_aeval (L : IntermediateField k S) [IsAlgClosed L] (
   congr 1
   exact hσ _
 
+set_option synthInstance.maxHeartbeats 400000 in
 theorem exists_isometric_extension_adjoin_of_transcendental [IsAlgClosed κ] (hinf : ¬ (AlgebraicIndependent.matroid k κ).IsRkFinite Set.univ)
     (L : IntermediateField k S) [IsAlgClosed L] (hL : Algebra.trdeg k L < Cardinal.aleph0)
     (σ : L →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ) (hσ : ∀ z : L, ‖σ z‖ = ‖(z : S)‖) (x : S) (hxt : Transcendental L x) :

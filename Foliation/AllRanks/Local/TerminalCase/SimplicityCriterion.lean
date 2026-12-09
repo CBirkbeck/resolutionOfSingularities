@@ -163,7 +163,7 @@ theorem toSquareBlock_mul_of_blockTriangular (b : n → ℕ) {M N : Matrix n n R
     (M * N).toSquareBlock b β = M.toSquareBlock b β * N.toSquareBlock b β := by
   classical
   ext ⟨i, hi⟩ ⟨j, hj⟩
-  simp only [Matrix.toSquareBlock_def, Matrix.of_apply, Matrix.mul_apply]
+  simp only [Matrix.toSquareBlock_def, Matrix.toBlock_apply, Matrix.mul_apply]
   rw [← Finset.sum_subset (Finset.subset_univ (Finset.univ.filter (fun l => b l = β)))]
   · rw [Finset.sum_subtype (Finset.univ.filter (fun l => b l = β)) (p := fun l => b l = β)
       (fun l => by simp)]

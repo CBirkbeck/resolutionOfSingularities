@@ -300,6 +300,7 @@ theorem phaseOneA_mem_map_of_primary {O : Type u} [CommRing O] [Algebra k O] (hO
     exact Ideal.mul_mem_left _ _ hb
   · exact fun hx => Ideal.mem_map_of_mem _ hx
 
+set_option synthInstance.maxHeartbeats 400000 in
 theorem phaseOne_epAt_eq_of_centre_le [IsNoetherianRing R] (hS1 : st.S1) (hS5 : st.S5)
     (y q : Ideal st.algebra) [hyp : y.IsPrime] [hqp : q.IsPrime] (hy : st.IsPoint y)
     (hq : st.IsPoint q) (hyq : y ≤ q) (hEy : ExcLocal k d (Localization.AtPrime y))

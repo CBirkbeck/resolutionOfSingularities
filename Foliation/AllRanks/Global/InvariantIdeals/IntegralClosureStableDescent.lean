@@ -147,7 +147,7 @@ theorem integralClosure_stable_of_etale_jointlySurjective : IntegralClosureStabl
     letI iAb : Algebra A (A' b) := (Subalgebra.inclusion hAb).toRingHom.toAlgebra
     letI iAS' : Algebra A S' := (Subalgebra.inclusion hS'A).toRingHom.toAlgebra
     haveI : Algebra.Etale A (A' b) := hEt
-    let e : A' b ≃ₐ[A] S' := AlgEquiv.ofRingEquiv (f := e0.toRingEquiv) (fun a => Subtype.ext (hfixA σ a a.2))
+    let e : A' b ≃ₐ[A] S' := AlgEquiv.ofCommutes e0.toRingEquiv (fun a => Subtype.ext (hfixA σ a a.2))
     exact ⟨hS'A, Algebra.Etale.of_equiv e⟩
   have hic : IsIntegrallyClosed S' :=
     IsIntegrallyClosed.of_equiv (Subalgebra.equivMapOfInjective (A' b) σk.toAlgHom σk.injective).toRingEquiv

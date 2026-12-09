@@ -29,6 +29,7 @@ def _root_.Desingularization.FunctorialResolution.LaurentCharts.HomogeneousSnc.L
       IsRegularLocalRing (Localization.AtPrime Q)) →
     _root_.Desingularization.FunctorialResolution.SncCharts.GradedCentres.IsSncGradedChart Rg π (Fin.elim0 : Fin 0 → _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.LaurentAlgebra (FractionRing A) r)
 
+set_option synthInstance.maxHeartbeats 400000 in
 theorem _root_.Desingularization.FunctorialResolution.LaurentCharts.HomogeneousSnc.goodGradedPi_of_linked_regular_chart : _root_.Desingularization.FunctorialResolution.LaurentCharts.HomogeneousSnc.LinkedRegularChartIsGood.{u} := by
   intro A _ _ r k _ _ IS C Rg τ π hπ hgr hN hπh hτ hsnc hpipe hradπ hreg
   refine _root_.Desingularization.FunctorialResolution.LaurentCharts.HomogeneousSnc.forall_homogeneous_snc_good k (FractionRing A) r Rg π hπ hgr hN hπh (by rw [hradπ]; exact Ideal.radical_isRadical _) hreg ?_

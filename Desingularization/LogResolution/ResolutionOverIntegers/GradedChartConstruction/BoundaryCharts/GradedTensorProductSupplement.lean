@@ -12,8 +12,8 @@ variable {R A B T : Type*} [CommRing R] [CommRing A] [CommRing B] [CommRing T] [
 noncomputable def _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.GradedEtaleTensorProduct.GradedBaseChange.tensorProductLift (f : A →+* T) (g : B →+* T)
     (h : f.comp (algebraMap R A) = g.comp (algebraMap R B)) : A ⊗[R] B →+* T :=
   letI : Algebra R T := (f.comp (algebraMap R A)).toAlgebra
-  (Algebra.TensorProduct.lift (S := R) (⟨f, fun _ => rfl⟩ : A →ₐ[R] T)
-    (⟨g, fun r => (RingHom.congr_fun h r).symm⟩ : B →ₐ[R] T) (fun _ _ => Commute.all _ _)).toRingHom
+  (Algebra.TensorProduct.lift (S := R) ({ toRingHom := f, commutes' := fun _ => rfl } : A →ₐ[R] T)
+    ({ toRingHom := g, commutes' := fun r => (RingHom.congr_fun h r).symm } : B →ₐ[R] T) (fun _ _ => Commute.all _ _)).toRingHom
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.GradedEtaleTensorProduct.GradedBaseChange.tensorProductLift_tmul (f : A →+* T) (g : B →+* T)
     (h : f.comp (algebraMap R A) = g.comp (algebraMap R B)) (x : A) (y : B) :
@@ -115,7 +115,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartA
   let eR : (MvPolynomial σ S ⊗[MvPolynomial σ R] E) ≃+* E ⊗[R] S := RingEquiv.ofRingHom u w h1 h2
   let _ : Algebra (MvPolynomial σ S) (E ⊗[R] S) := φ.toAlgebra
   let eA : (MvPolynomial σ S ⊗[MvPolynomial σ R] E) ≃ₐ[MvPolynomial σ S] E ⊗[R] S :=
-    AlgEquiv.ofRingEquiv (f := eR) (fun q => by
+    AlgEquiv.ofCommutes eR (fun q => by
       show u (q ⊗ₜ 1) = φ q
       rw [hut, ← Algebra.TensorProduct.one_def, mul_one])
   have : Algebra.FormallyEtale (MvPolynomial σ R) E := he

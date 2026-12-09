@@ -10,20 +10,21 @@ section K7d
 variable {k E : Type u} [Field k] [Field E] [Algebra k E]
 
 noncomputable def kummerAlgEquiv {K : IntermediateField k E} {r' t : ℕ} {G : Fin r' → E} {m : ℕ} {h : Fin t → E}
-    {e : Fin t → ℕ} (σ : KummerGroup K G m h e) : kummerField K G m h e ≃ₐ[k] kummerField K G m h e where
-  toFun x := ⟨kummerAct σ x, kummerAct_mem_kummerExtension σ x.2⟩
-  invFun x := ⟨kummerAct σ⁻¹ x, kummerAct_mem_kummerExtension σ⁻¹ x.2⟩
-  left_inv x := Subtype.ext (by
-    show kummerAct σ⁻¹ (kummerAct σ (x : E)) = x
-    rw [← kummerAct_mul σ⁻¹ σ x.2, inv_mul_cancel, kummerAct_one])
-  right_inv x := Subtype.ext (by
-    show kummerAct σ (kummerAct σ⁻¹ (x : E)) = x
-    rw [← kummerAct_mul σ σ⁻¹ x.2, mul_inv_cancel, kummerAct_one])
-  map_mul' x y := Subtype.ext (kummerAct_map_mul σ x.2 y.2)
-  map_add' x y := Subtype.ext (kummerAct_map_add σ x.2 y.2)
-  commutes' c := Subtype.ext (by
-    show kummerAct σ (algebraMap k E c) = algebraMap k E c
-    exact kummerAct_of_mem_base σ (K.algebraMap_mem c))
+    {e : Fin t → ℕ} (σ : KummerGroup K G m h e) : kummerField K G m h e ≃ₐ[k] kummerField K G m h e :=
+  AlgEquiv.ofCommutes
+    { toFun x := ⟨kummerAct σ x, kummerAct_mem_kummerExtension σ x.2⟩
+      invFun x := ⟨kummerAct σ⁻¹ x, kummerAct_mem_kummerExtension σ⁻¹ x.2⟩
+      left_inv x := Subtype.ext (by
+        show kummerAct σ⁻¹ (kummerAct σ (x : E)) = x
+        rw [← kummerAct_mul σ⁻¹ σ x.2, inv_mul_cancel, kummerAct_one])
+      right_inv x := Subtype.ext (by
+        show kummerAct σ (kummerAct σ⁻¹ (x : E)) = x
+        rw [← kummerAct_mul σ σ⁻¹ x.2, mul_inv_cancel, kummerAct_one])
+      map_mul' x y := Subtype.ext (kummerAct_map_mul σ x.2 y.2)
+      map_add' x y := Subtype.ext (kummerAct_map_add σ x.2 y.2) }
+    (fun c => Subtype.ext (by
+      show kummerAct σ (algebraMap k E c) = algebraMap k E c
+      exact kummerAct_of_mem_base σ (K.algebraMap_mem c)))
 
 theorem kummerAlgEquiv_coe {K : IntermediateField k E} {r' t : ℕ} {G : Fin r' → E} {m : ℕ} {h : Fin t → E}
     {e : Fin t → ℕ} (σ : KummerGroup K G m h e) (x : kummerField K G m h e) :

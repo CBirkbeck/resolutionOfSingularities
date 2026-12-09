@@ -10,7 +10,7 @@ private lemma finrank_kaehler_congr_of_algEquiv {k L F : Type u} [Field k] [Comm
     [Algebra k F] (σ : L ≃ₐ[k] F) : Module.finrank L Ω[L⁄k] = Module.finrank F Ω[F⁄k] := by
   letI : Algebra F L := (σ.symm : F →+* L).toAlgebra
   haveI : IsScalarTower k F L := IsScalarTower.of_algebraMap_eq (fun c => (σ.symm.commutes c).symm)
-  let θ : F ≃ₐ[F] L := AlgEquiv.ofRingEquiv (f := σ.symm.toRingEquiv) (fun _ => rfl)
+  let θ : F ≃ₐ[F] L := AlgEquiv.ofCommutes σ.symm.toRingEquiv (fun _ => rfl)
   haveI : Algebra.FormallyEtale F L := Algebra.FormallyEtale.of_equiv θ
   rw [← (KaehlerDifferential.tensorKaehlerEquivOfFormallyEtale k F L).finrank_eq, Module.finrank_baseChange]
 

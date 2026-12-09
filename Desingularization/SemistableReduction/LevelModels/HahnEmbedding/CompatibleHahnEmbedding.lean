@@ -83,7 +83,7 @@ theorem isAmbientField_realHahnSeries : IsAmbientField g (Desingularization.Abso
       have := hj2 ⟨algebraMap g.Eb (Desingularization.AbsorbingWords.RealHahnSeries κ) c, L.algebraMap_mem c⟩
       rw [this]
       exact σ.commutes c
-    refine ⟨AlgEquiv.ofRingEquiv (f := j.toRingEquiv) hfix, fun z => hj1 z, fun z => hj2 ⟨z.1, z.2⟩⟩
+    refine ⟨AlgEquiv.ofCommutes j.toRingEquiv hfix, fun z => hj1 z, fun z => hj2 ⟨z.1, z.2⟩⟩
   · intro L hL n r hr
     obtain ⟨b, hb1, hb2⟩ := hB.1.gauss (L.restrictScalars kk) (key L hL) n r hr
     refine ⟨b, hb1, fun P d => ?_⟩

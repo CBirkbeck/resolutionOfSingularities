@@ -56,7 +56,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
   subst hJ
   let _ := (Ideal.quotientMap (I.map (algebraMap A B)) (algebraMap A B) h).toAlgebra
   have e : TensorProduct A (A ⧸ I) B ≃ₐ[A ⧸ I] B ⧸ I.map (algebraMap A B) :=
-    AlgEquiv.ofRingEquiv (f := ((Algebra.TensorProduct.comm A (A ⧸ I) B).trans
+    AlgEquiv.ofCommutes (((Algebra.TensorProduct.comm A (A ⧸ I) B).trans
         ((Algebra.TensorProduct.quotIdealMapEquivTensorQuot B I).symm.restrictScalars A)).toRingEquiv) (by
       intro x
       obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective x

@@ -61,7 +61,7 @@ theorem inducedRingHom_apply (ξ : Subalgebra k K) (ρ : ξ →ₐ[k] K') {σ : 
 noncomputable def inducedAlgHom (ξ : Subalgebra k K) (ρ : ξ →ₐ[k] K') {σ : Type} (τ : K →ₐ[(⊥ : Subfield k)] MvPowerSeries σ K)
     (hk : Preserves τ ξ) (hs : Function.Surjective ρ)
     (hK : ∀ f : ξ, ρ f = 0 → map ρ.toRingHom (restrictedRingHom ξ τ hk f) = 0) : K' →ₐ[(⊥ : Subfield k)] MvPowerSeries σ K' :=
-  AlgHom.mk (inducedRingHom ξ ρ τ hk hs hK) (Desingularization.LogResolution.FFiniteRings.PDegree.map_algebraMap_bot _)
+  { toRingHom := inducedRingHom ξ ρ τ hk hs hK, commutes' := Desingularization.LogResolution.FFiniteRings.PDegree.map_algebraMap_bot _ }
 
 theorem inducedAlgHom_apply (ξ : Subalgebra k K) (ρ : ξ →ₐ[k] K') {σ : Type} (τ : K →ₐ[(⊥ : Subfield k)] MvPowerSeries σ K)
     (hk : Preserves τ ξ) (hs : Function.Surjective ρ)

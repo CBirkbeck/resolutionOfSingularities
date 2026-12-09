@@ -42,7 +42,7 @@ theorem exists_isIsometric_aut_of_isSmallSet (hU : UniversalPolydiscs.IsometryEx
     have hm : algebraMap k E.Q c = f (algebraMap k K c) := by simp [hf]
     have := hg ⟨f (algebraMap k K c), ⟨_, rfl⟩⟩
     rw [hm]; rw [this, hσ]; simp
-  refine ⟨AlgEquiv.ofRingEquiv (f := g) hk, hgi, fun h => ?_⟩
+  refine ⟨AlgEquiv.ofCommutes g hk, hgi, fun h => ?_⟩
   have := hg ⟨f h, ⟨h, rfl⟩⟩
   rw [hσ] at this
   exact this

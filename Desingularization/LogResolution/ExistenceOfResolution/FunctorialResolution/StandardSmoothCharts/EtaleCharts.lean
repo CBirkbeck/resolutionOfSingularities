@@ -11,7 +11,7 @@ section
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.StandardSmoothCharts.formallyEtale_ringEquiv {A A' : Type*} [CommRing A] [CommRing A'] (e : A ≃+* A') : (e : A →+* A').FormallyEtale := by
   let := (e : A →+* A').toAlgebra
-  exact Algebra.FormallyEtale.of_equiv (AlgEquiv.ofRingEquiv (f := e) (fun _ => rfl))
+  exact Algebra.FormallyEtale.of_equiv (AlgEquiv.ofCommutes e (fun _ => rfl))
 
 attribute [local instance] MvPolynomial.algebraMvPolynomial in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.StandardSmoothCharts.formallyEtale_mapMvPolynomial {R S : Type*} [CommRing R] [CommRing S] (τ : R →+* S) (hτ : τ.FormallyEtale) (σ : Type*) :

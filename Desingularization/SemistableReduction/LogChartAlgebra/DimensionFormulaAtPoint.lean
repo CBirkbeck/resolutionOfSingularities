@@ -11,6 +11,7 @@ theorem trdeg_fractionRing_eq (A : Subalgebra k K) [IsFractionRing A K] :
     Algebra.trdeg k (FractionRing A) = Algebra.trdeg k K :=
   ((FractionRing.algEquiv A K).restrictScalars k).trdeg_eq
 
+set_option synthInstance.maxHeartbeats 400000 in
 theorem trdeg_residueField_eq_trdeg_fractionRing_quotient (A R : Subalgebra k K) (h : A ≤ R) [IsLocalRing R] (p : Ideal A) [p.IsPrime]
     (hl : @IsLocalization.AtPrime A _ R _ (Subalgebra.inclusion h).toRingHom.toAlgebra p _) :
     Algebra.trdeg k (IsLocalRing.ResidueField R) = Algebra.trdeg k (FractionRing (A ⧸ p)) := by

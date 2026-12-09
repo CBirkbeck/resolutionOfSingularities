@@ -19,6 +19,7 @@ theorem isIntegrallyClosed_of_etale_of_normal {P B : Type u} [CommRing P] [IsDom
     exact ⟨a, b, IsFractionRing.to_map_ne_zero_of_mem_nonZeroDivisors hb, rfl⟩) x hx
   exact ⟨b, hb.symm⟩
 
+set_option synthInstance.maxHeartbeats 400000 in
 theorem adjoinRootAndUnityEtaleIntegralClosure : AdjoinRootAndUnityEtaleIntegralClosure.{u} := by
   intro R L _ _ _ _ _ hinj m hm G hG g ζ hg hζ hgen
 

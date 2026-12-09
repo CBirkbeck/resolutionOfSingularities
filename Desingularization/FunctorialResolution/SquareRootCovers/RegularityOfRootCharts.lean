@@ -169,6 +169,7 @@ private theorem exists_rootCover_numerator [IsRegularLocalRing (Localization.AtP
 
 end
 
+set_option synthInstance.maxHeartbeats 400000 in
 theorem _root_.Desingularization.FunctorialResolution.SquareRootCovers.isRegularLocalRing_rootChart_localization {O : Subalgebra k K} {l : Fin r → K} (hl : ∀ D, l D ≠ 0) (hlO : ∀ D, l D ∈ O) (hF : _root_.Desingularization.FunctorialResolution.LaurentCharts.GradedCharts.IsFractionSubalgebra O)
     (P : Ideal (_root_.Desingularization.FunctorialResolution.LaurentCharts.normalizedLaurentChart O l)) [P.IsPrime] (𝔭 : Ideal O) [𝔭.IsPrime] (h𝔭 : P.comap (_root_.Desingularization.FunctorialResolution.SquareRootCovers.baseToRootChart O l) = 𝔭)
     [IsRegularLocalRing (Localization.AtPrime 𝔭)] (m : ℕ) (z : Fin m → Localization.AtPrime 𝔭)

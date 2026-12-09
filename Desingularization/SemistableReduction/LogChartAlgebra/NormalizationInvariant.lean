@@ -54,14 +54,13 @@ theorem evalCoeffsRingHom_torusAction_negGrading (G : Desingularization.LogRegul
       (Desingularization.SemistableReduction.BallFamilies.HasTorusPresentations.torusAction (negGrading G) y) = C y := by
   set τ : K →+* MvPowerSeries (Fin j) K := (Desingularization.SemistableReduction.BallFamilies.HasTorusPresentations.torusAction G : K →+* MvPowerSeries (Fin j) K) with hτdef
   let φ : K →ₐ[k] MvPowerSeries (Fin j) K :=
-    AlgHom.mk ((Desingularization.SemistableReduction.BallFamilies.SubstitutionInverse.evalCoeffsRingHom τ).comp (Desingularization.SemistableReduction.BallFamilies.HasTorusPresentations.torusAction (negGrading G) : K →+* MvPowerSeries (Fin j) K))
-      (by
+    { toRingHom := (Desingularization.SemistableReduction.BallFamilies.SubstitutionInverse.evalCoeffsRingHom τ).comp (Desingularization.SemistableReduction.BallFamilies.HasTorusPresentations.torusAction (negGrading G) : K →+* MvPowerSeries (Fin j) K), commutes' := (by
         intro r
         show Desingularization.SemistableReduction.BallFamilies.SubstitutionInverse.evalCoeffsRingHom τ (Desingularization.SemistableReduction.BallFamilies.HasTorusPresentations.torusAction (negGrading G) (algebraMap k K r)) = algebraMap k _ r
         rw [AlgHom.commutes, MvPowerSeries.algebraMap_apply, Desingularization.SemistableReduction.BallFamilies.SubstitutionInverse.evalCoeffsRingHom_C]
         have h1 := (Desingularization.SemistableReduction.BallFamilies.HasTorusPresentations.torusAction G).commutes r
         rw [MvPowerSeries.algebraMap_apply] at h1
-        exact h1)
+        exact h1) }
   let ψ : K →ₐ[k] MvPowerSeries (Fin j) K := (Algebra.ofId K (MvPowerSeries (Fin j) K)).restrictScalars k
   have hψ : ∀ f, ψ f = C f := fun f => by
     simp only [ψ, AlgHom.restrictScalars_apply, Algebra.ofId_apply]

@@ -123,7 +123,8 @@ private theorem logPhaseOneQs1_weights_ne_zero [IsNoetherianRing R] (hS1 : st.S1
   have hregy := phaseOneSupport_isRegularLocalRing hS
     (y'.comap (algebraMap st.algebra (Localization.AtPrime q))) hreg
   exact hnreg (IsRegularLocalRing.of_ringEquiv
-    (IsLocalization.localizationLocalizationAtPrimeIsoLocalization q.primeCompl y').toRingEquiv)
+    (@AlgEquiv.toRingEquiv _ _ _ _ _ _ _ Algebra.toSMul Algebra.toSMul
+      (IsLocalization.localizationLocalizationAtPrimeIsoLocalization q.primeCompl y')))
 
 private theorem logPhaseOneQs1_comap_le (q : Ideal st.algebra) [q.IsPrime]
     (p : Ideal (Localization.AtPrime q)) [hp : p.IsPrime] :
@@ -1732,7 +1733,8 @@ private theorem logPhaseOneQs2_weights_ne_zero (h : LogPhaseOneSetting LI st ver
   have hregy := phaseOneSupport_isRegularLocalRing hS
     (y'.comap (algebraMap st.algebra (Localization.AtPrime q))) hreg
   exact hnreg (IsRegularLocalRing.of_ringEquiv
-    (IsLocalization.localizationLocalizationAtPrimeIsoLocalization q.primeCompl y').toRingEquiv)
+    (@AlgEquiv.toRingEquiv _ _ _ _ _ _ _ Algebra.toSMul Algebra.toSMul
+      (IsLocalization.localizationLocalizationAtPrimeIsoLocalization q.primeCompl y')))
 
 theorem logPhaseOne_generation (h : LogPhaseOneSetting LI st vert io₀) (q : Ideal st.algebra)
     [q.IsPrime] (hq : q ∈ logPhaseOneSigma LI st vert io₀ ep₀) :

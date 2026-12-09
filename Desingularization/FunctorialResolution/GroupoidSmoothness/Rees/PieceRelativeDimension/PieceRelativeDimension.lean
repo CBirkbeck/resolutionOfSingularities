@@ -85,7 +85,7 @@ lemma isSmoothOfRelativeDimension_of_ringEquiv {D : ℕ} {R S S' : Type u} [Comm
     (h : IsSmoothOfRelativeDimension D R S i) : IsSmoothOfRelativeDimension D R S' i' := by
   letI : Algebra S S' := σ.toRingHom.toAlgebra
   haveI : Algebra.Etale S S' :=
-    Algebra.Etale.of_equiv (R := S) (A := S) (AlgEquiv.ofRingEquiv (f := σ) (fun _ => rfl))
+    Algebra.Etale.of_equiv (R := S) (A := S) (AlgEquiv.ofCommutes σ (fun _ => rfl))
   exact isSmoothOfRelativeDimension_of_etale i i' (fun r => (hσ r).symm) h
 
 noncomputable abbrev polynomialAlgebraOf {k S : Type u} [Field k] [CommRing S] (ι : k →+* S) (t : S) : Algebra k[X] S :=

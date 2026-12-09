@@ -67,8 +67,9 @@ theorem finite_integralClosure (T : Subalgebra A (FractionRing A)) (hT : T.FG) :
   haveI : Module.Finite T (integralClosure T (FractionRing T)) :=
     Desingularization.FunctorialResolution.FiniteNormalization.finite_integralClosure_of_finiteType k T
   exact Module.Finite.equiv
-    (Desingularization.FunctorialResolution.AffineCharts.integralClosureAlgEquivFractionRing
-      T (FractionRing A)).symm.toLinearEquiv
+    (@AlgEquiv.symm _ _ _ _ _ _ _ Algebra.toSMul Algebra.toSMul
+      (Desingularization.FunctorialResolution.AffineCharts.integralClosureAlgEquivFractionRing
+        T (FractionRing A))).toLinearEquiv
 
 private theorem isLocalization_integralClosure_aux (T : Subalgebra A (FractionRing A)) :
     IsLocalization (Submonoid.map (algebraMap A (integralClosure T (FractionRing A))) (nonZeroDivisors A))

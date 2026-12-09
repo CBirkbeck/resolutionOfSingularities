@@ -85,7 +85,7 @@ theorem centreIdealLocalisation_exists_algEquiv
       algebraMap st'.algebra (Localization.AtPrime q') (φ x) := fun x => by
     rw [e0.commutes, IsScalarTower.algebraMap_apply st.algebra st'.algebra (Localization.AtPrime q')]
     rfl
-  refine ⟨AlgEquiv.ofRingEquiv (f := e0.toRingEquiv) (fun c => ?_), he0⟩
+  refine ⟨AlgEquiv.ofCommutes e0.toRingEquiv (fun c => ?_), he0⟩
   show e0 (algebraMap k _ c) = _
   rw [IsScalarTower.algebraMap_apply k st.algebra (Localization.AtPrime (q'.comap φ)), he0,
     centreIdealLocalisation_map_algebraMap_k ρ φ hφ hρk, ← IsScalarTower.algebraMap_apply]

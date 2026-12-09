@@ -89,7 +89,7 @@ theorem exists_grTrivialAut_comp_eq [IsAlgClosed κ] {m : ℕ} {P₀ W₀ : K �
       (FractionRing (MvPolynomial (Fin m) K)) (X i)) = c i := fun i => by
     refine ⟨?_, ?_⟩ <;> simp [P₁, W₁, eP, eW, IsFractionRing.lift_algebraMap]
   have hk : ∀ f, ρ (P₀ f) = W₀ f := fun f => by rw [← (hC f).1, h3, (hC f).2]
-  let ρ' : Desingularization.AbsorbingWords.RealHahnSeries κ ≃ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ := AlgEquiv.ofRingEquiv (f := ρ) fun a => by
+  let ρ' : Desingularization.AbsorbingWords.RealHahnSeries κ ≃ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ := AlgEquiv.ofCommutes ρ fun a => by
     have := hk (algebraMap k K a); rwa [P₀.commutes, W₀.commutes] at this
   exact ⟨ρ', h1, hk, fun i => by
     show ρ (c i) = c i

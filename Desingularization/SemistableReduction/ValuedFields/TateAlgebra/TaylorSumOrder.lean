@@ -75,7 +75,7 @@ theorem hasTaylorExpansion_at [Fact p.Prime] [CharP P p] (hUU : HullDynamics.uni
       show evalAt a (map (E.i : P →+* E.Q) (T.taylorExpansion ⟨algebraMap k P c, T.le₂ (T.le₁ hc)⟩)) = _
       rw [taylor_coeff_zero T _ hc, map_C, eval_C]
       rfl
-    refine ⟨AlgEquiv.ofRingEquiv (f := r) hcomm, ?_, ?_⟩
+    refine ⟨AlgEquiv.ofCommutes r hcomm, ?_, ?_⟩
     · intro z hz
       exact hr1 z hz
     · intro x

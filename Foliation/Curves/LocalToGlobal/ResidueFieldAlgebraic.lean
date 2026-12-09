@@ -8,6 +8,7 @@ open IsLocalRing
 
 variable {k E : Type u} [Field k] [Field E] [Algebra k E]
 
+set_option synthInstance.maxHeartbeats 400000 in
 theorem residueField_algebraic_of_localIndEtale (P St R : Subalgebra k E) (hPS : P ≤ St) (hSR : St ≤ R)
     [IsLocalRing P] [IsLocalRing St] [IsLocalRing R]
     (hind : @Algebra.LocalIndEtale P R _ _ (Subalgebra.inclusion (hPS.trans hSR)).toRingHom.toAlgebra)

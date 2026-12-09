@@ -45,9 +45,9 @@ theorem untiltNorm_coeff_le_of_untiltNorm_laurentSum_le (V : PerfectCompleteValu
       have := hw.unit.inv_mul; simp only [IsUnit.unit_spec] at this
       linear_combination (-(p : W)) * this
     rw [e, Ideal.span_singleton_mul_left_unit (Units.isUnit _)]
-  let ψ₀ : M →ₐ[W] W := AlgHom.mk (MvPowerSeries.constantCoeff (σ := Fin 0) (R := W)) (fun r => by
+  let ψ₀ : M →ₐ[W] W := { toRingHom := MvPowerSeries.constantCoeff (σ := Fin 0) (R := W), commutes' := (fun r => by
     change MvPowerSeries.constantCoeff (algebraMap (WittVector p O) (MvPowerSeries (Fin 0) (WittVector p O)) r) = r
-    rw [MvPowerSeries.algebraMap_apply, MvPowerSeries.constantCoeff_C]; rfl)
+    rw [MvPowerSeries.algebraMap_apply, MvPowerSeries.constantCoeff_C]; rfl) }
   let q₀ : (Fin 0 → O) × (M →ₐ[W] W) × (Fin l → Oˣ) := (fun i => i.elim0, ψ₀, fun _ => 1)
   have hq₀ : IsOpenUnitBallPoint V q₀.1 q₀.2.1 ∧ ballRadius V q₀.1 < V.v ρ ∧ ∀ i, V.v ((q₀.2.2 i : O) - 1) < 1 :=
     ⟨⟨fun i => i.elim0, fun i => i.elim0⟩, by simp [q₀, UntiltLogChart.ballRadius, hρ], fun i => by simp [q₀]⟩

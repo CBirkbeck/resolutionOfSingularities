@@ -127,7 +127,7 @@ theorem invariantIdealStableOnEveryCover_of_fibreProducts (hfib : EtaleNeighbour
   have hsal'' : IsIntegralClosureStable K F Aal P cN :=
     isIntegralClosureStable_congr K F (spanIn_congr_of_le hspP hAbAal) (spanIn_congr_of_le hspc hAbAal) hsal'
 
-  let τK : E ≃ₐ[K] E := AlgEquiv.ofRingEquiv (f := τ.toRingEquiv) (fun a => τ.commutes ⟨(a : E), hKA a.2⟩)
+  let τK : E ≃ₐ[K] E := AlgEquiv.ofCommutes τ.toRingEquiv (fun a => τ.commutes ⟨(a : E), hKA a.2⟩)
   have hτA : ∀ x ∈ N.etaleRing, τK x = x := fun x hx => τ.commutes ⟨x, mem_fractionFieldIn_of_mem N.etaleRing hx⟩
   have hτP : ∀ x ∈ P, τK x = x := fun x hx => hτA x (hPA hx)
   obtain ⟨hgτ, -⟩ := htr k E K hK F τK N.etaleRing A₁ P cN hAfg hKA hPA hgood

@@ -100,8 +100,9 @@ private theorem map_logDerivIdealSheafIter_ideal_le_derivIdealSheafIter_ideal
   have halg := @map_logDerivIdealIter_le_derivIdealIter_map_of_eq_ker k _ _ _ _ _
       (sectionsAlgebra k p (U : X.Opens))
       (sectionsAlgebra k (ι ≫ p) (ι ⁻¹ᵁ (U : X.Opens)))
-      (@AlgHom.mk k _ _ _ _ _ (sectionsAlgebra k p (U : X.Opens))
-        (sectionsAlgebra k (ι ≫ p) (ι ⁻¹ᵁ (U : X.Opens))) (ι.app (U : X.Opens)).hom hcomm)
+      (letI := sectionsAlgebra k p (U : X.Opens)
+       letI := sectionsAlgebra k (ι ≫ p) (ι ⁻¹ᵁ (U : X.Opens))
+       { toRingHom := (ι.app (U : X.Opens)).hom, commutes' := hcomm })
       (Scheme.Hom.app_surjective ι (U : X.Opens) U.2) _ rfl r (A.ideal U)
   rw [logDerivIdealSheafIter_ideal, Scheme.Hom.ker_apply, derivIdealSheafIter_ideal]
   refine le_trans halg ?_

@@ -17,7 +17,7 @@ theorem nonempty_algEquiv_of_trdeg_eq {R : Type*} {L L' : Type v} [CommRing R] [
   have := IsAlgClosed.isAlgClosure_of_transcendence_basis _ ht
   let e' : adjoin R (Set.range ((↑) : s → L)) ≃ₐ[R] adjoin R (Set.range ((↑) : t → L')) :=
     hs.1.aevalEquiv.symm.trans ((MvPolynomial.renameEquiv R e).trans ht.1.aevalEquiv)
-  refine ⟨AlgEquiv.ofRingEquiv (f := IsAlgClosure.equivOfEquiv L L' e'.toRingEquiv) fun r => ?_⟩
+  refine ⟨AlgEquiv.ofCommutes (IsAlgClosure.equivOfEquiv L L' e'.toRingEquiv) fun r => ?_⟩
   rw [IsScalarTower.algebraMap_apply R (adjoin R (Set.range ((↑) : s → L))) L,
     IsAlgClosure.equivOfEquiv_algebraMap]
   simp
@@ -43,10 +43,10 @@ theorem exists_algEquiv_comp_eq {K : Type*} {R κ : Type v} [Field K] [CommRing 
     ((@faithfulSMul_iff_algebraMap_injective R κ _ _ f.toRingHom.toAlgebra).mpr hf)
     ((@faithfulSMul_iff_algebraMap_injective R κ _ _ g.toRingHom.toAlgebra).mpr hg) _ _ h
   let e' : κ ≃+* κ :=
-    @AlgEquiv.toRingEquiv R κ κ _ _ _ f.toRingHom.toAlgebra g.toRingHom.toAlgebra e
+    @AlgEquiv.toRingEquiv R κ κ _ _ _ _ f.toRingHom.toAlgebra.toSMul g.toRingHom.toAlgebra.toSMul e
   have he : ∀ r, e' (f r) = g r := fun r =>
     @AlgEquiv.commutes R κ κ _ _ _ f.toRingHom.toAlgebra g.toRingHom.toAlgebra e r
-  refine ⟨AlgEquiv.ofRingEquiv (f := e') fun k => ?_, he⟩
+  refine ⟨AlgEquiv.ofCommutes e' fun k => ?_, he⟩
   exact (congrArg e' (f.commutes k)).symm.trans ((he _).trans (g.commutes k))
 
 end Desingularization.AbsorbingWords.AlgebraicClosureMatroid

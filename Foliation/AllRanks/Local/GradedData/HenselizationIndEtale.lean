@@ -42,13 +42,13 @@ theorem localIndEtale_comp [Algebra P Q] [Algebra Q H] [Algebra P H] [IsScalarTo
     (hlPQ : IsLocalHom (algebraMap P Q)) (hQH : LocalIndEtale Q H) : LocalIndEtale P H := by
   obtain ⟨hl, ι, Rα, hdir, hcov, hR⟩ := hQH
   let e : ∀ i, Rα i ≃ₐ[P] (Rα i).restrictScalars P := fun i =>
-    { toFun := fun x => ⟨x.1, x.2⟩
-      invFun := fun x => ⟨x.1, x.2⟩
-      left_inv := fun _ => rfl
-      right_inv := fun _ => rfl
-      map_mul' := fun _ _ => rfl
-      map_add' := fun _ _ => rfl
-      commutes' := fun _ => rfl }
+    AlgEquiv.ofCommutes
+      { toFun := fun x => ⟨x.1, x.2⟩
+        invFun := fun x => ⟨x.1, x.2⟩
+        left_inv := fun _ => rfl
+        right_inv := fun _ => rfl
+        map_mul' := fun _ _ => rfl
+        map_add' := fun _ _ => rfl } (fun _ => rfl)
   refine ⟨?_, ι, fun i => (Rα i).restrictScalars P, ?_, hcov, fun i => ⟨?_, ?_⟩⟩
   · rw [IsScalarTower.algebraMap_eq P Q H]
     exact RingHom.isLocalHom_comp _ _
@@ -204,7 +204,7 @@ theorem henselization_localIndEtale {S C R : Subalgebra k E} {Pm : Set E} (hSC :
     have e3 : ψ' (algebraMap C R c) * φS ⟨b, hb⟩ = algebraMap C H c * φS ⟨b, hb⟩ := by
       rw [e1]; exact e2.symm
     exact hbu.mul_left_inj.1 e3
-  let ψ'C : R →ₐ[C] H := { ψ' with commutes' := hψ'C }
+  let ψ'C : R →ₐ[C] H := { ψ'.toRingHom with commutes' := hψ'C }
   have hψ'loc : IsLocalHom (ψ'C : R →+* H) :=
     ⟨fun x hx => by
       by_contra hxu

@@ -98,6 +98,7 @@ theorem _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.
 
 end
 
+set_option synthInstance.maxHeartbeats 400000 in
 theorem _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.integralClosure_fg_of_finiteType_perfectField : _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.IntegralClosureFiniteOverIntermediate.{u} := by
   intro k _ _ A K _ _ _ _ hft hred hredK R' _ hloc R hR hle
   haveI : IsReduced K := hredK

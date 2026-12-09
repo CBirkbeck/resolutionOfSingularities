@@ -78,7 +78,7 @@ theorem exists_algEquiv_of_algebraicIndependent_of_adjoin_eq_top {K₂ : Type u}
     intro f
     have := hκ (MvPolynomial.C f)
     simpa [φ, φ'] using this
-  refine ⟨AlgEquiv.ofRingEquiv (f := κR.toRingEquiv) fun c => ?_, hi, fun a => ?_⟩
+  refine ⟨AlgEquiv.ofCommutes κR.toRingEquiv fun c => ?_, hi, fun a => ?_⟩
   · show κR (algebraMap k K' c) = algebraMap k K₂ c
     rw [← i.commutes, hi, i'.commutes]
   · show κR (v a) = v' (e a)

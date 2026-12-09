@@ -13,7 +13,7 @@ theorem finrank_kaehlerDifferential_and_free_of_algEquiv_mvPolynomial (k : Type 
   have : IsScalarTower k (MvPolynomial ι k) P :=
     IsScalarTower.of_algebraMap_eq fun x => (e.commutes x).symm
   have : Algebra.FormallyEtale (MvPolynomial ι k) P := by
-    let e' : MvPolynomial ι k ≃ₐ[MvPolynomial ι k] P := { e with commutes' := fun _ => rfl }
+    let e' : MvPolynomial ι k ≃ₐ[MvPolynomial ι k] P := AlgEquiv.ofCommutes e (fun _ => rfl)
     exact Algebra.FormallyEtale.of_equiv e'
   have : Nontrivial P := e.injective.nontrivial
   let b := KaehlerDifferential.mvPolynomialBasis k ι

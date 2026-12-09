@@ -182,8 +182,7 @@ section
 theorem _root_.Desingularization.FunctorialResolution.SncCharts.Descent.isSimpleNormalCrossing_of_laurent : _root_.Desingularization.FunctorialResolution.SncCharts.Ingredients.LaurentDescent.{u} := by
   intro R _ _ _ n t h
   classical
-  have : AddMonoid.FG (Fin n →₀ ℤ) := by
-    rw [← AddGroup.fg_iff_addMonoid_fg, ← Module.Finite.iff_addGroup_fg]; infer_instance
+  have : AddMonoid.FG (Fin n →₀ ℤ) := Module.Finite.iff_addGroup_fg.mp inferInstance
   have : Algebra.FiniteType R (AddMonoidAlgebra R (Fin n →₀ ℤ)) := AddMonoidAlgebra.finiteType_of_fg _ _
   have : IsNoetherianRing (AddMonoidAlgebra R (Fin n →₀ ℤ)) :=
     Algebra.FiniteType.isNoetherianRing R (AddMonoidAlgebra R (Fin n →₀ ℤ))

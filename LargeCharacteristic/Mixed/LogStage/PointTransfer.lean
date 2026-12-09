@@ -63,6 +63,7 @@ theorem pointTransfer_comap_primeIdealOf (V : X.affineOpens) (g : Γ(X, V)) (x :
   simp only [Scheme.Hom.appLE] at h2
   exact h2
 
+set_option synthInstance.maxHeartbeats 400000 in
 theorem pointTransfer_comap (st : Stage X) (V : X.affineOpens) (g : Γ(X, V))
     (φ : (st.affine V).algebra →+* (st.affine (X.affineBasicOpen g)).algebra)
     (hφ : ∀ (x : (st.affine V).algebra) (l : Fin st.r → ℤ),

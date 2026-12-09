@@ -128,7 +128,7 @@ theorem invariantUnderInversion_sub {k₀ k : Type u} [Field k₀] [Field k] [Al
     rwa [MvPolynomial.coeff_map, MvPolynomial.aeval_map_algebraMap,
       ← IsScalarTower.algebraMap_apply] at hGd
   obtain ⟨a, e, ha, hτa⟩ := h0 P hBig₀ (M.restrictScalars k₀) τ r r' hrr (fun h hh => by
-    let h' : P ≃ₐ[k] P := { h.toRingEquiv with commutes' := fun c => hh.2 _ (M.algebraMap_mem c) }
+    let h' : P ≃ₐ[k] P := AlgEquiv.ofCommutes h.toRingEquiv (fun c => hh.2 _ (M.algebraMap_mem c))
     exact hyp h' ⟨hh.1, hh.2⟩)
   exact ⟨a, e, ha, hτa⟩
 

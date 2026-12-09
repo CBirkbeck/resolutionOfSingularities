@@ -83,7 +83,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
     rw [this]; exact IsLocalization.under_map_of_isPrime_disjoint (Submonoid.powers h) B ‹q.IsPrime› hdisj
   letI : Algebra A (S ⧸ Ideal.span {C.equation p}) := ψ.toAlgebra
   have hloc : IsLocalization.Away h (S ⧸ Ideal.span {C.equation p}) :=
-    IsLocalization.isLocalization_of_algEquiv (Submonoid.powers h) (AlgEquiv.ofRingEquiv (f := e.symm) (fun a => rfl))
+    IsLocalization.isLocalization_of_algEquiv (Submonoid.powers h) (AlgEquiv.ofCommutes e.symm (fun a => rfl))
   have hLA := IsLocalization.isLocalization_isLocalization_atPrime_isLocalization (M := Submonoid.powers h)
     (T := Localization.AtPrime P) P
   have hPc' : P.comap (algebraMap A (S ⧸ Ideal.span {C.equation p})) = q := hPc

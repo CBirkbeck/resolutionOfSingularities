@@ -220,7 +220,7 @@ theorem finiteRankSupportSubgroup.smul_eq_self_iff {y₀ : Y} (g : S.Stabilizer 
   exact ⟨fun h => by rw [h], fun h => finiteRankSupportSubgroup.ext_of_apply_fiberBasePoint_eq S (Subtype.ext h)⟩
 
 def Stabilizer.residueAlgEquiv {S : MoveSystem k κ 𝒜 Y Ξ I N n} {y₀ : Y} (g : S.Stabilizer y₀) : κ ≃ₐ[S.L (S.xi y₀)] κ :=
-  AlgEquiv.ofRingEquiv (f := (S.res g.val).toRingEquiv) fun x => S.toAut_eq_of_mem_defField_of_smul_eq g.val_smul_eq x x.2
+  AlgEquiv.ofCommutes ((S.res g.val).toRingEquiv) fun x => S.toAut_eq_of_mem_defField_of_smul_eq g.val_smul_eq x x.2
 
 theorem exists_stabilizer_smul_eq {y₀ : Y} (τ : κ ≃ₐ[S.L (S.xi y₀)] κ) :
     ∃ g : S.Stabilizer y₀, ∀ c, g • c = τ c := by

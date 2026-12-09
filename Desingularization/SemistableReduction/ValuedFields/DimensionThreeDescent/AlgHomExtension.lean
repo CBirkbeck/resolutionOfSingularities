@@ -128,7 +128,7 @@ theorem exists_base_generator (hU : Desingularization.SemistableReduction.Regula
     exact this
   have hk : ∀ c : k, g (algebraMap k P c) = algebraMap k P c := fun c => by
     rw [hgR _ (Subring.subset_closure (Or.inl (T.le₁ (T.P₀_k c)))), hK'ψ _ (T.le₁ (T.P₀_k c))]
-  refine ⟨AlgEquiv.ofRingEquiv (f := g) hk, hgiso, fun x hx => ?_, fun h => ?_⟩
+  refine ⟨AlgEquiv.ofCommutes g hk, hgiso, fun x hx => ?_, fun h => ?_⟩
   · show g x = x
     rw [hgR x (Subring.subset_closure (Or.inl hx)), hK'ψ x hx]
   · show g (η h) = _

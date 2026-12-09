@@ -87,7 +87,7 @@ theorem exists_isFlat_eRk_le_of_stabilizer [ExponentsInValueGroup k κ] [IsAlgCl
       exact Subtype.ext (congrArg toNearQuotient (AlgHom.ext hf)))) fun c => by
         rw [residueAut_conj_of_mem_gradedTrivial hρ, hT.residueAut_eq_one_of_mem_gradedTrivial hg]; rfl))
   refine ⟨A, h1, h2, fun g hg hA => ?_⟩
-  let σ : κ ≃ₐ[matroidClosureField (hT.residueFieldOfClass (Desingularization.SemistableReduction.MixedCharacteristicReduction.LetterWord.MovesAndTwists.gradedClass y₀)) D] κ := AlgEquiv.ofRingEquiv (f := (hT.residueAut g).toRingEquiv)
+  let σ : κ ≃ₐ[matroidClosureField (hT.residueFieldOfClass (Desingularization.SemistableReduction.MixedCharacteristicReduction.LetterWord.MovesAndTwists.gradedClass y₀)) D] κ := AlgEquiv.ofCommutes ((hT.residueAut g).toRingEquiv)
     fun x => hA _ (h1.closure ▸ BasePointStabilizer.algebraMap_mem_closure A x)
   have h4 : (ρ⁻¹ * hT.coeffAut σ * ρ) • y = y := conj_smul_eq_iff.2 (Subtype.ext (h3 σ hA))
   have h5 : (ρ⁻¹ * hT.coeffAut σ * ρ) • y₀ = y₀ := conj_smul_eq_iff.2 (by

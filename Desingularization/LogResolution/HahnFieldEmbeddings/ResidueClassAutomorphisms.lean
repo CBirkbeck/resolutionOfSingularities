@@ -28,7 +28,7 @@ theorem exists_isFlat_eRk_le_of_fixing_of_lift [IsAlgClosed κ] {𝒜 Y : Type*}
   let Γ := MulAction.stabilizer 𝒜 y₀
   let : MulAction Γ κ := MulAction.compHom κ (r.comp (MulAction.stabilizer 𝒜 y₀).subtype)
   let rL : Γ → κ ≃ₐ[L] κ := fun g =>
-    AlgEquiv.ofRingEquiv (f := (r g).toRingEquiv) fun x => hfix g g.2 x x.2
+    AlgEquiv.ofCommutes ((r g).toRingEquiv) fun x => hfix g g.2 x x.2
   have hl : ∀ τ : κ ≃ₐ[L] κ, ∃ g : Γ, ∀ c, g • c = τ c := fun τ =>
     let ⟨g, h1, h2⟩ := hlift τ
     ⟨⟨g, h1⟩, h2⟩

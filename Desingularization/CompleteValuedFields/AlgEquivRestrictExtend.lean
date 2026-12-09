@@ -27,7 +27,7 @@ theorem exists_algEquiv_restrict_algebraicClosure_eq (τ : algebraicClosure E P 
       rw [AlgEquiv.symm_apply_apply]
       simp [MvPolynomial.mapEquiv_apply, MvPolynomial.map_C]
     rw [he]
-  refine ⟨{ g0 with commutes' := ?_ }, hg0⟩
+  refine ⟨AlgEquiv.ofCommutes g0 (?_), hg0⟩
   intro c
   have h := hg0 (algebraMap E A c)
   rw [τ.commutes] at h

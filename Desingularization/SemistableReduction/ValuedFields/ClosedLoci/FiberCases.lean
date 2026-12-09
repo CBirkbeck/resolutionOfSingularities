@@ -66,7 +66,7 @@ theorem fiber_cases (hVC : IsValuationCompatible p η Φ) (j : ℕ) (b : basisSe
     · exact linearDerivation_C Ψ c (center_eq_bot Ψ η hbot)
     · exact linearDerivation_C Ψ c (hΨb i)
   let Ck : P →ₐ[k] MvPowerSeries (valuationVector n j) P :=
-    AlgHom.mk (C : P →+* MvPowerSeries (valuationVector n j) P) (fun c => (MvPowerSeries.algebraMap_apply).symm)
+    { toRingHom := (C : P →+* MvPowerSeries (valuationVector n j) P), commutes' := fun c => (MvPowerSeries.algebraMap_apply).symm }
   have hcst : ∀ x ∈ IntermediateField.adjoin k (Set.range b), Ψ x = C (η x) := by
     intro x hx
     exact eqOn_adjoin Ψ (Ck.comp η) (Set.range b) (by rintro _ ⟨i, rfl⟩; exact hΨb i) x hx

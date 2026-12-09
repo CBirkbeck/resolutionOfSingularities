@@ -24,7 +24,7 @@ theorem isConnectedSubgroup_of_isConnectedSubgroup_over {L₀ : IntermediateFiel
     · rintro ⟨σ, hσ, rfl⟩
       exact ⟨σ.restrictScalars k, mem_fixingSubgroup_iff.2 fun a ha => mem_fixingSubgroup_iff.1 hσ a ha, rfl⟩
     · rintro ⟨τ, hτ, rfl⟩
-      refine ⟨AlgEquiv.ofRingEquiv (f := τ.toRingEquiv) fun x => mem_fixingSubgroup_iff.1 hτ x (hL₀A x.2),
+      refine ⟨AlgEquiv.ofCommutes τ.toRingEquiv fun x => mem_fixingSubgroup_iff.1 hτ x (hL₀A x.2),
         mem_fixingSubgroup_iff.2 fun a ha => mem_fixingSubgroup_iff.1 hτ a ha, rfl⟩
   simp only [connectedSubgroup, horb]
 

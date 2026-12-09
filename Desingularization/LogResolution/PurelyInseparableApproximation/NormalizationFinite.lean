@@ -22,7 +22,7 @@ theorem normalizationFiniteOfFFinite_of_prime {p : ℕ} [Fact p.Prime] : Normali
     rw [MvPolynomial.comp_aeval_apply]; rfl
   haveI : IsFractionRing (MvPolynomial (Fin m) κ) K := by
     let h : FractionRing (MvPolynomial (Fin m) κ) ≃ₐ[MvPolynomial (Fin m) κ] K :=
-      AlgEquiv.ofRingEquiv (f := hw.aevalEquivField.toRingEquiv) (fun x => by
+      AlgEquiv.ofCommutes hw.aevalEquivField.toRingEquiv (fun x => by
         apply Subtype.ext
         change ((hw.aevalEquivField (algebraMap _ _ x) : K) : Ω) = _
         rw [AlgebraicIndependent.aevalEquivField_algebraMap_apply_coe, hcoe])

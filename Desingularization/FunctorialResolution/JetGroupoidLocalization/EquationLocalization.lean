@@ -392,6 +392,7 @@ section
 
 variable {k R : Type u} [Field k] [CommRing R] [IsDomain R] [Algebra k R] (r : ℕ) (I : Ideal (FrameGroupoidRing k R r))
 
+set_option synthInstance.maxHeartbeats 400000 in
 theorem smooth_of_dvd (f₀ f : R) (hd : f₀ ∣ f) (hom : R →+* FrameGroupoidRing k R r)
     (hs : ((algebraMap _ (SeparablePartAway k R r I f₀)).comp ((Ideal.Quotient.mk (separablePart k R r I)).comp hom)).Smooth) :
     ((algebraMap _ (SeparablePartAway k R r I f)).comp ((Ideal.Quotient.mk (separablePart k R r I)).comp hom)).Smooth := by

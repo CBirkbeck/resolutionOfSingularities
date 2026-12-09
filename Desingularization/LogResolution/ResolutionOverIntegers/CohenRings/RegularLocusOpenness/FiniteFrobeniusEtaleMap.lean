@@ -30,6 +30,6 @@ theorem exists_finite_frobenius_and_flat_formallyEtale_map (p : ℕ) [Fact p.Pri
   · exact RingHom.Flat.comp (RingHom.flat_algebraMap_iff.2 hfl) (RingHom.Flat.of_bijective ψ.symm.bijective)
   · have hE : Algebra.FormallyEtale (ToricPolynomialRing (ZMod p) Q c) B := formallyEtaleOfRelativelyPerfect p _ B (Or.inl hfl) hrp
     letI := (ψ.symm.toRingHom.comp (algebraMap (ToricPolynomialRing (ZMod p) Q c) B)).toAlgebra
-    exact Algebra.FormallyEtale.of_equiv (AlgEquiv.ofRingEquiv (f := ψ.symm) fun _ => rfl)
+    exact Algebra.FormallyEtale.of_equiv (AlgEquiv.ofCommutes ψ.symm fun _ => rfl)
 
 end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FlatnessAndRegularity.FiniteFrobenius

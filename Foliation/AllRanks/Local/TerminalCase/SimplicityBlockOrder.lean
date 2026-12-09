@@ -74,7 +74,7 @@ theorem residueMatrixCombinationNotNilpotent_of_chartRowsBlockOrder (hbr : Chart
 
   have hoff0 : ∀ i j : {q // b q = 3}, i ≠ j → N.toSquareBlock b 3 i j = 0 := by
     intro i j hij
-    simp only [Matrix.toSquareBlock_def, Matrix.of_apply]
+    simp only [Matrix.toSquareBlock_def, Matrix.toBlock_apply]
     rw [hNapp]
     refine Finset.sum_eq_zero fun m _ => ?_
     have hi : bl i.1 = 0 := by have := i.2; have := hbl3 i.1; simp only [hbdef] at *; omega
@@ -88,7 +88,7 @@ theorem residueMatrixCombinationNotNilpotent_of_chartRowsBlockOrder (hbr : Chart
         | .inl i => residueInKappa S.frame (TS.frame.logDerivOfMonomial S.frame m (CS.chart.exponent i))
         | .inr i => residueInKappa S.frame (TS.toCoordData.algebroid.boundaryCoeffApply (TS.frame.scaledFrameMatrix S.frame m) i - TS.frame.logDerivOfMonomial S.frame m (2 * CS.completionExponent))) := by
     intro q hq
-    simp only [Matrix.toSquareBlock_def, Matrix.of_apply]
+    simp only [Matrix.toSquareBlock_def, Matrix.toBlock_apply]
     rw [hNapp]
     refine Finset.sum_congr rfl fun m _ => ?_
     have := (hb m).2.1 q q
@@ -139,7 +139,7 @@ theorem residueMatrixCombinationNotNilpotent_of_chartRowsBlockOrder (hbr : Chart
         have hblock : N.toSquareBlock b 2 =
             Matrix.reindex σ.symm σ.symm ((∑ m, w m • TS.adaptedConnMatrix₁ m).map (residueInKappa S.frame)) := by
           ext i j
-          simp only [Matrix.toSquareBlock_def, Matrix.of_apply, Matrix.reindex_apply, Matrix.submatrix_apply,
+          simp only [Matrix.toSquareBlock_def, Matrix.toBlock_apply, Matrix.reindex_apply, Matrix.submatrix_apply,
             Equiv.symm_symm, Matrix.map_apply, Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul]
           rw [hNapp]
           have hi : bl i.1 = 1 := by have := i.2; have := hbl3 i.1; simp only [hbdef] at *; omega
@@ -168,7 +168,7 @@ theorem residueMatrixCombinationNotNilpotent_of_chartRowsBlockOrder (hbr : Chart
         have hblock : N.toSquareBlock b 1 =
             Matrix.reindex σ.symm σ.symm ((∑ m, w m • TS.adaptedConnMatrix₂ m).map (residueInKappa S.frame)) := by
           ext i j
-          simp only [Matrix.toSquareBlock_def, Matrix.of_apply, Matrix.reindex_apply, Matrix.submatrix_apply,
+          simp only [Matrix.toSquareBlock_def, Matrix.toBlock_apply, Matrix.reindex_apply, Matrix.submatrix_apply,
             Equiv.symm_symm, Matrix.map_apply, Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul]
           rw [hNapp]
           have hi : bl i.1 = 2 := by have := i.2; have := hbl3 i.1; simp only [hbdef] at *; omega

@@ -120,13 +120,13 @@ theorem _root_.Foliation.CodimOne.CurvesInputs.R_localIndEtale_over_chartPolynom
   have heq := CodimOne.CurvesInputs.R_eq_henselisation_adjoin_omega hS h7 hc hM
   letI iPR : Algebra (S.chartPolynomialLocalization c M) (S.chartScaledHenselization c M) := (Subalgebra.inclusion hle).toRingHom.toAlgebra
   let e : henselizationIn S.strictHenselization S.positiveValuationSet (CodimOne.CurvesInputs.chartResidueOmegaGenerators hS h7 hc M) ≃ₐ[S.chartPolynomialLocalization c M] S.chartScaledHenselization c M :=
-    { toFun := fun x => ⟨x, by rw [heq]; exact x.2⟩
-      invFun := fun x => ⟨x, by rw [← heq]; exact x.2⟩
-      left_inv := fun _ => rfl
-      right_inv := fun _ => rfl
-      map_mul' := fun _ _ => rfl
-      map_add' := fun _ _ => rfl
-      commutes' := fun _ => rfl }
+    AlgEquiv.ofCommutes
+      { toFun := fun x => ⟨x, by rw [heq]; exact x.2⟩
+        invFun := fun x => ⟨x, by rw [← heq]; exact x.2⟩
+        left_inv := fun _ => rfl
+        right_inv := fun _ => rfl
+        map_mul' := fun _ _ => rfl
+        map_add' := fun _ _ => rfl } (fun _ => rfl)
   exact Local.Uniformization.localIndEtale_of_algEquiv hPH e
 
 theorem _root_.Foliation.CodimOne.CurvesInputs.R_isIntegrallyClosed (hD5 : ChartScaledHenselizationIsRegular S) {c : TowerChart S.frame S.extendedTower} (hc : c.IsTowerChart) {M : Fin S.dim → ℝ}

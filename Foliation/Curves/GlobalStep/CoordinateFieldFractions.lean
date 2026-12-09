@@ -76,7 +76,7 @@ theorem finiteDimensional_over_coordinateField (hfg : (⊤ : IntermediateField k
     IntermediateField.finiteDimensional_adjoin
       (fun x _ => (Algebra.IsAlgebraic.isAlgebraic x).isIntegral)
   rw [htop] at hfd
-  exact LinearEquiv.finiteDimensional IntermediateField.topEquiv.toLinearEquiv
+  exact LinearEquiv.finiteDimensional (IntermediateField.topEquiv (F := D.coordinateField) (E := K)).toLinearEquiv
 
 end DivisorialValuationCoordinates
 

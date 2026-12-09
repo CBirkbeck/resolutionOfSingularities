@@ -75,7 +75,7 @@ theorem exists_algEquiv_and_eq_evalTsum_taylor [Fact p.Prime] [CharP P p] (hUU :
       show Desingularization.NonarchimedeanAnalysis.evalTsum a (map (E.i : P →+* E.Q) (T.taylor ⟨algebraMap k P c, T.le₂ (T.le₁ hc)⟩)) = _
       rw [taylor_of_mem_perfectSubfield T _ hc, map_C, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_C]
       rfl
-    refine ⟨AlgEquiv.ofRingEquiv (f := r) hcomm, ?_, ?_⟩
+    refine ⟨AlgEquiv.ofCommutes r hcomm, ?_, ?_⟩
     · intro z hz
       exact hr1 z hz
     · intro x

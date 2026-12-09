@@ -72,7 +72,7 @@ theorem setupOverBase_of_ringStage (hR : ReesTubeSetupNearPrime.{u}) (hNblB : To
       rfl
   haveI : IsLocalization.Away h Γ((specVariety (k := k) (Localization.Away h)).scheme, ⊤) :=
     IsLocalization.isLocalization_of_algEquiv (Submonoid.powers h)
-      (AlgEquiv.ofRingEquiv (f := (Scheme.ΓSpecIso (CommRingCat.of (Localization.Away h))).symm.commRingCatIsoToRingEquiv)
+      (AlgEquiv.ofCommutes ((Scheme.ΓSpecIso (CommRingCat.of (Localization.Away h))).symm.commRingCatIsoToRingEquiv)
         (fun _ => rfl))
   haveI := globalSections_finiteType (specVariety (k := k) (Localization.Away h))
   haveI := globalSections_isReduced (specVariety (k := k) (Localization.Away h))

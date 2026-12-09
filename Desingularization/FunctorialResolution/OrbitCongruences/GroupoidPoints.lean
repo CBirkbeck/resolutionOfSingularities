@@ -26,13 +26,13 @@ theorem groupoid_point_mem_orbit : S.GroupoidRelatedPointsSameOrbit (κ := κ) :
     rw [h1]
     exact (pointAlgHom S P hk).commutes c
   let εA : FrameGroupoidRing k (↥(powerSubalgebra k Q.baseIdeal q)) S.jetData.rank →ₐ[k] HahnRing κ :=
-    ⟨ε, hεk⟩
+    { toRingHom := ε, commutes' := hεk }
   let σ := pointAlgHom S P hk
   let σ' : ↥(powerSubalgebra k Q.baseIdeal q) →ₐ[k] HahnRing κ :=
-    ⟨pointTarget ε, fun c => by
+    { toRingHom := pointTarget ε, commutes' := (fun c => by
       show pointTarget ε (algebraMap k _ c) = _
       rw [pointTarget.eq_1, RingHom.comp_apply, targetHom_algebraMap]
-      exact hεk c⟩
+      exact hεk c) }
   set G := matrixGL ε with hG
   obtain ⟨-, -, -, -, -, -, -, -, -, -, hinv, hmul, -⟩ := S.quotient
   obtain ⟨lam, hlam⟩ := hinv (HahnRing κ) σ σ' 1 G εA hPf hf hε hsrc rfl (by

@@ -19,7 +19,7 @@ theorem finiteDimensional_kummerChart' (ch : KummerChart D X W V L) : FiniteDime
     · exact IsIntegral.of_pow ch.m_pos (by rw [ch.t_pow]; exact isIntegral_algebraMap)
   have h := IntermediateField.finiteDimensional_adjoin hgint
   rw [ch.adjoin_eq_top] at h
-  exact IntermediateField.topEquiv.toLinearEquiv.finiteDimensional
+  exact (IntermediateField.topEquiv (F := K) (E := L)).toLinearEquiv.finiteDimensional
 
 end
 

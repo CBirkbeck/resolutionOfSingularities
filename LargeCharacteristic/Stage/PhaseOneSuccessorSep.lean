@@ -105,6 +105,7 @@ variable (io₀ : Lex (ℕᵒᵈ × ℝ≥0∞)) (ep₀ : Fin r → ℝ)
 
 set_option maxHeartbeats 1000000 in
 
+set_option synthInstance.maxHeartbeats 400000 in
 theorem phaseOne_successor_of_T_notMem_of (hR : IsNoetherianRing R) (hS1 : st.S1)
     (heft : ∀ (q : Ideal st.algebra) [q.IsPrime], st.IsPoint q →
       EFTLocal k d (Localization.AtPrime q))
@@ -194,7 +195,7 @@ theorem phaseOne_successor_of_T_notMem_of (hR : IsNoetherianRing R) (hS1 : st.S1
     rw [IsScalarTower.algebraMap_apply k R st.algebra, IsScalarTower.algebraMap_apply k R st'.algebra,
       AlgHom.commutes]
   obtain ⟨φk, he_eq⟩ : ∃ φk : Localization.AtPrime q' ≃ₐ[k] Localization.AtPrime P, ∀ z, φk z = e₀ z :=
-    ⟨AlgEquiv.ofRingEquiv (f := e₀.toRingEquiv) (fun c => by
+    ⟨AlgEquiv.ofCommutes e₀.toRingEquiv (fun c => by
       change e₀ _ = _
       have h1 : algebraMap k (Localization.AtPrime q') c = algebraMap st'.algebra (Localization.AtPrime q')
           (ψ (Polynomial.C (algebraMap k st.algebra c))) := by

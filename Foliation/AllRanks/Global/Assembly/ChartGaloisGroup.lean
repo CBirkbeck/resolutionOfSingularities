@@ -12,17 +12,18 @@ namespace Foliation.AllRanks.Global.Assembly
 variable {k E : Type u} [Field k] [Field E] [Algebra k E]
 
 def restrictAlgEquivOfStable (K : IntermediateField k E) (B : Subalgebra k E) (hB : IsAutomorphismStable K B) (σ : E ≃ₐ[K] E) :
-    B ≃ₐ[k] B where
-  toFun b := ⟨σ b, hB σ b b.2⟩
-  invFun b := ⟨σ.symm b, hB σ.symm b b.2⟩
-  left_inv b := Subtype.ext (σ.symm_apply_apply (b : E))
-  right_inv b := Subtype.ext (σ.apply_symm_apply (b : E))
-  map_mul' a b := Subtype.ext (map_mul σ (a : E) b)
-  map_add' a b := Subtype.ext (map_add σ (a : E) b)
-  commutes' c := Subtype.ext (by
-    show σ (algebraMap k E c) = algebraMap k E c
-    rw [IsScalarTower.algebraMap_apply k K E]
-    exact σ.commutes _)
+    B ≃ₐ[k] B :=
+  AlgEquiv.ofCommutes
+    { toFun b := ⟨σ b, hB σ b b.2⟩
+      invFun b := ⟨σ.symm b, hB σ.symm b b.2⟩
+      left_inv b := Subtype.ext (σ.symm_apply_apply (b : E))
+      right_inv b := Subtype.ext (σ.apply_symm_apply (b : E))
+      map_mul' a b := Subtype.ext (map_mul σ (a : E) b)
+      map_add' a b := Subtype.ext (map_add σ (a : E) b) }
+    (fun c => Subtype.ext (by
+      show σ (algebraMap k E c) = algebraMap k E c
+      rw [IsScalarTower.algebraMap_apply k K E]
+      exact σ.commutes _))
 
 theorem restrictAlgEquivOfStable_apply (K : IntermediateField k E) (B : Subalgebra k E) (hB : IsAutomorphismStable K B) (σ : E ≃ₐ[K] E)
     (b : B) : ((restrictAlgEquivOfStable K B hB σ b : B) : E) = σ b := rfl

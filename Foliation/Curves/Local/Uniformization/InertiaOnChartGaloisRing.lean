@@ -133,7 +133,7 @@ theorem forallInertiaActsByRootsOfUnity : ForallInertiaActsByRootsOfUnity.{u} :=
       Subtype.ext (by rw [coe_algebraMap_chartGaloisFieldAlgebra, ha]; rfl)
     rw [e, σ.commutes]
   let toKa : (chartGaloisField c ≃ₐ[K₀] chartGaloisField c) → (chartGaloisField c ≃ₐ[K] chartGaloisField c) := fun σ =>
-    { σ.toRingEquiv with commutes' := hfixK σ }
+    AlgEquiv.ofCommutes σ.toRingEquiv (hfixK σ)
   have hxL0 : ∀ i, chartParamInField c i ≠ 0 := fun i h0 => chartParam_ne_zero hstd hc i (congrArg Subtype.val h0)
 
   have hzeta : ∀ (σ : chartGaloisField c ≃ₐ[K] chartGaloisField c) i, (σ (chartParamInField c i) * (chartParamInField c i)⁻¹) ^ coordLatticeIndex c = 1 := by

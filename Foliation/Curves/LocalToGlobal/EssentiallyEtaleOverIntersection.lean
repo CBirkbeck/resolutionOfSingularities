@@ -263,7 +263,7 @@ theorem essentiallyEtale_of_ringInfSubfield [CharZero k] [FiniteDimensional K Kt
     show a = b * (z : E)
     rw [e]; field_simp
   let eφ : Localization.AtPrime q ≃+* St := RingEquiv.ofBijective φ ⟨hφinj, hφsurj⟩
-  let e : Localization.AtPrime q ≃ₐ[Sp] St := AlgEquiv.ofRingEquiv (f := eφ) (fun r => by
+  let e : Localization.AtPrime q ≃ₐ[Sp] St := AlgEquiv.ofCommutes eφ (fun r => by
     show φ (algebraMap Sp (Localization.AtPrime q) r) = _
     rw [IsScalarTower.algebraMap_apply Sp B (Localization.AtPrime q), IsLocalization.lift_eq]
     rfl)

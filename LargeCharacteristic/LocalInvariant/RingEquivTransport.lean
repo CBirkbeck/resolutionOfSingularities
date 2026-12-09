@@ -188,7 +188,7 @@ theorem projectionRank_transport {n : ℕ} {φ : MvPowerSeries (Fin n) (ResidueF
       (MvPowerSeries (Fin n) (ResidueField D')) D' := IsScalarTower.of_algebraMap_eq fun _ => rfl
   have : Module.Finite (MvPowerSeries (Fin n) (ResidueField D)) D := hφ.finite
   let β : D ≃ₐ[MvPowerSeries (Fin n) (ResidueField D)] D' :=
-    { E with commutes' := fun a => (transportProj_apply_seriesEquiv E φ a).symm }
+    AlgEquiv.ofCommutes E (fun a => (transportProj_apply_seriesEquiv E φ a).symm)
   exact genericRank_eq_of_bijective (seriesEquiv E n).bijective β
 
 theorem projectionCharpoly_transport {n : ℕ} {φ : MvPowerSeries (Fin n) (ResidueField D) →+* D}
@@ -209,7 +209,7 @@ theorem projectionCharpoly_transport {n : ℕ} {φ : MvPowerSeries (Fin n) (Resi
   have hA' : Module.Finite (MvPowerSeries (Fin n) (ResidueField D')) D' :=
     (isProjection_transport E hφ).finite
   let β : D ≃ₐ[MvPowerSeries (Fin n) (ResidueField D)] D' :=
-    { E with commutes' := fun a => (transportProj_apply_seriesEquiv E φ a).symm }
+    AlgEquiv.ofCommutes E (fun a => (transportProj_apply_seriesEquiv E φ a).symm)
   rw [projectionCharpoly, projectionCharpoly, dif_pos hA', dif_pos hA]
   exact genericCharpoly_eq_of_bijective (seriesEquiv E n).bijective β x
 

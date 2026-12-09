@@ -85,7 +85,7 @@ theorem chartIdealCentreExtends : ChartIdealCentreExtends.{u} := by
   haveI : FiniteDimensional K L := by
     have h := IntermediateField.finiteDimensional_adjoin hgint
     rw [ch.adjoin_eq_top] at h
-    exact IntermediateField.topEquiv.toLinearEquiv.finiteDimensional
+    exact (IntermediateField.topEquiv (F := K) (E := L)).toLinearEquiv.finiteDimensional
   have hA'c : IsAffineChart ch.A' := isChart_integralClosure_of_finite ch.A ch.isChart (insert ch.g (Set.range ch.t))
     ((Set.finite_range _).insert _) (fun z hz => (hgint z hz).isAlgebraic) ch.adjoin_eq_top ch.A' ch.A'_eq
   have hmemA' : ∀ x, x ∈ ch.A' ↔ IsIntegral ch.A x := fun x => by rw [← SetLike.mem_coe, ch.A'_eq]; rfl

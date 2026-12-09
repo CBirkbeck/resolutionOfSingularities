@@ -37,6 +37,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   obtain ⟨y, rfl⟩ := (IsIntegrallyClosed.isIntegral_iff).1 hx
   exact y.2
 
+set_option synthInstance.maxHeartbeats 400000 in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.ProjectiveSpaceCharts.isRegularLocalRing_of_mem_spec_projChart {a : Fin (N + 1)} {R : Subalgebra Λ (PolynomialFractionField Λ N)} (hR : R ∈ spec (projectiveChart (k := Λ) (homogeneousCoordinates Λ N) a)) :
     IsRegularLocalRing R := by
   have hB := chartAxioms_of_isNoetherianRing Λ

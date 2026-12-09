@@ -960,9 +960,9 @@ theorem jets_transfer_to_localization : Desingularization.FunctorialResolution.P
   let σ0 : powerSubalgebra k QB'.baseIdeal (p ^ e) →+* B' := IsLocalization.Away.lift f hg
   have hσ0 : ∀ c, σ0 (ι c) = algebraMap B B' (σV c) := fun c =>
     (IsLocalization.lift_eq (M := Submonoid.powers f) _ c : _)
-  let σV' : powerSubalgebra k QB'.baseIdeal (p ^ e) →ₐ[k] B' := AlgHom.mk σ0 (fun r => by
+  let σV' : powerSubalgebra k QB'.baseIdeal (p ^ e) →ₐ[k] B' := { toRingHom := σ0, commutes' := (fun r => by
     show σ0 (algebraMap k _ r) = _
-    rw [← AlgHom.commutes ι r, hσ0, AlgHom.commutes, ← IsScalarTower.algebraMap_apply])
+    rw [← AlgHom.commutes ι r, hσ0, AlgHom.commutes, ← IsScalarTower.algebraMap_apply]) }
   have hσκ : ∀ c, Ideal.Quotient.mk (QB'.baseIdeal ^ m) (σV' c) = κ'' c := by
     have hcomp : (Ideal.Quotient.mk (QB'.baseIdeal ^ m)).comp σ0 = κ''.toRingHom := by
       apply IsLocalization.ringHom_ext (Submonoid.powers f)

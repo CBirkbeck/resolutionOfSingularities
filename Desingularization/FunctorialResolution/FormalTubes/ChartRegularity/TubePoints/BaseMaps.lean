@@ -103,6 +103,13 @@ def ChartRegularity.TubePoints.baseAlgHom {k : Type u} [Field k] {B : Type u} [C
       rw [IsScalarTower.algebraMap_apply k (MvPolynomial σ B) (Localization.Away x),
         MvPolynomial.algebraMap_apply] at h
       exact h)
+    (@map_smul_of_commutes k _ _ _ _ _
+      (((algebraMap (MvPolynomial σ B) (Localization.Away x)).comp (MvPolynomial.C.comp (algebraMap k B))).toAlgebra) _
+      ξ.toRingHom (map_mul ξ.toRingHom) (fun c => by
+        have h := ξ.commutes c
+        rw [IsScalarTower.algebraMap_apply k (MvPolynomial σ B) (Localization.Away x),
+          MvPolynomial.algebraMap_apply] at h
+        exact h))
 
 def ChartRegularity.TubePoints.constantsAlgHom {k : Type u} [Field k] {A₁ : Type u} [CommRing A₁] [Algebra k A₁] (c : ℕ) {σ : Type}
     (s : MvPolynomial σ k) {κ : Type u} [Field κ] [Algebra k κ]

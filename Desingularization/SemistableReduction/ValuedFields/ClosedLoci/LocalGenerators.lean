@@ -85,7 +85,7 @@ theorem exists_generator_at [Desingularization.SemistableReduction.RegularModels
       rw [AlgHom.commutes]; exact (hξk c).symm
     conv_lhs => rw [h1]
     rw [hgη, AlgHom.commutes]
-  let gA : Q ≃ₐ[k] Q := { g with commutes' := hgk }
+  let gA : Q ≃ₐ[k] Q := AlgEquiv.ofCommutes g hgk
   let i' : P →ₐ[k] Q := (gA : Q →ₐ[k] Q).comp iA
   have hi' : iso (i' : P → Q) := fun x => by
     show ‖g (i x)‖ = ‖x‖

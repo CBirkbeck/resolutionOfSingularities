@@ -62,7 +62,7 @@ theorem essentiallyEtaleTrans : EssentiallyEtaleTrans := by
     rw [← IsScalarTower.algebraMap_apply, e1.commutes]
   have : IsLocalization q.primeCompl B :=
     IsLocalization.isLocalization_of_algEquiv q.primeCompl
-      (AlgEquiv.ofRingEquiv (f := e1.toRingEquiv) (fun _ => rfl))
+      (AlgEquiv.ofCommutes e1.toRingEquiv (fun _ => rfl))
 
   let P := Algebra.Presentation.ofFinitePresentation B E'
   obtain ⟨⟨s, hs⟩, hsF⟩ := IsLocalization.exist_integer_multiples_of_finset (R := E) q.primeCompl
@@ -104,12 +104,12 @@ theorem essentiallyEtaleTrans : EssentiallyEtaleTrans := by
     (eqv.toRingEquiv.toRingHom.comp (algebraMap T (B ⊗[Localization.Away s] T))).toAlgebra
   have : IsLocalization (Algebra.algebraMapSubmonoid T M1) E' :=
     IsLocalization.isLocalization_of_algEquiv _
-      (AlgEquiv.ofRingEquiv (f := eqv.toRingEquiv) (fun _ => rfl))
+      (AlgEquiv.ofCommutes eqv.toRingEquiv (fun _ => rfl))
 
   let : Algebra E' C :=
     (e2.toRingEquiv.toRingHom.comp (algebraMap E' (Localization.AtPrime q'))).toAlgebra
   have : IsLocalization.AtPrime C q' := IsLocalization.isLocalization_of_algEquiv q'.primeCompl
-    (AlgEquiv.ofRingEquiv (f := e2.toRingEquiv) (fun _ => rfl))
+    (AlgEquiv.ofCommutes e2.toRingEquiv (fun _ => rfl))
   let : Algebra T C := ((algebraMap E' C).comp (algebraMap T E')).toAlgebra
   have : IsScalarTower T E' C := IsScalarTower.of_algebraMap_eq fun _ => rfl
   have : IsLocalization.AtPrime C (q'.comap (algebraMap T E')) :=

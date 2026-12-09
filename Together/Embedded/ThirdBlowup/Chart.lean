@@ -178,6 +178,8 @@ theorem ΓSpecIso_appIso_appLE {M₂ M₃ : Scheme.{u}} {U : M₂.Opens} (hU : I
 
 set_option maxHeartbeats 800000 in
 
+-- The `R`-action on a chart is the one of `AffineBlowup.instAlgebraChart`.
+attribute [-instance] HomogeneousLocalization.instSMul in
 theorem exists_chart {M M₂ M₃ : Scheme.{u}} (E X Z : Closeds M) (π : M₂ ⟶ M) [IsLocallyNoetherian M₂]
     (K H N : ℕ) (hN : N ≠ 0) (w : M₂) (pk : SectionPackage E X Z π K H N w) (p₃ : M₃ ⟶ M₂)
     (hblow : IsBlowup p₃ ((Scheme.IdealSheafData.vanishingIdeal X).comap π ⊔

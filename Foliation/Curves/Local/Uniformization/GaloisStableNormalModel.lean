@@ -272,9 +272,9 @@ theorem forallGaloisStableNormalModel_of_integralClosureLocalization (hnn : Fora
   have hinjK0 : Function.Injective (algebraMap K₀ (chartGaloisField c)) := (algebraMap K₀ (chartGaloisField c)).injective
 
   let toKAlg : (chartGaloisField c ≃ₐ[K₀] chartGaloisField c) → (chartGaloisField c ≃ₐ[k] chartGaloisField c) := fun σ =>
-    AlgEquiv.ofRingEquiv (f := σ.toRingEquiv) (fun a => by rw [← hcompat]; exact σ.commutes _)
+    AlgEquiv.ofCommutes σ.toRingEquiv (fun a => by rw [← hcompat]; exact σ.commutes _)
   let toKK : (chartGaloisField c ≃ₐ[K₀] chartGaloisField c) → (chartGaloisField c ≃ₐ[K] chartGaloisField c) := fun σ =>
-    AlgEquiv.ofRingEquiv (f := σ.toRingEquiv) (fun z => by
+    AlgEquiv.ofCommutes σ.toRingEquiv (fun z => by
       obtain ⟨a, ha⟩ := hK0K z; rw [← ha]; exact σ.commutes a)
   have hfinGal : Finite (chartGaloisField c ≃ₐ[K₀] chartGaloisField c) :=
     Finite.of_injective toKK (fun σ τ h => AlgEquiv.ext fun x => by

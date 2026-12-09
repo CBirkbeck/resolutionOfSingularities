@@ -36,8 +36,8 @@ lemma _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.Ch
   let D₂ : Subalgebra A K := _root_.Desingularization.FunctorialResolution.LocalizedCharts.adjoinRatios (Set.range (algebraMap A K)) (Set.range cc) x
   let G₁ : Set (Localization.Away x) := {z | ∃ g ∈ 𝔟,
     z = algebraMap K (Localization.Away x) g * IsLocalization.Away.invSelf x}
-  let φA : Localization.Away x →ₐ[A] K := AlgHom.mk (_root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.awayToFractions x hx) (fun a => by
-    rw [IsScalarTower.algebraMap_apply A K (Localization.Away x)]; exact _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.ChartMembership.awayLift_algebraMap x hx _)
+  let φA : Localization.Away x →ₐ[A] K := { toRingHom := _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.awayToFractions x hx, commutes' := (fun a => by
+    rw [IsScalarTower.algebraMap_apply A K (Localization.Away x)]; exact _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.ChartMembership.awayLift_algebraMap x hx _) }
   have hG : ∀ g ∈ 𝔟, g * Ring.inverse x ∈ D₂ := by
     intro g hg
     rw [← h𝔟] at hg

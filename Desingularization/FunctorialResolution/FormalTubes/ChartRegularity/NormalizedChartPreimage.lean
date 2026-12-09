@@ -131,6 +131,7 @@ theorem exists_normalizedChart_preimage (he : IsIdempotentElem e) (J : Ideal R)
 
 end
 
+set_option synthInstance.maxHeartbeats 400000 in
 theorem regularOverNormalizedCharts_of_idempotents {R : Type u} [CommRing R] (J : Ideal R) (t : R)
     (h : ∀ p : Ideal R, p.IsPrime → t ∈ p → ∃ e : R, IsIdempotentElem e ∧ e ∉ p ∧
       Desingularization.FunctorialResolution.NormalizedBlowupRegularOver (J.map (algebraMap R (Localization.Away e))) (algebraMap R (Localization.Away e) t)) :

@@ -8,6 +8,7 @@ universe u
 
 section Core
 
+set_option synthInstance.maxHeartbeats 400000 in
 theorem etale_adjoin_roots_of_isUnit {R L : Type u} [CommRing R] [IsDomain R] [IsIntegrallyClosed R] [Field L] [Algebra R L]
     (hinj : Function.Injective (algebraMap R L)) (hunit : ∀ n : ℕ, 0 < n → IsUnit (n : R))
     (S : Finset L) (hS : ∀ x ∈ S, ∃ n : ℕ, 0 < n ∧ ∃ u : R, IsUnit u ∧ x ^ n = algebraMap R L u) :
@@ -103,19 +104,20 @@ theorem isFiniteEtaleOver_of_forall_mem_iff {R C2 : Subalgebra k E} (hRC : R ≤
     (hfin : Module.Finite R T) (het : Algebra.Etale R T) : IsFiniteEtaleOver hRC := by
   letI := algebraOfLE hRC
   let e : T ≃ₐ[R] C2 :=
-    { toFun := fun x => ⟨x, (hT x).1 x.2⟩
-      invFun := fun x => ⟨x, (hT x).2 x.2⟩
-      left_inv := fun _ => rfl
-      right_inv := fun _ => rfl
-      map_mul' := fun _ _ => rfl
-      map_add' := fun _ _ => rfl
-      commutes' := fun _ => rfl }
+    AlgEquiv.ofCommutes
+      { toFun := fun x => ⟨x, (hT x).1 x.2⟩
+        invFun := fun x => ⟨x, (hT x).2 x.2⟩
+        left_inv := fun _ => rfl
+        right_inv := fun _ => rfl
+        map_mul' := fun _ _ => rfl
+        map_add' := fun _ _ => rfl } (fun _ => rfl)
   exact ⟨Module.Finite.equiv e.toLinearEquiv, Algebra.Etale.of_equiv e⟩
 
+set_option synthInstance.maxHeartbeats 400000 in
 theorem isUnit_natCast_subalgebra [CharZero k] (R : Subalgebra k E) (n : ℕ) (hn : 0 < n) : IsUnit (n : R) := by
   have hnk : (n : k) ≠ 0 := Nat.cast_ne_zero.2 hn.ne'
   have := (isUnit_iff_ne_zero.2 hnk).map (algebraMap k R)
-  simpa using this
+  rwa [map_natCast] at this
 
 theorem isFiniteEtaleOver_kummerChart_adjoin_roots_of_units (K : IntermediateField k E) (A : Subalgebra k E) (piA : Ideal A) {r' t t2 : ℕ}
     (G : Fin r' → E) (m : ℕ) (h : Fin t → E) (e : Fin t → ℕ) (h2 : Fin t2 → E) (e2 : Fin t2 → ℕ)

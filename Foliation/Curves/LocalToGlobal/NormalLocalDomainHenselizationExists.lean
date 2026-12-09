@@ -16,10 +16,10 @@ theorem essentiallyEtale_comp_ringEquiv {P P' B : Type u} [CommRing P] [CommRing
   letI : Algebra P' E' := ((algebraMap P E').comp (σ : P' →+* P)).toAlgebra
   letI : Algebra P' B := ((algebraMap P B).comp (σ : P' →+* P)).toAlgebra
   haveI : IsScalarTower P' P E' := IsScalarTower.of_algebraMap_eq fun _ => rfl
-  haveI : Algebra.Etale P' P := Algebra.Etale.of_equiv (AlgEquiv.ofRingEquiv (f := σ) fun _ => rfl)
+  haveI : Algebra.Etale P' P := Algebra.Etale.of_equiv (AlgEquiv.ofCommutes σ fun _ => rfl)
   haveI : Algebra.Etale P' E' := Algebra.Etale.comp P' P E'
   refine ⟨E', inferInstance, inferInstance, inferInstance, q, hq,
-    ⟨AlgEquiv.ofRingEquiv (f := iso.toRingEquiv) fun a => ?_⟩⟩
+    ⟨AlgEquiv.ofCommutes iso.toRingEquiv fun a => ?_⟩⟩
   have e1 : algebraMap P' (Localization.AtPrime q) a = algebraMap P (Localization.AtPrime q) (σ a) := by
     rw [IsScalarTower.algebraMap_apply P' E' (Localization.AtPrime q),
       IsScalarTower.algebraMap_apply P E' (Localization.AtPrime q)]; rfl
@@ -51,7 +51,7 @@ theorem localIndEtale_comp_ringEquiv {P P' R : Type u} [CommRing P] [CommRing P'
         right_inv := fun _ => rfl
         map_mul' := fun _ _ => rfl
         map_add' := fun _ _ => rfl }
-    exact Foliation.Curves.Local.Uniformization.essentiallyEtale_of_algEquiv h0 (AlgEquiv.ofRingEquiv (f := f0) fun a => rfl)
+    exact Foliation.Curves.Local.Uniformization.essentiallyEtale_of_algEquiv h0 (AlgEquiv.ofCommutes f0 fun a => rfl)
 
 variable {k E : Type u} [Field k] [Field E] [Algebra k E]
 

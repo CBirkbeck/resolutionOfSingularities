@@ -110,6 +110,7 @@ theorem mem_spec_polynomialChart_of_mem_spec_torusChart {R₀ : Subalgebra k S.A
   rw [← mul_div_mul_left a b hc]
   congr 1 <;> ring
 
+set_option synthInstance.maxHeartbeats 400000 in
 theorem isRegularLocalRing_of_mem_spec_torusChart {R₀ : Subalgebra k S.AmbientFunctionField} (h : R₀ ∈ _root_.Desingularization.LogRegularModels.spec S.torusChart) : IsRegularLocalRing R₀ := by
   have hB := Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.subalgebraSpectrumProperties k
   have hP := mem_spec_polynomialChart_of_mem_spec_torusChart S h
@@ -124,7 +125,8 @@ theorem isRegularLocalRing_of_mem_spec_torusChart {R₀ : Subalgebra k S.Ambient
       (IsFractionRing.injective _ _)).toRingEquiv
   have hL : IsRegularLocalRing (Localization.AtPrime p) := hPr.isRegularLocalRing_localization p
   exact IsRegularLocalRing.of_ringEquiv
-    (IsLocalization.algEquiv p.primeCompl (Localization.AtPrime p) R₀).toRingEquiv
+    (@AlgEquiv.toRingEquiv _ _ _ _ _ _ _ Algebra.toSMul Algebra.toSMul
+      (IsLocalization.algEquiv p.primeCompl (Localization.AtPrime p) R₀))
 
 end ParameterChart
 

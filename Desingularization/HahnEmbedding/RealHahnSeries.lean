@@ -203,16 +203,18 @@ theorem RealHahnSeries.algebraMap_eq_C {k : Type*} [Field k] [Algebra k κ] (a :
     | (rw [HahnSeries.algebraMap_apply', PowerSeries.algebraMap_apply, HahnSeries.ofPowerSeries_C])
 
 noncomputable def RealHahnSeries.coeffAutEquiv (k : Type*) {κ₀ : Type*} [Field k] [Field κ₀] [Algebra k κ₀]
-    [Algebra κ₀ κ] [Algebra k κ] [IsScalarTower k κ₀ κ] (σ : κ ≃ₐ[κ₀] κ) : RealHahnSeries κ ≃ₐ[k] RealHahnSeries κ where
-  toFun := RealHahnSeries.map (σ : κ →+* κ)
-  invFun := RealHahnSeries.map (σ.symm : κ →+* κ)
-  left_inv x := RealHahnSeries.ext fun γ => σ.symm_apply_apply _
-  right_inv x := RealHahnSeries.ext fun γ => σ.apply_symm_apply _
-  map_mul' := map_mul _
-  map_add' := map_add _
-  commutes' a := by
-    rw [RealHahnSeries.algebraMap_eq_C, RealHahnSeries.map_C, IsScalarTower.algebraMap_apply k κ₀ κ]
-    exact congrArg RealHahnSeries.C (σ.commutes _)
+    [Algebra κ₀ κ] [Algebra k κ] [IsScalarTower k κ₀ κ] (σ : κ ≃ₐ[κ₀] κ) : RealHahnSeries κ ≃ₐ[k] RealHahnSeries κ :=
+  AlgEquiv.ofCommutes
+    { toFun := RealHahnSeries.map (σ : κ →+* κ)
+      invFun := RealHahnSeries.map (σ.symm : κ →+* κ)
+      left_inv x := RealHahnSeries.ext fun γ => σ.symm_apply_apply _
+      right_inv x := RealHahnSeries.ext fun γ => σ.apply_symm_apply _
+      map_mul' := map_mul _
+      map_add' := map_add _ }
+    (fun a => by
+      dsimp only [RingEquiv.coe_mk, Equiv.coe_fn_mk]
+      rw [RealHahnSeries.algebraMap_eq_C, RealHahnSeries.map_C, IsScalarTower.algebraMap_apply k κ₀ κ]
+      exact congrArg RealHahnSeries.C (σ.commutes _))
 
 noncomputable def RealHahnSeries.coeffAutHom (k : Type*) {κ₀ : Type*} [Field k] [Field κ₀] [Algebra k κ₀]
     [Algebra κ₀ κ] [Algebra k κ] [IsScalarTower k κ₀ κ] : (κ ≃ₐ[κ₀] κ) →* isometricAut k (RealHahnSeries κ) where

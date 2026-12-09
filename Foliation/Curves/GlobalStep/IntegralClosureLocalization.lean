@@ -81,7 +81,7 @@ theorem algebra_isIntegral_baseToIntegralClosure : letI := (baseToIntegralClosur
   have hx : IsIntegral y (x : E) := by
     rw [← mem_integralClosureInField_iff_isIntegral, integralClosureInField_eq_Ocl, ← hOt]; exact x.2
   let f : Ot →ₐ[y] E :=
-    { Ot.val with commutes' := fun r => rfl }
+    { Ot.val.toRingHom with commutes' := fun r => rfl }
   exact (isIntegral_algHom_iff f Subtype.val_injective).1 hx
 
 theorem isMaximal_iff_comap_baseToIntegralClosure_eq_maximalIdeal [IsLocalRing y] (P : Ideal Ot) [P.IsPrime] :

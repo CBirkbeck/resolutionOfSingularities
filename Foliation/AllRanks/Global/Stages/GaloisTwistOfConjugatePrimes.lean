@@ -156,7 +156,7 @@ theorem primesOverConjugateInIntegralClosure_of_primesOverConjugateOnFiniteSubfi
     | add x y _ _ hx hy => exact F.add_mem hx hy
     | mul x y _ _ hx hy => exact F.mul_mem hx hy
   obtain ⟨τ, hτ⟩ := hc (R := F0) (L := L0) (E := E) P1 P2 hcomap F
-  let τK : E ≃ₐ[K] E := AlgEquiv.ofRingEquiv (f := τ.toRingEquiv) (fun a => τ.commutes ⟨(a : E), hKL a.2⟩)
+  let τK : E ≃ₐ[K] E := AlgEquiv.ofCommutes τ.toRingEquiv (fun a => τ.commutes ⟨(a : E), hKL a.2⟩)
   refine ⟨τK, ?_, ?_⟩
   · intro x hx
     have hxL : x ∈ L0 := (IntermediateField.adjoin_le_iff.2 (fun a ha => hF0L a ha)) hx

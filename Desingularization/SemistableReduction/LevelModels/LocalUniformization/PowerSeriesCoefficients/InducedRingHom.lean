@@ -92,7 +92,7 @@ theorem inducedRingHom_algebraMap (ξ : Subalgebra vk.integer K) (ρ : ξ →ₐ
 noncomputable def inducedAlgHom (ξ : Subalgebra vk.integer K) (ρ : ξ →ₐ[vk.integer] K') {σ : Type} (τ : K →ₐ[k] MvPowerSeries σ K)
     (hk : MapsCoeffsInto τ ξ) (hs : Function.Surjective ρ)
     (hK : ∀ f : ξ, ρ f = 0 → map ρ.toRingHom (restrictRingHom ξ τ hk f) = 0) : K' →ₐ[k] MvPowerSeries σ K' :=
-  AlgHom.mk (inducedRingHom ξ ρ τ hk hs hK) (inducedRingHom_algebraMap ξ ρ τ hk hs hK)
+  { toRingHom := inducedRingHom ξ ρ τ hk hs hK, commutes' := inducedRingHom_algebraMap ξ ρ τ hk hs hK }
 
 theorem inducedAlgHom_apply (ξ : Subalgebra vk.integer K) (ρ : ξ →ₐ[vk.integer] K') {σ : Type} (τ : K →ₐ[k] MvPowerSeries σ K)
     (hk : MapsCoeffsInto τ ξ) (hs : Function.Surjective ρ)

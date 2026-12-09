@@ -43,7 +43,7 @@ theorem exists_algHom_extend_of_isGaussTuple {L M : IntermediateField k F} (hM1 
     have : ι (C x) = IntermediateField.inclusion hM1 x := by simp [ι, evalTupleInto]
     rw [← this, hψι, eval₂_C]
     rfl
-  refine ⟨⟨ψ0, fun c => ?_⟩, hincl, fun i => ?_, hψι⟩
+  refine ⟨{ toRingHom := ψ0, commutes' := fun c => ?_ }, hincl, fun i => ?_, hψι⟩
   · change ψ0 (algebraMap k M c) = algebraMap k F c
     have : algebraMap k M c = IntermediateField.inclusion hM1 (algebraMap k L c) := by
       ext; simp

@@ -22,7 +22,7 @@ theorem exists_pow_mem_span_of_isIntegral {P K : Type u} [CommRing P] [IsDomain 
     have : FiniteDimensional (FractionRing P) (IntermediateField.adjoin (FractionRing P) (Z : Set K)) :=
       IntermediateField.finiteDimensional_adjoin (fun z hz => (hZ z hz).tower_top)
     rw [hE] at this
-    exact IntermediateField.topEquiv.toLinearEquiv.finiteDimensional
+    exact (IntermediateField.topEquiv (F := FractionRing P) (E := K)).toLinearEquiv.finiteDimensional
   let L := separableClosure (FractionRing P) K
   have : ExpChar L q := (algebraMap L K).expChar (algebraMap L K).injective q
   obtain ⟨e, he⟩ := (IsPurelyInseparable.hasExponent_iff' L K q).1 inferInstance

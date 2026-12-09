@@ -52,7 +52,8 @@ theorem logPhaseOne_weights_ne_zero (hX : ExcellentHypotheses d X)
   have hregy := phaseOneSupport_isRegularLocalRing hS
     (y'.comap (algebraMap (st.affine U).algebra (Localization.AtPrime q))) hreg
   exact hnreg (IsRegularLocalRing.of_ringEquiv
-    (IsLocalization.localizationLocalizationAtPrimeIsoLocalization q.primeCompl y').toRingEquiv)
+    (@AlgEquiv.toRingEquiv _ _ _ _ _ _ _ Algebra.toSMul Algebra.toSMul
+      (IsLocalization.localizationLocalizationAtPrimeIsoLocalization q.primeCompl y')))
 
 theorem logPhaseOne_finite (hX : ExcellentHypotheses d X)
     (hres : ResidueCharacteristicsZeroOrAtLeast p₀ X) (U₀ : X.Opens)

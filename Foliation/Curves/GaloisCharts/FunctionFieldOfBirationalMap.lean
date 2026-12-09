@@ -59,21 +59,21 @@ end
 noncomputable def transportDerivation' {k K L : Type*} [CommRing k] [CommRing K] [CommRing L] [Algebra k K]
     [Algebra k L] (e : K ≃+* L) (he : ∀ c : k, e (algebraMap k K c) = algebraMap k L c)
     (D : Derivation k K K) : Derivation k L L where
-  toFun y := (AlgEquiv.ofRingEquiv he) (D ((AlgEquiv.ofRingEquiv he).symm y))
+  toFun y := (AlgEquiv.ofCommutes _ he) (D ((AlgEquiv.ofCommutes _ he).symm y))
   map_add' a b := by simp
   map_smul' c y := by simp
   map_one_eq_zero' := by simp
   leibniz' a b := by
-    change (AlgEquiv.ofRingEquiv he) (D ((AlgEquiv.ofRingEquiv he).symm (a * b))) =
-      a * (AlgEquiv.ofRingEquiv he) (D ((AlgEquiv.ofRingEquiv he).symm b)) +
-      b * (AlgEquiv.ofRingEquiv he) (D ((AlgEquiv.ofRingEquiv he).symm a))
+    change (AlgEquiv.ofCommutes _ he) (D ((AlgEquiv.ofCommutes _ he).symm (a * b))) =
+      a * (AlgEquiv.ofCommutes _ he) (D ((AlgEquiv.ofCommutes _ he).symm b)) +
+      b * (AlgEquiv.ofCommutes _ he) (D ((AlgEquiv.ofCommutes _ he).symm a))
     simp only [map_mul, Derivation.leibniz, smul_eq_mul, map_add, AlgEquiv.apply_symm_apply]
 
 theorem transportDerivation_apply' {k K L : Type*} [CommRing k] [CommRing K] [CommRing L] [Algebra k K]
     [Algebra k L] (e : K ≃+* L) (he : ∀ c : k, e (algebraMap k K c) = algebraMap k L c)
     (D : Derivation k K K) (a : K) : transportDerivation' e he D (e a) = e (D a) := by
-  show (AlgEquiv.ofRingEquiv he) (D ((AlgEquiv.ofRingEquiv he).symm (e a))) = e (D a)
-  have : (AlgEquiv.ofRingEquiv he).symm (e a) = a := (AlgEquiv.ofRingEquiv he).symm_apply_apply a
+  show (AlgEquiv.ofCommutes _ he) (D ((AlgEquiv.ofCommutes _ he).symm (e a))) = e (D a)
+  have : (AlgEquiv.ofCommutes _ he).symm (e a) = a := (AlgEquiv.ofCommutes _ he).symm_apply_apply a
   rw [this]
   rfl
 

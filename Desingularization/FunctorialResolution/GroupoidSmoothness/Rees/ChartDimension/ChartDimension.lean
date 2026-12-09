@@ -156,7 +156,7 @@ lemma smoothOfDimension_of_ringEquiv {D : ℕ} {R S S' : Type u} [CommRing R] [C
     (h : SmoothOfDimension D R S i) : SmoothOfDimension D R S' i' := by
   letI : Algebra S S' := σ.toRingHom.toAlgebra
   haveI : Algebra.Etale S S' :=
-    Algebra.Etale.of_equiv (R := S) (A := S) (AlgEquiv.ofRingEquiv (f := σ) (fun _ => rfl))
+    Algebra.Etale.of_equiv (R := S) (A := S) (AlgEquiv.ofCommutes σ (fun _ => rfl))
   exact smoothOfDimension_of_etale i i' (fun r => (hσ r).symm) h
 
 lemma smoothOfDimension_of_span {D : ℕ} {R S : Type u} [CommRing R] [CommRing S] (i : Algebra R S) (s : Set S)

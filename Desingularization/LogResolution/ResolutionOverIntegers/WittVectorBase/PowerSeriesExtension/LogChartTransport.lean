@@ -20,7 +20,7 @@ namespace Desingularization.LogResolution.ExistenceOfResolution.WittVectorBase.C
 theorem formallyEtale_ringEquiv {S : Type u_1} {S' : Type u_2} [CommRing S] [CommRing S'] (e : S ≃+* S') :
     RingHom.FormallyEtale (e : S →+* S') := by
   letI : Algebra S S' := (e : S →+* S').toAlgebra
-  exact Algebra.FormallyEtale.of_equiv (R := S) (A := S) (AlgEquiv.ofRingEquiv (f := e) (fun _ => rfl))
+  exact Algebra.FormallyEtale.of_equiv (R := S) (A := S) (AlgEquiv.ofCommutes e (fun _ => rfl))
 
 theorem essFiniteType_ringEquiv {S : Type u_1} {S' : Type u_2} [CommRing S] [CommRing S'] (e : S ≃+* S') :
     RingHom.EssFiniteType (e : S →+* S') :=

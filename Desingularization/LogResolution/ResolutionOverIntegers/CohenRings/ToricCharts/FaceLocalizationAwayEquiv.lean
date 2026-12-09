@@ -204,7 +204,7 @@ theorem isLocalization_toAwayHom : letI := (toAwayHom k c Q pb γ).toAlgebra
     RingEquiv.ofRingHom (faceLocalizationToAway k c Q pb γ) (awayToFaceLocalization k c Q pb γ hbij hker) (faceLocalizationToAway_comp_awayToFaceLocalization k c Q pb γ hbij hker)
       (awayToFaceLocalization_comp_faceLocalizationToAway k c Q pb γ hbij hker)
   exact IsLocalization.isLocalization_of_algEquiv (faceMonomials k c Q pb)
-    (AlgEquiv.ofRingEquiv (f := E) (fun z => faceLocalizationToAway_algebraMap k c Q pb γ z))
+    (AlgEquiv.ofCommutes E (fun z => faceLocalizationToAway_algebraMap k c Q pb γ z))
 
 end
 end MonomialFaceCharts
